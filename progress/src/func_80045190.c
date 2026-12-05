@@ -70,8 +70,7 @@ void func_80045190(void) {
         if (!(M2C_FIELD(*M2C_FIELD(temp_s0, s32 **, 8), u8 *, 0x20) & 1) || ((temp_s2 == 0) && ((s32) M2C_FIELD(temp_s0, u16 *, 2) >= 0xABD)) || ((temp_s2 == 6) && ((s32) M2C_FIELD(temp_s0, u16 *, 2) >= 0xF9F))) {
             func_80047C58(temp_s0 + 0xC);
         }
-        temp_s4 = M2C_FIELD(temp_s0, u16 *, 0x80);
-        temp_s5 = ((M2C_FIELD(temp_s0, s16 *, 0xF8) * 4) + temp_s4) & 0xFFFF;
+        temp_s5 = ((M2C_FIELD(temp_s0, s16 *, 0xF8) * 4) + (temp_s4 = M2C_FIELD(temp_s0, u16 *, 0x80))) & 0xFFFF;
         temp_s2 = 0x82;
         sprintf(sp4C, "A");
         func_80077960(D_800E20C0, temp_s0 + 0xC, temp_s2, 0x10A, sp4C, 0x7F, 0x7F, 0xFF, 0xFF);

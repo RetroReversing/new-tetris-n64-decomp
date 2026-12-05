@@ -9680,15 +9680,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:fb87eed08769289ba9d67eb54bbb0708932b6146e9b95fb70a6717fabaf147e6"
  },
  {
-  "function": "func_80045190",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 153; 1 differing rows (1 register; advisory).\nTarget: addu $s5, $s4, $t4\nCandidate: addu $s5, $t4, $s4\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lhu $s4, 0x80($s0)\n  = sll $t4, $t1, 2\nr T: addu $s5, $s4, $t4 | C: addu $s5, $t4, $s4\n  = andi $t5, $s5, 0xffff\n  = lui $a1, 0x800e\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nMoved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nScore 5/267 insns; only remaining diff is `addu $s5, $s4, $t4` (target) vs `addu $s5, $t4, $s4` (ours), at the temp_s5 line. Best revision 1a21408ab59c8747e322 (saved C, rechecked 5). Effective fixes: declare all six long-lived locals `register` (s0..s5), dummy `s32 sp48;` before `char sp4C[0x8];` to place the sprintf buffer at sp+0x4c with frame 0x70, `temp_s2 = 0x82;` before sprintf(\"A\") and pass temp_s2, and use compound `temp_s2 += temp_s4; temp_s2 &= 0xFFFF;` for BOTH y increments. EXHAUSTED on this last add: every expression spelling (field*4+temp_s4, temp_s4+field*4, 4*field, <<2, s32/u16/u32 casts, split statements, neutral 0/*1 terms, u16 cast), statement permutations, field-load-first orders, type changes, -mips2 profile (score 3115), prove_chain operand families \u2014 all leave score 5 unchanged. Twin func_800455BC has the identical last-row problem at its temp_s3 line. Next step: change pseudo creation order by introducing an extra named non-register local for field*4 that IDO allocates before temp_s4, or check a sibling built with a different IDO patch level.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795966244.3574882,
-  "score_before": 16803,
-  "score_after": 5,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:90d3ce712a98f154dcba922692ab2694758ec4d04c0335286cb734663d70ef1f"
- },
- {
   "function": "func_80052114",
   "text": "Low progress after 32 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 177; 6 differing rows (6 stack; advisory).\nTarget: sw $t4, 0x54($sp)\nCandidate: sw $t4, 0x4c($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $t4, $v1\n  = jal osGetTime\ns T: sw $t4, 0x54($sp) | C: sw $t4, 0x4c($sp)\n  = sw $v0, 0x38($sp)\n  = sw $v1, 0x3c($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 4; 4 stack-offset rows differ. Target tail sp54@54 sp58@58 sp5C@5c sp5D@5d sp5E@5e; best has sp54@54 correct, others 8-12 too low. Frame 0x70 correct. Tried: declaration swaps/orders (score 6, block -8; reversed order gives correct relative layout), combined struct (score 6, base 4c), struct padding (score 219, frame 78), local repairs and prove_chain 400 (no gain), search_flags (ido-5.3 -O1 best), compiler tools errored. Compiler always fixes tail base at 4c; target needs 54.",
   "by": "opencode-hy4-flash-free-1",
@@ -10512,15 +10503,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:31ed119e239014e95fa1f4026d4ddc4ba1ea9d5c13ab288da3d6482bdaf14e18"
  },
  {
-  "function": "func_80045190",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 150; 3 differing rows (1 register, 2 reordered; advisory).\nTarget: \nCandidate: lhu $s4, 0x80($s0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_80047C58\n  = addiu $a0, $s0, 0xc\no T:  | C: lhu $s4, 0x80($s0)\n  = lh $t1, 0xf8($s0)\no T: lhu $s4, 0x80($s0) | C: move $s5, $s4\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795992136.997681,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:90d3ce712a98f154dcba922692ab2694758ec4d04c0335286cb734663d70ef1f"
- },
- {
   "function": "func_80055744",
   "text": "Huge UI routine, 1672 target instructions, plateau score 30688 after 100 attempts by 2 agents; 1056 differing rows (6 opcode, 557 register, 83 stack, 6 branch, 152 operand, 49 reordered, 140 inserted, 63 deleted). DOMINANT STRUCTURAL CLUE: target stack frame is 0x100, candidate frame is 0x118 (24 extra bytes = 6 words). Target saves ra@0x3c, s1@0x38, s0@0x34, spFC@0xFC, spF8@0xF8, sp60@0x60, spB4@0xb4, spAC@0xac. Candidate spills spFC@0x114, spF8@0x110 (shifted +0x18). M2C draft declares 5 separate pointer temporaries for the repeated 'grab D_800E20C0, +=8, write 0xE7000000 header' pattern (sp60, sp54, sp50, sp4C, sp48) plus dead spA0 \u2014 consolidating/reusing one slot per non-overlapping lifetime could remove exactly 0x18. Previous session also noted case-1/case-3 message blocks appear in wrong source order in the draft (target emits case 1 before case 3) \u2014 needs reordering of the D_800DD0xx sprintf/func_80077960 sequences. Failed this session: deleting only the 's32 spA0;' declaration (keeping 'spA0 = 0x32;') is a compile error; remove both together. FAILED APPROACHES (no improvement, all 30688): declaration_order (3 trials), callee_parameter_width of func_8003B6E8 (u8 vs int), explicit_loop_backedge, spB4/spFC declaration swaps, call variants. Do not repeat those on the same revision.",
   "by": "opencode-hy4-flash-free-1",
@@ -11328,15 +11310,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:31ed119e239014e95fa1f4026d4ddc4ba1ea9d5c13ab288da3d6482bdaf14e18"
  },
  {
-  "function": "func_80045190",
-  "text": "Near-match at score 5: 267/267 insns correct except one operand order: target `addu $s5, $s4, $t4` vs candidate `addu $s5, $t4, $s4` at the `temp_s5 = (temp_s4 + (s16 field@0xF8 * 4)) & 0xFFFF` line. Target sequence: lh $t1,0xF8(s0); lhu $s4,0x80(s0); sll $t4,$t1,2; addu $s5,$s4,$t4; andi $t5,$s5,0xFFFF. This session tried: swapping + operands (still 5); s32 temp_s4 (5); (s32)temp_s4 cast (5); <<2 instead of *4 (5); original order (5); u16 cast made it 205; two-statement += form added `move $s5,$s4` (165); local repairs single_use_inline/hoist (610-1005); -O2/-O1-mips2/-O2-mips1 all much worse (3115-17758). IDO -O1 -mips1 canonicalizes addu operands with the sll result first regardless of C spelling tried.\noperand swaps, s32/u16 casts, shift form, two-statement +=, 3 local repairs, 3 flag profiles\nbest unchanged at 5; u16 cast -> 205; two-statement -> 165",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796017981.112105,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:90d3ce712a98f154dcba922692ab2694758ec4d04c0335286cb734663d70ef1f"
- },
- {
   "function": "func_8006CF14",
   "text": "Switch dispatcher on D_800CFEE8. 94/94 insns match; only sw/lw $ra offset 0x14 vs 0x1c. IDO probes: call arity and params don't move $ra; a `register s32` local gives $ra 0x1c but adds unwanted sw/lw $s0 at 0x18. Need a construct reserving 8 bytes below $ra without code.",
   "by": "opencode-hy4-flash-free-1",
@@ -11772,15 +11745,6 @@
   "created_at": 1796030930.864156,
   "score_before": 3060,
   "score_after": 3060
- },
- {
-  "function": "func_80045190",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 153; 10 differing rows (1 register, 9 stack; advisory).\nTarget: addu $s5, $s4, $t4\nCandidate: addu $s5, $t4, $s4\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lhu $s4, 0x80($s0)\n  = sll $t4, $t1, 2\nr T: addu $s5, $s4, $t4 | C: addu $s5, $t4, $s4\n  = andi $t5, $s5, 0xffff\n  = lui $a1, %hi(D_800DB4F8)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796031249.480886,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:90d3ce712a98f154dcba922692ab2694758ec4d04c0335286cb734663d70ef1f"
  },
  {
   "function": "func_800A4C20",
@@ -13217,5 +13181,41 @@
   "created_at": 1796031385.579042,
   "score_before": 5,
   "score_after": 5
+ },
+ {
+  "function": "func_80045190",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 153; 1 differing rows (1 register; advisory).\nTarget: addu $s5, $s4, $t4\nCandidate: addu $s5, $t4, $s4\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lhu $s4, 0x80($s0)\n  = sll $t4, $t1, 2\nr T: addu $s5, $s4, $t4 | C: addu $s5, $t4, $s4\n  = andi $t5, $s5, 0xffff\n  = lui $a1, 0x800e\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nMoved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nScore 5/267 insns; only remaining diff is `addu $s5, $s4, $t4` (target) vs `addu $s5, $t4, $s4` (ours), at the temp_s5 line. Best revision 1a21408ab59c8747e322 (saved C, rechecked 5). Effective fixes: declare all six long-lived locals `register` (s0..s5), dummy `s32 sp48;` before `char sp4C[0x8];` to place the sprintf buffer at sp+0x4c with frame 0x70, `temp_s2 = 0x82;` before sprintf(\"A\") and pass temp_s2, and use compound `temp_s2 += temp_s4; temp_s2 &= 0xFFFF;` for BOTH y increments. EXHAUSTED on this last add: every expression spelling (field*4+temp_s4, temp_s4+field*4, 4*field, <<2, s32/u16/u32 casts, split statements, neutral 0/*1 terms, u16 cast), statement permutations, field-load-first orders, type changes, -mips2 profile (score 3115), prove_chain operand families \u2014 all leave score 5 unchanged. Twin func_800455BC has the identical last-row problem at its temp_s3 line. Next step: change pseudo creation order by introducing an extra named non-register local for field*4 that IDO allocates before temp_s4, or check a sibling built with a different IDO patch level.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795966244.3574882,
+  "score_before": 16803,
+  "score_after": 5,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:90d3ce712a98f154dcba922692ab2694758ec4d04c0335286cb734663d70ef1f"
+ },
+ {
+  "function": "func_80045190",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 150; 3 differing rows (1 register, 2 reordered; advisory).\nTarget: \nCandidate: lhu $s4, 0x80($s0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_80047C58\n  = addiu $a0, $s0, 0xc\no T:  | C: lhu $s4, 0x80($s0)\n  = lh $t1, 0xf8($s0)\no T: lhu $s4, 0x80($s0) | C: move $s5, $s4\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795992136.997681,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:90d3ce712a98f154dcba922692ab2694758ec4d04c0335286cb734663d70ef1f"
+ },
+ {
+  "function": "func_80045190",
+  "text": "Near-match at score 5: 267/267 insns correct except one operand order: target `addu $s5, $s4, $t4` vs candidate `addu $s5, $t4, $s4` at the `temp_s5 = (temp_s4 + (s16 field@0xF8 * 4)) & 0xFFFF` line. Target sequence: lh $t1,0xF8(s0); lhu $s4,0x80(s0); sll $t4,$t1,2; addu $s5,$s4,$t4; andi $t5,$s5,0xFFFF. This session tried: swapping + operands (still 5); s32 temp_s4 (5); (s32)temp_s4 cast (5); <<2 instead of *4 (5); original order (5); u16 cast made it 205; two-statement += form added `move $s5,$s4` (165); local repairs single_use_inline/hoist (610-1005); -O2/-O1-mips2/-O2-mips1 all much worse (3115-17758). IDO -O1 -mips1 canonicalizes addu operands with the sll result first regardless of C spelling tried.\noperand swaps, s32/u16 casts, shift form, two-statement +=, 3 local repairs, 3 flag profiles\nbest unchanged at 5; u16 cast -> 205; two-statement -> 165",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796017981.112105,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:90d3ce712a98f154dcba922692ab2694758ec4d04c0335286cb734663d70ef1f"
+ },
+ {
+  "function": "func_80045190",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 153; 10 differing rows (1 register, 9 stack; advisory).\nTarget: addu $s5, $s4, $t4\nCandidate: addu $s5, $t4, $s4\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lhu $s4, 0x80($s0)\n  = sll $t4, $t1, 2\nr T: addu $s5, $s4, $t4 | C: addu $s5, $t4, $s4\n  = andi $t5, $s5, 0xffff\n  = lui $a1, %hi(D_800DB4F8)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796031249.480886,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:90d3ce712a98f154dcba922692ab2694758ec4d04c0335286cb734663d70ef1f"
  }
 ]
