@@ -61,8 +61,7 @@ void func_800455BC(void) {
         y = (0xC8 - (func_80077D88(temp_s0 + 0xC, &sp48) / 2)) & 0xFFFF;
         func_80077960(&D_800E20C0, temp_s0 + 0xC, y, 0xFA, &sp48, 0xFF, 0xFF, 0xFF, 0xFF);
     }
-    temp_s2 = M2C_FIELD(temp_s0, u16 *, 0x80);
-    temp_s3 = (M2C_FIELD(temp_s0, s16 *, 0xF8) * 4 + temp_s2) & 0xFFFF;
+    temp_s3 = (M2C_FIELD(temp_s0, s16 *, 0xF8) * 4 + (temp_s2 = M2C_FIELD(temp_s0, u16 *, 0x80))) & 0xFFFF;
     y = 0x82;
     sprintf(&sp48, "A");
     func_80077960(&D_800E20C0, temp_s0 + 0xC, y, 0x10A, &sp48, 0x7F, 0x7F, 0xFF, 0xFF);

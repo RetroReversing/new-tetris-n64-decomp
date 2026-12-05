@@ -9330,24 +9330,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:70478867eee9a8f95ef565aca5c26f030eab89a8f5a03935d9f50cbdc4b3aae1"
  },
  {
-  "function": "func_800455BC",
-  "text": "Low progress after 31 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 131; 1 differing rows (1 register; advisory).\nTarget: addu $s3, $s2, $t4\nCandidate: addu $s3, $t4, $s2\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lhu $s2, 0x80($s0)\n  = sll $t4, $t1, 2\nr T: addu $s3, $s2, $t4 | C: addu $s3, $t4, $s2\n  = andi $t6, $s3, 0xffff\n  = lui $a1, 0x800e\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795950057.645663,
-  "score_before": 17589,
-  "score_after": 5,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:7adc10bf2aad9b7d8d07a371724110c1f0d8a84c59de480b53ef2dae6de02d7d"
- },
- {
-  "function": "func_800455BC",
-  "text": "Last single-instruction gap: target `addu $s3,$s2,$t4`, best C emits `addu $s3,$t4,$s2` (score 5). IDO canonicalizes an inline `sll` product as the FIRST add operand: swapping source operand order, casts, `<< 2`, `u16` result, declaration order and statement permutations all leave the same instruction. Flipping it requires the product to be a named temp: reusing `temp_s1` gave `addu $s3,$s2,$s1` but put the `lh` in `$s1` plus an extra `move` (355). A new plain local `s32 temp_prod` fixes operand order but adds a stack slot/frame +8 and a spill (113); a `register s32 temp_prod` (function or block scope) puts the `lh` in a saved register `$s5` (604/105). flags (-mips2,-O2,-g,-G8) and other source spellings do not help (search_flags/compiler_experiments).\n\nScore 5: target addu $s3,$s2,$t4 vs ours addu $s3,$t4,$s2. Inline sll product is always canonicalized first; a named product temp flips order but costs a frame slot or a saved register. Flags/IPO versions ruled out. Next step: short-lived named s16 temp for the product.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795950406.4268732,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:7adc10bf2aad9b7d8d07a371724110c1f0d8a84c59de480b53ef2dae6de02d7d"
- },
- {
   "function": "func_80047C58",
   "text": "Matched exactly (240 insns). Key structure: five `register` locals declared in s0..s4 order (u8 var_s0, var_s1, temp_s2, var_s3; s32 temp_s4), a `char sp54[0x1C]` sprintf buffer (frame 0x78), guard `if (var_s0 < D_800E1F97)`, y increment written before x increment, and no named temporaries in the final timer block (direct global assignments let ido keep values in t registers).",
   "by": "opencode-hy4-flash-free-1",
@@ -9434,15 +9416,6 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:06dc120c61155e3f271ca48f6a001e21533eb5a15b5b7509292ff7040309bd3f"
- },
- {
-  "function": "func_800455BC",
-  "text": "Score 5 baseline verified (235/235 insns, only `addu $s3,$t4,$s2` vs target `addu $s3,$s2,$t4`). This pass tested the previously suggested short-lived `s16 temp_prod` in a block: score 574 (frame grows -0x68\u2192-0x70, product spills with sll/sra/sh and lands in $t5). Prior agents already ruled out plain `s32 temp_prod` (113), `register s32 temp_prod` function/block scope (604/105), reusing temp_s1 (355), swapping operands/casts/<<2/u16 result, declaration order and flags. Next step: find a way to make the product a named temporary that IDO keeps in $t4 without a frame slot or saved register \u2014 e.g. structure the two loads so the `lhu` value is computed after the product and assigned to a register local, or use a different enclosing block lifetime.\nRechecked score-5 baseline; tested block-scope `s16 temp_prod` for the 0xF8*4 product (574) and shared an IDO operand-order convention as reusable knowledge.\nThe short-lived s16 temp flipped the add operand order but spilled the product, grew the frame by 8 bytes and regressed to 574; saved best remains 5.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795954043.192478,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:7adc10bf2aad9b7d8d07a371724110c1f0d8a84c59de480b53ef2dae6de02d7d"
  },
  {
   "function": "func_800420D8",
@@ -9570,15 +9543,6 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:06dc120c61155e3f271ca48f6a001e21533eb5a15b5b7509292ff7040309bd3f"
- },
- {
-  "function": "func_800455BC",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 129; 51 differing rows (50 register, 1 inserted; advisory).\nTarget: lhu $s2, 0x80($s0)\nCandidate: lhu $t6, 0x80($s0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $a3, $zero, 0xfa\n  = lh $t1, 0xf8($s0)\nr T: lhu $s2, 0x80($s0) | C: lhu $t6, 0x80($s0)\n  = sll $t4, $t1, 2\nr T: addu $s3, $s2, $t4 | C: addu $s3, $t4, $t6\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 5 (235/235 insns). Only diff: `addu $s3,$s2,$t4` (target) vs `addu $s3,$t4,$s2` (candidate), where $s2=temp_s2 (lhu 0x80) and $t4=lh(0xF8)<<2. Pure commutative-operand ordering in IDO.\n\nEXHAUSTED on revision 8d1ef5bcb50440322dd1 / 64eff4792851c0b1f3cc (all stay score 5 unless noted):\n- source operand order `(prod + temp_s2)` vs `(temp_s2 + prod)`; `<< 2` vs `* 4`; `4 * field`; casts to s32/u32/u16 on either operand; mask literal `0xFFFF`/`0xffff`/`65535`; `(u16)(...)`, split `temp_s3 &= 0xFFFF` after; temp_s2 declared u32/s32/s16; declaration order swap (score 35); re-reading field into expression (score 350); stmt reorder product-first (score 355).\n- `register s32 temp_prod` variant previously scored 113/604/105; `s16 temp_prod` 574 (prior agents).\n- try_local_repairs (temporary_hoist/record-layout/m2c_field_view): 1038 / compile errors.\n- search_flags: project flags (-O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) are best; -O2/-O3 = 14240, -g = 1115. try_compiler with ido-5.2/4.1/6.0 and compiler_experiments error out in this session.\nNext step: this looks like an IDO RA canonicalization detail that may require a source formulation changing pseudo creation order without changing register pressure \u2014 e.g. replacing the M2C_FIELD macro read of 0x80 with an equivalent struct-field access on a worked-out header struct, so the operand pseudos are created in the opposite order. Otherwise treat as flagged near-match.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795956598.234359,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:7adc10bf2aad9b7d8d07a371724110c1f0d8a84c59de480b53ef2dae6de02d7d"
  },
  {
   "function": "func_80085430",
@@ -9723,14 +9687,6 @@
   "score_before": 16803,
   "score_after": 5,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:90d3ce712a98f154dcba922692ab2694758ec4d04c0335286cb734663d70ef1f"
- },
- {
-  "function": "func_800455BC",
-  "text": "Your temp_s3 line `(M2C_FIELD(temp_s0, s16 *, 0xF8) * 4 + temp_s2) & 0xFFFF` leaves one row: target `addu $s3, $s2, $t4`, ours `addu $s3, $t4, $s2` (score 5). Identical blocker in func_80045190 (temp_s5). Exhausted all expression spellings/casts/statement orders there with no change; see that note before repeating experiments.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795966452.113079,
-  "score_before": 5,
-  "score_after": 5
  },
  {
   "function": "func_80052114",
@@ -11827,14 +11783,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:90d3ce712a98f154dcba922692ab2694758ec4d04c0335286cb734663d70ef1f"
  },
  {
-  "function": "func_800455BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Score-5 near-match sharing func_80045190's exact blocker: `(field@0xF8 * 4 + temp_s2) & 0xFFFF` emits `addu $s3,$t4,$s2` but target wants `addu $s3,$s2,$t4`. Prior 60 patches/9 repairs on this and the sibling function found no spelling that flips the operand order; u16 temp_s2 already register-allocated. Inputs changed since some notes; recheck baseline before relying on register names.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796031385.579042,
-  "score_before": 5,
-  "score_after": 5
- },
- {
   "function": "func_800A4C20",
   "text": "func_800A4C20 is -O2 -mips2 style, not project -O1 -mips1. Best C there (1055): s32 *func_800A4C20(s32 *arg0, s32 *arg1, s32 arg2) { s32 *header=arg0, *list=arg0, *src; s32 count, temp; s32 color=0xDE000000; if (arg1[10]!=0) { header[0]=0xDB060028; list=arg0+2; temp=osVirtualToPhysical(arg1[arg2+8]); } else { header[0]=0xDB060028; temp=osVirtualToPhysical(arg1[8]); list+=2; } header[1]=temp; count=arg1[5]; src=(s32*)arg1[7]; for (; count!=0; count--) { s32 *dst=list; dst[0]=color; temp=osVirtualToPhysical(*src++); list+=2; dst[1]=temp; } return list; }. Remaining diff: register allocation, beql-vs-beqz guard, scheduling. Project saved_best 4812 restored.",
   "by": "opencode-hy4-flash-free-1",
@@ -13217,5 +13165,57 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1022eb34c49f59f5a06b8f69abca09309977ee0427a72933655e4ec6c07b619e"
+ },
+ {
+  "function": "func_800455BC",
+  "text": "Low progress after 31 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 131; 1 differing rows (1 register; advisory).\nTarget: addu $s3, $s2, $t4\nCandidate: addu $s3, $t4, $s2\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lhu $s2, 0x80($s0)\n  = sll $t4, $t1, 2\nr T: addu $s3, $s2, $t4 | C: addu $s3, $t4, $s2\n  = andi $t6, $s3, 0xffff\n  = lui $a1, 0x800e\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795950057.645663,
+  "score_before": 17589,
+  "score_after": 5,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:7adc10bf2aad9b7d8d07a371724110c1f0d8a84c59de480b53ef2dae6de02d7d"
+ },
+ {
+  "function": "func_800455BC",
+  "text": "Last single-instruction gap: target `addu $s3,$s2,$t4`, best C emits `addu $s3,$t4,$s2` (score 5). IDO canonicalizes an inline `sll` product as the FIRST add operand: swapping source operand order, casts, `<< 2`, `u16` result, declaration order and statement permutations all leave the same instruction. Flipping it requires the product to be a named temp: reusing `temp_s1` gave `addu $s3,$s2,$s1` but put the `lh` in `$s1` plus an extra `move` (355). A new plain local `s32 temp_prod` fixes operand order but adds a stack slot/frame +8 and a spill (113); a `register s32 temp_prod` (function or block scope) puts the `lh` in a saved register `$s5` (604/105). flags (-mips2,-O2,-g,-G8) and other source spellings do not help (search_flags/compiler_experiments).\n\nScore 5: target addu $s3,$s2,$t4 vs ours addu $s3,$t4,$s2. Inline sll product is always canonicalized first; a named product temp flips order but costs a frame slot or a saved register. Flags/IPO versions ruled out. Next step: short-lived named s16 temp for the product.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795950406.4268732,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:7adc10bf2aad9b7d8d07a371724110c1f0d8a84c59de480b53ef2dae6de02d7d"
+ },
+ {
+  "function": "func_800455BC",
+  "text": "Score 5 baseline verified (235/235 insns, only `addu $s3,$t4,$s2` vs target `addu $s3,$s2,$t4`). This pass tested the previously suggested short-lived `s16 temp_prod` in a block: score 574 (frame grows -0x68\u2192-0x70, product spills with sll/sra/sh and lands in $t5). Prior agents already ruled out plain `s32 temp_prod` (113), `register s32 temp_prod` function/block scope (604/105), reusing temp_s1 (355), swapping operands/casts/<<2/u16 result, declaration order and flags. Next step: find a way to make the product a named temporary that IDO keeps in $t4 without a frame slot or saved register \u2014 e.g. structure the two loads so the `lhu` value is computed after the product and assigned to a register local, or use a different enclosing block lifetime.\nRechecked score-5 baseline; tested block-scope `s16 temp_prod` for the 0xF8*4 product (574) and shared an IDO operand-order convention as reusable knowledge.\nThe short-lived s16 temp flipped the add operand order but spilled the product, grew the frame by 8 bytes and regressed to 574; saved best remains 5.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795954043.192478,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:7adc10bf2aad9b7d8d07a371724110c1f0d8a84c59de480b53ef2dae6de02d7d"
+ },
+ {
+  "function": "func_800455BC",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 129; 51 differing rows (50 register, 1 inserted; advisory).\nTarget: lhu $s2, 0x80($s0)\nCandidate: lhu $t6, 0x80($s0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $a3, $zero, 0xfa\n  = lh $t1, 0xf8($s0)\nr T: lhu $s2, 0x80($s0) | C: lhu $t6, 0x80($s0)\n  = sll $t4, $t1, 2\nr T: addu $s3, $s2, $t4 | C: addu $s3, $t4, $t6\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 5 (235/235 insns). Only diff: `addu $s3,$s2,$t4` (target) vs `addu $s3,$t4,$s2` (candidate), where $s2=temp_s2 (lhu 0x80) and $t4=lh(0xF8)<<2. Pure commutative-operand ordering in IDO.\n\nEXHAUSTED on revision 8d1ef5bcb50440322dd1 / 64eff4792851c0b1f3cc (all stay score 5 unless noted):\n- source operand order `(prod + temp_s2)` vs `(temp_s2 + prod)`; `<< 2` vs `* 4`; `4 * field`; casts to s32/u32/u16 on either operand; mask literal `0xFFFF`/`0xffff`/`65535`; `(u16)(...)`, split `temp_s3 &= 0xFFFF` after; temp_s2 declared u32/s32/s16; declaration order swap (score 35); re-reading field into expression (score 350); stmt reorder product-first (score 355).\n- `register s32 temp_prod` variant previously scored 113/604/105; `s16 temp_prod` 574 (prior agents).\n- try_local_repairs (temporary_hoist/record-layout/m2c_field_view): 1038 / compile errors.\n- search_flags: project flags (-O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) are best; -O2/-O3 = 14240, -g = 1115. try_compiler with ido-5.2/4.1/6.0 and compiler_experiments error out in this session.\nNext step: this looks like an IDO RA canonicalization detail that may require a source formulation changing pseudo creation order without changing register pressure \u2014 e.g. replacing the M2C_FIELD macro read of 0x80 with an equivalent struct-field access on a worked-out header struct, so the operand pseudos are created in the opposite order. Otherwise treat as flagged near-match.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795956598.234359,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:7adc10bf2aad9b7d8d07a371724110c1f0d8a84c59de480b53ef2dae6de02d7d"
+ },
+ {
+  "function": "func_800455BC",
+  "text": "Your temp_s3 line `(M2C_FIELD(temp_s0, s16 *, 0xF8) * 4 + temp_s2) & 0xFFFF` leaves one row: target `addu $s3, $s2, $t4`, ours `addu $s3, $t4, $s2` (score 5). Identical blocker in func_80045190 (temp_s5). Exhausted all expression spellings/casts/statement orders there with no change; see that note before repeating experiments.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795966452.113079,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "func_800455BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Score-5 near-match sharing func_80045190's exact blocker: `(field@0xF8 * 4 + temp_s2) & 0xFFFF` emits `addu $s3,$t4,$s2` but target wants `addu $s3,$s2,$t4`. Prior 60 patches/9 repairs on this and the sibling function found no spelling that flips the operand order; u16 temp_s2 already register-allocated. Inputs changed since some notes; recheck baseline before relying on register names.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796031385.579042,
+  "score_before": 5,
+  "score_after": 5
  }
 ]
