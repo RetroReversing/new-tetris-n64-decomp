@@ -1,0 +1,30 @@
+#include "common.h"
+
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+typedef s32 M2C_UNK;
+extern s8 D_800CF830;
+extern s8 D_800CF838;
+extern M2C_UNK D_800CFB30[];
+void func_80076EC0(s32 **arg0, u8 arg1);
+void func_800A4654(s32 *arg0);
+void func_800773A4(void *arg0);
+
+void func_80046610(void *arg0) {
+    if (arg0 == NULL) return;
+    if (M2C_FIELD(arg0, s8 *, 3) >= 7) {
+        M2C_FIELD(arg0, s32 **, 8) = (s32 **) M2C_FIELD(&D_800CFB30, s32 *, 0x24);
+    } else if (M2C_FIELD(arg0, s8 *, 3) < D_800CF838) {
+        M2C_FIELD(arg0, s32 **, 8) = (s32 **) *((M2C_UNK *)((s8 *)&D_800CFB30 + (M2C_FIELD(arg0, s8 *, 3) * 4)));
+    } else if (M2C_FIELD(arg0, s8 *, 3) > D_800CF838) {
+        M2C_FIELD(arg0, s32 **, 8) = (s32 **) M2C_FIELD(&D_800CFB30, s32 *, 0x1C);
+    } else if (D_800CF830 == 0x30) {
+        M2C_FIELD(arg0, s32 **, 8) = (s32 **) *((M2C_UNK *)((s8 *)&D_800CFB30 + (M2C_FIELD(arg0, s8 *, 3) * 4)));
+    } else {
+        M2C_FIELD(arg0, s32 **, 8) = (s32 **) M2C_FIELD(&D_800CFB30, s32 *, 0x20);
+    }
+    func_80076EC0(M2C_FIELD(arg0, s32 **, 8), 1);
+    func_800A4654(*M2C_FIELD(arg0, s32 **, 8));
+    M2C_FIELD(M2C_FIELD(*M2C_FIELD(arg0, s32 **, 8), s32 **, 8), s32 *, 0x30) = 0;
+    func_800773A4((void *) M2C_FIELD(arg0, s32 **, 8));
+    M2C_FIELD(arg0, s8 *, 0) = 0;
+}

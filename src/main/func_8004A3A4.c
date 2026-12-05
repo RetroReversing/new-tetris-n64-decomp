@@ -1,0 +1,69 @@
+#include "common.h"
+
+s32 func_8003ADD0();
+s32 func_8003B29C();
+s32 func_8003DB60();
+s32 func_800484B4();
+s32 func_80053500();
+s32 func_80053538();
+s32 func_800535A0();
+s32 func_8005ED58();
+s32 func_8006110C();
+s32 func_8007DFC0();
+s32 func_80084700();
+s32 func_800A34A8();
+s32 func_800A9E44();
+s32 osCreateMesgQueue();
+extern s32 D_800CFD50;
+extern s32 D_800CFD54;
+extern s32 D_800CFD60;
+extern s32 D_800CFD64;
+extern s32 D_800CFD68;
+extern s32 D_800CFD6C;
+extern char D_8010BAE8[];
+extern char D_8010BB00[];
+extern char D_8010BB08[];
+extern char D_8010BB20[];
+extern u8 D_8010BBA0[];
+extern char D_8010DE28[];
+extern s32 D_8010DE30[];
+extern u8 D_8010DE40[];
+extern char D_8011EF30[];
+extern s16 *D_8011F210;
+extern char D_8012F7D0[];
+extern char D_8034AD00[];
+extern char D_A8190[];
+extern char D_ADAE0[];
+
+void func_8004A3A4(void) {
+    s16 sp1E;
+    char *temp_t5;
+
+    osCreateMesgQueue(D_8010BAE8, D_8010BB00, 1);
+    osCreateMesgQueue(D_8010BB08, D_8010BB20, 0x20);
+    func_8005ED58(D_8010BBA0, D_8010DE28, D_8010BB08);
+    D_800CFD50 = 0x190;
+    D_800CFD54 = 0x12C;
+    D_800CFD60 = 0;
+    D_800CFD64 = 0;
+    D_800CFD68 = 0x190;
+    D_800CFD6C = 0x12C;
+    func_8006110C(0x190, 0x12C);
+    func_8007DFC0(D_8012F7D0, D_8034AD00 - (s32) &D_8012F7D0);
+    func_800A9E44(D_A8190, D_ADAE0);
+    func_80053538();
+    func_80053500();
+    func_800484B4();
+    for (sp1E = 0; sp1E < 4; sp1E++) {
+        D_8011F210 = (s16 *)((sp1E * 0xB8) + D_8011EF30);
+        func_800A34A8((sp1E * 0xB8) + D_8011EF30 + 4);
+        func_800535A0(sp1E);
+    }
+    for (sp1E = 0; sp1E < 4; sp1E++) {
+        D_8010DE30[sp1E] = (s32)((sp1E * 0xB8) + 4 + D_8011EF30);
+    }
+    func_8003ADD0(D_8010DE40, D_8010BBA0, D_8010DE30, 4);
+    func_8003B29C(D_8010DE40);
+    func_8003DB60(D_8010DE40, 5, 0xB);
+    func_80084700();
+}

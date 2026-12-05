@@ -1,0 +1,93 @@
+#include "common_local_source_12884902232.h"
+
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+s32 func_8004A34C();
+s32 func_8006307C();
+s32 func_80075400();
+s32 func_800766C8();
+s32 func_80077028();
+extern s16 D_800CFED4;
+extern char D_800D02B8[];
+extern char D_800D02E8[];
+extern char D_800D0318[];
+extern char D_800D0348[];
+extern char D_800D0378[];
+extern char D_800D03A8[];
+extern char D_800D03D8[];
+extern char D_800D0408[];
+extern char D_800D0438[];
+extern char D_800D0468[];
+extern char D_800D1030[];
+extern char D_800D1510[];
+extern char D_800D181C[];
+extern char D_800D18B8[];
+extern char D_800D1A8C[];
+extern char D_800D1F6C[];
+extern char D_800D2008[];
+extern char D_800D20A4[];
+extern char D_800D2890[];
+extern char D_800D292C[];
+extern char D_800D29C8[];
+extern char D_800D2A64[];
+extern char D_800D2C38[];
+extern char D_8011FAE0[];
+extern char D_8011FB40[];
+extern u8 D_8011FB5C;
+
+void func_800630EC(s32 arg0) {
+    func_8004A34C();
+    if (D_800CFED4 == 1) {
+        switch (D_8011FB5C) {
+        case 0:
+            func_80077028(D_800D02B8);
+            func_800766C8(D_800D1030);
+            func_80075400(D_8011FB40);
+            break;
+        case 1:
+            func_80077028(D_800D0468);
+            func_80077028(D_800D03A8);
+            func_800766C8(D_800D2890);
+            break;
+        case 2:
+            func_800766C8(D_800D2A64);
+            func_800766C8(D_800D29C8);
+            func_800766C8(D_800D292C);
+            break;
+        case 3:
+            func_80077028(D_800D0408);
+            func_80077028(D_800D0318);
+            func_800766C8(D_800D2008);
+            break;
+        case 4:
+            func_80077028(D_800D0378);
+            func_800766C8(D_800D2C38);
+            break;
+        case 5:
+            func_80077028(D_800D03D8);
+            func_80077028(D_800D02E8);
+            func_800766C8(D_800D181C);
+            func_800766C8(D_800D1510);
+            break;
+        case 6:
+            func_80077028(D_800D0438);
+            func_80077028(D_800D0348);
+            func_800766C8(D_800D20A4);
+            break;
+        case 7:
+            func_800766C8(D_800D1F6C);
+            func_800766C8(D_800D1A8C);
+            func_800766C8(D_800D18B8);
+            break;
+        }
+        func_8006307C(D_8011FAE0);
+        func_8006307C(D_8011FAE0 + 0x20);
+        func_8006307C(D_8011FAE0 + 0x40);
+    }
+    if (D_800CFED4 == 2) {
+        func_8006307C(D_8011FAE0);
+        func_8006307C(D_8011FAE0 + 0x20);
+    }
+    if (D_800CFED4 >= 3) {
+        func_8006307C(D_8011FAE0);
+    }
+}

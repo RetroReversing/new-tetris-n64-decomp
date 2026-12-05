@@ -1,0 +1,54 @@
+extern u8 D_800D0180;
+
+typedef struct Node {
+    struct Node *next;
+    s32 queue;
+} Node;
+
+typedef struct Arg {
+    u8 pad0[0x20];
+    u8 m20[4];
+    u8 pad1[0x1C];
+    u8 m40[4];
+    u8 pad2[0x21C];
+    Node *m260;
+} Arg;
+
+void func_8005EFC0(void *);
+void func_8005F118(void *);
+void func_8005F2D0(void *);
+void func_80061198(void);
+s32 osRecvMesg(void *, s32 *, s32);
+s32 osSendMesg(s32, void *, s32);
+
+void zz_c1(s32 *p, s32 a) { p[0]=a;p[1]=a;p[2]=a;p[3]=a;p[4]=a;p[5]=a; }
+void func_8005EE8C(void *arg0) {
+    s32 msg;
+    Arg *p = arg0;
+    Node *node;
+    u32 unused = 0x802C6598;
+
+loop:
+    osRecvMesg(&p->m40, &msg, 1);
+    if (D_800D0180 == 0) goto loop;
+    switch (msg) {
+    case 0x29A:
+        func_8005EFC0(p);
+        goto loop;
+    case 0x29B:
+        func_8005F118(p);
+        goto loop;
+    case 0x29C:
+        func_8005F2D0(p);
+        goto loop;
+    case 0x29D:
+        func_80061198();
+        for (node = p->m260; node != NULL; node = node->next) {
+            osSendMesg(node->queue, p->m20, 0);
+        }
+        D_800D0180 = 0;
+        goto loop;
+    default:
+        goto loop;
+    }
+}

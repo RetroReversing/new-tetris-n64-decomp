@@ -1,0 +1,225 @@
+/* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+void func_8005BBFC(void **); /* matched callee */
+void func_8005BE40(void **); /* matched callee */
+void func_80060D58(u8); /* matched callee */
+void func_8007EFB0(f32); /* matched callee */
+void func_8007F288(f32); /* matched callee */
+void func_8007F2C0(void); /* matched callee */
+void func_8007F320(void); /* matched callee */
+void * func_8008A5C8(s32, s32, u8); /* matched callee */
+M2C_UNK func_8004A34C();                            /* extern */
+M2C_UNK func_80057460(void **, s32, s32, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK func_80061134(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK func_800746C0(M2C_UNK *, s32, M2C_UNK);     /* extern */
+s32 func_80074888(M2C_UNK *, M2C_UNK);              /* extern */
+M2C_UNK func_80077098(void **);                     /* extern */
+s32 func_8007E03C(s32);                             /* extern */
+M2C_UNK func_8007E328(s32);                         /* extern */
+s32 func_8007ED00();                                /* extern */
+s32 func_8007EFE4();                                /* extern */
+M2C_UNK func_80085030(M2C_UNK *);                   /* extern */
+M2C_UNK func_80088C14(M2C_UNK *);                   /* extern */
+M2C_UNK func_800905E8(M2C_UNK);                     /* extern */
+extern M2C_UNK D_273A00;
+extern s8 D_800CFD48;
+extern s8 D_800CFEE8;
+extern void *D_800D31A0;
+extern s32 D_800D31D0;
+extern s32 D_800D31D4;
+extern s32 D_800D31D8;
+extern s32 D_800D31DC;
+extern s32 D_800D31E0;
+extern s32 D_800D31E4;
+extern M2C_UNK D_800D3988;
+extern M2C_UNK D_800D3B28;
+extern void *D_800E20C0;
+extern M2C_UNK D_8011EF30;
+extern s32 D_80120200;
+extern s32 D_80120204;
+extern M2C_UNK D_801235B0;
+
+void func_8007F344(void) {
+    s32 var_t3;
+
+    switch (D_800D31DC) {                           /* switch 1 */
+    case 1:                                         /* switch 1 */
+        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 4) {
+            func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3B28, 0U);
+            D_800D31DC = 2;
+        }
+        break;
+    case 2:                                         /* switch 1 */
+        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0x330) {
+            func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3B28, 1U);
+            D_800D31DC = 3;
+        }
+        break;
+    case 3:                                         /* switch 1 */
+        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0x42B) {
+            func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3B28, 2U);
+            D_800D31DC = 4;
+        }
+        break;
+    case 4:                                         /* switch 1 */
+        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0x4F8) {
+            func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3B28, 3U);
+            D_800D31DC = 5;
+        }
+        break;
+    case 5:                                         /* switch 1 */
+        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0x645) {
+            func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3B28, 4U);
+            D_800D31DC = 6;
+        }
+        break;
+    case 6:                                         /* switch 1 */
+        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0x75D) {
+            func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3B28, 5U);
+            D_800D31DC = 7;
+        }
+        break;
+    case 7:                                         /* switch 1 */
+        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0x80C) {
+            func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3B28, 6U);
+            D_800D31DC = 8;
+        }
+        break;
+    case 8:                                         /* switch 1 */
+        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0xAAD) {
+            func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3B28, 7U);
+            D_800D31DC = 9;
+        }
+        break;
+    case 9:                                         /* switch 1 */
+        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0xAE5) {
+            func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3B28, 8U);
+            D_800D31DC = 0xA;
+        }
+        break;
+    case 10:                                        /* switch 1 */
+        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0xBAB) {
+            func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3B28, 9U);
+            D_800D31DC = 0xB;
+        }
+        break;
+    case 11:                                        /* switch 1 */
+        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0xD0C) {
+            func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3B28, 0xAU);
+            D_800D31DC = 0xC;
+        }
+        break;
+    case 12:                                        /* switch 1 */
+        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0xEA6) {
+            func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3B28, 0xBU);
+            D_800D31DC = 0xD;
+        }
+        break;
+    }
+    if (D_800D31D8 == 0) {
+        if (D_800D31E0 != 0) {
+            func_8007F2C0();
+            D_800D31DC = 1;
+            D_800D31E0 = 0;
+        }
+        if ((M2C_FIELD(&D_8011EF30, s32 *, 0x24) & 0x8000) || (M2C_FIELD(&D_8011EF30, s32 *, 0x24) & 0x1000) || ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= D_800D31D0)) {
+            func_8007EFB0(20.0f);
+            D_800D31DC = 0xD;
+            func_80088C14(&D_801235B0);
+            D_800D31E0 = 1;
+            D_800D31D8 = 1;
+        }
+        func_80077098(&D_800D31A0);
+    }
+    if (D_800D31D8 == 1) {
+        if (D_800D31E0 != 0) {
+            D_800D31E0 = 0;
+        } else {
+            func_80077098(&D_800D31A0);
+        }
+        if (func_8007ED00() == 1) {
+            func_8004A34C();
+            func_8007F320();
+            D_800D31E0 = 1;
+            D_800D31D8 = 2;
+            return;
+        }
+        goto block_41;
+    }
+block_41:
+    if ((D_800D31D8 == 2) && (D_800D31E0 != 0)) {
+        func_8004A34C();
+        D_80120200 = func_8007E03C(func_80074888(&D_273A00, 0));
+        func_800746C0(&D_273A00, D_80120200, 0);
+        D_80120204 = func_8007E03C(func_80074888(&D_273A00, 1));
+        func_800746C0(&D_273A00, D_80120204, 1);
+        D_800D31E0 = 1;
+        D_800D31D8 = 3;
+        func_8007F288(20.0f);
+        func_8007EFE4();
+        return;
+    }
+    if (D_800D31D8 == 3) {
+        func_8005BBFC(&D_800E20C0);
+        func_80057460(&D_800E20C0, D_80120200, D_80120204, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
+        func_8005BE40(&D_800E20C0);
+        if (func_8007EFE4() == 1) {
+            D_800D31D8 = 4;
+            D_800D31E4 = 0;
+        }
+    }
+    if (D_800D31D8 == 4) {
+        if (((M2C_FIELD(&D_8011EF30, s32 *, 0x24) & 0x8000) && (D_800D31E4 >= 0x3C)) || ((M2C_FIELD(&D_8011EF30, s32 *, 0x24) & 0x1000) && (D_800D31E4 >= 0x3C)) || (D_800D31E4 >= 0x12C)) {
+            func_80060D58(1U);
+            func_8004A34C();
+            func_8007E328(D_80120200);
+            func_8007E328(D_80120204);
+            func_80085030(&D_800D3988);
+            func_800905E8(0);
+            D_800CFD48 = 1;
+            func_80061134(0x190, 0x12C);
+            D_800D31D8 += 1;
+            return;
+        }
+        func_8005BBFC(&D_800E20C0);
+        func_80057460(&D_800E20C0, D_80120200, D_80120204, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
+        func_8005BE40(&D_800E20C0);
+        D_800D31E4 += 1;
+        goto block_55;
+    }
+block_55:
+    switch (D_800D31D8) {                           /* switch 2 */
+    case 5:                                         /* switch 2 */
+    case 6:                                         /* switch 2 */
+    case 7:                                         /* switch 2 */
+    case 8:                                         /* switch 2 */
+    case 9:                                         /* switch 2 */
+        D_800D31D8 += 1;
+        return;
+    case 10:                                        /* switch 2 */
+        D_800D31E4 = 0;
+        func_80060D58(0U);
+        D_800CFEE8 = 4;
+        D_800D31D8 = 0;
+        D_800D31D4 = 1;
+        /* fallthrough */
+    default:                                        /* switch 2 */
+        return;
+    }
+}

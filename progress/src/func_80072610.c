@@ -1,0 +1,21 @@
+s32 func_8007240C(u8, s32);
+s32 func_80072494(u8);
+s32 func_800724C0(u8, s32);
+extern void *D_8011FC70;
+
+void func_80072610(u8 arg0) {
+    register s32 limit;
+    register s32 count;
+    register s32 i;
+
+    limit = *(u8 *)((u8 *)D_8011FC70 + 4) - 1;
+    count = func_80072494(arg0);
+    i = count;
+    do {
+        i++;
+        if (limit < i)
+            i = 0;
+    } while ((func_800724C0(arg0, i) == 0) && (i != count));
+    if (i != count)
+        func_8007240C(arg0, i);
+}

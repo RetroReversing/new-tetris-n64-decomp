@@ -1,0 +1,18 @@
+#include "common.h"
+
+extern s32 D_8011FBD0;
+s32 func_8006E5E0(s32 arg0, s32 arg1)
+{
+  register s32 temp2;
+  temp2 = D_8011FBD0;
+  if (((arg0 < 0) || (arg0 >= 0xA)) || (arg1 >= 0x14))
+  {
+    return temp2 + 0x334;
+  }
+  if (arg1 < 0)
+  {
+    return temp2 + 0x324;
+  }
+  ;
+  return *((s32 *) (((s8 *) (D_8011FBD0 + ((((unsigned long) arg0) + (arg1 * 0xA)) * 4))) + 4));
+}

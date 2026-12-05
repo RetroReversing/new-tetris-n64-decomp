@@ -1,0 +1,82 @@
+#include "common.h"
+
+s32 func_80077960(s32 *, s32 *, u16, u16, s32 *, s32, s32, s32, s32);
+s32 func_80077D88(s32 *, u8 *);
+
+extern s32 D_800E20C0;
+extern s32 D_80128FA0;
+extern u8 D_800E05AC[];
+extern u8 D_800E05B4[];
+extern u8 D_800E05BC[];
+extern u8 D_800E05C0[];
+extern u8 D_800E05C4[];
+extern u8 D_800E05E0[];
+extern u8 D_800E0600[];
+extern u8 D_800E0614[];
+extern u8 D_800E0620[];
+extern u8 D_800E062C[];
+extern u8 D_800E0630[];
+extern u8 D_800E0634[];
+extern u8 D_800E0648[];
+extern u8 D_800E0650[];
+extern u8 D_800E0658[];
+extern u8 D_800E065C[];
+extern u8 D_800E0660[];
+extern u8 D_800E067C[];
+extern u8 D_800E069C[];
+extern u8 D_800E06B0[];
+extern u8 D_800E06BC[];
+extern u8 D_800E06C8[];
+extern u8 D_800E06CC[];
+extern u8 D_800E06D0[];
+
+typedef struct {
+    char pad0[8];
+    void *m8;
+} Rec_800A2148_arg0;
+
+void func_800A2148(void *arg0, f32 arg1) {
+    char pad[0x50];
+    u16 sp3E;
+    u16 sp3C;
+
+    sp3E = 0x98;
+    sp3C = 0x3C;
+    if (((*(u8 *)((char *)((Rec_800A2148_arg0 *) arg0)->m8 + 0xB)) & 0xF) == 9) {
+        func_80077960(&D_800E20C0, &D_80128FA0, 0x3C, 0x98, (s32 *) D_800E05AC, 0xFF, 0xFF, 0xFF, 0xFF);
+        sp3C += func_80077D88(&D_80128FA0, D_800E05B4);
+        func_80077960(&D_800E20C0, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E05BC, 0x5A, 0x50, 0xB9, 0xFF);
+        sp3C += func_80077D88(&D_80128FA0, D_800E05C0);
+        func_80077960(&D_800E20C0, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E05C4, 0xFF, 0xFF, 0xFF, 0xFF);
+        sp3E += 0xF;
+        sp3C = 0x3C;
+        func_80077960(&D_800E20C0, &D_80128FA0, 0x3C, sp3E, (s32 *) D_800E05E0, 0xFF, 0xFF, 0xFF, 0xFF);
+        sp3E += 0xF;
+        func_80077960(&D_800E20C0, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E0600, 0xFF, 0xFF, 0xFF, 0xFF);
+        sp3E += 0xF;
+        func_80077960(&D_800E20C0, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E0614, 0xFF, 0xFF, 0xFF, 0xFF);
+        sp3C += func_80077D88(&D_80128FA0, D_800E0620);
+        func_80077960(&D_800E20C0, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E062C, 0x5A, 0x50, 0xB9, 0xFF);
+        sp3C += func_80077D88(&D_80128FA0, D_800E0630);
+        func_80077960(&D_800E20C0, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E0634, 0xFF, 0xFF, 0xFF, 0xFF);
+        return;
+    }
+    if (*(s32 **)((char *)((Rec_800A2148_arg0 *) arg0)->m8 + 0xC) != 0) {
+        func_80077960(&D_800E20C0, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E0648, 0xFF, 0xFF, 0xFF, 0xFF);
+        sp3C += func_80077D88(&D_80128FA0, D_800E0650);
+        func_80077960(&D_800E20C0, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E0658, 0x5A, 0x50, 0xB9, 0xFF);
+        sp3C += func_80077D88(&D_80128FA0, D_800E065C);
+        func_80077960(&D_800E20C0, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E0660, 0xFF, 0xFF, 0xFF, 0xFF);
+        sp3E += 0xF;
+        sp3C = 0x3C;
+        func_80077960(&D_800E20C0, &D_80128FA0, 0x3C, sp3E, (s32 *) D_800E067C, 0xFF, 0xFF, 0xFF, 0xFF);
+        sp3E += 0xF;
+        func_80077960(&D_800E20C0, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E069C, 0xFF, 0xFF, 0xFF, 0xFF);
+        sp3E += 0xF;
+        func_80077960(&D_800E20C0, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E06B0, 0xFF, 0xFF, 0xFF, 0xFF);
+        sp3C += func_80077D88(&D_80128FA0, D_800E06BC);
+        func_80077960(&D_800E20C0, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E06C8, 0x5A, 0x50, 0xB9, 0xFF);
+        sp3C += func_80077D88(&D_80128FA0, D_800E06CC);
+        func_80077960(&D_800E20C0, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E06D0, 0xFF, 0xFF, 0xFF, 0xFF);
+    }
+}

@@ -1,0 +1,74 @@
+#include "common.h"
+
+typedef struct {
+    s16 f0;
+    s16 f2;
+    s16 f4;
+    s16 f6;
+    s32 f8;
+    s32 fC;
+} Bounds;
+
+void func_80067C1C(u8 *, void *);
+s32 func_8006A4EC(s32, s32, u8);
+s32 func_8006A050(s32, s32, s32);
+void func_8006A6F0(void *);
+extern u8 *D_8011FB70;
+
+void func_8006A740(void *arg0) {
+    Bounds bounds;
+    s16 sp2E, sp2C, sp2A, sp28;
+    s32 sp24, sp20;
+    u8 sp1F;
+
+    func_80067C1C(D_8011FB70, &bounds);
+    sp28 = bounds.f4 - 3;
+    sp2A = bounds.f6 - 3;
+    sp2C = bounds.f0;
+    sp2E = bounds.f2;
+    if (sp28 < 0) {
+        sp28 = 0;
+    }
+    if (sp2C >= 7) {
+        sp2C = 6;
+    }
+    if (sp2A < 0) {
+        sp2A = 0;
+    }
+    if (sp2E >= 0x11) {
+        sp2E = 0x10;
+    }
+    for (sp20 = sp2A; sp20 <= sp2E; sp20++) {
+        for (sp24 = sp28; sp24 <= sp2C; sp24++) {
+            sp1F = func_8006A4EC(sp24, sp20, D_8011FB70[0x13]);
+            if (sp1F == 2) {
+                break;
+            }
+        }
+        if (sp1F == 2) {
+            break;
+        }
+    }
+    if (sp1F == 2) {
+        func_8006A050(sp24, sp20, 2);
+        func_8006A6F0(arg0);
+        return;
+    }
+    for (sp20 = sp2A; sp20 <= sp2E; sp20++) {
+        for (sp24 = sp28; sp24 <= sp2C; sp24++) {
+            sp1F = func_8006A4EC(sp24, sp20, D_8011FB70[0x13]);
+            if (sp1F == 1) {
+                break;
+            }
+        }
+        if (sp1F == 1) {
+            break;
+        }
+    }
+    if (sp1F == 1) {
+        func_8006A050(sp24, sp20, 1);
+        func_8006A6F0(arg0);
+        return;
+    }
+    *(s8 *)((u8 *)arg0 + 1) = 1;
+}

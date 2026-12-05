@@ -1,0 +1,96 @@
+#include "common.h"
+
+void func_8005BBFC(void **);
+void func_8005BE40(void **);
+void func_8007E9F8(f32);
+void func_8007ECC8(f32);
+s32 func_8004A34C();
+s32 func_80057460(void **, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 func_800722E0();
+s32 func_800746C0(s32 *, s32, s32);
+s32 func_80074888(s32 *, s32);
+s32 func_8007E03C(s32);
+s32 func_8007E328(s32);
+s32 func_8007E750();
+s32 func_8007EA2C();
+extern s32 D_273A00;
+extern s8 D_800CFD48;
+extern s8 D_800CFEE8;
+extern s32 D_800D32C0;
+extern s32 D_800D32C4;
+extern u32 D_800D32C8;
+extern s32 D_800D32CC;
+extern void *D_800E20C0;
+extern s32 D_8011EF30;
+extern s32 D_80120210;
+extern s32 D_80120214;
+extern s32 D_80120218;
+void func_80080B50(void)
+{
+  s32 temp_t1;
+  if (((D_800D32C8 == 1) || (D_800D32C8 == 2)) || (D_800D32C8 == 3))
+  {
+    func_8005BBFC(&D_800E20C0);
+    func_80057460(&D_800E20C0, D_80120210, D_80120214, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
+    func_8005BE40(&D_800E20C0);
+  }
+  switch (D_800D32C8)
+  {
+    case 0:
+      func_8004A34C();
+      D_80120210 = func_8007E03C(func_80074888(&D_273A00, *((&D_800D32C0) + D_800D32CC)));
+      func_800746C0(&D_273A00, D_80120210, *((&D_800D32C0) + D_800D32CC));
+      if (*((&D_800D32C4) + D_800D32CC) != 0)
+      {
+        D_80120214 = func_8007E03C(func_80074888(&D_273A00, *((&D_800D32C4) + D_800D32CC)));
+        func_800746C0(&D_273A00, D_80120214, *((&D_800D32C4) + D_800D32CC));
+      }
+      func_8007ECC8(10.0f);
+      D_800D32C8 = 1;
+      break;
+
+    case 1:
+      if (func_8007EA2C() == 1)
+      {
+        D_800D32C8 = 2;
+        D_80120218 = 0x12C;
+      }
+      break;
+
+    case 2:
+      D_80120218 = D_80120218 - 1;
+      if ((D_80120218 == 0) || (((*((s32 *) (((char *) (&D_8011EF30)) + 0x24))) & 0x8000) && (D_80120218 < 0xF0)))
+      {
+        func_8007E9F8(10.0f);
+        D_800D32C8 = 3;
+      }
+      break;
+
+    case 3:
+      if (func_8007E750() == 1)
+      {
+        func_8004A34C();
+        func_8007E328(D_80120214);
+        func_8007E328(D_80120210);
+        D_800D32CC = D_800D32CC + 1;
+        if (D_800D32CC == 1)
+        {
+          D_800D32C8 = 4;
+          func_8007E750();
+        }
+        else
+        {
+          D_800D32C8 = 0;
+        }
+      }
+      break;
+
+    case 4:
+      D_800CFD48 = 1;
+      D_800CFEE8 = 3;
+      break;
+
+  }
+
+  func_800722E0();
+}

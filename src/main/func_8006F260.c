@@ -1,0 +1,21 @@
+#include "common.h"
+
+void func_8007641C(void *, void *);
+extern u8 D_8011FC18[];
+extern u8 *D_8011FC40;
+
+void func_8006F260(s32 arg0) {
+    register u8 *p18;
+    register u8 *temp_s1;
+
+    temp_s1 = D_8011FC40;
+    *(s32 *)((s8 *)temp_s1 + 0x14) = arg0 + 0x24;
+    temp_s1 = temp_s1 + 0x14;
+    *(s32 *)((s8 *)temp_s1 + 4) = arg0 + 0xB0;
+    p18 = D_8011FC18;
+    func_8007641C(p18, temp_s1 + 0x24);
+    func_8007641C(p18 + 0xA, temp_s1 + 0x2C);
+    func_8007641C(p18 + 0x14, temp_s1 + 0x34);
+    func_8007641C(p18 + 0x1E, temp_s1 + 0x3C);
+    (*(s32 (**)(void *))((s8 *)D_8011FC40 + 0x58))(D_8011FC40);
+}

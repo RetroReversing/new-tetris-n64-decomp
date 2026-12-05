@@ -1,0 +1,89 @@
+s32 sins(u16);
+extern u8 *D_800E20C0;
+extern u8 *D_8011EB2C[];
+
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+
+typedef struct {
+    unsigned char field_0;
+    unsigned char pad_1[1];
+    short field_2;
+    short field_4;
+    short field_6;
+    short field_8;
+    short field_A;
+    short field_C;
+    short field_E;
+    short field_10;
+    unsigned short field_12;
+} Rec;
+
+void func_80074024(void *arg0) {
+    register u8 *base;
+    register u8 *p;
+    s16 sp52;
+    s16 sp50;
+    u8 *sp48;
+    u8 *sp44;
+    u8 *sp40;
+    u8 *sp3C;
+    u8 *sp38;
+    u8 *sp34;
+    u8 *sp30;
+    u8 *sp2C;
+    u8 *sp28;
+    u8 *sp24;
+    u8 *sp20;
+
+    base = D_8011EB2C[((Rec *)arg0)->field_0];
+    sp50 = (s16) M2C_FIELD(base, s16 *, 0x6800) >> 2;
+    base += 0x6750;
+    p = D_800E20C0;
+    sp52 = 0xE4;
+    ((Rec *)arg0)->field_8 = (s16) ((sins(((Rec *)arg0)->field_12) >> 9) + 0xA0);
+    ((Rec *)arg0)->field_12 = (u16) (((Rec *)arg0)->field_12 + 0x800);
+    sp48 = p;
+    p += 8;
+    M2C_FIELD(sp48, s32 *, 0) = 0xE7000000;
+    M2C_FIELD(sp48, s32 *, 4) = 0;
+    sp44 = p;
+    p += 8;
+    M2C_FIELD(sp44, s32 *, 0) = 0xE3000A01;
+    M2C_FIELD(sp44, s32 *, 4) = 0;
+    sp40 = p;
+    M2C_FIELD(sp40, s32 *, 0) = 0xE200001C;
+    p += 8;
+    M2C_FIELD(sp40, s32 *, 4) = 0x504240;
+    sp3C = p;
+    M2C_FIELD(sp3C, s32 *, 0) = 0xFCFFFFFF;
+    p += 8;
+    M2C_FIELD(sp3C, s32 *, 4) = 0xFFFDF6FB;
+    sp38 = p;
+    M2C_FIELD(sp38, s32 *, 0) = 0xFA000000;
+    p += 8;
+    M2C_FIELD(sp38, s32 *, 4) = (s32) ((((Rec *)arg0)->field_2 & 0xFF) << 0x18 | (((Rec *)arg0)->field_4 & 0xFF) << 0x10 | (((Rec *)arg0)->field_6 & 0xFF) << 8 | ((Rec *)arg0)->field_8 & 0xFF);
+    sp34 = p;
+    M2C_FIELD(sp34, s32 *, 0) = (s32) (((sp50 & 0x3FF) << 0xE) | 0xF6000000 | (((sp52 + 3) & 0x3FF) * 4));
+    M2C_FIELD(sp34, s32 *, 4) = (s32) ((((sp50 - 3) & 0x3FF) << 0xE) | (((sp52 - 0xA0) & 0x3FF) * 4));
+    p += 8;
+    sp30 = p;
+    M2C_FIELD(sp30, s32 *, 0) = (s32) ((((sp50 + 0x53) & 0x3FF) << 0xE) | 0xF6000000 | (((sp52 + 3) & 0x3FF) * 4));
+    M2C_FIELD(sp30, s32 *, 4) = (s32) ((((sp50 + 0x50) & 0x3FF) << 0xE) | (((sp52 - 0xA0) & 0x3FF) * 4));
+    p += 8;
+    sp2C = p;
+    M2C_FIELD(sp2C, s32 *, 0) = 0xE7000000;
+    M2C_FIELD(sp2C, s32 *, 4) = 0;
+    p += 8;
+    sp24 = p;
+    sp28 = p;
+    M2C_FIELD(sp28, s32 *, 0) = 0xFA000000;
+    M2C_FIELD(sp28, s32 *, 4) = (s32) ((((Rec *)arg0)->field_A & 0xFF) << 0x18 | (((Rec *)arg0)->field_C & 0xFF) << 0x10 | (((Rec *)arg0)->field_E & 0xFF) << 8 | ((Rec *)arg0)->field_10 & 0xFF);
+    M2C_FIELD(sp24, s32 *, 0) = (s32) ((((sp50 + 0x50) & 0x3FF) << 0xE) | 0xF6000000 | ((sp52 & 0x3FF) * 4));
+    M2C_FIELD(sp24, s32 *, 4) = (s32) (((sp50 & 0x3FF) << 0xE) | (((sp52 - 0xA0) & 0x3FF) * 4));
+    p += 8;
+    sp20 = p;
+    M2C_FIELD(sp20, s32 *, 0) = 0xE7000000;
+    p += 8;
+    M2C_FIELD(sp20, s32 *, 4) = 0;
+    D_800E20C0 = p;
+}

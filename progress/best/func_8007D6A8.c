@@ -1,0 +1,95 @@
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+typedef struct { f32 m[4][4]; } Mtx;
+extern void *func_800A4B98(void *, void *);
+extern s32 guMtxF2L(void *, void *);
+extern void func_800AFBBC(void *, void *, void *);
+extern void func_800B04BC(f32 *, f32, f32, f32);
+extern char D_800D3044[];
+extern char D_800D3108[];
+extern s32 D_800D3128;
+extern s32 D_800D312C;
+extern char D_8011FEB0[];
+
+void *func_8007D6A8(u8 *arg0) {
+    Mtx spA0;
+    Mtx sp60;
+    f32 sp5C;
+    f32 sp58;
+    f32 sp54;
+    f32 sp50;
+    f32 sp4C;
+    f32 sp48;
+    s32 sp44;
+    void *sp40;
+    void *sp3C;
+    void *sp38;
+    void *sp34;
+    void *sp30;
+    void *sp2C;
+    void *sp28;
+    void *sp24;
+    void *sp20;
+    void *sp1C;
+
+    arg0 = func_800A4B98(arg0, D_800D3044);
+    D_800D3128 = D_800D3128 + 1;
+    D_800D3128 = D_800D3128 & 0xFFF;
+    sp40 = arg0;
+    arg0 += 8;
+    M2C_FIELD(sp40, s32 *, 0) = (s32) (((D_800D3128 & 0xFFF) << 0xC) | 0xF2000000 | (D_800D3128 & 0xFFF));
+    M2C_FIELD(sp40, s32 *, 4) = 0;
+    sp3C = arg0;
+    arg0 += 8;
+    M2C_FIELD(sp3C, s32 *, 0) = 0xE3000C00;
+    M2C_FIELD(sp3C, s32 *, 4) = 0x80000;
+    sp38 = arg0;
+    arg0 += 8;
+    M2C_FIELD(sp38, s32 *, 0) = 0xD9D8F9FA;
+    M2C_FIELD(sp38, s32 *, 4) = 0;
+    sp34 = arg0;
+    arg0 += 8;
+    M2C_FIELD(sp34, s32 *, 0) = 0xD9FFFFFF;
+    M2C_FIELD(sp34, s32 *, 4) = 0x200004;
+    sp30 = arg0;
+    arg0 += 8;
+    M2C_FIELD(sp30, s32 *, 0) = 0xFC119623;
+    M2C_FIELD(sp30, s32 *, 4) = 0xFF2FFFFF;
+    sp2C = arg0;
+    arg0 += 8;
+    M2C_FIELD(sp2C, s32 *, 0) = 0xE200001C;
+    M2C_FIELD(sp2C, s32 *, 4) = 0x504240;
+    sp28 = arg0;
+    arg0 += 8;
+    M2C_FIELD(sp28, s32 *, 0) = 0xE3000A01;
+    M2C_FIELD(sp28, s32 *, 4) = 0x100000;
+    sp24 = arg0;
+    arg0 += 8;
+    M2C_FIELD(sp24, s32 *, 0) = 0xFA000000;
+    M2C_FIELD(sp24, s32 *, 4) = -0x80;
+    func_800B04BC(&spA0.m[0][0], 0.0f, 0.0f, (f32) D_800D312C);
+    sp60 = spA0;
+    sp44 = 0;
+    do {
+        sp54 = (f32) (((f64) sp44 * 16.0) + -64.0);
+        sp58 = 0.0f;
+        sp5C = -128.0f;
+        func_800AFBBC(&sp48, &spA0.m[0][0], &sp54);
+        sp60.m[3][0] = sp48;
+        sp60.m[3][1] = sp4C;
+        sp60.m[3][2] = sp50;
+        guMtxF2L(&sp60.m[0][0], (sp44 << 6) + D_8011FEB0);
+        sp20 = arg0;
+        arg0 += 8;
+        M2C_FIELD(sp20, s32 *, 0) = 0xDA380003;
+        M2C_FIELD(sp20, s32 **, 4) = (void *) ((sp44 << 6) + D_8011FEB0);
+        sp1C = arg0;
+        arg0 += 8;
+        M2C_FIELD(sp1C, s32 *, 0) = 0xDE000000;
+        M2C_FIELD(sp1C, s32 **, 4) = &D_800D3108;
+    } while (++sp44 < 8);
+    D_800D312C = D_800D312C + 1;
+    if (D_800D312C >= 0x169) {
+        D_800D312C = D_800D312C - 0x168;
+    }
+    return arg0;
+}

@@ -1,0 +1,58 @@
+name: Newtetris (North America)
+sha1: 83fff25e82181a6993f28c91b9eeb8430396838b
+options:
+  disassemble_all: true
+  auto_decompile_empty_functions: false
+  basename: newtetris
+  target_path: baserom.z64
+  elf_path: build/newtetris.elf
+  base_path: .
+  platform: n64
+  compiler: IDO
+  ld_script_path: newtetris.ld
+  ld_dependencies: true
+  find_file_boundaries: true
+  header_encoding: ASCII
+  o_as_suffix: true
+  use_legacy_include_asm: false
+  mips_abi_float_regs: o32
+  symbol_addrs_path:
+  - symbol_addrs.txt
+  reloc_addrs_path:
+  - reloc_addrs.txt
+  extensions_path: tools/splat_ext
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+  create_bss_pads: false
+segments:
+- name: header
+  type: header
+  start: 0
+- name: ipl3
+  type: bin
+  start: 64
+- name: entry
+  type: code
+  start: 4096
+  vram: 2147724672
+  subsegments:
+  - - 4096
+    - hasm
+- name: main
+  type: code
+  start: 4176
+  vram: 2147724752
+  follows_vram: entry
+  bss_size: 317632
+  subsegments:
+  - - 4176
+    - c
+    - main
+  - - 562660
+    - data
+  - type: bss
+    vram: 2148409104
+- type: bin
+  start: 688528
+  follows_vram: main
+- - 12582912

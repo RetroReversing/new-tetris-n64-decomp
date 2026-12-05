@@ -1,0 +1,39 @@
+#include "common.h"
+
+struct UnkStruct_8011FB70 {
+    /* 0x00 */ u8 pad[1];                             /* inferred */
+    /* 0x01 */ char pad1[0x11];                     /* maybe part of unk0[0x12]? */
+    /* 0x12 */ s8 unk12;                            /* inferred */
+    /* 0x13 */ u8 unk13;
+};              
+
+struct UnkStruct_8011FB90_1 {
+    s8 unk0;
+    s8 unk1[1];
+};
+
+struct UnkStruct_8011FB90 {
+    /* 0x000 */ char unk0;
+    /* 0x001 */ char unk1;
+    /* 0x002 */ char unk2;                            /* inferred */
+    /* 0x003 */ struct UnkStruct_8011FB90_1 unk3[1];
+    /* 0x005 */ char pad5[0x3E7];                   /* maybe part of unk3[0x1F4]? */
+    /* 0x3EC */ s32 unk3EC;
+    /* 0x3F0 */ s32 unk3F0;
+    /* 0x3F4 */ s8 unk3F4;
+    /* 0x3F5 */ char pad3F5[3];                     /* maybe part of unk3F4[4]? */
+}; 
+
+extern struct UnkStruct_8011FB70* D_8011FB70;
+extern struct UnkStruct_8011FB90* D_8011FB90;
+void func_80069EC0(void) {
+    register struct UnkStruct_8011FB90* var_a0 = D_8011FB90;
+    register s8* var_a1;
+    register s32 var_a2;
+
+    var_a1 = (s8*) &D_8011FB70->pad[0] + 0x15;
+
+    for (var_a2 = 4; var_a2 > 0; var_a2--, var_a1 += 2) {
+        D_8011FB90->unk3[var_a1[1]].unk0 = 1;
+    }
+}

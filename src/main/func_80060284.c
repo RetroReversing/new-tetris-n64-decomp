@@ -1,0 +1,51 @@
+#include "common.h"
+
+void func_80068B7C(s16 *);
+void func_80070A34(void);
+void func_80070C40(u16);
+void func_80070C70(s16, s16);
+void func_80070CB8(s16, s16);
+extern u8 *D_8011EF10;
+extern u8 D_8011EF21;
+extern u8 *D_8011F260;
+
+void func_80060284(s32 arg0) {
+    u16 unused;
+    u16 sp3C;
+    u16 sp3A;
+    u8 sp39;
+    u8 sp38;
+    s16 sp28[8];
+
+    func_80070C40(0x800);
+    func_80070C70(0x500, 0xA00);
+    func_80070CB8(*(s16 *)(D_8011F260 + 0xB0), *(s16 *)(D_8011F260 + 0xB2));
+    func_80070A34();
+    sp28[0] = 0x100;
+    sp28[1] = -0x500;
+    sp28[2] = 0x480;
+    sp28[3] = -0x500;
+    sp28[4] = 0x800;
+    sp28[5] = -0x500;
+    sp28[6] = 0x800;
+    sp28[7] = -0x500;
+    sp38 = 0x80;
+    sp39 = 0xFF;
+    sp3A = 0x80;
+    sp3C = 0xD8;
+    func_80068B7C(sp28);
+    switch (D_8011EF21) {
+    case 0:
+        *(s16 *)(D_8011EF10 + 0x14) = 0x27;
+        *(s16 *)(D_8011EF10 + 0x16) = 0xF8;
+        break;
+    case 1:
+        *(s16 *)(D_8011EF10 + 0x14) = 0x7B;
+        *(s16 *)(D_8011EF10 + 0x16) = 0xF8;
+        break;
+    case 2:
+        *(s16 *)(D_8011EF10 + 0x14) = 0xCF;
+        *(s16 *)(D_8011EF10 + 0x16) = 0xF8;
+        break;
+    }
+}

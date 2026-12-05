@@ -1,0 +1,189 @@
+void func_80060CA0(void *);
+void func_8006715C(void *);
+void func_80067254(void *);
+void func_800676AC(void *);
+s32 func_800A3AF0(void);
+s32 func_80042B88();
+s32 func_800661D4(s32, void *);
+s32 func_8006734C(void *, s32);
+extern u8 *D_800C5E04;
+extern u8 D_800E1F51;
+extern u8 D_800E1F54;
+extern u8 **D_8011EB2C;
+extern s32 D_8011EF30;
+extern s32 D_8011F210;
+extern s32 D_8011F230;
+extern void *D_8011FB70;
+typedef struct 
+{
+  u8 m0;
+  u8 m1;
+  char pad2[0x1];
+  u8 m3;
+  u8 m4;
+  s8 m5;
+} Rec_func_8004311C_D_800C5E04;
+typedef struct 
+{
+  char pad0[0x88];
+  s32 m88;
+  s32 m8C;
+} Rec_func_8004311C_temp_s3;
+typedef struct 
+{
+  u8 m0;
+  char pad1[0x5];
+  s16 m6;
+  s16 m8;
+  u8 mA;
+  char padB[0x6];
+  s8 m11;
+  s8 m12;
+  u8 m13;
+} Rec_func_8004311C_D_8011FB70;
+typedef struct 
+{
+  u8 m0;
+  s8 m1;
+  u8 m2;
+  u8 m3;
+} Rec_func_8004311C_temp_s1;
+void func_8004311C(void)
+{
+  register s8 temp_s0;
+  register u8 *temp_s1;
+  register s16 temp_s2;
+  register void *temp_s3;
+  register s32 temp_s4;
+  u8 temp_t8;
+  u8 temp_t8_2;
+  temp_s3 = (void *) (D_8011F210 + 0x28);
+  if (!((((((s32) D_800C5E04) != ((s32) NULL)) && (((s32) (((u8 *) (&D_8011EF30)) + (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m0 * 0xB8))) == ((s32) D_8011F210))) && ((*((u8 *) (((char *) (*((&D_8011EB2C) + ((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m0))) + 2))) != 0)) && (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m4 != 0)))
+  {
+  }
+  else
+  {
+    if (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m4 == 1)
+    {
+      func_80042B88();
+      ((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m4 = 2U;
+    }
+    if ((((Rec_func_8004311C_temp_s3 *) temp_s3)->m88 != 0x1000) && (((Rec_func_8004311C_temp_s3 *) temp_s3)->m8C != 0x1000))
+    {
+      func_80060CA0(temp_s3);
+    }
+    temp_s1 = (D_800C5E04 + (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 * 4)) + 6;
+    if (((s32) D_800E1F51) < ((s32) ((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m3))
+    {
+      temp_s4 = func_800A3AF0();
+      D_800E1F51 += temp_s4;
+      return;
+    }
+    D_800E1F51 = 0;
+    temp_s2 = ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m8;
+    switch (temp_t8_2 = ((Rec_func_8004311C_temp_s1 *) temp_s1)->m3)
+    {
+      case 5:
+        if ((((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m0 == 1) && (((Rec_func_8004311C_temp_s1 *) temp_s1)->m0 == (*((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)).m13))
+      {
+        func_800661D4(D_8011F230 + 0x51F0, D_8011FB70);
+        return;
+      }
+        if (((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m0 == 1)
+      {
+        ((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 = (s8) (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 - 1);
+        return;
+      }
+        break;
+
+      case 6:
+        if ((D_800E1F54 != 0) || (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m1 & 0x10))
+      {
+        func_800676AC(D_8011FB70);
+        return;
+      }
+        if ((temp_s2 < 0x3C) && (((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m12 < ((Rec_func_8004311C_temp_s1 *) temp_s1)->m1))
+      {
+        if (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m1 & 0x20)
+        {
+          ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m6 = 0x100;
+          return;
+        }
+        if (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m1 & 0x40)
+        {
+          ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m8 = 0x40;
+          ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m6 = (s16) ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m8;
+          return;
+        }
+      }
+        break;
+
+      case 0:
+        if (((temp_s2 < 0x3C) && ((D_800E1F54 != 0) || (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m1 & 0x40))) && (((Rec_func_8004311C_temp_s1 *) temp_s1)->m1 > ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m12))
+      {
+        ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m8 = 0x40;
+        ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m6 = (s16) ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m8;
+        return;
+      }
+        if (((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m12 >= ((Rec_func_8004311C_temp_s1 *) temp_s1)->m1)
+      {
+        ((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 = (s8) (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 - 1);
+        return;
+      }
+        break;
+
+      case 1:
+        temp_s0 = ((Rec_func_8004311C_temp_s1 *) temp_s1)->m0 - ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m11;
+        if (((D_800E1F54 != 0) || (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m1 & 0x80)) && (temp_s0 >= 2))
+      {
+        func_80067254(D_8011FB70);
+        func_80067254(D_8011FB70);
+        return;
+      }
+        if (temp_s0 > 0)
+      {
+        func_80067254(D_8011FB70);
+        return;
+      }
+        ((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 = (s8) (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 - 1);
+        return;
+
+      case 2:
+        temp_s0 = ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m11 - ((Rec_func_8004311C_temp_s1 *) temp_s1)->m0;
+        if (((D_800E1F54 != 0) || (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m1 & 0x80)) && (temp_s0 >= 2))
+      {
+        func_8006715C(D_8011FB70);
+        func_8006715C(D_8011FB70);
+        return;
+      }
+        if (temp_s0 > 0)
+      {
+        func_8006715C(D_8011FB70);
+        return;
+      }
+        ((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 = (s8) (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 - 1);
+        return;
+
+      case 3:
+        if (((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->mA != ((Rec_func_8004311C_temp_s1 *) temp_s1)->m2)
+      {
+        func_8006734C(D_8011FB70, 1);
+        return;
+      }
+        ((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 = (s8) (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 - 1);
+        return;
+
+      case 4:
+        if (((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->mA != ((Rec_func_8004311C_temp_s1 *) temp_s1)->m2)
+      {
+        func_8006734C(D_8011FB70, -1);
+        return;
+      }
+        ((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 = (s8) (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 - 1);
+        break;
+
+    }
+
+  }
+}
+

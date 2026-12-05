@@ -1,0 +1,43 @@
+void func_800804F0(void *arg0);
+void func_80077408(void *arg0, s32 arg1);
+s32 func_80080B08(u8 *arg0);
+s32 func_8007E03C(s32 arg0);
+void func_8007FEF4(s32 arg0, u8 *arg1, u8 *arg2);
+u8 *func_80080A70(u8 *arg0, u8 arg1);
+void func_800B3BFC();
+
+extern u8 D_800D3200[];
+extern char D_800DE910[];
+extern char D_800DE934[];
+extern char D_800DE950[];
+
+void func_8007FFE4(u8 *arg0, u8 *arg1)
+{
+  s32 sp2C;
+  register u8 *var_s0;
+  register s32 var_s1;
+
+  func_800804F0(arg0 + 0x104);
+  func_80077408(arg0 + 4, 9);
+  func_80077408(arg0 + 0x7C, 8);
+  *(s32 *)(arg0 + 0xF4) = func_80080B08(arg1);
+  *(s32 *)(arg0 + 0xF8) = func_8007E03C(*(s32 *)(arg0 + 0xF4) * 0x1C);
+  func_800B3BFC(D_800DE910, *(s32 *)(arg0 + 0xF4));
+  func_800B3BFC(D_800DE934, *(s32 *)(arg0 + 0xF8));
+  var_s1 = *(s32 *)(arg0 + 0xF8);
+  sp2C = 0;
+  var_s0 = arg1;
+  while (*var_s0 != 0)
+  {
+    func_8007FEF4(var_s1, var_s0, arg0 + (D_800D3200[sp2C] * 0x78) + 4);
+    sp2C++;
+    var_s0 = func_80080A70(var_s0, 0xA);
+    var_s0++;
+    var_s1 += 0x1C;
+  }
+  *(s32 *)(arg0 + 0xFC) = 0;
+  *(s32 *)(arg0 + 0x100) = 0;
+  *(s8 *)(arg0 + 0) = 1;
+  *(s8 *)(arg0 + 1) = 0;
+  func_800B3BFC(D_800DE950);
+}

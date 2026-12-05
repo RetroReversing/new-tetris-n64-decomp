@@ -1,0 +1,176 @@
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#endif
+
+void func_80048020();
+void func_800480E0();
+void func_80048150();
+s32 func_80048A6C(u8 *arg0, s32 arg1);
+void *func_80048934(u8 *arg0, s32 arg1);
+void *func_8007DA00(void *arg0);
+s32 osCreateMesgQueue();
+s32 osDpSetNextBuffer();
+s64 osGetTime();
+s32 osRecvMesg();
+s32 osSetEventMesg();
+s32 osSpTaskLoad();
+s32 osSpTaskStartGo();
+s32 osViSetEvent();
+s32 osViSwapBuffer();
+s32 osWritebackDCacheAll();
+extern char D_80000400[];
+extern u8 D_800CFD48;
+extern u8 D_800CFD4C;
+extern s32 D_800CFD50;
+extern s32 D_800CFD60;
+extern s32 D_800CFD64;
+extern s32 D_800CFD68;
+extern s32 D_800CFD6C;
+extern char D_800CFD70[];
+extern s32 D_800CFED8;
+extern char D_800E1FA0[];
+extern u16 D_800E20B0;
+extern char D_800E20B8[];
+extern u8 *D_800E20C0;
+extern char D_800E20C8[];
+extern s32 D_800E20D0;
+extern char D_800E20D8[];
+extern char D_800E20F0[];
+extern char D_800E2108[];
+extern s32 D_800E2110;
+extern s32 D_800E2118;
+extern char D_800E2120[];
+extern char D_800E2124[];
+extern char D_800E2128[];
+extern char D_800E31C0[];
+extern char D_8038AD00[];
+
+void func_800492FC(void) {
+    u8 *sp5C;
+    u8 *sp58;
+    u8 *sp54;
+    u8 *sp50;
+    u8 *sp4C;
+    u8 *sp48;
+    u8 *sp44;
+    u8 *sp40;
+    u8 *sp3C;
+    u8 *sp38;
+    u8 *sp34;
+    u8 *sp30;
+    u8 *sp2C;
+    u8 *sp28;
+    u8 *sp24;
+    u8 *sp20;
+    u8 *sp1C;
+
+    osCreateMesgQueue(D_800E20D8, D_800E2120, 1);
+    osSetEventMesg(4, D_800E20D8, 0);
+    osCreateMesgQueue(D_800E20F0, D_800E2124, 1);
+    osSetEventMesg(9, D_800E20F0, 0);
+    osCreateMesgQueue(D_800E2108, D_800E2128, 1);
+    osViSetEvent(D_800E2108, 0, 1);
+loop_1:
+    sp5C = (D_800E20B0 * 0x68) + D_800E1FA0;
+    M2C_FIELD(M2C_FIELD(sp5C, s32 **, 0x54), s64 *, 8) = osGetTime();
+    sp58 = (u8 *) *((s32 *)((s8 *)D_800E20B8 + (D_800E20B0 * 4)));
+    D_800E20C0 = sp58;
+    D_800E20D0 = *((s32 *)((s8 *)D_800E20C8 + (D_800E20B0 * 4)));
+    D_800E20C0 = sp58 + 8;
+    M2C_FIELD(sp58, s32 *, 0) = 0xDB060000;
+    M2C_FIELD(sp58, s32 *, 4) = 0;
+    sp54 = D_800E20C0;
+    D_800E20C0 += 8;
+    M2C_FIELD(sp54, s32 *, 0) = 0xDB060008;
+    M2C_FIELD(sp54, s32 **, 4) = (void *) ((D_800E20B0 * 0x3A980) + 0x80000000 + D_8038AD00);
+    sp50 = D_800E20C0;
+    D_800E20C0 += 8;
+    M2C_FIELD(sp50, s32 *, 0) = 0xDB06000C;
+    M2C_FIELD(sp50, s32 **, 4) = (void *) ((s32 *)((s8 *)D_80000400 + 0x80000000));
+    if (D_800CFD4C != 0) {
+        D_800E20C0 = (u8 *) func_80048A6C(D_800E20C0, D_800E20B0);
+    }
+    if (D_800CFD48 != 0) {
+        D_800E20C0 = (u8 *) func_80048934(D_800E20C0, D_800E20B0);
+    }
+    sp4C = D_800E20C0;
+    D_800E20C0 += 8;
+    M2C_FIELD(sp4C, s32 *, 0) = 0xE7000000;
+    M2C_FIELD(sp4C, s32 *, 4) = 0;
+    sp48 = D_800E20C0;
+    D_800E20C0 += 8;
+    M2C_FIELD(sp48, s32 *, 0) = (s32) (((D_800CFD50 - 1) & 0xFFF) | 0xFF100000);
+    M2C_FIELD(sp48, s32 **, 4) = (void *) ((D_800E20B0 * 0x3A980) + 0x80000000 + D_8038AD00);
+    sp44 = D_800E20C0;
+    D_800E20C0 += 8;
+    M2C_FIELD(sp44, s32 *, 0) = (s32) ((((s32) ((f32) D_800CFD60 * 4.0f) & 0xFFF) << 0xC) | 0xED000000 | ((s32) ((f32) D_800CFD64 * 4.0f) & 0xFFF));
+    M2C_FIELD(sp44, s32 *, 4) = (s32) ((((s32) ((f32) (D_800CFD68 - 1) * 4.0f) & 0xFFF) << 0xC) | ((s32) ((f32) (D_800CFD6C - 1) * 4.0f) & 0xFFF));
+    sp40 = D_800E20C0;
+    D_800E20C0 += 8;
+    M2C_FIELD(sp40, s32 *, 0) = 0xFE000000;
+    M2C_FIELD(sp40, s32 **, 4) = (void *) ((s32 *)((s8 *)D_80000400 + 0x80000000));
+    sp3C = D_800E20C0;
+    D_800E20C0 += 8;
+    M2C_FIELD(sp3C, s32 *, 0) = 0xDB040004;
+    M2C_FIELD(sp3C, s32 *, 4) = 3;
+    sp38 = D_800E20C0;
+    D_800E20C0 += 8;
+    M2C_FIELD(sp38, s32 *, 0) = 0xDB04000C;
+    M2C_FIELD(sp38, s32 *, 4) = 3;
+    sp34 = D_800E20C0;
+    D_800E20C0 += 8;
+    M2C_FIELD(sp34, s32 *, 0) = 0xDB040014;
+    M2C_FIELD(sp34, s32 *, 4) = 0xFFFD;
+    sp30 = D_800E20C0;
+    D_800E20C0 += 8;
+    M2C_FIELD(sp30, s32 *, 0) = 0xDB04001C;
+    M2C_FIELD(sp30, s32 *, 4) = 0xFFFD;
+    sp2C = D_800E20C0;
+    D_800E20C0 += 8;
+    M2C_FIELD(sp2C, s32 *, 0) = 0xD9D0F9FA;
+    M2C_FIELD(sp2C, s32 *, 4) = 0;
+    sp28 = D_800E20C0;
+    D_800E20C0 += 8;
+    M2C_FIELD(sp28, s32 *, 0) = 0xD9FFFFFF;
+    M2C_FIELD(sp28, s32 *, 4) = 0x220005;
+    sp24 = D_800E20C0;
+    D_800E20C0 += 8;
+    M2C_FIELD(sp24, s32 *, 0) = 0xDE000000;
+    M2C_FIELD(sp24, s32 **, 4) = D_800CFD70;
+    D_800E20C0 = (u8 *) func_8007DA00(D_800E20C0);
+    sp20 = D_800E20C0;
+    D_800E20C0 += 8;
+    M2C_FIELD(sp20, s32 *, 0) = 0xE9000000;
+    M2C_FIELD(sp20, s32 *, 4) = 0;
+    sp1C = D_800E20C0;
+    D_800E20C0 += 8;
+    M2C_FIELD(sp1C, s32 *, 0) = 0xDF000000;
+    M2C_FIELD(sp1C, s32 *, 4) = 0;
+    func_80048020();
+    func_800480E0();
+    func_80048150();
+    M2C_FIELD(sp5C, s32 *, 0x44) = (s32) (D_800E20C0 - *((s32 *)((s8 *)D_800E20B8 + (D_800E20B0 * 4))));
+    M2C_FIELD(sp5C, s32 *, 4) = 0;
+    M2C_FIELD(sp5C, s32 *, 0) = 0;
+    M2C_FIELD(sp5C, s64 *, 0x60) = 0;
+    osWritebackDCacheAll();
+    osSpTaskLoad(sp5C + 0x10);
+    osSpTaskStartGo(sp5C + 0x10);
+    osRecvMesg(D_800E20D8, 0, 1);
+    osDpSetNextBuffer(D_800E31C0, *(u64 *)((s8 *)D_800E31C0 + 8));
+    osRecvMesg(D_800E20F0, 0, 1);
+    osViSwapBuffer((D_800E20B0 * 0x3A980) + D_8038AD00);
+    if (D_800E2110 >= D_800E2118) {
+        osRecvMesg(D_800E2108, 0, 1);
+    }
+    osRecvMesg(D_800E2108, 0, 1);
+    D_800E20B0 ^= 1;
+    M2C_FIELD(M2C_FIELD(sp5C, s32 **, 0x54), s64 *, 0x10) = osGetTime();
+    D_800CFED8 += 1;
+    goto loop_1;
+}
