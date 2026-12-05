@@ -1,5 +1,5 @@
-#include "common_local_source_12884902303.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 struct __rows_arg0_2
 {
   char pad[0x16];
@@ -28,3 +28,5 @@ s8 func_80067BC0(s32 arg0)
   }
   return var_a1;
 }
+
+

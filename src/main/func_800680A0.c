@@ -1,5 +1,5 @@
-#include "common_local_source_12884902309.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 typedef struct { char b[4]; } U4_800653E4;
 void func_8006531C(volatile unsigned int arg0, s32 arg1);
 void func_800653E4(u8 *arg0, void *arg1, U4_800653E4 arg2, U4_800653E4 arg3, u16 arg4, u8 arg5);

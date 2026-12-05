@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 extern void bzero(void *, s32);
 extern void func_8003B0A8(void *, s32);
 extern s32 D_800E1F10;
@@ -23,3 +23,4 @@ void func_8007BB54(s32 arg0, void *arg1) {
         } while (*(u8 *)((u8 *)arg1 + 0x25B9) != 0);
     }
 }
+

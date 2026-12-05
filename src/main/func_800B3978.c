@@ -1,5 +1,5 @@
-#include "common_local_source_12884903222.h"
-
+#include "decompdecomp_sync_b63d8b737a7a7172e80c.h"
+#line 1 "func.c"
 typedef struct S_800B3978 {
     u8 f0, f1, f2, f3, f4, f5;
     u8 rest[0x21];
@@ -27,3 +27,4 @@ void func_800B3978(s32 arg0, u8 *arg1) {
     v1 += 0x27;
     *v1 = 0xFE;
 }
+

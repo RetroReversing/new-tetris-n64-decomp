@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 typedef struct Inner8007A738 {
     u8 f00, f01, f02, f03, f04, f05, f06, f07, f08;
     u8 f09, f0A;
@@ -86,3 +86,4 @@ void *func_8007A738(s32 arg0, u8 arg1) {
     func_80079F90(arg0, outer);
     return outer;
 }
+

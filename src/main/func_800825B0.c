@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 u32 func_80081F0C(s32, u32, void *, s32 *, s32);    /* extern */
 
 typedef union {
@@ -47,3 +47,4 @@ s32 func_800825B0(s32 arg0, u32 arg1, u8 *arg2, s32 *arg3, s32 arg4) {
     *arg3 = sp2C - arg2;
     return 0;
 }
+

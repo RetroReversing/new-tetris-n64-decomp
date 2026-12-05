@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 s32 func_80083560();
 
 typedef struct S_Ids {
@@ -29,3 +29,4 @@ u32 func_80050714(S_Ids *arg0) {
     arg0->unk08 = (var_s2 + 1) % arg0->unk04;
     return var_s2;
 }
+

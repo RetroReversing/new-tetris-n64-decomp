@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 void func_8006EA40(u8 *arg0) {
     register s16 temp_a1;
 
@@ -56,3 +56,4 @@ void func_8006EA40(u8 *arg0) {
         *(s16 *)(arg0 + 0xA) = *(s16 *)(arg0 + 0xA) + 0x40;
     }
 }
+

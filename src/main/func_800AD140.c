@@ -1,5 +1,5 @@
-#include "common_local_source_12884903142.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 typedef struct { f32 x; f32 y; f32 z; } F32x3;
 
 void func_800AD140(void *arg0, void *arg1, void *arg2) {

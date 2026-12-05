@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 typedef struct {
     /* 0x00 */ s8 unk_00;
     /* 0x01 */ s8 unk_01;
@@ -50,3 +50,4 @@ void func_80043C7C(S_func_80043C7C_arg0 *arg0) {
     temp_s1 = (s8)func_80046218(arg0->unk_01);
     func_800476F0(temp_s1, 1);
 }
+

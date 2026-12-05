@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 void func_800B3BFC();
 extern void *D_800D3190;
 extern s32 D_800DE070, D_800DE088, D_800DE098, D_800DE0AC, D_800DE0C0;
@@ -32,3 +32,4 @@ void func_8007E5D4(void) {
     sp28 = sp28 + sp24;
     func_800B3BFC(&D_800DE128, sp28, sp28);
 }
+

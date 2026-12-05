@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 extern void *D_8011FBD0;
 extern char D_800DD5D4[];
 extern char D_800DD5E4[];
@@ -45,3 +45,4 @@ void func_800696F4(LineEffect *arg0, s32 arg1, u8 arg2) {
         return;
     }
 }
+

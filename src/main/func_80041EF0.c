@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 void func_80041EF0(void *arg0, void *arg1)
 {
   u8 dummy;
@@ -28,3 +28,5 @@ void func_80041EF0(void *arg0, void *arg1)
   *((u8 *) (((char *) arg1) + 5)) = sp5;
   *((u8 *) (((char *) arg1) + 6)) = sp6;
 }
+
+

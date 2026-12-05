@@ -1,5 +1,5 @@
-#include "common_local_source_12884902859.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 typedef union {
     s32 value;
     s32 next;
@@ -18,3 +18,4 @@ void func_8008ED84(u8 *arg0) {
         if (u.next != 0) goto __repair_rows;
     }
 }
+

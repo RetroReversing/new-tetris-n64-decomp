@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 extern u8 D_800D2CD0[];
 extern s16 D_800D2D70;
 
@@ -20,3 +20,4 @@ s32 func_80077E18(s32 *arg0, u8 *arg1) {
     }
     return sp0;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_12884901927.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 void func_8003E2C8(s8 *arg0, u8 arg1) {
     register s32 i;
     (arg0 + (arg0[arg1 + 1] * 3))[9] = 0;

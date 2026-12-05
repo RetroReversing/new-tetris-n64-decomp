@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 typedef s32 M2C_UNK;
 
 void func_8003F760(s8 *arg0, u8 arg1, s8 arg2, u8 arg3, u8 arg4);
@@ -43,3 +43,4 @@ loop_1:
     D_8011FB70[0xA] = temp_s4;
     return var_s0;
 }
+

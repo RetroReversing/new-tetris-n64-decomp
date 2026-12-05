@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 s32 func_8007AEB0(void *);
 
 void func_800785E0(void *arg0) {
@@ -18,3 +18,4 @@ void func_800785E0(void *arg0) {
         sp1C = (*(s32 **)((s8 *)sp1C + 0x10));
     } while (sp1C != arg0);
 }
+

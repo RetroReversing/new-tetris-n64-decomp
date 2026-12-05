@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
@@ -54,3 +54,4 @@ void func_8005EFC0(u8 *arg0) {
         } while ((sp28 = (((Rec_func_8005EFC0_sp28 *) sp28)->m0)) != NULL);
     }
 }
+

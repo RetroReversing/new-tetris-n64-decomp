@@ -1,5 +1,5 @@
-#include "common_local_source_12884903174.h"
-
+#include "decompdecomp_sync_b63d8b737a7a7172e80c.h"
+#line 1 "func.c"
 void func_800B3BFC();
 extern char D_800E1200[];
 extern char D_800E1204[];

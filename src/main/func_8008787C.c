@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -36,3 +36,4 @@ void func_8008787C(s32 arg0) {
     osJamMesg(&D_80128CE0, &D_80128DC0, 0);
     osRecvMesg(&D_80128D18, &sp1C, 1);
 }
+

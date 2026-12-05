@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 extern s32 D_800E1F10;
 
 s8 func_8007A4A0(s32 arg0) {
@@ -18,3 +18,4 @@ loop_1:
     }
     goto loop_1;
 }
+

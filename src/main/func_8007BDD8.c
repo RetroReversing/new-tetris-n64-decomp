@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 extern s32 sprintf(s32, char *);
 extern s32 D_800D2FC4[];
 extern s32 D_800D2FD8[];
@@ -56,3 +56,4 @@ void func_8007BDD8(s32 arg0) {
         *(s32 *)(arg0 + sp1C * 0x18 + 0x100C) = D_800D3028[sp1C];
     }
 }
+

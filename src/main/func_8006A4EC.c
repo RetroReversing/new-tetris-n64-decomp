@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 void func_80083560(u8 *, void *);
 extern s32 D_8011FBD0;
 
@@ -77,3 +77,4 @@ block_21:
     }
     goto loop_9;
 }
+

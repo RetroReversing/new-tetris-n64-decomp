@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 extern void func_80075A84(u8, s32);
 extern void func_80083560(u8 *, void *);
 
@@ -23,3 +23,4 @@ void func_80075C98(s32 arg0) {
         func_80083560("CubeTiles:Init() more then 161 tiles", "cubetiles.c");
     }
 }
+

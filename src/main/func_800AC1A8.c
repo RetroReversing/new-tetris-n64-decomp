@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -45,3 +45,4 @@ s32 func_800AC1A8(s32 arg0, s32 arg1, s32 arg2) {
     osRecvMesg(sp30, &sp18, 1);
     return sp1C;
 }
+

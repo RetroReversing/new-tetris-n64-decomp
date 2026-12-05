@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 void func_80044424(void *); /* matched callee */
 void func_80044464(void *); /* matched callee */
 void func_80043810(u8 *);
@@ -54,3 +54,4 @@ void func_800444A4(void) {
         }
     }
 }
+

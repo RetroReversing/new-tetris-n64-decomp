@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 extern u32 D_800CFD40;
 extern u32 D_800CFD44;
 extern u16 D_800E20B0;
@@ -29,3 +29,4 @@ void func_80048020(void)
     }
   }
 }
+

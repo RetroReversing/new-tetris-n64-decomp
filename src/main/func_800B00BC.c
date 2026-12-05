@@ -1,5 +1,5 @@
-#include "common_local_source_12884903182.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 f32 func_800AFF04(void *, void *);
 extern f64 D_800E12C8;
 
@@ -19,3 +19,4 @@ f32 func_800B00BC(void *arg0) {
     }
     return 0.0f;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_12884903117.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 typedef struct S_func_800AB9B4_ret {
     /* 0x00 */ s32 unk_00;
     /* 0x04 */ s32 unk_04;
@@ -56,3 +56,4 @@ void func_800AB9B4(S_func_800AB9B4_arg0 *arg0, s32 arg1) {
         break;
     }
 }
+

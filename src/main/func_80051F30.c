@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 s32 func_8004A5A0(s32 *, s32 *, s32);
 s32 func_80050520(u32);
 s32 func_8005061C(u32);
@@ -31,3 +31,4 @@ void func_80051F30(u8 *arg0)
     func_8006CF08("BEFORE", "TAFTEREND");
   }
 }
+

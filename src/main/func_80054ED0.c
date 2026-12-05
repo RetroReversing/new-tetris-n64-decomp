@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 typedef struct {
     s16 a;
     s16 b;
@@ -11,3 +11,4 @@ void *func_80054ED0(void *arg0, void *arg1) {
     *(S2 *)arg0 = v;
     return arg0;
 }
+

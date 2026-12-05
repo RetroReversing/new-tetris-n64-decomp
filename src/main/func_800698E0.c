@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 #define F(expr, type, off) (*(type *)((s8 *)(expr) + (off)))
 
 extern void func_800529A8(void *, s32);
@@ -91,3 +91,4 @@ void func_800698E0(u8 *arg0) {
     F(arg0, s8, 0) = 3;
     F(arg0, s8, 2) = 0;
 }
+

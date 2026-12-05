@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -33,3 +33,4 @@ void func_8007B38C(void *arg0) {
     func_800B3BFC(D_800DDE48, *(s32 *)((s8 *)arg0 + 0x10));
     func_800B3BFC(D_800DDE54, *(s32 *)((s8 *)arg0 + 0x14));
 }
+

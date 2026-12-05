@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 s32 func_8007BCB4(void *arg0);
 extern s8 D_800CF830;
 extern s8 D_800CF834;
@@ -34,3 +34,4 @@ void func_80045E50(void) {
     D_800CF83C = D_800CF838;
     D_800CF840 = D_800CF838 == 7;
 }
+

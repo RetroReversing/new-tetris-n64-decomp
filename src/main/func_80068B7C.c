@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 typedef struct { u8 b[4]; } U4;
 
 extern u8 *D_8011FB80;
@@ -67,3 +67,4 @@ void func_80068B7C(u8 *arg0) {
     *(u16 *)(trail + 0x42) = *(u16 *)(sp4 + 0);
     *(u16 *)(trail + 0x44) = *(u16 *)(sp4 + 0);
 }
+

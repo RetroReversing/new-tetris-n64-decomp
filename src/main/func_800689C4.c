@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 s32 func_800685AC(void *, void *, void *, s32);
 void func_800689C4(u8 *arg0) {
     register s32 var_s0;

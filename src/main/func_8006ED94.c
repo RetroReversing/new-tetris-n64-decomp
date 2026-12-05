@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 extern void *D_8011FBF0;
 u8 *func_8006ED94(void)
 {
@@ -18,3 +18,4 @@ u8 *func_8006ED94(void)
     *var_a2 = 1;
     return var_a2;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 s32 func_8004370C();
 s32 func_80066464(s32);
 s32 func_80067DD8(s32);
@@ -39,3 +39,4 @@ void func_80053AB0(void *arg0)
     func_80083560("Invalid return value", "NextPieces:Update, frameact.c");
   }
 }
+

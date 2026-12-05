@@ -1,5 +1,5 @@
-#include "common_local_source_12884902885.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 s32 func_8009DE40(s32, s32);
 void func_8009DDF4(s32 arg0) {
     s32 i;
@@ -9,3 +9,4 @@ void func_8009DDF4(s32 arg0) {
         func_8009DE40(arg0, i);
     } while (++i < 0x10);
 }
+

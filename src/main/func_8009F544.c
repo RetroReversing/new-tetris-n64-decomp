@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 void func_8009F3A8(void *, u8, s32, f32, f32, f32, f32, f32, f32, u8); /* matched callee */
 extern f32 D_800D3FA0;
@@ -23,3 +23,4 @@ void func_8009F544(void *arg0) {
     func_8009F3A8(arg0, 4U, 0xF, 0.0f, 0.0f, 0.0f, D_800D3FA4, 0.0f, D_800D3FA0, 3U);
     func_8009F3A8(arg0, 5U, 0x10, 0.0f, 0.0f, 0.0f, D_800D3FA4, 0.0f, D_800D3FA0, 3U);
 }
+

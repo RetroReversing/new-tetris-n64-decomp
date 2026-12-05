@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 void func_80064CE0(void *, u8, void *);
 void func_8006CF08(u8 *, u8 *);
 void func_8006FE38(void *, s16 *);
@@ -53,3 +53,4 @@ void func_80064FB0(u8 *arg0) {
     func_80070F70(D_8011FC10);
     func_8006CF08("AFTER", "Minos_EndRender");
 }
+

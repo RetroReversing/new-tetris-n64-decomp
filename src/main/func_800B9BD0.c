@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 /* identical to func_800B9780 (matched), with its names changed by decompdecomp */
 typedef struct {
     u8 unk[0x14];
@@ -17,3 +17,4 @@ s32 func_800B9BD0(S *arg0, s32 arg1, s32 arg2)
   }
   return 0;
 }
+

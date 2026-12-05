@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 s32 func_80072E3C();
 extern void *D_8011FC80;
 
@@ -18,3 +18,4 @@ u8 func_80072F1C(s32 arg0) {
         temp_s0[2] = 3;
     return temp_s0[2];
 }
+

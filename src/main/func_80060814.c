@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 extern u32 D_8011FA70;
 
 u32 func_80060814(void) {
@@ -15,3 +15,4 @@ u32 func_80060814(void) {
     D_8011FA70 = var_a0;
     return var_a0;
 }
+

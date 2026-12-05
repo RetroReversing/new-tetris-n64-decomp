@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -28,3 +28,4 @@ void func_8005360C(void) {
         func_80083560("PV does not point to a valid PlayerVars object", D_800DCE10);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_12884902812.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -33,3 +33,5 @@ void func_800874AC(u8 *arg0)
     while (((((Field_u8 *) (((char *) arg0) + 0x156B))->v)) != ((((Field_u8 *) (((char *) arg0) + 0x1569))->v)));
   }
 }
+
+

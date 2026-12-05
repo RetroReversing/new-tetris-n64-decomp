@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 typedef struct S_out80041170 {
     s8 unk_0;
     u8 unk_1;
@@ -40,3 +40,4 @@ s32 func_80041170(S_out80041170 *arg0, u8 arg1) {
     arg0->unk_2 = temp_s1->unk_2;
     return var_s0;
 }
+

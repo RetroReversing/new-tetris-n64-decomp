@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 extern s32 D_800D3190;
 extern s32 D_801201D0;
 extern s32 D_801201D4;
@@ -17,3 +17,4 @@ void func_8007DFC0(s32 arg0, s32 arg1)
     D_801201D0 = arg0;
     D_801201D4 = arg0 + arg1;
 }
+

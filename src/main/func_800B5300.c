@@ -1,5 +1,5 @@
-#include "common_local_source_12884903244.h"
-
+#include "decompdecomp_sync_b63d8b737a7a7172e80c.h"
+#line 1 "func.c"
 typedef struct {
     s32 status;
     s32 mq;

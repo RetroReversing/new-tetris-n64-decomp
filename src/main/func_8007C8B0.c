@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 s32 func_800A35EC(s32, s32);
 f32 func_800A36F0(f32, f32);
 f32 func_800B7B40(f32);
@@ -35,3 +35,4 @@ void func_8007C8B0(void) {
         D_8011FE28[i][0] = func_800A36F0(D_800DDF34, D_800DDF38) * (f32)((func_800A35EC(1, 2) * 2) - 1);
     } while (++i < 5);
 }
+

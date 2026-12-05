@@ -1,5 +1,5 @@
-#include "common_local_source_12884902754.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 s32 func_80080F60(s32);                             /* extern */
 
@@ -16,3 +16,5 @@ s32 func_80080F74(s32 arg0, u32 arg1) {
   temp_t2 = (((u32) (sp24 + temp_t7) / arg1) * arg1) - sp24;
   return temp_t2;
 }
+
+

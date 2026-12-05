@@ -1,5 +1,5 @@
-#include "common_local_source_12884902525.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 extern u8 *D_8011FC70;
 
 void func_80072300(u8 arg0) {
@@ -8,3 +8,4 @@ void func_80072300(u8 arg0) {
         p[0x31] = 1;
     }
 }
+

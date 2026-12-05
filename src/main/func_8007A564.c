@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 extern s32 D_800E1F10;
 
 u8 func_8007A564(s32 arg0) {
@@ -17,3 +17,4 @@ u8 func_8007A564(s32 arg0) {
     } while (++sp8 < 0x20);
     return sp7;
 }
+

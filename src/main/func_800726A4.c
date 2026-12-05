@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 void func_80072610(u8);
 void func_80072CC8(s32, u8, u8);
 void func_80072E2C(char *, int);
@@ -42,3 +42,4 @@ void func_800726A4(u8 *arg0, u8 arg1)
     break;
   }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 extern f64 D_800DDFE0;
 extern f64 D_800DDFE8;
 f32 func_800B7B40(f32);
@@ -27,3 +27,4 @@ void func_8007D510(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5)
         arg2 = (f32)((f64)arg2 * D_800DDFE8);
     }
 }
+

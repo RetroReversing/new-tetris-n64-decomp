@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 typedef s32 M2C_UNK;
 
 void func_800ABFF0(s32, s32 *, s32);
@@ -34,3 +34,4 @@ loop_1:
     D_800D0600 = 0;
     return sp20;
 }
+

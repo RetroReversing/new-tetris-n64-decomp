@@ -1,5 +1,5 @@
-#include "common_local_source_12884901931.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 void func_8003E608(u8 *arg0, u8 arg1) {
     register u8 i;
     register u8 tmp;
@@ -12,3 +12,4 @@ void func_8003E608(u8 *arg0, u8 arg1) {
         if (tmp < arg1) p[1] = p[1] + 1;
     }
 }
+

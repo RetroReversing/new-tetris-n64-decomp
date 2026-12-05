@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 void func_8006AEBC(u8 *arg0, u8 arg1) {
     register u8 *p;
     register u32 i;
@@ -15,3 +15,4 @@ void func_8006AEBC(u8 *arg0, u8 arg1) {
         } while (i < 0x2CU);
     }
 }
+

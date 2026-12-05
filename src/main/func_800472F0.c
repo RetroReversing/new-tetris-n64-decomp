@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 void func_8004A34C(void);
 s32 func_800746C0(s32 *, void *, s32);
 s32 func_80074888(s32, s32);
@@ -41,3 +41,4 @@ void func_800472F0(s8 arg0, u8 arg1, u8 arg2)
   *temp_s0 = 1;
   temp_s0[2] = arg1;
 }
+

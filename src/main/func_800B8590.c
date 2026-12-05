@@ -1,5 +1,5 @@
-#include "common_local_source_12884903309.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 extern s32 D_800DA748;
 extern s32 D_A4500010;
 extern s32 D_A4500014;
@@ -28,3 +28,4 @@ s32 func_800B8590(s32 arg0) {
     *p14 = var_a0 - 1;
     return D_800DA748 / temp_ft2;
 }
+

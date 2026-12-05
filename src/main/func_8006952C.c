@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 extern void func_80068FF0(void *, u8);
 extern void func_800690E4(void *, u8);
 extern void func_80069160(void *, u8);
@@ -44,3 +44,4 @@ u8 func_8006952C(u8 *arg0, u8 arg1) {
     } while (arg0[3] == 0);
     return arg0[2];
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 s32 func_80059048();
 extern u8 D_800D2CD0[];
 typedef struct { int field_0; unsigned char pad_4[114]; short field_76; } __repair_record_arg1;
@@ -23,3 +23,4 @@ void func_80077EE0(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, u8 *arg4, s32 arg5, s
     }
   }
 }
+

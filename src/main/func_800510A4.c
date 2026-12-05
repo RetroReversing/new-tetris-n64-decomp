@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 s32 func_800510A4(u8 *arg0)
 {
   register s32 var_a1;
@@ -15,3 +15,4 @@ s32 func_800510A4(u8 *arg0)
   }
   return var_a2;
 }
+

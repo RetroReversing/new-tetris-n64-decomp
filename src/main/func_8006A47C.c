@@ -1,5 +1,5 @@
-#include "common_local_source_12884902353.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -32,3 +32,4 @@ s32 *func_8006A47C(u8 *arg0) {
         }
     return func_80083560("Multisquare:pGetColor", "invalid type, multisquare.c");
 }
+

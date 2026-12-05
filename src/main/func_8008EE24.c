@@ -1,5 +1,5 @@
-#include "common_local_source_12884902861.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 extern f64 D_800DFB90;
 
 typedef struct {
@@ -15,3 +15,4 @@ s32 func_8008EE24(void *arg0, s32 arg1) {
     temp_t9 &= ~0xF;
     return temp_t9;
 }
+

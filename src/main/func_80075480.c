@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 typedef struct {
     s32 f0;
     s16 f4;
@@ -54,3 +54,4 @@ s32 func_80075480(S0 *arg0, S1 *arg1, S1 *arg2) {
     }
     return 0;
 }
+

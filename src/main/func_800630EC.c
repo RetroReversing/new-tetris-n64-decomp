@@ -1,5 +1,5 @@
-#include "common_local_source_12884902232.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 func_8004A34C();
 s32 func_8006307C();
@@ -91,3 +91,4 @@ void func_800630EC(s32 arg0) {
         func_8006307C(D_8011FAE0);
     }
 }
+

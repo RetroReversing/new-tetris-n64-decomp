@@ -1,5 +1,5 @@
-#include "common_local_source_12884902937.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 f32 func_800A368C(void);
 
 f32 func_800A36F0(f32 arg0, f32 arg1) {
@@ -13,3 +13,4 @@ f32 func_800A36F0(f32 arg0, f32 arg1) {
     }
     return func_800A368C() * (arg1 - arg0) + arg0;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -42,3 +42,4 @@ void func_80064E10(void *arg0, u8 arg1, void *arg2) {
     M2C_FIELD(arg2, s16 *, 0) = (s16) (((s32) ((temp_t1 * temp_v0) - (temp_t3 * temp_s3)) >> 0xE) + ((__repair_record_arg0*)arg0)->field_E);
     M2C_FIELD(arg2, s16 *, 2) = (s16) (((s32) ((temp_t1 * temp_s3) + (temp_t3 * temp_v0)) >> 0xE) + ((__repair_record_arg0*)arg0)->field_10);
 }
+

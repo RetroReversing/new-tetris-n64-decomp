@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 s32 func_80075FAC(void *);
 
 void func_800760F4(u8 *arg0) {
@@ -15,3 +15,4 @@ void func_800760F4(u8 *arg0) {
     func_80075FAC(arg0);
     *(s8 *)(arg0 + 0x1800) = 0x20;
 }
+

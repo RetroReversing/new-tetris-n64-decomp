@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 s16 func_800A2EF0(f32);                             /* extern */
 extern u32 D_8011EEE8;
 extern void *D_8011FB70;
@@ -23,3 +23,4 @@ void func_80052904(void *arg0_in) {
   }
   (((Rec_func_80052904_D_8011FB70 *) D_8011FB70)->m8) = func_800A2EF0(var_fs0 * 256.0f);
 }
+

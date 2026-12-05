@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 void func_80041EF0(void *, void *);
 s16 func_80041FCC(void *, register u8);
 s32 func_800420D8(s16, s16, u8);
@@ -26,3 +26,4 @@ loop_1:
     }
     return var_s2 & 0xFF;
 }
+

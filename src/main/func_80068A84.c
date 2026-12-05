@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 extern u8 *D_8011FB80;
 s32 func_80071394(s32);
 extern void func_8006832C(void *, s32);
@@ -15,3 +15,4 @@ void func_80068A84(void) {
     *(u8 *)(base + 0x2918) = (*(u8 *)(base + 0x2918) + 1) % 4;
     func_800689C4(base);
 }
+

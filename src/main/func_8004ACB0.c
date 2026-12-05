@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 extern s32 D_800CFEA4;
 extern s32 D_800CFEA8;
 extern u8 D_801109B0[];
@@ -27,3 +27,4 @@ void func_8004ACB0(void) {
         } while (D_801109B0[D_800CFEA4] == 0xFF);
     }
 }
+

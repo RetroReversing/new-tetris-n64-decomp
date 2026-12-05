@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 #define F(expr, type, off) (*(type *)((s8 *)(expr) + (off)))
 #define P(a) F(a, s8 *, 0x124)
 
@@ -74,3 +74,4 @@ void func_8008FF78(void *arg0) {
         }
     }
 }
+

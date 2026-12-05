@@ -1,5 +1,5 @@
-#include "common_local_source_12884902033.h"
-
+#include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -37,3 +37,4 @@ void main(s32 arg0) {
     osCreateThread(&D_80103370, 1, &func_80049D78, arg0, (u8 *)&D_801076D0 + 0x2000, 0xA);
     osStartThread(&D_80103370);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_12884902586.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -29,3 +29,4 @@ void func_80074EC4(u8 *arg0) {
     func_80074B80(M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg0, u16 *, 4), M2C_FIELD(arg0, u8 *, 0x14), M2C_FIELD(arg0, u8 *, 0x15));
     func_80074C80(M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg0, u16 *, 4), M2C_FIELD(arg0, u8 *, 0x14), M2C_FIELD(arg0, u8 *, 0x15), (((struct __rows_arg0_4 *)arg0)->e[D_800E20B0].m0));
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_12884903185.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 extern f64 D_800E12D0;
 f32 func_800B7B40(f32);
 f32 func_800B81D0(f32);
@@ -26,3 +26,4 @@ void func_800B036C(f32 *m, f32 a, f32 b, f32 c) {
     m[6] = c0*c2 + s0*c1*s2;
     m[10] = s0*s1;
 }
+

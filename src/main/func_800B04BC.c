@@ -1,5 +1,5 @@
-#include "common_local_source_12884903186.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 void func_800B036C(s32, f32, f32, f32);
 
 void func_800B04BC(f32 *arg0, f32 arg1, f32 arg2, f32 arg3) {
@@ -12,3 +12,4 @@ void func_800B04BC(f32 *arg0, f32 arg1, f32 arg2, f32 arg3) {
     arg0[11] = 0.0f;
     arg0[15] = 1.0f;
 }
+

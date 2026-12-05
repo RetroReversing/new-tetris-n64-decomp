@@ -1,5 +1,5 @@
-#include "common_local_source_12884903051.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 void func_800A6D08(void *arg0) {
     void *p; f32 *temp_v0; f32 *var_v1; void *temp_a1; s32 var_v0;
     if ((*(s32 *)((s8 *)arg0 + 0xC)) == 1) {
@@ -17,3 +17,4 @@ void func_800A6D08(void *arg0) {
         } while ((var_v0 >>= 1) != 0);
     }
 }
+

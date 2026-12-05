@@ -1,5 +1,5 @@
-#include "common_local_source_12884903070.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 extern u64 osGetTime(void);
 
 typedef struct S958C {
@@ -19,3 +19,4 @@ void func_800A958C(S958C *arg0) {
         ((S958C *)((u8 *)arg0 + arg0->idx * 0x18))->flags |= 1;
     }
 }
+

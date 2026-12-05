@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 /* reconstructed from target and matched caller func_80066518 */
 typedef struct { s16 lo; s16 hi; } Pair;
 typedef struct { s16 m0; s16 m2; s16 m4; s16 m6; s16 m8; s16 mA; } Rec;
@@ -36,3 +36,4 @@ void func_80065C74(u8 *arg0, u8 arg1, Pair arg2, Pair arg3, u16 arg4, s16 arg5) 
     func_800656CC(arg0 + 0x518, &sp24);
     func_80065710(arg0 + 0x538);
 }
+

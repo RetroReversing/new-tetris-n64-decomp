@@ -1,5 +1,5 @@
-#include "common_local_source_12884903195.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 void func_800AFF34(void *, void *, void *);
 void func_800B0040(void *);
 
@@ -27,3 +27,4 @@ void func_800B0D9C(void *arg0, void *arg1) {
     *(f32 *)((char *)arg0 + 0x24) = sp24;
     *(f32 *)((char *)arg0 + 0x28) = sp28;
 }
+

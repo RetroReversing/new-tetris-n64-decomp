@@ -1,5 +1,5 @@
-#include "common_local_source_12884903047.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 void func_800A6AC8(u8 *arg0) {
     void *v;
     s32 n;

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 typedef struct { s16 a, b; } H4;
 typedef struct { char b[4]; } U4;
 typedef struct { void *ptr; u8 field4; } InStruct;
@@ -15,3 +15,4 @@ U4 *func_8006D0AC(U4 *arg0, InStruct *arg1) {
     *(H4 *)arg0 = sp1C;
     return arg0;
 }
+

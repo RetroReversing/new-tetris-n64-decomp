@@ -1,5 +1,5 @@
-#include "common_local_source_12884902345.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 extern s8 *D_8011FB90;
 
 void func_80069E84(void) {
@@ -9,3 +9,4 @@ void func_80069E84(void) {
         p[i * 2 + 3] = 1;
     }
 }
+

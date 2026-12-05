@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 typedef struct { s16 lo; s16 hi; } Pair;
 
 void func_8006D17C(void *, u8, u8);
@@ -30,3 +30,4 @@ void func_80066518(s8 *arg0, u32 *arg1, u8 arg2, u8 arg3, u8 arg4) {
     func_8006576C(arg0 + 0x538, index, *(Pair *)(arg0 + 0x1490), *(Pair *)((u8 *)ptr + 0xA), *(u8 *)((u8 *)ptr + 0x1E) << 0xE, 0xC0, *(u8 *)(arg0 + 0x1496));
     func_80066464(arg0);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 extern s32 D_800D0110[];
 s32 func_80066D0C(void *);
 
@@ -21,3 +21,4 @@ s32 func_80066D8C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     *(V2 *)((s8 *)arg0 + 0xF) = ((V2 *)(table + 0xE))[*(u8 *)((s8 *)arg0 + 0xA)];
     return result;
 }
+

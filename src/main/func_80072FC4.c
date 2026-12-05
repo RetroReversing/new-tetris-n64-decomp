@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 extern u8 *D_8011FC80;
 
 void func_80072FC4(void) {
@@ -15,3 +15,4 @@ void func_80072FC4(void) {
         p[5] = 0;
     }
 }
+

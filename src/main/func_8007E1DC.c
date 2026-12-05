@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 typedef struct Block {
     void *m0;
     u32 m4;
@@ -41,3 +41,4 @@ void *func_8007E1DC(s32 arg0)
     sp0->m8 = sp4;
     return sp4->m0;
 }
+

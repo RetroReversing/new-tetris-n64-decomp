@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -137,3 +137,4 @@ void func_80052114(u8 arg0, s32 arg1) {
     osWritebackDCacheAll();
     func_800B3BFC(D_800DCCD8);
 }
+

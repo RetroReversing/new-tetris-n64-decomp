@@ -1,5 +1,5 @@
-#include "common_local_source_12884903068.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 extern u32 osGetCount(void);
 
 typedef struct S94A8 {
@@ -19,3 +19,4 @@ void func_800A94A8(S94A8 *arg0) {
         ((S94A8 *)((u8 *)arg0 + arg0->idx * 0x18))->flags |= 1;
     }
 }
+

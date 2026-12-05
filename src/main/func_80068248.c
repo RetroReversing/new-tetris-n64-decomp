@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 typedef struct { u8 b[4]; } FourB80068248;
 
 typedef struct S_arg80068248 {
@@ -42,3 +42,4 @@ void func_80068248(u8 *arg0, u8 arg1) {
     func_80064FB0(sub);
     func_8006CF08("NextPieceShadow:Render()", "MobilePiece_Render");
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 extern char D_800D0830[];
 extern char D_8011FCB8[];
 extern char D_8011FCB9[];
@@ -46,3 +46,4 @@ void func_800758B0(s32 arg0, s32 arg1, void *arg2) {
         var_s3 += 8;
     }
 }
+

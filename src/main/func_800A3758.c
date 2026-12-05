@@ -1,5 +1,5 @@
-#include "common_local_source_12884902938.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 u64 osGetTime(void);
 extern u32 D_80129340;
 extern f32 D_80129358;

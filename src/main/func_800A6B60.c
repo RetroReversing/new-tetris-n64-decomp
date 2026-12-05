@@ -1,5 +1,5 @@
-#include "common_local_source_12884903049.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 void func_800A6B60(void *arg0, f32 arg1);
 void func_800A6BB0(void *arg0, f32 arg1);
 
@@ -29,3 +29,4 @@ void func_800A6B60(void *arg0, f32 arg1) {
         } while (n != 0);
     }
 }
+

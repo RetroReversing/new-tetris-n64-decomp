@@ -1,5 +1,5 @@
-#include "common_local_source_12884903030.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 extern s32 func_800A59C0(u8 *, void *);
 extern void guMtxIdentF(void *);
 typedef struct { s32 m[16]; } M64;
@@ -13,3 +13,4 @@ void func_800A58A4(u8 *arg0) {
     }
     func_800A59C0(arg0, &D_80129500);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_12884903165.h"
-
+#include "decompdecomp_sync_55ae2bb905ef11352c5f.h"
+#line 1 "func.c"
 f32 func_800AEA80(s32, s32, s32);
 f32 func_800AEC54();
 extern f64 D_800E12B8;
@@ -20,3 +20,4 @@ void func_800AECFC(s32 arg0, void *arg1) {
         ((f32 *)arg1)[8] = (f32) (func_800AEA80(arg0, 2, 2) * (f32) (1.0 / (f64) temp_fv0));
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 s32 osEepromProbe(void *);
 s32 func_8007E03C(s32);
 extern s32 D_800E1F10;
@@ -29,3 +29,4 @@ s32 func_8003AF0C(u8 *arg0) {
     }
     return *(u16 *)(arg0 + 0x25AE) & ~0x10;
 }
+

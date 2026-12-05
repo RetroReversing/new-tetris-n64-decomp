@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 void func_80069E2C(void *);
 void func_80069830(void *);
 void func_800698E0(void *);
@@ -16,3 +16,4 @@ void func_80069FB8(void) {
         }
     } while (p[2] == 0);
 }
+

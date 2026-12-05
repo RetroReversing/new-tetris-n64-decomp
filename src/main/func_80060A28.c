@@ -1,5 +1,5 @@
-#include "common_local_source_12884902211.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 s32 func_80060A28(void *arg0, s32 arg1)
 {
   if ((*((u8 *) (((char *) arg0) + 0))) == 0)
@@ -26,3 +26,5 @@ s32 func_80060A28(void *arg0, s32 arg1)
 
   return 0;
 }
+
+

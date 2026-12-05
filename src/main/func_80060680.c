@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 void func_80060680(s32 arg0, void *arg1, s16 arg2, s16 arg3) {
     switch (arg0) {
         case 0:
@@ -20,3 +20,4 @@ void func_80060680(s32 arg0, void *arg1, s16 arg2, s16 arg3) {
             return;
     }
 }
+

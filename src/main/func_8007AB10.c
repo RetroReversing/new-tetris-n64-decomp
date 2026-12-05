@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 extern char D_80110A00[];
 
 void func_8007AB10(u8 arg0, u8 *arg1) {
@@ -54,3 +54,4 @@ void func_8007AB10(u8 arg0, u8 *arg1) {
     *(s32 *)(dst + 0xCC) = 0;
     dst[0xD0] = 0;
 }
+

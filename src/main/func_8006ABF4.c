@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 extern u8 *D_8011FBA0;
 void func_8006ABF4(void) {
     register u8 *base;
@@ -16,3 +16,4 @@ void func_8006ABF4(void) {
         } while (i < 0x2CU);
     }
 }
+

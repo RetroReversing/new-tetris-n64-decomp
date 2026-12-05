@@ -1,5 +1,5 @@
-#include "common_local_source_12884903104.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 void func_8007E328(s32 *);
 void func_800AA3DC(s32);
 void func_800AA3F4(s32);
@@ -15,3 +15,4 @@ void func_800AA874(s32 *arg0) {
     func_800AA3DC(temp_a1);
     func_800AA3F4(*arg0);
 }
+

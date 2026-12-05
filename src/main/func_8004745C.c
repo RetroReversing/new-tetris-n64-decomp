@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 typedef s32 M2C_UNK;
 extern void func_80045BDC(s8);
 extern s32 func_8004624C(s8);
@@ -95,3 +95,4 @@ void func_8004745C(void) {
     D_800CFD48 = 1;
     func_80085030(&D_800D3A90);
 }
+

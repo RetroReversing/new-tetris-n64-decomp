@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 extern u8 D_8011EF20;
 extern u8 D_8011EF21;
 extern u8 *D_8011F260;
@@ -28,3 +28,4 @@ void func_8005FAE0(void)
   }
 
 }
+

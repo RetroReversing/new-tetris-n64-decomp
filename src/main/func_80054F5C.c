@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 extern s32 D_800D0110[];
 typedef struct { s16 v; } Field_s16;
 void func_80054F5C(void)
@@ -25,3 +25,4 @@ void func_80054F5C(void)
     }
   }
 }
+

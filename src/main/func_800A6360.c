@@ -1,5 +1,5 @@
-#include "common_local_source_12884903036.h"
-
+#include "decompdecomp_sync_09ca221c940d329adefd.h"
+#line 1 "func.c"
 void func_800A6360(u8 *arg0) {
     u8 *p; u8 *base; s32 n;
     p = *(u8 **)((u8 *)*(u8 **)(arg0 + 8) + 0x28);
@@ -17,3 +17,4 @@ void func_800A6360(u8 *arg0) {
         p += 0x40;
     }
 }
+

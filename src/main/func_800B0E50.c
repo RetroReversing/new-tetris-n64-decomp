@@ -1,5 +1,5 @@
-#include "common_local_source_12884903196.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 s32 func_800B0E50(f32 arg0) {
     s32 temp_v0;
     u32 bits;
@@ -14,3 +14,4 @@ s32 func_800B0E50(f32 arg0) {
     if (temp_v0 < 0) bits >>= temp_v0;
     return bits & 0xFF;
 }
+

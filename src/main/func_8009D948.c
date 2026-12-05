@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 void func_8009D948(void *arg0, u8 arg1) {
     s32 spC, sp8;
     register s32 a2;
@@ -36,3 +36,4 @@ void func_8009D948(void *arg0, u8 arg1) {
     *(f32 *)((s8 *)*(s32 *)((s8 *)arg0 + 0x130) + arg1 * 0x1D0 + 8) = (f32)sp8;
     *(f32 *)((s8 *)*(s32 *)((s8 *)arg0 + 0x130) + arg1 * 0x1D0 + 0xC) = 0.0f;
 }
+

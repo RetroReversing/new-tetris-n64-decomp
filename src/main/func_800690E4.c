@@ -1,5 +1,5 @@
-#include "common_local_source_12884902328.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 s32 func_8006E288(s32);
 
 struct __rows_arg0_4 { char pad[0x8]; struct { s32 m0; } e[1]; };
@@ -17,3 +17,4 @@ void func_800690E4(u8 *arg0, s32 arg1) {
     *(s8 *)(arg0 + 0) = 0;
     *(s8 *)(arg0 + 3) = 1;
 }
+

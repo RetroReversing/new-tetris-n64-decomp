@@ -1,5 +1,5 @@
-#include "common_local_source_12884903197.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 void func_800B0F08(void *arg0, f32 arg1) {
     f32 temp_fa1;
     f32 temp_fv0;
@@ -27,3 +27,4 @@ void func_800B0F08(void *arg0, f32 arg1) {
     *(f32 *)((char *)arg0 + 0x30) = temp_fa1;
     *(f32 *)((char *)arg0 + 0x24) = two;
 }
+

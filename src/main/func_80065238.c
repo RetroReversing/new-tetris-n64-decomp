@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 s32 func_800652E4();
 s32 func_80070398();
 void func_80065238(u8 *arg0, u8 *arg1)
@@ -17,3 +17,4 @@ void func_80065238(u8 *arg0, u8 *arg1)
   }
   while (var_s0 < 4);
 }
+

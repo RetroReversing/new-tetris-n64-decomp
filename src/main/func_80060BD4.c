@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 void func_80060A1C(void *arg0);
 s32 func_80060A28(void *arg0, s32 arg1);
 
@@ -28,3 +28,4 @@ void func_80060BD4(void *arg0, s32 arg1, s32 arg2) {
         } while (var_s2 < 0x20U);
     }
 }
+

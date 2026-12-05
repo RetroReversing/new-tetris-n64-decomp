@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -58,3 +58,4 @@ void func_800519B4(u8 *arg0) {
         M2C_FIELD(arg0, u8 *, 7) = 0U;
     }
 }
+

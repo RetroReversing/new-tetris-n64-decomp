@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 typedef struct { s8 a, b; } H2;
 s32 func_80066C10(s32, s8 *);
 s32 func_8006E5E0(s32, s32);
@@ -22,3 +22,4 @@ s32 func_80066D0C(volatile unsigned int arg0) {
     }
     return 1;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_12884902837.h"
-
+#include "decompdecomp_sync_b63d8b737a7a7172e80c.h"
+#line 1 "func.c"
 void func_800B3BFC();
 extern char D_800DFA04[];
 extern char D_800DFA1C[];
@@ -24,3 +24,4 @@ f32 func_8008BE18(u16 arg0) {
     }
     return sp1C;
 }
+

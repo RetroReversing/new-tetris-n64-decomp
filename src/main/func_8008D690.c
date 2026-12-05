@@ -1,5 +1,5 @@
-#include "common_local_source_12884902850.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 f32 func_8008D690(f32 arg0, s32 arg1, s16 arg2, u16 arg3) {
     f32 spC;
     f32 sp8;
@@ -19,3 +19,4 @@ f32 func_8008D690(f32 arg0, s32 arg1, s16 arg2, u16 arg3) {
     arg0 *= sp8;
     return arg0;
 }
+

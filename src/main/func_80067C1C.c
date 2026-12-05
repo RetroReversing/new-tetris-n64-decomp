@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 s32 func_8006073C(void *, s8, s8);
 
 struct __rows_arg0_2 { char pad[0x14]; struct { char p0[0x1]; s8 m1; } e[1]; };
@@ -27,3 +27,4 @@ void func_80067C1C(u8 *arg0, void *arg1) {
         }
     }
 }
+

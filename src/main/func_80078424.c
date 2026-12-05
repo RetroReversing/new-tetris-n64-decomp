@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 extern u8 D_800D2DFC[];
 
 typedef union {
@@ -22,3 +22,4 @@ u8 func_80078424(u16 arg0, u16 arg1) {
     }
     return 0;
 }
+

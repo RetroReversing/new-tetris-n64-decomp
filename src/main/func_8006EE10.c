@@ -1,5 +1,5 @@
-#include "common_local_source_12884902461.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 extern char D_8011F270[];
 
 s16 func_80060914(u16 arg0) ;
@@ -22,3 +22,4 @@ void func_8006EE10(s8 *arg0) {
     *arg0 = 0;
     p[5] = p[5] - 1;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 typedef struct {
     /* 0x00 */ u8 flags;
     /* 0x01 */ u8 pad01;
@@ -45,3 +45,4 @@ void func_80070A34(void) {
     }
     p->flags = 0;
 }
+

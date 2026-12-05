@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 extern void *D_8011FC10;
 extern u8 D_8011FC18[];
 extern s8 D_8011FC44;
@@ -70,3 +70,4 @@ void func_8006F4B4(void *arg0) {
     *(s16 *)(p18 + 0x24) = (s16) (((u32) (*(s16 *)(p18 + 0x1E) * scale2) >> 0xE) + off12);
     *(s16 *)(p18 + 0x26) = (s16) (((u32) (*(s16 *)(p18 + 0x20) * scale2) >> 0xE) + sp38);
 }
+

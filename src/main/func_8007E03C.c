@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 void func_8007E5D4(void);
 void func_80083560(u8 *, void *);
 void func_800B3BFC(s32 *);
@@ -46,3 +46,4 @@ void *func_8007E03C(s32 arg0) {
     func_80083560("OUT OF MEMORY", "n64HeapAlloc");
     return NULL;
 }
+

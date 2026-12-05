@@ -1,5 +1,5 @@
-#include "common_local_source_12884903167.h"
-
+#include "decompdecomp_sync_8a930deb67d269440fa4.h"
+#line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 typedef struct {
     f32 m0;
@@ -72,3 +72,4 @@ void func_800AF0C4(void *arg0, void *arg1, void *arg2) {
     (((Rec_func_800AF0C4_arg0 *) arg0)->m2C) = (f32) ((((Rec_func_800AF0C4_arg1 *) arg1)->m2C) * (((Rec_func_800AF0C4_arg2 *) arg2)->m2C));
     (((Rec_func_800AF0C4_arg0 *) arg0)->m3C) = 1.0f;
 }
+

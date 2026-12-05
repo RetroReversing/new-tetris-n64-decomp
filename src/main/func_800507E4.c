@@ -1,5 +1,5 @@
-#include "common_local_source_12884902049.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,3 +24,4 @@ void func_800507E4(void *arg0, s32 arg1) {
     *temp = 0;
     (*(s32 *)((s8 *)arg0 + 8)) = arg1;
 }
+

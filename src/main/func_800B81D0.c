@@ -1,5 +1,5 @@
-#include "common_local_source_12884903299.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 extern f64 D_800E1530[5];
 extern f64 D_800E1558;
 extern f64 D_800E1560;
@@ -30,3 +30,4 @@ f32 func_800B81D0(f32 arg0) {
     if (arg0 != arg0) { return D_800E1790[0]; }
     return D_800E1570;
 }
+

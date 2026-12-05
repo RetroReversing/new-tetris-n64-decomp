@@ -1,5 +1,5 @@
-#include "common_local_source_12884903012.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 void func_800A492C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
     if (arg1 < 0) { arg1 = 0; }
@@ -15,3 +15,4 @@ void func_800A492C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     *(s8 *)((s8 *)arg0 + 0x1D6) = arg3;
     *(s8 *)((s8 *)arg0 + 0x1D7) = arg4;
 }
+

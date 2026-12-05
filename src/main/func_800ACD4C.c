@@ -1,5 +1,5 @@
-#include "common_local_source_12884903137.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 void func_800ACD4C(void *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4)
 {
     register void *temp_v0;
@@ -11,3 +11,4 @@ void func_800ACD4C(void *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4)
         *(f32 *)((s8 *)temp_v0 + 0x18) = arg4;
     }
 }
+

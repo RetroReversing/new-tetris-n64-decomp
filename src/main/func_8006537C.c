@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 s32 func_80070860(s32, s32, s32);
 void func_8006537C(volatile unsigned int arg0, s32 arg1, s32 arg2)
 {
@@ -13,3 +13,4 @@ void func_8006537C(volatile unsigned int arg0, s32 arg1, s32 arg2)
   }
   while (var_s0 < 4);
 }
+

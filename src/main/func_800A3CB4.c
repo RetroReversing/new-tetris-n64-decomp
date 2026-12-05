@@ -1,5 +1,5 @@
-#include "common_local_source_12884902958.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_800598FC in MICROMACHINES64TURBO (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,3 +20,4 @@ void func_800B0140(s32, s32, f32);
 void func_800A3CB4(s32 arg0, s32 arg1, f32 arg2) {
     func_800B0140(arg0 + 0xC, arg1, arg2);
 }
+

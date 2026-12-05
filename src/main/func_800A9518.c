@@ -1,5 +1,5 @@
-#include "common_local_source_12884903069.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 extern u32 osGetCount(void);
 extern void func_800A9854(void *);
 
@@ -21,3 +21,4 @@ void func_800A9518(S9518 *arg0) {
         func_800A9854(arg0);
     }
 }
+

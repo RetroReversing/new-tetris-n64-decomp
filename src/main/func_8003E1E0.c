@@ -1,5 +1,5 @@
-#include "common_local_source_12884901925.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 void func_8003E1E0(s8 *arg0) {
     register s32 i;
     register s32 k;

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 typedef struct {
     s16 f0;
     u16 scale;
@@ -25,3 +25,4 @@ void func_80071100(s16 *arg0, s16 *arg1) {
     arg0[0] = p->off12 + t0;
     arg0[1] = p->off14 + t1;
 }
+

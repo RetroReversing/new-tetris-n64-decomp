@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 typedef struct S8009F3A8Record S8009F3A8Record;
 typedef struct S8009F3A8Root S8009F3A8Root;
 
@@ -44,3 +44,4 @@ void func_8009F3A8(S8009F3A8Root *arg0, u8 arg1, s32 arg2, f32 arg3, f32 arg4, f
     arg0->unk_130[arg1].unk_1C4 = 0;
     arg0->unk_130[arg1].unk_1C8 = arg9;
 }
+

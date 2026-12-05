@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -50,3 +50,4 @@ block_5:
         M2C_FIELD(temp_s0, u8 *, 6) = (u8) (M2C_FIELD(temp_s0, u8 *, 6) - 1);
     }
 }
+

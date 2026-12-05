@@ -1,5 +1,5 @@
-#include "common_local_source_12884902075.h"
-
+#include "decompdecomp_sync_65e8908e16a4388c1b32.h"
+#line 1 "func.c"
 s32 func_80060BD4(void *, s32, s32);
 void func_8006CF08(s32, s32);
 extern s32 D_801109F4;
@@ -23,3 +23,4 @@ void func_800518F0(void *arg0) {
         } while (var_s0 < (s32)(*(u8 *)((s8 *)arg0 + 5)));
     }
 }
+

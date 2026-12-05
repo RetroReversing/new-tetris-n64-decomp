@@ -1,5 +1,5 @@
-#include "common_local_source_12884903127.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 s32 find_char_index(u8 *str, u8 ch) {
     s32 i;
     i = 0;
@@ -10,3 +10,4 @@ s32 find_char_index(u8 *str, u8 ch) {
     if (*str != 0) return i;
     else return -1;
 }
+

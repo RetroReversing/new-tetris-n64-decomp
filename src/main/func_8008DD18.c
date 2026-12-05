@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 typedef s32 (*S_8008DD18_cb)(s32, s32, s32);
 
 void *func_8008DD18(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *arg4) {
@@ -118,3 +118,4 @@ void *func_8008DD18(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *arg4) {
     }
     return sp4C;
 }
+

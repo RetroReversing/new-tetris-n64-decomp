@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 struct UnkStruct_8011FB70 {
     /* 0x00 */ u8 pad[1];                             /* inferred */
     /* 0x01 */ char pad1[0x11];                     /* maybe part of unk0[0x12]? */
@@ -37,3 +37,5 @@ void func_80069EC0(void) {
         D_8011FB90->unk3[var_a1[1]].unk0 = 1;
     }
 }
+
+

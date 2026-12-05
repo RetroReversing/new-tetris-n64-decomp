@@ -1,5 +1,5 @@
-#include "common_local_source_12884902945.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 extern s32 D_80129370;
 #define F(o) (*(s32 *)((s8 *)&D_80129370 + (o)))
 void func_800A39FC(s32 arg0) {

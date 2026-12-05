@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 /* rewritten from target control flow and matched callee conventions */
 void func_8003E22C(u8 *, u8, u8);
 void func_8003E2C8(s8 *, u8);
@@ -52,3 +52,4 @@ s32 func_80040500(u8 arg0, u8 arg1) {
     func_800423F0(sp31);
     return 1;
 }
+

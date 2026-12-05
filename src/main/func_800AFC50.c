@@ -1,5 +1,5 @@
-#include "common_local_source_12884903173.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 void func_800B3BFC(s32, ...);
 extern char D_800E1190[];
 extern char D_800E1194[];
@@ -13,3 +13,4 @@ void func_800AFC50(void *a0_) {
     func_800B3BFC(D_800E11B8, (f64)*(f32 *)((s8 *)arg0 + 0xC), (f64)*(f32 *)((s8 *)arg0 + 0x10), (f64)*(f32 *)((s8 *)arg0 + 0x14));
     func_800B3BFC(D_800E11DC, (f64)*(f32 *)((s8 *)arg0 + 0x18), (f64)*(f32 *)((s8 *)arg0 + 0x1C), (f64)*(f32 *)((s8 *)arg0 + 0x20));
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_12884903354.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 extern void guAlignF(f32 *m, f32 a, f32 b, f32 c, f32 d);
 extern void guMtxF2L(f32 *m, s32 arg);
 

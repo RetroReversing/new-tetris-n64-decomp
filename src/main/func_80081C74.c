@@ -1,5 +1,5 @@
-#include "common_local_source_12884902771.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 typedef struct { s32 f0; s32 f4; s32 f8; } Unk;
 extern Unk D_800DEA5C;
 

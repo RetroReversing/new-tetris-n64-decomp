@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 f64 func_8008D128(f64 arg0, s32 *arg2) {
     f64 sp8;
 
@@ -28,3 +28,4 @@ if (sp8 >= 1.0) goto __repair_rows;
     }
     return (arg0 > 0.0) ? sp8 : -sp8;
 }
+

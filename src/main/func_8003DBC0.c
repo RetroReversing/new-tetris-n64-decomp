@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 s32 func_80066D8C();
 extern void *D_8011FB70;
 
@@ -34,3 +34,4 @@ u8 func_8003DBC0(s32 arg0, s8 arg1, s32 arg2) {
     }
     return sp2C;
 }
+

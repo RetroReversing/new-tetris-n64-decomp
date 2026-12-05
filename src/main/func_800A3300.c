@@ -1,5 +1,5 @@
-#include "common_local_source_12884902926.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 extern f64 D_800E0908;
 
 void func_800A3300(void *arg0, void *arg1) {
@@ -17,3 +17,4 @@ void func_800A3300(void *arg0, void *arg1) {
         (*(s16 *)((s8 *)(p) + (6))) = (s16) (*(s8 *)((s8 *)(arg1) + (3)));
     }
 }
+

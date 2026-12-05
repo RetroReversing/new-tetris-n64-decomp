@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 s32 func_8007240C(u8, s32);
 s32 func_80072494(u8);
 s32 func_800724C0(u8, s32);
@@ -21,3 +21,4 @@ void func_80072610(u8 arg0) {
     if (i != count)
         func_8007240C(arg0, i);
 }
+

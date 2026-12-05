@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 s32 coss(u16);
 s32 sins(u16);
 void func_80075700(void *, s32, s32, s32);

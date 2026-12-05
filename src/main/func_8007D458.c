@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 extern f32 D_800DDFC8;
 extern f64 D_800DDFD0;
 extern f64 D_800DDFD8;
@@ -22,3 +22,4 @@ void func_8007D458(void *arg0) {
 if (spC < *(s32 *)((s8 *)arg0 + 0xC0)) goto __repair_rows;
     }
 }
+

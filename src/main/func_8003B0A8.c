@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 s32 osSendMesg(void *, void *, s32);
 extern s32 D_800E1F10;
 
@@ -38,3 +38,4 @@ void func_8003B0A8(S_arg0 *arg0, u8 *arg1) {
         osSendMesg((u8 *)arg0 + 0x1C8, (u8 *)arg0 + 0x2560, 0);
     }
 }
+

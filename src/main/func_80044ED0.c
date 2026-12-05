@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 void func_800446AC();
 void func_8005BBFC();
@@ -57,3 +57,4 @@ void func_80044ED0(void) {
     func_80047C58(temp_s0 + 0x84);
     func_8005BE40(D_800E20C0);
 }
+

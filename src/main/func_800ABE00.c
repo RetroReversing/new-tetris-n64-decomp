@@ -1,5 +1,5 @@
-#include "common_local_source_12884903121.h"
-
+#include "decompdecomp_sync_dfbe1a8dfe26ea8ffcb0.h"
+#line 1 "func.c"
 typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 

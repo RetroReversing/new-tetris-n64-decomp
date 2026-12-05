@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 typedef struct {
     s16 f0;
     s16 f2;
@@ -26,3 +26,4 @@ void func_80070FD8(s16 *arg0, s16 *arg1, s32 arg2) {
     arg0[1] = p->off10 + t1;
     arg0[2] = 0;
 }
+

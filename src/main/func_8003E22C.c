@@ -1,5 +1,5 @@
-#include "common_local_source_12884901926.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 struct R { char pad[9]; struct { u8 m0; char p1[2]; } e[1]; };
 void func_8003E22C(u8 *arg0, u8 arg1, u8 arg2) {
     register u8 i = 0;

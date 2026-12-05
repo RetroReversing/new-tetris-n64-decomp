@@ -1,5 +1,5 @@
-#include "common_local_source_12884903143.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 typedef struct particle {
     u8 pad0[4];
     f32 f4;

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 typedef struct S_D_8011FB70 {
     u8 unk_0[0xA];
     u8 unk_A;
@@ -37,3 +37,4 @@ s32 func_8004172C(s8 arg0, s8 arg1, s8 arg2) {
     }
     return 1;
 }
+

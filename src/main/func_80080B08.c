@@ -1,5 +1,5 @@
-#include "common_local_source_12884902745.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 s32 func_80080B08(u8 *arg0)
 {
   register s32 var_a1;
@@ -29,3 +29,4 @@ s32 func_80080B08(u8 *arg0)
     return var_a1;
   }
 }
+

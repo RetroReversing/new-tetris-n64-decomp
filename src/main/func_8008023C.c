@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 extern char D_800DE9B4[];
 extern char D_800DE9CC[];
 void func_8004A5A0(s32, s32, s32);
@@ -55,3 +55,4 @@ loop_5:
 block_16:
     return 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_12884902705.h"
-
+#include "decompdecomp_sync_3213dd259bd854e8eb28.h"
+#line 1 "func.c"
 extern void *D_800D3190;
 s32 func_8007E45C(void)
 {
@@ -19,3 +19,5 @@ s32 func_8007E45C(void)
   }
   return sp0;
 }
+
+

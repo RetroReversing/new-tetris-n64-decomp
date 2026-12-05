@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 extern u8 D_80110A00[];
 extern u8 D_8011EF20;
 extern char D_800DCCEC[];
@@ -74,3 +74,4 @@ void func_80052570(void) {
     base[0] = 3;
     func_800B3BFC(D_800DCD78);
 }
+

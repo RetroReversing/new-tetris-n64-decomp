@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 /* identical to func_80054588 (matched), with its names changed by decompdecomp */
 s32 func_80053F40();
 s32 func_80069F10();
@@ -25,3 +25,4 @@ void func_8005464C(s32 arg0, void *arg1)
         func_80053F40(arg0 + 0x6840, 0);
     }
 }
+

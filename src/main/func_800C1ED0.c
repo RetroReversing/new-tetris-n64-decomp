@@ -1,5 +1,5 @@
-#include "common_local_source_12884903459.h"
-
+#include "decompdecomp_sync_8a930deb67d269440fa4.h"
+#line 1 "func.c"
 typedef struct { u8 p0, p1, f2, p3, f4, f5, f6, p7; } UnkRec;
 typedef struct { s16 f0; u8 f2; u8 f3; } OutRec;
 extern UnkRec D_8012F790[];

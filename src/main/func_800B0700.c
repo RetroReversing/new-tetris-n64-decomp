@@ -1,5 +1,5 @@
-#include "common_local_source_12884903189.h"
-
+#include "decompdecomp_sync_09ca221c940d329adefd.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec;
 f32 func_800AFF04(void *, void *);
 
@@ -30,3 +30,4 @@ void func_800B0700(void *arg0, void *arg1, void *arg2, void *arg3) {
     *(f32 *)((s8 *)arg0 + 0x2C) = -((Vec *)arg1)->z;
     *(f32 *)((s8 *)arg0 + 0x3C) = temp_fv0;
 }
+

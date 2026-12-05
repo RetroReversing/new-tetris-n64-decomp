@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 void func_80065A0C(void *arg0, u32 arg1) {
     if (*(u8 *)((s8 *)arg0 + 0x1A) != 0) {
         if (*(u8 *)((s8 *)arg0 + 0x1A) < arg1) {
@@ -14,3 +14,4 @@ void func_80065A0C(void *arg0, u32 arg1) {
         *(u8 *)((s8 *)arg0 + 0x1A) -= arg1;
     }
 }
+

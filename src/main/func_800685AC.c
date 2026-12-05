@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 typedef struct { u8 b[4]; } U4;
 typedef struct { s16 a, b; } H4;
 extern void *D_800D0110[];
@@ -46,3 +46,4 @@ void func_800685AC(u8 *arg0, void *arg1, void *arg2, u8 arg3) {
     *(s16 *)((s8 *)arg0 + 0x14) = (s16)(((s32)*(u16 *)((s8 *)arg1 + 0xC) - (s32)*(u16 *)((s8 *)arg1 + 0xA)) / 20);
     func_80068158((s8 *)arg0 + 0x518, arg2);
 }
+

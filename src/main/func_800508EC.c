@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 void *func_8007E03C(s32);
 void func_8007E328(void *);
 
@@ -37,3 +37,4 @@ void func_800508EC(A *arg0, B *arg1) {
         } while (var_s2 > 0);
     }
 }
+

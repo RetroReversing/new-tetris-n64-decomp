@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 /* identical to func_80077818 (matched), with its names changed by decompdecomp */
 s32 func_80059048();
 extern u8 D_800D2CD0[];
@@ -24,3 +24,4 @@ void func_80077960(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, u8 *arg4, s32 arg5, s
     }
   }
 }
+

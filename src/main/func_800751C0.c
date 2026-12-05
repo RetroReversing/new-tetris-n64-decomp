@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#line 1 "func.c"
 typedef struct {
     u32 m0;
     u8 *m4;
@@ -21,3 +21,4 @@ void func_800751C0(void) {
     temp_a0 = temp_a0 + 1;
     D_800E20C0 = temp_a0;
 }
+
