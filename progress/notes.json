@@ -8598,15 +8598,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:bd4110abd57e0d6dbb799dba0b79271e979bf6bc5be21896b4705029e58f5259:410fc77ff54d66286825e88081c22a6e833e8f4dec1006ab1e2f3ed743841530"
  },
  {
-  "function": "func_80077408",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 8; 24 differing rows (22 register, 2 reordered; advisory).\nTarget: nop\nCandidate: sw $zero, 0x24($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s0, 0x18($sp)\n  = jal func_8004A34C\no T: nop | C: sw $zero, 0x24($sp)\n  = lui $a0, %hi(D_00273A00)\n  = lw $a1, 0x2c($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nFull rewrite from m2c draft fixed signatures, s16 fields, (u32) casts for multu, ((arg0+4)+(i*2)) addressing, -= 1 inner decrement, while(++i). Score 1231 -> 110: 130/130 insns, no structural diffs. Remaining 22 rows are register-only ($t5/$t9 swap). No gain from index reorder, pointer-cast address forms, ++/+= variants, unused locals, local repair families, or flag variants. Twin func_80077610 is 100% similar, same 1231.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795917208.464858,
-  "score_before": 1231,
-  "score_after": 110,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:bd4110abd57e0d6dbb799dba0b79271e979bf6bc5be21896b4705029e58f5259:5bbcbf3f4605caab1f15a7e2761d7d101d5b26ee967d6d9382acad782d72909f"
- },
- {
   "function": "func_8006EA40",
   "text": "Matched with one shared `register s16 temp_a1;` reused across all four blocks. The m2c draft's four separate s16 locals spilled to 6($sp) with sh/lh; register + reuse kept the value in $a1 with the target's sll/or/sra/or sign-extension. Repair category: temporaries.",
   "by": "opencode-hy4-flash-free-1",
@@ -13217,5 +13208,14 @@
   "score_before": 1231,
   "score_after": 110,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:bd4110abd57e0d6dbb799dba0b79271e979bf6bc5be21896b4705029e58f5259:2d26452156bbe1a44ecaa4763e79c98149ed0384fe7f0ca55b14d2d7d3b06f38"
+ },
+ {
+  "function": "func_80077408",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 8; 24 differing rows (22 register, 2 reordered; advisory).\nTarget: nop\nCandidate: sw $zero, 0x24($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s0, 0x18($sp)\n  = jal func_8004A34C\no T: nop | C: sw $zero, 0x24($sp)\n  = lui $a0, %hi(D_00273A00)\n  = lw $a1, 0x2c($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nFull rewrite from m2c draft fixed signatures, s16 fields, (u32) casts for multu, ((arg0+4)+(i*2)) addressing, -= 1 inner decrement, while(++i). Score 1231 -> 110: 130/130 insns, no structural diffs. Remaining 22 rows are register-only ($t5/$t9 swap). No gain from index reorder, pointer-cast address forms, ++/+= variants, unused locals, local repair families, or flag variants. Twin func_80077610 is 100% similar, same 1231.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795917208.464858,
+  "score_before": 1231,
+  "score_after": 110,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:bd4110abd57e0d6dbb799dba0b79271e979bf6bc5be21896b4705029e58f5259:5bbcbf3f4605caab1f15a7e2761d7d101d5b26ee967d6d9382acad782d72909f"
  }
 ]
