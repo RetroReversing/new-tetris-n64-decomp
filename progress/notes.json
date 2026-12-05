@@ -8749,15 +8749,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:bd4110abd57e0d6dbb799dba0b79271e979bf6bc5be21896b4705029e58f5259:b1621ab59b6e7f3f02128c8c8acdb3adb504b7c4401439ef7bf4d2a5c2e5113a"
  },
  {
-  "function": "func_8006BA24",
-  "text": "Best 685 (rev bd1d5b11b0999107d3e3). Diff is almost entirely register allocation: target has two extra insns at start of `if (unk_00==0)` block \u2014 `lw $t0,0x38($sp); addiu $t6,$zero,-0x100` \u2014 then `sb $zero,1($t0)`, filling the first load's delay slot with -0x100. Candidate reuses cached $t8 for that sb and computes -0x100 one load later; all 55 other register diffs cascade from this. Compiler flags confirmed correct (search_flags: -O1 best; -O2/-O3 = 16157). Tried: `s32 base = -0x100;` local at block top -> 800 (IDO spills it: `sw $t0,0x28($sp)`); `register s32 base = -0x100;` -> 941 (uses $s3, frame shifts). try_local_repairs temporary_hoist variants -> 815/885/1295 (all worse). Also tried literal/shift forms of unk_06 earlier (800/1350). Pointer warning on func_80070860 call (illegal pointer+int) may indicate a different original cast, untested.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795921536.301327,
-  "score_before": 685,
-  "score_after": 685,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:1022eb34c49f59f5a06b8f69abca09309977ee0427a72933655e4ec6c07b619e"
- },
- {
   "function": "func_80051CB0",
   "text": "Matched (160 insns, byte-identical, ido-5.3 -O1). Key was CFG shape, not expressions: outer `if (field0 == 1) return;`, inner `if (field1 == 1) return;` near the end, and the ENTIRE tail (func_800763EC through func_80051464) nested inside `if (field3 == 0) { ... }`. Nested-if m2c draft scored 600; only these block-structure changes were needed. arg0 is s32* with byte-field accesses via M2C_FIELD; D_80110A00/GameState.",
   "by": "opencode-hy4-flash-free-1",
@@ -11836,15 +11827,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:90d3ce712a98f154dcba922692ab2694758ec4d04c0335286cb734663d70ef1f"
  },
  {
-  "function": "func_8006BA24",
-  "text": "Near-match score 5: 154/154 insns, only `addu $s2,$t1,$t7` (target) vs `addu $s2,$t7,$t1` at var_s2 address computation (line 47, base D_8011FBD0 + ((unk_02*0xA)+unk_03)*4 + 4). Tried this session: operand swaps, <<2 vs *4, temp locals for base/offset, declaration reorders, pointer/s32/u32/f32 casts, array-index form \u2014 all stay 5; ido-7.1 same; project flags best (search_flags). This looks like an invariant IDO operand-order quirk.\noperator order, temp staging, declaration order, pointer types, <<2, array index, ido-7.1\nscore stays 5 with one addu operand-order row",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796031351.342175,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1022eb34c49f59f5a06b8f69abca09309977ee0427a72933655e4ec6c07b619e"
- },
- {
   "function": "func_800455BC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Score-5 near-match sharing func_80045190's exact blocker: `(field@0xF8 * 4 + temp_s2) & 0xFFFF` emits `addu $s3,$t4,$s2` but target wants `addu $s3,$s2,$t4`. Prior 60 patches/9 repairs on this and the sibling function found no spelling that flips the operand order; u16 temp_s2 already register-allocated. Inputs changed since some notes; recheck baseline before relying on register names.",
   "by": "opencode-hy4-flash-free-1",
@@ -13217,5 +13199,23 @@
   "created_at": 1796493463.551223,
   "score_before": 20807,
   "score_after": 5809
+ },
+ {
+  "function": "func_8006BA24",
+  "text": "Best 685 (rev bd1d5b11b0999107d3e3). Diff is almost entirely register allocation: target has two extra insns at start of `if (unk_00==0)` block \u2014 `lw $t0,0x38($sp); addiu $t6,$zero,-0x100` \u2014 then `sb $zero,1($t0)`, filling the first load's delay slot with -0x100. Candidate reuses cached $t8 for that sb and computes -0x100 one load later; all 55 other register diffs cascade from this. Compiler flags confirmed correct (search_flags: -O1 best; -O2/-O3 = 16157). Tried: `s32 base = -0x100;` local at block top -> 800 (IDO spills it: `sw $t0,0x28($sp)`); `register s32 base = -0x100;` -> 941 (uses $s3, frame shifts). try_local_repairs temporary_hoist variants -> 815/885/1295 (all worse). Also tried literal/shift forms of unk_06 earlier (800/1350). Pointer warning on func_80070860 call (illegal pointer+int) may indicate a different original cast, untested.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795921536.301327,
+  "score_before": 685,
+  "score_after": 685,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:1022eb34c49f59f5a06b8f69abca09309977ee0427a72933655e4ec6c07b619e"
+ },
+ {
+  "function": "func_8006BA24",
+  "text": "Near-match score 5: 154/154 insns, only `addu $s2,$t1,$t7` (target) vs `addu $s2,$t7,$t1` at var_s2 address computation (line 47, base D_8011FBD0 + ((unk_02*0xA)+unk_03)*4 + 4). Tried this session: operand swaps, <<2 vs *4, temp locals for base/offset, declaration reorders, pointer/s32/u32/f32 casts, array-index form \u2014 all stay 5; ido-7.1 same; project flags best (search_flags). This looks like an invariant IDO operand-order quirk.\noperator order, temp staging, declaration order, pointer types, <<2, array index, ido-7.1\nscore stays 5 with one addu operand-order row",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796031351.342175,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1022eb34c49f59f5a06b8f69abca09309977ee0427a72933655e4ec6c07b619e"
  }
 ]

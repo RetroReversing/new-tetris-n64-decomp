@@ -1,6 +1,7 @@
 void func_80070860(void *, void *, int);
 extern u8 D_800CFFFC[];
-extern s32 D_8011FBD0;
+struct Table { s32 state; void *entries[1]; };
+extern struct Table *D_8011FBD0;
 void func_8006BA24(S_func_8006BA24_arg0 *arg0, s16 arg1, s32 arg2)
 {
   register s32 var_s0;
@@ -44,7 +45,7 @@ void func_8006BA24(S_func_8006BA24_arg0 *arg0, s16 arg1, s32 arg2)
     arg0->unk_0F = arg0->unk_04;
     arg0->unk_11 = 1;
     arg0->unk_13 = 0;
-    var_s2 = (void **) ((((s8 *) D_8011FBD0) + (((arg0->unk_02 * 0xA) + ((0, arg0))->unk_03) * 4)) + 4);
+    var_s2 = &D_8011FBD0->entries[arg0->unk_03 + (arg0->unk_02 * 0xA)];
     var_s0 = arg0->unk_03;
     if (arg0->unk_04 >= var_s0)
     {
