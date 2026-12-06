@@ -20,7 +20,7 @@ void * func_800B1B64(s32); /* matched callee */
 extern u16 D_800D9190;
 extern s32 D_800D9194;
 
-void func_800B1BFC(void **arg0, M2C_UNK arg1, s32 arg2, u16 arg3, u16 arg4, f32 arg5, f32 arg6, u16 arg7, u16 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12) {
+void func_800B1BFC(void **arg0, s32 arg1, void *arg2, u16 arg3, u16 arg4, f32 arg5, f32 arg6, u16 arg7, u16 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12) {
     s32 unset_lo;
     u16 spEC;
     u16 spEA;
@@ -145,7 +145,7 @@ void func_800B1BFC(void **arg0, M2C_UNK arg1, s32 arg2, u16 arg3, u16 arg4, f32 
             temp_s0_4 = temp_s0_3 + 8;
             temp_s0_5 = temp_s0_4 + 8;
             temp_s0_6 = temp_s0_5 + 8;
-            M2C_FIELD(var_s0, s32 *, 4) = (s32) ((var_a1 * var_t4 * 2) + arg2);
+            M2C_FIELD(var_s0, s32 *, 4) = (s32) ((var_a1 * var_t4 * 2) + (s32) arg2);
             temp_s0_7 = temp_s0_6 + 8;
             M2C_FIELD(var_s0, s32 *, 8) = (s32) (((D_800D9194 & 7) << 0x15) | 0xF5000000 | 0x100000 | temp_s6);
             M2C_FIELD(temp_s0_3, s32 *, 4) = 0x07080200;
@@ -192,7 +192,7 @@ void func_800B1BFC(void **arg0, M2C_UNK arg1, s32 arg2, u16 arg3, u16 arg4, f32 
         spE8 += var_t7;
         M2C_FIELD(var_s0, s32 *, 0) = (s32) (((D_800D9194 & 7) << 0x15) | 0xFD000000 | 0x100000 | (temp_a0_2 & 0xFFF));
         temp_s0_14 = temp_s0_13 + 8;
-        M2C_FIELD(var_s0, s32 *, 4) = (s32) ((var_s5 * (unset_lo & 0xFFFF) * 2) + arg2);
+        M2C_FIELD(var_s0, s32 *, 4) = (s32) ((var_s5 * (unset_lo & 0xFFFF) * 2) + (s32) arg2);
         temp_s6_2 = (((s32) ((sp80 * 2) + 7) >> 3) & 0x1FF) << 9;
         temp_t2 = ((temp_a0_2 * 4) & 0xFFF) << 0xC;
         M2C_FIELD(temp_s0_13, s32 *, 4) = 0x07080200;

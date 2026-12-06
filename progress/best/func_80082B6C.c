@@ -29,8 +29,8 @@ s32 func_80082B6C(u8 *arg0, s32 arg1, u8 *arg2, s32 *arg3) {
     u32 var_t3;
     u8 *var_t1;
     u8 *var_t3_2;
-    u8 temp_t2;
-    u8 temp_t7;
+    s32 temp_t2 ;
+    s32 temp_t7 ;
     u8 temp_t7_2;
     u8 temp_t7_3;
     u8 temp_t8;
@@ -49,8 +49,8 @@ s32 func_80082B6C(u8 *arg0, s32 arg1, u8 *arg2, s32 *arg3) {
 
     /* Flowgraph is not reducible, falling back to gotos-only mode. */
     spC = arg0 + arg1;
-    var_t1 = arg0;
     sp8 = *arg3 + arg2;
+    var_t1 = arg0;
     *arg3 = 0;
     var_t0 = arg2;
     if ((s32) *var_t1 < 0x12) {
@@ -305,10 +305,11 @@ block_56:
     *arg3 = var_t0 - arg2;
     return -7;
 block_57:
-    *arg3 = var_t0 - arg2;
     if ((s32)var_t1 != (s32)spC) {
+        *arg3 = var_t0 - arg2;
         goto block_59;
     }
+    *arg3 = var_t0 - arg2;
     var_t4 = 0;
     goto block_63;
 block_59:

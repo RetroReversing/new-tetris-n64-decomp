@@ -122,8 +122,8 @@ do {
                 (((Rec_func_800A5F00_temp_v1_3 *) temp_v1_3)->m38) = (f32) ((((Rec_func_800A5F00_temp_v1_2 *) temp_v1_2)->mF8) + (((Rec_func_800A5F00_arg1 *) arg1)->m8));
                 (((Rec_func_800A5F00_temp_v1_3 *) temp_v1_3)->m34) = (f32) ((((Rec_func_800A5F00_temp_v1_2 *) temp_v1_2)->mF4) + (((Rec_func_800A5F00_arg1 *) arg1)->m4));
                 (((Rec_func_800A5F00_temp_v1_3 *) temp_v1_3)->m30) = (f32) ((((Rec_func_800A5F00_temp_v1_2 *) temp_v1_2)->mF0) + (((Rec_func_800A5F00_arg1 *) arg1)->m0));
-                (((Rec_func_800A5F00_temp_v1_5 *) temp_v1_5)->m34) = (f32) ((((Rec_func_800A5F00_temp_v1_4 *) temp_v1_2)->mB4) + ((((Rec_func_800A5F00_arg1 *) arg1)->m4) * 16.0f));
                 (((Rec_func_800A5F00_temp_v1_5 *) (temp_v1_5 = temp_v1_2 + 0x80))->m30) = (f32) ((((Rec_func_800A5F00_temp_v1_4 *) temp_v1_2)->mB0) + ((((Rec_func_800A5F00_arg1 *) arg1)->m0) * 16.0f));
+                (((Rec_func_800A5F00_temp_v1_5 *) temp_v1_5)->m34) = (f32) ((((Rec_func_800A5F00_temp_v1_4 *) temp_v1_2)->mB4) + ((((Rec_func_800A5F00_arg1 *) arg1)->m4) * 16.0f));
                 temp_v1_2 = (((Rec_func_800A5F00_var_v0 *) var_v0)->mC);
                 (((Rec_func_800A5F00_temp_v1_5 *) temp_v1_5)->m38) = (f32) ((((Rec_func_800A5F00_temp_v1_5 *) temp_v1_5)->m38) + ((((Rec_func_800A5F00_arg1 *) arg1)->m8) * 16.0f));
 } while (0);
@@ -138,15 +138,17 @@ block_5:
                 var_a3 += 2;
                 if ((((Rec_func_800A5F00_var_v0 *) var_v0)->m0) & 2) {
                     temp_v1_7 = temp_v1_2 + 0xC0;
-                    temp_v1_2 = (((Rec_func_800A5F00_var_v0 *) var_v0)->mC);
-                    (((Rec_func_800A5F00_temp_v1_7 *) temp_v1_7)->m38) = (f32) ((((Rec_func_800A5F00_temp_v1_7 *) temp_v1_7)->m38) + (((Rec_func_800A5F00_arg1 *) arg1)->m8));
+                    temp_v1_2 = (((Rec_func_800A5F00_var_v0 *) var_v0)->mC); do { } while (0);
                     (((Rec_func_800A5F00_temp_v1_7 *) temp_v1_7)->m30) = (f32) ((((Rec_func_800A5F00_temp_v1_6 *) temp_v1_2)->mF0) + (((Rec_func_800A5F00_arg1 *) arg1)->m0));
+                    (((Rec_func_800A5F00_temp_v1_7 *) temp_v1_7)->m38) = (f32) ((((Rec_func_800A5F00_temp_v1_7 *) temp_v1_7)->m38) + (((Rec_func_800A5F00_arg1 *) arg1)->m8));
                     (((Rec_func_800A5F00_temp_v1_7 *) temp_v1_7)->m34) = (f32) ((((Rec_func_800A5F00_temp_v1_6 *) temp_v1_2)->mF4) + (((Rec_func_800A5F00_arg1 *) arg1)->m4));
                     temp_v1_8 = (((Rec_func_800A5F00_var_v0 *) var_v0)->mC);
                     temp_v1_9 = temp_v1_8 + 0x80;
                     (((Rec_func_800A5F00_temp_v1_9 *) temp_v1_9)->m34) = (f32) ((((Rec_func_800A5F00_temp_v1_8 *) temp_v1_8)->mB4) + ((((Rec_func_800A5F00_arg1 *) arg1)->m4) * 16.0f));
-                    (((Rec_func_800A5F00_temp_v1_9 *) temp_v1_9)->m30) = (f32) ((((Rec_func_800A5F00_temp_v1_8 *) temp_v1_8)->mB0) + ((((Rec_func_800A5F00_arg1 *) arg1)->m0) * 16.0f));
-                    (((Rec_func_800A5F00_temp_v1_9 *) temp_v1_9)->m38) = (f32) ((((Rec_func_800A5F00_temp_v1_9 *) temp_v1_9)->m38) + ((((Rec_func_800A5F00_arg1 *) arg1)->m8) * 16.0f));
+                    { void *m = temp_v1_9;
+                    (((Rec_func_800A5F00_temp_v1_9 *) m)->m30) = (f32) ((((Rec_func_800A5F00_temp_v1_8 *) temp_v1_8)->mB0) + ((((Rec_func_800A5F00_arg1 *) arg1)->m0) * 16.0f));
+                    (((Rec_func_800A5F00_temp_v1_9 *) m)->m38) = (f32) ((((Rec_func_800A5F00_temp_v1_9 *) m)->m38) + ((((Rec_func_800A5F00_arg1 *) arg1)->m8) * 16.0f));
+                    }
                 }
                 temp_v0 = var_v0 + 0x40;
                 if ((((Rec_func_800A5F00_var_v0 *) var_v0)->m40) & 2) {

@@ -171,11 +171,9 @@ loop_42:
                     } while (sp34 >= sp38);
                 }
                 sp2C = (D_8011FCF0 + (sp38 * 0x18)) + 0xFFC;
-                sp34 = 0;
-                do {
+                for (sp34 = 0; sp34 < 8; sp34++) {
                     *(sp2C + sp34) = *(arg0 + sp34);
-                    sp34 = sp34 + 1;
-                } while (sp34 < 8);
+                }
                 *(sp2C + sp34) = 0;
                 M2C_FIELD(sp2C, u8 *, 0xA) = (u8) M2C_FIELD(arg0, u8 *, 9);
                 M2C_FIELD(sp2C, u8 *, 0xB) = (u8) M2C_FIELD(arg0, u8 *, 0xA);
@@ -241,11 +239,9 @@ loop_61:
                     } while (sp34 >= sp38);
                 }
                 sp2C = (D_8011FCF0 + (sp38 * 0x18)) + 0xF84;
-                sp34 = 0;
-                do {
+                for (sp34 = 0; sp34 < 8; sp34++) {
                     *(sp2C + sp34) = *(arg0 + sp34);
-                    sp34 = sp34 + 1;
-                } while (sp34 < 8);
+                }
                 *(sp2C + sp34) = 0;
                 M2C_FIELD(sp2C, u8 *, 0xA) = (u8) M2C_FIELD(arg0, u8 *, 9);
                 M2C_FIELD(sp2C, u8 *, 0xB) = (u8) M2C_FIELD(arg0, u8 *, 0xA);

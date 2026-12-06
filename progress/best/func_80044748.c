@@ -113,8 +113,7 @@ void func_80044748(void) {
     var_s1 = (0xC8 - (func_80077D88(temp_s0 + 0xC, &sp58) / 2)) & 0xFFFF;
     func_80077960(D_800E20C0, temp_s0 + 0xC, var_s1, 0xFA, &sp58, 0xFF, 0xFF, 0xFF, (s32) D_800E1F6E);
     if (M2C_FIELD(temp_s0, u8 *, 0) == 0) {
-        temp_s6 = M2C_FIELD(temp_s0, u16 *, 0x80);
-        temp_s7 = ((M2C_FIELD(temp_s0, s16 *, 0xF8) * 4) + temp_s6) & 0xFFFF;
+        temp_s7 = ((M2C_FIELD(temp_s0, s16 *, 0xF8) * 4) + (temp_s6 = M2C_FIELD(temp_s0, u16 *, 0x80))) & 0xFFFF;
         var_s1 = 0x82;
         sprintf(&sp58, D_800DB4D0);
         func_80077960(D_800E20C0, temp_s0 + 0xC, var_s1, 0x10A, &sp58, 0x7F, 0x7F, 0xFF, 0xFF);

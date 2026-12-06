@@ -38,10 +38,10 @@ void func_800BDF60(s32 arg1, s32 arg2, s32 arg3) {
     s32 var_t8;
     s32 var_t9;
     s8 temp_t6;
-    u8 temp_v0;
-    u8 temp_v0_3;
-    u8 temp_v0_4;
-    u8 temp_v0_8;
+    s32 temp_v0 ;
+    s32 temp_v0_3 ;
+    s32 temp_v0_4 ;
+    s32 temp_v0_8 ;
     s32 temp_t6_11;
     s32 temp_t6_2;
     s32 temp_t6_5;
@@ -87,7 +87,8 @@ void func_800BDF60(s32 arg1, s32 arg2, s32 arg3) {
         case 0x64:
         case 0x69:
             temp_v0 = M2C_FIELD(saved_reg_s0, u8 *, 0x34);
-            if (temp_v0 == 0x6C) {
+            temp_a0 = 0x6C;
+            if (temp_v0 == temp_a0) {
                 temp_t6_2 = ((s32) (*(s32 *)temp_a2 + 3) & ~3) + 4;
                 *(s32 *)temp_a2 = temp_t6_2;
                 temp_t7_2 = M2C_FIELD(temp_t6_2, s32 *, -4);
@@ -105,7 +106,8 @@ void func_800BDF60(s32 arg1, s32 arg2, s32 arg3) {
                 M2C_FIELD(saved_reg_s0, s32 *, 0) = (s32) (temp_t6_3 >> 0x1F);
                 M2C_FIELD(saved_reg_s0, s32 *, 4) = temp_t6_3;
             }
-            if (M2C_FIELD(saved_reg_s0, u8 *, 0x34) == 0x68) {
+            temp_a0 = 0x68;
+            if (M2C_FIELD(saved_reg_s0, u8 *, 0x34) == temp_a0) {
                 temp_t7_3 = M2C_FIELD(saved_reg_s0, s32 *, 4);
                 M2C_FIELD(saved_reg_s0, s32 *, 0) = (s32) ((s16) temp_t7_3 >> 0x1F);
                 M2C_FIELD(saved_reg_s0, s32 *, 4) = (s32) (s16) temp_t7_3;
@@ -136,7 +138,8 @@ block_17:
         case 0x75:
         case 0x78:
             temp_v0_3 = M2C_FIELD(saved_reg_s0, u8 *, 0x34);
-            if (temp_v0_3 == 0x6C) {
+            temp_a0 = 0x6C;
+            if (temp_v0_3 == temp_a0) {
                 temp_t7_4 = ((s32) (*(s32 *)temp_a2 + 3) & ~3) + 4;
                 *(s32 *)temp_a2 = temp_t7_4;
                 temp_t8 = M2C_FIELD(temp_t7_4, s32 *, -4);

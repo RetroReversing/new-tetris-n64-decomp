@@ -395,10 +395,10 @@ void func_8004AD7C(void) {
     s32 temp_t9_7;
     s32 temp_t9_8;
     s32 temp_t9_9;
-    u8 temp_t2_2;
-    u8 temp_t3_2;
-    u8 temp_t4_2;
-    u8 temp_t9;
+    s32 temp_t2_2 ;
+    s32 temp_t3_2 ;
+    s32 temp_t4_2 ;
+    s32 temp_t9 ;
 
     temp_f8 = D_800CFEB8 + D_800CFEBC;
     D_800CFEB8 = temp_f8;

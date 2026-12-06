@@ -56,11 +56,11 @@ s32 func_80089030(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(*(s32 *)(M2C_FIELD(arg0, s32 *, 0x350) + (sp2E * 4)), s32 *, 0xC) = (s32) sp64;
     *(s32 *)*(s32 *)(M2C_FIELD(arg0, s32 *, 0x350) + (sp2E * 4)) = arg2;
     M2C_FIELD(*(s32 *)(M2C_FIELD(arg0, s32 *, 0x350) + (sp2E * 4)), s32 *, 4) = sp68;
+    sp4C = sp68;
     arg2 = arg2 + sp68;
+    sp4C = sp68 - 1;
     arg2 = (arg2 + 0xF) & ~0xF;
     sp44 = (sp65 * 0x10) + arg1;
-    sp4C = sp68;
-    sp4C = sp68 - 1;
     sp40 = *(s32 *)*(s32 *)(M2C_FIELD(arg0, s32 *, 0x350) + (sp2E * 4));
     if (sp68 != 0) {
         do {
@@ -135,8 +135,8 @@ loop_6:
                             }
                         } else {
                             sp34 = *(s32 *)(M2C_FIELD(arg0, s32 *, 0x18) + (M2C_FIELD(arg0, s32 *, 0x80) * 0x14));
-                            sp48 = 0;
                             sp38 = *(s32 *)(M2C_FIELD(arg0, s32 *, 0x18) + (M2C_FIELD(arg0, s32 *, 0x80) * 0x14));
+                            sp48 = 0;
                             do {
                                 sp34[(sp48 + sp50) * 2] = 0;
                                 sp48 = sp48 + 1;
@@ -195,10 +195,10 @@ loop_6:
                     M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x18) + (M2C_FIELD(arg0, s32 *, 0x80) * 4)), s32 *, 0x630) = sp50;
                     M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x18) + (M2C_FIELD(arg0, s32 *, 0x80) * 0x14)), s8 *, 8) = 2;
                     M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x18) + (M2C_FIELD(arg0, s32 *, 0x80) * 0x14)), s8 *, 9) = 1;
-                    sp44 = sp3C;
-                    arg2 = arg2 + sp50;
-                    arg2 = (arg2 + 0x1F) & ~0xF;
                     sp30 = sp50;
+                    arg2 = arg2 + sp50;
+                    sp44 = sp3C;
+                    arg2 = (arg2 + 0x1F) & ~0xF;
                     sp40 = *(s32 *)(M2C_FIELD(arg0, s32 *, 0x18) + (M2C_FIELD(arg0, s32 *, 0x80) * 0x14));
                     if (sp5C & 4) {
                         sp40 = *(s32 *)(M2C_FIELD(arg0, s32 *, 0x18) + (M2C_FIELD(arg0, s32 *, 0x80) * 0x14));

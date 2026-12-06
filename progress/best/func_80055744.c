@@ -111,12 +111,13 @@ void func_80055744(void) {
     s32 sp80;
     s32 sp7C;
     u8 sp7B;
-    s32 sp6C[3];
+    s32 sp6C;
+    s32 sp70;
+    s32 sp74;
     u8 sp6B;
     void *sp64;
     void *sp60;
     u8 *sp5C;
-    u8 *sp58;
     void *sp54;
     void *sp50;
     void *sp4C;
@@ -147,8 +148,10 @@ void func_80055744(void) {
     u8 *temp_t5_3;
     u8 *temp_t9_3;
     void *temp_t3_3;
+    u8 *temp;
 
-    spFC = &D_80110A00 + 0xE49C;
+    temp = &D_80110A00 + 0xE49C;
+    spFC = temp;
     spF8 = &D_80110A00 + 0xE13C;
     if ((D_800D0144 != 0) && (D_800D0140 != 0)) {
         func_8004A34C();
@@ -228,8 +231,8 @@ void func_80055744(void) {
         func_8005BBFC(&D_800E20C0);
         if (D_8011F254 & (1 << D_800D0154)) {
             sp7B = 0x1A;
-            sp6C[2] = 0;
-            sp6C[1] = 0;
+            sp74 = 0;
+            sp70 = 0;
             if (D_800D0148 == 0) {
             sp9C = func_8003B684(&D_8010DE40, (s32) D_800D0154);
             if (((u32) sp9C >> 4) & 0xF) {
@@ -245,20 +248,20 @@ void func_80055744(void) {
             M2C_FIELD(&sp7C, u8 *, 0xA) = sp7B;
             sp64 = func_8007E03C(0x80);
             sp6B = 0;
-            sp6C[2] = 0;
-            sp6C[1] = 0;
+            sp74 = 0;
+            sp70 = 0;
 loop_48:
-            M2C_FIELD(&sp7C, u8 *, 0xA) = (u8) (sp7B + sp6C[2]);
+            M2C_FIELD(&sp7C, u8 *, 0xA) = (u8) (sp7B + sp74);
             sp9C = func_8003B8F4(&D_8010DE40, (s32) &sp7C, D_800D0154);
             if (!(((u32) sp9C >> 4) & 0xF)) {
-                sp6C[0] = sp9C;
+                sp6C = sp9C;
                 sp9C = func_8003B6E8(&D_8010DE40, (u8) sp9C, 0x20, 0, (s32) sp64, (u8) (s32) D_800D0154);
                 temp_t3_3 = M2C_FIELD((spFC + (D_800D0154 * 4)), M2C_UNK **, 0x3C);
                 if (func_8007AADC(sp64, M2C_FIELD(temp_t3_3, u8 *, 9), M2C_FIELD(temp_t3_3, u8 *, 0xA)) != 0) {
                     bzero(sp64, 0x80);
                     func_8007B420(M2C_FIELD((spFC + (D_800D0154 * 4)), s32 *, 0x3C));
                     func_8007AF88(M2C_FIELD((spFC + (D_800D0154 * 4)), s32 *, 0x3C), sp64, 0);
-                    sp9C = func_8003B7A8(&D_8010DE40, (u8) sp6C[0], 0x80, 0, (s32) sp64, (u8) (s32) D_800D0154);
+                    sp9C = func_8003B7A8(&D_8010DE40, (u8) sp6C, 0x80, 0, (s32) sp64, (u8) (s32) D_800D0154);
                     if (((u32) sp9C >> 4) & 0xF) {
                         D_800D0148 = 2;
                         func_8007E328(sp64);
@@ -273,8 +276,8 @@ loop_48:
                 sp6B = 1;
             }
 block_55:
-            temp_t3_4 = sp6C[2] + 1;
-            sp6C[2] = temp_t3_4;
+            temp_t3_4 = sp74 + 1;
+            sp74 = temp_t3_4;
             if (temp_t3_4 >= 0x10) {
 block_56:
                 if (sp6B != 0) {
@@ -353,8 +356,8 @@ block_56:
                     spA8 = temp_t3;
                     func_80077960(&D_800E20C0, &D_80128FA0, temp_t3, spA4, &D_800DD1DC, 0xFF, 0xFF, 0, 0xFF);
                     temp_t1_2 = spA4 + 0xD;
-                    spA4 = temp_t1_2;
                     spA8 = 0x3A;
+                    spA4 = temp_t1_2;
                     func_80077960(&D_800E20C0, &D_80128FA0, 0x3A, temp_t1_2, &D_800DD1EC, 0xFF, 0xFF, 0, 0xFF);
                     temp_t4_3 = spA8 + func_80077D88(&D_80128FA0, &D_800DD1F4);
                     spA8 = temp_t4_3;
@@ -405,14 +408,14 @@ block_68:
                 if (D_800D0150 >= 0x5B) {
                     spF4 = func_8007AA5C(&D_800D2D98, sp5C);
                     if (spF4 != NULL) {
-                        sp58 = func_80078300(M2C_FIELD(spF4, M2C_UNK **, 0xC)) + 1;
+                        u8 *sp58 = func_80078300(M2C_FIELD(spF4, M2C_UNK **, 0xC)) + 1;
                         sp4C = D_800E20C0;
                         D_800E20C0 += 8;
                         M2C_FIELD(sp4C, s32 *, 0) = 0xE7000000;
                         M2C_FIELD(sp4C, s32 *, 4) = 0;
                         sprintf(&spB8, &D_800DD210, sp58);
                     } else {
-                        sp58 = func_80078300(sp5C) + 1;
+                        u8 *sp58 = func_80078300(sp5C) + 1;
                         sp4C = D_800E20C0;
                         D_800E20C0 += 8;
                         M2C_FIELD(sp4C, s32 *, 0) = 0xE7000000;
@@ -420,7 +423,7 @@ block_68:
                         sprintf(&spB8, &D_800DD210, sp58);
                     }
                 } else {
-                    sp58 = func_80078300(sp5C) + 1;
+                    u8 *sp58 = func_80078300(sp5C) + 1;
                     sp4C = D_800E20C0;
                     D_800E20C0 += 8;
                     M2C_FIELD(sp4C, s32 *, 0) = 0xE7000000;

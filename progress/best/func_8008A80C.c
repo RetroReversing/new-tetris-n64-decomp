@@ -100,10 +100,12 @@ s32 func_8008A80C(void *arg0) {
     void *temp_t9_2;
     void *temp_t9_3;
     void *temp_t9_4;
+    s32 *temp;
 
     sp48 = arg0;
     if (osRecvMesg(D_80128D50, &sp40, 0) == 0) {
-        sp44 = M2C_FIELD(sp40, s32 **, 4);
+        temp = M2C_FIELD(sp40, s32 **, 4);
+        sp44 = temp;
         temp_s0 = M2C_FIELD(sp40, s16 *, 0);
         if (temp_s0 != 0) {
             if (temp_s0 != 1) {

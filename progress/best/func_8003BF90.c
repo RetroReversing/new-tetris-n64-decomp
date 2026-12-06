@@ -65,7 +65,6 @@ void func_8003BF90(u8 *arg0) {
     s16 *sp8C;
     s16 *sp88;
     u8 sp87;
-    s16 sp84;
     u8 *sp7C;
     s32 sp78;
     s32 sp74;
@@ -132,6 +131,7 @@ loop_1:
     temp_s0 = *sp9C;
     if (temp_s0 == 1) {
         if (sp87 != 0) {
+      s16 sp84;
             sp87 = 0;
             if (osContStartReadData(D_800E1F18 + 0x258) == 0) {
                 osRecvMesg(D_800E1F18 + 0x258, D_800E1F18 + 0x334, 1);
@@ -191,8 +191,8 @@ loop_1:
             }
             if (D_800C5590 != 0) {
                 if (D_800C5594 == 0) {
-                    D_800C5594 = sp7C[D_800C5598];
                     temp_t5 = D_800C5598 + 1;
+                    D_800C5594 = sp7C[D_800C5598];
                     D_800C5598 = temp_t5;
                     if (sp78 != 0) {
                         if (sp78 < (temp_t5 & 0xFF)) {
@@ -223,53 +223,54 @@ loop_1:
             }
             if (osRecvMesg(D_800E1F18 + 0x1C8, &sp94, 0) == 0) {
                 temp_s0_3 = (u16) *sp94;
-                if (temp_s0_3 != 1) {
-                    if (temp_s0_3 != 2) {
+                switch (temp_s0_3)
+                {
+                  case 1:
+                                        sp68 = 0;
+                                        if (((s32) D_800E1F10 / 8) > 0) {
+                    loop_43:
+                                            temp_t5_2 = M2C_FIELD(D_800E1F18, s32 *, 0x25B4) + sp68;
+                                            if (*temp_t5_2 == 1) {
+                                                *temp_t5_2 = 0;
+                                                if (osEepromWrite(D_800E1F18 + 0x258, sp68, M2C_FIELD(D_800E1F18, s32 *, 0x25BC) + (sp68 * 8)) == 0) {
+                                                    osRecvMesg(D_800E1F18 + 0x258, &sp94, 1);
+                                                    goto block_46;
+                                                }
+                                            } else {
+                    block_46:
+                                                temp_t9_2 = sp68 + 1;
+                                                sp68 = temp_t9_2;
+                                                if (temp_t9_2 < ((s32) D_800E1F10 / 8)) {
+                                                    goto loop_43;
+                                                }
+                                            }
+                                        }
+                                        M2C_FIELD(D_800E1F18, s8 *, 0x25B9) = 0;
+                    break;
 
-                    } else {
-                        sp68 = 0;
-                        if (((s32) D_800E1F10 / 8) > 0) {
-loop_49:
-                            if (osEepromRead(D_800E1F18 + 0x258, sp68, M2C_FIELD(D_800E1F18, s32 *, 0x25BC) + (sp68 * 8)) == 0) {
-                                osRecvMesg(D_800E1F18 + 0x258, &sp94, 1);
-                                temp_t9 = sp68 + 1;
-                                sp68 = temp_t9;
-                                if (temp_t9 < ((s32) D_800E1F10 / 8)) {
-                                    goto loop_49;
-                                }
-                            }
-                        }
-                        sp68 = 0;
-                        if (D_800E1F10 > 0) {
-                            do {
-                                *(s32 *)(M2C_FIELD(D_800E1F18, s32 *, 0x25B0) + sp68) = *(s32 *)(M2C_FIELD(D_800E1F18, s32 *, 0x25BC) + sp68);
-                                temp_t2 = sp68 + 1;
-                                sp68 = temp_t2;
-                            } while (temp_t2 < D_800E1F10);
-                        }
-                        M2C_FIELD(D_800E1F18, s8 *, 0x25B8) = 0;
-                    }
-                } else {
-                    sp68 = 0;
-                    if (((s32) D_800E1F10 / 8) > 0) {
-loop_43:
-                        temp_t5_2 = M2C_FIELD(D_800E1F18, s32 *, 0x25B4) + sp68;
-                        if (*temp_t5_2 == 1) {
-                            *temp_t5_2 = 0;
-                            if (osEepromWrite(D_800E1F18 + 0x258, sp68, M2C_FIELD(D_800E1F18, s32 *, 0x25BC) + (sp68 * 8)) == 0) {
-                                osRecvMesg(D_800E1F18 + 0x258, &sp94, 1);
-                                goto block_46;
-                            }
-                        } else {
-block_46:
-                            temp_t9_2 = sp68 + 1;
-                            sp68 = temp_t9_2;
-                            if (temp_t9_2 < ((s32) D_800E1F10 / 8)) {
-                                goto loop_43;
-                            }
-                        }
-                    }
-                    M2C_FIELD(D_800E1F18, s8 *, 0x25B9) = 0;
+                  case 2:
+                                            sp68 = 0;
+                                            if (((s32) D_800E1F10 / 8) > 0) {
+                    loop_49:
+                                                if (osEepromRead(D_800E1F18 + 0x258, sp68, M2C_FIELD(D_800E1F18, s32 *, 0x25BC) + (sp68 * 8)) == 0) {
+                                                    osRecvMesg(D_800E1F18 + 0x258, &sp94, 1);
+                                                    temp_t9 = sp68 + 1;
+                                                    sp68 = temp_t9;
+                                                    if (temp_t9 < ((s32) D_800E1F10 / 8)) {
+                                                        goto loop_49;
+                                                    }
+                                                }
+                                            }
+                                            sp68 = 0;
+                                            if (D_800E1F10 > 0) {
+                                                do {
+                                                    *(s32 *)(M2C_FIELD(D_800E1F18, s32 *, 0x25B0) + sp68) = *(s32 *)(M2C_FIELD(D_800E1F18, s32 *, 0x25BC) + sp68);
+                                                    temp_t2 = sp68 + 1;
+                                                    sp68 = temp_t2;
+                                                } while (temp_t2 < D_800E1F10);
+                                            }
+                                            M2C_FIELD(D_800E1F18, s8 *, 0x25B8) = 0;
+                    break;
                 }
             }
             if (osRecvMesg(D_800E1F18 + 0x1F8, &sp8C, 0) == 0) {

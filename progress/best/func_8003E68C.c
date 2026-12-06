@@ -30,10 +30,10 @@ extern s32 D_8011FB80;
 
 s32 func_8003E68C(void *arg0, u8 arg1, u8 arg2, u8 arg3, s16 *arg4, u8 arg5) {
     u8 sp[1];
-    u8 sp57;
-    u8 sp56;
-    u8 sp55;
-    u8 sp54;
+    s32 sp57 ;
+    s32 sp56 ;
+    s32 sp55 ;
+    s32 sp54 ;
     s32 sp44;
     s32 temp_t1;
     s32 var_s0;
@@ -47,10 +47,10 @@ s32 func_8003E68C(void *arg0, u8 arg1, u8 arg2, u8 arg3, s16 *arg4, u8 arg5) {
     s32 var_s5_2;
     s32 var_s5_3;
     s32 var_s5_4;
-    u8 temp_s1;
-    u8 temp_t0;
-    u8 var_s2;
-    u8 var_s3;
+    s32 temp_s1 ;
+    s32 temp_t0 ;
+    s32 var_s2 ;
+    s32 var_s3 ;
     void *temp_s6;
     void *temp_t3;
 

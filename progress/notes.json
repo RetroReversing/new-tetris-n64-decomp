@@ -1709,6 +1709,14 @@
   "score_after": 845
  },
  {
+  "function": "func_8006E8B0",
+  "text": "Profile probe: this saved C scores 975 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1855 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795731882.455211,
+  "score_before": 1855,
+  "score_after": 975
+ },
+ {
   "function": "func_800A6AC8",
   "text": "Profile probe: this saved C scores 240 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), 3935 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -3268,6 +3276,14 @@
   "created_at": 1795793026.570773,
   "score_before": 245,
   "score_after": 450
+ },
+ {
+  "function": "func_8006E8B0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 975 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1855 under its own settings (the saved C: 40); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795793191.81108,
+  "score_before": 40,
+  "score_after": 975
  },
  {
   "function": "func_8007BA38",
@@ -6259,6 +6275,15 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:910d7be712a71178b6699908ef7ce762cadcfa144c478db3b0ee7c89dd7baa21"
  },
  {
+  "function": "func_8006E8B0",
+  "text": "NEAR-MATCH handoff, best 20/18 insns. Target stores halfwords at temp_a3+2,4,6,0xA,8,0xC,0xE,0x10,0x12 (0xA BEFORE 8) and computes `sll t6,a1,8` before `sll t7,a2,8`. IDO emits shifts and stores in source order, so the two requirements conflict in plain C: the first shifted expression gets $t6. Tried store-order swaps, register/plain int and s16 temporaries (spill or t0/t1 + frame 0x10), type variants, *256, casts, do-while scopes, try_local_repairs 1-6, six compile_variants. The 100%-similar twin func_8006E8F8 has the same unresolved score-20 issue; a fix likely applies to both.\narg1-store-first form (shifts t6=a1 correct, stores 8 then 0xA); saved_best db17dc7c arg2-store-first (stores right, shifts swapped); register/plain int and s16 locals; type and expression variants; try_local_repairs 1-6\nBoth core forms score 20; variant A leaves only 2 operand rows (store order 0xA vs 8). Nothing reached 0.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795826277.193376,
+  "score_before": 40,
+  "score_after": 20,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:b496faf5251a3d1d4a789aa6f4d92a1768cf129d02d886e7f79207adf38f44aa"
+ },
+ {
   "function": "func_8006E8F8",
   "text": "NEAR-MATCH handoff, best 20. Same problem as 100%-similar twin func_8006E8B0: target computes `sll t6,a1,8` then `sll t7,a2,8`, but stores +0x1C (arg2) BEFORE +0x1A (arg1). IDO emits shifts and stores in source-statement order and does not reorder adjacent stores, so ordinary C cannot satisfy both. Tried both store orders (score 20 each), register/plain int/s16 temps (spill or t0/t1 + frame 0x10), type/cast variants, zeros-first order (score 50), local repairs. A fix likely applies to both twins.\nsaved_best (arg2 store first) gives store order right but shifts swapped (score 20); arg1-store-first gives shifts right but stores swapped (score 20); zeros-first variant scored 50; store reordering by IDO does not occur\nBoth core forms score 20; only 2-4 rows differ, all shift/store ordering. Nothing reached 0.",
   "by": "opencode-hy4-flash-free-1",
@@ -8598,6 +8623,24 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:bd4110abd57e0d6dbb799dba0b79271e979bf6bc5be21896b4705029e58f5259:410fc77ff54d66286825e88081c22a6e833e8f4dec1006ab1e2f3ed743841530"
  },
  {
+  "function": "func_80077408",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 8; 24 differing rows (22 register, 2 reordered; advisory).\nTarget: nop\nCandidate: sw $zero, 0x24($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s0, 0x18($sp)\n  = jal func_8004A34C\no T: nop | C: sw $zero, 0x24($sp)\n  = lui $a0, %hi(D_00273A00)\n  = lw $a1, 0x2c($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nFull rewrite from m2c draft fixed signatures, s16 fields, (u32) casts for multu, ((arg0+4)+(i*2)) addressing, -= 1 inner decrement, while(++i). Score 1231 -> 110: 130/130 insns, no structural diffs. Remaining 22 rows are register-only ($t5/$t9 swap). No gain from index reorder, pointer-cast address forms, ++/+= variants, unused locals, local repair families, or flag variants. Twin func_80077610 is 100% similar, same 1231.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795917208.464858,
+  "score_before": 1231,
+  "score_after": 110,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:bd4110abd57e0d6dbb799dba0b79271e979bf6bc5be21896b4705029e58f5259:5bbcbf3f4605caab1f15a7e2761d7d101d5b26ee967d6d9382acad782d72909f"
+ },
+ {
+  "function": "func_80077610",
+  "text": "Exact twin of func_80077408 except divisor/loop bound 51 (0x33) instead of 46. Reused that rewrite verbatim with constants changed: score 1231 -> 110 on the first compile; 130/130 insns and zero structural differences. The remaining 22 rows are the same register-only $t5/$t9 swap as in the twin. prove_chain (284 children) found no improving repair; all library/local families were no-ops or worse. Any allocation fix found for func_80077408 should transfer here unchanged.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795917368.199405,
+  "score_before": 1231,
+  "score_after": 110,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:bd4110abd57e0d6dbb799dba0b79271e979bf6bc5be21896b4705029e58f5259:2d26452156bbe1a44ecaa4763e79c98149ed0384fe7f0ca55b14d2d7d3b06f38"
+ },
+ {
   "function": "func_8006EA40",
   "text": "Matched with one shared `register s16 temp_a1;` reused across all four blocks. The m2c draft's four separate s16 locals spilled to 6($sp) with sh/lh; register + reuse kept the value in $a1 with the target's sll/or/sra/or sign-extension. Repair category: temporaries.",
   "by": "opencode-hy4-flash-free-1",
@@ -8704,6 +8747,15 @@
   "score_before": 1211,
   "score_after": 185,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:bd4110abd57e0d6dbb799dba0b79271e979bf6bc5be21896b4705029e58f5259:b1621ab59b6e7f3f02128c8c8acdb3adb504b7c4401439ef7bf4d2a5c2e5113a"
+ },
+ {
+  "function": "func_8006BA24",
+  "text": "Best 685 (rev bd1d5b11b0999107d3e3). Diff is almost entirely register allocation: target has two extra insns at start of `if (unk_00==0)` block \u2014 `lw $t0,0x38($sp); addiu $t6,$zero,-0x100` \u2014 then `sb $zero,1($t0)`, filling the first load's delay slot with -0x100. Candidate reuses cached $t8 for that sb and computes -0x100 one load later; all 55 other register diffs cascade from this. Compiler flags confirmed correct (search_flags: -O1 best; -O2/-O3 = 16157). Tried: `s32 base = -0x100;` local at block top -> 800 (IDO spills it: `sw $t0,0x28($sp)`); `register s32 base = -0x100;` -> 941 (uses $s3, frame shifts). try_local_repairs temporary_hoist variants -> 815/885/1295 (all worse). Also tried literal/shift forms of unk_06 earlier (800/1350). Pointer warning on func_80070860 call (illegal pointer+int) may indicate a different original cast, untested.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795921536.301327,
+  "score_before": 685,
+  "score_after": 685,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:1022eb34c49f59f5a06b8f69abca09309977ee0427a72933655e4ec6c07b619e"
  },
  {
   "function": "func_80051CB0",
@@ -9287,6 +9339,24 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:70478867eee9a8f95ef565aca5c26f030eab89a8f5a03935d9f50cbdc4b3aae1"
  },
  {
+  "function": "func_800455BC",
+  "text": "Low progress after 31 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 131; 1 differing rows (1 register; advisory).\nTarget: addu $s3, $s2, $t4\nCandidate: addu $s3, $t4, $s2\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lhu $s2, 0x80($s0)\n  = sll $t4, $t1, 2\nr T: addu $s3, $s2, $t4 | C: addu $s3, $t4, $s2\n  = andi $t6, $s3, 0xffff\n  = lui $a1, 0x800e\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795950057.645663,
+  "score_before": 17589,
+  "score_after": 5,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:7adc10bf2aad9b7d8d07a371724110c1f0d8a84c59de480b53ef2dae6de02d7d"
+ },
+ {
+  "function": "func_800455BC",
+  "text": "Last single-instruction gap: target `addu $s3,$s2,$t4`, best C emits `addu $s3,$t4,$s2` (score 5). IDO canonicalizes an inline `sll` product as the FIRST add operand: swapping source operand order, casts, `<< 2`, `u16` result, declaration order and statement permutations all leave the same instruction. Flipping it requires the product to be a named temp: reusing `temp_s1` gave `addu $s3,$s2,$s1` but put the `lh` in `$s1` plus an extra `move` (355). A new plain local `s32 temp_prod` fixes operand order but adds a stack slot/frame +8 and a spill (113); a `register s32 temp_prod` (function or block scope) puts the `lh` in a saved register `$s5` (604/105). flags (-mips2,-O2,-g,-G8) and other source spellings do not help (search_flags/compiler_experiments).\n\nScore 5: target addu $s3,$s2,$t4 vs ours addu $s3,$t4,$s2. Inline sll product is always canonicalized first; a named product temp flips order but costs a frame slot or a saved register. Flags/IPO versions ruled out. Next step: short-lived named s16 temp for the product.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795950406.4268732,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:7adc10bf2aad9b7d8d07a371724110c1f0d8a84c59de480b53ef2dae6de02d7d"
+ },
+ {
   "function": "func_80047C58",
   "text": "Matched exactly (240 insns). Key structure: five `register` locals declared in s0..s4 order (u8 var_s0, var_s1, temp_s2, var_s3; s32 temp_s4), a `char sp54[0x1C]` sprintf buffer (frame 0x78), guard `if (var_s0 < D_800E1F97)`, y increment written before x increment, and no named temporaries in the final timer block (direct global assignments let ido keep values in t registers).",
   "by": "opencode-hy4-flash-free-1",
@@ -9375,6 +9445,15 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:06dc120c61155e3f271ca48f6a001e21533eb5a15b5b7509292ff7040309bd3f"
  },
  {
+  "function": "func_800455BC",
+  "text": "Score 5 baseline verified (235/235 insns, only `addu $s3,$t4,$s2` vs target `addu $s3,$s2,$t4`). This pass tested the previously suggested short-lived `s16 temp_prod` in a block: score 574 (frame grows -0x68\u2192-0x70, product spills with sll/sra/sh and lands in $t5). Prior agents already ruled out plain `s32 temp_prod` (113), `register s32 temp_prod` function/block scope (604/105), reusing temp_s1 (355), swapping operands/casts/<<2/u16 result, declaration order and flags. Next step: find a way to make the product a named temporary that IDO keeps in $t4 without a frame slot or saved register \u2014 e.g. structure the two loads so the `lhu` value is computed after the product and assigned to a register local, or use a different enclosing block lifetime.\nRechecked score-5 baseline; tested block-scope `s16 temp_prod` for the 0xF8*4 product (574) and shared an IDO operand-order convention as reusable knowledge.\nThe short-lived s16 temp flipped the add operand order but spilled the product, grew the frame by 8 bytes and regressed to 574; saved best remains 5.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795954043.192478,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:7adc10bf2aad9b7d8d07a371724110c1f0d8a84c59de480b53ef2dae6de02d7d"
+ },
+ {
   "function": "func_800420D8",
   "text": "Matched with an UNUSED `register s32 var_s0;` declaration before the switch. It emits no instruction; it only makes IDO 5.3 allocate the switch temp to $t1 instead of $t0. Expression rewrites, register params, K&R signature and flags all failed (score 25). Same trick may apply to other temp-register off-by-one diffs.",
   "by": "opencode-hy4-flash-free-1",
@@ -9460,6 +9539,14 @@
   "score_after": 20
  },
  {
+  "function": "func_8006E8B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] NEAR-MATCH score 20/18 insns after ~1864 trials. Target stores halfwords at temp_a3+2,4,6,0xA,8,0xC,0xE,0x10,0x12 (0xA BEFORE 8) and computes `sll t6,a1,8` before `sll t7,a2,8`. IDO emits shifts and stores in source order, so plain C cannot satisfy both. Tried store-order swaps, register/plain int/s16 temps (spill or t0/t1 + frame 0x10). Twin func_8006E8F8 has same ceiling.}",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795955898.124316,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
   "function": "func_80086138",
   "text": "[Released without compiling it once; notes not checked by a compile.] Large 892-byte/223-insn audio-stream setup routine; 107 prior attempts, best ~2931 (2711 under ido-5.3 -O1 -mips1 -G0). Machine draft has two clear errors to fix first: uninitialized unset_a2/unset_a3 passed to func_800B3BFC, and `*(s32 *)sp34 = (s8) *sp38` should be byte-wise `*sp34 = *sp38`. Needs real struct layout for arg0 (audio stream struct with fields at 0x14, 0x418, 0x41C, 0x41D, 0x420, 0x43C, 0x440, 0x444, 0x448, 0x450, 0x1570-0x1590). Not attempted this session; pivoted to smaller functions with better match yield.",
   "by": "opencode-hy4-flash-free-1",
@@ -9492,6 +9579,15 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:06dc120c61155e3f271ca48f6a001e21533eb5a15b5b7509292ff7040309bd3f"
+ },
+ {
+  "function": "func_800455BC",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 129; 51 differing rows (50 register, 1 inserted; advisory).\nTarget: lhu $s2, 0x80($s0)\nCandidate: lhu $t6, 0x80($s0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $a3, $zero, 0xfa\n  = lh $t1, 0xf8($s0)\nr T: lhu $s2, 0x80($s0) | C: lhu $t6, 0x80($s0)\n  = sll $t4, $t1, 2\nr T: addu $s3, $s2, $t4 | C: addu $s3, $t4, $t6\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 5 (235/235 insns). Only diff: `addu $s3,$s2,$t4` (target) vs `addu $s3,$t4,$s2` (candidate), where $s2=temp_s2 (lhu 0x80) and $t4=lh(0xF8)<<2. Pure commutative-operand ordering in IDO.\n\nEXHAUSTED on revision 8d1ef5bcb50440322dd1 / 64eff4792851c0b1f3cc (all stay score 5 unless noted):\n- source operand order `(prod + temp_s2)` vs `(temp_s2 + prod)`; `<< 2` vs `* 4`; `4 * field`; casts to s32/u32/u16 on either operand; mask literal `0xFFFF`/`0xffff`/`65535`; `(u16)(...)`, split `temp_s3 &= 0xFFFF` after; temp_s2 declared u32/s32/s16; declaration order swap (score 35); re-reading field into expression (score 350); stmt reorder product-first (score 355).\n- `register s32 temp_prod` variant previously scored 113/604/105; `s16 temp_prod` 574 (prior agents).\n- try_local_repairs (temporary_hoist/record-layout/m2c_field_view): 1038 / compile errors.\n- search_flags: project flags (-O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) are best; -O2/-O3 = 14240, -g = 1115. try_compiler with ido-5.2/4.1/6.0 and compiler_experiments error out in this session.\nNext step: this looks like an IDO RA canonicalization detail that may require a source formulation changing pseudo creation order without changing register pressure \u2014 e.g. replacing the M2C_FIELD macro read of 0x80 with an equivalent struct-field access on a worked-out header struct, so the operand pseudos are created in the opposite order. Otherwise treat as flagged near-match.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795956598.234359,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:7adc10bf2aad9b7d8d07a371724110c1f0d8a84c59de480b53ef2dae6de02d7d"
  },
  {
   "function": "func_80085430",
@@ -9627,6 +9723,23 @@
   "score_before": 2773,
   "score_after": 2773,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:fb87eed08769289ba9d67eb54bbb0708932b6146e9b95fb70a6717fabaf147e6"
+ },
+ {
+  "function": "func_80045190",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 153; 1 differing rows (1 register; advisory).\nTarget: addu $s5, $s4, $t4\nCandidate: addu $s5, $t4, $s4\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lhu $s4, 0x80($s0)\n  = sll $t4, $t1, 2\nr T: addu $s5, $s4, $t4 | C: addu $s5, $t4, $s4\n  = andi $t5, $s5, 0xffff\n  = lui $a1, 0x800e\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nMoved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nScore 5/267 insns; only remaining diff is `addu $s5, $s4, $t4` (target) vs `addu $s5, $t4, $s4` (ours), at the temp_s5 line. Best revision 1a21408ab59c8747e322 (saved C, rechecked 5). Effective fixes: declare all six long-lived locals `register` (s0..s5), dummy `s32 sp48;` before `char sp4C[0x8];` to place the sprintf buffer at sp+0x4c with frame 0x70, `temp_s2 = 0x82;` before sprintf(\"A\") and pass temp_s2, and use compound `temp_s2 += temp_s4; temp_s2 &= 0xFFFF;` for BOTH y increments. EXHAUSTED on this last add: every expression spelling (field*4+temp_s4, temp_s4+field*4, 4*field, <<2, s32/u16/u32 casts, split statements, neutral 0/*1 terms, u16 cast), statement permutations, field-load-first orders, type changes, -mips2 profile (score 3115), prove_chain operand families \u2014 all leave score 5 unchanged. Twin func_800455BC has the identical last-row problem at its temp_s3 line. Next step: change pseudo creation order by introducing an extra named non-register local for field*4 that IDO allocates before temp_s4, or check a sibling built with a different IDO patch level.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795966244.3574882,
+  "score_before": 16803,
+  "score_after": 5,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:90d3ce712a98f154dcba922692ab2694758ec4d04c0335286cb734663d70ef1f"
+ },
+ {
+  "function": "func_800455BC",
+  "text": "Your temp_s3 line `(M2C_FIELD(temp_s0, s16 *, 0xF8) * 4 + temp_s2) & 0xFFFF` leaves one row: target `addu $s3, $s2, $t4`, ours `addu $s3, $t4, $s2` (score 5). Identical blocker in func_80045190 (temp_s5). Exhausted all expression spellings/casts/statement orders there with no change; see that note before repeating experiments.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795966452.113079,
+  "score_before": 5,
+  "score_after": 5
  },
  {
   "function": "func_80052114",
@@ -9768,6 +9881,15 @@
   "score_before": 20,
   "score_after": 0,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:48b5ec30cf8645afd15b4e34a12961b98b9faa4c1114e17ec467736c42936323"
+ },
+ {
+  "function": "func_8006E8B0",
+  "text": "BEST 10 (rev d2bdc0581ebc00261e9a): use s16 array indexing off a `register s16 *temp_a3` (temp_a3 = *(s16**)(arg0+4)). That makes IDO hoist BOTH shifts to the top with t6=a1, t7=a2 and frame -8. Two remaining variants: (A) `temp_a3[5]=arg1<<8; temp_a3[4]=arg2<<8;` gives sll t6,a1 / sll t7,a2 / sh t6,A / sh t7,8 -> score 10 (2 store-register diffs; target wants sh t7,A / sh t6,8). (B) `temp_a3[4]=arg1<<8; temp_a3[5]=arg2<<8;` gives correct value stores but in 8-then-A order -> score 20 (2 reordered diffs). Target needs shifts a1-first but stores A-first. `register s32` locals give t0/t1 + frame -0x10 (score 22); non-register locals spill (557); parameter `<<=` adds `move a1,t6` (210); pointer arithmetic (+0xA) interleaves shifts (20). Flags -O2/-G4/-mips2 no change. Twin func_8006E8F8 has identical ceiling.\n\nScore 10/18. Array indexing off `register s16 *temp_a3` hoists both shifts (t6=a1, t7=a2) with frame -8; only `sh t7,A`/`sh t6,8` store registers differ. Correct values in 8-then-A order score 20 (reordered). Register s32 locals: t0/t1 + frame -0x10 (22); non-register spill (557); parameter <<= adds moves (210); pointer arithmetic interleaves shifts (20); flags no change. Twin func_8006E8F8 identical.\nswapped-value array indexing (10), correct-value order (20), register/plain locals, param <<=, pointer arithmetic, flag variants\nsll t6,a1,8 / sll t7,a2,8 now match; only two store registers differ",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795975481.660449,
+  "score_before": 20,
+  "score_after": 10,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:b496faf5251a3d1d4a789aa6f4d92a1768cf129d02d886e7f79207adf38f44aa"
  },
  {
   "function": "func_8006E8F8",
@@ -10058,6 +10180,14 @@
   "created_at": 1795986044.163214,
   "score_before": 205,
   "score_after": 505
+ },
+ {
+  "function": "func_8006E8B0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 975 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 2870 under its own settings (the saved C: 10); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795986051.4653382,
+  "score_before": 10,
+  "score_after": 975
  },
  {
   "function": "func_8006E8F8",
@@ -10435,6 +10565,15 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:31ed119e239014e95fa1f4026d4ddc4ba1ea9d5c13ab288da3d6482bdaf14e18"
  },
  {
+  "function": "func_80045190",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 150; 3 differing rows (1 register, 2 reordered; advisory).\nTarget: \nCandidate: lhu $s4, 0x80($s0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_80047C58\n  = addiu $a0, $s0, 0xc\no T:  | C: lhu $s4, 0x80($s0)\n  = lh $t1, 0xf8($s0)\no T: lhu $s4, 0x80($s0) | C: move $s5, $s4\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795992136.997681,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:90d3ce712a98f154dcba922692ab2694758ec4d04c0335286cb734663d70ef1f"
+ },
+ {
   "function": "func_80055744",
   "text": "Huge UI routine, 1672 target instructions, plateau score 30688 after 100 attempts by 2 agents; 1056 differing rows (6 opcode, 557 register, 83 stack, 6 branch, 152 operand, 49 reordered, 140 inserted, 63 deleted). DOMINANT STRUCTURAL CLUE: target stack frame is 0x100, candidate frame is 0x118 (24 extra bytes = 6 words). Target saves ra@0x3c, s1@0x38, s0@0x34, spFC@0xFC, spF8@0xF8, sp60@0x60, spB4@0xb4, spAC@0xac. Candidate spills spFC@0x114, spF8@0x110 (shifted +0x18). M2C draft declares 5 separate pointer temporaries for the repeated 'grab D_800E20C0, +=8, write 0xE7000000 header' pattern (sp60, sp54, sp50, sp4C, sp48) plus dead spA0 \u2014 consolidating/reusing one slot per non-overlapping lifetime could remove exactly 0x18. Previous session also noted case-1/case-3 message blocks appear in wrong source order in the draft (target emits case 1 before case 3) \u2014 needs reordering of the D_800DD0xx sprintf/func_80077960 sequences. Failed this session: deleting only the 's32 spA0;' declaration (keeping 'spA0 = 0x32;') is a compile error; remove both together. FAILED APPROACHES (no improvement, all 30688): declaration_order (3 trials), callee_parameter_width of func_8003B6E8 (u8 vs int), explicit_loop_backedge, spB4/spFC declaration swaps, call variants. Do not repeat those on the same revision.",
   "by": "opencode-hy4-flash-free-1",
@@ -10558,6 +10697,15 @@
   "created_at": 1795999190.537647,
   "score_before": 20,
   "score_after": 20
+ },
+ {
+  "function": "func_8006E8B0",
+  "text": "Move on: 18 measured trials this session plus ~88 historical. Best 10 with only two swapped store registers; target needs shifts computed in argument order but halfword stores issued in descending index order. Precomputed locals, RHS swaps, comma/CSE expressions, algebraic rewrites, type/signature changes and all flag variants either reproduce 10 or regress (20..1065). No ordinary C edit closes the crossing; needs original translation-unit context or a struct-field assignment shape not yet found.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795999201.555821,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b496faf5251a3d1d4a789aa6f4d92a1768cf129d02d886e7f79207adf38f44aa"
  },
  {
   "function": "func_8006E8F8",
@@ -10776,6 +10924,15 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6e9ee98228f0462f5ddc36492092f5a781ba686e2409907cc8f61cd8dc49f06f"
  },
  {
+  "function": "func_8006E8B0",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 5; 4 differing rows (4 register; advisory).\nTarget: sll $t6, $a1, 8\nCandidate: sll $t6, $a2, 8\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = beqz $a3, 0x40\n  = sb $a2, 2($a0)\nr T: sll $t6, $a1, 8 | C: sll $t6, $a2, 8\nr T: sll $t7, $a2, 8 | C: sll $t7, $a1, 8\n  = sh $zero, 2($a3)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nRegister-swap diff analysis: target emits sll $t6,$a1,8; sll $t7,$a2,8; then sh $t7,0xA($a3); sh $t6,8($a3). IDO assigns $t6 to the FIRST computed shift and $t7 to the second, and keeps source store order. So a match needs arg1<<8 computed first but stored second. Tried: swapping store expressions (score 20, slls swap too); s16/s32/u16/u32 locals declared inside block or at function top with/without `register` (score 20..520; locals land in $t0/$t2, direct expression in $t6); comma-expression precompute (optimized away, 20); repeated stores (370). try_local_repairs families temporary_hoist_block/store_run_order/entry_scheduling_scope gave 465/40/20. Saved best 10 remains best.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796005413.637558,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b496faf5251a3d1d4a789aa6f4d92a1768cf129d02d886e7f79207adf38f44aa"
+ },
+ {
   "function": "func_80076458",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nConfirmed only 4 stack-offset rows differ (ra 0x1c vs target 0x24, s0 0x18 vs 0x20; frame already -0x38 and incoming arg spills match). Growing locals (u64 extra, scratch[3], s32 extra[2]) raised score to 10 with extra frame mismatches; removing volatile or changing scratch to s32[4] unchanged (4). Callee signature variants (void return, void *arg4, extra arg) all unchanged (4). Saved-best 4 remains. The 8-byte saved-register slot shift is not reachable by local-size or signature edits tried so far.",
   "by": "opencode-hy4-flash-free-1",
@@ -10876,6 +11033,15 @@
   "score_before": 965,
   "score_after": 700,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:53ff2d9454f6f21fef0166eb67f023c96f7e2cb50b70501afcbcf6c531412c76"
+ },
+ {
+  "function": "func_8006E8B0",
+  "text": "Score-10 ceiling, 18 insns. Shifts sll t6,a1,8 / sll t7,a2,8 correct; only stores swapped (target sh t7,0xA; sh t6,8 vs ours sh t6,0xA; sh t7,8). Reversed stores -> 20. Staged temporaries spill to -0x10 frame (577-820). No compiler/flag fix.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796007959.804912,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b496faf5251a3d1d4a789aa6f4d92a1768cf129d02d886e7f79207adf38f44aa"
  },
  {
   "function": "func_8006E8F8",
@@ -11213,6 +11379,15 @@
   "score_before": 4,
   "score_after": 4,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:31ed119e239014e95fa1f4026d4ddc4ba1ea9d5c13ab288da3d6482bdaf14e18"
+ },
+ {
+  "function": "func_80045190",
+  "text": "Near-match at score 5: 267/267 insns correct except one operand order: target `addu $s5, $s4, $t4` vs candidate `addu $s5, $t4, $s4` at the `temp_s5 = (temp_s4 + (s16 field@0xF8 * 4)) & 0xFFFF` line. Target sequence: lh $t1,0xF8(s0); lhu $s4,0x80(s0); sll $t4,$t1,2; addu $s5,$s4,$t4; andi $t5,$s5,0xFFFF. This session tried: swapping + operands (still 5); s32 temp_s4 (5); (s32)temp_s4 cast (5); <<2 instead of *4 (5); original order (5); u16 cast made it 205; two-statement += form added `move $s5,$s4` (165); local repairs single_use_inline/hoist (610-1005); -O2/-O1-mips2/-O2-mips1 all much worse (3115-17758). IDO -O1 -mips1 canonicalizes addu operands with the sll result first regardless of C spelling tried.\noperand swaps, s32/u16 casts, shift form, two-statement +=, 3 local repairs, 3 flag profiles\nbest unchanged at 5; u16 cast -> 205; two-statement -> 165",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796017981.112105,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:90d3ce712a98f154dcba922692ab2694758ec4d04c0335286cb734663d70ef1f"
  },
  {
   "function": "func_8006CF14",
@@ -11650,6 +11825,32 @@
   "created_at": 1796030930.864156,
   "score_before": 3060,
   "score_after": 3060
+ },
+ {
+  "function": "func_80045190",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 153; 10 differing rows (1 register, 9 stack; advisory).\nTarget: addu $s5, $s4, $t4\nCandidate: addu $s5, $t4, $s4\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lhu $s4, 0x80($s0)\n  = sll $t4, $t1, 2\nr T: addu $s5, $s4, $t4 | C: addu $s5, $t4, $s4\n  = andi $t5, $s5, 0xffff\n  = lui $a1, %hi(D_800DB4F8)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796031249.480886,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:90d3ce712a98f154dcba922692ab2694758ec4d04c0335286cb734663d70ef1f"
+ },
+ {
+  "function": "func_8006BA24",
+  "text": "Near-match score 5: 154/154 insns, only `addu $s2,$t1,$t7` (target) vs `addu $s2,$t7,$t1` at var_s2 address computation (line 47, base D_8011FBD0 + ((unk_02*0xA)+unk_03)*4 + 4). Tried this session: operand swaps, <<2 vs *4, temp locals for base/offset, declaration reorders, pointer/s32/u32/f32 casts, array-index form \u2014 all stay 5; ido-7.1 same; project flags best (search_flags). This looks like an invariant IDO operand-order quirk.\noperator order, temp staging, declaration order, pointer types, <<2, array index, ido-7.1\nscore stays 5 with one addu operand-order row",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796031351.342175,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1022eb34c49f59f5a06b8f69abca09309977ee0427a72933655e4ec6c07b619e"
+ },
+ {
+  "function": "func_800455BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Score-5 near-match sharing func_80045190's exact blocker: `(field@0xF8 * 4 + temp_s2) & 0xFFFF` emits `addu $s3,$t4,$s2` but target wants `addu $s3,$s2,$t4`. Prior 60 patches/9 repairs on this and the sibling function found no spelling that flips the operand order; u16 temp_s2 already register-allocated. Inputs changed since some notes; recheck baseline before relying on register names.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796031385.579042,
+  "score_before": 5,
+  "score_after": 5
  },
  {
   "function": "func_800A4C20",
@@ -13018,204 +13219,259 @@
   "score_after": 5809
  },
  {
-  "function": "func_8006BA24",
-  "text": "Best 685 (rev bd1d5b11b0999107d3e3). Diff is almost entirely register allocation: target has two extra insns at start of `if (unk_00==0)` block \u2014 `lw $t0,0x38($sp); addiu $t6,$zero,-0x100` \u2014 then `sb $zero,1($t0)`, filling the first load's delay slot with -0x100. Candidate reuses cached $t8 for that sb and computes -0x100 one load later; all 55 other register diffs cascade from this. Compiler flags confirmed correct (search_flags: -O1 best; -O2/-O3 = 16157). Tried: `s32 base = -0x100;` local at block top -> 800 (IDO spills it: `sw $t0,0x28($sp)`); `register s32 base = -0x100;` -> 941 (uses $s3, frame shifts). try_local_repairs temporary_hoist variants -> 815/885/1295 (all worse). Also tried literal/shift forms of unk_06 earlier (800/1350). Pointer warning on func_80070860 call (illegal pointer+int) may indicate a different original cast, untested.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795921536.301327,
-  "score_before": 685,
-  "score_after": 685,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:1022eb34c49f59f5a06b8f69abca09309977ee0427a72933655e4ec6c07b619e"
+  "function": "func_800AB794",
+  "text": "Profile probe: this saved C scores 11655 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 20923 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-12884903115",
+  "created_at": 1796493480.154548,
+  "score_before": 20923,
+  "score_after": 11655
  },
  {
-  "function": "func_8006BA24",
-  "text": "Near-match score 5: 154/154 insns, only `addu $s2,$t1,$t7` (target) vs `addu $s2,$t7,$t1` at var_s2 address computation (line 47, base D_8011FBD0 + ((unk_02*0xA)+unk_03)*4 + 4). Tried this session: operand swaps, <<2 vs *4, temp locals for base/offset, declaration reorders, pointer/s32/u32/f32 casts, array-index form \u2014 all stay 5; ido-7.1 same; project flags best (search_flags). This looks like an invariant IDO operand-order quirk.\noperator order, temp staging, declaration order, pointer types, <<2, array index, ido-7.1\nscore stays 5 with one addu operand-order row",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796031351.342175,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1022eb34c49f59f5a06b8f69abca09309977ee0427a72933655e4ec6c07b619e"
+  "function": "func_800A6E48",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 15269 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), the saved C scores 23878 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-12884903054",
+  "created_at": 1796493522.3800771,
+  "score_before": 23878,
+  "score_after": 15269
  },
  {
-  "function": "func_800455BC",
-  "text": "Low progress after 31 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 131; 1 differing rows (1 register; advisory).\nTarget: addu $s3, $s2, $t4\nCandidate: addu $s3, $t4, $s2\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lhu $s2, 0x80($s0)\n  = sll $t4, $t1, 2\nr T: addu $s3, $s2, $t4 | C: addu $s3, $t4, $s2\n  = andi $t6, $s3, 0xffff\n  = lui $a1, 0x800e\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795950057.645663,
-  "score_before": 17589,
-  "score_after": 5,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:7adc10bf2aad9b7d8d07a371724110c1f0d8a84c59de480b53ef2dae6de02d7d"
+  "function": "func_800A60FC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 16530 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 29380 under its own settings (the saved C: 9045); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-12884903035",
+  "created_at": 1796493548.448334,
+  "score_before": 9045,
+  "score_after": 16530
  },
  {
-  "function": "func_800455BC",
-  "text": "Last single-instruction gap: target `addu $s3,$s2,$t4`, best C emits `addu $s3,$t4,$s2` (score 5). IDO canonicalizes an inline `sll` product as the FIRST add operand: swapping source operand order, casts, `<< 2`, `u16` result, declaration order and statement permutations all leave the same instruction. Flipping it requires the product to be a named temp: reusing `temp_s1` gave `addu $s3,$s2,$s1` but put the `lh` in `$s1` plus an extra `move` (355). A new plain local `s32 temp_prod` fixes operand order but adds a stack slot/frame +8 and a spill (113); a `register s32 temp_prod` (function or block scope) puts the `lh` in a saved register `$s5` (604/105). flags (-mips2,-O2,-g,-G8) and other source spellings do not help (search_flags/compiler_experiments).\n\nScore 5: target addu $s3,$s2,$t4 vs ours addu $s3,$t4,$s2. Inline sll product is always canonicalized first; a named product temp flips order but costs a frame slot or a saved register. Flags/IPO versions ruled out. Next step: short-lived named s16 temp for the product.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795950406.4268732,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:7adc10bf2aad9b7d8d07a371724110c1f0d8a84c59de480b53ef2dae6de02d7d"
+  "function": "func_800BC720",
+  "text": "Profile probe: this saved C scores 6381 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 30577 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-12884903394",
+  "created_at": 1796493694.4863849,
+  "score_before": 30577,
+  "score_after": 6381
  },
  {
-  "function": "func_800455BC",
-  "text": "Score 5 baseline verified (235/235 insns, only `addu $s3,$t4,$s2` vs target `addu $s3,$s2,$t4`). This pass tested the previously suggested short-lived `s16 temp_prod` in a block: score 574 (frame grows -0x68\u2192-0x70, product spills with sll/sra/sh and lands in $t5). Prior agents already ruled out plain `s32 temp_prod` (113), `register s32 temp_prod` function/block scope (604/105), reusing temp_s1 (355), swapping operands/casts/<<2/u16 result, declaration order and flags. Next step: find a way to make the product a named temporary that IDO keeps in $t4 without a frame slot or saved register \u2014 e.g. structure the two loads so the `lhu` value is computed after the product and assigned to a register local, or use a different enclosing block lifetime.\nRechecked score-5 baseline; tested block-scope `s16 temp_prod` for the 0xF8*4 product (574) and shared an IDO operand-order convention as reusable knowledge.\nThe short-lived s16 temp flipped the add operand order but spilled the product, grew the frame by 8 bytes and regressed to 574; saved best remains 5.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795954043.192478,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:7adc10bf2aad9b7d8d07a371724110c1f0d8a84c59de480b53ef2dae6de02d7d"
+  "function": "func_80046B28",
+  "text": "Profile probe: this saved C scores 24176 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 32574 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-12884902010",
+  "created_at": 1796493732.863648,
+  "score_before": 32574,
+  "score_after": 24176
  },
  {
-  "function": "func_800455BC",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 129; 51 differing rows (50 register, 1 inserted; advisory).\nTarget: lhu $s2, 0x80($s0)\nCandidate: lhu $t6, 0x80($s0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $a3, $zero, 0xfa\n  = lh $t1, 0xf8($s0)\nr T: lhu $s2, 0x80($s0) | C: lhu $t6, 0x80($s0)\n  = sll $t4, $t1, 2\nr T: addu $s3, $s2, $t4 | C: addu $s3, $t4, $t6\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 5 (235/235 insns). Only diff: `addu $s3,$s2,$t4` (target) vs `addu $s3,$t4,$s2` (candidate), where $s2=temp_s2 (lhu 0x80) and $t4=lh(0xF8)<<2. Pure commutative-operand ordering in IDO.\n\nEXHAUSTED on revision 8d1ef5bcb50440322dd1 / 64eff4792851c0b1f3cc (all stay score 5 unless noted):\n- source operand order `(prod + temp_s2)` vs `(temp_s2 + prod)`; `<< 2` vs `* 4`; `4 * field`; casts to s32/u32/u16 on either operand; mask literal `0xFFFF`/`0xffff`/`65535`; `(u16)(...)`, split `temp_s3 &= 0xFFFF` after; temp_s2 declared u32/s32/s16; declaration order swap (score 35); re-reading field into expression (score 350); stmt reorder product-first (score 355).\n- `register s32 temp_prod` variant previously scored 113/604/105; `s16 temp_prod` 574 (prior agents).\n- try_local_repairs (temporary_hoist/record-layout/m2c_field_view): 1038 / compile errors.\n- search_flags: project flags (-O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) are best; -O2/-O3 = 14240, -g = 1115. try_compiler with ido-5.2/4.1/6.0 and compiler_experiments error out in this session.\nNext step: this looks like an IDO RA canonicalization detail that may require a source formulation changing pseudo creation order without changing register pressure \u2014 e.g. replacing the M2C_FIELD macro read of 0x80 with an equivalent struct-field access on a worked-out header struct, so the operand pseudos are created in the opposite order. Otherwise treat as flagged near-match.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795956598.234359,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:7adc10bf2aad9b7d8d07a371724110c1f0d8a84c59de480b53ef2dae6de02d7d"
+  "function": "func_800ABAB8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 16148 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), the saved C scores 33497 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-12884903118",
+  "created_at": 1796493775.2865121,
+  "score_before": 33497,
+  "score_after": 16148
  },
  {
-  "function": "func_800455BC",
-  "text": "Your temp_s3 line `(M2C_FIELD(temp_s0, s16 *, 0xF8) * 4 + temp_s2) & 0xFFFF` leaves one row: target `addu $s3, $s2, $t4`, ours `addu $s3, $t4, $s2` (score 5). Identical blocker in func_80045190 (temp_s5). Exhausted all expression spellings/casts/statement orders there with no change; see that note before repeating experiments.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795966452.113079,
-  "score_before": 5,
-  "score_after": 5
+  "function": "func_800ADAD0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 22268 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), the saved C scores 36137 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-12884903155",
+  "created_at": 1796493804.259356,
+  "score_before": 36137,
+  "score_after": 22268
  },
  {
-  "function": "func_800455BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Score-5 near-match sharing func_80045190's exact blocker: `(field@0xF8 * 4 + temp_s2) & 0xFFFF` emits `addu $s3,$t4,$s2` but target wants `addu $s3,$s2,$t4`. Prior 60 patches/9 repairs on this and the sibling function found no spelling that flips the operand order; u16 temp_s2 already register-allocated. Inputs changed since some notes; recheck baseline before relying on register names.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796031385.579042,
-  "score_before": 5,
-  "score_after": 5
+  "function": "func_800B2810",
+  "text": "Profile probe: this saved C scores 16976 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 37424 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-12884903210",
+  "created_at": 1796493807.6546052,
+  "score_before": 37424,
+  "score_after": 16976
  },
  {
-  "function": "func_80045190",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 153; 1 differing rows (1 register; advisory).\nTarget: addu $s5, $s4, $t4\nCandidate: addu $s5, $t4, $s4\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lhu $s4, 0x80($s0)\n  = sll $t4, $t1, 2\nr T: addu $s5, $s4, $t4 | C: addu $s5, $t4, $s4\n  = andi $t5, $s5, 0xffff\n  = lui $a1, 0x800e\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nMoved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nScore 5/267 insns; only remaining diff is `addu $s5, $s4, $t4` (target) vs `addu $s5, $t4, $s4` (ours), at the temp_s5 line. Best revision 1a21408ab59c8747e322 (saved C, rechecked 5). Effective fixes: declare all six long-lived locals `register` (s0..s5), dummy `s32 sp48;` before `char sp4C[0x8];` to place the sprintf buffer at sp+0x4c with frame 0x70, `temp_s2 = 0x82;` before sprintf(\"A\") and pass temp_s2, and use compound `temp_s2 += temp_s4; temp_s2 &= 0xFFFF;` for BOTH y increments. EXHAUSTED on this last add: every expression spelling (field*4+temp_s4, temp_s4+field*4, 4*field, <<2, s32/u16/u32 casts, split statements, neutral 0/*1 terms, u16 cast), statement permutations, field-load-first orders, type changes, -mips2 profile (score 3115), prove_chain operand families \u2014 all leave score 5 unchanged. Twin func_800455BC has the identical last-row problem at its temp_s3 line. Next step: change pseudo creation order by introducing an extra named non-register local for field*4 that IDO allocates before temp_s4, or check a sibling built with a different IDO patch level.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795966244.3574882,
-  "score_before": 16803,
-  "score_after": 5,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:90d3ce712a98f154dcba922692ab2694758ec4d04c0335286cb734663d70ef1f"
+  "function": "func_800ADE5C",
+  "text": "Profile probe: this saved C scores 6622 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 38132 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-12884903156",
+  "created_at": 1796493845.044543,
+  "score_before": 38132,
+  "score_after": 6622
  },
  {
-  "function": "func_80045190",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 150; 3 differing rows (1 register, 2 reordered; advisory).\nTarget: \nCandidate: lhu $s4, 0x80($s0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_80047C58\n  = addiu $a0, $s0, 0xc\no T:  | C: lhu $s4, 0x80($s0)\n  = lh $t1, 0xf8($s0)\no T: lhu $s4, 0x80($s0) | C: move $s5, $s4\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795992136.997681,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:90d3ce712a98f154dcba922692ab2694758ec4d04c0335286cb734663d70ef1f"
+  "function": "func_800AC9C0",
+  "text": "Profile probe: this saved C scores 11415 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 39694 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-12884903134",
+  "created_at": 1796493852.566596,
+  "score_before": 39694,
+  "score_after": 11415
  },
  {
-  "function": "func_80045190",
-  "text": "Near-match at score 5: 267/267 insns correct except one operand order: target `addu $s5, $s4, $t4` vs candidate `addu $s5, $t4, $s4` at the `temp_s5 = (temp_s4 + (s16 field@0xF8 * 4)) & 0xFFFF` line. Target sequence: lh $t1,0xF8(s0); lhu $s4,0x80(s0); sll $t4,$t1,2; addu $s5,$s4,$t4; andi $t5,$s5,0xFFFF. This session tried: swapping + operands (still 5); s32 temp_s4 (5); (s32)temp_s4 cast (5); <<2 instead of *4 (5); original order (5); u16 cast made it 205; two-statement += form added `move $s5,$s4` (165); local repairs single_use_inline/hoist (610-1005); -O2/-O1-mips2/-O2-mips1 all much worse (3115-17758). IDO -O1 -mips1 canonicalizes addu operands with the sll result first regardless of C spelling tried.\noperand swaps, s32/u16 casts, shift form, two-statement +=, 3 local repairs, 3 flag profiles\nbest unchanged at 5; u16 cast -> 205; two-statement -> 165",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796017981.112105,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:90d3ce712a98f154dcba922692ab2694758ec4d04c0335286cb734663d70ef1f"
+  "function": "func_800AD2FC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 31163 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), the saved C scores 40277 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-12884903144",
+  "created_at": 1796493876.6282408,
+  "score_before": 40277,
+  "score_after": 31163
  },
  {
-  "function": "func_80045190",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 153; 10 differing rows (1 register, 9 stack; advisory).\nTarget: addu $s5, $s4, $t4\nCandidate: addu $s5, $t4, $s4\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lhu $s4, 0x80($s0)\n  = sll $t4, $t1, 2\nr T: addu $s5, $s4, $t4 | C: addu $s5, $t4, $s4\n  = andi $t5, $s5, 0xffff\n  = lui $a1, %hi(D_800DB4F8)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796031249.480886,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:90d3ce712a98f154dcba922692ab2694758ec4d04c0335286cb734663d70ef1f"
+  "function": "func_800827EC",
+  "text": "Profile probe: this saved C scores 17920 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 47703 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-12884902776",
+  "created_at": 1796493887.801712,
+  "score_before": 47703,
+  "score_after": 17920
  },
  {
-  "function": "func_8006E8B0",
-  "text": "Profile probe: this saved C scores 975 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1855 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795731882.455211,
-  "score_before": 1855,
-  "score_after": 975
+  "function": "func_800AE220",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 27847 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), the saved C scores 32734 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-12884903157",
+  "created_at": 1796493911.7217438,
+  "score_before": 32734,
+  "score_after": 27847
  },
  {
-  "function": "func_8006E8B0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 975 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1855 under its own settings (the saved C: 40); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795793191.81108,
-  "score_before": 40,
-  "score_after": 975
+  "function": "func_800A59C0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 15097 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), the saved C scores 26272 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-12884903032",
+  "created_at": 1796493929.5455391,
+  "score_before": 26272,
+  "score_after": 15097
  },
  {
-  "function": "func_8006E8B0",
-  "text": "NEAR-MATCH handoff, best 20/18 insns. Target stores halfwords at temp_a3+2,4,6,0xA,8,0xC,0xE,0x10,0x12 (0xA BEFORE 8) and computes `sll t6,a1,8` before `sll t7,a2,8`. IDO emits shifts and stores in source order, so the two requirements conflict in plain C: the first shifted expression gets $t6. Tried store-order swaps, register/plain int and s16 temporaries (spill or t0/t1 + frame 0x10), type variants, *256, casts, do-while scopes, try_local_repairs 1-6, six compile_variants. The 100%-similar twin func_8006E8F8 has the same unresolved score-20 issue; a fix likely applies to both.\narg1-store-first form (shifts t6=a1 correct, stores 8 then 0xA); saved_best db17dc7c arg2-store-first (stores right, shifts swapped); register/plain int and s16 locals; type and expression variants; try_local_repairs 1-6\nBoth core forms score 20; variant A leaves only 2 operand rows (store order 0xA vs 8). Nothing reached 0.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795826277.193376,
-  "score_before": 40,
-  "score_after": 20,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:b496faf5251a3d1d4a789aa6f4d92a1768cf129d02d886e7f79207adf38f44aa"
+  "function": "func_800C2240",
+  "text": "Profile probe: this saved C scores 21101 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 60467 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-12884903461",
+  "created_at": 1796493969.640764,
+  "score_before": 60467,
+  "score_after": 21101
  },
  {
-  "function": "func_8006E8B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] NEAR-MATCH score 20/18 insns after ~1864 trials. Target stores halfwords at temp_a3+2,4,6,0xA,8,0xC,0xE,0x10,0x12 (0xA BEFORE 8) and computes `sll t6,a1,8` before `sll t7,a2,8`. IDO emits shifts and stores in source order, so plain C cannot satisfy both. Tried store-order swaps, register/plain int/s16 temps (spill or t0/t1 + frame 0x10). Twin func_8006E8F8 has same ceiling.}",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795955898.124316,
-  "score_before": 20,
-  "score_after": 20
+  "function": "func_80082B6C",
+  "text": "Profile probe: this saved C scores 46441 under ido-5.3 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 69794 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-12884902777",
+  "created_at": 1796493974.512137,
+  "score_before": 69794,
+  "score_after": 46441
  },
  {
-  "function": "func_8006E8B0",
-  "text": "BEST 10 (rev d2bdc0581ebc00261e9a): use s16 array indexing off a `register s16 *temp_a3` (temp_a3 = *(s16**)(arg0+4)). That makes IDO hoist BOTH shifts to the top with t6=a1, t7=a2 and frame -8. Two remaining variants: (A) `temp_a3[5]=arg1<<8; temp_a3[4]=arg2<<8;` gives sll t6,a1 / sll t7,a2 / sh t6,A / sh t7,8 -> score 10 (2 store-register diffs; target wants sh t7,A / sh t6,8). (B) `temp_a3[4]=arg1<<8; temp_a3[5]=arg2<<8;` gives correct value stores but in 8-then-A order -> score 20 (2 reordered diffs). Target needs shifts a1-first but stores A-first. `register s32` locals give t0/t1 + frame -0x10 (score 22); non-register locals spill (557); parameter `<<=` adds `move a1,t6` (210); pointer arithmetic (+0xA) interleaves shifts (20). Flags -O2/-G4/-mips2 no change. Twin func_8006E8F8 has identical ceiling.\n\nScore 10/18. Array indexing off `register s16 *temp_a3` hoists both shifts (t6=a1, t7=a2) with frame -8; only `sh t7,A`/`sh t6,8` store registers differ. Correct values in 8-then-A order score 20 (reordered). Register s32 locals: t0/t1 + frame -0x10 (22); non-register spill (557); parameter <<= adds moves (210); pointer arithmetic interleaves shifts (20); flags no change. Twin func_8006E8F8 identical.\nswapped-value array indexing (10), correct-value order (20), register/plain locals, param <<=, pointer arithmetic, flag variants\nsll t6,a1,8 / sll t7,a2,8 now match; only two store registers differ",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795975481.660449,
-  "score_before": 20,
-  "score_after": 10,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:b496faf5251a3d1d4a789aa6f4d92a1768cf129d02d886e7f79207adf38f44aa"
+  "function": "func_8005AA9C",
+  "text": "Profile probe: this saved C scores 68427 under ido-5.3 -g -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 79619 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-12884902168",
+  "created_at": 1796494016.116609,
+  "score_before": 79619,
+  "score_after": 68427
  },
  {
-  "function": "func_8006E8B0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 975 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 2870 under its own settings (the saved C: 10); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795986051.4653382,
-  "score_before": 10,
-  "score_after": 975
+  "function": "func_800BDF60",
+  "text": "Profile probe: this saved C scores 11467 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 98692 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-12884903406",
+  "created_at": 1796494105.771552,
+  "score_before": 98692,
+  "score_after": 11467
  },
  {
-  "function": "func_8006E8B0",
-  "text": "Move on: 18 measured trials this session plus ~88 historical. Best 10 with only two swapped store registers; target needs shifts computed in argument order but halfword stores issued in descending index order. Precomputed locals, RHS swaps, comma/CSE expressions, algebraic rewrites, type/signature changes and all flag variants either reproduce 10 or regress (20..1065). No ordinary C edit closes the crossing; needs original translation-unit context or a struct-field assignment shape not yet found.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795999201.555821,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b496faf5251a3d1d4a789aa6f4d92a1768cf129d02d886e7f79207adf38f44aa"
+  "function": "func_800A74DC",
+  "text": "Profile probe: this saved C scores 31235 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 134960 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-12884903061",
+  "created_at": 1796494142.3243961,
+  "score_before": 134960,
+  "score_after": 31235
  },
  {
-  "function": "func_8006E8B0",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 5; 4 differing rows (4 register; advisory).\nTarget: sll $t6, $a1, 8\nCandidate: sll $t6, $a2, 8\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = beqz $a3, 0x40\n  = sb $a2, 2($a0)\nr T: sll $t6, $a1, 8 | C: sll $t6, $a2, 8\nr T: sll $t7, $a2, 8 | C: sll $t7, $a1, 8\n  = sh $zero, 2($a3)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nRegister-swap diff analysis: target emits sll $t6,$a1,8; sll $t7,$a2,8; then sh $t7,0xA($a3); sh $t6,8($a3). IDO assigns $t6 to the FIRST computed shift and $t7 to the second, and keeps source store order. So a match needs arg1<<8 computed first but stored second. Tried: swapping store expressions (score 20, slls swap too); s16/s32/u16/u32 locals declared inside block or at function top with/without `register` (score 20..520; locals land in $t0/$t2, direct expression in $t6); comma-expression precompute (optimized away, 20); repeated stores (370). try_local_repairs families temporary_hoist_block/store_run_order/entry_scheduling_scope gave 465/40/20. Saved best 10 remains best.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796005413.637558,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b496faf5251a3d1d4a789aa6f4d92a1768cf129d02d886e7f79207adf38f44aa"
+  "function": "func_80057460",
+  "text": "Profile probe: this saved C scores 83685 under ido-5.3 -g -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 143321 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-12884902166",
+  "created_at": 1796494193.192193,
+  "score_before": 143321,
+  "score_after": 83685
  },
  {
-  "function": "func_8006E8B0",
-  "text": "Score-10 ceiling, 18 insns. Shifts sll t6,a1,8 / sll t7,a2,8 correct; only stores swapped (target sh t7,0xA; sh t6,8 vs ours sh t6,0xA; sh t7,8). Reversed stores -> 20. Staged temporaries spill to -0x10 frame (577-820). No compiler/flag fix.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796007959.804912,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b496faf5251a3d1d4a789aa6f4d92a1768cf129d02d886e7f79207adf38f44aa"
+  "function": "func_800A9010",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1775 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 17268 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-12884903066",
+  "created_at": 1796503552.902184,
+  "score_before": 17268,
+  "score_after": 1775
  },
  {
-  "function": "func_80077610",
-  "text": "Exact twin of func_80077408 except divisor/loop bound 51 (0x33) instead of 46. Reused that rewrite verbatim with constants changed: score 1231 -> 110 on the first compile; 130/130 insns and zero structural differences. The remaining 22 rows are the same register-only $t5/$t9 swap as in the twin. prove_chain (284 children) found no improving repair; all library/local families were no-ops or worse. Any allocation fix found for func_80077408 should transfer here unchanged.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795917368.199405,
-  "score_before": 1231,
-  "score_after": 110,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:bd4110abd57e0d6dbb799dba0b79271e979bf6bc5be21896b4705029e58f5259:2d26452156bbe1a44ecaa4763e79c98149ed0384fe7f0ca55b14d2d7d3b06f38"
+  "function": "func_800AA980",
+  "text": "Profile probe: this saved C scores 3865 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 18292 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-12884903111",
+  "created_at": 1796503585.682485,
+  "score_before": 18292,
+  "score_after": 3865
  },
  {
-  "function": "func_80077408",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 8; 24 differing rows (22 register, 2 reordered; advisory).\nTarget: nop\nCandidate: sw $zero, 0x24($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s0, 0x18($sp)\n  = jal func_8004A34C\no T: nop | C: sw $zero, 0x24($sp)\n  = lui $a0, %hi(D_00273A00)\n  = lw $a1, 0x2c($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nFull rewrite from m2c draft fixed signatures, s16 fields, (u32) casts for multu, ((arg0+4)+(i*2)) addressing, -= 1 inner decrement, while(++i). Score 1231 -> 110: 130/130 insns, no structural diffs. Remaining 22 rows are register-only ($t5/$t9 swap). No gain from index reorder, pointer-cast address forms, ++/+= variants, unused locals, local repair families, or flag variants. Twin func_80077610 is 100% similar, same 1231.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795917208.464858,
-  "score_before": 1231,
-  "score_after": 110,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:bd4110abd57e0d6dbb799dba0b79271e979bf6bc5be21896b4705029e58f5259:5bbcbf3f4605caab1f15a7e2761d7d101d5b26ee967d6d9382acad782d72909f"
+  "function": "func_800B2810",
+  "text": "Profile probe: this saved C scores 17266 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 37279 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-12884903210",
+  "created_at": 1796504018.1522748,
+  "score_before": 37279,
+  "score_after": 17266
+ },
+ {
+  "function": "func_800827EC",
+  "text": "Profile probe: this saved C scores 16405 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 38918 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-12884902776",
+  "created_at": 1796504041.2746618,
+  "score_before": 38918,
+  "score_after": 16405
+ },
+ {
+  "function": "func_800C2240",
+  "text": "Profile probe: this saved C scores 19931 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 58542 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-12884903461",
+  "created_at": 1796504132.203163,
+  "score_before": 58542,
+  "score_after": 19931
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "Profile probe: this saved C scores 46346 under ido-5.3 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 69654 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-12884902777",
+  "created_at": 1796504159.161976,
+  "score_before": 69654,
+  "score_after": 46346
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "Profile probe: this saved C scores 46346 under ido-5.3 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 69509 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-12884902777",
+  "created_at": 1796504175.8343732,
+  "score_before": 69509,
+  "score_after": 46346
+ },
+ {
+  "function": "func_800B1BFC",
+  "text": "Profile probe: this saved C scores 76285 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 95601 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-12884903209",
+  "created_at": 1796504177.579938,
+  "score_before": 95601,
+  "score_after": 76285
+ },
+ {
+  "function": "func_800BDF60",
+  "text": "Profile probe: this saved C scores 11422 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 98192 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-12884903406",
+  "created_at": 1796504225.962498,
+  "score_before": 98192,
+  "score_after": 11422
+ },
+ {
+  "function": "func_800A74DC",
+  "text": "Profile probe: this saved C scores 30705 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 134825 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-12884903061",
+  "created_at": 1796504288.1828191,
+  "score_before": 134825,
+  "score_after": 30705
+ },
+ {
+  "function": "func_800BDF60",
+  "text": "Profile probe: this saved C scores 11422 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 98152 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-12884903406",
+  "created_at": 1796505908.297159,
+  "score_before": 98152,
+  "score_after": 11422
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Profile probe: this saved C scores 17688 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 37179 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-12884903210",
+  "created_at": 1796546046.2666,
+  "score_before": 37179,
+  "score_after": 17688
  }
 ]

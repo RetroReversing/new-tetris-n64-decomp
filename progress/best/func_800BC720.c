@@ -102,7 +102,7 @@ s32 func_800BC720(void *arg0, void *arg1, u8 *arg2) {
     (((Rec_func_800BC720_arg2 *) arg2)->mC) = temp;
     if ((((Rec_func_800BC720_arg0 *) arg0)->m65) != 0)
     {
-        temp_v0_10 = __osPfsSelectBank(arg0, 0);
+        temp_v0_10 = __osPfsSelectBank(arg0);
         if (temp_v0_10 != 0)
         {
             return temp_v0_10;

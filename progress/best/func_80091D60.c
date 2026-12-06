@@ -230,6 +230,7 @@ void func_80091D60(void *arg0, void *arg1, s32 arg2, f32 arg3) {
     u8 *sp210;
     s32 sp20C;
     s32 sp208;
+s32 __repair_result_sp208;
     s16 sp1F0;
     s32 sp1EC;
     s32 sp1E8;
@@ -550,8 +551,8 @@ void func_80091D60(void *arg0, void *arg1, s32 arg2, f32 arg3) {
                     if (!((sp208 >> 4) & 0xF)) {
                         sp1DC = func_8007E03C(0x80);
                         bzero(sp1DC, 0x80);
-                        sp208 = func_8003B6E8(&D_8010DE40, (u8) sp1D8, 0x80, 0, (s32) sp1DC, (u8) (s32) M2C_FIELD(arg0, u8 *, 0x5C));
-                        if (((sp208 >> 4) & 0xF) || ((M2C_FIELD(sp1DC, u8 *, 6) == 0) && (M2C_FIELD(sp1DC, u8 *, 7) == 0))) {
+                        __repair_result_sp208 = func_8003B6E8(&D_8010DE40, (u8) sp1D8, 0x80, 0, (s32) sp1DC, (u8) (s32) M2C_FIELD(arg0, u8 *, 0x5C));
+                        if (((__repair_result_sp208 >> 4) & 0xF) || ((M2C_FIELD(sp1DC, u8 *, 6) == 0) && (M2C_FIELD(sp1DC, u8 *, 7) == 0))) {
                             sp208 = func_8003B980(&D_8010DE40, (s32) &sp1E8, M2C_FIELD(arg0, u8 *, 0x5C));
                             func_8007E328(sp1E4);
                             func_8007E328(sp1E0);

@@ -24,7 +24,6 @@ extern u8 D_800D0170;
 extern u8 D_800D0174;
 
 void func_80057460(s32 **arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
-    s32 sp164;
     s32 sp160;
     s32 sp15C;
     s32 sp158;
@@ -230,7 +229,6 @@ block_16:
             }
 block_17:
             temp_lo = (s32) D_800D0160 / (s32) ((sp15C + 3) & 0xFFFC);
-            sp164 = temp_lo;
             if (temp_lo > 0) {
                 if ((D_800D0168 != arg5) || (D_800D016C != arg6) || (D_800D0170 != arg7) || (D_800D0174 != arg8) || (D_800D0164 != sp154)) {
                     if ((arg8 == 0xFF) && (arg5 == 0xFF) && (arg6 == 0xFF) && (arg7 == 0xFF)) {
@@ -259,7 +257,7 @@ block_17:
                 sp160 = sp158;
                 if (sp158 != 0) {
                     do {
-                        if (sp164 < sp160) {
+                        if (temp_lo < sp160) {
                             switch (sp154) {        /* switch 2; irregular */
                                 temp_t7 = *arg0;
                                 sp104 = temp_t7;
@@ -278,7 +276,7 @@ block_17:
                                 spF8 = temp_t1;
                                 *arg0 += 8;
                                 M2C_FIELD(temp_t1, s32 *, 0) = (((sp158 - sp160) * 4) & 0xFFF) | 0xF4000000;
-                                M2C_FIELD(spF8, s32 *, 4) = (s32) (((((sp15C - 1) * 4) & 0xFFF) << 0xC) | 0x07000000 | (((((sp158 - sp160) + sp164) - 1) * 4) & 0xFFF));
+                                M2C_FIELD(spF8, s32 *, 4) = (s32) (((((sp15C - 1) * 4) & 0xFFF) << 0xC) | 0x07000000 | (((((sp158 - sp160) + temp_lo) - 1) * 4) & 0xFFF));
                                 spF4 = *arg0;
                                 *arg0 += 8;
                                 M2C_FIELD(spF4, s32 *, 0) = 0xE7000000;
@@ -291,7 +289,7 @@ block_17:
                                 spEC = temp_t8;
                                 *arg0 += 8;
                                 M2C_FIELD(temp_t8, s32 *, 0) = (((sp158 - sp160) * 4) & 0xFFF) | 0xF2000000;
-                                M2C_FIELD(spEC, s32 *, 4) = (s32) (((((sp15C - 1) * 4) & 0xFFF) << 0xC) | (((((sp158 - sp160) + sp164) - 1) * 4) & 0xFFF));
+                                M2C_FIELD(spEC, s32 *, 4) = (s32) (((((sp15C - 1) * 4) & 0xFFF) << 0xC) | (((((sp158 - sp160) + temp_lo) - 1) * 4) & 0xFFF));
                                 break;
                                 spE8 = *arg0;
                                 *arg0 += 8;
@@ -309,7 +307,7 @@ block_17:
                                 spDC = temp_t3;
                                 *arg0 += 8;
                                 M2C_FIELD(temp_t3, s32 *, 0) = (((sp158 - sp160) * 4) & 0xFFF) | 0xF4000000;
-                                M2C_FIELD(spDC, s32 *, 4) = (s32) (((((sp15C - 1) * 2) & 0xFFF) << 0xC) | 0x07000000 | (((((sp158 - sp160) + sp164) - 1) * 4) & 0xFFF));
+                                M2C_FIELD(spDC, s32 *, 4) = (s32) (((((sp15C - 1) * 2) & 0xFFF) << 0xC) | 0x07000000 | (((((sp158 - sp160) + temp_lo) - 1) * 4) & 0xFFF));
                                 spD8 = *arg0;
                                 *arg0 += 8;
                                 M2C_FIELD(spD8, s32 *, 0) = 0xE7000000;
@@ -322,7 +320,7 @@ block_17:
                                 spD0 = temp_t4;
                                 *arg0 += 8;
                                 M2C_FIELD(temp_t4, s32 *, 0) = (((sp158 - sp160) * 4) & 0xFFF) | 0xF2000000;
-                                M2C_FIELD(spD0, s32 *, 4) = (s32) (((((sp15C - 1) * 4) & 0xFFF) << 0xC) | (((((sp158 - sp160) + sp164) - 1) * 4) & 0xFFF));
+                                M2C_FIELD(spD0, s32 *, 4) = (s32) (((((sp15C - 1) * 4) & 0xFFF) << 0xC) | (((((sp158 - sp160) + temp_lo) - 1) * 4) & 0xFFF));
                                 break;
                                 temp_t8_2 = *arg0;
                                 spCC = temp_t8_2;
@@ -342,7 +340,7 @@ block_17:
                                 spC0 = temp_t4_3;
                                 *arg0 += 8;
                                 M2C_FIELD(temp_t4_3, s32 *, 0) = (((sp158 - sp160) * 4) & 0xFFF) | 0xF4000000;
-                                M2C_FIELD(spC0, s32 *, 4) = (s32) (((((sp15C - 1) * 4) & 0xFFF) << 0xC) | 0x07000000 | (((((sp158 - sp160) + sp164) - 1) * 4) & 0xFFF));
+                                M2C_FIELD(spC0, s32 *, 4) = (s32) (((((sp15C - 1) * 4) & 0xFFF) << 0xC) | 0x07000000 | (((((sp158 - sp160) + temp_lo) - 1) * 4) & 0xFFF));
                                 spBC = *arg0;
                                 *arg0 += 8;
                                 M2C_FIELD(spBC, s32 *, 0) = 0xE7000000;
@@ -356,7 +354,7 @@ block_17:
                                 spB4 = temp_t4_4;
                                 *arg0 += 8;
                                 M2C_FIELD(temp_t4_4, s32 *, 0) = (((sp158 - sp160) * 4) & 0xFFF) | 0xF2000000;
-                                M2C_FIELD(spB4, s32 *, 4) = (s32) (((((sp15C - 1) * 4) & 0xFFF) << 0xC) | (((((sp158 - sp160) + sp164) - 1) * 4) & 0xFFF));
+                                M2C_FIELD(spB4, s32 *, 4) = (s32) (((((sp15C - 1) * 4) & 0xFFF) << 0xC) | (((((sp158 - sp160) + temp_lo) - 1) * 4) & 0xFFF));
                                 break;
                                 temp_t2 = *arg0;
                                 spB0 = temp_t2;
@@ -376,7 +374,7 @@ block_17:
                                 spA4 = temp_t4_6;
                                 *arg0 += 8;
                                 M2C_FIELD(temp_t4_6, s32 *, 0) = (((sp158 - sp160) * 4) & 0xFFF) | 0xF4000000;
-                                M2C_FIELD(spA4, s32 *, 4) = (s32) (((((sp15C - 1) * 4) & 0xFFF) << 0xC) | 0x07000000 | (((((sp158 - sp160) + sp164) - 1) * 4) & 0xFFF));
+                                M2C_FIELD(spA4, s32 *, 4) = (s32) (((((sp15C - 1) * 4) & 0xFFF) << 0xC) | 0x07000000 | (((((sp158 - sp160) + temp_lo) - 1) * 4) & 0xFFF));
                                 spA0 = *arg0;
                                 *arg0 += 8;
                                 M2C_FIELD(spA0, s32 *, 0) = 0xE7000000;
@@ -390,16 +388,16 @@ block_17:
                                 sp98 = temp_t4_7;
                                 *arg0 += 8;
                                 M2C_FIELD(temp_t4_7, s32 *, 0) = (((sp158 - sp160) * 4) & 0xFFF) | 0xF2000000;
-                                M2C_FIELD(sp98, s32 *, 4) = (s32) (((((sp15C - 1) * 4) & 0xFFF) << 0xC) | (((((sp158 - sp160) + sp164) - 1) * 4) & 0xFFF));
+                                M2C_FIELD(sp98, s32 *, 4) = (s32) (((((sp15C - 1) * 4) & 0xFFF) << 0xC) | (((((sp158 - sp160) + temp_lo) - 1) * 4) & 0xFFF));
                                 break;
                             }
                             sp94 = *arg0;
                             *arg0 += 8;
                             M2C_FIELD(sp94, s32 *, 0) = 0xF2000000;
-                            M2C_FIELD(sp94, s32 *, 4) = (s32) (((((sp15C * 4) - 1) & 0xFFF) << 0xC) | (((sp164 * 4) - 1) & 0xFFF));
+                            M2C_FIELD(sp94, s32 *, 4) = (s32) (((((sp15C * 4) - 1) & 0xFFF) << 0xC) | (((temp_lo * 4) - 1) & 0xFFF));
                             sp90 = *arg0;
                             *arg0 += 8;
-                            M2C_FIELD(sp90, s32 *, 0) = (((((arg3 + sp15C) * 4) - 1) & 0xFFF) << 0xC) | 0xE4000000 | ((((((arg4 + sp158) - sp160) + sp164) * 4) - 1) & 0xFFF);
+                            M2C_FIELD(sp90, s32 *, 0) = (((((arg3 + sp15C) * 4) - 1) & 0xFFF) << 0xC) | 0xE4000000 | ((((((arg4 + sp158) - sp160) + temp_lo) * 4) - 1) & 0xFFF);
                             M2C_FIELD(sp90, s32 *, 4) = (s32) ((((arg3 * 4) & 0xFFF) << 0xC) | ((((arg4 + sp158) - sp160) * 4) & 0xFFF));
                             sp8C = *arg0;
                             *arg0 += 8;
@@ -409,7 +407,7 @@ block_17:
                             *arg0 += 8;
                             M2C_FIELD(sp88, s32 *, 0) = 0xF1000000;
                             M2C_FIELD(sp88, s32 *, 4) = 0x04000400;
-                            sp160 -= sp164;
+                            sp160 -= temp_lo;
                         } else {
                             switch (sp154) {        /* switch 3; irregular */
                                 temp_t9 = *arg0;

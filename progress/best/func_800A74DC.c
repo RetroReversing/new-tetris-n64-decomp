@@ -47,8 +47,8 @@ void *func_800A74DC(void *arg0) {
     s32 var_t4;
     s32 var_t4_2;
     s32 var_t8;
-    u8 var_a1;
-    u8 var_v0;
+    s32 var_a1 ;
+    s32 var_v0 ;
     u8 *temp_a0;
     u8 *temp_a0_2;
     void *temp_a1;

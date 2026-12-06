@@ -28,7 +28,7 @@ int *__repair_home2 = &arg2;
     s32 temp_v0;
     s32 temp_v1;
     s32 var_a3;
-    s32 var_v0;
+    s32 var_v0 = 0;
     u8 *temp_a0;
     u8 *temp_a0_10;
     u8 *temp_a0_11;
@@ -48,7 +48,6 @@ int *__repair_home2 = &arg2;
     u8 *temp_a0_7;
     u8 *temp_a0_8;
     u8 *temp_a0_9;
-    u8 *var_a0;
 
     M2C_FIELD(arg0, s32 *, 0) = 0xE3000A01;
     temp_a0 = arg0 + 8;
@@ -65,9 +64,9 @@ int *__repair_home2 = &arg2;
     M2C_FIELD(temp_a0_3, s32 *, 8) = 0xF9000000;
     M2C_FIELD(temp_a0_4, s32 *, 4) = 0;
     temp_a0_5 = temp_a0_4 + 8;
-    temp_a0_6 = temp_a0_5 + 8;
     M2C_FIELD(temp_a0_4, s32 *, 8) = 0xE2001E01;
     M2C_FIELD(temp_a0_5, s32 *, 4) = 0;
+    temp_a0_6 = temp_a0_5 + 8;
     temp_a0_7 = temp_a0_6 + 8;
     M2C_FIELD(temp_a0_6, s32 *, 4) = -1;
     M2C_FIELD(temp_a0_5, s32 *, 8) = 0xF8000000;
@@ -84,8 +83,7 @@ int *__repair_home2 = &arg2;
     temp_a0_9 = temp_a0_8 + 8;
     M2C_FIELD(temp_a0_8, s32 *, 8) = 0xFA000000;
     M2C_FIELD(temp_a0_9, s32 *, 4) = (s32) ((((*__repair_home2) & 0xFF) << 0x18) | ((arg3 & 0xFF & 0xFF) << 0x10) | (arg4 << 8) | (arg5 & 0xFF));
-    var_a0 = temp_a0_9 + 8;
-    var_v0 = 0;
+    temp_a0_9 += 8;
     do {
         temp_v1 = var_v0 + 0x1E;
         temp_t7 = (var_v0 * 4) & 0xFFF;
@@ -93,13 +91,13 @@ int *__repair_home2 = &arg2;
         sp30 = temp_v1;
         var_a3 = 0;
 loop_5:
-        M2C_FIELD(var_a0, s32 *, 0) = 0xFD10013F;
-        temp_a0_10 = var_a0 + 8;
-        M2C_FIELD(var_a0, s32 *, 4) = arg1;
+        M2C_FIELD(temp_a0_9, s32 *, 0) = 0xFD10013F;
+        temp_a0_10 = temp_a0_9 + 8;
+        M2C_FIELD(temp_a0_9, s32 *, 4) = arg1;
         temp_a0_11 = temp_a0_10 + 8;
         temp_t2 = (((0x87 >> 3) & 0x1FF) << 9) | 0xF5100000;
         temp_t0 = ((var_a3 * 4) & 0xFFF) << 0xC;
-        M2C_FIELD(var_a0, s32 *, 8) = temp_t2;
+        M2C_FIELD(temp_a0_9, s32 *, 8) = temp_t2;
         M2C_FIELD(temp_a0_10, s32 *, 4) = 0x07080200;
         temp_a0_12 = temp_a0_11 + 8;
         M2C_FIELD(temp_a0_11, s32 *, 4) = 0;
@@ -130,11 +128,12 @@ loop_5:
         var_a3 = temp_t2_2;
         M2C_FIELD(temp_a0_18, s32 *, 8) = 0xF1000000;
         M2C_FIELD(temp_a0_19, s32 *, 4) = 0x04000400;
-        var_a0 = temp_a0_19 + 8;
-        if (temp_t2_2 != 0x140) {
-            goto loop_5;
-        }
+        temp_a0_9 = temp_a0_19 + 8;
+        if (temp_t2_2 == 0x140) {
         var_v0 = sp30;
-    } while (var_v0 != 0xF0);
-    return var_a0;
+    }
+        else {
+            goto loop_5;
+        }} while (var_v0 != 0xF0);
+    return temp_a0_9;
 }
