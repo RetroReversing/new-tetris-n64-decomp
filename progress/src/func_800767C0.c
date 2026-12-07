@@ -32,7 +32,7 @@ typedef struct {
 void func_800767C0(void *arg0) {
     if ((((Rec_func_800767C0_arg0 *) arg0)->m8A) != 0) {
         if ((s32)(((Rec_func_800767C0_arg0 *) arg0)->m8A) < (s32)(((Rec_func_800767C0_arg0 *) arg0)->m8B)) {
-            if (((((Rec_func_800767C0_arg0 *) arg0)->m8A) + (((Rec_func_800767C0_arg0 *) arg0)->m78)) < (s32)(((Rec_func_800767C0_arg0 *) arg0)->m8B)) {
+            if ((s32)(((Rec_func_800767C0_arg0 *) arg0)->m8B) > ((((Rec_func_800767C0_arg0 *) arg0)->m8A) + (((Rec_func_800767C0_arg0 *) arg0)->m78))) {
                 (((Rec_func_800767C0_arg0 *) arg0)->m8B) = 0U;
                 return;
             }
@@ -59,7 +59,7 @@ void func_800767C0(void *arg0) {
             } else {
                 if ((((Rec_func_800767C0_arg0 *) arg0)->m8C) != 0) {
                     (((Rec_func_800767C0_arg0 *) arg0)->m94) = (((Rec_func_800767C0_arg0 *) arg0)->m94) + (((Rec_func_800767C0_arg0 *) arg0)->m90);
-                    if (1.0 <= (f64)(((Rec_func_800767C0_arg0 *) arg0)->m94)) {
+                    if ((f64)(((Rec_func_800767C0_arg0 *) arg0)->m94) >= 1.0) {
                         (((Rec_func_800767C0_arg0 *) arg0)->m94) = 1.0f;
                         (((Rec_func_800767C0_arg0 *) arg0)->m90) = (f32)((1.0 / (f64)(f32)((s32)(((Rec_func_800767C0_arg0 *) arg0)->m78) / 2)) * -1.0);
                     }

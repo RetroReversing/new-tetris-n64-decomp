@@ -10025,15 +10025,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
  },
  {
-  "function": "func_800767C0",
-  "text": "Low progress after 31 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 47; 90 differing rows (88 register, 2 operand; advisory).\nTarget: mfhi $t8\nCandidate: mfhi $t0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = nop\n  = break 6\nr T: mfhi $t8 | C: mfhi $t0\nr T: sb $t8, 0x79($t4) | C: sb $t0, 0x79($t4)\nr T: lw $t0, 0x30($sp) | C: lw $t8, 0x30($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nRegister-allocation-only residual (88 rows, all $t8<->$t0 swap; score 440) on revision 853a668e467133ae3d4b (and c262ff4a0dbc90312dd3). Everything else is byte-identical; frame 48/48. Tried and FAILED (worse 460 or identical 440): arithmetic_operand_order (swap m94+m90 operands in either of the two float blocks -> score 460), source constants variant (460), argument_weight_scope (440), loop_weight_scope / allocation_schedule_bridge / loop_goto_form (25/18/18 trials, no improvement), later_local_reuse/mapped_register_lifetime/value_lifetime (no untried applicable). search_flags: project flags uniquely best (440); other flags 11105+. Compiler correct (ido-5.3 -O1). Declaration_order family has 12 untried targets (struct field declaration swaps) - UNTESTED. Hint from search brief: 'later_local_reuse', 'allocation/address staging and existing-load qualification'. First differing instruction: mfhi $t8 (target) vs mfhi $t0 (candidate) at the m79 modulo. Next step: try declaration_order family targets (next) via try_local_repairs/compile_family; if exhausted, test introducing explicit local temporaries for the modulo result / pointer reload to influence IDO allocation.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795981440.562722,
-  "score_before": 440,
-  "score_after": 440,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:cf72d641cb93ccaf648dca9786ae1d7abaada2354ef1cb67103ef8d16e657aca"
- },
- {
   "function": "func_8003E68C",
   "text": "Large recursive function (470 target instructions); machine draft semantics plausible but far from matching. Best own-profile score 30090 on revision f0264fd9dac80b5aab63 (u8 sp[1]). Target frame 0x68, saved regs s0-s6 at 0x20..0x38 and ra at 0x3C; candidate has same frame but saved regs at 0x00..0x1C: target has ~0x20 more bytes of scalar spills below the saved-register block. sp[256] gives frame 0x168 (30446); sp[0x5C] also 30446. mips2 diagnostic 27797 (better than mips1 30090) but far from exact. Local repairs tried (worse/equal): statement_slide, pointer_byte_step, parameter_read_scope, explicit_loop_backedge, inferred_record_layout, call_arity. Warnings: D_800E1F30 declared s32 but used as pointer.",
   "by": "opencode-hy4-flash-free-1",
@@ -13473,5 +13464,14 @@
   "created_at": 1796546046.2666,
   "score_before": 37179,
   "score_after": 17688
+ },
+ {
+  "function": "func_800767C0",
+  "text": "Low progress after 31 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 47; 90 differing rows (88 register, 2 operand; advisory).\nTarget: mfhi $t8\nCandidate: mfhi $t0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = nop\n  = break 6\nr T: mfhi $t8 | C: mfhi $t0\nr T: sb $t8, 0x79($t4) | C: sb $t0, 0x79($t4)\nr T: lw $t0, 0x30($sp) | C: lw $t8, 0x30($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nRegister-allocation-only residual (88 rows, all $t8<->$t0 swap; score 440) on revision 853a668e467133ae3d4b (and c262ff4a0dbc90312dd3). Everything else is byte-identical; frame 48/48. Tried and FAILED (worse 460 or identical 440): arithmetic_operand_order (swap m94+m90 operands in either of the two float blocks -> score 460), source constants variant (460), argument_weight_scope (440), loop_weight_scope / allocation_schedule_bridge / loop_goto_form (25/18/18 trials, no improvement), later_local_reuse/mapped_register_lifetime/value_lifetime (no untried applicable). search_flags: project flags uniquely best (440); other flags 11105+. Compiler correct (ido-5.3 -O1). Declaration_order family has 12 untried targets (struct field declaration swaps) - UNTESTED. Hint from search brief: 'later_local_reuse', 'allocation/address staging and existing-load qualification'. First differing instruction: mfhi $t8 (target) vs mfhi $t0 (candidate) at the m79 modulo. Next step: try declaration_order family targets (next) via try_local_repairs/compile_family; if exhausted, test introducing explicit local temporaries for the modulo result / pointer reload to influence IDO allocation.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795981440.562722,
+  "score_before": 440,
+  "score_after": 440,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:cf72d641cb93ccaf648dca9786ae1d7abaada2354ef1cb67103ef8d16e657aca"
  }
 ]
