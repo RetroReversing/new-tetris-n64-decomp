@@ -8884,24 +8884,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:3082bb0a936e9b69185c69166a53205761e4f875892e80bf16ff876fd9374a15"
  },
  {
-  "function": "func_80070528",
-  "text": "Low progress after 32 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 3; 49 differing rows (36 register, 2 stack, 1 operand, 4 reordered, 4 inserted, 2 deleted; advisory).\nTarget: sw $ra, 0x1c($sp)\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $a0, 0x28($sp)\n  = lw $t6, 0x28($sp)\n< T: sw $ra, 0x1c($sp) | C: \ni T: sw $s1, 0x18($sp) | C: sw $ra, 0x1c($sp)\ns T: sw $s0, 0x14($sp) | C: sw $s0, 0x18($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795927243.729273,
-  "score_before": 1792,
-  "score_after": 200,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:99b6396355fdc4457aa6a99511cc040fd516c03029aeb2ab03126602f6a8b8e2"
- },
- {
-  "function": "func_80070528",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 103; 2 differing rows (2 inserted; advisory).\nTarget: \nCandidate: nop\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = nop\n  = lbu $t9, 0x1c($t6)\n> T:  | C: nop\n> T:  | C: sb $t9, 0x25($sp)\n  = lbu $t5, 0x1e($t6)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest remains 200 (only two extra instructions: `nop` + dead `sb $t9,0x25($sp)` right after `lbu $t9,0x1c($t6)`). Target then has `lbu $t5,0x1e($t6)`; all other 186 rows match. The dead spill comes from the plain `u8 temp_cmp` local in the m2c draft; target keeps that value only in registers ($t9, copied to $s0 in the `blez` delay slot).\nTried and judged (all worse than 200): `register u8 temp_cmp` \u2192 680 (frame grows to 0x30, third callee-saved $s2); `s32 temp_cmp` \u2192 505; removing `volatile` from the temp_s1 load \u2192 400 (loses `lbu $s1,0x1e($t6)`, becomes `move $s1,$t5`); single `register u8 temp_cmp` with no temp_t9 \u2192 410/415 (no spill, but current lands in $s0/$s1 instead of $t9, delta in $t5, and no `move $s0,$t9`); direct field expressions with no local \u2192 1037 (extra reloads of m1C); assigning temp_t9 from m1C before the compare \u2192 510/390; moving temp_cmp into a block with an initializer \u2192 200 with same spill; declaration reorder \u2192 200 with same spill. compiler_experiments: baseline flags 200, -O2 16271, -mips1 3820, -mips2 7318 \u2014 no flag fix.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795927414.682855,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:99b6396355fdc4457aa6a99511cc040fd516c03029aeb2ab03126602f6a8b8e2"
- },
- {
   "function": "func_8009DBEC",
   "text": "MATCHED (revision 651176bcc9c028c176a2). Key repairs: (1) Declaration order controls IDO stack slot placement here \u2014 `s32 sp24; s32 sp20; u8 sp1F; u8 sp1E;` gives sp24@0x24, sp20@0x20, sp1F@0x1f, sp1E@0x1e, matching target; the m2c order u8,u8,s32,s32 was reversed. (2) Do NOT keep the computed byte pointer in a named local `u8 *p`; inline the expression as `*(u8 *)((u8 *)M2C_FIELD(arg1, s32 *, 0x130) + (sp1F * 0x1D0) + sp20)` in both the comparison and the store. CSE then keeps the pointer in $t7 across the branch, removing the spurious `sw $t7, 0x18($sp)` and fixing both branch displacements. Score 100 -> 0.",
   "by": "opencode-hy4-flash-free-1",
@@ -13473,5 +13455,23 @@
   "score_before": 440,
   "score_after": 440,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:cf72d641cb93ccaf648dca9786ae1d7abaada2354ef1cb67103ef8d16e657aca"
+ },
+ {
+  "function": "func_80070528",
+  "text": "Low progress after 32 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 3; 49 differing rows (36 register, 2 stack, 1 operand, 4 reordered, 4 inserted, 2 deleted; advisory).\nTarget: sw $ra, 0x1c($sp)\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $a0, 0x28($sp)\n  = lw $t6, 0x28($sp)\n< T: sw $ra, 0x1c($sp) | C: \ni T: sw $s1, 0x18($sp) | C: sw $ra, 0x1c($sp)\ns T: sw $s0, 0x14($sp) | C: sw $s0, 0x18($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795927243.729273,
+  "score_before": 1792,
+  "score_after": 200,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:99b6396355fdc4457aa6a99511cc040fd516c03029aeb2ab03126602f6a8b8e2"
+ },
+ {
+  "function": "func_80070528",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 103; 2 differing rows (2 inserted; advisory).\nTarget: \nCandidate: nop\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = nop\n  = lbu $t9, 0x1c($t6)\n> T:  | C: nop\n> T:  | C: sb $t9, 0x25($sp)\n  = lbu $t5, 0x1e($t6)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest remains 200 (only two extra instructions: `nop` + dead `sb $t9,0x25($sp)` right after `lbu $t9,0x1c($t6)`). Target then has `lbu $t5,0x1e($t6)`; all other 186 rows match. The dead spill comes from the plain `u8 temp_cmp` local in the m2c draft; target keeps that value only in registers ($t9, copied to $s0 in the `blez` delay slot).\nTried and judged (all worse than 200): `register u8 temp_cmp` \u2192 680 (frame grows to 0x30, third callee-saved $s2); `s32 temp_cmp` \u2192 505; removing `volatile` from the temp_s1 load \u2192 400 (loses `lbu $s1,0x1e($t6)`, becomes `move $s1,$t5`); single `register u8 temp_cmp` with no temp_t9 \u2192 410/415 (no spill, but current lands in $s0/$s1 instead of $t9, delta in $t5, and no `move $s0,$t9`); direct field expressions with no local \u2192 1037 (extra reloads of m1C); assigning temp_t9 from m1C before the compare \u2192 510/390; moving temp_cmp into a block with an initializer \u2192 200 with same spill; declaration reorder \u2192 200 with same spill. compiler_experiments: baseline flags 200, -O2 16271, -mips1 3820, -mips2 7318 \u2014 no flag fix.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795927414.682855,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:99b6396355fdc4457aa6a99511cc040fd516c03029aeb2ab03126602f6a8b8e2"
  }
 ]

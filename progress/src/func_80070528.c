@@ -78,10 +78,10 @@ void func_80070528(void *arg0) {
         (((Rec_func_80070528_arg0 *) arg0)->mE) = (s16) ((((Rec_func_80070528_arg0 *) arg0)->mE) + (((Rec_func_80070528_arg0 *) arg0)->m1A));
         (((Rec_func_80070528_arg0 *) arg0)->m2) = (u8) ((((Rec_func_80070528_arg0 *) arg0)->m2) - 1);
     }
-    temp_cmp = (((Rec_func_80070528_arg0 *) arg0)->m1C);
-    if (temp_cmp != (((Rec_func_80070528_arg0 *) arg0)->m1E)) {
+    if (((((Rec_func_80070528_arg0 *) arg0)->m1C)) != (((Rec_func_80070528_arg0 *) arg0)->m1E)) {
+        temp_t9 = (((Rec_func_80070528_arg0 *) arg0)->m1C);
         temp_s1 = ((volatile Rec_func_80070528_arg0 *) arg0)->m1E;
-        temp_t9 = temp_cmp;
+        
         if ((((Rec_func_80070528_arg0 *) arg0)->m1D) > 0) {
             if (((((Rec_func_80070528_arg0 *) arg0)->m1D) + temp_t9) >= (s32) temp_s1) {
                 (((Rec_func_80070528_arg0 *) arg0)->m1C) = (u8) (((Rec_func_80070528_arg0 *) arg0)->m1E);
