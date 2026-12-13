@@ -9400,15 +9400,6 @@
   "score_after": 14643
  },
  {
-  "function": "func_8009FF08",
-  "text": "func_8009FF08 (200 insns, best 11212) \u2014 inherited m2c draft needed a pointer cast for the 0x1D0*arg1 address; patched to `(void *)((u8 *)M2C_FIELD(arg0, s32 *, 0x130) + arg1 * 0x1D0)` (revision 67b60775d540ccb0233d), score unchanged at 11212, 223 insns vs target 200. Target prologue uses a -0x40 frame, saves $ra/$s0 and four callee-saved float registers at 0x18/0x1C/0x20/0x24; candidate uses -0x30 and saves fewer. search_flags shows -O1 (11212) better than -O2/-O3 (12458), so flags are not the issue. Target's abs pattern is explicit c.le.s/neg.s into fs0/fs1; else-branch keeps the reload of arg0->0x128 in func_8008A5C8's jal delay slot via a saved fp register. No look-alike found. Next step: restructure floating temporaries/ordering to keep four f32 values live and reproduce the -0x40 frame, then handle register allocation.\nFixed the pointer/integer compile error with an explicit (u8 *) cast; recompiled and measured 11212 (unchanged); search_flags over -O1/-O2/-O3/-g confirmed -O1 is best.\nScore stayed 11212; candidate emits 223 instructions with a -0x30 frame and no $s0/f20-f23 saves, while the target has a -0x40 frame saving $s0 and four fp registers.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795953630.306779,
-  "score_before": 11212,
-  "score_after": 11212,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:dcf290eda413129e0f0c4f5b7ca36ec6afaf52e81e804057da527add13fb9a3a"
- },
- {
   "function": "func_8003F4F4",
   "text": "Near-match at score 2: 139/139 instructions identical except prologue/epilogue frame size (target -8 / +8, candidate -0x18 / +0x18), i.e. only 2 differing bytes. Saved best revision 31acce0285aa31de8242 uses `register s32 var_t0, var_t1, var_t2, var_t3, var_t4;`. Rechecked under current inputs: score 2. Tried this pass: removing `register` from all five locals \u2192 score 17407 (spills everywhere); compile_variants with every partial-register combination (6 variants) \u2192 2522..8487, all worse; search_flags \u2192 -O1 is best (2), -g 2052, -O2 10845, -O3 10910. The extra 0x10 frame looks like IDO reserving spill slots for the four register-hinted locals. Next step: find a source shape that keeps the exact register allocation with no register declarations (e.g. shorter local lifetimes / split variables per branch), so IDO emits an -8 frame.",
   "by": "opencode-hy4-flash-free-1",
@@ -13473,5 +13464,14 @@
   "score_before": 200,
   "score_after": 200,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:99b6396355fdc4457aa6a99511cc040fd516c03029aeb2ab03126602f6a8b8e2"
+ },
+ {
+  "function": "func_8009FF08",
+  "text": "func_8009FF08 (200 insns, best 11212) \u2014 inherited m2c draft needed a pointer cast for the 0x1D0*arg1 address; patched to `(void *)((u8 *)M2C_FIELD(arg0, s32 *, 0x130) + arg1 * 0x1D0)` (revision 67b60775d540ccb0233d), score unchanged at 11212, 223 insns vs target 200. Target prologue uses a -0x40 frame, saves $ra/$s0 and four callee-saved float registers at 0x18/0x1C/0x20/0x24; candidate uses -0x30 and saves fewer. search_flags shows -O1 (11212) better than -O2/-O3 (12458), so flags are not the issue. Target's abs pattern is explicit c.le.s/neg.s into fs0/fs1; else-branch keeps the reload of arg0->0x128 in func_8008A5C8's jal delay slot via a saved fp register. No look-alike found. Next step: restructure floating temporaries/ordering to keep four f32 values live and reproduce the -0x40 frame, then handle register allocation.\nFixed the pointer/integer compile error with an explicit (u8 *) cast; recompiled and measured 11212 (unchanged); search_flags over -O1/-O2/-O3/-g confirmed -O1 is best.\nScore stayed 11212; candidate emits 223 instructions with a -0x30 frame and no $s0/f20-f23 saves, while the target has a -0x40 frame saving $s0 and four fp registers.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795953630.306779,
+  "score_before": 11212,
+  "score_after": 11212,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:dcf290eda413129e0f0c4f5b7ca36ec6afaf52e81e804057da527add13fb9a3a"
  }
 ]

@@ -20,13 +20,13 @@ void * func_8008A5C8();
 extern char D_800D3988[];
 extern char D_801235B0[];
 
+typedef struct { unsigned char pad_0[296]; float field_128; unsigned char pad_12C[4]; int field_130; } __repair_record_arg0;
 void func_8009FF08(void *arg0, u8 arg1) {
     register f32 __repair_var_fs0_1;
-    register f32 var_fs0;
-    f32 var_fs1;
+    register f32 var_fs1;
     register void *temp_s0;
 
-    temp_s0 = (*(s32 *)((s8 *)arg0 + 0x130)) + (arg1 * 0x1D0);
+    temp_s0 = (((__repair_record_arg0*)arg0)->field_130) + (arg1 * 0x1D0);
     if ((*(f32 *)((s8 *)temp_s0 + 0x1BC)) != 0.0f) {
         if ((*(s32 *)((s8 *)temp_s0 + 0x1C0)) != 0) {
             (*(s32 *)((s8 *)temp_s0 + 0x1C0)) -= 1;
@@ -38,23 +38,23 @@ void func_8009FF08(void *arg0, u8 arg1) {
             } else {
                 var_fs1 = -(*(f32 *)((s8 *)temp_s0 + 0x1B8));
             }
-            if (((*(f32 *)((s8 *)arg0 + 0x128))) >= 0.0f) {
-                var_fs0 = ((*(f32 *)((s8 *)arg0 + 0x128)));
+            if (((((__repair_record_arg0*)arg0)->field_128)) >= 0.0f) {
+                __repair_var_fs0_1 = ((((__repair_record_arg0*)arg0)->field_128));
             } else {
-                __repair_var_fs0_1 = -(*(f32 *)((s8 *)arg0 + 0x128));
+                __repair_var_fs0_1 = -(((__repair_record_arg0*)arg0)->field_128);
             }
             if (__repair_var_fs0_1 <= var_fs1) {
                 (*(s32 *)((s8 *)temp_s0 + 0x1C4)) = 1;
                 (*(f32 *)((s8 *)temp_s0 + 0x1BC)) = 0.0f;
             }
         } else {
-            if (((*(f32 *)((s8 *)arg0 + 0x128))) <= ((*(f32 *)((s8 *)temp_s0 + 0x1BC)) + (*(f32 *)((s8 *)temp_s0 + 0x1B8)))) {
-                (*(f32 *)((s8 *)temp_s0 + 0x1BC)) = (f32) (((*(f32 *)((s8 *)arg0 + 0x128))) - (*(f32 *)((s8 *)temp_s0 + 0x1B8)));
+            if (((*(f32 *)((s8 *)temp_s0 + 0x1BC)) + (*(f32 *)((s8 *)temp_s0 + 0x1B8))) >= ((((__repair_record_arg0*)arg0)->field_128))) {
+                (*(f32 *)((s8 *)temp_s0 + 0x1BC)) = (f32) (((((__repair_record_arg0*)arg0)->field_128)) - (*(f32 *)((s8 *)temp_s0 + 0x1B8)));
             }
-            if ((*(f32 *)((s8 *)arg0 + 0x128)) <= (*(f32 *)((s8 *)temp_s0 + 0x1B8))) {
+            if ((*(f32 *)((s8 *)temp_s0 + 0x1B8)) >= (((__repair_record_arg0*)arg0)->field_128)) {
                 (*(f32 *)((s8 *)temp_s0 + 0x1BC)) = 0.0f;
                 (*(s32 *)((s8 *)temp_s0 + 0x1C4)) = 1;
-                (*(f32 *)((s8 *)temp_s0 + 0x1B8)) = (f32) (*(f32 *)((s8 *)arg0 + 0x128));
+                (*(f32 *)((s8 *)temp_s0 + 0x1B8)) = (f32) (((__repair_record_arg0*)arg0)->field_128);
                 func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3988, 0U);
             }
         }
