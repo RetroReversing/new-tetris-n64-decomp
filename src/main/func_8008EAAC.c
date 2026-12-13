@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 void func_8008ED84(u8 *); /* matched callee */
 s32 func_8008EE24(void *, s32); /* matched callee */
 s32 func_8008EEFC(void *, void **); /* matched callee */
-extern s32 *D_800DB050;
+extern s32 *alGlobals;
 
 typedef struct {
     char pad0[0x1C];
@@ -53,10 +53,10 @@ s32 *func_8008EAAC(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3) {
     s32 *sp2C;
 
     sp42 = 0;
-    sp44 = D_800DB050;
+    sp44 = alGlobals;
     sp3C = arg0;
     sp30 = arg2;
-    if (*D_800DB050 == 0) {
+    if (*alGlobals == 0) {
         *arg1 = 0;
         return arg0;
     }

@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 M2C_UNK alSynAddPlayer(s32, void *);                /* extern */
 M2C_UNK alSynAllocVoice(s32, s32, s16 *);           /* extern */
 M2C_UNK func_800B3BFC(M2C_UNK *);                   /* extern */
-extern s32 D_800DB050;
+extern s32 alGlobals;
 extern M2C_UNK D_800DF640;
 extern M2C_UNK func_800878F0;
 
@@ -31,7 +31,7 @@ void func_80085D50(void *arg0, s32 arg1, s32 arg2, u8 arg3, s16 arg4, u8 arg5) {
     struct { s16 c; s16 e; } sp1CE;
 
     M2C_FIELD(arg0, s8 *, 0x454) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = (s32) D_800DB050;
+    M2C_FIELD(arg0, s32 *, 0x14) = (s32) alGlobals;
     M2C_FIELD(arg0, s32 *, 0x1578) = 0x4E20;
     M2C_FIELD(arg0, s8 *, 0x1570) = 0;
     M2C_FIELD(arg0, s8 *, 0x1571) = 1;
@@ -56,7 +56,7 @@ void func_80085D50(void *arg0, s32 arg1, s32 arg2, u8 arg3, s16 arg4, u8 arg5) {
     M2C_FIELD(arg0, M2C_UNK **, 8) = &func_800878F0;
     M2C_FIELD(arg0, M2C_UNK **, 4) = arg0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    alSynAddPlayer(D_800DB050, arg0);
+    alSynAddPlayer(alGlobals, arg0);
     sp1CE.c = 0xA;
     sp1CE.e = 0;
     sp20.b = 0;

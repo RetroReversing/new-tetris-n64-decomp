@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern M2C_UNK D_8012F5C8;
+extern M2C_UNK __osPiAccessQueue;
 
 void func_800BF594(void) {
-    osSendMesg(&D_8012F5C8, 0, 0);
+    osSendMesg(&__osPiAccessQueue, 0, 0);
 }
 

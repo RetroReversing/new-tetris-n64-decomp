@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800DB050;
+extern void *alGlobals;
 
 void func_8008ED58(s32 *arg0) {
     void *sp4;
 
-    sp4 = D_800DB050;
-    *arg0 = M2C_FIELD(D_800DB050, s32 *, 0x2C);
+    sp4 = alGlobals;
+    *arg0 = M2C_FIELD(alGlobals, s32 *, 0x2C);
     M2C_FIELD(sp4, s32 **, 0x2C) = arg0;
 }

@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 s32 alSynAddPlayer();
 s32 alSynAllocVoice();
 s32 alSynStopVoice();
-extern s32 *D_800DB050;
+extern s32 *alGlobals;
 extern char D_80124938[];
 extern char D_80125598[];
 extern s32 func_8008A80C;
@@ -39,13 +39,13 @@ void func_80088C84(u8 *arg0, s32 arg1, u8 arg2) {
     if (arg1 == 0) {
         M2C_FIELD(arg0, u8 **, 0x18) = (u8 *) D_80124938;
         M2C_FIELD(arg0, u8 **, 0x1C) = (u8 *) D_80125598;
-        M2C_FIELD(arg0, s32 *, 0x14) = (s32) D_800DB050;
+        M2C_FIELD(arg0, s32 *, 0x14) = (s32) alGlobals;
         M2C_FIELD(arg0, s32 *, 0x8C) = (s32) arg2;
         M2C_FIELD(arg0, s32 *, 0) = 0;
         M2C_FIELD(arg0, u8 **, 8) = (u8 *) &func_8008A80C;
         M2C_FIELD(arg0, u8 **, 4) = arg0;
         M2C_FIELD(arg0, s32 *, 0xC) = 0;
-        alSynAddPlayer(D_800DB050, arg0);
+        alSynAddPlayer(alGlobals, arg0);
         loc.sp1C = 5;
         loc.sp1E = 0;
         loc.sp20 = 0;

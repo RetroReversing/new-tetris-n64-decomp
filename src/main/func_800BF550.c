@@ -20,14 +20,14 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_800BF500();                            /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
-extern s32 D_800DB360;
-extern M2C_UNK D_8012F5C8;
+extern s32 __osPiAccessQueueEnabled;
+extern M2C_UNK __osPiAccessQueue;
 
 void func_800BF550(void) {
     M2C_UNK sp1C;
 
-    if (D_800DB360 == 0) {
+    if (__osPiAccessQueueEnabled == 0) {
         func_800BF500();
     }
-    osRecvMesg(&D_8012F5C8, &sp1C, 1);
+    osRecvMesg(&__osPiAccessQueue, &sp1C, 1);
 }

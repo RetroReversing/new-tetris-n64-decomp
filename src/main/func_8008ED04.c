@@ -18,17 +18,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800DB050;
+extern void *alGlobals;
 
 s32 *func_8008ED04(void) {
   s32 *sp4;
   s8 *temp;
-  temp = (s8 *)D_800DB050;
+  temp = (s8 *)alGlobals;
   sp4 = NULL;
   if (((*(s32 **)(temp + 0x2C))) != NULL)
   {
-    sp4 = ((*(s32 **)((s8 *)D_800DB050 + 0x2C)));
-    (*(s32 **)((s8 *)D_800DB050 + 0x2C)) = (s32 *) *(*(s32 **)((s8 *)D_800DB050 + 0x2C));
+    sp4 = ((*(s32 **)((s8 *)alGlobals + 0x2C)));
+    (*(s32 **)((s8 *)alGlobals + 0x2C)) = (s32 *) *(*(s32 **)((s8 *)alGlobals + 0x2C));
     *sp4 = 0;
   }
   return sp4;

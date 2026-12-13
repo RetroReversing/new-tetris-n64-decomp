@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800DB220;
+extern void *__osRunningThread;
 
 s32 func_800BF5C0(void *arg0) {
     void *var_a0;
 
     var_a0 = arg0;
     if (var_a0 == NULL) {
-        var_a0 = D_800DB220;
+        var_a0 = __osRunningThread;
     }
     return M2C_FIELD(var_a0, s32 *, 4);
 }

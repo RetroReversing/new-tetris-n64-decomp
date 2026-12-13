@@ -20,12 +20,12 @@ extern f32 m2c_fbits;
 
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern s32 D_800DB360;
+extern s32 __osPiAccessQueueEnabled;
 extern M2C_UNK D_8012F5C0;
-extern M2C_UNK D_8012F5C8;
+extern M2C_UNK __osPiAccessQueue;
 
 void func_800BF500(void) {
-    D_800DB360 = 1;
-    osCreateMesgQueue(&D_8012F5C8, &D_8012F5C0, 1);
-    osSendMesg(&D_8012F5C8, 0, 0);
+    __osPiAccessQueueEnabled = 1;
+    osCreateMesgQueue(&__osPiAccessQueue, &D_8012F5C0, 1);
+    osSendMesg(&__osPiAccessQueue, 0, 0);
 }
