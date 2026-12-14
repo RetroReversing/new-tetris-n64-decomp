@@ -9204,24 +9204,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:f135a16e0124a07c4ab8d52eb8bddc77c66f37213619da211c057422b99bf309"
  },
  {
-  "function": "func_80042800",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795944256.7493608,
-  "score_before": 7380,
-  "score_after": 14,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:e599f3c3f1b2de0d69c166f52afd1067cebd2d2f0f9a16ff786b7a09209db193"
- },
- {
-  "function": "func_80042800",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 21 differing rows (14 stack, 7 operand; advisory).\nTarget: addiu $sp, $sp, -0x38\nCandidate: addiu $sp, $sp, -0x40\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x38 | C: addiu $sp, $sp, -0x40\n  = sw $ra, 0x24($sp)\ns T: sw $a0, 0x38($sp) | C: sw $a0, 0x40($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nLow progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 14 differing rows (14 stack; advisory).\nTarget: addiu $sp, $sp, -0x38\nCandidate: addiu $sp, $sp, -0x40\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x38 | C: addiu $sp, $sp, -0x40\n  = sw $ra, 0x24($sp)\ns T: sw $a0, 0x38($sp) | C: sw $a0, 0x40($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest C (revision b17936245617bb3079fe) scores 14: every non-stack instruction matches; only 14 rows differ, all the frame (-0x40 vs -0x38) and incoming-arg spills (+8). Established IDO 5.3 -O1 behaviour on this function: an unused local array of size 1-4 (or unused scalar u8/u16/u32/s32) takes one 4-byte slot at 0x28; deleting it moves a2C to 0x28/a30 to 0x2C and shrinks the frame to 0x38; sizes 5-8 take two slots and move arrays to 0x30/0x34. Target uniquely wants a2C@0x2C, a30@0x30 AND frame 0x38. Tried and worse/neutral: all declaration orders, single declaration, struct wrapper, block scope, early return, register keyword on i/j, dummy type/size changes, dead dummy uses, -O2/-O3/-g/-mips2, IDO 5.2/7.1, all local-repair families and prove_chain (200 judged). Target disassembly: 5th call arg at 0x10($sp), saved s0@0x1C/s1@0x20/ra@0x24, no access at all to 0x28..0x2B.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795944526.20188,
-  "score_before": 14,
-  "score_after": 14,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:e599f3c3f1b2de0d69c166f52afd1067cebd2d2f0f9a16ff786b7a09209db193"
- },
- {
   "function": "func_800423F0",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 17; 101 differing rows (99 register, 1 operand, 1 inserted; advisory).\nTarget: \nCandidate: addiu $t8, $sp, 0x38\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = beqz $t7, 0x330\n  = nop\n> T:  | C: addiu $t8, $sp, 0x38\ni T: lbu $a2, 0x3b($sp) | C: lbu $a2, 3($t8)\n  = move $a0, $t7\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest saved candidate: revision 301ed350f65955cac326, score 260 (from 455). Source: `void func_800423F0(s32 arg0)` with `(u8)arg0` casts in the if/loops, first call `func_80042368((s32)D_800E1F40, 0, *&arg0 - 1, 0);`, `var_s0 = 0;` BEFORE that call, rest as the standard 3-loop structure.\n\nOnly 3 differing rows remain: target `lbu $a2, 0x3B($sp)` vs ours `lw $a2, 0x38($sp)`, plus `move $s0,$zero` sits before the call in ours and after the call in target (2 reordered rows). Everything else matches.\n\nKey finding: with parameter `u8 arg0`, IDO CSEs `*&arg0` into the entry's cached byte load (`addiu $a2,$t6,-1`, score 495). With parameter `s32 arg0`, `*&arg0` forces a direct stack reload (`lw $a2, 0x38($sp)`) with NO extra address instruction \u2014 that single change recovered 195 points. So keep the s32 signature.\n\nFailed byte-load formulations (all score 745, emit an extra `addiu $t8,$sp,...`): `((u8 *)&arg0)[3]` and `((S_arg0_bytes *)&arg0)->val` give `addiu $t8,$sp,0x38; lbu $a2,3($t8)`; `*(volatile u8 *)&arg0` with `u8 arg0` gives `addiu $t8,$sp,0x3b; lbu $a2,($t8)`. Plain casts (`(u8)(arg0-1)`, `(u8)(var_s1+1)`) and `<<3` produce byte-identical output to the baseline.\n\nNext step (untested): take the score-260 revision and ONLY move `var_s0 = 0;` to after the first call (keep s32 + plain `*&arg0`). That exact combination was never compiled. Then find a parameter expression that yields `lbu $a2,0x3B($sp)` with a direct stack displacement and no extra instruction \u2014 try a union type (`union { s32 w; u8 b[4]; }`) for the parameter so IDO folds the member offset, or a `u8 arg0` variant whose if-condition uses a distinct expression so `*&arg0` is not CSE'd.",
   "by": "opencode-hy4-flash-free-1",
@@ -13473,5 +13455,23 @@
   "score_before": 837,
   "score_after": 15,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:cf40ed973b3db8b48c5707bb8a34b216eb1c480e94f05d90aa00aeecd69ce44e"
+ },
+ {
+  "function": "func_80042800",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795944256.7493608,
+  "score_before": 7380,
+  "score_after": 14,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:e599f3c3f1b2de0d69c166f52afd1067cebd2d2f0f9a16ff786b7a09209db193"
+ },
+ {
+  "function": "func_80042800",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 21 differing rows (14 stack, 7 operand; advisory).\nTarget: addiu $sp, $sp, -0x38\nCandidate: addiu $sp, $sp, -0x40\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x38 | C: addiu $sp, $sp, -0x40\n  = sw $ra, 0x24($sp)\ns T: sw $a0, 0x38($sp) | C: sw $a0, 0x40($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nLow progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 14 differing rows (14 stack; advisory).\nTarget: addiu $sp, $sp, -0x38\nCandidate: addiu $sp, $sp, -0x40\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x38 | C: addiu $sp, $sp, -0x40\n  = sw $ra, 0x24($sp)\ns T: sw $a0, 0x38($sp) | C: sw $a0, 0x40($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest C (revision b17936245617bb3079fe) scores 14: every non-stack instruction matches; only 14 rows differ, all the frame (-0x40 vs -0x38) and incoming-arg spills (+8). Established IDO 5.3 -O1 behaviour on this function: an unused local array of size 1-4 (or unused scalar u8/u16/u32/s32) takes one 4-byte slot at 0x28; deleting it moves a2C to 0x28/a30 to 0x2C and shrinks the frame to 0x38; sizes 5-8 take two slots and move arrays to 0x30/0x34. Target uniquely wants a2C@0x2C, a30@0x30 AND frame 0x38. Tried and worse/neutral: all declaration orders, single declaration, struct wrapper, block scope, early return, register keyword on i/j, dummy type/size changes, dead dummy uses, -O2/-O3/-g/-mips2, IDO 5.2/7.1, all local-repair families and prove_chain (200 judged). Target disassembly: 5th call arg at 0x10($sp), saved s0@0x1C/s1@0x20/ra@0x24, no access at all to 0x28..0x2B.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795944526.20188,
+  "score_before": 14,
+  "score_after": 14,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:e599f3c3f1b2de0d69c166f52afd1067cebd2d2f0f9a16ff786b7a09209db193"
  }
 ]

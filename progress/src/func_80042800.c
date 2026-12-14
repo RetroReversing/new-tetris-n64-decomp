@@ -20,10 +20,9 @@ extern u8 D_800DB470[];
 
 void func_80042800(u8 arg0, u8 arg1, u8 arg2) {
     register s32 i;
-    register s32 j;
-    u8 dummy[4];
     u8 a30[4];
     u8 a2C[4];
+    register s32 j;
 
     D_800C5E04 = func_8007E03C(0x47);
     if (D_800C5E04 != NULL) {
