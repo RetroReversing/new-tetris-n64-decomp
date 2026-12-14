@@ -41,7 +41,7 @@ void func_80044748(void) {
     register u16 var_s3;
     register s32 temp_s4;
     register s32 temp_v0;
-    register u16 temp_s6;
+    register s32 temp_s6;
     register s32 temp_s7;
     u8 sp58[0xC];
     s8 sp57;
@@ -117,13 +117,13 @@ void func_80044748(void) {
         var_s1 = 0x82;
         sprintf(&sp58, D_800DB4D0);
         func_80077960(D_800E20C0, temp_s0 + 0xC, var_s1, 0x10A, &sp58, 0x7F, 0x7F, 0xFF, 0xFF);
-        var_s1 = (temp_s6 + var_s1) & 0xFFFF;
+        var_s1 = (var_s1 + temp_s6) & 0xFFFF;
         sprintf(&sp58, D_800DB4D4);
         func_80077960(D_800E20C0, temp_s0 + 0x84, var_s1, 0x10A, &sp58, 0xFF, 0xFF, 0xFF, 0xFF);
         var_s1 = (var_s1 + temp_s7) & 0xFFFF;
         sprintf(&sp58, D_800DB4DC);
         func_80077960(D_800E20C0, temp_s0 + 0xC, var_s1, 0x10A, &sp58, 0x7F, 0xFF, 0x7F, 0xFF);
-        var_s1 = (temp_s6 + var_s1) & 0xFFFF;
+        var_s1 = (var_s1 + temp_s6) & 0xFFFF;
         sprintf(&sp58, D_800DB4E0);
         func_80077960(D_800E20C0, temp_s0 + 0x84, var_s1, 0x10A, &sp58, 0xFF, 0xFF, 0xFF, 0xFF);
     }
