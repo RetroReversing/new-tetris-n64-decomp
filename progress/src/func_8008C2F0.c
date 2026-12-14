@@ -6,7 +6,7 @@ s32 func_8008CD1C();
 f32 func_8008D690(f32, s32, s16, u16);              /* extern */
 extern s16 D_800D3BB0[];
 extern s16 D_800D3CAE[];
-extern s32 D_800DB050;
+extern s32 alGlobals;
 
 s32 func_8008C2F0(void **arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 sp5C;
@@ -42,7 +42,7 @@ loop_5:
             sp4C = sp50;
         }
         sp48.i = sp4C - sp50;
-        if (arg2 >= sp48.i) {
+        if (sp48.i <= arg2) {
             if (sp48.v < 0) {
                 return sp5C;
             }
@@ -67,8 +67,8 @@ loop_5:
                     M2C_FIELD(sp58, s16 *, 0x1C) = 1;
                     M2C_FIELD(sp58, s16 *, 0x1E) = 1;
                 } else {
-                    M2C_FIELD(sp58, s16 *, 0x1C) = (s16) ((s32) (D_800D3BB0[M2C_FIELD(sp58, s16 *, 0x18)] * M2C_FIELD(sp58, s16 *, 0x1A)) >> 0xF);
-                    M2C_FIELD(sp58, s16 *, 0x1E) = (s16) ((s32) (D_800D3CAE[-M2C_FIELD(sp58, s16 *, 0x18)] * M2C_FIELD(sp58, s16 *, 0x1A)) >> 0xF);
+                    M2C_FIELD(sp58, s16 *, 0x1C) = (s16) ((s32) (M2C_FIELD(sp58, s16 *, 0x1A) * D_800D3BB0[M2C_FIELD(sp58, s16 *, 0x18)]) >> 0xF);
+                    M2C_FIELD(sp58, s16 *, 0x1E) = (s16) ((s32) (M2C_FIELD(sp58, s16 *, 0x1A) * D_800D3CAE[-M2C_FIELD(sp58, s16 *, 0x18)]) >> 0xF);
                 }
                 if (*sp34 != NULL) {
                     sp2C.f = M2C_FIELD(sp38, f32 *, 0xC);
@@ -81,8 +81,8 @@ loop_5:
                 sp5C = func_8008CD1C(sp58, &sp56, &sp46, sp48.i, arg3, sp5C);
                 M2C_FIELD(sp58, s32 *, 0x30) += sp48.i;
                 if (M2C_FIELD(sp58, s32 *, 0x30) >= M2C_FIELD(sp58, s32 *, 0x34)) {
-                    M2C_FIELD(sp58, s16 *, 0x28) = (s16) ((s32) (D_800D3BB0[M2C_FIELD(sp58, s16 *, 0x18)] * M2C_FIELD(sp58, s16 *, 0x1A)) >> 0xF);
-                    M2C_FIELD(sp58, s16 *, 0x2E) = (s16) ((s32) (D_800D3CAE[-M2C_FIELD(sp58, s16 *, 0x18)] * M2C_FIELD(sp58, s16 *, 0x1A)) >> 0xF);
+                    M2C_FIELD(sp58, s16 *, 0x28) = (s16) ((s32) (M2C_FIELD(sp58, s16 *, 0x1A) * D_800D3BB0[M2C_FIELD(sp58, s16 *, 0x18)]) >> 0xF);
+                    M2C_FIELD(sp58, s16 *, 0x2E) = (s16) ((s32) (M2C_FIELD(sp58, s16 *, 0x1A) * D_800D3CAE[-M2C_FIELD(sp58, s16 *, 0x18)]) >> 0xF);
                     M2C_FIELD(sp58, s32 *, 0x30) = (s32) M2C_FIELD(sp58, s32 *, 0x34);
                     M2C_FIELD(sp58, s16 *, 0x1C) = (s16) M2C_FIELD(sp58, s16 *, 0x28);
                     M2C_FIELD(sp58, s16 *, 0x1E) = (s16) M2C_FIELD(sp58, s16 *, 0x2E);
@@ -125,7 +125,7 @@ loop_5:
                 M2C_FIELD(sp58, s32 (**)(void **, s16, s32), 8)(sp58, 4, 0);
                 break;
             case 0:
-                sp24 = D_800DB050;
+                sp24 = alGlobals;
                 sp20 = M2C_FIELD(sp58, s32 **, 0x3C);
                 M2C_FIELD(M2C_FIELD(sp20, s32 **, 0xC), s32 *, 0xD8) = 0;
                 func_8008EDE8(sp24, M2C_FIELD(sp20, s32 *, 0xC));
@@ -156,7 +156,7 @@ block_42:
         sp5C = func_8008CD1C(sp58, &sp56, &sp46, arg2, arg3, sp5C);
         M2C_FIELD(sp58, s32 *, 0x30) += arg2;
     }
-    if (M2C_FIELD(sp58, s32 *, 0x34) < M2C_FIELD(sp58, s32 *, 0x30)) {
+    if (M2C_FIELD(sp58, s32 *, 0x30) > M2C_FIELD(sp58, s32 *, 0x34)) {
         M2C_FIELD(sp58, s32 *, 0x30) = M2C_FIELD(sp58, s32 *, 0x34);
     }
     return sp5C;
