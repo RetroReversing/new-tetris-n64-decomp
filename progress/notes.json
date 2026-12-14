@@ -1661,14 +1661,6 @@
   "score_after": 30
  },
  {
-  "function": "func_8006E8F8",
-  "text": "Profile probe: this saved C scores 975 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1855 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795731767.792171,
-  "score_before": 1855,
-  "score_after": 975
- },
- {
   "function": "func_8007D214",
   "text": "Compiler detection: func_8007D214's saved C scores 12 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O2, 160 under its own settings. Evidence: the judge's scores alone. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
@@ -3244,14 +3236,6 @@
   "created_at": 1795792468.206303,
   "score_before": 750,
   "score_after": 650
- },
- {
-  "function": "func_8006E8F8",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 975 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1855 under its own settings (the saved C: 20); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795792700.4023712,
-  "score_before": 20,
-  "score_after": 975
  },
  {
   "function": "func_80076458",
@@ -6282,15 +6266,6 @@
   "score_before": 40,
   "score_after": 20,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:b496faf5251a3d1d4a789aa6f4d92a1768cf129d02d886e7f79207adf38f44aa"
- },
- {
-  "function": "func_8006E8F8",
-  "text": "NEAR-MATCH handoff, best 20. Same problem as 100%-similar twin func_8006E8B0: target computes `sll t6,a1,8` then `sll t7,a2,8`, but stores +0x1C (arg2) BEFORE +0x1A (arg1). IDO emits shifts and stores in source-statement order and does not reorder adjacent stores, so ordinary C cannot satisfy both. Tried both store orders (score 20 each), register/plain int/s16 temps (spill or t0/t1 + frame 0x10), type/cast variants, zeros-first order (score 50), local repairs. A fix likely applies to both twins.\nsaved_best (arg2 store first) gives store order right but shifts swapped (score 20); arg1-store-first gives shifts right but stores swapped (score 20); zeros-first variant scored 50; store reordering by IDO does not occur\nBoth core forms score 20; only 2-4 rows differ, all shift/store ordering. Nothing reached 0.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795826405.2729821,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:4bf2cea6e909c8dd23393e4b76f529c2034beac80c60257bd2856b96202b092f"
  },
  {
   "function": "func_8005F6AC",
@@ -9477,14 +9452,6 @@
   "score_after": 20
  },
  {
-  "function": "func_8006E8F8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] NEAR-MATCH score 20 after ~2558 trials. Same problem as 100%-similar twin func_8006E8B0: target computes `sll t6,a1,8` then `sll t7,a2,8`, but stores +0x1C (arg2) BEFORE +0x1A (arg1). IDO emits shifts and stores in source-statement order and does not reorder adjacent stores, so ordinary C cannot satisfy both. Tried both store orders, register/plain int/s16 temps.}",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795955897.2629519,
-  "score_before": 20,
-  "score_after": 20
- },
- {
   "function": "func_8006E8B0",
   "text": "[Released without compiling it once; notes not checked by a compile.] NEAR-MATCH score 20/18 insns after ~1864 trials. Target stores halfwords at temp_a3+2,4,6,0xA,8,0xC,0xE,0x10,0x12 (0xA BEFORE 8) and computes `sll t6,a1,8` before `sll t7,a2,8`. IDO emits shifts and stores in source order, so plain C cannot satisfy both. Tried store-order swaps, register/plain int/s16 temps (spill or t0/t1 + frame 0x10). Twin func_8006E8F8 has same ceiling.}",
   "by": "opencode-hy4-flash-free-1",
@@ -9838,15 +9805,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:b496faf5251a3d1d4a789aa6f4d92a1768cf129d02d886e7f79207adf38f44aa"
  },
  {
-  "function": "func_8006E8F8",
-  "text": "BEST 10 (rev 4f3873f0be940b05dd68): array indexing off `register s16 *temp_a3` (indices 10..18 = offsets 0x14..0x24) hoists both shifts with t6=a1, t7=a2 and frame -8. `temp_a3[14]=arg1<<8; temp_a3[13]=arg2<<8;` gives sll t6,a1 / sll t7,a2 / sh t6,1C / sh t7,1A -> score 10; target wants sh t7,1C / sh t6,1A. Correct values in 1A-then-1C order score 20 (stores reordered). Same unsolved crossing as twin func_8006E8B0.\n\nScore 10/18 via s16 array indexing off `register s16 *temp_a3`; only `sh t7,1C`/`sh t6,1A` store registers differ. Same blocker as twin func_8006E8B0: target computes a1 shift first (t6) but stores the other field first. Correct-value order gives score 20 (reordered stores).",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795975537.5317419,
-  "score_before": 20,
-  "score_after": 10,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:4bf2cea6e909c8dd23393e4b76f529c2034beac80c60257bd2856b96202b092f"
- },
- {
   "function": "func_80055000",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 5; 173 differing rows (89 register, 46 stack, 30 operand, 3 reordered, 2 inserted, 3 deleted; advisory).\nTarget: sw $zero, %lo(D_800D014C)($at)\nCandidate: sb $zero, %lo(D_800D0148)($at)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addu $t7, $t6, $at\n  = lui $at, %hi(D_800D014C)\no T: sw $zero, %lo(D_800D014C)($at) | C: sb $zero, %lo(D_800D0148)($at)\n  = lui $at, %hi(D_8011F254)\n  = sb $zero, %lo(D_8011F254)($at)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest C = saved_best revision 4f7c6a3901afbfbfea9b, score 1121 (96.5%). Started from machine draft 3999.\n\nWORKED (in order): (1) Replaced all m2c `temp_*` locals with plain `for(sp34=0;...;sp34++)` loops -> 3999->2019 (target compares the incremented value in a register and stores in the branch delay slot; temps caused spurious 0x2c spills). (2) Cast the two D_8011FCF0 offsets to byte pointers `(u8 *)D_8011FCF0 + ...` (it is `s32*` in our C, but target uses byte offsets: addiu $a0,$a0,4 not 0x10) -> 2019->1451. (3) Added unused `u8 dummy[16];` local: IDO reserves stack for unused arrays, growing frame -0x28 -> -0x38 exactly and shifting all locals +0x10 -> 1451->1281. (4) Reordered prologue statements to `sp28=...; D_800D0148=0; D_8011F254=0; D_800D014C=0;` via score_permutations on the 4 lines -> 1281->1191->1121.\n\nREMAINING BLOCKER: 114 register-allocation diffs + target saves `$s0,0x18($sp)` and `$ra,0x1c($sp)` while ours saves only `$ra,0x14($sp)`. Target keeps the masked byte `(lbu 0xB(sp2C) & 0xF)` in $s0 across the calls. I tried introducing an explicit `s32 sp3C` local for it at function scope: it grew the frame to -0x40 and scored 1391 (much worse) -- undo that, keep saved_best.\n\nFAILED: branch_orientation repairs (2156/3556/2946); all declaration-order permutations of locals (1210-1289); splitting pad into two arrays at different declaration positions (1219-1289); moving dummy to first declaration (1449).\n\nNEXT STEP: target `sw $s0,0x18($sp); sw $ra,0x1c($sp)` implies a 4-slot save area; ours is 2-slot. Try forcing a second callee-saved register by making the masked byte local live across the call with a smaller scope (declare it at the start of the `if (sp2C != NULL)` block, not function scope) and compensate the frame with a smaller pad (e.g. u8 dummy[12]) so it stays -0x38. Then reassess the 114 regalloc diffs.",
   "by": "opencode-hy4-flash-free-1",
@@ -10114,14 +10072,6 @@
   "text": "Profile probe: the machine draft (get_function section=draft) scores 975 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 2870 under its own settings (the saved C: 10); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1795986051.4653382,
-  "score_before": 10,
-  "score_after": 975
- },
- {
-  "function": "func_8006E8F8",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 975 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 2870 under its own settings (the saved C: 10); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795986092.5747452,
   "score_before": 10,
   "score_after": 975
  },
@@ -10627,15 +10577,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b496faf5251a3d1d4a789aa6f4d92a1768cf129d02d886e7f79207adf38f44aa"
  },
  {
-  "function": "func_8006E8F8",
-  "text": "Move on: best 10 with only two swapped store registers; identical crossing to twin func_8006E8B0. Tried top-of-block s16/s32/register locals, swapped RHS, comma/CSE expressions, signature/type variants and flag probes: baseline unchanged or regressed (20..1065). No ordinary C edit reaches both shift order and descending store order; needs original translation-unit context or a struct-field assignment shape.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795999241.938996,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4bf2cea6e909c8dd23393e4b76f529c2034beac80c60257bd2856b96202b092f"
- },
- {
   "function": "func_80069EC0",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 8; 5 differing rows (5 register; advisory).\nTarget: lb $t8, 1($a1)\nCandidate: lb $a3, 1($a1)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = blez $a2, 0x48\n  = addiu $a1, $a1, 0x15\nr T: lb $t8, 1($a1) | C: lb $a3, 1($a1)\n  = lui $t7, %hi(D_8011FB90)\n  = lw $t7, %lo(D_8011FB90)($t7)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nRegister-only diff (score 25): target lb $t8 / sll $t9 / addu $t0 / addiu $t6,1 / sb $t6; candidate uses $a3/$t6/$a0/$t8. Tested against revision 09bb94d53708cfb670a9, all judged: (1) non-register `s8 v` -> 125; (2) inline `temp_t0 = D_8011FB90 + var_a1[1]*2` (no v) -> 35; (3) reorder `v` declaration before others -> 45; (4) `u8 *temp_t0` -> unchanged 25; (5) swap `var_a1 += 2` before temp_t0 assignment -> unchanged 25; (6) direct `D_8011FB90[v*2+3] = 1` -> 275; (7) `v` inside loop initialized -> 25 (unchanged); (8) `register s8 v = 0` -> 125. Automatic local repairs (temporary_hoist_block, assignment_run_move, arithmetic_operand_order) gave 422/270/25. Next idea: try changing declaration order of the two pointer variables and the counter, or introduce an extra dummy register local to shift IDO's lreg allocation; a fresh claim is needed (previous one expired).",
   "by": "opencode-hy4-flash-free-1",
@@ -10861,15 +10802,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b81c1e16cfaae631c69963a81027d1d4067818d735532c78c151a803b30cedc3"
  },
  {
-  "function": "func_8006E8F8",
-  "text": "Twin of func_8006E8B0 with the identical unresolved pattern: target sll $t6,$a1,8; sll $t7,$a2,8; sh $t7,0x1C; sh $t6,0x1A. IDO computes shifts in source-store order, so current best 10 has sh $t6 at 0x1C and sh $t7 at 0x1A. Tried arg types s8/u8/u16/long vs int/s32: s8/u8/u16 regress to 210-410, long unchanged 10; swapped stores with s16 casts regress to 20. No spelling found that precomputes arg1<<8 into $t6 before storing arg2<<8 at 0x1C.\n\nSame unresolved register-swap as twin func_8006E8B0; score 10 ceiling. Arg-type and store-order variants regress or unchanged.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796005493.2290509,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4bf2cea6e909c8dd23393e4b76f529c2034beac80c60257bd2856b96202b092f"
- },
- {
   "function": "func_80057080",
   "text": "[Released without compiling it once; notes not checked by a compile.] Historical 20-point ceiling over ~1780 trials; no new experiment attempted this session.",
   "by": "opencode-hy4-flash-free-1",
@@ -10961,15 +10893,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b496faf5251a3d1d4a789aa6f4d92a1768cf129d02d886e7f79207adf38f44aa"
- },
- {
-  "function": "func_8006E8F8",
-  "text": "Twin of func_8006E8B0, same score-10 ceiling (0x1A/0x1C offsets). Target: sll t6,a1 before sll t7,a2, but sh t7,0x1C before sh t6,0x1A. Our stores are register-swapped. Flags/ido-7.1 confirm project profile optimal.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796007965.269662,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4bf2cea6e909c8dd23393e4b76f529c2034beac80c60257bd2856b96202b092f"
  },
  {
   "function": "func_80054F08",
@@ -13473,5 +13396,82 @@
   "score_before": 14,
   "score_after": 14,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:e599f3c3f1b2de0d69c166f52afd1067cebd2d2f0f9a16ff786b7a09209db193"
+ },
+ {
+  "function": "func_8006E8F8",
+  "text": "Profile probe: this saved C scores 975 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1855 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795731767.792171,
+  "score_before": 1855,
+  "score_after": 975
+ },
+ {
+  "function": "func_8006E8F8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 975 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1855 under its own settings (the saved C: 20); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795792700.4023712,
+  "score_before": 20,
+  "score_after": 975
+ },
+ {
+  "function": "func_8006E8F8",
+  "text": "NEAR-MATCH handoff, best 20. Same problem as 100%-similar twin func_8006E8B0: target computes `sll t6,a1,8` then `sll t7,a2,8`, but stores +0x1C (arg2) BEFORE +0x1A (arg1). IDO emits shifts and stores in source-statement order and does not reorder adjacent stores, so ordinary C cannot satisfy both. Tried both store orders (score 20 each), register/plain int/s16 temps (spill or t0/t1 + frame 0x10), type/cast variants, zeros-first order (score 50), local repairs. A fix likely applies to both twins.\nsaved_best (arg2 store first) gives store order right but shifts swapped (score 20); arg1-store-first gives shifts right but stores swapped (score 20); zeros-first variant scored 50; store reordering by IDO does not occur\nBoth core forms score 20; only 2-4 rows differ, all shift/store ordering. Nothing reached 0.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795826405.2729821,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:4bf2cea6e909c8dd23393e4b76f529c2034beac80c60257bd2856b96202b092f"
+ },
+ {
+  "function": "func_8006E8F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] NEAR-MATCH score 20 after ~2558 trials. Same problem as 100%-similar twin func_8006E8B0: target computes `sll t6,a1,8` then `sll t7,a2,8`, but stores +0x1C (arg2) BEFORE +0x1A (arg1). IDO emits shifts and stores in source-statement order and does not reorder adjacent stores, so ordinary C cannot satisfy both. Tried both store orders, register/plain int/s16 temps.}",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795955897.2629519,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_8006E8F8",
+  "text": "BEST 10 (rev 4f3873f0be940b05dd68): array indexing off `register s16 *temp_a3` (indices 10..18 = offsets 0x14..0x24) hoists both shifts with t6=a1, t7=a2 and frame -8. `temp_a3[14]=arg1<<8; temp_a3[13]=arg2<<8;` gives sll t6,a1 / sll t7,a2 / sh t6,1C / sh t7,1A -> score 10; target wants sh t7,1C / sh t6,1A. Correct values in 1A-then-1C order score 20 (stores reordered). Same unsolved crossing as twin func_8006E8B0.\n\nScore 10/18 via s16 array indexing off `register s16 *temp_a3`; only `sh t7,1C`/`sh t6,1A` store registers differ. Same blocker as twin func_8006E8B0: target computes a1 shift first (t6) but stores the other field first. Correct-value order gives score 20 (reordered stores).",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795975537.5317419,
+  "score_before": 20,
+  "score_after": 10,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:4bf2cea6e909c8dd23393e4b76f529c2034beac80c60257bd2856b96202b092f"
+ },
+ {
+  "function": "func_8006E8F8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 975 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 2870 under its own settings (the saved C: 10); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795986092.5747452,
+  "score_before": 10,
+  "score_after": 975
+ },
+ {
+  "function": "func_8006E8F8",
+  "text": "Move on: best 10 with only two swapped store registers; identical crossing to twin func_8006E8B0. Tried top-of-block s16/s32/register locals, swapped RHS, comma/CSE expressions, signature/type variants and flag probes: baseline unchanged or regressed (20..1065). No ordinary C edit reaches both shift order and descending store order; needs original translation-unit context or a struct-field assignment shape.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795999241.938996,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4bf2cea6e909c8dd23393e4b76f529c2034beac80c60257bd2856b96202b092f"
+ },
+ {
+  "function": "func_8006E8F8",
+  "text": "Twin of func_8006E8B0 with the identical unresolved pattern: target sll $t6,$a1,8; sll $t7,$a2,8; sh $t7,0x1C; sh $t6,0x1A. IDO computes shifts in source-store order, so current best 10 has sh $t6 at 0x1C and sh $t7 at 0x1A. Tried arg types s8/u8/u16/long vs int/s32: s8/u8/u16 regress to 210-410, long unchanged 10; swapped stores with s16 casts regress to 20. No spelling found that precomputes arg1<<8 into $t6 before storing arg2<<8 at 0x1C.\n\nSame unresolved register-swap as twin func_8006E8B0; score 10 ceiling. Arg-type and store-order variants regress or unchanged.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796005493.2290509,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4bf2cea6e909c8dd23393e4b76f529c2034beac80c60257bd2856b96202b092f"
+ },
+ {
+  "function": "func_8006E8F8",
+  "text": "Twin of func_8006E8B0, same score-10 ceiling (0x1A/0x1C offsets). Target: sll t6,a1 before sll t7,a2, but sh t7,0x1C before sh t6,0x1A. Our stores are register-swapped. Flags/ido-7.1 confirm project profile optimal.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796007965.269662,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4bf2cea6e909c8dd23393e4b76f529c2034beac80c60257bd2856b96202b092f"
  }
 ]

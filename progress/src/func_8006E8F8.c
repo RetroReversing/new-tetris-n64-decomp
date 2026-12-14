@@ -9,8 +9,7 @@ void func_8006E8F8(void *arg0, int arg1, s32 arg2)
     temp_a3[10] = 0;
     temp_a3[11] = 0;
     temp_a3[12] = 0;
-    temp_a3[14] = arg1 << 8;
-    temp_a3[13] = arg2 << 8;
+    temp_a3[14] = (temp_a3[13] = arg1 << 8, arg2 << 8);
     temp_a3[15] = 0;
     temp_a3[16] = 0;
     temp_a3[17] = 0;
