@@ -2,6 +2,7 @@ s32 func_80080F74(s32, u32);
 s8 *func_80081458(s8 *, s32, s32);
 typedef union { s32 w; u16 h; } U_sp3C;
 
+struct __table_0_s32 { s32 a[1]; };
 s32 func_800815A8(void) {
     s32 sp8C;
     s32 sp88;
@@ -65,15 +66,14 @@ s32 func_800815A8(void) {
     }
     sp8C &= var_s0;
     if (sp8C == 1) {
-        sp88 = 0;
-        do {
+        for (sp88 = 0; sp88 < 8; sp88++) {
             if ((sp54 + sp88 * 4) == (sp58 + (sp88 << 2))) {
                 var_s0 = 1;
             } else {
                 var_s0 = 0;
             }
             sp8C &= var_s0;
-        } while (++sp88 < 8);
+        }
     }
     func_80081458((s8 *) &sp3C, 0, 4);
     if (sp3C.w == 0) {
@@ -92,7 +92,7 @@ s32 func_800815A8(void) {
     if (sp8C == 1) {
         sp88 = 0;
         do {
-            *(s32 *)(sp54 + sp88 * 4) = (s32) sp58;
+            ((struct __table_0_s32 *)(sp54))->a[sp88] = (s32) sp58;
         } while (++sp88 < 10);
         func_80081458((s8 *) sp54 + 4, 0, 0x20);
         if (*(s32 *) sp54 == (s32) sp58) {
@@ -101,15 +101,14 @@ s32 func_800815A8(void) {
             var_s0 = 0;
         }
         sp8C &= var_s0;
-        sp88 = 1;
-        do {
-            if (*(s32 *)(sp54 + sp88 * 4) == 0) {
+        for (sp88 = 1; sp88 < 9; sp88++) {
+            if (((struct __table_0_s32 *)(sp54))->a[sp88] == 0) {
                 var_s0 = 1;
             } else {
                 var_s0 = 0;
             }
             sp8C &= var_s0;
-        } while (++sp88 < 9);
+        }
         if (*(s32 *)(sp54 + 0x24) == (s32) sp58) {
             var_s0 = 1;
         } else {
