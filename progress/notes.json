@@ -8770,24 +8770,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:3804b979b4f6bb29a1842b9bb2159d8b10f0d6d1a46434e7305e4a448e4da1bd"
  },
  {
-  "function": "func_80073D70",
-  "text": "Low progress after 27 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 53 differing rows (44 stack, 6 reordered, 1 inserted, 2 deleted; advisory).\nTarget: addiu $sp, $sp, -0x50\nCandidate: addiu $sp, $sp, -0x58\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x50 | C: addiu $sp, $sp, -0x58\ns T: sw $a0, 0x50($sp) | C: sw $a0, 0x58($sp)\ns T: lw $t6, 0x50($sp) | C: lw $t6, 0x58($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match: score 553 (revision 14e8da0d6073d2146fc0). Key wins: register u8* base/p (s0/s1), struct-typed arg0, `base += 0x6750;` right after sp48 expression (produces target's delay-slot addiu). Remaining: 13 stack rows (sp48 at 0x44 vs target 0x48; sp4A at 0x46 vs 0x4A \u2014 a 4-byte gap at 0x44), 8 reordered rows (lui $s1 early; sw $s1,0x2c late), 1 deleted instruction. Adding a dummy s32 local increased frame to -0x58 and shifted all slots \u2014 wrong approach. Next: try making base or p non-register so IDO reserves a home slot at 0x44.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795924399.2964811,
-  "score_before": 9594,
-  "score_after": 254,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:3d63a69ff778c2fea2b38205216cb0c0e26b168fae80df73ea50a561a791a41e"
- },
- {
-  "function": "func_80073D70",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 2; 146 differing rows (122 register, 14 operand, 8 reordered, 2 inserted; advisory).\nTarget: lw $t6, 0x50($sp)\nCandidate: lw $t7, 0x50($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $sp, $sp, -0x50\n  = sw $a0, 0x50($sp)\nr T: lw $t6, 0x50($sp) | C: lw $t7, 0x50($sp)\n> T:  | C: addiu $t6, $zero, 0xf3\n  = sw $ra, 0x1c($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest C rev 37826c941cce96ec668c scores 254, only 12 differing instructions: s16 locals sp48/sp4A at stack 0x44/0x46 vs target 0x48/0x4a (8 rows incl. loads) + two sw $s1,0x2c/0x28($sp) reordered. The nine pointer slots (0x40..0x20) and frame (-0x50) already match. FAILED: unused 4-byte locals declared first, between sp48 and sp40, as s16 pair, or as u8[4] all score 411-425, pushing the whole local block up 4 and frame to -0x58. `s32 sp44;` first did place s16s at target offsets but shifted pointers to 0x44..0x24. Removing `register` from base/p: 9778. Swapping sp4A/sp48 declarations: score-neutral 254. Initializing sp4A at declaration: 1190. Project IDO 5.3 -O1 is best of its flags (-O2/-O3 = 21747). Target's local area has a dead 4-byte slot at 0x44-0x47; a real used 4-byte local there (or an untested IDO version) is the leading hypothesis. compiler_experiments/try_compiler errored in this CLI.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795924857.448467,
-  "score_before": 254,
-  "score_after": 254,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:3d63a69ff778c2fea2b38205216cb0c0e26b168fae80df73ea50a561a791a41e"
- },
- {
   "function": "func_80067DD8",
   "text": "Low progress after 26 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 94 differing rows (4 opcode, 36 register, 40 stack, 5 operand, 8 inserted, 1 deleted; advisory).\nTarget: addiu $sp, $sp, -0x68\nCandidate: addiu $sp, $sp, -0x78\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x68 | C: addiu $sp, $sp, -0x78\ns T: sw $s0, 0x20($sp) | C: sw $s0, 0x1c($sp)\ns T: sw $a0, 0x68($sp) | C: sw $a0, 0x78($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nLow progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 104 differing rows (5 opcode, 54 register, 26 stack, 3 operand, 6 inserted, 10 deleted; advisory).\nTarget: addiu $sp, $sp, -0x68\nCandidate: addiu $sp, $sp, -0x70\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x68 | C: addiu $sp, $sp, -0x70\ns T: sw $s0, 0x20($sp) | C: sw $s0, 0x1c($sp)\ns T: sw $a0, 0x68($sp) | C: sw $a0, 0x70($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nFrame investigation (ido-5.3 -O1): target frame 0x68, best C (score 1869) frame 0x78. Measured frame contributions on this function: removing unused `s32 sp44; s32 sp48;` lowers frame by 0x8 (0x78\u21920x70) and moves sp54/sp60 down 0x8 but leaves sp3C/sp40 at 0x4C/0x50 (target 0x3C/0x40). Removing `register` from all three temp_t3/t4/t8 lowers frame another 0x10 but destroys the s0-s4 save set (score 5323). With 2 register hints (t3+t4) and no sp44/sp48 the frame is exactly 0x68 and sp54/sp60/sp4C-sp52 land on target offsets, but sp3C/sp40 are at 0x44/0x48 (target 0x3C/0x40) and only 5 regs are saved (score 2915). Need a source shape with 6 saved regs AND sp3C/sp40 at 0x3C/0x40 with frame 0x68; not found yet. Word-copy: target uses lwl/lwr reads + sw writes; `*(U12 *)&sp54 = *(U12 *)F(...)` with U12={s32 a,b,c} gives aligned lw/sw; U12={char[12]} gives swl/swr. Assigning U12 (s32 fields) from Rec54DA0 (s16 fields) is a C type error in this IDO. Inlining the source pointer instead of a `register void *temp_t6` local improved 1955\u21921869 and removed the extra s5. Explicit 3x s32 word copies score 2769 (worse). search_flags confirms project flags are best.",
   "by": "opencode-hy4-flash-free-1",
@@ -13544,5 +13526,41 @@
   "score_before": 317,
   "score_after": 317,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:272689021ad0afafe157e41e34313189e63a50ffeefa49695d96e6cf8b79274d"
+ },
+ {
+  "function": "func_80073D70",
+  "text": "Low progress after 27 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 53 differing rows (44 stack, 6 reordered, 1 inserted, 2 deleted; advisory).\nTarget: addiu $sp, $sp, -0x50\nCandidate: addiu $sp, $sp, -0x58\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x50 | C: addiu $sp, $sp, -0x58\ns T: sw $a0, 0x50($sp) | C: sw $a0, 0x58($sp)\ns T: lw $t6, 0x50($sp) | C: lw $t6, 0x58($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match: score 553 (revision 14e8da0d6073d2146fc0). Key wins: register u8* base/p (s0/s1), struct-typed arg0, `base += 0x6750;` right after sp48 expression (produces target's delay-slot addiu). Remaining: 13 stack rows (sp48 at 0x44 vs target 0x48; sp4A at 0x46 vs 0x4A \u2014 a 4-byte gap at 0x44), 8 reordered rows (lui $s1 early; sw $s1,0x2c late), 1 deleted instruction. Adding a dummy s32 local increased frame to -0x58 and shifted all slots \u2014 wrong approach. Next: try making base or p non-register so IDO reserves a home slot at 0x44.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795924399.2964811,
+  "score_before": 9594,
+  "score_after": 254,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:3d63a69ff778c2fea2b38205216cb0c0e26b168fae80df73ea50a561a791a41e"
+ },
+ {
+  "function": "func_80073D70",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 2; 146 differing rows (122 register, 14 operand, 8 reordered, 2 inserted; advisory).\nTarget: lw $t6, 0x50($sp)\nCandidate: lw $t7, 0x50($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $sp, $sp, -0x50\n  = sw $a0, 0x50($sp)\nr T: lw $t6, 0x50($sp) | C: lw $t7, 0x50($sp)\n> T:  | C: addiu $t6, $zero, 0xf3\n  = sw $ra, 0x1c($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest C rev 37826c941cce96ec668c scores 254, only 12 differing instructions: s16 locals sp48/sp4A at stack 0x44/0x46 vs target 0x48/0x4a (8 rows incl. loads) + two sw $s1,0x2c/0x28($sp) reordered. The nine pointer slots (0x40..0x20) and frame (-0x50) already match. FAILED: unused 4-byte locals declared first, between sp48 and sp40, as s16 pair, or as u8[4] all score 411-425, pushing the whole local block up 4 and frame to -0x58. `s32 sp44;` first did place s16s at target offsets but shifted pointers to 0x44..0x24. Removing `register` from base/p: 9778. Swapping sp4A/sp48 declarations: score-neutral 254. Initializing sp4A at declaration: 1190. Project IDO 5.3 -O1 is best of its flags (-O2/-O3 = 21747). Target's local area has a dead 4-byte slot at 0x44-0x47; a real used 4-byte local there (or an untested IDO version) is the leading hypothesis. compiler_experiments/try_compiler errored in this CLI.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795924857.448467,
+  "score_before": 254,
+  "score_after": 254,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:3d63a69ff778c2fea2b38205216cb0c0e26b168fae80df73ea50a561a791a41e"
+ },
+ {
+  "function": "func_80073D70",
+  "text": "Not matched. Best 60 (99.6%) under its own profile, saved revision 096757fddb8279564b0b. Remaining diff is two reordered `addiu $s1,$s1,8` (the `p += 8` increments) in the final sp20 block. The target has one increment before `sw $zero,4(...)` (the sp20+4 store) and one after; mine has both after. Tried: moving the second `p += 8` above `M2C_FIELD(sp20,4)=0` (still 60, only moves the increment); removing one increment (100, one addiu missing). Next step: keep the two increments but split the sp20 block so the first increment lands between the 0xE7000000 store and the sp20+4 store, and check whether the 0x6800 base load (`base`) is still live across it; use try_local_repairs with the reorder families before rewriting the block. Do not change the sp2C/sp28/sp24 blocks, they match.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797300084.143546,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3d63a69ff778c2fea2b38205216cb0c0e26b168fae80df73ea50a561a791a41e"
+ },
+ {
+  "function": "func_80073D70",
+  "text": "Still 60 (saved revision 096757fddb8279564b0b). Residual: target's `addiu $s1,$s1,8` sits before the `sll/or` packing of the sp2C word and the `sw $s1,0x20($sp)` store; the candidate has its increment after the sp30 store. Tried this session: moving the sp20 block's first increment before its store0 (still 60, the diff is unchanged). Next step: move the `p += 8` that follows the sp30 store to sit before the sp2C packing expression (so sp2C = p comes after the increment), which should put the addiu ahead of the `sll $t6,$t8,0xe` row.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797327683.214543,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3d63a69ff778c2fea2b38205216cb0c0e26b168fae80df73ea50a561a791a41e"
  }
 ]
