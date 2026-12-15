@@ -31,7 +31,6 @@ void func_800547F0(u8 *arg0, void *arg1)
   s32 sp3C;
   register u8 temp_s0;
   register u8 temp_s1;
-  register u8 temp_s2;
   U4 sp34;
   sp3C = *((s32 *) arg1);
   *((u8 *) (arg0 + 0)) = 1;
@@ -53,46 +52,37 @@ void func_800547F0(u8 *arg0, void *arg1)
   *((s32 *) (((s8 *) arg0) + 0x674C)) = func_8007283C();
   D_8011FC80 = *((s32 *) (((s8 *) arg0) + 0x674C));
   func_80072D38(*((s32 *) (((s8 *) arg0) + 0x674C)), &sp3C);
-  temp_s2 = *((u8 *) (((s8 *) D_8011FC70) + 5));
-  if (temp_s2 != 0)
+  switch (*((u8 *) (((s8 *) D_8011FC70) + 5)))
   {
-    if (temp_s2 != 1)
+  case 0:
+    func_80072E2C(D_8011FC80, 0);
+    break;
+  case 2:
+    func_80072E2C(D_8011FC80, 1);
+    temp_s0 = D_8011EF21;
+    func_800723A0(temp_s0, temp_s0, 0);
+    func_8007240C(temp_s0, ((s32) (temp_s0 + 1)) % ((s32) D_8011EF20));
+    if (D_8011EF20 == 2)
     {
-      if (temp_s2 != 2)
+      if (D_8011EF21 == 0)
       {
-        func_8004A5A0("bad type", "tetris.c", 0x1F8);
+        func_8007240C(0U, 1);
       }
       else
       {
-        func_80072E2C(D_8011FC80, 1);
-        temp_s0 = D_8011EF21;
-        func_800723A0(temp_s0, temp_s0, 0);
-        func_8007240C(temp_s0, ((s32) (temp_s0 + 1)) % ((s32) D_8011EF20));
-        if (D_8011EF20 == 2)
-        {
-          if (D_8011EF21 == 0)
-          {
-            func_8007240C(0U, 1);
-          }
-          else
-          {
-            func_8007240C(1U, 0);
-          }
-        }
+        func_8007240C(1U, 0);
       }
     }
-    else
-    {
-      func_80072E2C(D_8011FC80, 1);
-      temp_s1 = *((u8 *) (((s8 *) D_8011FC70) + 0x30));
-      func_8007240C(D_8011EF21, temp_s1);
-    }
-  }
-  else
-  {
-    func_80072E2C(D_8011FC80, 0);
+    break;
+  case 1:
+    func_80072E2C(D_8011FC80, 1);
+    temp_s1 = *((u8 *) (((s8 *) D_8011FC70) + 0x30));
+    func_8007240C(D_8011EF21, temp_s1);
+    break;
+  default:
+    func_8004A5A0("bad type", "tetris.c", 0x1F8);
+    break;
   }
   *((s32 *) (((s8 *) arg0) + 0x6818)) = 0;
   func_80053670(1);
 }
-

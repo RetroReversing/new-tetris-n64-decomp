@@ -9107,15 +9107,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:0d5c1b4a5c646dcfd6ba2a784082964b48fb2e4ea2e54116a7cd1c94cbef4981"
  },
  {
-  "function": "func_800547F0",
-  "text": "Best score 614 (96.8%), revision 1ccc5aff351b694e5442. Key fixes found: (1) declare `register u8 temp_s0/temp_s1/temp_s2` in that order to get $s0/$s1/$s2 saves and frame -0x40 (plain locals gave frame -0x30, score 2770); (2) sp34 is a 4-byte U4 struct written by func_8005FE68 and passed by value to func_8006D2C0 (not an uninitialized s32). Remaining diffs: sp3C lives at 0x38($sp) instead of target 0x3c($sp) (4 stack rows); target lays out the temp_s2 dispatch as comparisons + `b error`, then case0/case2/case1/error blocks, while ours emits error/case2/case1/case0 (3 branch + 8 reordered rows). Tried and rejected: `switch(temp_s2)` (adds $s3, score 2210), `if(x==0)/else if(x==1)/...` chain (bnez chain, 2399), `!=` nesting variants via local repairs (2169), volatile/non-volatile dummy locals and declaration reorderings (all 617 or worse), 8-byte sp34 array, U4 sp34[2].",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795941328.197731,
-  "score_before": 2770,
-  "score_after": 614,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:02161f250ae213cc58c6fde4cc797962cf5f75d1619947d24f2b6cabe38ab9c6"
- },
- {
   "function": "func_800413C0",
   "text": "Score 940 (195 insns both sides). Diff is almost entirely register allocation/scheduling: target `addu $t5, $s0, $s1` / `addu $t1, $s0, $s1` for `&temp_s0[var_s1]` vs candidate's index-first form, plus shifted sign-extension temporaries in both loops. Tried and judged: explicit `*(temp_s0 + var_s1)` for all four loop subscripts \u2014 identical instruction diff, still 940; temporary hoists (`u8`/`u8 *`/`s8 *temp` for the initial load) 1182/1427/1427; sign-compare flip ~2275; removing a do-while produced the current 940 shape. Saved best a99c2389160584c2dd0c; a99c2389160584c2dd0c and 81e3f1eeb231406b443c are different C with identical 940 instructions.\nexplicit pointer-plus-index spelling; temporary hoists; sign-compare and do-while variants\nno instruction change from the pointer spelling; hoists and compare flips were worse (1182-2275)",
   "by": "opencode-hy4-flash-free-1",
@@ -13473,5 +13464,14 @@
   "score_before": 4182,
   "score_after": 860,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:8c58380c71223e0085965458086dd64390dcf740c5baae2a54d8e5ce06bd9957"
+ },
+ {
+  "function": "func_800547F0",
+  "text": "Best score 614 (96.8%), revision 1ccc5aff351b694e5442. Key fixes found: (1) declare `register u8 temp_s0/temp_s1/temp_s2` in that order to get $s0/$s1/$s2 saves and frame -0x40 (plain locals gave frame -0x30, score 2770); (2) sp34 is a 4-byte U4 struct written by func_8005FE68 and passed by value to func_8006D2C0 (not an uninitialized s32). Remaining diffs: sp3C lives at 0x38($sp) instead of target 0x3c($sp) (4 stack rows); target lays out the temp_s2 dispatch as comparisons + `b error`, then case0/case2/case1/error blocks, while ours emits error/case2/case1/case0 (3 branch + 8 reordered rows). Tried and rejected: `switch(temp_s2)` (adds $s3, score 2210), `if(x==0)/else if(x==1)/...` chain (bnez chain, 2399), `!=` nesting variants via local repairs (2169), volatile/non-volatile dummy locals and declaration reorderings (all 617 or worse), 8-byte sp34 array, U4 sp34[2].",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795941328.197731,
+  "score_before": 2770,
+  "score_after": 614,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:02161f250ae213cc58c6fde4cc797962cf5f75d1619947d24f2b6cabe38ab9c6"
  }
 ]
