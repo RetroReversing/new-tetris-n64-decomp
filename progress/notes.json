@@ -8383,15 +8383,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7c16c7da79b4c8106501b0cd42a1e62ba6c094f6505b11c38089d51d82299cb9:d29a918ee32f03cb98c1bb4a15807dca7a6f3e5e66a39fbaf6d0c1613a198aae"
  },
  {
-  "function": "func_80089EDC",
-  "text": "Target (107 insns): frame -0x50; 0x40-byte block copy from D_800D3B54 into sp+8..0x47 (IDO struct-assignment loop: 4 words/iter, $t7 advances 0xC, end = src+0x3C); sp7 at sp+7, sp48 at 0x48, sp4E at 0x4E, sp4F at 0x4F. Leaf function (no $ra save). `andi $a1,$a1,0xff` at entry: declare arg1 as u8 (fixes the missing andi; s32 arg1 + `(arg1 & 0xFF)` generates it inside the loop). Unused M2C_MEMCPY_ALIGNED macro must be replaced by a 64-byte struct assignment: `typedef struct S_sp8 { s32 m[16]; } S_sp8; extern S_sp8 D_800D3B54;` then `sp8 = D_800D3B54;` \u2014 this reproduces the exact block-copy loop. m2c's `while (sp2C-- != NULL)` trap does NOT apply here; second loop is `do {...} while ((temp_t5 & 0xFF) < 8)`. BLOCKER: best attempts get frame 0x60 or 0x58 instead of 0x50; the whole local region is placed +8 or +0x10 too high, so every sp offset and the copy destination are off. Tried: separate locals sp[256]/sp[8]/sp[0x50] in various declaration orders (frame 0x60 or 0x160), nested S_sp8 struct (frame 0x60, base +0x10), union overlay with byte array + struct (frame 0x58, base +8), flattening nested struct (lvalue/cast compile errors), -O2/-O3 (much worse, score 6452/8467; -O1 confirmed correct). At +8, mine has `sw $at, 8($t6)` where target has `sw $at,($t6)`; sp7 at 0xF vs 0x7. Score history: m2c baseline 5266; first compiling 2036; best 1881 (sp[8]+u8 arg1 combined patch, but frame 0x160); union version 2195 (frame 0x58); last 2019. Verified -O1 via compiler_experiments.\nunion U_stack {u8 b[0x50]; struct{u8 pad0[7]; u8 sp7; S_sp8 sp8; u32 sp48; u8 pad4C[2]; u8 sp4E; u8 sp4F;} f;} at -O1: frame -0x58, base +8, score 2195; separate locals and byte arrays gave frame -0x60/+0x10 or -0x160; -O2/-O3 ruled out (score 6452/8467)\nframe shrank from 0x60 to 0x58 and the whole region moved from +0x10 to +8, but all accesses remain +8; copy store still `sw $at,8($t6)` vs target `sw $at,($t6)`",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795907001.768736,
-  "score_before": 2036,
-  "score_after": 1881,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7c16c7da79b4c8106501b0cd42a1e62ba6c094f6505b11c38089d51d82299cb9:7e4d008f61a05b199a4b2f03d641d6181a22af8174a51cb043ed38711cb57df9"
- },
- {
   "function": "func_800B0140",
   "text": "Hard FP matrix function; math fully recovered, only codegen/profile differs. Target 108 insns, frame -0xC8, saves exactly one dreg `sdc1 $f20,0x10($sp)` and keeps half-angle in $f20 across two calls. Best candidate rev f3adc98180c353d8bbe8 scores 10335 under -O1 -mips1 (frame -0x60). Diagnostics: -O1 -mips2 7853, -O2 -mips2 6886-8797, -O2 -mips1 8960, -O2 -mips3 unsupported. Neighbour trig functions func_800B81D0/func_800B7B40 are known -O2 -mips2 (search_notes), so this function likely needs that profile, but no C yet yields the target's single $f20 save: under -O2 IDO saves f20/f22/f24/f26 for the f64 cross-product temporaries. Tried: named f64 temps, inline casts, block-scoped f64, block-scoped f32 after calls, x+x doubling (correct; cuts -O1 score 14510\u219213692). search_notes('800B036C') has a similar sin/cos matrix source and is the best starting twin. Next step: stage f64 conversions so at most five f64 values are live at once (cvt.d.s of x,y first; z,c later, mirroring target), test at ido-5.3 -O2 -mips2 with compiler_experiments, and if exact call suggest() to apply that profile.",
   "by": "opencode-hy4-flash-free-1",
@@ -13473,5 +13464,23 @@
   "score_before": 295,
   "score_after": 295,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:f8e925ad12d94f0b2c92653fec17a2512dded77143fb6b2f4a924d8592029f9c"
+ },
+ {
+  "function": "func_80089EDC",
+  "text": "Target (107 insns): frame -0x50; 0x40-byte block copy from D_800D3B54 into sp+8..0x47 (IDO struct-assignment loop: 4 words/iter, $t7 advances 0xC, end = src+0x3C); sp7 at sp+7, sp48 at 0x48, sp4E at 0x4E, sp4F at 0x4F. Leaf function (no $ra save). `andi $a1,$a1,0xff` at entry: declare arg1 as u8 (fixes the missing andi; s32 arg1 + `(arg1 & 0xFF)` generates it inside the loop). Unused M2C_MEMCPY_ALIGNED macro must be replaced by a 64-byte struct assignment: `typedef struct S_sp8 { s32 m[16]; } S_sp8; extern S_sp8 D_800D3B54;` then `sp8 = D_800D3B54;` \u2014 this reproduces the exact block-copy loop. m2c's `while (sp2C-- != NULL)` trap does NOT apply here; second loop is `do {...} while ((temp_t5 & 0xFF) < 8)`. BLOCKER: best attempts get frame 0x60 or 0x58 instead of 0x50; the whole local region is placed +8 or +0x10 too high, so every sp offset and the copy destination are off. Tried: separate locals sp[256]/sp[8]/sp[0x50] in various declaration orders (frame 0x60 or 0x160), nested S_sp8 struct (frame 0x60, base +0x10), union overlay with byte array + struct (frame 0x58, base +8), flattening nested struct (lvalue/cast compile errors), -O2/-O3 (much worse, score 6452/8467; -O1 confirmed correct). At +8, mine has `sw $at, 8($t6)` where target has `sw $at,($t6)`; sp7 at 0xF vs 0x7. Score history: m2c baseline 5266; first compiling 2036; best 1881 (sp[8]+u8 arg1 combined patch, but frame 0x160); union version 2195 (frame 0x58); last 2019. Verified -O1 via compiler_experiments.\nunion U_stack {u8 b[0x50]; struct{u8 pad0[7]; u8 sp7; S_sp8 sp8; u32 sp48; u8 pad4C[2]; u8 sp4E; u8 sp4F;} f;} at -O1: frame -0x58, base +8, score 2195; separate locals and byte arrays gave frame -0x60/+0x10 or -0x160; -O2/-O3 ruled out (score 6452/8467)\nframe shrank from 0x60 to 0x58 and the whole region moved from +0x10 to +8, but all accesses remain +8; copy store still `sw $at,8($t6)` vs target `sw $at,($t6)`",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795907001.768736,
+  "score_before": 2036,
+  "score_after": 1881,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7c16c7da79b4c8106501b0cd42a1e62ba6c094f6505b11c38089d51d82299cb9:7e4d008f61a05b199a4b2f03d641d6181a22af8174a51cb043ed38711cb57df9"
+ },
+ {
+  "function": "func_80089EDC",
+  "text": "Best candidate is revision 6bbaf42503da925e962a at score 670 (93.7%). Stack frame and locals now match the target layout. Declaration order that gives this: u8 sp4F; u8 sp4E; u32 sp48; s32 sp8[16]; u8 temp_t5. The copy is `*(S_sp8 *)sp8 = D_800D3B54;`, arg1 is u8, and the first loop is a do-while on sp4F. Tried: replacing `sp4F++` with `sp4E = sp4F + 1; sp4F = sp4E;` gave 875 (worse). Remaining diff: the first loop's `sp8[sp4F]` store uses an extra `sll` and different register choices, and the target's loop-tail `andi $t2,$t1,0xff` is missing. Other layouts scored 1035 to 3167.\ntemp-local rewrite of sp4F++ as sp4E = sp4F + 1; sp4F = sp4E;\nscore 875, worse than 670",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797299721.32002,
+  "score_before": 824,
+  "score_after": 670,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7e4d008f61a05b199a4b2f03d641d6181a22af8174a51cb043ed38711cb57df9"
  }
 ]
