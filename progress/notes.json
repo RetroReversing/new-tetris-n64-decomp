@@ -9485,24 +9485,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:7adc10bf2aad9b7d8d07a371724110c1f0d8a84c59de480b53ef2dae6de02d7d"
  },
  {
-  "function": "func_80085430",
-  "text": "Low progress after 29 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 24; 44 differing rows (33 register, 4 reordered, 3 inserted, 4 deleted; advisory).\nTarget: nop\nCandidate: lw $t2, 0x30($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $v0, 0x18($t9)\n  = lw $t0, 0x38($sp)\no T: nop | C: lw $t2, 0x30($sp)\n  = lw $t1, 4($t0)\n  = nop\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795957191.283179,
-  "score_before": 750,
-  "score_after": 295,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:f8e925ad12d94f0b2c92653fec17a2512dded77143fb6b2f4a924d8592029f9c"
- },
- {
-  "function": "func_80085430",
-  "text": "Best 295 (11 differing rows in one float block). Only residual: candidate emits an extra `swc1 $f6, 0x28($sp)` spilling the intermediate `(f32)arg2->field4` right after `add.s $f6,$f6,$f8` (2^31 unsigned-conv adjust); target spills only the FINAL result to 0x28($sp). That one extra spill cascades into 7 float-regalloc swaps (f6<->f16) plus 2 order rows and a missing nop; fixing it likely fixes all 11. Target frame 0x30: sp27@0x27, sp28@0x28 (store-only), sp2C@0x2C, arg0@0x30, arg1@0x34, arg2@0x38. Tried and FAILED: (1) single combined expression `sp28=(f32)arg2f4*(f32)arg0f18/60.0f` (both M2C_FIELD and S_arg2 struct forms) -> 1360: hoists arg0 load into the arg2 unsigned-conv block, killing the target's two nops; (2) `register f32 tmp` intermediate with sp28 final -> 677: frame grows to 0x38 with two extra swc1 spills at 0x18/0x1c; (3) reusing sp2C as u32 intermediate -> 1185: adds `sw $t1,0x2c($sp)`; (4) `register f32 sp28` -> 1561 (prior agent); (5) local repair families -> no improvement. Do not repeat these.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795957763.283881,
-  "score_before": 295,
-  "score_after": 295,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:f8e925ad12d94f0b2c92653fec17a2512dded77143fb6b2f4a924d8592029f9c"
- },
- {
   "function": "func_800A2AA4",
   "text": "IDA-style m2c drafts that declare short-lived temps as function-scope locals get spilled by IDO into empty branch-delay slots (sw $tN, offset($sp)) even though the value is dead. Fix: inline the expression into both arms of the condition (duplicate the low-nibble calculation) so CSE recomputes once per block and no named local exists. This removed 3 spills, shrank frame 0x28 -> 0x18, and scored 552 -> 150. Also check signedness of byte globals: extern s8 D_800D5B21 emits addiu -2 for 0xFE; the ROM has u8 (addiu 0xfe).",
   "by": "opencode-hy4-flash-free-1",
@@ -13473,5 +13455,23 @@
   "score_before": 2770,
   "score_after": 614,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:02161f250ae213cc58c6fde4cc797962cf5f75d1619947d24f2b6cabe38ab9c6"
+ },
+ {
+  "function": "func_80085430",
+  "text": "Low progress after 29 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 24; 44 differing rows (33 register, 4 reordered, 3 inserted, 4 deleted; advisory).\nTarget: nop\nCandidate: lw $t2, 0x30($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $v0, 0x18($t9)\n  = lw $t0, 0x38($sp)\no T: nop | C: lw $t2, 0x30($sp)\n  = lw $t1, 4($t0)\n  = nop\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795957191.283179,
+  "score_before": 750,
+  "score_after": 295,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:f8e925ad12d94f0b2c92653fec17a2512dded77143fb6b2f4a924d8592029f9c"
+ },
+ {
+  "function": "func_80085430",
+  "text": "Best 295 (11 differing rows in one float block). Only residual: candidate emits an extra `swc1 $f6, 0x28($sp)` spilling the intermediate `(f32)arg2->field4` right after `add.s $f6,$f6,$f8` (2^31 unsigned-conv adjust); target spills only the FINAL result to 0x28($sp). That one extra spill cascades into 7 float-regalloc swaps (f6<->f16) plus 2 order rows and a missing nop; fixing it likely fixes all 11. Target frame 0x30: sp27@0x27, sp28@0x28 (store-only), sp2C@0x2C, arg0@0x30, arg1@0x34, arg2@0x38. Tried and FAILED: (1) single combined expression `sp28=(f32)arg2f4*(f32)arg0f18/60.0f` (both M2C_FIELD and S_arg2 struct forms) -> 1360: hoists arg0 load into the arg2 unsigned-conv block, killing the target's two nops; (2) `register f32 tmp` intermediate with sp28 final -> 677: frame grows to 0x38 with two extra swc1 spills at 0x18/0x1c; (3) reusing sp2C as u32 intermediate -> 1185: adds `sw $t1,0x2c($sp)`; (4) `register f32 sp28` -> 1561 (prior agent); (5) local repair families -> no improvement. Do not repeat these.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795957763.283881,
+  "score_before": 295,
+  "score_after": 295,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:f8e925ad12d94f0b2c92653fec17a2512dded77143fb6b2f4a924d8592029f9c"
  }
 ]

@@ -50,8 +50,7 @@ void func_80085430(void *arg0, s32 arg1, void *arg2) {
     D_801267A0 = func_8005EE84(D_8010BBA0);
     ((__repair_record_arg0*)arg0)->field_10 = &func_80085CF4;
     ((__repair_record_arg0*)arg0)->field_18 = func_800B8590(M2C_FIELD(arg2, s32 *, 0));
-    sp28 = (f32)M2C_FIELD(arg2, u32 *, 4);
-    sp28 = sp28 * (f32)((__repair_record_arg0*)arg0)->field_18 / 60.0f;
+    sp28 = (f32)(u32)M2C_FIELD(arg2, u32 *, 4) * (f32)((__repair_record_arg0*)arg0)->field_18 / 60.0f;
     D_80128A58 = (s32)sp28;
     if ((f32)(u32)D_80128A58 < sp28) {
         D_80128A58 = D_80128A58 + 1;
