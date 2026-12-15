@@ -1,6 +1,6 @@
 s32 func_8009EED4();
 s32 func_8009FF08();
-s32 guLookAt(s32 *, s32, s32, s32, f32, f32, f32, f32, f32, f32);
+s32 guLookAt(s32 *, f32, f32, s32, f32, f32, f32, f32, f32, f32);
 s32 guMtxCatL();
 s32 guPerspective(void *, u16 *, s32, s32, f32, f32, f32);
 extern char D_800D3F10[];
@@ -20,7 +20,7 @@ void func_800A0228(void *arg0) {
     void *sp3C;
     s32 sp38;
 
-    guLookAt(&sp48, 0, 0, D_800D3FAC, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f);
+    guLookAt(&sp48, 0.0f, 0.0f, D_800D3FAC, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f);
     sp44 = D_800E20C0;
     D_800E20C0 += 8;
     *(s32 *)((s8 *)sp44 + 0) = 0xDB0E0000;
@@ -34,7 +34,6 @@ void func_800A0228(void *arg0) {
     sp3C = D_800E20C0;
     D_800E20C0 += 8;
     *(s32 *)((s8 *)sp3C + 0) = 0xDA380007;
-    var_s0 = 0;
     *(void **)((s8 *)sp3C + 4) = (void *)((D_800E20B0 << 6) + D_80129040);
     sp38 = 0;
     for (var_s0 = 0; var_s0 < 0x10; var_s0 += 1) {
