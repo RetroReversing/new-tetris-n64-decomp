@@ -22,8 +22,7 @@ void func_8007CAC4(void) {
     Rec_8007CAC4 *p;
 
     p = &D_8011FE10;
-    i = 5;
-    for (;;) {
+    for (i = 5; i != 0; i--, p++) {
         p->m14 = p->m14 + p->m18;
         if ((f64)p->m14 > D_800DDF40) {
             p->m14 = (f32)((f64)p->m14 - D_800DDF48);
@@ -34,7 +33,5 @@ void func_8007CAC4(void) {
         }
         p->mC = func_800B81D0(p->m4) * p->m0;
         p->m10 = func_800B7B40(p->m4) * p->m0;
-        p++;
-        if (--i == 0) break;
     }
 }

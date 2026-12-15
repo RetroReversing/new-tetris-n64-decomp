@@ -7736,15 +7736,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:e1fa8af3ed06b6ed177f3ae1b4c8d547cd1cc77842d5b91cc2dc359aa5254f99:f11ff7f6050055478ff93edf51dcc5780be5b01f204b8042d836356c5f722f85"
  },
  {
-  "function": "func_8007CAC4",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 73; 7 differing rows (5 register, 2 stack; advisory).\nTarget: lw $t8, 0x18($sp)\nCandidate: lw $t6, 0x18($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = mul.s $f10, $f0, $f6\n  = swc1 $f10, 0x10($t5)\nr T: lw $t8, 0x18($sp) | C: lw $t6, 0x18($sp)\nr T: lw $t6, 0x1c($sp) | C: lw $t8, 0x1c($sp)\nr T: addiu $t9, $t8, 0x1c | C: addiu $t7, $t6, 0x1c\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match, best score 327, revision d8f1b305997db8514115 (do NOT lose this source). Body is byte-identical except the 7-row loop tail.\n\nWhat fixed the big diffs (1659 -> 327):\n- Declare the four constants as `extern f64 D_800DDF40/D_800DDF48/D_800DDF50/D_800DDF58`, not f32 (m2c draft was wrong). They are doubles at those addresses; words load in reverse order (%lo(+4) then %lo(+0)).\n- Struct pointer `Rec *p` with 7 f32 fields (stride 0x1C); m2c draft's `M2C_UNK *` made `p++` add 0x70.\n- Inline `(f64)p->m14` / `(f64)p->m4` into the expressions; named f64 locals get spilled and inflate the frame.\n- Reverse BOTH comparisons: `if ((f64)p->m14 > D_800DDF40)` and `if ((f64)p->m4 > D_800DDF50)`. This controls FPU pseudo evaluation order and made all ~27 FPU register differences disappear.\n- Use `for (;;) { ...; p++; if (--i == 0) break; }` \u2014 this is the only loop form found that evaluates p++ BEFORE the i decrement. do-while / while / for-with-i-increment all evaluate i first.\n\nRemaining (only at loop tail, target vs candidate):\ntarget: lw t8,0x18(sp); lw t6,0x1c(sp); addiu t9,t8,0x1c; addiu t7,t6,-1; sw t7,0x1c(sp); bnez t7,loop; sw t9,0x18(sp)\nours:   lw t6,0x18(sp); lw t8,0x1c(sp); addiu t7,t6,0x1c; addiu t9,t8,-1; sw t7,0x18(sp); bnez t9,loop; sw t9,0x1c(sp)\nSo GPR allocation is mirrored (do-while forms give t8 to the first-evaluated value, which is what target wants, but IDO hoists --i first in those forms). The two `lui %hi(D_800DDF44)` vs `%hi(D_800DDF40)` rows are rendering-only relocations (same bytes).\n\nTried and failed (all judged): do-while with p++/i--, do-while with `--i` in condition, comma expressions `(p++, --i)`, `p = &p[1]`, `p += 1`, explicit cast pointer add, `i--; if (i==0) break;`, for(i=5;i!=0;i--) with p++ in body, while(i!=0), declaration swap (swaps all stack slots and breaks body), u32 i, volatile, search_flags (all other flags far worse). No register-only repair family helped.\n\nNext step: find a loop form that keeps p-first evaluation AND assigns t8/t9 to p (do-while allocation pattern). Try `redraft` with a struct hint, or examine IDO greg.c preferences; a `register` declaration or a different counter update expression may flip the tail allocation. Start from revision d8f1b305997db8514115.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795874280.604665,
-  "score_before": 762,
-  "score_after": 327,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:e1fa8af3ed06b6ed177f3ae1b4c8d547cd1cc77842d5b91cc2dc359aa5254f99:272689021ad0afafe157e41e34313189e63a50ffeefa49695d96e6cf8b79274d"
- },
- {
   "function": "func_80071238",
   "text": "Low progress after 33 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 62; 5 differing rows (3 register, 1 operand, 1 inserted; advisory).\nTarget: sll $t4, $t3, 2\nCandidate: sll $t1, $t3, 2\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lw $t3, 4($t2)\n  = nop\nr T: sll $t4, $t3, 2 | C: sll $t1, $t3, 2\n> T:  | C: sw $t1, 0x30($sp)\nr T: addu $t1, $t2, $t4 | C: addu $t4, $t2, $t1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest verified score 15; 87 instructions agree except a closed $t1<->$t4 swap in one address computation. Recovered: inner-loop `*var_s1++ = *(var_s1 + 1)` (removes spill, 417\u2192122); bottom condition `*(u32 *)(arg0+4) != *(s32 *)arg0` (92\u219272); declaration order with unused `register u8 temp_t5;` FIRST and `register s32 temp_s4;` LAST, frame 0x48, saves s1..s4 at 0x1c..0x2c (60\u219215). Exhausted: ~40 scored trials over two sessions covering every spelling of `arg0 + field4*4 + 8`, statement swaps, block-scoped register/non-register temporaries, 5-declaration permutations, callee prototypes, local repair families (address_temporary, explicit_loop_backedge, pointer_integer_phase_union), compiler_experiments profiles, and declaration type changes. All produced either identical output or large regressions; the residual allocation appears insensitive to source shape under this candidate, so further small edits cannot get closer without new compiler-pass evidence.",
   "by": "opencode-hy4-flash-free-1",
@@ -11332,15 +11323,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:46f1c6d0816b73f145dc6de20f48a881074861d41c6cb2e663e28107eefbb23f"
  },
  {
-  "function": "func_8007CAC4",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nSaved best 327 (revision d8f1b305997db8514115), 84 insns, only 7 diff rows \u2014 all in the loop tail (rows 73-79). Target: `lw t8,0x18; lw t6,0x1C; addiu t9,t8,0x1C; addiu t7,t6,-1; sw t7,0x1C; bnez t7; sw t9,0x18`. Baseline (`p++; if(--i==0) break;`) has correct order but p/i registers swapped (p in t6, i in t8). `i -= 1; p += 1; if (i==0) break;` (revision 7ffaed1872a445214af7) fixes registers AND stack slots but emits i's load/decrement BEFORE p's (4 diffs, score 340). `i--/p++` prefix/postfix variants produce identical output (340). `for (i=5; i; p++, i--)` and `do{...p++}while(--i)` swap stack slots (p@0x1C, i@0x18) \u2192 329. Two `lui %hi(D_800DDF44/54)` vs `%hi(D_800DDF40/50)` rows are rendering-only. Next step: find a source form with `i -= 1; p += 1;` semantics but p-first instruction order \u2014 try `p = (Rec_8007CAC4 *)((char*)p+0x1C)` with i update via the loop condition, or test compiler flags/scheduler options.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796024904.532039,
-  "score_before": 327,
-  "score_after": 327,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:272689021ad0afafe157e41e34313189e63a50ffeefa49695d96e6cf8b79274d"
- },
- {
   "function": "func_80071238",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nTried at score-15 baseline (d9b8ef46 / 38cac70b): every spelling of the final store \u2014 `arg0 + idx*4 + 8`, `arg0 + 8 + idx*4`, `(arg0+8)[idx]`, `arg0 + (idx<<2) + 8`, `(char*)arg0 + (idx<<2) + 8`, `8 + arg0 + idx*4`, and the matched-twin idiom `((s32 *)arg0)[idx + 2]` (as in func_80071394) \u2014 compiles to IDENTICAL output with the same 3-register diff (sll $t1/$t4 swap in address calc). Adding a named register u32 temp for idx spills the frame and scores 283. The $t1/$t4 swap is decided by IDO's allocator, not expression spelling; do not re-grid these spellings.",
   "by": "opencode-hy4-flash-free-1",
@@ -11898,15 +11880,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:136ba8fc0ddcc4f1fd79d0c74d5308bac1ee4d2d486e5045bf2fa94a4c3baaec"
  },
  {
-  "function": "func_8007CAC4",
-  "text": "Best 327 (revision d8f1b305997db8514115), 89 target insns, ~6-9 diff rows: two `lui` base-symbol names (target `%hi(D_800DDF44)`/`%hi(D_800DDF54)` vs ours `%hi(D_800DDF40)`/`%hi(D_800DDF50)`) and the loop-tail p/i register swap (target p->t8 i->t6, ours p->t6 i->t8). TRIED, all no better than 327: reversed comparison operands (457); swapped declaration order (345); swapped declaration+init order (368); moving i=5 before p init (354); `p=p+1; i=i-1; if(i==0)` and `p++; i--; if(i==0)` (327, different register roles); for(i=5;i!=0;i--) with p++ (337); f32-pair externs + `*(f64*)&D_800DDF40` (2160, emits addiu); local union built from two f32 globals (2119, stack spills); accessing the f64 via `(char*)&D_800DDF44 - 4` (1135, extra addiu); const and array declarations (array is a compile error). search_flags says the project's flags are already best (-O1 -mips1; -O2/-O3 score 8080). Data: D_800DDF40/44/50/54 are separately named f32 symbols holding the two words of the 2\u03c0 doubles; D_800DDF48/58 have no named second word. The target f64 comparison loads are two lwc1 into one FP pair, base symbol = the LOW-word symbol.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796050415.275645,
-  "score_before": 327,
-  "score_after": 327,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:272689021ad0afafe157e41e34313189e63a50ffeefa49695d96e6cf8b79274d"
- },
- {
   "function": "func_8007D510",
   "text": "Best 449 (revision 14649850a42483cd8498). Diff: 2 `lui` base symbols (target `%hi(D_800DDFE4)`/`%hi(D_800DDFEC)` vs ours `%hi(D_800DDFE0)`/`%hi(D_800DDFE8)`), loop-tail p/i regalloc (target p->t5/t7 i->t3/t4, ours swapped), two swc1 store order, one slt register. SAME `lui` base-symbol pattern seen in func_8007CAC4 (D_800DDF44/D_800DDF54) \u2014 likely one shared declaration convention for these 2\u03c0 f64 constants. TRIED, no better than 449: swapped declaration order (450), ido-7.1 (449), swapped multiply operands (449), reordered tail statements sp28 before arg2 (1773), f32-pair negative-offset pointer access (addiu, worse in the sibling), local repair families (best 450). Target frame is -0x38 (candidate matched this in recent revisions); older note about -0x40 is stale. Target loads the f64 with `lui %hi(LOW_WORD_SYMBOL); lwc1 %lo(LOW_WORD); lwc1 %lo(HIGH_WORD)` \u2014 base is the +4 symbol.",
   "by": "opencode-hy4-flash-free-1",
@@ -11939,14 +11912,6 @@
   "created_at": 1796051598.07918,
   "score_before": 8155,
   "score_after": 8155
- },
- {
-  "function": "func_8007CAC4",
-  "text": "Twin func_8007D510 (same 2\u03c0 constants, same loop-tail pointer/counter swap) finally matched with a classic comma-increment for loop: `for (sp34 = 0; sp34 < n; sp34++, sp30 += 0x28, sp28 += sp24) { ... }`. Do-while and `for(;;){...; if(++i>=n) break;}` left pointer/counter GPRs swapped and FP spills reversed. For this function try `for (i = 5; i != 0; i--, p += 0x1C) { ... }` (keep reversed f64 comparisons), and avoid a duplicate explicit `i = 5;` before the loop (it emits an extra `sw`).",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796052189.142686,
-  "score_before": 327,
-  "score_after": 327
  },
  {
   "function": "func_8007D25C",
@@ -13526,5 +13491,58 @@
   "score_before": 40,
   "score_after": 40,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95ad49c0419442102b791957b746554d2b5596d17feef7b0a8c72da94df87c51"
+ },
+ {
+  "function": "func_8007CAC4",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 73; 7 differing rows (5 register, 2 stack; advisory).\nTarget: lw $t8, 0x18($sp)\nCandidate: lw $t6, 0x18($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = mul.s $f10, $f0, $f6\n  = swc1 $f10, 0x10($t5)\nr T: lw $t8, 0x18($sp) | C: lw $t6, 0x18($sp)\nr T: lw $t6, 0x1c($sp) | C: lw $t8, 0x1c($sp)\nr T: addiu $t9, $t8, 0x1c | C: addiu $t7, $t6, 0x1c\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match, best score 327, revision d8f1b305997db8514115 (do NOT lose this source). Body is byte-identical except the 7-row loop tail.\n\nWhat fixed the big diffs (1659 -> 327):\n- Declare the four constants as `extern f64 D_800DDF40/D_800DDF48/D_800DDF50/D_800DDF58`, not f32 (m2c draft was wrong). They are doubles at those addresses; words load in reverse order (%lo(+4) then %lo(+0)).\n- Struct pointer `Rec *p` with 7 f32 fields (stride 0x1C); m2c draft's `M2C_UNK *` made `p++` add 0x70.\n- Inline `(f64)p->m14` / `(f64)p->m4` into the expressions; named f64 locals get spilled and inflate the frame.\n- Reverse BOTH comparisons: `if ((f64)p->m14 > D_800DDF40)` and `if ((f64)p->m4 > D_800DDF50)`. This controls FPU pseudo evaluation order and made all ~27 FPU register differences disappear.\n- Use `for (;;) { ...; p++; if (--i == 0) break; }` \u2014 this is the only loop form found that evaluates p++ BEFORE the i decrement. do-while / while / for-with-i-increment all evaluate i first.\n\nRemaining (only at loop tail, target vs candidate):\ntarget: lw t8,0x18(sp); lw t6,0x1c(sp); addiu t9,t8,0x1c; addiu t7,t6,-1; sw t7,0x1c(sp); bnez t7,loop; sw t9,0x18(sp)\nours:   lw t6,0x18(sp); lw t8,0x1c(sp); addiu t7,t6,0x1c; addiu t9,t8,-1; sw t7,0x18(sp); bnez t9,loop; sw t9,0x1c(sp)\nSo GPR allocation is mirrored (do-while forms give t8 to the first-evaluated value, which is what target wants, but IDO hoists --i first in those forms). The two `lui %hi(D_800DDF44)` vs `%hi(D_800DDF40)` rows are rendering-only relocations (same bytes).\n\nTried and failed (all judged): do-while with p++/i--, do-while with `--i` in condition, comma expressions `(p++, --i)`, `p = &p[1]`, `p += 1`, explicit cast pointer add, `i--; if (i==0) break;`, for(i=5;i!=0;i--) with p++ in body, while(i!=0), declaration swap (swaps all stack slots and breaks body), u32 i, volatile, search_flags (all other flags far worse). No register-only repair family helped.\n\nNext step: find a loop form that keeps p-first evaluation AND assigns t8/t9 to p (do-while allocation pattern). Try `redraft` with a struct hint, or examine IDO greg.c preferences; a `register` declaration or a different counter update expression may flip the tail allocation. Start from revision d8f1b305997db8514115.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795874280.604665,
+  "score_before": 762,
+  "score_after": 327,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:e1fa8af3ed06b6ed177f3ae1b4c8d547cd1cc77842d5b91cc2dc359aa5254f99:272689021ad0afafe157e41e34313189e63a50ffeefa49695d96e6cf8b79274d"
+ },
+ {
+  "function": "func_8007CAC4",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nSaved best 327 (revision d8f1b305997db8514115), 84 insns, only 7 diff rows \u2014 all in the loop tail (rows 73-79). Target: `lw t8,0x18; lw t6,0x1C; addiu t9,t8,0x1C; addiu t7,t6,-1; sw t7,0x1C; bnez t7; sw t9,0x18`. Baseline (`p++; if(--i==0) break;`) has correct order but p/i registers swapped (p in t6, i in t8). `i -= 1; p += 1; if (i==0) break;` (revision 7ffaed1872a445214af7) fixes registers AND stack slots but emits i's load/decrement BEFORE p's (4 diffs, score 340). `i--/p++` prefix/postfix variants produce identical output (340). `for (i=5; i; p++, i--)` and `do{...p++}while(--i)` swap stack slots (p@0x1C, i@0x18) \u2192 329. Two `lui %hi(D_800DDF44/54)` vs `%hi(D_800DDF40/50)` rows are rendering-only. Next step: find a source form with `i -= 1; p += 1;` semantics but p-first instruction order \u2014 try `p = (Rec_8007CAC4 *)((char*)p+0x1C)` with i update via the loop condition, or test compiler flags/scheduler options.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796024904.532039,
+  "score_before": 327,
+  "score_after": 327,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:272689021ad0afafe157e41e34313189e63a50ffeefa49695d96e6cf8b79274d"
+ },
+ {
+  "function": "func_8007CAC4",
+  "text": "Best 327 (revision d8f1b305997db8514115), 89 target insns, ~6-9 diff rows: two `lui` base-symbol names (target `%hi(D_800DDF44)`/`%hi(D_800DDF54)` vs ours `%hi(D_800DDF40)`/`%hi(D_800DDF50)`) and the loop-tail p/i register swap (target p->t8 i->t6, ours p->t6 i->t8). TRIED, all no better than 327: reversed comparison operands (457); swapped declaration order (345); swapped declaration+init order (368); moving i=5 before p init (354); `p=p+1; i=i-1; if(i==0)` and `p++; i--; if(i==0)` (327, different register roles); for(i=5;i!=0;i--) with p++ (337); f32-pair externs + `*(f64*)&D_800DDF40` (2160, emits addiu); local union built from two f32 globals (2119, stack spills); accessing the f64 via `(char*)&D_800DDF44 - 4` (1135, extra addiu); const and array declarations (array is a compile error). search_flags says the project's flags are already best (-O1 -mips1; -O2/-O3 score 8080). Data: D_800DDF40/44/50/54 are separately named f32 symbols holding the two words of the 2\u03c0 doubles; D_800DDF48/58 have no named second word. The target f64 comparison loads are two lwc1 into one FP pair, base symbol = the LOW-word symbol.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796050415.275645,
+  "score_before": 327,
+  "score_after": 327,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:272689021ad0afafe157e41e34313189e63a50ffeefa49695d96e6cf8b79274d"
+ },
+ {
+  "function": "func_8007CAC4",
+  "text": "Twin func_8007D510 (same 2\u03c0 constants, same loop-tail pointer/counter swap) finally matched with a classic comma-increment for loop: `for (sp34 = 0; sp34 < n; sp34++, sp30 += 0x28, sp28 += sp24) { ... }`. Do-while and `for(;;){...; if(++i>=n) break;}` left pointer/counter GPRs swapped and FP spills reversed. For this function try `for (i = 5; i != 0; i--, p += 0x1C) { ... }` (keep reversed f64 comparisons), and avoid a duplicate explicit `i = 5;` before the loop (it emits an extra `sw`).",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796052189.142686,
+  "score_before": 327,
+  "score_after": 327
+ },
+ {
+  "function": "func_8007CAC4",
+  "text": "Best 317 (96.2%) uses `for (i = 5, p = &D_8011FE10; i != 0; i--, p++)` with f64 constants D_800DDF40/48/50/58 and `s32 i` declared before `Rec *p`. Remaining diff: stack slots for i and p are swapped (0x18 vs 0x1c) and the entry lui/addiu of D_8011FE10 takes t7 instead of t6. Tried, all worse: declaration order swapped with init order (322); constant names shifted to D_800DDF44/48/54/58 (617, and 682 with the swap). Next step: keep the 317 source; try_local_repairs with spill_normalization or stack_padding on revision 1298... is not needed, start from saved 317.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797299412.902784,
+  "score_before": 327,
+  "score_after": 317,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:272689021ad0afafe157e41e34313189e63a50ffeefa49695d96e6cf8b79274d"
+ },
+ {
+  "function": "func_8007CAC4",
+  "text": "Not matched. Best stays at 317 (96.2%): the handoff's for-loop with `i = 5, p = &D_8011FE10` and `s32 i` declared before `Rec *p`. Remaining: the target's two compare-constant loads use %hi(D_800DDF44) and %hi(D_800DDF54), while ours use DDF40/DDF50, so the f64 constant layout differs by 4 bytes. Also the stack slots for i and p are swapped (0x18/0x1c). Tried this session: declaring p before i (327, worse, stack slots swap in the other direction). Next step: test whether the compares use f32 constants at DDF44/DDF54 (separate symbols, as the IDO-tip proposal suggests) rather than f64 names at DDF40/DDF50.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797327106.925765,
+  "score_before": 317,
+  "score_after": 317,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:272689021ad0afafe157e41e34313189e63a50ffeefa49695d96e6cf8b79274d"
  }
 ]
