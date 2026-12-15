@@ -9795,15 +9795,6 @@
   "score_after": 2265
  },
  {
-  "function": "func_8004311C",
-  "text": "Best 1270 (96.6%), rev 74eb3c450d0127a9c3d9. Struct record-view of M2C_FIELD accesses improved 1315->1270 (fresh-verified). Blocker: target RELOADS global D_800C5E04 via lui+lw at each use (t9/t6/t8/t3); every candidate CSEs it into one register t7. Ours also spills a byte sb/lbu 0x32($sp) the target lacks. Failed (stayed 1315/worse): volatile field read, direct D_800C5E04[4] indexing, M2C_FIELD macro, register variants, assignment_at_use. Deep IDO CSE/regalloc issue, 93+ trials/4 agents.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795977371.011123,
-  "score_before": 1315,
-  "score_after": 1270,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:0ef3407a36ed4ad046ba5007ecc0be0fee270227c895713ba81593c7d8d8848d"
- },
- {
   "function": "func_8004A5F0",
   "text": "Best 1345 (96.4%), rev 9c5dd1e52f5d95164c78, from 1562. Wins: inline temp_t7; swap `&` operands in unk_24 expr; declare `s32 sp1C; s16 temp_t5;` in that order -> sp1C at target's 0x1C($sp), frame -0x20. Remaining deep regalloc cascade (~134 rows). Structural diff: ours spills temp_t5 `sh $t4,0x1a($sp)`; target keeps it in t5 across func_8003B654. temp_t0 region has extra andi. Failed: matched prototypes 1917; volatile D_8011F210 3342; inline temp_t5 1715; re-add temp_t0 grew frame to -0x28.\nsp1C-first decl and & operand swap fixed stack/regalloc first rows; inlining temp_t5 was worse (1715)\nDeclare temp_t5 in a tighter inner scope inside `if (D_800CFE54 != 0)` so its live range ends before func_8003B654, dropping `sh $t4,0x1a($sp)`. Also try comma/nested assignment to compute the D_800CFE5C mask once (target: not/and/andi/bnez/sb; ours double andi).",
   "by": "opencode-hy4-flash-free-1",
@@ -13482,5 +13473,23 @@
   "score_before": 824,
   "score_after": 670,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7e4d008f61a05b199a4b2f03d641d6181a22af8174a51cb043ed38711cb57df9"
+ },
+ {
+  "function": "func_8004311C",
+  "text": "Best 1270 (96.6%), rev 74eb3c450d0127a9c3d9. Struct record-view of M2C_FIELD accesses improved 1315->1270 (fresh-verified). Blocker: target RELOADS global D_800C5E04 via lui+lw at each use (t9/t6/t8/t3); every candidate CSEs it into one register t7. Ours also spills a byte sb/lbu 0x32($sp) the target lacks. Failed (stayed 1315/worse): volatile field read, direct D_800C5E04[4] indexing, M2C_FIELD macro, register variants, assignment_at_use. Deep IDO CSE/regalloc issue, 93+ trials/4 agents.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795977371.011123,
+  "score_before": 1315,
+  "score_after": 1270,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:0ef3407a36ed4ad046ba5007ecc0be0fee270227c895713ba81593c7d8d8848d"
+ },
+ {
+  "function": "func_8004311C",
+  "text": "Best 125 (99.6%), revision 8e06ad01ad93d756120a. Helped: `extern volatile u8 *D_800C5E04;` (1270->1090; target reloads the global per use); dropping `temp_t8_2 = ` from the switch (1090->130; removes the stack spill sb/lbu 0x32($sp)); `temp_s1 = (D_800C5E04 + 6) + (m5 * 4);` (130->125). Failed: `extern void * volatile D_8011FB70;` (3160); try_local_repairs declaration-order/signedness variants (all >=130). Remaining 25 diffs are a register-allocation cascade: target keeps D_8011FB70 in $t7 for the early uses, we use $t3. Next step: try reordering the `temp_s0`/`temp_s2` declarations, or move `temp_s2 = D_8011FB70->m8` after the first `if`, and check whether the cascade shifts.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797301574.519938,
+  "score_before": 1090,
+  "score_after": 125,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0ef3407a36ed4ad046ba5007ecc0be0fee270227c895713ba81593c7d8d8848d"
  }
 ]

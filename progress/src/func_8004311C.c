@@ -6,7 +6,7 @@ s32 func_800A3AF0(void);
 s32 func_80042B88();
 s32 func_800661D4(s32, void *);
 s32 func_8006734C(void *, s32);
-extern u8 *D_800C5E04;
+extern volatile u8 *D_800C5E04;
 extern u8 D_800E1F51;
 extern u8 D_800E1F54;
 extern u8 **D_8011EB2C;
@@ -72,7 +72,7 @@ void func_8004311C(void)
     {
       func_80060CA0(temp_s3);
     }
-    temp_s1 = (D_800C5E04 + (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 * 4)) + 6;
+    temp_s1 = (D_800C5E04 + 6) + (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 * 4);
     if (((s32) D_800E1F51) < ((s32) ((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m3))
     {
       temp_s4 = func_800A3AF0();
@@ -81,7 +81,7 @@ void func_8004311C(void)
     }
     D_800E1F51 = 0;
     temp_s2 = ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m8;
-    switch (temp_t8_2 = ((Rec_func_8004311C_temp_s1 *) temp_s1)->m3)
+    switch (((Rec_func_8004311C_temp_s1 *) temp_s1)->m3)
     {
       case 5:
         if ((((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m0 == 1) && (((Rec_func_8004311C_temp_s1 *) temp_s1)->m0 == (*((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)).m13))
@@ -119,7 +119,7 @@ void func_8004311C(void)
         break;
 
       case 0:
-        if (((temp_s2 < 0x3C) && ((D_800E1F54 != 0) || (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m1 & 0x40))) && (((Rec_func_8004311C_temp_s1 *) temp_s1)->m1 > ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m12))
+        if (((temp_s2 < 0x3C) && ((D_800E1F54 != 0) || (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m1 & 0x40))) && ((((Rec_func_8004311C_temp_s1 *) temp_s1)->m1 - 1) >= ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m12))
       {
         ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m8 = 0x40;
         ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m6 = (s16) ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m8;
