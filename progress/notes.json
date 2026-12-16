@@ -6012,14 +6012,6 @@
   "score_after": 1096
  },
  {
-  "function": "func_80077AA8",
-  "text": "Profile probe: this saved C scores 766 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 876 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795823922.678855,
-  "score_before": 876,
-  "score_after": 766
- },
- {
   "function": "func_80074B80",
   "text": "Profile probe: this saved C scores 220 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (302 functions of this project were built with it), 1400 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -7357,15 +7349,6 @@
   "score_before": 2112,
   "score_after": 0,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:6114c43c80445a7764991ad48156f15c689150310d921951076d989385246e9f:2e435752dfc7dfdd5d6b3fbb040d4d05a4b413b7fdbca4393ae18c967ada8f2b"
- },
- {
-  "function": "func_80077AA8",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 60 differing rows (21 register, 7 stack, 1 branch target, 19 operand, 2 reordered, 6 inserted, 4 deleted; advisory).\nTarget: addiu $sp, $sp, -0x40\nCandidate: addiu $sp, $sp, -0x48\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x40 | C: addiu $sp, $sp, -0x48\ns T: sw $a1, 0x44($sp) | C: sw $a1, 0x4c($sp)\ns T: lw $t6, 0x44($sp) | C: lw $t6, 0x4c($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match work (best score 417, source revision 049a89d17af87ad79bad):\n- Starting C: raw-pointer loads; `s32 sp3C; s16 temp_t2;`. Final statement `arg2 = arg2 + field4; return arg2;` (instead of `sp3C = ...; return sp3C;`) improved 418 -> 417 (fixes final store slot: target stores result at 0x48($sp), candidate previously at 0x3c($sp)).\n- Remaining diff is almost pure IDO register allocation: target assigns lbu arg4->$t0, D value->$t1, temp_t2->$t2; candidate assigns temp_t2->$t0 (+ dead `sh $t0,0x3a($sp)` spill and extra `lw $a0,0x40($sp)` reload), arg4->$t1, D->$t2. Target also has `addu $t5,$t9,$t4` / `addu $t0,$t3,$t2` operand orders; candidate reverses them. arg3/arg5 loads swap hard regs ($t9/$t4).\n- Tried and worse: `register s16 temp_t2;` (1640), `register s32 temp_t2;` (1640), swapping declaration order (418/419), inlining temp_t2 as `((s16*)arg1)[0x3B]` (1075), adding a named `s32 D` or `s32 product` local at declaration (450), `register s32 sp3C;` (1372), `u8*` array index assignment (612), symbol_address_local repair (2099). search_flags confirms -O1 profile is best (O2/O3/g much worse). try_local_repairs no gain.\n- Next step: test combined patches (declaration + assignment in ONE variant, IDO is C89 so no mid-block declarations) for named `s32 D` / `s32 product` locals to change pseudo creation order; or reorder the `lh temp_t2` after computing D and D*2; goal is moving temp_t2 out of $t0 and eliminating the 0x3a spill.\n\nBest 417 (score 0 required). Revision 049a89d17af87ad79bad: raw-pointer expression shape with `s32 sp3C; s16 temp_t2;`, final `arg2 = arg2 + field4; return arg2;` (this last edit gave 418->417 by fixing the final store slot 0x48 vs 0x3c). Remaining 30 diff rows are almost entirely IDO register allocation: target lbu arg4->$t0, D->$t1, temp_t2->$t2; ours temp_t2->$t0 (with dead `sh $t0,0x3a($sp)` spill) plus extra `lw $a0,0x40($sp)` reload, arg4->$t1, D->$t2. Operand orders addu $t5,$t9,$t4 and addu $t0,$t3,$t2 reversed; arg3/arg5 hard regs swapped. Tried (all worse): register s16/s32 temp_t2 (1640), declaration swap (418/419), inline ((s16*)arg1)[0x3B] (1075), named s32 D/product/idx locals (450/2422/3136), u8* array index (612), register s32 sp3C (1372), symbol_address_local repair (2099); search_flags says -O1 profile is best. compiler_experiments/try_compiler currently error out in this session.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795855321.317303,
-  "score_before": 418,
-  "score_after": 417,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:6114c43c80445a7764991ad48156f15c689150310d921951076d989385246e9f:62e3a686c76cef86144fd2643d6ba50615fe5edaaa47bc022175d68f4c692058"
  },
  {
   "function": "func_8003E34C",
@@ -10530,15 +10513,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:2891b8542af3932baa8e2556c913428b18691bd5409b2301634acfc0081e71b6"
  },
  {
-  "function": "func_80077AA8",
-  "text": "Best 235 (96.3%): clean source matches all 64 target instructions except one extra spill (`sh $t0,0x3a($sp)` for s16 `temp_t2`, or `sw $t0,0x38($sp)` if s32) and a 3-way register rotation: target arg4 byte=$t0, table index=$t1, temp_t2=$t2; ours arg4=$t1, index=$t2, temp_t2=$t0. Two statement-order swaps and `lw $a0,0x40($sp)` scheduling also differ downstream. Tried: `register s16/s32/u32 temp_t2` (callee-saved $s0, frame 0x48, score 1396); s32/u16 temp_t2 (spill becomes `sw` at 0x38, still 235); removing m2c dead code (no change); inlining the 0x76 load twice (two loads/mflo into $a3, score 1570); removing the `^ (D_800D2CD0[arg4]*0)` no-op (249); declaration_order (236); local repair families address_temporary/address_then_fence/narrow_expression_inline/dead_copy_source/mapped_register_lifetime (none applicable); search_flags not needed (profile correct). Target has only one `lh $t2,0x76($t9)` kept live across `multu` with no spill \u2014 need a source form that keeps that value in a scratch register without a stack home.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796002245.0282052,
-  "score_before": 235,
-  "score_after": 235,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:62e3a686c76cef86144fd2643d6ba50615fe5edaaa47bc022175d68f4c692058"
- },
- {
   "function": "func_800A37F0",
   "text": "Near-match 50 under ido-5.3 -O2 -mips2 (score 380 under project -O1). Tried: direct double subscript, u32/s32/u8 types, register pointer and register value locals, unused extra parameters, volatile global, reordered sum, split v/r temps, -O2 -mips3 -32, -O3, -g, ido-7.1; all stay at 50 or worse. Diff is invariant: target `lw $t9,($v1)` (loaded word in $t9, accumulator $t0) vs ours `lw $a1,($v1)` (accumulator $t9); everything else, incl. `sw $a0,($sp)` delay slot, matches. Callers declare `u32 func_800A37F0(u8)`. Twin func_800A35AC (scalar global, no index) matches exactly with $t6/$t7.\nsource and flag variants under try_compiler on revision 4140329584d239fcd64e\n10 register rows unchanged (score 50); target uses $t9 for the loaded word, $t0 for the multiply accumulator",
   "by": "opencode-hy4-flash-free-1",
@@ -11905,14 +11879,6 @@
   "score_after": 600
  },
  {
-  "function": "func_80077AA8",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2991 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 3615 under its own settings (the saved C: 235); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796077160.864596,
-  "score_before": 235,
-  "score_after": 2991
- },
- {
   "function": "func_800A939C",
   "text": "Profile probe: this saved C scores 480 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 3430 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -12303,14 +12269,6 @@
   "created_at": 1796113407.568615,
   "score_before": 21571,
   "score_after": 3856
- },
- {
-  "function": "func_80077AA8",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2991 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 3615 under its own settings (the saved C: 40); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884902636",
-  "created_at": 1796492622.164068,
-  "score_before": 40,
-  "score_after": 2991
  },
  {
   "function": "func_8006C710",
@@ -14013,5 +13971,101 @@
   "score_before": 35,
   "score_after": 35,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8abf2326276cd1999b998a2bff0b3863f26e1432feec50f8c91c81b7081c70c5"
+ },
+ {
+  "function": "func_80077AA8",
+  "text": "Profile probe: this saved C scores 766 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 876 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795823922.678855,
+  "score_before": 876,
+  "score_after": 766
+ },
+ {
+  "function": "func_80077AA8",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 60 differing rows (21 register, 7 stack, 1 branch target, 19 operand, 2 reordered, 6 inserted, 4 deleted; advisory).\nTarget: addiu $sp, $sp, -0x40\nCandidate: addiu $sp, $sp, -0x48\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x40 | C: addiu $sp, $sp, -0x48\ns T: sw $a1, 0x44($sp) | C: sw $a1, 0x4c($sp)\ns T: lw $t6, 0x44($sp) | C: lw $t6, 0x4c($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match work (best score 417, source revision 049a89d17af87ad79bad):\n- Starting C: raw-pointer loads; `s32 sp3C; s16 temp_t2;`. Final statement `arg2 = arg2 + field4; return arg2;` (instead of `sp3C = ...; return sp3C;`) improved 418 -> 417 (fixes final store slot: target stores result at 0x48($sp), candidate previously at 0x3c($sp)).\n- Remaining diff is almost pure IDO register allocation: target assigns lbu arg4->$t0, D value->$t1, temp_t2->$t2; candidate assigns temp_t2->$t0 (+ dead `sh $t0,0x3a($sp)` spill and extra `lw $a0,0x40($sp)` reload), arg4->$t1, D->$t2. Target also has `addu $t5,$t9,$t4` / `addu $t0,$t3,$t2` operand orders; candidate reverses them. arg3/arg5 loads swap hard regs ($t9/$t4).\n- Tried and worse: `register s16 temp_t2;` (1640), `register s32 temp_t2;` (1640), swapping declaration order (418/419), inlining temp_t2 as `((s16*)arg1)[0x3B]` (1075), adding a named `s32 D` or `s32 product` local at declaration (450), `register s32 sp3C;` (1372), `u8*` array index assignment (612), symbol_address_local repair (2099). search_flags confirms -O1 profile is best (O2/O3/g much worse). try_local_repairs no gain.\n- Next step: test combined patches (declaration + assignment in ONE variant, IDO is C89 so no mid-block declarations) for named `s32 D` / `s32 product` locals to change pseudo creation order; or reorder the `lh temp_t2` after computing D and D*2; goal is moving temp_t2 out of $t0 and eliminating the 0x3a spill.\n\nBest 417 (score 0 required). Revision 049a89d17af87ad79bad: raw-pointer expression shape with `s32 sp3C; s16 temp_t2;`, final `arg2 = arg2 + field4; return arg2;` (this last edit gave 418->417 by fixing the final store slot 0x48 vs 0x3c). Remaining 30 diff rows are almost entirely IDO register allocation: target lbu arg4->$t0, D->$t1, temp_t2->$t2; ours temp_t2->$t0 (with dead `sh $t0,0x3a($sp)` spill) plus extra `lw $a0,0x40($sp)` reload, arg4->$t1, D->$t2. Operand orders addu $t5,$t9,$t4 and addu $t0,$t3,$t2 reversed; arg3/arg5 hard regs swapped. Tried (all worse): register s16/s32 temp_t2 (1640), declaration swap (418/419), inline ((s16*)arg1)[0x3B] (1075), named s32 D/product/idx locals (450/2422/3136), u8* array index (612), register s32 sp3C (1372), symbol_address_local repair (2099); search_flags says -O1 profile is best. compiler_experiments/try_compiler currently error out in this session.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795855321.317303,
+  "score_before": 418,
+  "score_after": 417,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:6114c43c80445a7764991ad48156f15c689150310d921951076d989385246e9f:62e3a686c76cef86144fd2643d6ba50615fe5edaaa47bc022175d68f4c692058"
+ },
+ {
+  "function": "func_80077AA8",
+  "text": "Best 235 (96.3%): clean source matches all 64 target instructions except one extra spill (`sh $t0,0x3a($sp)` for s16 `temp_t2`, or `sw $t0,0x38($sp)` if s32) and a 3-way register rotation: target arg4 byte=$t0, table index=$t1, temp_t2=$t2; ours arg4=$t1, index=$t2, temp_t2=$t0. Two statement-order swaps and `lw $a0,0x40($sp)` scheduling also differ downstream. Tried: `register s16/s32/u32 temp_t2` (callee-saved $s0, frame 0x48, score 1396); s32/u16 temp_t2 (spill becomes `sw` at 0x38, still 235); removing m2c dead code (no change); inlining the 0x76 load twice (two loads/mflo into $a3, score 1570); removing the `^ (D_800D2CD0[arg4]*0)` no-op (249); declaration_order (236); local repair families address_temporary/address_then_fence/narrow_expression_inline/dead_copy_source/mapped_register_lifetime (none applicable); search_flags not needed (profile correct). Target has only one `lh $t2,0x76($t9)` kept live across `multu` with no spill \u2014 need a source form that keeps that value in a scratch register without a stack home.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796002245.0282052,
+  "score_before": 235,
+  "score_after": 235,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:62e3a686c76cef86144fd2643d6ba50615fe5edaaa47bc022175d68f4c692058"
+ },
+ {
+  "function": "func_80077AA8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2991 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 3615 under its own settings (the saved C: 235); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796077160.864596,
+  "score_before": 235,
+  "score_after": 2991
+ },
+ {
+  "function": "func_80077AA8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2991 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 3615 under its own settings (the saved C: 40); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796492622.164068,
+  "score_before": 40,
+  "score_after": 2991
+ },
+ {
+  "function": "func_80077AA8",
+  "text": "Not matched. Best source scores 1550 (frame 0x40 correct): call args use inline D_800D2CD0[arg4] three times, sp3C kept, no named locals. Target does one table lookup for the call args (lbu arg4 from 0x53, lui, addu, lbu; idx reused for the sll/multu and the s16 offset at arg1+idx*2+4), then a second lookup only for the after-call `arg2 +=` line. Any named idx/t2/lo local makes IDO spill it to stack (frame 0x48/0x44, scores 2265-2760). Next step: a single-lookup block-scoped idx that does not spill, e.g. compile with idx declared as u8 inside the if-body, or try_local_repairs(compare=true) on revision 4964ee44eafb182a0c20.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797299070.853508,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:62e3a686c76cef86144fd2643d6ba50615fe5edaaa47bc022175d68f4c692058"
+ },
+ {
+  "function": "func_80077AA8",
+  "text": "Not matched; best saved 40 kept. This session: rewrote with inline D_800D2CD0[arg4] lookups (one per use, not a named local): 1550. Swapping multiply operand order: 1515. Both differ in register choice for the first table lookup (target lbu $t0 / lui $t1, ours $t1/$t2) and in the mult/sll operands (target keeps idx in $t1 for sll/multu, field in $t2). Next step: try a single-expression call where the idx lookup appears first in an argument, matching target's order: lbu idx, lui, addu, lbu, lh field, sll, multu, mflo into a3.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797327050.21888,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:62e3a686c76cef86144fd2643d6ba50615fe5edaaa47bc022175d68f4c692058"
+ },
+ {
+  "function": "func_80077AA8",
+  "text": "Saved best 40 (rev 35e9caedc5130c069bb8), 8 register-only diffs starting at the table lookup: target lbu $t2,0x53($sp); lui $t0; addu $t0,$t0,$t2; lbu $t0,%lo; lw $t3,0x44($sp); ours uses $t3 for arg4 and $t2 for lui. This session: try_local_repairs 6 families (best 40, none improved: argument_home_slot 1110, commute 40, typed_temp 141, signedness 40, guard_inversion 875, guard_return_copy_hoist 670). Next step: force the arg4 byte load into the register used as the table index by writing the index as a separate u8 temp assigned once before the first call, then re-check the lui/addu pair.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797331086.546115,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:62e3a686c76cef86144fd2643d6ba50615fe5edaaa47bc022175d68f4c692058"
+ },
+ {
+  "function": "func_80077AA8",
+  "text": "Not matched. Saved best 40 (rev 35e9caedc5130c069bb8) kept. This session: rewrote with a named idx/w/h locals and a rec struct pointer (score 2494). It introduced a 0x50 frame and extra spills versus the target's 0x40 frame, so the named-local form is wrong. Keep the inline D_800D2CD0[arg4] lookups from the saved best. Next step: try getting the frame to 0x40 by removing the sp3C local (dead) and the rec pointer, then fix the register choice for the first lbu/lui pair.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797413506.649787,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:62e3a686c76cef86144fd2643d6ba50615fe5edaaa47bc022175d68f4c692058"
+ },
+ {
+  "function": "func_80077AA8",
+  "text": "Not matched; saved best 40 (rev 35e9caedc5130c069bb8) is still the best and should be the start. This session: a clean single-return rewrite using inline D_800D2CD0[arg4] lookups scored 588; adding an unused `s32 sp3C;` local gave the 0x40 frame but scored 550. Both are worse than 40, because the target's arg spill slots (sw a1 at 0x44, a0 at 0x40, a2 at 0x48, a3 at 0x4c) and the lw/lbu register order differ from what the compiler picks. Next step: start from the saved 40 source, keep the inline lookups, and try to reproduce the target's extra `lw $t8,0x48($sp)` / `sw $t8,0x3c($sp)` pair (arg5 saved to a spill before the call) by moving the arg5 use into a temp declared before the call.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797414450.490013,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:62e3a686c76cef86144fd2643d6ba50615fe5edaaa47bc022175d68f4c692058"
+ },
+ {
+  "function": "func_80077AA8",
+  "text": "Not matched (claude-haiku-5-5-4, second session). Saved best 40 (rev 35e9caedc5130c069bb8) remains the start. Tried two clean rewrites: d/w locals (score 1340; target's arg2 spill to 0x3c comes before the D[arg4] lookup, and the second lbu/lui reload is absent) and a sp3C=arg2 first-statement version with inline lookups (score 1550; register and order drift on the lbu 0x53 / lui pair). Both are worse than 40. Next step: start from saved best 40 and fix only the first differing row (0x3c spill placement) with try_local_repairs; avoid named w/d locals.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797415400.31998,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:62e3a686c76cef86144fd2643d6ba50615fe5edaaa47bc022175d68f4c692058"
  }
 ]

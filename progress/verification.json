@@ -103252,6 +103252,92 @@
    "vram": 2147989860,
    "unit": "main",
    "mode": "rom"
+  },
+  "func_80077AA8": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "83fff25e82181a6993f28c91b9eeb8430396838b"
+   },
+   "symbols_sha256": "5f17e266dd65383bdd9571e95184ce62d631e47cb180780b102d701696718101",
+   "recorded_at": 1797427788.377527,
+   "attempt_id": 12884953363,
+   "source_sha256": "7fd8e8a1f0bc2c56fd74f2b07d16cdfeb48539d3e3db643c0def2b73df4f7450",
+   "header_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa",
+   "context_version": 418,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O1",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "37a81152e50ee780a690732116de67687192d4b6b15e0dc9a5b58ab372286d9c",
+    "install_sha256": "5ea70e77f87b16375b5cc08c3b0626a0d784a6402fe28fe15af1e7ae2dbb8723",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O1",
+      "-mips1",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "83fff25e82181a6993f28c91b9eeb8430396838b",
+     "game_code": "NRIE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Volumes/Data/Toolchains/decompnet/ido-5.3/cc",
+     "-c",
+     "-O1",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa"
+   },
+   "target_sha256": "08b818b39dddf9be4bedc110b7978135d531fec438d37a66f7d6cf5574c4e777",
+   "relocations_sha256": "98d3da1e0d2138f31704d52cf0c434445b880d1aca6dfb513583da63fc1dda2c",
+   "vram": 2147973800,
+   "unit": "main",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -104455,7 +104541,8 @@
   "cb10c94d7b733100b9b5a394c4a22af6a5003df959464444fb3434e28fba8f44": "extern s32 func_800A3AF0(void);\nextern u8 *D_800E20C0;\nextern f32 D_801201E8;\nextern f32 D_801201EC;\n\ns32 func_8007EA2C(void) {\n    s32 *sp44;\n    s32 *sp40;\n    s32 *sp3C;\n    s32 *sp38;\n    s32 *sp34;\n    s32 *sp30;\n    s32 *sp2C;\n    s32 *sp28;\n    register s32 var_s0;\n\n    if ((f64)D_801201EC >= 0.0) {\n        sp44 = (s32 *)D_800E20C0;\n        D_800E20C0 += 8;\n        sp44[0] = 0xE7000000;\n        sp44[1] = 0;\n        sp40 = (s32 *)D_800E20C0;\n        D_800E20C0 += 8;\n        sp40[0] = 0xE3000A01;\n        sp40[1] = 0;\n        sp3C = (s32 *)D_800E20C0;\n        D_800E20C0 += 8;\n        sp3C[0] = 0xD9C0F9FA;\n        sp3C[1] = 0;\n        sp38 = (s32 *)D_800E20C0;\n        D_800E20C0 += 8;\n        sp38[0] = 0xE200001C;\n        sp38[1] = 0x504240;\n        sp34 = (s32 *)D_800E20C0;\n        D_800E20C0 += 8;\n        sp34[0] = 0xFCFFFFFF;\n        sp34[1] = 0xFFFDF6FB;\n        sp30 = (s32 *)D_800E20C0;\n        D_800E20C0 += 8;\n        sp30[0] = 0xFA000000;\n        sp30[1] = (u8)(D_801201EC * 255.0f);\n        sp2C = (s32 *)D_800E20C0;\n        D_800E20C0 += 8;\n        sp2C[0] = 0xF66404B0;\n        sp2C[1] = 0;\n        sp28 = (s32 *)D_800E20C0;\n        D_800E20C0 += 8;\n        sp28[0] = 0xE7000000;\n        sp28[1] = 0;\n        var_s0 = func_800A3AF0();\n        D_801201EC -= D_801201E8 * var_s0;\n        if ((f64)D_801201EC <= 0.0) {\n            return 1;\n        }\n        return 0;\n    }\n    return 1;\n}\n",
   "941822712e94cf67300141b097b24ee741ad8c49732b3898cf275ee208cb8f4d": "extern void *D_8011FC10;\nextern u8 D_8011FC18[];\ntypedef struct \n{\n  unsigned char pad_0[2];\n  unsigned short field_2;\n  unsigned char pad_4[4];\n  unsigned short field_8;\n  short field_A;\n  short field_C;\n  short field_E;\n  short field_10;\n  short field_12;\n  short field_14;\n} __repair_record_D_8011FC10;\nvoid func_8006F39C(void *arg0)\n{\n  register u8 *p18;\n  register s32 temp_a2;\n  register s32 temp_a3;\n  register u8 *p18b;\n  register s32 temp_t1;\n  register u32 temp_t2;\n  register u32 temp_t3;\n  register s32 temp_t4;\n  register s32 temp_t5;\n  p18b = D_8011FC18;\n  p18 = D_8011FC18;\n  *((s8 *) (p18b + 0x2C)) = 1;\n  *((s16 *) (p18b + 0x2E)) = ((__repair_record_D_8011FC10 *) D_8011FC10)->field_A;\n  *((s16 *) (p18b + 0x30)) = ((__repair_record_D_8011FC10 *) D_8011FC10)->field_C;\n  temp_t1 = ((__repair_record_D_8011FC10 *) D_8011FC10)->field_8;\n  temp_a2 = ((*((s16 *) arg0)) + (*((s16 *) (((s8 *) arg0) + 6)))) - ((__repair_record_D_8011FC10 *) D_8011FC10)->field_E;\n  temp_a3 = ((*((s16 *) (((s8 *) arg0) + 2))) + (*((s16 *) (((s8 *) arg0) + 8)))) - ((__repair_record_D_8011FC10 *) D_8011FC10)->field_10;\n  *((s16 *) (p18 + 0)) = (s16) (temp_a2 - temp_t1);\n  *((s16 *) (p18 + 2)) = (s16) (temp_a3 - temp_t1);\n  *((s16 *) (p18 + 0xA)) = (s16) (temp_a2 + temp_t1); *((s16 *) (p18 + 0xC)) = (s16) (temp_a3 - temp_t1);\n  *((s16 *) (p18 + 0x14)) = (s16) (temp_a2 - temp_t1);\n  *((s16 *) (p18 + 0x16)) = (s16) (temp_a3 + temp_t1);\n *((s16 *) (p18 + 0x1E)) = (s16) (temp_a2 + temp_t1); *((s16 *) (p18 + 0x20)) = (s16) (temp_a3 + temp_t1); temp_t2 = ((__repair_record_D_8011FC10 *) D_8011FC10)->field_2; temp_t3 = temp_t2 >> 7; temp_t4 = (((u32) (temp_a2 * temp_t2)) >> 0xE) + ((__repair_record_D_8011FC10 *) D_8011FC10)->field_12; temp_t5 = (((u32) (temp_a3 * temp_t2)) >> 0xE) + ((__repair_record_D_8011FC10 *) D_8011FC10)->field_14;\n  *((s16 *) (p18 + 6)) = (s16) (temp_t4 - temp_t3);\n  *((s16 *) (p18 + 8)) = (s16) (temp_t5 - temp_t3);\n  *((s16 *) (p18 + 0x24)) = (s16) (temp_t4 + temp_t3);\n  *((s16 *) (p18 + 0x26)) = (s16) (temp_t5 + temp_t3);\n}\n",
   "4fb54d5092880a1b7156a44d245507805c6a0e7ce7cbc84968ce82b9294eac69": "s32 func_80076EA0(s32);\ns32 func_8007E03C(s32);\ns32 osViSetSpecialFeatures(s32);\ns32 osViSwapBuffer(s16 *);\nextern u8 D_800C33E0[];\nextern s32 D_800CFD40;\nextern s32 D_800CFD44;\nextern s32 D_800CFD50;\nextern s32 D_800CFD54;\nextern s32 D_800E1830;\nextern s32 D_800E1FA0;\nextern s32 D_800E2070;\nextern s32 D_800E20B8;\nextern s32 D_800E20C4;\nextern s32 D_800E20D4;\nextern s32 D_800E21C0;\nextern s32 D_800E25C0;\nextern s32 D_800E31C0;\nextern s32 D_8010BB08;\nextern s16 D_8038AD00;\nextern s32 func_800C3310;\nvoid func_800484B4(void)\n{\n  s32 sp1C;\n  s16 *sp18;\n  *((s32 *) (((char *) (&D_800E20B8)) + 0)) = func_8007E03C(0x20000);\n  *((s32 *) (((char *) (&D_800E20B8)) + 4)) = func_8007E03C(0x20000);\n  D_800CFD40 = 0;\n  D_800E20C4 = 0x20000;\n  D_800CFD44 = 0;\n  D_800E20D4 = 0;\n  sp18 = &D_8038AD00;\n  sp1C = D_800CFD54 * D_800CFD50;\n  for (; sp1C != 0; sp1C--)\n  {\n    *(sp18++) = 0;\n  }\n  osViSetSpecialFeatures(0x42);\n  osViSwapBuffer(&D_8038AD00);\n  *((s16 *) (((char *) (&D_800E2070)) + 0)) = 2;\n  *((s16 *) (((char *) (&D_800E2070)) + 2)) = 0;\n  *((s32 **) (((char *) (&D_800E2070)) + 4)) = &D_800E1FA0;\n  *((s16 *) (((char *) (&D_800E2070)) + 0x20)) = 2;\n  *((s16 *) (((char *) (&D_800E2070)) + 0x22)) = 1;\n  *((s32 **) (((char *) (&D_800E2070)) + 0x24)) = (void *) (((s8 *) (&D_800E1FA0)) + 0x68);\n  *((s32 *) (((char *) (&D_800E1FA0)) + 0)) = 0;\n  *((s32 *) (((char *) (&D_800E1FA0)) + 4)) = 0;\n  *((s32 *) (((char *) (&D_800E1FA0)) + 8)) = 0x63;\n  *((s16 **) (((char *) (&D_800E1FA0)) + 0xC)) = &D_8038AD00;\n  *((s32 **) (((char *) (&D_800E1FA0)) + 0x50)) = &D_8010BB08;\n  *((s32 **) (((char *) (&D_800E1FA0)) + 0x54)) = &D_800E2070;\n  *((s32 *) (((char *) (&D_800E1FA0)) + 0x10)) = 1;\n  *((s32 *) (((char *) (&D_800E1FA0)) + 0x14)) = 0;\n  *((s32 **) (((char *) (&D_800E1FA0)) + 0x18)) = &func_800C3310;\n  *((s32 *) (((char *) (&D_800E1FA0)) + 0x1C)) = (s32) (D_800C33E0 - ((s32) (&func_800C3310)));\n  *((s32 **) (((char *) (&D_800E1FA0)) + 0x20)) = D_800C33E0;\n  *((s32 *) (((char *) (&D_800E1FA0)) + 0x24)) = 0x1000;\n  *((s32 **) (((char *) (&D_800E1FA0)) + 0x28)) = &D_800E1830;\n  *((s32 *) (((char *) (&D_800E1FA0)) + 0x2C)) = 0x800;\n  *((s32 **) (((char *) (&D_800E1FA0)) + 0x30)) = &D_800E21C0;\n  *((s32 *) (((char *) (&D_800E1FA0)) + 0x34)) = 0x400;\n  *((s32 **) (((char *) (&D_800E1FA0)) + 0x38)) = &D_800E31C0;\n  *((s32 **) (((char *) (&D_800E1FA0)) + 0x3C)) = (void *) (((s8 *) (&D_800E31C0)) + 0x20000);\n  *((s32 **) (((char *) (&D_800E1FA0)) + 0x48)) = &D_800E25C0;\n  *((s32 *) (((char *) (&D_800E1FA0)) + 0x4C)) = 0xC00;\n  *((s32 *) (((char *) (&D_800E1FA0)) + 0x40)) = (s32) (*((s32 *) (((char *) (&D_800E20B8)) + 0)));\n  *((s32 *) (((char *) (&D_800E1FA0)) + 0x44)) = 0;\n  *((s32 *) (((char *) (&D_800E1FA0)) + 0x68)) = 0;\n  *((s32 *) (((char *) (&D_800E1FA0)) + 0x6C)) = 0;\n  *((s32 *) (((char *) (&D_800E1FA0)) + 0x70)) = 0x63;\n  *((s16 **) (((char *) (&D_800E1FA0)) + 0x74)) = (s16 *) (((s8 *) (&D_8038AD00)) + 0x3A980);\n  *((s32 **) (((char *) (&D_800E1FA0)) + 0xB8)) = &D_8010BB08;\n  *((s32 **) (((char *) (&D_800E1FA0)) + 0xBC)) = (void *) (((s8 *) (&D_800E2070)) + 0x20);\n  *((s32 *) (((char *) (&D_800E1FA0)) + 0x78)) = 1;\n  *((s32 *) (((char *) (&D_800E1FA0)) + 0x7C)) = 0;\n  *((s32 **) (((char *) (&D_800E1FA0)) + 0x80)) = &func_800C3310;\n  *((s32 *) (((char *) (&D_800E1FA0)) + 0x84)) = (s32) (D_800C33E0 - ((s32) (&func_800C3310)));\n  *((s32 **) (((char *) (&D_800E1FA0)) + 0x88)) = D_800C33E0;\n  *((s32 *) (((char *) (&D_800E1FA0)) + 0x8C)) = 0x1000;\n  *((s32 **) (((char *) (&D_800E1FA0)) + 0x90)) = &D_800E1830;\n  *((s32 *) (((char *) (&D_800E1FA0)) + 0x94)) = 0x800;\n  *((s32 **) (((char *) (&D_800E1FA0)) + 0x98)) = &D_800E21C0;\n  *((s32 *) (((char *) (&D_800E1FA0)) + 0x9C)) = 0x400;\n  *((s32 **) (((char *) (&D_800E1FA0)) + 0xA0)) = &D_800E31C0;\n  *((s32 **) (((char *) (&D_800E1FA0)) + 0xA4)) = (void *) (((s8 *) (&D_800E31C0)) + 0x20000);\n  *((s32 **) (((char *) (&D_800E1FA0)) + 0xB0)) = &D_800E25C0;\n  *((s32 *) (((char *) (&D_800E1FA0)) + 0xB4)) = 0xC00;\n  *((s32 *) (((char *) (&D_800E1FA0)) + 0xA8)) = (s32) (*((s32 *) (((char *) (&D_800E20B8)) + 4)));\n  *((s32 *) (((char *) (&D_800E1FA0)) + 0xAC)) = 0;\n  func_80076EA0(0);\n}",
-  "9ca6d004bc311017afa655b18a6d77a1e0d2f32bde7c4f39439970554654b4b1": "extern s32 D_800D2F40[33];\ns32 func_8007B964(void *arg0, s32 arg1)\n{\n  s32 sp4;\n  sp4 = 0;\n  if ((*((s32 *) (((char *) arg0) + 0x10))) < arg1)\n  {\n    do\n    {\n      sp4 |= (*((s32 *) (((char *) arg0) + 0x14))) << (arg1 - (*((s32 *) (((char *) arg0) + 0x10))));\n      arg1 -= *((s32 *) (((char *) arg0) + 0x10));\n      *((s32 *) (((char *) arg0) + 0x14)) = *((u8 *) ((*((s32 *) (((char *) arg0) + 0xC))) + (*((s32 *) (((char *) arg0) + 8)))++));\n      *((s32 *) (((char *) arg0) + 0x10)) = 8;\n    }\n    while (((*((s32 *) (((char *) arg0) + 0x10))) < arg1));\n  }\n  if (arg1 > 0)\n  {\n    sp4 |= ((s32) (*((s32 *) (((char *) arg0) + 0x14)))) >> ((*((s32 *) (((char *) arg0) + 0x10))) - arg1);\n    *((s32 *) (((char *) arg0) + 0x14)) &= D_800D2F40[(*((s32 *) (((char *) arg0) + 0x10))) - arg1];\n    *((s32 *) (((char *) arg0) + 0x10)) = (*((s32 *) (((char *) arg0) + 0x10))) - arg1;\n  }\n  return sp4;\n}\n"
+  "9ca6d004bc311017afa655b18a6d77a1e0d2f32bde7c4f39439970554654b4b1": "extern s32 D_800D2F40[33];\ns32 func_8007B964(void *arg0, s32 arg1)\n{\n  s32 sp4;\n  sp4 = 0;\n  if ((*((s32 *) (((char *) arg0) + 0x10))) < arg1)\n  {\n    do\n    {\n      sp4 |= (*((s32 *) (((char *) arg0) + 0x14))) << (arg1 - (*((s32 *) (((char *) arg0) + 0x10))));\n      arg1 -= *((s32 *) (((char *) arg0) + 0x10));\n      *((s32 *) (((char *) arg0) + 0x14)) = *((u8 *) ((*((s32 *) (((char *) arg0) + 0xC))) + (*((s32 *) (((char *) arg0) + 8)))++));\n      *((s32 *) (((char *) arg0) + 0x10)) = 8;\n    }\n    while (((*((s32 *) (((char *) arg0) + 0x10))) < arg1));\n  }\n  if (arg1 > 0)\n  {\n    sp4 |= ((s32) (*((s32 *) (((char *) arg0) + 0x14)))) >> ((*((s32 *) (((char *) arg0) + 0x10))) - arg1);\n    *((s32 *) (((char *) arg0) + 0x14)) &= D_800D2F40[(*((s32 *) (((char *) arg0) + 0x10))) - arg1];\n    *((s32 *) (((char *) arg0) + 0x10)) = (*((s32 *) (((char *) arg0) + 0x10))) - arg1;\n  }\n  return sp4;\n}\n",
+  "7fd8e8a1f0bc2c56fd74f2b07d16cdfeb48539d3e3db643c0def2b73df4f7450": "s32 func_80059048(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);\nextern u8 D_800D2CD0[];\ntypedef struct { int field_0; unsigned char pad_4[114]; short field_76; } __repair_record_arg1;\ns32 func_80077AA8(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8)\n{\n  s32 sp3C;\n  if (!(((__repair_record_arg1*)arg1)->field_0))\n  {\n    return 0;\n  }\n  sp3C = arg2;\n  func_80059048(arg0, ((__repair_record_arg1*)arg1)->field_0, 0, (*(D_800D2CD0 + arg4)) * (((__repair_record_arg1*)arg1)->field_76), ((s16 *)((s8 *) arg1 + 4))[*(D_800D2CD0 + arg4)] - 1, (((*(D_800D2CD0 + arg4)) * (((__repair_record_arg1*)arg1)->field_76)) + (((__repair_record_arg1*)arg1)->field_76)) - 1, arg2, arg3, arg5, arg6, arg7, arg8);\n  arg2 += ((s16 *)((s8 *) arg1 + 4))[*(D_800D2CD0 + arg4)];\n  return arg2;\n}\n"
  },
  "headers": {
   "3213dd259bd854e8eb284193b287a40631e9c629859488795d49588082380d8b": "/* context.h for NEWTETRIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
