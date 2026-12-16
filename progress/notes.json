@@ -8717,15 +8717,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:5402dec1165f5a381333fe369d9d84189edebab7e625dacb1311ddafa9ad7809"
  },
  {
-  "function": "func_8007EA2C",
-  "text": "Low progress after 26 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 13; 28 differing rows (4 register, 24 stack; advisory).\nTarget: sw $t6, 0x44($sp)\nCandidate: sw $t6, 0x2c($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lw $t6, %lo(D_800E20C0)($t6)\n  = lui $at, %hi(D_800E20C0)\ns T: sw $t6, 0x44($sp) | C: sw $t6, 0x2c($sp)\ns T: lw $t9, 0x44($sp) | C: lw $t9, 0x2c($sp)\n  = addiu $t7, $t6, 8\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest source (score 20) puts the D_801201EC update inside the compared expression: `if (0.0 >= (f64)(D_801201EC = D_801201EC - ((f32)var_s0 * D_801201E8)))`. The earlier `temp_ft0 = ...; D_801201EC = temp_ft0; if (...temp_ft0)` form scored 390 due to an extra stack spill/reload. Only 4 float regalloc rows remain: target mtc1->$f8, cvt->$f10, lwc1(D_801201E8)->$f6, mul->$f12; candidate mtc1->$f6, cvt->$f8, lwc1->$f10, mul->$f12. Swapping multiply operand order had no effect. Declaration-order bridge local repairs scored 44/38 (worse). Do not re-try the spilled temp form.\n\nLow progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 143; 14 differing rows (10 register, 3 inserted, 1 deleted; advisory).\nTarget: mtc1 $s0, $f8\nCandidate: mtc1 $s0, $f6\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $zero, 4($t0)\n  = move $s0, $v0\nr T: mtc1 $s0, $f8 | C: mtc1 $s0, $f6\n  = lui $at, %hi(D_801201E8)\nr T: cvt.s.w $f10, $f8 | C: cvt.s.w $f8, $f6\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBEST (score 20, rev df73b50779a338d7f9e2): `if ((f64)D_801201EC >= 0.0) { ...; register s32 var_s0; var_s0 = func_800A3AF0(); if (0.0 >= (f64)(D_801201EC = D_801201EC - ((f32)var_s0 * D_801201E8))) { return 1; } return 0; } return 1;`. Assignment inside the compared expression is essential: the plain `temp = ...; D = temp; if (cmp(temp))` form scored 390 (extra swc1/lwc1 spill at 0x24($sp) + store scheduled before c.le.d). Only 4 float-regalloc rows remain: target mtc1->f8, cvt.s.w->f10, lwc1(D_801201E8)->f6, mul->f12; ours mtc1->f6, cvt->f8, lwc1->f10, mul->f12. Everything else is byte-identical (167 insns each).\nTRIED, NO CHANGE IN REGS (score 20 or worse): multiply operand swap; comparison `(f64)x <= 0.0` (40); ternary return (362); `!(cond)` (340); initial guard `0.0 <= ...` (105) and `!((f64)x < 0.0)` (420); swap extern decl order; inline call in cast; var_s0 declared in if-block/nested scope; extra `(s32)/(u32)/(f32)` casts on the earlier `(u8)(D_801201EC*255.0f)` conversion; f32 temp staging of the conversion (450, reintroduces spill); declaration-order bridge repairs (38/44); prove_chain over 651 children (none improved); search_flags (project flags best). compiler_experiments/try_compiler/compiler_passes tools error out in this session.\nNEXT STEP: the four rows are a pure float-pseudo allocation choice, insensitive to every source spelling tried. Try a compiler-profile change for this address (other 0x8007E... functions have owner profiles differing from the project default), or find a source form that creates the D_801201E8-load pseudo before the int-conversion pseudo without adding instructions. Do NOT retry the spilled temp form or the listed neutral variants.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795923068.119425,
-  "score_before": 390,
-  "score_after": 20,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:1bb20b5ad1160c44d9d24bc1e36809cf41ee3ee8f6b5b37e22e59e8f9a5fd526"
- },
- {
   "function": "func_80071480",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 14; 20 differing rows (1 opcode, 12 register, 1 operand, 2 inserted, 4 deleted; advisory).\nTarget: \nCandidate: lw $t8, 0x58($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = mflo $t7\n  = sw $t7, 0x58($sp)\n> T:  | C: lw $t8, 0x58($sp)\n> T:  | C: nop\nr T: addu $t8, $t7, $at | C: addu $t9, $t8, $at\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest score 870, revision e47b531f657fe20d8615. Matching C so far: `char sp44[20]`; `arg0 = arg0 / 60U;` then clamps; all division temporaries inlined in sprintf args; `if (0) { var_s0 = 0x4F1A00U - arg0; } else { var_s0 = arg0 + 0xFFB0E600; }` reproduces 169/173 rows. From m2c draft 4416 -> inline temps/20-byte buffer 1275 -> plain u32 var_s0 with unsigned-abs-if 1056 -> `if(0)` form 870. Blocker: target has `b .L54; move $s0,$t8` followed by a 4-instruction dead arm (`lw $t9,0x58($sp); lui/ori $t0,0x4F1A00; subu $s0,$t0,$t9`) that computes -(quotient-0x4F1A00); candidate instead stores the sum to stack 0x40 and lacks the branch/dead arm. Tried and failed (all worse or equal): `if (var_s0 < 0) var_s0 = -var_s0`, signed/unsigned comparisons, `goto` over dead assignment, `do{}while(0)` with break, `switch(0)`, `if(1)`, `if(arg0==arg0)`, `if((s32)arg0>=-1)`, try_local_repairs signedness/sum_shape/temporary_hoist_block. Next step: find the exact idiom that makes IDO emit an unconditional branch with an uneliminated negation arm (likely an `abs` macro on an unsigned expression, e.g. `if (var_s0 >= 0) {} else var_s0 = -var_s0;` with var_s0 u32), then fix the 12 remaining register diffs.",
   "by": "opencode-hy4-flash-free-1",
@@ -13767,5 +13758,68 @@
   "score_before": 35,
   "score_after": 35,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:17a2caa8571d31011dd9d14cc86df017ce6b759b34f01ce8ae10a025b1e7fa4e"
+ },
+ {
+  "function": "func_8007EA2C",
+  "text": "Low progress after 26 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 13; 28 differing rows (4 register, 24 stack; advisory).\nTarget: sw $t6, 0x44($sp)\nCandidate: sw $t6, 0x2c($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lw $t6, %lo(D_800E20C0)($t6)\n  = lui $at, %hi(D_800E20C0)\ns T: sw $t6, 0x44($sp) | C: sw $t6, 0x2c($sp)\ns T: lw $t9, 0x44($sp) | C: lw $t9, 0x2c($sp)\n  = addiu $t7, $t6, 8\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest source (score 20) puts the D_801201EC update inside the compared expression: `if (0.0 >= (f64)(D_801201EC = D_801201EC - ((f32)var_s0 * D_801201E8)))`. The earlier `temp_ft0 = ...; D_801201EC = temp_ft0; if (...temp_ft0)` form scored 390 due to an extra stack spill/reload. Only 4 float regalloc rows remain: target mtc1->$f8, cvt->$f10, lwc1(D_801201E8)->$f6, mul->$f12; candidate mtc1->$f6, cvt->$f8, lwc1->$f10, mul->$f12. Swapping multiply operand order had no effect. Declaration-order bridge local repairs scored 44/38 (worse). Do not re-try the spilled temp form.\n\nLow progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 143; 14 differing rows (10 register, 3 inserted, 1 deleted; advisory).\nTarget: mtc1 $s0, $f8\nCandidate: mtc1 $s0, $f6\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $zero, 4($t0)\n  = move $s0, $v0\nr T: mtc1 $s0, $f8 | C: mtc1 $s0, $f6\n  = lui $at, %hi(D_801201E8)\nr T: cvt.s.w $f10, $f8 | C: cvt.s.w $f8, $f6\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBEST (score 20, rev df73b50779a338d7f9e2): `if ((f64)D_801201EC >= 0.0) { ...; register s32 var_s0; var_s0 = func_800A3AF0(); if (0.0 >= (f64)(D_801201EC = D_801201EC - ((f32)var_s0 * D_801201E8))) { return 1; } return 0; } return 1;`. Assignment inside the compared expression is essential: the plain `temp = ...; D = temp; if (cmp(temp))` form scored 390 (extra swc1/lwc1 spill at 0x24($sp) + store scheduled before c.le.d). Only 4 float-regalloc rows remain: target mtc1->f8, cvt.s.w->f10, lwc1(D_801201E8)->f6, mul->f12; ours mtc1->f6, cvt->f8, lwc1->f10, mul->f12. Everything else is byte-identical (167 insns each).\nTRIED, NO CHANGE IN REGS (score 20 or worse): multiply operand swap; comparison `(f64)x <= 0.0` (40); ternary return (362); `!(cond)` (340); initial guard `0.0 <= ...` (105) and `!((f64)x < 0.0)` (420); swap extern decl order; inline call in cast; var_s0 declared in if-block/nested scope; extra `(s32)/(u32)/(f32)` casts on the earlier `(u8)(D_801201EC*255.0f)` conversion; f32 temp staging of the conversion (450, reintroduces spill); declaration-order bridge repairs (38/44); prove_chain over 651 children (none improved); search_flags (project flags best). compiler_experiments/try_compiler/compiler_passes tools error out in this session.\nNEXT STEP: the four rows are a pure float-pseudo allocation choice, insensitive to every source spelling tried. Try a compiler-profile change for this address (other 0x8007E... functions have owner profiles differing from the project default), or find a source form that creates the D_801201E8-load pseudo before the int-conversion pseudo without adding instructions. Do NOT retry the spilled temp form or the listed neutral variants.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795923068.119425,
+  "score_before": 390,
+  "score_after": 20,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:1bb20b5ad1160c44d9d24bc1e36809cf41ee3ee8f6b5b37e22e59e8f9a5fd526"
+ },
+ {
+  "function": "func_8007EA2C",
+  "text": "Not matched. Best is 20 (99.8%, saved revision df73b50779a338d7f9e2, own profile). Four register-only differences remain at the float tail: target `mtc1 $s0,$f8; cvt.s.w $f10,$f8; lwc1 $f6,D_801201E8; mul.s $f16,$f6,$f10`; mine puts the cvt pair in $f6/$f8 and the constant in $f10. Tried since last compile, all no better: a separate `f32 fs` local (450), operand order of the product (unchanged 20), dropping `register` on var_s0 (1466, changes the frame to 0x40 and the sp-slot offsets), and six try_local_repairs allocation_schedule_bridge variants (38-44). Next step: the constant-load/cvt ordering is the only lead. Try the product written as `(f32)var_s0 * D_801201E8` with the `D_801201EC` load moved to a separate statement before the call to func_800A3AF0 (cannot be a local without changing the frame), or test compile_variants with those orderings. Do not drop `register`.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797300052.495254,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1bb20b5ad1160c44d9d24bc1e36809cf41ee3ee8f6b5b37e22e59e8f9a5fd526"
+ },
+ {
+  "function": "func_8007EA2C",
+  "text": "Still best 20 (saved revision df73b50779a338d7f9e2): four register-only diffs at the float tail. Tried this session, all no better: try_local_repairs 6 variants (sp3C reorder, operand commute, u32 sp44, sp40 reorder, register var_s0, narrow temp); separate f32 temp `t = (f32)var_s0` before the subtract scored 450 because it spills t to 0x20($sp) (target has no spill). Next step: keep the saved C and change only the FP expression shape, e.g. `D_801201EC = D_801201EC - (f32)var_s0 * D_801201E8` is the current form; try a cast of the constant instead (`(f32)D_801201E8`) to see if the cvt.s.w/lwc1 order flips without a spill.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797327657.931724,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1bb20b5ad1160c44d9d24bc1e36809cf41ee3ee8f6b5b37e22e59e8f9a5fd526"
+ },
+ {
+  "function": "func_8007EA2C",
+  "text": "Still 20 (99.8%, 4 register diffs). Tried this session: commuting the product to `D_801201E8 * (f32)var_s0` (still 20, same register rows); earlier notes list the other variants. Target wants `mtc1 $s0,$f8; cvt.s.w $f10,$f8; lwc1 $f6,D_801201E8; mul.s $f16,$f6,$f10`. Next step: try a float temp for the constant loaded before the cvt, e.g. `f32 k = D_801201E8;` declared before var_s0 use, so the lwc1 is scheduled ahead of mtc1.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797336071.545213,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1bb20b5ad1160c44d9d24bc1e36809cf41ee3ee8f6b5b37e22e59e8f9a5fd526"
+ },
+ {
+  "function": "func_8007EA2C",
+  "text": "Session haiku-5-5-3. Saved C (rev df73b50779a338d7f9e2) rechecked at score 20; 4 float-tail register diffs remain (target `mtc1 $s0,$f8; cvt.s.w $f10,$f8; lwc1 $f6,D_801201E8`; ours uses $f6/$f8/$f10 swapped). Tried: try_local_repairs compare (3 variants: sp40/sp3C/sp44+sp40 declaration moves) all worse (38-44). Replacing `register s32 var_s0` with plain `s32 var_s0` scored 1466: the stack frame goes 0x40 vs 0x48 and the ra/s0 saves move, so keep the `register` keyword. Next step: keep the saved C; try declaring the sp44..sp28 pointer locals in the reverse order (sp28 first) to shift the frame by 8 and then re-check the float-tail register order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797414283.756329,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1bb20b5ad1160c44d9d24bc1e36809cf41ee3ee8f6b5b37e22e59e8f9a5fd526"
+ },
+ {
+  "function": "func_8007EA2C",
+  "text": "Saved best (score 20, 4 float-tail register diffs) kept. Tried this session: a float temp `k = D_801201E8;` loaded before the `func_800A3AF0()` call scored 775, worse, because the candidate spills k to 0x20($sp) and reloads it, which the target does not do. Also tried earlier: commuted product, sp40/sp3C/sp44 declaration moves (38-44), plain `s32 var_s0` (1466, frame 0x40 vs target). Next step: keep the saved best and try a loaded `lwc1` of D_801201E8 after the cvt.s.w in the return expression, not via a local, so the constant is not spilled.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797415375.467918,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1bb20b5ad1160c44d9d24bc1e36809cf41ee3ee8f6b5b37e22e59e8f9a5fd526"
+ },
+ {
+  "function": "func_8007EA2C",
+  "text": "Session haiku-5-5-3 (second pass). No match; saved best 20 (rechecked at 20, 4 float-tail register diffs) still stands. Why I am stopping: the remaining diff is only float register allocation in the tail (target: mtc1 $s0,$f8; cvt.s.w $f10,$f8; lwc1 $f6,D_801201E8; mul.s $f16,$f6,$f10; lwc1 $f18,D_801201EC; sub.s $f4,$f18,$f16). Tried: (a) `f32 k=(f32)var_s0;` temp: 450, spills k to 0x20($sp), which the target does not do; (b) try_local_repairs with 6 families on that candidate: best equal 450, none better; (c) block/label variants (goto shared return, guard goto, do{}while): all 850-1850. Next step: start from the saved C (20) and test only a swap of the two float-constant loads (lwc1 D_801201E8 before vs after the cvt) by writing `D_801201EC - (f32)var_s0 * D_801201E8` on one line with no temp; compile once before anything else.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797416374.883265,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1bb20b5ad1160c44d9d24bc1e36809cf41ee3ee8f6b5b37e22e59e8f9a5fd526"
  }
 ]

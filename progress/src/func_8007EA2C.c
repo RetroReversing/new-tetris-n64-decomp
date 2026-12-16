@@ -48,7 +48,8 @@ s32 func_8007EA2C(void) {
         sp28[0] = 0xE7000000;
         sp28[1] = 0;
         var_s0 = func_800A3AF0();
-        if (0.0 >= (f64)(D_801201EC = D_801201EC - ((f32)var_s0 * D_801201E8))) {
+        D_801201EC -= D_801201E8 * var_s0;
+        if ((f64)D_801201EC <= 0.0) {
             return 1;
         }
         return 0;
