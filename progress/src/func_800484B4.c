@@ -21,8 +21,8 @@ extern s16 D_8038AD00;
 extern s32 func_800C3310;
 void func_800484B4(void)
 {
-  s16 *sp18;
   s32 sp1C;
+  s16 *sp18;
   *((s32 *) (((char *) (&D_800E20B8)) + 0)) = func_8007E03C(0x20000);
   *((s32 *) (((char *) (&D_800E20B8)) + 4)) = func_8007E03C(0x20000);
   D_800CFD40 = 0;
@@ -31,11 +31,10 @@ void func_800484B4(void)
   D_800E20D4 = 0;
   sp18 = &D_8038AD00;
   sp1C = D_800CFD54 * D_800CFD50;
-  do
+  for (; sp1C != 0; sp1C--)
   {
     *(sp18++) = 0;
   }
-  while ((--sp1C) != 0);
   osViSetSpecialFeatures(0x42);
   osViSwapBuffer(&D_8038AD00);
   *((s16 *) (((char *) (&D_800E2070)) + 0)) = 2;
@@ -90,4 +89,3 @@ void func_800484B4(void)
   *((s32 *) (((char *) (&D_800E1FA0)) + 0xAC)) = 0;
   func_80076EA0(0);
 }
-

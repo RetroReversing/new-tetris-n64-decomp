@@ -9540,15 +9540,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:31ed119e239014e95fa1f4026d4ddc4ba1ea9d5c13ab288da3d6482bdaf14e18"
  },
  {
-  "function": "func_800484B4",
-  "text": "Low progress after 30 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 12; 89 differing rows (87 register, 2 operand; advisory).\nTarget: lui $t0, %hi(D_800CFD54)\nCandidate: lui $t8, %hi(D_800CFD54)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $t7, $t7, %lo(D_800E20B8)\n  = sw $v0, 4($t7)\nr T: lui $t0, %hi(D_800CFD54) | C: lui $t8, %hi(D_800CFD54)\nr T: lui $t1, %hi(D_800CFD50) | C: lui $t9, %hi(D_800CFD50)\nr T: lw $t1, %lo(D_800CFD50)($t1) | C: lw $t9, %lo(D_800CFD50)($t9)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nLow progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 12; 254 differing rows (246 register, 4 operand, 4 deleted; advisory).\nTarget: lui $t0, %hi(D_800CFD54)\nCandidate: lui $t8, %hi(D_800CFD54)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $t7, $t7, %lo(D_800E20B8)\n  = sw $v0, 4($t7)\nr T: lui $t0, %hi(D_800CFD54) | C: lui $t8, %hi(D_800CFD54)\nr T: lui $t1, %hi(D_800CFD50) | C: lui $t9, %hi(D_800CFD50)\nr T: lw $t1, %lo(D_800CFD50)($t1) | C: lw $t9, %lo(D_800CFD50)($t9)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 180. Remaining: multiply-region registers, missing pre-loop beqz, two swapped loop stores. Guard alone shifts ~76 registers; needs a compensating pseudo change.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795968426.7329018,
-  "score_before": 1505,
-  "score_after": 180,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:2c4cd2355921444ddc0a0aa58e7eda24c82e1991eaece19953799c48c45debd3"
- },
- {
   "function": "func_8006FE38",
   "text": "Low progress after 28 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 174 differing rows (2 opcode, 130 register, 17 stack, 2 branch target, 10 operand, 6 reordered, 4 inserted, 3 deleted; advisory).\nTarget: addiu $sp, $sp, -0x78\nCandidate: addiu $sp, $sp, -0x88\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x78 | C: addiu $sp, $sp, -0x88\ns T: sw $a0, 0x78($sp) | C: sw $a0, 0x88($sp)\ns T: lw $t6, 0x78($sp) | C: lw $t6, 0x88($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nLow progress after 28 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 3; 128 differing rows (80 register, 14 stack, 32 operand, 2 reordered; advisory).\nTarget: sw $ra, 0x34($sp)\nCandidate: sw $ra, 0x2c($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $a0, 0x78($sp)\n  = lw $t6, 0x78($sp)\ns T: sw $ra, 0x34($sp) | C: sw $ra, 0x2c($sp)\n  = sw $a1, 0x7c($sp)\ni T: sw $s7, 0x30($sp) | C: sw $s4, 0x28($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "opencode-hy4-flash-free-1",
@@ -13890,5 +13881,74 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bd1b4e23299f94f4c3de35ad6040a249ec1ad18dfbef76fb8ea05d2f6316ceef"
+ },
+ {
+  "function": "func_800484B4",
+  "text": "Low progress after 30 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 12; 89 differing rows (87 register, 2 operand; advisory).\nTarget: lui $t0, %hi(D_800CFD54)\nCandidate: lui $t8, %hi(D_800CFD54)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $t7, $t7, %lo(D_800E20B8)\n  = sw $v0, 4($t7)\nr T: lui $t0, %hi(D_800CFD54) | C: lui $t8, %hi(D_800CFD54)\nr T: lui $t1, %hi(D_800CFD50) | C: lui $t9, %hi(D_800CFD50)\nr T: lw $t1, %lo(D_800CFD50)($t1) | C: lw $t9, %lo(D_800CFD50)($t9)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nLow progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 12; 254 differing rows (246 register, 4 operand, 4 deleted; advisory).\nTarget: lui $t0, %hi(D_800CFD54)\nCandidate: lui $t8, %hi(D_800CFD54)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $t7, $t7, %lo(D_800E20B8)\n  = sw $v0, 4($t7)\nr T: lui $t0, %hi(D_800CFD54) | C: lui $t8, %hi(D_800CFD54)\nr T: lui $t1, %hi(D_800CFD50) | C: lui $t9, %hi(D_800CFD50)\nr T: lw $t1, %lo(D_800CFD50)($t1) | C: lw $t9, %lo(D_800CFD50)($t9)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 180. Remaining: multiply-region registers, missing pre-loop beqz, two swapped loop stores. Guard alone shifts ~76 registers; needs a compensating pseudo change.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795968426.7329018,
+  "score_before": 1505,
+  "score_after": 180,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:2c4cd2355921444ddc0a0aa58e7eda24c82e1991eaece19953799c48c45debd3"
+ },
+ {
+  "function": "func_800484B4",
+  "text": "Not matched; saved best 115 (the inherited C, not the 180 recorded earlier) remains the start. Tried this session: swapping the order of the sp18/sp1C assignments (score 173, worse); declaration-order variant (120, worse); do-while to goto loop form (143, worse). Remaining diff is the spill slots: target stores the pointer sp18 at 0x18($sp) and the count sp1C at 0x1c($sp), and the candidate has them swapped; also the target loads D_800CFD54 before D_800CFD50 for the multiply. Next step: keep the saved best, try making the count a separate expression evaluated before the pointer by reading the D_800CFD54 first (lui $t0 for D_800CFD54), or try a u16 pointer local for sp18 only.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797300897.052581,
+  "score_before": 115,
+  "score_after": 115,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:2c4cd2355921444ddc0a0aa58e7eda24c82e1991eaece19953799c48c45debd3"
+ },
+ {
+  "function": "func_800484B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this session. Saved best 115 (inherited C). Remaining diff per handoff: spill slots for sp18 (0x18($sp)) and sp1C (0x1c($sp)) are swapped in the candidate, and the lui register choice differs ($t0 target vs $t8 mine). Swapping sp18/sp1C assignment order, declaration order and do-while\u2192goto all made it worse. Next step: try the zero-fill loop as an indexed loop over D_8038AD00 and compile under -O3 -mips2 via try_compiler before more spelling changes. The long D_800E1FA0 struct init is one field per line, which matches IDO's forward store order.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797328252.29835,
+  "score_before": 115,
+  "score_after": 115
+ },
+ {
+  "function": "func_800484B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best 115 (rechecked). Remaining diff: stack slots swapped (target sp18 pointer at 0x18($sp), count sp1C at 0x1c($sp); ours reversed) and a lui register choice ($t0 vs $t8). Tried this session via try_local_repairs (6 variants): loop_address_hoist 326+, do_while_goto 143, statement swaps 615, signedness/temp-hoist/allocation worse, one tied at 115. Earlier attempts (sp18/sp1C assignment swap 173, declaration order 120) also worse. Next step: try declaring sp1C as a separate local before sp18 in a fresh rewrite, or split the pointer walk into an explicit counted loop with a separate spill-friendly temp.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797339340.455114,
+  "score_before": 115,
+  "score_after": 115
+ },
+ {
+  "function": "func_800484B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session. Inherited C (saved best 115) is the start point; prior notes: 53 patches and 18 local repairs with no match. Remaining diff: spill slots sp18 (0x18($sp)) and sp1C (0x1c($sp)) are swapped, and the lui register choice differs ($t0 target vs $t8). Declaration-order swap, statement swap and do-while\u2192goto all made it worse. Next step: the target's lui register comes from the first D_ address used; try loading &D_8038AD00 into a local before the first D_800E20B8 store, to change which register the lui uses.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797417081.34148,
+  "score_before": 115,
+  "score_after": 115
+ },
+ {
+  "function": "func_800484B4",
+  "text": "(claude-haiku-5-5-3) Best now 15 (rev 3bdae7728aca925f3466, same source as saved). Its C: `if (sp1C != 0) { do { *(sp18++)=0; } while ((--sp1C)!=0); }` after `sp18 = &D_8038AD00; sp1C = D_800CFD54*D_800CFD50;`, declarations `s16 *sp18; s32 sp1C;`. Remaining diff: stack slots 0x18/0x1c swapped in the zero loop and one sw pair. Tried declaration swap (sp1C first): 20, worse. The plain while(sp1C!=0){...; sp1C--;} form scored 1461. Next step: keep rev 3bdae and try try_local_repairs with spill_normalization/stack_padding, or try swapping the sp18 and sp1C uses inside the loop body (store order), not the declarations.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797418145.209298,
+  "score_before": 115,
+  "score_after": 15,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:2c4cd2355921444ddc0a0aa58e7eda24c82e1991eaece19953799c48c45debd3"
+ },
+ {
+  "function": "func_800484B4",
+  "text": "Saved best stays 15 (99.9%, rev 3bdae7728aca925f3466). Remaining diff is only spill slot placement: target has the sp18 pointer at 0x18($sp) and the count sp1C at 0x1c($sp); candidate has them swapped. Tried this session: u32 for sp1C (still 15, same diff); local repairs: do{}while(0) pad (15), hoist of D_800E2070 (4430), u16 sp18 (43), loop-goto (43), s8 store (215); s32 *sp18 with cast (365, worse, not kept). Next step: make the loop count a temp declared before sp18, or restructure the zero loop so the count is live across the osViSwapBuffer call.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797419095.620464,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:2c4cd2355921444ddc0a0aa58e7eda24c82e1991eaece19953799c48c45debd3"
+ },
+ {
+  "function": "func_800484B4",
+  "text": "Saved best stays 15 (99.9%, rev 3bdae7728aca925f3466). Tried this session: moving `sp1C = D_800CFD54 * D_800CFD50;` before `sp18 = &D_8038AD00;` gives 323 (worse; the lui/lw register order changes). The remaining diff is stack slot placement: target keeps sp18 at 0x18($sp) and the count at 0x1c($sp), while the candidate has them swapped. Next step: try a for-loop form of the zero loop, or set the count/pointer types so the spill order flips, without reordering the sp1C and sp18 statements.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797420093.795581,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:2c4cd2355921444ddc0a0aa58e7eda24c82e1991eaece19953799c48c45debd3"
  }
 ]
