@@ -9876,15 +9876,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:eb7e726528cced1e56be9ef087a00f3e8ba5b0e80668c1fe7090426fcd860878"
  },
  {
-  "function": "func_80090E08",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 28 differing rows (14 register, 5 stack, 6 operand, 2 reordered, 1 deleted; advisory).\nTarget: addiu $sp, $sp, -0x50\nCandidate: addiu $sp, $sp, -0x58\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x50 | C: addiu $sp, $sp, -0x58\n  = lui $t6, %hi(D_800D3CF0)\n  = lbu $t6, %lo(D_800D3CF0)($t6)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795982658.4048991,
-  "score_before": 7016,
-  "score_after": 279,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:72bcb4ad8bcbeb2b364ef934e2385e80feb4a01a65688ba568bc706a88691a85"
- },
- {
   "function": "func_800BDF60",
   "text": "Private-ABI blocker: caller _Printf sets `$s0 = $sp+0xA0` (addiu at 0x800BE864, delay slot of `beqz $v0,.L800BE87C`) then `jal func_800BDF60` at 0x800BE8AC with `lbu $a1,0($s2)` in its delay slot. The helper uses `$s0` as the printf state pointer and never saves it: IDO whole-unit interprocedural register allocation. Target frame is 0x18; isolated typed draft (rev c5fcd6f1f081c90f264e, case-labeled m2c with u8* state local) scored 98692, 726 insns vs 412; historical unlabeled draft best 40540 (does not compile under ido-5.3: void* arithmetic). Jump table evidence: ROM jtbl_800E1694 has 55 words indexed by `char - 0x45`; first entry is 0x800BE2C8, our generated table's first entry was 0x800BE51C \u2014 case order must be rearranged if ever attempted.\n\nPrivate-ABI helper of _Printf: state pointer arrives in $s0 (caller sets `$s0=$sp+0xA0` at 0x800BE864 before `jal` at 0x800BE8AC) and the helper never saves $s0, so no isolated ordinary-C function can produce that prologue. See function note for jtbl_800E1694 case-order evidence. Historical best 40540 with unlabeled switch draft; typed case-labeled draft 98692. Needs caller+callee compiled as one unit (-O3) via Local source preparation, not more body permutations.",
   "by": "opencode-hy4-flash-free-1",
@@ -13562,5 +13553,50 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3d63a69ff778c2fea2b38205216cb0c0e26b168fae80df73ea50a561a791a41e"
+ },
+ {
+  "function": "func_80090E08",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 28 differing rows (14 register, 5 stack, 6 operand, 2 reordered, 1 deleted; advisory).\nTarget: addiu $sp, $sp, -0x50\nCandidate: addiu $sp, $sp, -0x58\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x50 | C: addiu $sp, $sp, -0x58\n  = lui $t6, %hi(D_800D3CF0)\n  = lbu $t6, %lo(D_800D3CF0)($t6)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795982658.4048991,
+  "score_before": 7016,
+  "score_after": 279,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:72bcb4ad8bcbeb2b364ef934e2385e80feb4a01a65688ba568bc706a88691a85"
+ },
+ {
+  "function": "func_80090E08",
+  "text": "Best 198 (revision 218b112b8aff9aa8b44c). Frame 0x50 in best; target sp24 at 0x24, candidate at 0x30. Declaration moves gave 220 and 222 (removing unused sp2C shrinks frame to 0x48, so sp2C occupies stack). Next: find a declaration order giving sp24 at 0x24 with sp2C kept; check whether the sp24 loop needs an extra dereference (target lw $t4,($t3)).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797301858.091584,
+  "score_before": 198,
+  "score_after": 198,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:72bcb4ad8bcbeb2b364ef934e2385e80feb4a01a65688ba568bc706a88691a85"
+ },
+ {
+  "function": "func_80090E08",
+  "text": "Releasing at 76 (rev 61132f82d546d0c5b502). The remaining diff is stack-slot layout (sp24 at 0x30 vs 0x24) plus register choice. Declaration moves made it worse (77, 102), and the next speculative temp is better left to the next agent with the handoff above. Next step: add a `s32 sp30` temp in the sp4C loop body, or move the D_8011EF54 load ahead of the sp24 store.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797328788.364961,
+  "score_before": 198,
+  "score_after": 76,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:72bcb4ad8bcbeb2b364ef934e2385e80feb4a01a65688ba568bc706a88691a85"
+ },
+ {
+  "function": "func_80090E08",
+  "text": "Session 2026-12-15 (haiku-5-5-4): saved best 76 (revision 61132f82d546) restored and re-compiled: 76. The handoff's reorder of the 0x88/0x8C stores in the sp4C loop scored 2181 when applied to the 76 source, so keep the original order. Remaining diff is stack/register only: target sp24 at 0x24, ours at 0x30; the 0x30 slot holds the sp24 pointer through the loop body. Next step: find a declaration (or a single-use local for the (sp4C*0xB8)+0x28 address) that moves sp24 down to 0x24 without changing sp2C/sp44 usage; earlier declaration moves (77, 102) were already tried.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797341764.01108,
+  "score_before": 76,
+  "score_after": 76,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:72bcb4ad8bcbeb2b364ef934e2385e80feb4a01a65688ba568bc706a88691a85"
+ },
+ {
+  "function": "func_80090E08",
+  "text": "Best 76 (99.8%, revision 61132f82d546d0c5b502). Remaining diff is stack layout only. Target frame is 0x50 with sp4C at 0x4C, sp44 at 0x44, sp24 at 0x24; ours sp24 sits at 0x30 (0x0C short). Tried: unused `s32 sp30;` in the do-loop body (76, no effect); removing unused `s32 sp2C;` (89, all slots shift by 8); adding unused `sp30` at function scope (89); adding `sp30`, `sp28`, `sp2C_b` at function scope (104, frame grows to 0x58). Extra unused locals grow the frame rather than fill the gap, so the target's 0x24-0x30 gap is not plain unused slots. Next step: check whether the target keeps sp24 as a non-pointer (s32 or u8*) local, which changes its slot size and alignment, before adding more declarations.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797383925.2318988,
+  "score_before": 76,
+  "score_after": 76,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:72bcb4ad8bcbeb2b364ef934e2385e80feb4a01a65688ba568bc706a88691a85"
  }
 ]

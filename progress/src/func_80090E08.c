@@ -38,7 +38,7 @@ extern char D_80110A00[];
 extern u8 D_8011EAED;
 extern u8 D_8011EEEC;
 extern char D_8011EF30[];
-extern char D_8011EF54[];
+extern s32 D_8011EF54[][46];
 extern void *D_801291F4;
 void func_80090E08(void)
 {
@@ -49,7 +49,7 @@ void func_80090E08(void)
   void *sp3C;
   void *sp38;
   void *sp34;
-  void *sp24;
+  
   register s8 *base = D_80110A00;
   if (D_800D3CF0 == 1)
   {
@@ -186,14 +186,14 @@ void func_80090E08(void)
     sp4C = 0;
     do
     {
-      sp24 = (void *) ((((s8 *) D_8011EF30) + (sp4C * 0xB8)) + 0x28);
-      *((s32 **) (((s8 *) sp24) + 0x88)) = *((s32 **) ((((s8 *) D_8011EF30) + (sp4C * 0xB8)) + 0x1C));
-      *((s32 *) (((s8 *) sp24) + 0x8C)) = *((s32 *) (((s8 *) D_8011EF54) + ((sp4C * 23) * 8)));
+      s32 sp30;
+      { void *sp24; sp24 = (void *) ((((s8 *) D_8011EF30) + (sp4C * 0xB8)) + 0x28);
+      *((s32 *) (((s8 *) sp24) + 0x88)) = *((s32 *) *((s32 **) ((((s8 *) D_8011EF30) + (sp4C * 0xB8)) + 0x1C)));
+      *((s32 *) (((s8 *) sp24) + 0x8C)) = D_8011EF54[sp4C][0];
       func_8006CF08((s32) D_800DFC34, (s32) D_800DFC4C);
-      func_80060BD4(sp24, *((s32 *) (((s8 *) sp24) + 0x88)), func_800A3AF0());
+      func_80060BD4(sp24, *((s32 *) (((s8 *) sp24) + 0x88)), func_800A3AF0()); }
     }
     while ((++sp4C) < 4);
     func_8009D5E4();
   }
 }
-
