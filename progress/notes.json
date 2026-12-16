@@ -7351,15 +7351,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:6114c43c80445a7764991ad48156f15c689150310d921951076d989385246e9f:2e435752dfc7dfdd5d6b3fbb040d4d05a4b413b7fdbca4393ae18c967ada8f2b"
  },
  {
-  "function": "func_8003E34C",
-  "text": "Best 2895 (score 0 needed), revision 9345c9d1758e5a9484b3. Working source: `s32 func_8003E34C(u8 *arg0, u8 arg1, u8 arg2)`, s32 var_a3, u8 *temp_t0; `for (var_a3 = 0; var_a3 < (s32)*arg0; var_a3 = (var_a3+1)&0xFF)` with two joined condition groups using temp_t0[7]/temp_t0[8]. Score path: 4857 -> 3350 (explicit &= moved to u8 params, do-while) -> 3476 (separate temp_t0_2 pointer, worse) -> 2990 (u8 params, while) -> 2895 (for loop). Remaining structural differences: target keeps var_a3 in $a3 with no stack spill (ours spills to 4($sp)), uses `slt $at,$a3,$t6; beqz` for the loop test (ours `blez $t6,...`), keeps temp_t0 in $t0 and emits `addiu $t0,$t0,7` to reuse it for the second pointer (ours reloads via offset 8). Target reloads bytes twice (t0[7] then (t0+7)[0]) so two separate pointer expressions appear in source. try_local_repairs temporary_hoist/address_association gave no gain (2895/3136).",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795855990.683167,
-  "score_before": 3350,
-  "score_after": 2895,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:6114c43c80445a7764991ad48156f15c689150310d921951076d989385246e9f:62876fdbd8c9caf00f09ae2a585c11d5db3e4ef78cbf098ced8a5cf481d9caaa"
- },
- {
   "function": "func_8003E038",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 21; 32 differing rows (25 register, 5 stack, 2 operand; advisory).\nTarget: sb $t9, 0x2f($sp)\nCandidate: sb $t9, 0x37($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $t9, $zero, 0x13\n  = lbu $a3, 0x3f($sp)\ns T: sb $t9, 0x2f($sp) | C: sb $t9, 0x37($sp)\n  = move $a0, $s0\ns T: addiu $a1, $sp, 0x2f | C: addiu $a1, $sp, 0x37\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nLow progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 28; 7 differing rows (7 register; advisory).\nTarget: lui $t0, 0x800e\nCandidate: lui $t1, 0x800e\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = beqz $v0, 0x158\n  = nop\nr T: lui $t0, 0x800e | C: lui $t1, 0x800e\nr T: lw $t0, 0x1f20($t0) | C: lw $t1, 0x1f20($t1)\nr T: lbu $t1, 0x3b($sp) | C: lbu $t0, 0x3b($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 35 (revision 1886ad7c2ce9b3eedf12). Key structure: do-while with `if (D_800E1F20[arg0] >= 0x190) return;` guard, `p += 2;`, byte locals declared inside the inner for loop, and a nested struct view for the pointer expression. Only 7 register-allocation rows remain: while-condition base/arg0 in $t1/$t0 instead of $t0/$t1; `addu $t8,$t5,$t4` instead of `addu $t8,$t4,$t5`; count increment in $t5/$t4 instead of $t4/$t5. All source-level permutations tried (prototypes, subscript order, extern type, declaration order, expression forms, compiler flags, prove_chain families) were equal or worse. compiler_experiments/try_compiler errored in this CLI; worth retrying.\n\nBest score 35 (98.6%), revision 1886ad7c2ce9b3eedf12. Recovered: do-while with `if (D_800E1F20[arg0] >= 0x190) return;` guard, `p += 2;`, byte locals declared inside inner for loop (frame -0x38, sp2F at 0x2F), nested struct view for pointer expression (prove_chain nested_record_view). Only 7 register-allocation diffs remain: while-condition base/arg0 in $t1/$t0 vs target $t0/$t1; addu $t8,$t5,$t4 vs $t8,$t4,$t5; count increment $t5/$t4 vs $t4/$t5. Tried with no gain: prototypes, subscript swaps, ++/+=1, extern types, declaration permutations, volatile, extra register local, store order, count temp, alternate views, search_flags, try_local_repairs, prove_chain 500 judges. compiler_experiments and try_compiler errored in this CLI; next agent should retry them to test alternate IDO versions for the residual register swaps.",
   "by": "opencode-hy4-flash-free-1",
@@ -11253,15 +11244,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
  },
  {
-  "function": "func_8003E34C",
-  "text": "Best 132 (98.0%) at revision 1018c5bbecf4f0121660. Breakthrough: `register` on var_a3 and temp_t0 took 2895 -> 1255 (matched neighbour func_8003E458 also uses `register` locals); a second `register u8 *temp_t1 = temp_t0 + 7` fixed the byte-load offsets -> 132. Remaining diff: 26 register rows (target keeps the +7 pointer in $t0 and shifts byte registers down one; candidate has it in $t1), 2 stack rows (target frame -8 vs candidate -0x10 from 3 register spill slots), plus `addu $t0,$a0,$t9` vs `addu $t0,$t9,$a0`. Tried and rejected: comma self-assignment `temp_t0 = temp_t0 + 7` -> 275 (2 register locals, correct -8 frame, only 4 diffs, but IDO canonicalizes the reload to 7($t0) and schedules addiu late; fixing reversed slt there -> 275); inline `*(temp_t0+7)`/`*(temp_t0+8)` -> 1260 (no CSE, offsets stay 7/8); plain non-register temp_t1 -> 1147 (spills to 4($sp)); volatile pointer -> 3930; goto structure -> 1140; moving temp_t1 assignment into condition -> 427; swapping product operands / array-index syntax -> no change; try_local_repairs entry_parameter_clobber/copy -> much worse. search_flags confirms -O1 best. Useful alternative: revision b0c88d15b7e0afae0117 scores 275 with only 4 diffs, correct -8 frame, 2 register locals.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796029053.543891,
-  "score_before": 2895,
-  "score_after": 132,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:62876fdbd8c9caf00f09ae2a585c11d5db3e4ef78cbf098ced8a5cf481d9caaa"
- },
- {
   "function": "func_8003E038",
   "text": "MATCHED (score 0): the only blocker was 4 register rows (addu operand order + cascading lbu/addiu/sb register choices). Fix: in the struct address expression, write the inner index as `*((u8 *)D_800E1F20 + arg0)` instead of `D_800E1F20[arg0]`. All other forms tried (`arg0[(u8 *)D_800E1F20]`, `((u8 *)D_800E1F20)[arg0]`, prefix ++, explicit +1 assignment, store reorder) did not help; the explicit pointer-arithmetic spelling is what makes IDO emit `addu ptr, index`.",
   "by": "opencode-hy4-flash-free-1",
@@ -14289,5 +14271,149 @@
   "score_before": 50,
   "score_after": 50,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:788a9202e4647986460edb655ef3c0574a7ebd0ca2130a7d7320367627bbd751"
+ },
+ {
+  "function": "func_8003E34C",
+  "text": "Best 2895 (score 0 needed), revision 9345c9d1758e5a9484b3. Working source: `s32 func_8003E34C(u8 *arg0, u8 arg1, u8 arg2)`, s32 var_a3, u8 *temp_t0; `for (var_a3 = 0; var_a3 < (s32)*arg0; var_a3 = (var_a3+1)&0xFF)` with two joined condition groups using temp_t0[7]/temp_t0[8]. Score path: 4857 -> 3350 (explicit &= moved to u8 params, do-while) -> 3476 (separate temp_t0_2 pointer, worse) -> 2990 (u8 params, while) -> 2895 (for loop). Remaining structural differences: target keeps var_a3 in $a3 with no stack spill (ours spills to 4($sp)), uses `slt $at,$a3,$t6; beqz` for the loop test (ours `blez $t6,...`), keeps temp_t0 in $t0 and emits `addiu $t0,$t0,7` to reuse it for the second pointer (ours reloads via offset 8). Target reloads bytes twice (t0[7] then (t0+7)[0]) so two separate pointer expressions appear in source. try_local_repairs temporary_hoist/address_association gave no gain (2895/3136).",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795855990.683167,
+  "score_before": 3350,
+  "score_after": 2895,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:6114c43c80445a7764991ad48156f15c689150310d921951076d989385246e9f:62876fdbd8c9caf00f09ae2a585c11d5db3e4ef78cbf098ced8a5cf481d9caaa"
+ },
+ {
+  "function": "func_8003E34C",
+  "text": "Best 132 (98.0%) at revision 1018c5bbecf4f0121660. Breakthrough: `register` on var_a3 and temp_t0 took 2895 -> 1255 (matched neighbour func_8003E458 also uses `register` locals); a second `register u8 *temp_t1 = temp_t0 + 7` fixed the byte-load offsets -> 132. Remaining diff: 26 register rows (target keeps the +7 pointer in $t0 and shifts byte registers down one; candidate has it in $t1), 2 stack rows (target frame -8 vs candidate -0x10 from 3 register spill slots), plus `addu $t0,$a0,$t9` vs `addu $t0,$t9,$a0`. Tried and rejected: comma self-assignment `temp_t0 = temp_t0 + 7` -> 275 (2 register locals, correct -8 frame, only 4 diffs, but IDO canonicalizes the reload to 7($t0) and schedules addiu late; fixing reversed slt there -> 275); inline `*(temp_t0+7)`/`*(temp_t0+8)` -> 1260 (no CSE, offsets stay 7/8); plain non-register temp_t1 -> 1147 (spills to 4($sp)); volatile pointer -> 3930; goto structure -> 1140; moving temp_t1 assignment into condition -> 427; swapping product operands / array-index syntax -> no change; try_local_repairs entry_parameter_clobber/copy -> much worse. search_flags confirms -O1 best. Useful alternative: revision b0c88d15b7e0afae0117 scores 275 with only 4 diffs, correct -8 frame, 2 register locals.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796029053.543891,
+  "score_before": 2895,
+  "score_after": 132,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:62876fdbd8c9caf00f09ae2a585c11d5db3e4ef78cbf098ced8a5cf481d9caaa"
+ },
+ {
+  "function": "func_8003E34C",
+  "text": "Best remains saved_best 1018c5bbecf4f0121660 at score 132 (26 register rows; frame 0x10 vs target 0x8). Tried: try_local_repairs families (commute, association, narrowing, reassociate, const_read, unused frame local) -> 132 or 137; dropping `register` on temp_t1 -> 1147 (spills a pointer to 4($sp)); folding the +7 into byte offsets (temp_t0[7], temp_t0[8]) and dropping temp_t1 -> 1255 (target instead advances temp_t0 by 7 with an addiu after its first byte load and reads offsets 0/1). Next step: write the second half as `temp_t0 += 7;` placed between the first condition's byte load and the second condition's loads, keeping temp_t1 out of the source; this matches the target's addiu position.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797299515.622143,
+  "score_before": 132,
+  "score_after": 132,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:62876fdbd8c9caf00f09ae2a585c11d5db3e4ef78cbf098ced8a5cf481d9caaa"
+ },
+ {
+  "function": "func_8003E34C",
+  "text": "Saved best 52 (99.2%) at revision 9e19257b223cba374814 (single-pointer `temp_v = temp_t0[7]; temp_t0 = temp_t0 + 7;`, register var_a3/temp_t0/temp_v). Only the frame remains: target `addiu $sp,-8`/`8` vs ours 0x10, plus ~10 register rows. Tried and worse: plain temp_v -> 422 (spill to 4($sp)); plain var_a3 -> 1741; extra register temp_v2 -> 292; plain temp_t0 -> 1147 (spill to 8($sp)). stack_padding/spill_normalization local repairs exhausted at 52. Stopping: the stack frame size comes from the local set, which the four variants above did not reduce. Next step: test whether a frame of 8 needs no locals at all (e.g. temp_v replaced by a re-read of temp_t0[7] in the first condition while keeping the +7 pointer in a register).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797327387.886318,
+  "score_before": 132,
+  "score_after": 52,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:62876fdbd8c9caf00f09ae2a585c11d5db3e4ef78cbf098ced8a5cf481d9caaa"
+ },
+ {
+  "function": "func_8003E34C",
+  "text": "Saved C scores 52 (99.2%, revision 9e19257b223cba374814), rechecked this session. The target uses no saved registers and a frame of 8; ours has a 16-byte frame (`addiu -0x10`) plus about 10 register rows. The frame excess is the only stack diff. This session no further experiment was run before release (3/3 budget left). Next step: find what makes our frame 16 bytes (try a `u8` cast on the `temp_v` read, or compile `temp_v` into the `if` expression directly) and keep the register rows as they are.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797334032.326433,
+  "score_before": 52,
+  "score_after": 52,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:62876fdbd8c9caf00f09ae2a585c11d5db3e4ef78cbf098ced8a5cf481d9caaa"
+ },
+ {
+  "function": "func_8003E34C",
+  "text": "Not matched; saved best 52 (revision 9e19257b223cba374814) unchanged. This claim tried two source variants that both gave 52 with the same instruction diff: the `register` declarations were already present, and re-compiling the same C gave no effect. Remaining diff is only the frame: target `addiu $sp,-8` (no saved regs), ours `addiu $sp,-0x10`, plus about 10 register rows. Next step: try writing the loop with `s32 *` pointer arithmetic on arg0 and removing the `& 0xFF` on the loop increment, to see whether the frame drops to 8.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797335013.54335,
+  "score_before": 52,
+  "score_after": 52,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:62876fdbd8c9caf00f09ae2a585c11d5db3e4ef78cbf098ced8a5cf481d9caaa"
+ },
+ {
+  "function": "func_8003E34C",
+  "text": "Not matched; saved best 52 (revision cdae78b9706ccb124a63) remains. Three rewrites this claim all worse: (a) temp_t0 folded with +7 and no temp_v, 2700; (b) while loop with temp_t8 local, 3266; (c) u8 loop var with temp_v, 2616. Every variant spills the loop var or a temp to the stack and needs a 0x10 frame; target has no spill slots and an 8-byte frame. Next step: find a C shape that keeps var_a3 and the temp pointer in registers with no spill, e.g. index the byte inline as (s8)arg0[var_a3+1] with no separate local.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797388255.261148,
+  "score_before": 52,
+  "score_after": 52,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:62876fdbd8c9caf00f09ae2a585c11d5db3e4ef78cbf098ced8a5cf481d9caaa"
+ },
+ {
+  "function": "func_8003E34C",
+  "text": "Not matched; best stays 52 (revision cdae78b9706ccb124a63 per earlier notes). This session: dropping the temp_v/+7 folding and indexing temp_t0[7]/[8] directly gave 1660 (worse): IDO emits lbu offsets 7/8 from an unshifted base, while the target keeps addiu $t0,$t0,7 and offsets 0/1. Target frame is addiu $sp,-8 with no saves; ours is 0x10. Next step: keep the t0+=7 pointer bump after the loop-body address and reuse var_a3 as the only loop register.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797390781.348567,
+  "score_before": 52,
+  "score_after": 52,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:62876fdbd8c9caf00f09ae2a585c11d5db3e4ef78cbf098ced8a5cf481d9caaa"
+ },
+ {
+  "function": "func_8003E34C",
+  "text": "This session: (a) temp_v-free direct indexing of temp_t0[7]/[8], score 5005; (b) block-scoped temp_t0/temp_v declared inside the loop, score 2811. Both worse than saved best 52. Target frame is addiu $sp,-8 with no stack stores; every variant needs a 0x10 frame with spills. Next step: try a version that keeps the loop var in a register with no extra temps, e.g. a single pointer local and an explicit `while` with pre-decremented count, to avoid the spill slot.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797392041.09005,
+  "score_before": 52,
+  "score_after": 52,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:62876fdbd8c9caf00f09ae2a585c11d5db3e4ef78cbf098ced8a5cf481d9caaa"
+ },
+ {
+  "function": "func_8003E34C",
+  "text": "Not matched this session; saved best stays 52 (rev 9e19257b223cba374814). Two new variants tried, both worse: (a) s32 loop var with temp_t0 pointer (2911); (b) u8 loop var with temp_t0[7]/[8] indexed directly, no +7 bump (2600). Both spill to a 0x10 frame (sb/sw at sp offsets). Target keeps everything in registers with frame addiu $sp,-8 and no stores; the spill comes from re-reading temp_t0 across the || chain. Next step: start from saved best 52 and try a version where the +7 pointer bump happens before the first compare, with the outer loop index as u8 and no temp_v.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797396055.145465,
+  "score_before": 52,
+  "score_after": 52,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:62876fdbd8c9caf00f09ae2a585c11d5db3e4ef78cbf098ced8a5cf481d9caaa"
+ },
+ {
+  "function": "func_8003E34C",
+  "text": "claude-haiku-5-5-3: saved best (score 52, register-qualified version) kept. This session's plain-local version (no register keywords) scored 2911 with a 0x10 spill frame and a sw of the loop counter; worse. Target stays entirely in registers with a loop counter in $a3 and frame addiu $sp,-8 (no stack stores). Next step: keep the saved register version and try writing the loop as `while` with the counter declared as `register u8` (not s32) so the counter is one byte-wide register and temp_t0 is reused without a second temp.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797398127.327295,
+  "score_before": 52,
+  "score_after": 52,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:62876fdbd8c9caf00f09ae2a585c11d5db3e4ef78cbf098ced8a5cf481d9caaa"
+ },
+ {
+  "function": "func_8003E34C",
+  "text": "Not matched; saved best 52 (rev 9e19257b223cba374814) kept. Target keeps all values in registers, frame addiu $sp,-8, no stack stores; the 0x10 frame in drafts is the residual. Dropping the temp_v local (using temp_t0[-7] after the bump) gave 155: the target reads temp_t0[7] BEFORE `addiu $t0,$t0,7`, so the bump must come after that load. Next step: keep the saved register version and try changing only the loop-counter type (s32 vs u8) while leaving temp_v as a register local.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797400042.398512,
+  "score_before": 52,
+  "score_after": 52,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:62876fdbd8c9caf00f09ae2a585c11d5db3e4ef78cbf098ced8a5cf481d9caaa"
+ },
+ {
+  "function": "func_8003E34C",
+  "text": "claude-haiku-5-5-4: not matched; releasing because the remaining variants are all worse and the frame gap is not closable with local edits. Saved best 52 (rev 9e19257b223cba374814) stays. Tried this session: (a) saved register version, 52, frame 0x10 vs target 8; (b) s32 args, 452, drops the andi 0xff masks on arg1/arg2; (c) copies of arg1/arg2 into s32 locals, 1101, spills to 0x18; (d) u8 local n = *arg0, 836, spills to 0x10 with a lbu reload. Every plain local or copy causes a stack spill; the target keeps everything in registers with frame 8 and masks arg1/arg2 with andi at entry. Next step: test whether IDO's frame size of 8 comes from a different signature (e.g. s32 return written as u8-returning or an extra unused arg), since no local-only change reaches 8.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797413963.447445,
+  "score_before": 52,
+  "score_after": 52,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:62876fdbd8c9caf00f09ae2a585c11d5db3e4ef78cbf098ced8a5cf481d9caaa"
+ },
+ {
+  "function": "func_8003E34C",
+  "text": "Not matched; saved best 52 (rev 9e19257b223cba374814) kept. Tried this session, all worse: (a) inlining temp_v with offsets 7/8 and no bump: 1255. (b) dropping the `register` keywords: 2911, IDO spills the loop counter to a 0x10 frame. (c) swapping the two `||` operands with `register` kept: 3382, branch targets and temp registers all shift. Remaining diff in the saved version: frame addiu -0x10 vs target -8, addu $t0 operand order, and lbu $t1/$t2 temp choice. Next step: keep the saved register version; the frame size is the residual, so check whether a different local type for temp_v (u8 instead of s32) changes the frame to 8 before touching the ordering.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797414976.081606,
+  "score_before": 52,
+  "score_after": 52,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:62876fdbd8c9caf00f09ae2a585c11d5db3e4ef78cbf098ced8a5cf481d9caaa"
+ },
+ {
+  "function": "func_8003E34C",
+  "text": "claude-haiku-5-5-4 (this session): not matched. Tried a rewrite with one `s32 i` and a `u8 *p` pointer (p = arg0 + n*3 + 7): score 3106, worse. It spills the loop counter to 0xc($sp) and the frame becomes 0x10. The target keeps the counter in $a3 with no spill and a frame of -8. Saved best 52 (rev 9e19257b223cba374814) is unchanged. Next step: keep the `register s32 var_a3` form and try pinning arg1/arg2 as u8 locals so the frame change comes from temp count, not the counter.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797415957.360065,
+  "score_before": 52,
+  "score_after": 52,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:62876fdbd8c9caf00f09ae2a585c11d5db3e4ef78cbf098ced8a5cf481d9caaa"
+ },
+ {
+  "function": "func_8003E34C",
+  "text": "Still not matched; best stays 52. This session: temp_v as u8 with register: 52 (no change). Non-register u8* temp_t0 with register s32 temp_v: 1147 (spills temp_t0 to 8($sp), frame 0x10). Frame is -0x10 vs target -8 in every variant. Next step: find a source shape that leaves no stack local (target keeps only $a3, $t0, $t1 live); try the loop counter as u8 in the for-init without the & 0xFF increment.\n(The best attempt is now C that does what the game does, score 52: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797420252.2599208,
+  "score_before": 52,
+  "score_after": 52,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:62876fdbd8c9caf00f09ae2a585c11d5db3e4ef78cbf098ced8a5cf481d9caaa"
  }
 ]
