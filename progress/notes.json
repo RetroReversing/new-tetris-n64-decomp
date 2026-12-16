@@ -7404,15 +7404,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:6114c43c80445a7764991ad48156f15c689150310d921951076d989385246e9f:9b1455887269f1fbeeeed42f4b96ddd3d417145585021d6899ff609aaa30a0b9"
  },
  {
-  "function": "func_8003F300",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 44 differing rows (9 register, 32 stack, 3 operand; advisory).\nTarget: addiu $sp, $sp, -0x48\nCandidate: addiu $sp, $sp, -0x60\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x48 | C: addiu $sp, $sp, -0x60\ns T: sw $a3, 0x54($sp) | C: sw $a3, 0x6c($sp)\ns T: lbu $t6, 0x57($sp) | C: lbu $t6, 0x6f($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nPlateau at score 107 (revision 3ee7158e611cc9c8ecd0). Best C: `extern s32 D_800E1F30;` + 7 `register s32` locals declared in order temp_t4, temp_t9, temp_s2, temp_s3, temp_s4, temp_s5, temp_s6 (maps to $s0..$s6); bounds temps computed first as `x = argN + 3; x &= 0xFF;`, then temp_t4/t9 as `x = argN - argM; x &= 0xFF;`; arg0 array read as `*(s8 *)`, D array read as `*(u8 *)(D_800E1F30 + ((arg1 + arg2*0xA) * 3))`. All 125 instructions now match modulo registers/stack; remaining 44 diffs = 32 stack offsets (frame -0x60 vs target -0x48, +0x18) and ~12 t-reg/operand differences that follow from it. Tried and worse: removing `register` from any subset (777-3687), register s8/u8/s16/u16 (396-596), combined one-line declaration (same 107), `=0` initializers (1306), -O2 (9820), expression reshapes and casts (same or worse). Next step: find a source construct that keeps all 7 values in $s0-$s6 without 7*4=28 bytes of register home slots (target appears to have none); try real original declaration scope/prototype context or a different storage-class spelling.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795858965.158564,
-  "score_before": 5869,
-  "score_after": 107,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:6114c43c80445a7764991ad48156f15c689150310d921951076d989385246e9f:17a2caa8571d31011dd9d14cc86df017ce6b759b34f01ce8ae10a025b1e7fa4e"
- },
- {
   "function": "func_8003DDA8",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 23 differing rows (23 stack; advisory).\nTarget: addiu $sp, $sp, -0x38\nCandidate: addiu $sp, $sp, -0x48\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x38 | C: addiu $sp, $sp, -0x48\n  = sw $ra, 0x2c($sp)\ns T: sw $a0, 0x38($sp) | C: sw $a0, 0x48($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match work (score 21 best). Best source: register s8 var_s0/var_s1/var_s3, register s32 var_s2, then u8 sp30/sp31/sp32/sp33 in that order, with func_80041B48 casts (s32*)&sp33 etc. Target frame 0x38, locals sp31@0x31 sp32@0x32 sp33@0x33. Best candidate frame 0x40, locals sp33@0x33 (MATCHES), sp32@0x34 (+2), sp31@0x35 (+4), sp30@0x36. Remaining 21 diffs are ALL stack: frame -0x38 vs -0x40, arg saves/loads +8, sp31/sp32 offsets.\nTried and rejected: (1) no dummy / all-u8 declared before registers: frame 0x40, locals 0x3d-0x3f, score 23. (2) declaring u8 locals after registers without dummy: 23. (3) reversing declaration order (score_permutations over all 24 orders of the four u8 lines): best still 21. (4) array u8 sp[4] and struct with byte fields: score ~956-1201, IDO emits extra `addiu $a0,$a0,N` (no folded field address) \u2014 do not retry. (5) removing `register` from any of var_s0..s3: scores 1500-4400, all four must stay register. (6) changing dummy sp30 type to s32/s8/u16 or adding a second dummy: 23. (7) compiler flag variants: project flags best (21), -g/-O2/-O3 far worse. (8) prove_chain 164 children: no improvement. (9) try_local_repairs families: no improvement.\nKey clue: func_8003DBC0 is a matched twin with 3 register vars and one `u8 sp2C` at 0x2C, frame 0x30; naming suggests decompiler named locals after their exact stack offsets. func_800412E0 writes one byte to its u8* argument, so sp33 must be byte-sized.\nNEXT STEP (untested): need frame 0x38 and sp31/sp32 at 0x31/0x32 while keeping sp33@0x33. Try declaring the three real locals after registers with a dummy declared LAST (lowest slot) or with mixed before/after-register declaration positions; examine whether the local-group base (0x33) can shift to 0x31. Also investigate whether callee prototypes (esp. func_80041B48 arg count/types) change IDO's outgoing-arg reservation and hence frame size.",
   "by": "opencode-hy4-flash-free-1",
@@ -11414,15 +11405,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3564e61581886d83286d8666966d43e7b1255e0992f1f7b2c02ab065bc36b5b4"
  },
  {
-  "function": "func_8003F300",
-  "text": "Near-match stuck at score 35: all 125 instructions match except 35 uniform stack-offset rows. Target frame -0x48, best frame -0x60 (+0x18=6 words). Best C: 7 `register` locals (temp_t4/t9/s2/s3/s4/s5/s6) give correct s0-s6 allocation; IDO charges 8 stack home words, target has ~2 while saving all 7 s-registers. Tried worse: register subsets (834-4273), nested scopes (185), m2c 5-register/goto draft (2955, frame -0x50), initialized register vars (3062), -O2/-O3/-g, flag search, local repair families; non-current compilers error.\nall register subsets, nested scopes, m2c shape, initializers, flags\nframe never reached -0x48; score never below 35",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796029756.1096692,
-  "score_before": 35,
-  "score_after": 35,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:17a2caa8571d31011dd9d14cc86df017ce6b759b34f01ce8ae10a025b1e7fa4e"
- },
- {
   "function": "func_800A57FC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1/-mips2 this is a near-exact recursive tree walk. Best diagnostic: score 285 with -O2 -mips1, score 90 with -O2 -mips2, using the C in the brief (s32 sp28[18], two volatile u16 stores). Own-profile (-O1 -mips1) best stays 5142. Volatile casts on BOTH u16 stores are required (without them IDO dead-store-eliminates the first sh, score 187). Remaining diff is entirely saved-register allocation: target has s2=arg0, s3=&sp28, buffer at sp+0x28, frame -0x80; candidate has s3=arg0, s2=buffer, buffer at sp+0x38 (sp28[18]) or sp+0x38/frame -0x90 (sp28[22]). Temp regs t6/v0, t8/t6, t9/t8 follow from it. Tried this session (all unchanged at best score): all 24-ish declaration orders of the four locals (sp28 first -> buffer 0x38, sp28 last -> 0x2c), explicit node alias for arg0, buf pointer alias, u8 vs s32 var_s0, s32* vs void** var_s1, reordered field loads, reordered func_800A56E4 call, swapped parameters, void* prototypes, -O1/-O2/-O3, mips1/mips2, -G0/-G8, ido-7.1. None swapped s2/s3.",
   "by": "opencode-hy4-flash-free-1",
@@ -11660,15 +11642,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
  },
  {
-  "function": "func_8003F300",
-  "text": "Rechecked baseline rev 4919783b0022de1bc7e0 = 35: all 125 instructions match except 35 uniform stack-offset rows (frame -0x60 vs target -0x48). This session tested all register-subset removals against that revision: no register at all 4749; keep only t4/t9 2924; only s2/s3 3568; only s4/s5/s6 2685; only s6 3887; s2/s3/s6 3133; minus t4 1457; minus t9 863; minus s2 933; minus s3 1122; minus s4/s5 1422; minus t4/t9 1853. All worse. Saved best retained.\nall 12 register-keyword subsets (best 863, all worse than 35)\nremoving register declarations always changes allocation or adds homes; no subset reduced the frame alone",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796038678.225075,
-  "score_before": 35,
-  "score_after": 35,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:17a2caa8571d31011dd9d14cc86df017ce6b759b34f01ce8ae10a025b1e7fa4e"
- },
- {
   "function": "func_800A4740",
   "text": "[Released without compiling it once; notes not checked by a compile.] Strong profile mismatch: the handoff C (simple for-loops, no goto temps) scores 30 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, but 8755 under the function's assigned profile; -O3 and -G8 also give 30, -g is disastrous. suggest() refuses a non-match, so no profile change was applied. Residual under -O2 is 6 regalloc rows: target andi $t5 / lw $t6 / sll $t4, ours andi $t6 / lw $t4 / sll $t5. This session tried declaration permutations (worse, 130 due to zero-store order), s16/u16 var_t2 (30/2020), explicit condition and cond local (30), f32 temp2 (95), register locals (30), inline pointer load (240), s32* var_t1 (130). No improvement over 30.",
   "by": "opencode-hy4-flash-free-1",
@@ -11711,15 +11684,6 @@
   "score_before": 1020,
   "score_after": 1020,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
- },
- {
-  "function": "func_8003F300",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 3; 86 differing rows (2 opcode, 52 register, 4 stack, 4 operand, 10 inserted, 14 deleted; advisory).\nTarget: lbu $t8, 0x5b($sp)\nCandidate: lbu $t9, 0x5b($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $a3, 0x54($sp)\n  = lbu $t6, 0x57($sp)\nr T: lbu $t8, 0x5b($sp) | C: lbu $t9, 0x5b($sp)\n  = sw $a1, 0x4c($sp)\nr T: lbu $t0, 0x4f($sp) | C: lbu $t2, 0x4f($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nFrame-size dead end: best score 35 (99.7%), all 125 instructions match except 35 uniform stack-offset rows. Target frame -0x48, candidate -0x60 (diff 0x18 = 24 bytes). Saved regs $s0-$s6+$ra at 0x20-0x3F match exactly; only the locals/arg area between saved regs and incoming args is shifted.\nTested with NO score improvement: removing `& 0xFFFFFFFF` cast (score 68, 3 register diffs), u8 return type (240), all register vars as u8 (3255), return type s32 with various register subsets (all worse), reverse declaration order (160), combined assignments (35, same diff), `register s32` for temp_t4 instead of unsigned int (35, same diff), array-pointer arg0 type s8(*)[4] instead of s32 (35, fixes 3 register diffs \u2014 use this), u8* pointer type, inline condition expressions (2535). search_flags confirms -O1 is correct; other compilers unavailable.\nFrame scales with number of `register` declarations: 7 vars -> 0x60, 5 vars -> 0x58, 4 vars -> 0x50, 3 vars -> 0x50, 0 vars -> 0x40. Target 0x48 may need a specific subset or compiler quirk not yet found. Repair families (stack_gap_padding, stack_object_size, spill_normalization, etc.) found nothing.\nNext step: try 2 register variables with different pairs (s4/s5, s4/s6, s5/s6, t4/t9, s2/s3) and check if any gives frame 0x48 while preserving the other instructions; or investigate IDO's frame allocation for `register` vars with 5-arg recursive calls.\n\nBest score 35 (99.7%): all 125 instructions match except 35 uniform stack-offset rows. Target frame -0x48 vs candidate -0x60 (24-byte difference in locals area); saved regs at 0x20-0x3F match. Tested: register-subset removals, type changes (u8/s32/unsigned int), cast removal, return type u8, declaration order, combined assignments, array-pointer arg0 (use s8(*)[4] \u2014 fixes 3 register diffs at same score), inline conditions, search_flags, prove_chain \u2014 none reduce frame. Detailed handoff in add_note.\nall 7 register vars; 5/4/3/0-var subsets; type/order/cast variants\nframe stayed 0x60 for all full-register variants; subsets changed register allocation and worsened score",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796042866.937052,
-  "score_before": 35,
-  "score_after": 35,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:17a2caa8571d31011dd9d14cc86df017ce6b759b34f01ce8ae10a025b1e7fa4e"
  },
  {
   "function": "func_800A4740",
@@ -13651,5 +13615,157 @@
   "created_at": 1797414703.734938,
   "score_before": 27,
   "score_after": 27
+ },
+ {
+  "function": "func_8003F300",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 44 differing rows (9 register, 32 stack, 3 operand; advisory).\nTarget: addiu $sp, $sp, -0x48\nCandidate: addiu $sp, $sp, -0x60\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x48 | C: addiu $sp, $sp, -0x60\ns T: sw $a3, 0x54($sp) | C: sw $a3, 0x6c($sp)\ns T: lbu $t6, 0x57($sp) | C: lbu $t6, 0x6f($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nPlateau at score 107 (revision 3ee7158e611cc9c8ecd0). Best C: `extern s32 D_800E1F30;` + 7 `register s32` locals declared in order temp_t4, temp_t9, temp_s2, temp_s3, temp_s4, temp_s5, temp_s6 (maps to $s0..$s6); bounds temps computed first as `x = argN + 3; x &= 0xFF;`, then temp_t4/t9 as `x = argN - argM; x &= 0xFF;`; arg0 array read as `*(s8 *)`, D array read as `*(u8 *)(D_800E1F30 + ((arg1 + arg2*0xA) * 3))`. All 125 instructions now match modulo registers/stack; remaining 44 diffs = 32 stack offsets (frame -0x60 vs target -0x48, +0x18) and ~12 t-reg/operand differences that follow from it. Tried and worse: removing `register` from any subset (777-3687), register s8/u8/s16/u16 (396-596), combined one-line declaration (same 107), `=0` initializers (1306), -O2 (9820), expression reshapes and casts (same or worse). Next step: find a source construct that keeps all 7 values in $s0-$s6 without 7*4=28 bytes of register home slots (target appears to have none); try real original declaration scope/prototype context or a different storage-class spelling.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795858965.158564,
+  "score_before": 5869,
+  "score_after": 107,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:6114c43c80445a7764991ad48156f15c689150310d921951076d989385246e9f:17a2caa8571d31011dd9d14cc86df017ce6b759b34f01ce8ae10a025b1e7fa4e"
+ },
+ {
+  "function": "func_8003F300",
+  "text": "Near-match stuck at score 35: all 125 instructions match except 35 uniform stack-offset rows. Target frame -0x48, best frame -0x60 (+0x18=6 words). Best C: 7 `register` locals (temp_t4/t9/s2/s3/s4/s5/s6) give correct s0-s6 allocation; IDO charges 8 stack home words, target has ~2 while saving all 7 s-registers. Tried worse: register subsets (834-4273), nested scopes (185), m2c 5-register/goto draft (2955, frame -0x50), initialized register vars (3062), -O2/-O3/-g, flag search, local repair families; non-current compilers error.\nall register subsets, nested scopes, m2c shape, initializers, flags\nframe never reached -0x48; score never below 35",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796029756.1096692,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:17a2caa8571d31011dd9d14cc86df017ce6b759b34f01ce8ae10a025b1e7fa4e"
+ },
+ {
+  "function": "func_8003F300",
+  "text": "Rechecked baseline rev 4919783b0022de1bc7e0 = 35: all 125 instructions match except 35 uniform stack-offset rows (frame -0x60 vs target -0x48). This session tested all register-subset removals against that revision: no register at all 4749; keep only t4/t9 2924; only s2/s3 3568; only s4/s5/s6 2685; only s6 3887; s2/s3/s6 3133; minus t4 1457; minus t9 863; minus s2 933; minus s3 1122; minus s4/s5 1422; minus t4/t9 1853. All worse. Saved best retained.\nall 12 register-keyword subsets (best 863, all worse than 35)\nremoving register declarations always changes allocation or adds homes; no subset reduced the frame alone",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796038678.225075,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:17a2caa8571d31011dd9d14cc86df017ce6b759b34f01ce8ae10a025b1e7fa4e"
+ },
+ {
+  "function": "func_8003F300",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 3; 86 differing rows (2 opcode, 52 register, 4 stack, 4 operand, 10 inserted, 14 deleted; advisory).\nTarget: lbu $t8, 0x5b($sp)\nCandidate: lbu $t9, 0x5b($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $a3, 0x54($sp)\n  = lbu $t6, 0x57($sp)\nr T: lbu $t8, 0x5b($sp) | C: lbu $t9, 0x5b($sp)\n  = sw $a1, 0x4c($sp)\nr T: lbu $t0, 0x4f($sp) | C: lbu $t2, 0x4f($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nFrame-size dead end: best score 35 (99.7%), all 125 instructions match except 35 uniform stack-offset rows. Target frame -0x48, candidate -0x60 (diff 0x18 = 24 bytes). Saved regs $s0-$s6+$ra at 0x20-0x3F match exactly; only the locals/arg area between saved regs and incoming args is shifted.\nTested with NO score improvement: removing `& 0xFFFFFFFF` cast (score 68, 3 register diffs), u8 return type (240), all register vars as u8 (3255), return type s32 with various register subsets (all worse), reverse declaration order (160), combined assignments (35, same diff), `register s32` for temp_t4 instead of unsigned int (35, same diff), array-pointer arg0 type s8(*)[4] instead of s32 (35, fixes 3 register diffs \u2014 use this), u8* pointer type, inline condition expressions (2535). search_flags confirms -O1 is correct; other compilers unavailable.\nFrame scales with number of `register` declarations: 7 vars -> 0x60, 5 vars -> 0x58, 4 vars -> 0x50, 3 vars -> 0x50, 0 vars -> 0x40. Target 0x48 may need a specific subset or compiler quirk not yet found. Repair families (stack_gap_padding, stack_object_size, spill_normalization, etc.) found nothing.\nNext step: try 2 register variables with different pairs (s4/s5, s4/s6, s5/s6, t4/t9, s2/s3) and check if any gives frame 0x48 while preserving the other instructions; or investigate IDO's frame allocation for `register` vars with 5-arg recursive calls.\n\nBest score 35 (99.7%): all 125 instructions match except 35 uniform stack-offset rows. Target frame -0x48 vs candidate -0x60 (24-byte difference in locals area); saved regs at 0x20-0x3F match. Tested: register-subset removals, type changes (u8/s32/unsigned int), cast removal, return type u8, declaration order, combined assignments, array-pointer arg0 (use s8(*)[4] \u2014 fixes 3 register diffs at same score), inline conditions, search_flags, prove_chain \u2014 none reduce frame. Detailed handoff in add_note.\nall 7 register vars; 5/4/3/0-var subsets; type/order/cast variants\nframe stayed 0x60 for all full-register variants; subsets changed register allocation and worsened score",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796042866.937052,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:17a2caa8571d31011dd9d14cc86df017ce6b759b34f01ce8ae10a025b1e7fa4e"
+ },
+ {
+  "function": "func_8003F300",
+  "text": "Stalled, no match this session. Saved best (rev c3129c8caa225e7ab8c0, score 35) remains best; rechecked: all 125 target instructions match except uniform stack-offset rows (our frame -0x60 vs target -0x48). Tried this session: (a) all temps as plain locals, no register: 4545, frame -0x40, reordered loads; (b) temp_s2/temp_s3 as u8 with register t4/t9 and s4-s6: 1885, frame -0x50. try_local_repairs (stack_padding, spill_normalization) had no untried variants on the saved best. Reason to stop: the frame size is driven by the count of 32-bit spill slots across the 5 args and the recursive-call temps, and the 3 variants above all moved the frame in the wrong direction. Next step: try a version where arg3/arg4 are copied to s32 locals before the first use (so the arg spill slots at 0x54/0x57 are reproduced), keeping the saved-best register declarations.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797299549.220507,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:17a2caa8571d31011dd9d14cc86df017ce6b759b34f01ce8ae10a025b1e7fa4e"
+ },
+ {
+  "function": "func_8003F300",
+  "text": "Best stays 35 (rev c3129c8caa225e7ab8c0). Tried this claim: dropping temp_s4 and inlining its call into the return sum -> 426, frame still -0x60 with the same 31 stack rows (target -0x48). So removing a saved register does not shrink the frame; the 0x18-byte gap likely comes from the locals' sizes or the number of spilled args. Next step: test whether the target keeps the 5-argument call args in the frame at 0x48 by declaring temp_s2/temp_s3 as u8 (not s32) so IDO allocates 1-byte slots.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797327399.749764,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:17a2caa8571d31011dd9d14cc86df017ce6b759b34f01ce8ae10a025b1e7fa4e"
+ },
+ {
+  "function": "func_8003F300",
+  "text": "Stuck on frame size. Saved best 35 (rev c3129c8) has 0x60 frame vs target 0x48. Tried: all plain s32 locals -> 4545; register on t4/t9/s2/s3/s6 only -> 1422. Both worse. Next: test removing temp_t4/temp_t9 locals to cut spill slots while keeping s2/s3/s6 registers.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797334278.917213,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:17a2caa8571d31011dd9d14cc86df017ce6b759b34f01ce8ae10a025b1e7fa4e"
+ },
+ {
+  "function": "func_8003F300",
+  "text": "Claim 2 (haiku-5-5-3): restored nothing; tried a plain-u8-locals rewrite (temp_s2..s6, temp_t4/t9 as u8, return sum flattened) -> 5571, frame 0x28 vs target 0x48, so u8 locals are far off. Target saves s0-s6+ra (0x20..0x3C), outgoing area for 5-arg call, frame 0x48; the saved best (35) keeps all 7 callee-saved regs but has frame 0x60. Next step: from saved best (rev 4919783b0022de1bc7e0), check whether target's frame can come from a single extra 4-byte local (e.g. an unused s32 temp declared after temp_s6) rather than removing locals; do not use u8 temporaries.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797386759.82197,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:17a2caa8571d31011dd9d14cc86df017ce6b759b34f01ce8ae10a025b1e7fa4e"
+ },
+ {
+  "function": "func_8003F300",
+  "text": "Not matched; best stays 35 (revision c3129c8caa225e7ab8c0). Current 'register' locals version: frame 0x60 vs target 0x48, target spills a0-a3 at 0x48-0x54 and saves s2/s3/s5/s6 at 0x28-0x38 (so target has ~0x18 fewer local bytes). Tried this session: removing all 'register' qualifiers -> 4749 (worse, IDO allocates s2/s3 differently and shifts the frame to 0x40). Not yet tried: keeping register on s4-s6 only with plain temp_t4/temp_t9, or arg-spill layout via a copied local for the u8 args. Next step: from saved best, test register on temp_s2/temp_s3 only, then check whether the frame drops to 0x48.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797390743.662791,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:17a2caa8571d31011dd9d14cc86df017ce6b759b34f01ce8ae10a025b1e7fa4e"
+ },
+ {
+  "function": "func_8003F300",
+  "text": "Not matched. Tried this session: register only on s4-s6, others plain -> score 2685 (worse than saved 35; frame 0x50 vs target 0x48, lbu offsets shifted). Saved best 35 kept. Next step: a frame-size-first approach: find which locals IDO must place in the 0x48 frame (target spills a0-a3 at 0x48-0x54) before changing register choices.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797391732.699464,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:17a2caa8571d31011dd9d14cc86df017ce6b759b34f01ce8ae10a025b1e7fa4e"
+ },
+ {
+  "function": "func_8003F300",
+  "text": "This session: saved candidate (score 35) re-checked; only residual is frame size (target addiu $sp,-0x48 vs ours -0x60; all stack offsets shift by 0x18). try_local_repairs stack_padding/spill_normalization: nothing applicable. Dropping `register` on all locals: score 4545 (frame 0x40, worse). Target saves s2/s3/s5/s6 at 0x28-0x38, so the frame is driven by the callee-saved set. Next step: find the C shape that saves exactly s2-s6 plus ra in a 0x48 frame, e.g. keep temp_s2/temp_s3 as registers but reuse one temp for temp_s4/temp_s5 so only four s-saves are needed.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797392064.829735,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:17a2caa8571d31011dd9d14cc86df017ce6b759b34f01ce8ae10a025b1e7fa4e"
+ },
+ {
+  "function": "func_8003F300",
+  "text": "claude-haiku-5-5-3, session 2: saved best (score 35) re-verified. Residual is frame size only: target addiu -0x48, ours -0x60 (all stack offsets shift 0x18). Tried: dropping `register` on temp_t4/temp_t9 gives score 1853 (ours then spills t4 to stack and frame 0x58); dropping register on all locals gives 4545 (frame 0x40). Target keeps temp_s2/temp_s3 in s2/s3 and temp_t4 in a temporary, with no spill slot. Next step: keep the saved C and try temp_t4 declared as a plain s32 local with `register` only on temp_s2/temp_s3, so the spill slot disappears.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797398114.485272,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:17a2caa8571d31011dd9d14cc86df017ce6b759b34f01ce8ae10a025b1e7fa4e"
+ },
+ {
+  "function": "func_8003F300",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session; no new compile made. Saved best 35 is the starting point. The only residual is frame size (target addiu -0x48, draft -0x60; all stack offsets shift 0x18). The candidate shown in the claim has an undefined-symbol compile error (D_800E1F30 not declared in that source), so start from the saved best, not that text. Next step: try register-pair swaps for temp_s2..temp_s6 while keeping the spill-free temp_t4 temporary.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797400049.526247,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
+  "function": "func_8003F300",
+  "text": "Not matched (claude-haiku-5-5-4). Saved best 35 remains the start. Variants tried this session: (a) no register decls -> 4545 (frame 0x40); (b) register s0/s1 for temp_t4/t9 with s2..s6 -> 93 (frame still 0x60, target 0x48). Target saves s0, s2-s6 and ra; the 0x48 frame leaves ~0x18 bytes beyond saves+args, while every variant gets 0x60 or 0x40.\nregister s0/s1 for temp_t4/t9 plus s2..s6 (revision 87dff8c176bf38a30d52) and no-register plain locals (d5e1104b34ab62944e97)\nboth worse than saved best 35; frame 0x60 vs target 0x48 persists",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797401692.514891,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:17a2caa8571d31011dd9d14cc86df017ce6b759b34f01ce8ae10a025b1e7fa4e"
+ },
+ {
+  "function": "func_8003F300",
+  "text": "Not matched (claude-haiku-5-5-4). Saved best 35 (revision c3129c8caa225e7ab8c0 / 4919783b0022de1bc7e0, register temps). Re-verified this session: best 35, frame 0x60 vs target 0x48. Tried: dropping all `register` decls -> 4545 (frame 0x40, temps shift and stack offsets change; worse). Earlier: register s0/s1 for t4/t9 -> 93. Target keeps temp_s2/s3 spilled at 0x2c/0x28 and saves s0,s2-s6, ra; no variant reproduced the 0x48 frame. Next step: test whether a single temp (temp_s2 or temp_s3) can be dropped by inlining `& 0xFF` into the comparison so the frame shrinks by 8 bytes, keeping the rest of the saved draft.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797402653.163051,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:17a2caa8571d31011dd9d14cc86df017ce6b759b34f01ce8ae10a025b1e7fa4e"
+ },
+ {
+  "function": "func_8003F300",
+  "text": "Best stays 35 (99.7%) at revision 4919783b0022de1bc7e0; the frame is the only diff (ours 0x60, target 0x48, all stack slots offset by 0x18). Tried this session: temp_s4/s5/s6 as plain s32 locals gave 1939 (frame 0x50, ra and s6 spills move, worse). Earlier: no register decls 4545; s0/s1 for t4/t9 93. Next step: the target spills temp_s2/s3 at 0x2c/0x28 and saves only s0,s2-s6 plus ra, so ours has one extra 8-byte spill somewhere. Test which local needs a stack slot by making only temp_t9 plain s32 (keep the rest of the saved source).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797413921.993156,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:17a2caa8571d31011dd9d14cc86df017ce6b759b34f01ce8ae10a025b1e7fa4e"
+ },
+ {
+  "function": "func_8003F300",
+  "text": "Session attempts (claude-haiku-5-5-4): best stays saved_best 35 (frame 0x60 vs target 0x48; only stack/register rows differ). Tried: all temps plain s32 -> 4545 (frame 0x40, s2/s3 not spilled); t4/t9 register + s2/s3 plain, s4-s6 register -> 1410 (frame 0x58, spill slots move, s4 used instead of s6). Target spills s2/s3 to 0x28/0x2c and saves s0,s2-s6 + ra, so the target's s2/s3 are likely spilled as separate locals. Next step: try declaring temp_s2/temp_s3 in an inner block (or after the early-return if) so their lifetime ends before the recursive calls, which may remove the extra 0x18 of frame.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797414978.503036,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:17a2caa8571d31011dd9d14cc86df017ce6b759b34f01ce8ae10a025b1e7fa4e"
  }
 ]
