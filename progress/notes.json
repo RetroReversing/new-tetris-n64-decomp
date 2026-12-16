@@ -7287,15 +7287,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:9db4ffb40746384e63b1e120bd93397a0e9c15077e92ebc019779603e301884e:086a2d81ba5c179b57c0a188fe40f8dcd662a0b9fdda2bcee18ce983bf06e0da"
  },
  {
-  "function": "func_8007B964",
-  "text": "Best: revision b3932e58c353c79baeae, score 120. Blocker is pure IDO register allocation: target byte in $t8, const 8 in $t1, `or $t2,$t1,$t0`; ours byte in $a2, const 8 in $t8, `or $t2,$t0,$t1`, plus tail register shift. Judged: statement permutation 140\u2192130; pointer operand swap 130\u2192120; struct view 130 worse; no temp 185+; tail permutation 665+; -O2/O3 5470; -mips2 615; ido-7.1 same 120. score_permutations and prove_chain gave no improvement and do not spend move-on budget. Saved best is current.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795850364.7410119,
-  "score_before": 140,
-  "score_after": 120,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:9db4ffb40746384e63b1e120bd93397a0e9c15077e92ebc019779603e301884e:8abf2326276cd1999b998a2bff0b3863f26e1432feec50f8c91c81b7081c70c5"
- },
- {
   "function": "func_8006AC2C",
   "text": "Low progress after 26 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 1; 20 differing rows (5 register, 10 stack, 3 operand, 2 inserted; advisory).\nTarget: \nCandidate: sw $ra, 0x2c($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $sp, $sp, -0x48\n> T:  | C: sw $ra, 0x2c($sp)\ni T: sw $ra, 0x2c($sp) | C: sw $a0, 0x48($sp)\ni T: sw $a0, 0x48($sp) | C: sw $a1, 0x4c($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest C (score 25, 56/56 insns, only 5 register diffs) is saved_best revision da5c583478c0a4aa4e89:\nextern u8 *D_8011FBA0; extern u8 *D_8011FBD0; s32 func_8006AB84(u32); void func_8006ABF4(void); s32 func_8006ABA4(void);\nvoid func_8006AC2C(s32 arg0, s32 arg1) { register u8 *ptr,*entry,*rec; register s32 i; register u8 val;\n func_8006ABF4(); ptr=(u8*)((u32)D_8011FBD0+(arg0*0xA*4)+4);\n for(i=0;i<0xA;i++){ entry=*(u8**)ptr; val=entry[3]; if(func_8006AB84(val)!=0){ rec=(u8*)((u32)D_8011FBA0+(val*0x12)); val=rec[4]; rec+=4; if(val==arg1) rec[3]=1; } ptr+=4; }\n func_8006ABA4(); }\nThe u32 casts on both globals are essential (they fix ~200 score of temp-register diffs). Reassigning `val = rec[4]` before `rec += 4` is essential to put `addiu s2,s2,4` into the lw delay slot. Remaining: target lbu $t2,4($s2) / lw $t3,0x4c($sp) / bne $t2,$t3 / addiu $t4,zero,1 / sb $t4,3($s2); ours uses s4,t2,t3 for those. Need the comparison byte in an anonymous temp t2 instead of the register variable val (s4). Tried and failed: separate `u8 cmp` local (spills to stack, 220); `u32 cmp` (spills, 215); block-scope `register u8 cmp` (allocates s5, adds frame slot, 265); struct Rec with id@4/flag@7 (gives sb 7(s2), no addiu, 350); bitwise-& comma trick (evaluation order breaks, 660); rec[4+3] or *(s8*)(rec+7) store (no addiu, 350). Next step: find a C spelling that loads rec[4] into a t2 temp that stays live across the branch (e.g. expression-level temporary via a matched helper/macro), while keeping `rec += 4` before the comparison.\n\nNew idea after matching func_8006AF70 with the same class of problem: IDO spilled a named byte local across a branch there; duplicating the load in the `if` condition and body made IDO CSE it into an anonymous $t temp with no spill. For the remaining 5 register diffs here, try the analogous form: remove the reuse of register variable `val` for the comparison byte; e.g. write `rec += 4; if (*(u8 *)(rec - 1) /* old rec[3] \u2013 check offset */ == arg1) ...` or arrange a duplicated `*(u8 *)((u32)rec + 4)` load so the comparison byte lands in a $t temp while `rec += 4` stays before the branch. Verify the load offset: target is `lbu $t2,4($s2)` with old s2, then `addiu $s2,$s2,4`.",
   "by": "opencode-hy4-flash-free-1",
@@ -10521,15 +10512,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a99f0bf4a1b573b065e5bdcb02bf46e21e29bd36af686235df9db141e1a98a2a"
  },
  {
-  "function": "func_8007B964",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 18; 7 differing rows (7 register; advisory).\nTarget: lbu $t8, ($t6)\nCandidate: lbu $a3, ($t6)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lw $t3, 0x10($a0)\n  = addu $t6, $t4, $t5\nr T: lbu $t8, ($t6) | C: lbu $a3, ($t6)\nr T: addiu $t1, $zero, 8 | C: addiu $t8, $zero, 8\nr T: sw $t1, 0x10($a0) | C: sw $t8, 0x10($a0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore-35 near-match: only 7 register rows differ. Target byte in $t8, const8 in $t1, bitcount reload in $t0, slt/bnez in $at. Best C uses `register u8 temp_t8;` at function scope and `while ((bitcount < arg1) != 0);` \u2014 the explicit `!= 0` is REQUIRED: removing it (or writing `arg1 > bitcount`) fixes slt\u2192$at but frees $t0, shifting all tail registers (score 125). Moving `register u8 temp_t8` into the do-block scope shifts the byte from $a2 to $a3 (still score 35) \u2014 allocation-order lever. Declaration/type/cast variants were neutral. Adding any second `register` local spills to a 0x10 frame (bad). prove_chain (175 children) and score_permutations (24 loop-statement orders, best 50) found nothing better.\n\nBest 35. Seven register rows remain: target byte $t8/const8 $t1/bitcount $t0/slt $at; ours byte $a2/const8 $t8/bitcount $t1/slt $t0. `!= 0` on while is required (removing it shifts tail to 125). Block-scoping temp shifts byte $a2->$a3. prove_chain 175 children and 24 statement permutations found no gain.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796001212.549394,
-  "score_before": 35,
-  "score_after": 35,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8abf2326276cd1999b998a2bff0b3863f26e1432feec50f8c91c81b7081c70c5"
- },
- {
   "function": "func_8006AC2C",
   "text": "Score-20 baseline (4 register rows) uses `(val * 9) * 2` and reused `val` for both bytes. Key finding: writing `val * 18` fixes the first 3 rows (sll stays in $t1, addu in $t1) \u2014 score 25, leaving 5 rows where the second byte wrongly lands in $s4 instead of $t2. Writing the second byte as an inline expression `if (rec[4] == arg1) { rec += 4; rec[3] = 1; }` with `val * 18` fixes ALL register rows (byte in $t2, arg1 in $t3, const1 in $t4) but sinks `addiu $s2,$s2,4` into the taken branch (score 310/350). `if (rec[4]==arg1) rec[7]=1;` gives only 2 rows: missing `addiu $s2,$s2,4` before bne and `sb 7($s2)` vs `sb 3($s2)`. A 6th register local (any second byte variable) spills a frame slot and goes to $s5. Plain `u8 tmp` spills to stack. Seems the original has a `rec += 4` before the if plus an expression-temp byte \u2014 not yet expressible in this C shape.\n\nScore 20. val*18 fixes sll/addu rows. Inline `if (rec[4]==arg1)` gives byte $t2/arg1 $t3/const1 $t4 but sinks rec+=4 into branch. Need a C shape with rec+=4 before the if AND byte as expression temp; second byte via 6th register var goes to $s5 and spills frame.",
   "by": "opencode-hy4-flash-free-1",
@@ -10717,15 +10699,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:02fcbc1fa765a568bb647196a98fab7b2d300bb6157f9b46e9e990742653781e"
- },
- {
-  "function": "func_8007B964",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 18; 7 differing rows (7 register; advisory).\nTarget: lbu $t8, ($t6)\nCandidate: lbu $a2, ($t6)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lw $t3, 0x10($a0)\n  = addu $t6, $t4, $t5\nr T: lbu $t8, ($t6) | C: lbu $a2, ($t6)\nr T: addiu $t1, $zero, 8 | C: addiu $t8, $zero, 8\nr T: sw $t1, 0x10($a0) | C: sw $t8, 0x10($a0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBit-reader near-match plateau at score 35 (7 register-only diffs) after 527 agent trials. Current best C = raw-pointer version with `s32 sp4; register u8 temp_t8;` in that declaration order; the `register` keyword is essential (plain `u8`/`s32` temp scores 930/1020). Target loop: `lbu $t8`, const8 in `$t1`, bits reload in `$t0`, `slt $at,$t0,$a1`/`bnez $at`; candidate has `$a2`, `$t8`, `$t1`, `$t0`. Instruction sequence/order/frame all otherwise identical. Tried and REJECTED: removing explicit `!= 0` from the while condition (fixes slt->$at but shifts all later registers, score 125); reversed operands bare `>` (125); typed struct BitReader with `u8 *data` (45, adds pos/data load swap); no temp / direct store (340); dummy register local before temp (243, frame changes to -0x10); `register u8 temp_t8 = 0` (235); declaration order temp-before-sp4 (95); `s32 dummy;` before temp (43); `do{}while(0)`/`if(1)` wrappers (no change); prove_chain 175 children (no improvement); all flag variants and ido-7.1. Next step: investigate translation-unit predecessor context (IDO register allocation may depend on prior functions in the real file); otherwise this may be unmatchable in isolation.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796009324.486082,
-  "score_before": 35,
-  "score_after": 35,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8abf2326276cd1999b998a2bff0b3863f26e1432feec50f8c91c81b7081c70c5"
  },
  {
   "function": "func_800A2EF0",
@@ -13950,5 +13923,95 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:2c4cd2355921444ddc0a0aa58e7eda24c82e1991eaece19953799c48c45debd3"
+ },
+ {
+  "function": "func_8007B964",
+  "text": "Best: revision b3932e58c353c79baeae, score 120. Blocker is pure IDO register allocation: target byte in $t8, const 8 in $t1, `or $t2,$t1,$t0`; ours byte in $a2, const 8 in $t8, `or $t2,$t0,$t1`, plus tail register shift. Judged: statement permutation 140\u2192130; pointer operand swap 130\u2192120; struct view 130 worse; no temp 185+; tail permutation 665+; -O2/O3 5470; -mips2 615; ido-7.1 same 120. score_permutations and prove_chain gave no improvement and do not spend move-on budget. Saved best is current.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795850364.7410119,
+  "score_before": 140,
+  "score_after": 120,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:9db4ffb40746384e63b1e120bd93397a0e9c15077e92ebc019779603e301884e:8abf2326276cd1999b998a2bff0b3863f26e1432feec50f8c91c81b7081c70c5"
+ },
+ {
+  "function": "func_8007B964",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 18; 7 differing rows (7 register; advisory).\nTarget: lbu $t8, ($t6)\nCandidate: lbu $a3, ($t6)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lw $t3, 0x10($a0)\n  = addu $t6, $t4, $t5\nr T: lbu $t8, ($t6) | C: lbu $a3, ($t6)\nr T: addiu $t1, $zero, 8 | C: addiu $t8, $zero, 8\nr T: sw $t1, 0x10($a0) | C: sw $t8, 0x10($a0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore-35 near-match: only 7 register rows differ. Target byte in $t8, const8 in $t1, bitcount reload in $t0, slt/bnez in $at. Best C uses `register u8 temp_t8;` at function scope and `while ((bitcount < arg1) != 0);` \u2014 the explicit `!= 0` is REQUIRED: removing it (or writing `arg1 > bitcount`) fixes slt\u2192$at but frees $t0, shifting all tail registers (score 125). Moving `register u8 temp_t8` into the do-block scope shifts the byte from $a2 to $a3 (still score 35) \u2014 allocation-order lever. Declaration/type/cast variants were neutral. Adding any second `register` local spills to a 0x10 frame (bad). prove_chain (175 children) and score_permutations (24 loop-statement orders, best 50) found nothing better.\n\nBest 35. Seven register rows remain: target byte $t8/const8 $t1/bitcount $t0/slt $at; ours byte $a2/const8 $t8/bitcount $t1/slt $t0. `!= 0` on while is required (removing it shifts tail to 125). Block-scoping temp shifts byte $a2->$a3. prove_chain 175 children and 24 statement permutations found no gain.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796001212.549394,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8abf2326276cd1999b998a2bff0b3863f26e1432feec50f8c91c81b7081c70c5"
+ },
+ {
+  "function": "func_8007B964",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 18; 7 differing rows (7 register; advisory).\nTarget: lbu $t8, ($t6)\nCandidate: lbu $a2, ($t6)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lw $t3, 0x10($a0)\n  = addu $t6, $t4, $t5\nr T: lbu $t8, ($t6) | C: lbu $a2, ($t6)\nr T: addiu $t1, $zero, 8 | C: addiu $t8, $zero, 8\nr T: sw $t1, 0x10($a0) | C: sw $t8, 0x10($a0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBit-reader near-match plateau at score 35 (7 register-only diffs) after 527 agent trials. Current best C = raw-pointer version with `s32 sp4; register u8 temp_t8;` in that declaration order; the `register` keyword is essential (plain `u8`/`s32` temp scores 930/1020). Target loop: `lbu $t8`, const8 in `$t1`, bits reload in `$t0`, `slt $at,$t0,$a1`/`bnez $at`; candidate has `$a2`, `$t8`, `$t1`, `$t0`. Instruction sequence/order/frame all otherwise identical. Tried and REJECTED: removing explicit `!= 0` from the while condition (fixes slt->$at but shifts all later registers, score 125); reversed operands bare `>` (125); typed struct BitReader with `u8 *data` (45, adds pos/data load swap); no temp / direct store (340); dummy register local before temp (243, frame changes to -0x10); `register u8 temp_t8 = 0` (235); declaration order temp-before-sp4 (95); `s32 dummy;` before temp (43); `do{}while(0)`/`if(1)` wrappers (no change); prove_chain 175 children (no improvement); all flag variants and ido-7.1. Next step: investigate translation-unit predecessor context (IDO register allocation may depend on prior functions in the real file); otherwise this may be unmatchable in isolation.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796009324.486082,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8abf2326276cd1999b998a2bff0b3863f26e1432feec50f8c91c81b7081c70c5"
+ },
+ {
+  "function": "func_8007B964",
+  "text": "Session attempt: rewrote with u8 temp_t8 and ((s32*)arg0)[i] offsets: score 925 (worse than saved 35). Target keeps 0x10 field reloads and uses a single temp register for the byte; ours spills it to 3($sp). Saved best 35 (24 prior trials) retained. Next step: keep the 35 source and try try_local_repairs on register order of the field reloads at lines 12-14.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797299020.037684,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8abf2326276cd1999b998a2bff0b3863f26e1432feec50f8c91c81b7081c70c5"
+ },
+ {
+  "function": "func_8007B964",
+  "text": "Best 35 (this source), 7 register-only diffs: target keeps byte temp in $t8 and constant 8 in $t1; ours uses $a2 for byte. Tried: try_local_repairs on this source (6 families, none beat 35); plain u8 local (930); old-copy of 0x10 before arg1 -= (781, extra stack spill, wrong frame). Next step: try temp as plain s32 in the do-body with no extra locals (target frame is 8 bytes).\n(The best attempt is now C that does what the game does, score 35: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797327021.4219332,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8abf2326276cd1999b998a2bff0b3863f26e1432feec50f8c91c81b7081c70c5"
+ },
+ {
+  "function": "func_8007B964",
+  "text": "Not matched. Saved best is 35 (7 register-only diffs; the function-scope `register u8 temp_t8` version). Two variants tried this session, both worse: (1) `s32 temp_t8` at function scope: 1020, byte temp spilled and the 0x10 store reordered; (2) `u8 temp_t8` declared inside the do-body: 930, an sb/lbu pair spills to 3($sp) that the target does not have. Stopping because the remaining differences are register choices that try_local_repairs already failed to move (6 families, none beat 35). Next step: restore the saved best (35) and try reordering the two field reloads at the top of the do-body (lines 12-14) before any structural change.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797329928.03943,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8abf2326276cd1999b998a2bff0b3863f26e1432feec50f8c91c81b7081c70c5"
+ },
+ {
+  "function": "func_8007B964",
+  "text": "Best saved 35 (rev 846208685cd3ff4b72dc), 7 register-only diffs: target lbu byte into $t8, const 8 into $t1, lw $t0; ours byte in $a2, const in $t8. Tried this session, none beat 35: try_local_repairs 6 families (best 35, no gain); compile_variants: arg0 copy (3984/4198), sep_sp accumulate (273), arg1!=0 (235), sp4 init sink (255), arg1 -= moved (465), register s32 temp_t8 (930 with plain u8 variant at 43 for a temp_t1 declaration); temp_t1=8 inside block gave 356 with a new 0x10 frame. Next step: try a register s32 temp_t1 declared in the do-body with the 8 assignment, or try the ordering of the lw/store pair, not new locals.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797331017.791596,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8abf2326276cd1999b998a2bff0b3863f26e1432feec50f8c91c81b7081c70c5"
+ },
+ {
+  "function": "func_8007B964",
+  "text": "Not matched. Saved best 35 (register-only diffs). This session: plain u8 temp_t8 at function scope gave 930 (spills byte to 3($sp), which target does not do). Prior agents' 80+ trials did not beat 35. Next step: try a loop body that loads the byte directly into the store (`*(s32*)(arg0+0x14) = *(u8*)(...)`) without a temp, to remove the stack spill.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797413466.623715,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8abf2326276cd1999b998a2bff0b3863f26e1432feec50f8c91c81b7081c70c5"
+ },
+ {
+  "function": "func_8007B964",
+  "text": "Not matched; saved best 35 kept as start. This session two more tries were worse: (a) byte load stored straight into 0x14 without temp: 775. (b) saving old count in a local `cnt` before the body: 1211, because the local grows the frame to 0x10 (target frame is 8) and adds a spill. Target order: lw idx(0x8), lw base(0xC), lw count(0x10), addu, lbu all happen before `sw 8` to 0x10; `arg1 -= count` comes after that store. Next step: keep the 8-byte frame (no extra named local) and try to get the count load into $t3 ahead of the byte load without a local, e.g. by reordering the statements in the loop body so the byte load precedes the arg1 update.\n(The best attempt is now C that does what the game does, score 35: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797414425.8204448,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8abf2326276cd1999b998a2bff0b3863f26e1432feec50f8c91c81b7081c70c5"
+ },
+ {
+  "function": "func_8007B964",
+  "text": "Not matched; saved best 35 remains the best. This session the suggested direct-load variant (`*(s32*)(arg0+0x14) = *(u8*)(base+idx)` without temp) scored 340 (93.5%), worse. Its remaining diffs are the order of the `+8` store/reload and the slt/bnez placement, plus registers. Next step: restart from the saved best (35), not the 340 candidate, and only try reordering the `sp4 |=` / `arg1 -=` statements relative to the byte load.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797415336.185498,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8abf2326276cd1999b998a2bff0b3863f26e1432feec50f8c91c81b7081c70c5"
  }
 ]
