@@ -9380,15 +9380,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:fc44d80bd7c48469c32ab1e677eedd414b67f62048d8d81996694c4b747ee0b7"
  },
  {
-  "function": "func_800A9010",
-  "text": "Best C is revision 5140be3d59b300057cbf (saved under -O1 -mips1: score 16358). Under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul it scores 285 (98.7%); remaining diff is a whole-function float-register swap (target $f2=value/$f0=const, candidate $f0=value/$f2=const; 17 regalloc rows) plus one opcode: target `addiu $a2,$zero,0` vs candidate `move $a2,$zero` at the multiply-helper call. Tried and rejected: else-if cascade (5508); init/declaration reorderings, nested scope, inlined clamp helper, dummy float local, f64/s32 callee return, explicit conversion helper (485), native multiply (380), -O2 (same), -O1 -mips2 (15086), ido-7.1 (same), zero-arg casts and prototype variants (all 285). Project's -O1 -mips1 flags are almost certainly wrong for this function; neighbours use -O3 -mips2.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795958985.790876,
-  "score_before": 17348,
-  "score_after": 16358,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:a0b3f9f8f643f7bc42ee9f11d0822b4077a7b95937a45ad822652e7342ef183c"
- },
- {
   "function": "func_800ADAD0",
   "text": "Display-list builder, 227 insns; target is -O2-class IDO code (frame -0xa8, s0-s7/fp/ra hold constants), not project's -O1/mips1. u8 params arg2-arg5; running pointer in a0 with `or $vX,$a0,$zero` per command + `addiu $a0,$a0,8`. Every C shape tried (m2c draft, GfxCmd struct p++, u64 constants, union store, indexed arg0[n], q=p++, arg0+=8) under IDO 5.3/7.1 and GCC KMC folds increments into base+offset. Best diagnostic 20729 with struct/u8-param under ido-5.3 -O2 -mips2; saved-best 36137 under -O1. Need original gDP/gSP macro shape and ~10 more locals for frame -0xa8.\nCompiler/profile sweep on m2c draft, GfxCmd p++ struct with u8 params, u64 constants, union store, indexed arg0[n], q=p++, arg0+=8; all under IDO 5.3/7.1 and GCC KMC.\nBest 20729 under ido-5.3 -O2 -mips2 with struct/u8 params; all shapes fold pointer increments into offsets, unlike target.",
   "by": "opencode-hy4-flash-free-1",
@@ -12639,14 +12630,6 @@
   "score_after": 6487
  },
  {
-  "function": "func_800A9010",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1775 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 16358 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884903066",
-  "created_at": 1796493294.672378,
-  "score_before": 16358,
-  "score_after": 1775
- },
- {
   "function": "func_800ACEA0",
   "text": "Profile probe: this saved C scores 3723 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (106 functions of this project were built with it), 17219 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-12884903140",
@@ -12869,14 +12852,6 @@
   "created_at": 1796494193.192193,
   "score_before": 143321,
   "score_after": 83685
- },
- {
-  "function": "func_800A9010",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1775 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 17268 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884903066",
-  "created_at": 1796503552.902184,
-  "score_before": 17268,
-  "score_after": 1775
  },
  {
   "function": "func_800AA980",
@@ -14067,5 +14042,100 @@
   "score_before": 40,
   "score_after": 40,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:62e3a686c76cef86144fd2643d6ba50615fe5edaaa47bc022175d68f4c692058"
+ },
+ {
+  "function": "func_800A9010",
+  "text": "Best C is revision 5140be3d59b300057cbf (saved under -O1 -mips1: score 16358). Under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul it scores 285 (98.7%); remaining diff is a whole-function float-register swap (target $f2=value/$f0=const, candidate $f0=value/$f2=const; 17 regalloc rows) plus one opcode: target `addiu $a2,$zero,0` vs candidate `move $a2,$zero` at the multiply-helper call. Tried and rejected: else-if cascade (5508); init/declaration reorderings, nested scope, inlined clamp helper, dummy float local, f64/s32 callee return, explicit conversion helper (485), native multiply (380), -O2 (same), -O1 -mips2 (15086), ido-7.1 (same), zero-arg casts and prototype variants (all 285). Project's -O1 -mips1 flags are almost certainly wrong for this function; neighbours use -O3 -mips2.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795958985.790876,
+  "score_before": 17348,
+  "score_after": 16358,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:a0b3f9f8f643f7bc42ee9f11d0822b4077a7b95937a45ad822652e7342ef183c"
+ },
+ {
+  "function": "func_800A9010",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1775 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 16358 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796493294.672378,
+  "score_before": 16358,
+  "score_after": 1775
+ },
+ {
+  "function": "func_800A9010",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1775 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 17268 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796503552.902184,
+  "score_before": 17268,
+  "score_after": 1775
+ },
+ {
+  "function": "func_800A9010",
+  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 2070 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul against 17268 under its own settings, so func_800A9010 now builds with it (this function only; score 2070). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1796605694.726805,
+  "score_before": 17268,
+  "score_after": 2070
+ },
+ {
+  "function": "func_800A9010",
+  "text": "Near match, score 335 (98.5%) under ido-5.3 -O3 -mips2 profile as recorded. Source: the candidate at revision 5be0e1cf06d93ab5029c, with NULL replaced by 0 for the func_800B1BFC arg1 (the context prototype rejects NULL). Remaining diffs are register-only: target puts temp_fv1 (the first cvt.s.w result) in $f2 and var_fv0 in $f0, mine is reversed; plus `addiu $a2,$zero,0` in target vs `move $a2,$zero` in mine. try_local_repairs compare tried a rename of the second block's var_fv1 to var_fv0 and a do-while wrap; none applied, and the candidate was not rechecked as improved. Not a match.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797300756.666547,
+  "score_before": 940,
+  "score_after": 335,
+  "handoff_inputs": "3260e4b1a45d317d95e7f9fb37e07e19522cf94000654185526280929bb81c24:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a0b3f9f8f643f7bc42ee9f11d0822b4077a7b95937a45ad822652e7342ef183c"
+ },
+ {
+  "function": "func_800A9010",
+  "text": "Best saved C scores 50 (99.8%) under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (verified with try_compiler). Only 10 register differences remain, all float register allocation: target keeps the cvt.s.w temp in $f2 and the 288.0f constant in $f0, mine are swapped. Tried: volatile scratch, s64 temp_ret, separate f32 temp for the clamp (score 200, worse), extra var_fv1 variable (555). Next step: try reordering the first if-chain (e.g. 64/128/192/256 as separate ifs with var_fv1 initialised after) or staging temp_fv1 via a second declared f32 to shift the $f2 allocation.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797328228.521122,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "3260e4b1a45d317d95e7f9fb37e07e19522cf94000654185526280929bb81c24:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a0b3f9f8f643f7bc42ee9f11d0822b4077a7b95937a45ad822652e7342ef183c"
+ },
+ {
+  "function": "func_800A9010",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still 50 (99.8%) under ido-5.3 -O3 -mips2 (the saved C); not matched. try_local_repairs (6 variants: temp reuse for var_fv1_2, nested do/while, split var_fv1 branches) found no improvement; the mismatch is only float register allocation: target keeps cvt.s.w in $f2 and the 288.0f constant in $f0, the candidate has them swapped. Next step: try the saved C under ido-5.3 -O3 -mips2 via try_compiler (the machine draft scored 1775 there), then test the second computed value (var_fv1 from D_801295EC-D_801295E8) as a separate f32 local initialised from the first.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797338406.775998,
+  "score_before": 50,
+  "score_after": 50
+ },
+ {
+  "function": "func_800A9010",
+  "text": "Still 50 (saved C, 99.8%). Swapping the clamp order of the second var_fv1 block (score 75) made it worse; the original clamp order is better. Remaining diffs are all float register allocation in the 2nd and 3rd blocks (target keeps the converted value in $f2/$fv1 and the 288.0f constant in $f0). Next step: split the 2nd conversion into a separate f32 local assigned from a fresh u32 expression, keeping the original clamp order.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797339386.609011,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "3260e4b1a45d317d95e7f9fb37e07e19522cf94000654185526280929bb81c24:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a0b3f9f8f643f7bc42ee9f11d0822b4077a7b95937a45ad822652e7342ef183c"
+ },
+ {
+  "function": "func_800A9010",
+  "text": "haiku-5-5-4: saved best 50 (99.7%) restored; the only remaining diff is float register allocation (target uses $f2 for cvt.s.w of the second conversion and $f0 for the 288.0f constant; ours swaps them). Tried: splitting the second conversion into a temp_fv1 local and copying into var_fv1 (score 200, worse; that patch also hit the first block's line). Next step: try the second block written with var_fv1 as the cvt destination and the clamp using 2.0f before the 288.0f clamp, leaving the first block unchanged.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797416957.305661,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "3260e4b1a45d317d95e7f9fb37e07e19522cf94000654185526280929bb81c24:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a0b3f9f8f643f7bc42ee9f11d0822b4077a7b95937a45ad822652e7342ef183c"
+ },
+ {
+  "function": "func_800A9010",
+  "text": "Saved C stays at score 50 (99.7%); the only differences are float register allocation in the 2nd and 3rd clamp blocks (target: cvt.s.w into $f2, 288.0f constant in $f0; ours swapped). Tried: try_local_repairs compare (extern s32->u32 D_801295E0: 50 no change; extra f32 temp in 64.0f clamp: 555; s64 temp_ret: 350); separate var_fv1_3 for block 2: 135 (first block regalloc flips); var_fv1_3 declared last: 50; var_fv1_2 declared first: 50, no effect. Next step: try a cast of the whole 3rd-block expression, (f32)(u32)(...), or reorder the two clamp ifs in block 3 only; avoid more declaration-order edits, which have had no effect.\ndeclaration-order and separate-variable variants of the 2nd/3rd clamp blocks\nno improvement; best remains 50 (register-only diffs)",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797417918.550643,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "3260e4b1a45d317d95e7f9fb37e07e19522cf94000654185526280929bb81c24:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a0b3f9f8f643f7bc42ee9f11d0822b4077a7b95937a45ad822652e7342ef183c"
+ },
+ {
+  "function": "func_800A9010",
+  "text": "claude-haiku-5-5-3 (session 3, low effort): still not matched. Saved best stays 50 (99.7%). Tried this session: (1) try_local_repairs compare on revision 2b2645af252f954cf117: extern s8 for D_801295E0 gives 250; a separate f32 temp for block 2 gives 1625; declaring var_fv1 at the top gives 50 (unchanged). (2) Swapped the clamp order in block 2 (`> 288` check before `< 2` check): score 75 (worse). Remaining diff: float register allocation in block 2 (target cvt.s.w into $f2, 288.0f constant in $f0; ours swapped). Next step: keep the saved 50 and try writing block 2 as a separate `f32 var_fv1_3` with the 2.0f clamp inside an else branch, not as a swapped-order rewrite.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797418891.258886,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "3260e4b1a45d317d95e7f9fb37e07e19522cf94000654185526280929bb81c24:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a0b3f9f8f643f7bc42ee9f11d0822b4077a7b95937a45ad822652e7342ef183c"
  }
 ]
