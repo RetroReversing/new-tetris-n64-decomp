@@ -34,11 +34,10 @@ void func_8006F39C(void *arg0)
   temp_a3 = ((*((s16 *) (((s8 *) arg0) + 2))) + (*((s16 *) (((s8 *) arg0) + 8)))) - ((__repair_record_D_8011FC10 *) D_8011FC10)->field_10;
   *((s16 *) (p18 + 0)) = (s16) (temp_a2 - temp_t1);
   *((s16 *) (p18 + 2)) = (s16) (temp_a3 - temp_t1);
-  *((s16 *) (p18 + 0xC)) = (s16) (temp_a3 - temp_t1);
-  *((s16 *) (p18 + 0xA)) = (s16) (temp_a2 + temp_t1);
+  *((s16 *) (p18 + 0xA)) = (s16) (temp_a2 + temp_t1); *((s16 *) (p18 + 0xC)) = (s16) (temp_a3 - temp_t1);
   *((s16 *) (p18 + 0x14)) = (s16) (temp_a2 - temp_t1);
   *((s16 *) (p18 + 0x16)) = (s16) (temp_a3 + temp_t1);
- do { *((s16 *) (p18 + 0x1E)) = (s16) (temp_a2 + temp_t1); *((s16 *) (p18 + 0x20)) = (s16) (temp_a3 + temp_t1); temp_t2 = ((__repair_record_D_8011FC10 *) D_8011FC10)->field_2; temp_t3 = temp_t2 >> 7; temp_t4 = (((u32) (temp_a2 * temp_t2)) >> 0xE) + ((__repair_record_D_8011FC10 *) D_8011FC10)->field_12; temp_t5 = (((u32) (temp_a3 * temp_t2)) >> 0xE) + ((__repair_record_D_8011FC10 *) D_8011FC10)->field_14; } while (0);
+ *((s16 *) (p18 + 0x1E)) = (s16) (temp_a2 + temp_t1); *((s16 *) (p18 + 0x20)) = (s16) (temp_a3 + temp_t1); temp_t2 = ((__repair_record_D_8011FC10 *) D_8011FC10)->field_2; temp_t3 = temp_t2 >> 7; temp_t4 = (((u32) (temp_a2 * temp_t2)) >> 0xE) + ((__repair_record_D_8011FC10 *) D_8011FC10)->field_12; temp_t5 = (((u32) (temp_a3 * temp_t2)) >> 0xE) + ((__repair_record_D_8011FC10 *) D_8011FC10)->field_14;
   *((s16 *) (p18 + 6)) = (s16) (temp_t4 - temp_t3);
   *((s16 *) (p18 + 8)) = (s16) (temp_t5 - temp_t3);
   *((s16 *) (p18 + 0x24)) = (s16) (temp_t4 + temp_t3);

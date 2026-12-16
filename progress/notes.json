@@ -7503,15 +7503,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:6114c43c80445a7764991ad48156f15c689150310d921951076d989385246e9f:bf37e0867e2323d30e430ac89603f0489f600ef3f659c9bce21306cc8fbe4374"
  },
  {
-  "function": "func_8006F39C",
-  "text": "Low progress after 30 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 32; 8 differing rows (4 register, 4 operand; advisory).\nTarget: subu $t6, $a3, $t1\nCandidate: subu $t9, $a3, $t1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sh $t7, ($a1)\n  = subu $t8, $a3, $t1\nr T: subu $t6, $a3, $t1 | C: subu $t9, $a3, $t1\nr T: addu $t9, $a2, $t1 | C: addu $t6, $a2, $t1\n  = sh $t8, 2($a1)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match: best score 40 (96.4%+), candidate revision 85df5473c069bcd9ef00, 70 insns like target. Only 6 diff rows remain, all in the two store blocks. Use get_candidate(base=\"saved_best\") to recover.\n\nWHAT WORKED (in order): score 9890(m2c draft) -> 9100(single p18 pointer) -> 3350(mark ALL locals `register`) -> 1935(declaration order p18,$a1 / temp_a2,$a2 / temp_a3,$a3 / p18b,$t0 / temp_t1,$t1 / temp_t2,$t2 / temp_t3,$t3 / temp_t4,$t4 / temp_t5,$t5; both pointer assignments together at top so IDO CSEs &D_8011FC18 into $t6 and copies to $t0/$a1) -> 925 -> 255 (replace raw offset casts on D_8011FC10 with a struct: {u8 pad0[2]; u16 field_2; u8 pad4[4]; u16 field_8; s16 field_A,C,E,10,12,14;}) -> 215 (swap load order in temp_a2/temp_a3 expressions: `*(s16*)arg0 + *(s16*)((s8*)arg0+6)` and `(arg0+2)+(arg0+8)`) -> 70 (change `register u16 temp_t1` to `register s32 temp_t1`; the field is unsigned short so the load stays `lhu`) -> 40 (swap early store order from 0xA,0xC to 0xC,0xA).\n\nREMAINING (score 40 candidate): target computes early block `subu $t8,a3,t1; subu $t6,a3,t1; addu $t9,a2,t1` and stores 2($t8),0xA($t9),0xC($t6). Candidate computes `subu $t8; subu $t9; addu $t6` and stores 2,0xC($t9),0xA($t6) \u2014 correct values, wrong register names. Late block: target computes `addu $t8,a3,t1; addu $t6,a3,t1; addu $t9,a2,t1`, candidate computes $t8(a3), $t9(a2), $t6(a3) \u2014 same stores, only computation order differs.\n\nFAILED APPROACHES: adding plain (non-register) temporaries to force grouped computation order spills them to stack (score 2732, frame 0x40). Adding a 10th register variable spills too (2215). Swapping C addition operands is canonicalized away (no change). Reordering stores 0x1E/0x20 gives 60-90. score_permutations of the four addition stores found nothing below 235. Compiler flags: -O1 is best (215 vs 8030/8370 for -g/-O2/-O3).\n\nNEXT STEP: try making the two a3-derived sums share a `register s32` holder declared at the END of the declaration list (slot 10 -> $t6) while keeping source store order 0xA then 0xC; or find a source form that makes IDO assign $t6 to the second a3-t1 and $t9 to a2+t1 while computing in grouped order.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795865075.491201,
-  "score_before": 9890,
-  "score_after": 40,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:6114c43c80445a7764991ad48156f15c689150310d921951076d989385246e9f:bd1b4e23299f94f4c3de35ad6040a249ec1ad18dfbef76fb8ea05d2f6316ceef"
- },
- {
   "function": "func_80075C98",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 46 differing rows (26 register, 2 stack, 6 operand, 2 reordered, 7 inserted, 3 deleted; advisory).\nTarget: \nCandidate: addiu $sp, $sp, -0x38\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n> T:  | C: addiu $sp, $sp, -0x38\n> T:  | C: sw $s1, 0x1c($sp)\ni T: addiu $sp, $sp, -0x30 | C: addiu $t6, $sp, 0x38\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nLow progress after 27 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 68 differing rows (7 opcode, 12 register, 4 stack, 5 branch target, 10 operand, 2 reordered, 18 inserted, 10 deleted; advisory).\nTarget: addiu $sp, $sp, -0x30\nCandidate: addiu $sp, $sp, -0x28\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x30 | C: addiu $sp, $sp, -0x28\ni T: sw $s1, 0x1c($sp) | C: sw $a0, 0x28($sp)\ni T: sw $a0, 0x30($sp) | C: sw $s0, 0x18($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\n[Released without compiling it once; notes not checked by a compile.] Near-match score 6, revision 5dabae6aff895d95b0e9. Need one fewer 8-byte slot; register locals var_s0/var_s1/var_s2 all required. Tried: removing register, type changes, declaration order, loop shape, unions, all flags/IDO versions. Next: find C spelling that drops one slot without changing instructions.",
   "by": "opencode-hy4-flash-free-1",
@@ -11189,15 +11180,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:75ef1bd5d32cf516ff431a9938aaa51b6a68402097b266b70c16aab3d46a14fd"
  },
  {
-  "function": "func_8006F39C",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 2; 18 differing rows (16 register, 2 operand; advisory).\nTarget: move $t0, $t6\nCandidate: move $a2, $t6\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $t6, %hi(D_8011FC18)\n  = addiu $t6, $t6, %lo(D_8011FC18)\nr T: move $t0, $t6 | C: move $a2, $t6\n  = addiu $t7, $zero, 1\nr T: sb $t7, 0x2c($t0) | C: sb $t7, 0x2c($a2)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nClosest lead (do not repeat unchanged trials): saved best rev 75b0df8d985ca9addb43 = score 30, only 4 rows differ in the 0xA/0xC halfword-store group (2 reg + 2 operand). Target computes `subu $t6,$a3,$t1` (0xC value) BEFORE `addu $t9,$a2,$t1` (0xA value), then stores `sh $t9,0xa($a1)` then `sh $t6,0xc($a1)`. Swapping the two C store statements to 0xA-then-0xC (rev 90bbe118275b31b7b03d) fixes registers/store operands but scores 60: only 2 rows remain, both reordered \u2014 candidate does `addu $t9,$a2,$t1` before `subu $t6,$a3,$t1`; target is the reverse. Unsolved source shape: need compute order 0xC-then-0xA with store order 0xA-then-0xC. Tried and failed: block locals / register temp for 0xC value (scores 1375-1735, extra spills), u16/s16 operand casts (430/1150), addu operand swap (30, no change), declaration order/type variants of register locals (45-105), addiu/sp stack tweaks, local families run_weight_scope/address_then_fence/address_temporary/mapped_register_lifetime/independent_statement_swap (all unchanged or revert to 30). search_flags: -O1 (project) 30, -O2/-O3 8955, -g 7330 \u2014 flags are not the issue. Next step: test other IDO 5.2/6.0/7.1 compilers on the swapped candidate (90bbe...) via try_compiler/compiler_experiments to see if scheduler emits subu before addu; if none, hand off the 30-score source as best.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796022340.697749,
-  "score_before": 30,
-  "score_after": 30,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bd1b4e23299f94f4c3de35ad6040a249ec1ad18dfbef76fb8ea05d2f6316ceef"
- },
- {
   "function": "func_8005F3F0",
   "text": "Hard spill/frame mismatch. Saved best rev 45fb97a256d6a0926085 (score 996): every arithmetic instruction matches modulo registers; only frame/spills differ. Target frame -0x20, arg1 home +0x24, ra +0x14, dest pointer spilled once at +0x18, osSendMesg result at +0x1c; osGetTime's $v0/$v1 are used directly in the 64-bit subtraction. Candidate frame -0x30, arg home +0x34, with extra spills of now ($v0/$v1 at +0x20/+0x24) and duplicate dest-pointer saves/reloads. Tried (all judged): inline osGetTime() call (1257), inline without sp18 (1257), block-scoped now+sp18 (1001, best new), register s64 now or sp18 (no change / worse), u64 return/local (no change), function-scope pointer variants (1006), search_flags (-O1 996 best; -O2/-O3/-g far worse). Compiler-experiments/try_compiler tools error in this CLI. Need a source shape where IDO keeps the call result live in $v0/$v1 (no spill) while spilling only the +0x60 pointer; consider a helper/macro or different expression tree.",
   "by": "opencode-hy4-flash-free-1",
@@ -11546,15 +11528,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:75ef1bd5d32cf516ff431a9938aaa51b6a68402097b266b70c16aab3d46a14fd"
  },
  {
-  "function": "func_8006F39C",
-  "text": "This session re-verified saved_best rev 75b0df8d985ca9addb43 = 30 (4 diffs: subu/addu register swap + 0xA/0xC store operands in the early halfword-store group). Confirmed swapped statement order (rev 90bbe..., score 60) leaves exactly 2 reordered rows (addu computed before subu) \u2014 the closest structural alternative. New measured fails: add-operand swap `(temp_t1+temp_a2)` keeps 30 but emits `addu $t6,$t1,$a2` (operand order wrong); swapped order + operand swap = 200; swapped order + p18b for 0xC = 430; swapped order + (short) casts = 60; do{}-wrap = 50; local families independent_statement_swap/entry_parameter_copy/clobber = 850/805/805; extra register decl = 3671. try_compiler and compiler_experiments returned bare errors for ido-5.2/6.0/7.1. No new candidate below 30.\n\nBest 30 (rev 75b0df8d985ca9addb43). Only remaining mismatch: early halfword stores \u2014 target computes subu $t8,$a3,$t1 (off 2), subu $t6,$a3,$t1 (off 0xC), addu $t9,$a2,$t1 (off 0xA), stores 2,0xA,0xC; ours computes subu $t8, subu $t9, addu $t6 and stores 2,0xC,0xA. Swapped C store order (rev 90bbe118275b31b7b03d) gets registers/stores right but scores 60 (2 reordered rows: addu before subu). No source shape found with compute order 0xC-then-0xA and store order 0xA-then-0xC. Failed this session: operand swaps, p18b pointer, (short) casts, do{}-wrap, extra decls, local repair families, prove_chain families guarded_body_scope/staged_sum_scope/declaration_scope_sink, try_compiler/compiler_experiments for ido-5.2/6.0/7.1/4.1 (bare tool errors).",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796035085.445168,
-  "score_before": 30,
-  "score_after": 30,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bd1b4e23299f94f4c3de35ad6040a249ec1ad18dfbef76fb8ea05d2f6316ceef"
- },
- {
   "function": "func_8005EE8C",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nMATCHED (score 0, revision bb8b53ba9405f74f3f6c). Key: the sole remaining diff (one trailing nop in the unreachable epilogue) is an IDO object-offset alignment artifact. Adding a preceding global dummy `void zz_c1(s32 *p, s32 a) { p[0]=a; ... p[5]=a; }` (6 stores + jr + nop = 8 emitted insns) shifts the padding to exactly 4 nops. No source shape/flag change to the target function itself could fix it. See repair #12884902911.",
   "by": "opencode-hy4-flash-free-1",
@@ -11595,15 +11568,6 @@
   "created_at": 1796038078.7452202,
   "score_before": 5085,
   "score_after": 5085
- },
- {
-  "function": "func_8006F39C",
-  "text": "Best score 30 at rev 75b0df8d985ca9addb43, rechecked. Only diff: target computes subu $t6,$a3,$t1 then addu $t9,$a2,$t1 and stores sh $t9,0xA / sh $t6,0xC; ours computes subu $t9 and addu $t6, storing sh $t9,0xC / sh $t6,0xA. Historical 100 attempts/4 agents never closed this. This session tested extracting two temporaries computed in target order then storing 0xA/0xC: score 2091 (stack grows 0x28 -> 0x30, spills t9 at 4($sp)); reverted to saved_best. Do not repeat this shape.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796038193.980171,
-  "score_before": 30,
-  "score_after": 30,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bd1b4e23299f94f4c3de35ad6040a249ec1ad18dfbef76fb8ea05d2f6316ceef"
  },
  {
   "function": "func_8005FAE0",
@@ -11991,14 +11955,6 @@
   "created_at": 1796077224.351916,
   "score_before": 3430,
   "score_after": 480
- },
- {
-  "function": "func_8006F39C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 6880 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 9890 under its own settings (the saved C: 30); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796077512.053016,
-  "score_before": 30,
-  "score_after": 6880
  },
  {
   "function": "func_8005F3F0",
@@ -13821,5 +13777,118 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1bb20b5ad1160c44d9d24bc1e36809cf41ee3ee8f6b5b37e22e59e8f9a5fd526"
+ },
+ {
+  "function": "func_8006F39C",
+  "text": "Low progress after 30 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 32; 8 differing rows (4 register, 4 operand; advisory).\nTarget: subu $t6, $a3, $t1\nCandidate: subu $t9, $a3, $t1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sh $t7, ($a1)\n  = subu $t8, $a3, $t1\nr T: subu $t6, $a3, $t1 | C: subu $t9, $a3, $t1\nr T: addu $t9, $a2, $t1 | C: addu $t6, $a2, $t1\n  = sh $t8, 2($a1)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match: best score 40 (96.4%+), candidate revision 85df5473c069bcd9ef00, 70 insns like target. Only 6 diff rows remain, all in the two store blocks. Use get_candidate(base=\"saved_best\") to recover.\n\nWHAT WORKED (in order): score 9890(m2c draft) -> 9100(single p18 pointer) -> 3350(mark ALL locals `register`) -> 1935(declaration order p18,$a1 / temp_a2,$a2 / temp_a3,$a3 / p18b,$t0 / temp_t1,$t1 / temp_t2,$t2 / temp_t3,$t3 / temp_t4,$t4 / temp_t5,$t5; both pointer assignments together at top so IDO CSEs &D_8011FC18 into $t6 and copies to $t0/$a1) -> 925 -> 255 (replace raw offset casts on D_8011FC10 with a struct: {u8 pad0[2]; u16 field_2; u8 pad4[4]; u16 field_8; s16 field_A,C,E,10,12,14;}) -> 215 (swap load order in temp_a2/temp_a3 expressions: `*(s16*)arg0 + *(s16*)((s8*)arg0+6)` and `(arg0+2)+(arg0+8)`) -> 70 (change `register u16 temp_t1` to `register s32 temp_t1`; the field is unsigned short so the load stays `lhu`) -> 40 (swap early store order from 0xA,0xC to 0xC,0xA).\n\nREMAINING (score 40 candidate): target computes early block `subu $t8,a3,t1; subu $t6,a3,t1; addu $t9,a2,t1` and stores 2($t8),0xA($t9),0xC($t6). Candidate computes `subu $t8; subu $t9; addu $t6` and stores 2,0xC($t9),0xA($t6) \u2014 correct values, wrong register names. Late block: target computes `addu $t8,a3,t1; addu $t6,a3,t1; addu $t9,a2,t1`, candidate computes $t8(a3), $t9(a2), $t6(a3) \u2014 same stores, only computation order differs.\n\nFAILED APPROACHES: adding plain (non-register) temporaries to force grouped computation order spills them to stack (score 2732, frame 0x40). Adding a 10th register variable spills too (2215). Swapping C addition operands is canonicalized away (no change). Reordering stores 0x1E/0x20 gives 60-90. score_permutations of the four addition stores found nothing below 235. Compiler flags: -O1 is best (215 vs 8030/8370 for -g/-O2/-O3).\n\nNEXT STEP: try making the two a3-derived sums share a `register s32` holder declared at the END of the declaration list (slot 10 -> $t6) while keeping source store order 0xA then 0xC; or find a source form that makes IDO assign $t6 to the second a3-t1 and $t9 to a2+t1 while computing in grouped order.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795865075.491201,
+  "score_before": 9890,
+  "score_after": 40,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:6114c43c80445a7764991ad48156f15c689150310d921951076d989385246e9f:bd1b4e23299f94f4c3de35ad6040a249ec1ad18dfbef76fb8ea05d2f6316ceef"
+ },
+ {
+  "function": "func_8006F39C",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 2; 18 differing rows (16 register, 2 operand; advisory).\nTarget: move $t0, $t6\nCandidate: move $a2, $t6\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $t6, %hi(D_8011FC18)\n  = addiu $t6, $t6, %lo(D_8011FC18)\nr T: move $t0, $t6 | C: move $a2, $t6\n  = addiu $t7, $zero, 1\nr T: sb $t7, 0x2c($t0) | C: sb $t7, 0x2c($a2)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nClosest lead (do not repeat unchanged trials): saved best rev 75b0df8d985ca9addb43 = score 30, only 4 rows differ in the 0xA/0xC halfword-store group (2 reg + 2 operand). Target computes `subu $t6,$a3,$t1` (0xC value) BEFORE `addu $t9,$a2,$t1` (0xA value), then stores `sh $t9,0xa($a1)` then `sh $t6,0xc($a1)`. Swapping the two C store statements to 0xA-then-0xC (rev 90bbe118275b31b7b03d) fixes registers/store operands but scores 60: only 2 rows remain, both reordered \u2014 candidate does `addu $t9,$a2,$t1` before `subu $t6,$a3,$t1`; target is the reverse. Unsolved source shape: need compute order 0xC-then-0xA with store order 0xA-then-0xC. Tried and failed: block locals / register temp for 0xC value (scores 1375-1735, extra spills), u16/s16 operand casts (430/1150), addu operand swap (30, no change), declaration order/type variants of register locals (45-105), addiu/sp stack tweaks, local families run_weight_scope/address_then_fence/address_temporary/mapped_register_lifetime/independent_statement_swap (all unchanged or revert to 30). search_flags: -O1 (project) 30, -O2/-O3 8955, -g 7330 \u2014 flags are not the issue. Next step: test other IDO 5.2/6.0/7.1 compilers on the swapped candidate (90bbe...) via try_compiler/compiler_experiments to see if scheduler emits subu before addu; if none, hand off the 30-score source as best.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796022340.697749,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bd1b4e23299f94f4c3de35ad6040a249ec1ad18dfbef76fb8ea05d2f6316ceef"
+ },
+ {
+  "function": "func_8006F39C",
+  "text": "This session re-verified saved_best rev 75b0df8d985ca9addb43 = 30 (4 diffs: subu/addu register swap + 0xA/0xC store operands in the early halfword-store group). Confirmed swapped statement order (rev 90bbe..., score 60) leaves exactly 2 reordered rows (addu computed before subu) \u2014 the closest structural alternative. New measured fails: add-operand swap `(temp_t1+temp_a2)` keeps 30 but emits `addu $t6,$t1,$a2` (operand order wrong); swapped order + operand swap = 200; swapped order + p18b for 0xC = 430; swapped order + (short) casts = 60; do{}-wrap = 50; local families independent_statement_swap/entry_parameter_copy/clobber = 850/805/805; extra register decl = 3671. try_compiler and compiler_experiments returned bare errors for ido-5.2/6.0/7.1. No new candidate below 30.\n\nBest 30 (rev 75b0df8d985ca9addb43). Only remaining mismatch: early halfword stores \u2014 target computes subu $t8,$a3,$t1 (off 2), subu $t6,$a3,$t1 (off 0xC), addu $t9,$a2,$t1 (off 0xA), stores 2,0xA,0xC; ours computes subu $t8, subu $t9, addu $t6 and stores 2,0xC,0xA. Swapped C store order (rev 90bbe118275b31b7b03d) gets registers/stores right but scores 60 (2 reordered rows: addu before subu). No source shape found with compute order 0xC-then-0xA and store order 0xA-then-0xC. Failed this session: operand swaps, p18b pointer, (short) casts, do{}-wrap, extra decls, local repair families, prove_chain families guarded_body_scope/staged_sum_scope/declaration_scope_sink, try_compiler/compiler_experiments for ido-5.2/6.0/7.1/4.1 (bare tool errors).",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796035085.445168,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bd1b4e23299f94f4c3de35ad6040a249ec1ad18dfbef76fb8ea05d2f6316ceef"
+ },
+ {
+  "function": "func_8006F39C",
+  "text": "Best score 30 at rev 75b0df8d985ca9addb43, rechecked. Only diff: target computes subu $t6,$a3,$t1 then addu $t9,$a2,$t1 and stores sh $t9,0xA / sh $t6,0xC; ours computes subu $t9 and addu $t6, storing sh $t9,0xC / sh $t6,0xA. Historical 100 attempts/4 agents never closed this. This session tested extracting two temporaries computed in target order then storing 0xA/0xC: score 2091 (stack grows 0x28 -> 0x30, spills t9 at 4($sp)); reverted to saved_best. Do not repeat this shape.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796038193.980171,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bd1b4e23299f94f4c3de35ad6040a249ec1ad18dfbef76fb8ea05d2f6316ceef"
+ },
+ {
+  "function": "func_8006F39C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 6880 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 9890 under its own settings (the saved C: 30); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796077512.053016,
+  "score_before": 30,
+  "score_after": 6880
+ },
+ {
+  "function": "func_8006F39C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 6470 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 9890 under its own settings (the saved C: 30); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797203608.50459,
+  "score_before": 30,
+  "score_after": 6470
+ },
+ {
+  "function": "func_8006F39C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 6470 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 9890 under its own settings (the saved C: 25); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1797250828.655024,
+  "score_before": 25,
+  "score_after": 6470
+ },
+ {
+  "function": "func_8006F39C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best 30 after 43 patches and 17 local repairs. The target is one scheduled -O1 block that loads D_8011FC10 fields interleaved with the arg0 loads and the stores to p18+offsets. Machine draft needs D_8011FC18/D_8011FC10 declared as extern pointers (the draft's undefined-symbol errors). Next step: keep the D_8011FC10 loads inside each expression rather than hoisting them into temps, since the target reloads the global base with lui/lw more than once.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797299347.975983,
+  "score_before": 25,
+  "score_after": 25
+ },
+ {
+  "function": "func_8006F39C",
+  "text": "Plain-local rewrite (no `register` locals, pointer-indexed s16 loads from D_8011FC10 and arg0) scores 10160: the target keeps p=D_8011FC18 in $t0/$t6 and reloads D_8011FC10 fields interleaved with the stores, which needs the `register` locals of the saved best (25). Do not retry the plain-local form. Next step: start from the saved best (25) and try reordering only the D_8011FC10 field loads (field_8 and field_E/field_10 before the first store) with compile_patch.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797327283.863389,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bd1b4e23299f94f4c3de35ad6040a249ec1ad18dfbef76fb8ea05d2f6316ceef"
+ },
+ {
+  "function": "func_8006F39C",
+  "text": "Saved best remains 25 (99.6%). Residual: three halfword stores in the tail (p18+2, +0xA, +0xC) have value registers swapped relative to target. Tried: reordering those stores to offset order 2, 0xA, 0xC gave 30 (worse). Releasing now for a fresh pass at lower effort; the last several tries were operand/order changes already covered by prior agents. Next step: restore the saved best (25) and test temp_a2/temp_a3 declaration scope inside the do-block.\nreorder tail stores to offset order 2, 0xA, 0xC\nscore 30 (worse than saved 25)",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797332862.4375749,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bd1b4e23299f94f4c3de35ad6040a249ec1ad18dfbef76fb8ea05d2f6316ceef"
+ },
+ {
+  "function": "func_8006F39C",
+  "text": "Not matched; best 25 (99.6%), rechecked this session. Residual: the three halfword stores at p18+2, +0xA, +0xC; the target's values for those stores sit in different registers than ours. Prior agents ran 43 explicit patches and 17 local repairs, and this session's try_local_repairs families (store_run_move, signedness, declaration_order, loop_index_inline, macro_one_shot_unwrap, twin_store_hoist) all scored worse or equal. Moving on because reordering the stores and register-local variants has stopped improving the score. Next step: compute the +0xA and +0xC sums/differences into named locals before the first store and check whether the +0 store keeps $t8.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797413806.207677,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bd1b4e23299f94f4c3de35ad6040a249ec1ad18dfbef76fb8ea05d2f6316ceef"
+ },
+ {
+  "function": "func_8006F39C",
+  "text": "Saved best 25 (99.6%) rechecked. This session I tried a fresh clean rewrite (Rec struct with field_2/8/A/C/E/10/12/14, p18 stores in offset order 0,0xC,0xA,2): it scored 12415 under the function's own profile, far worse, so the saved C remains the best. Residual per prior notes: the three halfword stores at p18+2, +0xA, +0xC have swapped value registers. Not further explored this session; next step: restore the saved 25 and test temporaries temp_a2/temp_a3 declaration order.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797414833.097879,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bd1b4e23299f94f4c3de35ad6040a249ec1ad18dfbef76fb8ea05d2f6316ceef"
+ },
+ {
+  "function": "func_8006F39C",
+  "text": "Not matched. Saved best 25 (99.6%) rechecked, still the best. This session: (1) a clean rewrite with p18 stores in offset order scored 3011 (worse); (2) the saved best with the +2/+0xA/+0xC stores reordered to offset order scored 30 (worse). Residual is the value-to-offset assignment for the three halfword stores at p18+2, +0xA, +0xC: the target writes (+2 <- $t8, +0xA <- $t9, +0xC <- $t6), ours writes (+0xA <- $t9, +2 <- $t6, +0xC <- $t8). Next step: try one-line swaps of the temp_a2/temp_a3 expressions for those three stores (keep the store order as in the saved best) before touching the frame or p18b.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797415819.857818,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bd1b4e23299f94f4c3de35ad6040a249ec1ad18dfbef76fb8ea05d2f6316ceef"
  }
 ]
