@@ -34,8 +34,8 @@ s32 func_80050E60(void *arg0, u8 arg1) {
     register u8 temp_s0;
     register u32 temp_s1;
     register s32 temp_s2;
-    register s32 var_s5;
     register u32 temp_s3;
+    register u32 temp_s4;
                          
 
     temp_s0 = func_80050CA8(arg0, arg1);
@@ -53,13 +53,9 @@ s32 func_80050E60(void *arg0, u8 arg1) {
         return (func_8005282C(D_8011EB2C[arg1] + 0x681C) == temp_s1) & 0xFF;
     case 2:
         temp_s2 = func_80050DB4(arg0);
-        temp_s1 = func_80050D08(arg0);
-        temp_s3 = func_8005282C(D_8011EB2C[arg1] + 0x681C);
-        var_s5 = temp_s3 >= M2C_FIELD(D_8011EB2C[arg1], u32 *, 0x6834);
-        if ((var_s5 != 0) || ((var_s5 = temp_s3 >= temp_s1, var_s5 != 0))) {
-            var_s5 = M2C_FIELD(D_8011EB2C[arg1], s32 *, 0x6818) == temp_s2;
-        }
-        return var_s5 & 0xFF;
+        temp_s3 = func_80050D08(arg0);
+        temp_s4 = func_8005282C(D_8011EB2C[arg1] + 0x681C);
+        return ((temp_s4 >= M2C_FIELD(D_8011EB2C[arg1], u32 *, 0x6834) || temp_s4 >= temp_s3) && M2C_FIELD(D_8011EB2C[arg1], s32 *, 0x6818) == temp_s2) & 0xFF;
     default:
         func_8004A5A0("invalid GameType", "game.c", 0x124);
         return 0;

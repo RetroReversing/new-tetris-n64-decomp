@@ -7954,15 +7954,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:68599093ae98ba2d10d687961177d089d2c177b65c3f8cd6ee1bbfec86b72ee9:c0899eb85200ac487a8e0960e2903b0e2e2e29d89b8aa3f0b8121cc8278f5ba0"
  },
  {
-  "function": "func_80050E60",
-  "text": "Progress: 10767 -> 2455 (78.1%). Key discoveries: (1) D_8011EB2C is `extern u8 *D_8011EB2C[]`; access as D_8011EB2C[arg1] \u2014 pointer is recomputed at each use, never kept in a local. (2) Six `register` locals map to s0..s5 IN DECLARATION ORDER; original order is temp_s0, temp_s1, temp_s2, temp_s3, temp_v0, var_s5. (3) One variable (var_s5) holds both the gametype byte and the final comparison result \u2014 do NOT declare a separate temp_s5. (4) A struct record view of arg0 (`Rec_func_80050E60_arg0` with u8 at 0x5 and 0xE4EC) improved 2475 -> 2455. (5) Frame 0x48 achieved with exactly these 6 register locals and no others. Remaining 60 diff rows: branch orientation `beq $s0,$at,0x68` vs `bne $s0,$at,0xa4`; pointer-temp register choices; `sltu $s5,$s4,$t8`/`xori` vs `sltu $at,...`; error-path ordering. Tried and worse: if/else restructure of s0 check (2515); branch_orientation not yet tried. Strong untested hypothesis: first condition of the branch-2 OR also assigns var_s5: `if ((var_s5 = temp_v0 >= M2C_FIELD(D_8011EB2C[arg1], u32 *, 0x6834)) || (var_s5 = temp_v0 >= temp_s3)) { var_s5 = ... == temp_s2; }` \u2014 target emits `sltu $s5;$xori $s5;$bnez $s5` for both comparisons.\n\nScore 2455 (78.1%), revision 89654de88a9a005d3721 saved best. Frame 0x48 and s0-s5 register assignment correct. Remaining: branch orientation at `if (temp_s0 != 0xFF) goto` (target beq vs candidate bne), pointer-temp registers, and branch-2 comparison emitting into $at instead of s5. Tried: if/else restructure (2515, worse), goto form (2455, best), try_local_repairs m2c_field_record_view (best), callee_parameter_width/temporary_hoist/allocation_lever/const_read (worse or equal).\ngoto block_15 form for temp_s0 check; separate var_s5 assignment only in second OR condition\nif/else restructure scored 2515 (worse); goto form scored 2455 (best); target still emits `sltu $s5,$s4,$t8; xori $s5,$s5,1; bnez $s5` while candidate emits `sltu $at,...; beqz $at`",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795886002.660222,
-  "score_before": 10227,
-  "score_after": 2455,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:68599093ae98ba2d10d687961177d089d2c177b65c3f8cd6ee1bbfec86b72ee9:788a9202e4647986460edb655ef3c0574a7ebd0ca2130a7d7320367627bbd751"
- },
- {
   "function": "func_800476F0",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 10 differing rows (1 register, 6 stack, 2 reordered, 1 inserted; advisory).\nTarget: addiu $sp, $sp, -0x38\nCandidate: addiu $sp, $sp, -0x40\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x38 | C: addiu $sp, $sp, -0x40\ns T: sw $a0, 0x38($sp) | C: sw $a0, 0x40($sp)\ns T: lbu $t6, 0x3b($sp) | C: lbu $t6, 0x43($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest saved: revision a5dfb5f7c8cf2040db79, score 165 (98.5%, 116 target vs 117 ours; only 4 diff rows). Key breakthroughs: (1) IDO 5.3 -O1 needs explicit `register` storage class on hot locals \u2014 `register u8 *p; register s32 i; register s32 ret;` in THAT declaration order gives s0=p, s1=i, s2=ret (plain locals gave 4568/4953, register gave 565). Declaration order controls s-register assignment. (2) The D_800CFB60 branches must use direct array indexing (`D_800E1F91 = D_800CFB60[arg0] - 4; ... D_800E1F98 = D_800CFB60[arg0];`) rather than a pointer local \u2014 using a pointer local expanded the frame; direct indexing took 540 -> 165. (3) D_800E1F95 must be extern u8 (not s8) to emit `addiu $t9,$zero,0xc3` rather than -0x3d. Remaining 4 rows: (a) `sb $t9,D_800E1F97` belongs in the jal delay slot; moving the source store after the call scored 1095 (wrong); (b) loop pointer add is `addu $s0,$s2,$t6` (ret first) but ours emits `addu $s0,$t6,$s2`; swapping `ret + i*0x18` to `i*0x18 + ret` had zero effect (score stayed 165); (c) one extra `sw $t5,0x28($sp)` spill of v; nested scope for v scored 171 but grew frame to -0x40. Next step: try a typed array pointer for the loop (`Entry *e = (Entry*)ret; p = (u8*)(e + i)`) to change add-operand order, and test `register s32 v` declared at function scope on the a5dfb5f7 baseline to remove the spill without changing the frame.",
   "by": "opencode-hy4-flash-free-1",
@@ -11226,15 +11217,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a3c5277428d1b95ae2d8d061fbc6aa8cae1afa23090b9f25138bd56a3e9b3503"
  },
  {
-  "function": "func_80050E60",
-  "text": "Best 254 (rev 185d332cedf5c92e3e7a): `switch (((Rec*)arg0)->mE4EC)` with case-2 comparisons assigned to a `register s32 var_s5`. Comparison codegen matches target exactly; mismatch is only register allocation: target uses s5 for BOTH the switch temp and the case-2 comparisons (frame 0x48, 6 saved regs s0..s5); candidate puts switch temp in s5 and var_s5 in s6 (frame 0x58, extra `sw $s6`). Tried and rejected: (1) `var_s5 = mE4EC; switch(var_s5)` \u2192 649, IDO emits `move $s6, $s5` copy; (2) non-register var_s5 \u2192 1294/1586, spills to stack; (3) no result variable, direct returns \u2192 1225, frame correct 0x48 but comparisons land in $at/$v0; (4) if-else chain \u2192 980, wrong branch polarity/order. Field-offset discovery: mE4EC at 0xE4EC compiles as `addiu $s5,$t9,0x7FFF; lbu $s5,0x64ED($s5)`.\nDirect-field switch + register var_s5 (254); named-var switch (649); non-register var (1294/1586); no-var direct returns (1225); if-else (980)\nOnly stack/frame and s5-vs-s6 allocation differ; comparison and switch codegen are otherwise exact",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796027589.357334,
-  "score_before": 649,
-  "score_after": 254,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:788a9202e4647986460edb655ef3c0574a7ebd0ca2130a7d7320367627bbd751"
- },
- {
   "function": "func_800476F0",
   "text": "Matched with: `D_800E1F98 = (i * 2) + 0x13; D_800E1F91 = D_800E1F98 - 0xF;` \u2014 no explicit local/mask. IDO store-forwards t5 and emits one `andi $t7,$t5,0xff`. A named `s32 v` local adds a dead `sw $t5,0x28($sp)`; an explicit `(v & 0xFF)` adds an extra `andi`.",
   "by": "opencode-hy4-flash-free-1",
@@ -14209,5 +14191,103 @@
   "score_before": 40,
   "score_after": 40,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:45d6b9d614193350f81e160e59fd76e39ddd53715716776dcd9d45de5e7de3bb"
+ },
+ {
+  "function": "func_80050E60",
+  "text": "Progress: 10767 -> 2455 (78.1%). Key discoveries: (1) D_8011EB2C is `extern u8 *D_8011EB2C[]`; access as D_8011EB2C[arg1] \u2014 pointer is recomputed at each use, never kept in a local. (2) Six `register` locals map to s0..s5 IN DECLARATION ORDER; original order is temp_s0, temp_s1, temp_s2, temp_s3, temp_v0, var_s5. (3) One variable (var_s5) holds both the gametype byte and the final comparison result \u2014 do NOT declare a separate temp_s5. (4) A struct record view of arg0 (`Rec_func_80050E60_arg0` with u8 at 0x5 and 0xE4EC) improved 2475 -> 2455. (5) Frame 0x48 achieved with exactly these 6 register locals and no others. Remaining 60 diff rows: branch orientation `beq $s0,$at,0x68` vs `bne $s0,$at,0xa4`; pointer-temp register choices; `sltu $s5,$s4,$t8`/`xori` vs `sltu $at,...`; error-path ordering. Tried and worse: if/else restructure of s0 check (2515); branch_orientation not yet tried. Strong untested hypothesis: first condition of the branch-2 OR also assigns var_s5: `if ((var_s5 = temp_v0 >= M2C_FIELD(D_8011EB2C[arg1], u32 *, 0x6834)) || (var_s5 = temp_v0 >= temp_s3)) { var_s5 = ... == temp_s2; }` \u2014 target emits `sltu $s5;$xori $s5;$bnez $s5` for both comparisons.\n\nScore 2455 (78.1%), revision 89654de88a9a005d3721 saved best. Frame 0x48 and s0-s5 register assignment correct. Remaining: branch orientation at `if (temp_s0 != 0xFF) goto` (target beq vs candidate bne), pointer-temp registers, and branch-2 comparison emitting into $at instead of s5. Tried: if/else restructure (2515, worse), goto form (2455, best), try_local_repairs m2c_field_record_view (best), callee_parameter_width/temporary_hoist/allocation_lever/const_read (worse or equal).\ngoto block_15 form for temp_s0 check; separate var_s5 assignment only in second OR condition\nif/else restructure scored 2515 (worse); goto form scored 2455 (best); target still emits `sltu $s5,$s4,$t8; xori $s5,$s5,1; bnez $s5` while candidate emits `sltu $at,...; beqz $at`",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795886002.660222,
+  "score_before": 10227,
+  "score_after": 2455,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:68599093ae98ba2d10d687961177d089d2c177b65c3f8cd6ee1bbfec86b72ee9:788a9202e4647986460edb655ef3c0574a7ebd0ca2130a7d7320367627bbd751"
+ },
+ {
+  "function": "func_80050E60",
+  "text": "Best 254 (rev 185d332cedf5c92e3e7a): `switch (((Rec*)arg0)->mE4EC)` with case-2 comparisons assigned to a `register s32 var_s5`. Comparison codegen matches target exactly; mismatch is only register allocation: target uses s5 for BOTH the switch temp and the case-2 comparisons (frame 0x48, 6 saved regs s0..s5); candidate puts switch temp in s5 and var_s5 in s6 (frame 0x58, extra `sw $s6`). Tried and rejected: (1) `var_s5 = mE4EC; switch(var_s5)` \u2192 649, IDO emits `move $s6, $s5` copy; (2) non-register var_s5 \u2192 1294/1586, spills to stack; (3) no result variable, direct returns \u2192 1225, frame correct 0x48 but comparisons land in $at/$v0; (4) if-else chain \u2192 980, wrong branch polarity/order. Field-offset discovery: mE4EC at 0xE4EC compiles as `addiu $s5,$t9,0x7FFF; lbu $s5,0x64ED($s5)`.\nDirect-field switch + register var_s5 (254); named-var switch (649); non-register var (1294/1586); no-var direct returns (1225); if-else (980)\nOnly stack/frame and s5-vs-s6 allocation differ; comparison and switch codegen are otherwise exact",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796027589.357334,
+  "score_before": 649,
+  "score_after": 254,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:788a9202e4647986460edb655ef3c0574a7ebd0ca2130a7d7320367627bbd751"
+ },
+ {
+  "function": "func_80050E60",
+  "text": "Best 50 (99.5%) is the source with register locals declared temp_s0, temp_s1, temp_s2, var_s5, temp_s3 and `*(u32 *)(D_8011EB2C[arg1] + 0x6834)` field reads. Only register allocation differs (10 rows): target is case 1 `move $s1,$v0` with its own temp, case 2 `move $s3,$v0` (temp_s1), `move $s4,$v0` (temp_s3), var_s5 in $s5. Tried this session: declaration orders temp_s0,temp_s1,temp_s2,temp_s3,var_s5 (55); temp_s0,temp_s2,temp_s1,temp_s3,var_s5 (70); a separate register local for case 1 (temp_a) before temp_s2 (254: the extra register forces the switch temp into $s6 and a bigger 0x58 frame). Target frame is 0x48 with s0..s5 saved, so the switch temp must share $s5 with var_s5. Next step: find a source form where the switch subject is held in the var_s5 register (e.g. assign the switch value to var_s5 before the switch) and keep temp_a for case 1.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797299482.680893,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:788a9202e4647986460edb655ef3c0574a7ebd0ca2130a7d7320367627bbd751"
+ },
+ {
+  "function": "func_80050E60",
+  "text": "Best this session: score 50, revision db0b781103c2c1fa0e93. Locals are temp_s0, temp_s1, temp_s2, var_s5, temp_s3 in that declaration order, with `*(u32 *)(D_8011EB2C[arg1] + 0x6834)` and `*(s32 *)(D_8011EB2C[arg1] + 0x6818)` reads. Only 10 register rows differ. The target has case 1 `move $s1,$v0` (its own temp). Case 2 has `move $s3,$v0` for func_80050D08, `move $s4,$v0` for func_8005282C, with var_s5 in $s5 and the switch temp in $s5. Tried: order temp_s0,temp_s2,temp_s1,temp_s3,var_s5 (70); separate case-1 temp declared before temp_s2 (254, adds a 6th saved register and shifts the frame to 0x58). Next step: keep the 5-local set and try to make the switch temp share $s5 with var_s5. Use try_local_repairs on db0b781103c2c1fa0e93 with families scratch_role_reuse and parameter_carriers.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797327191.5317178,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:788a9202e4647986460edb655ef3c0574a7ebd0ca2130a7d7320367627bbd751"
+ },
+ {
+  "function": "func_80050E60",
+  "text": "Best is 50 (99.5%, revision 3609bc4c76086896c30d): the saved C with declaration order temp_s0, temp_s1, temp_s2, var_s5, temp_s3 and `*(u32 *)(D_8011EB2C[arg1] + 0x6834)` reads. Only 10 register rows differ. Target: func_80050D08 result is in $s3, func_8005282C result in $s4, var_s5 in $s5. Tried this session: declaration order temp_s0, temp_s2, temp_s3, temp_s1, var_s5 gave 65 (the func_80050D08 result moved to $s3, so the rest shifted). Earlier order temp_s0,temp_s1,temp_s2,temp_s3,var_s5 gave 55. Next step: keep temp_s1 for func_80050D08 but bind the func_8005282C result in the case-2 branch to a fresh local declared last, so it lands in $s4.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797333880.897354,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:788a9202e4647986460edb655ef3c0574a7ebd0ca2130a7d7320367627bbd751"
+ },
+ {
+  "function": "func_80050E60",
+  "text": "Not matched; best stays 50 (revision 3609bc4c76086896c30d). Remaining diff is 10 register rows in case 2: target keeps func_80050D08 result in $s3 and func_8005282C result in $s4, var_s5 in $s5; ours puts D08 result in $s1. Tried this session: separate temp_s4 for the func_8005282C result -> 309 (adds an s6 save and stack 0x58 vs 0x48); target saves only s1-s5 (no s6), so do not add a fifth callee-saved local. Next step: keep 5 s-locals and change only which local receives the D08 result in case 2 (reuse temp_s1 for the 8005282C result instead).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797390770.370816,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:788a9202e4647986460edb655ef3c0574a7ebd0ca2130a7d7320367627bbd751"
+ },
+ {
+  "function": "func_80050E60",
+  "text": "Not matched; saved best remains 50 (decl order temp_s0, temp_s1, temp_s2, var_s5, temp_s3). This session tried: decl order temp_s0, temp_s2, temp_s1, temp_s3, var_s5 -> 70; decl order temp_s0, temp_s2, temp_s3, var_s5, temp_s1 -> 70 (different diff: D08 result lands in $s4). Declaration-order permutations alone do not reach 0; the 10 residual rows are all register-allocation of the three call results (D08, 8005282C, DB4) against var_s5. Next step: change the case-2 statement structure (e.g. compute the three call results into locals in a different statement order, or nest the second comparison as a separate if) rather than more declaration permutations.\ndeclaration-order permutations of temp_s1/temp_s2/temp_s3/var_s5\n70 or 65 (worse than 50)",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797392141.372319,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:788a9202e4647986460edb655ef3c0574a7ebd0ca2130a7d7320367627bbd751"
+ },
+ {
+  "function": "func_80050E60",
+  "text": "claude-haiku-5-5-3: saved best (score 50) kept. This session: restructuring the case-2 `||` into two `if`s (rev 92b51f23) scored 55, worse. Target mapping (from the asm): temp_s3 (func_8005282C result) in $s4, temp_s1 (func_80050D08 result) in $s3, var_s5 in $s5, temp_s2 in $s2. Ours puts temp_s1 in $s1, so the remaining 9 rows are all the one register choice for temp_s1. Next step: find a declaration or first-use order that gives temp_s1 the $s3 slot while keeping var_s5 in $s5 (the two `register` declarations that make temp_s0 $s0 may need to move with it).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797398139.342853,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:788a9202e4647986460edb655ef3c0574a7ebd0ca2130a7d7320367627bbd751"
+ },
+ {
+  "function": "func_80050E60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best stays at 50 (revision 35d206cf4af53af4b5d8). try_local_repairs (6 variants) this session: switch-case reordering 180/2050/685, s8->s32 and s8->int variants 250 or 50 (equal), no improvement. The only remaining rows are register allocation: target has `move $s3,$v0` for the func_8005282C result, ours `move $s1,$v0`. Next step: try declaring temp_s3 before temp_s1 (and keep var_s5 last) so the first call result lands in $s3, checking that the func_80050D08 result still takes $s1.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797413916.050891,
+  "score_before": 50,
+  "score_after": 50
+ },
+ {
+  "function": "func_80050E60",
+  "text": "Saved best 50 kept (rev 35d206cf4af53af4b5d8). Further tries, all worse: declaration reorder (65); a separate case-1 `register u32 temp_s4` local (314-319). The extra local pushes the frame to 0x58 with $s6 in use, while the target frame is 0x48 and uses only $s1-$s5. So a sixth register variable is wrong: the target's five live values must map to five variables, with the case-1 result sharing a register with another live value. Next step: the mismatch is only which of $s1..$s5 each value gets. Try ordering the declarations so the case-2 temp_s1 is declared first (it needs $s3 in target), and leave the case-1 path as in the saved C.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797414922.708502,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:788a9202e4647986460edb655ef3c0574a7ebd0ca2130a7d7320367627bbd751"
+ },
+ {
+  "function": "func_80050E60",
+  "text": "Not matched. Saved best 50 (rev 35d206cf4af53af4b5d8) stays best. This session: swapping the case-2 calls to call func_80050D08 before func_80050DB4 scored 75 (worse). The target calls func_80050DB4 first, so the original order in the saved C is correct. Remaining diffs are register allocation: target puts func_8005282C's result in $s3 and the DB4 result in $s2, while ours uses $s1/$s2/$s3 differently. Next step: keep the saved C call order and try declaring temp_s3 before temp_s1 (only one declaration swap; the earlier full declaration reorder scored 65).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797415889.662567,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:788a9202e4647986460edb655ef3c0574a7ebd0ca2130a7d7320367627bbd751"
  }
 ]
