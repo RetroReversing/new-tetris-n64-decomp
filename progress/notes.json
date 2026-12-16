@@ -7639,15 +7639,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:e1fa8af3ed06b6ed177f3ae1b4c8d547cd1cc77842d5b91cc2dc359aa5254f99:04d3c80e170f296637c4b5dd7c78147176b2dcb51c388839e609ef10bc042237"
  },
  {
-  "function": "func_80075FAC",
-  "text": "Best 415 (94.9%, 84 vs 82 insns), revision 7f3240196cc22d8b0492: clean for(i<0x18) for(j<0x10) loops; temp=(func_80060814()&0x1FFFFF)+0xFFF00000; temp+=((j<<24)+0x07000000)/24; p=arg0+(i<<6)+(j<<2); *(s32*)(p+0xC00)=(temp-*(s32*)p)/32; second store analogous with 0x02000000, offsets 0x600/0x1200. Only structural defect: two extra `sw` of the cell pointer to 0x18($sp) (IDO spills p before signed div-by-32), cascading register/reorder diffs and 4-byte branch offsets. Tried and failed: inline duplicate address expressions (595, 4 extra addu, no spill); s32* pointer array indexing (415, same spills); register pointer (644, frame 0x30); two pointer locals/scoped (736); hybrid (475, still spilled); declaration-order permutations (441/697/723); -mips2 (4746); ido-5.2/6.0 error. search_flags says project flags best. Twin func_800760F4 uses same loop/address idiom.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795871970.862537,
-  "score_before": 2662,
-  "score_after": 415,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:e1fa8af3ed06b6ed177f3ae1b4c8d547cd1cc77842d5b91cc2dc359aa5254f99:f9443b61056f96dcda017f41262add7dbc559e1f94a455ae0a01c0636dfd6b8a"
- },
- {
   "function": "func_80066ED4",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 3; 26 differing rows (16 register, 2 stack, 4 operand, 4 inserted; advisory).\nTarget: \nCandidate: sw $ra, 0x1c($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $a0, 0x28($sp)\n  = lw $t6, 0x28($sp)\n> T:  | C: sw $ra, 0x1c($sp)\ni T: sw $ra, 0x1c($sp) | C: sw $a1, 0x2c($sp)\ni T: sw $a1, 0x2c($sp) | C: sw $a2, 0x30($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 522 (87 insns vs 83 target). Only remaining difference is IDO register allocation: target keeps the table base in s0 and the re-indexed `p = base + m0A*2` in a temp t5 (only s0 saved), with arg0 staying in t6 across the two byte stores; our C with `register T *p` (or `register u8 *p`) puts p in s1 (extra sw/lw s1 and frame slot shifted to 0x14), plus one extra `lw $t8,0x28($sp)` per block before the second store. Tried and judged: no-register p (745/945/1189: p spills to 0x20 with extra reloads), inline recomputed expressions (1345), separate p1/p2 per branch (1189), integer `off` (945), `register s32 ret`/`register s32 idx` to occupy s1 (852/1033, introduced s2), register void*/u8*/T* variants (all 522), comma-expression stores (522, no change), search_flags (-O1 best, 522), try_compiler/compiler_experiments (tool errors), prove_chain 200 variants (no improvement). search_flags confirms project flags are optimal. Func_80066D8C is a 93%-similar sibling whose first block matches the target exactly; it is unmatched (569) and uses s1 for its return value.\nAll register/no-register/type/scope/flag variants listed in notes; best 522\nNo variant below 522; register p always lands in s1, non-register p always spills",
   "by": "opencode-hy4-flash-free-1",
@@ -11109,15 +11100,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:46f1c6d0816b73f145dc6de20f48a881074861d41c6cb2e663e28107eefbb23f"
  },
  {
-  "function": "func_80075FAC",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 18; 45 differing rows (39 register, 2 operand, 4 inserted; advisory).\nTarget: lw $t4, 0x20($sp)\nCandidate: lw $t3, 0x20($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $at, $zero, 0x18\n  = div $zero, $t0, $at\nr T: lw $t4, 0x20($sp) | C: lw $t3, 0x20($sp)\nr T: lw $t3, 0x28($sp) | C: lw $t5, 0x28($sp)\nr T: sll $t5, $t4, 6 | C: sll $t4, $t3, 6\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nSaved best = 55 (revision 8a60dafb87dd24160cc1), 82 insns, only 11 register-allocation diffs. Address expression MUST stay `((j<<2)+(arg0+(i<<6)))` (+0xC00/0x600/0x1200): changing operand order to `((arg0+(i<<6))+(j<<2))` breaks IDO CSE between the load and store address trees, adding 2 addu per half (score 395 first half, 595 both). `((s32*)(arg0+(i<<6)))[j+0x300]` array form also 595 (same duplicate addu). Loop-counter swap (j outer, i inner) = 69. temp2 hoist = 1925; dead counters = 1972. Twin func_800760F4 (matched) uses `arg0+(i<<6)+(j<<2)` and compiles CSE-free because each address is used once. Next step: try compiler/flags experiments (compiler_map / ido-7.1 / -O2) on saved-best C, or a single shared base pointer local with a type/store that avoids the extra sw to 0x18($sp).",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796024278.470628,
-  "score_before": 55,
-  "score_after": 55,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f9443b61056f96dcda017f41262add7dbc559e1f94a455ae0a01c0636dfd6b8a"
- },
- {
   "function": "func_80066ED4",
   "text": "Saved best 522 (revision 8aa3f24a7ee71ae8c793) uses `register u8 *base; register T *p;`, frame 0x28, 87 insns vs 83, 26 diffs (prologue order, s1 spill, p address operand order). Removing both `register` keywords: frame 0x20, base in t9, score 2111. Keeping `register` on base only: first 35 insns match, frame/prologue right, but p spilled to 0x20($sp) and `addu $t5,$t4,$s0` operand order reversed; score 745 (89 insns). Target twin func_80066D8C is 93% similar and has score 10; its source idiom is the likely key.",
   "by": "opencode-hy4-flash-free-1",
@@ -14415,5 +14397,76 @@
   "score_before": 52,
   "score_after": 52,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:62876fdbd8c9caf00f09ae2a585c11d5db3e4ef78cbf098ced8a5cf481d9caaa"
+ },
+ {
+  "function": "func_80075FAC",
+  "text": "Best 415 (94.9%, 84 vs 82 insns), revision 7f3240196cc22d8b0492: clean for(i<0x18) for(j<0x10) loops; temp=(func_80060814()&0x1FFFFF)+0xFFF00000; temp+=((j<<24)+0x07000000)/24; p=arg0+(i<<6)+(j<<2); *(s32*)(p+0xC00)=(temp-*(s32*)p)/32; second store analogous with 0x02000000, offsets 0x600/0x1200. Only structural defect: two extra `sw` of the cell pointer to 0x18($sp) (IDO spills p before signed div-by-32), cascading register/reorder diffs and 4-byte branch offsets. Tried and failed: inline duplicate address expressions (595, 4 extra addu, no spill); s32* pointer array indexing (415, same spills); register pointer (644, frame 0x30); two pointer locals/scoped (736); hybrid (475, still spilled); declaration-order permutations (441/697/723); -mips2 (4746); ido-5.2/6.0 error. search_flags says project flags best. Twin func_800760F4 uses same loop/address idiom.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795871970.862537,
+  "score_before": 2662,
+  "score_after": 415,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:e1fa8af3ed06b6ed177f3ae1b4c8d547cd1cc77842d5b91cc2dc359aa5254f99:f9443b61056f96dcda017f41262add7dbc559e1f94a455ae0a01c0636dfd6b8a"
+ },
+ {
+  "function": "func_80075FAC",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 18; 45 differing rows (39 register, 2 operand, 4 inserted; advisory).\nTarget: lw $t4, 0x20($sp)\nCandidate: lw $t3, 0x20($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $at, $zero, 0x18\n  = div $zero, $t0, $at\nr T: lw $t4, 0x20($sp) | C: lw $t3, 0x20($sp)\nr T: lw $t3, 0x28($sp) | C: lw $t5, 0x28($sp)\nr T: sll $t5, $t4, 6 | C: sll $t4, $t3, 6\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nSaved best = 55 (revision 8a60dafb87dd24160cc1), 82 insns, only 11 register-allocation diffs. Address expression MUST stay `((j<<2)+(arg0+(i<<6)))` (+0xC00/0x600/0x1200): changing operand order to `((arg0+(i<<6))+(j<<2))` breaks IDO CSE between the load and store address trees, adding 2 addu per half (score 395 first half, 595 both). `((s32*)(arg0+(i<<6)))[j+0x300]` array form also 595 (same duplicate addu). Loop-counter swap (j outer, i inner) = 69. temp2 hoist = 1925; dead counters = 1972. Twin func_800760F4 (matched) uses `arg0+(i<<6)+(j<<2)` and compiles CSE-free because each address is used once. Next step: try compiler/flags experiments (compiler_map / ido-7.1 / -O2) on saved-best C, or a single shared base pointer local with a type/store that avoids the extra sw to 0x18($sp).",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796024278.470628,
+  "score_before": 55,
+  "score_after": 55,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f9443b61056f96dcda017f41262add7dbc559e1f94a455ae0a01c0636dfd6b8a"
+ },
+ {
+  "function": "func_80075FAC",
+  "text": "Best saved C scores 55 (99.3%): only register allocation differs (82 insns, same instruction set). Tried this session, all worse: (1) a shared `p = arg0 + (i<<6) + (j<<2)` pointer with p[0x300]/p[0x480] indexing: 2120 (extra i/j reloads from the stack). (2) Base-first address `(arg0 + (i<<6)) + (j<<2)` written out in each store: 595. (3) Second `temp2` computed before the first store, both stores after: 3125 (the target interleaves the two temp computations with the stores). Next step: keep the saved 55 source and try try_local_repairs with the pointer_integer_phase_union family; the sll/addu order for the 0x1200 store (target `addu $t0,$t6,$t9`) is the first differing row.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797299386.478393,
+  "score_before": 55,
+  "score_after": 55,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f9443b61056f96dcda017f41262add7dbc559e1f94a455ae0a01c0636dfd6b8a"
+ },
+ {
+  "function": "func_80075FAC",
+  "text": "Not matched. Saved C scores 55 (99.3%) with register allocation the only difference. Tried this session: try_local_repairs on the saved revision (best 55, const-arg variant equal; loop swap 69, u32 j 455, temp_b1 split 57, volatile 73); and reordering the first store's base sum to (arg0 + (i<<6)) + (j<<2), which scored 260 and is worse. Next step: the target's first addu is `addu $t6,$t3,$t5` with the j-term second, so try introducing an explicit `s32 base = (i << 6)` plus `j << 2` local and store through `*(s32 *)(arg0 + base + ...)` to change which register the j-term lives in.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797327094.388902,
+  "score_before": 55,
+  "score_after": 55,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f9443b61056f96dcda017f41262add7dbc559e1f94a455ae0a01c0636dfd6b8a"
+ },
+ {
+  "function": "func_80075FAC",
+  "text": "Still 55 (99.3%); saved C is the best, and only register allocation differs. This session: compile of the saved C gave 55 again. try_local_repairs (paired_integer_lifetimes, 1 variant) gave 55, no change. Base-first address `(arg0 + (i<<6)) + (j<<2)` in the first store only gave 260 (extra stack reloads and a shifted bnez). Budget 3/3 without improvement was used up. Next step: the target's first addu is `addu $t0,$t6,$t9` with $t6 = arg0+(i<<6). Untested: hoist `i << 6` into its own local `s32 row = i << 6;` and keep `j << 2` inline.\nbase-first address in the first store only, plus paired_integer_lifetimes local repair\n260 for base-first in the first store; 55 unchanged for the local repair",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797333578.4280992,
+  "score_before": 55,
+  "score_after": 55,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f9443b61056f96dcda017f41262add7dbc559e1f94a455ae0a01c0636dfd6b8a"
+ },
+ {
+  "function": "func_80075FAC",
+  "text": "Not matched this session (claude-haiku-5-5-4). Saved C (revision 8a60dafb87dd24160cc1) stays best at 55; restored it. Tried a pointer local `p = arg0 + (i<<6) + (j<<2)` with `p[0x300]`/`p[0x480]` stores: 2120, clearly worse (extra reloads of i/j from the stack). Remaining diff is register allocation of the loop counters and temps. Next step: from the saved C, try a different spelling of the first load's base only (not the store), keeping the 0xC00/0x1200 offset forms.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797413841.31351,
+  "score_before": 55,
+  "score_after": 55,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f9443b61056f96dcda017f41262add7dbc559e1f94a455ae0a01c0636dfd6b8a"
+ },
+ {
+  "function": "func_80075FAC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: the saved C (score 55, register-only diffs in loop counters/temps) was already tried by two prior agents (25+9 local/explicit trials, pointer-local variant 2120, base-first variant 260). Released so the next agent can start from the saved C with a fresh idea, e.g. the target's first addu operand order.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797414840.836992,
+  "score_before": 55,
+  "score_after": 55
+ },
+ {
+  "function": "func_80075FAC",
+  "text": "Not matched; saved C (score 55, register-only diffs) stays best. This pass: writing the pointer as `(arg0 + (i<<6) + (j<<2)) + 0xC00` with the address expression spelled out in each access scored 595 (92.7%): IDO emits four extra addu for the address and reloads i/j from the stack. Earlier: pointer-local variant 2120, base-first variant 260. Remaining diff is loop-counter and temp register allocation. Next step: keep the saved C and try a different split of the two func_80060814 calls (store temp into a local before the second call) and check the first addu operand order with try_local_repairs.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797415805.548394,
+  "score_before": 55,
+  "score_after": 55,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f9443b61056f96dcda017f41262add7dbc559e1f94a455ae0a01c0636dfd6b8a"
  }
 ]
