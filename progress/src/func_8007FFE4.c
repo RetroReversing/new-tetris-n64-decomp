@@ -1,3 +1,5 @@
+typedef struct { u8 b[0x78]; } R78;
+typedef struct { s32 m0; R78 m4[2]; } S0;
 void func_800804F0(void *arg0);
 void func_80077408(void *arg0, s32 arg1);
 s32 func_80080B08(u8 *arg0);
@@ -29,7 +31,7 @@ void func_8007FFE4(u8 *arg0, u8 *arg1)
   var_s0 = arg1;
   while (*var_s0 != 0)
   {
-    func_8007FEF4(var_s1, var_s0, arg0 + (D_800D3200[sp2C] * 0x78) + 4);
+    func_8007FEF4(var_s1, var_s0, (u8 *)&((S0 *)arg0)->m4[D_800D3200[sp2C]]);
     sp2C++;
     var_s0 = func_80080A70(var_s0, 0xA);
     var_s0++;

@@ -7738,15 +7738,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:e1fa8af3ed06b6ed177f3ae1b4c8d547cd1cc77842d5b91cc2dc359aa5254f99:fb96ae4ed4c82d0c17a7500f614cbd923efa51cd8b7e383453b92783262a769c"
  },
  {
-  "function": "func_8007FFE4",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nNear-match at score 65 (13 register-only rows). Best source = saved_best revision 18f09a81b00e068cc8b5 (raw pointer offsets, `s32 sp2C;` declared FIRST, then `register u8 *var_s0; register s32 var_s1;`, plain `while (*var_s0 != 0)` loop with separate `var_s0 = f(); var_s0++;` and final stores 0xFC,0x100,byte0,byte1). Remaining diff: target assigns arg0 reload in loop to $t4, sp2C to $t5, D_800D3200 base/byte to $t6, product to $t7; mine rotates these to $t7/$t4/$t5/$t6. Same rotation affects the two final `$t5/$t6` byte stores (mine `$t4/$t5`). Everything else (94 instructions, frame 0x30, stack slots, loop shape, call args) is byte-identical. Tried with no gain: all addend permutations of the third call argument, casts to s32/u32, index local (`idx = sp2C`), struct-field rewrite of arg0, extra register pointer local (caused s2 spill, score 395), declaration reorderings (score 73, moved sp2C spill slot to 0x24/0x28), try_local_repairs (6 families, best 65), prove_chain (15 children, no improvement), search_flags (-O2/-O3/-g all far worse; project -O1 is correct), compiler_experiments not needed.\nExpression permutations of arg0 + (D_800D3200[sp2C] * 0x78) + 4, extra index local, register pointer local, declaration order swaps, struct-field accesses, local repair families\nAll scored 65 or worse; 13 rows remain: target t4=arg0,t5=sp2C,t6=table,t7=product vs candidate t7=arg0,t4=sp2C,t5=table,t6=product",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795877256.455782,
-  "score_before": 677,
-  "score_after": 65,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:e1fa8af3ed06b6ed177f3ae1b4c8d547cd1cc77842d5b91cc2dc359aa5254f99:7df6cb5b62d5fbb358de239e4d784b5df2d0d31915f6ba3e84b3bbc871bfa20a"
- },
- {
   "function": "func_80073940",
   "text": "Matched (97 insns, score 0) with revision b1f05598dfb347b00e52. Key: global byte read into `register u8 temp_s0` for the comparison, but branch store written as `*(u8 *)(arg0+4) = D_8011EF20;` so IDO keeps raw byte in $t6 and emits `or $s0,$t6,$zero`; switch written directly on `*(u8 *)(arg0+4)` with no temp local so no extra `move $s3,$s2`/saved reg. Only two register locals: temp_s0 and var_s1.",
   "by": "opencode-hy4-flash-free-1",
@@ -11127,15 +11118,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:9b80f6f875cd88af7068e0d9f18783c152a47f975a12dfc2bb2e217118ce81d8"
  },
  {
-  "function": "func_8007FFE4",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 53; 15 differing rows (13 register, 1 operand, 1 inserted; advisory).\nTarget: lw $t5, 0x2c($sp)\nCandidate: lw $t4, 0x2c($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = beqz $t3, 0x138\n  = nop\nr T: lw $t5, 0x2c($sp) | C: lw $t4, 0x2c($sp)\nr T: lui $t6, %hi(D_800D3200) | C: lui $t5, %hi(D_800D3200)\nr T: addu $t6, $t6, $t5 | C: addu $t5, $t5, $t4\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore-65 baseline (rev 18f09a81b00e068cc8b5): 13 register-only rows, all a permutation of scratch temps in the loop's `arg0 + D_800D3200[sp2C]*0x78 + 4` call and two final byte stores. Target: sp2C\u2192$t5, D value\u2192$t6, arg0\u2192$t4, offset\u2192$t7; candidate: sp2C\u2192$t4, D\u2192$t5, arg0\u2192$t7, offset\u2192$t6. Tried at this baseline: every expression spelling/reassociation of the call arg (arg0+4+off, (arg0+4)+off, off+4 grouping, u8* cast, 120 literal, (x*F)<<3), prototype corrections to matched callee signatures, register s32 sp2C, declaration reorder, block-local u8* base / u32 offset temporaries, and all 6 local-repair families. All either identical output at 65 or worse (100\u20131517). IDO's pseudo birth order decides this, not C spelling; do not re-grid these.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796025313.4385111,
-  "score_before": 65,
-  "score_after": 65,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7df6cb5b62d5fbb358de239e4d784b5df2d0d31915f6ba3e84b3bbc871bfa20a"
- },
- {
   "function": "func_8005FAE0",
   "text": "Best 40 (99.6%). Only 4 operand rows differ: case 1 rows 18/20 and final arm (case 4/case 3) rows 96/97. Target emits addiu first const, addiu second, sh second at +0xB2, then sh first at +0xB0 (b-delay slot); candidate has same addiu order/registers but sh +0xB0 first. Other 8 arms already match via IDO delay-slot scheduling. Reversing source store order also reverses addiu order (50/60). Any local spills and grows frame from -8 to -0x10, shifting global loads a1->a2 (307/822), so original likely has no local. Remaining idea: a control-flow spelling that flips IDO's delay-slot choice in just those two arms.",
   "by": "opencode-hy4-flash-free-1",
@@ -14468,5 +14450,86 @@
   "score_before": 55,
   "score_after": 55,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f9443b61056f96dcda017f41262add7dbc559e1f94a455ae0a01c0636dfd6b8a"
+ },
+ {
+  "function": "func_8007FFE4",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nNear-match at score 65 (13 register-only rows). Best source = saved_best revision 18f09a81b00e068cc8b5 (raw pointer offsets, `s32 sp2C;` declared FIRST, then `register u8 *var_s0; register s32 var_s1;`, plain `while (*var_s0 != 0)` loop with separate `var_s0 = f(); var_s0++;` and final stores 0xFC,0x100,byte0,byte1). Remaining diff: target assigns arg0 reload in loop to $t4, sp2C to $t5, D_800D3200 base/byte to $t6, product to $t7; mine rotates these to $t7/$t4/$t5/$t6. Same rotation affects the two final `$t5/$t6` byte stores (mine `$t4/$t5`). Everything else (94 instructions, frame 0x30, stack slots, loop shape, call args) is byte-identical. Tried with no gain: all addend permutations of the third call argument, casts to s32/u32, index local (`idx = sp2C`), struct-field rewrite of arg0, extra register pointer local (caused s2 spill, score 395), declaration reorderings (score 73, moved sp2C spill slot to 0x24/0x28), try_local_repairs (6 families, best 65), prove_chain (15 children, no improvement), search_flags (-O2/-O3/-g all far worse; project -O1 is correct), compiler_experiments not needed.\nExpression permutations of arg0 + (D_800D3200[sp2C] * 0x78) + 4, extra index local, register pointer local, declaration order swaps, struct-field accesses, local repair families\nAll scored 65 or worse; 13 rows remain: target t4=arg0,t5=sp2C,t6=table,t7=product vs candidate t7=arg0,t4=sp2C,t5=table,t6=product",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795877256.455782,
+  "score_before": 677,
+  "score_after": 65,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:e1fa8af3ed06b6ed177f3ae1b4c8d547cd1cc77842d5b91cc2dc359aa5254f99:7df6cb5b62d5fbb358de239e4d784b5df2d0d31915f6ba3e84b3bbc871bfa20a"
+ },
+ {
+  "function": "func_8007FFE4",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 53; 15 differing rows (13 register, 1 operand, 1 inserted; advisory).\nTarget: lw $t5, 0x2c($sp)\nCandidate: lw $t4, 0x2c($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = beqz $t3, 0x138\n  = nop\nr T: lw $t5, 0x2c($sp) | C: lw $t4, 0x2c($sp)\nr T: lui $t6, %hi(D_800D3200) | C: lui $t5, %hi(D_800D3200)\nr T: addu $t6, $t6, $t5 | C: addu $t5, $t5, $t4\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore-65 baseline (rev 18f09a81b00e068cc8b5): 13 register-only rows, all a permutation of scratch temps in the loop's `arg0 + D_800D3200[sp2C]*0x78 + 4` call and two final byte stores. Target: sp2C\u2192$t5, D value\u2192$t6, arg0\u2192$t4, offset\u2192$t7; candidate: sp2C\u2192$t4, D\u2192$t5, arg0\u2192$t7, offset\u2192$t6. Tried at this baseline: every expression spelling/reassociation of the call arg (arg0+4+off, (arg0+4)+off, off+4 grouping, u8* cast, 120 literal, (x*F)<<3), prototype corrections to matched callee signatures, register s32 sp2C, declaration reorder, block-local u8* base / u32 offset temporaries, and all 6 local-repair families. All either identical output at 65 or worse (100\u20131517). IDO's pseudo birth order decides this, not C spelling; do not re-grid these.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796025313.4385111,
+  "score_before": 65,
+  "score_after": 65,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7df6cb5b62d5fbb358de239e4d784b5df2d0d31915f6ba3e84b3bbc871bfa20a"
+ },
+ {
+  "function": "func_8007FFE4",
+  "text": "Stopping: best remains saved_best 18f09a81b00e068cc8b5 at score 65 (13 register-only rows). Tried this session without improvement: (a) loop sp2C++ moved after the call: 390; (b) try_local_repairs families loop_weight_scope, address_temporary, array_address_rebase, signedness (u32 sp2C), raw_store_width, balanced_call_references: 65 (no change) to 1580; (c) a `base = arg0 + 4` local with call using base + index: 790, and the target does not keep such a local (it recomputes arg0 + 4 into the call argument). Target keeps sp2C in a stack slot reloaded into $t5, computes lui into $t6 and addu $t6,$t6,$t5, and reloads arg0 from 0x30($sp) for each store. Next step: the remaining 13 rows are register allocation of the loop temporaries only; try an explicit `s32 idx = sp2C;` local used for the array index while keeping sp2C in its stack slot, or try reordering the two func_800B3BFC calls relative to the func_80080B08 store.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797299435.574359,
+  "score_before": 65,
+  "score_after": 65,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7df6cb5b62d5fbb358de239e4d784b5df2d0d31915f6ba3e84b3bbc871bfa20a"
+ },
+ {
+  "function": "func_8007FFE4",
+  "text": "Stuck at 65 (13 register-only diffs). This session: full-C recompile with the index expression reordered and a patch to (arg0 + 4) + (D_800D3200[sp2C]*0x78): both still 65, no effect. Target keeps sp2C in $t5 and loads arg0 into $t4 only after the index chain, while ours loads arg0 into $t7 earlier. Next step: try a scoped local for the arg0 +4 base set after the loop index load, or try_local_repairs scratch_role_reuse / parameter_carriers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797327316.580976,
+  "score_before": 65,
+  "score_after": 65,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7df6cb5b62d5fbb358de239e4d784b5df2d0d31915f6ba3e84b3bbc871bfa20a"
+ },
+ {
+  "function": "func_8007FFE4",
+  "text": "Not matched; saved best stays 65 (13 register-only rows). This session: the `idx = sp2C;` local before the call gave 225 (adds a sw of sp2C to 0x28($sp) and reorders move $a1,$s0), so reject it. Remaining diffs are the loop-body register choice for sp2C/arg0+4 and the saved arg at 0x30($sp) reloaded into $t5/$t6. Next step: keep the 65 source and try a `register s32 sp2C` in place of the plain local, since the target keeps sp2C in $t5 across the call.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797333743.513238,
+  "score_before": 65,
+  "score_after": 65,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7df6cb5b62d5fbb358de239e4d784b5df2d0d31915f6ba3e84b3bbc871bfa20a"
+ },
+ {
+  "function": "func_8007FFE4",
+  "text": "Still 65 at saved_best 18f09a81b00e068cc8b5 (13 register-only rows). Tried this session: `register s32 sp2C` 1517; two index-expression rewrites 65; for-loop form 410 (loop increments reordered, worse). try_local_repairs families spill_normalization, stack_padding, scratch_role_reuse, parameter_carriers, dead_copy_source found nothing new. Target keeps sp2C in $t5 and computes the table address with lui $t6 + addu $t6,$t6,$t5; ours uses $t4/$t5. Next step: try a scoped temp for D_800D3200[sp2C]*0x78 computed before the loop call, keeping the while-loop form that scores 65.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797413873.785293,
+  "score_before": 65,
+  "score_after": 65,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7df6cb5b62d5fbb358de239e4d784b5df2d0d31915f6ba3e84b3bbc871bfa20a"
+ },
+ {
+  "function": "func_8007FFE4",
+  "text": "Saved best 65 (99.3%) remains; 13 register-only rows. Tried this pass: a `u8 *tbl = D_800D3200` local before the loop (1046, worse: it reorders the initial loads and adds lui/addiu before the loop). Earlier tries (register s32 sp2C 1517, idx = sp2C 225, for-loop 410, index rewrites 65) also did not move it. The target keeps the table address as lui $t6 + addu inside the loop. Next step: a single-expression index like `D_800D3200[sp2C]` written as `(u8 *)D_800D3200 + sp2C`, keeping the lui inside the loop.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797414858.121097,
+  "score_before": 65,
+  "score_after": 65,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7df6cb5b62d5fbb358de239e4d784b5df2d0d31915f6ba3e84b3bbc871bfa20a"
+ },
+ {
+  "function": "func_8007FFE4",
+  "text": "Not matched; saved C stays at 65 (99.3%), 13 register-only rows. This pass: the `*((u8 *)D_800D3200 + sp2C)` spelling (the IDO address-first trick) gives 65 with no change, so the target's addu operand order is not set by that expression alone. Earlier tries: register s32 sp2C 1517, table pointer local 1046, for-loop form 410. Target keeps the table address as lui $t6 + addu $t6,$t6,$t5 (base first), with sp2C in $t5 across the call. Next step: try a register-held loop counter that is copied to a fresh temp before the table index (so the index register is not the lw from 0x2c($sp)), and check the sb to arg0+0 / arg0+1 ordering with try_local_repairs.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797415817.109531,
+  "score_before": 65,
+  "score_after": 65,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7df6cb5b62d5fbb358de239e4d784b5df2d0d31915f6ba3e84b3bbc871bfa20a"
+ },
+ {
+  "function": "func_8007FFE4",
+  "text": "Verified saved best score 65 (13 register differences). try_local_repairs and 5 algebraically equivalent pointer/index rewrites made no change; loop-weight scope and signedness likewise unchanged. Target loop computes index into table using stack count in $t5, table base in $t6 (base-first addu), while candidate uses $t4/$t5. Tail target preserves arg0 in $t5 for first byte store then reloads into $t6 for second, candidate has allocation shifts. Next step: test type/layout restructuring of the table access and arg0 carrier, e.g. declare table as fixed array/struct or use explicit local pointer loaded inside loop; pursue exact allocator allocation, not semantics.\nAddress operand reorderings, indexing table as sp2C[(u8*)D_800D3200], and local repair families; all score 65 unchanged\nNo instruction changes; 13 register-only mismatches remain, especially $t4/$t5/$t6 roles in table address and arg0 stores",
+  "by": "api-route-llm-3",
+  "created_at": 1797450861.908841,
+  "score_before": 65,
+  "score_after": 65,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7df6cb5b62d5fbb358de239e4d784b5df2d0d31915f6ba3e84b3bbc871bfa20a"
  }
 ]

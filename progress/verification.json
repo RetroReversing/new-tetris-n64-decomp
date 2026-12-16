@@ -103768,6 +103768,92 @@
    "vram": 2147966892,
    "unit": "main",
    "mode": "rom"
+  },
+  "func_8007FFE4": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "83fff25e82181a6993f28c91b9eeb8430396838b"
+   },
+   "symbols_sha256": "5f17e266dd65383bdd9571e95184ce62d631e47cb180780b102d701696718101",
+   "recorded_at": 1797460256.3702002,
+   "attempt_id": 12884953532,
+   "source_sha256": "208cadee9bbf5a5e75cbbe2d13397cdbce83e3b17e1c69a43bac7962b9ec9235",
+   "header_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa",
+   "context_version": 418,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O1",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "37a81152e50ee780a690732116de67687192d4b6b15e0dc9a5b58ab372286d9c",
+    "install_sha256": "5ea70e77f87b16375b5cc08c3b0626a0d784a6402fe28fe15af1e7ae2dbb8723",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O1",
+      "-mips1",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "83fff25e82181a6993f28c91b9eeb8430396838b",
+     "game_code": "NRIE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Volumes/Data/Toolchains/decompnet/ido-5.3/cc",
+     "-c",
+     "-O1",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa"
+   },
+   "target_sha256": "8d47f12669e966eb9b185df092b5d6d4a888e0c7642553a24a112bc0904b8250",
+   "relocations_sha256": "a18646ce4c40942411b87fca6ebbbf98c9a08da77b78f2f538dcbe87530f0619",
+   "vram": 2148007908,
+   "unit": "main",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -104977,7 +105063,8 @@
   "d2223a7b8da5a37632122abca3f5807241307c0ca47988c252f2eeae3562ac5f": "s32 func_8003E55C(s32);\nvoid func_80040784(u8 *, s32, s32, u8 *);\ns16 func_80040930(u8, s8);\nvoid func_800413C0(u8, u8, u8, s32);\nvoid func_80041E88(void);\nvoid func_800423F0(s32);\nextern s32 D_800C5E04;\nextern u8 *D_800E1F20;\nextern s32 *D_800E1F40;\ntypedef struct { u8 b[3]; } Ent;\ntypedef struct { Ent e[400]; } Tbl;\nvoid func_80040F9C(u8 arg0, u8 arg1, s8 arg2)\n{\n  register u8 temp_s0;\n  register u8 temp_s1;\n  register u8 temp_s2;\n  register u8 var_s3;\n  register u8 var_s4;\n  register u8 var_s5;\n  register u8 *temp_s6;\n  register u8 *temp_s7;\n  func_80041E88();\n  var_s3 = 0;\n  var_s4 = 0;\n  if (var_s3 < ((u8 *)D_800E1F20)[arg1])\n  {\n    loop_1:\n    if (var_s4 >= 0xC8)\n    {\n      var_s4 = 0xC8;\n    }\n    else\n    {\n      temp_s7 = (u8 *)&((Tbl *)D_800E1F20)[arg1].e[var_s3];\n      temp_s0 = temp_s7[2];\n      temp_s1 = temp_s7[3];\n      temp_s2 = temp_s7[4];\n      temp_s7 += 2;\n      func_800413C0(temp_s0, temp_s1, temp_s2, 8);\n      temp_s6 = ((u8 *) (*D_800E1F40)) + (var_s4 * 8);\n      temp_s6[2] = temp_s0;\n      temp_s6[3] = temp_s1;\n      temp_s6[4] = temp_s2;\n      *((s16 *) temp_s6) = func_80040930(arg0, arg2);\n      if ((arg0 == 0) && (func_8003E55C(D_800C5E04 + 0x2E) == 0))\n      {\n        *((s16 *) temp_s6) = (s16) ((*((s16 *) temp_s6)) - 0x32);\n      }\n      func_80040784(temp_s6 + 5, 0, 0, temp_s6 + 6);\n      var_s4++;\n      func_800413C0(temp_s0, temp_s1, temp_s2, 7);\n      var_s3++;\n      if (var_s3 < ((u8 *)D_800E1F20)[arg1])\n      {\n        goto loop_1;\n      }\n    }\n\n  }\n  func_800423F0(var_s4);\n}\n\n",
   "36fb7ee809f1e843f723890db04228368e1e0310aa33bd5bc49e35fec9e6f2e7": "/* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_8004A5A0(s32, s32, s32);\ns32 func_80050CA8(void *, u8);\nu32 func_80050D08(void *);\nu32 func_80050DB4(void *);\nu32 func_8005282C(void *);\nextern u8 *D_8011EB2C[];\n\ntypedef struct {\n    char pad0[0x5];\n    u8 m5;\n    char pad6[0xE4E6];\n    u8 mE4EC;\n} Rec_func_80050E60_arg0;\n\ns32 func_80050E60(void *arg0, u8 arg1) {\n    register u8 temp_s0;\n    register u32 temp_s1;\n    register s32 temp_s2;\n    register u32 temp_s3;\n    register u32 temp_s4;\n                         \n\n    temp_s0 = func_80050CA8(arg0, arg1);\n    if ((temp_s0 + 1) == (((Rec_func_80050E60_arg0 *) arg0)->m5)) {\n        return 1;\n    }\n    if (temp_s0 != 0xFF) {\n        return 0;\n    }\n    switch (((Rec_func_80050E60_arg0 *) arg0)->mE4EC) {\n    case 0:\n        return 1;\n    case 1:\n        temp_s1 = func_80050D08(arg0);\n        return (func_8005282C(D_8011EB2C[arg1] + 0x681C) == temp_s1) & 0xFF;\n    case 2:\n        temp_s2 = func_80050DB4(arg0);\n        temp_s3 = func_80050D08(arg0);\n        temp_s4 = func_8005282C(D_8011EB2C[arg1] + 0x681C);\n        return ((temp_s4 >= M2C_FIELD(D_8011EB2C[arg1], u32 *, 0x6834) || temp_s4 >= temp_s3) && M2C_FIELD(D_8011EB2C[arg1], s32 *, 0x6818) == temp_s2) & 0xFF;\n    default:\n        func_8004A5A0(\"invalid GameType\", \"game.c\", 0x124);\n        return 0;\n    }\n}\n",
   "6db63b7d9c6094646de7015ce150f1a01bb0364b4e7d1d0f88fa34760c1818ad": "typedef struct { u8 b[3]; } R3;\ns32 func_8003E34C(u8 *arg0, u8 arg1, u8 arg2)\n{\n  register s32 i;\n  register u8 *p;\n\n  for (i = 0; i < *arg0; i = (i + 1) & 0xFF) {\n    p = ((R3 *)arg0)[((s8 *)arg0)[i + 1]].b + 7;\n    if (((arg1 >= p[0]) && (p[0] + 3 >= arg1) && (arg2 >= p[1]) && (p[1] + 3 >= arg2)) ||\n        ((p[0] >= arg1) && (arg1 + 3 >= p[0]) && (p[1] >= arg2) && (arg2 + 3 >= p[1]))) {\n      return 1;\n    }\n  }\n  return 0;\n}\n",
-  "3b2e8294a29f6344f1e32589f97da43a61644ae2645b23205adc33b12e8a0c47": "typedef struct { s32 a[24][16]; s32 b[24][16]; s32 c[24][16]; s32 d[24][16]; } Grid4;\nu32 func_80060814(void);\nvoid func_80075FAC(Grid4 *arg0)\n{\n  s32 j;\n  s32 i;\n  s32 temp;\n  for (i = 0; i < 0x18; i++)\n  {\n    for (j = 0; j < 0x10; j++)\n    {\n      temp = (func_80060814() & 0x1FFFFF) + 0xFFF00000;\n      temp += ((j << 24) + 0x07000000) / 24;\n      arg0->c[i][j] = (temp - arg0->a[i][j]) / 32;\n      temp = (func_80060814() & 0x1FFFFF) + 0xFFF00000;\n      temp += ((i << 24) + 0x02000000) / 24;\n      arg0->d[i][j] = (temp - arg0->b[i][j]) / 32;\n    }\n  }\n}\n"
+  "3b2e8294a29f6344f1e32589f97da43a61644ae2645b23205adc33b12e8a0c47": "typedef struct { s32 a[24][16]; s32 b[24][16]; s32 c[24][16]; s32 d[24][16]; } Grid4;\nu32 func_80060814(void);\nvoid func_80075FAC(Grid4 *arg0)\n{\n  s32 j;\n  s32 i;\n  s32 temp;\n  for (i = 0; i < 0x18; i++)\n  {\n    for (j = 0; j < 0x10; j++)\n    {\n      temp = (func_80060814() & 0x1FFFFF) + 0xFFF00000;\n      temp += ((j << 24) + 0x07000000) / 24;\n      arg0->c[i][j] = (temp - arg0->a[i][j]) / 32;\n      temp = (func_80060814() & 0x1FFFFF) + 0xFFF00000;\n      temp += ((i << 24) + 0x02000000) / 24;\n      arg0->d[i][j] = (temp - arg0->b[i][j]) / 32;\n    }\n  }\n}\n",
+  "208cadee9bbf5a5e75cbbe2d13397cdbce83e3b17e1c69a43bac7962b9ec9235": "typedef struct { u8 b[0x78]; } R78;\ntypedef struct { s32 m0; R78 m4[2]; } S0;\nvoid func_800804F0(void *arg0);\nvoid func_80077408(void *arg0, s32 arg1);\ns32 func_80080B08(u8 *arg0);\ns32 func_8007E03C(s32 arg0);\nvoid func_8007FEF4(s32 arg0, u8 *arg1, u8 *arg2);\nu8 *func_80080A70(u8 *arg0, u8 arg1);\nvoid func_800B3BFC();\n\nextern u8 D_800D3200[];\nextern char D_800DE910[];\nextern char D_800DE934[];\nextern char D_800DE950[];\n\nvoid func_8007FFE4(u8 *arg0, u8 *arg1)\n{\n  s32 sp2C;\n  register u8 *var_s0;\n  register s32 var_s1;\n\n  func_800804F0(arg0 + 0x104);\n  func_80077408(arg0 + 4, 9);\n  func_80077408(arg0 + 0x7C, 8);\n  *(s32 *)(arg0 + 0xF4) = func_80080B08(arg1);\n  *(s32 *)(arg0 + 0xF8) = func_8007E03C(*(s32 *)(arg0 + 0xF4) * 0x1C);\n  func_800B3BFC(D_800DE910, *(s32 *)(arg0 + 0xF4));\n  func_800B3BFC(D_800DE934, *(s32 *)(arg0 + 0xF8));\n  var_s1 = *(s32 *)(arg0 + 0xF8);\n  sp2C = 0;\n  var_s0 = arg1;\n  while (*var_s0 != 0)\n  {\n    func_8007FEF4(var_s1, var_s0, (u8 *)&((S0 *)arg0)->m4[D_800D3200[sp2C]]);\n    sp2C++;\n    var_s0 = func_80080A70(var_s0, 0xA);\n    var_s0++;\n    var_s1 += 0x1C;\n  }\n  *(s32 *)(arg0 + 0xFC) = 0;\n  *(s32 *)(arg0 + 0x100) = 0;\n  *(s8 *)(arg0 + 0) = 1;\n  *(s8 *)(arg0 + 1) = 0;\n  func_800B3BFC(D_800DE950);\n}\n"
  },
  "headers": {
   "3213dd259bd854e8eb284193b287a40631e9c629859488795d49588082380d8b": "/* context.h for NEWTETRIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
