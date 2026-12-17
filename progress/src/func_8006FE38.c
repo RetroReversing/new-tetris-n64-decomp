@@ -15,15 +15,14 @@ extern u8 D_8011FC54;
 typedef struct { unsigned char pad_0[1]; unsigned char field_1; unsigned char pad_2[2]; short field_4; short field_6; short field_8; short field_A; short field_C; short field_E; unsigned char pad_10[12]; unsigned char field_1C; unsigned char pad_1D[4]; unsigned char field_21; } __repair_record_arg0;
 
 void func_8006FE38(u8 *arg0, s16 *arg1) {
-    register s32 temp_s0;
-    register s32 var_s1;
-    register s32 pad_s2;
-    register s32 pad_s3;
-    register s32 pad_s4;
+    register u8 temp_s0;
+    register u8 var_s1;
+    register u8 pad_s2;
+    register u8 pad_s3;
+    register u8 pad_s4;
     register u8 *dl;
-    register u8 *st;
     u8 *sp68, *sp64, *sp60;
-    s32 mode;
+    register u8 *st;
     u8 *sp58, *sp54, *sp50;
     u8 *sp4C, *sp48, *sp44, *sp40, *sp3C;
 
@@ -33,7 +32,7 @@ void func_8006FE38(u8 *arg0, s16 *arg1) {
     } else if (D_8011FC52 == 0xFF) {
         var_s1 = ((__repair_record_arg0*)arg0)->field_1C;
     } else {
-        var_s1 = ((u32)(((__repair_record_arg0*)arg0)->field_1C * D_8011FC52) >> 8) & 0xFF;
+        var_s1 = (u32)(((__repair_record_arg0*)arg0)->field_1C * D_8011FC52) >> 8;
     }
     if (var_s1 != 0) {
         D_8011FC4C((s32)arg1);
@@ -94,9 +93,7 @@ void func_8006FE38(u8 *arg0, s16 *arg1) {
                   | (u32)((M2C_FIELD(st, s16 *, 0x24) & 0xFFF) << 12)
                   | (u32)(M2C_FIELD(st, s16 *, 0x26) & 0xFFF);
             dl += 8;
-            *(s32 *)(sp58 + 4) = (u32)((D_8011FC54 & 7) << 24)
-                  | (u32)((M2C_FIELD(st, s16 *, 6) & 0xFFF) << 12)
-                  | (u32)(M2C_FIELD(st, s16 *, 8) & 0xFFF);
+            *(s32 *)(sp58 + 4) = (u32)((D_8011FC54 & 7) << 24) | (u32)((M2C_FIELD(st, s16 *, 6) & 0xFFF) << 12) | (u32)(M2C_FIELD(st, s16 *, 8) & 0xFFF);
             sp54 = dl;
             *(s32 *)sp54 = 0xE1000000;
             dl += 8;
@@ -104,8 +101,7 @@ void func_8006FE38(u8 *arg0, s16 *arg1) {
             sp50 = dl;
             *(s32 *)sp50 = 0xF1000000;
             dl += 8;
-            *(s32 *)(sp50 + 4) = (u32)((M2C_FIELD(st, s16 *, 0x2E) & 0xFFFF) << 16)
-                  | (u32)(M2C_FIELD(st, s16 *, 0x30) & 0xFFFF);
+            *(s32 *)(sp50 + 4) = (u32)(M2C_FIELD(st, s16 *, 0x30) & 0xFFFF) | (u32)((M2C_FIELD(st, s16 *, 0x2E) & 0xFFFF) << 16);
             break;
         case 2:
             sp4C = dl;

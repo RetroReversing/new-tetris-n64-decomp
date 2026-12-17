@@ -9451,33 +9451,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:31ed119e239014e95fa1f4026d4ddc4ba1ea9d5c13ab288da3d6482bdaf14e18"
  },
  {
-  "function": "func_8006FE38",
-  "text": "Low progress after 28 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 174 differing rows (2 opcode, 130 register, 17 stack, 2 branch target, 10 operand, 6 reordered, 4 inserted, 3 deleted; advisory).\nTarget: addiu $sp, $sp, -0x78\nCandidate: addiu $sp, $sp, -0x88\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x78 | C: addiu $sp, $sp, -0x88\ns T: sw $a0, 0x78($sp) | C: sw $a0, 0x88($sp)\ns T: lw $t6, 0x78($sp) | C: lw $t6, 0x88($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nLow progress after 28 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 3; 128 differing rows (80 register, 14 stack, 32 operand, 2 reordered; advisory).\nTarget: sw $ra, 0x34($sp)\nCandidate: sw $ra, 0x2c($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $a0, 0x78($sp)\n  = lw $t6, 0x78($sp)\ns T: sw $ra, 0x34($sp) | C: sw $ra, 0x2c($sp)\n  = sw $a1, 0x7c($sp)\ni T: sw $s7, 0x30($sp) | C: sw $s4, 0x28($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795969368.392713,
-  "score_before": 2379,
-  "score_after": 681,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:7a6b5eaef11620abca5f2cd2fa089e929f1cc14bab5d2ee11657130eb1a24471"
- },
- {
-  "function": "func_8006FE38",
-  "text": "Low progress after 25 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 3; 102 differing rows (57 register, 22 stack, 23 operand; advisory).\nTarget: sw $ra, 0x34($sp)\nCandidate: sw $ra, 0x2c($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $a0, 0x78($sp)\n  = lw $t6, 0x78($sp)\ns T: sw $ra, 0x34($sp) | C: sw $ra, 0x2c($sp)\n  = sw $a1, 0x7c($sp)\ni T: sw $s7, 0x30($sp) | C: sw $s4, 0x28($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nLow progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 57 differing rows (40 register, 17 stack; advisory).\nTarget: addiu $sp, $sp, -0x78\nCandidate: addiu $sp, $sp, -0x88\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x78 | C: addiu $sp, $sp, -0x88\ns T: sw $a0, 0x78($sp) | C: sw $a0, 0x88($sp)\ns T: lw $t6, 0x78($sp) | C: lw $t6, 0x88($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795970195.9647071,
-  "score_before": 681,
-  "score_after": 112,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:7a6b5eaef11620abca5f2cd2fa089e929f1cc14bab5d2ee11657130eb1a24471"
- },
- {
-  "function": "func_8006FE38",
-  "text": "Hard function: best score 112 (rev 5ec843e8209814c0d9e9), ~100 prior attempts. Two diff classes: stack frame -0x88 vs target -0x78 (constant 0x10 overshoot on all spills), and s-reg/operand swaps (offsets 0x2e/0x30, 0x10/0x12). This pass via compile_variants: removing unused `s32 mode;` ->144, removing `register s32 pad_s2/3/4;` ->446, both ->144, all spXX to `register u8 *` ->1663. All worse; frame unchanged. So the 0x10 is not from those locals. Saved best retained.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795970708.750124,
-  "score_before": 112,
-  "score_after": 112,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:7a6b5eaef11620abca5f2cd2fa089e929f1cc14bab5d2ee11657130eb1a24471"
- },
- {
   "function": "func_8007C0EC",
   "text": "Hard 312-insn function. Best = m2c draft, score 7325, rev 94c83d875c777d00ed57 (restored as current). Target frame -0x30 and 312 insns; draft frame -0x58 / 332 insns. Target saves only $ra, uses 5 word locals at 0x18/0x1C/0x20/0x24/0x2C. Block A 64-bit chain: osGetTime() -> __ll_mul(lo,hi,0,0x40) -> __ull_div(lo,hi,0,3), and target stores $v1 (HIGH word) into struct+0x18F4, while draft casts to (u32) (low word) \u2014 likely wrong. Block B adds (s64)(s32)D_80000300 + (s64)(s32)D_8000030C + (u32)m18FC to the 64-bit time before the same mul/div. Matched callee prototypes: func_8007BCC4 s32(u8*,u32), func_8007BDD8 void(s32), func_800875EC void(u16,void*), func_80087618 void(u16), func_8007E03C void*(s32), func_80045E50 void(void).\nTried this pass: (1) full rewrite with those correct prototypes + (u32)(div>>32) -> 8659 (frame -0x68, 4 __ll_mul calls); (2) draft rechecked -> 7325; (3) rewrite with only 5 locals + 1 u64 temp, inlined carry math -> 9074 (frame -0x40, still 18 extra `move $t6,$t5` and 5 extra `lui $a0,%hi(D_8011FCF0)`). Both rewrites worse. Draft keeps sp2C in a register; target reloads it from stack with `lw $a0,0x2c($sp)` before every call.",
   "by": "opencode-hy4-flash-free-1",
@@ -14585,5 +14558,84 @@
   "score_before": 90,
   "score_after": 90,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a99f0bf4a1b573b065e5bdcb02bf46e21e29bd36af686235df9db141e1a98a2a"
+ },
+ {
+  "function": "func_8006FE38",
+  "text": "Low progress after 28 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 174 differing rows (2 opcode, 130 register, 17 stack, 2 branch target, 10 operand, 6 reordered, 4 inserted, 3 deleted; advisory).\nTarget: addiu $sp, $sp, -0x78\nCandidate: addiu $sp, $sp, -0x88\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x78 | C: addiu $sp, $sp, -0x88\ns T: sw $a0, 0x78($sp) | C: sw $a0, 0x88($sp)\ns T: lw $t6, 0x78($sp) | C: lw $t6, 0x88($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nLow progress after 28 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 3; 128 differing rows (80 register, 14 stack, 32 operand, 2 reordered; advisory).\nTarget: sw $ra, 0x34($sp)\nCandidate: sw $ra, 0x2c($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $a0, 0x78($sp)\n  = lw $t6, 0x78($sp)\ns T: sw $ra, 0x34($sp) | C: sw $ra, 0x2c($sp)\n  = sw $a1, 0x7c($sp)\ni T: sw $s7, 0x30($sp) | C: sw $s4, 0x28($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795969368.392713,
+  "score_before": 2379,
+  "score_after": 681,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:7a6b5eaef11620abca5f2cd2fa089e929f1cc14bab5d2ee11657130eb1a24471"
+ },
+ {
+  "function": "func_8006FE38",
+  "text": "Low progress after 25 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 3; 102 differing rows (57 register, 22 stack, 23 operand; advisory).\nTarget: sw $ra, 0x34($sp)\nCandidate: sw $ra, 0x2c($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $a0, 0x78($sp)\n  = lw $t6, 0x78($sp)\ns T: sw $ra, 0x34($sp) | C: sw $ra, 0x2c($sp)\n  = sw $a1, 0x7c($sp)\ni T: sw $s7, 0x30($sp) | C: sw $s4, 0x28($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nLow progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 57 differing rows (40 register, 17 stack; advisory).\nTarget: addiu $sp, $sp, -0x78\nCandidate: addiu $sp, $sp, -0x88\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x78 | C: addiu $sp, $sp, -0x88\ns T: sw $a0, 0x78($sp) | C: sw $a0, 0x88($sp)\ns T: lw $t6, 0x78($sp) | C: lw $t6, 0x88($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795970195.9647071,
+  "score_before": 681,
+  "score_after": 112,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:7a6b5eaef11620abca5f2cd2fa089e929f1cc14bab5d2ee11657130eb1a24471"
+ },
+ {
+  "function": "func_8006FE38",
+  "text": "Hard function: best score 112 (rev 5ec843e8209814c0d9e9), ~100 prior attempts. Two diff classes: stack frame -0x88 vs target -0x78 (constant 0x10 overshoot on all spills), and s-reg/operand swaps (offsets 0x2e/0x30, 0x10/0x12). This pass via compile_variants: removing unused `s32 mode;` ->144, removing `register s32 pad_s2/3/4;` ->446, both ->144, all spXX to `register u8 *` ->1663. All worse; frame unchanged. So the 0x10 is not from those locals. Saved best retained.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795970708.750124,
+  "score_before": 112,
+  "score_after": 112,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:7a6b5eaef11620abca5f2cd2fa089e929f1cc14bab5d2ee11657130eb1a24471"
+ },
+ {
+  "function": "func_8006FE38",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compiles were run on this claim, so the saved best (112) is unchanged. Known issues from the handoff: the target frame is -0x78 with the return address at 0x34($sp), while the candidate uses -0x88 with ra at 0x2c. Next step: start from the saved best and fix only the frame size and spill offsets (drop the extra 0x10 of spill space), then the 0x2e/0x30 and 0x10/0x12 operand swaps.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797300905.003433,
+  "score_before": 82,
+  "score_after": 82
+ },
+ {
+  "function": "func_8006FE38",
+  "text": "Not matched. Saved best 82 (rev af27416eb77d13c9cb5a) reconfirmed with current inputs. Remaining diff: frame -0x88 vs target -0x78 (ra at 0x2c vs 0x34). try_local_repairs (spill_normalization, stack_padding) found no applicable untried repairs on the saved best. Removing the register pad_s2/pad_s3/pad_s4 declarations scored 413 (worse): the pads affect which s-regs are saved, so keep them. Next step: the extra 0x10 is likely from the nine u8* spill locals (sp68..sp3C); try merging them into fewer locals or reusing one temp across switch arms, while keeping the pad registers.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797328285.455722,
+  "score_before": 82,
+  "score_after": 82,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a6b5eaef11620abca5f2cd2fa089e929f1cc14bab5d2ee11657130eb1a24471"
+ },
+ {
+  "function": "func_8006FE38",
+  "text": "Re-checked saved best (82, rev af27416eb77d13c9cb5a): frame is -0x88 vs target -0x78 (16 bytes too big). Tried removing `s32 mode;` (rev 57a26767ef800bcab265): frame still -0x88 and score worse (106). Not worth more compiles without a new idea. Next step: reduce the number of 4-byte-aligned spill locals, e.g. merge two of the sp* pointer temporaries into one reused local, and check the frame size after each change before looking at registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797339400.954554,
+  "score_before": 82,
+  "score_after": 82,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a6b5eaef11620abca5f2cd2fa089e929f1cc14bab5d2ee11657130eb1a24471"
+ },
+ {
+  "function": "func_8006FE38",
+  "text": "Not matched. Saved best 82 (rev af27416eb77d13c9cb5a) is still the baseline. This session I tried merging sp4C/sp48/sp44/sp40/sp3C into one pointer. It failed to compile because the later uses still name the removed locals, so nothing was scored. I then restored last_compiling, which is rev 57a26767ef800bcab265 at 106, not the 82 baseline. Remaining diff: frame is -0x88 vs target -0x78 (16 bytes too big). Removing the pad_s2/pad_s3/pad_s4 declarations made it worse (413). Next step: rename the five sp4C..sp3C locals to one reused pointer everywhere they are used (not just the declaration), start from rev af27416eb77d13c9cb5a, and check the frame size after each compile.\nmerge sp4C/sp48/sp44/sp40/sp3C into one pointer (declaration only)\ncompile error: sp48/sp44/sp40/sp3C still used, nothing scored",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797417087.446205,
+  "score_before": 82,
+  "score_after": 82
+ },
+ {
+  "function": "func_8006FE38",
+  "text": "Not matched (claude-haiku-5-5, this session). Tried a version with the sp* spill locals removed and dl written directly: score 11757, frame 0x48 vs target 0x78, so removing locals makes it worse. The target needs more stack slots, not fewer. Saved best 82 (revision af27416eb77d13c9cb5a, frame 0x88 vs 0x78) is still the best. Next step: keep the sp* locals and find the extra 16 bytes of stack, e.g. one more s32 or u8* spill for the switch-case record pointers.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797418128.015292,
+  "score_before": 82,
+  "score_after": 82,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a6b5eaef11620abca5f2cd2fa089e929f1cc14bab5d2ee11657130eb1a24471"
+ },
+ {
+  "function": "func_8006FE38",
+  "text": "Not matched. Saved best 82 (rev af27416eb77d13c9cb5a) remains the best. This session: removing the unused s32 mode local gives 106 (rev 57a26767ef800bcab265), same frame. Still differs: frame is 0x88 vs target 0x78 (16 bytes too big), so every stack access is off by 0x10. Next step: shrink the stack by 16 bytes by sharing one local among the case-2 sp4C..sp3C pointers (or the case-1 sp58..sp50 group) before tuning registers.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797419051.055426,
+  "score_before": 82,
+  "score_after": 82,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a6b5eaef11620abca5f2cd2fa089e929f1cc14bab5d2ee11657130eb1a24471"
  }
 ]
