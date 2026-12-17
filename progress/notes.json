@@ -2981,15 +2981,6 @@
   "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:407377ee9632a2e4ddda0806504ffe486d19cc5cdf45721535c0a5d1670ab4a6"
  },
  {
-  "function": "func_800AC308",
-  "text": "Best score 90 (from 570). Winning change: use pointer-deref assignments for the two globals that the target addresses with lui+addiu: `*(s32 *)&D_8012CAE8 = arg0;` and `*(s32 *)&D_8012CAEC = arg1;`, keeping `D_8012CAE0 = arg0;` and `D_8012CAE4 = arg1;` as plain scalar stores. Tried and worse/equal: array declarations `D_8012CAE8[]` with `[0]=` (90, identical instructions), volatile cast (90), statement reordering (455), register pointer locals (495), declaration reorder (570), struct-field spelling (570), vs32 (570). compiler_experiments and try_compiler tools errored on this session, so cross-compiler profiles remain untested. Remaining diff: 6 register rows ($v0/$v1 in target vs $t6/$t7 in candidate for the two pointer-address temps) plus 2 reordered rows (`sw $a0, %lo(D_8012CAE0)($at)` is scheduled after the CAEC address setup in the target, immediately in ours).\npointer-cast assignments, array declaration, volatile, statement reorder, register pointer locals, declaration order\nscore 570 -> 90 with pointer casts; all attempts to change $t6/$t7 to $v0/$v1 left the instruction diff unchanged or got worse",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795787819.102269,
-  "score_before": 570,
-  "score_after": 90,
-  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:a99f0bf4a1b573b065e5bdcb02bf46e21e29bd36af686235df9db141e1a98a2a"
- },
- {
   "function": "func_80087478",
   "text": "Best score 200. Source is a one-line wrapper: `func_800746C0(&D_7C1960, arg0, arg1);` with signature `(s32 arg0, u16 arg1)` and callee prototype `(void *, s32, u16)`. The remaining 8 diff rows are pure scheduling/register order: target prologue stores a0(0x18), a1(0x1c), ra(0x14); ours stores a0, ra, a1. Target computes `lui $a0,%hi(D_7C1960)` late and puts `addiu $a0,%lo(...)` in the jal delay slot, with `lhu $a2,0x1e($sp)` and `lw $a1,0x18($sp)` before the lui; ours hoists lui/addiu early and puts `lw $a1` in the delay slot. Tried and worse/equal: local pointer for the address (694), s32 arg1 (350), callee third arg s32 (200), extern u8[] global (200), swapped args (210), explicit (u16)arg1 cast (200), u32 arg0 (200), local copy of arg0 (544), (void*) cast of address (200), u8 arg1 (400), unused f32 parameter (300), register pointer local from try_local_repairs. search_flags: project's -O1 is best (200 vs 420 O2/O3, 470 -g). No compiler experiments ran (tool errored).",
   "by": "opencode-hy4-flash-free-1",
@@ -10432,15 +10423,6 @@
   "score_after": 205
  },
  {
-  "function": "func_800AC308",
-  "text": "Score 90/11 insns, only 8 register/reorder diffs. Target: lui v0/D_8012CAE8; addiu v0; sw a0,(v0); lui at/D_8012CAE0; lui v1/D_8012CAEC; sw a0,%lo(D_8012CAE0)(at); addiu v1; sw a1,(v1); lui at/D_8012CAE4; jr ra; sw a1,%lo(D_8012CAE4)(at). Ours uses t6/t7 and emits the D_8012CAE0 store one instruction earlier. 64 attempts already. search_flags: -O1 mips1 is best (90); -O2/-O3 570.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796000806.0591009,
-  "score_before": 90,
-  "score_after": 90,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a99f0bf4a1b573b065e5bdcb02bf46e21e29bd36af686235df9db141e1a98a2a"
- },
- {
   "function": "func_8006AC2C",
   "text": "Score-20 baseline (4 register rows) uses `(val * 9) * 2` and reused `val` for both bytes. Key finding: writing `val * 18` fixes the first 3 rows (sll stays in $t1, addu in $t1) \u2014 score 25, leaving 5 rows where the second byte wrongly lands in $s4 instead of $t2. Writing the second byte as an inline expression `if (rec[4] == arg1) { rec += 4; rec[3] = 1; }` with `val * 18` fixes ALL register rows (byte in $t2, arg1 in $t3, const1 in $t4) but sinks `addiu $s2,$s2,4` into the taken branch (score 310/350). `if (rec[4]==arg1) rec[7]=1;` gives only 2 rows: missing `addiu $s2,$s2,4` before bne and `sb 7($s2)` vs `sb 3($s2)`. A 6th register local (any second byte variable) spills a frame slot and goes to $s5. Plain `u8 tmp` spills to stack. Seems the original has a `rec += 4` before the if plus an expression-temp byte \u2014 not yet expressible in this C shape.\n\nScore 20. val*18 fixes sll/addu rows. Inline `if (rec[4]==arg1)` gives byte $t2/arg1 $t3/const1 $t4 but sinks rec+=4 into branch. Need a C shape with rec+=4 before the if AND byte as expression temp; second byte via 6th register var goes to $s5 and spills frame.",
   "by": "opencode-hy4-flash-free-1",
@@ -14531,5 +14513,77 @@
   "score_before": 65,
   "score_after": 65,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7df6cb5b62d5fbb358de239e4d784b5df2d0d31915f6ba3e84b3bbc871bfa20a"
+ },
+ {
+  "function": "func_800AC308",
+  "text": "Best score 90 (from 570). Winning change: use pointer-deref assignments for the two globals that the target addresses with lui+addiu: `*(s32 *)&D_8012CAE8 = arg0;` and `*(s32 *)&D_8012CAEC = arg1;`, keeping `D_8012CAE0 = arg0;` and `D_8012CAE4 = arg1;` as plain scalar stores. Tried and worse/equal: array declarations `D_8012CAE8[]` with `[0]=` (90, identical instructions), volatile cast (90), statement reordering (455), register pointer locals (495), declaration reorder (570), struct-field spelling (570), vs32 (570). compiler_experiments and try_compiler tools errored on this session, so cross-compiler profiles remain untested. Remaining diff: 6 register rows ($v0/$v1 in target vs $t6/$t7 in candidate for the two pointer-address temps) plus 2 reordered rows (`sw $a0, %lo(D_8012CAE0)($at)` is scheduled after the CAEC address setup in the target, immediately in ours).\npointer-cast assignments, array declaration, volatile, statement reorder, register pointer locals, declaration order\nscore 570 -> 90 with pointer casts; all attempts to change $t6/$t7 to $v0/$v1 left the instruction diff unchanged or got worse",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795787819.102269,
+  "score_before": 570,
+  "score_after": 90,
+  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:a99f0bf4a1b573b065e5bdcb02bf46e21e29bd36af686235df9db141e1a98a2a"
+ },
+ {
+  "function": "func_800AC308",
+  "text": "Score 90/11 insns, only 8 register/reorder diffs. Target: lui v0/D_8012CAE8; addiu v0; sw a0,(v0); lui at/D_8012CAE0; lui v1/D_8012CAEC; sw a0,%lo(D_8012CAE0)(at); addiu v1; sw a1,(v1); lui at/D_8012CAE4; jr ra; sw a1,%lo(D_8012CAE4)(at). Ours uses t6/t7 and emits the D_8012CAE0 store one instruction earlier. 64 attempts already. search_flags: -O1 mips1 is best (90); -O2/-O3 570.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796000806.0591009,
+  "score_before": 90,
+  "score_after": 90,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a99f0bf4a1b573b065e5bdcb02bf46e21e29bd36af686235df9db141e1a98a2a"
+ },
+ {
+  "function": "func_800AC308",
+  "text": "Not matched; saved best 90 (keep: `*(s32 *)&D_8012CAE8 = arg0; D_8012CAE0 = arg0; *(s32 *)&D_8012CAEC = arg1; D_8012CAE4 = arg1;`). All-pointer-deref variant scored 1080 (worse; it moves D_8012CAE0/CAE4 to the same addressing form as the others). Target: lui v0/addiu for CAE8, lui at for CAE0 with a store, lui v1/addiu for CAEC, lui at for CAE4 with a store. Next step: only permute the four statements against the saved 90 source; stop if no improvement.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797299081.871227,
+  "score_before": 90,
+  "score_after": 90,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a99f0bf4a1b573b065e5bdcb02bf46e21e29bd36af686235df9db141e1a98a2a"
+ },
+ {
+  "function": "func_800AC308",
+  "text": "Not matched (claude-haiku-5-5-3). Best is the saved C (score 90, 91.8% match): the only remaining difference is scheduling of the `D_8012CAE0 = arg0` store, which the target emits after `lui $v1,%hi(D_8012CAEC)`, and the CAE8/CAEC stores go through addiu-computed address regs. Tried: reordering to CAE8,CAEC,CAE0,CAE4 (445); CAE8 via local pointer p, with the rest kept (780, frame appears); both worse. Next step: try the original order with CAE8/CAEC written via a single pointer-to-array view (e.g. s32 *q = &D_8012CAE8 indexing) to make IDO hoist the CAEC address before the CAE0 store.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797302318.922636,
+  "score_before": 90,
+  "score_after": 90,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a99f0bf4a1b573b065e5bdcb02bf46e21e29bd36af686235df9db141e1a98a2a"
+ },
+ {
+  "function": "func_800AC308",
+  "text": "Not matched. Best 90 (91.8%). Residual: target uses $v0 and $v1 for the address bases and stores D_8012CAE0 after the D_8012CAE8 pair; ours uses $t6/$t7 and interleaves the $at store. Next step: try_local_repairs (scratch_role_reuse, parameter_carriers) on the 90-score revision; if still short, write the second base as `&D_8012CAEC` taken after the first store.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797327153.963305,
+  "score_before": 90,
+  "score_after": 90,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a99f0bf4a1b573b065e5bdcb02bf46e21e29bd36af686235df9db141e1a98a2a"
+ },
+ {
+  "function": "func_800AC308",
+  "text": "Best saved 90 (91.8%), kept: CAE8 store, CAE0 store, CAEC store, CAE4 store. Target uses $v0/$v1 bases for CAE8/CAEC and lui $at for CAE0/CAE4; ours uses $t6/$t7. Tried this session: CAE0 first (295); CAE8,CAEC,CAE0,CAE4 (445, earlier); local pointer for CAE8 (780). Next step: try_local_repairs (scratch_role_reuse, parameter_carriers) on revision da31f175f4e5ac35b5fe; if still short, write the CAEC base as its own address taken after the first store.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797414550.851105,
+  "score_before": 90,
+  "score_after": 90,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a99f0bf4a1b573b065e5bdcb02bf46e21e29bd36af686235df9db141e1a98a2a"
+ },
+ {
+  "function": "func_800AC308",
+  "text": "Best score 90 (straight `*(s32*)&D_8012CAE8 = arg0; D_8012CAE0 = arg0; *(s32*)&D_8012CAEC = arg1; D_8012CAE4 = arg1;`). Remaining diff is register-only: target uses $v0/$v1 for the two address temps, IDO picks $t6/$t7. Pointer-local variants (`s32 *p`) add a stack frame (780). try_local_repairs families gave no untried repairs. Next step: try compile_variants reordering the two `lui $at` globals relative to the address temps, or a `void *` cast on the address.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797415433.879576,
+  "score_before": 90,
+  "score_after": 90,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a99f0bf4a1b573b065e5bdcb02bf46e21e29bd36af686235df9db141e1a98a2a"
+ },
+ {
+  "function": "func_800AC308",
+  "text": "Verified saved best score 90. Target materializes &D_8012CAE8 and &D_8012CAEC into $v0/$v1 and schedules distinct neighboring global stores into delay slots. Current source uses four global lvalue stores and compiler chooses $t6/$t7 for bases, with two direct %lo($at) stores; 30+ repeated trials and local register-lifetime families failed. Explicit pointer local creates 8-byte spill frame, score 1355. Source reordering and duplicated/wrong-value stores explored scores 445\u2013770. Next step: use an aggregate struct mapped over D_8012CAE0, with fields at offsets 0/4/8/12 and stores through one typed pointer; then test declaration/statement order for base pointer materialization and store delay slot.",
+  "by": "api-route-llm-3",
+  "created_at": 1797435899.04946,
+  "score_before": 90,
+  "score_after": 90,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a99f0bf4a1b573b065e5bdcb02bf46e21e29bd36af686235df9db141e1a98a2a"
  }
 ]
