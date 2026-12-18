@@ -2085,14 +2085,6 @@
   "score_after": 1763
  },
  {
-  "function": "func_8007232C",
-  "text": "Profile probe: this saved C scores 2071 under ido-5.3 -g -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 3036 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795735096.576211,
-  "score_before": 3036,
-  "score_after": 2071
- },
- {
   "function": "func_800A9518",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 305 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), the saved C scores 2917 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -6609,15 +6601,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:4e1cecfd39674aa9c9852a6917c51caf53787e8c11ce3cbeae032e2d3487ede9"
  },
  {
-  "function": "func_8007232C",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 1; 15 differing rows (11 register, 1 operand, 2 inserted, 1 deleted; advisory).\nTarget: \nCandidate: lui $t7, %hi(D_8011EF20)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $t6, %hi(D_8011EF20)\n> T:  | C: lui $t7, %hi(D_8011EF20)\n> T:  | C: lw $t6, %lo(D_8011FC70)($t6)\nr T: lbu $t6, %lo(D_8011EF20)($t6) | C: lbu $t7, %lo(D_8011EF20)($t7)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest verified 225 (revision 495bcea35899489f30d9): `register s32 tmp; register s32 i; register s32 count;` in THAT declaration order, `count=0; i=0; while (i < D_8011EF20) { tmp = *(u8 *)((u8 *)*D_8011FC70 + i*0x24); if (tmp) count++; i++; }`. Frame/loop/tail all match; only 2 missing instructions (dead `lui $a0,%hi(D_8011FC70); lw $a0,%lo(...)` after the initial D_8011EF20 load) plus 5 register diffs: target i=$a1, count=$a2, byte=$t1, reload count=$t2; ours i=$a1, count=$a2, byte=$a0, reload=$t1. Adding any dummy register variable (s32/u8*/void*) to force that dead load scored 515-540 and shifted all allocations wrongly. Next step: find a construct that emits exactly one dead `lw a0, D_8011FC70` before `move a1,zero` without adding any other live register.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795834527.774252,
-  "score_before": 1681,
-  "score_after": 225,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:a91698ef5baf8f6fbcd0486eecb50c31b0a16eb3b41c6087902bf95bf261331f"
- },
- {
   "function": "func_8006EFEC",
   "text": "Matched with `register` on all three live locals: `register void *temp_s0`, `register s32 *var_s1`, `register s32 var_s2`. Without the register hints IDO spilled s1/s2 to the stack (0x28/0x24) and used a -0x30 frame; with them it keeps s0/s1/s2 across the calls, giving the target's -0x38 frame and exact bytes. The clean m2c-shaped source (dropping volatile scratch, `(0,...)` comma exprs and `^ 0`) also helped. Revision 85c41e2e0801bc391204.",
   "by": "opencode-hy4-flash-free-1",
@@ -10308,15 +10291,6 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eb9c719540e6b901a29d754aba920dabeaec17b1bad3f20d8f09bda28c976750"
- },
- {
-  "function": "func_8007232C",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 1; 22 differing rows (18 register, 1 operand, 2 inserted, 1 deleted; advisory).\nTarget: \nCandidate: lui $t7, %hi(D_8011EF20)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $t6, %hi(D_8011EF20)\n> T:  | C: lui $t7, %hi(D_8011EF20)\n> T:  | C: lw $t6, %lo(D_8011FC70)($t6)\nr T: lbu $t6, %lo(D_8011EF20)($t6) | C: lbu $t7, %lo(D_8011EF20)($t7)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 210 at revision 8fc581c11a69796c026f (best candidate: while-loop over i, count, plus `s32 sp0;` pad local that fixed frame to -0x10). Only 4 rows remain: target has dead pre-loop `lui $a0,%hi(D_8011FC70); lw $a0,%lo(...)` that candidate lacks, plus count allocated to $a0 instead of $a2. Judged failures from this revision: declaration/assignment/for-loop permutations (212-242); adding `sp0 = (s32)*D_8011FC70`, `sp1`, `u8/s8/s32/void *base` reads before or inside loop (540-985); giving the function an unused parameter and assigning `*D_8011FC70` to it (550). Next untested idea: the dead load may come from a macro/inlined helper that reads the global; try `get_call_hints`/matched twin func_800510A4 source context, or accept the 4-row 210 plateau and move on.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796000011.914559,
-  "score_before": 212,
-  "score_after": 210,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a91698ef5baf8f6fbcd0486eecb50c31b0a16eb3b41c6087902bf95bf261331f"
  },
  {
   "function": "func_80074E3C",
@@ -14637,5 +14611,75 @@
   "score_before": 82,
   "score_after": 82,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a6b5eaef11620abca5f2cd2fa089e929f1cc14bab5d2ee11657130eb1a24471"
+ },
+ {
+  "function": "func_8007232C",
+  "text": "Profile probe: this saved C scores 2071 under ido-5.3 -g -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 3036 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795735096.576211,
+  "score_before": 3036,
+  "score_after": 2071
+ },
+ {
+  "function": "func_8007232C",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 1; 15 differing rows (11 register, 1 operand, 2 inserted, 1 deleted; advisory).\nTarget: \nCandidate: lui $t7, %hi(D_8011EF20)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $t6, %hi(D_8011EF20)\n> T:  | C: lui $t7, %hi(D_8011EF20)\n> T:  | C: lw $t6, %lo(D_8011FC70)($t6)\nr T: lbu $t6, %lo(D_8011EF20)($t6) | C: lbu $t7, %lo(D_8011EF20)($t7)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest verified 225 (revision 495bcea35899489f30d9): `register s32 tmp; register s32 i; register s32 count;` in THAT declaration order, `count=0; i=0; while (i < D_8011EF20) { tmp = *(u8 *)((u8 *)*D_8011FC70 + i*0x24); if (tmp) count++; i++; }`. Frame/loop/tail all match; only 2 missing instructions (dead `lui $a0,%hi(D_8011FC70); lw $a0,%lo(...)` after the initial D_8011EF20 load) plus 5 register diffs: target i=$a1, count=$a2, byte=$t1, reload count=$t2; ours i=$a1, count=$a2, byte=$a0, reload=$t1. Adding any dummy register variable (s32/u8*/void*) to force that dead load scored 515-540 and shifted all allocations wrongly. Next step: find a construct that emits exactly one dead `lw a0, D_8011FC70` before `move a1,zero` without adding any other live register.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795834527.774252,
+  "score_before": 1681,
+  "score_after": 225,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:a91698ef5baf8f6fbcd0486eecb50c31b0a16eb3b41c6087902bf95bf261331f"
+ },
+ {
+  "function": "func_8007232C",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 1; 22 differing rows (18 register, 1 operand, 2 inserted, 1 deleted; advisory).\nTarget: \nCandidate: lui $t7, %hi(D_8011EF20)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $t6, %hi(D_8011EF20)\n> T:  | C: lui $t7, %hi(D_8011EF20)\n> T:  | C: lw $t6, %lo(D_8011FC70)($t6)\nr T: lbu $t6, %lo(D_8011EF20)($t6) | C: lbu $t7, %lo(D_8011EF20)($t7)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 210 at revision 8fc581c11a69796c026f (best candidate: while-loop over i, count, plus `s32 sp0;` pad local that fixed frame to -0x10). Only 4 rows remain: target has dead pre-loop `lui $a0,%hi(D_8011FC70); lw $a0,%lo(...)` that candidate lacks, plus count allocated to $a0 instead of $a2. Judged failures from this revision: declaration/assignment/for-loop permutations (212-242); adding `sp0 = (s32)*D_8011FC70`, `sp1`, `u8/s8/s32/void *base` reads before or inside loop (540-985); giving the function an unused parameter and assigning `*D_8011FC70` to it (550). Next untested idea: the dead load may come from a macro/inlined helper that reads the global; try `get_call_hints`/matched twin func_800510A4 source context, or accept the 4-row 210 plateau and move on.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796000011.914559,
+  "score_before": 212,
+  "score_after": 210,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a91698ef5baf8f6fbcd0486eecb50c31b0a16eb3b41c6087902bf95bf261331f"
+ },
+ {
+  "function": "func_8007232C",
+  "text": "Best = 210 (count=$a2, i=$a1 via `register s32 count; register s32 i;`, no extra locals). Remaining diff: target does `lui $a0,%hi(D_8011FC70); lw $a0,%lo(...)` before the loop (a dead early load of *D_8011FC70) and then reloads D_8011FC70 inside the loop. Tried: p=D_8011FC70 local (645-655), i declared first (240, drops the hoisted load). Next step: find a source that keeps the pre-loop load (maybe an extra statement reading *D_8011FC70 into a register that is then overwritten).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797298993.256908,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a91698ef5baf8f6fbcd0486eecb50c31b0a16eb3b41c6087902bf95bf261331f"
+ },
+ {
+  "function": "func_8007232C",
+  "text": "Best remains 210 (saved source). Tried: do-while guarded form (210, same diff); pointer local `base = D_8011FC70` before loop (645, worse: IDO puts the dead load into $t6 and stores it to the stack, so it doesn't reproduce target's $a0 load). The only real diff is the target-only pre-loop `lui/lw $a0, D_8011FC70` (dead load), with count in $a0 vs target $a2 following from it. Next step: find a source whose dead pointer load lands in $a0 with no stack spill, e.g. dereference D_8011FC70 in a statement the optimiser keeps before the loop (not a local).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797413357.700073,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a91698ef5baf8f6fbcd0486eecb50c31b0a16eb3b41c6087902bf95bf261331f"
+ },
+ {
+  "function": "func_8007232C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-5-5-4: no new compile; saved best 210 stays. Read the 34-instruction target: the only structural difference is the pre-loop dead `lui $a0,%hi(D_8011FC70); lw $a0,%lo(...)` plus the in-loop reload of D_8011FC70, with the 0x10 frame. Prior attempts (pointer local, i-first declaration) already tried and scored worse. Next step: try a source whose pre-loop load is a real use of the pointer (e.g. an early `if (*D_8011FC70 == 0)`-style guard) so IDO keeps the lw into $a0.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797414276.896382,
+  "score_before": 210,
+  "score_after": 210
+ },
+ {
+  "function": "func_8007232C",
+  "text": "Session haiku-5-5-4 (low effort): tried a plain for-loop form with an unused `count` local (score 1681). Unused local goes to the stack and adds sw/lw frame traffic the target doesn't have, so it is worse than the saved 210. The saved best still differs only by the target-only pre-loop `lui/lw $a0, D_8011FC70` dead load. Next step: write the loop so that the pre-loop read of D_8011FC70 is a real use, e.g. a conditional on the loaded pointer before the loop, and keep the count in $a2 with no stack local.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797415223.952772,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a91698ef5baf8f6fbcd0486eecb50c31b0a16eb3b41c6087902bf95bf261331f"
+ },
+ {
+  "function": "func_8007232C",
+  "text": "Rechecked saved best 210; target is a counting function returning the number of nonzero bytes at stride 0x24. Two sequential intended uses exist; the draft incorrectly omitted return. Tried local repairs, no improvement. Returning a plausible int implementation produced score 2216 due to frame/loop restructuring. Target-only pre-loop dead load of D_8011FC70 is still unexplained, followed by reloading it inside loop; saved best keeps count in $a0 rather than target $a2. Next step: restore saved_best and use a genuine volatile read of D_8011FC70 before loop while ensuring count allocated in a2 (possibly declare register variables / volatile pointer).\nlocal repair batch and plausible return-value C rewrite\nNo candidate beat 210; target-only pre-loop global load remains; return-value rewrite scored 2216",
+  "by": "api-route-llm-3",
+  "created_at": 1797433463.833432,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a91698ef5baf8f6fbcd0486eecb50c31b0a16eb3b41c6087902bf95bf261331f"
  }
 ]
