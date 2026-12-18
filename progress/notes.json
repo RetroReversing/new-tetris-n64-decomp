@@ -6709,15 +6709,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:2c09ce95d18fdebcfc7c1700882ae8f3b14f4bfb644e085cba9c90b0749f36ae"
  },
  {
-  "function": "func_8006553C",
-  "text": "Best 500 on revision beb81503de658bbfa41a (register U4 *temp_t7; register s32 *glob). Target has NO stack frame and uses t6/t7/t0/t9 only. My clean rewrite without `register` scored 4110 because the `glob` pointer got spilled and a -8 frame appeared. Applying the func_8007240C lesson: write `D_800CFFFC[0..2]` directly at each use instead of a named `glob` local so IDO CSEs the address into one t-register with no spill; also test `glob = D_800CFFFC;` moved after `temp_t7 = ...` and dropping `register` from temp_t7.\nboth-register locals (500) and clean no-register rewrite (4110)\nno improvement; glob pointer spill is the blocker",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795837643.716301,
-  "score_before": 500,
-  "score_after": 500,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:d34b424452403e3b04660cf0232fafa648d71fff2d19024e5fa85b9beaf1fd0b"
- },
- {
   "function": "func_8003F720",
   "text": "Near-match score 5 on revision 153b08be234dc0ddea91 (16/16 instructions). Only difference: target `addu $t0, $a0, $t7`, candidate `addu $t0, $t7, $a0` for `p = arg0 + (*arg0*4)`. Tried operand order swaps, shift forms, casting to u32/s32/int, `&((Bytes*)arg0)[*arg0]`, `register s8 *p`, all p types, local-repair families, search_flags (only -O1 is close). IDO 5.3 -O1 pins this operand order regardless of source spelling; may need a different source construct that gives a0 as the first `addu` operand.\narithmetic rewrites, casts, pointer indexing, flags and compilers\noperand order unchanged at score 5",
   "by": "opencode-hy4-flash-free-1",
@@ -9855,14 +9846,6 @@
   "score_after": 245
  },
  {
-  "function": "func_8006553C",
-  "text": "Profile probe: this saved C scores 100 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 490 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795986811.5701041,
-  "score_before": 490,
-  "score_after": 100
- },
- {
   "function": "func_800AA0AC",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 22 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (32 functions of this project were built with it), the saved C scores 1340 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -10293,15 +10276,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:2c09ce95d18fdebcfc7c1700882ae8f3b14f4bfb644e085cba9c90b0749f36ae"
  },
  {
-  "function": "func_8006553C",
-  "text": "Target: 34 insns, no stack frame, uses t0/t6/t7/t9/at/t2/t3 with nops after lwr. Under -O1 any source gets a spurious `addiu $sp,-8` frame and a3/a2 allocation (best 490). Under -O2 -mips1 the structure and nops are exact (score 100) and ONLY 20 register allocations differ: target glob->t0, temp_t7->t7/t9, glob loads at/t2/at vs ours v1/v0/t3/t4/t5. Keep the `register s32 *glob` local (direct D_800CFFFC[] access makes IDO recompute the address 3x, score 1300). The `f32 unused_parameter` adds a frame; removing it is better. Next agent should recover saved_best (rev 5bfb0b6e6e461475f27d) and try expression/declaration forms that shift IDO's register classes under -O2; if a 0 is found under -O2 use suggest() to apply that profile.\ndirect D_800CFFFC[] access without glob; removing unused_parameter; -O2/-O3/mips1 and -O2/-O3/mips2; reorder/remove register declarations; u32 pointer type\ndirect access 1300 (address recomputed 3x); removing unused_parameter with glob 500 under -O1, 100 under -O2 (20 regalloc diffs only, scores 1300/895 for other variants); all declaration swaps stayed at 100 under -O2; saved best 490 remains at revision 5bfb0b6e6e461475f27d",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796000259.268213,
-  "score_before": 490,
-  "score_after": 490,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d34b424452403e3b04660cf0232fafa648d71fff2d19024e5fa85b9beaf1fd0b"
- },
- {
   "function": "func_80070EC8",
   "text": "Best 160 (42 target vs 43 ours). Everything matches except the pair of byte stores to D_8011FC50/D_8011FC51: target reuses one `lui $at,%hi(D_8011FC50)` for `sb %lo(D_8011FC50)($at)` and `sb %lo(D_8011FC51)($at)`, and computes `addiu $t0,$zero,1` before `sw $t7,4($t8)`; ours emits an extra `lui $at,%hi(D_8011FC51)` and computes the constant after the first sb. Prior agents tried comma operator, do-while(0), struct/s8[2] casts, raw absolute pointers, extern grouping, u8 vs s8, statement reordering, local repairs and prove_chain. This agent tried an extern two-u8 struct declaration and local register/plain pointers \u2014 all worse. Next: investigate whether a single symbol/expression (or compiler flag such as -G/-mips variants beyond search_flags) can make IDO CSE the upper address bits; otherwise accept 160.\nextern struct {u8,u8} at D_8011FC50; register/plain u8* pointer to the global with *p++/p[1]; m2c macro draft; search_flags (all IDO optimization levels tried), search not applicable\nstruct fields still scored 160 (two lui emitted); pointer variants scored 1155-1857; baseline 160 retained. Target differs only at rows 30/33/34: extra `lui $at,%hi(D_8011FC51)` and delayed `addiu $t0,$zero,1`.",
   "by": "opencode-hy4-flash-free-1",
@@ -10469,15 +10443,6 @@
   "created_at": 1796005585.333942,
   "score_before": 1735,
   "score_after": 1735
- },
- {
-  "function": "func_8006553C",
-  "text": "Under -O2 -mips1 (try_compiler) the no-unused-parameter source scores 100 with 20 pure register diffs: target glob ptr $t0, source ptr $t7, second unaligned copy $t9; ours $v1/$v0/$at. Under the function's default -O1 profile the score-490 source uses $a3 glob and $a2 source ptr plus a spurious 8-byte frame adjustment. Removing the third unused parameter under -O1 regresses to 500 with extra a2 spill; dropping `register` from both locals regresses to 4110; inlining glob subscripts 1600. Saved best 490 remains.\n\nRegister-allocation ceiling; see note. -O2 -mips1 probe scored 100 but not exact.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796005589.7395542,
-  "score_before": 490,
-  "score_after": 490,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d34b424452403e3b04660cf0232fafa648d71fff2d19024e5fa85b9beaf1fd0b"
  },
  {
   "function": "func_80052114",
@@ -14733,5 +14698,120 @@
   "created_at": 1797416442.374658,
   "score_before": 100,
   "score_after": 100
+ },
+ {
+  "function": "func_8006553C",
+  "text": "Best 500 on revision beb81503de658bbfa41a (register U4 *temp_t7; register s32 *glob). Target has NO stack frame and uses t6/t7/t0/t9 only. My clean rewrite without `register` scored 4110 because the `glob` pointer got spilled and a -8 frame appeared. Applying the func_8007240C lesson: write `D_800CFFFC[0..2]` directly at each use instead of a named `glob` local so IDO CSEs the address into one t-register with no spill; also test `glob = D_800CFFFC;` moved after `temp_t7 = ...` and dropping `register` from temp_t7.\nboth-register locals (500) and clean no-register rewrite (4110)\nno improvement; glob pointer spill is the blocker",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795837643.716301,
+  "score_before": 500,
+  "score_after": 500,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:d34b424452403e3b04660cf0232fafa648d71fff2d19024e5fa85b9beaf1fd0b"
+ },
+ {
+  "function": "func_8006553C",
+  "text": "Profile probe: this saved C scores 100 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 490 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795986811.5701041,
+  "score_before": 490,
+  "score_after": 100
+ },
+ {
+  "function": "func_8006553C",
+  "text": "Target: 34 insns, no stack frame, uses t0/t6/t7/t9/at/t2/t3 with nops after lwr. Under -O1 any source gets a spurious `addiu $sp,-8` frame and a3/a2 allocation (best 490). Under -O2 -mips1 the structure and nops are exact (score 100) and ONLY 20 register allocations differ: target glob->t0, temp_t7->t7/t9, glob loads at/t2/at vs ours v1/v0/t3/t4/t5. Keep the `register s32 *glob` local (direct D_800CFFFC[] access makes IDO recompute the address 3x, score 1300). The `f32 unused_parameter` adds a frame; removing it is better. Next agent should recover saved_best (rev 5bfb0b6e6e461475f27d) and try expression/declaration forms that shift IDO's register classes under -O2; if a 0 is found under -O2 use suggest() to apply that profile.\ndirect D_800CFFFC[] access without glob; removing unused_parameter; -O2/-O3/mips1 and -O2/-O3/mips2; reorder/remove register declarations; u32 pointer type\ndirect access 1300 (address recomputed 3x); removing unused_parameter with glob 500 under -O1, 100 under -O2 (20 regalloc diffs only, scores 1300/895 for other variants); all declaration swaps stayed at 100 under -O2; saved best 490 remains at revision 5bfb0b6e6e461475f27d",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796000259.268213,
+  "score_before": 490,
+  "score_after": 490,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d34b424452403e3b04660cf0232fafa648d71fff2d19024e5fa85b9beaf1fd0b"
+ },
+ {
+  "function": "func_8006553C",
+  "text": "Under -O2 -mips1 (try_compiler) the no-unused-parameter source scores 100 with 20 pure register diffs: target glob ptr $t0, source ptr $t7, second unaligned copy $t9; ours $v1/$v0/$at. Under the function's default -O1 profile the score-490 source uses $a3 glob and $a2 source ptr plus a spurious 8-byte frame adjustment. Removing the third unused parameter under -O1 regresses to 500 with extra a2 spill; dropping `register` from both locals regresses to 4110; inlining glob subscripts 1600. Saved best 490 remains.\n\nRegister-allocation ceiling; see note. -O2 -mips1 probe scored 100 but not exact.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796005589.7395542,
+  "score_before": 490,
+  "score_after": 490,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d34b424452403e3b04660cf0232fafa648d71fff2d19024e5fa85b9beaf1fd0b"
+ },
+ {
+  "function": "func_8006553C",
+  "text": "Best = 490 (with the unused f32 parameter, `register` temp+glob) and 500 without it. Both still allocate $a2/$a3/$at where the target uses $t7 (temp), $t0 (glob base), $t9 (second copy). Under ido-5.3 -O2 -mips1 the same C scores 100 with only register differences, so the bodies are right. Dropping `register` gives an 8-byte spill frame (4110). Next step: stage the 4-byte copies through an explicit U4 local to force $t9 for the second copy, or find a declaration order that makes IDO pick $t7 for temp_t7 (the target's $t7 is the lw result of 0x18($t6)).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797299025.554678,
+  "score_before": 490,
+  "score_after": 490,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d34b424452403e3b04660cf0232fafa648d71fff2d19024e5fa85b9beaf1fd0b"
+ },
+ {
+  "function": "func_8006553C",
+  "text": "Best saved 490 (permuter source, glob/temp_t7 register-declared). This session: dropping the unused f32 parameter removed a frame-with-spill but the function still gets an addiu sp,-8 frame (score 500) because the register-declared glob local still takes a stack slot. Target uses $t0 for glob and $t7 for temp_t7, with no frame. Next step: express glob as a direct use of D_800CFFFC (no local) and see if IDO keeps the lui/addiu pair in $t0 without a frame.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797326596.244041,
+  "score_before": 490,
+  "score_after": 490,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d34b424452403e3b04660cf0232fafa648d71fff2d19024e5fa85b9beaf1fd0b"
+ },
+ {
+  "function": "func_8006553C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: claimed in a batch and released unworked at low effort. No compiles were run.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797329764.339589,
+  "score_before": 490,
+  "score_after": 490
+ },
+ {
+  "function": "func_8006553C",
+  "text": "Not matched. Saved best 490 kept. Tried: glob replaced by direct D_800CFFFC[i] reads -> 1300 (worse). Target keeps one shared lui/addiu base for D_800CFFFC (t0) and loads temp_t7 into t7, so the glob local is required; the remaining gap is the frame (target has none, candidate has addiu sp,-8). Next step: keep glob as a register local and find a way to make IDO drop the 8-byte frame (e.g. drop the unused parameter, already tried, still 500).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797391745.605206,
+  "score_before": 490,
+  "score_after": 490,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d34b424452403e3b04660cf0232fafa648d71fff2d19024e5fa85b9beaf1fd0b"
+ },
+ {
+  "function": "func_8006553C",
+  "text": "Not matched. Under the function's own profile (ido-5.3 -O1) the best is 490 (f32 unused param, register glob/temp). That form still emits an 8-byte frame (addiu sp,-8), which the target lacks. Under ido-5.3 -O2 -mips1 (score 100) all diffs are register-only: target uses $t0 for glob base, $t7 for temp pointer, $t9 for the middle lwl/lwr pair; we allocate $a3/$v1 (glob), $a2/$v0 (temp), $t3-$t5, $at. Tried under -O2 this session: plain locals, register glob/temp in both orders, glob assigned after temp load -> all 100, no allocation change.\nNext step: find what introduces the 8-byte frame under -O1 (try dropping the unused f32 parameter and the register keywords together), or under -O2 try a u8*/s8* intermediate for the temp pointer to change live ranges.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797398199.672528,
+  "score_before": 490,
+  "score_after": 490,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d34b424452403e3b04660cf0232fafa648d71fff2d19024e5fa85b9beaf1fd0b"
+ },
+ {
+  "function": "func_8006553C",
+  "text": "ido-5.3 -O2 with the clean 2-arg source; glob declared before or after temp_t7; glob loaded into locals g0-g2 before the struct copies (score 1725, worse: target loads glob after the copies)\nO2 removes the 8-byte frame; score 100 (97.1%). 20 register-only diffs remain: target keeps glob in $t0 and temp in $t7 and uses $t9 for the second copy.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797413482.428374,
+  "score_before": 490,
+  "score_after": 490,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d34b424452403e3b04660cf0232fafa648d71fff2d19024e5fa85b9beaf1fd0b"
+ },
+ {
+  "function": "func_8006553C",
+  "text": "Under ido-5.3 -O2 -mips1 the 2-argument version (no unused f32 param, which adds a stack frame under -O1) scores 100 (97.1%). The remaining 20 diffs are all register allocation: target uses $t7 for temp_t7, $t0 for glob, $t9 for the second load; ours uses $v0 for temp_t7, $v1 for glob, $t3-$t5 for the glob words, and $at for the lwl/lwr pairs. Tried: temp_t7 without register keyword and glob assigned after the first store (still 100). Next step: force glob and temp_t7 to higher-numbered registers by adding extra live temps (e.g. a dummy pointer declared before them), or try the variant that loads glob[] via a single pointer local.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797413685.591403,
+  "score_before": 490,
+  "score_after": 490,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d34b424452403e3b04660cf0232fafa648d71fff2d19024e5fa85b9beaf1fd0b"
+ },
+ {
+  "function": "func_8006553C",
+  "text": "Not matched. Best under own profile (ido-5.3 -O1) still 490. Under ido-5.3 -O2 -mips1 the 2-arg form scores 100; re-tested this session with register/plain decls, glob-before/after temp, and direct D_800CFFFC[i]: all 100, identical diff (glob base in $v1 vs target $t0, temp in $v0 vs $t7, lwl/lwr pairs in $at vs $t9). Tried loading glob words into s32 locals first: spills (sw to 8($sp)), score 1065, rejected. Next step: keep the -O2 2-arg form and try a single extra live value to push glob into $t0 (e.g. read D_800CFFFC[0] before the arg0 stores), not locals.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797414639.21387,
+  "score_before": 490,
+  "score_after": 490,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d34b424452403e3b04660cf0232fafa648d71fff2d19024e5fa85b9beaf1fd0b"
+ },
+ {
+  "function": "func_8006553C",
+  "text": "Current best 490 recompiled. Target signature appears to have only two args; C with third f32 argument emits an 8-byte frame and spills $a2. Removing the parameter scored 500; other parameter variations score 600 or unchanged 490. Target copies three unaligned words from arg1->+4->+0x18 into arg0+0xE onward and copies three globals into arg0+2. Remaining diffs after frame issue are register allocation/lw pair temporaries. Next step: inspect function signature through callers and build two-argument candidate while forcing target temp register allocation; explore typed struct/layout or alternate compiler profile.",
+  "by": "api-route-llm-3",
+  "created_at": 1797434010.771395,
+  "score_before": 490,
+  "score_after": 490,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d34b424452403e3b04660cf0232fafa648d71fff2d19024e5fa85b9beaf1fd0b"
  }
 ]
