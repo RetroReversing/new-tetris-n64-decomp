@@ -8951,15 +8951,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:37de7e5e1e64ddd24b4c23967232ce7dd37ec98bbd360c9cb149a4ad325a4935"
  },
  {
-  "function": "func_800400FC",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 14; 49 differing rows (2 opcode, 44 register, 1 operand, 2 inserted; advisory).\nTarget: addu $s5, $t6, $t8\nCandidate: addu $s5, $t8, $t6\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $t9, %hi(D_8011FB70)\n  = sll $t8, $t7, 2\nr T: addu $s5, $t6, $t8 | C: addu $s5, $t8, $t6\n  = lbu $s1, 1($s5)\n  = lw $t9, %lo(D_8011FB70)($t9)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nHard function, best verified score 970 (revision 7896f5c04ae7bc3d54f5). The only productive change found: write the sp32/sp33 test as `(s32) sp33 <= (s32) sp32` instead of `(s32) sp32 >= (s32) sp33` (976 -> 970, 3 diff rows fixed). Reversing `(sp33 != 0) || (sp32 != 0)` made it worse (976). No change from: `&arg0[*arg0*4]` in place of `arg0 + (*arg0*4)`, s8*/u8* type for temp_s5, `temp_s5++`, `arg0[0]++`, `(*arg0)++`, `!func_80041810(...)`. Remaining 49 rows are mostly register allocation; the one real opcode difference is target `sb $s3,2($s5)` (after `addiu $s5,$s5,1`) vs compiled `sb $s3,3($s5)` + nop (strength reduction folded the pointer increment). Target reloads arg0 from stack after `*arg0 += 1`; candidate reuses the old register.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795951179.377834,
-  "score_before": 976,
-  "score_after": 970,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:8f943e15ced613e667b11e09839cb60bbcae55a1c7d80dee92e755c0578ff0d8"
- },
- {
   "function": "func_80091440",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 50; 102 differing rows (76 register, 2 branch target, 1 operand, 6 reordered, 7 inserted, 10 deleted; advisory).\nTarget: addu $t5, $s0, $t4\nCandidate: addu $t5, $t4, $s0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = subu $t4, $t4, $t3\n  = sll $t4, $t4, 3\nr T: addu $t5, $s0, $t4 | C: addu $t5, $t4, $s0\n  = lhu $t6, 0x24($t5)\n  = nop\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest verified score 2290 (revision 5e46c2a2b49fe9c414ae). Productive edits, in order: (1) `register u8 *temp_s0;` is essential \u2014 forces the pointer into $s0 and drops score 10149 -> 2720; (2) inline/remove m2c temps temp_t4 and temp_t8 but keep the loop increment as `sp28 = sp28 + 1;` (restoring temp_t5 is worse, 2440) -> 2341; (3) swap declarations to `s32 sp24; s32 sp28;` -> 2300; (4) add an unused `s32 filler;` first and restore order `s32 sp28; s32 sp24;` -> 2290. No effect: reversing pointer-add operand order, array-index address form `&temp_s0[sp28*0x38]`, `sp28++`. Much worse: changing temp_s0 to s32*/u16* (3895), adding a second filler (2380). Remaining 102 rows are mostly register allocation (76); first real mismatch is target `addu $t5,$s0,$t4` (base first) vs compiled `addu $t5,$t4,$s0`. Also target stores sp24 at 0x24($sp) while candidate uses 0x2c($sp), and target delays the sp28 store until after the address calc while candidate stores then reloads.",
   "by": "opencode-hy4-flash-free-1",
@@ -15261,5 +15252,57 @@
   "score_before": 740,
   "score_after": 740,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d588bc8d608fd28ec8e76b8d2086f10857a935dc47ff2e80bff624a07e055281"
+ },
+ {
+  "function": "func_800400FC",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 14; 49 differing rows (2 opcode, 44 register, 1 operand, 2 inserted; advisory).\nTarget: addu $s5, $t6, $t8\nCandidate: addu $s5, $t8, $t6\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $t9, %hi(D_8011FB70)\n  = sll $t8, $t7, 2\nr T: addu $s5, $t6, $t8 | C: addu $s5, $t8, $t6\n  = lbu $s1, 1($s5)\n  = lw $t9, %lo(D_8011FB70)($t9)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nHard function, best verified score 970 (revision 7896f5c04ae7bc3d54f5). The only productive change found: write the sp32/sp33 test as `(s32) sp33 <= (s32) sp32` instead of `(s32) sp32 >= (s32) sp33` (976 -> 970, 3 diff rows fixed). Reversing `(sp33 != 0) || (sp32 != 0)` made it worse (976). No change from: `&arg0[*arg0*4]` in place of `arg0 + (*arg0*4)`, s8*/u8* type for temp_s5, `temp_s5++`, `arg0[0]++`, `(*arg0)++`, `!func_80041810(...)`. Remaining 49 rows are mostly register allocation; the one real opcode difference is target `sb $s3,2($s5)` (after `addiu $s5,$s5,1`) vs compiled `sb $s3,3($s5)` + nop (strength reduction folded the pointer increment). Target reloads arg0 from stack after `*arg0 += 1`; candidate reuses the old register.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795951179.377834,
+  "score_before": 976,
+  "score_after": 970,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:8f943e15ced613e667b11e09839cb60bbcae55a1c7d80dee92e755c0578ff0d8"
+ },
+ {
+  "function": "func_800400FC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session beyond reading the claim. Saved best 970 (17 explicit patches and 5 local repairs already spent, no progress recorded). The current candidate is the raw m2c draft with compile errors (`arg0 + (*arg0 * 4)` treats an s8* as a number, and a cast of a non-integral type into a pointer), so it needs a rewrite of the pointer arithmetic before any score is meaningful. Next step: rewrite the entry as an explicit s8 table lookup (base + index*4) and fix the D_800D0110 cast, then compile once.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797300582.999493,
+  "score_before": 220,
+  "score_after": 220
+ },
+ {
+  "function": "func_800400FC",
+  "text": "try_local_repairs: 6 families (store_value_before_stores, declaration_order, signedness, volatile_reload, prelude_pointer_inline, guard_inversion).\nBest 220 unchanged; variants 234, 610, 570, 775, 1310.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797328001.027956,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8f943e15ced613e667b11e09839cb60bbcae55a1c7d80dee92e755c0578ff0d8"
+ },
+ {
+  "function": "func_800400FC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The current candidate and the saved_best text are both the raw m2c draft, which does not compile (`arg0 + (*arg0 * 4)` on an s8*, and a non-integral cast into a pointer at `D_800D0110[...]`). The 220 score in the history does not match this text, so the saved source is probably stale or from a different setting. Next step: hand-write from get_assembly, starting with the 4-byte record indexing (`arg0 + arg0[0]*4`, typed as a struct pointer with bytes at +1..+3) and the D_8011FB70 field stores at 0x11, 0x12, 0xA, 0x13. Keep the func_8004172C do/while loops as written.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797337720.048042,
+  "score_before": 220,
+  "score_after": 220
+ },
+ {
+  "function": "func_800400FC",
+  "text": "Not matched. Best compiling candidate: 1410 (94.4%) at revision f6d0727788f33833a089, ido-5.3 -O1 profile. Built from scratch (not the m2c draft): s5 = arg0+4*(*arg0) with register-declared s1..s4, s5 pointer, r=u8 register; sp33/sp32 locals; loops as do{call; if 0 break}while(cond). The `register` declarations drove the big gains (11272 to 2292 to 1410). Remaining: r = call()&0xFF is compiled through a temp (andi t7; move s0,t7) instead of andi s0 directly; a while((r=...)!=0){} form scored 2440 (worse). Frame 0x40 vs ours: sp33/sp32 stack offsets differ (0x36/0x37 vs 0x32/0x33). Operand-order swap of s5 expression: no effect.\nregister-declaration order (r, s1..s4, s5 last); r as register u8; while-assign form for the first loop (2440, worse); swapped operand order in s5 expression (no effect)\n1410 (94.4%); the remaining diff is the andi-into-temp then move for r, and sp33/sp32 stack offsets",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797416824.725779,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8f943e15ced613e667b11e09839cb60bbcae55a1c7d80dee92e755c0578ff0d8"
+ },
+ {
+  "function": "func_800400FC",
+  "text": "Best this session: 615 at revision be653ce0f68978496a27 (not better than saved 220). Source: r declared first (s0), s1..s4 u8 registers, s5 u8*, D_8011FB70 as u8* with s8 reads via *(s8*)(D_8011FB70+off) for 0x11/0x12 (lb), u8 reads for 0xA/0x13 (lbu). s5 = (*arg0*4)+arg0 gives the target's addu operand order. Remaining diff: the two `!= s4` loop exits compile as beq where target has bne (branch sense/structure), plus register swaps (t8/t6, t1/t3) that follow from it. Tried: try_local_repairs on 755 (store_run_move, shared_return_tail, caller prototype) \u2014 no gain. Next step: rewrite the two `do{r=call}while` loops with the s4 compare inverted (e.g. `if (D_8011FB70[0xA] != s4) return 0;` placed before the loop body) to flip the bne/beq sense.\nDeclared r first, s5 = (*arg0*4)+arg0, typed D_8011FB70 reads (lb for 0x11/0x12, lbu for 0xA/0x13).\n615 (from 755); remaining bne/beq sense on the two s4 loop exits.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797605452.8159769,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8f943e15ced613e667b11e09839cb60bbcae55a1c7d80dee92e755c0578ff0d8"
  }
 ]

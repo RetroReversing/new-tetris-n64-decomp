@@ -24,6 +24,7 @@ s32 func_80041810(u8, u8, u8);
 extern s32 D_800D0110[];
 extern u8 *D_8011FB70;
 
+struct __record_0_4 { struct { char b[0x4]; } a[1]; };
 s32 func_800400FC(s8 *arg0, u8 arg1) {
     register u8 var_s0;
     register u8 temp_s1;
@@ -34,7 +35,7 @@ s32 func_800400FC(s8 *arg0, u8 arg1) {
     u8 sp33;
     u8 sp32;
 
-    temp_s5 = arg0 + (*arg0 * 4);
+    temp_s5 = (s8 *)&((struct __record_0_4 *)(arg0))->a[*arg0];
     temp_s1 = M2C_FIELD(temp_s5, u8 *, 1);
     temp_s2 = M2C_FIELD(temp_s5, u8 *, 2);
     temp_s3 = M2C_FIELD(temp_s5, u8 *, 3);
@@ -57,11 +58,11 @@ s32 func_800400FC(s8 *arg0, u8 arg1) {
     }
     M2C_FIELD(temp_s5, s8 *, 3) = 6;
     *arg0 += 1;
-    temp_s5 = arg0 + (*arg0 * 4);
+    temp_s5 = (s8 *)&((struct __record_0_4 *)(arg0))->a[*arg0];
     M2C_FIELD(temp_s5, u8 *, 1) = temp_s1;
     temp_s5 = temp_s5 + 1;
-    M2C_FIELD(temp_s5, u8 *, 2) = temp_s3;
     M2C_FIELD(temp_s5, s8 *, 1) = M2C_FIELD(D_8011FB70, s8 *, 0x12);
+    M2C_FIELD(temp_s5, u8 *, 2) = temp_s3;
     if (M2C_FIELD(D_8011FB70, s8 *, 0x11) < 5) {
         M2C_FIELD(temp_s5, s8 *, 3) = 2;
         do {
@@ -96,11 +97,11 @@ s32 func_800400FC(s8 *arg0, u8 arg1) {
     func_800406B0(temp_s4, (s8 *) &sp33, (s8 *) &sp32);
     if ((sp33 != 0) || (sp32 != 0)) {
         *arg0 += 1;
-        temp_s5 = arg0 + (*arg0 * 4);
+        temp_s5 = (s8 *)&((struct __record_0_4 *)(arg0))->a[*arg0];
         M2C_FIELD(temp_s5, s8 *, 1) = M2C_FIELD(D_8011FB70, s8 *, 0x11);
         temp_s5 = temp_s5 + 1;
-        M2C_FIELD(temp_s5, u8 *, 2) = temp_s3;
         M2C_FIELD(temp_s5, s8 *, 1) = M2C_FIELD(D_8011FB70, s8 *, 0x12);
+        M2C_FIELD(temp_s5, u8 *, 2) = temp_s3;
         if ((s32) sp33 <= (s32) sp32) {
             M2C_FIELD(temp_s5, s8 *, 3) = 3;
             do {
