@@ -1117,14 +1117,6 @@
   "score_after": 1437
  },
  {
-  "function": "func_80074E3C",
-  "text": "Profile probe: this saved C scores 1187 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (55 functions of this project were built with it), 2716 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795723462.401937,
-  "score_before": 2716,
-  "score_after": 1187
- },
- {
   "function": "func_800A4B98",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 896 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (55 functions of this project were built with it), the saved C scores 2319 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -2331,14 +2323,6 @@
   "created_at": 1795736418.802711,
   "score_before": 2319,
   "score_after": 896
- },
- {
-  "function": "func_80074E3C",
-  "text": "Profile probe: this saved C scores 1187 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 2716 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795736471.0900722,
-  "score_before": 2716,
-  "score_after": 1187
  },
  {
   "function": "func_800A9668",
@@ -4205,14 +4189,6 @@
   "score_after": 205
  },
  {
-  "function": "func_80074E3C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1187 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), the saved C scores 2211 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795808911.5934231,
-  "score_before": 2211,
-  "score_after": 1187
- },
- {
   "function": "func_800AC0F8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Retail code here needs ido-5.3 -O2 (project default -O1 scores 3445-4061). Best -O2 source (score 110): extern s32 bzero(s32*,s32); extern s32 osEPiLinkHandle(s32*); extern s32 func_800B3BFC(s32*); extern s32 D_800E1150,D_8012CA68,D_8012CA7C; extern s32 *D_8012CADC; body: `if (*(u32 *)((u8 *)&D_8012CA68 + 0xC) == 0xA8000000U) { *(s32 **)(u32)&D_8012CADC = &D_8012CA68; return; }` then the six byte stores, `*(u32*)((u8*)&D_8012CA68+0xC)=0xA8000000U`, `*(u32*)((u8*)&D_8012CA68+0x10)=0`, bzero(&D_8012CA7C,0x60), osEPiLinkHandle(&D_8012CA68), same CADC assignment, func_800B3BFC(&D_800E1150). Diff at 110: only D_8012CADC address register is $t7 (early) / $t4 (tail) instead of target $v0; this shifts the six constant temporaries from t7..t2 to t8..t3, and tail RHS is $a2 instead of $a1 with the two LUI rows swapped. Plain global assignment fixes constants but emits `lui $at; sw off($at)` (score 725). Tried and rejected: temp variable (70), reversed equality (70), s32 temp (220), local address variable/register/pointer (110), goto inversion (110), array/struct declarations (725), -O3 (70), -g (5900), ido-7.1 (725), -O1 (3445).",
   "by": "opencode-hy4-flash-free-1",
@@ -5329,14 +5305,6 @@
   "created_at": 1795823666.418463,
   "score_before": 2127,
   "score_after": 1332
- },
- {
-  "function": "func_80074E3C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1187 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 2854 under its own settings (the saved C: 895); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795823666.4515588,
-  "score_before": 895,
-  "score_after": 1187
  },
  {
   "function": "func_800A9668",
@@ -6666,15 +6634,6 @@
   "score_before": 1410,
   "score_after": 0,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:22b5e0162556ddcd3c687334240ba491e759280567e11b4f479b62e4482770b8"
- },
- {
-  "function": "func_80074E3C",
-  "text": "Best 400 on revision 75889f3a1e7ecca4d24c: clean expression with product first, `register u8 *var_s0; register s32 var_s1;`, `if (var_s1>0) do { var_s1--; *var_s0++ = func_80060814() & 0xFF; } while (var_s1>0);`. Remaining diff: target product temps t2,t1,t3 and andi t5; ours t3,t2,t4 and andi t7. Target stores `addiu $s0,1; bgtz; sb $t5,-1($s0)` plus a nop after jal; ours `sb ($s0); addiu $s0,1; bgtz`. Tried signed var_s1, deref-first order, store-before-decrement, explicit casts, while vs do-while.\nproduct-first expression with register s32 var_s1 and do-while\nscore 400; product and store registers shifted 1-2 slots",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795837636.944769,
-  "score_before": 2754,
-  "score_after": 400,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:2c09ce95d18fdebcfc7c1700882ae8f3b14f4bfb644e085cba9c90b0749f36ae"
  },
  {
   "function": "func_8003F720",
@@ -9789,14 +9748,6 @@
   "score_after": 475
  },
  {
-  "function": "func_80074E3C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 992 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 2664 under its own settings (the saved C: 390); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795986671.771638,
-  "score_before": 390,
-  "score_after": 992
- },
- {
   "function": "func_800A6D08",
   "text": "Profile probe: this saved C scores 245 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 6220 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -10224,15 +10175,6 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eb9c719540e6b901a29d754aba920dabeaec17b1bad3f20d8f09bda28c976750"
- },
- {
-  "function": "func_80074E3C",
-  "text": "Target (38 insns): lbu $t2,0x15; lbu $t1,0x14; addiu $t3,$t2,-1; multu $t1,$t3; ...lhu D_800E20B0...; lbu $s1,0x14($t6) (a SECOND, separate reload); addiu $s1,-2; blez; addiu $s0,1 (delay slot); loop: jal; nop; addiu $s1,-1; andi $t5,$v0,0xff; addiu $s0,1; bgtz; sb $t5,-1($s0). Best 390 has ours using t4/t7 instead of t1/t5 and sb-before-increment. Need C that keeps the two reads of arg0[0x14] distinct and makes IDO hoist the pointer increment before the branch with a -1 store offset. Saved best at rev 9822efb525fa08aba0c6.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796000257.4122822,
-  "score_before": 390,
-  "score_after": 390,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:2c09ce95d18fdebcfc7c1700882ae8f3b14f4bfb644e085cba9c90b0749f36ae"
  },
  {
   "function": "func_80070EC8",
@@ -15011,5 +14953,140 @@
   "score_before": 145,
   "score_after": 145,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:2891b8542af3932baa8e2556c913428b18691bd5409b2301634acfc0081e71b6"
+ },
+ {
+  "function": "func_80074E3C",
+  "text": "Profile probe: this saved C scores 1187 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (55 functions of this project were built with it), 2716 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795723462.401937,
+  "score_before": 2716,
+  "score_after": 1187
+ },
+ {
+  "function": "func_80074E3C",
+  "text": "Profile probe: this saved C scores 1187 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 2716 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795736471.0900722,
+  "score_before": 2716,
+  "score_after": 1187
+ },
+ {
+  "function": "func_80074E3C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1187 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), the saved C scores 2211 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795808911.5934231,
+  "score_before": 2211,
+  "score_after": 1187
+ },
+ {
+  "function": "func_80074E3C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1187 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 2854 under its own settings (the saved C: 895); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795823666.4515588,
+  "score_before": 895,
+  "score_after": 1187
+ },
+ {
+  "function": "func_80074E3C",
+  "text": "Best 400 on revision 75889f3a1e7ecca4d24c: clean expression with product first, `register u8 *var_s0; register s32 var_s1;`, `if (var_s1>0) do { var_s1--; *var_s0++ = func_80060814() & 0xFF; } while (var_s1>0);`. Remaining diff: target product temps t2,t1,t3 and andi t5; ours t3,t2,t4 and andi t7. Target stores `addiu $s0,1; bgtz; sb $t5,-1($s0)` plus a nop after jal; ours `sb ($s0); addiu $s0,1; bgtz`. Tried signed var_s1, deref-first order, store-before-decrement, explicit casts, while vs do-while.\nproduct-first expression with register s32 var_s1 and do-while\nscore 400; product and store registers shifted 1-2 slots",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795837636.944769,
+  "score_before": 2754,
+  "score_after": 400,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:2c09ce95d18fdebcfc7c1700882ae8f3b14f4bfb644e085cba9c90b0749f36ae"
+ },
+ {
+  "function": "func_80074E3C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 992 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 2664 under its own settings (the saved C: 390); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795986671.771638,
+  "score_before": 390,
+  "score_after": 992
+ },
+ {
+  "function": "func_80074E3C",
+  "text": "Target (38 insns): lbu $t2,0x15; lbu $t1,0x14; addiu $t3,$t2,-1; multu $t1,$t3; ...lhu D_800E20B0...; lbu $s1,0x14($t6) (a SECOND, separate reload); addiu $s1,-2; blez; addiu $s0,1 (delay slot); loop: jal; nop; addiu $s1,-1; andi $t5,$v0,0xff; addiu $s0,1; bgtz; sb $t5,-1($s0). Best 390 has ours using t4/t7 instead of t1/t5 and sb-before-increment. Need C that keeps the two reads of arg0[0x14] distinct and makes IDO hoist the pointer increment before the branch with a -1 store offset. Saved best at rev 9822efb525fa08aba0c6.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796000257.4122822,
+  "score_before": 390,
+  "score_after": 390,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:2c09ce95d18fdebcfc7c1700882ae8f3b14f4bfb644e085cba9c90b0749f36ae"
+ },
+ {
+  "function": "func_80074E3C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 992 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 2664 under its own settings (the saved C: 384); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797204802.875454,
+  "score_before": 384,
+  "score_after": 992
+ },
+ {
+  "function": "func_80074E3C",
+  "text": "Best 339 (u8 v local; revision d2cbe22f5971cf352860). Target frame is 0x28 with no temp spill slot; the u8 v local spills to 0x27(sp) and bumps the frame to 0x30. Tried: s32/register v (354, uses s2), (var_s0 += 1)[-1]=call (724), *var_s0=call; var_s0++ (390, sb before increment), s1-- after call with v spilled (439). Next step: find a form holding the call result in a register across the s0 increment without a stack temp.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797299012.448633,
+  "score_before": 390,
+  "score_after": 339,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:2c09ce95d18fdebcfc7c1700882ae8f3b14f4bfb644e085cba9c90b0749f36ae"
+ },
+ {
+  "function": "func_80074E3C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 992 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 2664 under its own settings (the saved C: 339); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797300816.779071,
+  "score_before": 339,
+  "score_after": 992
+ },
+ {
+  "function": "func_80074E3C",
+  "text": "Best 155 (s0 pointer loop, call inside the store). Remaining diffs: (1) frame: target is 0x28 with only ra/s1/s0 saved; a u8 local v spills or adds s2 (649, 2730). (2) register order in the first expression: target loads arg0[0x14] into t1 and multiplies by t3 = arg0[0x15]-1; operand swaps and casts gave 165. Tried, all worse than 155: call-first with u8 v (2730/649), register v (649), s32 vv temp (345), (u8) cast (250). Next step: try splitting the base computation into a separate statement so the compiler loads arg0[0x14] first, then check try_local_repairs on register order.\n(The best attempt is now C that does what the game does, score 155: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797302200.0119832,
+  "score_before": 339,
+  "score_after": 155,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:2c09ce95d18fdebcfc7c1700882ae8f3b14f4bfb644e085cba9c90b0749f36ae"
+ },
+ {
+  "function": "func_80074E3C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 992 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 2664 under its own settings (the saved C: 155); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797302211.1149812,
+  "score_before": 155,
+  "score_after": 992
+ },
+ {
+  "function": "func_80074E3C",
+  "text": "Not matched. Best is the saved 155 version (the one with var_s0++ before the call, and var_s1-- after the store). Differences left: target has the decrement of var_s1 before the var_s0 increment, a `nop` after the jal, and register choices in the first lbu/multu/lw block. Tried and worse: storing the call result in a temp before the increments (434, stack frame 0x30 appears), and computing the temp after var_s1-- (434). Next step: try moving only the nop-producing statement, or try_local_repairs on the 155 revision for the register block.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797327043.064809,
+  "score_before": 155,
+  "score_after": 155,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:2c09ce95d18fdebcfc7c1700882ae8f3b14f4bfb644e085cba9c90b0749f36ae"
+ },
+ {
+  "function": "func_80074E3C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: claimed in a batch and released unworked at low effort. No compiles were run.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797329765.657189,
+  "score_before": 155,
+  "score_after": 155
+ },
+ {
+  "function": "func_80074E3C",
+  "text": "Not matched; saved best 155 (var_s0++ before call, var_s1-- after store). Target loop body: jal; nop; s1--; andi t5,v0,0xff; s0++; bgtz s1; sb t5,-1(s0) (store in branch delay slot). Tried: (a) s32 temp t=call before s1--/s0++, store t&0xFF last: 239, frame grows to 0x30 (spill). (b) u8 temp t: 334, spills to 0x27(sp). (c) var_s0[-1]=call&0xFF before s0++/s1--: 440. (d) var_s0[0]=call&0xFF, s0++, s1--: 440. Target frame is 0x28 and v0 stays in a register across s1--; a temp forces a stack slot. Untested next step: keep the 155 shape but make the store the last body statement so IDO fills the bgtz delay slot with it.\ntemporaries and store reordering around the call\ntemps spill (239/334); reorders 440; saved 155 remains best",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797413397.332351,
+  "score_before": 155,
+  "score_after": 155,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:2c09ce95d18fdebcfc7c1700882ae8f3b14f4bfb644e085cba9c90b0749f36ae"
+ },
+ {
+  "function": "func_80074E3C",
+  "text": "Recompiled saved best score 155. Target structure is almost exact; differences include base multiplication operand register/order, base pointer load/add sequencing, and loop body update/store order. Swapping decrement/increment source order worsened to 390; operand product rewrites and local repairs did not improve. The extra target nop and branch offset differences appear tied to loop's delay slot scheduling. Next step: use compile_experiments/statement permutation around loop body to force decrement and pointer increment into target delay-slot/order while preserving the body, and test typed function pointer/callee return signature since caller declaration is int vs matched callee u32.",
+  "by": "api-route-llm-3",
+  "created_at": 1797434106.197665,
+  "score_before": 155,
+  "score_after": 155,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:2c09ce95d18fdebcfc7c1700882ae8f3b14f4bfb644e085cba9c90b0749f36ae"
  }
 ]
