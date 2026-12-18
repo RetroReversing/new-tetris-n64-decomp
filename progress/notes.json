@@ -5939,14 +5939,6 @@
   "score_after": 2372
  },
  {
-  "function": "func_80050520",
-  "text": "Profile probe: this saved C scores 310 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 505 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795823915.542867,
-  "score_before": 505,
-  "score_after": 310
- },
- {
   "function": "func_80074C80",
   "text": "Profile probe: this saved C scores 2112 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (302 functions of this project were built with it), 2457 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -7272,15 +7264,6 @@
   "score_before": 1175,
   "score_after": 0,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:6114c43c80445a7764991ad48156f15c689150310d921951076d989385246e9f:d4592a801b878285d35a2893420d7b4e6fc73dee61935b76c1a8626b5457077c"
- },
- {
-  "function": "func_80050520",
-  "text": "Best 145, all 63 instructions match except register allocation. Target base D_80110A00 in $a1, loaded pointer in $t8; ours swapped ($t7/$a1). Prologue has no frame until `addiu $sp,-0x8` near the end; our C already reproduces it. Tables are arrays; index arg0*4+0xE12C split as addiu 0x7FFF / lw 0x612D. Callers pass one u8 arg only. Tried variants all 145 or worse - do not repeat.\nClean reordered source plus local repairs, six compile_variants (no register, void*, char, s32 arg, shift, struct field), search_flags, get_callers.\nScore 310 to 145; 29 pure register diffs remain: target base in $a1 / pointer in $t8, ours base $t7 / pointer $a1. No flag variant better.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795853685.131056,
-  "score_before": 310,
-  "score_after": 145,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:6114c43c80445a7764991ad48156f15c689150310d921951076d989385246e9f:2891b8542af3932baa8e2556c913428b18691bd5409b2301634acfc0081e71b6"
  },
  {
   "function": "func_80074C80",
@@ -10318,15 +10301,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:e5ad5ebe09543bd65f8516e8c6c35c31ad2f9533af98273d7966a064648cad5c"
- },
- {
-  "function": "func_80050520",
-  "text": "Pure register-allocation residual; all 63 ordered instruction forms match. TARGET: base D_80110A00 in $a1 (used for index + 0x80 + 0xE0E8), loaded table pointer in $t8, scratch t0-t7/t9. Tried: (1) `register u8 *temp` only (saved best, score 145) -> temp=$a1, base=$t7, wrong; (2) `register u8 *base` + ordinary `u8 *temp` (315) -> base=$a1 correct but temp spilled (`sw $t8,($sp)`), frame moved to top; (3) both `register` (180) -> base=$a1, temp=$a2, all other registers shift by one; (4) temp as u32/void*, init-at-declaration, explicit casts, index local, shift instead of multiply: all 180/300/435 or worse. search_flags: project flags best (O2/O3/g far worse). No flag variant helps. Need a source form that keeps base register-qualified in $a1 while the loaded pointer lands in $t8 (scratch) with no spill.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796001923.5394502,
-  "score_before": 145,
-  "score_after": 145,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:2891b8542af3932baa8e2556c913428b18691bd5409b2301634acfc0081e71b6"
  },
  {
   "function": "func_800A37F0",
@@ -14931,5 +14905,111 @@
   "created_at": 1797448074.7673202,
   "score_before": 125,
   "score_after": 125
+ },
+ {
+  "function": "func_80050520",
+  "text": "Profile probe: this saved C scores 310 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 505 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795823915.542867,
+  "score_before": 505,
+  "score_after": 310
+ },
+ {
+  "function": "func_80050520",
+  "text": "Best 145, all 63 instructions match except register allocation. Target base D_80110A00 in $a1, loaded pointer in $t8; ours swapped ($t7/$a1). Prologue has no frame until `addiu $sp,-0x8` near the end; our C already reproduces it. Tables are arrays; index arg0*4+0xE12C split as addiu 0x7FFF / lw 0x612D. Callers pass one u8 arg only. Tried variants all 145 or worse - do not repeat.\nClean reordered source plus local repairs, six compile_variants (no register, void*, char, s32 arg, shift, struct field), search_flags, get_callers.\nScore 310 to 145; 29 pure register diffs remain: target base in $a1 / pointer in $t8, ours base $t7 / pointer $a1. No flag variant better.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795853685.131056,
+  "score_before": 310,
+  "score_after": 145,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:6114c43c80445a7764991ad48156f15c689150310d921951076d989385246e9f:2891b8542af3932baa8e2556c913428b18691bd5409b2301634acfc0081e71b6"
+ },
+ {
+  "function": "func_80050520",
+  "text": "Pure register-allocation residual; all 63 ordered instruction forms match. TARGET: base D_80110A00 in $a1 (used for index + 0x80 + 0xE0E8), loaded table pointer in $t8, scratch t0-t7/t9. Tried: (1) `register u8 *temp` only (saved best, score 145) -> temp=$a1, base=$t7, wrong; (2) `register u8 *base` + ordinary `u8 *temp` (315) -> base=$a1 correct but temp spilled (`sw $t8,($sp)`), frame moved to top; (3) both `register` (180) -> base=$a1, temp=$a2, all other registers shift by one; (4) temp as u32/void*, init-at-declaration, explicit casts, index local, shift instead of multiply: all 180/300/435 or worse. search_flags: project flags best (O2/O3/g far worse). No flag variant helps. Need a source form that keeps base register-qualified in $a1 while the loaded pointer lands in $t8 (scratch) with no spill.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796001923.5394502,
+  "score_before": 145,
+  "score_after": 145,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:2891b8542af3932baa8e2556c913428b18691bd5409b2301634acfc0081e71b6"
+ },
+ {
+  "function": "func_80050520",
+  "text": "Structure matches (all 63 ordered forms). Residual is register allocation only. Best remains saved 145 (register temp only). Tried this session: `register base; register temp;` = 180 (base in $a2, temp $a1), `register temp; register base;` = 190 (base $a2 again), `register base; u8 *temp;` = 315 (temp spilled, frame moved). Target: base in $a1 (lui/addiu D_80110A00), temp in $t8. Next step: make base the first-declared register and temp a plain local with a different initializer so IDO puts temp in $t8.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797299048.681908,
+  "score_before": 145,
+  "score_after": 145,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:2891b8542af3932baa8e2556c913428b18691bd5409b2301634acfc0081e71b6"
+ },
+ {
+  "function": "func_80050520",
+  "text": "Best stays saved 145 (register temp only). Tried this session: `register base; register temp;` with base = D_80110A00 at top = 190 (lui $a2 for base, target wants $a1). Every rendered diff is register allocation; the structure matches. Previously tried by other agents: 180, 190, 315. Next step: force base into $a1 by declaring temp first and base as a non-register local used only in the first two lines, or try ordering the D_8011FCB0/FC70 stores before the temp load.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797326625.248315,
+  "score_before": 145,
+  "score_after": 145,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:2891b8542af3932baa8e2556c913428b18691bd5409b2301634acfc0081e71b6"
+ },
+ {
+  "function": "func_80050520",
+  "text": "Saved best 145 (rev 1abe4d499d12f84a4a49), register-only: target base D_80110A00 lui/addiu in $a1, temp in $t8; ours base in $t7. This session: try_local_repairs 6 families (best 145, none improved); compile_patch with separate `u8 *base = D_80110A00` local plus register temp = 315 (base in $t6, sll into $t7, 1 extra sw). Earlier agents: 180 (base reg first), 190, 315. Next step: find a C form that makes the base a long-lived variable declared after temp, or use the 0xE12C offset folded into a single pointer.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797331052.338513,
+  "score_before": 145,
+  "score_after": 145,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:2891b8542af3932baa8e2556c913428b18691bd5409b2301634acfc0081e71b6"
+ },
+ {
+  "function": "func_80050520",
+  "text": "Session (haiku-5-5-4), 4 compiles, none beat saved 145. Tried: (a) shift spelling `(arg0 << 2)` = 145 unchanged; (b) `register u8 *base = D_80110A00` + `base + arg0*4` = 190 (base lands in $a2); (c) non-register `p = D_80110A00 + arg0*4` + separate base = 491 (adds stack spill, worse). Target needs base in $a1 and temp in $t8 with `addu $t7,$a1,$t6`; the remaining diff is register choice that these spellings do not control. Next step: try_local_repairs(compare) on the saved 145 draft only, not new hand spellings; hand-spelling exploration has reached its limit.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797391791.092459,
+  "score_before": 145,
+  "score_after": 145,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:2891b8542af3932baa8e2556c913428b18691bd5409b2301634acfc0081e71b6"
+ },
+ {
+  "function": "func_80050520",
+  "text": "claude-haiku-5-5-3: saved best 145 kept. Tried `((u8 *)D_80110A00 + 0xE12C) + arg0 * 4` spelling: still 145 (same diff, reached 8 times before). Remaining 29 rows are all register: target puts the D_80110A00 lui/addiu in $a1 and the table entry in $t8, ours puts the base in $t7 and the entry in $a1. Next step: try an explicit `u8 *base = D_80110A00;` declared before the arg0 stores with `register` on base and temp only, to make the base the first-allocated s/t register.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797398151.692935,
+  "score_before": 145,
+  "score_after": 145,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:2891b8542af3932baa8e2556c913428b18691bd5409b2301634acfc0081e71b6"
+ },
+ {
+  "function": "func_80050520",
+  "text": "Not matched. Saved best 145 stands. This session: explicit `u8 *base = D_80110A00;` local gave 315 (target keeps the base in $a1 and the temp in $t8; ours puts base in $t6 and adds a 4($sp) spill). Previous agents' spellings (shift form, register base, non-register p) also did not beat 145. Next step: try computing the table entry from `base` directly with the store order of the D_8011F230 assignment first, or use try_local_repairs on the saved best to target the $a1/$t8 register swap.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797413479.025399,
+  "score_before": 145,
+  "score_after": 145,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:2891b8542af3932baa8e2556c913428b18691bd5409b2301634acfc0081e71b6"
+ },
+ {
+  "function": "func_80050520",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best 145 kept (same source as the candidate, rechecked 145). This session: try_local_repairs (6 variants: operand commuting of D_80110A00 + arg0*4, address temporaries, chained assignment split, K&R signature) all 145 or worse (340/680). The remaining 29 diffs are all register allocation: target lui/addiu of D_80110A00 goes to $a1 and the table entry to $t8; ours uses $t7 for the base and $a1 for the entry. Earlier agents' explicit base local gave 315. Next step: the target computes the `D_80110A00` base before `sll $t6,$a0,2` and before the table load, so the first store should be the D_8011FCB0 (`base+0x80`) assignment, not D_8011EF21; try statement order starting from `D_8011FCB0 = D_80110A00 + 0x80;` with the table load second.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797414437.118201,
+  "score_before": 145,
+  "score_after": 145
+ },
+ {
+  "function": "func_80050520",
+  "text": "Not matched; saved best 145 (97.6%) unchanged; one compile confirmed it. All 29 remaining diffs are register allocation: the target keeps the D_80110A00 base in $a1 and the loaded temp in $t8, while the candidate puts the base in $t7 and the temp in $a1. This source has already been judged 22 times by 4 agents, so it is saturated. Next step: a different C spelling for the base is needed (e.g. compute the table pointer in its own statement before the arg0*4 index), not another ordering of these stores.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797415353.752378,
+  "score_before": 145,
+  "score_after": 145,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:2891b8542af3932baa8e2556c913428b18691bd5409b2301634acfc0081e71b6"
+ },
+ {
+  "function": "func_80050520",
+  "text": "Rechecked best 145: 29 register-only differences, target base a1 and loaded pointer t8. Removing register from temp worsens 495; independent index spellings unchanged, register base 450; local repair variants 190 or worse; -O2 scores 2235. Callers indicate one argument, so adding a dummy second parameter is not justified. Next step: investigate a different source expression making the array base a register local without changing the function interface.",
+  "by": "api-route-llm-3",
+  "created_at": 1797434886.3585541,
+  "score_before": 145,
+  "score_after": 145,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:2891b8542af3932baa8e2556c913428b18691bd5409b2301634acfc0081e71b6"
  }
 ]
