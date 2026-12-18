@@ -8692,15 +8692,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:2706e1c9aa708de18098e29f1df57a29893f21501f079a892651aaee6662ef41"
  },
  {
-  "function": "func_800A2884",
-  "text": "Low progress after 29 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 16 differing rows (15 stack, 1 inserted; advisory).\nTarget: addiu $sp, $sp, -0x20\nCandidate: addiu $sp, $sp, -0x28\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x20 | C: addiu $sp, $sp, -0x28\ns T: sw $a0, 0x20($sp) | C: sw $a0, 0x28($sp)\ns T: lw $t6, 0x20($sp) | C: lw $t6, 0x28($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 100 (99.2%): 132 insns, one extra `sw $t0,0x18($sp)` from `void *nvarg0 = arg0;`. `void * volatile arg0` reproduces target's repeated `lw ...,0x20($sp)` reads; volatile field load in byte check forces the second reload. D_8011EB45/46 are byte arrays; D_800D2D80 is GUEST struct; D_800D2D98 is the other-player guard. Clean rewrites: 3211->1525->915->605->470->205->100. No flag change helps.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795929910.724307,
-  "score_before": 1525,
-  "score_after": 100,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:02f6b6f65dc215123b49f343a1ae580d4b9bc50a32cf420fc2ce67951f283998"
- },
- {
   "function": "func_800B5800",
   "text": "Hard function; 51+ attempts. Logical C settled (m2c draft agrees); only IDO stack layout/register allocation remains. -O1 plain: buf 0x30 but frame 0x50, p/ret spilled. -O1 register: frame 0x58 but buf 0x38, s0/s1. -O3 -mips2: no s-regs, buf 0x38, score 4541. Unused u8 extra[8] declared first fixes frame+buf at -O1 but not register allocation. Need source form giving buf 0x30 at -O2/-O3, or p/ret in caller-saved regs at -O1. Do not suggest -O3 -mips2 until exact.",
   "by": "opencode-hy4-flash-free-1",
@@ -14681,5 +14672,66 @@
   "score_before": 210,
   "score_after": 210,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a91698ef5baf8f6fbcd0486eecb50c31b0a16eb3b41c6087902bf95bf261331f"
+ },
+ {
+  "function": "func_800A2884",
+  "text": "Low progress after 29 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 16 differing rows (15 stack, 1 inserted; advisory).\nTarget: addiu $sp, $sp, -0x20\nCandidate: addiu $sp, $sp, -0x28\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x20 | C: addiu $sp, $sp, -0x28\ns T: sw $a0, 0x20($sp) | C: sw $a0, 0x28($sp)\ns T: lw $t6, 0x20($sp) | C: lw $t6, 0x28($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 100 (99.2%): 132 insns, one extra `sw $t0,0x18($sp)` from `void *nvarg0 = arg0;`. `void * volatile arg0` reproduces target's repeated `lw ...,0x20($sp)` reads; volatile field load in byte check forces the second reload. D_8011EB45/46 are byte arrays; D_800D2D80 is GUEST struct; D_800D2D98 is the other-player guard. Clean rewrites: 3211->1525->915->605->470->205->100. No flag change helps.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795929910.724307,
+  "score_before": 1525,
+  "score_after": 100,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:02f6b6f65dc215123b49f343a1ae580d4b9bc50a32cf420fc2ce67951f283998"
+ },
+ {
+  "function": "func_800A2884",
+  "text": "Stopping: the saved 100 (99.2%) version is the best. Its only extra row is a `sw $t0, 0x18($sp)` spill of the `nvarg0` local, which the target lacks. Three variants were tried and all scored worse: no nvarg0 block (470), a `u8 *p` local (580), and the same chain on the saved best without volatile (not run). The next step is to restore the saved best (revision 7253b305a7e490f59c3c) and try a `void *arg0` signature with the nvarg0 block, since `void * volatile` is what forces the arg0 spill.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797300158.398334,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:02f6b6f65dc215123b49f343a1ae580d4b9bc50a32cf420fc2ce67951f283998"
+ },
+ {
+  "function": "func_800A2884",
+  "text": "Stopping: this claim is at its saved best of 100 (rev 7253b305a7e490f59c3c). Dropping `volatile` (915) is worse, because the target reloads arg0->+8 twice and volatile is what reproduces that. The handoff variants already tried (no nvarg0 block 470, `u8 *p` local 580) are also worse. The one open difference is the spurious `sw $t0,0x18($sp)` spill of nvarg0. Not tried: a version where the nvarg0 block is written as a second `*(volatile u32 **)` read of arg0+8 (keeps volatile, no new local). Next step: try that one patch on the saved best; if the spill remains, move on.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797327806.191088,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:02f6b6f65dc215123b49f343a1ae580d4b9bc50a32cf420fc2ce67951f283998"
+ },
+ {
+  "function": "func_800A2884",
+  "text": "Saved best is score 100 (99.2%, rev 7253b305a7e490f59c3c), re-verified this session. Only remaining difference: a spurious `sw $t0,0x18($sp)` spill of the `nvarg0` local. Tried this session: `void *arg0` signature (705, worse). Earlier attempts: dropping `volatile` (915), removing the nvarg0 block (470), `u8 *p` local (580). Next step: find a source form for the nvarg0 block that keeps `arg0+8` reloaded twice without spilling it to the stack, e.g. a `void *` cast of the reloaded value rather than a separate local.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797336688.728332,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:02f6b6f65dc215123b49f343a1ae580d4b9bc50a32cf420fc2ce67951f283998"
+ },
+ {
+  "function": "func_800A2884",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 100 (rev 7253b305a7e4) re-checked. try_local_repairs on it (6 families: signedness, branch orientation, callee param width, temp hoist x2, volatile global) gave no improvement; best equal 100 (callee param width), others 160-1270. Remaining diff is the spurious sw $t0,0x18($sp) spill of nvarg0. Not tried: restructuring the nvarg0 block so its store is not a separate local.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797414352.883293,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "func_800A2884",
+  "text": "Saved best 100 (rev 7253b305a7e4) stands; the candidate in the workspace is worse, so restore saved_best before using it. Tried this session, all worse: inlining the nvarg0 block to plain arg0 (470; adds an extra `lw 0x20($sp)`/`lw 8($t3)` pair the target lacks); `void * volatile nvarg0 = arg0` in the block (700; adds `sw $t0,0x18($sp)` spill plus reloads). Earlier: dropping volatile 915, void* arg0 signature 705, u8* local 580. The spurious nvarg0 spill appears whenever the block keeps its own local, so the block-local form is the cause. Next step: write the nvarg0 check as a flat conditional on a reloaded `(u32 **)arg0 + 8` read without any local, or accept score 100 as the stopping point.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797415517.422553,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:02f6b6f65dc215123b49f343a1ae580d4b9bc50a32cf420fc2ce67951f283998"
+ },
+ {
+  "function": "func_800A2884",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: the saved best (100, rev 7253b305a7e4) already has 38 recorded trials (25 explicit patches, 13 local repairs), and all the listed approaches (inlining nvarg0, volatile local copy, signedness, branch orientation, callee param width, temp hoist, volatile global) were worse or equal. Remaining diff is the spurious sw $t0,0x18($sp) spill of nvarg0 and its reloads. Next step: restructure the nvarg0 block so the target's frame has no extra spill slot; check the frame size against get_assembly before tuning registers.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797416442.374658,
+  "score_before": 100,
+  "score_after": 100
  }
 ]

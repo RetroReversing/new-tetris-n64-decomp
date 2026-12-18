@@ -19,21 +19,23 @@ s32 func_80048934(s32, s32);
 s32 func_800785E0(void *);
 s32 func_8007A078(void *, s32);
 
-void func_800A2884(void * volatile arg0) {
+void func_800A2884(void *arg0) {
     s32 i;
 
-    if ((*((u32 **)((u8 *)arg0 + 8)) != &D_800D2D98) &&
-        (((*(u8 * volatile *)((u8 *)arg0 + 8))[0xB] & 0x10) == 0x10)) {
+    if (*((u32 **)((u8 *)arg0 + 8)) == &D_800D2D98) {
+        return;
+    }
+    if (((*(u8 **)((u8 *)arg0 + 8))[0xB] & 0x10) != 0x10) {
+        return;
+    }
+    {
         for (i = 0; i < 4; i++) {
             D_8011EB45[i * 0xD8] = 0xFF;
             D_8011EB46[i * 0xD8] = 0;
         }
         D_800D2E1C = 0;
-        {
-            void *nvarg0 = arg0;
-            if (*((u32 **)((u8 *)nvarg0 + 8)) == (u32 *)&D_800D2D80) {
-                (*(u8 **)((u8 *)nvarg0 + 8))[0xB] = 0xE;
-            }
+        if (*(u8 **)((u8 *)arg0 + 8) == D_800D2D80) {
+            (*(u8 **)((u8 *)arg0 + 8))[0xB] = 0xE;
         }
         func_8007A078(*((u8 **)((u8 *)arg0 + 8)), 0);
         if (D_800D57A0 != 0) {
