@@ -2597,14 +2597,6 @@
   "score_after": 1995
  },
  {
-  "function": "func_80066C10",
-  "text": "Profile probe: this saved C scores 3430 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 4095 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795738085.1642802,
-  "score_before": 4095,
-  "score_after": 3430
- },
- {
   "function": "func_800AFE4C",
   "text": "Profile probe: this saved C scores 2871 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 5948 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -4746,14 +4738,6 @@
   "score_after": 1144
  },
  {
-  "function": "func_80066C10",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3430 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 4095 under its own settings (the saved C: 2105); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795820467.328927,
-  "score_before": 2105,
-  "score_after": 3430
- },
- {
   "function": "func_8007D458",
   "text": "Profile probe: this saved C scores 1035 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 1425 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -5545,14 +5529,6 @@
   "created_at": 1795823800.080708,
   "score_before": 1309,
   "score_after": 1144
- },
- {
-  "function": "func_80066C10",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3430 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 4095 under its own settings (the saved C: 1545); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795823801.8396218,
-  "score_before": 1545,
-  "score_after": 3430
  },
  {
   "function": "func_8005F2D0",
@@ -6896,15 +6872,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:eacef266ec1a8bb0082fbaca5771ddacffe1715c6c1b102c5c38495f56a48ce1"
  },
  {
-  "function": "func_80066C10",
-  "text": "Rotation helper for 8-byte matrix table at D_800D0260 (4 entries: (0,1),(1,0),(0,-1),(-1,0)), indexed by unsigned byte at struct offset 0xA; struct pointer global D_8011FB70 has s8 fields 0xF/0x10/0x11/0x12 (translation) and s32 pointer at 0x24 (piece coords, stride 2). Output = da*t2 - db*t1 + f11, da*t1 + db*t2 + f12 (with casts to s8), da=p[1]-fF, db=p[2]-f10. Target uses multu for all products and keeps struct ptr in $a2, base in $t8, da in $a3, db in $t0, arg0 mask in $a0; has a dead `addiu $t3,$t3,1` (source must contain a dead pointer increment). Best candidate revision c4e803b76bc018bfd2a7 score 1200; remaining diffs are register allocation plus one spill of da.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795844340.951905,
-  "score_before": 3120,
-  "score_after": 1200,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:d588bc8d608fd28ec8e76b8d2086f10857a935dc47ff2e80bff624a07e055281"
- },
- {
   "function": "func_8006F0E0",
   "text": "Matched. Original shape: pointer var_s1 is s32*, counter var_s2 in $s2, global temp_s0=D_8011FC00 in $s0. Loop is a do-while: `do { var_s1++; var_s2++; } while ((*var_s1 != 0) && (var_s2 < *(u8*)(temp_s0+4)));` \u2014 loading *var_s1 directly in the condition keeps it in $t8 with no spill; an explicit named temp_t8 (or `register`) either spills to 0x2c($sp) or grabs a callee-saved $s2. The first guard is `(*var_s1 != 0) && (var_s2 < count)` (signed slt, no & 0xFF mask).",
   "by": "opencode-hy4-flash-free-1",
@@ -6921,15 +6888,6 @@
   "score_before": 842,
   "score_after": 0,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:ba73f317724b700e0db242d029cb5455fb8316a089c58d996bb2e1e26529318e"
- },
- {
-  "function": "func_80066C10",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 5; 39 differing rows (1 opcode, 25 register, 2 reordered, 7 inserted, 4 deleted; advisory).\nTarget: \nCandidate: andi $t3, $a0, 0xff\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lbu $t6, 0xa($a2)\n  = addiu $t8, $t8, %lo(D_800D0260)\n> T:  | C: andi $t3, $a0, 0xff\n  = sll $t7, $t6, 3\n> T:  | C: lw $t2, 0x24($a2)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795844898.924033,
-  "score_before": 1200,
-  "score_after": 1200,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:d588bc8d608fd28ec8e76b8d2086f10857a935dc47ff2e80bff624a07e055281"
  },
  {
   "function": "func_8006D5BC",
@@ -10175,15 +10133,6 @@
   "score_before": 160,
   "score_after": 160,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:145d764d7e070b2d71bc987f165bef6049801e0cd074e8c23f5882095e02f1d3"
- },
- {
-  "function": "func_80066C10",
-  "text": "Score 1200/46 insns. Target reads r->field_A twice (two `lbu 0xA($a2)`), reads both D_800D0260 words at separate times, and writes `andi $a0,$a0,0xff` in-place; our CSEs field_A into one load and masks arg0 into a temp. Volatile qualifiers did not change this. Try splitting the two table-word computations into distinct expression forms separated by intervening stores so IDO cannot CSE the load, and make arg0's mask a statement whose result is kept in a0 (avoid a copied temp).",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796000560.9325151,
-  "score_before": 1200,
-  "score_after": 1200,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d588bc8d608fd28ec8e76b8d2086f10857a935dc47ff2e80bff624a07e055281"
  },
  {
   "function": "func_800680A0",
@@ -15198,5 +15147,119 @@
   "created_at": 1797576362.611252,
   "score_before": 5896,
   "score_after": 85
+ },
+ {
+  "function": "func_80066C10",
+  "text": "Profile probe: this saved C scores 3430 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 4095 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795738085.1642802,
+  "score_before": 4095,
+  "score_after": 3430
+ },
+ {
+  "function": "func_80066C10",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3430 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 4095 under its own settings (the saved C: 2105); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795820467.328927,
+  "score_before": 2105,
+  "score_after": 3430
+ },
+ {
+  "function": "func_80066C10",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3430 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 4095 under its own settings (the saved C: 1545); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795823801.8396218,
+  "score_before": 1545,
+  "score_after": 3430
+ },
+ {
+  "function": "func_80066C10",
+  "text": "Rotation helper for 8-byte matrix table at D_800D0260 (4 entries: (0,1),(1,0),(0,-1),(-1,0)), indexed by unsigned byte at struct offset 0xA; struct pointer global D_8011FB70 has s8 fields 0xF/0x10/0x11/0x12 (translation) and s32 pointer at 0x24 (piece coords, stride 2). Output = da*t2 - db*t1 + f11, da*t1 + db*t2 + f12 (with casts to s8), da=p[1]-fF, db=p[2]-f10. Target uses multu for all products and keeps struct ptr in $a2, base in $t8, da in $a3, db in $t0, arg0 mask in $a0; has a dead `addiu $t3,$t3,1` (source must contain a dead pointer increment). Best candidate revision c4e803b76bc018bfd2a7 score 1200; remaining diffs are register allocation plus one spill of da.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795844340.951905,
+  "score_before": 3120,
+  "score_after": 1200,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:d588bc8d608fd28ec8e76b8d2086f10857a935dc47ff2e80bff624a07e055281"
+ },
+ {
+  "function": "func_80066C10",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 5; 39 differing rows (1 opcode, 25 register, 2 reordered, 7 inserted, 4 deleted; advisory).\nTarget: \nCandidate: andi $t3, $a0, 0xff\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lbu $t6, 0xa($a2)\n  = addiu $t8, $t8, %lo(D_800D0260)\n> T:  | C: andi $t3, $a0, 0xff\n  = sll $t7, $t6, 3\n> T:  | C: lw $t2, 0x24($a2)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795844898.924033,
+  "score_before": 1200,
+  "score_after": 1200,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:d588bc8d608fd28ec8e76b8d2086f10857a935dc47ff2e80bff624a07e055281"
+ },
+ {
+  "function": "func_80066C10",
+  "text": "Score 1200/46 insns. Target reads r->field_A twice (two `lbu 0xA($a2)`), reads both D_800D0260 words at separate times, and writes `andi $a0,$a0,0xff` in-place; our CSEs field_A into one load and masks arg0 into a temp. Volatile qualifiers did not change this. Try splitting the two table-word computations into distinct expression forms separated by intervening stores so IDO cannot CSE the load, and make arg0's mask a statement whose result is kept in a0 (avoid a copied temp).",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796000560.9325151,
+  "score_before": 1200,
+  "score_after": 1200,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d588bc8d608fd28ec8e76b8d2086f10857a935dc47ff2e80bff624a07e055281"
+ },
+ {
+  "function": "func_80066C10",
+  "text": "Not matched. Target has no stack frame: loads r=D_8011FB70, reads r->field_A (0xA) twice, tab = &D_800D0260 + A*8, reads tab[0]/tab[1] (0x0/0x4), p = r->field_24 + (arg0&0xFF)*2 (andi a0 before sll), then p[1]/p[2] minus field_F/field_10, outputs arg1[0]=field_11+(dx*b-dy*a), arg1[1]=dy*b+dx*a+field_12. Tried: register-locals + temps (3496, frame 0x20 from spills), simplified no-mask version (4430, worse). Next step: write the expression with the (arg0 & 0xFF) mask and reuse of r->field_A as a single s32 temp, avoid named locals so no frame is needed.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797298989.341328,
+  "score_before": 1200,
+  "score_after": 1200,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d588bc8d608fd28ec8e76b8d2086f10857a935dc47ff2e80bff624a07e055281"
+ },
+ {
+  "function": "func_80066C10",
+  "text": "Not matched (claude-haiku-5-5-3). Target has addiu sp,-0x18 / +0x18 with no spills, and loads r->field_A (0xA) twice. Tried: local a/b copies of tab[0]/tab[1] (3261), pad[2] local with the original shape (3551). Saved best 627fafffbd56 (740) is still the best. Next step: the target's frame suggests the multiply operands are reloaded from memory rather than kept in locals; try a version where dx/dy are not separate locals but are recomputed inside the two stores.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797302273.331289,
+  "score_before": 1200,
+  "score_after": 1200,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d588bc8d608fd28ec8e76b8d2086f10857a935dc47ff2e80bff624a07e055281"
+ },
+ {
+  "function": "func_80066C10",
+  "text": "Not matched. Best 740 (83.9%) with the C above. Residual: target has no stack frame; ours adds `addiu $sp,-0x18` and spills `sw $t9,($sp)` because the temp for the table address is kept live across the loads. Target also computes `addu $t9,$t7,$t8` after `lbu`. Next step: remove the temp_a3 reuse for the table address (use a fresh local for the second sum) so the address stays in a register and no spill is needed.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797327151.772856,
+  "score_before": 1200,
+  "score_after": 740,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d588bc8d608fd28ec8e76b8d2086f10857a935dc47ff2e80bff624a07e055281"
+ },
+ {
+  "function": "func_80066C10",
+  "text": "Not matched; saved best 740 is still the best. Formula is confirmed from the target: arg1[0] = dx*t2 - dy*t1 + f11, arg1[1] = dy*t2 + dx*t1 + f12, where dx = p[1]-f_F, dy = p[2]-f_10, p = field_24 + (arg0*2) (the target shifts arg0 unmasked, then the andi 0xFF is applied separately for the table index). Tried this session: fresh rewrite with s32 locals t1/t2 loaded from tab[0]/tab[1] and tab = &D_800D0260 + field_A*8: 1681, with a stack frame and wrong index shifts. Next step: start from saved 740 and change only the table index expression (sll of unmasked arg0 for p, andi 0xFF for field_A*8 table index) before touching the frame.\nfresh rewrite with separate tab/t1/t2 locals\n1681; saved 740 remains best",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797413430.685148,
+  "score_before": 740,
+  "score_after": 740,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d588bc8d608fd28ec8e76b8d2086f10857a935dc47ff2e80bff624a07e055281"
+ },
+ {
+  "function": "func_80066C10",
+  "text": "Best 740 (83.9%) is the machine-draft shape with the temp_a3 reuse; it spills to the stack (sw $t9,($sp) twice, extra addiu $sp,-0x18) which the target does not. Target reads r->field_A twice (two lbu 0xa($a2)), computes the table address once in $t8 (lui/addiu of D_800D0260), and has no frame. Tried: a clean rewrite with tbl/p/dx/dy locals scored 3410 (worse, the r load was hoisted and reused). Next step: keep the 740 draft, but write the two field_A reads as separate expressions (r->field_A in each of the two address computations) and drop temp_a3 so the sum doesn't need a stack slot.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797413709.440348,
+  "score_before": 740,
+  "score_after": 740,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d588bc8d608fd28ec8e76b8d2086f10857a935dc47ff2e80bff624a07e055281"
+ },
+ {
+  "function": "func_80066C10",
+  "text": "Not matched. Saved best 740 (machine-draft shape with temp reuse) is still best. The clean rewrite (s32 t1/t2, u8 idx, s8 *p) scores 3496: it spills (sw to 0x1c/0x14($sp), frame -0x20) and reloads r->field_A into idx; target has no frame, reads field_A twice (lbu 0xa($a2) twice), and computes the table address once in $t8 (lui/addiu D_800D0260, then sll $t7,$t6,3, addu). Reason for stopping: every rewrite of this shape regresses from the saved 740, so further compiles here are low-yield. Next step: start from the saved 740 C and only change the field_A read so the table index is re-read from r->field_A (two loads) instead of a u8 local, which should drop the spill.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797414654.225732,
+  "score_before": 740,
+  "score_after": 740,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d588bc8d608fd28ec8e76b8d2086f10857a935dc47ff2e80bff624a07e055281"
+ },
+ {
+  "function": "func_80066C10",
+  "text": "Recompiled baseline score 740; stack frame from temp_a3 spills causes extra stores/loads vs target. Declaring temp_a3 register removes frame and gives correct 46 instructions but shifts loads and allocations, score 805. Swapping first two table lookup statements score 1085; moving temp_t2 earlier 770. Next step: use the register temp_a3 version with statement/declaration permutations to line up table lookup and preserve frame-free code.",
+  "by": "api-route-llm-3",
+  "created_at": 1797434676.926284,
+  "score_before": 740,
+  "score_after": 740,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d588bc8d608fd28ec8e76b8d2086f10857a935dc47ff2e80bff624a07e055281"
  }
 ]
