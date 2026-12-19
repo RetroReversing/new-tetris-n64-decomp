@@ -9221,15 +9221,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:6b5f62b047e7d9396d5f36f558504eb3a61152b921aeaba2030d454f72addae5"
  },
  {
-  "function": "func_800677B8",
-  "text": "2378\u21922273 by declaring register pointer first; \u21921460 by defining dead temp_s4 so IDO allocates $s4. Blocker: target reloads arg0 into $t0 after loop bne; candidate CSEs it into $t8, rotating all later temporaries.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795964927.8966389,
-  "score_before": 2378,
-  "score_after": 1460,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:13107c9d28381e4ac2cc478be1f9797655e563ed102266fa6745d354cc94d573"
- },
- {
   "function": "func_800698E0",
   "text": "Matched at revision 7d4b086a7aab6a7ac754 (260 insns). Key steps: (1) declare the seven persistent locals as `register` in target order var_s0,var_s1,temp_s2,temp_s3,var_s4,temp_v0 -> $s0-$s5; (2) do NOT declare a local for the switch value \u2014 `switch (D_800D0540)` directly lets IDO allocate its switch temp to the next free callee-saved register ($s6); declaring a `register` local for it forces a copy into $s7; (3) write all five address computations as `(arg0 + 0x2C) + (var_s1 * 0x30)` \u2014 grouping the constant with the base pointer first makes IDO assign the index temp to the higher t-register as in the target. `arg0 + (var_s1*0x30) + 0x2C` gives a swapped t-register allocation. Also inline the 0x3F0 field access instead of a temp local to avoid a spill.",
   "by": "opencode-hy4-flash-free-1",
@@ -15304,5 +15295,82 @@
   "score_before": 220,
   "score_after": 220,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8f943e15ced613e667b11e09839cb60bbcae55a1c7d80dee92e755c0578ff0d8"
+ },
+ {
+  "function": "func_800677B8",
+  "text": "2378\u21922273 by declaring register pointer first; \u21921460 by defining dead temp_s4 so IDO allocates $s4. Blocker: target reloads arg0 into $t0 after loop bne; candidate CSEs it into $t8, rotating all later temporaries.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795964927.8966389,
+  "score_before": 2378,
+  "score_after": 1460,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:13107c9d28381e4ac2cc478be1f9797655e563ed102266fa6745d354cc94d573"
+ },
+ {
+  "function": "func_800677B8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on by the claiming agent this session; released unchanged. Inherited candidate is at score 1460 and contains artifacts (dummy goto labels, redundant masking expressions) that should be cleaned up before tuning. Next step: rewrite from the assembly rather than from this candidate, keeping the arg0 reload after the loop bne in mind.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797300819.379433,
+  "score_before": 365,
+  "score_after": 365
+ },
+ {
+  "function": "func_800677B8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session. The inherited candidate (saved 365, best 1460 for the candidate) is full of artifacts (dummy goto labels, redundant masking like (0xE & 0xFF)... chains, and the `1 & 0xFFFFu` empty block). Next step: rewrite cleanly from get_assembly, starting with the loop structure and the arg0 reload after the loop bne (target reloads arg0 into $t0; the candidate CSEs it into $t8 and shifts all later temporaries).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797328199.452929,
+  "score_before": 365,
+  "score_after": 365
+ },
+ {
+  "function": "func_800677B8",
+  "text": "Clean rewrite from the assembly, in a while-loop form. Best this session: score 2105 (revision 963f48bab7df5f215a0c, u8 *arg0, register s16 p/s1/s2/s4/t7 locals). Still differs from saved best 365 by a lot. Frame is 0x40 in target, mine has an extra spill (sw $s5) and the s-register saves are shifted by 4. Changing arg0 to s8 * made it worse (2305): the target mixes lbu (arg0[0..4], 0xE) and lb (0xF..0x12 read into s1/s2/s4). Remaining diffs are register choice for the lb/lbu loads and arg0 being reloaded from the stack each use (target), not kept in a register. Next step: keep arg0 u8 but read the 0xF/0x10/0x11/0x12 fields through s8 casts (e.g. (s8)arg0[0xF]) so only those four are signed, then fix the s1..s4 assignment order to get the frame to 0x40.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797338938.720596,
+  "score_before": 365,
+  "score_after": 365,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:13107c9d28381e4ac2cc478be1f9797655e563ed102266fa6745d354cc94d573"
+ },
+ {
+  "function": "func_800677B8",
+  "text": "Clean rewrite (artifacts removed: dummy goto label, 0xE&0xFF chain, 1&0xFFFFu block, while-loop form) scored 12887, much worse than saved best 365. Target has a 0x40 frame with s0-s4 saved and a bottom-tested loop; the rewrite produced a 0x28 frame and wrong loop/reg order. Clean-rewrite direction does not get closer. Next step: start from the saved-best 365 candidate (get_candidate base=saved_best), then fix the frame by adding stack locals so the frame reaches 0x40 before touching registers.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797417071.82717,
+  "score_before": 365,
+  "score_after": 365,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:13107c9d28381e4ac2cc478be1f9797655e563ed102266fa6745d354cc94d573"
+ },
+ {
+  "function": "func_800677B8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best 365 stays. Checked this session: the saved candidate scores 365 when rechecked. Local repairs (branch_orientation family, 3 variants) scored 830 to 1645, all worse. The first differing row is a missing `lw $t7,0x40($sp)` at the blez delay/loop head, plus register choice for `lh` at the end of the loop body. The saved C contains artifacts (dummy goto label, a `0xE & 0xFF` chain, `1 & 0xFFFFu` block) that should be removed only after the frame is right. Target frame is 0x40 with s0-s4 saved. Next step: start from the saved best, not a clean rewrite (a clean rewrite scored 12887 last session), and find the `lw $t7,0x40($sp)` spill first.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797418049.296673,
+  "score_before": 365,
+  "score_after": 365
+ },
+ {
+  "function": "func_800677B8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-3: not matched. Saved best (365) rechecked at 365. try_local_repairs on it (6 variants: branch_orientation, width_promotion, shift_temp_multiply, shift_assign_split, narrow_store_roundtrip_cast, guarded_goto_loop) gave no gain: best equal 365, others 770-830. Mismatch is at the blez delay/loop head: target has no `lw $t7,0x40($sp)` there, and `lh` register choice differs (target lh $t7,0xc($t3); candidate lh $t1,0xc($t7)). Next step: rebuild the loop head as a bottom-tested loop matching the target blez placement, then fix the lh base register before touching the shift expressions.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797418994.205723,
+  "score_before": 365,
+  "score_after": 365
+ },
+ {
+  "function": "func_800677B8",
+  "text": "Not matched. A clean rewrite (helper clamp_step with inlined-style loop) scored 16318, far worse than saved best 365. The static helper is not a known symbol, and the target has the four clamp branches inline. Stack frame is 0x40 in the target vs 0x28 in the rewrite, so the locals are being spilled differently. Next step: keep the saved best 365 as the start, and first match the 0x40 frame by declaring the 4 spilled s-registers (s0-s4) and the fn-arg temps as register locals, before touching the clamp logic. Target has `lw $t7,0x44($sp)` at the blez/loop head that the candidate lacks.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797700618.269463,
+  "score_before": 365,
+  "score_after": 365,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:13107c9d28381e4ac2cc478be1f9797655e563ed102266fa6745d354cc94d573"
+ },
+ {
+  "function": "func_800677B8",
+  "text": "Not matched, but close. The saved C (rev d39ee84913a392b5785e, a probe comment added to the saved candidate) scores 365 (98.5%) under the function's own profile; the remaining diff is 35 rows, all register/order. The block at line 105 (`*(u16*)(temp_s0+8) = *(s16*)(arg0+0xC) + ...`) is where the target loads arg0's pointer as lh $t7,0xc($t3) with t3 reloaded from 0x40($sp), while the candidate computes the address from a different temp. Mismatch also at the 0xE byte-decrement block and the 0x12/0x4 reloads of arg0 from the stack, so the locals are assigned to different registers. Tried: try_local_repairs (6 families, no gain) and the historical patches (best 1460). Next step: declare arg0-derived pointer temps (the 0x40($sp) value) as separate register locals so the reload order matches, then re-check the register rows before any structural change.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797706614.079866,
+  "score_before": 365,
+  "score_after": 365,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:13107c9d28381e4ac2cc478be1f9797655e563ed102266fa6745d354cc94d573"
  }
 ]
