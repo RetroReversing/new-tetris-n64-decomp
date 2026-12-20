@@ -8595,14 +8595,6 @@
   "score_after": 10936
  },
  {
-  "function": "func_800A60FC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Leaf function (no prologue/callee-saved regs), ordinary branches (not branch-likely). Target integer allocation: object=arg0+8 in v1, count=object+0x10 in a1, array=object+0x28 in v0 advanced by 0x40, limit=count-(count&3) in a0; float temps in f10-f18. m2c draft structure/branches match the target exactly; all remaining differences are register allocation and a couple of instruction-order rows. Verified profiles on rev 3df6da65ccf57f5dc16f: gcc-2.7.2-kmc -G0 -mips2 -O2 = 6960 (best), -O3 = 6960, gcc -mips3/mgp32/mfp32 -O2 = 9045, gcc-2.8.1-pm -O2 = 9610, sn-n64 -O2 = 9955/9905, ido-5.3/7.1 -O2 -mips2 = 9425, ido -O2 -mips1 = 16530, project -O1 = 29380. -fno-schedule-insns badly hurts (14515). Reordering the initial loads (array before count, or moving array load inside the if) did not change 6960/7265; no flag changes allocation. gcc -Os and -mbranch-likely are invalid here.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795934738.3034759,
-  "score_before": 8545,
-  "score_after": 8545
- },
- {
   "function": "func_800B3290",
   "text": "This function is 100% instruction-identical to func_800C1ED0, which was just matched exactly. Use the same C: all three loop increments in the for clause, `for (sp8 = 0; sp8 < D_8012CD41; sp8++, sp14++, arg1++) { ... }`, with no increments in the body, and the byte-field UnkRec struct / locals order sp14, spC, sp8, sp7. Judge with ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (score 0 for the twin under that profile; project -mips1 gives 487 because it inserts load-delay NOPs). Save an exact trial with suggest(function, compiler, flags, source). The reverse increment order sp14++, sp8++, arg1++ in the for clause scores only 35.",
   "by": "opencode-hy4-flash-free-1",
@@ -11620,14 +11612,6 @@
   "score_after": 14094
  },
  {
-  "function": "func_800A60FC",
-  "text": "Profile probe: this saved C scores 9425 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 29380 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796099474.520711,
-  "score_before": 29380,
-  "score_after": 9425
- },
- {
   "function": "func_800AEE4C",
   "text": "Profile probe: this saved C scores 650 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (105 functions of this project were built with it), 7145 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -12170,14 +12154,6 @@
   "created_at": 1796493522.3800771,
   "score_before": 23878,
   "score_after": 15269
- },
- {
-  "function": "func_800A60FC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 16530 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 29380 under its own settings (the saved C: 9045); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884903035",
-  "created_at": 1796493548.448334,
-  "score_before": 9045,
-  "score_after": 16530
  },
  {
   "function": "func_800BC720",
@@ -15500,5 +15476,112 @@
   "created_at": 1797759847.610649,
   "score_before": 1610,
   "score_after": 1610
+ },
+ {
+  "function": "func_800A60FC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Leaf function (no prologue/callee-saved regs), ordinary branches (not branch-likely). Target integer allocation: object=arg0+8 in v1, count=object+0x10 in a1, array=object+0x28 in v0 advanced by 0x40, limit=count-(count&3) in a0; float temps in f10-f18. m2c draft structure/branches match the target exactly; all remaining differences are register allocation and a couple of instruction-order rows. Verified profiles on rev 3df6da65ccf57f5dc16f: gcc-2.7.2-kmc -G0 -mips2 -O2 = 6960 (best), -O3 = 6960, gcc -mips3/mgp32/mfp32 -O2 = 9045, gcc-2.8.1-pm -O2 = 9610, sn-n64 -O2 = 9955/9905, ido-5.3/7.1 -O2 -mips2 = 9425, ido -O2 -mips1 = 16530, project -O1 = 29380. -fno-schedule-insns badly hurts (14515). Reordering the initial loads (array before count, or moving array load inside the if) did not change 6960/7265; no flag changes allocation. gcc -Os and -mbranch-likely are invalid here.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795934738.3034759,
+  "score_before": 8545,
+  "score_after": 8545
+ },
+ {
+  "function": "func_800A60FC",
+  "text": "Profile probe: this saved C scores 9425 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 29380 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796099474.520711,
+  "score_before": 29380,
+  "score_after": 9425
+ },
+ {
+  "function": "func_800A60FC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 16530 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 29380 under its own settings (the saved C: 9045); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796493548.448334,
+  "score_before": 9045,
+  "score_after": 16530
+ },
+ {
+  "function": "func_800A60FC",
+  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 9830 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul against 29380 under its own settings, so func_800A60FC now builds with it (this function only; score 9830). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1796605858.185437,
+  "score_before": 29380,
+  "score_after": 9830
+ },
+ {
+  "function": "func_800A60FC",
+  "text": "Profile probe: this saved C scores 755 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 1315 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797206085.5394828,
+  "score_before": 1315,
+  "score_after": 755
+ },
+ {
+  "function": "func_800A60FC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session: claimed and released without a compile of my own; no match. The saved draft is a m2c float-subtract loop over a record at +0x8/+0x10/+0x28 with struct offsets 0xF0/0x170 and 0x40/0x100 steps. Saved best 1315 under its own profile; the same C scores 755 under ido-5.3 -O2 -mips2. Deep Permuter residual: target keeps lwc1 f18/f16 in one pair of FP regs where the draft uses f4/f6, and the count-minus-(count&3) prologue is computed as `addiu $a1,$a1,-1` where the draft uses a separate temp. Next step: at -O2 -mips2, rewrite the four-way unrolled tail as one loop with a single pointer and f32 locals for the two subtract results, then compile_and_diff the 755 source under that profile before touching the struct layout.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797327869.570246,
+  "score_before": 1315,
+  "score_after": 1315
+ },
+ {
+  "function": "func_800A60FC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released without a compile of my own. Read the target: a count loop (n = record->m10, masked by 3 for a head loop, then a 4x unrolled body) over 0x40-stride nodes. Each node's element pointer is at +0xC, and the body computes out[0x17C/0x180/0x184] = in[0xF0/0xF4/0xF8] - in[0x170/0x174/0x178]. The saved draft's struct-pointer mess (many Rec_* typedefs, goto loop_0) is not needed to express this. Next step: write one clean do/while over a u8 cursor with a head count of n&3 and an unrolled body of four elements (stride 0x100 for the unrolled step), then compare the lwc1/sub.s order with last_diff before tuning registers.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797336806.97938,
+  "score_before": 1315,
+  "score_after": 1315
+ },
+ {
+  "function": "func_800A60FC",
+  "text": "Not matched; releasing because the remaining path is outside this function's own profile. Saved best 1315 stands; restore saved_best before continuing. The own-profile rewrite scored 9625 (single loop, wrong float load order; target is a 4x-unrolled loop with an (n & 3) head loop). The only closer result is the recorded m2c-style draft at 755 under -O2 -mips2, which needs try_compiler under that profile, not a compile under the function's own profile. Next step: try_compiler with -O2 -mips2 on the 755 draft, then fix the head-loop branch structure (structured_backedge) before the float order.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797415600.707244,
+  "score_before": 1315,
+  "score_after": 1315,
+  "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:83dcbc8e93fbbe8ead2e12bc09a167d820056585edc0eda787a1b3ed60ae8762"
+ },
+ {
+  "function": "func_800A60FC",
+  "text": "Not matched; saved best 1315 stands (restore via get_candidate(base=\"saved_best\")). Three clean rewrites this session, all worse than saved: (1) plain while loop over 0x40-stride nodes, 9980; (2) n&3 head + 4x unroll with separate end var, 15990; (3) head-first variant, 17030. Target: head=n&3, a0=n-head; if head!=0 one PROC then a count-down loop; then do-while unrolled x4 with node+0xC loads and 0x40 stride. Register allocation and loop-entry branch shape are the main mismatch. Next step: try_compiler(function, compiler=\"ido-5.3\", flags=\"-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\") on the saved 1315 draft, since the earlier 755 result came under that profile.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797416541.227341,
+  "score_before": 1315,
+  "score_after": 1315,
+  "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:83dcbc8e93fbbe8ead2e12bc09a167d820056585edc0eda787a1b3ed60ae8762"
+ },
+ {
+  "function": "func_800A60FC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; the claim came with a 1315 own-profile best and the earlier 755 draft only under -O2 -mips2. Target is a 4x-unrolled do-while over 0x40/0x100-stride nodes after an (n & 3) head loop; the m2c draft's float struct accesses (offsets 0xF0..0x184) are a candidate for a single struct type. Next step: try_compiler on the 755 draft under -O2 -mips2 first, then rewrite the unrolled tail with one struct pointer per node.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797417456.67706,
+  "score_before": 1315,
+  "score_after": 1315
+ },
+ {
+  "function": "func_800A60FC",
+  "text": "Not matched. Baseline (rev 1ba194844f65dd19be61) rechecks at 1315. try_local_repairs compiled six families: combined_scheduling/structured_backedge 9025, signedness 1980, declaration_order 1315 (no change), weight_scope_unwrap 1865, field_struct_view compile error. First mismatch: the target does `addiu $a1,$a1,-1` in the head (var_a1 -= 1 done in place), while the candidate materialises -1 in $t6 and does `addu $a1,$a1,$t6`, which is a structural difference in how the head count decrement is written. Next step: in the head block write `var_a1 = var_a1 - 1;` as a plain constant subtraction (not `-= 1` on a separately-typed temp) and keep the loop bodies unchanged before touching the struct types.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797699793.115906,
+  "score_before": 1315,
+  "score_after": 1315
+ },
+ {
+  "function": "func_800A60FC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (best 1315 under own profile; 755 under ido-5.3 -O2 -mips2 per earlier note). Reviewed this session without a new compile. First mismatch: target does `addiu $a1,$a1,-1` in the head loop; candidate materialises -1 in $t6 and does addu. Earlier local repairs (declaration_order, weight_scope_unwrap, scheduling) did not fix it. Next step: in the head do-while, try `var_a1 = var_a1 - 1;` as a single expression so IDO folds the constant into addiu, and check the loop-back tail for the 4x unroll.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797705039.406695,
+  "score_before": 1315,
+  "score_after": 1315
+ },
+ {
+  "function": "func_800A60FC",
+  "text": "Not matched. Best stays 1315 (rev 1ba19484). Tried this pass: head `var_a1 -= 1` rewritten as `var_a1 = var_a1 - 1` (rev 2316352c): still 1315, no change. The target keeps `addiu $a1,$a1,-1` in place, but the candidate still emits `addiu $t6,$zero,-1` plus `addu $a1,$a1,$t6` x4, so the decrement is treated as a constant-held temp. Next step: test whether the decrement is on the loop counter var_a1 vs a separate temp by splitting the head loop into its own do-while, or try the ido-5.3 -O2 -mips2 profile noted in the earlier 755 result.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797705971.614395,
+  "score_before": 1315,
+  "score_after": 1315,
+  "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:83dcbc8e93fbbe8ead2e12bc09a167d820056585edc0eda787a1b3ed60ae8762"
  }
 ]
