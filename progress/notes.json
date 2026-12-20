@@ -4180,14 +4180,6 @@
   "score_after": 20
  },
  {
-  "function": "func_8008457C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Key finding: this function's code is MIPS1-scheduled. Under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the current C scores 100 (one missing nop) instead of 160 under the project's -mips2; the target has `lw; nop; beqz; nop` load-delay nops. Brief says 9/12 nearest matched neighbours use those mips1 flags. Remaining diff under mips1: target has one extra nop at 0x8008461C, immediately before the epilogue's `lw $ra, 0x14($sp)` (after `.L80084614: b .L80084614; nop`). Tried ~20 source shapes under mips1: while/for/do-while outer and inner infinite loops ({} and ; and continue bodies), goto loop labels, explicit return in all positions, goto-to-epilogue label, break inside/outside the if, empty statements, compact and expanded whitespace, void vs s32 callee prototype, ido-7.1 and -g and -O2 variants \u2014 all produced identical output with exactly that one missing nop. `if (x==0) continue;` and outer `break` change the code substantially (score 900/170). Need a construct producing one isolated nop before the epilogue, or accept that retail object had an unusual unreachable epilogue.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795809776.3114848,
-  "score_before": 160,
-  "score_after": 160
- },
- {
   "function": "func_80073BD0",
   "text": "Profile probe: this saved C scores 1332 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (276 functions of this project were built with it), 2127 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -4620,22 +4612,6 @@
   "created_at": 1795818868.711854,
   "score_before": 2127,
   "score_after": 2727
- },
- {
-  "function": "func_8008457C",
-  "text": "Compiler detection: func_8008457C's saved C scores 100 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, 160 under its own settings. Evidence: 9 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
-  "by": "restored",
-  "created_at": 1795819051.0290859,
-  "score_before": 160,
-  "score_after": 100
- },
- {
-  "function": "func_8008457C",
-  "text": "Profile probe: this saved C scores 100 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 160 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795819053.780573,
-  "score_before": 160,
-  "score_after": 100
  },
  {
   "function": "func_800507E4",
@@ -10388,15 +10364,6 @@
   "created_at": 1796015133.929726,
   "score_before": 2812,
   "score_after": 2812
- },
- {
-  "function": "func_8008457C",
-  "text": "Best C (revision b6c275e95ec12a8f6526) scores 100 under the project's ido-5.3 -O1 -mips1 -G0 profile: 45 target insns vs 44 ours, the sole difference is one target-only `nop` in DEAD CODE right after the second infinite self-loop (`b .L80084614; nop; <MISSING nop>; lw $ra; addiu $sp; jr $ra; nop`). Everything else is byte-identical. Tried this session: (a) fixing the M2C_UNK typedef to plain s32 (the inherited C cannot compile \u2014 M2C_UNK is undefined in context.h): score 100; (b) 6 compile_variants on the loop tail (`for(;;){}`, `while(1){}`, `while(1);`, added `return;`, `while(D_80120A2C!=0);`, first loop rewrite) \u2014 all score 100 with unchanged output; (c) compiler_experiments across -O1/-O2/-O3, -mips1/-mips2, -G0/-G8, -g, and search_flags: -O1 -mips1 -G0 is best at 100; -G8=2510, -g=1015, -O2/-O3=3273. try_compiler/compiler_experiments with other IDO versions error out. The extra nop looks like a leftover branch-delay slot from an optimized-away `b` to the epilogue, but no reachable `return;` placement produced it (unreachable returns are dropped). NOT a compiler flag issue.\nLoop spelling variants (goto, for(;;), while(1), while(1);), added return; at several positions, flag sweeps (-O1/-O2/-O3, -mips1/-mips2, -G0/-G8, -g), 5 alternate compilers\nAll loop/return variants produce identical 44-insn output missing the nop; flags only worsen the score; alternate compilers error",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796015374.662282,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3098db1c69155fbf633440ba96c11830a82ad644572dfe55b27c746df0eb6f72"
  },
  {
   "function": "func_800B110C",
@@ -16234,5 +16201,202 @@
   "created_at": 1797763535.441119,
   "score_before": 150,
   "score_after": 150
+ },
+ {
+  "function": "func_8008457C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Key finding: this function's code is MIPS1-scheduled. Under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the current C scores 100 (one missing nop) instead of 160 under the project's -mips2; the target has `lw; nop; beqz; nop` load-delay nops. Brief says 9/12 nearest matched neighbours use those mips1 flags. Remaining diff under mips1: target has one extra nop at 0x8008461C, immediately before the epilogue's `lw $ra, 0x14($sp)` (after `.L80084614: b .L80084614; nop`). Tried ~20 source shapes under mips1: while/for/do-while outer and inner infinite loops ({} and ; and continue bodies), goto loop labels, explicit return in all positions, goto-to-epilogue label, break inside/outside the if, empty statements, compact and expanded whitespace, void vs s32 callee prototype, ido-7.1 and -g and -O2 variants \u2014 all produced identical output with exactly that one missing nop. `if (x==0) continue;` and outer `break` change the code substantially (score 900/170). Need a construct producing one isolated nop before the epilogue, or accept that retail object had an unusual unreachable epilogue.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795809776.3114848,
+  "score_before": 160,
+  "score_after": 160
+ },
+ {
+  "function": "func_8008457C",
+  "text": "Compiler detection: func_8008457C's saved C scores 100 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, 160 under its own settings. Evidence: 9 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "restored",
+  "created_at": 1795819051.0290859,
+  "score_before": 160,
+  "score_after": 100
+ },
+ {
+  "function": "func_8008457C",
+  "text": "Profile probe: this saved C scores 100 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 160 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795819053.780573,
+  "score_before": 160,
+  "score_after": 100
+ },
+ {
+  "function": "func_8008457C",
+  "text": "Best C (revision b6c275e95ec12a8f6526) scores 100 under the project's ido-5.3 -O1 -mips1 -G0 profile: 45 target insns vs 44 ours, the sole difference is one target-only `nop` in DEAD CODE right after the second infinite self-loop (`b .L80084614; nop; <MISSING nop>; lw $ra; addiu $sp; jr $ra; nop`). Everything else is byte-identical. Tried this session: (a) fixing the M2C_UNK typedef to plain s32 (the inherited C cannot compile \u2014 M2C_UNK is undefined in context.h): score 100; (b) 6 compile_variants on the loop tail (`for(;;){}`, `while(1){}`, `while(1);`, added `return;`, `while(D_80120A2C!=0);`, first loop rewrite) \u2014 all score 100 with unchanged output; (c) compiler_experiments across -O1/-O2/-O3, -mips1/-mips2, -G0/-G8, -g, and search_flags: -O1 -mips1 -G0 is best at 100; -G8=2510, -g=1015, -O2/-O3=3273. try_compiler/compiler_experiments with other IDO versions error out. The extra nop looks like a leftover branch-delay slot from an optimized-away `b` to the epilogue, but no reachable `return;` placement produced it (unreachable returns are dropped). NOT a compiler flag issue.\nLoop spelling variants (goto, for(;;), while(1), while(1);), added return; at several positions, flag sweeps (-O1/-O2/-O3, -mips1/-mips2, -G0/-G8, -g), 5 alternate compilers\nAll loop/return variants produce identical 44-insn output missing the nop; flags only worsen the score; alternate compilers error",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796015374.662282,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3098db1c69155fbf633440ba96c11830a82ad644572dfe55b27c746df0eb6f72"
+ },
+ {
+  "function": "func_8008457C",
+  "text": "Five variants: goto-loop with typedefs replaced by s32; for(;;) with while(1){} in dead-end branches; trailing do{}while(0); trailing empty statement; else { goto loop_1; } in place of trailing goto. All score 100.\nEvery variant leaves one target-only nop after the final infinite loop's b (target: b, nop, nop, lw ra; ours: b, nop, lw ra). Register use and the rest of the control flow match.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797299235.414531,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3098db1c69155fbf633440ba96c11830a82ad644572dfe55b27c746df0eb6f72"
+ },
+ {
+  "function": "func_8008457C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; this session did not compile it. The saved best (score 100, 67 attempts, 36 compiles this batch) is already heavily explored; the loop/goto shape with the osRecvMesg/osSetThreadPri tail is the stuck point. Next step: check whether the target's tail-loop is a single `for (;;)` with the NULL test inverted (`if (D_8012099C == NULL) continue;`) before more goto spellings.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797326966.966053,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "func_8008457C",
+  "text": "Score 100 (97.7%); the only difference is one extra `nop` in the target, between the tail self-loop `b .L80084614` (delay-slot nop) and the epilogue `lw $ra`. Source shape that gets 100: s32 sp1C; osSetEventMesg(0xC,&D_80120980,0x10); D_80120A30=0; while(1){ osRecvMesg(&D_80120980,&sp1C,1); if (D_8012099C!=NULL){ D_8012099C(); osSetThreadPri(&D_801203D0,1); while(1){} } D_80120A2C=func_800B84E0(); if (D_80120A2C!=0){ func_80083910(D_80120A2C); while(1){} } }. Tried: adding a second `while(1){}` in the tail branch (no change, still 100); goto-style loops (100). Next step: the extra nop is probably a scheduling/alignment artifact of the unreachable tail; try a single `while (1) {}` written as a `for (;;)` in the tail branch, or a dummy unreachable statement after the infinite loop that IDO keeps. Do not rewrite the loop structure again.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797331951.412283,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3098db1c69155fbf633440ba96c11830a82ad644572dfe55b27c746df0eb6f72"
+ },
+ {
+  "function": "func_8008457C",
+  "text": "Not matched, stuck at 100 (97.7%). Current C (typed D_8012099C as `void (*)(void)`, `if (D_8012099C != 0)`) gives the same 100: the only remaining difference is one extra `nop` in the target right after the final `.L80084614: b .L80084614` (two nops there, we emit one) and register/order otherwise identical. The 14x `while (1) {}` and goto-loop variants already tried do not change it. Next step: find a construct that leaves an extra delay-slot nop before the epilogue after the last infinite loop (e.g. an empty statement or a second terminal loop `for(;;){}` after the goto loop), not a different loop shape.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797413700.889516,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3098db1c69155fbf633440ba96c11830a82ad644572dfe55b27c746df0eb6f72"
+ },
+ {
+  "function": "func_8008457C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; claimed only as a neighbour batch and released unworked for lack of budget.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797414646.770894,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "func_8008457C",
+  "text": "Near-match, score 100 (97.7%). Best C (revision 880120bfb08d1e2c32f3): void func_8008457C(void) with osSetEventMesg(0xC,&D_80120980,0x10); D_80120A30=0; loop: osRecvMesg(&D_80120980,&sp1C,1); if (D_8012099C!=NULL){D_8012099C(); osSetThreadPri(&D_801203D0,1); infinite loop} D_80120A2C=func_800B84E0(); if(D_80120A2C!=0){func_80083910(D_80120A2C); infinite loop} goto loop. Only difference: target has one extra `nop` after the final `b .L80084614` self-loop (the sequence is `b; nop; nop; lw $ra`), mine has `b; nop; lw $ra`. Tried: goto-label form (same 100), try_local_repairs families (no change; the void_callee/global/tentative-struct variants were worse). Next step: find what emits the second nop after the last infinite loop (e.g. an unreachable statement or an extra label/call after the loop in the outer block) rather than the loop body.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797415608.016876,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3098db1c69155fbf633440ba96c11830a82ad644572dfe55b27c746df0eb6f72"
+ },
+ {
+  "function": "func_8008457C",
+  "text": "Freshly rechecked best score 100; compiled equivalent goto loop edit, confirms target-only trailing nop remains. Target has 45 instructions versus candidate 44; unmatched target is nop at row 40 after infinite self-branch for nonzero func_800B84E0 result and before epilogue, likely compiler/control-flow join layout rather than meaningful behavior. Prior 41 trials and local repair families address loop shape/address/branch-polarity without progress. One attempted `continue` failed C because no lexical loop; restored exact baseline. Next step: exploit body layout with enclosing `while (1)` around all logic rather than label/goto; put second infinite loop in an else branch or use return after helper to alter join scheduling and preserve trailing nop.",
+  "by": "api-route-llm-3",
+  "created_at": 1797443864.981728,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3098db1c69155fbf633440ba96c11830a82ad644572dfe55b27c746df0eb6f72"
+ },
+ {
+  "function": "func_8008457C",
+  "text": "Placement blocker, not a C problem (opus-tetris-17, measured). The one missing nop is IDO padding the dead epilogue after the final infinite loop to a 32-byte boundary of the object .text (docs/learnings/finding/ido-infinite-loop-epilogue-alignment.md; same in ido-5.3 -O1). Target epilogue at 0x80084620; compiled standalone at offset 0 the epilogue is already aligned at 0xA0, so no nop. With matched predecessor func_80084490 as context (offset 236) the judge gives 4 nops too many (400): the original file starts 32-aligned, i.e. at or before 0x80083100, and func_80083910 (open, 2688 bytes) sits between, so predecessor_context cannot reproduce it (needs contiguous matched predecessors, max 3). The saved best (100) is the right C: it will match once func_80083910 is matched and a context of 80083910..80084490 is allowed, or when the judge accounts for section placement. Do not spend more spellings on it.",
+  "by": "manual-faceb1d872814a3e",
+  "created_at": 1797557139.495162,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "func_8008457C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Tried: tail-loop layouts (while/break, goto end, do-while) and the matched predecessor func_80084490 as compiler context (400, 4 nops too many). The only remaining row is IDO padding the dead epilogue to a 32-byte boundary of the object .text; the original object starts 32-aligned before the open func_80083910, so no allowed context reproduces it. Placement blocker, not C.",
+  "by": "manual-faceb1d872814a3e",
+  "created_at": 1797557157.6612852,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "func_8008457C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Saved best 100 (remaining row: one target-only nop after the self-loop before the epilogue, which prior handoffs attribute to dead-code padding to a 32-byte boundary). Next step: check whether the target's extent includes that trailing nop via report_boundary before more C edits.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797708476.106762,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "func_8008457C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; relied on the saved 100 candidate. Boundary check (get_boundary_evidence): extent 0x8008457C..0x80084630 (180 bytes) with no incomplete-end warning. The residual nop is at 0x8008461C, between the self-loop's delay-slot nop and the dead epilogue `lw $ra` at 0x80084620, which is 32-byte aligned. That matches IDO padding the unreachable epilogue, the same residual as func_800492FC. Earlier agents already tried while/break, goto-end and do-while tails and the matched predecessor func_80084490 as context (400, 4 nops too many). Next step: only a placement-level fix (object alignment or neighbour context) can close this; C edits will not.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797709548.842472,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "func_8008457C",
+  "text": "Score 100 (97.7%). Remaining difference: one target-only nop at 0x80084624, after the self-loop's delay-slot nop and before the epilogue lw. Tested: replacing the first `loop_3: goto loop_3;` with `while (1) {}` gives no change. Boundary check: no incomplete-end warning and the extent is 0x8008457C..0x80084630, so the nop lies inside this function. Next step: try a compiler-shape change for the dead loop tail (for example a `return;` after the second loop, or merging the two self-loops into one) before suspecting padding.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797712245.146309,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3098db1c69155fbf633440ba96c11830a82ad644572dfe55b27c746df0eb6f72"
+ },
+ {
+  "function": "func_8008457C",
+  "text": "Compiled a for(;;) rewrite (score 100, unchanged). Remaining diff is one target-only nop at 0x8008461C, between the self-loop's delay-slot nop (b .L98) and the dead epilogue lw $ra. Tried: while(1)/for(;;) for the first self-loop, and for(;;) for the other two loops; none changed the nop. Next step: try a trailing unreachable statement or a `return;` after the outer for(;;) so IDO pads the epilogue with a nop.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797771935.554264,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3098db1c69155fbf633440ba96c11830a82ad644572dfe55b27c746df0eb6f72"
+ },
+ {
+  "function": "func_8008457C",
+  "text": "Best score 100 (97.7%). Each compile yields the same diff: the target has one extra nop after the self-loop's delay-slot nop (b .L98; nop; nop; lw $ra,0x14($sp)), and the candidate has none. Tried this session: a for(;;) rewrite of the outer loop with for(;;){} self-loops (same 100, identical instructions). Tried a typedef-only header version (same 100). The earlier note's while(1)/goto variants also left it unchanged. Next step: change the dead-loop shape rather than the loop keyword, e.g. a trailing unreachable statement after the outer loop, or a `return;` after the self-loops.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797777270.757681,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3098db1c69155fbf633440ba96c11830a82ad644572dfe55b27c746df0eb6f72"
+ },
+ {
+  "function": "func_8008457C",
+  "text": "Not matched; best stays 100 (97.7%). The only remaining diff is one target-only nop after the `b .L98` delay-slot nop, before the epilogue `lw $ra,0x14($sp)`. Tried this session: a trailing `return;` after the outer goto loop (still 100; the nop does not move), and s32 types in place of M2C_UNK (same 100). Earlier notes already ruled out for(;;) and while(1) variants. Next step: try a volatile-free empty statement or `;` after the last self-loop, or an asm-free dummy call whose delay slot IDO fills with nop.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797778461.009784,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3098db1c69155fbf633440ba96c11830a82ad644572dfe55b27c746df0eb6f72"
+ },
+ {
+  "function": "func_8008457C",
+  "text": "Still 100 (97.7%). Tried this session: for(;;){} self-loops in both branches (100); do{;}while(1) final loop (100); s32 types instead of M2C_UNK (100); goto loop_1 structure with trailing goto (100). Only diff: one target-only nop after the final self-loop's delay-slot nop (b .L80084614; nop; nop; lw $ra). Next step: check whether a different tail (e.g. self-loop placed in a separate void helper branch order) changes the end-of-function padding nop.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797787960.019012,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3098db1c69155fbf633440ba96c11830a82ad644572dfe55b27c746df0eb6f72"
+ },
+ {
+  "function": "func_8008457C",
+  "text": "Four structural variants of the infinite-loop tail, all still 100 with the identical diff: for(;;) outer loop with while(1){} tails; do{}while(1) tail; goto loop_1 with for(;;){} tails and a trailing unreachable for(;;){}.\nNo change in the mismatch: target has one extra nop after 'b .L80084614; nop' before 'lw $ra'; candidate has none.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797788896.66782,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3098db1c69155fbf633440ba96c11830a82ad644572dfe55b27c746df0eb6f72"
+ },
+ {
+  "function": "func_8008457C",
+  "text": "Still stalled at 100 (one target-only nop after 'b .L80084614; nop'). Tried this session: for(;;) body with self-loops in both branches plus trailing return; (100, same diff). Restructured as if(D_80120A2C==0) goto loop_1 with trailing for(;;){} after the func_80083910 call (score 900: target keeps the lui/lw of D_80120A2C and the move a0,$t7 before the jal, so the loop must read the global into a temp used by the call). Next step: restore the saved best and test whether the extra nop comes from an unreachable statement placed after the final self-loop.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797789820.451588,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3098db1c69155fbf633440ba96c11830a82ad644572dfe55b27c746df0eb6f72"
+ },
+ {
+  "function": "func_8008457C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Known placement blocker (coordinator's list): the last 100 points are one nop that depends on where the file starts, not on C; existing notes cover it. Released untouched by opus-tetris-22.",
+  "by": "manual-dd19752621fc4819",
+  "created_at": 1797805564.033012,
+  "score_before": 100,
+  "score_after": 100
  }
 ]
