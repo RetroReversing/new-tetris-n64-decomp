@@ -1109,14 +1109,6 @@
   "score_after": 2691
  },
  {
-  "function": "func_800AD9AC",
-  "text": "Profile probe: this saved C scores 1437 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 2590 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795723459.204596,
-  "score_before": 2590,
-  "score_after": 1437
- },
- {
   "function": "func_800A4B98",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 896 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (55 functions of this project were built with it), the saved C scores 2319 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -2283,14 +2275,6 @@
   "created_at": 1795736145.153174,
   "score_before": 6470,
   "score_after": 2550
- },
- {
-  "function": "func_800AD9AC",
-  "text": "Profile probe: this saved C scores 1360 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 1994 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795736250.105973,
-  "score_before": 1994,
-  "score_after": 1360
  },
  {
   "function": "func_800AA0AC",
@@ -3959,14 +3943,6 @@
   "score_before": 1276,
   "score_after": 1270,
   "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:1642df5cbf2a28f08fd89d76c2794e25eaf8845b7a7652fe1fbd2fc7e8b8d307"
- },
- {
-  "function": "func_800AD9AC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] KEY: function is built at ido-5.3 -O2 (historical 1360; plain-C rewrite scored 1335) not project -O1 (1994). Target: bit 4 of *(s32*)(arg1+0x118) selects var_v1 0/1; `or $a0,$a3,$zero` in the beqz delay slot; guMtxF2L(arg3, arg1+(v1<<6)) with a2=arg2 unchanged; then *(arg0+4)=arg1+(v1<<6), *(arg0+0)=0xDA380003 (pointer stored BEFORE constant); func_800AD2FC(arg0+8). Target spills var_v1 at 0x1c($sp) across the guMtxF2L call and reloads it, recomputing the pointer with sll/addu; plain C instead spills the computed pointer at 0x18 and stores constant first. Need source form that keeps var_v1 in $v1 across the call and emits pointer-store then constant-store. Try m2c draft's nested do-while wrappers under -O2 and reorder the two stores if needed.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795805295.058256,
-  "score_before": 1994,
-  "score_after": 1994
  },
  {
   "function": "func_800A58A4",
@@ -9661,14 +9637,6 @@
   "score_after": 896
  },
  {
-  "function": "func_800AD9AC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1105 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), the saved C scores 2094 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795986887.123635,
-  "score_before": 2094,
-  "score_after": 1105
- },
- {
   "function": "func_800A9668",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 520 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 3974 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -10365,14 +10333,6 @@
   "score_after": 0
  },
  {
-  "function": "func_800AD9AC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] TARGET (34 insns, ido-5.3 -O2 -mips2): frame -0x20; var index 0/1 lives in $v1 (or $v1,$zero,$zero / addiu $v1,$zero,1), spilled/reloaded at 0x1c($sp) across guMtxF2L; after the call arg0 reloads into $a0 (`lw $a0,0x20($sp)`) and is COPIED with `or $v0,$a0,$zero`; the two stores are `sw $t3,4($v0)` (pointer = arg1+(v1<<6), recomputed with sll/addu) then `sw $t1,($v0)` (0xDA380003); final `lw $a2,0x28($sp); jal func_800AD2FC; addiu $a0,$a0,8` (arg0 still in $a0).\n\nBEST C (score 165 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul; see get_function(section='brief')):\nvoid func_800AD9AC(void *arg0, void *arg1, s32 *arg2, void *arg3) { s32 var_v1; var_v1=0; if (*(s32*)((s8*)arg1+0x118)&4) { var_v1=1; } else { var_v1=0; } guMtxF2L(arg3,(s32)((s8*)arg1+(var_v1<<6))); *(s32**)((s8*)arg0+4)=(s8*)arg1+(var_v1*0x40); *(s32*)((s8*)arg0+0)=0xDA380003; func_800AD2FC((s32*)((s8*)arg0+8),arg1,arg2); }\nIts ONLY diff is 13 register rows + 1 missing instruction: our var index is $v0, arg0 reload is $v1, stores go through $v1, final call uses `addiu $a0,$v1,8`, and the `or $v0,$a0,$zero` copy is absent; `lui` lands in $t3 instead of $t1.\n\nTRIED (all diagnostic try_compiler, none improved on 165): dropping else (265), `register s32 var_v1` (165), ternary (165), u32 var (165), void prototypes (165), s32*/u32*/void*/u8* arg0 indexing (165), void** store cast (165), swapped store order (160 but instruction order wrong), s32/u32/s16 var (s16=555 with halfword spill), extra first/second locals ptr/base/magic/cond (175-1128; ptr changes frame to -0x28, base/magic/void*/s32* with *(ptr+1) all 175 with spill at 0x18 instead of 0x1c), struct-pointer arg0 (1120/1030), 5-param m2c draft under -O2 (1469), s32 return with `return base` (265). Flag/compiler sweeps: -mips3 -32, -G8, -KPIC, ido-7.1 all exactly 165; -mips1 370, -O3 -mips2 920, -O2 -mips1 370, project -O1 2785. Valid IDO compilers ido-4.1/5.2/6.0/cxx failed to run in try_compiler.\n\nKEY LEAD: adding a *second narrow local* (u8 var = var_v1) under -O2 put the index used in `sll $t0,$v1,6` in $v1 (matching target) but added `andi $v1,$v0,0xff` and grew the frame to -0x28 (score 263). So IDO allocates the second local to $v1; the missing trick is making the 0/1 index the second local while the first local becomes the arg0 copy in $v0 without coalescing or extra spill. search_learnings #3 'alternating-rmw-locals' describes exactly this v0/v1 exchange via two locals taking turns.\n\nNext step is in next_experiment. Once an exact -O2 C is found, use suggest(function='func_800AD9AC', compiler='ido-5.3', flags='-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul', source=<exact C>, text='...') to save it for this function only.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796012616.553289,
-  "score_before": 1973,
-  "score_after": 1973
- },
- {
   "function": "func_800AA0AC",
   "text": "Near-match score 20 (99.4%) under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul; project -O1 -mips1 gives 3675 for the same C (saved best under project flags 1225). Exact C for score 20: `s32 func_800ABFF0(s32,s32*,s32,s32); extern s32 D_80129600; s32 func_800AA0AC(s32 *arg0,s32 arg1){ s32 sp1C, sp18; sp1C=arg1; func_800ABFF0(D_80129600,&sp18,8,arg1); if((sp1C<0)||(sp1C>=sp18)) return -1; func_800ABFF0((arg1*0x10)+D_80129600+8,arg0,0x10,arg1); return (*(u8*)((s8*)arg0+1))|((*(s8*)((s8*)arg0+0))<<8); }` \u2014 `sp1C, sp18` declaration order is required to put sp18 at 0x18($sp); 4-arg func_800ABFF0 prototype matches twin func_800AA038. Remaining diff: final four registers (target `lb $at; lbu $v0; sll $at,$at,8; or $v0,$v0,$at`, ours t-regs). Tried and FAILED: operand swap, explicit temporaries, reuse of sp1C/sp18 as accumulator, u32/s16 types, struct Pair access, M2C_BITWISE, *256+ vs |, s16/u16 return types, extra locals (frame grows), ido-7.1, flag variants. suggest() rejected since C is not exact. Next step: try statement-order changes near the second call (as in the func_800A33E4 fix) under -O2 -mips2 to rotate IDO temp registers.",
   "by": "opencode-hy4-flash-free-1",
@@ -10404,14 +10364,6 @@
   "created_at": 1796014962.128652,
   "score_before": 1180,
   "score_after": 1180
- },
- {
-  "function": "func_800AD9AC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Target is 34 insns, ido5.3 -O2 -mips2 gets score 160. Frame must be -0x20 (ours -0x30). Target keeps index variable in $v1 (not $s0), spills/reloads at 0x1c($sp) across guMtxF2L, reloads arg0 into $a0 at 0x20($sp) then copies with `or $v0,$a0,$zero`; stores `sw $t3,4($v0)` with pointer = arg1+(v1<<6) recomputed after call. Register arg `var_v1` declared `register s16` currently maps to s0; try a plain s32 and force v1 by declaration order. Callee prototypes: guMtxF2L(s32,void *), func_800AD2FC(void *).",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796014962.26404,
-  "score_before": 1973,
-  "score_after": 1973
  },
  {
   "function": "func_800A57FC",
@@ -10503,14 +10455,6 @@
   "score_before": 520,
   "score_after": 515,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50edb9d0f63a8a379c4654712dd0fd88042114f470a3f333eb6e73dec72aa565"
- },
- {
-  "function": "func_800AD9AC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Only viable profile is ido-5.3 -O2 -mips2 (or -O2 -mips3 -32), NOT project -O1 -mips1 (near-match C scores 2785 there; m2c draft 1973). NEAR-MATCH C (score 160-165; all instruction order/frame/branch correct, only regalloc + 1 missing move): s32 func_800AD2FC(s32 *, void *, s32 *); s32 guMtxF2L(f32 *, s32); void func_800AD9AC(void *arg0, void *arg1, s32 *arg2, void *arg3) { s32 var_v1; var_v1 = 0; if (*(s32 *)((s8 *)arg1 + 0x118) & 4) { var_v1 = 1; } else { var_v1 = 0; } guMtxF2L(arg3, (s32)((s8 *)arg1 + (var_v1 << 6))); *(s32 **)((s8 *)arg0 + 4) = (s8 *)arg1 + (var_v1 * 0x40); *(s32 *)((s8 *)arg0 + 0) = 0xDA380003; func_800AD2FC((s32 *)((s8 *)arg0 + 8), arg1, arg2); }. Target after guMtxF2L: idx in $v1, arg0 reload in $a0, `or $v0,$a0,$zero`, stores via $v0, final `addiu $a0,$a0,8`. Ours: idx in $v0, arg0 in $v1, no copy, stores via $v1. TRIED (diagnostic, -O2 -mips2; none improved on 160/165): extra locals s32/s16/u8 (register-qualified or not, pointer/integer types) -> frame -0x28/spills, idx stays $v0; nested block copy of arg0 -> coalesced (165); Gfx union/struct `_g = arg0` macro writes -> 160/165, no copy; pointer-first store with `(idx << 6)` -> beql + extra spill 1330; pointer-first with `(idx * 0x40)` -> 160-165; u32 arg0, casts, struct pointer types -> 165; -g -> 2790; -mips3 -32 -> 165; search_flags (mips1 only) -> 370; ido-6.0 failed to run. suggest() refused unless byte-exact.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796017343.856833,
-  "score_before": 1973,
-  "score_after": 1973
  },
  {
   "function": "func_800AB700",
@@ -11242,14 +11186,6 @@
   "score_after": 974
  },
  {
-  "function": "func_800AD9AC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1105 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), the saved C scores 1973 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796075495.884377,
-  "score_before": 1973,
-  "score_after": 1105
- },
- {
   "function": "func_800AA0AC",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 22 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), the saved C scores 1225 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -11768,14 +11704,6 @@
   "created_at": 1796493012.919071,
   "score_before": 1786,
   "score_after": 14247
- },
- {
-  "function": "func_800AD9AC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1105 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), the saved C scores 1834 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884903146",
-  "created_at": 1796493023.052247,
-  "score_before": 1834,
-  "score_after": 1105
  },
  {
   "function": "func_800B6DF0",
@@ -16111,5 +16039,200 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4b1a32334c8d030a64a7f6ae3b125508017b5ddf7fa03e5b584c5a0f0795baac"
+ },
+ {
+  "function": "func_800AD9AC",
+  "text": "Profile probe: this saved C scores 1437 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 2590 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795723459.204596,
+  "score_before": 2590,
+  "score_after": 1437
+ },
+ {
+  "function": "func_800AD9AC",
+  "text": "Profile probe: this saved C scores 1360 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 1994 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795736250.105973,
+  "score_before": 1994,
+  "score_after": 1360
+ },
+ {
+  "function": "func_800AD9AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] KEY: function is built at ido-5.3 -O2 (historical 1360; plain-C rewrite scored 1335) not project -O1 (1994). Target: bit 4 of *(s32*)(arg1+0x118) selects var_v1 0/1; `or $a0,$a3,$zero` in the beqz delay slot; guMtxF2L(arg3, arg1+(v1<<6)) with a2=arg2 unchanged; then *(arg0+4)=arg1+(v1<<6), *(arg0+0)=0xDA380003 (pointer stored BEFORE constant); func_800AD2FC(arg0+8). Target spills var_v1 at 0x1c($sp) across the guMtxF2L call and reloads it, recomputing the pointer with sll/addu; plain C instead spills the computed pointer at 0x18 and stores constant first. Need source form that keeps var_v1 in $v1 across the call and emits pointer-store then constant-store. Try m2c draft's nested do-while wrappers under -O2 and reorder the two stores if needed.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795805295.058256,
+  "score_before": 1994,
+  "score_after": 1994
+ },
+ {
+  "function": "func_800AD9AC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1105 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), the saved C scores 2094 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795986887.123635,
+  "score_before": 2094,
+  "score_after": 1105
+ },
+ {
+  "function": "func_800AD9AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] TARGET (34 insns, ido-5.3 -O2 -mips2): frame -0x20; var index 0/1 lives in $v1 (or $v1,$zero,$zero / addiu $v1,$zero,1), spilled/reloaded at 0x1c($sp) across guMtxF2L; after the call arg0 reloads into $a0 (`lw $a0,0x20($sp)`) and is COPIED with `or $v0,$a0,$zero`; the two stores are `sw $t3,4($v0)` (pointer = arg1+(v1<<6), recomputed with sll/addu) then `sw $t1,($v0)` (0xDA380003); final `lw $a2,0x28($sp); jal func_800AD2FC; addiu $a0,$a0,8` (arg0 still in $a0).\n\nBEST C (score 165 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul; see get_function(section='brief')):\nvoid func_800AD9AC(void *arg0, void *arg1, s32 *arg2, void *arg3) { s32 var_v1; var_v1=0; if (*(s32*)((s8*)arg1+0x118)&4) { var_v1=1; } else { var_v1=0; } guMtxF2L(arg3,(s32)((s8*)arg1+(var_v1<<6))); *(s32**)((s8*)arg0+4)=(s8*)arg1+(var_v1*0x40); *(s32*)((s8*)arg0+0)=0xDA380003; func_800AD2FC((s32*)((s8*)arg0+8),arg1,arg2); }\nIts ONLY diff is 13 register rows + 1 missing instruction: our var index is $v0, arg0 reload is $v1, stores go through $v1, final call uses `addiu $a0,$v1,8`, and the `or $v0,$a0,$zero` copy is absent; `lui` lands in $t3 instead of $t1.\n\nTRIED (all diagnostic try_compiler, none improved on 165): dropping else (265), `register s32 var_v1` (165), ternary (165), u32 var (165), void prototypes (165), s32*/u32*/void*/u8* arg0 indexing (165), void** store cast (165), swapped store order (160 but instruction order wrong), s32/u32/s16 var (s16=555 with halfword spill), extra first/second locals ptr/base/magic/cond (175-1128; ptr changes frame to -0x28, base/magic/void*/s32* with *(ptr+1) all 175 with spill at 0x18 instead of 0x1c), struct-pointer arg0 (1120/1030), 5-param m2c draft under -O2 (1469), s32 return with `return base` (265). Flag/compiler sweeps: -mips3 -32, -G8, -KPIC, ido-7.1 all exactly 165; -mips1 370, -O3 -mips2 920, -O2 -mips1 370, project -O1 2785. Valid IDO compilers ido-4.1/5.2/6.0/cxx failed to run in try_compiler.\n\nKEY LEAD: adding a *second narrow local* (u8 var = var_v1) under -O2 put the index used in `sll $t0,$v1,6` in $v1 (matching target) but added `andi $v1,$v0,0xff` and grew the frame to -0x28 (score 263). So IDO allocates the second local to $v1; the missing trick is making the 0/1 index the second local while the first local becomes the arg0 copy in $v0 without coalescing or extra spill. search_learnings #3 'alternating-rmw-locals' describes exactly this v0/v1 exchange via two locals taking turns.\n\nNext step is in next_experiment. Once an exact -O2 C is found, use suggest(function='func_800AD9AC', compiler='ido-5.3', flags='-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul', source=<exact C>, text='...') to save it for this function only.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796012616.553289,
+  "score_before": 1973,
+  "score_after": 1973
+ },
+ {
+  "function": "func_800AD9AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Target is 34 insns, ido5.3 -O2 -mips2 gets score 160. Frame must be -0x20 (ours -0x30). Target keeps index variable in $v1 (not $s0), spills/reloads at 0x1c($sp) across guMtxF2L, reloads arg0 into $a0 at 0x20($sp) then copies with `or $v0,$a0,$zero`; stores `sw $t3,4($v0)` with pointer = arg1+(v1<<6) recomputed after call. Register arg `var_v1` declared `register s16` currently maps to s0; try a plain s32 and force v1 by declaration order. Callee prototypes: guMtxF2L(s32,void *), func_800AD2FC(void *).",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796014962.26404,
+  "score_before": 1973,
+  "score_after": 1973
+ },
+ {
+  "function": "func_800AD9AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Only viable profile is ido-5.3 -O2 -mips2 (or -O2 -mips3 -32), NOT project -O1 -mips1 (near-match C scores 2785 there; m2c draft 1973). NEAR-MATCH C (score 160-165; all instruction order/frame/branch correct, only regalloc + 1 missing move): s32 func_800AD2FC(s32 *, void *, s32 *); s32 guMtxF2L(f32 *, s32); void func_800AD9AC(void *arg0, void *arg1, s32 *arg2, void *arg3) { s32 var_v1; var_v1 = 0; if (*(s32 *)((s8 *)arg1 + 0x118) & 4) { var_v1 = 1; } else { var_v1 = 0; } guMtxF2L(arg3, (s32)((s8 *)arg1 + (var_v1 << 6))); *(s32 **)((s8 *)arg0 + 4) = (s8 *)arg1 + (var_v1 * 0x40); *(s32 *)((s8 *)arg0 + 0) = 0xDA380003; func_800AD2FC((s32 *)((s8 *)arg0 + 8), arg1, arg2); }. Target after guMtxF2L: idx in $v1, arg0 reload in $a0, `or $v0,$a0,$zero`, stores via $v0, final `addiu $a0,$a0,8`. Ours: idx in $v0, arg0 in $v1, no copy, stores via $v1. TRIED (diagnostic, -O2 -mips2; none improved on 160/165): extra locals s32/s16/u8 (register-qualified or not, pointer/integer types) -> frame -0x28/spills, idx stays $v0; nested block copy of arg0 -> coalesced (165); Gfx union/struct `_g = arg0` macro writes -> 160/165, no copy; pointer-first store with `(idx << 6)` -> beql + extra spill 1330; pointer-first with `(idx * 0x40)` -> 160-165; u32 arg0, casts, struct pointer types -> 165; -g -> 2790; -mips3 -32 -> 165; search_flags (mips1 only) -> 370; ido-6.0 failed to run. suggest() refused unless byte-exact.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796017343.856833,
+  "score_before": 1973,
+  "score_after": 1973
+ },
+ {
+  "function": "func_800AD9AC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1105 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), the saved C scores 1973 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796075495.884377,
+  "score_before": 1973,
+  "score_after": 1105
+ },
+ {
+  "function": "func_800AD9AC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1105 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), the saved C scores 1834 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796493023.052247,
+  "score_before": 1834,
+  "score_after": 1105
+ },
+ {
+  "function": "func_800AD9AC",
+  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 1469 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul against 1834 under its own settings, so func_800AD9AC now builds with it (this function only; score 1469). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1796605307.616541,
+  "score_before": 1834,
+  "score_after": 1469
+ },
+ {
+  "function": "func_800AD9AC",
+  "text": "Best 150 (95.5%) with `s32 var_v1; var_v1=0; if (*(s32*)(arg1+0x118)&4) var_v1=1; else ...` form. Target keeps the var in $v1 (not $v0) and does `move $a0,$a3` before the guMtxF2L-related block. Tried: no-else variant (1330), if/else inverted order (1030), u32 var (345), local addr temp (3019). Next step: try arg3 moved into a local before the guMtxF2L call to get the move $a0,$a3 slot, and keep var_v1 declared after temp pointers to push it to $v1.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797299114.777535,
+  "score_before": 1469,
+  "score_after": 150,
+  "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a005542e1119c510781d8aa0ece4f3f0d1a51907bcaabc2c248a88dafa8ec803"
+ },
+ {
+  "function": "func_800AD9AC",
+  "text": "Not matched (claude-haiku-5-5-3). Saved C (rechecked 150, 95%+) is best. Remaining diffs: target keeps the flag variable in $v1 and uses $v0 for arg0 (register choice, since the target's `move $v1,$zero` / `addiu $v1,$zero,1` both use v1); the target also has a `b .L34` over the else-arm. Tried: dropping the else arm (250); keeping it with the 0xDA380003 store moved after the pointer store (165); keeping saved order with the constant store first (160). Next step: force arg0 into $v0 and the flag into $v1 by using a register-local declaration for the flag and a separate temp for the store base (try_local_repairs on the saved revision).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797302335.773314,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a005542e1119c510781d8aa0ece4f3f0d1a51907bcaabc2c248a88dafa8ec803"
+ },
+ {
+  "function": "func_800AD9AC",
+  "text": "Best remains saved C at 150 (if/else form). This session: no-else 260; saved form on rechecked baseline 160; six local repair families none better; a `dst = arg0` local copy after the flag computation gave identical 160 (no effect). Residual: IDO assigns the flag var to $v0 and arg0 to $v1; target has flag in $v1 and `or $v0,$a0` after the call. Target also has `b .L34` with `addiu $v1,1` in its delay slot and `or $a0,$a3` hoisted into the beqz delay slot. Untested next step: move the guMtxF2L argument `arg3` into a local before the flag computation so the $a0 copy is hoisted into the branch delay slot.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797331206.169228,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a005542e1119c510781d8aa0ece4f3f0d1a51907bcaabc2c248a88dafa8ec803"
+ },
+ {
+  "function": "func_800AD9AC",
+  "text": "Not matched. Saved best 150 (if/else form) kept. This session: ternary form for var_v1 gives 160, same as before. Residual is register choice: target keeps the flag in $v1 and moves arg0 to $v0 for the stores, and the 0xDA380003 store is emitted at 4($v0) after the pointer store. Next step: keep the saved if/else form and try swapping the two stores (pointer store first) with arg0 copied into a fresh local before the guMtxF2L call.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797413523.088773,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a005542e1119c510781d8aa0ece4f3f0d1a51907bcaabc2c248a88dafa8ec803"
+ },
+ {
+  "function": "func_800AD9AC",
+  "text": "Best 150 (95.5%): if (*(s32*)(arg1+0x118) & 4) var_v1=1 else var_v1=0; guMtxF2L(arg3, arg1 + (var_v1<<6)); stores via arg0 (0xDA380003; &arg1 + var_v1*0x40); func_800AD2FC(arg0+8, arg1, arg2). Only remaining diff: register. Target keeps var_v1 in $v1 and the store base in $v0 (arg0 copied to $v0); ours uses $v0 for var_v1 and $v1 for the base. Tried: else-less if (250), local u8* p=arg0 (150, no change), arg0 copy variants (160-562), s16 var (540), unused_parameter (150). Next step: force var_v1 into $v1 by making arg0's copy live in $v0 first, or try register-order variants via compiler_experiments.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797414542.196729,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a005542e1119c510781d8aa0ece4f3f0d1a51907bcaabc2c248a88dafa8ec803"
+ },
+ {
+  "function": "func_800AD9AC",
+  "text": "Best this session 1120 with if/else form (`if (*(s32*)((s8*)arg1+0x118)&4) var_v1=1; else var_v1=0;`), then guMtxF2L(arg3, arg1+(var_v1<<6)), arg0[0]=0xDA380003, arg0[1]=arg1+(var_v1<<6), func_800AD2FC(arg0+2,arg1,arg2). Saved best 150 is historical (different source). Residual: target's if-branch puts `move $a0,$a3` in the beqz delay slot and uses `b .L` for the true arm; the clean if/else still emits beql/sll on $v0. Tried the var_v1=0 + if form: 1420. Next step: write the if as `arg3` used in both arms (e.g. guMtxF2L called in each branch) so the move lands in the delay slot; the frame is 0x20 with arg0..arg3 spilled at 0x20..0x2c.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797415468.379746,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a005542e1119c510781d8aa0ece4f3f0d1a51907bcaabc2c248a88dafa8ec803"
+ },
+ {
+  "function": "func_800AD9AC",
+  "text": "Recompiled saved_best; score 150 identical. Diff is register allocation only: target uses var_v1 in v1 and arg0 in v0; candidate uses var_v1 in v0 and arg0 in v1, causing cascading store/call args. Target additionally `move v0,a0` immediately before stores. Historical handoff reports 15 local repairs already tried. No fruitful new approach tested.\nRecompiled saved-best if/else source under normal profile; same 150 score.\nTarget var_v1 allocated v1 and command pointer v0; candidate allocates inverse. All remaining differences cascade from those roles, plus target move v0,a0.",
+  "by": "api-route-llm-3",
+  "created_at": 1797437652.362619,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a005542e1119c510781d8aa0ece4f3f0d1a51907bcaabc2c248a88dafa8ec803"
+ },
+ {
+  "function": "func_800AD9AC",
+  "text": "This session: the if/else form with var_v1 (else var_v1=0, stores in order +4 then +0, func call uses arg0+8) reaches 165 (95%). Remaining diff is register-only: target keeps var_v1 in $v1 and arg0 reloaded into $a0 for the stores (`lw $a0,0x20($sp)` then `or $v0,$a0,$zero`); ours uses $v0 for var_v1. A plain rewrite with a temp pointer `p = arg0` did not change the score. Writing the stores in the other order (+0 first) scores worse. Saved best 150 remains. Next step: try declaring var_v1 as the last of the locals (so it gets $v1), or use `s32 *p = arg0;` plus `p[1]`-style stores.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797698339.791101,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a005542e1119c510781d8aa0ece4f3f0d1a51907bcaabc2c248a88dafa8ec803"
+ },
+ {
+  "function": "func_800AD9AC",
+  "text": "Cannot get closer this session: the saved best (score 150) is register-only, the source has already been judged 6 times across agents, and the cascade between var_v1 and arg0 comes from the compiler's allocation. Next step for a later agent: drop the initial var_v1 = 0 (or qualify var_v1 as register) and compile once; the first mismatch is `move $v1,$zero` vs `move $v0,$zero`.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797701344.060894,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a005542e1119c510781d8aa0ece4f3f0d1a51907bcaabc2c248a88dafa8ec803"
+ },
+ {
+  "function": "func_800AD9AC",
+  "text": "Saved best stays 150 (earlier agent). This session, all tried under the project profile, none beat 150: (a) original form with `s32 var_v1` assigned in if/else, stores +0 then +4: 160. (b) same but stores +4 then +0: 165 (worse; the target stores +4 first only in combination with the rest of the cascade). (c) `register s32 var_v1` with original store order: 160, same diff. (d) `var_v1 = (...&4) ? 1 : 0;`: 160, identical diff. Every version has the same residual: the target keeps var_v1 in $v1 (`move $v1,$zero` in the else arm, `addiu $v1,$zero,1` in the then arm), and the compiler puts it in $v0, which cascades into the guMtxF2L shift, the store operands and the addiu $a0,$v1,8. Next step: the only lever left is the choice between the saved form (150) and the a0 reload. Try making arg0's store base come from a fresh `register s32 *p = arg0;` declared AFTER var_v1, so IDO allocates var_v1 to $v1 first. Untested.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797702284.175368,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a005542e1119c510781d8aa0ece4f3f0d1a51907bcaabc2c248a88dafa8ec803"
+ },
+ {
+  "function": "func_800AD9AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session (haiku-5-5-3): not attempted beyond reading the brief. The target is -O2 -mips3 (not the project default), and the saved best is 150 under the default profile. Next step: try_compiler with -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul on the saved-best source before any edits.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797759667.289312,
+  "score_before": 150,
+  "score_after": 150
+ },
+ {
+  "function": "func_800AD9AC",
+  "text": "Compiled the var_v0 = arg0 step: 270, worse than saved 150. The target keeps the else branch and the `b .L34`, which the removed else dropped. Nothing else is open here. Next step: restore the saved best's if/else and make the stores go through a copy of arg0 that the target keeps in $v0.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797762592.789701,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a005542e1119c510781d8aa0ece4f3f0d1a51907bcaabc2c248a88dafa8ec803"
+ },
+ {
+  "function": "func_800AD9AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the saved C gives 160 (95.3%): `sw` of 0xDA380003 then `sw` of arg1 + var*0x40 at offset 0 and 4, store order matches except the base. Target has `move $v0,$a0` after the guMtxF2L call and stores through $v0 with `addiu $a0,$a0,8`, i.e. arg0 is copied to a second pointer local and used as the store base. Tried: swapping the two stores (165, offset-4 store first, register-only diffs), dropping `var_v1 = 0` (165). Next step: keep the 160 store order and add `void *dst = arg0;` used for both stores, with the func_800AD2FC call using `(s32 *)((s8 *)dst + 8)`, then check for the `move $v0,$a0`.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797763535.441119,
+  "score_before": 150,
+  "score_after": 150
  }
 ]
