@@ -15969,5 +15969,147 @@
   "score_before": 119,
   "score_after": 119,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:130bc6826010bdca9b637880881eec2f193a95e0c52d59366afd590a751d5d78"
+ },
+ {
+  "function": "func_80074024",
+  "text": "Best this session 280 (98.6%) from the plain-pointer rewrite: base = D_8011EB2C[...], all stores as *(s32 *)(spNN + k), with p += 8 after each sp pointer assignment. Remaining diff: target stores sp34/sp30/sp24 pointer spills and the addiu $s1,$s1,8 bumps in a different order. Adding `p += 8;` right after `sp34 = p;` made it worse (260). Saved best elsewhere is 160; get_candidate(base=\"saved_best\") before continuing. Next step: from the 280 version, try moving the sp30 and sp24 `p += 8` lines to just before their `spNN = p` assignments, one at a time.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797300517.30302,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4b1a32334c8d030a64a7f6ae3b125508017b5ddf7fa03e5b584c5a0f0795baac"
+ },
+ {
+  "function": "func_80074024",
+  "text": "Released by haiku-5-5-4 after one measured compile. Candidate 887062cc87d2150bc654 scores 280 (98.6%); the saved best is 160, so restore it with get_candidate(base=\"saved_best\") before continuing. Residual: the target's `addiu $s1,$s1,8` bumps and the sp34/sp30/sp24 spill stores are in different order (target does the bump after each sp assignment; the candidate stores all sp34/sp30/sp24 first). Adding `p += 8;` right after `sp34 = p;` made it worse (260). Next step: restore saved_best and move a single `p += 8;` after the sp24 block only, leaving the sp34/sp30 order alone.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797328024.370222,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4b1a32334c8d030a64a7f6ae3b125508017b5ddf7fa03e5b584c5a0f0795baac"
+ },
+ {
+  "function": "func_80074024",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No new compiles this session. The saved best (160) is still the baseline, and the 280 candidate is a plain-pointer rewrite. Residual is store order: the target does `addiu $s1,$s1,8` after each sp pointer spill and stores sp34/sp30/sp24 in a different order than the candidate. Next step: restore the saved best with get_candidate(base=\"saved_best\"), then try one order change that moves the sp24 spill and its `p += 8` below the sp28 stores, and check the `sw $s1,0x24($sp)` slot.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797337452.818548,
+  "score_before": 160,
+  "score_after": 160
+ },
+ {
+  "function": "func_80074024",
+  "text": "Best is 160 (rev a39faf58e9991345a058): saved-best with the final `p += 8` moved after the sp20 `M2C 4 = 0` store, just before `D_800E20C0 = p`. Still 3 diffs: `sw $s1,0x24($sp)` order and a missing `addiu $s1,$s1,8`. Tried and worse: sp24 block moved after sp28 stores (260, the target wants the bump at that point); candidate with sp34/sp30/sp24 pointer order changed (280). Next step: at the sp28 block, insert `p += 8;` after the sp28 4-store and before `sp24 = p;`, then drop the `p += 8` that follows sp24's stores, and re-compile from 160.\nmoved sp24 spill after sp28 stores (260) and sp34/sp30/sp24 pointer-order change (280)\n160 is best; 3 diffs remain: sw $s1,0x24($sp) order and missing addiu $s1,$s1,8",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797416653.3657768,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4b1a32334c8d030a64a7f6ae3b125508017b5ddf7fa03e5b584c5a0f0795baac"
+ },
+ {
+  "function": "func_80074024",
+  "text": "Not matched. Saved best 160 (saved_best, revision 235753acee4abc504944) remains the best. This session: 6 local repairs on it found nothing below 160 (reordering the sp24/sp28 assignments made it 385, and the do-while wrap gave 329). Residual is the single `p += 8` (`addiu $s1,$s1,8`) placement and the sp24 store order. Next step: place `p += 8;` immediately after the sp28 `M2C_FIELD(sp28,...,4)` store and before the sp24 block, without reordering the sp24 assignments.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797417587.960939,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4b1a32334c8d030a64a7f6ae3b125508017b5ddf7fa03e5b584c5a0f0795baac"
+ },
+ {
+  "function": "func_80074024",
+  "text": "Not matched. Saved best stays 160 (rev 235753acee4abc504944). This session: the sp28-block variant with `p += 8;` moved before `sp24 = p;` (after sp28 field4) scored 180 (rev f4429fe195692cc3d7ca), the best of 4 trials this session. What still differs at 180: the `sw $s1,0x34($sp)`, `sw $s1,0x30($sp)` and `sw $s1,0x24($sp)` store placements are reordered relative to target. Tried and worse: sp24 moved after sp28 stores with p bump (380); sp24/sp28 kept together (280); sp34 field0 store rewritten via `p` directly before `sp34 = p` (1185, p bump is wrong there).\nNext step: from rev f4429fe195692cc3d7ca, at the sp34 block try keeping `sp34 = p;` but emitting field0 of sp34 with `M2C_FIELD(sp34, ...)` after an intermediate `sp30` assignment to reproduce target's sw s1,0x34 at row 92 after the sp30 computation.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797418597.80422,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4b1a32334c8d030a64a7f6ae3b125508017b5ddf7fa03e5b584c5a0f0795baac"
+ },
+ {
+  "function": "func_80074024",
+  "text": "Not matched. Saved best stays 160 (rev 235753acee4abc504944). This session: moving `sp24 = p;` to just before its field-0 store (after the sp28 block) scored 260 (worse); the target has `addiu $s1,$s1,8` right after the sp28 field-4 store, which our candidate lacks. Next step (untested): keep the saved C, and place `p += 8;` immediately after the sp28 field-4 store with `sp24 = p;` kept before the sp28 block.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797700052.994559,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4b1a32334c8d030a64a7f6ae3b125508017b5ddf7fa03e5b584c5a0f0795baac"
+ },
+ {
+  "function": "func_80074024",
+  "text": "Haiku 5.5 session (low effort). Best now 60 (99.7%, rev a68266bb0942a8048b7e): the saved C with `p += 8;` inserted before the sp24 field-0 store, and `sp28 = p;` before `sp24 = p;`. Remaining diff: target has `sw $s1,0x24($sp)` (spill of p) at row ~170, after the sp20 block; ours lacks it. Removing the `sp24 = p;` line scored 100 (worse). Next step: keep `sp24 = p;` but move that assignment after the sp20 stores, so the 0x24 spill is emitted late; check row 145 order afterwards.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797705449.993792,
+  "score_before": 160,
+  "score_after": 60,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4b1a32334c8d030a64a7f6ae3b125508017b5ddf7fa03e5b584c5a0f0795baac"
+ },
+ {
+  "function": "func_80074024",
+  "text": "Haiku 5.5 (low effort). Saved best 60 (rev a68266bb0942a8048b7e) stands. The one remaining diff is a stack spill: target has `sw $s1,0x24($sp)` after the sp20 block, then `lw $t6,0x24($sp)` later, i.e. the sp24 local is spilled late. Tried: (a) removing `sp24 = p;` (the line before sp28 use): 100. (b) `sp24 = sp28;` placed after `p += 8;` before the sp24 field stores: 525, which introduces extra lw/sw of 0x28 and 0x24 and reorders the lh loads. Next step: from saved best 60, keep `sp24 = p;` where it is and try a separate local (for example `u8 *sp24b = p;` declared register-free) that is assigned at the target's position, so the spill appears after the sp20 block instead of before sp28.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797706436.617382,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4b1a32334c8d030a64a7f6ae3b125508017b5ddf7fa03e5b584c5a0f0795baac"
+ },
+ {
+  "function": "func_80074024",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Haiku 5.5 (low effort) session 2. Saved best 60 (rev a68266bb0942a8048b7e) rechecked at 60. try_local_repairs (6 variants): none better; variant 4 ((void)&sp52) equal. Remaining diff: target spills sp28 at 0x28 and sp24 at 0x24 in the opposite order from the candidate, plus one reorder of the lui $t4,0xfa00 / sw pair near the sp28 block. Next step: swap the declaration order of sp28 and sp24 (or the sp24 = p assignment relative to sp28 = p) so the spill slots 0x24/0x28 flip, then re-check the single sw ordering.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797707402.3213,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_80074024",
+  "text": "claude-haiku-5-5-3: swapping the `sp28 = p; sp24 = p;` pair to `sp24 = p; sp28 = p;` gives the same 60 (instruction diff unchanged). Still open: the target spills sp28 at 0x28 and sp24 at 0x24 in the opposite order, plus the lui $t4,0xfa00 / sw pair near the sp28 block. Next step: move the `sp28` block's `p += 8` ahead of the sp24 field stores, or try declaring sp24 before sp28 in the local list.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797734926.168432,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4b1a32334c8d030a64a7f6ae3b125508017b5ddf7fa03e5b584c5a0f0795baac"
+ },
+ {
+  "function": "func_80074024",
+  "text": "Not matched. Saved best 60 (99.7%, 2 reordered rows) re-measured at rev a68266bb0942a8048b7e. The remaining diff is one store: target has `sw $s1,0x24($sp)` (the sp24 pointer spill) at a later position and `sw $s1,0x28` / `lw $t0,0x28` before `lui $t4,0xfa00`, while the candidate spills sp24 at 0x24 earlier. Tried: removing `sp24 = p;` from the sp28 block (score 100, the 0x24 spill disappears). Next step: keep `sp24 = p;` but move the sp24 spill later, e.g. declare sp24 after the sp28 field stores, or use a comma expression `sp24 = p, ((s32 *)sp24)[0] = ...` as in the func_8006F7F0 matched twin.\n(The best attempt is now C that does what the game does, score 60: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797770273.1667929,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4b1a32334c8d030a64a7f6ae3b125508017b5ddf7fa03e5b584c5a0f0795baac"
+ },
+ {
+  "function": "func_80074024",
+  "text": "Session (haiku-5-5-3): saved best rev a68266bb0942a8048b7e is 60 (99.7%), re-measured. Remaining diff: target has `sw $s1,0x24($sp)` (the sp24 spill) after the sp28 field stores, plus `sw $s1,0x28`/`lw $t0,0x28` before `lui $t4,0xfa00`. Tried: (1) removing `sp24 = p;` from the sp28 block: score 100, the 0x24 spill disappears. (2) a spill as `sp24 = sp28;` after the `p += 8;` before the sp24 fields: score 525, worse (adds an lw/sw pair and reshuffles the lh temporaries). Why it can't get closer: single-statement moves either delete the spill or add a reload pair, and no local-repair family applied. Next step: a spelling that keeps the spill but changes its position, e.g. take the pointer from `sp28` via a register-only temp (`u8 *tmp = p;` before `sp28 = p;`) and assign sp24 from tmp at the target position, then check that the lw $t0,0x28 is still emitted before `sw $t4,($t0)`.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797774921.490606,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4b1a32334c8d030a64a7f6ae3b125508017b5ddf7fa03e5b584c5a0f0795baac"
+ },
+ {
+  "function": "func_80074024",
+  "text": "Haiku 5.5 session 2 (low effort): saved best stays 60 (rev a68266bb0942a8048b7e). Two trials this session, both worse: `sp24 = sp28;` gave 1021; dropping `sp24 = p;` from the sp28 block and using `sp24 = p - 8;` after the sp28 `p += 8;` gave 430 (the sp24 spill lands at the right place, but the extra `addiu $t4,$s1,-8` and `sw` rows remain, and the lh/addiu register order differs). Next step: keep the 430 structure, remove the extra `sp24 = p - 8;` store and instead take `sp24` from the already-advanced `p` at the same point the target spills `sw $s1,0x24($sp)`, then re-check the lh register order against the saved best.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797775935.035764,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4b1a32334c8d030a64a7f6ae3b125508017b5ddf7fa03e5b584c5a0f0795baac"
+ },
+ {
+  "function": "func_80074024",
+  "text": "Saved best 60 kept. Rewriting the draft (one field per line, not the saved multi-statement lines) gave 180 with only three `sw $s1` stores out of place: the sp34 field0 store (target row 93 vs mine row 90), the sp30 field0 store (row 120 vs 117), and the sp24 field0 store (row 173 vs 147). All other rows match, so the remaining gap is store ordering of the sp-block field0 writes, not arithmetic. Note the saved 60 revision's text likely differs from the draft in this session's compile; get_candidate(base=saved_best) to recover it before further edits. Next step: keep the saved 60 text and try moving the `M2C_FIELD(spN, s32 *, 0)` store after the `p += 8` for the sp34 and sp30 blocks only.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797784825.712458,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4b1a32334c8d030a64a7f6ae3b125508017b5ddf7fa03e5b584c5a0f0795baac"
+ },
+ {
+  "function": "func_80074024",
+  "text": "Saved best 60 (multi-statement sp-block lines) kept. This session: one-field-per-line rewrite gives 180 (99.1%); remaining rows are the sw $s1,0x34($sp) field0 store for sp34 placed too early (target after the sp30 computation), plus the sp30 and sp24 field0 stores. Next step: keep saved 60 form; try moving only the sp34 field0 store after the sp30 block with compile_patch, leaving the other lines as in the saved best.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797788798.116612,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4b1a32334c8d030a64a7f6ae3b125508017b5ddf7fa03e5b584c5a0f0795baac"
  }
 ]

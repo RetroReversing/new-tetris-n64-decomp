@@ -20,9 +20,9 @@ typedef struct {
 
 void func_80074024(void *arg0) {
     register u8 *base;
-    register u8 *p;
     s16 sp52;
     s16 sp50;
+    register u8 *p;
     u8 *sp48;
     u8 *sp44;
     u8 *sp40;
@@ -61,24 +61,21 @@ void func_80074024(void *arg0) {
     sp38 = p;
     M2C_FIELD(sp38, s32 *, 0) = 0xFA000000;
     p += 8;
-    M2C_FIELD(sp38, s32 *, 4) = (s32) ((((Rec *)arg0)->field_2 & 0xFF) << 0x18 | (((Rec *)arg0)->field_4 & 0xFF) << 0x10 | (((Rec *)arg0)->field_6 & 0xFF) << 8 | ((Rec *)arg0)->field_8 & 0xFF);
-    sp34 = p;
-    M2C_FIELD(sp34, s32 *, 0) = (s32) (((sp50 & 0x3FF) << 0xE) | 0xF6000000 | (((sp52 + 3) & 0x3FF) * 4));
+    M2C_FIELD(sp38, s32 *, 4) = (s32) ((((Rec *)arg0)->field_2 & 0xFF) << 0x18 | (((Rec *)arg0)->field_4 & 0xFF) << 0x10 | (((Rec *)arg0)->field_6 & 0xFF) << 8 | ((Rec *)arg0)->field_8 & 0xFF); sp34 = p; M2C_FIELD(sp34, s32 *, 0) = (s32) (((sp50 & 0x3FF) << 0xE) | 0xF6000000 | (((sp52 + 3) & 0x3FF) * 4));
     M2C_FIELD(sp34, s32 *, 4) = (s32) ((((sp50 - 3) & 0x3FF) << 0xE) | (((sp52 - 0xA0) & 0x3FF) * 4));
     p += 8;
-    sp30 = p;
-    M2C_FIELD(sp30, s32 *, 0) = (s32) ((((sp50 + 0x53) & 0x3FF) << 0xE) | 0xF6000000 | (((sp52 + 3) & 0x3FF) * 4));
+    sp30 = p; M2C_FIELD(sp30, s32 *, 0) = (s32) ((((sp50 + 0x53) & 0x3FF) << 0xE) | 0xF6000000 | (((sp52 + 3) & 0x3FF) * 4));
     M2C_FIELD(sp30, s32 *, 4) = (s32) ((((sp50 + 0x50) & 0x3FF) << 0xE) | (((sp52 - 0xA0) & 0x3FF) * 4));
     p += 8;
     sp2C = p;
     M2C_FIELD(sp2C, s32 *, 0) = 0xE7000000;
     M2C_FIELD(sp2C, s32 *, 4) = 0;
     p += 8;
-    sp24 = p;
     sp28 = p;
     M2C_FIELD(sp28, s32 *, 0) = 0xFA000000;
     M2C_FIELD(sp28, s32 *, 4) = (s32) ((((Rec *)arg0)->field_A & 0xFF) << 0x18 | (((Rec *)arg0)->field_C & 0xFF) << 0x10 | (((Rec *)arg0)->field_E & 0xFF) << 8 | ((Rec *)arg0)->field_10 & 0xFF);
-    M2C_FIELD(sp24, s32 *, 0) = (s32) ((((sp50 + 0x50) & 0x3FF) << 0xE) | 0xF6000000 | ((sp52 & 0x3FF) * 4));
+    p += 8;
+    sp24 = p; M2C_FIELD(sp24, s32 *, 0) = (s32) ((((sp50 + 0x50) & 0x3FF) << 0xE) | 0xF6000000 | ((sp52 & 0x3FF) * 4));
     M2C_FIELD(sp24, s32 *, 4) = (s32) (((sp50 & 0x3FF) << 0xE) | (((sp52 - 0xA0) & 0x3FF) * 4));
     p += 8;
     sp20 = p;
