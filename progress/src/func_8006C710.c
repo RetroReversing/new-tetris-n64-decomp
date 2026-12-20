@@ -7,19 +7,19 @@ typedef struct Pos {
     s8 y;
 } Pos;
 
-#define BOARD_CELL(p) (*(void **)((char *)D_8011FBD0 + (((*(s8 *)((char *)(p) + 0x16)) * 10) + *(s8 *)((char *)(p) + 0x15)) * 4 + 4))
+#define BOARD_CELL(p) (((void **)D_8011FBD0)[((u32)(*(s8 *)((char *)(p) + 0x15)) + (*(s8 *)((char *)(p) + 0x16)) * 10) + 1])
 
 s32 func_8006C710(void *arg0) {
     register void *var_s0;
     register s32 var_s1;
     register void *temp_s2;
+    Pos sp1;
     register s32 var_s3;
     register u8 temp_s4;
     register s32 var_s5;
     register void *temp_s6;
-    register void *var_s7;
     Pos sp2;
-    Pos sp1;
+    register void *var_s7;
 
     var_s0 = *(void **)((char *)arg0 + 4);
     for (var_s1 = 0; var_s1 < 4; var_s1++) {
@@ -68,3 +68,4 @@ s32 func_8006C710(void *arg0) {
     if (func_8006D9D8(var_s7, 0, 1) != 0) return 0;
     return 1;
 }
+

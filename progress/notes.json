@@ -8737,15 +8737,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:d9c3c7b744cf3b0ffa7872fc3fab74ab89a36b09c3d22dc041b69c2d4df4b994"
  },
  {
-  "function": "func_8006C710",
-  "text": "Best score 164 (99.2%, 224 insns) at revision b665817469f3abaa0882. The big wins: (1) whole-struct assignment `sp1 = *(Pos *)((char *)var_s0 + var_s1*2 + 0x15)` makes IDO CSE the pair address and emit the exact lbu/lbu/sb/sb pattern (3606 -> 364); (2) explicit `var_s3 = 0;` before the second loop supplies the target's `move $s3,$zero` (364 -> 164). Remaining: (a) stack slot for sp1 is 0x38 in candidate, 0x50 in target (9 rows); sp2 already matches at 0x3C; (b) ~31 t-register differences starting at BOARD_CELL: target `lb $t9,0x16($s0); lb $t2,0x15($s0); ... addu $t3,$t1,$t2` vs ours `lb $t1,0x16($s0); lb $t9,0x15($s0); ... addu $t3,$t9,$t2`. Failed approaches: explicit or block-scoped `pair` pointer (spills, frame 0x68); 9th `register` pair (spills, frame 0x68); u8 source loads (sign-extension sll/sra); array-of-struct member access (no CSE); dummy pad arrays between sp2/sp1 (worse); combined Locals struct with 0x12 pad (sp1@0x4C, frame 0x70) and with extra 4-byte pad0 (sp1@0x54, frame 0x78) \u2014 both worse.\nstruct-assignment CSE + var_s3=0 baseline (score 164); declaration swaps, pad arrays, combined padded Locals structs, pair pointer locals\nAll structural/loop variants either kept score 164 or got worse; target's sp1 is 0x50 while candidate's is 0x38, and BOARD_CELL uses t9/t2/t1 instead of candidate's t1/t9/t2",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795946545.390614,
-  "score_before": 3612,
-  "score_after": 164,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:1212437a673a71b7cd22edeca915ab1977efca18c3f4e6160ebbb69f880aaa58"
- },
- {
   "function": "func_80068B7C",
   "text": "Low progress after 27 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 32; 94 differing rows (50 register, 12 operand, 20 reordered, 6 inserted, 6 deleted; advisory).\nTarget: addu $t7, $a0, $t6\nCandidate: addu $t7, $t6, $a0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $a1, $a1, 2\n  = sll $t6, $a2, 2\nr T: addu $t7, $a0, $t6 | C: addu $t7, $t6, $a0\n  = sll $t0, $a2, 3\n  = subu $t0, $t0, $a2\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest C so far (score 2290, candidate revision c3c1cd7ebc09a4037568) uses: `typedef struct { u8 b[4]; } U4;` local; 4-byte unaligned copies as `*(U4*)dst = *(U4*)src` (this is essential \u2014 m2c's M2C_UNALIGNED32 compiles to a `jal`, costing ~15000 points). Locals declared in order `register u8 *trail = D_8011FB80 + 2; register s32 i; u8 spC[3]; u16 sp4[3];` \u2014 this order is required for sp4@sp+4 and spC@sp+0xC (IDO gives register vars home slots and allocates stack in reverse declaration order). Dropping all `(s8)` casts on the `*0xAA >> 8` scaled bytes removes sign-extension instructions. Second loop uses `for (; i < 4; i++)`. Remaining: ~94 diff rows, mostly register allocation (50), reorder (20), operand order (12); first divergence is `addu $t7,$a0,$t6` (target) vs `addu $t7,$t6,$a0` (ours) in the loop source-address calc. Tried and FAILED to change that addu order: `&arg0[i*4]`, `i*4 + arg0`, `i*0xE + trail` \u2014 IDO emits identical code for all those source forms. `register` on i is needed to keep it out of a stack slot; `register s32 i` declared right after register trail worked (2380); with i declared last it was 3115.",
   "by": "opencode-hy4-flash-free-1",
@@ -11581,14 +11572,6 @@
   "created_at": 1796113407.568615,
   "score_before": 21571,
   "score_after": 3856
- },
- {
-  "function": "func_8006C710",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 13868 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 16834 under its own settings (the saved C: 164); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884902397",
-  "created_at": 1796492671.495019,
-  "score_before": 164,
-  "score_after": 13868
  },
  {
   "function": "func_80041B48",
@@ -16596,5 +16579,119 @@
   "score_before": 160,
   "score_after": 160,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:145d764d7e070b2d71bc987f165bef6049801e0cd074e8c23f5882095e02f1d3"
+ },
+ {
+  "function": "func_8006C710",
+  "text": "Best score 164 (99.2%, 224 insns) at revision b665817469f3abaa0882. The big wins: (1) whole-struct assignment `sp1 = *(Pos *)((char *)var_s0 + var_s1*2 + 0x15)` makes IDO CSE the pair address and emit the exact lbu/lbu/sb/sb pattern (3606 -> 364); (2) explicit `var_s3 = 0;` before the second loop supplies the target's `move $s3,$zero` (364 -> 164). Remaining: (a) stack slot for sp1 is 0x38 in candidate, 0x50 in target (9 rows); sp2 already matches at 0x3C; (b) ~31 t-register differences starting at BOARD_CELL: target `lb $t9,0x16($s0); lb $t2,0x15($s0); ... addu $t3,$t1,$t2` vs ours `lb $t1,0x16($s0); lb $t9,0x15($s0); ... addu $t3,$t9,$t2`. Failed approaches: explicit or block-scoped `pair` pointer (spills, frame 0x68); 9th `register` pair (spills, frame 0x68); u8 source loads (sign-extension sll/sra); array-of-struct member access (no CSE); dummy pad arrays between sp2/sp1 (worse); combined Locals struct with 0x12 pad (sp1@0x4C, frame 0x70) and with extra 4-byte pad0 (sp1@0x54, frame 0x78) \u2014 both worse.\nstruct-assignment CSE + var_s3=0 baseline (score 164); declaration swaps, pad arrays, combined padded Locals structs, pair pointer locals\nAll structural/loop variants either kept score 164 or got worse; target's sp1 is 0x50 while candidate's is 0x38, and BOARD_CELL uses t9/t2/t1 instead of candidate's t1/t9/t2",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795946545.390614,
+  "score_before": 3612,
+  "score_after": 164,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:1212437a673a71b7cd22edeca915ab1977efca18c3f4e6160ebbb69f880aaa58"
+ },
+ {
+  "function": "func_8006C710",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 13868 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 16834 under its own settings (the saved C: 164); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796492671.495019,
+  "score_before": 164,
+  "score_after": 13868
+ },
+ {
+  "function": "func_8006C710",
+  "text": "Best 164 (99.2%) at revision b665817469f3abaa0882, 224 insns. Only diff is stack layout: target's Pos copies sit at sp+0x50 with a 0x60 frame; mine put them at sp+0x38 (frame 0x40). Tried: swapping Pos declaration order (173); adding s32 pad_a[6] before sp2/sp1 (168, frame 0x78). Next step: find a local whose size makes the frame 0x60 with the Pos pair at 0x50 (for example a 0x10-byte temp declared last), then recompile.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797300578.799672,
+  "score_before": 164,
+  "score_after": 164,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1212437a673a71b7cd22edeca915ab1977efca18c3f4e6160ebbb69f880aaa58"
+ },
+ {
+  "function": "func_8006C710",
+  "text": "claude-haiku-5-5-4: Saved best 164 kept. Stack-layout tries this session (all on the 164 source, the local Pos pair sp2/sp1 is the object whose offset is wrong): `u8 pad[0x20]` after sp1 gives frame 0x80 (177 no, 0x80); `u8 pad[0x10]` after sp1 gives frame 0x70, Pos at 0x38\u21920x48, score 168; `u8 pad[0x10]` before sp2 gives frame 0x70, score 168 with Pos at 0x38; `u8 pad[0x8]` after sp1 gives frame 0x68, Pos at 0x40, score 177. Target needs frame 0x60 with Pos at 0x50 and the 0x3c temp just below it, so the pad must sit above the Pos pair, not below. Untested next step: declare the Pos pair inside a block-local struct `struct { Pos sp2; Pos sp1; u8 pad[0x10]; }`-style aggregate, or add 0x10 of padding to a sibling local that is declared before sp2 so Pos lands at 0x50 while the frame stays at 0x60.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797337895.875739,
+  "score_before": 164,
+  "score_after": 164,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1212437a673a71b7cd22edeca915ab1977efca18c3f4e6160ebbb69f880aaa58"
+ },
+ {
+  "function": "func_8006C710",
+  "text": "Saved best stays 164 (99.2%, revision b665817469f3abaa0882). Only diff is stack layout: target's Pos pair sits at sp+0x50 in a 0x60 frame; ours at sp+0x38 in 0x40. This session tried `s32 sp_pad[4]` declared before sp2/sp1 (revision ae3b505ec8872b67620c): score 168, frame 0x70, Pos at 0x38, worse. Untested next step: a padding local placed after sp1 with a size that yields 0x60 total frame, or declare Pos sp2/sp1 inside the loops to change their slot.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797416723.984456,
+  "score_before": 164,
+  "score_after": 164,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1212437a673a71b7cd22edeca915ab1977efca18c3f4e6160ebbb69f880aaa58"
+ },
+ {
+  "function": "func_8006C710",
+  "text": "Releasing early: the remaining diff is only the stack frame/Pos offset (target frame 0x60, Pos at 0x50; our best 164 keeps frame at 0x40-ish with Pos at 0x38). Pad-size guesses only shift the frame (0x68/0x78) and do not move Pos to 0x50, so further pad sizes are guesswork. Saved best 164 (rev b665817469f3abaa0882) stands. Next step: pad before sp2 with 0x10 and check whether Pos lands at 0x50, or group sp1/sp2 in a larger struct local so the frame becomes 0x60.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797417658.167554,
+  "score_before": 164,
+  "score_after": 164,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1212437a673a71b7cd22edeca915ab1977efca18c3f4e6160ebbb69f880aaa58"
+ },
+ {
+  "function": "func_8006C710",
+  "text": "Session claude-haiku-5-5-3 (low effort): saved best 164 (rev b665817469f3abaa0882) stands. Padding after sp1 does not help: pad[4] gives 177 (frame 0x70, Pos at 0x48) and pad[2] gives 177 (frame 0x68, Pos at 0x40). Padding only changes the frame size; Pos stays about 0x10 below the top, while the target needs Pos at sp+0x50 in a 0x60 frame. Why I stopped: the remaining diff is a frame-layout ordering problem, not a source-level one, and more pad sizes only repeat these results. Next step: find a declaration order in which IDO places the Pos pair at the top of the frame (above the spill slot for arg0), for example declaring sp1/sp2 before var_s0 or as a single array.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797418651.75609,
+  "score_before": 164,
+  "score_after": 164,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1212437a673a71b7cd22edeca915ab1977efca18c3f4e6160ebbb69f880aaa58"
+ },
+ {
+  "function": "func_8006C710",
+  "text": "claude-haiku-5-5-3: saved best stays 164 (rev b665817469f3abaa0882). Tried this session: recompile of saved source (164, no change); swapping the Pos declaration order (sp1 before sp2) gave 173 (worse, rev 1b277bb588c1e7d1993e, do not reuse). Padding before sp1 earlier gave 177. The remaining diff is frame placement: the target's Pos sp1 is at sp+0x50, ours at sp+0x38 or sp+0x3c; the target also has the 4-neighbour temps in different registers. Next step: the target probably has a larger local block before Pos (sp+0x50 needs about 0x18 more bytes); try an explicit 0x18-byte local (e.g. a u8 array) declared first, and keep the Pos locals after it.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797700134.49822,
+  "score_before": 164,
+  "score_after": 164,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1212437a673a71b7cd22edeca915ab1977efca18c3f4e6160ebbb69f880aaa58"
+ },
+ {
+  "function": "func_8006C710",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session. Saved best 164 (revision b665817469f3abaa0882) unchanged; I did not compile a new candidate. The residual is the same as the handoff: the target's `lbu $t9,($s6)` / `ori $t2,$t9,4` pair versus the draft's `$t1`, plus the Pos frame placement (target Pos sp1 at sp+0x50 in a 0x60 frame). Previous attempts (Pos order swap 173, padding 177) and the Deep Permuter families did not improve it. Next step: test whether the `temp_s4` read is done as a u8 local declared after `temp_s6`, to move the byte load into $t9.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797705772.102263,
+  "score_before": 164,
+  "score_after": 164
+ },
+ {
+  "function": "func_8006C710",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-3, this session: try_local_repairs (6 trials, families 1-6) on saved rev b665817469f3abaa0882 gave no improvement: best stays 164 (variants 1 and 6 equal at 164, 2 =204, 3 =521, 4/5 =494). Mismatch is still the frame slot of sp1 (target addiu $t7,$sp,0x50 vs candidate 0x38) plus the lbu $t9 vs $t1 register choice. Next step: change the frame layout directly, e.g. declare sp1 after a padding local of 0x18 bytes, and do not retry the variants listed above.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797706748.196169,
+  "score_before": 164,
+  "score_after": 164
+ },
+ {
+  "function": "func_8006C710",
+  "text": "Haiku 5.5 session. Saved best 164 (rev b665817469f3abaa0882) rechecked at 164. try_local_repairs: 6 variants, none better. Spacer locals tried: `s32 pad[6]` before sp2/sp1 gives 168 with a 0x78 frame; `s32 pad[2]` after sp1 gives 177 with a 0x68 frame. Each s32 of padding moves the frame by 8 and leaves sp1 at 0x38/0x40, not the target's 0x50 in a 0x60 frame. Padding alone does not reproduce the layout. Next step: the target has sp1 at the top of the frame, so try declaring sp1 as the last local in a separate block or as a `Pos` array of length 2 so the `lb` offsets are 0x50/0x51 without extra frame growth. Not tried.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797770379.38533,
+  "score_before": 164,
+  "score_after": 164,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1212437a673a71b7cd22edeca915ab1977efca18c3f4e6160ebbb69f880aaa58"
+ },
+ {
+  "function": "func_8006C710",
+  "text": "Still no match. Saved best 164 (rev b665817469f3abaa0882). Swapping the sp1/sp2 declaration order scores 173: the sp1 loop lands at 0x3c instead of the target's 0x50. Adding s32 pad[5] between them scores 177 and grows the frame to 0x78 (target 0x60). Padding moves the whole frame, not just one slot. The remaining mismatch is the sp1 stack slot (0x50 in the target) and the lb register order in the BOARD_CELL expression.\nSwapped sp1/sp2 declaration order (score 173). Added pad[5] between them (score 177, frame 0x78 instead of 0x60).\nNeither beats the saved best 164. Target frame is 0x60 with sp1 at 0x50 and sp2 at 0x3c. Candidates place both structs 4 bytes lower and cannot separate them by 0x14 without growing the frame.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797775066.327669,
+  "score_before": 164,
+  "score_after": 164,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1212437a673a71b7cd22edeca915ab1977efca18c3f4e6160ebbb69f880aaa58"
+ },
+ {
+  "function": "func_8006C710",
+  "text": "Saved best 164 (rev b665817469f3abaa0882) stands. Removing `register` from var_s7 gave 1102 (worse): the s7 loop moves and the Pos locals land at 0x38 instead of 0x50. Earlier notes already cover the padding and declaration-order experiments (173, 177, 168). Why I'm stopping: the frame experiments all shift the whole layout and this claim's budget is spent. Next step: keep `register` on var_s7 and try the two Pos locals as one `Pos sp[2]` array declared last, so the frame base moves as a single block.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797776069.280755,
+  "score_before": 164,
+  "score_after": 164,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1212437a673a71b7cd22edeca915ab1977efca18c3f4e6160ebbb69f880aaa58"
  }
 ]
