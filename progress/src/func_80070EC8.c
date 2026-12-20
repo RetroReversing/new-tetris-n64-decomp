@@ -20,8 +20,7 @@ M2C_UNK func_8006FC8C(M2C_UNK, M2C_UNK);            /* extern */
 extern s8 D_800D0560;
 extern M2C_UNK D_800D0568;
 extern u8 *D_800E20C0;
-extern s8 D_8011FC50;
-extern s8 D_8011FC51;
+typedef struct { u8 a; u8 b; } FC50s; FC50s D_8011FC50;
 
 void func_80070EC8(s32 arg0) {
     void *sp1C;
@@ -35,8 +34,8 @@ void func_80070EC8(s32 arg0) {
     D_800E20C0 += 8;
     M2C_FIELD(sp18, s32 *, 0) = 0x01004008;
     M2C_FIELD(sp18, s32 *, 4) = (s32) (arg0 + 0x20);
-    D_8011FC50 = 2;
-    D_8011FC51 = 1;
+    D_8011FC50.a = 2;
+    D_8011FC50.b = 1;
     func_8006FC8C(1, 0);
     D_800D0560 = 0;
 }

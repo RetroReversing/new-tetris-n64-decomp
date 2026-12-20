@@ -4534,14 +4534,6 @@
   "score_after": 2997
  },
  {
-  "function": "func_80070EC8",
-  "text": "Profile probe: this saved C scores 210 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (284 functions of this project were built with it), 490 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795816794.517963,
-  "score_before": 490,
-  "score_after": 210
- },
- {
   "function": "func_800785E0",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 350 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (286 functions of this project were built with it), the saved C scores 875 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -5360,14 +5352,6 @@
   "created_at": 1795823731.213332,
   "score_before": 952,
   "score_after": 692
- },
- {
-  "function": "func_80070EC8",
-  "text": "Profile probe: this saved C scores 210 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (302 functions of this project were built with it), 490 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795823734.061922,
-  "score_before": 490,
-  "score_after": 210
  },
  {
   "function": "func_8006E64C",
@@ -6761,15 +6745,6 @@
   "score_before": 265,
   "score_after": 200,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:cd8830e5b63e05fd44f5a889edcef85abd660901c3b473e523184dadc6523f78"
- },
- {
-  "function": "func_80070EC8",
-  "text": "Improved inherited score 210 \u2192 160. Critical fix: the second flag store goes to the adjacent global D_8011FC51 (`extern s8 D_8011FC51; D_8011FC50 = 2; D_8011FC51 = 1;`), not to D_8011FC50 twice. One instruction still differs: target reuses the single `lui $at,%hi(D_8011FC50)` for both `sb %lo(D_8011FC50)($at)` and `sb %lo(D_8011FC51)($at)`; our best emits a second `lui $at,%hi(D_8011FC51)` (43 insns vs 42) and computes `addiu $t0,$zero,1` after the first sb instead of before. Tried with no gain: comma operator, do-while(0) scope, struct{2 s8}/s8[2] casts (both -> 965), raw absolute pointers (750), extern declaration grouping, u8 vs s8, statement reordering (much worse), try_local_repairs, prove_chain.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795841680.133482,
-  "score_before": 210,
-  "score_after": 160,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:145d764d7e070b2d71bc987f165bef6049801e0cd074e8c23f5882095e02f1d3"
  },
  {
   "function": "func_800420D8",
@@ -9991,15 +9966,6 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eb9c719540e6b901a29d754aba920dabeaec17b1bad3f20d8f09bda28c976750"
- },
- {
-  "function": "func_80070EC8",
-  "text": "Best 160 (42 target vs 43 ours). Everything matches except the pair of byte stores to D_8011FC50/D_8011FC51: target reuses one `lui $at,%hi(D_8011FC50)` for `sb %lo(D_8011FC50)($at)` and `sb %lo(D_8011FC51)($at)`, and computes `addiu $t0,$zero,1` before `sw $t7,4($t8)`; ours emits an extra `lui $at,%hi(D_8011FC51)` and computes the constant after the first sb. Prior agents tried comma operator, do-while(0), struct/s8[2] casts, raw absolute pointers, extern grouping, u8 vs s8, statement reordering, local repairs and prove_chain. This agent tried an extern two-u8 struct declaration and local register/plain pointers \u2014 all worse. Next: investigate whether a single symbol/expression (or compiler flag such as -G/-mips variants beyond search_flags) can make IDO CSE the upper address bits; otherwise accept 160.\nextern struct {u8,u8} at D_8011FC50; register/plain u8* pointer to the global with *p++/p[1]; m2c macro draft; search_flags (all IDO optimization levels tried), search not applicable\nstruct fields still scored 160 (two lui emitted); pointer variants scored 1155-1857; baseline 160 retained. Target differs only at rows 30/33/34: extra `lui $at,%hi(D_8011FC51)` and delayed `addiu $t0,$zero,1`.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796000424.688194,
-  "score_before": 160,
-  "score_after": 160,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:145d764d7e070b2d71bc987f165bef6049801e0cd074e8c23f5882095e02f1d3"
  },
  {
   "function": "func_800680A0",
@@ -16398,5 +16364,237 @@
   "created_at": 1797805564.033012,
   "score_before": 100,
   "score_after": 100
+ },
+ {
+  "function": "func_80070EC8",
+  "text": "Profile probe: this saved C scores 210 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (284 functions of this project were built with it), 490 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795816794.517963,
+  "score_before": 490,
+  "score_after": 210
+ },
+ {
+  "function": "func_80070EC8",
+  "text": "Profile probe: this saved C scores 210 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (302 functions of this project were built with it), 490 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795823734.061922,
+  "score_before": 490,
+  "score_after": 210
+ },
+ {
+  "function": "func_80070EC8",
+  "text": "Improved inherited score 210 \u2192 160. Critical fix: the second flag store goes to the adjacent global D_8011FC51 (`extern s8 D_8011FC51; D_8011FC50 = 2; D_8011FC51 = 1;`), not to D_8011FC50 twice. One instruction still differs: target reuses the single `lui $at,%hi(D_8011FC50)` for both `sb %lo(D_8011FC50)($at)` and `sb %lo(D_8011FC51)($at)`; our best emits a second `lui $at,%hi(D_8011FC51)` (43 insns vs 42) and computes `addiu $t0,$zero,1` after the first sb instead of before. Tried with no gain: comma operator, do-while(0) scope, struct{2 s8}/s8[2] casts (both -> 965), raw absolute pointers (750), extern declaration grouping, u8 vs s8, statement reordering (much worse), try_local_repairs, prove_chain.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795841680.133482,
+  "score_before": 210,
+  "score_after": 160,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:145d764d7e070b2d71bc987f165bef6049801e0cd074e8c23f5882095e02f1d3"
+ },
+ {
+  "function": "func_80070EC8",
+  "text": "Best 160 (42 target vs 43 ours). Everything matches except the pair of byte stores to D_8011FC50/D_8011FC51: target reuses one `lui $at,%hi(D_8011FC50)` for `sb %lo(D_8011FC50)($at)` and `sb %lo(D_8011FC51)($at)`, and computes `addiu $t0,$zero,1` before `sw $t7,4($t8)`; ours emits an extra `lui $at,%hi(D_8011FC51)` and computes the constant after the first sb. Prior agents tried comma operator, do-while(0), struct/s8[2] casts, raw absolute pointers, extern grouping, u8 vs s8, statement reordering, local repairs and prove_chain. This agent tried an extern two-u8 struct declaration and local register/plain pointers \u2014 all worse. Next: investigate whether a single symbol/expression (or compiler flag such as -G/-mips variants beyond search_flags) can make IDO CSE the upper address bits; otherwise accept 160.\nextern struct {u8,u8} at D_8011FC50; register/plain u8* pointer to the global with *p++/p[1]; m2c macro draft; search_flags (all IDO optimization levels tried), search not applicable\nstruct fields still scored 160 (two lui emitted); pointer variants scored 1155-1857; baseline 160 retained. Target differs only at rows 30/33/34: extra `lui $at,%hi(D_8011FC51)` and delayed `addiu $t0,$zero,1`.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796000424.688194,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:145d764d7e070b2d71bc987f165bef6049801e0cd074e8c23f5882095e02f1d3"
+ },
+ {
+  "function": "func_80070EC8",
+  "text": "Best 160 (96%): u32 *sp1C/sp18 display-list writes with D_800E20C0 += 2, then D_8011FC50 = 2; D_8011FC51 = 1; The only diff: target computes both byte constants (addiu t9,2; addiu t0,1) before the sb pair and uses a single lui $at for both stores; ours re-emits lui for D_8011FC51. Tried: swapped store order (480), s8* pointer p[0]=2,p[1]=1 (1155), try_local_repairs families (all worse). Next step: try declaring D_8011FC50/51 as one s16 store or a u16 combined value, or check whether they are adjacent in a struct.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797298975.300822,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:145d764d7e070b2d71bc987f165bef6049801e0cd074e8c23f5882095e02f1d3"
+ },
+ {
+  "function": "func_80070EC8",
+  "text": "Best C scores 160 (96.1%): the two byte stores to D_8011FC50 (=2) and D_8011FC51 (=1). Target shares one `lui $at,%hi(D_8011FC50)` for both sb's and loads both constants (addiu t9,zero,2 and addiu t0,zero,1) before the sb's; ours emits a second lui for D_8011FC51 after the first sb. Tried: array form `extern s8 D_8011FC50[2]` (965, the compiler builds a separate base), swapped store order with FC51 first (480, wrong address order). Next step: the target's CSE of the address lui suggests a single base pointer for the two bytes that folds %lo(FC51) as +1 offset, e.g. a `u8 *p` loop-free pair, or a symbol declared with the 2-byte span; alternatively try -O2 profile via try_compiler.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797299309.792887,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:145d764d7e070b2d71bc987f165bef6049801e0cd074e8c23f5882095e02f1d3"
+ },
+ {
+  "function": "func_80070EC8",
+  "text": "Not matched, best 160 (96.1%). The only difference left is ordering: target does `addiu $t0,$zero,1` before the second `lui $at,%hi(D_8011FC51)`, and it reuses the base for both byte stores. Tried with no change: separating the two byte stores, and using u32 pointer locals for the descriptor writes. Note the value D_8011FC50/51 are both s8 globals in one 16-bit window. Next step: try a single u8 pointer to &D_8011FC50 with p[0]=2; p[1]=1 so that one lui serves both stores, or check whether D_8011FC51 is declared as part of a struct.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797327058.472657,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:145d764d7e070b2d71bc987f165bef6049801e0cd074e8c23f5882095e02f1d3"
+ },
+ {
+  "function": "func_80070EC8",
+  "text": "Not matched; best 160 (the two byte stores to D_8011FC50=2 and D_8011FC51=1). Target shares one lui %hi(D_8011FC50) and loads both constants before the first sb. Tried: explicit s32 casts instead of M2C_FIELD: 160 (same). `*((s8 *)&D_8011FC50 + 1) = 1;`: 410, a second lui+addiu for the base. Same lui-sharing mismatch as func_800A2E2C (adjacent s8 globals stored with constants). Untested next step: a shared struct base or halfword store to reproduce the single lui; verify the target's two sb pair first.\nexplicit s32 casts; byte-offset store via &D_8011FC50 + 1\ncasts 160 (same); byte offset 410; saved 160 remains best",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797413414.951463,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:145d764d7e070b2d71bc987f165bef6049801e0cd074e8c23f5882095e02f1d3"
+ },
+ {
+  "function": "func_80070EC8",
+  "text": "Best 160 (96.1%) under own profile with the s32 prototype and the explicit *(s32*) stores. The only remaining diff: target does `addiu $t0,$zero,1` before the `lui $at` of the D_8011FC50/51 stores, so the constant 1 is materialized early and reused for D_8011FC51 (sb $t0). Tried: swapping the two byte stores (480, worse). Next step: write the 1 into a local (e.g. s32 one = 1 at the top, then D_8011FC51 = one) so IDO keeps the constant live across the 2-store.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797413698.038035,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:145d764d7e070b2d71bc987f165bef6049801e0cd074e8c23f5882095e02f1d3"
+ },
+ {
+  "function": "func_80070EC8",
+  "text": "No new work this claim beyond the earlier handoff. Best still 160; the only diff is the shared lui $at for the D_8011FC50/51 byte stores. Swap, array, and integer-address forms were all worse (480/965/750).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797414703.261815,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:145d764d7e070b2d71bc987f165bef6049801e0cd074e8c23f5882095e02f1d3"
+ },
+ {
+  "function": "func_80070EC8",
+  "text": "Baseline score 160 is a near-match. Target explicitly stores D_8011FC50=2 and D_8011FC51=1; removing second store worsened to 350. Correct callee prototype void(u8,u8) retained score 160 and resolves declaration ambiguity. Remaining baseline discrepancy was extra lui for D_8011FC51; target reuses %hi(D_8011FC50) because adjacent globals share high half, but compiler emits separate lui when two globals are separately referenced. Next step: express globals through a single pointer/base alias or struct with adjacent byte fields so IDO reuses same base and preserves target store ordering.\ncorrected callee signature and removal of D_8011FC51 assignment\ncorrected signature remained score 160; removing assignment worsened to 350",
+  "by": "api-route-llm-3",
+  "created_at": 1797434364.40332,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:145d764d7e070b2d71bc987f165bef6049801e0cd074e8c23f5882095e02f1d3"
+ },
+ {
+  "function": "func_80070EC8",
+  "text": "This session tried: (1) separate-global form (same 160); (2) struct D_8011FC50 with .a/.b fields (same 160, still emits lui for .b); (3) s32 prototypes only (160). Target reuses one lui $at for both sb stores to D_8011FC50/D_8011FC51, but compiler emits second lui. Next step: find a source form where the second byte store shares the first lui, e.g. a single pointer to D_8011FC50 used for both stores, or a 2-byte struct compared with the target's register use.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797605283.358564,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:145d764d7e070b2d71bc987f165bef6049801e0cd074e8c23f5882095e02f1d3"
+ },
+ {
+  "function": "func_80070EC8",
+  "text": "claude-haiku-5-5-4: tried extern s8 D_8011FC50[] with [0]=2 and [1]=1 stores: worse (965, saved best 160). Compiler emits separate lui for the second byte and uses addiu/lo addressing, not the target's shared lui $at. Saved best 160 remains the start. Next step: try holding both constants in locals before the stores (e.g. s8 a=2; s8 b=1; then D_8011FC50=a; D_8011FC51=b) to get the target's two addiu constants before the first sb.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797616305.641116,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:145d764d7e070b2d71bc987f165bef6049801e0cd074e8c23f5882095e02f1d3"
+ },
+ {
+  "function": "func_80070EC8",
+  "text": "Tried this claim: register-local constants (1702, stack spill); address-of-global stores (160, same as best). Pointer-array form and struct form were already known worse or equal. Remaining diff is the ordering of addiu $t0,1 versus the second lui $at.\nTaking the address of each byte global: *(&D_8011FC50) = 2; *(&D_8011FC51) = 1;\nStill score 160 (same as saved best). Residual: target emits addiu $t0,$zero,1 before the shared lui $at; compiler emits lui $at,%hi(D_8011FC51) then addiu.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797688578.435479,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:145d764d7e070b2d71bc987f165bef6049801e0cd074e8c23f5882095e02f1d3"
+ },
+ {
+  "function": "func_80070EC8",
+  "text": "Best is 160 (96.1%) with the m2c-style body (sp1C/sp18 descriptors, D_8011FC50 = 2 then D_8011FC51 = 1). Remaining diff: target emits one `lui $at,%hi(D_8011FC50)` and reuses $at for both byte stores; candidate re-materialises lui for FC51. Tried: swapping the two assignments (480, worse); a `u8 *p = &D_8011FC50; p[0]=2; p[1]=1;` form (1155, worse: it adds a 0x28 frame and spills). Next step: keep the 160 body and try only the byte-store pair written as two `s8` locals or a `(s8 *)` cast on the sb, without the pointer local that enlarges the frame.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797698556.1324348,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:145d764d7e070b2d71bc987f165bef6049801e0cd074e8c23f5882095e02f1d3"
+ },
+ {
+  "function": "func_80070EC8",
+  "text": "Tried this claim: swapping the two byte-global stores (D_8011FC51=1 first) scored 480, worse than the saved 160. The target uses one `lui $at,%hi(D_8011FC50)` for both sb stores, and the candidate re-materialises the lui. Next step: write both stores through one base pointer, e.g. `u8 *b = (u8 *)&D_8011FC50; b[0]=2; b[1]=1;` was already tried (1155). Try an extern struct or a `s16` write to D_8011FC50 instead, if that layout exists.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797701221.74809,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:145d764d7e070b2d71bc987f165bef6049801e0cd074e8c23f5882095e02f1d3"
+ },
+ {
+  "function": "func_80070EC8",
+  "text": "Array extern D_8011FC50[2] with the m2c preamble: 965 (lui per store, worse). *((s8 *)&D_8011FC50 + 1) = 1: 410. Swapping the two stores: 480. u8 pointer form: 1155\nSaved best stays 160. Every form that reaches FC51 through a separate symbol, array index or pointer re-materialises the lui; target shares one lui $at for both sb",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797702172.680521,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:145d764d7e070b2d71bc987f165bef6049801e0cd074e8c23f5882095e02f1d3"
+ },
+ {
+  "function": "func_80070EC8",
+  "text": "Stuck at 160 on one residual: target emits one lui $at,%hi(D_8011FC50) and reuses $at for both sb stores; every candidate form emits a second lui $at,%hi(D_8011FC51). Tried this session: extern struct {s8 a; s8 b;} D_8011FC50 with .a/.b writes: still a separate %hi(D_8011FC51) (160). Earlier: separate externs, u8 pointer, array, swapped stores (see prior notes). Next step: find a declaration where both bytes share a symbol so IDO CSEs the lui, e.g. a single extern at D_8011FC50 with a u8 array cast of the same base in one expression, or a helper reading the two adjacent bytes.\nextern struct { s8 a; s8 b; } D_8011FC50 with .a=2 .b=1\nstill 160; second lui $at,%hi(D_8011FC51) remains",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797710431.844181,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:145d764d7e070b2d71bc987f165bef6049801e0cd074e8c23f5882095e02f1d3"
+ },
+ {
+  "function": "func_80070EC8",
+  "text": "Session attempt: three source-order variants, all worse than the saved best (160). (1) Writing D_8011FC51=1 before D_8011FC50=2: 480. (2) Splitting the sp18 stores around D_8011FC50=2, with D_8011FC51=1 last: 680. Both reordered the sw/sb pairs in ways the target does not. The target keeps one lui $at,%hi(D_8011FC50) for the sb to FC50 and the sb to FC51, with the sw t7 between them. Next step: the residual is only the second lui. Try an explicit `s8 *p = &D_8011FC50;` local with p[0]=2 and p[1]=1 written in the target's order (after the sw), and check whether IDO CSEs the base into one lui.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797712118.591554,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:145d764d7e070b2d71bc987f165bef6049801e0cd074e8c23f5882095e02f1d3"
+ },
+ {
+  "function": "func_80070EC8",
+  "text": "claude-haiku-5-5-3: tried this session, all worse than the saved best (160). (a) Byte-offset store *((u8 *)&D_8011FC50 + 1)=1 with separate D_8011FC50 extern: 410, emits a second lui $t1,%hi(D_8011FC50) plus addiu, not the shared $at. The target uses one lui $at for both sb stores, so the second store must be addressed off the same symbol base with %lo(D_8011FC51). Previous agent's extern struct, array, and pointer forms also failed. Next step: try declaring D_8011FC50 as a single s16 and writing the two bytes with separate statements, or check whether D_8011FC51 is a separate symbol at a fixed offset from a shared base.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797734909.312201,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:145d764d7e070b2d71bc987f165bef6049801e0cd074e8c23f5882095e02f1d3"
+ },
+ {
+  "function": "func_80070EC8",
+  "text": "Session (haiku-5-5-3): the saved best (160) remains. Tried D_8011FC50[0]/[1] array form: 965, worse (it emits a separate lui per store). The target shares one `lui $at,%hi(D_8011FC50)` between the sb to FC50 and the sb to FC51 (sb at %lo(FC51)), with the sw $t7 between them. Next step: keep the saved best and try a struct overlay of FC50/FC51 as one s16 store plus a byte, or leave it for a later agent.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797759623.951249,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:145d764d7e070b2d71bc987f165bef6049801e0cd074e8c23f5882095e02f1d3"
+ },
+ {
+  "function": "func_80070EC8",
+  "text": "Re-claimed after an earlier release; no new evidence this pass. Saved best 160 stands. Both byte-store reorderings and the *(s8*) forms were worse (480, 965). Next step: a source that computes 2 and 1 before the stores so one lui $at serves both sb.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797762079.904506,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:145d764d7e070b2d71bc987f165bef6049801e0cd074e8c23f5882095e02f1d3"
+ },
+ {
+  "function": "func_80070EC8",
+  "text": "Tried swapping the two byte stores (D_8011FC51 = 1 first): 480, worse; saved best 160 stays. The target's li $t0,1 is emitted before the sb to D_8011FC50 with the shared lui $at, which C ordering here did not reproduce. Next step: a compiler_experiments run on the sb pair, or leave as-is; the 160 candidate is the best.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797763121.028944,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:145d764d7e070b2d71bc987f165bef6049801e0cd074e8c23f5882095e02f1d3"
+ },
+ {
+  "function": "func_80070EC8",
+  "text": "claude-haiku-5-5-3, low effort: tried the \"compute 2 and 1 first, then store\" form (sp1C/sp18 pointer-index version, rev 6c2f12fea694): 1916, worse than saved 160. It adds a 0x28 frame and spills the constants to the stack, while the target has a 0x20 frame and no spills. Saved best 160 kept. Next step: keep the original single-assignment form that scores 160 and try a compiler_experiments run on the frame size (target 0x20) rather than local reordering.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797772690.258947,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:145d764d7e070b2d71bc987f165bef6049801e0cd074e8c23f5882095e02f1d3"
+ },
+ {
+  "function": "func_80070EC8",
+  "text": "Best saved: score 160 (the single-assignment form in the handoff). Remaining diff: target emits lui $at,%hi(D_8011FC50) once and then li t9=2, li t0=1 before both sb stores; C emits lui $at again before the D_8011FC51 store. Tried this session: register-local for the 1 (1297, adds stack spills); two plain s8 locals a=2,b=1 (880, adds a stack slot, frame 0x28 vs 0x20); swapping the two byte stores (480). None beat 160. Next step: try a compiler_experiments run on the sb pair or accept 160 as-is.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797784791.406998,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:145d764d7e070b2d71bc987f165bef6049801e0cd074e8c23f5882095e02f1d3"
+ },
+ {
+  "function": "func_80070EC8",
+  "text": "Saved best 160 (96%): the s32 *sp1C/*sp18 pointer-store form with D_800E20C0 bumps. Remaining diff: target does one `lui $at,%hi(D_8011FC50)` and computes `li t9=2`, `li t0=1` before both sb stores; candidate emits a second `lui $at` before the D_8011FC51 store. Tried: u8 locals two/one for both stores (880, frame grows to 0x28 and spills); the pointer-index form (1916); swapping the byte stores (480); a register local for 1 (1297). Next step: find a source form where both byte stores share one lui (e.g. a single u8 temp pair declared before the first store), keeping the 0x20 frame.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797788762.407935,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:145d764d7e070b2d71bc987f165bef6049801e0cd074e8c23f5882095e02f1d3"
  }
 ]
