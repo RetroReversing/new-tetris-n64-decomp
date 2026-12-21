@@ -3657,15 +3657,6 @@
   "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:4dae6fe89bc24a81fc2baa681f9aef1f84f34369c4c1c12a7ff934f95b52e625"
  },
  {
-  "function": "func_80088BA4",
-  "text": "Target (28 insns): frame -0x20, dead `sw $t6,0x18($sp)` copy of arg0 (keep `void *sp18 = arg0;` in source), then `sh $t8=1,%lo(D_80128DC8)($at)` and `sw $t6=arg0,%lo(D_80128DCC)($at)` sharing ONE `lui $at,%hi(D_80128DC8)`, both delayed until after `lui $a0/%hi(D_80128D50)` and `lui $a1/%hi(D_80128DC8)`. Saved best 265 writes a halfword to DC8 twice. Tried under -mips2: separate globals, struct{s16,s32}, struct{s16,void*}, pointer-arithmetic alias, register pointer \u2014 all emit an extra `lui $at,%hi(D_80128DCC)` (380-1296). Under -mips1 the saved-best source scores 205 (only store position/width/base differ) but correct typed sources score 320 for the same extra-lui reason. -mips2 is the function's profile.\nSeparate s16/s32 globals; struct fields; register union/pointer; -O1 -mips1 and -O2 -mips1; other IDO versions\nSaved best 265; typed sources 380 under -mips2 and 320 under -mips1, always with an extra `lui $at,%hi(D_80128DCC)`; old source under -mips1 gets 205",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795801168.2010071,
-  "score_before": 265,
-  "score_after": 265,
-  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:6e9ee98228f0462f5ddc36492092f5a781ba686e2409907cc8f61cd8dc49f06f"
- },
- {
   "function": "func_800B0F08",
   "text": "[Released without compiling it once; notes not checked by a compile.] Leaf function, target 29 insns, no stack frame. Target starts `mtc1 $a1,$fa0` \u2014 second argument is an INTEGER whose bits are reinterpreted as float (not an f32 in $f12). Computes v0=a*a, v1=v0*a, t2=v0+v0 (add.s), fa1=6.0f*v1; stores 16 floats at +0..+0x3C of arg0. Saved best 2745 has an UNINITIALIZED `temp_fv0` (bug). Tried clean sources: f32 arg1, s32+`*(f32*)&bits`, union by value, union local, `register f32` locals \u2014 all 2710-4450 and all spill arg1 to stack with `sw $a1,$sp`/`lwc1`, whereas target has none. Need a source form that reinterprets an integer argument as float purely in registers.",
   "by": "opencode-hy4-flash-free-1",
@@ -3826,14 +3817,6 @@
   "created_at": 1795803525.217029,
   "score_before": 1832,
   "score_after": 0
- },
- {
-  "function": "func_80088BA4",
-  "text": "Profile probe: this saved C scores 205 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (275 functions of this project were built with it), 265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795803550.952232,
-  "score_before": 265,
-  "score_after": 205
  },
  {
   "function": "func_8006EC4C",
@@ -9955,15 +9938,6 @@
   "score_before": 267,
   "score_after": 267,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4dae6fe89bc24a81fc2baa681f9aef1f84f34369c4c1c12a7ff934f95b52e625"
- },
- {
-  "function": "func_80088BA4",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 11; 4 differing rows (2 operand, 2 reordered; advisory).\nTarget: \nCandidate: sh $t8, %lo(D_80128DC8)($at)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $t8, $zero, 1\n  = lui $at, %hi(D_80128DC8)\no T:  | C: sh $t8, %lo(D_80128DC8)($at)\ni T: lui $a0, %hi(D_80128D50) | C: lui $at, %hi(D_80128DCC)\ni T: lui $a1, %hi(D_80128DC8) | C: lui $a0, %hi(D_80128D50)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nAttempted separate-globals spelling (extern s16 D_80128DC8; extern s32 D_80128DCC; two direct assignments) under the default profile (ido-5.3 -O1 -mips1): still score 320, same extra `lui $at,%hi(D_80128DCC)` and early `sh` as the struct spelling. Two separate globals with identical %hi do NOT get their LUI CSE'd by this IDO profile. D_80128DC8 is a 4-byte .bss symbol, D_80128DCC a separate 12-byte .bss symbol. Saved best 205 remains best.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796005270.395388,
-  "score_before": 205,
-  "score_after": 205,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6e9ee98228f0462f5ddc36492092f5a781ba686e2409907cc8f61cd8dc49f06f"
  },
  {
   "function": "func_8006E8B0",
@@ -17462,5 +17436,76 @@
   "score_before": 201,
   "score_after": 201,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f97423f1841281b3b4bcd50c903de880a815031a36251ba065c81b22139fa6fe"
+ },
+ {
+  "function": "func_80088BA4",
+  "text": "Target (28 insns): frame -0x20, dead `sw $t6,0x18($sp)` copy of arg0 (keep `void *sp18 = arg0;` in source), then `sh $t8=1,%lo(D_80128DC8)($at)` and `sw $t6=arg0,%lo(D_80128DCC)($at)` sharing ONE `lui $at,%hi(D_80128DC8)`, both delayed until after `lui $a0/%hi(D_80128D50)` and `lui $a1/%hi(D_80128DC8)`. Saved best 265 writes a halfword to DC8 twice. Tried under -mips2: separate globals, struct{s16,s32}, struct{s16,void*}, pointer-arithmetic alias, register pointer \u2014 all emit an extra `lui $at,%hi(D_80128DCC)` (380-1296). Under -mips1 the saved-best source scores 205 (only store position/width/base differ) but correct typed sources score 320 for the same extra-lui reason. -mips2 is the function's profile.\nSeparate s16/s32 globals; struct fields; register union/pointer; -O1 -mips1 and -O2 -mips1; other IDO versions\nSaved best 265; typed sources 380 under -mips2 and 320 under -mips1, always with an extra `lui $at,%hi(D_80128DCC)`; old source under -mips1 gets 205",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795801168.2010071,
+  "score_before": 265,
+  "score_after": 265,
+  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:6e9ee98228f0462f5ddc36492092f5a781ba686e2409907cc8f61cd8dc49f06f"
+ },
+ {
+  "function": "func_80088BA4",
+  "text": "Profile probe: this saved C scores 205 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (275 functions of this project were built with it), 265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795803550.952232,
+  "score_before": 265,
+  "score_after": 205
+ },
+ {
+  "function": "func_80088BA4",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 11; 4 differing rows (2 operand, 2 reordered; advisory).\nTarget: \nCandidate: sh $t8, %lo(D_80128DC8)($at)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $t8, $zero, 1\n  = lui $at, %hi(D_80128DC8)\no T:  | C: sh $t8, %lo(D_80128DC8)($at)\ni T: lui $a0, %hi(D_80128D50) | C: lui $at, %hi(D_80128DCC)\ni T: lui $a1, %hi(D_80128DC8) | C: lui $a0, %hi(D_80128D50)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nAttempted separate-globals spelling (extern s16 D_80128DC8; extern s32 D_80128DCC; two direct assignments) under the default profile (ido-5.3 -O1 -mips1): still score 320, same extra `lui $at,%hi(D_80128DCC)` and early `sh` as the struct spelling. Two separate globals with identical %hi do NOT get their LUI CSE'd by this IDO profile. D_80128DC8 is a 4-byte .bss symbol, D_80128DCC a separate 12-byte .bss symbol. Saved best 205 remains best.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796005270.395388,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6e9ee98228f0462f5ddc36492092f5a781ba686e2409907cc8f61cd8dc49f06f"
+ },
+ {
+  "function": "func_80088BA4",
+  "text": "Best saved 205. Shape: if (*(s32*)(arg0+0x88) != 1) { D_80128DC8 = 1; D_80128DCC = (s32)arg0; osJamMesg(&D_80128D50, &D_80128DC8, 0); osRecvMesg(&D_80128D18, &sp1C, 1); }. Target stores 1 to DC8 (s16) after computing the arg0 check, and arg0 (s32) to DCC; the store order and the `addiu $t8,$zero,1` placement differ. Tried: arg0 stored as (s16) into DC8 (315), DCC store before DC8 (480), DC8 store then DCC (320). Same struct layout as func_8008780C (s16 at +0, s32 at +4 of a 0x80128DC0-based block). Next step: keep the if-guard and try a struct pointer local `struct {s16 a; s16 b; s32 c;} *q = (void*)0x80128DC8;` to pin the store order, then fix the sp18 spill.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797299123.282398,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6e9ee98228f0462f5ddc36492092f5a781ba686e2409907cc8f61cd8dc49f06f"
+ },
+ {
+  "function": "func_80088BA4",
+  "text": "Best saved 205 (earlier source, not reproduced). Structure is the same pattern as func_8008780C: sp18 = arg0 saved at 0x18; if (arg0->0x88 != 1) { D_80128DC8 (s16) = 1; D_80128DCC (s32) = arg0; osJamMesg(&D_80128D50, &D_80128DC8, 0); osRecvMesg(&D_80128D18, &sp1C, 1); }. Tried: plain globals with (s32)arg0 / (s32)sp18 (320), struct {s16 mesg; s16 pad; s32 val;} for DC8 (320). In target the store to DCC reuses the lui %hi(D_80128DC8) in $at, and both lui a0/a1 for the osJamMesg args come before the sh/sw pair; mine emits a fresh lui for DCC and puts sh first. Next step: the struct approach did not fix the lui sharing, so try the second store through the same base pointer as the first (e.g., `s16 *p = &D_80128DC8; p[0]=1; ((s32*)p)[1]=arg0;`) or reorder the two stores after the a0/a1 setup via a local for &D_80128D50.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797413414.612598,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6e9ee98228f0462f5ddc36492092f5a781ba686e2409907cc8f61cd8dc49f06f"
+ },
+ {
+  "function": "func_80088BA4",
+  "text": "Fresh near-match score 320 for explicit s32 D_80128DCC assignment with sp18 pointer, whereas historical best 205. Target stores arg0 at D_80128DCC and s16 1 at D_80128DC8, passes &DC8 to osJamMesg. Addressing D_80128DCC through `((u8*)&D_80128DC8)+4` caused a recomputed base and score 570. Next step: use a struct containing halfword field at DC8 and word at DCC, then initialize via struct fields; exploit compiler's delay slot schedule where the target's sh follows address loads. Need inspect remaining mismatch from saved best before tuning.",
+  "by": "api-route-llm-3",
+  "created_at": 1797436430.887428,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6e9ee98228f0462f5ddc36492092f5a781ba686e2409907cc8f61cd8dc49f06f"
+ },
+ {
+  "function": "func_80088BA4",
+  "text": "Structure is clear: if (*(s32*)(arg0+0x88) != 1) { D_80128DC8 = 1 (short); D_80128DCC = arg0 (s32); osJamMesg(&D_80128D50,&D_80128DC8,0); osRecvMesg(&D_80128D18,&sp1C,1); }. Saved best 205 has the wrong store (arg0 into DC8). Correct store version scores 320: target emits ONE `lui $at,%hi(D_80128DC8)` shared by the sh DC8 and sw DCC, then lui a0/a1 for the calls; ours re-emits lui $at for DCC three times and orders the call args differently. Tried: u8* param with sp18 local, a do{}while(0) block (680, worse), storing sp18 instead of arg0 (320). Next step: make the two global stores adjacent with no intervening temps and try an s32 *arg0 param so the field read is M2C_FIELD-style; the duplicate lui suggests IDO sees DCC as a separate base.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797698229.34462,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6e9ee98228f0462f5ddc36492092f5a781ba686e2409907cc8f61cd8dc49f06f"
+ },
+ {
+  "function": "func_80088BA4",
+  "text": "Best remains saved 205 (the stored-arg0-into-DC8 version). Correct store version (DC8 halfword = 1, DCC word = sp18 pointer, sp18 local spilled at 0x18) scores 320. Remaining diff: target emits lui $a0,%hi(D_80128D50) and lui $a1,%hi(D_80128DC8) before the sh/sw of the DC8/DCC block, and a single lui $at for DC8; ours emits lui $at for DCC first. Struct overlay (s16 h + s32 w at +4) gave the same 320. Tried also a non-spilled version (430). Next step: keep the sp18 version and move the two address-only computations (&D_80128DC8, D_80128D50) into locals declared before the stores, so the lui pair is hoisted ahead of the stores.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797759575.181716,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6e9ee98228f0462f5ddc36492092f5a781ba686e2409907cc8f61cd8dc49f06f"
  }
 ]

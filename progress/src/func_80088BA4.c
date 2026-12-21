@@ -16,11 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK osJamMesg(M2C_UNK *, s16 *, M2C_UNK);       /* extern */
+M2C_UNK osJamMesg(M2C_UNK *, void *, M2C_UNK);       /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
 extern M2C_UNK D_80128D18;
 extern M2C_UNK D_80128D50;
-extern s16 D_80128DC8;
+typedef struct { s16 m0; s16 m2; s32 m4; } Dc8;
+Dc8 D_80128DC8;
 
 void func_80088BA4(void *arg0) {
     M2C_UNK sp1C;
@@ -28,8 +29,8 @@ void func_80088BA4(void *arg0) {
 
     sp18 = arg0;
     if (M2C_FIELD(arg0, s32 *, 0x88) != 1) {
-        D_80128DC8 = 1;
-        D_80128DC8 = arg0;
+        D_80128DC8.m0 = 1;
+        D_80128DC8.m4 = (s32) arg0;
         osJamMesg(&D_80128D50, &D_80128DC8, 0);
         osRecvMesg(&D_80128D18, &sp1C, 1);
     }
