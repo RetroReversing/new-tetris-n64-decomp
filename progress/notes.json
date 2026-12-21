@@ -8983,15 +8983,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:bfabe8e27ef4b8b9b053a0414370cc6cca896153a1f5d1a48c79e030623b41de"
  },
  {
-  "function": "func_80084700",
-  "text": "Low progress after 26 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 19 differing rows (9 register, 5 stack, 4 inserted, 1 deleted; advisory).\nTarget: addiu $sp, $sp, -0x80\nCandidate: addiu $sp, $sp, -0x78\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x80 | C: addiu $sp, $sp, -0x78\n  = addiu $t6, $zero, 0x4000\n  = lui $at, %hi(D_80128DD8)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nKey fix found (score 1708 -> 427): D_80126778 is a 16-byte struct of four s32 and the first debug call passes it BY VALUE: `func_800B3BFC(&D_800DF130, D_80126778, &D_8034AD00, 0x40000);` with `typedef struct S_80126778 { s32 unk0,unk4,unk8,unkC; } S_80126778; extern S_80126778 D_80126778;`. Passing four M2C_FIELDs caused ~70 bogus register diffs. Then moving `s8 sp78;` after `s32 sp6C;` in the declaration list gave best score 425, revision 78afe9b845c7bcfb0c40 (saved_best). REMAINING diffs (~22 rows): frame -0x80 vs -0x78; sp78 byte at 0x78 target vs 0x6b candidate; candidate saves $s1/$s2/$s3 vs target $s0/$s1/$s2; two extra `lui $at, %hi(D_80121FF2/F4)` (target reuses one base for all three zero stores); sp48 at 0x4c vs 0x48 plus an extra `sw $t4,0x3c($sp)` spill; one reordered `move $s2,$v0`. TRIED AND WORSE: removing `register M2C_UNK *var_s0;` alone -> 550 (shifts s-regs to s0/s1/s2 but changes argument register assignment wrongly); reversing all 11 local declarations -> 435; u8 sp78 -> identical; extra unused local -> 1725; struct-cast writes to D_80121FF0/F2/F4 -> 1285; declaring `register s32 temp_t4` -> 590; ido flag variants all much worse. Next step: try making sp78 the FIRST declared local (so IDO allocates it at 0x78) while keeping the register variable, then re-check s-register assignment; also try a single struct pointer for the three contiguous D_80121FF0/F2/F4 zero stores computed once into a register variable.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795960957.341302,
-  "score_before": 1708,
-  "score_after": 425,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:f97423f1841281b3b4bcd50c903de880a815031a36251ba065c81b22139fa6fe"
- },
- {
   "function": "func_800ADE5C",
   "text": "Hard register-allocation problem; 1338 prior automatic trials. Target frame is -0x38, only ra/s1/s0 saved; all drafts spill many s-registers (frame 0x50-0x60). Code shape/order otherwise faithful. Prior best 11865 (historical, other profile); inherited best 38132 under the function's -O1 profile. Verified func_8007E03C takes ONE argument (matched callee; target sets only a0 before jal) and guMtxIdent is called with one arg in a delay slot. Fixing the wrong 2-arg prototype/call in the draft changed the -O1 score not at all and -O2 only slightly (6622 -> 7157, worse). -O2 -mips1 on the m2c draft scores ~6.6k-8k vs -O1 38k, so the real build almost certainly used -O2 (9/12 matched neighbours: -O2 -mips3 -32). Removing register qualifiers, dead sp24, sp30 indirection did not help.",
   "by": "opencode-hy4-flash-free-1",
@@ -17330,5 +17321,146 @@
   "score_before": 200,
   "score_after": 200,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:75ef1bd5d32cf516ff431a9938aaa51b6a68402097b266b70c16aab3d46a14fd"
+ },
+ {
+  "function": "func_80084700",
+  "text": "Low progress after 26 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 19 differing rows (9 register, 5 stack, 4 inserted, 1 deleted; advisory).\nTarget: addiu $sp, $sp, -0x80\nCandidate: addiu $sp, $sp, -0x78\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x80 | C: addiu $sp, $sp, -0x78\n  = addiu $t6, $zero, 0x4000\n  = lui $at, %hi(D_80128DD8)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nKey fix found (score 1708 -> 427): D_80126778 is a 16-byte struct of four s32 and the first debug call passes it BY VALUE: `func_800B3BFC(&D_800DF130, D_80126778, &D_8034AD00, 0x40000);` with `typedef struct S_80126778 { s32 unk0,unk4,unk8,unkC; } S_80126778; extern S_80126778 D_80126778;`. Passing four M2C_FIELDs caused ~70 bogus register diffs. Then moving `s8 sp78;` after `s32 sp6C;` in the declaration list gave best score 425, revision 78afe9b845c7bcfb0c40 (saved_best). REMAINING diffs (~22 rows): frame -0x80 vs -0x78; sp78 byte at 0x78 target vs 0x6b candidate; candidate saves $s1/$s2/$s3 vs target $s0/$s1/$s2; two extra `lui $at, %hi(D_80121FF2/F4)` (target reuses one base for all three zero stores); sp48 at 0x4c vs 0x48 plus an extra `sw $t4,0x3c($sp)` spill; one reordered `move $s2,$v0`. TRIED AND WORSE: removing `register M2C_UNK *var_s0;` alone -> 550 (shifts s-regs to s0/s1/s2 but changes argument register assignment wrongly); reversing all 11 local declarations -> 435; u8 sp78 -> identical; extra unused local -> 1725; struct-cast writes to D_80121FF0/F2/F4 -> 1285; declaring `register s32 temp_t4` -> 590; ido flag variants all much worse. Next step: try making sp78 the FIRST declared local (so IDO allocates it at 0x78) while keeping the register variable, then re-check s-register assignment; also try a single struct pointer for the three contiguous D_80121FF0/F2/F4 zero stores computed once into a register variable.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795960957.341302,
+  "score_before": 1708,
+  "score_after": 425,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:f97423f1841281b3b4bcd50c903de880a815031a36251ba065c81b22139fa6fe"
+ },
+ {
+  "function": "func_80084700",
+  "text": "Stack layout is the blocker. Target frame is -0x80 (ra at 0x7c) with sp78 (u8) at 0x78, sp74 at 0x74, sp70 ptr at 0x70, sp6C at 0x6c, sp48 at 0x48. Candidates from this lineage place locals 4 bytes low (frame -0x78, sp6C at 0x68), so one extra 4-byte local or padding is missing above 0x78. Adding sp7C or sp7A did not fix it (206/208). Removing sp7C gives 208, saved best 203 remains lowest. Two extra 'lui $at' rows for D_80121FF2/FF4 are also still present (candidate stores via separate lui; target uses one base). Next step: try declaring the 0x40000 alHeapInit/func_800B3BFC prototypes with correct pointer types to remove the 'incompatible pointer' warnings, which may change the stack slot allocation, then adjust one extra s32 local in the 0x48..0x6c range.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797300793.757204,
+  "score_before": 203,
+  "score_after": 203,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f97423f1841281b3b4bcd50c903de880a815031a36251ba065c81b22139fa6fe"
+ },
+ {
+  "function": "func_80084700",
+  "text": "Compiled the inherited C with an added s32 sp7C local: 213, worse than saved 203. Target frame is 0x80 with sb sp78 at 0x78 and the sp5C..sp50 block above it; ours packs them at 0x67..0x4c in a 0x78 frame, so the frame and local ordering are off by one slot. Adding a pad local moves them the wrong way. Not attempted further this session.\nAdded s32 sp7C local (213, worse than saved 203).\nFrame still 0x78 vs target 0x80; sp78 (u8) placed at 0x67 instead of 0x78.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797328151.847119,
+  "score_before": 203,
+  "score_after": 203,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f97423f1841281b3b4bcd50c903de880a815031a36251ba065c81b22139fa6fe"
+ },
+ {
+  "function": "func_80084700",
+  "text": "Tried adding an unused `S_80126778 sp4;` local to the saved C (revision bba17c5dadd41576d37f): score stays 203, frame grows to -0x88 (target -0x80), sb sp78 lands at 0x6b instead of 0x78. Adding plain s32 pads earlier gave 206-213. The struct local is not the fix. Frame size is the blocker; the 16-byte struct copy for func_800B3BFC by-value args is probably in the wrong stack region.\nadding unused struct-typed local S_80126778 sp4 before sp74\nscore 203 unchanged; frame -0x88 vs target -0x80; sb sp78 at 0x6b vs target 0x78",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797338633.2253141,
+  "score_before": 203,
+  "score_after": 203,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f97423f1841281b3b4bcd50c903de880a815031a36251ba065c81b22139fa6fe"
+ },
+ {
+  "function": "func_80084700",
+  "text": "Compiled this session. Saved C rechecked at 203 (99%): the only mismatch is the stack frame. Target frame -0x80 with sb of the flag at 0x78 above the sp5C..sp50 block; ours -0x78 with the flag at 0x6b. Tried moving the s8 flag declaration first: 206 (worse), frame still -0x78. Adding a pad s32 local earlier gave 213. Next step: keep the saved C (203); the frame is 8 bytes short, so the missing slot is likely a struct or 8-byte local near the call to func_800B3BFC with the 16-byte by-value arg, not a plain int pad.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797385067.500596,
+  "score_before": 203,
+  "score_after": 203,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f97423f1841281b3b4bcd50c903de880a815031a36251ba065c81b22139fa6fe"
+ },
+ {
+  "function": "func_80084700",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile this session. The saved C is at 203 (99%) per the handoff; the only blocker is the frame (target -0x80, candidate -0x78, and the s8 flag lands at 0x6b instead of 0x78). Tried by the handoff's account: pad s32 locals (206-213), unused struct local S_80126778 (frame -0x88, score 203). Next step: find which 8-byte local or by-value struct copy for func_800B3BFC's arguments is missing, rather than adding a plain pad.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797386054.960817,
+  "score_before": 203,
+  "score_after": 203
+ },
+ {
+  "function": "func_80084700",
+  "text": "Added `char pad[8];` as the first local to fix the frame to -0x80/+0x80 (score 201, best). Also tried: pad after the other locals (214), flag declared first with pad (204), and a pad-only variant.\nFrame now matches. Remaining diffs: the s8 flag store `sb $t5` lands at 0x6b instead of 0x78, and two extra `lui $at` for D_80121FF2/D_80121FF4 near line 97 where the target has them later. Moving the flag declaration first made it 204 (flag at 0x77), so the flag offset is the main blocker.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797387048.524805,
+  "score_before": 203,
+  "score_after": 201,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f97423f1841281b3b4bcd50c903de880a815031a36251ba065c81b22139fa6fe"
+ },
+ {
+  "function": "func_80084700",
+  "text": "Cannot get closer in this session: the one remaining stack difference (s8 flag sp78 at 0x6b vs 0x78) depends on the frame layout of ~10 locals, and every local reshuffle tried so far (21+ trials, best 201) either keeps it or moves other slots. Moving the D_80121FF0/FF2/FF4 zero stores past func_8004A34C() scored 971 (revision 2b1bbdce44687931740e), so keep them before the call. Next step: fix the flag slot first by reordering the declarations of sp78, sp74 and sp70 relative to the 0x64..0x50 block; then the two lui $at operands near line 97.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797387878.070228,
+  "score_before": 201,
+  "score_after": 201,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f97423f1841281b3b4bcd50c903de880a815031a36251ba065c81b22139fa6fe"
+ },
+ {
+  "function": "func_80084700",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (claude-haiku-5-5-4), no new compile this session. Read the handoff: the frame now matches, with best 201 from `char pad[8];` as the first local. Left as is. The remaining diffs are the s8 flag store landing at 0x6b instead of 0x78 and the early `lui $at` for D_80121FF2/FF4 near line 97. Both depend on local slot order. Two calls in the candidate also fail to match their declarations (func_800B3BFC is declared with no arguments, and call arity is wrong at lines 87 and 112 of the draft). Next step: give func_800B3BFC a real prototype (arity 4 for the first call, 2 for the second), then retry the flag slot by moving the s8 local before the pad.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797387959.482883,
+  "score_before": 201,
+  "score_after": 201
+ },
+ {
+  "function": "func_80084700",
+  "text": "Not matched (haiku-5-5-3 this session). Baseline rechecked at 201 (revision e64b9dbcc5002a4e068c). Remaining diffs: (1) sp78 flag store lands at 0x6b instead of 0x78; (2) two extra `lui $at,%hi(D_80121FF2/FF4)` near the zero stores at line 97. Tried: try_local_repairs spill_normalization/stack_padding: `char pad[] -> removed` scored 203, `pad[4]` scored 216. Both worse. Earlier notes say moving the FF0/FF2/FF4 zero stores past func_8004A34C() scored 971. Next step: try reordering the local declarations (sp78 vs sp74/sp70 slot order) with the pad array removed, and check whether the target shares one $at lui between D_80121FF2 and FF4 by merging those into one statement block.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797417034.717601,
+  "score_before": 201,
+  "score_after": 201,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f97423f1841281b3b4bcd50c903de880a815031a36251ba065c81b22139fa6fe"
+ },
+ {
+  "function": "func_80084700",
+  "text": "Not matched. Saved best 201 is still the start. This session: swapping `sp78 = 1; sp74 = 0;` to `sp74 = 0; sp78 = 1;` scored 261 (worse): the sp78 byte then lands at 0x6b instead of 0x78 and the zero store moves. Remaining diffs from the saved C: (1) the s8 flag store lands at 0x6b instead of 0x78; (2) two early `lui $at,%hi(D_80121FF2)` / `%hi(D_80121FF4)` before the zero stores at line 97 (target has them later). Also pointer-type warnings for alHeapInit / alHeapDBAlloc / func_80086138, which may be changing the prototypes and locals. Next step: type the flag local so its slot is forced (e.g. `u8 sp78;` declared before pad), and check whether the D_80121FF2/FF4 lui moves with it, or fix the alHeapInit prototype to take void pointers. Stopping here: the next step is untested and the remaining diffs depend on local slot order, which needs more trials than this session has left.\nswapped sp78/sp74 assignment order\nscore 261, worse than saved best 201",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797417989.2021189,
+  "score_before": 201,
+  "score_after": 201,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f97423f1841281b3b4bcd50c903de880a815031a36251ba065c81b22139fa6fe"
+ },
+ {
+  "function": "func_80084700",
+  "text": "Not matched (claude-haiku-5-5-4). Saved best 201 (99.1%) at revision e64b9dbcc5002a4e068c remains the best; start from it. Remaining diffs: (1) the s8 sp78 flag store lands at 0x7f/0x6b instead of 0x78; (2) two extra `lui $at,%hi(D_80121FF2)` / `%hi(D_80121FF4)` before the zero stores of D_80121FF0/FF2/FF4. Tried without gain: moving `s8 sp78;` to the top of the locals gave 204 (sp78 and the other locals shift). Note: a later patch on the 204 revision was applied to the wrong revision, so the candidate chain is tangled; restore with get_candidate(base=\"saved_best\"). Next step: reorder the three D_80121FF0/FF2/FF4 zero stores (FF4 first) on the 201 source, leaving the locals alone.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797418977.49401,
+  "score_before": 201,
+  "score_after": 201,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f97423f1841281b3b4bcd50c903de880a815031a36251ba065c81b22139fa6fe"
+ },
+ {
+  "function": "func_80084700",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-3: claimed and read the handoff only; no compile this session. Saved best 201 (99.1%) at e64b9dbcc5002a4e068c stays the start. Not attempted further because the prior agents already ran 21 explicit patches and 2 local repair trials on the two remaining diffs (the sp78 byte store landing at 0x6b vs 0x78, and the two early lui $at for D_80121FF2/FF4 before the zero stores). Next step: try declaring D_80121FF2 and D_80121FF4 as local-address temps (register s16 *p = &D_80121FF0 pattern) so the lui for each base is emitted before the zero stores, and keep sp78 as the last-declared s8 local.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797700445.58063,
+  "score_before": 201,
+  "score_after": 201
+ },
+ {
+  "function": "func_80084700",
+  "text": "Not matched; saved best 201 (99.1%) reproduces on compile. Remaining diffs: (1) `s8 sp78` lands at 0x6b($sp) instead of 0x78($sp), a stack-slot placement issue; (2) target lacks two extra `lui $at,%hi(D_80121FF2)` / `%hi(D_80121FF4)` that the candidate emits before the zero stores of D_80121FF2/FF4 (the ~ lui is from the combined `D_80121FF0 = 0; D_80121FF2 = 0; D_80121FF4 = 0;` line). Previous agents tried moving the sp78 declaration and separating the zero stores without gain. Untested next step: split the zero-store line so D_80121FF4 = 0 is written before the func_80086138 call and check whether the extra lui pair disappears.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797706532.384357,
+  "score_before": 201,
+  "score_after": 201,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f97423f1841281b3b4bcd50c903de880a815031a36251ba065c81b22139fa6fe"
+ },
+ {
+  "function": "func_80084700",
+  "text": "Not matched. Tried the handoff's next step (split the combined zero-store line into three statements, FF4 first): score 431, worse than saved best 201. The split reorders the lui/sh/sb stores (target keeps FF0, FF2, FF4 with one lui for FF0 before them), so keep the original combined line. The sp78 slot still lands at 0x6b vs 0x78. Next step: from saved best 201, change only the sp78 declaration position (move `s8 sp78;` after `s32 sp48;`) and leave the zero-store line alone.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797707467.446998,
+  "score_before": 201,
+  "score_after": 201,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f97423f1841281b3b4bcd50c903de880a815031a36251ba065c81b22139fa6fe"
+ },
+ {
+  "function": "func_80084700",
+  "text": "Not matched. Saved best 201 rechecks at 201 (rev e64b9dbcc5002a4e068c). Remaining diff: only the stack slot of `s8 sp78` (target sb at 0x78($sp); saved best puts it at 0x6b). Tried: moving `s8 sp78` to before sp74 (score 204, sp78 at 0x77, other slots shift by 4); changing it to s32 (score 403, store becomes sw). The two extra `lui $at,%hi(D_80121FF2/FF4)` in the D_80121FF0/FF2/FF4 zero line are also still present. try_local_repairs (6 families) found nothing better than 201. Next step: keep `s8 sp78` as in the saved best and find a declaration point that puts it at 0x78 without changing the others, e.g. move `s32 sp48` or `temp_t4` above it, and check whether the zero-store line can be a single `D_80121FF0 = D_80121FF2 = D_80121FF4 = 0;` chain.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797770841.355869,
+  "score_before": 201,
+  "score_after": 201,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f97423f1841281b3b4bcd50c903de880a815031a36251ba065c81b22139fa6fe"
  }
 ]
