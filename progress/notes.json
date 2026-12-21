@@ -3665,15 +3665,6 @@
   "score_after": 2745
  },
  {
-  "function": "func_80088C14",
-  "text": "Same message family as func_8008780C/80088BA4. Correct typed source (struct {s16 unk0; char pad[2]; s32 unk4;} D_80128DC8) improves 470 \u2192 310. Target writes `sh $zero,%lo(D_80128DC8)($at)` and `sw $t6,%lo(D_80128DCC)($at)` from ONE `lui $at,%hi(D_80128DC8)`; ours emits an extra early `lui $at,%hi(D_80128DC8)` plus a second `lui $at,%hi(D_80128DCC)` and schedules sh before `sw $ra`. The second lui is only a 'relocation-rendering' difference; the real gaps are the extra lui and sh ordering. -mips1 gives the same 310. Array-of-words alias attempt was much worse (870).\nstruct fields (implicit/explicit padding); s32[2] array alias; -O1 -mips1\nBest 310; array alias 870; -mips1 also 310",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795801251.101849,
-  "score_before": 470,
-  "score_after": 310,
-  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:9f39886b1c2e2291dfaceca90d89415d44abd13e087b3614b9bc4230ac53df24"
- },
- {
   "function": "func_8006ADEC",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2166 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 3275 under its own settings (the saved C: 2132); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -3744,14 +3735,6 @@
   "created_at": 1795802711.912687,
   "score_before": 1938,
   "score_after": 1938
- },
- {
-  "function": "func_80088C14",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1034 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1500 under its own settings (the saved C: 310); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795802719.207734,
-  "score_before": 310,
-  "score_after": 1034
  },
  {
   "function": "func_80060CA0",
@@ -9365,14 +9348,6 @@
   "score_after": 20
  },
  {
-  "function": "func_80088C14",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 974 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1175 under its own settings (the saved C: 310); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795986438.926253,
-  "score_before": 310,
-  "score_after": 974
- },
- {
   "function": "func_800A33E4",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 475 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (103 functions of this project were built with it), the saved C scores 2865 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -9970,15 +9945,6 @@
   "score_before": 700,
   "score_after": 700,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:53ff2d9454f6f21fef0166eb67f023c96f7e2cb50b70501afcbcf6c531412c76"
- },
- {
-  "function": "func_80088C14",
-  "text": "Best is 220 (saved_best revision 14185b8c91842e594841). Target has ONE `lui $at,%hi(D_80128DC8)` with `sh $zero,DC8($at)` before the call and `sw $t6,DCC($at)` in the jal delay slot. Candidate emits an extra early `lui $at,DCC`+`sw` (first store hoisted into prologue). Tried: reversing store order (310), local queue pointer (920), interleaving call between stores (340), all 23 statement permutations (best 310), try_local_repairs (no gain), prove_chain 600 judged (no gain), 5 flag profiles (-O1 -mips1 best). Compiler profile is -O1 -mips1.\n\nBest 220 under -O1 -mips1. Extra early lui $at,DCC + sw hoisted into prologue; target has one lui with sw in jal delay slot. Tried store permutations, pointer locals, flag variants, repair families.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796010206.617415,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:9f39886b1c2e2291dfaceca90d89415d44abd13e087b3614b9bc4230ac53df24"
  },
  {
   "function": "func_800A4304",
@@ -10867,14 +10833,6 @@
   "created_at": 1796075119.117801,
   "score_before": 700,
   "score_after": 200
- },
- {
-  "function": "func_80088C14",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 974 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1175 under its own settings (the saved C: 220); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796075418.983603,
-  "score_before": 220,
-  "score_after": 974
  },
  {
   "function": "func_800AA0AC",
@@ -18019,5 +17977,136 @@
   "score_before": 250,
   "score_after": 250,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8064478ce4f6bbb97c8571936eefa392919a09e7e1c4e6953dc295ee4d5b4958"
+ },
+ {
+  "function": "func_80088C14",
+  "text": "Same message family as func_8008780C/80088BA4. Correct typed source (struct {s16 unk0; char pad[2]; s32 unk4;} D_80128DC8) improves 470 \u2192 310. Target writes `sh $zero,%lo(D_80128DC8)($at)` and `sw $t6,%lo(D_80128DCC)($at)` from ONE `lui $at,%hi(D_80128DC8)`; ours emits an extra early `lui $at,%hi(D_80128DC8)` plus a second `lui $at,%hi(D_80128DCC)` and schedules sh before `sw $ra`. The second lui is only a 'relocation-rendering' difference; the real gaps are the extra lui and sh ordering. -mips1 gives the same 310. Array-of-words alias attempt was much worse (870).\nstruct fields (implicit/explicit padding); s32[2] array alias; -O1 -mips1\nBest 310; array alias 870; -mips1 also 310",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795801251.101849,
+  "score_before": 470,
+  "score_after": 310,
+  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:9f39886b1c2e2291dfaceca90d89415d44abd13e087b3614b9bc4230ac53df24"
+ },
+ {
+  "function": "func_80088C14",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1034 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1500 under its own settings (the saved C: 310); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795802719.207734,
+  "score_before": 310,
+  "score_after": 1034
+ },
+ {
+  "function": "func_80088C14",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 974 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1175 under its own settings (the saved C: 310); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795986438.926253,
+  "score_before": 310,
+  "score_after": 974
+ },
+ {
+  "function": "func_80088C14",
+  "text": "Best is 220 (saved_best revision 14185b8c91842e594841). Target has ONE `lui $at,%hi(D_80128DC8)` with `sh $zero,DC8($at)` before the call and `sw $t6,DCC($at)` in the jal delay slot. Candidate emits an extra early `lui $at,DCC`+`sw` (first store hoisted into prologue). Tried: reversing store order (310), local queue pointer (920), interleaving call between stores (340), all 23 statement permutations (best 310), try_local_repairs (no gain), prove_chain 600 judged (no gain), 5 flag profiles (-O1 -mips1 best). Compiler profile is -O1 -mips1.\n\nBest 220 under -O1 -mips1. Extra early lui $at,DCC + sw hoisted into prologue; target has one lui with sw in jal delay slot. Tried store permutations, pointer locals, flag variants, repair families.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796010206.617415,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:9f39886b1c2e2291dfaceca90d89415d44abd13e087b3614b9bc4230ac53df24"
+ },
+ {
+  "function": "func_80088C14",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 974 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1175 under its own settings (the saved C: 220); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796075418.983603,
+  "score_before": 220,
+  "score_after": 974
+ },
+ {
+  "function": "func_80088C14",
+  "text": "Best saved 220 (the Msg-struct version: D_80128DC8.unk4 = arg0; D_80128DC8.unk0 = 0; func_800B3BFC(&D_800DF888); osJamMesg(&D_80128D50,&D_80128DC8.unk0,0); osRecvMesg(&D_80128D18,&sp1C,1); func_800B3BFC(&D_800DF8AC);). Remaining diff: target computes the unk4 store off the DC8 base (no separate lui $at,%hi(DCC)), so the sw of arg0 is emitted from the same $at as the unk0 store. Tried: call first then stores (420), stores in unk0-first order (310), unk4-first with call first (420). Next step: keep the saved order and try sharing one base pointer (`Msg *m = &D_80128DC8;` then m->unk4 = arg0; m->unk0 = 0;) so IDO CSEs the lui.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797299138.795196,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:9f39886b1c2e2291dfaceca90d89415d44abd13e087b3614b9bc4230ac53df24"
+ },
+ {
+  "function": "func_80088C14",
+  "text": "No match this session. Tried: (a) unk0=0; unk4=arg0; call -> 310. (b) unk0=0; call; unk4=arg0 -> 340 (store after call, wrong). (c) s32 t=arg0 temp before unk0/unk4 stores -> 410 (adds a stack slot, sw $t6,0x18($sp)). Saved best remains 220 (Msg-struct version). Target keeps one lui $at,%hi(D_80128DC8) shared by the sh to unk0 and the sw to D_80128DCC, with arg0 spilled to 0x20($sp) and reloaded before the first jal. Next step: test a single-statement store order with `D_80128DC8.unk0 = 0;` placed after `D_80128DC8.unk4 = arg0;` but with the arg0 spill kept as a plain parameter (no temp), and check if the second lui is CSE'd.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797326657.999996,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:9f39886b1c2e2291dfaceca90d89415d44abd13e087b3614b9bc4230ac53df24"
+ },
+ {
+  "function": "func_80088C14",
+  "text": "Not matched. Saved best 220 (Msg-struct version, unk4 stored before unk0) kept. This session: swapping to unk0=0 before unk4=arg0 gives 310 (one extra lui $at,%hi(D_80128DC8) before the sh, the target shares one lui). Next step: keep the saved-best store order and try a single `Msg *m = &D_80128DC8;` pointer local so IDO CSEs the base into one lui.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797413516.06285,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:9f39886b1c2e2291dfaceca90d89415d44abd13e087b3614b9bc4230ac53df24"
+ },
+ {
+  "function": "func_80088C14",
+  "text": "Not matched; saved best 220 (this source) kept. This session: `Msg *m = &D_80128DC8;` pointer local -> 1355 (extra lui/addiu, and the sw/sh base reloaded from a stack slot). Swapping the two stores (unk0 first) -> 310 (target keeps unk4 first; the lui $at for DCC/DC8 is shared in the target). Moving unk4 store after the first call -> 340 (wrong). Target differences vs the 220 source: the target's sw to D_80128DCC and sh to D_80128DC8 share one `lui $at,%hi(D_80128DC8)`, and the target's first call `jal func_800B3BFC` follows the `sw` directly. Next step: try `D_80128DC8.unk4 = arg0;` written as an integer-constant-cast store (`((Msg *)0x80128DC8)->unk4 = arg0;`), per the pending IDO constant-cast proposal, keeping unk0=0 second.\n(The best attempt is now C that does what the game does, score 220: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797414471.542559,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:9f39886b1c2e2291dfaceca90d89415d44abd13e087b3614b9bc4230ac53df24"
+ },
+ {
+  "function": "func_80088C14",
+  "text": "Best score 220 (92%) with the source: `D_80128DC8.unk4 = arg0; D_80128DC8.unk0 = 0; func_800B3BFC(&D_800DF888); osJamMesg(&D_80128D50,&D_80128DC8.unk0,0); osRecvMesg(&D_80128D18,&sp1C,1); func_800B3BFC(&D_800DF8AC);`. Remaining diff: the target stores arg0 to D_80128DCC after the first func_800B3BFC call (arg0 kept in a register across the call), while ours stores it before. Tried: moving the unk4 store after the first call (340), between call and unk0 (700), call first (700), and a temp `s32 tmp = arg0` before the call (510, spills to stack). Next step: try a register-kept temp only when the call takes an arg that clobbers; or accept 220 and check the target's delay slot.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797414737.410068,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:9f39886b1c2e2291dfaceca90d89415d44abd13e087b3614b9bc4230ac53df24"
+ },
+ {
+  "function": "func_80088C14",
+  "text": "Best remains score 220. Target spills arg0 at sp+0x20, reloads t6 before saving ra, then schedules D_80128DCC store in first call's delay slot. Source with stores before call gets 220 but store too early; moving word store after call scored 340 and moves reload/store after jal. Target likely requires source expression/lifetime that keeps arg0 live across call while assignment is emitted in delay slot. Local repair probes on baseline unchanged; no matched result.\nMoved D_80128DC8.unk4 = arg0 after the first func_800B3BFC call; score 340 versus inherited best 220.\nArgument reload and word-store address materialization shifted after jal, opposite target delay-slot store.",
+  "by": "api-route-llm-3",
+  "created_at": 1797436750.712409,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:9f39886b1c2e2291dfaceca90d89415d44abd13e087b3614b9bc4230ac53df24"
+ },
+ {
+  "function": "func_80088C14",
+  "text": "Tried this session: (a) unk0=0 before unk4=arg0 -> 310 (adds a lui $at for DCC); (b) unk0=0; func_800B3BFC(&DF888); unk4=arg0 -> 340 (store moved after the call, target has lw t6 before the call and sw in the jal delay slot). Target: arg0 is spilled to 0x20(sp) and reloaded into t6 before sw ra; ONE lui $at DC8 is shared by sh unk0 and sw unk4 (%lo DCC). Best remains saved 220 (unk4=arg0 first, then unk0=0). Next step: keep arg0 live into the call by using a local `s32 t = arg0;` copy before the stores, and check whether the sw lands in the jal delay slot.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797698314.613299,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:9f39886b1c2e2291dfaceca90d89415d44abd13e087b3614b9bc4230ac53df24"
+ },
+ {
+  "function": "func_80088C14",
+  "text": "No match this session. Tried: (1) unk0=0 then unk4=arg0 (struct Msg) -> 310; (2) separate externs s16 D_80128DC8 / s32 D_80128DCC, same order -> 310, no effect; (3) s32 t=arg0 copy then stores -> 410 (extra spill/reload of t, extra lui). Target uses ONE lui $at,%hi(DC8) shared by sh DC8 and sw %lo(DCC) in the delay slot of the first jal; our builds emit a second lui for DCC. Saved best 220 (unk4=arg0 first, unk0=0). Next step: find a source where the DCC store reuses the lui and arg0 is spilled to 0x20(sp) then reloaded into t6 before the ra save.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797701651.191683,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:9f39886b1c2e2291dfaceca90d89415d44abd13e087b3614b9bc4230ac53df24"
+ },
+ {
+  "function": "func_80088C14",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released unworked. The previous agent's handoff covers the store-order problem: the target shares one lui $at for the sh and sw pair. Next step: try the address-hoisting approach used on the sibling func_80088BA4 (lui pair hoisted before the stores), keeping unk4=arg0 first.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797759583.055893,
+  "score_before": 220,
+  "score_after": 220
+ },
+ {
+  "function": "func_80088C14",
+  "text": "Not matched. Best saved 220 (unk4 = arg0 written first, then unk0 = 0). Measured this session:\n- 220 candidate (rev 14185b8): the only diff is an extra `lui $at,%hi(D_80128DCC)` before the sw. The target reuses the single lui $at for DC8 and sw %lo(DCC)($at) in the jal delay slot.\n- Pointer alias `Msg *m = &D_80128DC8`: 1530 (extra lui and spills).\n- unk0 = 0 first with direct globals: 310 (lui DC8 + sh, then the sw). Same shared-lui gap.\nTarget: sw $a0,0x20($sp); lw $t6,0x20($sp) (arg0 home slot reload); lui $at DC8; sh $zero; lui $a0 DF888; addiu; jal func_800B3BFC; sw $t6 DCC in the delay slot.\nNext step: find a spelling where IDO shares the %hi of DC8 for the DCC store (e.g. take arg0 into a register-local before both stores, or give the struct the unk4 store as the last statement before the call). Do not use the pointer alias.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797760822.572984,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:9f39886b1c2e2291dfaceca90d89415d44abd13e087b3614b9bc4230ac53df24"
  }
 ]

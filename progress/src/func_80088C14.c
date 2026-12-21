@@ -10,7 +10,7 @@ extern M2C_UNK D_800DF888;
 extern M2C_UNK D_800DF8AC;
 extern M2C_UNK D_80128D18;
 extern M2C_UNK D_80128D50;
-extern Msg D_80128DC8;
+Msg D_80128DC8;
 
 void func_80088C14(s32 arg0) {
     M2C_UNK sp1C;
