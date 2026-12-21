@@ -9240,15 +9240,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:90ca756378490df7b595761b711ba7b01c6f04e8cd203d669d4ff9d069253257"
  },
  {
-  "function": "func_800A0A44",
-  "text": "Recovered from 9038 to 270 (99.3%) by reconstructing the real call arguments. Only 54 register-only diffs remain: target systematically uses $t3 for the loop counter and $t2 for the D_8011FCF0 pointer / cfc1, candidate uses $t2 for the counter and $t4 for the pointer. Instruction sequence, count (391) and frame (0x98) all match. Do NOT re-try: declaration permutations, u32/register s32 counter, s32* D_8011FCF0, named `base` temp, do-while wrappers, -O2/-O3, struct view of sp44 \u2014 each judged worse.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795981978.415072,
-  "score_before": 9038,
-  "score_after": 270,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:7323ea8807f5b3ac4097da2b6f8cdd478783237c52a75d6c73d93ff9b9bd2bec"
- },
- {
   "function": "func_800BDF60",
   "text": "Private-ABI blocker: caller _Printf sets `$s0 = $sp+0xA0` (addiu at 0x800BE864, delay slot of `beqz $v0,.L800BE87C`) then `jal func_800BDF60` at 0x800BE8AC with `lbu $a1,0($s2)` in its delay slot. The helper uses `$s0` as the printf state pointer and never saves it: IDO whole-unit interprocedural register allocation. Target frame is 0x18; isolated typed draft (rev c5fcd6f1f081c90f264e, case-labeled m2c with u8* state local) scored 98692, 726 insns vs 412; historical unlabeled draft best 40540 (does not compile under ido-5.3: void* arithmetic). Jump table evidence: ROM jtbl_800E1694 has 55 words indexed by `char - 0x45`; first entry is 0x800BE2C8, our generated table's first entry was 0x800BE51C \u2014 case order must be rearranged if ever attempted.\n\nPrivate-ABI helper of _Printf: state pointer arrives in $s0 (caller sets `$s0=$sp+0xA0` at 0x800BE864 before `jal` at 0x800BE8AC) and the helper never saves $s0, so no isolated ordinary-C function can produce that prologue. See function note for jtbl_800E1694 case-order evidence. Historical best 40540 with unlabeled switch draft; typed case-labeled draft 98692. Needs caller+callee compiled as one unit (-O3) via Local source preparation, not more body permutations.",
   "by": "opencode-hy4-flash-free-1",
@@ -17779,5 +17770,138 @@
   "created_at": 1797778102.927614,
   "score_before": 267,
   "score_after": 267
+ },
+ {
+  "function": "func_800A0A44",
+  "text": "Recovered from 9038 to 270 (99.3%) by reconstructing the real call arguments. Only 54 register-only diffs remain: target systematically uses $t3 for the loop counter and $t2 for the D_8011FCF0 pointer / cfc1, candidate uses $t2 for the counter and $t4 for the pointer. Instruction sequence, count (391) and frame (0x98) all match. Do NOT re-try: declaration permutations, u32/register s32 counter, s32* D_8011FCF0, named `base` temp, do-while wrappers, -O2/-O3, struct view of sp44 \u2014 each judged worse.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795981978.415072,
+  "score_before": 9038,
+  "score_after": 270,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:7323ea8807f5b3ac4097da2b6f8cdd478783237c52a75d6c73d93ff9b9bd2bec"
+ },
+ {
+  "function": "func_800A0A44",
+  "text": "Best 267 (99.3%) with original declaration order. Remaining: sp40/sp42 stack-slot swap and loop-counter vs base register swap; 55 differing rows. Declaration reorders alone did not fix the slots.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797301779.0894752,
+  "score_before": 267,
+  "score_after": 267,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7323ea8807f5b3ac4097da2b6f8cdd478783237c52a75d6c73d93ff9b9bd2bec"
+ },
+ {
+  "function": "func_800A0A44",
+  "text": "Saved best remains 267 (original declarations: char sp48[0x50]; u8 *sp44; u16 sp42; u16 sp40; s32 sp3C; source in saved candidate). Tried this session: (1) temporary `u8 *base = D_8011FCF0;` in the first branch: 1514, frame grows to 0xa0. Rejected. (2) sp3C as u32: 662. Frame matches again, but the loop compare becomes `sltiu` where the target has `slti` (2 rows), so the counter must stay signed. Remaining diff with signed counter is register-only (cfc1/ori/lui/lw register rotation in the float-to-int blocks). Next step: keep sp3C signed and try a register-only change on the `sp44 = D_8011FCF0 + ...` base expression (for example `(u8 *)D_8011FCF0 + sp3C * 0x18 + 0xF0C` or swapping the two loads), scoring against 267.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797328445.713228,
+  "score_before": 267,
+  "score_after": 267,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7323ea8807f5b3ac4097da2b6f8cdd478783237c52a75d6c73d93ff9b9bd2bec"
+ },
+ {
+  "function": "func_800A0A44",
+  "text": "Saved best stays 267 (original declaration order: char sp48[0x50]; u8 *sp44; u16 sp42; u16 sp40; s32 sp3C). Tried this session, all worse than 267: (1) swap to `u16 sp40; u16 sp42;` -> 313; (2) additionally move `char sp48[0x50]` to the end -> 335 (the sp48 buffer moved to 0x90 and the sp40/sp42 slots to 0x40/0x42 region shifted). So declaration order moves the whole frame and never gets just the two u16 slots swapped. Next step: keep the saved declaration order, and test whether sp40 and sp42 need to be `u16` at all (try `s32 sp40; s32 sp42;` and then truncating at the store/use sites), since the stores are `sh` in the target and a wider local may shift the slot pair.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797340661.612642,
+  "score_before": 267,
+  "score_after": 267,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7323ea8807f5b3ac4097da2b6f8cdd478783237c52a75d6c73d93ff9b9bd2bec"
+ },
+ {
+  "function": "func_800A0A44",
+  "text": "Saved best stays rev 0dcae4140a55809b92d0 (267). This session: rechecked it (267). try_local_repairs compare: commute-factor variant equal (267); hoisted &D_80128FA0 worse (4045); separate sp3C_b counter worse (376). Tried the suggested pointer-cast form for the first-branch base (`sp44 = (u8 *)((s32 *)D_8011FCF0 + sp3C * 6 + 0x3C3)`): much worse (1665), it adds a subu/sll chain the target doesn't have. Discard it. Remaining diff is register allocation in the first branch: target loads sp3C into $t3 and the base lui into $t2, ours uses $t2/$t4, and the cfc1 pair is swapped. Next step: keep the 267 source and test a separate local for the (s32)(255.0f * arg1) value, computed once before the loops, to shift the register pressure.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797417308.808651,
+  "score_before": 267,
+  "score_after": 267,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7323ea8807f5b3ac4097da2b6f8cdd478783237c52a75d6c73d93ff9b9bd2bec"
+ },
+ {
+  "function": "func_800A0A44",
+  "text": "Stalled at 267 (rev 0dcae4140a55809b92d0, 99.3%). Compiled once this session: differences are register-only (lw/lui/sll for the sp3C*0x18 address chain and the cfc1/ctc1 pair in the sprintf/float-to-int conversion). Six local repairs: best was 287 (variant 5, sp42/sp40 init in one line), others 267 (equal) to 1323. Next step: the target computes the sp3C*0x18 address starting from the sp3C load (lw $t3 first, then lui); try writing the first-branch base as a separate pointer statement before sp44 so IDO schedules the lui after the sp3C load, and try the (u8)(255.0f * arg1) cast ordering for the cfc1 pair.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797418414.06604,
+  "score_before": 267,
+  "score_after": 267,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7323ea8807f5b3ac4097da2b6f8cdd478783237c52a75d6c73d93ff9b9bd2bec"
+ },
+ {
+  "function": "func_800A0A44",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stalled at saved best 0dcae4140a55809b92d0 (267, 99.3%). Not re-compiled this session; the saved best is kept. Prior attempts: six try_local_repairs families (best 287, commute_factor equal at 267), hoisted &D_80128FA0 (4045), separate sp3C counter (376), and the pointer-cast first-branch form `sp44 = (u8 *)((s32 *)D_8011FCF0 + sp3C * 6 + 0x3C3)` (1665, adds a subu/sll chain the target lacks). Remaining differences are register-only in the sp3C*0x18 address chain and the cfc1/ctc1 pair. Next step: compile the saved best once with a `sp44` computed from a single base pointer `u8 *base = D_8011FCF0;` declared at function top, then compare the lw/lui order at the first branch.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797419385.567198,
+  "score_before": 267,
+  "score_after": 267
+ },
+ {
+  "function": "func_800A0A44",
+  "text": "Saved best rev 5f9b3bb91fb7be184204 (score 239, __repair_ artifacts) is still the start. Frame/stack layout is the blocker: target has sp3C@0x3c, sp40@0x40, sp42@0x42, sp44@0x44, sp48[0x50]@0x48, frame 0x98. Tried: (a) saved best minus `temp` local (inline sp3C*0x18): frame 0x98 reached, sp48 sits at 0x44 (4 bytes low) -> 371; (b) that plus declaration order `s32 sp3C; u16 sp42; u16 sp40; u8 *sp44; char sp48[0x50];` -> 371 but sp48 moves to 0x3c and the u16s to 0x90/0x92, so declaration order alone flips the layout (matches earlier notes). Local repairs on saved best: temp=(sp3C*3)<<3 -> 1237; split sp44 add -> 1359; prototype change -> 4994. Next step: from candidate (a) keep the declaration order sp48-last-but-u16s-first only if a 0x50 array can sit at 0x48 with sp3C at 0x3c, e.g. try `char sp48[0x50]` declared FIRST, then `s32 sp3C; u8 *sp44; u16 sp42; u16 sp40;`, and compare the sp44 store (0x44) and sp3C (0x3c).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797626840.880926,
+  "score_before": 267,
+  "score_after": 267,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7323ea8807f5b3ac4097da2b6f8cdd478783237c52a75d6c73d93ff9b9bd2bec"
+ },
+ {
+  "function": "func_800A0A44",
+  "text": "Saved best stays rev 5f9b3bb91fb7be184204 (239). This session found a better-structured candidate, rev 2288ba46124c49ca4256 (score 270): the frame is 0x98 and every stack offset matches. It has no __repair_ artifacts, and its local declaration order is char sp48[0x50]; u8 *sp44; u16 sp42; u16 sp40; s32 sp3C. In IDO the last-declared local gets the lowest offset. The 54 remaining diffs are register-only. Adding `temp = sp3C*0x18` (rev 16dbdb...) pushed the frame back to 0xa0, scoring 1315, so don't add a temp local to that declaration order. Tried local repairs on 2288ba... with three families: no untried repairs applied.\ndeclaration order char sp48[0x50]; u8 *sp44; u16 sp42; u16 sp40; s32 sp3C (no temp); plus temp local at the top of the declarations\n270 at 2288ba (frame and stack offsets match, 54 register diffs remain); adding temp declared before sp48 gave 1315 with frame 0xa0",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797626925.3731682,
+  "score_before": 267,
+  "score_after": 267,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7323ea8807f5b3ac4097da2b6f8cdd478783237c52a75d6c73d93ff9b9bd2bec"
+ },
+ {
+  "function": "func_800A0A44",
+  "text": "Released by haiku-5-5-3. Saved best stays rev dcf172db1fb7e813bf63 (historical 214/267; the saved source keeps the `__repair_operand` temp and the `char sp48[0x48]` / `u8 *sp44` declarations). My one compile this session used a cleaned-up rewrite without those repair lines, scoring 597 (stack offsets off by 4: sp42/sp40 land at 0x46/0x44, sp48 at 0x4c). Do not use the cleaned rewrite as a base. Next step: start from the saved best, keep its declaration order, and change only the sp3C loop counter's position relative to sp40/sp42 to recover the 0x40/0x42 u16 slots.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797708303.270182,
+  "score_before": 267,
+  "score_after": 267,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7323ea8807f5b3ac4097da2b6f8cdd478783237c52a75d6c73d93ff9b9bd2bec"
+ },
+ {
+  "function": "func_800A0A44",
+  "text": "Re-judged the saved best (214). Two reorderings of the locals: sp3C before sp48 (scores 597, sp42/sp40 shift to 0x92/0x90) and char sp48 first (scores 597, sp48 at 0x50, sp3C at 0x4c). Both are worse and shift the short/array slots together.\nNo improvement over the saved 214. The residual is the frame layout: target has sp3C at 0x3c, sp40/sp42 at 0x40/0x42, sp44 at 0x44, sp48 at 0x48; reorderings move the whole block.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797709270.2644322,
+  "score_before": 267,
+  "score_after": 214,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7323ea8807f5b3ac4097da2b6f8cdd478783237c52a75d6c73d93ff9b9bd2bec"
+ },
+ {
+  "function": "func_800A0A44",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Did not attempt a new compile this session; the saved best (214) stays. Previous agents established that local reorderings of sp3C/sp48 and a cleaned rewrite without the __repair lines are worse (597), so the remaining gap is stack-frame layout of sp42/sp40/sp44/sp48. Next step: keep the saved C and test whether the sp44 pointer declaration order against sp42/sp40 moves sp40/sp42 to 0x40/0x42.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797710175.979352,
+  "score_before": 214,
+  "score_after": 214
+ },
+ {
+  "function": "func_800A0A44",
+  "text": "My clean rewrite compiled to a stub (score 20235; it dropped the second `if (ARR != NULL)` loop body), so it is not a usable candidate. Saved best 214 stays. The target's frame puts sp48 at 0x48, sp40/sp42 at 0x40/0x42 and sp3C at 0x3c; my rewrite has sp48 at 0x4c and sp3C at 0x94, which means the locals are declared in a different order than the target. Next step: rebuild the full function (both branches) from the target assembly, keeping the declaration order sp3C, sp48, sp44, sp42, sp40, temp, and then compare the stack offsets before any register work.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797771605.234525,
+  "score_before": 214,
+  "score_after": 214,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7323ea8807f5b3ac4097da2b6f8cdd478783237c52a75d6c73d93ff9b9bd2bec"
+ },
+ {
+  "function": "func_800A0A44",
+  "text": "Not matched. Saved best 214 (dcf172db1fb7e813bf63) is still the best; restored it. Its only remaining diff is stack layout: sp3C sits at 0x94($sp) where the target has 0x3c. Tried this session: moving `s32 sp3C;` after `s32 temp;` gave 266 (it shifts sp48/sp40/sp42 to 0x4c/0x44/0x46, worse). Tried try_local_repairs families: arm_private_rename 288, accumulate_separate_dest 1536, address_association 214 (no change), loop_address_hoist 4347, signedness 414, declaration_order 214 (no change). Next step: keep the saved C; try declaring sp3C before char sp48[0x48] (with the __repair_operand line kept) so sp48 stays at 0x48, and check whether the 0x3c slot comes from IDO allocating the loop counter first.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797777128.574988,
+  "score_before": 214,
+  "score_after": 214,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7323ea8807f5b3ac4097da2b6f8cdd478783237c52a75d6c73d93ff9b9bd2bec"
+ },
+ {
+  "function": "func_800A0A44",
+  "text": "Not matched (claude-haiku-5-5-3). Saved best 214 (revision dcf172db1fb7e813bf63) is still best. Only stack-layout diffs remain: the sp3C loop counter sits at 0x90($sp) and the target has 0x3c. Tried: moving `s32 sp3C;` after `u8 *__repair_operand;` (revision d422e4a97523d95ab7dd) scored 214, no change. Earlier: moving sp3C after temp gave 266. Next step: find the declaration/lifetime rule that places the loop counter at the 0x3c slot (the frame places sp48 at 0x48, sp40/sp42 at 0x40/0x42), perhaps by declaring sp3C before sp48 with the array moved.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797778091.445501,
+  "score_before": 214,
+  "score_after": 214,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7323ea8807f5b3ac4097da2b6f8cdd478783237c52a75d6c73d93ff9b9bd2bec"
  }
 ]
