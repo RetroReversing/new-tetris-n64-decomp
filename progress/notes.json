@@ -9222,23 +9222,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:19ae944b64a2ec6c74ae07bc68fc270db9900944494d926f1800140376d8635c"
  },
  {
-  "function": "func_8007DA00",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 85; 92 differing rows (2 opcode, 73 register, 3 operand, 6 reordered, 4 inserted, 4 deleted; advisory).\nTarget: addiu $a1, $zero, 0\nCandidate: move $a1, $zero\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $a0, %hi(D_8011FE9C)\n  = lw $a0, %lo(D_8011FE9C)($a0)\n| T: addiu $a1, $zero, 0 | C: move $a1, $zero\n| T: addiu $a2, $zero, 0 | C: move $a2, $zero\n  = lui $a3, 0xc0a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795976858.802979,
-  "score_before": 3725,
-  "score_after": 2265,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:02ec7a99b7031021ad039b86f9b697443027cd4084f9197e825d1947e6768b8f"
- },
- {
-  "function": "func_8007DA00",
-  "text": "Very large function (378 target instructions, 372 diff rows), best verified score 2265 after 99 attempts / 4 agents. Normalized diff (registers aside) has only 2 opcode rows (target `addiu $a1/$a2,$zero,0` for the two zero args of func_800A4304 vs candidate `move`) and 1 operand row (`lui $at,%hi(D_800DDFF4)` vs `%hi(D_800DDFF0)` \u2014 same f64 at D_800DDFF0, only symbol-half choice); ~73 register diffs, 6 reordered, 4 inserted, 4 deleted dominate. Data types checked: D_800DDFF0 is f64 2.2 (bytes 40 00 66 66 66 66 66 66), D_800DDFF8/DE000... are subsequent f64s; m2c typing is correct. Compiler flags confirmed optimal: current ido-5.3 -O1 -mips1 = 2265; -mips2 = 12780; ido-7.1 -O1 -mips1 = 2365; ido-5.3 -O2 -mips1 = 23575 (compiler_experiments trial ids 7c077c9eca0acfa07274, 17b1f09ae26f234b1a42, 9833fa0750bd556d75c1, 317f1e4e329d7edf5c94). Prototype experiments: func_800A4304 (s32,u32,u32,u32,...) = 2265, (s32,s32,s32,s32,...) = 2265, (s32,M2C_UNK x3,...) = 4359; `extern void *volatile D_8011FEA8;` = 2265; `extern u8 D_8011FEAC[];` = 3305. None improved.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795976977.3367171,
-  "score_before": 2265,
-  "score_after": 2265
- },
- {
   "function": "func_8004A5F0",
   "text": "Best 1345 (96.4%), rev 9c5dd1e52f5d95164c78, from 1562. Wins: inline temp_t7; swap `&` operands in unk_24 expr; declare `s32 sp1C; s16 temp_t5;` in that order -> sp1C at target's 0x1C($sp), frame -0x20. Remaining deep regalloc cascade (~134 rows). Structural diff: ours spills temp_t5 `sh $t4,0x1a($sp)`; target keeps it in t5 across func_8003B654. temp_t0 region has extra andi. Failed: matched prototypes 1917; volatile D_8011F210 3342; inline temp_t5 1715; re-add temp_t0 grew frame to -0x28.\nsp1C-first decl and & operand swap fixed stack/regalloc first rows; inlining temp_t5 was worse (1715)\nDeclare temp_t5 in a tighter inner scope inside `if (D_800CFE54 != 0)` so its live range ends before func_8003B654, dropping `sh $t4,0x1a($sp)`. Also try comma/nested assignment to compute the D_800CFE5C mask once (target: not/and/andi/bnez/sb; ours double andi).",
   "by": "opencode-hy4-flash-free-1",
@@ -16927,5 +16910,157 @@
   "score_before": 185,
   "score_after": 185,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b1621ab59b6e7f3f02128c8c8acdb3adb504b7c4401439ef7bf4d2a5c2e5113a"
+ },
+ {
+  "function": "func_8007DA00",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 85; 92 differing rows (2 opcode, 73 register, 3 operand, 6 reordered, 4 inserted, 4 deleted; advisory).\nTarget: addiu $a1, $zero, 0\nCandidate: move $a1, $zero\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $a0, %hi(D_8011FE9C)\n  = lw $a0, %lo(D_8011FE9C)($a0)\n| T: addiu $a1, $zero, 0 | C: move $a1, $zero\n| T: addiu $a2, $zero, 0 | C: move $a2, $zero\n  = lui $a3, 0xc0a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795976858.802979,
+  "score_before": 3725,
+  "score_after": 2265,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:02ec7a99b7031021ad039b86f9b697443027cd4084f9197e825d1947e6768b8f"
+ },
+ {
+  "function": "func_8007DA00",
+  "text": "Very large function (378 target instructions, 372 diff rows), best verified score 2265 after 99 attempts / 4 agents. Normalized diff (registers aside) has only 2 opcode rows (target `addiu $a1/$a2,$zero,0` for the two zero args of func_800A4304 vs candidate `move`) and 1 operand row (`lui $at,%hi(D_800DDFF4)` vs `%hi(D_800DDFF0)` \u2014 same f64 at D_800DDFF0, only symbol-half choice); ~73 register diffs, 6 reordered, 4 inserted, 4 deleted dominate. Data types checked: D_800DDFF0 is f64 2.2 (bytes 40 00 66 66 66 66 66 66), D_800DDFF8/DE000... are subsequent f64s; m2c typing is correct. Compiler flags confirmed optimal: current ido-5.3 -O1 -mips1 = 2265; -mips2 = 12780; ido-7.1 -O1 -mips1 = 2365; ido-5.3 -O2 -mips1 = 23575 (compiler_experiments trial ids 7c077c9eca0acfa07274, 17b1f09ae26f234b1a42, 9833fa0750bd556d75c1, 317f1e4e329d7edf5c94). Prototype experiments: func_800A4304 (s32,u32,u32,u32,...) = 2265, (s32,s32,s32,s32,...) = 2265, (s32,M2C_UNK x3,...) = 4359; `extern void *volatile D_8011FEA8;` = 2265; `extern u8 D_8011FEAC[];` = 3305. None improved.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795976977.3367171,
+  "score_before": 2265,
+  "score_after": 2265
+ },
+ {
+  "function": "func_8007DA00",
+  "text": "Progress this session: saved best 1585 -> 295 (not a match). Two changes did most of the work. (1) func_800AD970 takes 3 args: declare `s32 func_800AD970(s32, void *, s32);` and pass D_8011FE9C as the third. (2) Move `D_800D315C = D_800D315C + D_800D3160;` to AFTER the func_800AD970 call (the target updates it after the jal). That gives 345 (revision a1ddbb9757256e411784) with register-only diffs left. Swapping the `||` operands of the wrap test gave 295 but loads D_800DE010 first where the target loads D_800DE008, so it is a real constant mismatch; do not use that form. local repairs on the 345 revision were all worse (755-1400). A no-op patch on the 345 revision scored 345 (no effect). Next step: from revision a1ddbb9757256e411784, try register-pressure variants of the D_800DE018/D_800DE030 compares (the target loads the D_800DE030 pair into $f5/$f4) by changing the statement order of the D_800D316C and D_800D3174 blocks, and not the wrap test.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797301600.090362,
+  "score_before": 1585,
+  "score_after": 295,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:02ec7a99b7031021ad039b86f9b697443027cd4084f9197e825d1947e6768b8f"
+ },
+ {
+  "function": "func_8007DA00",
+  "text": "Not matched. Saved best e2bc109c88011b9b6308 scores 180 (366 insns, 99.5%); all remaining differences are register allocation. try_local_repairs had no untried applicable families. Tried swapping the operands of the first float compare `if ((D_800DE008 > (f64)D_800D3164) || ...)` (revision 59d0535fe56ffa1ae98c): worse, 305. Next step: rewrite the three f64 constant compares (D_800DE008, D_800DE010, D_800DE018) as separate statements, or reorder the D_800D3164/D_800D316C update blocks, to change which f64 pair gets loaded first.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797328357.416194,
+  "score_before": 180,
+  "score_after": 180,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:02ec7a99b7031021ad039b86f9b697443027cd4084f9197e825d1947e6768b8f"
+ },
+ {
+  "function": "func_8007DA00",
+  "text": "This session: re-judged saved best e2bc109c88011b9b6308 (score 180); still only register differences. Tried try_local_repairs (6 variants: argument_home_slot, address_temporary, paired_call_argument_inline, pure_temp_inline, target_float_literals, float_global_array_read): none improved; best stayed 180. Variant with 1.0f literals equal at 180. Target loads D_800DE008 into $f4 first (lwc1 %lo(D_800DE008+0x4)) and compares c.lt.d $f4,$f10; ours compares $f10,$f4 for the first `||` clause. Next step: rewrite the first float compare as a form that makes IDO load the D_800DE008 constant before the D_800D3164 conversion, e.g. split the two clauses into separate ifs or compare against a local f64 copy of D_800DE008 loaded first.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797340042.875673,
+  "score_before": 180,
+  "score_after": 180,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:02ec7a99b7031021ad039b86f9b697443027cd4084f9197e825d1947e6768b8f"
+ },
+ {
+  "function": "func_8007DA00",
+  "text": "Cannot get closer from here. The only untested handoff step (a local f64 for the first compare) scored 620, worse, because the extra local grows the frame 0x50 to 0x58 and shifts every stack slot. The remaining mismatch is in the f64 global addressing: target `lui %hi(D_800DDFF4)` vs candidate `%hi(D_800DDFF0)`, which suggests the declared layout of those f64 globals is off. Next step: resolve the D_800DDFF0/D_800DDFF4 global layout before any register work.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797341293.266885,
+  "score_before": 180,
+  "score_after": 180,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:02ec7a99b7031021ad039b86f9b697443027cd4084f9197e825d1947e6768b8f"
+ },
+ {
+  "function": "func_8007DA00",
+  "text": "Not matched. Best is 180 (99.5%) at revision 78022f04bfcd2d069f74 (saved C with a comment on the signature line; code unchanged from e2bc109c88011b9b6308). Remaining diff is register allocation only, in the f64 compares and conversions: the first mismatch is c.lt.d operand order at line 81 (target c.lt.d $f4,$f10 with $f4 loaded from D_800DE008+4). Tried this session: swapping the first compare to `D_800DE008 > (f64)D_800D3164` (score 305, worse; undo). Rendering-only diff at line 63: target uses %hi(D_800DDFF4), candidate %hi(D_800DDFF0), so the layout of the f64 globals (D_800DDFF0/DDFF8) may be off by one slot. Next step: restore 78022f04bfcd2d069f74 (not the 305 patch), then try declaring D_800DDFF0 as the second slot of a single f64 array to see whether the lui moves to %hi(D_800DDFF4).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797417201.136303,
+  "score_before": 180,
+  "score_after": 180,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:02ec7a99b7031021ad039b86f9b697443027cd4084f9197e825d1947e6768b8f"
+ },
+ {
+  "function": "func_8007DA00",
+  "text": "Not matched; saved best stays 180 (revision e2bc109c8801). Recompiled the saved best (unchanged 180). try_local_repairs, six independent variants: commute the D3130 add (180, no change); arg0 as a home slot (2969); address temporary for the frame-flag test (1235); operand temporary for D3170 (640); volatile D_800D315C (2490); local copy of D3150 (1525). Flipping the first compare to `D_800DE008 > (f64)D_800D3164` gives the target's c.lt.d $f4,$f10 but scores 305, because later f64 temporaries reallocate, so the fix is not local. Why I stopped: the remaining diff is register allocation in the f64 compares and conversions, plus one lui %hi(D_800DDFF4) vs %hi(D_800DDFF0) rendering row that points at the declared f64 global layout. I did not get to check that layout.\nsix local repairs and a flipped first compare\n180 saved (no change); repairs 640 to 2969; flipped compare 305",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797418278.606074,
+  "score_before": 180,
+  "score_after": 180,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:02ec7a99b7031021ad039b86f9b697443027cd4084f9197e825d1947e6768b8f"
+ },
+ {
+  "function": "func_8007DA00",
+  "text": "Saved best stays 180 (revision e2bc109c8801, rechecked). Tried this session, all worse: (1) first f64 compare flipped to `(D_800DE008 > (f64) D_800D3164) || ...` -> 305 (lwc1 $f5/$f4 vs $f11/$f10, register-only). (2) on top of (1), dropping the first clause `D_800DE008 > ...` -> 2505 (drops the c.lt.d against D_800DE008 entirely; wrong). The compare pair against D_800DE008 must stay as its own `c.lt.d $f4,$f10` with $f4/$f5 loaded from D_800DE008, then `bc1t` to the reset block. Remaining diff in the saved best is register allocation around the f64 compares and the cvt.d.s at line 80. Next step: keep the saved C (e2bc109c8801) and try reordering the two f64 loads in the compound if (e.g. put D_800DE010 first in the || while keeping the D_800DE008 clause as `(f64) D_800D3164 < D_800DE008`), or move `D_800D3164 = D_800D3164 + D_800D3168;` into the if body's guard form.\nFlip first compare to `(D_800DE008 > (f64) D_800D3164)`; drop that clause entirely\n305 (register-only diff); 2505 (wrong, drops c.lt.d against D_800DE008)",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797419216.095594,
+  "score_before": 180,
+  "score_after": 180,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:02ec7a99b7031021ad039b86f9b697443027cd4084f9197e825d1947e6768b8f"
+ },
+ {
+  "function": "func_8007DA00",
+  "text": "Saved best stays 180 (rev e2bc109c88011b9b6308, 99.5%, 366 insns, 6 register rows; first row 267 is c.lt.d $f4,$f10 vs ours $f10,$f4 in the D_800DE008 compare). Tried this session: commuting the two clauses of the `if` at line 81 (rev 074b4f7737ee) scores 385 and pulls in the wrong D_800DE008/D_800DE010 constants, so it is not kept. Earlier agents' local repairs (27 trials, best 180) and patches (17 trials, best 2265) did not beat 180. Only a register-allocation change remains; the constants must not be swapped.\nswapped the two clauses of the line-81 if (385, wrong constants)\nworse; saved best unchanged at 180",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797700810.047658,
+  "score_before": 180,
+  "score_after": 180,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:02ec7a99b7031021ad039b86f9b697443027cd4084f9197e825d1947e6768b8f"
+ },
+ {
+  "function": "func_8007DA00",
+  "text": "Best verified: score 175 at revision 552718c8da6d61fbd1ce (from 180): first compare clause `((f64) D_800D3164 > D_800DE008)`. Remaining 5 register rows: target `c.lt.d $f10,$f6` vs ours `c.lt.d $f6,$f10` at the second clause `(D_800DE010 < (f64) D_800D3164)`, and the -1.0 block using $f10/$f11 in the target vs $f6/$f7 here. Tried, no gain or worse: second clause `((f64)D3164 < D800DE010)` 240; `D3164 >= DE008` 375; try_local_repairs six variants (loop base, paired call argument, volatile global, float literal suffixes, held temp for D_800D3180, array decl) -> none better; `D_800D3168 * -1.0` without the double cast -> 175 (no change). Next step: test whether the float constant load order in the second clause changes if it is hoisted into a local f64 (e.g. `f64 t = D_800DE010;`) before the if, so the compare reads a different $f register.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797707202.064287,
+  "score_before": 180,
+  "score_after": 175,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:02ec7a99b7031021ad039b86f9b697443027cd4084f9197e825d1947e6768b8f"
+ },
+ {
+  "function": "func_8007DA00",
+  "text": "No improvement; saved best stays 175 (rev 552718c8da6d61fbd1ce, rechecked). Tried this claim: local repairs on that revision (base-pointer hoist = compile error; &D_800D3150 direct = 1520; volatile D_8011FEA8 = 175, no change). Nested-if split of the || compare (revision 29009e37de0b6ea790fa) scored 2250: it changes the branch layout (bc1t vs bc1f, extra nop and sub.s block), so the single || if is required. Remaining 5 register rows: at the second compare clause, the target is c.lt.d $f10,$f6 and ours is c.lt.d $f6,$f10; the -1.0 block uses $f10/$f11 in the target and $f6/$f7 here. Next step: keep the single || if and the 175 source; only try a register-choice change in the -1.0 block (e.g. reorder the D_800DE010 load relative to the D_800D3164 load in the second clause). Do not split the if.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797771236.996619,
+  "score_before": 175,
+  "score_after": 175,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:02ec7a99b7031021ad039b86f9b697443027cd4084f9197e825d1947e6768b8f"
+ },
+ {
+  "function": "func_8007DA00",
+  "text": "Still 175 (best, rev 552718c8da6d61fbd1ce). Operand swap of the mul in the (f64)func_800B7B40 * D_800DDFF0 term (rev 2a2c91c846e4c97f5e49): no score change. Target loads the D_800DDFF0 double as lwc1 of DDFF4 (even reg) first, then DDFF0 (odd); ours starts at DDFF0, so the first lui symbol differs. Remaining diffs are regalloc only: c.lt.d operand order in the first || clause, and the -1.0 block using $f10/$f11 in target vs $f6/$f7 here.\noperand swap of the mul for the D_800DDFF0 term; variants of the || compare\nno score change (175)",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797776832.188805,
+  "score_before": 175,
+  "score_after": 175,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:02ec7a99b7031021ad039b86f9b697443027cd4084f9197e825d1947e6768b8f"
+ },
+ {
+  "function": "func_8007DA00",
+  "text": "claude-haiku-5-5-3: no improvement; saved best stays 175 (rev 552718c8da6d61fbd1ce). This claim: (a) reordering the `D_800DDFF8 + (f64)func_800B7B40(...)*D_800DDFF0` sum: 175, no change. (b) swapping the compare in the `||` clause to `(f64)D_800D3164 > D_800DE010`: 245, worse (it moves the lwc1 pair and the cvt.d.s/sub.d register order). Remaining diff is regalloc only (c.lt.d operand order in the first || clause, and the lwc1 $f6/$f7 pairs for D_800DE018/DE028/DE038). Next step: try compile_variants that change only the `||` clause at the D_800DE008 side, leaving the D_800DE010 compare as written, and keep the single if. Do not split the if (nested form scored 2250).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797777759.108429,
+  "score_before": 175,
+  "score_after": 175,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:02ec7a99b7031021ad039b86f9b697443027cd4084f9197e825d1947e6768b8f"
+ },
+ {
+  "function": "func_8007DA00",
+  "text": "Best candidate stays rev 552718c8da6d61fbd1ce (score 175, 99.5%). Remaining diff is register allocation only: target loads the D_800DDFF4 half of the f64 constant first (lui %hi(D_800DDFF4)); ours loads D_800DDFF0 first, on the func_800B7B40 * D_800DDFF0 + D_800DDFF8 term. Also c.lt.d operand order in the first || clause, with the -1.0 block's $f10/$f6 swapped. Tried: reordering the sum (175, no change), swapping the compare in the || clause (245, worse), mul operand swap (no change), try_local_repairs families (no improvement; making sp38 direct (1520, much worse), volatile D_8011FEA8 (175), D_800D316C+literal (175)). Next step: declare the f64 term operands in a different order, or restructure the D_800DDFF0 load so the DDFF4 half is loaded first.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797819946.339129,
+  "score_before": 175,
+  "score_after": 175,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:02ec7a99b7031021ad039b86f9b697443027cd4084f9197e825d1947e6768b8f"
+ },
+ {
+  "function": "func_8007DA00",
+  "text": "claude-haiku-5-5-3: saved best stays at score 175 (the source above). This claim: compile_patch swapping the first || clause to `(D_800DE008 < (f64)D_800D3164)` gave 310, worse (lwc1/cvt register order cascades over 32 rows). Earlier: sum reorder 175 (no change), whole compare swap 245. Remaining diff is regalloc only: target loads the D_800DE008 pair into $f5/$f4 before the cvt.d.s; c.lt.d operand order at line 81; lui %hi(D_800DDFF4) vs %hi(D_800DDFF0) order at line 63. Next step: try a register f64 temp for D_800D3164 in the first || clause, or move the func_800B7B40 call relative to the D_800D315C block, from the 175 baseline with try_local_repairs(compare=true).\n(The best attempt is now C that does what the game does, score 175: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797820904.827111,
+  "score_before": 175,
+  "score_after": 175,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:02ec7a99b7031021ad039b86f9b697443027cd4084f9197e825d1947e6768b8f"
+ },
+ {
+  "function": "func_8007DA00",
+  "text": "claude-haiku-5-5-3 this session: re-verified rev 552718c8da6d61fbd1ce at score 175 (99.5%, 366 insns, regalloc only). try_local_repairs with paired_integer_lifetimes and split_integer_lifetime: no untried repairs left. Remaining diffs: (1) lwc1 of D_800DE010 vs D_800DE008 pair loaded into $f6/$f10 order before c.lt.d; the first || clause operand order was tried earlier (worse, 310). (2) -1.0 block $f10/$f6 swap. Next step: try declaring the two f64 constants D_800DE008/D_800DE010 as locals loaded in a different order, or move the D_800DDFF0/D_800DDFF8 load so the D_800DDFF0 half is read first.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797821854.329245,
+  "score_before": 175,
+  "score_after": 175,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:02ec7a99b7031021ad039b86f9b697443027cd4084f9197e825d1947e6768b8f"
  }
 ]
