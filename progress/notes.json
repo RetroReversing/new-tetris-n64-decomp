@@ -8022,15 +8022,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7c16c7da79b4c8106501b0cd42a1e62ba6c094f6505b11c38089d51d82299cb9:bf998a96ffe9621c57606104fce0fc2a54a631e75a73276598b16e4b9dff0df1"
  },
  {
-  "function": "func_80084AB0",
-  "text": "Low progress after 27 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: calls / arguments; first differing row 0; 43 differing rows (6 register, 33 stack, 1 branch target, 3 inserted; advisory).\nTarget: addiu $sp, $sp, -0x40\nCandidate: addiu $sp, $sp, -0x48\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x40 | C: addiu $sp, $sp, -0x48\ns T: sw $a0, 0x40($sp) | C: sw $a0, 0x48($sp)\ns T: sw $a1, 0x44($sp) | C: sw $a1, 0x4c($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest score 300 (revision 45f3825c69cc83d42dc0): clean C reconstructing all calls/data; 2 `register s32` locals (temp_s1=call3 func_80074888 result, temp_s2=func_8007E4A4 result); 6th arg of the big func_800B3BFC call is a second `func_8007E4A4()` (compiler keeps one call). Remaining 12 diff rows are pure regalloc: target general temp s0 / temp_s1 s2 / temp_s2 s1; ours general temp s2 / temp_s1 s0 / temp_s2 s1. Next step: get the two long-lived values into s1/s2 while leaving s0 free for short temps \u2014 e.g. try `register s32 temp_s1, temp_s2;` declared after a dummy register that is explicitly killed, or a compiler pass/flag that allocates register vars from s2 downward. Three register vars (var_a0/temp_s2/temp_s1) fixed s0/s1/s2 but arg6 spilled to s3 and frame grew to -0x48 (score 513); using temp_s2 as arg6 in that shape scored 633. Avoid re-testing: literal \"ChangeSongLoad\" (use D_800DF264/2A4/2E4), static s32 for D_800DF228/274/2B4 (they are 1-byte 0x1b data), 4 declared params (target has 2), no register locals (score 883).",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795910685.219512,
-  "score_before": 3561,
-  "score_after": 300,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7c16c7da79b4c8106501b0cd42a1e62ba6c094f6505b11c38089d51d82299cb9:8064478ce4f6bbb97c8571936eefa392919a09e7e1c4e6953dc295ee4d5b4958"
- },
- {
   "function": "func_800BF6C0",
   "text": "[Released without compiling it once; notes not checked by a compile.] PI-register setup function (0xA46000xx = PI DMA registers; D_800DA780[2] holds pointers to two default-config structs). Best saved candidate (rev 60cc00022f3d23e43546) is the m2c draft; 18483 under project flags. This pass: rewrote as clean C (PiInfo struct with u8 id@4, b5..b8, index@9, u32 addr@0xC; dev = (u8*)D_800DA780[index]; while (*(vu32*)0xA4600010 & 3) {}). Diagnostic try_compiler scores: ido-5.3 -O2 -mips2 = 5220/5225, ido-7.1 -O2 -mips2 = 5225; search_flags: -O2 -mips1 7330, -O3 -mips1 7728, -O1 18483, -g 22063. So -O2 roughly halves the score but is still far from a match; project flags definitely wrong for this function. Target specifics vs -O2 output: target materializes 0xA4600010 into $v1 with lui/ori and keeps status value in $v0; ours puts pointer in $v0 and value in $t6. Target mixes beq (first compare, delay slot holds hoisted `lui $t6,%hi(D_A4600020)`) and beql; ours uses beql everywhere. Target has `bnez $v0,else` with `move $v1,$a0` in delay slot (two live copies of dev pointer, $a0 and $v1); ours keeps one copy in $v1. Previous agents logged 1549 automatic repair trials / 44 compiles; local repair discovery had 676+ proposals cached and paused.",
   "by": "opencode-hy4-flash-free-1",
@@ -17903,5 +17894,130 @@
   "score_before": 214,
   "score_after": 214,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7323ea8807f5b3ac4097da2b6f8cdd478783237c52a75d6c73d93ff9b9bd2bec"
+ },
+ {
+  "function": "func_80084AB0",
+  "text": "Low progress after 27 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: calls / arguments; first differing row 0; 43 differing rows (6 register, 33 stack, 1 branch target, 3 inserted; advisory).\nTarget: addiu $sp, $sp, -0x40\nCandidate: addiu $sp, $sp, -0x48\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x40 | C: addiu $sp, $sp, -0x48\ns T: sw $a0, 0x40($sp) | C: sw $a0, 0x48($sp)\ns T: sw $a1, 0x44($sp) | C: sw $a1, 0x4c($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest score 300 (revision 45f3825c69cc83d42dc0): clean C reconstructing all calls/data; 2 `register s32` locals (temp_s1=call3 func_80074888 result, temp_s2=func_8007E4A4 result); 6th arg of the big func_800B3BFC call is a second `func_8007E4A4()` (compiler keeps one call). Remaining 12 diff rows are pure regalloc: target general temp s0 / temp_s1 s2 / temp_s2 s1; ours general temp s2 / temp_s1 s0 / temp_s2 s1. Next step: get the two long-lived values into s1/s2 while leaving s0 free for short temps \u2014 e.g. try `register s32 temp_s1, temp_s2;` declared after a dummy register that is explicitly killed, or a compiler pass/flag that allocates register vars from s2 downward. Three register vars (var_a0/temp_s2/temp_s1) fixed s0/s1/s2 but arg6 spilled to s3 and frame grew to -0x48 (score 513); using temp_s2 as arg6 in that shape scored 633. Avoid re-testing: literal \"ChangeSongLoad\" (use D_800DF264/2A4/2E4), static s32 for D_800DF228/274/2B4 (they are 1-byte 0x1b data), 4 declared params (target has 2), no register locals (score 883).",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795910685.219512,
+  "score_before": 3561,
+  "score_after": 300,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7c16c7da79b4c8106501b0cd42a1e62ba6c094f6505b11c38089d51d82299cb9:8064478ce4f6bbb97c8571936eefa392919a09e7e1c4e6953dc295ee4d5b4958"
+ },
+ {
+  "function": "func_80084AB0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Saved best is score 300 after 18 explicit patches (per prior handoff). Target frame is 0x40. The saved C has many calls with (s32)-cast args; the machine draft shows D_5B9AB0 and D_80120A70 as undefined externs, so the extern declarations need fixing before the next compile. Next step: check the call arguments against get_assembly for func_80074888 and func_800B3BFC before more spelling changes.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797299777.875248,
+  "score_before": 250,
+  "score_after": 250
+ },
+ {
+  "function": "func_80084AB0",
+  "text": "Saved best 250 (97.9%) stays the best. Tried two more: removing the discarded func_80074888 call (450, worse), and splitting line-23 args into temporaries (1872, worse): the target keeps the func_80074888 result in $s2 and the func_8007E4A4 results in $s1/$s0, with frame 0x40 and the saved s-registers, which the temp split does not reproduce. Next step: from the 250 C, change only the line-23 call expression order (func_8007E4A4 before func_80074888 in the argument list, since the target's first call there is func_80074888), keeping the discarded call on line 19.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797327589.329842,
+  "score_before": 250,
+  "score_after": 250,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8064478ce4f6bbb97c8571936eefa392919a09e7e1c4e6953dc295ee4d5b4958"
+ },
+ {
+  "function": "func_80084AB0",
+  "text": "(1) Temp t for the line-23 func_80074888 arg, to get the target's $s2 call order: 883. Its frame was 0x38, not 0x40, and s2 was not saved. (2) Adding an unused second s32 local to the saved 250 C: 277, frame 0x48. So the saved 250 frame (0x40) already matches the target; the earlier 'needs 8 more bytes' idea is wrong.\nTemp version: 883 worse. Extra local: 277 worse. try_local_repairs on the temp version: no gain.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797335648.6163352,
+  "score_before": 250,
+  "score_after": 250,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8064478ce4f6bbb97c8571936eefa392919a09e7e1c4e6953dc295ee4d5b4958"
+ },
+ {
+  "function": "func_80084AB0",
+  "text": "Stalled at 250 (97.9%); saved best kept. Rechecked this session: the saved C scores 250; dropping the discarded `func_80074888((s32)D_5B9AB0, arg0);` statement before line 23 scores 450 (worse, matches the earlier handoff). The first mismatch is the missing `lui $a0,%hi(D_5B9AB0)` / `addiu $a0,$a0,%lo(D_5B9AB0)` / `lw $a1,0x40($sp)` setup before the func_80074888 call, so the target reloads the D_5B9AB0 address for that call rather than reusing a register.\nremoved the discarded func_80074888 statement before line 23\nscore 450 (96.2%), worse than saved 250; target reloads D_5B9AB0 with lui/addiu before the call",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797414157.531164,
+  "score_before": 250,
+  "score_after": 250,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8064478ce4f6bbb97c8571936eefa392919a09e7e1c4e6953dc295ee4d5b4958"
+ },
+ {
+  "function": "func_80084AB0",
+  "text": "Not matched (claude-haiku-5-5-4). Saved C (revision 7c4651195e596aa2316f) rechecked at 250 (97.9%). Only difference: the candidate emits one extra `jal func_80074888` before the `jal func_8007E4A4` that ends line 23, while the target calls func_80074888 once more right before that 7E4A4 (the target sequence after the func_8007E03C call is: discarded 74888 (line 22, result unused), 74888 into $s2, then 7E4A4 into $s1). The candidate's order of the 74888 calls in line 23 is the mismatch. Previous handoffs' temp-split (1872) and dropping line 22 (450) were worse. Next step: keep line 23 as-is and change only the call order inside it (e.g. evaluate 7E4A4 into a local before the 74888 call) and check the 74888 count between the 7E03C and 7E4A4 calls.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797415187.154459,
+  "score_before": 250,
+  "score_after": 250,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8064478ce4f6bbb97c8571936eefa392919a09e7e1c4e6953dc295ee4d5b4958"
+ },
+ {
+  "function": "func_80084AB0",
+  "text": "Tried this session: (1) Saved 250 C unchanged: still the first mismatch is the 74888 call sequence (target: 74888 -> s0, 7E03C, 74888 discarded with sp3C stored at 0x3c, 74888 -> s2, 7E4A4 -> s1, 7E4A4 later used as 5th arg). (2) Splitting the third 74888 into a temp `t` before the 800B3BFC call: score 883. The frame becomes -0x38 and the call order shifts: the target's second 7E4A4 is loaded after the first one, but the candidate places a 74888 where the target has 7E4A4. The frame size difference (-0x40 target, saves s2) means the target keeps the 74888 result live in $s2 across the 7E4A4 call; the candidate never uses s2. Next step: force a 4th saved register by keeping the 74888 result (t) live across a call that comes before the 800B3BFC call, e.g. declare `s32 t` and assign it before the func_8007E03C line, or try the 74888 result as the first arg of a separate call; do not reuse the temp-only split (883).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797416189.55922,
+  "score_before": 250,
+  "score_after": 250,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8064478ce4f6bbb97c8571936eefa392919a09e7e1c4e6953dc295ee4d5b4958"
+ },
+ {
+  "function": "func_80084AB0",
+  "text": "Saved best verified score 250 remains two differing rows: target expects the final of three func_80074888 calls immediately before func_8007E4A4; candidate emits that 74888 call one call earlier, then the subsequent call sequence is shifted. Tried local repairs (no improvements), explicit temp/unused/volatile forms (scores 377+), removing calls or changing B3BFC arity (worse). Assembly confirms 3 consecutive 74888 calls after the E03C call, then E4A4, with values assigned s2/s1 and stack arg sp3C. Next step: change declaration of func_800B3BFC from fixed 4 args to variadic or prototype reflecting its printf-style extra args, then test argument evaluation/call scheduling, as current prototype may constrain evaluation.",
+  "by": "api-route-llm-3",
+  "created_at": 1797550935.0720341,
+  "score_before": 250,
+  "score_after": 250,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8064478ce4f6bbb97c8571936eefa392919a09e7e1c4e6953dc295ee4d5b4958"
+ },
+ {
+  "function": "func_80084AB0",
+  "text": "No match. Saved best 250 (97.9%) rechecks at 250. Diff: our 121 insns vs target 120; ours has one extra jal func_80074888 before the func_800B3BFC call that carries the 74888 arg, and the target has that 74888 at the arg position instead. Previous agents' splits into temps scored 883. Next step: try putting the discarded 74888 call after the sp3C store in a separate statement and the arg-position 74888 inline, checking the jal order only.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797699077.40765,
+  "score_before": 250,
+  "score_after": 250,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8064478ce4f6bbb97c8571936eefa392919a09e7e1c4e6953dc295ee4d5b4958"
+ },
+ {
+  "function": "func_80084AB0",
+  "text": "Not matched. Saved best 250 (97.9%) rechecks at 250 under the own profile. Remaining diff: target evaluates the arg-position func_80074888 (lui a0,D_5B9AB0 / lw a1,0x40 / jal 74888) before the func_8007E4A4 call, but the C argument list of func_800B3BFC((D228),(D264), func_80074888(...), func_8007E4A4(), sp3C, func_8007E4A4()) is evaluated in an order that calls 8007E4A4 first. Earlier attempts: separate temps for the 74888 results (883+), removing or re-aritying calls (worse), explicit volatile/unused forms (377+), local repairs (no gain). Not retried here: a compile of the saved best with the arg-position 74888 hoisted to just before the func_800B3BFC line as its own statement (changes the first differing row only, not the call count). Next step: try that one hoist in a compile_patch; if it still fails, the call order probably needs a different argument-count prototype for func_800B3BFC (currently untyped void).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797703315.092863,
+  "score_before": 250,
+  "score_after": 250,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8064478ce4f6bbb97c8571936eefa392919a09e7e1c4e6953dc295ee4d5b4958"
+ },
+ {
+  "function": "func_80084AB0",
+  "text": "Still 250 (97.9%) under the own profile; no better candidate. This session I removed the standalone `func_80074888((s32)D_5B9AB0, arg0);` line (score 450, worse): the target does need that extra call. The remaining diff is the arg-position producer: target emits `lui a0,%hi(D_5B9AB0)`, `addiu a0,%lo`, `lw a1,0x40($sp)` before `jal func_80074888` ahead of the `func_8007E4A4` calls, and our order puts func_8007E4A4 first. Next step: express the arg-position value as a local assigned just before the call and keep the discarded call, then recheck the order with try_local_repairs.\nremove standalone func_80074888 call\nscore 450 (worse than saved 250)",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797704349.920703,
+  "score_before": 250,
+  "score_after": 250,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8064478ce4f6bbb97c8571936eefa392919a09e7e1c4e6953dc295ee4d5b4958"
+ },
+ {
+  "function": "func_80084AB0",
+  "text": "Not matched; saved best stays 250 (97.9%). Two rewrites under the own profile: 883 (plain unused func_80074888 call plus t = func_80074888) and 956 (extra sp28 local). Target frame is 0x40 with s2 saved at 0x28 and 'move $s2,$v0' twice; neither rewrite reproduces that, both have frame 0x38. Next step is to keep the call result live across the func_8007E4A4 calls so IDO saves s2; start from the saved 250 C and change only that local.\nTwo rewrites of func_80074888 handling: plain unused call plus t (883), and extra sp28 local plus t (956).\nBoth worse than saved 250. Frame 0x38 vs target 0x40; target keeps the call result in $s2 across the func_8007E4A4 calls, with two 'move $s2,$v0'.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797764872.94623,
+  "score_before": 250,
+  "score_after": 250,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8064478ce4f6bbb97c8571936eefa392919a09e7e1c4e6953dc295ee4d5b4958"
+ },
+ {
+  "function": "func_80084AB0",
+  "text": "hoisting func_8007E4A4() into a temp before the line-23 call (rev 6d7ed1f80a6d006ff47b)\nscore 898, worse than 250; frame 0x38 vs target 0x40",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797769432.94308,
+  "score_before": 250,
+  "score_after": 250,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8064478ce4f6bbb97c8571936eefa392919a09e7e1c4e6953dc295ee4d5b4958"
+ },
+ {
+  "function": "func_80084AB0",
+  "text": "Not matched; saved best stays 250 (97.9%). Measured diff against the saved C: the target has one extra call sequence before the line-23 jal, `lui $a0,%hi(D_5B9AB0); addiu $a0,%lo; lw $a1,0x40($sp); jal func_80074888`. Saved C does not reproduce the reload of arg0 from 0x40($sp) before that call. Tried: removing the standalone line-22 func_80074888 call (450, worse); adding an extra func_8007E4A4() after line 23 (450, no effect). Next step: make arg0 live across the func_8007E03C call through a stack-resident local (so IDO reloads it from 0x40($sp) before the final func_80074888), keeping the standalone line-22 call.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797773849.683549,
+  "score_before": 250,
+  "score_after": 250,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8064478ce4f6bbb97c8571936eefa392919a09e7e1c4e6953dc295ee4d5b4958"
  }
 ]
