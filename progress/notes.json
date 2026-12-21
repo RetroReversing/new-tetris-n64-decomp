@@ -8293,15 +8293,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:bd4110abd57e0d6dbb799dba0b79271e979bf6bc5be21896b4705029e58f5259:3774a3901e5f762f9b385c55a41963934ad89911fa4a463d1551e0889c6f0091"
  },
  {
-  "function": "func_8007C650",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 107; 15 differing rows (10 register, 2 operand, 2 reordered, 1 inserted; advisory).\nTarget: lw $t5, 0x1c($sp)\nCandidate: lw $t7, 0x1c($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = bltz $t4, 0x194\n  = nop\nr T: lw $t5, 0x1c($sp) | C: lw $t7, 0x1c($sp)\no T: ctc1 $t3, $31 | C: sll $t5, $t4, 0x18\n> T:  | C: sra $t6, $t5, 0x18\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 185, revision 825c37116d4eac0a7ff2. Only 7 regalloc diffs remain, all in the inner-loop tail: target `lw $t6,0x34($sp); lw $t8,0x1c($sp); addiu $t7,$t6,1; slti $at,$t7,0x10; addiu $t9,$t8,1; sw $t9,0x1c($sp); bnez $at,...; sw $t7,0x34($sp)` vs ours with $t6/$t8 and $t7/$t9 swapped. Everything else matches. Key wins: `} while (++i < 0x10);` (not `i++; } while (i < 0x10);`) 1211->210; `if ((f64)D_800D30A8 > D_800DDF10)` 210->185. Failed (worse): sp1C declared first 247, sp1C after sp30 231, dummy before sp1C 197, u8* 460; unchanged: multiply operand swap, dummy removal, loop_weight_scope repairs. Next: try swapping sp30/sp34 declaration order, or `*sp1C = ...; sp1C++;` instead of post-increment in the store.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795920913.2287831,
-  "score_before": 1211,
-  "score_after": 185,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:bd4110abd57e0d6dbb799dba0b79271e979bf6bc5be21896b4705029e58f5259:b1621ab59b6e7f3f02128c8c8acdb3adb504b7c4401439ef7bf4d2a5c2e5113a"
- },
- {
   "function": "func_8006BA24",
   "text": "Best 685 (rev bd1d5b11b0999107d3e3). Diff is almost entirely register allocation: target has two extra insns at start of `if (unk_00==0)` block \u2014 `lw $t0,0x38($sp); addiu $t6,$zero,-0x100` \u2014 then `sb $zero,1($t0)`, filling the first load's delay slot with -0x100. Candidate reuses cached $t8 for that sb and computes -0x100 one load later; all 55 other register diffs cascade from this. Compiler flags confirmed correct (search_flags: -O1 best; -O2/-O3 = 16157). Tried: `s32 base = -0x100;` local at block top -> 800 (IDO spills it: `sw $t0,0x28($sp)`); `register s32 base = -0x100;` -> 941 (uses $s3, frame shifts). try_local_repairs temporary_hoist variants -> 815/885/1295 (all worse). Also tried literal/shift forms of unk_06 earlier (800/1350). Pointer warning on func_80070860 call (illegal pointer+int) may indicate a different original cast, untested.",
   "by": "opencode-hy4-flash-free-1",
@@ -16821,5 +16812,120 @@
   "score_before": 748,
   "score_after": 748,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3993d7ed8363692ea99f0ebdc7d11efb1b57bdc2d0b658c9ddf7c77d7f2458d2"
+ },
+ {
+  "function": "func_8007C650",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 107; 15 differing rows (10 register, 2 operand, 2 reordered, 1 inserted; advisory).\nTarget: lw $t5, 0x1c($sp)\nCandidate: lw $t7, 0x1c($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = bltz $t4, 0x194\n  = nop\nr T: lw $t5, 0x1c($sp) | C: lw $t7, 0x1c($sp)\no T: ctc1 $t3, $31 | C: sll $t5, $t4, 0x18\n> T:  | C: sra $t6, $t5, 0x18\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 185, revision 825c37116d4eac0a7ff2. Only 7 regalloc diffs remain, all in the inner-loop tail: target `lw $t6,0x34($sp); lw $t8,0x1c($sp); addiu $t7,$t6,1; slti $at,$t7,0x10; addiu $t9,$t8,1; sw $t9,0x1c($sp); bnez $at,...; sw $t7,0x34($sp)` vs ours with $t6/$t8 and $t7/$t9 swapped. Everything else matches. Key wins: `} while (++i < 0x10);` (not `i++; } while (i < 0x10);`) 1211->210; `if ((f64)D_800D30A8 > D_800DDF10)` 210->185. Failed (worse): sp1C declared first 247, sp1C after sp30 231, dummy before sp1C 197, u8* 460; unchanged: multiply operand swap, dummy removal, loop_weight_scope repairs. Next: try swapping sp30/sp34 declaration order, or `*sp1C = ...; sp1C++;` instead of post-increment in the store.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795920913.2287831,
+  "score_before": 1211,
+  "score_after": 185,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:bd4110abd57e0d6dbb799dba0b79271e979bf6bc5be21896b4705029e58f5259:b1621ab59b6e7f3f02128c8c8acdb3adb504b7c4401439ef7bf4d2a5c2e5113a"
+ },
+ {
+  "function": "func_8007C650",
+  "text": "Loop-weight do-while wrappers on sp30/sp34 init (3 variants) were no-ops at 185. Changing the multiplier to D_800DDF04 with an extra extern gave 335 (worse): the target's constant is D_800DDF00 as already written, and the lwc1 pair is correct.\nSaved best 185 has only register-allocation differences: the lw of sp34 and sp1C/0x1c vs 0x34 slots are swapped (rows 110-117).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797300025.5010402,
+  "score_before": 185,
+  "score_after": 185,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b1621ab59b6e7f3f02128c8c8acdb3adb504b7c4401439ef7bf4d2a5c2e5113a"
+ },
+ {
+  "function": "func_8007C650",
+  "text": "Best 185 (98.7%) stays. Tried moving `s8 *sp1C` to the top of the declarations (before sp34): 222, worse, because it shifts every stack slot by 4 (sp1C/sp34 swap places in the frame). Local-repairs loop_weight_scope variants: no change at 185. Remaining diff: 7 register rows where the loop counters' lifetimes are swapped (target loads sp34 from 0x34 into $t6 and sp1C from 0x1c into $t8; ours the reverse). Next step: keep the 185 declaration order and instead keep sp34 and sp1C as the same stack slots but change which one is incremented first in the inner loop (write `sp1C++` as an explicit `sp1C = sp1C + 1` after the store), to test the lifetime swap without moving the frame.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797327674.388315,
+  "score_before": 185,
+  "score_after": 185,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b1621ab59b6e7f3f02128c8c8acdb3adb504b7c4401439ef7bf4d2a5c2e5113a"
+ },
+ {
+  "function": "func_8007C650",
+  "text": "Session haiku-5-5 (this claim): saved best 185 (98.7%) stays best. Tried, none better: (1) `*sp1C++ = ...` split into `*sp1C = ...; sp1C++;` \u2192 185 (same sp34/sp1C load swap). (2) extra `sp34 = 0;` after `sp30 = 0;` \u2192 306 (adds a sw $ra and shifts stack slots). (3) swapping `sp1C = D_8011FD10;` and `sp30 = 0;` \u2192 205 (moves the 0x1c/0x30 stack stores). Remaining diff is the lifetime swap of sp34 (0x34) and sp1C (0x1c) inside the inner loop, plus `lui $at, %hi(D_800DDF04)` vs `D_800DDF00` in the store multiply (already the same literal in the source). Next step: try giving the pointer its own block scope `{ s8 *p = D_8011FD10; ... }` so its lifetime starts after sp30 is set, or move the `sp34 = 0` init into the for-header of the inner loop.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797336035.796645,
+  "score_before": 185,
+  "score_after": 185,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b1621ab59b6e7f3f02128c8c8acdb3adb504b7c4401439ef7bf4d2a5c2e5113a"
+ },
+ {
+  "function": "func_8007C650",
+  "text": "Session haiku-5-5-4: saved best 185 (98.7%) stays. Re-compiled it: remaining diff is 7 regalloc rows (sp34 counter and sp1C pointer swap registers at the inner-loop tail: target loads sp34 0x34 into $t6, sp1C 0x1c into $t8). Tried `while (sp34++ < 0xF)` \u2192 795 (stack frame grows to 0x40 and stack slots move; worse). Note the target's constant is read via `lui $at, %hi(D_800DDF04)` (not DDF00), so the multiply constant may be an f32/low-word access rather than the f64 at DDF00: unverified. Next step: check the target constant layout with read_data at 0x800DDF00 before editing the multiply.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797414257.9173,
+  "score_before": 185,
+  "score_after": 185,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b1621ab59b6e7f3f02128c8c8acdb3adb504b7c4401439ef7bf4d2a5c2e5113a"
+ },
+ {
+  "function": "func_8007C650",
+  "text": "Not matched; saved best 185 (98.7%) is unchanged, and one compile of it confirmed the score. Remaining 7 diffs are register-only: sp34 (0x34) and sp1C (0x1c) swap registers at the inner-loop tail. Also note target loads the table constant with `lui $at, %hi(D_800DDF04)`, while the candidate uses `%hi(D_800DDF00)`, so the constant's address/declaration may be off by 4 bytes. Next step: check the D_800DDF00 declaration (an f32 at DDF04, or a double split), since that may change the lifetime of the `*sp1C++` store before trying register-order edits.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797415346.060287,
+  "score_before": 185,
+  "score_after": 185,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b1621ab59b6e7f3f02128c8c8acdb3adb504b7c4401439ef7bf4d2a5c2e5113a"
+ },
+ {
+  "function": "func_8007C650",
+  "text": "Session haiku-5-5-4: stopping at the session's low-effort budget. Compiles this session: `(void)0;` no-op on saved best 185 (no change); `dummy = sp34;` after `sp34 = 0;` gave 286 (worse, adds a stack slot at 0x18). Remaining 7 diffs are a pure register swap of the sp34 counter (target lw $t6,0x34($sp)) and sp1C pointer (target lw $t8,0x1c($sp)) at the inner-loop tail, plus the `lui %hi(D_800DDF04)` rendering difference. Next step: try holding the pointer in a block-scoped `s8 *p` inside the inner loop with `sp34` as the only stack counter, and check whether the D_800DDF00 constant should be declared at DDF04.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797416321.149984,
+  "score_before": 185,
+  "score_after": 185,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b1621ab59b6e7f3f02128c8c8acdb3adb504b7c4401439ef7bf4d2a5c2e5113a"
+ },
+ {
+  "function": "func_8007C650",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No match this session. Saved best 185 (98.7%) stands. Remaining 7 diffs are register-only: sp34 and sp1C swap registers at the inner-loop tail. Target loads the table constant via lui %hi(D_800DDF04), while the candidate uses %hi(D_800DDF00), so check the D_800DDF00 declaration/address. Earlier attempts (21 local repairs, 20 patches) didn't improve. Next step: check the D_800DDF00 constant address first, then the sp34/sp1C loop-tail register order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797699454.146874,
+  "score_before": 185,
+  "score_after": 185
+ },
+ {
+  "function": "func_8007C650",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted by haiku-5-5-3 this session: claimed and read the target (float loop: sp34/sp30 counters, f32 temps sp28/sp2C/sp24/sp20, f64 constants D_800DDEF0/EF8/F00, c.lt.d clamp to 0.0). No compile of a change. Next step: check the lui %hi(D_800DDF04) vs D_800DDF00 question against the target's constant loads before any register tuning.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797703834.756262,
+  "score_before": 185,
+  "score_after": 185
+ },
+ {
+  "function": "func_8007C650",
+  "text": "No match. Saved best 185 (revision 825c37116d4eac0a7ff2) stands. Declaration-order swap putting s8 *sp1C first scored 222 (worse) and shifts every stack slot, because the target keeps sp1C at 0x1c and sp20..sp34 at ascending offsets, so declaration order as in the saved best is correct. Remaining 7 diffs are register-only: at the inner-loop tail the target loads sp34 into $t6 and sp1C into $t8. Constant note: the mul uses lui %hi(D_800DDF04) with lwc1 %lo(D_800DDF04) and %lo(D_800DDF00), while the candidate uses lui %hi(D_800DDF00). Next step: find a declaration or C form that makes the high word of the mul constant reference D_800DDF04 (e.g. a separate symbol or addend), then retune the sp34/sp1C lifetimes.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797704870.932938,
+  "score_before": 185,
+  "score_after": 185,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b1621ab59b6e7f3f02128c8c8acdb3adb504b7c4401439ef7bf4d2a5c2e5113a"
+ },
+ {
+  "function": "func_8007C650",
+  "text": "Haiku-5.5-3: compiled the held candidate (revision e41be0c6e4fd9bb81c37) once: 201, worse than saved best 185 (revision 825c37116d4eac0a7ff2). Mismatch is stack slot shift: target sw $zero at 0x30($sp), candidate at 0x34($sp), and reloads of sp30 follow. No new repair tried. Next step: restore saved_best and vary only the loop-counter declaration (sp30/sp34 order, or make sp34 register-qualified) to fix the stack offsets before touching the sp1C tail registers.\nCompiled current candidate e41be0c6e4fd9bb81c37 once (201, no improvement)\nStack offset of sp30 differs by 4 (0x34 vs 0x30); register and tail diffs follow from it",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797765335.14505,
+  "score_before": 185,
+  "score_after": 185,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b1621ab59b6e7f3f02128c8c8acdb3adb504b7c4401439ef7bf4d2a5c2e5113a"
+ },
+ {
+  "function": "func_8007C650",
+  "text": "No match this session. Saved best 185 stands. Tried: `register s32 sp34` on the loop counter scored 2000 (worse): it moves the frame to -0x40 and shifts stack slots. Earlier handoff already found declaration-order swaps worse (222). Next step: keep the saved declaration order and attack the frame size directly (target frame is 0x38 with sw $ra at 0x14($sp); the saved C's stack is one slot too large), e.g. drop the unused `dummy` local, then retry the sp34 tail register swap (sp34 into $t6, sp1C into $t8).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797769635.975032,
+  "score_before": 185,
+  "score_after": 185,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b1621ab59b6e7f3f02128c8c8acdb3adb504b7c4401439ef7bf4d2a5c2e5113a"
+ },
+ {
+  "function": "func_8007C650",
+  "text": "Not matched; best stays 185 (98.7%). Removing the unused `s32 dummy;` from the saved C keeps the same score (185) and the same frame, so it is not needed. The remaining diff is inner-loop register allocation: the target loads sp34 into $t6 and sp1C into $t8 (ours the reverse), and stores them back in the opposite slots. Tried: moving the `s8 *sp1C` declaration first (222, stack slots all shift: worse). Renaming the multiplier to D_800DDF04 (335): the target loads the constant as `lwc1 $f16,%lo(D_800DDF04)` and `lwc1 $f17,%lo(D_800DDF00)`, so the double's two words are at F00 and F04. Ours uses the single symbol and reorders them. Keep D_800DDF00 as the symbol. Next step: from the 185 source (no dummy), try `try_local_repairs` with the families pointer_integer_phase_union or paired_integer_lifetimes on the inner loop's sp34/sp1C pair, and leave the constant alone.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797774156.465531,
+  "score_before": 185,
+  "score_after": 185,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b1621ab59b6e7f3f02128c8c8acdb3adb504b7c4401439ef7bf4d2a5c2e5113a"
  }
 ]
