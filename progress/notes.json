@@ -9249,15 +9249,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:7323ea8807f5b3ac4097da2b6f8cdd478783237c52a75d6c73d93ff9b9bd2bec"
  },
  {
-  "function": "func_800A167C",
-  "text": "Twin of func_800A1060 (100% similar, 391 insns, offsets 0xF84/0xF90/0xF94 and 0x5C/0x48/0x70, first sp40 increment 0x5A). Clean C (rev afbf5298684622b41c6b) is byte-correct in instruction sequence/count: score 320, 58 rows (52 register + 6 operand). Frame 0x98 matches. Difference is identical to func_800A1060: target loads loop counter into $t3 and D_8011FCF0 base into $t2 / offset into $t4; candidate uses $t2/$t4/$t3. FPU status temp rotates $t2->$t3->$t1 in target vs $t3->$t2 in candidate. Solving one twin's register coloring should solve both. Confirmed unhelpful here: sprintf prototype changes, sp3C u32, declaration swaps (same as 1060). Untested: extract the base pointer into a named local `u8 *base = D_8011FCF0 + sp3C*0x18;` then `sp44 = base + 0xF84;` to introduce a distinct live range; or introduce a named alpha local declared before sp40/sp42.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795982365.290251,
-  "score_before": 320,
-  "score_after": 320,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:eb7e726528cced1e56be9ef087a00f3e8ba5b0e80668c1fe7090426fcd860878"
- },
- {
   "function": "func_800BDF60",
   "text": "Private-ABI blocker: caller _Printf sets `$s0 = $sp+0xA0` (addiu at 0x800BE864, delay slot of `beqz $v0,.L800BE87C`) then `jal func_800BDF60` at 0x800BE8AC with `lbu $a1,0($s2)` in its delay slot. The helper uses `$s0` as the printf state pointer and never saves it: IDO whole-unit interprocedural register allocation. Target frame is 0x18; isolated typed draft (rev c5fcd6f1f081c90f264e, case-labeled m2c with u8* state local) scored 98692, 726 insns vs 412; historical unlabeled draft best 40540 (does not compile under ido-5.3: void* arithmetic). Jump table evidence: ROM jtbl_800E1694 has 55 words indexed by `char - 0x45`; first entry is 0x800BE2C8, our generated table's first entry was 0x800BE51C \u2014 case order must be rearranged if ever attempted.\n\nPrivate-ABI helper of _Printf: state pointer arrives in $s0 (caller sets `$s0=$sp+0xA0` at 0x800BE864 before `jal` at 0x800BE8AC) and the helper never saves $s0, so no isolated ordinary-C function can produce that prologue. See function note for jtbl_800E1694 case-order evidence. Historical best 40540 with unlabeled switch draft; typed case-labeled draft 98692. Needs caller+callee compiled as one unit (-O3) via Local source preparation, not more body permutations.",
   "by": "opencode-hy4-flash-free-1",
@@ -17674,5 +17665,119 @@
   "score_before": 214,
   "score_after": 214,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:79837f03dc9ead1a37f53396c48273a08c9a253d8d718a7ba051d8c43d46dafc"
+ },
+ {
+  "function": "func_800A167C",
+  "text": "Twin of func_800A1060 (100% similar, 391 insns, offsets 0xF84/0xF90/0xF94 and 0x5C/0x48/0x70, first sp40 increment 0x5A). Clean C (rev afbf5298684622b41c6b) is byte-correct in instruction sequence/count: score 320, 58 rows (52 register + 6 operand). Frame 0x98 matches. Difference is identical to func_800A1060: target loads loop counter into $t3 and D_8011FCF0 base into $t2 / offset into $t4; candidate uses $t2/$t4/$t3. FPU status temp rotates $t2->$t3->$t1 in target vs $t3->$t2 in candidate. Solving one twin's register coloring should solve both. Confirmed unhelpful here: sprintf prototype changes, sp3C u32, declaration swaps (same as 1060). Untested: extract the base pointer into a named local `u8 *base = D_8011FCF0 + sp3C*0x18;` then `sp44 = base + 0xF84;` to introduce a distinct live range; or introduce a named alpha local declared before sp40/sp42.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795982365.290251,
+  "score_before": 320,
+  "score_after": 320,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:eb7e726528cced1e56be9ef087a00f3e8ba5b0e80668c1fe7090426fcd860878"
+ },
+ {
+  "function": "func_800A167C",
+  "text": "Twin of func_800A0A44. Same unresolved loop-counter/base register swap and sp40/sp42 slot swap; the blocker is shared, so do func_800A0A44 first.\nDeclaration order and offsets from func_800A0A44 best applied to this twin (scored 287, previously 320 clean C). Only one compile needed to show the same wall as the twin.\nSame register/stack pattern as func_800A0A44: loop counter sp3C in $t3 vs $t2 and D_8011FCF0 base in $t2 vs $t4; sp40/sp42 slot swap. Not closer than the twin.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797301795.268781,
+  "score_before": 267,
+  "score_after": 267,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eb7e726528cced1e56be9ef087a00f3e8ba5b0e80668c1fe7090426fcd860878"
+ },
+ {
+  "function": "func_800A167C",
+  "text": "Best here is 287 (99.2%, 57 rows, register-only plus 2 stack rows), with the ARR-branch bug fixed (the old sp44 term is gone). Frame and instruction count match (391). Remaining diff is the same as func_800A0A44: the loop counter and D_8011FCF0 base swap ($t3/$t2 and the lui/lw pair), then the cfc1/ori/mfc1 rotation in the float-to-int blocks. Next step: solve it in func_800A0A44 first (a register-only change on the `sp44 = D_8011FCF0 + sp3C * 0x18 + ...` base expression or the load order), then port that change here.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797328462.284112,
+  "score_before": 267,
+  "score_after": 267,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eb7e726528cced1e56be9ef087a00f3e8ba5b0e80668c1fe7090426fcd860878"
+ },
+ {
+  "function": "func_800A167C",
+  "text": "Cannot get closer from here. Three patches plus try_local_repairs (paired_integer_lifetimes, split_integer_lifetime, pointer_integer_phase_union) found no untried repair on revision f6420f6b75c3ef4c39ec. The diff is a loop-counter/base register swap ($t2/$t3/$t4) that matches func_800A0A44's wall. Next step: solve the sp3C register swap on func_800A0A44 first, then carry it here.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797341164.060086,
+  "score_before": 267,
+  "score_after": 267,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eb7e726528cced1e56be9ef087a00f3e8ba5b0e80668c1fe7090426fcd860878"
+ },
+ {
+  "function": "func_800A167C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-5-5-3 (low effort): claimed and released without a new compile. Inherited best is 267 (register-only loop-counter/base swap, same blocker as func_800A0A44). Did not try new repairs. Next step: solve the func_800A0A44 register swap first, then carry the fix here.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797417343.28595,
+  "score_before": 267,
+  "score_after": 267
+ },
+ {
+  "function": "func_800A167C",
+  "text": "Cannot get closer from here at low effort: the only remaining diff is the register-only swap already recorded for func_800A0A44 (same 267 wall, which earlier repairs could not move). Released as a stall, not a verdict. Next step: solve the func_800A0A44 register swap first, then carry the fix here.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797418429.976411,
+  "score_before": 267,
+  "score_after": 267,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eb7e726528cced1e56be9ef087a00f3e8ba5b0e80668c1fe7090426fcd860878"
+ },
+ {
+  "function": "func_800A167C",
+  "text": "Best here is 15932147f7c424701566 (297, 99.2%), built from the func_800A0A44 pattern with this function's offsets: first-branch base 0xF84 with fields 0xF90/0xF94; first sp40 step 0x5A; ARR branch fields 0x5C/0x48/0x70 (sum operands swapped to 0x48 + 0x5C). Compared with the sibling-source 0x50 step: 0x5A matched the target. Remaining diff is register-only in the sp44 base chain (target lw $t3,0x3c($sp) then lui $t2 and sll $t4; ours lw $t2 then lui $t4), the same wall as func_800A0A44 (saved 267). Next step: solve the sp44 base-register order once on func_800A0A44, then carry the fix here; the ARR-branch offsets and sp40 steps are already right.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797419413.158082,
+  "score_before": 267,
+  "score_after": 267,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eb7e726528cced1e56be9ef087a00f3e8ba5b0e80668c1fe7090426fcd860878"
+ },
+ {
+  "function": "func_800A167C",
+  "text": "Session haiku-5-5-3 (2026-12-19): saved best 267 (rev f19a388dcd68598dc4c9 lineage) recompiled at 267. Remaining diff: register rows in the sp44 base chain (lw $t3,0x3c / lui $t2 vs ours $t2 / $t4), the cfc1/ctc1 FCSR temps, and two stack-offset rows where sp40 sits at 0x42 and sp42 at 0x40 in the target. Swapping the sp40/sp42 declaration order (sp40 first) gave 313 (worse, rev 68c8422be1bdb4a4be75): it flips the stack rows the other way, so the original declaration order is correct for those and the remaining stack difference is elsewhere. Next step: keep the 267 source and try reordering sp44 vs sp3C declarations to fix the lw $t3,0x3c / lui $t2 register chain, rather than touching sp40/sp42 again.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797700929.290985,
+  "score_before": 267,
+  "score_after": 267,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eb7e726528cced1e56be9ef087a00f3e8ba5b0e80668c1fe7090426fcd860878"
+ },
+ {
+  "function": "func_800A167C",
+  "text": "Sibling of func_800A1060 (same display-list/text loop; 1564 B). Offsets here: first branch base 0xF84 with condition fields 0xF90/0xF94; step 0x5A after the first string; ARR branch fields 0x5C/0x48/0x70 with the != 0 sum written as 0x48 + 0x5C. Best now 270 (rev 258660539063ff8c04c2); saved historical best 267 is from another lineage. Remaining 54 diffs are register-only: target loads sp3C into $t3 before lui $t2 for D_8011FCF0 and swaps the cfc1/mfc1 temps in the func_80077960 float-arg block; sp40/sp42 register swaps follow. Next step: reorder the sp3C/sp44 declarations (sp3C first) and try the sp40 0x5A/0x46 step order against the sibling's register rows.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797708465.897467,
+  "score_before": 267,
+  "score_after": 267,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eb7e726528cced1e56be9ef087a00f3e8ba5b0e80668c1fe7090426fcd860878"
+ },
+ {
+  "function": "func_800A167C",
+  "text": "Not matched. Best = revision 3c73df3016a79e2d8fbd at score 290 (56 rows, 54 register). Sibling of func_800A1060; same residual: sp44 base chain (target lw $t3,0x3c + lui $t2 vs ours lw $t2 + lui $t4), cfc1/ctc1 FCSR temps, and sp42 line ordering. Learned: in the first branch, `sp42 += 0x12;` must come before `sp40 = 0x38;` (287 -> 290 after that swap; the 287 version had the reverse order and a 2-row stack diff). Its ARR branch uses sp3C*4 offsets 0x5C/0x48/0x70 with the +0x48+0x5C sum order. Next step: apply the 1060 fix (declare sp3C last, shared by both loops; sp48[0x50] first) and try a register temp for sp3C in the first loop only.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797709398.4781911,
+  "score_before": 267,
+  "score_after": 267,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eb7e726528cced1e56be9ef087a00f3e8ba5b0e80668c1fe7090426fcd860878"
+ },
+ {
+  "function": "func_800A167C",
+  "text": "Not matched. Saved best stays 267 (its ARR branch reads uninitialised sp44; treat it as a bad start). Clean rewrite (ARR macro, sp44 not used in the ARR branch, offsets 0xF84/0xF90/0xF94, step 0x5A) scores 392 with frame 0x90 (sp48 at 0x44, 4 bytes short of target). Adding `s32 temp;` after sp3C gives 344 but frame 0xa0 (target 0x98, sp48 at 0x48, sp3C at 0x3c, sp42@0x42, sp40@0x40, sp44@0x44). Same frame blocker as sibling func_800A1060. Next step: find a local set giving frame 0x98 with sp48 at 0x48 (try char sp48[0x48] with a 4-byte temp, or drop sp44 and index D_8011FCF0 directly), then fix the sp3C/temp register order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797771680.172393,
+  "score_before": 267,
+  "score_after": 267,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eb7e726528cced1e56be9ef087a00f3e8ba5b0e80668c1fe7090426fcd860878"
+ },
+ {
+  "function": "func_800A167C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best 267 unchanged (revision f19a388dcd68598dc4c9). Its residual is register allocation in the sp44 base chain: target `lw $t3,0x3c($sp)` / `lui $t2,%hi(D_8011FCF0)` / `sll $t4,$t3,2`, ours `lw $t2` / `lui $t4` / `sll $t3,$t2,2`. try_local_repairs families tried: loop_address_hoist 4045, loop_counter_fresh 376 (sp3C_b), extern_row_pointer_decay 267 (no change), clamp_default_scope 267, spill_declaration_order 342, signedness 267. Next step: fix the sp44 pointer base before the loop counter, e.g. compute `D_8011FCF0 + sp3C*0x18` through a temp declared before sp3C so the lui/lw order flips; do not change the frame layout.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797777146.023143,
+  "score_before": 267,
+  "score_after": 267
+ },
+ {
+  "function": "func_800A167C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (claude-haiku-5-5-3). Did not compile a new candidate. Saved best stays revision f19a388dcd68598dc4c9 (score 267). Same family as func_800A0A44: the residual is the stack frame (sp48/sp3C/sp40/sp42/sp44 slots) and register order in the sp44 base chain. Next step: apply the func_800A0A44 handoff (declaration order to put sp3C at 0x3c) to this function's saved best; do not start from the ARR-branch rewrite, which reads sp44 uninitialised.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797778102.927614,
+  "score_before": 267,
+  "score_after": 267
  }
 ]
