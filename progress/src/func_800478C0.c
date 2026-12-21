@@ -28,12 +28,12 @@ extern s32 D_8011FCF0;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 void func_800478C0(s32 *arg0, u8 arg1, u16 arg2, u16 arg3, u16 arg4) {
+    u8 sp70[0x10];
     register s32 temp_s0;
     register s32 temp_s1;
     register s32 temp_s2;
-    int temp;
-    u8 sp70[0x10];
-    u8 sp5C[0x14];
+
+    u8 sp5C[0x8];
     u8 sp48[0x14];
 
     temp_s2 = func_80079F74(D_8011FCF0, D_800E1F96);
@@ -47,9 +47,9 @@ void func_800478C0(s32 *arg0, u8 arg1, u16 arg2, u16 arg3, u16 arg4) {
         sprintf(&sp48, &D_800DB6B8);
     } else if ((s32) arg1 >= 4) {
         arg1 = arg1 - 4;
-        temp = arg1 % 2;
-        if ((temp == 0) && (arg1 / 2 < 0xA)) {
-            temp_s0 = temp_s2 + ((arg1 / 2) * 0x18);
+
+        if (!(arg1 % 2) && (arg1 / 2 < 0xA)) {
+            temp_s0 = (s32) ((u8 *) temp_s2 + ((arg1 / 2) * 0x18));
             if ((M2C_FIELD(temp_s0, s32 **, 0xC) == NULL) || (M2C_FIELD(temp_s0, u8 *, 0xA) == 0) || (M2C_FIELD(temp_s0, u8 *, 0xA) == 0)) {
                 sprintf(&sp70, &D_800DB6C0);
                 sprintf(&sp5C, &D_800DB6C4);

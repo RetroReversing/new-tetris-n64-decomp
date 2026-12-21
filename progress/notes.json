@@ -8678,33 +8678,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:ba65a0fab44dfef4aec8bcca31e1928046902c839ac6fcaa7766260771b41b07"
  },
  {
-  "function": "func_800478C0",
-  "text": "Low progress after 25 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 121 differing rows (57 register, 36 stack, 10 operand, 5 inserted, 13 deleted; advisory).\nTarget: addiu $sp, $sp, -0x80\nCandidate: addiu $sp, $sp, -0x90\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x80 | C: addiu $sp, $sp, -0x90\ns T: sw $a0, 0x80($sp) | C: sw $a0, 0x90($sp)\ns T: sw $a1, 0x84($sp) | C: sw $a1, 0x94($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nProgress: named string symbols (D_800DB694 etc.) instead of inline literals cut 5295\u21924395. Buffers are stack arrays: best layout so far is u8 sp70[0x10], sp5C[0x10], sp48[0x8] with `register` on temp_s1/temp_s2/temp_s0/temp_t9 (score 1420, revision 97eb92e6287675638a79). Target frame -0x80, saved regs s0@0x38,s1@0x3C,s2@0x40,ra@0x44, buffers sp48@0x48,sp5C@0x5C,sp70@0x70, arg1 at 0x87, temp_s2 in $s2, temp_s0 in $s0. Candidate has 4 saved regs (adds $s3) and buffers shifted +0x10/+0xC/+0x10; using non-register u8 temp_t9 gives 3 saved regs but a spill at 0x4f and score 2158. Removing temp_t9 entirely made things worse (1602). Need a source form with exactly 3 saved regs, no temp spill, and 16 fewer bytes below the buffers. Next step: try declaring the three buffers as one `u8 sp[0x30]` with &sp[0], &sp[0x14], &sp[0x28] and only temp_s0/s1/s2 as register locals.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795947940.867554,
-  "score_before": 4395,
-  "score_after": 1420,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:1bfc69296a8dd80a7e8bca8e12a71dcbf6cd2255fc70897a0b5deb3cc3edda66"
- },
- {
-  "function": "func_800478C0",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 56 differing rows (1 register, 46 stack, 2 reordered, 1 inserted, 6 deleted; advisory).\nTarget: addiu $sp, $sp, -0x80\nCandidate: addiu $sp, $sp, -0x90\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x80 | C: addiu $sp, $sp, -0x90\ns T: sw $a0, 0x80($sp) | C: sw $a0, 0x90($sp)\ns T: sw $a1, 0x84($sp) | C: sw $a1, 0x94($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nLow progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 48 differing rows (1 opcode, 1 register, 46 stack; advisory).\nTarget: addiu $sp, $sp, -0x80\nCandidate: addiu $sp, $sp, -0x90\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x80 | C: addiu $sp, $sp, -0x90\ns T: sw $a0, 0x80($sp) | C: sw $a0, 0x90($sp)\ns T: sw $a1, 0x84($sp) | C: sw $a1, 0x94($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795948553.346564,
-  "score_before": 811,
-  "score_after": 229,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:1bfc69296a8dd80a7e8bca8e12a71dcbf6cd2255fc70897a0b5deb3cc3edda66"
- },
- {
-  "function": "func_800478C0",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 26 differing rows (1 opcode, 1 register, 24 stack; advisory).\nTarget: addiu $sp, $sp, -0x80\nCandidate: addiu $sp, $sp, -0x90\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x80 | C: addiu $sp, $sp, -0x90\ns T: sw $a0, 0x80($sp) | C: sw $a0, 0x90($sp)\ns T: sw $a1, 0x84($sp) | C: sw $a1, 0x94($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 229, revision c93a8bdb42aba8e95edb (ido-5.3 -O1). ONLY real diff: one spill `sw $t1, 0x80($sp)` in bnez delay slot where target has `nop`; frame -0x90 vs target -0x80 (24 stack-offset diffs follow) + 1 regalloc `addu $s0,$t6,$s2` vs `addu $s0,$s2,$t6`. The compiler wants to spill non-register `temp` (`temp = arg1 % 2; if ((temp == 0) && (arg1/2 < 0xA))`). Tried and worse: inline modulo (789), `register int temp` (728 \u2014 moves temp to $s3, needs extra sw, displaces s0..s2), s8/u8/s16/u16 temp (769/669/769/669). Tried and EQUAL 229 but changed 1 diff row: putting `int temp;` BEFORE the `register s32 temp_s0/s1/s2;` declarations, and putting `int temp;` between temp_s1 and temp_s2 \u2014 revisit these with a spill-removing patch. Also equal: `10` instead of `0xA`. Next step: combine the declaration-order change (temp first) with a rewrite of the `if` so temp's live range ends before the bnez (e.g. compute the boolean as a third expression), to get the delay-slot nop and frame 0x80.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795949257.6322198,
-  "score_before": 229,
-  "score_after": 229,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:1bfc69296a8dd80a7e8bca8e12a71dcbf6cd2255fc70897a0b5deb3cc3edda66"
- },
- {
   "function": "func_8006A050",
   "text": "Best 4722 rev 72ed98b4256a34bd7d1d. 127 diff rows (73 registers). Remaining: sp78/sp3C stack slots shifted ~0x14; address recomputation for D_800CFFF0/CFFE4 word copies (offsets 0,8,4); `var_s0 += 4` scheduled after second beqz instead of first beqz delay slot; `lbu 0x11(s0)` vs target `0x12(s0)`. func_8006B050 arg1 is word at &sp70. See add_note for full detail.",
   "by": "opencode-hy4-flash-free-1",
@@ -17507,5 +17480,110 @@
   "score_before": 205,
   "score_after": 205,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6e9ee98228f0462f5ddc36492092f5a781ba686e2409907cc8f61cd8dc49f06f"
+ },
+ {
+  "function": "func_800478C0",
+  "text": "Low progress after 25 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 121 differing rows (57 register, 36 stack, 10 operand, 5 inserted, 13 deleted; advisory).\nTarget: addiu $sp, $sp, -0x80\nCandidate: addiu $sp, $sp, -0x90\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x80 | C: addiu $sp, $sp, -0x90\ns T: sw $a0, 0x80($sp) | C: sw $a0, 0x90($sp)\ns T: sw $a1, 0x84($sp) | C: sw $a1, 0x94($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nProgress: named string symbols (D_800DB694 etc.) instead of inline literals cut 5295\u21924395. Buffers are stack arrays: best layout so far is u8 sp70[0x10], sp5C[0x10], sp48[0x8] with `register` on temp_s1/temp_s2/temp_s0/temp_t9 (score 1420, revision 97eb92e6287675638a79). Target frame -0x80, saved regs s0@0x38,s1@0x3C,s2@0x40,ra@0x44, buffers sp48@0x48,sp5C@0x5C,sp70@0x70, arg1 at 0x87, temp_s2 in $s2, temp_s0 in $s0. Candidate has 4 saved regs (adds $s3) and buffers shifted +0x10/+0xC/+0x10; using non-register u8 temp_t9 gives 3 saved regs but a spill at 0x4f and score 2158. Removing temp_t9 entirely made things worse (1602). Need a source form with exactly 3 saved regs, no temp spill, and 16 fewer bytes below the buffers. Next step: try declaring the three buffers as one `u8 sp[0x30]` with &sp[0], &sp[0x14], &sp[0x28] and only temp_s0/s1/s2 as register locals.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795947940.867554,
+  "score_before": 4395,
+  "score_after": 1420,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:1bfc69296a8dd80a7e8bca8e12a71dcbf6cd2255fc70897a0b5deb3cc3edda66"
+ },
+ {
+  "function": "func_800478C0",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 56 differing rows (1 register, 46 stack, 2 reordered, 1 inserted, 6 deleted; advisory).\nTarget: addiu $sp, $sp, -0x80\nCandidate: addiu $sp, $sp, -0x90\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x80 | C: addiu $sp, $sp, -0x90\ns T: sw $a0, 0x80($sp) | C: sw $a0, 0x90($sp)\ns T: sw $a1, 0x84($sp) | C: sw $a1, 0x94($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nLow progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 48 differing rows (1 opcode, 1 register, 46 stack; advisory).\nTarget: addiu $sp, $sp, -0x80\nCandidate: addiu $sp, $sp, -0x90\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x80 | C: addiu $sp, $sp, -0x90\ns T: sw $a0, 0x80($sp) | C: sw $a0, 0x90($sp)\ns T: sw $a1, 0x84($sp) | C: sw $a1, 0x94($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795948553.346564,
+  "score_before": 811,
+  "score_after": 229,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:1bfc69296a8dd80a7e8bca8e12a71dcbf6cd2255fc70897a0b5deb3cc3edda66"
+ },
+ {
+  "function": "func_800478C0",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 26 differing rows (1 opcode, 1 register, 24 stack; advisory).\nTarget: addiu $sp, $sp, -0x80\nCandidate: addiu $sp, $sp, -0x90\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x80 | C: addiu $sp, $sp, -0x90\ns T: sw $a0, 0x80($sp) | C: sw $a0, 0x90($sp)\ns T: sw $a1, 0x84($sp) | C: sw $a1, 0x94($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 229, revision c93a8bdb42aba8e95edb (ido-5.3 -O1). ONLY real diff: one spill `sw $t1, 0x80($sp)` in bnez delay slot where target has `nop`; frame -0x90 vs target -0x80 (24 stack-offset diffs follow) + 1 regalloc `addu $s0,$t6,$s2` vs `addu $s0,$s2,$t6`. The compiler wants to spill non-register `temp` (`temp = arg1 % 2; if ((temp == 0) && (arg1/2 < 0xA))`). Tried and worse: inline modulo (789), `register int temp` (728 \u2014 moves temp to $s3, needs extra sw, displaces s0..s2), s8/u8/s16/u16 temp (769/669/769/669). Tried and EQUAL 229 but changed 1 diff row: putting `int temp;` BEFORE the `register s32 temp_s0/s1/s2;` declarations, and putting `int temp;` between temp_s1 and temp_s2 \u2014 revisit these with a spill-removing patch. Also equal: `10` instead of `0xA`. Next step: combine the declaration-order change (temp first) with a rewrite of the `if` so temp's live range ends before the bnez (e.g. compute the boolean as a third expression), to get the delay-slot nop and frame 0x80.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795949257.6322198,
+  "score_before": 229,
+  "score_after": 229,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:1bfc69296a8dd80a7e8bca8e12a71dcbf6cd2255fc70897a0b5deb3cc3edda66"
+ },
+ {
+  "function": "func_800478C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked. Best 229 after 69 earlier trials. Frame is 0x90 in ours vs 0x80 in the target, so the local array sizes (sp70[0x10], sp5C[4], sp48[0x14]) are the first thing to check: try a different set of local sizes that gives a 0x80 frame.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797300551.35614,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "func_800478C0",
+  "text": "Best 205 (99.1%) at revision f2f6aec68873eeeeaa68. Remaining diff: target has a nop where we store `temp` (arg1 % 2) to 0x60($sp) (temp spilled in ours), plus one swap of `addu $s0`. Tried this session: dropping `temp` (inline arg1%2) -> 765 (signed/unsigned % differs: target uses andi/bgez, i.e. a signed-style test); changing arg1 to s8 -> 2265 (target uses lbu, so arg1 stays u8); `register s32 temp` not tested.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797416768.825713,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1bfc69296a8dd80a7e8bca8e12a71dcbf6cd2255fc70897a0b5deb3cc3edda66"
+ },
+ {
+  "function": "func_800478C0",
+  "text": "Still best 205 (99.1%). This session: (1) addu operand swap `((arg1/2)*0x18) + temp_s2` made no change. (2) Removing the `temp` local and writing `if ((arg1 % 2 == 0) && ...)` scored 765 (worse): target computes `andi $t0,arg1,1` then `bgez` and a second `beqz/addiu -2/bnez` loop, which the inline form does not reproduce. Remaining real diff on the 205 candidate: target has a `nop` where ours stores temp to 0x60($sp), plus the addu $s0 operand order. Next step: keep `temp` but move its assignment after the `arg1 = arg1 - 4` line in a different position, or test `temp = arg1 & 1;` with `temp == 0` to get the bgez form instead of the bnez form.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797700245.312123,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1bfc69296a8dd80a7e8bca8e12a71dcbf6cd2255fc70897a0b5deb3cc3edda66"
+ },
+ {
+  "function": "func_800478C0",
+  "text": "(saved score 205) Still 205 at f2f6aec68873eeeeaa68. Local repairs on `temp = arg1 % 2;`: `arg1 & 0x1` scored 665, `do {...} while(0)` wrapper scored 1745, both worse. Remaining diff unchanged: target has a `nop` where we store `temp` to 0x60($sp), plus one addu operand swap at `temp_s0 = temp_s2 + ...`. Next step: the `temp` spill is the single real difference; try declaring `temp` in the `else if (arg1 >= 4)` block so IDO allocates it to a register instead of a stack slot, keeping the addu as is.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797705858.147394,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1bfc69296a8dd80a7e8bca8e12a71dcbf6cd2255fc70897a0b5deb3cc3edda66"
+ },
+ {
+  "function": "func_800478C0",
+  "text": "Stuck at saved best 205 (99.1%). Tried this session: `int temp` -> `s32 temp` (no effect, same diff). Earlier: operand swap in temp_s0 addu (no change), inline `arg1 % 2 == 0` without temp (765), `arg1 & 1` (665), do/while wrapper (1745). Remaining diff: target has a nop in the delay slot where candidate stores temp to 0x60($sp); the andi/bgez and addiu/bnez loop follow. Next step: restructure the `arg1 >= 4` branch so the temp's last use is before the sprintf calls (e.g. compute temp only in the taken arm), rather than changing its type.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797706787.824271,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1bfc69296a8dd80a7e8bca8e12a71dcbf6cd2255fc70897a0b5deb3cc3edda66"
+ },
+ {
+  "function": "func_800478C0",
+  "text": "Haiku 5.5 session. Saved best 205 (rev f2f6aec68873eeeeaa68) stays. The one real difference is a delay-slot `nop` in the target where the candidate stores `temp` to 0x60($sp); this exact diff has been reached 12 times by 3 agents (see the warning in the last result), and the operand-order swap changed nothing. Releasing now rather than spending the remaining compiles on the same diff. Next step: a structural change to the `temp = arg1 % 2` branch (a u8 temp, or a test without a stored temp in the else-if arm) has not been tried with the do-while form at this exact spot.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797770393.618683,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1bfc69296a8dd80a7e8bca8e12a71dcbf6cd2255fc70897a0b5deb3cc3edda66"
+ },
+ {
+  "function": "func_800478C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best 205 (99.1%, rev f2f6aec68873eeeeaa68). The one real difference is a nop in the target's branch delay slot where the candidate stores `temp` to 0x60($sp). This diff has been reached 12 times by three agents. Operand-order swaps, `s32 temp` vs `int temp`, `arg1 & 1`, the inline modulo, and a do/while wrapper all failed. I did not compile again in this claim, so nothing new is measured.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797775093.142256,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "func_800478C0",
+  "text": "Saved best 205 stands. Tried folding the parity test into the branch as `if (((temp = arg1 % 2) == 0) && ...)`: same 205 and the same diff (target has a delay-slot nop where we store temp to 0x60($sp)). This diff has been reached by several agents, so I'm not repeating operand/type variants. Why I'm stopping: the remaining diff is a store placement that the simple C spellings don't move. Next step (untested): compute `temp` only inside the even branch and use `arg1 & 1` in the odd path, so the 0x60 store is not needed before the first bnez.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797776081.646834,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1bfc69296a8dd80a7e8bca8e12a71dcbf6cd2255fc70897a0b5deb3cc3edda66"
+ },
+ {
+  "function": "func_800478C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Saved best 205 (rev f2f6aec68873eeeeaa68) remains; the one diff is a delay-slot nop where the candidate stores temp to 0x60($sp). Repeated spellings (parity folded into branch, s32 vs int, arg1&1, do/while wrapper) already tried by others. Next step: test whether a register-local temp for arg1 % 2 changes the spill slot; otherwise leave.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797788806.895128,
+  "score_before": 205,
+  "score_after": 205
  }
 ]
