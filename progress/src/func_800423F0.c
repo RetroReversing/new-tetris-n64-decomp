@@ -7,8 +7,9 @@ void func_800423F0(s32 arg0) {
     register u8 *ptr_a;
     register u8 *ptr_b;
 
-    if (((u8) arg0 != 0) && ((u8) arg0 < 0xC9) && (D_800E1F40 != NULL)) {
-        func_80042368((s32) D_800E1F40, 0, *&arg0 - 1, 0);
+    if ((u8) arg0 == 0 || (u8) arg0 >= 0xC9) return;
+    if (D_800E1F40 != NULL) {
+        func_80042368((s32) D_800E1F40, 0, (u8) arg0 - 1, 0);
         var_s0 = 0;
         do {
             var_s1 = var_s0 & 0xFF;

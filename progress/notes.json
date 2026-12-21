@@ -8686,15 +8686,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:f135a16e0124a07c4ab8d52eb8bddc77c66f37213619da211c057422b99bf309"
  },
  {
-  "function": "func_800423F0",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 17; 101 differing rows (99 register, 1 operand, 1 inserted; advisory).\nTarget: \nCandidate: addiu $t8, $sp, 0x38\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = beqz $t7, 0x330\n  = nop\n> T:  | C: addiu $t8, $sp, 0x38\ni T: lbu $a2, 0x3b($sp) | C: lbu $a2, 3($t8)\n  = move $a0, $t7\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest saved candidate: revision 301ed350f65955cac326, score 260 (from 455). Source: `void func_800423F0(s32 arg0)` with `(u8)arg0` casts in the if/loops, first call `func_80042368((s32)D_800E1F40, 0, *&arg0 - 1, 0);`, `var_s0 = 0;` BEFORE that call, rest as the standard 3-loop structure.\n\nOnly 3 differing rows remain: target `lbu $a2, 0x3B($sp)` vs ours `lw $a2, 0x38($sp)`, plus `move $s0,$zero` sits before the call in ours and after the call in target (2 reordered rows). Everything else matches.\n\nKey finding: with parameter `u8 arg0`, IDO CSEs `*&arg0` into the entry's cached byte load (`addiu $a2,$t6,-1`, score 495). With parameter `s32 arg0`, `*&arg0` forces a direct stack reload (`lw $a2, 0x38($sp)`) with NO extra address instruction \u2014 that single change recovered 195 points. So keep the s32 signature.\n\nFailed byte-load formulations (all score 745, emit an extra `addiu $t8,$sp,...`): `((u8 *)&arg0)[3]` and `((S_arg0_bytes *)&arg0)->val` give `addiu $t8,$sp,0x38; lbu $a2,3($t8)`; `*(volatile u8 *)&arg0` with `u8 arg0` gives `addiu $t8,$sp,0x3b; lbu $a2,($t8)`. Plain casts (`(u8)(arg0-1)`, `(u8)(var_s1+1)`) and `<<3` produce byte-identical output to the baseline.\n\nNext step (untested): take the score-260 revision and ONLY move `var_s0 = 0;` to after the first call (keep s32 + plain `*&arg0`). That exact combination was never compiled. Then find a parameter expression that yields `lbu $a2,0x3B($sp)` with a direct stack displacement and no extra instruction \u2014 try a union type (`union { s32 w; u8 b[4]; }`) for the parameter so IDO folds the member offset, or a `u8 arg0` variant whose if-condition uses a distinct expression so `*&arg0` is not CSE'd.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795945383.278843,
-  "score_before": 1035,
-  "score_after": 260,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:7d7c4b03ca74b2920cdb7215cd375eea8d18764e682766c7482d1f6b544d9a9d"
- },
- {
   "function": "func_8005F6F8",
   "text": "Matched with revision fe00faf4a5a97d543e22. Key fixes: (1) m2c draft had redundant local temp_t8 duplicating sp20 \u2014 removing it fixed the 8-byte-too-large frame (score 340 -> 232); (2) declaration order sp24, sp20, sp1C (NOT assignment order) made IDO assign target slots sp1C@0x1c, sp20@0x20, sp24@0x24; (3) inline the switch operand `(*((s32*)((char*)sp20+8))) & 7` instead of a named temp to avoid an extra spill. Stack frame is 0x28 with arg homes at 0x28-0x34.",
   "by": "opencode-hy4-flash-free-1",
@@ -17062,5 +17053,112 @@
   "score_before": 175,
   "score_after": 175,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:02ec7a99b7031021ad039b86f9b697443027cd4084f9197e825d1947e6768b8f"
+ },
+ {
+  "function": "func_800423F0",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 17; 101 differing rows (99 register, 1 operand, 1 inserted; advisory).\nTarget: \nCandidate: addiu $t8, $sp, 0x38\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = beqz $t7, 0x330\n  = nop\n> T:  | C: addiu $t8, $sp, 0x38\ni T: lbu $a2, 0x3b($sp) | C: lbu $a2, 3($t8)\n  = move $a0, $t7\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest saved candidate: revision 301ed350f65955cac326, score 260 (from 455). Source: `void func_800423F0(s32 arg0)` with `(u8)arg0` casts in the if/loops, first call `func_80042368((s32)D_800E1F40, 0, *&arg0 - 1, 0);`, `var_s0 = 0;` BEFORE that call, rest as the standard 3-loop structure.\n\nOnly 3 differing rows remain: target `lbu $a2, 0x3B($sp)` vs ours `lw $a2, 0x38($sp)`, plus `move $s0,$zero` sits before the call in ours and after the call in target (2 reordered rows). Everything else matches.\n\nKey finding: with parameter `u8 arg0`, IDO CSEs `*&arg0` into the entry's cached byte load (`addiu $a2,$t6,-1`, score 495). With parameter `s32 arg0`, `*&arg0` forces a direct stack reload (`lw $a2, 0x38($sp)`) with NO extra address instruction \u2014 that single change recovered 195 points. So keep the s32 signature.\n\nFailed byte-load formulations (all score 745, emit an extra `addiu $t8,$sp,...`): `((u8 *)&arg0)[3]` and `((S_arg0_bytes *)&arg0)->val` give `addiu $t8,$sp,0x38; lbu $a2,3($t8)`; `*(volatile u8 *)&arg0` with `u8 arg0` gives `addiu $t8,$sp,0x3b; lbu $a2,($t8)`. Plain casts (`(u8)(arg0-1)`, `(u8)(var_s1+1)`) and `<<3` produce byte-identical output to the baseline.\n\nNext step (untested): take the score-260 revision and ONLY move `var_s0 = 0;` to after the first call (keep s32 + plain `*&arg0`). That exact combination was never compiled. Then find a parameter expression that yields `lbu $a2,0x3B($sp)` with a direct stack displacement and no extra instruction \u2014 try a union type (`union { s32 w; u8 b[4]; }`) for the parameter so IDO folds the member offset, or a `u8 arg0` variant whose if-condition uses a distinct expression so `*&arg0` is not CSE'd.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795945383.278843,
+  "score_before": 1035,
+  "score_after": 260,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:7d7c4b03ca74b2920cdb7215cd375eea8d18764e682766c7482d1f6b544d9a9d"
+ },
+ {
+  "function": "func_800423F0",
+  "text": "Best 200 (99.0%) at revision 57693fec6ea1949f06dd. Only remaining diff: target `lbu $a2, 0x3b($sp)` (byte of arg0 spill), mine `lw $a2, 0x38($sp)`. Tried: (u8)(arg0-1) = 200 no change; block local u8 = arg0-1 = 1334 (frame 0x40); ((u8)arg0)-1 = 495 (reordered loads). Next step: try a function-scope u8 local holding (u8)arg0 read before the first compare.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797300558.360512,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7d7c4b03ca74b2920cdb7215cd375eea8d18764e682766c7482d1f6b544d9a9d"
+ },
+ {
+  "function": "func_800423F0",
+  "text": "claude-haiku-5-5-4: Saved best 200 unchanged. Tried this session: (a) u8 parameter `void func_800423F0(u8 arg0)` with arg0 used directly: 495. (b) s32 arg0 plus function-scope `u8 n = (u8)arg0` used everywhere: 1763 (frame grows to 0x40, target 0x38; the byte is reloaded from 0x3b($sp) at each use, which this form does not reproduce). Target frame is 0x38 with the arg spilled at 0x38 and read as a byte at 0x3b, so the spilled value is a u8 parameter read from memory at each use. Untested next step: keep the 200 candidate (s32 arg0, `*&arg0 - 1` in the first call) and change only the frame: find a declaration that gives a 0x38 frame before touching the loop bodies.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797337691.871405,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7d7c4b03ca74b2920cdb7215cd375eea8d18764e682766c7482d1f6b544d9a9d"
+ },
+ {
+  "function": "func_800423F0",
+  "text": "Best stays 200 (99.0%, rev 57693fec6ea1949f06dd). Tried this session: function-scope `u8 n = (u8)arg0` used everywhere: 1763 (frame 0x40 vs target 0x38, the byte is reloaded from the spill and the spill is not reproduced). Earlier tries: u8 parameter 495, u8 block local 1334, ((u8)arg0)-1 495, (u8)(arg0-1) 200. Remaining diff is the byte reload `lbu $t6,0x3b($sp)` of the arg0 spill. Next step: keep the saved-best `s32 arg0` source and only change the first compare to use a temporary that the compiler keeps in the spill slot; do not add a function-scope u8 local, which changes the frame size.\nfunction-scope u8 local n=(u8)arg0\n1763, frame 0x40 vs target 0x38; saved best 200 remains",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797416668.468294,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7d7c4b03ca74b2920cdb7215cd375eea8d18764e682766c7482d1f6b544d9a9d"
+ },
+ {
+  "function": "func_800423F0",
+  "text": "Not matched; best stays 200 (rev 57693fec6ea1949f06dd). Tested the untested step: third argument `(u8)arg0 - 1` at the call site scored 495 (worse). It loses the `lbu $a2,0x3b($sp)` read entirely: the compiler computes `addiu $a2,$t6,-1` from a fresh load and reorders the jal, so the spilled-byte reload is not reproduced this way. Earlier results: variant commuting the pointer add kept 200; the other try_local_repairs variants scored 365 and 650; u8 parameter 495; function-scope u8 locals 1334/1763. Next step: keep 200 as the base and attempt the target's shape where arg0 is spilled as s32 and then `lbu` from spill offset +3 is used for the argument, e.g. a helper-free `u8 a = arg0; ... a - 1` placed after the first loop; untested.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797417622.092063,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7d7c4b03ca74b2920cdb7215cd375eea8d18764e682766c7482d1f6b544d9a9d"
+ },
+ {
+  "function": "func_800423F0",
+  "text": "claude-haiku-5-5-3: recompiled the saved best (s32 arg0, `*&arg0 - 1` at the first call): still 200, no change. Only one row differs: target `lbu $a2,0x3b($sp)` (arg0 spilled as a byte at 0x3b), ours `lw $a2,0x38($sp)` (s32 slot). Earlier tries that changed arg0's type or the call expression (u8 parameter 495, function-scope u8 local 1763, (u8)arg0-1 at call 495, (u8)(arg0-1) 200) did not reproduce the byte reload. Next step: find a spelling where the byte reload is the source of the third argument without changing the loop's s32 arg0 reads, e.g. a separate `u8 t = (u8)arg0;` declared only for the call, and check the frame size stays 0x38.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797700112.617234,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7d7c4b03ca74b2920cdb7215cd375eea8d18764e682766c7482d1f6b544d9a9d"
+ },
+ {
+  "function": "func_800423F0",
+  "text": "Haiku session, low effort, no improvement over saved best 200. Tried a u8 local `cnt = (u8)arg0` used for all comparisons and the first call's `cnt - 1`: scored 1763 (91.6%). It gives a 0x40 frame where the target has 0x38, and reloads arg0 from the stack at 0x40 rather than the byte at 0x3b. Keep the saved best (arg0 as s32 with `*&arg0 - 1`). Remaining diff is the one `lbu $a2,0x3b($sp)` byte reload plus register choice. Next step: in the saved best, try making the spilled value a `u8` local declared after the first call so the frame stays 0x38; do not change the loop bodies.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797705703.71896,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7d7c4b03ca74b2920cdb7215cd375eea8d18764e682766c7482d1f6b544d9a9d"
+ },
+ {
+  "function": "func_800423F0",
+  "text": "Replaced the first call's `*&arg0 - 1` with `(u8) arg0 - 1`: scored 495 (worse), reorders the jal and adds register churn. Earlier: u8 parameter (495), function-scope u8 local (1763), (u8)(arg0-1) (200). All recorded; none reproduces the lbu at 0x3b.\nSaved best 200 unchanged on recompile; the only surviving row is `lbu $a2,0x3b($sp)` vs our `lw $a2,0x38($sp)`. Frame layout (0x38 vs 0x40 with u8 local) is the blocker, not the expressions.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797706648.529192,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7d7c4b03ca74b2920cdb7215cd375eea8d18764e682766c7482d1f6b544d9a9d"
+ },
+ {
+  "function": "func_800423F0",
+  "text": "Haiku 5.5 session. Saved best 200 remains (rev 57693fec6ea1949f06dd); keep it as the starting point. Tried wrapping the call's third argument as `(u8)(*(u8 *)&arg0 - 1)` and `*(u8 *)&arg0 - 1`: both 745 with the same diff. That form makes the compiler compute `addiu $t8,$sp,0x38; lbu $a2,($t8)` where the target does `lbu $a2,0x3b($sp)`, and this shifts all the loop registers. Next step: a different spelling of the byte read in the call, or the frame size (0x38 target vs 0x40 with a u8 local). Not found this session.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797770353.937033,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7d7c4b03ca74b2920cdb7215cd375eea8d18764e682766c7482d1f6b544d9a9d"
+ },
+ {
+  "function": "func_800423F0",
+  "text": "Session (haiku-5-5-3): saved best rev 57693fec6ea1949f06dd stays at 200 (99.0%). The only remaining row is the third argument of the first call: target `lbu $a2,0x3b($sp)` (byte read of the low byte of arg0's home slot), candidate `lw $a2,0x38($sp)`. Tried this session: try_local_repairs commute_factor and narrowing (200, no change), masked_read_local_narrow (2685), pointer_cast_inline (did not compile). Tried a `register u8 narrow = (u8)arg0;` local before the call (rev 4209be7dd444d86138c8): 644, worse. It adds a 0x10 frame (0x48 vs 0x38) and moves the loop registers. Why it can't get closer: any new local grows the frame, and the earlier u8 forms (745, 495, 1763) also changed the frame. Next step: avoid a new local. Try making the parameter itself a u8 only for the first call, e.g. through a helper with a `u8` parameter, or accept 200 as the saved best and leave it for a pass that handles the frame first.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797774970.723586,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7d7c4b03ca74b2920cdb7215cd375eea8d18764e682766c7482d1f6b544d9a9d"
+ },
+ {
+  "function": "func_800423F0",
+  "text": "Saved best 200 (rev 74105c88dc9ec0b167b8) stands. The only remaining row is the third arg of the first func_80042368 call: target `lbu $a2,0x3b($sp)` with no addiu after it, candidate `lw $a2,0x38($sp)`. Tried: `(u8)(arg0 - 1)` (200, saved); `(u8)arg0 - 1` and `*(u8 *)&arg0 - 1` (745, shifts loop registers); parameter changed to `u8 arg0` (495, the -1 moves after the jal); u8 local `last = (u8)arg0 - 1` (1239, adds 8 bytes of frame). Next step: a single-byte source for the arg that doesn't add a frame slot, e.g. keep the s32 parameter and cast the compare (u8) only in the call, or check whether the first call's third argument is really a plain u8 with the -1 folded by the caller.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797776039.964084,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7d7c4b03ca74b2920cdb7215cd375eea8d18764e682766c7482d1f6b544d9a9d"
+ },
+ {
+  "function": "func_800423F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 200 kept (rev 57693fec6ea1949f06dd, 99.0%). One row: third arg of the first func_80042368 call, target lbu $a2,0x3b($sp) with no addiu, candidate lw $a2,0x38($sp). Tried by prior agents and not repeated here: (u8)(arg0-1) = 200; (u8)arg0-1 and *(u8*)&arg0-1 = 745; u8 arg0 parameter = 495; u8 local last = (u8)arg0-1 = worse; masked_read_local_narrow = 2685. Not compiled this session. Next step: express the first call's third argument as a u8 read of the spilled arg0 with the -1 applied after the call, e.g. pass (u8)arg0 and subtract 1 in the callee-side expression instead of the argument.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797788802.98678,
+  "score_before": 200,
+  "score_after": 200
  }
 ]
