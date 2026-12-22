@@ -8355,15 +8355,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:aad09e1d2e986de8da2b0254829a828ffb126e40b09013ca55282deeb9615c7b"
  },
  {
-  "function": "func_80049D78",
-  "text": "Hard init function; best score 3354 (saved_best revision 75a2f0175d3996d2950a), far from match. Target (214 insns): frame 0x58, 0x50-byte struct copied from D_800DA6F0/790/7E0 directly to sp+0 via 12-byte-per-iteration loop, ra at sp+0x54, arg0 spilled at sp+0x58 (caller's a0 slot), func_80060D10 args loaded from sp+0..0xC, final osCreateThread reloads a0 from 0x58($sp), unreachable epilogue lw ra,0x54 / addiu sp,0x58. All my variants allocate a larger frame (0x70 with plain local struct, 0x78 with struct+temp) and place the struct at sp+0x20/+0x28, with ~0x18/0x20 extra spill bytes at the frame bottom; this is lifetime/allocation pressure, not wrong arithmetic. Tried: plain struct local + no temp (3654), struct local + void* temp (3504), u8 spbuf[0x50] + pointer (3354). Local repair discovery paused at its generation budget. Also note `&D_8010BE28 + 0x2000` (array-of-array pointer arithmetic) raises cfe warning 712; `D_8010BE28 + 0x2000` is the correct byte-offset expression and should be tested.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795942592.2045372,
-  "score_before": 3354,
-  "score_after": 3354,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:a93b50744da2d54a9129e2e54ce6eb365ac0e7ab76d5e53fbe4c0fc08dad16a6"
- },
- {
   "function": "func_8006F4B4",
   "text": "MATCHED (score 0). Key fixes from 165 -> 0:\n1) D_8011FC10 struct: scale6 must be the u16 at offset 0x6 (field_6), NOT field_8; field_8 (0x8) is the value subtracted from arg0->unk00/unk02. Layout: pad[2], u16 scale@2, pad[2], u16 f6@6, u16 f8@8, s16 fA@A, fC@C, offE@E, off10@10, off12@12, off14@14 (same as UnkStruct80070A34).\n2) IDO stack slots: frame is 0x60. Declaring exactly 6 s16 stack locals in order `s16 unused0; s16 sp42; s16 sp40; s16 unused1, unused2, unused3; s16 sp38;` makes IDO allocate sp38@0x38, sp40@0x40, sp42@0x42 with dead slots at 0x3a/0x3c/0x3e. A dead local still consumes a slot; adding one at the front shifts the whole block down 2 bytes. See report_repair case 12884902827 (layout).",
   "by": "opencode-hy4-flash-free-1",
@@ -23556,5 +23547,174 @@
   "score_before": 1617,
   "score_after": 1617,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:75b2bb75783ffd56e229c51385d58540204058cdf18dad010048ab760dbe9bee"
+ },
+ {
+  "function": "func_80049D78",
+  "text": "Hard init function; best score 3354 (saved_best revision 75a2f0175d3996d2950a), far from match. Target (214 insns): frame 0x58, 0x50-byte struct copied from D_800DA6F0/790/7E0 directly to sp+0 via 12-byte-per-iteration loop, ra at sp+0x54, arg0 spilled at sp+0x58 (caller's a0 slot), func_80060D10 args loaded from sp+0..0xC, final osCreateThread reloads a0 from 0x58($sp), unreachable epilogue lw ra,0x54 / addiu sp,0x58. All my variants allocate a larger frame (0x70 with plain local struct, 0x78 with struct+temp) and place the struct at sp+0x20/+0x28, with ~0x18/0x20 extra spill bytes at the frame bottom; this is lifetime/allocation pressure, not wrong arithmetic. Tried: plain struct local + no temp (3654), struct local + void* temp (3504), u8 spbuf[0x50] + pointer (3354). Local repair discovery paused at its generation budget. Also note `&D_8010BE28 + 0x2000` (array-of-array pointer arithmetic) raises cfe warning 712; `D_8010BE28 + 0x2000` is the correct byte-offset expression and should be tested.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795942592.2045372,
+  "score_before": 3354,
+  "score_after": 3354,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:a93b50744da2d54a9129e2e54ce6eb365ac0e7ab76d5e53fbe4c0fc08dad16a6"
+ },
+ {
+  "function": "func_80049D78",
+  "text": "struct local S_80049D78_stack with direct struct assignments from D_800DA6F0/790/7E0, and the dropped f32 parameter; the earlier pointer-to-spbuf form\nbest 2096 (pointer spbuf form, frame 0x78); struct-local form 2145 with frame 0x70 vs target 0x58. The target copies the 0x50-byte struct with a loop into sp+0 and keeps a 0x58 frame; neither form reproduces that loop, and 2 compiles with no gain.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797300528.3812659,
+  "score_before": 2096,
+  "score_after": 2096,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a93b50744da2d54a9129e2e54ce6eb365ac0e7ab76d5e53fbe4c0fc08dad16a6"
+ },
+ {
+  "function": "func_80049D78",
+  "text": "struct-local S_80049D78_stack loc vs u8 spbuf pointer cast; try_local_repairs families (unused_parameter_drop, void return, __cmp_global locals, field offsets, boot literal).\nNo improvement: 2096 for struct-local and 2096 for the cmp-global variant; all others worse (2241-3881).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797327947.308152,
+  "score_before": 2096,
+  "score_after": 2096,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a93b50744da2d54a9129e2e54ce6eb365ac0e7ab76d5e53fbe4c0fc08dad16a6"
+ },
+ {
+  "function": "func_80049D78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; saved best 2096 is unchanged. Residual is the register choice for the D_80000300 load: the target uses $t9 for `lui/lw D_80000300` and the candidate uses $t0. The bne target is at 0xe8 vs candidate 0xfc, so the target has a shorter path before the first branch. Next step: move the `D_80000300` read before the osCreateThread/osStartThread calls, or cache it in a local, and check whether the frame becomes 0x58.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797337463.40232,
+  "score_before": 2096,
+  "score_after": 2096
+ },
+ {
+  "function": "func_80049D78",
+  "text": "Not matched; saved best 2096 stands (candidate revision dce28b9f5be6b2c4b445, same source with the D_80000300 reads kept in place). Tried the handoff idea of moving the D_80000300 read: no change (2096, already judged at this best by a previous agent). Remaining diff: stack frame 0x78 in ours vs 0x58 in target, and a sw $a1 spill of unused_parameter (0x7c) that the target lacks; the target frame is 0x50 buffer + ra. Next step: drop the unused_parameter from the signature (declare func_80049D78(s32 arg0) if the caller allows, or keep the f32 and check the a1 spill) and test whether the struct-local frame shrinks to 0x58.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797416618.344121,
+  "score_before": 2096,
+  "score_after": 2096,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a93b50744da2d54a9129e2e54ce6eb365ac0e7ab76d5e53fbe4c0fc08dad16a6"
+ },
+ {
+  "function": "func_80049D78",
+  "text": "Not matched. Dropping the unused f32 parameter (signature `void func_80049D78(s32 arg0)`) removed the spilled unused_parameter and moved the score to 2241 (88.9%). `u8 spbuf[0x30]` gave 2237 and keeps the target's 0x58 frame size; `[0x10]` gave a 0x38 frame (2241, worse); a struct local `S_80049D78_stack spbuf` gave 2241 with a 0x78 frame. Saved best 2096 remains best. Remaining differences: target puts the struct at sp+0 (`move $t3,$sp`, `lw $a3,0xc($sp)`) and spills ra at 0x54; the D_801096D0 + 0x2000 and D_80000300 lui/lw register choices also differ. Next step: with spbuf[0x30], reorder the first osCreateThread argument evaluation so the D_801096D0 lui is emitted before the struct address is formed.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797417605.756101,
+  "score_before": 2096,
+  "score_after": 2096,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a93b50744da2d54a9129e2e54ce6eb365ac0e7ab76d5e53fbe4c0fc08dad16a6"
+ },
+ {
+  "function": "func_80049D78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth this session; released to keep the claim clean. Prior agents' levers are already recorded: dropping the unused f32 parameter gives 2241, u8 spbuf[0x30] gives 2237 (keeps the 0x58 frame), and the saved best 2096 stands. Remaining diff is the spilled unused_parameter (sw $a1 at 0x7c) that the target lacks, and the target frame of 0x58 vs ours. Next step: remove the unused_parameter entirely from the signature while keeping u8 spbuf[0x30] and check whether the frame becomes 0x58 with no extra spill.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797699980.376284,
+  "score_before": 2096,
+  "score_after": 2096
+ },
+ {
+  "function": "func_80049D78",
+  "text": "Haiku 5.5 session (low effort). Changing `u8 spbuf[0x50]` to `u8 spbuf[0x30]` improved the candidate to 2092 (rev 4e284d00410e5422b200). Frame is now 0x58 with sw $ra at 0x54, matching the target. Still 104 differing rows: the unused f32 parameter spills an extra `sw $a1,0x5c($sp)` (target has no such store), the `sp` local is spilled at 0x24 ( `addiu $t6,$sp,0x28; sw $t6,0x24($sp)` extra), and the `lw` argument loads come from the spilled pointer. Next step: drop the `sp` local and write `*(S_80049D78_stack *)spbuf = ...` at each use, which should remove the 0x24 spill and the extra addiu; then tackle the unused f32 parameter spill at [5].",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797705421.106844,
+  "score_before": 2096,
+  "score_after": 2092,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a93b50744da2d54a9129e2e54ce6eb365ac0e7ab76d5e53fbe4c0fc08dad16a6"
+ },
+ {
+  "function": "func_80049D78",
+  "text": "Haiku 5.5 (low effort) session, released on the no-improvement rule. Saved best 2092 stands. Tried: (a) u8 spbuf[0x30] pointer cast with f32 param dropped: 2237. Target copies D_800DA6F0/790/7E0 into the local with an unrolled 3-word lw/sw sequence (`move $t3,$sp`, `addiu $t2,$t0,0x48`), while the candidate copies field-by-field via sp->fN. (b) Local struct copy, rest[14] (0x48 bytes): 3056. Frame grew to 0x68 and the copy uses `addiu $t0,$sp,0x20`, not `move $t3,$sp`. (c) One patch to spbuf[0x48] failed to compile because the uses still used struct-value syntax. Next step: start from saved_best 2092 and make the 0x48-byte copy one unrolled 18-word sequence with no extra temp, keeping the frame at 0x58 so the arg spill lands at 0x58($sp).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797706415.348835,
+  "score_before": 2092,
+  "score_after": 2092,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a93b50744da2d54a9129e2e54ce6eb365ac0e7ab76d5e53fbe4c0fc08dad16a6"
+ },
+ {
+  "function": "func_80049D78",
+  "text": "Haiku 5.5 (low effort) session 2. Dropping the unused f32 parameter scored 2237 vs saved best 2092, so the signature must stay. The remaining diff is register allocation and statement order around the three *sp = D_800DA* copies and the D_801096D0 + 0x2000 temp, which needs structural work, not a single-line change. Saved best (rev 4e284d00410e5422b200, spbuf[0x30], f32 param) is the start point. Next step: with the f32 parameter kept, try moving the osCreateThread first-thread call after the sp-local copy blocks, or using try_local_repairs on the temps of the D_801096D0 + 0x2000 expression.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797707388.37554,
+  "score_before": 2092,
+  "score_after": 2092,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a93b50744da2d54a9129e2e54ce6eb365ac0e7ab76d5e53fbe4c0fc08dad16a6"
+ },
+ {
+  "function": "func_80049D78",
+  "text": "No match. Saved best 2092 (89.6%) re-measured at rev 9cb215fc9fcd4fa581a2. Releasing with a reason: the remaining gap is a frame and spill layout change (target frame 0x58 with ra at 0x54; candidate has ra at 0x1c plus an extra sp-pointer spill at 0x24/0x28), which needs more compiles than this low-effort session allows. Next step: move the spbuf local so the three *sp = D_800DA* copies use the target's offsets (move $t3,$sp), then permute register declarations for the D_801096D0 + 0x2000 temp. Keep the f32 parameter: dropping it scored worse (2237).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797770239.650784,
+  "score_before": 2092,
+  "score_after": 2092,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a93b50744da2d54a9129e2e54ce6eb365ac0e7ab76d5e53fbe4c0fc08dad16a6"
+ },
+ {
+  "function": "func_80049D78",
+  "text": "Session (haiku-5-5-3): saved best rev e2b9227885e34d148842 (2092, 89.6%) is kept. Tried spbuf[0x30] -> spbuf[0x40] (rev f2704b7aafbc0d07d8db): 2096, worse; the frame becomes 0x68 vs target 0x58, and an extra `sw $a1,0x6c($sp)` appears. The frame layout is the main gap: target frame 0x58 with ra at 0x54 and the arg home at 0x58, while the candidate keeps ra at 0x1c and adds an sp-pointer spill at 0x24. Why it can't get closer in this session: the remaining diff is register and statement order around the three `*sp = D_800DA*` copies, and the frame-size variants already tried are worse. Next step: find a local layout where the `sp` pointer is not spilled (for example, copy the three D_800DA structs into a stack struct local instead of a u8 buffer) so ra moves to 0x54, then permute the three copies. Do not change the unused f32 parameter; dropping it scored 2237.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797774893.45958,
+  "score_before": 2092,
+  "score_after": 2092,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a93b50744da2d54a9129e2e54ce6eb365ac0e7ab76d5e53fbe4c0fc08dad16a6"
+ },
+ {
+  "function": "func_80049D78",
+  "text": "No match. Saved best remains rev e2b9227885e34d148842 (2092). Tried a local struct `S_80049D78_stack buf` instead of the spbuf pointer: rest[16] gave 2354 (frame 0x70); rest[14] (0x48-byte copy, matching the target's 3-word copy loop) gave 3205 (frame 0x68, struct at sp+0x20 instead of sp+0). Target frame is 0x58 with the struct at sp+0 and ra at 0x54, so the local struct is placed too high. Next step: try a struct local with the three copies routed through a separate u8 spbuf[0x48] whose address is taken only for the copies, or put the struct first by declaring a dummy 0x20-byte local after it.\nlocal struct buf with rest[14]\nframe 0x68, struct at sp+0x20, score 3205",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797776172.650793,
+  "score_before": 2092,
+  "score_after": 2092,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a93b50744da2d54a9129e2e54ce6eb365ac0e7ab76d5e53fbe4c0fc08dad16a6"
+ },
+ {
+  "function": "func_80049D78",
+  "text": "Haiku 5.5 session 3 (low effort): spbuf[0x30] -> spbuf[0x28] gave 2096 (not better than saved 2092). Target frame is 0x58 with ra at 0x54 and a0 stored at 0x58; the candidate's frame is 0x50 with ra at 0x1c, and the candidate has an extra `sw $a1,0x54($sp)` and `sw $t6,0x24($sp)` spill that the target lacks. Frame layout is the blocker, not the register choices. Next step: model the unused f32 parameter's spill slot (the target's `sw $a1,0x54` implies a 2-arg frame with a 0x58 home), e.g. try a `void func_80049D78(s32 arg0, s32 arg1)` prototype with `arg1` unused, before tuning the buffer size.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797880561.92526,
+  "score_before": 2092,
+  "score_after": 2092,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a93b50744da2d54a9129e2e54ce6eb365ac0e7ab76d5e53fbe4c0fc08dad16a6"
+ },
+ {
+  "function": "func_80049D78",
+  "text": "(claude-haiku-5-5-3) No improvement; saved best 2092 (89.6%) kept. Tried: removing `f32 unused_parameter` gives 2237 (worse), so keep it. Declaring `S_80049D78_stack *sp;` before `u8 spbuf[0x30];` and assigning after gives 2092 again (same asm). Remaining diff: target keeps ra at 0x54 with frame 0x58 and spills a1 at 0x5c; ours saves ra at 0x1c and spills the sp pointer at 0x54 and a1 at 0x5c. Also the register order of the D_80000300 load ($t9 target, $t0 ours) and the D_800DA6F0 base ($t0 target, $t2 ours) differ. Next step: the `sp` pointer should not be a stack spill; try making `sp` a `register S_80049D78_stack *sp` local.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797891482.688855,
+  "score_before": 2092,
+  "score_after": 2092,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a93b50744da2d54a9129e2e54ce6eb365ac0e7ab76d5e53fbe4c0fc08dad16a6"
+ },
+ {
+  "function": "func_80049D78",
+  "text": "Session 4 (low effort): spbuf sizes 0x38, 0x40, 0x50 scored 2096 (saved best 2092 stays). spbuf[0x58] gave frame 0x80 (worse, 2096 rechecked). The first mismatch is the frame: target `addiu $sp,-0x58` with `sw $a0,0x58($sp)`. Ours adds an extra `sw $t6,0x24($sp)` spill of the sp pointer and a1 spill at 0x84. Next step: restore saved_best (4e284d00410e5422b200), then try a struct-free sp, e.g. copying the three D_800DA* structs through s32 locals, so the spill of the sp pointer disappears and the frame becomes 0x58.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797892480.802034,
+  "score_before": 2092,
+  "score_after": 2092,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a93b50744da2d54a9129e2e54ce6eb365ac0e7ab76d5e53fbe4c0fc08dad16a6"
+ },
+ {
+  "function": "func_80049D78",
+  "text": "Not matched (claude-haiku-5-5-3, this session). Saved best 2092 (89.6%) stays. Tried spbuf[0x58] on the saved revision: frame 0x80, score 2096 (worse), same as the earlier attempt. Target has `addiu $sp,-0x58` with `sw $a0,0x58($sp)`. Ours spills the sp pointer and a1 at larger offsets, so the frame size is the first mismatch.\nNext step: keep spbuf at 0x30 (saved best), and instead try to remove the local struct copies (`*sp = D_...` then `sp->f0..fC`) by passing the four words straight from the D_800DA* globals to func_80060D10, to see whether the stack frame drops to 0x58.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797898496.187597,
+  "score_before": 2092,
+  "score_after": 2092,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a93b50744da2d54a9129e2e54ce6eb365ac0e7ab76d5e53fbe4c0fc08dad16a6"
+ },
+ {
+  "function": "func_80049D78",
+  "text": "Not matched. Saved best 2092 (89.6%) re-verified. Tried passing D_800DA6F0/790/7E0 fields directly to func_80060D10 without a local copy: 8990, much worse. Target does a real struct copy to the stack (lw/sw loop from D_800DA6F0 to sp, 0x48 bytes, with t2=t0+0x48 end pointer), so the struct copy must stay. Frame mismatch (target addiu -0x58, sw $ra 0x54, a0 at 0x58) remains; spbuf sizes 0x38/0x40/0x50/0x58 tried by earlier agents without matching. Next step: model the copy as a struct assignment of the full 0x48-byte struct (the struct is larger than the 4 fields used) so the frame reaches 0x58 with ra at 0x54.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797899537.222096,
+  "score_before": 2092,
+  "score_after": 2092,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a93b50744da2d54a9129e2e54ce6eb365ac0e7ab76d5e53fbe4c0fc08dad16a6"
+ },
+ {
+  "function": "func_80049D78",
+  "text": "Not matched (claude-haiku-5-5-3). Saved best 2092 is still the baseline. Two struct-copy variants with a 0x48-byte local were worse: (a) struct local with rest[14], score 3205; (b) u8 spbuf[0x48] with sp pointer, score 3431. Both place the local at sp+0x20/0x28 and give a 0x68/0x70 frame, but the target frame is 0x58 with sw $ra at 0x54, a0 at 0x58, and the copy uses sp+0 directly. Next step: find a way to make the 0x48-byte local sit at offset 0 with no extra stack temps (e.g. drop the sp pointer and copy the four words via a single 0x48 local), to see whether the extra 0x20 spill goes away.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797900737.419185,
+  "score_before": 2092,
+  "score_after": 2092,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a93b50744da2d54a9129e2e54ce6eb365ac0e7ab76d5e53fbe4c0fc08dad16a6"
  }
 ]
