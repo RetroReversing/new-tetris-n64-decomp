@@ -7716,15 +7716,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:90024ae367f56b75bfd636fef7f53b5077982cd8ff365aa7cfe0e5220762c1ad"
  },
  {
-  "function": "func_800AA14C",
-  "text": "D_800D7B00 is a global pointer (s32 *), not an array: target loads its value with lui/lw and adds arg0*8. The 16-byte block written by func_800ABFF0 is struct {s16 f0; s16 f2; s32 f4; s32 f8; s32 fC;}; declare as one struct to get ascending field offsets 0x48,0x4A,0x4C,0x50,0x54. Two leading dummy s32 locals are needed to put struct at 0x48 (frame -0x60). Effective closest profile is ido-5.3 -O2/-O3 -mips2 (score 440), NOT the project's -O1 -mips1 (12876). Remaining diff: callback pointer in v0 instead of target v1, offset in v1 instead of target a0, plus one beql delay-slot reorder (target loads arg0 from 0x60($sp), ours stores ptr[4]=0).\n\nHard function, not matched. Key findings: (1) D_800D7B00 is a global pointer `s32 *` (target lui/lw loads its value then adds arg0*8); using &D_800D7B00 as a base costs ~900 points. (2) func_800ABFF0 fills a 16-byte struct {s16,s16,s32,s32,s32}; declaring one struct + two leading dummy s32 locals gives exact frame -0x60, struct at 0x48, and all stack offsets. (3) temp_a0 = D_80129604 + sp54 as a separate local fixes func_800A9F9C argument load order. (4) This code is ido-5.3 -O2/-O3 -mips2, not the project's -O1 -mips1 (identical C: 440 vs 12876). Best -O2 score 440 (97.3%): only 24 register-alloc rows + 5 reordered remain, all around the two callback sites (target callback pointer v1 / offset a0; ours pointer v0 / offset v1) and one beql delay slot (target loads arg0 from 0x60($sp), ours stores ptr[4]=0). Tried and failed to change register allocation: u32 fn, void (*fn)(void*), separate fn1/fn2 locals, function-pointer array declarations, off local in three declaration positions, -O3 (identical to -O2). ido-7.1 far worse; ido-6.0/5.2/4.1 unavailable. Saved global type D_800D7B00=s32*. Flag change cannot be suggested until exact under -O2.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795937363.2478359,
-  "score_before": 14831,
-  "score_after": 12876,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:93075caa6e6eb4f6221e4bfa5a55764f25ab7666f96b17c3c59ac7eb5b372ede"
- },
- {
   "function": "func_8009D948",
   "text": "Matched solution: `void func_8009D948(void *arg0, u8 arg1)` with declarations in order `s32 spC, sp8; register s32 a2; u8 sp3, sp2, sp1, sp0;`; a2 assigned before the byte loads; index arithmetic written `idx * 8 * 0x10`; first spC/sp8 loads cast the base to `(s8 *)a2`; shifts as separate `v = v >> 3;` statements. See shared IDO 5.3 -O1 codegen knowledge.",
   "by": "opencode-hy4-flash-free-1",
@@ -9274,14 +9265,6 @@
   "score_after": 3723
  },
  {
-  "function": "func_800AA14C",
-  "text": "Profile probe: this saved C scores 440 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (106 functions of this project were built with it), 12876 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796102652.9903948,
-  "score_before": 12876,
-  "score_after": 440
- },
- {
   "function": "func_800ABAB8",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 16148 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), the saved C scores 36027 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -9360,14 +9343,6 @@
   "created_at": 1796493219.905338,
   "score_before": 11976,
   "score_after": 9971
- },
- {
-  "function": "func_800AA14C",
-  "text": "Profile probe: this saved C scores 2776 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (106 functions of this project were built with it), 11982 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884903091",
-  "created_at": 1796493224.868181,
-  "score_before": 11982,
-  "score_after": 2776
  },
  {
   "function": "func_800BFD40",
@@ -35869,5 +35844,249 @@
   "created_at": 1797943463.5313358,
   "score_before": 10933,
   "score_after": 5907
+ },
+ {
+  "function": "func_800AA14C",
+  "text": "D_800D7B00 is a global pointer (s32 *), not an array: target loads its value with lui/lw and adds arg0*8. The 16-byte block written by func_800ABFF0 is struct {s16 f0; s16 f2; s32 f4; s32 f8; s32 fC;}; declare as one struct to get ascending field offsets 0x48,0x4A,0x4C,0x50,0x54. Two leading dummy s32 locals are needed to put struct at 0x48 (frame -0x60). Effective closest profile is ido-5.3 -O2/-O3 -mips2 (score 440), NOT the project's -O1 -mips1 (12876). Remaining diff: callback pointer in v0 instead of target v1, offset in v1 instead of target a0, plus one beql delay-slot reorder (target loads arg0 from 0x60($sp), ours stores ptr[4]=0).\n\nHard function, not matched. Key findings: (1) D_800D7B00 is a global pointer `s32 *` (target lui/lw loads its value then adds arg0*8); using &D_800D7B00 as a base costs ~900 points. (2) func_800ABFF0 fills a 16-byte struct {s16,s16,s32,s32,s32}; declaring one struct + two leading dummy s32 locals gives exact frame -0x60, struct at 0x48, and all stack offsets. (3) temp_a0 = D_80129604 + sp54 as a separate local fixes func_800A9F9C argument load order. (4) This code is ido-5.3 -O2/-O3 -mips2, not the project's -O1 -mips1 (identical C: 440 vs 12876). Best -O2 score 440 (97.3%): only 24 register-alloc rows + 5 reordered remain, all around the two callback sites (target callback pointer v1 / offset a0; ours pointer v0 / offset v1) and one beql delay slot (target loads arg0 from 0x60($sp), ours stores ptr[4]=0). Tried and failed to change register allocation: u32 fn, void (*fn)(void*), separate fn1/fn2 locals, function-pointer array declarations, off local in three declaration positions, -O3 (identical to -O2). ido-7.1 far worse; ido-6.0/5.2/4.1 unavailable. Saved global type D_800D7B00=s32*. Flag change cannot be suggested until exact under -O2.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795937363.2478359,
+  "score_before": 14831,
+  "score_after": 12876,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:93075caa6e6eb4f6221e4bfa5a55764f25ab7666f96b17c3c59ac7eb5b372ede"
+ },
+ {
+  "function": "func_800AA14C",
+  "text": "Profile probe: this saved C scores 440 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (106 functions of this project were built with it), 12876 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796102652.9903948,
+  "score_before": 12876,
+  "score_after": 440
+ },
+ {
+  "function": "func_800AA14C",
+  "text": "Profile probe: this saved C scores 2776 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (106 functions of this project were built with it), 11982 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796493224.868181,
+  "score_before": 11982,
+  "score_after": 2776
+ },
+ {
+  "function": "func_800AA14C",
+  "text": "Profile probe: this saved C scores 2776 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (107 functions of this project were built with it), 11982 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796605635.423313,
+  "score_before": 11982,
+  "score_after": 2776
+ },
+ {
+  "function": "func_800AA14C",
+  "text": "Profile probe: this saved C scores 2736 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (111 functions of this project were built with it), 11487 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796608890.861645,
+  "score_before": 11487,
+  "score_after": 2736
+ },
+ {
+  "function": "func_800AA14C",
+  "text": "Profile probe: this saved C scores 2386 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (111 functions of this project were built with it), 11417 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797253244.2728992,
+  "score_before": 11417,
+  "score_after": 2386
+ },
+ {
+  "function": "func_800AA14C",
+  "text": "Releasing with a reason: the best C (score 440 under ido-5.3 -O2 -mips2, 97.3%) is an m2c-style source, and its remaining diffs are register allocation plus one reorder (beql / lw $t9,0x60($sp)). Its own-profile score is 11037, so a compile_and_diff under the function's own settings cannot show it; the -O2 -mips2 profile is the only route. The index-local rewrite under the same profile scored 7144 (worse). Next step: under -O2 -mips2 only, reorder the `*(s32 *)(ptr+4)=0` store relative to the fn calls in the 440 C, then try_compiler for each variant. Exact result there needs suggest(compiler, flags, source) to save.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797300409.174904,
+  "score_before": 17852,
+  "score_after": 17852,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:93075caa6e6eb4f6221e4bfa5a55764f25ab7666f96b17c3c59ac7eb5b372ede"
+ },
+ {
+  "function": "func_800AA14C",
+  "text": "Profile probe: this saved C scores 2025 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (111 functions of this project were built with it), 11037 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797301002.400645,
+  "score_before": 11037,
+  "score_after": 2025
+ },
+ {
+  "function": "func_800AA14C",
+  "text": "Profile probe: this saved C scores 2383 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (112 functions of this project were built with it), 11027 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797301908.313525,
+  "score_before": 11027,
+  "score_after": 2383
+ },
+ {
+  "function": "func_800AA14C",
+  "text": "Releasing now: the remaining gap is a stack-frame/liveness problem (target frame 0x60 keeps arg0 spilled at 0x60($sp); every variant I tried gives 0x58, best 1205 under ido-5.3 -O2 -mips2). Further single-compile tweaks did not move the frame. Restore saved_best (11027) before the next agent continues. Next step: add an 8-byte local that stays live across the calls (so arg0 is spilled to the top slot) and retune the struct offset (target struct at 0x48, sp44 at 0x54).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797327870.155844,
+  "score_before": 17852,
+  "score_after": 13682,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:93075caa6e6eb4f6221e4bfa5a55764f25ab7666f96b17c3c59ac7eb5b372ede"
+ },
+ {
+  "function": "func_800AA14C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session. Under ido-5.3 -O2 -mips2 (try_compiler), the saved C scores 440 (97.3%). The remaining diff is register allocation plus one reorder. The target has `lw $t9, 0x60($sp)` as the beql delay slot before `jalr $v0` in the second `fn` callback. Tried: changing the second-branch callback argument from `sp44` (uninitialised) to `*(s32 *)((u8 *)D_800D7B00 + sp30 + 4)`. That scored 2500 (worse), so reject it. Next step: find what value the target loads from 0x60($sp) into $t9 before that jalr. It is likely a spilled local that is live across the callback, so the next agent should introduce a local assigned before the first fn call and read back in the else branch.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797337408.62094,
+  "score_before": 10029,
+  "score_after": 10029
+ },
+ {
+  "function": "func_800AA14C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, a clean rewrite scores 483 (97.1%). Structure now matches: early NULL return, func_800ABFF0 takes 3 args (base, &sp, 0x10), and the branch order is right. Remaining diff is the stack frame: target frame is 0x60 with UnkInfo sp at 0x48..0x58 and arg0 spilled at 0x60($sp). Mine is 0x58 with sp at 0x44. Adding two s32 dummy locals before sp gave 477 but did not move sp up. Tried and not helpful: the 4-arg func_800ABFF0 prototype (wrong), and an inverted early-return guard from a reformatted one-liner. Next step: find a local layout that places sp at 0x48 with an extra 8 bytes below it, for example a second struct or array local after sp, rather than scalar dummies.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797338435.534991,
+  "score_before": 10029,
+  "score_after": 10029
+ },
+ {
+  "function": "func_800AA14C",
+  "text": "Not matched. Cleaned rewrite under the function's own profile: 13101, then 13096 after reordering locals. Saved best is 11027, so start from saved_best, not these. Remaining diff is structural: target frame is 0x60 (ours 0x48), the UnkInfo sp sits at a different offset, and the func_800ABFF0 call (base, &sp, 0x10) has the wrong arguments/order relative to the target (target sets a2=0x10 directly, we pass the address via a1). The bounds check also uses the D_80129608 address first in the target.\nNext step: restore saved_best, then establish the func_800ABFF0 prototype from its callers before tuning anything else; the frame size should follow from that.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797416527.035276,
+  "score_before": 13682,
+  "score_after": 13096,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:93075caa6e6eb4f6221e4bfa5a55764f25ab7666f96b17c3c59ac7eb5b372ede"
+ },
+ {
+  "function": "func_800AA14C",
+  "text": "Not matched. Clean rewrite (UnkInfo sp, void(**)(void*) callback casts, early NULL return) scores 14078 at revision c5069a479a5c9962c9c6, worse than saved best 11027. Cannot get closer in this pass: the target frame is 0x60 and ours is 0x40, so the sp/arg layout is wrong and registers follow from it. Next step: restore saved_best, then add stack locals until the frame is 0x60 before touching register choice.\nclean rewrite with UnkInfo sp, void(**)(void*) callback casts, early NULL return\nscore 14078 (worse than saved best 11027); frame 0x40 vs target 0x60",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797417455.5814779,
+  "score_before": 13096,
+  "score_after": 13096,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:93075caa6e6eb4f6221e4bfa5a55764f25ab7666f96b17c3c59ac7eb5b372ede"
+ },
+ {
+  "function": "func_800AA14C",
+  "text": "Not matched. Clean rewrite (typed callback arrays D_800D7B08/D_800D7B3C as void(*[])(void*), D_800D7B70 as s32[], D_80129600 as u8[], func_800ABFF0 taking 4 args) scores 12677 at revision b6c34373de4f94387d2a, worse than saved best 11027. Target frame is 0x60 (ours 0x40) with $ra saved at 0x24($sp), so every stack slot and register is shifted. Next step: restore saved_best, then find the extra stack locals giving frame 0x60 before touching registers. The callee func_800ABFF0 prototype (4 args in the current candidate) should be checked against its callers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797418379.86586,
+  "score_before": 13096,
+  "score_after": 12677,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:93075caa6e6eb4f6221e4bfa5a55764f25ab7666f96b17c3c59ac7eb5b372ede"
+ },
+ {
+  "function": "func_800AA14C",
+  "text": "Profile probe: this saved C scores 2383 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (113 functions of this project were built with it), 11027 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797581361.250622,
+  "score_before": 11027,
+  "score_after": 2383
+ },
+ {
+  "function": "func_800AA14C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips2 (the recorded profile) the 3-arg func_800ABFF0 version scores 440 (97.3%), no exact match; under the function's own profile the saved best is 11027. Its first real mismatch is in the callback section: target loads the function pointer with `lh $a0,0x48($sp)` and computes the table address in $a0 (ours uses $v1/$v0), and the target's `beql $v0,$zero` path reloads `lw $t9,0x60($sp)` where ours does `sw $zero,4($s0)`. Target frame is 0x60; the 0x60 reload suggests a stack-passed argument or a second local that the C does not model. Also the caller prototype disagrees (caller uses 4 args for func_800ABFF0, the selected definition has 3). Next step: settle func_800ABFF0's real arity from its callers before tuning register order; then try a version where the `fn` pointer is loaded through a single `sp.f0*4` temp shared by both callback branches.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797699892.578376,
+  "score_before": 10029,
+  "score_after": 10029
+ },
+ {
+  "function": "func_800AA14C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 a clean rewrite with the 3-arg func_800ABFF0(s32,s32,s32) prototype scores 693-696 (95.8%), no match. A 4-arg prototype does not compile. Remaining diff: target frame is 0x60 (ours 0x58), target schedules the lui for D_80129600 after the sll, and the sp struct sits at 0x48 (ours 0x44). An unused s32 dummy local does not change the frame. Next step: add 8 bytes of live locals (keep sp44/sp30 live across the calls) so the frame becomes 0x60, then recheck the sp offsets before changing expression order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797705123.940763,
+  "score_before": 10029,
+  "score_after": 10029
+ },
+ {
+  "function": "func_800AA14C",
+  "text": "No match. Under the -O2 -mips2 profile (try_compiler, ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the draft with the 3-arg func_800ABFF0(s32,s32,s32) prototype scores 440 (97.3%), the best seen. Remaining diff is register allocation: target loads sp.f0 into $a0 (lh $a0,0x48($sp)) and builds the table addresses through $v1, ours loads into $v1 and uses $v0 as the base. There is also one reordering: the target reloads the fn pointer (lw $t9,0x60($sp)) before the jalr in the sp30 branch, ours emits sw $zero,4($s0) there. Under the function's own -O1 profile this source scores 12876 (saved best 11027), so do not use it there. Why not closer now: the remaining differences are register choices that follow from how IDO allocates the sp.f0 temp and the address bases, and the one reorder is in the callback tail; I did not find a source edit that moves them without changing the call structure. Next step: at -O2 -mips2, try swapping the two `fn = *(...)` loads in the tail (D_800D7B08 vs D_800D7B3C), then try `temp_a0` as a register-declared local.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797706124.18947,
+  "score_before": 12677,
+  "score_after": 12677,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:93075caa6e6eb4f6221e4bfa5a55764f25ab7666f96b17c3c59ac7eb5b372ede"
+ },
+ {
+  "function": "func_800AA14C",
+  "text": "Not matched. My clean rewrite (3-arg func_800ABFF0 prototype, UnkInfo at sp+0x48, arrays D_800D7B08/3C/70 indexed by sp.f0) scored 13894 under the function's own profile, worse than the saved best 11027. The target frame is 0x60; the candidate's is 0x40, so the spill of arg0 to 0x60 and the struct/array access shape are both wrong. Also the 4-arg func_800ABFF0 prototype in the saved -O2 score-440 candidate disagrees with the 3-arg matched definition; the 3-arg form looks right (target does move $a3,$a0 and keeps arg0 in its home slot). Next step: start from saved_best and fix the prototype and frame size first (arg0 home slot at 0x60, sp at 0x48), before tuning registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797770105.129408,
+  "score_before": 12677,
+  "score_after": 12677,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:93075caa6e6eb4f6221e4bfa5a55764f25ab7666f96b17c3c59ac7eb5b372ede"
+ },
+ {
+  "function": "func_800AA14C",
+  "text": "Not matched. Two profiles measured. Under the function's own profile, the best C I could get scores 13294 (saved best 11027). Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the same source family scores 690 (95.8%); that is the closest so far. The -O2 gain comes from calling func_800ABFF0 with 4 args: func_800ABFF0(*(s32*)D_80129600 + arg0*0x10 + 8, (s32)&sp, 0x10, arg0), with the 4-arg prototype. Remaining -O2 diff: UnkInfo sp sits at 0x40($sp) in ours but 0x48($sp) in the target, in a 0x60 frame, so every sp.* load is off by 8 and the registers follow from that. Adding a dummy s32 array before or after sp did not move it. Next step: under -O2, keep the 4-arg call and get sp to 0x48 (try declaring sp44/sp30 before sp, or a second struct), then compile under the -O2 profile before touching registers. Confirm the 4th argument is arg0 by checking the callers of func_800ABFF0.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797774660.282483,
+  "score_before": 12677,
+  "score_after": 12677,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:93075caa6e6eb4f6221e4bfa5a55764f25ab7666f96b17c3c59ac7eb5b372ede"
+ },
+ {
+  "function": "func_800AA14C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (claude-haiku-5-5-3). Under ido-5.3 -O2 -mips2 the cleaned draft (the first block of the candidate, with `func_800ABFF0(s32, s32, s32, s32)` called as `func_800ABFF0(*(s32 *)D_80129600 + arg0 * 0x10 + 8, (s32)&sp, 0x10, arg0)`) scores 1590 (90.3%). The frame is 0x60 and matches. What remains is almost all register allocation (102 regalloc rows): target loads D_80129600 into $t8 and uses $t7 for arg0<<4, we use $t7 for the global and $t9 for the shift. Moving `ptr` first in the local declarations made it worse (1843, frame 0x58), so keep the original declaration order (dummy1, temp_a0, sp, sp44, sp30, fn, ptr). Under the function's own profile the saved best is still 11027. Next step: at -O2 -mips2, try writing the pointer load as a separate local (`s32 base = *(s32 *)D_80129600;`) so IDO allocates it before the shift, then compare the register rows.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797775777.002985,
+  "score_before": 10029,
+  "score_after": 10029
+ },
+ {
+  "function": "func_800AA14C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No match. Best under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: score 440 (97.3%), with 4-arg prototype func_800ABFF0(s32,s32,s32,s32) called as func_800ABFF0((arg0*0x10)+D_80129600+8, (s32)&sp, 0x10, arg0). Its remaining diff is register-only (lh of sp.f0 goes to $a0 in the target and $v1 in mine, and the `move $a0,$t0` before each jalr). Tried and worse: passing arg0 as the fn argument in the sp30 branch (2221). That forced arg0 into $s1 and added extra saves. Next step: keep the 440 C as-is and permute the local declarations (UnkInfo sp before temp_a0) to see if the sp.f0 load moves to $a0.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797880419.387721,
+  "score_before": 10029,
+  "score_after": 10029
+ },
+ {
+  "function": "func_800AA14C",
+  "text": "No match. Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the clean draft with the 4-arg call func_800ABFF0((arg0*0x10)+D_80129600+8, (s32)&sp, 0x10, arg0) reproduces 440 (97.3%): 24 regalloc, 5 reordered. (1) Register: target loads sp.f0 as `lh $a0,0x48($sp)` and computes the fn-table index in $t0 (move $a0,$t0 before jalr); mine loads into $v1 and jalr $v0. (2) Second callback arm: target reloads 0x60($sp) (`lw $t9`) before the beql; mine emits `sw $zero,4($s0)` there. Tried: reordering locals (declaration order) at -O2 -mips2: worse, 477 (97.1%); a named sp.f0 index temp: unchanged (440). The clean draft under the function's own -O1 profile scores 13817 (15.7%), not useful. Next step: keep the 440 draft and try `s32 idx = arg0 * 8` as the last local so IDO keeps arg0 dead and loads sp.f0 into $a0; then check the reload ordering.\nclean draft with 4-arg func_800ABFF0 call; reordered locals (477, worse); named sp.f0 temp (440, unchanged)\n440 (97.3%): 24 regalloc, 5 reordered; lh target register and reloaded 0x60($sp) in second callback arm differ",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797891332.757775,
+  "score_before": 12677,
+  "score_after": 12677,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:93075caa6e6eb4f6221e4bfa5a55764f25ab7666f96b17c3c59ac7eb5b372ede"
+ },
+ {
+  "function": "func_800AA14C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session (claude-haiku-5-5-5): under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, the 3-argument call func_800ABFF0((arg0*0x10)+D_80129600+8, (s32)&sp, 0x10) with a `dummy1` s32 local (and no 4th arg) scores 541 (96.7%). The 4-arg form in the saved draft scores 2304 (86%), so keep the 3-arg prototype. Remaining diff is the frame layout: target frame 0x60, struct sp at 0x48 (lh sp.f0 at 0x48, sp.f8 at 0x50, sp.fC at 0x54, a3 spill at 0x60). In the 541 version the struct sits at 0x4c, so every struct load is 4 bytes high, and the register differences follow from that. Removing dummy1 gives 551 with frame 0x58 (wrong). Declaring UnkInfo sp first gives 541 with the struct at 0x50 (wrong direction).\nTried and not helpful: explicit 4-arg call; removing dummy1 alone.\nNext step: keep the 541 draft and find a local that sits 4 bytes below sp in the frame (for example an s32 or a second struct-sized local declared after sp) so sp lands at 0x48 while the frame stays 0x60; then fix the register choices (lh target $a0 vs mine $v1).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797892331.459563,
+  "score_before": 10029,
+  "score_after": 10029
+ },
+ {
+  "function": "func_800AA14C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the closer-attempt C (the one in the brief, with sp44 declared uninitialised and passed to fn(sp44)) scores 440 (97.3%), not a match. Verified with try_compiler this session. Remaining real difference: target has `lw $t9, 0x60($sp)` in the beql delay slot before `jalr $v0` in the second-callback branch (the one that calls fn with an argument); mine has `sw $zero, 4($s0)` there. 0x60 is above this 0x60 frame, so the target reads an incoming/uninitialised slot that my source does not reproduce. Everything else is register allocation that follows from that. Next step: find a source expression for the second callback's argument that makes IDO load it from the stack (try replacing ((void (*)(s32))fn)(sp44) with a call whose argument is an uninitialised s32 local declared last), then re-check the register rows.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797898308.385459,
+  "score_before": 10029,
+  "score_after": 10029
+ },
+ {
+  "function": "func_800AA14C",
+  "text": "Session (claude-haiku-5-5-3, low effort): no match. Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (via try_compiler): handoff draft 2383; early `if (arg0 < 0 || arg0 >= D_80129608) return NULL;` 1470; func_800ABFF0 as a 3-arg prototype `(s32,s32,s32)` called `(arg0*0x10 + base + 8, &sp, 0x10)` 1379 (91.6%). The handoff's 4-arg prototype was wrong. Remaining first mismatch: frame (target addiu $sp,-0x60; ours -0x58), so one more 8-byte local is needed, and the target spills arg0 at 0x60. Under the function's own -O1 profile the same source scored 11952, worse than saved best 11027. Next step: under -O2 -mips2 add one more s32 local ahead of `sp` to reach frame 0x60, then fix sp-relative offsets (target sp at 0x48, ours 0x44), then registers. Stopping here for this session because of the low effort budget.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797899332.938782,
+  "score_before": 12677,
+  "score_after": 11952,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:93075caa6e6eb4f6221e4bfa5a55764f25ab7666f96b17c3c59ac7eb5b372ede"
+ },
+ {
+  "function": "func_800AA14C",
+  "text": "Not matched this session (claude-haiku-5-5). Fresh rewrites scored 14642, 14637 and 14632 (padding locals), all worse than saved_best 11027. The saved candidate C is invalid (void-return with a value, bad *(s32*)D_80129600 cast), so do not start from it. Facts from the asm: the target frame is 0x60; UnkInfo sp sits at sp+0x48 (f0 lh 0x48, f2 lh 0x4a, f4 0x4c, f8 0x50, fC 0x54); the arg is spilled at 0x60($sp). Adding scalar dummy locals or an s32 pad[8] changes the frame size (0x50, then 0x70) but does not put sp at 0x48, so locals are allocated in the wrong order. Next step: find a local order that puts UnkInfo sp at the lowest slot, then fix register choices.\nfresh rewrite with UnkInfo sp local and explicit fn-pointer dispatch under the default profile; dummy scalar locals and an s32 pad[8] array\nscores 14642, 14637, 14632; frame size moved with padding but sp did not land at 0x48",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797900298.321106,
+  "score_before": 11952,
+  "score_after": 11952,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:93075caa6e6eb4f6221e4bfa5a55764f25ab7666f96b17c3c59ac7eb5b372ede"
+ },
+ {
+  "function": "func_800AA14C",
+  "text": "Profile probe: this saved C scores 440 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), 11027 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1797943465.087583,
+  "score_before": 11027,
+  "score_after": 440
  }
 ]
