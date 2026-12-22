@@ -1197,14 +1197,6 @@
   "score_after": 280
  },
  {
-  "function": "func_800C1340",
-  "text": "Profile probe: this saved C scores 7291 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (56 functions of this project were built with it), 12001 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795725202.589195,
-  "score_before": 12001,
-  "score_after": 7291
- },
- {
   "function": "func_8006E724",
   "text": "Profile probe: this saved C scores 4533 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (56 functions of this project were built with it), 6736 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -7633,14 +7625,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:2351232e8295ae13d40ee1f07233003c404431bcc2f68dc5e255ea6a3a4722df:06dc120c61155e3f271ca48f6a001e21533eb5a15b5b7509292ff7040309bd3f"
  },
  {
-  "function": "func_800C1340",
-  "text": "[Released without compiling it once; notes not checked by a compile.] IDO IPA private-ABI helper from SDK alAdpcmPull: params in s0-s6 (caller sets $s6=$a0 in jal delay slot), helper spills s3/s5 into CALLER-owned stack slots (0x2C/0x28 from new sp = old sp +0x14/+0x10) and never restores them. Isolated C cannot reproduce the private ABI; best score 5998 (m2c draft with fake 'saved_reg_sN' locals). Compiler probes: -O1 -mips2 5393, -O2 -mips2 7291, -O3 -mips2 7526, ido-7.1 -O2 -mips2 7526, -g 7253. find_similar: none. Proposed set_aside_sdk with evidence.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795914977.395778,
-  "score_before": 5393,
-  "score_after": 5393
- },
- {
   "function": "func_800C2DA0",
   "text": "Best C (score 3625 with ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul; ~17075 under project -O1 -mips1). Key fixes over the m2c draft: D_800DA780 is `extern u8 *D_800DA780[2];` (pointer array, data 0x8012CF60/0x8012CFD8), PI register is `volatile u32 *pi = (volatile u32 *)0xA4600010;` with `u32 st; while ((st = *pi) & 3) {}`, idx loaded after the loop, MMIO externs are plain s32 (NOT volatile - volatile adds addiu and scores 3985), final store is word `*(s32 *)((u32)&D_A0000000 | arg1 | *(s32 *)(arg0+0xC)) = arg2;`, no `addr` temp (target loads 0xC(a0) in the beql delay slot).\nRemaining diffs: target has `move $a3,$a1` at top (arg1 homed to a3, a1 reused as rec), `bnez $v0` with `move $a1,$v1` in delay slot (ours `bnel` + duplicated lbu), and four `lui %hi` MMIO bases hoisted into t2/t4/t6/t8 (ours uses $at lazily). Flipping if-branches to `if (idx != 0)` is worse (3720). `register s32 arg1` no change. -O1 -mips2 = 14245 (stack spills), -O2 -g = 14590. Target profile looks like ido-5.3 -O2 -mips2; compiler_map has no range here. 99%-similar func_800C2F00 likely shares profile.",
   "by": "opencode-hy4-flash-free-1",
@@ -9652,14 +9636,6 @@
   "score_after": 3450
  },
  {
-  "function": "func_800C1340",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 6746 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 13161 under its own settings (the saved C: 5998); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796077635.291689,
-  "score_before": 5998,
-  "score_after": 6746
- },
- {
   "function": "func_800C2DA0",
   "text": "Profile probe: this saved C scores 5085 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 13825 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -9986,14 +9962,6 @@
   "created_at": 1796493111.88957,
   "score_before": 4520,
   "score_after": 3550
- },
- {
-  "function": "func_800C1340",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 6746 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 13161 under its own settings (the saved C: 5253); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884903451",
-  "created_at": 1796493120.915966,
-  "score_before": 5253,
-  "score_after": 6746
  },
  {
   "function": "func_800B71E0",
@@ -28387,5 +28355,78 @@
   "score_before": 4307,
   "score_after": 4307,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0ebee80ca3db3586a3d7afc5f75ea734fa044fbf76ad6defb32aa87c56fefa18"
+ },
+ {
+  "function": "func_800C1340",
+  "text": "Profile probe: this saved C scores 7291 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (56 functions of this project were built with it), 12001 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795725202.589195,
+  "score_before": 12001,
+  "score_after": 7291
+ },
+ {
+  "function": "func_800C1340",
+  "text": "[Released without compiling it once; notes not checked by a compile.] IDO IPA private-ABI helper from SDK alAdpcmPull: params in s0-s6 (caller sets $s6=$a0 in jal delay slot), helper spills s3/s5 into CALLER-owned stack slots (0x2C/0x28 from new sp = old sp +0x14/+0x10) and never restores them. Isolated C cannot reproduce the private ABI; best score 5998 (m2c draft with fake 'saved_reg_sN' locals). Compiler probes: -O1 -mips2 5393, -O2 -mips2 7291, -O3 -mips2 7526, ido-7.1 -O2 -mips2 7526, -g 7253. find_similar: none. Proposed set_aside_sdk with evidence.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795914977.395778,
+  "score_before": 5393,
+  "score_after": 5393
+ },
+ {
+  "function": "func_800C1340",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 6746 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 13161 under its own settings (the saved C: 5998); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796077635.291689,
+  "score_before": 5998,
+  "score_after": 6746
+ },
+ {
+  "function": "func_800C1340",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 6746 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 13161 under its own settings (the saved C: 5253); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796493120.915966,
+  "score_before": 5253,
+  "score_after": 6746
+ },
+ {
+  "function": "func_800C1340",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 6746 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 13161 under its own settings (the saved C: 5153); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796608394.7282062,
+  "score_before": 5153,
+  "score_after": 6746
+ },
+ {
+  "function": "func_800C1340",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 6746 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 13161 under its own settings (the saved C: 4998); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797252591.618027,
+  "score_before": 4998,
+  "score_after": 6746
+ },
+ {
+  "function": "func_800C1340",
+  "text": "Not C: the body reads $s0, $s1, $s2, $s4, $s6 (and writes Gfx display-list words through $s0) but its prologue saves only $s3, $s5 and $ra. A C function must save every callee-saved register it uses, so these are caller-set register inputs. Callers are alAdpcmPull (3 jal sites, found by boundary evidence). Starts at 0x800C1340 with `addiu $sp,-0x18`; ends with `jr $ra` + `addiu $sp,0x18`. The m2c draft is unusable (no params, names only). Suggested: hand-written asm helper of alAdpcmPull; do not attempt C unless the caller's register convention is documented.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797299900.547338,
+  "score_before": 5153,
+  "score_after": 5153,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d49652781a703b3bef158673406ed94cd68bbe34e703e3aa31749b5c55b7f770"
+ },
+ {
+  "function": "func_800C1340",
+  "text": "Session (haiku-5-5-4): the body reads $s0, $s2, $s3, $s4, $s5 as inputs that the prologue never saves (it saves only $s3, $s5, $ra per the earlier note). It is a fragment of a larger routine (the display-list writer inside alAdpcmPull), not a standalone function. Any C that uses these registers must save them, so the body cannot match as written. Next step: boundary review of the real start (likely earlier than 0x800C1340) and whether this should be merged into alAdpcmPull's extent.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797327575.557525,
+  "score_before": 4998,
+  "score_after": 4998
+ },
+ {
+  "function": "func_800C1340",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 6746 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 13161 under its own settings (the saved C: 4858); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797641118.1302059,
+  "score_before": 4858,
+  "score_after": 6746
  }
 ]
