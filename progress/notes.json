@@ -7984,15 +7984,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:b496faf5251a3d1d4a789aa6f4d92a1768cf129d02d886e7f79207adf38f44aa"
  },
  {
-  "function": "func_800B2810",
-  "text": "Semantics of the machine draft were wrong; corrected in saved candidate 4e159ada6233c5f06203 (score 37424 under project default -O1; 18646 under ido-5.3 -O2 -mips1, 16976 under -O2 -mips2). Target writes 14 consecutive 8-byte Gfx-like commands. Correct expressions: E4000000 word uses (s32)((f32)(u32)arg3*arg5) added to arg7 (high 12 bits) and (s32)((f32)(u32)arg4*arg6) added to arg8 (low 12 bits); F1000000 word low = ((s32)(1024.0f/arg5)<<16)|((s32)(1024.0f/arg6)&0xFFFF). Draft's 2.1474836e9f constant and swapped float operands were wrong. Target is almost certainly IDO -O2 -mips1: frame -0x40 with a0-a3 spilled into caller's argument slots (0x40-0x4C(sp)), each command pointer materialized via `or aN,$v1,$zero` + `addiu $v1,$v1,8`, and IDO's long cfc1/ctc1 cvt.w.s s32-conversion (mips2 emits trunc.w.s, which target does not use). Remaining diff: candidate coalesces pointers into one cursor and uses `sw 8($v1)` displacement stores; byte loads are arg10-before-arg9; frame 0x30 (-O2) / 0x68 (-O1); float conversion uses shorter ori/xori rounding-mode path. Prior agent made 39 attempts without a match.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795978979.875763,
-  "score_before": 37424,
-  "score_after": 37424,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
- },
- {
   "function": "func_80082B6C",
   "text": "356-insn LZ/RLE decompressor, irreducible CFG (m2c gotos-only). Inherited best m2c draft score 69794 (30 locals, frame 0x58). Target frame 0x20, spills ONLY ipEnd/opEnd at 0xC/0x8, keeps ip in $t1 and op in $t0. Every fewer-local rewrite I tried made IDO spill ip/op instead of the ends (frame still 0x20, wrong slots) \u2014 score never improved. Blocker is IDO -O1 register allocation, not algorithm semantics (m2c arithmetic/control flow matches target instruction-for-instruction once slots are aligned). GCC is NOT the answer (no prologue). Next agent should investigate what source construct makes IDO favor the two end pointers for spilling \u2014 e.g. try explicit `register` hints, a 2-element local array for the ends, or restructuring copy loops into reducible while loops; search_repair_examples for 'spill' may help.",
   "by": "opencode-hy4-flash-free-1",
@@ -9000,14 +8991,6 @@
   "score_after": 6381
  },
  {
-  "function": "func_800B2810",
-  "text": "Profile probe: this saved C scores 16976 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 37424 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884903210",
-  "created_at": 1796493807.6546052,
-  "score_before": 37424,
-  "score_after": 16976
- },
- {
   "function": "func_800AD2FC",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 31163 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), the saved C scores 40277 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-12884903144",
@@ -9080,14 +9063,6 @@
   "score_after": 83685
  },
  {
-  "function": "func_800B2810",
-  "text": "Profile probe: this saved C scores 17266 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 37279 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884903210",
-  "created_at": 1796504018.1522748,
-  "score_before": 37279,
-  "score_after": 17266
- },
- {
   "function": "func_800C2240",
   "text": "Profile probe: this saved C scores 19931 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 58542 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-12884903461",
@@ -9142,14 +9117,6 @@
   "created_at": 1796505908.297159,
   "score_before": 98152,
   "score_after": 11422
- },
- {
-  "function": "func_800B2810",
-  "text": "Profile probe: this saved C scores 17688 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 37179 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884903210",
-  "created_at": 1796546046.2666,
-  "score_before": 37179,
-  "score_after": 17688
  },
  {
   "function": "func_800767C0",
@@ -41172,5 +41139,479 @@
   "created_at": 1797943790.610466,
   "score_before": 18745,
   "score_after": 2375
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Semantics of the machine draft were wrong; corrected in saved candidate 4e159ada6233c5f06203 (score 37424 under project default -O1; 18646 under ido-5.3 -O2 -mips1, 16976 under -O2 -mips2). Target writes 14 consecutive 8-byte Gfx-like commands. Correct expressions: E4000000 word uses (s32)((f32)(u32)arg3*arg5) added to arg7 (high 12 bits) and (s32)((f32)(u32)arg4*arg6) added to arg8 (low 12 bits); F1000000 word low = ((s32)(1024.0f/arg5)<<16)|((s32)(1024.0f/arg6)&0xFFFF). Draft's 2.1474836e9f constant and swapped float operands were wrong. Target is almost certainly IDO -O2 -mips1: frame -0x40 with a0-a3 spilled into caller's argument slots (0x40-0x4C(sp)), each command pointer materialized via `or aN,$v1,$zero` + `addiu $v1,$v1,8`, and IDO's long cfc1/ctc1 cvt.w.s s32-conversion (mips2 emits trunc.w.s, which target does not use). Remaining diff: candidate coalesces pointers into one cursor and uses `sw 8($v1)` displacement stores; byte loads are arg10-before-arg9; frame 0x30 (-O2) / 0x68 (-O1); float conversion uses shorter ori/xori rounding-mode path. Prior agent made 39 attempts without a match.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795978979.875763,
+  "score_before": 37424,
+  "score_after": 37424,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Profile probe: this saved C scores 16976 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 37424 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796493807.6546052,
+  "score_before": 37424,
+  "score_after": 16976
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Profile probe: this saved C scores 17266 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 37279 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796504018.1522748,
+  "score_before": 37279,
+  "score_after": 17266
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Profile probe: this saved C scores 17688 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 37179 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796546046.2666,
+  "score_before": 37179,
+  "score_after": 17688
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Profile probe: this saved C scores 17763 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 35449 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796605936.6444218,
+  "score_before": 35449,
+  "score_after": 17763
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Profile probe: this saved C scores 17623 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 35189 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796610121.96684,
+  "score_before": 35189,
+  "score_after": 17623
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Profile probe: this saved C scores 21362 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 34922 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797254089.2681549,
+  "score_before": 34922,
+  "score_after": 21362
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Profile probe: this saved C scores 19734 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 34399 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797301286.1509418,
+  "score_before": 34399,
+  "score_after": 19734
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Cannot get closer from here: my clean -O1 rewrite scores 37424, and search_flags gives at best 20164 (-O2 or -O3, -mips1), none exact. The saved best 34399 stays. The target has the IDO float-to-int FCSR idiom (cfc1/ctc1, andi 0x78) that none of the tried builds reproduce with this source. Next step: write the (u32)-cast float conversions and the per-command block shape for the -O2 profile, then compare with compile_and_diff under -O2 -mips1 before any expression tuning. Do not use the permuted candidate.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797301629.202459,
+  "score_before": 37424,
+  "score_after": 37424,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me this session; released to free the claim. Saved best 34399 under the function's own -O1 profile. The inherited -O2 -mips2 variant scores 16976 and the -O3 variant 19734, neither exact. Target has the IDO float-to-int FCSR idiom (cfc1/ctc1, andi 0x78) and a per-command display-list block shape. The recorded C is a machine-style rewrite with many g_N temporaries; a cleaner rewrite keyed to the display-list command order is the next step.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797328456.203181,
+  "score_before": 34399,
+  "score_after": 34399
+ },
+ {
+  "function": "func_800B2810",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the profile in the notes), the recorded C scores 16976. Changing the float-to-int casts to (u32) and computing them into s32 temporaries (fx = (u32)((f32)(u32)arg3 * arg5); fx = (u32)(1024.0f / arg5); etc.) gives 3566 (89.4%). This is not exact. Remaining differences: target frame is 0x40 (ours 0x38); the target bumps the output pointer per record (addiu $a1,$v0,8 / addiu $t2,$a1,8) and keeps the arg1 stack slots at 0x40+. Target also has an extra lbu of arg2+0xF and an extra record-store structure. Next step: write the record stores as p = arg0++ style pointer bumps (see share_knowledge #12884902349) so the pointer-bump shape matches, then re-check the FCSR idiom count (target has 12 cfc1/ctc1 pairs).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797340193.018537,
+  "score_before": 34239,
+  "score_after": 34239
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Session 2026-12-15 (haiku-5-5-4). Results: (1) The 3566 variant (u32 float-to-int casts, s32 temporaries, explicit arg2->m14/arg2->mF field reads) under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul scores 3566 (89.4%), not exact. Structural diffs remain: target frame 0x40 (ours 0x38), target loads the FA color bytes from the stack in a different order, and target keeps one running pointer in $v0/$a1/$v1 with separate addiu +8 bumps. (2) A single running pointer (`p->hi=...; p->lo=...; p++;` with no block-scoped GfxRec *g) under the function's own profile scored 36462 (worse than saved 34239): it reads *arg0 through a stack slot ~34 times. Do not reuse that form. Next step: keep the 3566 source and change only the FA/color-byte expression order (load arg9..arg12 into locals before the first store), then check whether frame 0x40 comes from an extra s32 local for the func_800B1B64 result.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797341573.131332,
+  "score_before": 37424,
+  "score_after": 36462,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Not matched. Best under -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul is the (u32)-cast fx/fy variant at 3566 (89.4%), re-measured this session. Remaining diff there: target frame 0x40 with incoming a0-a3 homes at 0x40-0x4c (ours 0x38), so every stack-arg offset (arg9..arg12 at 0x67/0x6b/0x6f/0x73 in target) is shifted, and p stays in $v0 with p+8 via addiu $a1. Under the function's own profile the current candidate (rev 184c34a87b50484d7763) scores 36810, worse than saved best 34239 (rev 6dedb60100365c31f498); saved best kept. Why it can't get closer now: the frame-size gap needs a local or an address-taken arg that I could not find without restructuring the whole display-list builder, and the three compiles this session did not move the diff. Next step: under -O2 -mips2, force a frame of 0x40 by adding one s32 local live across the func_800B1B64 call, then re-run try_compiler with the 3566 source.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797383915.551869,
+  "score_before": 36462,
+  "score_after": 36462,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Tried the saved 2996 variant under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: 2996 (91.1%), not a match. Remaining diffs: target frame is 0x40 (ours 0x38). The target spills all four args and reads the color bytes (arg9..arg12) from the stack in a different order. It also keeps the GfxRec pointer chain in $v0/$a1/$t2 and does not reuse $v1 for the next cell. Next step: make the arg spill order and frame size match first (e.g. an extra dummy local to reach 0x40), then re-derive the pointer chain. Per-cell temporaries cause most of the register diffs.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797386327.472753,
+  "score_before": 33783,
+  "score_after": 33783
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Display-list writer, 338 target insns, frame 0x40 with $a0-$a3 spilled at 0x40-0x4c and $ra at 0x14. Under the project profile (ido-5.3 -O1 -mips1) the straight-line 'g=p; p++; g->hi=..; g->lo=..' versions score 36910 and 38032 (about 0% match): the compiler keeps the pointer in stack slots. Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the first version (p[0].hi/lo, then one GfxRec *g = p++ block per record) scores 2996 (91.1%) with frame 0x38 vs target 0x40. Remaining diffs there: target keeps $v0 as the GfxRec pointer (lw $v0,($a0)), uses sw hi/lo on $v0 then addiu $a1,$v0,8, and reads the color bytes arg9..arg12 from the stack in a different order. Next step: under -O2, add one 8-byte local (to move the frame from 0x38 to 0x40) and try the spill order of arg9..arg12 before changing the record writes.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797387438.342005,
+  "score_before": 36462,
+  "score_after": 36462,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Not matched. I recompiled the straight-line display-list writer (p[0]/p[1] setup, then g=p++ field stores, GfxRec stores) under the project profile (-O1 -mips1). It scores 37172, worse than the saved best of 33783. The compiler keeps the pointer and arguments in stack slots (lw/sw at 0x3c/0x40($sp) x40+), and the target does not. The only good score is 2996 under -O2 -mips2, which the earlier handoff reports but which is not this function's profile. Next step: check whether the target frame (0x40, args spilled at 0x40-0x4c, $ra at 0x14) matches the -O2 -mips2 result. If it does, look for the pointer-chain form that keeps GfxRec in $v0/$a1, not the stack.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797387879.223515,
+  "score_before": 36462,
+  "score_after": 36462,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Re-checked the saved -O2 -mips2 C under ido-5.3 with try_compiler: score 2996 (91.1%), not a match. Frame is -0x40 in target versus -0x38 here, and the target keeps the running pointer in $v0/$a1 with extra addiu bumps (addiu $a1,$v0,8; addiu $v1,$t2,8), which the straight-line p++ form does not reproduce. Under the project profile (-O1 -mips1) scores stay around 33-37k. Next step: try an explicit cursor (u32 *q = (u32 *)p, bump q += 2 per record) under -O2 to get the extra local that makes the frame 0x40.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797417254.45504,
+  "score_before": 33783,
+  "score_after": 33783
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Not matched. Under the project profile (-O1 -mips1) the straight-line C scores 36910; the saved best 33783 is unchanged. Under ido-5.3 -O2 -mips2 the same C scores 2996 (91.1%). Target frame is 0x40 with args at 0x40..0x4c($sp); the -O1 build spills the pointer and args to 0x70 and reloads them, so the frame and spill structure differ, not just registers. Next step: check whether the target was built with -O2 at all (the -O2 score is much closer), then, under -O2, write the running pointer as `p = arg0++`-style so $v0/$a1 carry it with addiu bumps and check if frame becomes 0x40.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797418314.761482,
+  "score_before": 36462,
+  "score_after": 36462,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Compiled once this session. Under the project profile (-O1 -mips1) the straight-line C scores 36910 (0% match), worse than saved best 33783. Its frame is -0x70 with arg spills, while the target frame is -0x40 with no spills: the target shape matches the -O2 -mips2 build, not -O1. Handoff notes say that build scores 2996 (91.1%). Next step: confirm the unit's real optimization level (try_compiler with -O2 -mips2 on the straight-line C), and only then work the remaining operand/register diffs.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797419304.083916,
+  "score_before": 36462,
+  "score_after": 36462,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Profile probe: this saved C scores 20292 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 34239 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797385821.369361,
+  "score_before": 34239,
+  "score_after": 20292
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Profile probe: this saved C scores 20292 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 33783 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797599450.515754,
+  "score_before": 33783,
+  "score_after": 20292
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Not matched. Best measured result is the -O2 -mips2 profile C (ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul): score 2843 (91.6%), reproduced this session. Target frame is 0x40 with a0-a3 spills at 0x40(sp); that C gives 0x38, so the target keeps about 8 more bytes of locals live across the jal. Target loads arg9..arg12 from 0x67/0x6b/0x6f/0x73 with shifts 0x18/0x10/8/0. Tried: swapping p[0] store order (no change); a shared `GfxRec *g` pointer across all records (10972, worse); the default-profile C with a second pointer (36955, worse, frame 0x68). Next step: under the -O2 profile, keep the 2843 C and add one saved pointer temp that lives across the call to reproduce the 0x1c/0x3c spill pair, then reorder the arg9..arg12 shift expression to match 0x18/0x10/8/0.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797599601.021568,
+  "score_before": 36462,
+  "score_after": 36462,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best is the -O2 -mips2 C from the claim (score 2843 under ido-5.3 -O2 -mips2, frame 0x38 vs target 0x40). Tried this session: (1) same C, hi/lo order variants: a version that stores GfxRec *g = p++ with hi before lo and the DE call moved to a separate statement scored 7692 (frame 0x30), worse. Target keeps 8 more bytes of locals: spills at 0x1c (saved pointer, reloaded after jal) and 0x3c (next-pointer), arg9..12 loaded from 0x67/0x6b/0x6f/0x73. Next step: find which extra 8-byte local is live across the jal (e.g. a GfxRec pointer or a s32 declared and used after the call) and add it to the 2843 C; do not keep reordering the stores.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797599700.861169,
+  "score_before": 33628,
+  "score_after": 33628
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Not matched. Under its own profile (-O1 -mips1) the brief C scores 36955, worse than saved best 33623. Under -O2 -mips2 it scores 2843 (91.6%), frame 0x38 vs target 0x40. Target keeps two pointers live across the jal to func_800B1B64 (saved at 0x1c(sp) and 0x3c(sp)); mine keeps one. Target loads arg9..arg12 from 0x67/0x6b/0x6f/0x73; mine loads from 0x63/0x5f/0x67/0x6b, so the byte-arg stack offsets differ by 4. Next step: under the -O2 -mips2 profile, make a second pointer live across the call (store the next record pointer in its own variable) and fix the byte-arg offsets via the prototype.\nido-5.3 -O2 -mips2 profile, brief C with per-record GfxRec *g = p++ blocks\nscore 2843 under -O2 -mips2; 36955 under own -O1 profile",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797600544.253311,
+  "score_before": 36462,
+  "score_after": 36462,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Not matched. Best at -O2 -mips2 is 2843 (frame 0x30 vs target 0x40). Tried: records via p-> then p++ (12699, worse); extra unused GfxRec* local (still 2843). Project -O1 -mips1 gives 36955 on the current candidate. Target spills a0-a3 at 0x40-0x4c and keeps two pointers across the jal (0x1c, 0x3c). Next step: find a source that spills all four arg registers and builds the records through v0+8 / v1+8 before the jal.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797600668.647813,
+  "score_before": 36462,
+  "score_after": 36462,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Not matched. Best under the project profile (-O1 -mips1) is 32414 (saved best), from a version that declares `register GfxRec *p = (GfxRec *)*arg0;` once and writes each record with p->hi / p->lo followed by p++, instead of block-scoped g temporaries. Target frame is 0x40 and it spills a0-a3 to 0x40..0x4c; ours is 0x38 and reloads arg2/p from the stack (lw 0x38($sp) x6). Tried: keeping arg2 as u8* with *(s32*)(arg2+0x14) reads (32424, worse). The -O2 -mips2 score of 2843 is not the project profile. Next step: make the frame 0x40 by adding a local the target keeps live across the jal to func_800B1B64, then fix the byte-arg offsets (target loads arg9..12 from 0x67/0x6b/0x6f/0x73).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797601488.940576,
+  "score_before": 36462,
+  "score_after": 32414,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Not matched (claude-haiku-5-5-3). Best under -O1 -mips1 remains 32414 (candidate 57fc8393459157a1beb4). Tried: try_local_repairs families spill_normalization and stack_padding (no applicable untried repairs); (void)&arg1..&arg4 address-taking to force home-slot spills (no effect, frame still 0x38, revision 8c406c77eb06bbef03fe). Target frame is 0x40 with a0..a3 stored at 0x40..0x4c, and it reads 'lw $v0,($a0)' straight from a0 then bumps v0+8; ours spills a0 to 0x38 and reloads it. Why stopping: the frame/spill layout is not changed by the local edits I tried; the remaining difference is structural. Next step: find a source where the pointer from *arg0 lives in a call-crossing register and the four arg home slots come from the call, or check the -O2 -mips2 variant (score 2843) in history under its own profile.\ntry_local_repairs spill_normalization, stack_padding; (void)&arg1..&arg4 address-taking\nno score change, still 32414 (frame 0x38 vs target 0x40)",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797601618.579243,
+  "score_before": 32414,
+  "score_after": 32414,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Not matched. Score stays 32414 (candidate 57fc8393459157a1beb4), 441 differing rows, frame 0x38 vs target 0x40. The gap is structural (arg0 spill and reload, p held in a different register than the target's $v0), not register-only, so local repairs don't apply. Next step: try a version where arg0 is read once into a local before any store and the four trailing args are referenced via (void)&argN so the spill area reaches 0x40.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797602461.977284,
+  "score_before": 32414,
+  "score_after": 32414,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Profile probe: this saved C scores 12689 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 32414 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797659028.457218,
+  "score_before": 32414,
+  "score_after": 12689
+ },
+ {
+  "function": "func_800B2810",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Display-list builder (Gfx pairs, 0xE7/0xFA/0xDE/0xFD/0xF5/0xF3/0xF2/0xD7/0xE4/0xE1/0xF1). Best C under ido-5.3 -O2 -mips2 (try_compiler, not the function's own profile) scores 2843 (91.6%); under its own -O1 profile the saved best is ~32k. Remaining diffs under -O2: target frame 0x40 vs 0x38 (one extra 8-byte stack local); target keeps the Gfx pointer in $v0 and computes each word address as addiu +8 from the previous one; the u8 args arg9..arg12 are loaded by lbu from the caller's stack area in a different order (target 0x67,0x6b,0x6f,0x73 vs mine 0x5f..0x67). Next step: under -O2 add one extra s32 local (e.g. saved word/temp for the hi value) to reach frame 0x40, then reorder the four arg byte-packing expressions to match lbu order.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797659117.594017,
+  "score_before": 32414,
+  "score_after": 32414
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Under its own -O1 profile the current candidate (rev 4a5c687e634d0abcee4b) scores 26954 (20%). Under try_compiler, -O2 with the g = p++ per-gfx source scores 2843, the register-pointer variant 13854, and -O3 12699. None are exact. Target frame is 0x40 with args saved at 0x40..0x4c. Ours is 0x38 (-O2) or 0x20 (-O3). Target loads *arg0 once, then writes gfx pairs at +0/+8/+16 with addiu $a1,$v0,8 as a temp. Next step: test an extra 8-byte local or struct temp to reach frame 0x40, then fix the register order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797659183.467232,
+  "score_before": 32414,
+  "score_after": 26954,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Tried 5 variants this session. Under -O2 -mips2 the best is still the saved first C (score 2843, 91.6%). Target frame is 0x40 with arg home slots at 0x40..0x4c, and arg9..arg12 are read from 0x67/0x6b/0x6f/0x73($sp). Yours is 0x38 or smaller. Target loads *arg0 once into v0 and writes records at v0, v0+8, v0+16 (addiu a1,v0,8 each time), with the DE record hi stored before jal and its lo stored after jal (sw v0,4(t2)), and spills t2 (0x1c) and v1 (0x3c) across the call. Variants tried and worse: a `GfxRec *p` with p->hi/p->lo/p++ per record (12.5k-12.2k), a REC(h,l) macro re-reading *arg0 each record (11.4k), and a `g = p; g->lo = func()` split (12.2k). Under the function's own -O1 profile the saved best is about 32k, so this stays unmatched. Next step: the spilled t2/v1 pair across the jal suggests the DE record is a separate local pointer that is assigned from p before the call, and the lo store happens after it. Also test typing arg9..arg12 as s32 to move the stack slots toward 0x40.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797660087.270634,
+  "score_before": 26866,
+  "score_after": 26866
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Stalled at saved best 26866 (20.5%). Two -O1 compiles this claim: saved candidate unchanged at 26866; plain-local pointer variant (no `register`, no held_D_800D9194 temp, D_800D9194 read inline) scored 37077, worse: it spills a0 to 0x38($sp) and reloads *arg0 every store. Target frame is 0x40 with a0..a3 homed at 0x40..0x4c and the record pointer kept in $v0 (`lw $v0,($a0)` once, `addiu $a1,$v0,8` per record). Both C versions lose the 0x40 frame and do not keep the pointer in a register. The 13-argument signature (args 9..12 read from caller stack 0x67/0x6b/0x6f/0x73 of our frame) is the likely cause of the frame mismatch; try a prototype whose stack-passed args match the target's offsets before editing expressions. Under -O2 -mips2 a different C scores 2843, but that is not the function's profile.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797660149.897974,
+  "score_before": 26954,
+  "score_after": 26866,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Tried this session (ido-5.3 -O1, function's own profile): (1) saved best with the staged_value local removed (keeps held_D_800D9194): score 31759, frame 0x40 but a0 spilled to 0x40($sp) and reloaded before the first store, p in $s0 not $v0. (2) plain-register variant without held temp: 32485, spills a0 at 0x38. Both are worse than saved best 26866. Target frame 0x40 has no room for extra locals; both the held temp and staged_value push the frame to 0x48. Next step: test a version where the first store uses (*arg0) directly (no cached p) so a0 is not kept live across the header, or confirm whether the -O2 profile candidate (2843) is the intended profile, since the target's lw $v0,($a0) / addiu a1,v0,8 pattern looks like -O2 register use.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797661052.682002,
+  "score_before": 26866,
+  "score_after": 26866,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under the function's own -O1 profile the saved best stays at 26866 and the register-only variants are worse (31759, 32485, 37077). The -O2 profile in the old note does not hold: a fresh try_compiler with -O2 -mips2 on the saved C scored 16929, not 2843. Target: 0x40 frame with a0..a3 homed at 0x40..0x4c, record pointer kept in $v0 and advanced with a second pointer (addiu $a1,$v0,8, then addiu $v1,$a1,8) so each packet word is stored through a strength-reduced pointer. Next step: write the body as a single pointer walked with `p++` and check whether the 0x40 frame needs the staged f32 in a local. Not yet tried.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797707801.438937,
+  "score_before": 26866,
+  "score_after": 26866
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Not matched. Under the function's own -O1 profile the saved best (26866) stays best; the current C compiles to frame 0x48 with a0 spilled and p reloaded from 0x48($sp), while target is frame 0x40 with a0..a3 homed at 0x40..0x4c and no s-regs. Re-tried the -O2 -mips2 variant (try_compiler, the 2843 source from the brief): score 2843 (91.6%). Its first mismatch is the frame: target 0x40 with ra at 0x14 and args at 0x40-0x4c, ours 0x38. Target also keeps p in $t2 across the jal (sw $t2,0x1c($sp)) and reloads it, with a second pointer v1 spilled at 0x3c; ours does not. Next step: in the -O2 variant, make the pointer used after the call a separate local (for example the pointer value saved before jal) so the compiler keeps one extra 8-byte spill slot, then check the frame size before tuning registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797708735.572494,
+  "score_before": 26866,
+  "score_after": 26866,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Not matched this session. Best stays the saved 26866 (own -O1 profile). Tried: (1) handoff's -O2 2843 C under -O1: 37958; (2) candidate with the held/staged/temp locals removed under -O1: 32485 (worse). Common blocker: target frame is 0x40 (a0..a3 homed at 0x40..0x4c, ra at 0x14, no s-regs), but every variant with a `register GfxRec *p` local spills a0 to 0x38 and reloads it, giving 0x38/0x48 frames. Target keeps p in $v0 loaded straight from `*arg0` (`lw $v0,($a0)`) and CSEs record addresses as `addiu $a1,$v0,8`. Next step: read *arg0 into a plain local with no separate p++ chain and check whether the 0x38 spill disappears before touching register order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797709684.184758,
+  "score_before": 26866,
+  "score_after": 26866,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Profile probe: this saved C scores 16929 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 26866 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797744166.584469,
+  "score_before": 26866,
+  "score_after": 16929
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Not matched. Best overall: the -O2 C (try_compiler, ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) scores 2843 (91.6%): 69 regalloc, 18 stack, 10 missing. Its frame is 0x38 vs target 0x40 (target homes a0..a3 at 0x40..0x4c). Under the function's own -O1 profile the saved best stays 26165; my held/staged-local variant scored 36675 there (worse). Why I am stopping: the -O1 profile needs a different structure than the -O2 one, and I did not get a frame fix within this session. Next step: under -O2, add one 8-byte local so the frame becomes 0x40, then fix the store order of the first GfxRec.\nheld/staged locals under the own -O1 profile\nscore 36675 (worse than saved 26165); frame 0x70 vs 0x40",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797744320.8430269,
+  "score_before": 26866,
+  "score_after": 26866,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Not matched. Under the function's own profile (ido-5.3 -O1 -mips1) the closer C scores 36675, worse than the saved best 26165. Under ido-5.3 -O2 -mips2 it scores 2843 (2848 with a pad local). Under -O2 the target frame is 0x40 with a0..a3 homed at 0x40..0x4c; ours is 0x38, and a pad local did not change the frame. The target reads arg9..arg12 from stack 0x67/0x6b/0x6f/0x73, while ours packs them from 0x5f..0x6b, so the stack homing and the arg-byte pack differ together.\nNext step: under -O2, make the four u8 args' packing and homing match first (try a struct for the GfxRec writes so the stores group as the target's do), then fix the store order. Do not spend more on register choice until the frame is 0x40.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797745318.388232,
+  "score_before": 26866,
+  "score_after": 26866,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Not matched. Saved best stays 26165 under the function's own -O1 profile. This session's compiles were all worse: 36152 (flat s32 pointer with p[i] offsets) and 33945 (GfxRec register pointer with p++). Both have frame 0x38 vs the target's 0x40, spill $ra at 0x1c instead of 0x14, and use $s0/$s1, which the target never saves. The target's 4 register args are homed at 0x40..0x4c, and it keeps the record pointer in $v0 with `addiu $a1,$v0,8`. Next step (untested): find the source that makes the frame 0x40 with $ra at 0x14 and no callee-saved regs. Try a 2-word local pad or one extra address-taken local, and keep the record writes as the GfxRec p++ form.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797746271.632319,
+  "score_before": 26866,
+  "score_after": 26866,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "No match. Saved best 26165 under the function's own -O1 profile stays (rechecked, revision 9a3fbc9f69bdb2675a7e). Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the register-GfxRec draft scores 16914 (50%), not a match: frame 0x28 vs target 0x40, and the four u8 args homed at 0x28..0x34 (target 0x40..0x4c). The target loads the packed arg9..arg12 bytes from the caller stack (lbu at 0x67/0x6b/0x6f/0x73($sp)), which the draft does not reproduce. Current -O1 candidate: frame 0x48 (extra `sw $a0,0x48($sp)` / `lw $t6,0x48($sp)` spill of arg0) against target 0x40, plus packed-byte operand offsets off by 0xC. Next step: remove the `*arg0` reload by reading p from arg0 once with no spill (e.g. assign p from *arg0 before any arg use), which should drop the 0x48 frame to 0x40 and realign the caller-stack byte offsets.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797771345.393556,
+  "score_before": 26866,
+  "score_after": 26165,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Not matched. Re-compiled the saved candidate under the function's own profile: 26165 (22.5%), target 338 insns vs ours 364. The first mismatch is the frame: target is addiu $sp,-0x40, ours is -0x48 with extra sw $a0,0x48($sp)/lw spills of the arg pointer (a spill_normalization / stack_padding problem), so the register-GfxRec draft is not structurally right yet. Earlier notes show a closer score (2843) only under ido-5.3 -O2 -mips2, which is not this function's profile, so it is not a match. Next step: match the 0x40 frame first (drop the spilled arg0 copy, keep the four u8 args homed at the target's 0x40..0x4c), then fix store order. Leave register choice for last.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797776966.675252,
+  "score_before": 26165,
+  "score_after": 26165,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "claude-haiku-5-5-3: not matched; cannot get closer this session. Saved best stays 26165 (ido-5.3 -O1 profile, 22.5%). My one trial (revision 909de1122ff0f4b3f591, dropping `register` from `GfxRec *p`) scored 32122, worse, so it was not kept. Frame is 0x48 against the target's 0x40: the `arg0`/`p` pointer is spilled (`sw $a0,0x48($sp)` and reloads), which the saved C does not reproduce. Also the `(s32)` header value uses `D_800D9194` as a reloaded global. Next step: restructure the arg0 pointer so it is held in a single register and not spilled; check the frame is 0x40 before tuning register picks or store order. Note the target's `lui 0xd700`/`0x80008000` pair also needs confirming against the raw bytes (row 230).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797777910.930801,
+  "score_before": 26165,
+  "score_after": 26165,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Compiled current C once (rev ce1c2377a71c5947ebe5) under the function's own profile: score 25716 (23.9%), 338 target insns vs 365. First mismatch: frame 0x40 target vs 0x48 candidate, with an extra `sw $a0,0x48($sp)` / `lw $t6,0x48($sp)` spill of the register pointer at the prologue; target keeps args at 0x40..0x4c and loads *arg0 directly into $v0. Target also computes the next-record pointer as `addiu $a1,$v0,8` and stores through $v0, which the candidate does not reproduce. Score 2843 under ido-5.3 -O2 -mips2 is the closer profile but is not the function's profile. Next step: drop the `register GfxRec *p` local and write the stores through `*arg0` with an explicit `s32 *q` so the prologue spill disappears before touching the store order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797785220.149498,
+  "score_before": 26165,
+  "score_after": 25716,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Not matched. Best remains the saved 25716 (rev ce1c2377a71c5947ebe5). Three rewrites this claim all scored worse: 37177 (p-based with separate hi/lo lines), 38028 (p[k] indexing, no register), 37252 (separate next-pointer q across jal). Every variant keeps frame 0x38 and a stray sw/lw of a0; target has frame 0x40 with all four register args homed at 0x40..0x4c and spills at 0x1c/0x3c. Target also loads *arg0 straight into $v0 (no spill of a0). Next step: find what forces the target to home a0..a3 (possibly a local whose address is taken, or args used after a call); the prologue must match before register tuning. Also the -O2 -mips2 closer attempt (2843) is a different profile and cannot be saved here.\nThree rewrites: p-based hi/lo lines; p[k] indexing without register; separate q pointer across the jal.\nAll worse (37177, 38028, 37252 vs saved 25716). Frame 0x38 vs target 0x40; a0 spill missing in target.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797786172.970387,
+  "score_before": 25716,
+  "score_after": 25716,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Not matched. Saved best 25716 (rev ce1c2377a71c5947ebe5), re-verified under own profile ido-5.3 -O1 -mips1. Target frame is 0x40 with a0..a3 homed at 0x40..0x4c and ra at 0x14; candidate gets frame 0x48 with an extra sw a0/lw t6 spill before the first pointer load (target: lw $v0,($a0)). Next step: make the first pointer load come straight from arg0 with no spill, e.g. drop the register qualifier on p and let IDO allocate it, then re-check the frame size before touching stores.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797787106.958901,
+  "score_before": 25716,
+  "score_after": 25716,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Not matched this session. Tried dropping the `register` qualifier on p and writing the stores as plain p->hi/p->lo sequences: score 37201 (worse than saved 25716). Frame still 0x48 with an a0 spill, and the first pointer load goes through t6 instead of coming straight from arg0. Next step: restart from the saved best (rev ce1c2377a71c5947ebe5) and remove the a0 spill before tuning register choice.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797881191.335432,
+  "score_before": 25716,
+  "score_after": 25716,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Not matched. Saved best 25716 (rev ce1c2377a71c5947ebe5, 23.9%): target 338 insns vs ours 365. The first mismatch is the frame: the target uses `addiu $sp,-0x40` with a0..a3 spilled at 0x40..0x4c, but ours uses `-0x48` and adds an a0 spill plus `lw $t6,0x48($sp)` for `p`. The `register` pointer costs a reload and forces a different base register. Under -O2 -mips2 the closer C scores 2843 (91.6%), with frame 0x38 and the same stores in a different order. Next step: check the frame size first, by making `p` a plain local (no `register`) and removing the a0 spill, then tune registers. Stop if the frame stays off from 0x40.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797893221.4786088,
+  "score_before": 25716,
+  "score_after": 25716,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Not matched. Saved best 25716 (rev ce1c2377a71c5947ebe5) is still the start. Tried this session: (a) without held/temp/staged locals and with one `register GfxRec *p` -> 32585 (frame 0x38, a0 spilled, p reloaded from *arg0); (b) calling func_800B1B64 first into a local k, then p=*arg0 -> 36915 (frame 0x40 not reached; s0/s1 saves and ra at 0x1c). Target: frame 0x40, ra saved at 0x14, a0..a3 spilled at 0x40..0x4c, p reloaded via lw from ($a0) at each store group. Next step: write the body so p is re-read from *arg0 before each store group (no register local), and keep the call to func_800B1B64 after the first two stores, to get the ra/arg-spill layout to match before touching registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797894580.255248,
+  "score_before": 25716,
+  "score_after": 25716,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "claude-haiku-5-5-3: Not matched. Re-measured the saved candidate (rev ce1c2377a71c5947ebe5) under the function's own profile: 25716 (23.9%), unchanged. Why it can't get closer this session: the frame is 0x48 vs target 0x40, with a stray arg0 spill at 0x48 and p reloaded from it; target keeps p in $v0 with ra at 0x14 and a0..a3 spilled at 0x40..0x4c. Earlier attempts did not reach 0x40 either. Next step: drop `register` on p and make arg0 the only pointer read (p = *arg0 as the first statement, no temp), so the spill block shrinks to a0..a3 and the frame becomes 0x40; recheck at -O2 -mips2, where an earlier closer variant scored 2843.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797901153.10472,
+  "score_before": 25716,
+  "score_after": 25716,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Not matched this session. Tried a non-register p with a separate d94 temp for D_800D9194 under the function's own profile (ido-5.3 -O1): score 32342, worse than saved best 25716 (rev ce1c2377a71c5947ebe5). Target spills a0..a3 at 0x40..0x4c and keeps p in $v0; candidates add stray 0x40/0x44/0x48 spills, so the frame is 0x48 vs 0x40. Next step: keep the saved best; get the frame to 0x40 first by avoiding arg0 being copied to a stack local, and do not spend more on register choice until then.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797909733.9836,
+  "score_before": 25716,
+  "score_after": 25716,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Not matched this session; cannot get closer in this context. Saved best 25716 (23.9%, 373 differing rows) kept. Only one compile this session (rev b7747ce531a872912339, comment-only, same score); local repair family member_store_plain_deref gave no change. Frame mismatch persists: target addiu $sp,-0x40, candidate -0x48 with sw $a0,0x48($sp) and lw $t6,0x48($sp) spills the target lacks. Next step: remove the a0 spill by keeping the GfxRec pointer in a single register declaration, then compare store order under the -O2 profile suggested in the notes above.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797910774.822462,
+  "score_before": 25716,
+  "score_after": 25716,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Profile probe: this saved C scores 2843 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), 25716 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1797943835.207988,
+  "score_before": 25716,
+  "score_after": 2843
+ },
+ {
+  "function": "func_800B2810",
+  "text": "Profile probe: this saved C scores 2843 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), 24041 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1797949753.5994399,
+  "score_before": 24041,
+  "score_after": 2843
  }
 ]
