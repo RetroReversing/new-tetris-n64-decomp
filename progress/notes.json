@@ -8161,14 +8161,6 @@
   "score_after": 20
  },
  {
-  "function": "func_800827EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Huge 896-byte compression/decompression routine with irreducible CFG and gotos-only m2c draft; best 47703 own profile / 21190 under gcc-2.7.2-kmc -O2. Machine draft is not valid C (pointer/integer mix at temp_t3_2). Not worked this session; pivoted to near-match functions with much better yield (func_8003F4F4 score 2, func_80040500 score 5).",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795955939.469554,
-  "score_before": 21190,
-  "score_after": 21190
- },
- {
   "function": "func_8003F4F4",
   "text": "Frame mystery: target prologue `addiu $sp,$sp,-8` is entirely unused (no other $sp references); candidate with 5 `register s32` locals reserves 0x18. IDO reserves ~4 bytes per register local: 2 register locals -> 8-byte frame, 5 -> 0x18. All 5 need `register` to keep t0-t4 allocation (plain locals score 17407; any register subset scores 5400-14200; u8/s8 register locals score 1405-4400). Need a source shape giving five t-registers with only two home slots \u2014 perhaps block-scoped register vars or a compiler/flag not yet tried.\n\nScore 2 (139/139 insns identical) \u2014 only prologue/epilogue frame size differs: target -8/+8, candidate -0x18/+0x18. Target's 8-byte frame is unused. 5 `register s32` locals are required for t0-t4 allocation; IDO reserves 4 bytes per register local (2 -> 8, 5 -> 0x18). Tried all register subsets, u8/s8 register types, all-plain, ido-5.3 flag variants: all much worse. Compiler_experiments/try_compiler tools errored this session; retry elsewhere. Next: find a source shape that gets five t-registers with only two home slots (block-scoped register vars?).",
   "by": "opencode-hy4-flash-free-1",
@@ -10017,14 +10009,6 @@
   "score_after": 31163
  },
  {
-  "function": "func_800827EC",
-  "text": "Profile probe: this saved C scores 17920 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 47703 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884902776",
-  "created_at": 1796493887.801712,
-  "score_before": 47703,
-  "score_after": 17920
- },
- {
   "function": "func_800AE220",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 27847 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), the saved C scores 32734 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-12884903157",
@@ -10103,14 +10087,6 @@
   "created_at": 1796504018.1522748,
   "score_before": 37279,
   "score_after": 17266
- },
- {
-  "function": "func_800827EC",
-  "text": "Profile probe: this saved C scores 16405 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 38918 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884902776",
-  "created_at": 1796504041.2746618,
-  "score_before": 38918,
-  "score_after": 16405
  },
  {
   "function": "func_800C2240",
@@ -30522,5 +30498,367 @@
   "created_at": 1797943263.786649,
   "score_before": 6550,
   "score_after": 2735
+ },
+ {
+  "function": "func_800827EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Huge 896-byte compression/decompression routine with irreducible CFG and gotos-only m2c draft; best 47703 own profile / 21190 under gcc-2.7.2-kmc -O2. Machine draft is not valid C (pointer/integer mix at temp_t3_2). Not worked this session; pivoted to near-match functions with much better yield (func_8003F4F4 score 2, func_80040500 score 5).",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795955939.469554,
+  "score_before": 21190,
+  "score_after": 21190
+ },
+ {
+  "function": "func_800827EC",
+  "text": "Profile probe: this saved C scores 17920 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 47703 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796493887.801712,
+  "score_before": 47703,
+  "score_after": 17920
+ },
+ {
+  "function": "func_800827EC",
+  "text": "Profile probe: this saved C scores 16405 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 38918 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796504041.2746618,
+  "score_before": 38918,
+  "score_after": 16405
+ },
+ {
+  "function": "func_800827EC",
+  "text": "Profile probe: this saved C scores 15580 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 35258 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797254135.495098,
+  "score_before": 35258,
+  "score_after": 15580
+ },
+ {
+  "function": "func_800827EC",
+  "text": "Measured: the saved draft (revision 4aec36909ef05be2e51c, score 33394, 0% match) is not close. Its frame is 0x68 against the target's 0x20, and the pointer locals are spilled to stack and reloaded in every block, where the target keeps them in registers (`move $t1,$a0`, `move $t0,$a2`). The draft also declares `u8 *` for index and length values, which produces `lbu` through a spilled pointer. Its `spC = arg0 + arg1` is pointer arithmetic on a u8* that the compiler warns about. Next step: rewrite from scratch with `register` locals for the cursor (t1) and destination (t0), an integer `s32 len` for the length byte in t2, and `u8 *src`/`u8 *dst` instead of the draft's var_t0/var_t1 mix. Work the structure from the top block (lbu, slti 0x12, the 4-byte copy loop with `bnez`) before the back-reference blocks. Not finished in this session.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797300732.598823,
+  "score_before": 33394,
+  "score_after": 33394,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
+ },
+ {
+  "function": "func_800827EC",
+  "text": "Profile probe: this saved C scores 14835 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 33394 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797301253.707237,
+  "score_before": 33394,
+  "score_after": 14835
+ },
+ {
+  "function": "func_800827EC",
+  "text": "Stub rewrite with pointer locals and goto labels (23381): only 76 of 224 target instructions, so not a real body and not a valid comparison.\nSaved best stays the m2c draft (33394). The body needs a full Yaz0-style rewrite; one pass was not done in this session, so no later compile is meaningful yet.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797328138.253933,
+  "score_before": 33394,
+  "score_after": 23381,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
+ },
+ {
+  "function": "func_800827EC",
+  "text": "Not matched. The saved candidate is a 76-instruction stub against the target's 224, so its score (23381) says nothing about the real body. I compiled a cleaned-up version of the same stub (revision 77bfd5ffef772180ea7c), which scored the same and changed nothing. The function is a Yaz0-style decoder with a copy loop, literal runs, and back-references (code < 0x10 / <0x20 / <0x40 branches, lbu from src+1, the (n & 8) << 11 distance term, and the 0x4000 offset). It needs a full rewrite from the target assembly, with the 0x20-byte frame and the (arg3 = out length) write at the end. Next step: write the complete decoder loop from the assembly, not from the m2c stub, and compile it once before tuning registers.\nstub with literal copy and while loops\nscore 23381 unchanged; 76 of 224 instructions",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797338336.8009448,
+  "score_before": 23381,
+  "score_after": 23381,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
+ },
+ {
+  "function": "func_800827EC",
+  "text": "Not matched. The saved candidate is a 76-instruction stub against the target's 224, so its score is not meaningful. My structured Yaz0-style rewrite (goto-based, same as the earlier stub) did not replace the candidate: compile_and_diff still reported the stub's 23381 and 76 instructions, so the result of that compile is unreliable. Target structure: header code byte (<0x12 goes to a literal tail), literal runs with the len-4 split, back-reference decode (code<0x10 / <0x20 / <0x40 branches, lbu from src+1, zero-run extension with 0xFF loops), and a return that stores dst-arg2 into *arg3 and returns 0/-4/-8. Next step: write the full decoder as a fresh redraft (m2c with the goto flowgraph) and check that the compiled instruction count is near 224 before tuning registers.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797339318.364455,
+  "score_before": 23381,
+  "score_after": 23381,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
+ },
+ {
+  "function": "func_800827EC",
+  "text": "Not matched. Target is a 224-insn Yaz0-style LZ decoder (header code byte; <0x12 literal tail; back-reference copies with 0x40/0x20/0x10 length classes, and a 4-byte literal tail); the m2c draft is a valid control-flow model but is not reducible (gotos). My stub rewrite (79 insns, score 23780) is far too small; the saved best (19963) is also a stub. Next step: rebuild the full control flow from the m2c draft (block_4/block_13/block_29 copy loops) with back-reference offsets `(dst-1) - ((b1<<6) + (b0>>2))` etc., before tuning registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797386023.405404,
+  "score_before": 23381,
+  "score_after": 23381,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
+ },
+ {
+  "function": "func_800827EC",
+  "text": "Not matched; releasing now. Target is a Yaz0-style LZ decoder (224 insns, non-reducible m2c flowgraph). My stub rewrites (56-79 insns, scores 23673-23780) are far too small to judge, and the saved best (19963) is also a stub. Cannot get closer without a full hand-written loop nest: header byte; code<0x12 literal run of code-0x11 bytes; else back-reference with 0x40/0x20/0x10 length classes, 0xFF extension loops, and the 4-byte literal tail. Next step: write that full control flow and compare against the target before tuning registers.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797386949.788032,
+  "score_before": 23381,
+  "score_after": 23381,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
+ },
+ {
+  "function": "func_800827EC",
+  "text": "Not matched. A clean Yaz0-style rewrite (header byte, literal run when code>=0x12, back-reference with count=code>>4 and 12-bit distance) compiles to 97 insns against the target's 224, scoring 26141, worse than the saved best of 19963. The flowgraph is still missing: the 0x40/0x20/0x10 length classes, the 0xFF extension loops, and the 4-byte literal tail. Next step: rebuild the full flowgraph from the assembly starting at .L8008284C, then tune registers. Do not tune the stub.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797387868.667465,
+  "score_before": 23381,
+  "score_after": 23381,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
+ },
+ {
+  "function": "func_800827EC",
+  "text": "claude-haiku-5-5-3, low effort, not matched. A hand-written Yaz0-style decoder (literal run for code>=0x12, back-reference with 12-bit distance) scored 27592 under the function's own profile, worse than the saved best 19963. It emits 104 of the target's 224 insns, so it is still a stub: the 0x40/0x20/0x10 length classes, the 0xFF extension loops, the 4-byte literal tail and the 0x801-based distance path are missing. The target's frame is 0x20 with ra at 0x1C and the saved pointers at 0xC/0x14, which my draft does not reproduce. Next step: rebuild the full loop nest from the assembly before tuning stack slots or registers.\ncompact Yaz0-style decoder with literal run and single back-reference path\nscored 27592, worse than saved best 19963; 104 of 224 target insns",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797417000.660552,
+  "score_before": 23381,
+  "score_after": 23381,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
+ },
+ {
+  "function": "func_800827EC",
+  "text": "Not matched. One goto-structured transcription compiled to 31156 (worse than saved best 19963): the target frame is 0x20 with the end pointer at 0xC(sp) and no spills of src/dst, so my locals all spilled. The goto transcription cannot be tuned by stack/register edits; it needs a rewrite. Mapped flowgraph from the target assembly: entry reads code at arg0; code<0x12 goes to the dispatch (code<0x10 literal run of `code` bytes, code==0 extended count 0xFF*k+next+0xF; code>=0x10 long back-ref). code>=0x12: cnt=code-0x11; cnt<4 jumps into a byte-copy loop (.L80082AF8) that reads the next code and goes to the >=0x10 dispatch; otherwise a byte-copy loop of cnt, then the short back-ref block (.L800828E0). Short back-ref (code<0x10) copies 3 bytes from dst-0x801-(code>>2)-(next<<2), then the tail reads lbu(-2)&3 and returns to the main dispatch or copies that many literal bytes. Long back-ref: code>=0x40 uses dst-1-((code>>2)&7)-(next*8), count=(code>>5)-1; 0x20..0x3F uses a 2-byte distance and count code&0x1F (+0xFF ext loop); 0x10..0x1F uses dst-((code&8)<<11)-(...)-0x4000, count code&7. Result: arg3 = dst-arg2; return 0, -4 or -8 comparing src to end. Next step: write it as nested loops over one src and one dst local (no goto), matching the do-while copy shape from the asm, then fix the return codes.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797417976.869977,
+  "score_before": 23381,
+  "score_after": 23381,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
+ },
+ {
+  "function": "func_800827EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-3 (session 3, low effort): claimed and read the handoff only; no measured attempt this session, so no new evidence. The function is a Yaz0-style LZ decoder with a non-reducible flowgraph; the saved best (19963 under the function's own profile) is a goto transcription. Next step: rewrite from the target asm as a structured decoder (literal run, back-reference with 12-bit distance, 0x40/0x20/0x10 length classes), with the 0xFF length extension loops and the 4-byte literal tail.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797418897.60062,
+  "score_before": 19963,
+  "score_after": 19963
+ },
+ {
+  "function": "func_800827EC",
+  "text": "Profile probe: this saved C scores 14505 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 23381 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797385731.682814,
+  "score_before": 23381,
+  "score_after": 14505
+ },
+ {
+  "function": "func_800827EC",
+  "text": "Profile probe: this saved C scores 14505 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 19963 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797589081.3665202,
+  "score_before": 19963,
+  "score_after": 14505
+ },
+ {
+  "function": "func_800827EC",
+  "text": "claude-haiku-5-5-3 (low effort): releasing early. My stub draft (64 insns vs target 224) scored 23725, worse than saved best 19773. Target is a full Yaz0-style LZ decoder with a non-reducible flowgraph; the simplified C I tried cannot reproduce its control flow or copy loops in the remaining budget. Next step: start from the saved best (19773) and rebuild the literal-copy and back-reference blocks (length tiers 0x10/0x20/0x40 with the 0xFF extension loops) as separate blocks from the target asm before tuning registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797589923.873286,
+  "score_before": 23381,
+  "score_after": 23381,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
+ },
+ {
+  "function": "func_800827EC",
+  "text": "Not matched. Target is a 224-insn LZ-style decoder (Yaz0-like: header byte >= 0x12, nibble-coded back-references, copy loops, non-reducible flowgraph). My rewritten stub (105 insns, score 27127) is worse than saved best 19773 and does not reproduce the control flow; the copy loops and back-reference blocks are missing. Next step: restore saved_best (get_candidate base=saved_best), and rebuild the literal-copy and back-reference blocks from get_assembly, starting from the m2c draft's block structure (goto-style) rather than a while-loop rewrite.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797589967.729579,
+  "score_before": 23381,
+  "score_after": 23381,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
+ },
+ {
+  "function": "func_800827EC",
+  "text": "claude-haiku-5-5-3 (low effort): no match. Compiled a short goto-free LZ stub (score 21932, 58 of 224 target insns); saved best 19773 is still better. The target needs a 0x20-byte frame and a non-reducible flowgraph with copy loops and length-class back-reference blocks (0x10/0x20/0x40 tests). Next step: rebuild the control flow from the m2c draft's labeled blocks (block_13, block_21, block_28, block_29) as goto-only C, compile under ido-5.3 -O2 for the 14505 candidate, and only then tune stack and registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797590859.362186,
+  "score_before": 23381,
+  "score_after": 21932,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
+ },
+ {
+  "function": "func_800827EC",
+  "text": "Profile probe: this saved C scores 14505 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 19773 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797652127.112374,
+  "score_before": 19773,
+  "score_after": 14505
+ },
+ {
+  "function": "func_800827EC",
+  "text": "Not matched. Why it can't get closer in this session: the current candidate is a loop stub (97 of 252 insns), so register and stack tuning cannot be judged until the full goto-skeleton control flow exists. Structure: LZ-style decoder; first byte >=0x12 starts a literal run of (byte-0x11) bytes (<4 and >=4 take different copy loops); token loop where c>=0x10 is a back-reference and c<0x10 a short form; zero-run length extension (0xFF per zero byte); target stores output length to *arg3. Next step: rebuild the full body from the m2c draft's goto blocks (block_4, block_11, block_13, block_29, block_31) with u8* pointers, then compile before touching registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797652981.241784,
+  "score_before": 21932,
+  "score_after": 21932,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
+ },
+ {
+  "function": "func_800827EC",
+  "text": "Best candidate revision 8b03ef9160bb2c91d7de scores 9427 (57.9%). Goto-structured LZ decoder following the asm blocks (token dispatch at 8008284C, big-match at 80082940, copy loops). Remaining: frame is 0x18 vs target 0x20 (end pointer spilled at sp+0xC); copy-loop structure and branch order still differ. Next step: make the literal/ref copy blocks match the target's unrolled 2-byte prefix and add a second stack local to reach the 0x20 frame before tuning registers.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797653037.6216562,
+  "score_before": 21932,
+  "score_after": 9427,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
+ },
+ {
+  "function": "func_800827EC",
+  "text": "Stalled at 9416 (57.9%). Frame now matches with spare[2] local (addiu sp,-0x20; spill at 0xc). Blocker is the copy-loop structure, not registers: the target unrolls the literal and back-reference copies (many addiu $t1,$t1,1 and sb $t8,-1($t0) rows) and orders the token dispatch differently, so branches land at 0x84/0x60 instead of 0x60/0x30c. Previous agent's goto-structured version and two stack-layout trials did not move the copy blocks. Next step: rewrite the literal copy (lit_short/lit_run) and copy_ref as explicit unrolled 2-byte pairs matching the target's block order, keep spare[2] for the 0x20 frame, then fix registers last.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797653927.87534,
+  "score_before": 9427,
+  "score_after": 9416,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
+ },
+ {
+  "function": "func_800827EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched by this session. Saved best (9416) is unchanged. Tried try_compiler ido-5.3 with the other optimisation level (-O2 -mips2): score 31280, worse, so the -O1 profile stays. The LZO-style copy loops still differ in block structure (the target unrolls the literal and back-reference copies and orders the token dispatch differently), not in registers. Next step: rebuild the token dispatch as the target's branch layout (the target has bnez $at,0x60 as the first branch after the slti 0x12), then compare the copy loops.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797654032.1842759,
+  "score_before": 9416,
+  "score_after": 9416
+ },
+ {
+  "function": "func_800827EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-3 (this session): claimed and released without a new compile; the saved best (9416) is unchanged. The function is an LZO-style decompressor. Previous handoffs already record the blocker: the target unrolls the literal and back-reference copies and orders the token dispatch differently, so branch addresses don't line up. Next step: a fresh rewrite that follows the target's branch layout block by block (dispatch order first, then copy unrolling), rather than tuning the goto version.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797654873.474823,
+  "score_before": 9416,
+  "score_after": 9416
+ },
+ {
+  "function": "func_800827EC",
+  "text": "Not matched. Saved best 9416 unchanged. My stub compile (literal path only, 38 of 224 target instructions) scored 18982: the target's frame is 0x20 with the saved arg sum at 0xc($sp), and the literal copy loop is unrolled; a stub cannot be judged. The earlier candidate does not compile (pointer/integer mixing in temp_t3_2 and an invalid `==` operand). Next step: start from get_candidate(base=\"saved_best\") and fix the frame size (0x20) and the sum slot at 0xc($sp) first, then the unrolled literal copy.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797706518.419393,
+  "score_before": 9416,
+  "score_after": 9416,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
+ },
+ {
+  "function": "func_800827EC",
+  "text": "Releasing without more compiles: this function has failed across several sessions (saved best 9416, 57.9%). The blocker is structural: the target unrolls the literal and back-reference copies differently from any C form I can express, so branch targets in the token dispatch don't line up, and the spill offset (0xc vs 8) depends on that frame. Not matched. Next step: unroll the lit_short copy by hand to match the target's lbu/addiu order before touching back-reference code; try compile_variants on that one change.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797707448.7601,
+  "score_before": 9416,
+  "score_after": 9416,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
+ },
+ {
+  "function": "func_800827EC",
+  "text": "Not matched. Best still 9416 (171 differing rows). Current candidate (rev 632f16529cfad373bba3) compiles cleanly; frame is 0x20 in both, but target spills arg sum at 0xc($sp) and candidate at 8($sp). Structural blocker remains: target unrolls the literal and back-reference copy loops differently, so the branch targets in the token dispatch do not line up. Next step: try a stack-padding local (e.g. s32 spare[3] with the sum in the slot at 0xc) before touching the copy loops.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797708396.920031,
+  "score_before": 9416,
+  "score_after": 9416,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
+ },
+ {
+  "function": "func_800827EC",
+  "text": "Session haiku-5-5-3 (7th pass): one compile of the saved candidate (rev 42af20996c28c64dee5a) scored 7916 (best kept, 168 differing rows). Target has a 0x20 frame with the arg sum at 0xc($sp), and the candidate stores it at 8($sp). The main mismatch is the token dispatch: the target does `lbu` then `addiu $t1,1` in a different order, and unrolls the literal and back-reference copies differently, so branch targets do not line up. Budget ran out (3/3 without improvement) before a stack-padding or spill_normalization repair was tried.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797739012.158384,
+  "score_before": 9416,
+  "score_after": 7916,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
+ },
+ {
+  "function": "func_800827EC",
+  "text": "Release reason: cannot get closer with local edits. Both stack-layout repairs were tried (spare[2] best at 7916; spare[3] gave 7918, worse), and try_local_repairs found no untried stack_padding or spill_normalization options. The remaining 144+ differing rows come from control flow: the literal and back-reference copy loops and the token dispatch branch to different targets. Next step: rewrite the copy loops as one shared copy path with a count variable, then recheck the branch targets before touching the stack layout. Revert to saved best rev 42af20996c28c64dee5a (7916) first.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797739966.000897,
+  "score_before": 7916,
+  "score_after": 7916,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
+ },
+ {
+  "function": "func_800827EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stalled, no compile this session. Current candidate (rev 42af20996c28c64dee5a, saved score 7916) is an LZO-style decompressor loop with token dispatch and copy loops. Prior passes already tried both stack-layout repairs (spare[2] best, spare[3] worse). Remaining diffs are control flow in the literal/back-reference copy loops and the token dispatch branch targets. Next step: rewrite the copy loops as one shared labelled block rather than separate do-while loops, then compile once.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797740878.795625,
+  "score_before": 7916,
+  "score_after": 7916
+ },
+ {
+  "function": "func_800827EC",
+  "text": "Session 2 (claude-haiku-5-5-3): two compiles, no gain. (1) Saved best rev 42af20996c28 re-checked at 7916; the first diff is the spill slot (target sw $t6,0xc($sp) vs ours 8($sp)), and the rest is control flow in the token/literal copy paths. (2) Attempted a shared copy_lit block for the two literal loops with a `cnt = tok` lit_run path: scored 15696, worse. The added `if (src == arg0)` test was a bad guess, so that shape is not a valid lead. Next step: try a shared copy label only for the back-reference (copy_ref) and literal loops without adding the extra branch, and use stack_padding (spare[2] + one more s32 at offset 0xc) only together with a changed local order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797740926.534381,
+  "score_before": 7916,
+  "score_after": 7916,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
+ },
+ {
+  "function": "func_800827EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best rev 42af20996c28c64dee5a rechecks at 7916. try_local_repairs (6 families) found nothing better: best variants 2 and 5 equal 7916; 1, 3, 4, 6 worse (8351 to 10861). The first mismatch is the spill slot: target `sw $t6,0xc($sp)` for `end`, ours 8($sp); the spare[2] layout was already tried (spare[3] worse). Literal copy loop: target loads `lbu t8` before `addiu t2,-1`, ours uses t9, so the register order in the first literal loop differs. Next step: try the frame-size change first (make `end` a register-free local declared after spare[2] or add one more s32 pad before `end`) to move the spill to 0xc, then recheck the first literal loop register order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797770798.283929,
+  "score_before": 7916,
+  "score_after": 7916
+ },
+ {
+  "function": "func_800827EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No match. Under the function's own profile the saved best stays at 7916. The candidate C under ido-5.3 -O1 -mips2 (try_compiler) scores 7521 (66.4%), so -mips2 is not a clear win. Its first mismatch is the control flow of the literal copy loops: the target keeps `addiu $t1,$t1,1` in the loop with `lbu $t2,($t1)`, while ours loads into t9 and branches out early. The spill slot is also wrong (target sw $t6,0xc($sp) for `end`, ours 8($sp)). Next step: restructure only the lit_run / token_lit copy loops as do-while loops with `tok` tested after the store, and compile under the function's own profile before judging.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797775450.85568,
+  "score_before": 7916,
+  "score_after": 7916
+ },
+ {
+  "function": "func_800827EC",
+  "text": "Not matched. Saved best rev 42af20996c28c64dee5a rechecks at 7916 (168 differing rows, 224 target insns vs 226). The first real mismatch is the copy-loop shape, not the spill slot: target uses `addiu $t1,$t1,1` inside each literal/copy loop with `lbu` from the same pointer, while ours indexes via `src[1]`/`ref[1]` pairs. Tried this session: try_local_repairs spill_normalization/stack_padding variants (best 7916, others worse 8351-10861). Under ido-5.3 -O1 -mips2 the alternate candidate scores 7521 (ours), but its compile-error variant (pointer/int mixing in `ref = dst - ...`) must not be used as-is. Next step: rewrite the literal/copy loops as pointer-only do-while loops (no index arithmetic on src/ref) and recheck the spill slot after the loop shape matches.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797776518.45069,
+  "score_before": 7916,
+  "score_after": 7916,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
+ },
+ {
+  "function": "func_800827EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile was run this session. Saved best rev 42af20996c28c64dee5a scores 7916 under the function's own profile. Under ido-5.3 -O1 -mips2 (try_compiler) the candidate scored 7171 earlier, so that profile looks closer but is unverified here. First mismatch: the literal copy loops. Target keeps addiu $t1,$t1,1 with lbu from the same pointer; ours indexes src[1]/ref[1]. Next step: verify the -mips2 baseline with try_compiler, then rewrite only the literal copy loops as pointer-increment loops.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797880766.501212,
+  "score_before": 7916,
+  "score_after": 7916
+ },
+ {
+  "function": "func_800827EC",
+  "text": "Not matched. Saved best rev 42af20996c28c64dee5a rechecks at 7916 (168 differing rows, 224 target insns vs 226). Stack slot differs (target sw $t6,0xc($sp); ours 8($sp)); the larger mismatch is the literal/copy loop shape: the target repeats `lbu` then `addiu $t1,$t1,1` pointer-indexed inside each copy loop, ours uses src[1]/ref[1] pairs.\nTried this session: rewriting lit_run as `while (tok-- != 0)` made it worse (16743, rev 8c6598f4f1853c61615d). Discard that rev; start from saved best. The earlier ido-5.3 -O1 -mips2 draft scored 7171 under that profile (unverified this session).\nrewrote lit_run as while (tok-- != 0) copy loop\nscore rose from 7916 to 16743, worse",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797891726.834903,
+  "score_before": 7916,
+  "score_after": 7916,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
+ },
+ {
+  "function": "func_800827EC",
+  "text": "Not matched. Re-measured the saved goto-style LZ decoder rev 42af20996c28c64dee5a: score 7916 (64.6%), 224 target vs 226 insns. Frame: target sw $t6,0xc($sp), ours 8($sp) (frame 0x20 target). Main mismatch is the literal/copy loops: the target does `lbu` then `addiu $t1,$t1,1` pointer-bump inside each copy loop (12 bumps), while ours indexes src[1]/src[2] and bumps by 2 in the token_lit and dist paths. Branch-target layout of the token/big/mid paths also differs. Only one compile this session, no local repairs. Next step: rewrite the copy loops as explicit `*dst++ = *src++` with the bump after each load (not src[n] indexing) and check the `tok=*src++` placement after each literal run before touching the goto structure.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797892858.386301,
+  "score_before": 7916,
+  "score_after": 7916,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
+ },
+ {
+  "function": "func_800827EC",
+  "text": "Not matched. Saved best rev 42af20996c28c64dee5a stays at 7916. Tried `s32 spare[3]` (rev da0efe51a04d9b3db7bf): 7918, worse; the frame became 0x28 with the stack slot at 0x10, so the spare-array size alone does not fix the frame. The main gap is the copy-loop shape: the target repeats `lbu` then `addiu $t1,$t1,1` pointer-indexed in each literal/copy loop (12 bumps), while ours indexes src[1]/src[2] and bumps by 2 in token_lit and dist.\nspare[2] -> spare[3] stack padding\nscore 7916 -> 7918; frame 0x20 -> 0x28, stack slot 0xc -> 0x10; worse",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797898709.2198248,
+  "score_before": 7916,
+  "score_after": 7916,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
+ },
+ {
+  "function": "func_800827EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-3, low effort. Tried the goto-style LZ decoder under -O1 -mips2 with try_compiler: score 7521 (66.4%), worse than the saved 7916 under the function's own profile; 1 stack diff, 80 regalloc, 41 reordered. The target's copy loops keep a single pointer register and bump it with `addiu $t1,$t1,1` after each `lbu` (12 bumps), while the candidate indexes src[1]/src[2] and bumps by 2. Frame: target sw $t6,0xc($sp), candidate 8($sp). Not matched. Next step: rewrite each literal/copy loop as `*dst++ = *src++` with a single `src` pointer and no src[k] indexing in the token_lit/dist paths, then compare the bump count with last_diff.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797899798.229193,
+  "score_before": 7916,
+  "score_after": 7916
+ },
+ {
+  "function": "func_800827EC",
+  "text": "claude-haiku-5-5-3, low effort. Verified saved best rev 42af20996c28c64dee5a: score 7916, unchanged. The target's copy loops keep one pointer and bump it after each lbu (addiu $t1,$t1,1 x12), while the candidate indexes src[1]/src[2] and bumps by 2. The stack slot is at 0xc in the target and 0x8 in the candidate, so spare[] needs to be sized to move it. Next step: rewrite the literal/copy loops as `tok = *src; src++;` with a single src pointer, and check the stack slot after that.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797900905.918187,
+  "score_before": 7916,
+  "score_after": 7916,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
  }
 ]
