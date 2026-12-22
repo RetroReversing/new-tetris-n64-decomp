@@ -8237,15 +8237,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:725bcb0996db4fc3707cbf2115dc52fb5038c0d40ae9c3f9c558bc2a80ec2591"
  },
  {
-  "function": "func_8007CF40",
-  "text": "Score 505 (rev f4f36ea...) is best but SEMANTICALLY WRONG: stores D_800D3060+8 into D_800D3054. Best correct: 525 (rev c125de9ff...), 540 (direct &D_800D3060, no dead sp34 store). Target: &D_800D3060 first in $t1, &D_8011FD10 in $t0, ONE shared lui $at,%hi(D_800D3058) for both global stores. Our forms either get positions right with t0/t1 swapped (525) or registers right with positions swapped (505), always two lui $at. -O1 confirmed correct; array D_800D3054[3] = 1985 (bad); local repairs no help.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795926208.044395,
-  "score_before": 610,
-  "score_after": 505,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:3f6c81b6ef163f0cf72bb399d9a8253b4629d3642b2c9cb660f3bda9c9678e4e"
- },
- {
   "function": "func_80060E30",
   "text": "Best 2280 (rev 6b923485a4219faf95a4). SOLVED parts: m2c's uninitialized subroutine_arg0..3 are the first 4 words of the 0x50-byte block copied from D_800DA6F0/DA790/DA7E0; replace M2C_MEMCPY_ALIGNED with a named-field struct assignment (typedef struct {s32 f0,f4,f8,fC; s32 rest[16];}), then func_80060D10(sp.f0,sp.f4,sp.f8,sp.fC) \u2014 this reproduces the exact 3-words/iter copy loop and clean arg loads. osViSetMode offsets 0x28/0x258 in C = bytes 0xA0/0x960. -O1/-mips1 confirmed; array-typed or union locals score 2661 (extra hoisted loads), register s32 sp5C = 3152. BLOCKER: frame -0x70 with struct at sp+0x20 / ra at 0x14 vs target frame -0x60, struct at sp+0 (move $t1,$sp), ra at 0x54, sp5C at 0x5C. Declaration order, block scope, dummies, union and register variants did not fix it.",
   "by": "opencode-hy4-flash-free-1",
@@ -21021,5 +21012,169 @@
   "score_before": 750,
   "score_after": 750,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
+ },
+ {
+  "function": "func_8007CF40",
+  "text": "Score 505 (rev f4f36ea...) is best but SEMANTICALLY WRONG: stores D_800D3060+8 into D_800D3054. Best correct: 525 (rev c125de9ff...), 540 (direct &D_800D3060, no dead sp34 store). Target: &D_800D3060 first in $t1, &D_8011FD10 in $t0, ONE shared lui $at,%hi(D_800D3058) for both global stores. Our forms either get positions right with t0/t1 swapped (525) or registers right with positions swapped (505), always two lui $at. -O1 confirmed correct; array D_800D3054[3] = 1985 (bad); local repairs no help.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795926208.044395,
+  "score_before": 610,
+  "score_after": 505,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:3f6c81b6ef163f0cf72bb399d9a8253b4629d3642b2c9cb660f3bda9c9678e4e"
+ },
+ {
+  "function": "func_8007CF40",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Reviewed only; no new compile. The saved best (505) is semantically wrong, so the best correct candidate is 525 (rev c125de9ff...), per the existing notes. The function is a long display-list builder: it stores hand-written 64-bit command pairs into D_800D3060 with an sp-pointer bump, and the target keeps &D_800D3060 in $t1 and &D_8011FD10 in $t0 with one shared lui $at,%hi(D_800D3058). Next step: keep the 525 form and try a compile_patch that reorders only the D_800D3058/D_800D3054 global stores so they share one lui.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797300063.598419,
+  "score_before": 285,
+  "score_after": 285
+ },
+ {
+  "function": "func_8007CF40",
+  "text": "Stuck at saved best 285 (rev 42c7f22a18d0e76da850). Three variants this session, all worse: (a) moving `D_800D3058 = &D_8011FD10;` after the sp2/sp34/D_800D3054 setup gave 572 (target loads D_800D3060 into $t1 first, then &D_8011FD10 into $t0 for the shared store); (b) hoisting `sp2 = D_800D3060;` above the do-block gave 2160 (the extra `addiu` and the $a1 lui for D_800D3044 get pushed out of order). The score-285 form is the best the C-level pointer forms reach; the remaining difference is the register/temporary lifetime of the D_800D3060 base across the func_800ACEA0 call, which none of the forms here changed. Next step: try a direct compile_patch on the 285 revision that keeps `sp2 = D_800D3060;` where it is and replaces only the `D_800D3058 = &D_8011FD10;` statement with a local `s32 *p = &D_8011FD10; D_800D3058 = p;` to see if the $t0 lifetime changes; otherwise move on.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797327761.06841,
+  "score_before": 285,
+  "score_after": 285,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3f6c81b6ef163f0cf72bb399d9a8253b4629d3642b2c9cb660f3bda9c9678e4e"
+ },
+ {
+  "function": "func_8007CF40",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Rechecked saved candidate 82408c706aedde6a938a: score 285. Compiling the full C again failed with 'Progress changed' after a long wait, so I got no fresh diff. Current residual (line 34): target starts with lui $t1,%hi(D_800D3060), candidate with lui $t0,%hi(D_8011FD10). Stack offsets at lines 35-36 read 0x30($sp) where the target reads 0x24($sp). Next step: make the sp24 block write through the same register as the target's first D_800D3060 store, before changing the sp2/sp34 setup.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797336547.657945,
+  "score_before": 285,
+  "score_after": 285
+ },
+ {
+  "function": "func_8007CF40",
+  "text": "Saved best 285 (rev 82408c706aed) still stands. Current-source rev 4ac48d6f2431 scores 655. try_local_repairs on 82408 (6 variants: decl order, sp28/sp24 reorder, same-line merge, s32 return, sp24 decl, return-value) gave no improvement (best equal 285, rest 291-550). Residual: target loads D_800D3060 into $t1 before the &D_8011FD10 store; our code loads D_8011FD10 into $t0 first, and the 0x30/0x24 stack slot differs.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797414328.781908,
+  "score_before": 285,
+  "score_after": 285,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3f6c81b6ef163f0cf72bb399d9a8253b4629d3642b2c9cb660f3bda9c9678e4e"
+ },
+ {
+  "function": "func_8007CF40",
+  "text": "Session haiku-5-5-4: saved best 285 (rev 82408c706aed) stays. Tried the handoff's statement-order step (sp2 = D_800D3060 before D_800D3058 = &D_8011FD10): 537, worse; the target's lui $t1,%hi(D_800D3060) then sits first but the stack slots 0x18/0x24/0x30 and the sp34 chain shift. Next step: keep the 285 source and fix only the stack-slot order of sp2/sp24/sp20 with try_local_repairs; do not repeat the statement swap alone.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797415464.498877,
+  "score_before": 285,
+  "score_after": 285,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3f6c81b6ef163f0cf72bb399d9a8253b4629d3642b2c9cb660f3bda9c9678e4e"
+ },
+ {
+  "function": "func_8007CF40",
+  "text": "Cannot get closer from here: saved best 285 (rev 82408c706aed) rechecked at 285. try_local_repairs (spill_normalization, stack_padding) had no untried variants. The remaining diff is the D_800D3060 vs D_8011FD10 lui order and the resulting 0x24/0x30/0x18 stack-slot shuffle; the statement reorder that fixes the lui order was already tried (537, worse), and declaration-order variants were tried by the prior agent (285 at best). Untested next step: a stack-slot assignment change that keeps the D_800D3058 store in place.\nstatement reorder moving the D_800D3060 block before the D_800D3058 store; try_local_repairs spill_normalization/stack_padding; declaration-order variants (prior agent)\n537 for the reorder (worse); no local repair improved on 285",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797416419.190649,
+  "score_before": 285,
+  "score_after": 285,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3f6c81b6ef163f0cf72bb399d9a8253b4629d3642b2c9cb660f3bda9c9678e4e"
+ },
+ {
+  "function": "func_8007CF40",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No match. Saved best 285 stays (rechecked 285). Remaining diff: target loads D_800D3060 first (lui $t1,%hi(D_800D3060)), while the candidate loads D_8011FD10 first, and the stack slots 0x24/0x30 are swapped as a result. Statement reorder (sp2 = D_800D3060 before D_800D3058) gave 537. Next step: keep the 285 source and try try_local_repairs only on the sp24/sp30 slot order; don't repeat the statement reorder.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797699496.102657,
+  "score_before": 285,
+  "score_after": 285
+ },
+ {
+  "function": "func_8007CF40",
+  "text": "Session haiku-5-5-3: not matched; saved best 82408c70 (285) stands. Tried moving `D_800D3058 = &D_8011FD10;` after `D_800D3054 = sp34` (807, worse): it changes the lui order but the sp34 chain then reuses the wrong temps. The target's first block op is `lui $t1,%hi(D_800D3060)` followed by its addiu, and the D_8011FD10 pair comes after the sp34 store. Next step: keep 285 and try a `register u8 *base = D_800D3060;` local used for sp2/sp30/sp34 so the base address is materialised once, before the D_800DA ... D_8011FD10 pair.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797703983.891779,
+  "score_before": 285,
+  "score_after": 285,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3f6c81b6ef163f0cf72bb399d9a8253b4629d3642b2c9cb660f3bda9c9678e4e"
+ },
+ {
+  "function": "func_8007CF40",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Haiku 5.5 pass: not matched; saved best (285) is unchanged and I did not recompile it. Prior notes stand: the target loads D_800D3060 first (lui $t1,%hi(D_800D3060)), while the candidate loads D_8011FD10 first, so the sp24/sp30 stack slots are swapped. Moving sp2 = D_800D3060 ahead of D_800D3058 scored 537, so statement order is not the fix. Next step: split the sp2/sp34 chain into separate do-while blocks, or assign D_800D3058 after the first sp34 store, and keep the 285 source as the base.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797704997.57627,
+  "score_before": 285,
+  "score_after": 285
+ },
+ {
+  "function": "func_8007CF40",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed by claude-haiku-5-5-3 and released without a new compile. Saved best 285 has prior trials (local repairs 9, explicit patches 3) with no improvement. Nothing new learned this session. Next step: from the saved best, try a `register u8 *base = D_800D3060;` declaration before the sp locals so the first lui is D_800D3060, per the earlier handoff.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797766020.340108,
+  "score_before": 285,
+  "score_after": 285
+ },
+ {
+  "function": "func_8007CF40",
+  "text": "Haiku 5.5 pass, not matched. Tried (1) an indexed pointer-walk rewrite of the sp buffer writes: scored 3861, frame 0x20, much worse. (2) Saved best plus `register u8 *base = D_800D3060;` before the sp locals: scored 1020, frame 0x48 vs target 0x38, and the lui/addiu for D_800D3060 lands in $s0 at the top. Saved best (285) remains the best. Main gap is the stack frame size (target 0x38, buffer at sp+0x24); the candidates get it wrong. Next step: keep the saved best and shrink the frame by removing one sp* local (sp2 and sp20 alias the same increments), then recheck offsets before touching register order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797769807.183147,
+  "score_before": 285,
+  "score_after": 285,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3f6c81b6ef163f0cf72bb399d9a8253b4629d3642b2c9cb660f3bda9c9678e4e"
+ },
+ {
+  "function": "func_8007CF40",
+  "text": "Not matched; saved best 285 stands. This session I compiled a full rewrite of the saved C with one assignment per line (the display-list writes as `*((s32*)((char*)spN + k)) = ...`): 2155, worse. Its mismatches: the target computes `D_800D3060` (lui $t1,%hi(D_800D3060)) first and stores it to D_800D3054 after the `D_800D3058 = &D_8011FD10` store, and the D_8011FD10 address is loaded late. Also the `sp2`/`sp34` pointer ordering differs: the target writes sp34 (lui/addiu of D_800D3060 + 8) into the 0x34 slot before the 0xFD900000 store. Next step: starting from the saved 285 C, move the `D_800D3054 = sp34` assignment to after the first two display-list words (and keep `D_800D3058 = &D_8011FD10` after it), so the D_800D3060 lui is emitted first.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797774216.163707,
+  "score_before": 285,
+  "score_after": 285,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3f6c81b6ef163f0cf72bb399d9a8253b4629d3642b2c9cb660f3bda9c9678e4e"
+ },
+ {
+  "function": "func_8007CF40",
+  "text": "Not matched. Saved best 285 (do-while display-list block) remains best. Tried this session: (1) one-assignment-per-line rewrite, 655; (2) saved best with D_800D3058 = &D_8011FD10 moved above the D_800D3054 store, 572. Both lose the stack-slot and register pattern: target keeps sp34 in a register and uses lw of 0x24/0x30 from the stack for the display-list pointer, and loads D_800D3060 (lui $t1) before the D_8011FD10 address. Frame size is 0x38 in the target.\nSaved best do-while block; D_800D3058 store moved above D_800D3054 store (572); full one-per-line rewrite (655)\nBoth variants worse than saved best 285",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797880174.220064,
+  "score_before": 285,
+  "score_after": 285,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3f6c81b6ef163f0cf72bb399d9a8253b4629d3642b2c9cb660f3bda9c9678e4e"
+ },
+ {
+  "function": "func_8007CF40",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best 285 stands (revision 82408c706aedde6a938a). No new compile this claim; I relied on the handoff notes. The display-list writes need the target's register and stack-slot pattern: sp34 stays in a register, and the 0x24/0x30 stack reloads feed the display-list pointer. The target loads D_800D3060 (lui $t1) before the D_800D3054 store, and D_8011FD10 is loaded late. Next step: keep the saved do-while block and try a register-qualified sp34 local so IDO keeps it in a callee-saved register across the func_800ACEA0 call.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797891041.418026,
+  "score_before": 285,
+  "score_after": 285
+ },
+ {
+  "function": "func_8007CF40",
+  "text": "Not matched. Saved best 285 (revision 82408c706aedde6a938a, do-while display-list block) remains best. This session: (1) moving `sp34 = D_800D3060; D_800D3054 = sp34; sp34 += 8;` scored 485 (worse); (2) the earlier 655 candidate (D_800D3058 store moved first) also worse. Target spills the display-list pointer to 0x24($sp) and 0x34($sp), keeps D_800D3060 in $t1, and computes &D_8011FD10 into $t0 before the D_800D3058 store; my versions put the sp slots at 0x30/0x34. Next step: keep the 285 base and try a single-local declaration change that shifts the stack slot choice to 0x24, not store reordering.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797892068.788568,
+  "score_before": 285,
+  "score_after": 285,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3f6c81b6ef163f0cf72bb399d9a8253b4629d3642b2c9cb660f3bda9c9678e4e"
+ },
+ {
+  "function": "func_8007CF40",
+  "text": "Not matched; saved best 285 (revision 82408c706aedde6a938a) stands; rechecked 285 this session. Remaining diff (17 rows): the target computes D_800D3060 (lui $t1 / addiu $t1) before the D_8011FD10 pair (lui $t0), and the display-list pointer sp34 is spilled to 0x34($sp) from $t2=$t1+8 after the D_800D3054 store. Our C places the D_8011FD10 materialization first and stores sp34 at 0x18($sp) in one place. Next step: move `sp2 = D_800D3060;` and `sp34 = D_800D3060 + 8;` ahead of the `D_800D3058 = &D_8011FD10;` statement inside the do-while, then recheck.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797897135.28424,
+  "score_before": 285,
+  "score_after": 285,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3f6c81b6ef163f0cf72bb399d9a8253b4629d3642b2c9cb660f3bda9c9678e4e"
+ },
+ {
+  "function": "func_8007CF40",
+  "text": "Not matched this session. Saved best 285 (revision 82408c706aedde6a938a) rechecked at 285. try_local_repairs families (6 variants) gave nothing better: the only equal one was the baseline-equivalent (285); the rest scored 291, 550, 1224, 2170, or failed to compile (variant 6 used __typeof__, which the compiler rejects). Remaining diff: the target does `lui $t1,%hi(D_800D3060)` first and keeps the display-list pointer in $t1 with spill to 0x24($sp), while ours materializes &D_8011FD10 into $t0 first and spills sp34 to 0x30($sp). Next step: write the display-list block as a single pointer sequence using `sp24 = D_800D3060` (not `D_800D3060 + 8`) and adding the 8 after the first store, then test the stack offsets 0x24/0x34 with compile_patch.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797898102.22676,
+  "score_before": 285,
+  "score_after": 285
+ },
+ {
+  "function": "func_8007CF40",
+  "text": "Not matched. Saved best 285 (revision 82408c706aedde6a938a) still the best. Tried: moving the D_800D3060 materialisation and the D_800D3054 store ahead of the D_800D3058 = &D_8011FD10 store. Score 972, worse. The target keeps the display-list cursor sp34 in a stack slot (0x34($sp)) and computes D_800D3060 (lui $t1) before the D_8011FD10 pair (lui $t0). Our C keeps sp34 in a register and spills to 0x18($sp). Next step: make sp34 a stack-resident local (e.g. address-taken or declared volatile-like via a pointer to it), keeping the D_800D3060-first order from the saved best, then compare with try_local_repairs(spill_normalization).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797899062.574645,
+  "score_before": 285,
+  "score_after": 285,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3f6c81b6ef163f0cf72bb399d9a8253b4629d3642b2c9cb660f3bda9c9678e4e"
  }
 ]
