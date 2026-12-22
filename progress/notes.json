@@ -7686,15 +7686,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:68599093ae98ba2d10d687961177d089d2c177b65c3f8cd6ee1bbfec86b72ee9:19f51dce7e1957dbdc6566994297d3a97ea68c8b1ed9e6aeefdc025d672df4fe"
  },
  {
-  "function": "func_8007D25C",
-  "text": "Best candidate score 1200: do/while replaced by labelled block + goto. D_800DDFB8 is pi; target loads its high word first. Regalloc dominates; original likely has different statement order or a struct type for arg0. Project flags are best.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795892645.802978,
-  "score_before": 1985,
-  "score_after": 1200,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:68599093ae98ba2d10d687961177d089d2c177b65c3f8cd6ee1bbfec86b72ee9:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
- },
- {
   "function": "func_800AB9B4",
   "text": "func_800AB9B4 is a pointer/offset adjust routine: arg0->4 is an integer address (use s32 fields, not void* pointer arithmetic), arg0->2 is an s16 type (0 or 1). Machine draft's void* + int is a compile error under IDO. Target has no stack frame and heavy beql; our sources all spill a type local to 0xe($sp). Diagnostic profiles: -O1 -mips1 10080, -O1 -mips2 7580, -O2 -mips1 3585, -O2 -mips2 3975; neighbor func_800AB934 matched at -O1 -mips2. gcc-2.7.2-kmc far worse. Need a source shape whose type/branch code IDO schedules into beql delay slots.",
   "by": "opencode-hy4-flash-free-1",
@@ -10372,15 +10363,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8586f818bfa959724f1569e828565aa528be8ca17bb45b32aed7e80d0d483b81"
  },
  {
-  "function": "func_8007D25C",
-  "text": "Best C at revision c635f99049fec149f6f3 scores 1020 (91.9%) with project flags; search_flags confirms -O1 is best (O2/O3 = 14232, -g = 10197). Remaining diff is 30 register rows, 4 operand, 5 reordered, 3 inserted, 1 deleted, dominated by a systematic $f4 <-> $f16 fpr swap (target gives $f4 to arg2@0x58 and $f16 to sp1C@0x1c/sp20@0x20/sp24@0x24; candidate is reversed). Initial loop test: target does `lw $t0,0xc0; andi $t1,$t0,0xffff; beqz; sh $t0,0x4a($sp)` (store in delay slot), candidate does `sh; lhu; nop; beqz; nop`. Also target uses `lui $at,%hi(D_800DDFBC)` for the f64 pi constant (loads low word first), candidate uses %hi(D_800DDFB8). Tried and rejected: assigning a s32 temp_t0 then `if (temp_t0 & 0xFFFF) { sp4A = temp_t0;` -> 1335 (IDO spills temp to stack 0x18); removing the (u16) cast -> 1020 (neutral/different source, same diff seen 3x); reversing all f32 declaration order -> 1065 (stack slots move: sp44 to 0x1c etc., proves declaration order is already correct); rewriting as a for loop -> 1450 (worse regalloc). `s32 temp_t0;` is declared but unused in the best C; earlier agents found `register` on it scores 1377 and deleting `sp24 = sp2C;` scores 1120 (both worse). Next step suggested: commute the f32 products (sp30 = arg2 * sp20) to try swapping the $f4/$f16 allocation; a struct-typed arg0 using guess_struct S_func_8007D25C_arg0 is also untested.\nStructural loop-count variants, declaration reversal, for-loop rewrite, flag search; best stays 1020\nAll alternatives scored 1020 (neutral) or worse: 1065 (decl reversal), 1335 (temp_t0 spill), 1450 (for loop); flag search confirms -O1 best",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796028723.387469,
-  "score_before": 1020,
-  "score_after": 1020,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
- },
- {
   "function": "func_8003E038",
   "text": "MATCHED (score 0): the only blocker was 4 register rows (addu operand order + cascading lbu/addiu/sb register choices). Fix: in the struct address expression, write the inner index as `*((u8 *)D_800E1F20 + arg0)` instead of `D_800E1F20[arg0]`. All other forms tried (`arg0[(u8 *)D_800E1F20]`, `((u8 *)D_800E1F20)[arg0]`, prefix ++, explicit +1 assignment, store reorder) did not help; the explicit pointer-arithmetic spelling is what makes IDO emit `addu ptr, index`.",
   "by": "opencode-hy4-flash-free-1",
@@ -10566,15 +10548,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:99f71bc9facbb5466eeb6dae0e427eb305c2ef379d8fadf6233a89fd700e6ec9"
  },
  {
-  "function": "func_8007D25C",
-  "text": "Rechecked current baseline rev 29492c23f856dd1ad74e = 1450 (historical 1020/1200 no longer applies). Target loop keeps the u16 counter in a register: `andi $t1,$t0,0xffff; bnez; sh $t0,0x4a(sp)`, while ours stores then reloads with lhu. Also systematic f4<->f16 fpr swap for arg2@0x58 vs sp1C/sp20/sp24. This session changed sp4A to s32 with (u16) casts -> 2195 (extra sw/lw at 0x48, worse); reverted.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796038560.3915899,
-  "score_before": 1020,
-  "score_after": 1020,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
- },
- {
   "function": "func_800A4740",
   "text": "[Released without compiling it once; notes not checked by a compile.] Strong profile mismatch: the handoff C (simple for-loops, no goto temps) scores 30 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, but 8755 under the function's assigned profile; -O3 and -G8 also give 30, -g is disastrous. suggest() refuses a non-match, so no profile change was applied. Residual under -O2 is 6 regalloc rows: target andi $t5 / lw $t6 / sll $t4, ours andi $t6 / lw $t4 / sll $t5. This session tried declaration permutations (worse, 130 due to zero-store order), s16/u16 var_t2 (30/2020), explicit condition and cond local (30), f32 temp2 (95), register locals (30), inline pointer load (240), s32* var_t1 (130). No improvement over 30.",
   "by": "opencode-hy4-flash-free-1",
@@ -10608,15 +10581,6 @@
   "score_before": 793,
   "score_after": 449,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:99f71bc9facbb5466eeb6dae0e427eb305c2ef379d8fadf6233a89fd700e6ec9"
- },
- {
-  "function": "func_8007D25C",
-  "text": "Best rev c7c38c15ef4e683f26ff = 1055 (was 1450). Key fix: replace the m2c `for (sp4A = count; sp4A; sp4A = sp4A - 1)` with `sp4A = count; if (sp4A != 0) { do { ... } while (--sp4A != 0); }` \u2014 this recovers the target's `lhu; addiu -1; andi 0xffff; bnez; sh` back-edge. Remaining 41 diff rows: 29 are a systematic $f4<->$f16 swap (target gives f4 to arg2@0x58 and the first division's scratch, f16/f17 to sp1C/sp20/sp24 and the D_800DDFC0 double; candidate is reversed), plus the initial count test target `lw $t0,0xc0($t6); andi $t1,$t0,0xffff; beqz; sh $t0,0x4a` vs ours `sh $t0,0x4a; lhu $t1,0x4a; beqz`. D_800DDFB8/D_800DDFC0 %hi differences are relocation-rendering only. Tried: declaration reorderings of all f32 locals (1097-1102, worse), temporary_hoist (1526), field_width on constants (5821), entry_parameter_copy (1521). Next step: use an s32 temp for the count and test `(u16)temp != 0` before assigning sp4A, which should emit the target's `andi` guard; then investigate FPR allocation (maybe the number/order of f32 locals declared before the first division, or making arg2 a named local copy).\n\nBest rev c7c38c15ef4e683f26ff score 1055. Recovered u16 back-edge with `do { ... } while (--sp4A != 0)`. Remaining: systematic f4<->f16 FPR swap (~29 rows) and initial count guard uses lhu instead of `andi` mask. Tried declaration reorders, temporary_hoist, field_width, entry_parameter_copy \u2014 all worse. See add_note for details.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796042231.835912,
-  "score_before": 1020,
-  "score_after": 1020,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
  },
  {
   "function": "func_800A4740",
@@ -10724,15 +10688,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:99f71bc9facbb5466eeb6dae0e427eb305c2ef379d8fadf6233a89fd700e6ec9"
  },
  {
-  "function": "func_8007D25C",
-  "text": "Best 1055 (revision c7c38c15ef4e683f26ff). 41 diff rows: 29 systematic $f4<->$f16 FP regalloc swap plus 4 operand (one is `lui %hi(D_800DDFBC)` target vs `%hi(D_800DDFB8)`), 4 reordered, 3 extra/1 missing (u16 counter). Target keeps counter in register: `lw $t0,0xC0($t6); andi $t1,$t0,0xffff; beqz; sh $t0,0x4a(sp)`; ours emits `sh` then `lhu`,`nop`. TRIED no improvement: explicit `(u16)` cast on sp4A (1055, same); removing `(s32)` cast on output store (1055); clean rewrite without M2C macros and reversed f32 declaration order (1400, stack slots move); variable addition (1517). Prior agents: s32 sp4A with (u16) casts 2195, loop-form fix already applied in current best. The low-word `lui` base issue is shared with func_8007CAC4 and func_8007D510; D_800DDFA8/B0/C0 use high-word base while D_800DDFB8 uses low-word base in this same function, so the choice is not a simple declaration rule.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796050677.741441,
-  "score_before": 1020,
-  "score_after": 1020,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
- },
- {
   "function": "func_800B05A4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Hard 3-vector normalizer (a[0..2],a[4..6],a[8..10], stride 0x10). Needs ido-5.3 -O2 -mips2 (or -mips3 -32, same); project -O1 -mips1 emits jal ?sqrtf and cannot match. Current candidate (12 locals, s-first declaration) = 15815 under project, 5883 under -O2. Components-first declaration `f32 x1,y1,z1,x2,y2,z2,x3,y3,z3,s1,s2,s3;` gives best -O2 score 6173 (same under -O3 and -mips3 -32). Target frame 0x30, no sdc1; all 12-local versions have frame 0x38/0x40 plus `sdc1 $f20,8($sp)`/`ldc1` double spill. A 10-local version (only x1,y1,z1,x2,y2,z2,z3 as component locals; third vector via a[8],a[9] directly) reaches frame 0x30 with no sdc1 but scores 7162 (trial a1014ae06d33944c0cb6). Tried and worse: m2c statement order (8805/8669), reciprocal immediately after each sqrt (9863), f64 reciprocal locals (11086), register/volatile/local-double-one (5883\u20136173), ido-7.1 (same as 5.3). Matched neighbour func_800B051C uses ido-5.3 -O2 -mips3 -32 -G 0 and M2C_FIELD(void*,f32*,off) style \u2014 likely the right profile.",
   "by": "opencode-hy4-flash-free-1",
@@ -10747,15 +10702,6 @@
   "created_at": 1796051598.07918,
   "score_before": 8155,
   "score_after": 8155
- },
- {
-  "function": "func_8007D25C",
-  "text": "Best 950 (revision c455f5290590c1fa0383), 20 diff rows. Key new fix: swap init order to `sp4C = ...; sp34 = 0.0f; arg4 = sp44; sp3C = ...;` \u2014 this removes the systematic f4<->f16 FP register swap (was 41 rows/1055). Remaining: (1) entry counter test target `lw t0,0xC0; andi t1,t0,0xffff; beqz; sh t0,0x4a(sp)`, ours `sh; lhu; nop; beqz`; (2) body stores counter@0x1C: target `lhu t5` before `lw t7,0x4c(sp)`, ours after; (3) tail GPR swap target counter-1 in t9 / ptr+0x28 in t0, ours reversed, plus FP add/load order (target arg4+=sp3C computed before sp44+=sp40; ours reverse). One `lui %hi(D_800DDFBC)` vs `%hi(D_800DDFB8)` row is rendering-only. TRIED, worse: `s32 sp4A` (2256), u16 store cast on struct field (1455), moving sp4C after arg4/sp34 init (1235), classic `for(; sp4A!=0; --sp4A, arg4+=sp3C, sp44+=sp40, sp4C+=0x28)` (1296), struct/f32-pair extern for D_800DDFB8 (compile error). Removing unused temp_t0 is neutral.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796052372.8335218,
-  "score_before": 1020,
-  "score_after": 950,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
  },
  {
   "function": "func_800A7374",
@@ -18757,5 +18703,280 @@
   "score_before": 247,
   "score_after": 247,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
+ },
+ {
+  "function": "func_8007D25C",
+  "text": "Best candidate score 1200: do/while replaced by labelled block + goto. D_800DDFB8 is pi; target loads its high word first. Regalloc dominates; original likely has different statement order or a struct type for arg0. Project flags are best.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795892645.802978,
+  "score_before": 1985,
+  "score_after": 1200,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:68599093ae98ba2d10d687961177d089d2c177b65c3f8cd6ee1bbfec86b72ee9:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
+ },
+ {
+  "function": "func_8007D25C",
+  "text": "Best C at revision c635f99049fec149f6f3 scores 1020 (91.9%) with project flags; search_flags confirms -O1 is best (O2/O3 = 14232, -g = 10197). Remaining diff is 30 register rows, 4 operand, 5 reordered, 3 inserted, 1 deleted, dominated by a systematic $f4 <-> $f16 fpr swap (target gives $f4 to arg2@0x58 and $f16 to sp1C@0x1c/sp20@0x20/sp24@0x24; candidate is reversed). Initial loop test: target does `lw $t0,0xc0; andi $t1,$t0,0xffff; beqz; sh $t0,0x4a($sp)` (store in delay slot), candidate does `sh; lhu; nop; beqz; nop`. Also target uses `lui $at,%hi(D_800DDFBC)` for the f64 pi constant (loads low word first), candidate uses %hi(D_800DDFB8). Tried and rejected: assigning a s32 temp_t0 then `if (temp_t0 & 0xFFFF) { sp4A = temp_t0;` -> 1335 (IDO spills temp to stack 0x18); removing the (u16) cast -> 1020 (neutral/different source, same diff seen 3x); reversing all f32 declaration order -> 1065 (stack slots move: sp44 to 0x1c etc., proves declaration order is already correct); rewriting as a for loop -> 1450 (worse regalloc). `s32 temp_t0;` is declared but unused in the best C; earlier agents found `register` on it scores 1377 and deleting `sp24 = sp2C;` scores 1120 (both worse). Next step suggested: commute the f32 products (sp30 = arg2 * sp20) to try swapping the $f4/$f16 allocation; a struct-typed arg0 using guess_struct S_func_8007D25C_arg0 is also untested.\nStructural loop-count variants, declaration reversal, for-loop rewrite, flag search; best stays 1020\nAll alternatives scored 1020 (neutral) or worse: 1065 (decl reversal), 1335 (temp_t0 spill), 1450 (for loop); flag search confirms -O1 best",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796028723.387469,
+  "score_before": 1020,
+  "score_after": 1020,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
+ },
+ {
+  "function": "func_8007D25C",
+  "text": "Rechecked current baseline rev 29492c23f856dd1ad74e = 1450 (historical 1020/1200 no longer applies). Target loop keeps the u16 counter in a register: `andi $t1,$t0,0xffff; bnez; sh $t0,0x4a(sp)`, while ours stores then reloads with lhu. Also systematic f4<->f16 fpr swap for arg2@0x58 vs sp1C/sp20/sp24. This session changed sp4A to s32 with (u16) casts -> 2195 (extra sw/lw at 0x48, worse); reverted.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796038560.3915899,
+  "score_before": 1020,
+  "score_after": 1020,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
+ },
+ {
+  "function": "func_8007D25C",
+  "text": "Best rev c7c38c15ef4e683f26ff = 1055 (was 1450). Key fix: replace the m2c `for (sp4A = count; sp4A; sp4A = sp4A - 1)` with `sp4A = count; if (sp4A != 0) { do { ... } while (--sp4A != 0); }` \u2014 this recovers the target's `lhu; addiu -1; andi 0xffff; bnez; sh` back-edge. Remaining 41 diff rows: 29 are a systematic $f4<->$f16 swap (target gives f4 to arg2@0x58 and the first division's scratch, f16/f17 to sp1C/sp20/sp24 and the D_800DDFC0 double; candidate is reversed), plus the initial count test target `lw $t0,0xc0($t6); andi $t1,$t0,0xffff; beqz; sh $t0,0x4a` vs ours `sh $t0,0x4a; lhu $t1,0x4a; beqz`. D_800DDFB8/D_800DDFC0 %hi differences are relocation-rendering only. Tried: declaration reorderings of all f32 locals (1097-1102, worse), temporary_hoist (1526), field_width on constants (5821), entry_parameter_copy (1521). Next step: use an s32 temp for the count and test `(u16)temp != 0` before assigning sp4A, which should emit the target's `andi` guard; then investigate FPR allocation (maybe the number/order of f32 locals declared before the first division, or making arg2 a named local copy).\n\nBest rev c7c38c15ef4e683f26ff score 1055. Recovered u16 back-edge with `do { ... } while (--sp4A != 0)`. Remaining: systematic f4<->f16 FPR swap (~29 rows) and initial count guard uses lhu instead of `andi` mask. Tried declaration reorders, temporary_hoist, field_width, entry_parameter_copy \u2014 all worse. See add_note for details.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796042231.835912,
+  "score_before": 1020,
+  "score_after": 1020,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
+ },
+ {
+  "function": "func_8007D25C",
+  "text": "Best 1055 (revision c7c38c15ef4e683f26ff). 41 diff rows: 29 systematic $f4<->$f16 FP regalloc swap plus 4 operand (one is `lui %hi(D_800DDFBC)` target vs `%hi(D_800DDFB8)`), 4 reordered, 3 extra/1 missing (u16 counter). Target keeps counter in register: `lw $t0,0xC0($t6); andi $t1,$t0,0xffff; beqz; sh $t0,0x4a(sp)`; ours emits `sh` then `lhu`,`nop`. TRIED no improvement: explicit `(u16)` cast on sp4A (1055, same); removing `(s32)` cast on output store (1055); clean rewrite without M2C macros and reversed f32 declaration order (1400, stack slots move); variable addition (1517). Prior agents: s32 sp4A with (u16) casts 2195, loop-form fix already applied in current best. The low-word `lui` base issue is shared with func_8007CAC4 and func_8007D510; D_800DDFA8/B0/C0 use high-word base while D_800DDFB8 uses low-word base in this same function, so the choice is not a simple declaration rule.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796050677.741441,
+  "score_before": 1020,
+  "score_after": 1020,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
+ },
+ {
+  "function": "func_8007D25C",
+  "text": "Best 950 (revision c455f5290590c1fa0383), 20 diff rows. Key new fix: swap init order to `sp4C = ...; sp34 = 0.0f; arg4 = sp44; sp3C = ...;` \u2014 this removes the systematic f4<->f16 FP register swap (was 41 rows/1055). Remaining: (1) entry counter test target `lw t0,0xC0; andi t1,t0,0xffff; beqz; sh t0,0x4a(sp)`, ours `sh; lhu; nop; beqz`; (2) body stores counter@0x1C: target `lhu t5` before `lw t7,0x4c(sp)`, ours after; (3) tail GPR swap target counter-1 in t9 / ptr+0x28 in t0, ours reversed, plus FP add/load order (target arg4+=sp3C computed before sp44+=sp40; ours reverse). One `lui %hi(D_800DDFBC)` vs `%hi(D_800DDFB8)` row is rendering-only. TRIED, worse: `s32 sp4A` (2256), u16 store cast on struct field (1455), moving sp4C after arg4/sp34 init (1235), classic `for(; sp4A!=0; --sp4A, arg4+=sp3C, sp44+=sp40, sp4C+=0x28)` (1296), struct/f32-pair extern for D_800DDFB8 (compile error). Removing unused temp_t0 is neutral.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796052372.8335218,
+  "score_before": 1020,
+  "score_after": 950,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
+ },
+ {
+  "function": "func_8007D25C",
+  "text": "Stuck: 5 compiles this session, none better than the saved best. Results: (a) u16 sp4A with `if ((u16)*(s32*)..!=0) { sp4A=...; do{}while(--sp4A!=0); }` -> 2305; (b) local s32 n loaded once, then sp4A=n -> 2780; (c) (u16) casts on load/while/decrement -> 2155 (no change). Target entry is `lw t0,0xC0(t6); andi t1,t0,0xffff; beqz t1; sh t0,0x4a(sp)`, which none of these produced. Remaining diff is mostly FP regalloc ($f10 vs $f4 for sp2C*sp20) and reload order. Next step: start from the saved best 950 candidate (revision c455f5290590c1fa0383 per the earlier handoff) and change only the entry test shape with compile_patch.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797299539.571279,
+  "score_before": 455,
+  "score_after": 455,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
+ },
+ {
+  "function": "func_8007D25C",
+  "text": "Tried this session: (1) a clean do{}while(--sp4A) rewrite with explicit *(f32 *)(sp4C+N) stores (755); (2) the same with the stores reordered, and the arg4 reload moved (4638: wrong frame, args spilled at the wrong offsets, lost the arg-4 ordering). Next step: restart from the saved 950/455 draft (revision c455f5290590c1fa0383), keep the `sp4C; sp34=0; arg4=sp44; sp3C` init order, then fix the counter-load placement: the target loads u16 sp4A with `lhu t5,0x4a` right before the 0x1C store, and our copy is reordered. Also check arg-spill order: the target stores a0 at 0x50, a1 at 0x54, so arg4 is never spilled.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797327209.5714612,
+  "score_before": 455,
+  "score_after": 455,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
+ },
+ {
+  "function": "func_8007D25C",
+  "text": "(1) swapped to sp44 = (f32)(arg4*D_800DDFA8); temp = sp44; -> 456 (worse). (2) removed temp entirely (sp44 = ...; no temp) -> 815 (worse: target andi $t1,$t0,0xffff became lhu/sh/nop, so the (s32) load into sp4A needs to stay a register value, not a stack spill).\nBoth worse than saved 455. The extra swc1 at 0x1c($sp) is the spill of the first product temp; removing the temp changes the sp4A path instead.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797334198.3476,
+  "score_before": 455,
+  "score_after": 455,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
+ },
+ {
+  "function": "func_8007D25C",
+  "text": "Best 455 (96.4%), compiled this session at revision e7c9dfe9a216639b4362 with no improvement. The one extra row is `swc1 $f16, 0x1c($sp)`, the spill of the `temp` product, which the target does not store. The lhu/sb path also reorders the loads at 0x4a($sp) and the lwc1 pairs at 0x44/0x40/0x60/0x3c. Earlier drafts without `temp` gave 815 and with `sp44` swapped gave 456, so the temp spill is needed for the sp4A path. Next step: keep the temp but assign it to a different float local (for example `sp2C`) before the loop, so the spill lands in an unused slot and the loads keep their order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797413906.971844,
+  "score_before": 455,
+  "score_after": 455,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
+ },
+ {
+  "function": "func_8007D25C",
+  "text": "Compiled the saved C (455, rev 55c17e5ed8f836000373; a whitespace-only edit gave the same score). Still differs: our extra `swc1 $f16, 0x1c($sp)` (spill of `temp`), reordered lhu $t5/$t8 at 0x4a($sp), lwc1 pairs 0x44/0x40/0x60/0x3c swapped, and the lui for the D_800DDFB8 constant (target shows %hi(D_800DDFBC) on sp3C's multiply, which points at a different double literal or a field offset). Next step: resolve the constant first. Test whether the target's sp3C constant is a separate extern at D_800DDFBC (declare it as a new f64 and use it in the sp3C line). Then re-check the spill.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797414939.318995,
+  "score_before": 455,
+  "score_after": 455,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
+ },
+ {
+  "function": "func_8007D25C",
+  "text": "Not matched; saved best 455 (96.4%) stays best. This pass: a cleaned-up C without the m2c macros (plain *(f32*)(sp4C+N) stores, do/while loop) scores 650 (94.8%): the extra `swc1 $f16,0x1c($sp)` spill of temp remains, and the loads of sp40/sp44/sp3C reorder (lwc1 $f8,0x60 vs 0x44). Target diff notes: the sp3C multiply's lui uses %hi(D_800DDFBC), not D_800DDFB8 (the literal is probably at a +4 offset or a different double), which the earlier attempts did not resolve. Next step: resolve the D_800DDFBC literal first (try an f32 constant or a `(f64 *)(&D_800DDFB8 + 1)`-style access) before touching the temp spill; keep the saved C's temp variable.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797415954.40794,
+  "score_before": 455,
+  "score_after": 455,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
+ },
+ {
+  "function": "func_8007D25C",
+  "text": "Inherited saved best is current score 455 (94%); objective resolved: original data proves D_800DDFB8 is f32 at 0x800DDFB8, D_800DDFBC is separate f32 at +4, but source has only one symbol for B8 and target loads both adjacent constants for the calculation. Tried changing B8 declaration from f64 to f32; score regressed to 987 and added cvt.d.s. Restored best, no compile following restoration. The saved C still declares B8 as f64 and gives load at B8 where target uses B8+4 relocation. Next step: declare/use a two-element f32 constant view starting at B8 (or separately declare D_800DDFBC extern f32 and express the intended multiply using it), while avoiding extra conversion. Existing loop scheduling/register differences remain.",
+  "by": "api-route-llm-3",
+  "created_at": 1797451798.948693,
+  "score_before": 455,
+  "score_after": 455,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
+ },
+ {
+  "function": "func_8007D25C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not re-compiled this session; relying on the prior handoff: best candidate scores 455 (rev 55c17e5ed8f836000373). Remaining diffs: extra swc1 $f16,0x1c($sp) spill of the first product temp; lhu $t5/$t8 at 0x4a($sp) reordered; lwc1 pairs at 0x44/0x40/0x60/0x3c swapped; lui for D_800DDFB8 constant (target uses %hi(D_800DDFBC) on the sp3C multiply, suggesting a different double literal or field offset). Removing temp gives 815 and swapping sp44 order gives 456, both worse. Next step: resolve the D_800DDFB8 vs D_800DDFBC literal/offset question first, since that changes the lui and may remove the spill.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797559413.570561,
+  "score_before": 455,
+  "score_after": 455
+ },
+ {
+  "function": "func_8007D25C",
+  "text": "Not matched. Saved best 351 (historical). Re-compiled my restatement of the saved C: 572, with the extra spill `swc1 $f16,0x1c($sp)` (temp) still present, and lhu/lwc1 register/order diffs. Extra `sp4C += 0x28` is compiled as a separate lw of sp4C; the target keeps sp4C in a register differently. Next step: start from the saved best (351) and try removing the `temp` reuse in the first statement (use a fresh local for func_800B7B40 result) to kill the extra spill.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797559432.943156,
+  "score_before": 455,
+  "score_after": 455,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
+ },
+ {
+  "function": "func_8007D25C",
+  "text": "(claude-haiku-5-5-4) Saved best 983ab428966d scores 351 (rechecked). Tried from it: (a) switching the sp3C multiply constant to D_800DDFBC with `extern f64 D_800DDFBC` -> 501 (target order is DFBC at the first lwc1 then DFB8 at the second, but swapping the constant alone leaves the sp40/sp3C loads mismatched); (b) dropping `temp` in the first statement (`sp44 = (f32)((f64)arg4*D_800DDFA8)`) on top of (a) -> 861, worse. Neither edit was combined with a fix for the lhu/sh 0x4a($sp) store order. Remaining saved-best diff: one extra `swc1 $f16,0x1c($sp)` spill of the first product temp, plus lhu $t5/$t8 at 0x4a($sp) and lwc1 0x44/0x40/0x60/0x3c pairs swapped. Next step: from the saved best only, try making the sp4A load happen once (`u16 sp4A` read as `sp4A = (u16) M2C_FIELD(...)` before the if) and check the 0x1c store uses the same temp as the sp2C product.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797567847.535001,
+  "score_before": 455,
+  "score_after": 455,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
+ },
+ {
+  "function": "func_8007D25C",
+  "text": "Not matched. Best 345 (this source). Remaining diff: target keeps sp44=arg4*D_800DDFA8 in a register with no spill, but this C spills an extra `swc1 $f16,0x1c($sp)` from `temp` in the first statement. Tried: (a) removing `temp` from the first statement -> 705 (target's `andi $t1,$t0,0xffff` on the register becomes sh + lhu reload); (b) `if ((u16)sp4A != 0)` -> 345 unchanged; (c) fresh rewrite with separate locals -> 2380; (d) try_local_repairs families float_mul_global_array_factor, ido_countdown_for_lines, strided_record_cursor -> 1135/740/345. Next step: keep the (u16) guard, drop `temp` from the first statement, and load the count once into a register-friendly local so the target's lw t0,0xC0; andi t1,t0,0xffff; beqz; sh t0,0x4A order is produced.\n(The best attempt is now C that does what the game does, score 345: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797628562.524124,
+  "score_before": 351,
+  "score_after": 345,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
+ },
+ {
+  "function": "func_8007D25C",
+  "text": "Not matched. Best 345 (saved candidate, rechecked). Tried this session: (a) separate f32 t2 for func_800B7B40(sp44) result in the loop (instead of reusing temp) -> 708; the sh/lhu reload pattern changes and the target's andi $t1,$t0,0xffff is lost. Earlier attempts per notes: dropping temp in first statement -> 705; D_800DDFBC constant swap -> 501. Remaining diff in the 345 candidate: extra swc1 $f16,0x1c($sp) from temp in the first statement, plus register swaps in the loop tail (lhu $t5/$t8, lw $t6/$t8). Next step: keep temp in the first statement, and try declaring sp4A as register-qualified or reordering the sp4C/sp4A loads before the first sp34 store, to remove the extra spill slot.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797628601.178474,
+  "score_before": 345,
+  "score_after": 345,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
+ },
+ {
+  "function": "func_8007D25C",
+  "text": "claude-haiku-5-5-5: Not matched. Saved best remains 345 (rechecked). Tried moving the sp40/sp3C init after sp4C/sp34 -> 590 (worse); the extra swc1 $f16,0x1c($sp) spill from temp in the first statement persists. Prior notes: removing temp from the first statement -> 705; if/u16 variants unchanged. Next step: from saved_best, try a different source order for the sp44/arg4 init (arg4 = sp44 placed before sp40 computation) and check whether the spill disappears before touching the sp4A sh/lhu pattern.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797629504.849872,
+  "score_before": 345,
+  "score_after": 345,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
+ },
+ {
+  "function": "func_8007D25C",
+  "text": "Reason it can't get closer now: the saved C is an m2c raw draft whose extra spill (swc1 $f16,0x1c($sp)) and loop register swaps have been tried in 40+ variants by earlier agents with no score below 345. Only untested lead is the constant identity: target loads D_800DDFBC where ours loads D_800DDFB8. Next step: confirm the constant with read_data/get_assembly, then change only the extern used for the sp3C multiply.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797701893.596268,
+  "score_before": 345,
+  "score_after": 345,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
+ },
+ {
+  "function": "func_8007D25C",
+  "text": "claude-haiku-5-5-3: not matched. Saved best 345 (rechecked). Verified the constant: the target's sp3C mul.d uses the double at D_800DDFB8 (lwc1 pair; %lo(DDFBC) is the high half of the same double), so the existing extern is correct. The remaining diff is the extra `swc1 $f16,0x1c($sp)` spill plus the cascading register/order changes. Tried: dropping the redundant `sp24 = sp2C;` -> 450; adding no-op `sp24 = sp24;` -> 450 (no change). Next step: from saved_best, test rewriting the sp24/sp2C block so sp2C's `*= temp` is computed into a fresh local before the stores, to see whether the f16 spill disappears.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797703071.002765,
+  "score_before": 345,
+  "score_after": 345,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
+ },
+ {
+  "function": "func_8007D25C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-5-5-3: claimed but not compiled; no change made. Saved best is 345 (per prior handoffs). Prior agents found the remaining diff is an extra swc1 spill and register swaps, and that the sp3C constant should be D_800DDFB8 (the target's lwc1 pair), which the saved C already uses. Next step: read the target's sp3C mul.d operand pair via get_assembly and confirm the double at D_800DDFB8 before trying more loop-body rewrites.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797703992.586752,
+  "score_before": 345,
+  "score_after": 345
+ },
+ {
+  "function": "func_8007D25C",
+  "text": "Saved best 345 (97.2%, rechecked this session, 128 vs 127 insns). Only residual: an extra `swc1 $f16,0x1c($sp)` spill that the target does not have; the rest is register/order cascade from it. Tried: dropping the redundant `sp24 = sp2C;` (450), a no-op sp24 reassignment (worse), and try_local_repairs explicit_loop_backedge (345, no change). Next step: remove the sp2C temp spill by writing the loop tail as `sp24 = func_800B81D0(arg4) * arg3 * sp20;` (one temp fewer), and compare the spill list before touching the loop shape.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797760321.88765,
+  "score_before": 345,
+  "score_after": 345,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
+ },
+ {
+  "function": "func_8007D25C",
+  "text": "Session haiku-5-5-3: saved best 345 (rechecked, 128 vs 127 insns) remains the best. Tried: direct struct-offset stores with inline sp24 (3431); try_local_repairs compare on 05590fcf8afe9b9525c6 (parameter_read_scope 746, ido_countdown_for_lines 740, strided_record_cursor 345 no change); adding an unused-looking `f64 dsp50;` local (794, frame becomes -0x58 not -0x50, extra swc1 spill still present at 0x24). Finding: an extra local does grow the frame by 8, but the extra `swc1 $f16,...($sp)` spill (sp2C/sp24 pair) persists in every variant, so the frame-size fix alone does not remove it.\nNext step: make sp24 and sp2C not share a live range: write the loop tail so sp2C is consumed before sp24 is set (e.g. compute `sp24 = func_800B81D0(arg4) * arg3 * sp20` inline, no sp2C temp) and keep the saved frame layout.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797764397.409651,
+  "score_before": 345,
+  "score_after": 345,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
+ },
+ {
+  "function": "func_8007D25C",
+  "text": "Haiku 5.5 session: one more attempt, no match. Tried writing the loop tail with `sp24 = func_800B81D0(arg4) * arg3 * sp20` and recomputing func_800B81D0(arg4)*arg3 inline for sp3C-slot (2146, worse than saved 345). Frame is 0x48 vs target 0x50, which means the target keeps two extra f32 spill slots (swc1 $f16 at 0x18($sp) before the call, and the 0x44 slot used for sp44). Saved best 345 (128 vs 127 insns) is still the best. Next step: find a source form that makes the function-entry spill of the two f32 temps (sp40/sp44 region) occupy one extra 4-byte slot, e.g. declare one extra f32 local that is written once before the first call.\ninline recompute of func_800B81D0(arg4)*arg3 in the loop tail; sp24 rewritten from sp20\nscore 2146 (worse than saved 345); frame 0x48 vs target 0x50",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797768682.929467,
+  "score_before": 345,
+  "score_after": 345,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
+ },
+ {
+  "function": "func_8007D25C",
+  "text": "Haiku 5.5 session (3rd agent). Tried: explicit-locals rewrite of the saved C with DDFB8 (695); same with DDFBC in sp3C (845). Both worse than saved best 345 (128 vs 127 insns, one extra swc1 $f16 0x1c spill and a frame 0x48 vs target 0x50). Target loads DDFBC and DDFB8 in a different order from the first mul.d, and the 0x44/0x60 spill slots swap. Next step: restore saved_best (345), keep the 0x50 frame by adding a dead f32 local whose spill the target has at 0x1c, then try swapping only the sp40 and sp3C statement order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797879570.47915,
+  "score_before": 345,
+  "score_after": 345,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
+ },
+ {
+  "function": "func_8007D25C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (no compile). Saved best 345 kept. Prior agents: explicit-locals rewrite scored 695 and 845; the loop tail's sp24/sp2C live ranges and the 0x50 frame vs 0x48 are the open issues. Next step: restore saved_best and try a sp2C-free tail, keeping the saved frame layout.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797881617.850326,
+  "score_before": 345,
+  "score_after": 345
+ },
+ {
+  "function": "func_8007D25C",
+  "text": "Session haiku-5-5-3: one more compile, no improvement. Inline `sp24 = func_800B81D0(arg4)*arg3*sp20` plus a separate `sp2C = func_800B81D0(arg4)*arg3*temp` scored 1401 (42 differing rows; the extra jal to func_800B81D0 is duplicated and the delay-slot/regalloc order shifts). Saved best 345 is kept. Still open: the sp24/sp2C live ranges and the 0x50 vs 0x48 frame. Next step: do not re-run the inline form; try computing the shared `func_800B81D0(arg4)*arg3` once into a temp and reuse it for both sp24 and sp2C, keeping the saved frame layout.\ninline sp24 without sp2C temp (duplicate func_800B81D0 call)\nscore 1401, worse than saved best 345",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797881893.85778,
+  "score_before": 345,
+  "score_after": 345,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
+ },
+ {
+  "function": "func_8007D25C",
+  "text": "haiku-5-5-3 session: no match; saved best stays 345 and I am releasing without a better candidate. Tried: (a) f32 constant D_800DDFBC for the sp28 term scored 1751. The target loads D_800DDFC0 as f64 (two lwc1 at %lo(D_800DDFC0) and +4, then cvt.d.s/mul.d/cvt.s.d), so keep the f64 expression at sp28. (b) Dropping the named `temp` and writing `sp44 = (f32)((f64)arg4*D_800DDFA8)` scored 705 (the stack spill differs; target has `andi $t1,$t0,0xffff` where we emit sh/lhu on 0x4a). Next step: start from saved_best 345 and only change the sp44 init; the spill/andi ordering on the 0x4a u16 is the remaining difference.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797895523.146128,
+  "score_before": 345,
+  "score_after": 345,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
+ },
+ {
+  "function": "func_8007D25C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-5-5-3 (3rd pass): not compiled this pass; released unchanged to free the claim. Saved best 345 stays. Prior notes: 23 explicit patches and 22 local repairs already tried. Next step: as the earlier handoff says, make sp24 and sp2C not share a live range by computing `sp24 = func_800B81D0(arg4) * arg3 * sp20` inline with no sp2C temp, keeping the saved frame layout.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797896495.518931,
+  "score_before": 345,
+  "score_after": 345
+ },
+ {
+  "function": "func_8007D25C",
+  "text": "Session haiku-5-5-3 (4th pass): tried inlining sp24 = func_800B81D0(arg4) * arg3 * sp20 with no sp2C temp. It scored 1401, worse than the saved best of 345, because the call and the arg-stack order changed. The saved best (345, 127 vs 128 insns) stays the best. Not matched. Next step: start from get_candidate(base=\"saved_best\") and only restructure the sp2C temp lifetime, keeping the saved frame layout.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797897438.680943,
+  "score_before": 345,
+  "score_after": 345,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
  }
 ]
