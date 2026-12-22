@@ -3853,14 +3853,6 @@
   "score_after": 7003
  },
  {
-  "function": "func_800B4584",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best under project flags score 5725 (gcc m2c draft, undefined symbols); under ido-5.3 -O2 the m2c draft scores 5541. Target structure understood: u8 D_8012CE90 (1 byte) and u8 D_8012CE91 (3 bytes) as separate globals; *(s32*)((u8*)&D_8012CE90+0x3C)=1; local u8 array at sp+8 = {2,8,4,arg0}; zero D_8012CE90 and D_8012CE91[0..2]; p=&D_8012CE91+0xF; unaligned swl/swr copies of 3 words from local array to p-0xC,p-8,p-4; *p=0xFE. My -O2 C with these operations scores 4801: differs by frame 0x10 vs target 0x18, local at sp+0 vs sp+8, base registers swapped, IDO folds p-0xC into base+3 instead of keeping addiu $v0,$v0,0xF, and missing sw $a0,0x18($sp) arg spill. Next step: prevent pointer-offset folding (volatile pointer or incremental p+=0xF) and pad local array/frame to 0x18.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795806135.321167,
-  "score_before": 5725,
-  "score_after": 5725
- },
- {
   "function": "func_800AB700",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on yet. Brief: best score 4960 under project flags; 1130 under ido-5.3 -O2 -mips2 -G 0. Nested loops relocating struct pointers (offsets 0x18/0x1C/0x20/0x24/0x28/0xC/4/0). Released to pivot to easier near-matches; reclaim if needed.",
   "by": "opencode-hy4-flash-free-1",
@@ -9375,14 +9367,6 @@
   "score_after": 0
  },
  {
-  "function": "func_800B4584",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Very hard: 35 insns, best 5725 historically (current source 5985 under project flags, 4301 under ido-5.3 -O2 -mips2). Target understood: `*(s32*)((u8*)&D_8012CE90+0x3C)=1`; local u8 sp[0xC] at sp+8 = {2,8,4,arg0}; zero D_8012CE90 and D_8012CE91[0..2]; three unaligned 4-byte stores of sp[0..11] into D_8012CE91[3],[7],[0xB] using `lw` from aligned local + `swl/swr`; D_8012CE91[0xF]=0xFE. Frame 0x18. Under -O2, declaring separate `extern u8 D_8012CE90; extern u8 D_8012CE91[];` and using `s32 t; t=*(s32*)&sp[i]; *(s32*)&D_8012CE91[3+i]=t;` gets the correct plain-lw + swl/swr store shape but wrong overall instruction order and frame 0x10; using `typedef struct{char b[4];} U4; *(U4*)dst=*(U4*)src` emits unwanted lwl/lwr loads (score 5531). Tried and FAILED: q=(s32*)&D_8012CE90[4] plain sw (4301), U4 struct copies, s32 temp with unaligned casts, added locals. Next step: reproduce the target's exact order (flag store before constant setup) by staging locals/globals so IDO keeps D_8012CE90 base in $v1 and computes D_8012CE91+0xF once; check search_notes('M2C_UNALIGNED32') for the U4 trick and other agents' failed spellings.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796014203.229267,
-  "score_before": 5725,
-  "score_after": 5725
- },
- {
   "function": "func_800AB700",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best under project profile: 5300 (revision cee0da3627b49e6f60cf). Under ido-5.3 -O2 -mips2 -G 0 the clean C scores 135 (96.4%): only 15 regalloc + 2 reordered diffs. Target computes every pointer as addu temp,t6,a0 ; addiu dest,temp,0x20 \u2014 my attempts to force that intermediate via `(u8 *)(off + (s32)arg0) + 0x20` did not change codegen (still fused into v1/a3/t1). Target load order: `lw t6,0x28(a0)` then `lw v0,0x24(a0)`; count must be declared/read first to keep count in v0 and pointer in v1. Also target has `sw a3,0x1c(p)` before `blez a2` (ours after). -O1 -mips2 not yet tested on the clean C.",
   "by": "opencode-hy4-flash-free-1",
@@ -9407,28 +9391,12 @@
   "score_after": 3293
  },
  {
-  "function": "func_800B4584",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Very hard: 35 insns, best 5725 historically (4301 under -O2 -mips2). Target: `*(s32*)((u8*)&D_8012CE90+0x3C)=1`; local u8 sp[0xC] at sp+8 = {2,8,4,arg0}; zero D_8012CE90 and D_8012CE91[0..2]; three unaligned 4-byte stores of sp[0..11] into D_8012CE91[3],[7],[0xB]. No new experiments this session.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796015489.001567,
-  "score_before": 5725,
-  "score_after": 5725
- },
- {
   "function": "func_800AB700",
   "text": "[Released without compiling it once; notes not checked by a compile.] Excellent near-match ONLY under profile `ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul`: clean C scores 135 (96.4%). Function's current own profile is default -O1 -mips1 (score 5300), so a match requires `suggest(function, compiler=ido-5.3, flags=-O2 -mips2 ..., source=<exact C>)`. Best C is in get_function(section=\"brief\") under \"Closer attempt under another compiler profile\". Remaining diff at 135: 15 regalloc + 2 reordered. Target pattern repeated 5x: `addu $temp, $src, $a0 ; addiu $dest, $temp, 0x20` (temps t7,t2,t5,t8) whereas clean C coalesces into `addu $dest,$src,$a0 ; addiu $dest,$dest,0x20`. Also one `sw $a3,0x1c($v1)` vs `blez $a2` swap. Tried this session via try_compiler (diagnostic, -O2 -mips2): array-subscript `&arg0[field]+0x20` \u2192 135; Header struct `&h->data[field]` \u2192 135 (operand order swapped); -O3 -mips2 clean C \u2192 135; named temp locals + split cast \u2192 350 (addu operands swap to a0-first); two-statement `v=(u8*)(field+(s32)arg0); v+=0x20` \u2192 170 (v0/v1 swap); -O1 -mips2 \u2192 6075 (massive spills). find_similar: no twins.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1796017560.7955031,
   "score_before": 1865,
   "score_after": 1865
- },
- {
-  "function": "func_800B4584",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Very hard 25-insn function; best 5985 under project profile (5725 historically). No new experiments this session. Target: `D_8012CECC=1`; u8 sp[0xC] at sp+8 = {2,8,4,arg0}; zero D_8012CE90 and D_8012CE91[0..2]; then three unaligned 4-byte stores (swl/swr pairs) of sp[0..11] into D_8012CE91+3,+7,+0xB; `D_8012CEA0=0xFE`. Target uses `addiu $t4,$zero,0xFE` and `lui $v1,%hi(D_8012CE90)`-style addresses with `addiu $v0,$v0,%lo(D_8012CE91)` and `addiu $v0,$v0,0xF` for the swl/swr base. Candidate uses different lui registers and stack layout (addiu sp,-0x20 plus sw a0,0x20(sp) that target lacks). Consider try_local_repairs with entry_scheduling_scope / allocation_lever families on revision 6e952d77e30c4bce3363.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796017566.281142,
-  "score_before": 5725,
-  "score_after": 5725
  },
  {
   "function": "func_80057080",
@@ -26680,5 +26648,225 @@
   "created_at": 1797912975.692964,
   "score_before": 1812,
   "score_after": 1812
+ },
+ {
+  "function": "func_800B4584",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best under project flags score 5725 (gcc m2c draft, undefined symbols); under ido-5.3 -O2 the m2c draft scores 5541. Target structure understood: u8 D_8012CE90 (1 byte) and u8 D_8012CE91 (3 bytes) as separate globals; *(s32*)((u8*)&D_8012CE90+0x3C)=1; local u8 array at sp+8 = {2,8,4,arg0}; zero D_8012CE90 and D_8012CE91[0..2]; p=&D_8012CE91+0xF; unaligned swl/swr copies of 3 words from local array to p-0xC,p-8,p-4; *p=0xFE. My -O2 C with these operations scores 4801: differs by frame 0x10 vs target 0x18, local at sp+0 vs sp+8, base registers swapped, IDO folds p-0xC into base+3 instead of keeping addiu $v0,$v0,0xF, and missing sw $a0,0x18($sp) arg spill. Next step: prevent pointer-offset folding (volatile pointer or incremental p+=0xF) and pad local array/frame to 0x18.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795806135.321167,
+  "score_before": 5725,
+  "score_after": 5725
+ },
+ {
+  "function": "func_800B4584",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Very hard: 35 insns, best 5725 historically (current source 5985 under project flags, 4301 under ido-5.3 -O2 -mips2). Target understood: `*(s32*)((u8*)&D_8012CE90+0x3C)=1`; local u8 sp[0xC] at sp+8 = {2,8,4,arg0}; zero D_8012CE90 and D_8012CE91[0..2]; three unaligned 4-byte stores of sp[0..11] into D_8012CE91[3],[7],[0xB] using `lw` from aligned local + `swl/swr`; D_8012CE91[0xF]=0xFE. Frame 0x18. Under -O2, declaring separate `extern u8 D_8012CE90; extern u8 D_8012CE91[];` and using `s32 t; t=*(s32*)&sp[i]; *(s32*)&D_8012CE91[3+i]=t;` gets the correct plain-lw + swl/swr store shape but wrong overall instruction order and frame 0x10; using `typedef struct{char b[4];} U4; *(U4*)dst=*(U4*)src` emits unwanted lwl/lwr loads (score 5531). Tried and FAILED: q=(s32*)&D_8012CE90[4] plain sw (4301), U4 struct copies, s32 temp with unaligned casts, added locals. Next step: reproduce the target's exact order (flag store before constant setup) by staging locals/globals so IDO keeps D_8012CE90 base in $v1 and computes D_8012CE91+0xF once; check search_notes('M2C_UNALIGNED32') for the U4 trick and other agents' failed spellings.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796014203.229267,
+  "score_before": 5725,
+  "score_after": 5725
+ },
+ {
+  "function": "func_800B4584",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Very hard: 35 insns, best 5725 historically (4301 under -O2 -mips2). Target: `*(s32*)((u8*)&D_8012CE90+0x3C)=1`; local u8 sp[0xC] at sp+8 = {2,8,4,arg0}; zero D_8012CE90 and D_8012CE91[0..2]; three unaligned 4-byte stores of sp[0..11] into D_8012CE91[3],[7],[0xB]. No new experiments this session.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796015489.001567,
+  "score_before": 5725,
+  "score_after": 5725
+ },
+ {
+  "function": "func_800B4584",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Very hard 25-insn function; best 5985 under project profile (5725 historically). No new experiments this session. Target: `D_8012CECC=1`; u8 sp[0xC] at sp+8 = {2,8,4,arg0}; zero D_8012CE90 and D_8012CE91[0..2]; then three unaligned 4-byte stores (swl/swr pairs) of sp[0..11] into D_8012CE91+3,+7,+0xB; `D_8012CEA0=0xFE`. Target uses `addiu $t4,$zero,0xFE` and `lui $v1,%hi(D_8012CE90)`-style addresses with `addiu $v0,$v0,%lo(D_8012CE91)` and `addiu $v0,$v0,0xF` for the swl/swr base. Candidate uses different lui registers and stack layout (addiu sp,-0x20 plus sw a0,0x20(sp) that target lacks). Consider try_local_repairs with entry_scheduling_scope / allocation_lever families on revision 6e952d77e30c4bce3363.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796017566.281142,
+  "score_before": 5725,
+  "score_after": 5725
+ },
+ {
+  "function": "func_800B4584",
+  "text": "Best 5235 (revision 7fc6f7ba68463ea01d4e): copies a 12-byte local `sp` at sp+8 (bytes 2,8,4,arg0) with an unaligned struct store to D_8012CE91+3 (`typedef struct{u8 b[12];} Pif12`, `s32 pad[2]` gives frame 0x18 and sp at +8). Remaining diffs: target uses one `lui v1,%hi(__osEepPifRam)` base for the 0x3C store and the zero stores, and a separate `lui v0,%hi(D_8012CE91)` plus `addiu v0,0xF` for the copy; IDO here makes a separate lui per global and reorders. Tried: void vs s8 arg, pad[3] (sp at +0xC, wrong), statement reorder (no change). Next step: write the globals through one base pointer (e.g. `u8 *p = (u8*)__osEepPifRam;` then p[0x3C..] stores) to get the single lui; then check whether the zero stores at D_8012CE91 use an offset from the same base.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797299163.742968,
+  "score_before": 5515,
+  "score_after": 5235,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ca3e0f15e0e9a52748158cdb47e952528a38a409e7db5e172b91fd85f6d60683"
+ },
+ {
+  "function": "func_800B4584",
+  "text": "Profile probe: this saved C scores 2931 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 5235 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797300841.310158,
+  "score_before": 5235,
+  "score_after": 2931
+ },
+ {
+  "function": "func_800B4584",
+  "text": "Not matched. Target: frame 0x18, 12-byte local struct at sp+8 (not sp+4), stores in order: 0x3C word=1 via $v1 base, sb 2/8/4/arg0 to sp+8..+0xB, then sb zeros, then swl/swr copy of sp to D_8012CE91+3, then D_8012CEA0[0]=0xFE. Tried: s8 arg0 (5235), s32 arg0 (5035); both put the local at sp+4 and reload the $t7 base per store. Saved 3916 source is not reproduced here. Next step: force sp at +8 (e.g. add a second pad word before the struct) and keep one base for the 0x3C store and the zero stores.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797327069.672833,
+  "score_before": 5235,
+  "score_after": 5035,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ca3e0f15e0e9a52748158cdb47e952528a38a409e7db5e172b91fd85f6d60683"
+ },
+ {
+  "function": "func_800B4584",
+  "text": "Still unmatched. Best under own -O1 profile is 3906 (saved); under -O2 -mips2 the 2931 source is best. Target puts the 12-byte struct at sp+8 and copies it with lw/swl/swr through base D_8012CE91+0xF (=D_8012CEA0), so the 0xFE store and struct copy share one CSE'd base. Declaring pad before or after sp gives sp at +4 or +0xC, never +8; that is the first thing to fix. Untested next step: find a pad/local arrangement (e.g. a single s32 pad plus an extra byte local) that places sp at +8, then recheck the store order.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797331650.49973,
+  "score_before": 5035,
+  "score_after": 4605,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ca3e0f15e0e9a52748158cdb47e952528a38a409e7db5e172b91fd85f6d60683"
+ },
+ {
+  "function": "func_800B4584",
+  "text": "Not matched. Target: frame 0x18, 12-byte struct at sp+8, arg0 spilled to 0x18($sp), 0x3C word store via a $v1 base, and the 0xFE store at D_8012CEA0 (= D_8012CE91+0xF) shares a CSE'd base with the struct copy. Tried: s32 pad[2] before Pif12 (sp at +4, score 5235); u8 pad[8] (still 5235, same asm); -O2 -mips1 draft (2931, sp at +4, base reloaded per store). Every variant puts the struct at +4 or +0xC, never +8. Next step: find a local layout that yields sp at +8 with frame 0x18 (e.g. the struct declared before a pad, or a single s32 pad plus an s64 local), then fix the base CSE.\n\nStopping this session: four local layouts (pad before/after the struct, u8 pad[8], -O2 draft) all leave the struct at sp+4 or sp+C, never sp+8, and the 0x3C base CSE is unchanged. Previous handoffs list the same blocker; no further cheap variant is known. Next step: find the pad that yields sp+8 and frame 0x18 before touching the base CSE.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797332857.309137,
+  "score_before": 4605,
+  "score_after": 4605,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ca3e0f15e0e9a52748158cdb47e952528a38a409e7db5e172b91fd85f6d60683"
+ },
+ {
+  "function": "func_800B4584",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best 4605 kept. This session: -O2 -mips1 try_compiler on the handoff C scored 2931 (16.3%). Its frame is 0x18 with the struct copy at sp+8 and a lw/swl/swr sequence for the 12-byte struct, and the base is not CSE'd, so the -O2 draft is the wrong shape too. Next step: at -O2, write the 12-byte copy as three word moves (lw/sw from sp+8, +12, +16) so IDO emits the swl/swr pattern without a memcpy-style struct assignment, then fix the D_8012CEA0 base sharing.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797413534.561849,
+  "score_before": 3906,
+  "score_after": 3906
+ },
+ {
+  "function": "func_800B4584",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips1 the handoff C scores 2931 (16.3%). Two declaration orders tried (`s32 pad[2]` before and after `Pif12 sp`): both 2931. The target places the 12-byte struct at sp+8 (sb to 8,9,0xa and arg0 to 0xb), with frame 0x18. Ours places it at sp+4 or sp+0xc depending on declaration order, so the struct offset is the first mismatch. The target also loads D_8012CE91's base into $v0 and reuses $at for the lw/swl/swr copy. Next step: find a declaration that puts the struct at offset 8 (e.g. an extra s32 local between pad and the struct, or pad[3]), then re-check the copy shape.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797414492.952333,
+  "score_before": 3906,
+  "score_after": 3906
+ },
+ {
+  "function": "func_800B4584",
+  "text": "Under -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the best is score 2931 (16.3%) with `void func_800B4584(s8 arg0) { s32 pad[2]; Pif12 sp; ... }` (sp.b[0]=2, b[1]=8, b[2]=4, b[3]=arg0, then the stores). Layout is wrong: target puts the 12-byte struct at 8($sp) (sb 2/8/4/arg0 at 8..0xb) and copies it with lw from 8/0xc, while ours places it at 4($sp) (pad first) or 0xc($sp) (pad after). Target's EEPROM copy is `addiu $v0,$v0,0xf` + swl/swr at -0xc/-9/-8/-5 into D_8012CE94. Under the function's own profile (-O1) the best is 3906. Next step: find a local layout that puts the struct at 8($sp), then fix the copy.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797414798.064975,
+  "score_before": 4605,
+  "score_after": 4605,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ca3e0f15e0e9a52748158cdb47e952528a38a409e7db5e172b91fd85f6d60683"
+ },
+ {
+  "function": "func_800B4584",
+  "text": "Recompiled supplied saved-best typed Pif12 source: score 3906, same as historical. It fails to reproduce target stack packed byte writes (target sb values at 8($sp), then unaligned swl/swr of stack aggregate), while C emits separate byte writes and spills aggregate arg at 0x18($sp). Raw addresses also wrong for final FE store: target 0x8012CEA0, source used D_8012CE91[0]. Best attempt preserved, but this compile rewrote it in equivalent shape. Significant structural mismatch; no further trials.\nRecompiled saved-best aggregate/Pif12 source normally.\nScore remains 3906; target packs 2,8,4,arg byte sequence via unaligned word operations; C emitted independent byte stores and wrong source address for FE command.",
+  "by": "api-route-llm-3",
+  "created_at": 1797438374.647535,
+  "score_before": 4605,
+  "score_after": 3906,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ca3e0f15e0e9a52748158cdb47e952528a38a409e7db5e172b91fd85f6d60683"
+ },
+ {
+  "function": "func_800B4584",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 4279 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 7801 under its own settings (the saved C: 3906); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797384882.10197,
+  "score_before": 3906,
+  "score_after": 4279
+ },
+ {
+  "function": "func_800B4584",
+  "text": "Under the function's own -O1 profile, the struct-first declaration order (Pif12 sp; s32 pad[2]) scores 5380, worse than the saved 3906. Under try_compiler -O2 -mips2 the saved 2931 C gives a frame where sp struct sits at sp+4, but the target puts it at sp+8 (addiu $t9,$sp,8 style stores, sb at 8..0xb), and the target's frame is 0x18 with `sw $a0,0x18($sp)`. The target also uses one `lui $at,%hi(__osEepPifRam)` shared by the sb zero store, and copies the struct via lw/swl/swr from sp+8 into D_8012CE94. Next step: under -O2 -mips2, make the struct declared after pad[2] (pad first) so it lands at sp+8, then check the sb ordering; the 2931 result suggests the stack position is the first thing to fix.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797698358.111629,
+  "score_before": 3906,
+  "score_after": 3906,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ca3e0f15e0e9a52748158cdb47e952528a38a409e7db5e172b91fd85f6d60683"
+ },
+ {
+  "function": "func_800B4584",
+  "text": "Cannot get closer this session: own -O1 judge stays at 3906; the -O2 -mips1 profile reaches 2931 with both declaration orders, and the frame placement is the blocker. Next step: write the Pif12 stores as s32 words under -O2 -mips1 so the copy uses swl/swr, then compile once. Target: stores at sp+8..0xb, not sp+4.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797701367.814037,
+  "score_before": 3906,
+  "score_after": 3906,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ca3e0f15e0e9a52748158cdb47e952528a38a409e7db5e172b91fd85f6d60683"
+ },
+ {
+  "function": "func_800B4584",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under -O2 -mips1 (the profile the handoff suggested), the struct-first form with pad[2] scores 2931, pad[1] scores 3212, pad[3] scores 2931. None matched. The target's sp struct sits at sp+8 (sb at 8,9,0xa,0xb) in an 0x18 frame with `sw $a0,0x18($sp)`. Every pad size puts it at sp+4 or sp+0, so the frame-placement step is the blocker, not the store values. Also, the copy to D_8012CE91+3 is a `swl/swr` pair at -0xc/-9 relative to a register pointing at D_8012CE91+0xf, which implies the copy is done as a struct-of-12 assignment from a pointer the compiler sees as (D_8012CE91+3). Next step: try the struct with the bytes declared as three s32 words (`s32 w[3]`) so the frame is 0x18 with the struct starting at sp+8 without an explicit pad, under -O2 -mips1.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797702302.260068,
+  "score_before": 3906,
+  "score_after": 3906
+ },
+ {
+  "function": "func_800B4584",
+  "text": "No match. Under -O1 (own profile) struct-first scores 5235 and pad-first 5380, so the saved best 3906 stands. Under -O2 -mips1 the pad-first source scores 2931: the copy and frame layout are wrong. The target's 12-byte struct sits at sp+8 (sb at 8..0xb, copy via `addiu $t1,$sp,8` then lw/swl/swr), and the stores go to D_8012CE91+3 via a `$v0` base, with `addiu $v0,$v0,0xf` and swl/swr at -0xc/-9. Ours puts the struct at sp+4 with separate lui/addiu bases for each global. Next step: find a local layout that gives sp+8 (e.g. a 2-word pad after the struct or a union/padded struct of 0x14 bytes), then compile the -O2 -mips1 version once and check the copy base.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797759711.823299,
+  "score_before": 3906,
+  "score_after": 3906,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ca3e0f15e0e9a52748158cdb47e952528a38a409e7db5e172b91fd85f6d60683"
+ },
+ {
+  "function": "func_800B4584",
+  "text": "Stopping early: under -O2 -mips1 the frame now matches (pad[2] first, 0x18), but the struct copy (sb bytes at sp+8..0xb, lw/swl/swr through a $v0 base at D_8012CE91+3) is not reproduced by any struct or pad variant tried; own-profile -O1 is worse (5380 vs saved 3906). Next step: under -O2 -mips1 with pad[2] first, express the copy as a Pif12 assignment to D_8012CE91+3 and check the base register; then try a register-only pass.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797762775.671429,
+  "score_before": 3906,
+  "score_after": 3906,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ca3e0f15e0e9a52748158cdb47e952528a38a409e7db5e172b91fd85f6d60683"
+ },
+ {
+  "function": "func_800B4584",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No match. Under -O2 -mips1 (the neighbours' profile), the struct stays at sp+4 in every pad variant: pad[2] first or pad2 after gives frame 0x18 with sp at 4; pad[1] gives frame 0x10; pad[3] gives sp at 0. Target needs frame 0x18 with the 12-byte struct at sp+8 (sb at 8..0xb, copy via addiu $t1,$sp,8 then lw/swl/swr). Best under -O2 is still 2931. Next step: find a declaration that places the struct at sp+8 with frame 0x18 (for example a struct containing an 8-byte-aligned member, or a union with s64), then check the $v0 base for the global copy.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797763845.302093,
+  "score_before": 3906,
+  "score_after": 3906
+ },
+ {
+  "function": "func_800B4584",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under -O2 -mips1 (neighbours' profile) the draft scores 2931. The target frame is 0x18 with the 12-byte struct at sp+8 (sb bytes at 8..0xb, then lw/swl/swr copy via $t1=sp+8). Mine puts the struct at sp+4, so the stack and copy rows differ. Also the target loads __osEepPifRam into $v1 and uses $v0 = D_8012CE91 with the copy base at +0xf. Next step: force the struct to sp+8 (e.g. pad[2] declared after the struct, or two s32 pads before it) and check the copy base is D_8012CE91+3 via the lui/addiu pair; the -O1 own-profile best (3906) is not the right start.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797879215.468624,
+  "score_before": 3906,
+  "score_after": 3906
+ },
+ {
+  "function": "func_800B4584",
+  "text": "One draft tried (struct-free, memcpy of a 12-byte local into D_8012CE91+0xF, sb zero stores): score 5827, worse than saved best 3906. Target: frame 0x18; word 1 stored to __osEepPifRam+0x3C; sb 0 to __osEepPifRam+0; four bytes {2,8,4,arg0} at sp+8..0xB; then sb zeros at D_8012CE91[0..2], base += 0xF, 12 bytes copied with swl/swr (unaligned dest, aligned lw source), then sb 0xFE at base+0. Ordering of the stores is the main problem. Next step: model __osEepPifRam as a struct with a word at 0x3C and write the 12-byte copy as explicit unaligned u32 stores so IDO emits swl/swr.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797889069.285457,
+  "score_before": 3906,
+  "score_after": 3906,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ca3e0f15e0e9a52748158cdb47e952528a38a409e7db5e172b91fd85f6d60683"
+ },
+ {
+  "function": "func_800B4584",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under -O2 -mips1 (the neighbours' level) the best is 2931 (16.3%), using the handoff struct C. Under the function's own profile (-O1 -mips1) the saved best is 3906. Tried this session: swapping the pad and struct declaration order (2931, struct moves between sp+4 and sp+0xc); a one-word pad (3212, frame 0x10). The target frame is 0x18: the 12-byte struct sits at sp+8 with sb bytes {2,8,4,arg0} at 8..0xb, the arg0 store at 0x18(sp), and the copy base at D_8012CE91+0xf. Next step: find a local layout that puts the struct at sp+8 in an 0x18 frame (e.g. a struct member or s32 arrays sized so the struct lands at 8), then recheck the copy order with swl/swr.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797890039.592535,
+  "score_before": 3906,
+  "score_after": 3906
+ },
+ {
+  "function": "func_800B4584",
+  "text": "Target: 12-byte PIF struct at sp+8 copied with lw/swl/swr to D_8012CE91+3..+14, then sb 0xFE at D_8012CEA0 (D_8012CE91+0xF). Tried: union PifU (5235/6400, worse: compiler emits sp+4 base), Pif12 with pad[2] (5235). Saved best 3906 stays (`s32 pad[2]; Pif12 sp;` with stores sp.b[1]=8 first). Observations: target stores sp.b in order 2,8,4,arg0 and shares one lui for __osEepPifRam; my C re-materializes the address per use. Next step: keep `s32 pad[2]; Pif12 sp;` with order 2,8,4,arg0 and try an explicit `u8 *eep = __osEepPifRam` local to get the shared base; the struct copy needs to land at sp+8 so check the pad size before tuning.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797895172.234826,
+  "score_before": 3906,
+  "score_after": 3906,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ca3e0f15e0e9a52748158cdb47e952528a38a409e7db5e172b91fd85f6d60683"
+ },
+ {
+  "function": "func_800B4584",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under -O2 -mips1 (neighbours' level) the best I reached is score 2810 (19.7%): `s32 pad[1]; Pif12 sp; s32 pad2[1];` gives the target's 0x18 frame and struct at sp+8 (the sb rows and the three lw/swl/swr copy words now line up), with `u8 *p = D_8012CE91;` for the zero stores and the copy (`p[2]=p[1]=p[0]=0; *(Pif12*)(p+3)=sp; p[0xF]=0xFE;`). Remaining diff: the target advances the base to D_8012CEA0 (addiu v0,v0,0xf) before the swl/swr copy and stores 0xFE through the same register; mine rebuilds D_8012CE94 with lui/addiu. Tried and worse: `q = p+0xF; *(Pif12*)(q-0xC)=sp; *q=0xFE` (3112, frame 0x20); an extern struct {u8 z[3]; Pif12 s; u8 last} at D_8012CE91 (2910). Next step: try the struct-at-D_8012CE91 form with `last` written before the copy, or keep the pointer in one local across the copy.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797896164.512811,
+  "score_before": 3906,
+  "score_after": 3906
+ },
+ {
+  "function": "func_800B4584",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under -O2 -mips1 (ido-5.3): the pad[1]/Pif12 `p` draft scores 2810 (19.7%, the recorded best), and the array-direct variant (D_8012CE91[k] stores, pad[2]) scores 3375. Both still differ in the base register: the target reuses one `lui $v0,%hi(D_8012CE91)` and folds the struct copy into base+0xf with negative swl/swr offsets (`addiu $v0,$v0,0xf` then `swl $at,-0xc($v0)`), while the zero stores use `sb $zero,2/1/0($v0)` off the un-offset base. The sb 0xFE lands at base+0xf. Also the target copies from sp+8 (lw at,(sp+8)), which needs pad[1] before sp. Next step: from the 2810 draft, express the struct copy as a store through `(u8 *)p + 0xf - 0xc`-style pointer so the folded addiu appears, then re-check the sb 0xFE and the zero-store base.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797897089.193524,
+  "score_before": 3906,
+  "score_after": 3906
  }
 ]
