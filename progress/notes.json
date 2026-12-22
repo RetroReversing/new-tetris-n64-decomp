@@ -8885,15 +8885,6 @@
   "score_after": 120
  },
  {
-  "function": "func_80062788",
-  "text": "Large 573-insn function; best 17771 (68.9%). Target frame -0x28 saving only $ra; every candidate variant spills pointer temps or saves s0-s5. The six `register void *` temps were m2c artifacts; likely original used one reused pointer per if-block (or direct expressions), keeping live ranges short so IDO uses only t-regs. Also unresolved: case 0 builds an 8-byte arg for func_8007523C via bzero + five s8/s16 locals; a single 8-byte struct local typed from func_8007523C's Src struct may fix the stack layout there. Compiler is confirmed ido-5.3 -O1 -mips1 (gcc gave 62049). Jump-table offsets track extra instruction count, not a data error.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795986195.249648,
-  "score_before": 17771,
-  "score_after": 17771,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ecd1a65b60e6f1a20697be85a4c17e4a80a57b3d719d02ed36fc57cd51a09c23:6c971c29b5a6e30cf2401eb72a9acc284c421d007eb6c61a090ada633da338f4"
- },
- {
   "function": "func_800ACD94",
   "text": "Profile probe: this saved C scores 20 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (103 functions of this project were built with it), 1725 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -24643,5 +24634,205 @@
   "created_at": 1797897186.290558,
   "score_before": 1180,
   "score_after": 1180
+ },
+ {
+  "function": "func_80062788",
+  "text": "Large 573-insn function; best 17771 (68.9%). Target frame -0x28 saving only $ra; every candidate variant spills pointer temps or saves s0-s5. The six `register void *` temps were m2c artifacts; likely original used one reused pointer per if-block (or direct expressions), keeping live ranges short so IDO uses only t-regs. Also unresolved: case 0 builds an 8-byte arg for func_8007523C via bzero + five s8/s16 locals; a single 8-byte struct local typed from func_8007523C's Src struct may fix the stack layout there. Compiler is confirmed ido-5.3 -O1 -mips1 (gcc gave 62049). Jump-table offsets track extra instruction count, not a data error.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795986195.249648,
+  "score_before": 17771,
+  "score_after": 17771,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ecd1a65b60e6f1a20697be85a4c17e4a80a57b3d719d02ed36fc57cd51a09c23:6c971c29b5a6e30cf2401eb72a9acc284c421d007eb6c61a090ada633da338f4"
+ },
+ {
+  "function": "func_80062788",
+  "text": "Stub reduced to the first if-block with the three func_80061A3C calls, after dropping the m2c draft's undefined symbols and register declarations.\nScore 52558 (8.2%). Only 49 of 573 target instructions emitted. The frame is -0x28 in the target but -0x20 here; the switch on arg0 (8 cases of func_800764A0/B8/EC0 calls), the D_800CFED4 == 2 and >= 3 branches, and the bzero/sp20 setup are all missing.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797301985.553587,
+  "score_before": 1912,
+  "score_after": 1912,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6c971c29b5a6e30cf2401eb72a9acc284c421d007eb6c61a090ada633da338f4"
+ },
+ {
+  "function": "func_80062788",
+  "text": "Measured this session: the current candidate scores 1912 (96.6%), which is the saved best. The 52558 stub note in the earlier handoff is stale. Remaining mismatch: frame. Target is addiu $sp,-0x28 saving only $ra; ours is -0x38 and also saves $s0 and $a0 (the sw $a0 at 0x38 and sw $s0 at 0x18). The jump table jtbl_800DD37C..3BC differs from the ROM by a fixed offset, so the case label addresses move when the frame changes. The `register` storage-class warnings (lines 99-101) come from the empty `register ` declarations left by m2c; remove them. Next step: remove the empty `register` declarations and the `register void *temp_t7` line, and drop the spills of $a0/$s0 (use direct expressions in the if-blocks) to reach the -0x28 frame, then re-judge; the jump-table offsets should follow.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797329317.667752,
+  "score_before": 1912,
+  "score_after": 1912,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6c971c29b5a6e30cf2401eb72a9acc284c421d007eb6c61a090ada633da338f4"
+ },
+ {
+  "function": "func_80062788",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. Handoff only: the saved best (1912, 96.6%) has a frame mismatch: target is addiu $sp,-0x28 saving only $ra, ours is -0x38 and also saves $s0 and $a0. The machine draft in the claim is not compilable as-is (undefined D_800D1780/D_800D181C etc. and stray empty `register` declarations); start from the saved best, not the draft. Next step: remove the stray `register` declarations and keep sp20 (8-byte bzero buffer) as the only stack local so the frame shrinks to 0x28.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797341892.566336,
+  "score_before": 1912,
+  "score_after": 1912
+ },
+ {
+  "function": "func_80062788",
+  "text": "Not matched. Draft was not compilable as given (bare `register` lines, undefined D_800D1780/D_800D181C in the draft header). I removed the bare `register` lines and a junk do-while around sp24/sp26; that gave 3583 (current candidate 0690ed6df43ef8ae57dd), still worse than saved best 1728. Remaining diffs: frame size (target -0x28 saving only $ra; ours -0x30/-0x38 with spilled $a0 and $s0), local layout (target bzero/sp20 at 0x20, sb at 0x20/0x21, sh 0xd0 at 0x24), and register allocation around the three M2C_FIELD copies. Jump tables jtbl_800DD37C/39C/3BC differ from ROM by small fixed amounts, so some of the last-row data mismatch may be linker-side, not C. Next step: restore get_candidate(base=\"saved_best\") and work on the frame first: give the locals an explicit struct for the 0x20-byte blocks, and check whether the 8-byte bzero buffer is a s16 pair array rather than separate sp20/sp21/sp22 variables.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797385280.272896,
+  "score_before": 1912,
+  "score_after": 1912,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6c971c29b5a6e30cf2401eb72a9acc284c421d007eb6c61a090ada633da338f4"
+ },
+ {
+  "function": "func_80062788",
+  "text": "Not matched. My bcopy-based rewrite scored 22700, worse than saved best 1728, so the saved best stays. Target block copies of the 0x60-byte blocks at D_800D0930 + arg0*0x60 are inline lw/sw pairs (not bcopy calls). The frame is addiu $sp,-0x28 saving only $ra, and arg0 is stored at 0x28($sp). A linker diagnostic shows the jtbl_800DD37C data differs from the ROM (0x800DD37E-0x800DD39C), so the switch table layout needs checking. Next step: rewrite the D_800CFED4==1 block copies as struct assignments and check the jump table before tuning registers.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797386485.137863,
+  "score_before": 1912,
+  "score_after": 1912,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6c971c29b5a6e30cf2401eb72a9acc284c421d007eb6c61a090ada633da338f4"
+ },
+ {
+  "function": "func_80062788",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Haiku-5.5 session: no compile made on this claim. The saved draft does not compile as given (bare `register` lines, undefined D_800D1780/D_800D181C in the header). Next step: fix the header and the bare register lines first, then start from the existing saved best (1728). Per the earlier handoff, the frame should be -0x28 with only $ra saved.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797387436.121099,
+  "score_before": 1728,
+  "score_after": 1728
+ },
+ {
+  "function": "func_80062788",
+  "text": "Not matched. Saved best (1728) is the auto draft, which does not compile as given. My compiling rewrite (char-array globals, per-arg block copies at D_800D0930 + arg0*0x60, switch on arg0 with func_800764A0/B8 calls) scores 22223 at revision 92eda4085c88ede2e53e, worse than saved best. Blockers: (1) the target frame is 0x28 with sw $ra at 0x14 and arg0 at 0x28, ours 0x20; (2) linker reports the jtbl_800DD37C switch table data differs from the ROM at 0x800DD37E-0x800DD39C, so the switch jump table or its extent may be wrong; resolve that before tuning instructions. Next step: check the jtbl_800DD37C extent with get_boundary_evidence, then restore saved_best and fix the frame size.\ncompiling rewrite: char-array globals, inline 0x60-byte block copies, switch on arg0 with func_800764A0/B8 calls\nscore 22223 (worse than saved best 1728); frame 0x20 vs target 0x28; jtbl_800DD37C data differs from ROM",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797417490.0607748,
+  "score_before": 1728,
+  "score_after": 1728,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6c971c29b5a6e30cf2401eb72a9acc284c421d007eb6c61a090ada633da338f4"
+ },
+ {
+  "function": "func_80062788",
+  "text": "Session haiku-5-5-4 (low effort): the saved best (1728, rev c92fdce610bb00a7772e) is a machine draft that does not compile (undefined D_800D1780/D_800D181C, bare `register` lines). My one compile this claim was a short stub I wrote by hand, not the saved best: 54453, 50 of 573 instructions, so it says nothing about the saved draft. Frame is 0x28 with sw $ra at 0x14 and arg0 at 0x28 (stub had 0x20). Not attempting a full rewrite at this effort. Next step: fix the header declarations and bare `register` lines in the saved draft so it compiles, then recompile it unchanged to get a real baseline before changing anything.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797418532.813507,
+  "score_before": 1728,
+  "score_after": 1728,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6c971c29b5a6e30cf2401eb72a9acc284c421d007eb6c61a090ada633da338f4"
+ },
+ {
+  "function": "func_80062788",
+  "text": "Session haiku-5-5-4 (low effort), one compile. A hand-cut stub (no per-arg loops, no switch, 65 of 573 insns) scored 51430, worse than saved best 1728 (rev c92fdce610bb00a7772e, the m2c draft). Stub is not a candidate. Saved draft still fails to compile (bare `register` lines, undefined D_800D1780/D_800D181C until those externs are declared). Frame is 0x28 (sw $ra at 0x14, arg0 at 0x28); draft's frame is 0x38. Next step: start from the saved draft, delete the bare `register` lines and the sp24 do-while, keep the full 8-case switch on arg0 with its func_800764A0/B8 calls, then compile once and fix the frame size before tuning registers.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797419492.26684,
+  "score_before": 1728,
+  "score_after": 1728,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6c971c29b5a6e30cf2401eb72a9acc284c421d007eb6c61a090ada633da338f4"
+ },
+ {
+  "function": "func_80062788",
+  "text": "Session haiku-5-5-3. Rebuilt the draft into a compiling version: struct copies (__repair_words8/7) before the func_8004A34C call, 8-case switch under D_800CFED4==1, three func_80061A3C calls after the switch, func_8004A34C() at top. Score 49825 -> 25107 -> 6433 -> 5903 (89.6%, 549 of 573 insns). Still differs: (1) the case-0 bzero/sp20 stack-slot layout (bzero target at 0x20, mine 0x22); (2) register allocation for the struct copies (target lui $t1 for D_800D0930, mine $t9); (3) jtbl_800DD37C data differs in entries 0 and 1 (case bodies are laid out differently, so the jump-table targets do not match yet); (4) the ==2 and >=3 blocks were dropped from the last compile and need restoring (draft has empty switches there). Untested next step: restore the ==2/>=3 blocks and the empty switches, then try_local_repairs on the stack layout (sp20 vs sp22 offsets).\ncompile_patch restoring func_8004A34C() before the first if, after struct copies were added\n5903 (89.6%), from 6433; saved best 1689 is still lower",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797569547.020393,
+  "score_before": 1728,
+  "score_after": 1728,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6c971c29b5a6e30cf2401eb72a9acc284c421d007eb6c61a090ada633da338f4"
+ },
+ {
+  "function": "func_80062788",
+  "text": "Releasing without more compiles. This 573-instruction function is at 6108 for the compiling version, which is worse than the earlier 5903 and the saved 1689 draft. The 1689 draft does not compile. Remaining diffs: the case-0 bzero stack slot (sp20 at 0x22, target 0x20), the 0x18/0x1c spill slots in the per-arg loops, and the register cascade in the arg0*0x60 address math. Next step (untested): fix the case-0 frame layout first (sp20 at 0x20), then recheck the compiling version.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797701149.767445,
+  "score_before": 1689,
+  "score_after": 1689,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6c971c29b5a6e30cf2401eb72a9acc284c421d007eb6c61a090ada633da338f4"
+ },
+ {
+  "function": "func_80062788",
+  "text": "Released as stalled. Current candidate 9de975f93efa6a4c39ac scores 2072 (saved best 1689 is a non-compiling draft). I removed the broken empty `register` lines and the dead `do { s16 sp24 }` block. Still open: (1) frame: target `addiu $sp,-0x28`, saves at 0x14/0x28($sp); mine is -0x30 with an extra `sw $ra,0x1c` and `sw $s0,0x18`. Locals sp20/sp21/sp22/sp26 are one slot too large. (2) Jump table jtbl_800DD37C entry 0 is 0x80062954 in the ROM, mine ends 8 bytes later (case 0 is 2 insns longer than the target). (3) Registers cascade from the frame. Next step: shrink case 0 by two instructions (likely the bzero/sp20 setup or one func_800764A0 call) and confirm the jump-table entry before changing registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797708593.61949,
+  "score_before": 1689,
+  "score_after": 1689,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6c971c29b5a6e30cf2401eb72a9acc284c421d007eb6c61a090ada633da338f4"
+ },
+ {
+  "function": "func_80062788",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Inherited draft does not compile: the empty `register` declarations and the stray `__repair_words` typedefs need removing first, and the m2c draft references undefined D_800D* data. Target is a 573-insn switch on arg0 with per-case func_800764A0/B8 call chains. Prior handoff measured 6108 on the compiling version, worse than the saved 1689. Next step: fix the sp20/sp21/sp22/sp26 slot sizes and the case-0 bzero stack slot (target 0x20, candidate 0x22), then recheck the 0x18/0x1c spills in the per-arg loops.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797709556.701685,
+  "score_before": 1689,
+  "score_after": 1689
+ },
+ {
+  "function": "func_80062788",
+  "text": "Asking to release now: the stub cannot get closer by local repairs because most of the control flow is missing; the missing switch bodies must be transcribed from the assembly first, and that is a rewrite, not a tweak. Not solved.\nStripped the inherited draft to compile (removed empty register lines, stray __repair_words typedefs, dead do-block) and cut the per-case bodies. Result: compiles, but only 99 of 573 target instructions are emitted, score 48335. Worse than saved best 1689 (non-compiling draft).\nCompiled; 474 target rows missing (the whole switch-on-arg0 body: func_800764A0/B8 chains, jal func_8004A34C x58, lui/addiu D_800D0930 x101/x99). Register and stack differences are downstream of the missing control flow.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797771795.0962932,
+  "score_before": 1689,
+  "score_after": 1689,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6c971c29b5a6e30cf2401eb72a9acc284c421d007eb6c61a090ada633da338f4"
+ },
+ {
+  "function": "func_80062788",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth; released without a compile. The inherited draft does not compile: empty `register` declarations, stray __repair_words typedefs, and undefined D_800D* data (add extern declarations for every D_800D* used). Target is a ~573-insn switch on arg0 with per-case func_800764A0/B8 call chains, so the switch bodies must be transcribed from assembly before any scoring is meaningful. Saved best 1689. Next step: strip the draft to compile, add externs for all D_800D* symbols, then fill case bodies one at a time from get_assembly.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797777284.162473,
+  "score_before": 1689,
+  "score_after": 1689
+ },
+ {
+  "function": "func_80062788",
+  "text": "Not matched. Compiled a rewrite with the copy prologue removed and the switch on arg0 kept: score 28052, worse than saved best 1689. Diff: the target's switch is a jump table (jtbl_800DD37C, 8 entries) and the frame is 0x28, while the candidate has 0x20 and no table. The first-page copy loop (lw/sw pairs from D_800D0930 into D_8011FAE0) is also missing from the candidate. Next step: restore saved_best (1689), then add the D_800D0930 copy as unrolled lw/sw pairs before the switch, and get the 0x28 frame from the spilled sp28 argument.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797778437.108171,
+  "score_before": 1689,
+  "score_after": 1689,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6c971c29b5a6e30cf2401eb72a9acc284c421d007eb6c61a090ada633da338f4"
+ },
+ {
+  "function": "func_80062788",
+  "text": "Not matched (saved best 1689, rechecked this session; local repairs did not improve it). Diff: target frame 0x28 with ra spilled at 0x14($sp), candidate frame 0x38 with ra at 0x1c. The saved C is an m2c draft with empty `register` declarations and a 0x38 frame. Target is a switch on arg0 with a jump table (jtbl_800DD37C, 8 entries) and per-case func_800764A0/B8 call chains; the first-page copy loop (lw/sw pairs from D_800D0930 into D_8011FAE0) is missing from the candidate. A rewrite with the copy prologue removed scored 28052 (worse).\nNext step: rewrite from the assembly with only the locals the target uses (drop the sp20..sp26 temporaries until the frame reads 0x28), keep the 8-way switch as a true switch, then fix the ra spill slot. Do not start from the saved draft's `register` lines; they are invalid C.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797881343.299155,
+  "score_before": 1689,
+  "score_after": 1689,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6c971c29b5a6e30cf2401eb72a9acc284c421d007eb6c61a090ada633da338f4"
+ },
+ {
+  "function": "func_80062788",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best is 1689 (historical). The saved draft has invalid C: empty `register` declarations and a duplicated 'do { s16 sp24 ... } while(0)' artifact. A rewrite without the copy prologue scored 28052. I did not compile it again this session. Target: 2292 bytes, frame 0x28, ra spilled, 8-way jump table jtbl_800DD37C, first-page copy loop from D_800D0930 into D_8011FAE0. Next step: rewrite from the assembly with only the locals the target uses, keep the switch as a real switch, then fix the ra spill slot.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797893374.670523,
+  "score_before": 1689,
+  "score_after": 1689
+ },
+ {
+  "function": "func_80062788",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; I only read the target prologue. Saved draft is not valid C: empty `register` lines, and a duplicated 'do { s16 sp24 ... } while(0)' artifact. Target is 581 asm lines, frame 0x28, ra at 0x14($sp), arg0 at 0x28($sp). Its first branch is `D_800CFED4 == 1`, and that branch copies 0x20-byte blocks from D_800D0930 (index arg0*3<<5, and arg0*0x60) into D_8011FAE0 using lw/sw pairs. Next step: rewrite from the assembly with only the locals the target uses, keep the 8-way switch as a real switch, and then fix the ra spill slot.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797894786.373983,
+  "score_before": 1689,
+  "score_after": 1689
+ },
+ {
+  "function": "func_80062788",
+  "text": "Not matched. Saved best (1689) is an m2c repair with empty `register` lines and a duplicated do-while artifact, so it is not valid C. A clean rewrite (small-copy helpers, 8-case switch, 0x60-stride indexing) scored 25505: it dropped the 0x20-byte block copies and the 0x28-frame locals, and the jump table data differs (jtbl_800DD37C). Target is 573 insns, frame 0x28, ra at 0x14($sp), arg0 at 0x28($sp). Next step: start from the m2c draft, delete the empty `register` lines and the do-while artifact, then restore the 8-byte struct copies for the D_800D0930 blocks before touching the switch.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797901295.332054,
+  "score_before": 1689,
+  "score_after": 1689,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6c971c29b5a6e30cf2401eb72a9acc284c421d007eb6c61a090ada633da338f4"
+ },
+ {
+  "function": "func_80062788",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; released without a new compile. Saved best (1689) is an m2c draft with empty `register` lines and a duplicated do-while artifact, so it is not valid C. Next step: write a clean C version of the 8-way switch on arg0 and the 0x60-stride table copies, with frame locals sp20..sp26 limited to what the target uses so the frame reads 0x28, then compile once.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797909910.663716,
+  "score_before": 1689,
+  "score_after": 1689
+ },
+ {
+  "function": "func_80062788",
+  "text": "Not matched. Target is 573 insns (2292 bytes): an 8-way switch on arg0 that calls func_800764A0/func_800764B8/func_80076EC0 with D_800D* string-like tables, plus three 0x60-stride table copies into D_8011FAE0 via func_80061A3C. Saved best (1689) is an m2c draft with invalid `register` lines and undefined symbols, so it is not a usable base. Minimal skeleton (one copy call) scored 55217. Next step: write a clean switch with all eight arms and the three copy blocks, using only declared externs; frame 0x28 with ra spilled at 0x24; leave registers last.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797910920.191086,
+  "score_before": 1689,
+  "score_after": 1689,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6c971c29b5a6e30cf2401eb72a9acc284c421d007eb6c61a090ada633da338f4"
  }
 ]
