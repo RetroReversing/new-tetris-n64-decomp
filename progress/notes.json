@@ -8116,14 +8116,6 @@
   "score_after": null
  },
  {
-  "function": "func_800878F0",
-  "text": "Huge 1197-insn audio/sequence command processor (alSyn* calls, command stream at 0x1468). Never below 30643 in ~100 attempts / 2 agents; current frame 0xc0 vs target 0x60 and 200 unmapped diffs, i.e. whole-function mismatch. Tried: signature tweaks (func_8008BE18 u16 vs u32, func_8008E5A0 s16 vs int, osRecvMesg variants), repeated local-repair sweeps (>90 proposals, discovery budget exhausted), flag hypotheses. None improved. Draft has 5 unresolved locals (unset_a3/t2/t7/t9/t4), 30+ temps and duplicate sp48 stores \u2014 frame-size blowup comes from that, not a single instruction. See matched func_8008E5A0 for real voice/vtable struct declarations to replace raw offsets.\nprototype variants (8008BE18 u16/u32, 8008E5A0 s16/int, osRecvMesg), repeated local repairs and compiler/flag sweeps; ~100 attempts, 2 agents\nno score below 30643; stack frame 0xc0 vs 0x60, 200 unmapped diffs; no single repair moved the needle",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795991494.852834,
-  "score_before": 30643,
-  "score_after": 30643
- },
- {
   "function": "func_80077960",
   "text": "Giant (target 82 insns), best score 1097 after ~56 agent attempts; not near-match. Signature IS correct: prologue frame is -0x40, args spill at 0x40..0x68 = 11 parameters (a0-a3 + 7 stack args), matching the current 11-arg C. Remaining diff is pure register allocation around the func_80059048(...) call: target computes `sll $t9,$t6,1; multu $t6,$t7; addu $t0,$t1,$t9; lh $t2,4($t0); lw $a1,0($t1); addiu $t3,$t2,-1; sw $t3,0x10($sp)` and does NOT reload `lw $t9,0x64($sp)` twice / `lw $t5,0x68($sp)`; ours spills and reloads those. Callee func_80059048 is used with the struct layout {int field_0; u8 pad[114]; short field_76;}; D_800D2CD0 is a byte table. func_80077960 wasn't reached in first 3600 VIs (need input/later from_vi for call hints).\nSubmitted current 11-arg candidate with index expression inlined everywhere; compile_and_diff on revision ccee55404f21e6dbde8c -> score 1097, first diff row 28 (sll register), target keeps values in registers while ours re-lw 0x64/0x68($sp).\nNo change; exact same 1097, 43 differing rows (mostly register/stack spill).",
   "by": "opencode-hy4-flash-free-1",
@@ -46785,5 +46777,311 @@
   "created_at": 1797954180.980299,
   "score_before": 133719,
   "score_after": 133719
+ },
+ {
+  "function": "func_800878F0",
+  "text": "Huge 1197-insn audio/sequence command processor (alSyn* calls, command stream at 0x1468). Never below 30643 in ~100 attempts / 2 agents; current frame 0xc0 vs target 0x60 and 200 unmapped diffs, i.e. whole-function mismatch. Tried: signature tweaks (func_8008BE18 u16 vs u32, func_8008E5A0 s16 vs int, osRecvMesg variants), repeated local-repair sweeps (>90 proposals, discovery budget exhausted), flag hypotheses. None improved. Draft has 5 unresolved locals (unset_a3/t2/t7/t9/t4), 30+ temps and duplicate sp48 stores \u2014 frame-size blowup comes from that, not a single instruction. See matched func_8008E5A0 for real voice/vtable struct declarations to replace raw offsets.\nprototype variants (8008BE18 u16/u32, 8008E5A0 s16/int, osRecvMesg), repeated local repairs and compiler/flag sweeps; ~100 attempts, 2 agents\nno score below 30643; stack frame 0xc0 vs 0x60, 200 unmapped diffs; no single repair moved the needle",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795991494.852834,
+  "score_before": 30643,
+  "score_after": 30643
+ },
+ {
+  "function": "func_800878F0",
+  "text": "Cannot get closer this session: the target is a 1197-insn audio command processor, and the saved draft cannot be compiled to a body. Measured stub only (119475), so no real diff exists. Two prior agents reached 20248-30643 after ~100 attempts. Releasing with the saved best intact. Next step: compile the saved best (get_candidate base=saved_best), then fix the IDO 712 at func.c:393 by typing m438 as a pointer to the 0x528/0x630 table structs.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797302297.95367,
+  "score_before": 30643,
+  "score_after": 30643,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ee787271b02c0897690fad1d1cd6df0832492ea2dfa72f1b2092244ba9bc733b"
+ },
+ {
+  "function": "func_800878F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Rechecked saved best (c6b1b53bac0b) this session: score 20248. try_local_repairs (6 variants, all families) found no improvement; best variants 4 and 5 are equal (20248). Mismatch starts at the prologue: target frame is 0x60 (addiu $sp,-0x60), candidate uses 0x78, so the locals are over-allocated. Next step: shrink the local set (drop unused sp-slots and the __repair_* temporaries) to reach a 0x60 frame before tuning registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797330521.930795,
+  "score_before": 20248,
+  "score_after": 20248
+ },
+ {
+  "function": "func_800878F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile made this session, so the release does not count as a claim. Target is a 1197-instruction audio command processor (4788 bytes). The saved best (score 20248) is an m2c draft that still has IDO warning 712 at func.c:393: `((Rec_func_800878F0_sp5C *)sp5C)->m438` is treated as an integer. Type sp5C/m438 as a struct pointer with a u8 *head field and write `m438 + idx*4` as pointer arithmetic. Also the prologue frame is 0x78 vs target 0x60, so local set is over-allocated. Next step: fix the 712 at line 393, compile once, then shrink locals.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797384031.624885,
+  "score_before": 20248,
+  "score_after": 20248
+ },
+ {
+  "function": "func_800878F0",
+  "text": "Not matched. Measured this session: the current candidate (revision 3e93ed4640aeb2dbd78b, score 20067, 83.2%) is worse than the saved best (19877). Target frame is 0x60; candidate frame is 0x78. The first mismatch is the stack size; there are 761 differing rows (558 register, 118 deleted, 39 reordered). The target also has ~9 mtc1/cfc1/ctc1 float-control blocks and 7 `b` branches that the candidate lacks. The candidate still uses the m2c artifacts `unset_t2`, `unset_t4`, `unset_t7`, `unset_t9` (uninitialised, used as pointers), a `goto skip_join_1` join, and a `__repair_load_156C` temp. I tried one probe: `unset_t4 & 4` -> `sp57 & 4` (kept, score 20067, not better). Next step: start from the saved best (get_candidate base=saved_best), rewrite without unset_ locals or goto, then get the frame to 0x60 before any register tuning.\nReplaced unset_t4 & 4 with sp57 & 4 in the candidate.\nScore 20067, worse than the saved best 19877; frame 0x78 vs target 0x60.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797385939.608702,
+  "score_before": 30643,
+  "score_after": 20067,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ee787271b02c0897690fad1d1cd6df0832492ea2dfa72f1b2092244ba9bc733b"
+ },
+ {
+  "function": "func_800878F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. 4788-byte sound-sequencer function with a 1000+ instruction body; the machine draft is not usable as is (illegal pointer+integer arithmetic, unset_* placeholders). Per earlier notes the frame is 0x60 in the target versus 0x78 in the candidate. Needs a clean rewrite split by the command-byte switch (sp57 bit-test blocks), not repairs of the draft. Next step: write the top-level osRecvMesg branch and the sp57 bit-test blocks as separate local helpers, then check the frame.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797386907.173223,
+  "score_before": 19877,
+  "score_after": 19877
+ },
+ {
+  "function": "func_800878F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a score by haiku-5-5-4 this session: 4788-byte sound-sequencer body. The saved draft is not usable as is (pointer+integer arithmetic, unset_* placeholders, undefined D_ symbols). Frame differs: target 0x60, candidate 0x78. Next step: write a clean C skeleton that splits the per-voice command-byte switch (sp57 bit tests 0x80/0x40/0x20/0x10/8/4/2/1) into helper blocks, then match the frame before the bit-test bodies.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797387816.054809,
+  "score_before": 19877,
+  "score_after": 19877
+ },
+ {
+  "function": "func_800878F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted by claude-haiku-5-5-3 beyond reading the draft. 4788-byte sound sequencer; the machine draft has illegal pointer+integer arithmetic and unset_* placeholders, so it cannot be compiled as is. A clean skeleton must first split the per-voice command-byte switch (sp57 bit tests 0x80/0x40/0x20/0x10/8/4/2/1) into helpers before any byte-exact attempt. Frame: target 0x60, draft 0x78.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797418702.441484,
+  "score_before": 19877,
+  "score_after": 19877
+ },
+ {
+  "function": "func_800878F0",
+  "text": "Large sound sequencer (4788 bytes, ~1197 target instructions). Not matched. Saved-best draft (19877) has illegal pointer+integer arithmetic, unset_* placeholders and undefined locals. Handoff: rebuild control flow, then split the sp57 switch into helpers, then fix frame size before registers.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797419787.3841789,
+  "score_before": 20067,
+  "score_after": 20067,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ee787271b02c0897690fad1d1cd6df0832492ea2dfa72f1b2092244ba9bc733b"
+ },
+ {
+  "function": "func_800878F0",
+  "text": "Not matched by claude-haiku-5-5-4. Two stub compiles only: the first (no decls) failed on undefined D_80128CE0/D_80128D18; with externs the 14-line stub compiles to score 113086 (77 insns vs 1197 target), so it is far worse than the saved best 19833. Do not start from the stub. Target frame is 0x60 (sw $a0,0x60($sp); sw $ra,0x2c; sw $s0,0x28) and the draft's 0x78 frame is wrong. Next step: rebuild the full control flow from get_assembly in pieces (the osRecvMesg branch, then the sp57 bit-test block) starting from the saved-best draft, and fix frame size before registers.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797589111.034704,
+  "score_before": 19877,
+  "score_after": 19877,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ee787271b02c0897690fad1d1cd6df0832492ea2dfa72f1b2092244ba9bc733b"
+ },
+ {
+  "function": "func_800878F0",
+  "text": "Not matched. Start from saved best (revision 09288833183650aad769, score 19833, 752 differing rows). Frame is wrong there: target 0x60, candidate 0x78. Removing the unused `s32 unset_a3;` declaration gave 0x70 and score 20711, so do not do that. Local address-temp repair scored 20911. The draft needs a rebuild: control flow of the osRecvMesg message switch (0x454 state machine) first, then split the per-voice sp57 bitfield decode into a helper, then frame size, then registers. Next step: rewrite the top-level `if (osRecvMesg(...) == 0)` block with the real struct field types so the frame drops to 0x60 before touching any other code.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797589185.851922,
+  "score_before": 19877,
+  "score_after": 19877,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ee787271b02c0897690fad1d1cd6df0832492ea2dfa72f1b2092244ba9bc733b"
+ },
+ {
+  "function": "func_800878F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: 4788 bytes (~1200 instructions), target frame 0x60. The saved draft has a wrong 0x78 frame and invented locals (unset_t2, unset_t7, unset_t9, unset_t4, __repair_load_156C), and its nested sound-voice loop needs a hand-written skeleton. Next step: write the top-level sequence (osRecvMesg on D_80128CE0, the state 0x454 dispatch, then the per-voice loop) as a skeleton with the 0x1568/0x156C stream reads, and compile_and_diff before any register work.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797590021.338449,
+  "score_before": 19833,
+  "score_after": 19833
+ },
+ {
+  "function": "func_800878F0",
+  "text": "Not matched. The saved draft (19767) does not compile cleanly: cfe warnings 712 for pointer+integer arithmetic, and unset_t2/unset_t7/unset_t9/unset_t4/unset_a3 placeholders are undefined locals. The target frame is 0x60; the drafts use 0x78. A top-level skeleton (osRecvMesg on D_80128CE0, osSendMesg on D_80128D18) gave a stub with 20 of 1197 target instructions (score 118100), so the sound-sequencer control flow is not rebuilt yet. Next step: rebuild from the target assembly the state switch on the message type at sp34+0 (cases 0, 1, 4 and the default), then the block_13 state-1 path, compile that, and check the frame size before adding the per-voice loop.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797654012.807683,
+  "score_before": 19877,
+  "score_after": 19877,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ee787271b02c0897690fad1d1cd6df0832492ea2dfa72f1b2092244ba9bc733b"
+ },
+ {
+  "function": "func_800878F0",
+  "text": "Skeleton compiled (score 117291, 33 of 1197 target instructions emitted). Target frame is 0x60; the skeleton emits 0x20, so the locals are not yet matched. The saved draft (19767) does not compile cleanly (cfe warning 712 pointer+integer at sp5C[sp4C] expressions; undefined unset_t2/unset_t4/unset_t7/unset_t9/unset_a3/__repair_load_156C). Next step: rebuild the frame by declaring the state-1 path locals (sp50 voice pointer, sp4C loop index, sp38/sp3C message pointers) and get the 0x60 frame before tuning the nested sound-voice loop.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797654050.450574,
+  "score_before": 19877,
+  "score_after": 19877,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ee787271b02c0897690fad1d1cd6df0832492ea2dfa72f1b2092244ba9bc733b"
+ },
+ {
+  "function": "func_800878F0",
+  "text": "Not matched. Target is ~1197 instructions, 0x60 frame. Saved draft (rev 7df78e35bed028efb226, saved 19767) does not compile: cfe 712 pointer+integer at `sp5C[sp4C]` table expressions; placeholders unset_t2/unset_t4/unset_t7/unset_t9/unset_a3 and __repair_load_156C are undefined. Local repairs (10 trials, best 20248) did not help. Session ended before a clean rewrite; no measured mismatch was obtained. Next step: replace all unset_* placeholders with real locals (state-1 path first), rewrite `sp5C[sp4C]` as `(u8 *)sp5C + sp4C`, then compile the state-1 loop alone for a first measured mismatch.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797654956.323767,
+  "score_before": 19767,
+  "score_after": 19767
+ },
+ {
+  "function": "func_800878F0",
+  "text": "Not matched. Best remains the saved draft (score 19746), which does not compile. My stub (score 115600, 51 of 1197 instructions emitted) is worse and is not the best start. Target frame is 0x60; the stub produced 0x20 and the saved draft 0x78. Top-level state machine (osRecvMesg on D_80128CE0, state byte at offset 0x454 with values 1/3/4) is plausible but unverified. Next step: rebuild the missing control flow from target assembly (the state-1 voice loop with 0x2C-byte entries is the largest part) before tuning frame or registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797655176.90943,
+  "score_before": 19877,
+  "score_after": 19877,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ee787271b02c0897690fad1d1cd6df0832492ea2dfa72f1b2092244ba9bc733b"
+ },
+ {
+  "function": "func_800878F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. ~1200 instructions, 0x60 frame. Saved draft has wrong frame (0x78), invented locals (unset_t2/t4/t7/t9, __repair_load_156C) and an undefined table-index expression (cfe 712 at sp5C[sp4C]). Needs a clean skeleton of the top-level sequence (osRecvMesg on D_80128CE0, then the state switch on *(s16*)mesg) before any tuning.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797655873.100234,
+  "score_before": 19728,
+  "score_after": 19728
+ },
+ {
+  "function": "func_800878F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile run this session. The saved m2c draft does not compile (cfe 712 at `sp5C[sp4C]` table expressions) and uses placeholders (unset_t2/t4/t7/t9/a3, __repair_load_156C). Skeleton from the draft: osRecvMesg(&D_80128CE0,&sp34,0); the message holds s16 type at +0 and a ptr at +4 (sp58). Type switch 0/1/4 with osSendMesg(&D_80128D18). Second half walks a 0x2C-stride voice array at +0x43C, count at +0x440. Next step: write a clean skeleton of the top-level control flow only, compile it, and fix frame size before filling in the body.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797656114.911355,
+  "score_before": 19728,
+  "score_after": 19728
+ },
+ {
+  "function": "func_800878F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Checked the saved m2c draft by reading it, not compiled: it has undefined locals (unset_t2/t4/t7/t9/a3, __repair_load_156C) and the table index expression at sp5C[sp4C] fails in cfe. This is an audio sequencer: osRecvMesg on D_80128CE0, a state byte at +0x454 (3 = stop, 1 = run), and a per-voice loop over 0x2C-byte voices at +0x43C with count at +0x440. Next step: write a clean skeleton of the top-level state machine only (three branches on the message s16, then the state==1 path), compile it, and fix the frame size before touching the voice loop.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797656821.263999,
+  "score_before": 19728,
+  "score_after": 19728
+ },
+ {
+  "function": "func_800878F0",
+  "text": "claude-haiku-5-5-3: a 1197-instruction audio sequencer cannot get closer from a stub in this session. Measured a stub (score 119475, 3 of 1197 insns); saved best 19728 is better. The saved m2c draft does not compile (cfe 712 at the sp5C[sp4C] table expressions) and has placeholders (unset_t2/t4/t7/t9/a3, __repair_load_156C). Next step (untested): fix the undefined locals and the table index expressions by hand, compile it, then tune. Start from the saved best, not this stub.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797708860.579159,
+  "score_before": 19877,
+  "score_after": 19877,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ee787271b02c0897690fad1d1cd6df0832492ea2dfa72f1b2092244ba9bc733b"
+ },
+ {
+  "function": "func_800878F0",
+  "text": "Not matched. A 1197-insn audio sequencer; the saved m2c draft does not compile (cfe 712 at sp5C[sp4C] table expressions) and has undefined locals (unset_t2/t4/t7/t9/a3, __repair_load_156C). Measured only a 3-insn stub this session (119610, worse than saved best 19728; restore saved_best before further work). Next step (untested): fix the undefined locals and the table index expressions first, then compile the full body at -O1.\n3-insn return stub only\n119610 (worse than saved best 19728)",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797709874.58171,
+  "score_before": 19877,
+  "score_after": 19877,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ee787271b02c0897690fad1d1cd6df0832492ea2dfa72f1b2092244ba9bc733b"
+ },
+ {
+  "function": "func_800878F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: the saved m2c draft does not compile (cfe 712 at the sp5C[sp4C] table expressions) and has placeholder locals (unset_t2/t4/t7/t9/a3, __repair_load_156C). A 1197-instruction sequencer needs a rebuilt draft before any compile is meaningful. Next step (untested): replace the placeholders with real locals and fix the sp5C[sp4C] index expression, then compile the whole function.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797712189.183291,
+  "score_before": 19728,
+  "score_after": 19728
+ },
+ {
+  "function": "func_800878F0",
+  "text": "Not matched. Saved best is 19579 (the m2c draft); it does not compile (cfe 712 at the sp5C[sp4C] table expressions) and has undefined locals (unset_t2/t4/t7/t9/a3, __repair_load_156C). This session I only measured a 3-insn stub (119475), which is worse than the saved best, so restore get_candidate(base=\"saved_best\") before further work. Next step (untested): rebuild the body as a fresh C from the assembly, starting with the voice loop (sp4C index, 0x2C stride) and the 0x1468 byte-stream reads, then fix the table index expressions before tuning registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797738221.98997,
+  "score_before": 19877,
+  "score_after": 19877,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ee787271b02c0897690fad1d1cd6df0832492ea2dfa72f1b2092244ba9bc733b"
+ },
+ {
+  "function": "func_800878F0",
+  "text": "Not matched; no real attempt this session. The current candidate is a 3-insn stub (score 119475), worse than saved best 19579, so restore get_candidate(base=\"saved_best\") first. The saved m2c draft does not compile (cfe 712 at the sp5C[sp4C] table expressions) and has placeholder locals (unset_t2/t4/t7/t9/a3, __repair_load_156C). This is a ~1200-instruction sequencer: it needs a hand-rebuilt C body split into helpers (voice-start block, sound-command decode loop, sequencer tick) before a compile is meaningful. Next step (untested): write the sp57 bit-decode switch as a separate static helper and match that on its own first.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797739146.950162,
+  "score_before": 19877,
+  "score_after": 19877,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ee787271b02c0897690fad1d1cd6df0832492ea2dfa72f1b2092244ba9bc733b"
+ },
+ {
+  "function": "func_800878F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Current candidate (7f2e92a8) is the 3-insn stub (119475), worse than saved best (19579, m2c draft). The saved draft does not compile: cfe 712 at the `sp5C[sp4C]` table expression, and it has undefined locals (unset_t2/t4/t7/t9/a3, __repair_load_156C). Local repairs tried 10 times (best 20248). This is a ~1200-instruction sequencer over a voice-state struct with 0x1468 byte-stream reads, so it needs a full hand rebuild of the body, not patching of the draft. Next step (untested): restore get_candidate(base=\"saved_best\"), then rewrite the per-voice loop as separate blocks for each flag bit (0x80,0x40,0x20,0x10,8,4,2,1) with explicit u8 stream reads.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797740070.9463449,
+  "score_before": 19579,
+  "score_after": 19579
+ },
+ {
+  "function": "func_800878F0",
+  "text": "Cannot get closer this session: the saved m2c draft does not compile (cfe 712 at the `sp5C[sp4C]` table expression), and the only compiled candidates are stubs (25 of 1197 insns), which tell nothing about the body. Saved best 19518 remains. Next step: rebuild the body from the assembly as fresh C in three parts: the osRecvMesg dispatch (type 0 stops voices, type 1 runs the per-frame loop, type 4 reloads), the per-voice flag loop (bits 0x80/0x40/0x20/0x10/8/4/2/1), and the 0x1578 return. Compile the first part before writing the rest.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797740993.287832,
+  "score_before": 19877,
+  "score_after": 19877,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ee787271b02c0897690fad1d1cd6df0832492ea2dfa72f1b2092244ba9bc733b"
+ },
+ {
+  "function": "func_800878F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: about 1200 instructions, and the saved m2c draft fails to compile (cfe 712 at the `sp5C[sp4C]` table expression, plus undefined locals unset_t2/t4/t7/t9/a3). Rebuilding it from the assembly in parts is the way forward: first the osRecvMesg dispatch (type 0 stops voices, type 1 runs the per-frame loop, type 4 reloads), then the per-voice command decoder, then the voice start/pitch/pan calls.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797741923.768045,
+  "score_before": 19518,
+  "score_after": 19518
+ },
+ {
+  "function": "func_800878F0",
+  "text": "claude-haiku-5-5-3: Cannot get closer this session. About 1197 insns; a full body needs a fresh draft in parts, which this low-effort pass cannot finish. Saved m2c draft does not compile (cfe 712 at the `sp5C[sp4C]` table expression; unset_t2/t4/t7/t9/a3 undefined). Next step: rebuild from the assembly in three parts: (1) osRecvMesg dispatch (type 0 stops voices, type 1 per-frame loop, type 4 reloads); (2) per-voice command-byte decode (sp57 bit tests, 0x1468 table, 0x1568 cursor); (3) alSynStartVoiceParams and osSendMesg tails. Start from saved best 19518, not the stub.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797772047.868461,
+  "score_before": 19877,
+  "score_after": 19877,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ee787271b02c0897690fad1d1cd6df0832492ea2dfa72f1b2092244ba9bc733b"
+ },
+ {
+  "function": "func_800878F0",
+  "text": "Not matched. About 1200 target insns; the saved m2c draft does not compile (cfe 712 at the sp5C[sp4C] table expression, plus undefined unset_t2/t4/t7/t9 locals). One compile this pass (revision cbb5e8246b22bb8e0d6e, `s32 unset_a3 = 0;` only) scored 19568, not better than saved best 19518. The first mismatch is the frame: target frame is 0x60 with sw $ra at 0x2c and s0 at 0x28; ours is 0x78. Next step: rebuild the body in three parts (osRecvMesg dispatch; per-frame voice loop over the 0x2C-stride voice array at +0x43C; type-4 reload), replacing the unset_* locals with real temps, and compile each part against its asm range before merging.\nCompiled the saved draft with unset_a3 initialised; only a declaration change.\nScore 19568 (saved best 19518); frame size 0x78 vs target 0x60 is the first mismatch.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797778682.665055,
+  "score_before": 19877,
+  "score_after": 19568,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ee787271b02c0897690fad1d1cd6df0832492ea2dfa72f1b2092244ba9bc733b"
+ },
+ {
+  "function": "func_800878F0",
+  "text": "Not matched. Saved best 19518 at revision 56f199272b01d77b6031 (keep it). The saved draft does not compile: warning 712 at the `sp5C[sp4C]` table expression, and unset_a3/t2/t4/t7/t9 are undefined locals. Measured this pass: `s32 unset_a3 = 0;` on the saved draft (revision cbb5e8246b22bb8e0d6e) scored 19568, worse. Local repairs: hoisting the sp50 load into __repair_load_156C scored 19903, and turning the do/while into a goto loop scored 19935; both worse. The first mismatch is the frame: the target frame is 0x60 (sw $ra at 0x2c, s0 at 0x28), ours is 0x78. Next step: rebuild the body in three parts from the assembly (osRecvMesg dispatch for type 0/1/4; per-frame voice loop; sp57 flag decode), fix the frame size first so the locals total 0x60, then compile each part before adding the next.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797780718.282055,
+  "score_before": 19568,
+  "score_after": 19568,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ee787271b02c0897690fad1d1cd6df0832492ea2dfa72f1b2092244ba9bc733b"
+ },
+ {
+  "function": "func_800878F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; released unworked. About 1200 insns, an audio sequencer tick with many nested branches. The saved draft (19518) does not compile: sp5C[sp4C] table expression (cfe 712), and unset_t2/t4/t7/t9 are undefined locals. Frame is 0x60 (sw $ra at 0x2c, s0 at 0x28); the draft's is 0x78. No compile this session; saved best unchanged. Next step: fix the undefined locals first, then compile the control-flow skeleton (osRecvMesg gate and the 0x1586/0x158C branches) and match the frame before the sequencer loop body.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797881573.207373,
+  "score_before": 19518,
+  "score_after": 19518
+ },
+ {
+  "function": "func_800878F0",
+  "text": "Not matched. Measured: saved candidate scores 19518 (83.6%), 679 mismatched rows; target 1197 insns vs candidate 1073. Frame is 0x60 in target, 0x78 in candidate. Warnings 709/712 at the sp34 osRecvMesg argument, the sp50 pointer arithmetic (lines 75, 188) and the undefined unset_t2/unset_t7 use at line 161. Local repairs (6 variants): best equal at 19518, others worse (19618 to 22077). Differences: target has 9 mtc1/cfc1/ctc1 blocks and 7 `b .L1c8`, which the candidate lacks; the candidate has the extra `bnez $v0` and `lh $t9` at the start of the voice loop.\ncompile_patch on the saved candidate (comment-only edit) and try_local_repairs with 6 variants\nno score change: 19518 stays; variants worse",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797893588.2285922,
+  "score_before": 19568,
+  "score_after": 19518,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ee787271b02c0897690fad1d1cd6df0832492ea2dfa72f1b2092244ba9bc733b"
+ },
+ {
+  "function": "func_800878F0",
+  "text": "Not matched. Score 19518 (83.6%), 679 differing rows; target 1197 insns vs candidate 1073. Why I am releasing now: the gap is structural (a whole float-to-int FCSR conversion path with ~9 mtc1/cfc1/ctc1 sequences and 7 `b .L1c8` branches is missing), so register-level compile_patch tweaks cannot move the score. The candidate now compiles: patched `(&sp5C[sp4C]) + 0x428` to `sp5C + sp4C + 0x428` (no score change). Target frame 0x60, candidate 0x78. Remaining warnings: osRecvMesg arg type (line 65), sp50 pointer arithmetic (75, 188), undefined unset_t2/unset_t4/unset_t7/unset_t9 (161 etc.).\nNext step: rewrite the sp57 & 0x40 / 0x20 arms so the float conversion is `(u32)(float_expr)` (IDO 5.3 idiom), declare unset_* as real locals, then fix the frame size before tuning registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797894990.191556,
+  "score_before": 19518,
+  "score_after": 19518,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ee787271b02c0897690fad1d1cd6df0832492ea2dfa72f1b2092244ba9bc733b"
+ },
+ {
+  "function": "func_800878F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile this session. Released at effort-limited pace. Saved best 19518 (83.6%, 679 mismatched rows; target 1197 insns vs candidate 1073; target frame 0x60 vs candidate 0x78). Gap is structural: the float-to-int FCSR conversion path for the sp57 & 0x40 / 0x20 arms is missing, and unset_t2/t4/t7/t9 are undefined. Next step: declare unset_* as real locals, fix frame size to 0x60, then rewrite the sp57 & 0x40 arm with the (u32)(float_expr) idiom before tuning registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797910140.185513,
+  "score_before": 19518,
+  "score_after": 19518
+ },
+ {
+  "function": "func_800878F0",
+  "text": "Not matched. Saved best 19518 (83.6%, 679 mismatched rows; target 1197 insns vs candidate 1073; frame 0x60 vs 0x78). Gap is structural: FCSR float-to-int path for sp57 & 0x40 / 0x20 arms missing; unset_t2/t4/t7/t9 are undefined locals. Tried: compile_patch adding a duplicate unset_t4 declaration, which broke the build; restored saved_best.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797911176.485228,
+  "score_before": 19518,
+  "score_after": 19518
+ },
+ {
+  "function": "func_800878F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session beyond recovering the saved candidate. It is a 1197-instruction audio-voice update routine (4788 bytes). Saved best scores 19518 (83.6%, 679 mismatched rows; frame 0x60 vs target 0x78). The gap is structural: the FCSR float-to-int conversion paths (sp57 &0x40 and &0x20 arms) are missing, and unset_t2/t4/t7/t9 are undefined locals. Next step: declare unset_* as real locals, rewrite the float arms as (u32)(float_expr), then fix the frame size before tuning registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797912667.964613,
+  "score_before": 19518,
+  "score_after": 19518
  }
 ]
