@@ -22,15 +22,17 @@ M2C_UNK osJamMesg(M2C_UNK *, s16 *, M2C_UNK);       /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
 extern M2C_UNK D_80128CE0;
 extern M2C_UNK D_80128D18;
-extern s16 D_80128DC0;
+typedef struct { s16 type; s16 pad; s32 arg; } S_msg;
+S_msg D_80128DC0;
 
 void func_8008780C(s32 arg0) {
-    M2C_UNK sp20;
+    char sp20[0x8];
+    s32 pad[2];
 
     func_80087770(arg0);
-    D_80128DC0 = 0;
-    D_80128DC0 = arg0;
+    D_80128DC0.type = 0;
+    D_80128DC0.arg = arg0;
     osJamMesg(&D_80128CE0, &D_80128DC0, 0);
-    osRecvMesg(&D_80128D18, &sp20, 1);
+    osRecvMesg(&D_80128D18, sp20, 1);
     func_8008777C(arg0);
 }

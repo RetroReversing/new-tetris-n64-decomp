@@ -3648,15 +3648,6 @@
   "score_after": 1765
  },
  {
-  "function": "func_8008780C",
-  "text": "Target (28 insns): frame -0x28, arg0 spilled at 0x28($sp), recv local at 0x20($sp); writes `sh $zero,%lo(D_80128DC0)($at)` then `sw $t6,%lo(D_80128DC4)($at)` sharing ONE `lui $at,%hi(D_80128DC0)`, with the sw in osJamMesg's delay slot. Saved best (606) writes a halfword to D_80128DC0 twice. Tried: separate globals s16 D_80128DC0 + s32 D_80128DC4, a struct {s16,s32}, 8-byte/aligned receive locals, extra `sp18=arg0` local: all still emit two `lui $at` and frame -0x20, score 656. Try_compiler -mips1 gets scheduling close but profile is -mips2.\nSeparate globals, struct {s16,s32}, struct {s16,void*}, f64/8-byte recv local, extra sp18 local, -O1 -mips1\nBest current 606; all struct/global variants 656 with extra `lui $at,%hi(D_80128DC4)` and frame -0x20; clean -O1 -mips2 source 656",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795801160.838719,
-  "score_before": 606,
-  "score_after": 606,
-  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:4dae6fe89bc24a81fc2baa681f9aef1f84f34369c4c1c12a7ff934f95b52e625"
- },
- {
   "function": "func_800B0F08",
   "text": "[Released without compiling it once; notes not checked by a compile.] Leaf function, target 29 insns, no stack frame. Target starts `mtc1 $a1,$fa0` \u2014 second argument is an INTEGER whose bits are reinterpreted as float (not an f32 in $f12). Computes v0=a*a, v1=v0*a, t2=v0+v0 (add.s), fa1=6.0f*v1; stores 16 floats at +0..+0x3C of arg0. Saved best 2745 has an UNINITIALIZED `temp_fv0` (bug). Tried clean sources: f32 arg1, s32+`*(f32*)&bits`, union by value, union local, `register f32` locals \u2014 all 2710-4450 and all spill arg1 to stack with `sw $a1,$sp`/`lwc1`, whereas target has none. Need a source form that reinterprets an integer argument as float purely in registers.",
   "by": "opencode-hy4-flash-free-1",
@@ -3711,14 +3702,6 @@
   "created_at": 1795802537.938038,
   "score_before": 460,
   "score_after": 265
- },
- {
-  "function": "func_8008780C",
-  "text": "Profile probe: this saved C scores 267 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (275 functions of this project were built with it), 606 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795802590.058489,
-  "score_before": 606,
-  "score_after": 267
  },
  {
   "function": "func_80053390",
@@ -4990,14 +4973,6 @@
   "created_at": 1795822889.068714,
   "score_before": 1615,
   "score_after": 905
- },
- {
-  "function": "func_8008780C",
-  "text": "Profile probe: this saved C scores 267 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (300 functions of this project were built with it), 606 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795822889.082622,
-  "score_before": 606,
-  "score_after": 267
  },
  {
   "function": "func_8007A564",
@@ -9832,15 +9807,6 @@
   "created_at": 1796003603.1628969,
   "score_before": 380,
   "score_after": 380
- },
- {
-  "function": "func_8008780C",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 6; 6 differing rows (2 register, 3 inserted, 1 deleted; advisory).\nTarget: \nCandidate: lui $t6, %hi(D_80128DC0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_80087770\n  = nop\n> T:  | C: lui $t6, %hi(D_80128DC0)\n> T:  | C: addiu $t6, $t6, %lo(D_80128DC0)\n> T:  | C: sh $zero, ($t6)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBreakthrough source shape: define `typedef struct { s16 type; s16 pad; s32 data; } MesgData; extern MesgData D_80128DC0;` then `D_80128DC0.type=0; D_80128DC0.data=arg0; osJamMesg(&D_80128CE0,&D_80128DC0,0);` \u2014 this produces the target's ONE shared `lui $at,%hi(D_80128DC0)` used for both sh (DC0) and sw (DC4); the second lui's hi renders as DC4 but only relocation-rendering differs. With locals `s32 sp18; s32 sp20; s32 sp1C;` (in that declaration order), frame becomes -0x28, arg0 spill at 0x28, recv &sp20 at 0x20 \u2014 all stack rows match. That candidate scored 310 (revision c4e2094463e58eb60eb9) with ONLY 3 diff rows left: an early extra `lui $at` + `sh $zero` scheduled before `lw $t6` instead of after `lui $a1`. Other local variants scored 311/317/890; swapping the two field stores scored 371. Zero-valued expressions using arg0 (`arg0 & 0`, `FALSE`, `0*arg0`) changed nothing; `*(s16*)&D_80128DC0=0` and cast-to-struct-pointer scored 560. Next: change scheduling of the type store (e.g. combine both field writes into one statement/struct assignment, or write type via a temp whose value is produced after the arg0 reload) without disturbing the matched stack layout.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796004921.412776,
-  "score_before": 267,
-  "score_after": 267,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4dae6fe89bc24a81fc2baa681f9aef1f84f34369c4c1c12a7ff934f95b52e625"
  },
  {
   "function": "func_8006E8B0",
@@ -18108,5 +18074,136 @@
   "score_before": 220,
   "score_after": 220,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:9f39886b1c2e2291dfaceca90d89415d44abd13e087b3614b9bc4230ac53df24"
+ },
+ {
+  "function": "func_8008780C",
+  "text": "Target (28 insns): frame -0x28, arg0 spilled at 0x28($sp), recv local at 0x20($sp); writes `sh $zero,%lo(D_80128DC0)($at)` then `sw $t6,%lo(D_80128DC4)($at)` sharing ONE `lui $at,%hi(D_80128DC0)`, with the sw in osJamMesg's delay slot. Saved best (606) writes a halfword to D_80128DC0 twice. Tried: separate globals s16 D_80128DC0 + s32 D_80128DC4, a struct {s16,s32}, 8-byte/aligned receive locals, extra `sp18=arg0` local: all still emit two `lui $at` and frame -0x20, score 656. Try_compiler -mips1 gets scheduling close but profile is -mips2.\nSeparate globals, struct {s16,s32}, struct {s16,void*}, f64/8-byte recv local, extra sp18 local, -O1 -mips1\nBest current 606; all struct/global variants 656 with extra `lui $at,%hi(D_80128DC4)` and frame -0x20; clean -O1 -mips2 source 656",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795801160.838719,
+  "score_before": 606,
+  "score_after": 606,
+  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:4dae6fe89bc24a81fc2baa681f9aef1f84f34369c4c1c12a7ff934f95b52e625"
+ },
+ {
+  "function": "func_8008780C",
+  "text": "Profile probe: this saved C scores 267 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (275 functions of this project were built with it), 606 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795802590.058489,
+  "score_before": 606,
+  "score_after": 267
+ },
+ {
+  "function": "func_8008780C",
+  "text": "Profile probe: this saved C scores 267 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (300 functions of this project were built with it), 606 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795822889.082622,
+  "score_before": 606,
+  "score_after": 267
+ },
+ {
+  "function": "func_8008780C",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 6; 6 differing rows (2 register, 3 inserted, 1 deleted; advisory).\nTarget: \nCandidate: lui $t6, %hi(D_80128DC0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_80087770\n  = nop\n> T:  | C: lui $t6, %hi(D_80128DC0)\n> T:  | C: addiu $t6, $t6, %lo(D_80128DC0)\n> T:  | C: sh $zero, ($t6)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBreakthrough source shape: define `typedef struct { s16 type; s16 pad; s32 data; } MesgData; extern MesgData D_80128DC0;` then `D_80128DC0.type=0; D_80128DC0.data=arg0; osJamMesg(&D_80128CE0,&D_80128DC0,0);` \u2014 this produces the target's ONE shared `lui $at,%hi(D_80128DC0)` used for both sh (DC0) and sw (DC4); the second lui's hi renders as DC4 but only relocation-rendering differs. With locals `s32 sp18; s32 sp20; s32 sp1C;` (in that declaration order), frame becomes -0x28, arg0 spill at 0x28, recv &sp20 at 0x20 \u2014 all stack rows match. That candidate scored 310 (revision c4e2094463e58eb60eb9) with ONLY 3 diff rows left: an early extra `lui $at` + `sh $zero` scheduled before `lw $t6` instead of after `lui $a1`. Other local variants scored 311/317/890; swapping the two field stores scored 371. Zero-valued expressions using arg0 (`arg0 & 0`, `FALSE`, `0*arg0`) changed nothing; `*(s16*)&D_80128DC0=0` and cast-to-struct-pointer scored 560. Next: change scheduling of the type store (e.g. combine both field writes into one statement/struct assignment, or write type via a temp whose value is produced after the arg0 reload) without disturbing the matched stack layout.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796004921.412776,
+  "score_before": 267,
+  "score_after": 267,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4dae6fe89bc24a81fc2baa681f9aef1f84f34369c4c1c12a7ff934f95b52e625"
+ },
+ {
+  "function": "func_8008780C",
+  "text": "Best 261 (m2c-style body: func_80087770(arg0); D_80128DC0=0; D_80128DC0=arg0; osJamMesg(&D_80128CE0,&D_80128DC0,0); osRecvMesg(&D_80128D18,sp20,1); func_8008777C(arg0)). Remaining diff: target frame is 0x28 with sp20 at sp+0x20 (addiu $a1,$sp,0x20) and arg0 spilled at 0x28; ours uses 0x18. Target stores arg0 with `sw $t6, D_80128DC4` (s32 at +4), ours `sh` to D_80128DC0. Tried: separate s32 D_80128DC4 store (311, worse); extra 8-byte locals sp18/sp20 in both orders (261 / 310). Next step: the target stores arg0 to D_80128DC4, so D_80128DC0 is likely an s16 pair inside a struct at 0x80128DC0; try declaring a struct {s16 a; s16 b; s32 c;} at that address and writing the s16 zero and the s32 arg0 through it, then fix the frame size with a local array placed after sp20.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797299108.638992,
+  "score_before": 261,
+  "score_after": 261,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4dae6fe89bc24a81fc2baa681f9aef1f84f34369c4c1c12a7ff934f95b52e625"
+ },
+ {
+  "function": "func_8008780C",
+  "text": "Best saved 261 (earlier source, not reproduced here). Findings: target stores arg0 with a word `sw` to %lo(D_80128DC4) (so D_80128DC4 is a separate s32 global, D_80128DC0 an s16 written with sh 0), and the frame is 0x28 with osRecvMesg's buffer at sp+0x20. `char sp20[0x8]; s32 pad[2];` (buffer declared first, then pad) reproduces frame size and buffer offset (score 310). Remaining diff: target schedules `sh $zero,DC0` after the `lui a0/a1` pair (before osJamMesg args), and `lw $t6,arg0` reload; both my orderings of the two stores were worse (370 when arg store first). Next step: try putting the `D_80128DC0 = 0` store as a separate statement after taking `&D_80128CE0` into a local, or try a `u16` type for D_80128DC0.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797413393.230372,
+  "score_before": 261,
+  "score_after": 261,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4dae6fe89bc24a81fc2baa681f9aef1f84f34369c4c1c12a7ff934f95b52e625"
+ },
+ {
+  "function": "func_8008780C",
+  "text": "Target has frame 0x28, arg spill at sp+0x28, recv buffer sp+0x20; `char sp20[8]; s32 pad[2];` recovers buffer offset and scores 260. Best still has extra sh $zero at the wrong point and writes arg0 as halfword D_80128DC0 rather than word D_80128DC4. Added extern D_80128DC4 only; changing its type to s32 worsened score (350). Struct/message layouts and direct D_80128DC4 C store did not improve. Next step: preserve saved_best and make D_80128DC0 a typed message struct with halfword field at +0 and word field at +4, using the pointer to the message for osJamMesg; then tune ordering/declaration to fold the initial zero store into address materialization.",
+  "by": "api-route-llm-3",
+  "created_at": 1797435258.588746,
+  "score_before": 261,
+  "score_after": 260,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4dae6fe89bc24a81fc2baa681f9aef1f84f34369c4c1c12a7ff934f95b52e625"
+ },
+ {
+  "function": "func_8008780C",
+  "text": "Budget used: 3 compiles without improvement after the frame fix. Tried s16 D_80128DC0=0 + s32 D_80128DC4=arg0 with pad[2]/sp20[8] (score 310; frame matches, remaining diff is an extra lui $at before the sh); ((s32*)&D_80128DC0)[1]=arg0 scored 570 (worse). Saved best 260 still has the wrong store target (D_80128DC0 = arg0).\ns16 D_80128DC0=0 then s32 D_80128DC4=arg0 with pad[2]+sp20[8]; ((s32*)&D_80128DC0)[1]=arg0\nFrame now matches; remaining diff is an extra lui $at before the sh (score 310). Alternative form scored 570.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797438405.906463,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4dae6fe89bc24a81fc2baa681f9aef1f84f34369c4c1c12a7ff934f95b52e625"
+ },
+ {
+  "function": "func_8008780C",
+  "text": "Best saved C scores 260 but stores arg0 into D_80128DC0 (wrong; target stores arg0 into D_80128DC4). Corrected source (DC0 = 0 short; DC4 = arg0; osJamMesg(&CE0,&DC0,0); osRecvMesg(&D18, sp20, 1); func_8008777C(arg0); char sp20[8]; s32 pad[2];) scores 310. Frame is 0x28 and sp20 at 0x20 needs the pad[2]. Remaining diff: target has one `lui $at,%hi(DC0)` after the lw of arg0, with the sh and sw using it; ours emits the lui before the sh and gets the delay slot ordering different. local repairs (argument_home_slot, stack_padding, copy_sink) all worse. Next step: try ordering DC0 store after osJamMesg setup or make DC4 the first store so the single $at covers both, rather than changing the frame.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797698201.083395,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4dae6fe89bc24a81fc2baa681f9aef1f84f34369c4c1c12a7ff934f95b52e625"
+ },
+ {
+  "function": "func_8008780C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (claimed in a batch and not reached). No compile was run.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797701223.18689,
+  "score_before": 260,
+  "score_after": 260
+ },
+ {
+  "function": "func_8008780C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started this session; released unworked so the next agent can claim it fresh.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797702216.243248,
+  "score_before": 260,
+  "score_after": 260
+ },
+ {
+  "function": "func_8008780C",
+  "text": "Best 260 (90.7%). Remaining diff is the store block: target has `sw $t6, %lo(D_80128DC4)` for arg0 and `sh $zero, %lo(D_80128DC0)` as a reordered store. Tried writing arg0 to D_80128DC4 instead of DC0: 310, worse. Next step: try removing the first `D_80128DC0 = 0;` and keeping only the zero store after the jam call, or declare D_80128DC4 as the s32 and DC0 as an s16 overlay, before further register work.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797759556.0491562,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4dae6fe89bc24a81fc2baa681f9aef1f84f34369c4c1c12a7ff934f95b52e625"
+ },
+ {
+  "function": "func_8008780C",
+  "text": "Target struct: D_80128DC0 is a struct with s16 at +0 (sh $zero) and s32 at +4 (sw t6 = arg0 reloaded from stack after the jal). Frame 0x28 and the spill of arg0 at 0x28 match with `char sp20[0x8]; s32 pad[2];`. Using `extern struct {s16 m0; s16 pad; s32 m4;} D_80128DC0` with m0=0 then m4=arg0 gives 310 (only remaining diff: an extra lui $at before the sh). Swapping the m4 store first gives 370 (the sw moves into osJamMesg's delay slot, wrong). Saved best 260 is still the best. Next step: the target shares one lui $at,%hi(D_80128DC0) between sh and the sw (which lands in osJamMesg's delay slot); try writing the struct store via a pointer to the struct, or keep the lui after the lw t6.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797761974.903592,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4dae6fe89bc24a81fc2baa681f9aef1f84f34369c4c1c12a7ff934f95b52e625"
+ },
+ {
+  "function": "func_8008780C",
+  "text": "Saved best (260) stores arg0 into D_80128DC0, but target stores zero to D_80128DC0 (s16, via sh) and arg0 to D_80128DC4 (s32) in the osJamMesg delay slot. Frame is 0x28: `char sp20[0x8]; s32 pad[2];` gives the right stack offsets (addiu a1,sp,0x20). Tried: DC4=arg0 then DC0=0 then osJamMesg(&CE0,&DC0,0) -> 310 (lui at,DC0 emitted twice: target shares one lui at %hi(DC0) for both sh and sw DC4). Reversed order (DC4 first) -> 370 worse. Next step: make DC0 and DC4 share one lui base, e.g. via a struct/pointer base expression (`(s32 *)&D_80128DC0 + 1` or a struct { s16 a; s16 pad; s32 b; } view) so IDO emits one lui $at,%hi(D_80128DC0) then sh/sw with %lo offsets.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797879208.30628,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4dae6fe89bc24a81fc2baa681f9aef1f84f34369c4c1c12a7ff934f95b52e625"
+ },
+ {
+  "function": "func_8008780C",
+  "text": "Target: frame 0x28, recv buffer at sp+0x20, D_80128DC0 is s16 at +0 and D_80128DC4 is s32 at +4 (the store of arg0 uses the same %lo base as the sh). Best under this profile: score 310 with `typedef struct { s16 a; s16 pad; s32 b; } DC0T; extern DC0T D_80128DC0;`, `char sp20[8]; s32 pad[2];`, then `D_80128DC0.a = 0; D_80128DC0.b = arg0; osJamMesg(&D_80128CE0, &D_80128DC0, 0); osRecvMesg(&D_80128D18, sp20, 1); func_8008777C(arg0);`. Remaining diff: compiler emits a second `lui $at` for the .b store instead of reusing the base from the .a store. Using a pointer `p = &D_80128DC0` made the frame 0x30 (worse, 1436). Next step: keep the struct version and try moving the `.b` store after the first osJamMesg arg setup or pass `&D_80128DC0` twice so the lui is shared.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797895170.354257,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4dae6fe89bc24a81fc2baa681f9aef1f84f34369c4c1c12a7ff934f95b52e625"
  }
 ]
