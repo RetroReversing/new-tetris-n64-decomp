@@ -2469,14 +2469,6 @@
   "score_after": 1799
  },
  {
-  "function": "func_800AEC54",
-  "text": "Profile probe: this saved C scores 2997 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 5382 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795737390.087362,
-  "score_before": 5382,
-  "score_after": 2997
- },
- {
   "function": "func_800A57FC",
   "text": "Profile probe: this saved C scores 442 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 6865 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -3958,15 +3950,6 @@
   "score_after": 462
  },
  {
-  "function": "func_800AEC54",
-  "text": "Function is a 3x3 matrix determinant: return a0*a4*a8 - a0*a5*a7 + a1*a5*a6 - a1*a3*a8 + a2*a3*a7 - a2*a4*a6 (field offsets 0,4,8,C,10,14,18,1C,20). Best 2812 at project -O1 with the inherited permuter expression (revision f979755df5b6d8d2daa5). -O2 is slightly worse (2854); a separate recorded -O2 attempt scored 2788. Tried and worse: clean flat expression (2985), three-term grouping (3505), six explicit term temporaries (4640), local-repair families declaration_order (2822), unused_frame_padding_drop (2812, equal), zero_guard_local (3261). Residual is IDO float register allocation: target keeps a0/a4/a8/a5/a7 in $f0/$f12/$f14/$f16/$f18 and spills a1/a6/a3/a2 to 0x18/0x4/0xC/0x18; ours reloads a0 and uses different registers.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795807891.223001,
-  "score_before": 5382,
-  "score_after": 2812,
-  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:d45a0ef97b495296eab666baaebc602f2f61eddfcb6e3a03aabe51a9008e71d9"
- },
- {
   "function": "func_800A6D08",
   "text": "Profile probe: this saved C scores 100 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), 4905 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -4325,14 +4308,6 @@
   "score_before": 3110,
   "score_after": 2110,
   "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:f8fc98f794f23a8053e90b3576aecdc8fd791a63819b99cf7d60ca20eea0ef4f"
- },
- {
-  "function": "func_800AEC54",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2997 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 5382 under its own settings (the saved C: 2812); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795816746.24468,
-  "score_before": 2812,
-  "score_after": 2997
  },
  {
   "function": "func_800785E0",
@@ -8956,14 +8931,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ecd1a65b60e6f1a20697be85a4c17e4a80a57b3d719d02ed36fc57cd51a09c23:06dc120c61155e3f271ca48f6a001e21533eb5a15b5b7509292ff7040309bd3f"
  },
  {
-  "function": "func_800AEC54",
-  "text": "Profile probe: this saved C scores 2812 under ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 4037 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795987983.744595,
-  "score_before": 4037,
-  "score_after": 2812
- },
- {
   "function": "func_800AAB0C",
   "text": "[Released without compiling it once; notes not checked by a compile.] 693-insn allocator; inherited m2c draft (rev ada742732ed503162a7d, score 196782) declares ~80 locals, compiling with a 0x180 stack frame vs target 0x58 (target saves only $ra/$s0). Compiler experiments on this exact source: -O1 -mips1 196782; -O2 -mips1 155569; -O3 -mips1 156426; -O2 -mips2 100889; -O2 -mips3 -32 82280 (best, matches earlier recorded trial). Flags alone are not the answer. Target prologue uses $s0=arg0, $a3=byte-offset accumulator, $a1/$a2=mutated counts; draft spills nearly everything. find_similar: no look-alikes. guess_struct(arg0) gives S_func_800AAB0C_arg0 with fields 0x8, 0x10-0x1C, 0x28, 0x2C, 0x34-0x40. Next step: redraft with typed struct and delete M2C temp locals to reach the 0x58 frame; check first loop's register use against target assembly; if exact only under -O2 -mips3 -32, suggest those flags.",
   "by": "opencode-hy4-flash-free-1",
@@ -9506,14 +9473,6 @@
   "score_after": 5815
  },
  {
-  "function": "func_800AEC54",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Float determinant-like expression, 42 insns. Best 2812 under -O1 -mips2 (project -O1 -mips1 gives 4037), 2788 under -O2 -mips2. m2c draft with explicit temps scores 2997 under -O2 -mips2. The saved C uses odd `1.0f` factors and a debug/pad hack; prefer the m2c draft with f32 locals as the starting point. 8 of 12 nearest matched neighbours were built with -O1 -mips2 \u2014 test that profile on the clean C before more source permutations.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796015133.929726,
-  "score_before": 2812,
-  "score_after": 2812
- },
- {
   "function": "func_800B110C",
   "text": "[Released without compiling it once; notes not checked by a compile.] C is exact in shape; only compiler profile is wrong. Identical C scores 55 under ido-5.3 -O2 -mips2 -G0 -non_shared -Xcpluscomm -Wab,-r4300_mul vs 4908 under project -O1 -mips1. Remaining 55 = 11 FPR-allocation rows. Need to reach 0 under -O2 then suggest() that profile. No new experiments this session (verified brief: closer attempt C is identical to saved best).",
   "by": "opencode-hy4-flash-free-1",
@@ -9596,14 +9555,6 @@
   "created_at": 1796018908.458399,
   "score_before": 1812,
   "score_after": 1812
- },
- {
-  "function": "func_800AEC54",
-  "text": "[Released without compiling it once; notes not checked by a compile.] 3x3 determinant-like f32 expression. Target has nops after three mul.s and spills f32 values at sp+4, sp+0xC, sp+0x18. The m2c draft names those locals sp4/spC/sp18 but IDO assigns its own slots; expression grouping and declaration order matter. 8/12 nearest matched neighbours use ido-5.3 -O1 -mips2. Saved historical best 2812.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796018915.677408,
-  "score_before": 2812,
-  "score_after": 2812
  },
  {
   "function": "func_800B4168",
@@ -9795,14 +9746,6 @@
   "created_at": 1796030818.9646568,
   "score_before": 1865,
   "score_after": 1865
- },
- {
-  "function": "func_800AEC54",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No new experiments this session. Prior notes: 3x3 determinant-like f32 expression; target has nops after three mul.s and spills f32 values at sp+4, sp+0xC, sp+0x18. m2c draft names those locals sp4/spC/sp18 but IDO assigns its own slots; expression grouping and declaration order matter. Historical best 2812; current saved best 3866. Several declaration-order repairs remain untried (8 targets). Next agent: start from get_function(section='work') and try_local_repairs on the saved revision.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796030819.805015,
-  "score_before": 2812,
-  "score_after": 2812
  },
  {
   "function": "func_800B4168",
@@ -10086,14 +10029,6 @@
   "created_at": 1796075620.198667,
   "score_before": 5300,
   "score_after": 1105
- },
- {
-  "function": "func_800AEC54",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2997 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (105 functions of this project were built with it), the saved C scores 3866 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796075663.812948,
-  "score_before": 3866,
-  "score_after": 2997
  },
  {
   "function": "func_800A57FC",
@@ -10494,14 +10429,6 @@
   "created_at": 1796493058.805325,
   "score_before": 2370,
   "score_after": 1830
- },
- {
-  "function": "func_800AEC54",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2997 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (106 functions of this project were built with it), the saved C scores 3866 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884903164",
-  "created_at": 1796493091.312515,
-  "score_before": 3866,
-  "score_after": 2997
  },
  {
   "function": "func_800A7374",
@@ -25694,5 +25621,267 @@
   "score_before": 2451,
   "score_after": 2451,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4db8974c699ba9bfe6c3c839fffad579527c17efbd7f8b4f79958a4a63336e3c"
+ },
+ {
+  "function": "func_800AEC54",
+  "text": "Profile probe: this saved C scores 2997 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 5382 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795737390.087362,
+  "score_before": 5382,
+  "score_after": 2997
+ },
+ {
+  "function": "func_800AEC54",
+  "text": "Function is a 3x3 matrix determinant: return a0*a4*a8 - a0*a5*a7 + a1*a5*a6 - a1*a3*a8 + a2*a3*a7 - a2*a4*a6 (field offsets 0,4,8,C,10,14,18,1C,20). Best 2812 at project -O1 with the inherited permuter expression (revision f979755df5b6d8d2daa5). -O2 is slightly worse (2854); a separate recorded -O2 attempt scored 2788. Tried and worse: clean flat expression (2985), three-term grouping (3505), six explicit term temporaries (4640), local-repair families declaration_order (2822), unused_frame_padding_drop (2812, equal), zero_guard_local (3261). Residual is IDO float register allocation: target keeps a0/a4/a8/a5/a7 in $f0/$f12/$f14/$f16/$f18 and spills a1/a6/a3/a2 to 0x18/0x4/0xC/0x18; ours reloads a0 and uses different registers.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795807891.223001,
+  "score_before": 5382,
+  "score_after": 2812,
+  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:d45a0ef97b495296eab666baaebc602f2f61eddfcb6e3a03aabe51a9008e71d9"
+ },
+ {
+  "function": "func_800AEC54",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2997 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 5382 under its own settings (the saved C: 2812); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795816746.24468,
+  "score_before": 2812,
+  "score_after": 2997
+ },
+ {
+  "function": "func_800AEC54",
+  "text": "Profile probe: this saved C scores 2812 under ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 4037 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795987983.744595,
+  "score_before": 4037,
+  "score_after": 2812
+ },
+ {
+  "function": "func_800AEC54",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Float determinant-like expression, 42 insns. Best 2812 under -O1 -mips2 (project -O1 -mips1 gives 4037), 2788 under -O2 -mips2. m2c draft with explicit temps scores 2997 under -O2 -mips2. The saved C uses odd `1.0f` factors and a debug/pad hack; prefer the m2c draft with f32 locals as the starting point. 8 of 12 nearest matched neighbours were built with -O1 -mips2 \u2014 test that profile on the clean C before more source permutations.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796015133.929726,
+  "score_before": 2812,
+  "score_after": 2812
+ },
+ {
+  "function": "func_800AEC54",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 3x3 determinant-like f32 expression. Target has nops after three mul.s and spills f32 values at sp+4, sp+0xC, sp+0x18. The m2c draft names those locals sp4/spC/sp18 but IDO assigns its own slots; expression grouping and declaration order matter. 8/12 nearest matched neighbours use ido-5.3 -O1 -mips2. Saved historical best 2812.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796018915.677408,
+  "score_before": 2812,
+  "score_after": 2812
+ },
+ {
+  "function": "func_800AEC54",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No new experiments this session. Prior notes: 3x3 determinant-like f32 expression; target has nops after three mul.s and spills f32 values at sp+4, sp+0xC, sp+0x18. m2c draft names those locals sp4/spC/sp18 but IDO assigns its own slots; expression grouping and declaration order matter. Historical best 2812; current saved best 3866. Several declaration-order repairs remain untried (8 targets). Next agent: start from get_function(section='work') and try_local_repairs on the saved revision.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796030819.805015,
+  "score_before": 2812,
+  "score_after": 2812
+ },
+ {
+  "function": "func_800AEC54",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2997 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (105 functions of this project were built with it), the saved C scores 3866 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796075663.812948,
+  "score_before": 3866,
+  "score_after": 2997
+ },
+ {
+  "function": "func_800AEC54",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2997 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (106 functions of this project were built with it), the saved C scores 3866 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796493091.312515,
+  "score_before": 3866,
+  "score_after": 2997
+ },
+ {
+  "function": "func_800AEC54",
+  "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 3261 under ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul against 3866 under its own settings, so func_800AEC54 now builds with it (this function only; score 3261). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1796605350.126368,
+  "score_before": 3866,
+  "score_after": 3261
+ },
+ {
+  "function": "func_800AEC54",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not worked: this session reached its claim cap. No attempt made; the brief and machine draft are untouched.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797299165.053486,
+  "score_before": 2812,
+  "score_after": 2812
+ },
+ {
+  "function": "func_800AEC54",
+  "text": "Not worked this session (low effort). My clean rewrite scored 3776 (saved best 2812 from permuter). The target is a straight 3x3-style determinant over field_0..field_20 with no stack frame; the saved C keeps a frame and uses `*1.0f` terms. Next step: start from the saved C and remove the `pad`/`pad2` volatile locals first, then compare the mul.s order.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797326686.813979,
+  "score_before": 3261,
+  "score_after": 3261,
+  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d45a0ef97b495296eab666baaebc602f2f61eddfcb6e3a03aabe51a9008e71d9"
+ },
+ {
+  "function": "func_800AEC54",
+  "text": "3x3 determinant of the matrix at arg0 (nine floats at offsets 0x0..0x20). Under ido-5.3 -O2 -mips2, the direct-cast expression (m->field_X spelled out on each term) scores 1997, and the local-temporary version scores 4492. Both are unmatched. The target loads field_0, field_10 and field_20 first, then stores field_4 and field_18 to the frame and reloads them. Neither C form reproduces that ordering. Last own-profile compile gave 3776 against the saved best of 2812. Next step: try mixing the spelled-out products with one stack-spilled temp, to match the target's lwc1 $f10,4($a0) to 0x18($sp) pattern.\nido-5.3 -O2 -mips2 with direct-cast terms (score 1997) and with 9 local floats (score 4492). Also the own-profile compile of the saved candidate (score 3776).\nDirect-cast is best so far at 1997. Local temporaries are worse. Neither reproduces the target's 0x20 frame, which the direct form gets as 0x28.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797331481.0179148,
+  "score_before": 3261,
+  "score_after": 3261,
+  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d45a0ef97b495296eab666baaebc602f2f61eddfcb6e3a03aabe51a9008e71d9"
+ },
+ {
+  "function": "func_800AEC54",
+  "text": "Not matched. Saved best 2812 (inherited). A clean 3x3 determinant over the struct fields (f0,f4,...,f20) scored 2835 with the wrong register set. The target has a 0x20 frame (addiu sp,-0x20) and spills a field from 4($a0) to 0x18($sp), then reloads it, and ends with mov.s $f0,$f2. Next step: reproduce the stack spill of the 4($a0) value and the mov.s return before adjusting expression order; the -O2 closer attempt (1992) is the better starting point.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797413617.347989,
+  "score_before": 3261,
+  "score_after": 2835,
+  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d45a0ef97b495296eab666baaebc602f2f61eddfcb6e3a03aabe51a9008e71d9"
+ },
+ {
+  "function": "func_800AEC54",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: prior agents' best 2812 (3x3 determinant). Released unworked to leave it for a fresh pass. Next step: the target spills the 4($a0) field to 0x18($sp) and ends with mov.s $f0,$f2; try a version with a named temporary for field_4 before the subtraction terms.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797414558.584342,
+  "score_before": 2812,
+  "score_after": 2812
+ },
+ {
+  "function": "func_800AEC54",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-5-5-4: no match. Compiled the clean 3x3-determinant source once under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: 1992 (52.6%), not a match. Target uses a 0x20 frame and spills field_0x4 to 0x18($sp) before the mul chain, ends with mov.s $f0,$f2; ours uses a 0x28 frame and computes the products in a different order. Next step: write the products as explicit temporaries in the target's order (f0*f12, then *f14 etc.) with one spilled local at 0x18, then compile once under the same -O2 -mips2 profile.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797415483.73325,
+  "score_before": 2812,
+  "score_after": 2812
+ },
+ {
+  "function": "func_800AEC54",
+  "text": "Session haiku-5-5-4: no match. Compiled the clean 3x3 determinant under the function's own profile: 2835 (saved best 2812 stays). Target uses a 0x20 frame, loads field_0 into $f0 first, spills a field to 0x18($sp) and reloads it, and ends with mov.s $f0,$f2; the candidate's register set and product order differ. The -O2 -mips2 profile gave 1992 (not a match, 0x28 frame). Next step: write the products as explicit temporaries in the target's order with one spilled local at 0x18, and compile once under the function's own profile.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797415488.499521,
+  "score_before": 2835,
+  "score_after": 2835,
+  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d45a0ef97b495296eab666baaebc602f2f61eddfcb6e3a03aabe51a9008e71d9"
+ },
+ {
+  "function": "func_800AEC54",
+  "text": "Tried determinant formulations as sequential updates (5120/5655), register pointer (5355), and cached locals (5562); none beat inherited saved_best 2812. Target has 0x20 frame, loads indices 0,4,8,5,7,1 etc in staged order, stores index1 at 0x18(sp), and later spills/reloads intermediates at 4(sp), C candidates caused large frames/register divergence. Next step: resume saved_best C and test product/term statement order permutations against target assembly scheduling; try the alternate ido-5.3 -O2 -mips2 source if useful, but score comparisons use own profile.\nSequential determinant updates, pointer register declaration, and cached locals; scores 5120,5655,5355,5562, all worse than saved best 2812.\nNo candidate improved saved best; target-specific 0x20 stack/spill schedule remains unreproduced.",
+  "by": "api-route-llm-3",
+  "created_at": 1797441163.0116742,
+  "score_before": 2835,
+  "score_after": 2835,
+  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d45a0ef97b495296eab666baaebc602f2f61eddfcb6e3a03aabe51a9008e71d9"
+ },
+ {
+  "function": "func_800AEC54",
+  "text": "Profile probe: this saved C scores 1992 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 2812 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797572413.382854,
+  "score_before": 2812,
+  "score_after": 1992
+ },
+ {
+  "function": "func_800AEC54",
+  "text": "Clean local-pointer version (M3 *m = arg0; six-term determinant) scores 3776 under the project profile; saved best 2812 remains. Target has a 0x20 frame with swc1/lwc1 spills to 0x4/0xC/0x18(sp) that the plain expression never produces. The target's loads are in expression order (field_0, field_10, field_20, field_14), so the loads are fine; the spills are the gap. Next step: store field_4, field_C, field_8 into float locals where the target spills them, keeping the saved-best expression shape.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797698586.111891,
+  "score_before": 2835,
+  "score_after": 2835,
+  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d45a0ef97b495296eab666baaebc602f2f61eddfcb6e3a03aabe51a9008e71d9"
+ },
+ {
+  "function": "func_800AEC54",
+  "text": "Cannot get closer this session: the arg0_2 local copy scores 3771 against the saved best 2812, and the only near result (1992) is under -O2 -mips2, which is not this function's profile. Next step: drop arg0_2, spill the first product to a local, and match the 0x20 frame on row 0.\narg0_2 local copy of arg0\n3771 (worse than saved 2812); frame 8 bytes vs target 0x20",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797701446.861641,
+  "score_before": 2835,
+  "score_after": 2835,
+  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d45a0ef97b495296eab666baaebc602f2f61eddfcb6e3a03aabe51a9008e71d9"
+ },
+ {
+  "function": "func_800AEC54",
+  "text": "Clean 3x3 determinant form (`f32 *m = arg0->m;` with m[0]*m[4]*m[8] etc.) scores 5236 under the own profile, worse than saved 2812: it spills arg0 to sp+0xc and loads via $t7, while the target reads fields straight from $a0 and keeps six products live in $f0..$f18 with a 0x20 frame (swc1 at 0x18..0x24 for the four partial products). Closer attempt recorded at 1992 under -O2 -mips2; not re-run. Next step: write the expression with each field read from arg0 directly (no local pointer, no m[] array) under -O2 -mips2 and check the frame row first; the target's stack temps mean IDO is spilling partial products, so a sum of three products grouped as in the original field order is what to try.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797702388.244068,
+  "score_before": 2835,
+  "score_after": 2835,
+  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d45a0ef97b495296eab666baaebc602f2f61eddfcb6e3a03aabe51a9008e71d9"
+ },
+ {
+  "function": "func_800AEC54",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No match. The plain 3x3 determinant expression under -O2 -mips2 scores 1997 (52.5%), and the saved best under the function's own profile is 2812. The target spills two partial products (swc1 at 0x18($sp) and 4($sp)) in a 0x20 frame, and it loads field_0 into $f0 first. Ours uses a 0x28 frame and loads field_4 first. Next step: write the first product as a spilled temp (f32 p1 = a*e*i; assign it in the same statement order as the target), then match the 0x20 frame; the arg0_2 copy is not needed.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797759812.853358,
+  "score_before": 2812,
+  "score_after": 2812
+ },
+ {
+  "function": "func_800AEC54",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: the closer C (M3 struct, six `a*b*c` terms in source order) gives 1992 (52.6%). Its first product chain (f0*f10*f20) matches the target's start, but the target spills field_4 to 0x18(sp) early and frame is 0x20 where ours is 0x28, and the target reuses the loaded field_8/field_C later. Tried this session: a version with six named temps (3892, extra spills, frame 0x40), so named temps are worse. The own-profile best (2812) is the -O1 profile; the -O2 profile is the one to use. Next step: keep the 1992 expression form and try `float` locals only for field_4 (the spilled term) so IDO spills it at 0x18(sp), then check the frame reaches 0x20.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797763494.014341,
+  "score_before": 2812,
+  "score_after": 2812
+ },
+ {
+  "function": "func_800AEC54",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Tried under -O2 -mips2 (try_compiler): 6-term expression at 2804 (33%); cofactor form a*(e*i-f*h)-b*(d*i-f*g)+c*(d*h-e*g) with register-declared temps at 2877; row-grouped form at 3237. Best remains the closer 6-term attempt at 1992. Target spills field_4 (b) to 0x18(sp) and one partial product to 4(sp) in a 0x20 frame; first loads are field_0, 0x10, 0x20, 0x14, 0x1c, field_4. Next step: write the spill pattern explicitly (b held in a temp across the first mul chain, product stored to a local reloaded later) and compare with try_local_repairs.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797764508.179108,
+  "score_before": 2812,
+  "score_after": 2812
+ },
+ {
+  "function": "func_800AEC54",
+  "text": "Own-profile compile of the draft scores 2812 (33%). Target has a 0x20-byte frame with a spill (`swc1 $f10,0x18($sp)`, reloaded 4 times), and the expression is a 3x3 determinant on float fields. Mine has an 8-byte frame and no spill, and the float constants (`* 1.0f`) add `lui $at,0x3f80; mtc1` rows the target lacks. Move-on: the target's spill and frame size are not reachable by the draft's expression shape without a broader rewrite, so the next agent should start from the target assembly rather than this draft.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797879320.792155,
+  "score_before": 2835,
+  "score_after": 2812,
+  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d45a0ef97b495296eab666baaebc602f2f61eddfcb6e3a03aabe51a9008e71d9"
+ },
+ {
+  "function": "func_800AEC54",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Prior best 2812 (33%) in the 3x3 float determinant. Target has a 0x20 frame with a spill (swc1 $f10,0x18($sp), reloaded 4 times); the draft has an 8-byte frame and no spill, and the `* 1.0f` constants add lui/mtc1 rows the target lacks. Next step: a draft that stores an intermediate float to a local so the spill appears.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797889134.024096,
+  "score_before": 2812,
+  "score_after": 2812
+ },
+ {
+  "function": "func_800AEC54",
+  "text": "Tried at -O1 (default): a*f*h operand order (instead of f*a*h) scores 2980; without it 5012 with the locals version. At -O2 -mips2 the direct expression scores 1997 with a 0x28 frame vs target 0x20 and wrong operand order (target computes a*f as mul.s f0,f16). The target spills field_4 (b) to 0x18(sp) and reloads it, which the direct expression does not produce. Next step: at -O1 try a local `f32 b = arg0->field_4;` used in both the 3rd and 4th terms with the source order f*b*g, to force the spill of b.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797890115.01415,
+  "score_before": 2812,
+  "score_after": 2812,
+  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d45a0ef97b495296eab666baaebc602f2f61eddfcb6e3a03aabe51a9008e71d9"
+ },
+ {
+  "function": "func_800AEC54",
+  "text": "Not matched. Clean determinant scores 3776 under the function's own profile (saved best 2812). Target has no arg0 spill, uses a 0x20 frame with sw/swc1 of f10 at 0x18($sp); my candidate spills $a0 to a 0x8 frame. Next step: compile the saved closer 1992 attempt under -O2 -mips2 and add a local `f32 t = m->f4;` before the products to force the f10 spill.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797895243.298946,
+  "score_before": 2812,
+  "score_after": 2812,
+  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d45a0ef97b495296eab666baaebc602f2f61eddfcb6e3a03aabe51a9008e71d9"
+ },
+ {
+  "function": "func_800AEC54",
+  "text": "Session haiku-5-5-3: no match. Saved best 2812 (volatile pad) unchanged. Best new form: plain M3-struct return expression (no volatile, no temps) scores 2835 under own -O1 profile; its diff is register-only (f0/f12/f14/f16 vs f4/f6/f10/f18 on the first loads) plus the target's spill of field_4 to 0x18($sp) with a 0x20 frame, which the plain form lacks. m2c draft (separate temps) scores 5382; with local sp18=field_4 it scores 4511, both worse. Next step: reproduce the target spill by storing field_4 to a local declared first, and load field_0 first so $f0 holds it.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797896286.532005,
+  "score_before": 2812,
+  "score_after": 2812,
+  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d45a0ef97b495296eab666baaebc602f2f61eddfcb6e3a03aabe51a9008e71d9"
+ },
+ {
+  "function": "func_800AEC54",
+  "text": "Not matched this session. Saved best 2812 unchanged under own -O1 profile. Tried: (1) clean determinant under -O2 -mips2 scores 1992 (52.6%), the closest result; target spills a product to 0x18($sp) with a 0x20 frame, ours uses a 0x28 frame; (2) under -O1 with a temp `t = field_4` before the products scores 4511, worse. Next step: under -O2 -mips2, add a float temp for field_18 (or field_1C) so the spill goes to 0x18($sp) and the frame becomes 0x20.\nclean determinant at -O2 -mips2 (1992); temp t=field_4 at -O1 (4511, worse than saved 2812)\nframe 0x28 vs target 0x20; spill slot and load order differ",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797897229.387528,
+  "score_before": 2812,
+  "score_after": 2812,
+  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d45a0ef97b495296eab666baaebc602f2f61eddfcb6e3a03aabe51a9008e71d9"
  }
 ]
