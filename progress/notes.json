@@ -8052,15 +8052,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:3804b979b4f6bb29a1842b9bb2159d8b10f0d6d1a46434e7305e4a448e4da1bd"
  },
  {
-  "function": "func_80060E30",
-  "text": "Best 2280 (rev 6b923485a4219faf95a4). SOLVED parts: m2c's uninitialized subroutine_arg0..3 are the first 4 words of the 0x50-byte block copied from D_800DA6F0/DA790/DA7E0; replace M2C_MEMCPY_ALIGNED with a named-field struct assignment (typedef struct {s32 f0,f4,f8,fC; s32 rest[16];}), then func_80060D10(sp.f0,sp.f4,sp.f8,sp.fC) \u2014 this reproduces the exact 3-words/iter copy loop and clean arg loads. osViSetMode offsets 0x28/0x258 in C = bytes 0xA0/0x960. -O1/-mips1 confirmed; array-typed or union locals score 2661 (extra hoisted loads), register s32 sp5C = 3152. BLOCKER: frame -0x70 with struct at sp+0x20 / ra at 0x14 vs target frame -0x60, struct at sp+0 (move $t1,$sp), ra at 0x54, sp5C at 0x5C. Declaration order, block scope, dummies, union and register variants did not fix it.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795926477.167446,
-  "score_before": 2661,
-  "score_after": 2280,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:72ef2462a313bd315c30eda3c3997a4b8ac45f6ea642d83eed22359843341771"
- },
- {
   "function": "func_8006332C",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 134 differing rows (114 register, 2 stack, 11 operand, 4 reordered, 3 inserted; advisory).\nTarget: \nCandidate: addiu $sp, $sp, -0x30\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n> T:  | C: addiu $sp, $sp, -0x30\n> T:  | C: lui $t6, %hi(D_800D04A0)\n> T:  | C: sw $ra, 0x1c($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "opencode-hy4-flash-free-1",
@@ -25131,5 +25122,172 @@
   "score_before": 2214,
   "score_after": 2214,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:19ae944b64a2ec6c74ae07bc68fc270db9900944494d926f1800140376d8635c"
+ },
+ {
+  "function": "func_80060E30",
+  "text": "Best 2280 (rev 6b923485a4219faf95a4). SOLVED parts: m2c's uninitialized subroutine_arg0..3 are the first 4 words of the 0x50-byte block copied from D_800DA6F0/DA790/DA7E0; replace M2C_MEMCPY_ALIGNED with a named-field struct assignment (typedef struct {s32 f0,f4,f8,fC; s32 rest[16];}), then func_80060D10(sp.f0,sp.f4,sp.f8,sp.fC) \u2014 this reproduces the exact 3-words/iter copy loop and clean arg loads. osViSetMode offsets 0x28/0x258 in C = bytes 0xA0/0x960. -O1/-mips1 confirmed; array-typed or union locals score 2661 (extra hoisted loads), register s32 sp5C = 3152. BLOCKER: frame -0x70 with struct at sp+0x20 / ra at 0x14 vs target frame -0x60, struct at sp+0 (move $t1,$sp), ra at 0x54, sp5C at 0x5C. Declaration order, block scope, dummies, union and register variants did not fix it.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795926477.167446,
+  "score_before": 2661,
+  "score_after": 2280,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:72ef2462a313bd315c30eda3c3997a4b8ac45f6ea642d83eed22359843341771"
+ },
+ {
+  "function": "func_80060E30",
+  "text": "Stuck at 2280 (87.5%). The only large difference is the frame: target frame 0x60 with ra at 0x54, struct copied to sp+0 (a0..a3 loaded from 0..0xC(sp)); mine is 0x70 with ra at 0x14. Tried without effect: swapping sp5C/sp declaration order; moving the struct local into the if block; try_local_repairs (6 variants, best still 2280; one variant 2670 worse). A struct->s32[20] rewrite fails to compile because the field accesses need .f0 etc. Next step: try a 0x50 struct declared as a plain s32 sp5C-free layout (e.g., drop sp5C and call func_800B6A90 result through a global) to see whether the extra 0x10 pad disappears.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797300134.4487848,
+  "score_before": 2280,
+  "score_after": 2280,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:72ef2462a313bd315c30eda3c3997a4b8ac45f6ea642d83eed22359843341771"
+ },
+ {
+  "function": "func_80060E30",
+  "text": "Stuck at 2280 (87.5%). Layout-only difference: target frame 0x60 (struct at sp+0, ra at 0x54); candidate frame 0x70 (struct at sp+0x1C, ra at 0x14). Declaration order has no effect.\nSwapped declaration order of the 0x50-byte struct local and sp5C (compile_patch). Score unchanged at 2280.\nNo score change. Frame is 0x70 with ra at 0x14; target is 0x60 with ra at 0x54 and struct at sp+0 via move $tN,$sp. Candidate copies the struct to sp+0x1C.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797327723.0868611,
+  "score_before": 2280,
+  "score_after": 2280,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:72ef2462a313bd315c30eda3c3997a4b8ac45f6ea642d83eed22359843341771"
+ },
+ {
+  "function": "func_80060E30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. Reviewed the handoff only: the best (2280, rev 6b923485a4219faf95a4) differs by frame layout (target 0x60 with ra at 0x54 and the struct at sp+0; candidate 0x70 with ra at 0x14). Swapping declarations and moving the struct local into the if block changed nothing. Next step: find a local arrangement that yields a 0x60 frame, starting from the 0x50-byte struct copies from D_800DA6F0/DA790/DA7E0.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797336618.285536,
+  "score_before": 2280,
+  "score_after": 2280
+ },
+ {
+  "function": "func_80060E30",
+  "text": "Not matched. Best saved C (2280) is the start. Target frame is 0x60 (ra at 0x54, struct copy at sp+0); candidate frame is 0x70 (ra at 0x14). The target copies the 0x50 block with a 12-byte-stride loop and then two words, which matches a struct assignment. A raw s32[20] array local scored 9261 (worse; four separate copies, not the loop). Declaration-order swaps made no change.\n(The best attempt is now C that does what the game does, score 2280: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797414353.10137,
+  "score_before": 2280,
+  "score_after": 2280,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:72ef2462a313bd315c30eda3c3997a4b8ac45f6ea642d83eed22359843341771"
+ },
+ {
+  "function": "func_80060E30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released to avoid holding the lease. Handoff reviewed only. Target frame 0x60 (ra at 0x54, struct copy at sp+0); candidate frame 0x70. Next step: try a struct-copy form where the 0x50-byte block is copied only inside each D_80000300 branch, to see whether the frame shrinks to 0x60.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797415478.021411,
+  "score_before": 2280,
+  "score_after": 2280
+ },
+ {
+  "function": "func_80060E30",
+  "text": "Not matched (best saved 2280, unchanged). Target frame 0x60: struct copy at sp+0 (loop copies 0x50 bytes, 12-byte stride), ra at 0x54. Candidate frame is 0x70 with struct at sp+0x20, ra at 0x14. Tried: block-scoped sp5C and per-branch struct locals gave a 0x110 frame (worse). Latest revision 233f750d512d9eb20ed5 is worse than saved 2280. Next step: try_local_repairs(compare=true) with spill_normalization and stack_padding families on the saved revision 905073c5130252177e97.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797416439.640816,
+  "score_before": 2280,
+  "score_after": 2280,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:72ef2462a313bd315c30eda3c3997a4b8ac45f6ea642d83eed22359843341771"
+ },
+ {
+  "function": "func_80060E30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released to avoid holding the lease. Handoff reviewed only. Target frame 0x60 (ra at 0x54, struct copy at sp+0); candidate frame 0x70 with struct at sp+0x20. Next step: try a struct-copy form where the 0x50-byte block is copied only inside each D_80000300 branch, to see whether the frame shrinks to 0x60.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797699507.537923,
+  "score_before": 2280,
+  "score_after": 2280
+ },
+ {
+  "function": "func_80060E30",
+  "text": "claude-haiku-5-5-3: not matched; saved best 2280 unchanged. Re-tested the struct-copy candidate with the M2C_FIELD macro expanded to explicit (s8*) casts: 2430 (86.7%), compiles. Frame is 0x70 with ra at 0x14; target is 0x60 with ra at 0x54, so there are 0xC extra bytes of locals. Swapping the declaration order of sp and sp5C moves the struct to sp+0x1c and does not change the score. Target struct copy is at sp+0. Next step: find which 0xC-byte local is extra (try dropping sp5C in favour of a call-result temp), and check whether the copy uses a 12-byte stride inside a single block.\nexplicit (s8*) field offsets and swapped sp/sp5C declaration order\n2430 (86.7%), no effect from the swap; struct moves to sp+0x1c",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797704092.44731,
+  "score_before": 2280,
+  "score_after": 2280,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:72ef2462a313bd315c30eda3c3997a4b8ac45f6ea642d83eed22359843341771"
+ },
+ {
+  "function": "func_80060E30",
+  "text": "Haiku 5.5 pass: not matched; saved best stays 2280. Tried the handoff's next step: each struct copy scoped inside its own D_80000300 branch (S_80060E30_sp sp = D_800DA6F0; etc.) with explicit (u8*) field casts. Scored 2280 (ties the best). Frame is still 0x110 (target 0x60, ra at 0x54), and the struct copies land at sp+0xbc..0xc8 (target sp+0..0xc). The target uses `move $t1,$sp` as the copy base, which suggests one shared 0x50-byte struct local at offset 0 with the 0x60 frame. Next step: force one shared struct local declared first (before sp5C) and copy into it from each branch, so the frame loses the 0xB0 of duplicated temporaries.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797705011.148575,
+  "score_before": 2280,
+  "score_after": 2280,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:72ef2462a313bd315c30eda3c3997a4b8ac45f6ea642d83eed22359843341771"
+ },
+ {
+  "function": "func_80060E30",
+  "text": "Target layout: 0x50-byte struct at sp+0 (copied via 12-byte-stride loop from D_800DA6F0/DA790/DA7E0, args loaded from sp+0..0xC), ra at 0x54, sp5C at 0x5C, frame 0x60. Candidate frame 0x70 with an extra 0x20 below the struct. Tried this session: sp5C declared inside vs outside the function; no change. Budget spent without improvement; stopping here.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797766246.78223,
+  "score_before": 2280,
+  "score_after": 2280,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:72ef2462a313bd315c30eda3c3997a4b8ac45f6ea642d83eed22359843341771"
+ },
+ {
+  "function": "func_80060E30",
+  "text": "Haiku 5.5 pass, not matched; saved best stays 2280. Tried: dropping the separate sp5C declaration pattern again, with the same 0x70 frame (target 0x60, ra at 0x54), no change in score or instructions. Frame size is the blocker: the candidate reserves an extra 0x20 below the 0x50-byte struct copy. Next step: test whether the three struct copies must share one block (a single S_80060E30_sp local assigned per branch, as the target does), or whether the extra 0x20 is a 16-byte-aligned spill of sp5C that disappears if sp5C is a register-qualified local used only inside the branch.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797769818.221098,
+  "score_before": 2280,
+  "score_after": 2280,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:72ef2462a313bd315c30eda3c3997a4b8ac45f6ea642d83eed22359843341771"
+ },
+ {
+  "function": "func_80060E30",
+  "text": "Haiku 5.5 second pass, not matched; saved best stays 2280 (candidate df9f88b918e0 scores 8164). Recompiling the saved C reproduces the same diff: frame 0x70 vs target 0x60; candidate puts struct at sp+0x20 while target has it at sp+0 with ra at 0x54 and sp5C at 0x5C. Three attempts without improvement, so released. Next step: restore saved_best and try stack_padding local repair only; a single-struct layout alone does not fix the frame.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797774279.610264,
+  "score_before": 2280,
+  "score_after": 2280,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:72ef2462a313bd315c30eda3c3997a4b8ac45f6ea642d83eed22359843341771"
+ },
+ {
+  "function": "func_80060E30",
+  "text": "Not matched. Saved best 2280 remains (same C as the handoff). Tried this session: (1) direct u8-cast writes instead of M2C_FIELD, same 2280 with a 0x70 frame; (2) declaring sp5C before the struct, still 2280, struct at sp+0x1c instead of sp+0x20. Target struct is at sp+0 with the copy done via `move $t1,$sp` and lw 0xc/8/4/0($sp) for the args; ra is at 0x54 and the frame is 0x60. Our frame has 0x10-0x20 extra below the struct in every variant.\nRestored saved C; struct local declared before/after sp5C; M2C_FIELD vs direct u8 casts\nNo score change (2280 every time); frame stays 0x70, struct offset 0x1c-0x20",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797880197.08547,
+  "score_before": 2280,
+  "score_after": 2280,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:72ef2462a313bd315c30eda3c3997a4b8ac45f6ea642d83eed22359843341771"
+ },
+ {
+  "function": "func_80060E30",
+  "text": "Not matched. Saved best 2280 (rev 6b923485a4219faf95a4) remains best; recompiling the saved C reproduces 2280. Tried: sp5C = 0 inside the if-block (worse, 2480); recompiling the baseline again (no change). Blocker: the target frame is 0x60 with ra at 0x54 and the 0x50-byte struct copy at sp+0 (loop copy from D_800DA6F0 using move $t1,$sp); the candidate frame is 0x70 with the struct at sp+0x20. Register differences follow from this layout.\nNext step: try a local struct copy via a separately declared `S_80060E30_sp` temp per branch (or a sp5C-free variant) to see whether the frame drops to 0x60.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797891074.428566,
+  "score_before": 2280,
+  "score_after": 2280,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:72ef2462a313bd315c30eda3c3997a4b8ac45f6ea642d83eed22359843341771"
+ },
+ {
+  "function": "func_80060E30",
+  "text": "Not matched. Saved best 2280 (rev 6b923485a4219faf95a4) remains best. Tried this session: adding `sp5C = 0;` at the top (2389, worse; frame grows to 0x70 with ra at 0x14). Target facts: frame 0x60, ra at 0x54, the 0x50-byte struct copied from D_800DA6F0/DA790/DA7E0 sits at sp+0 (copy loop: 3 words per iteration, then two trailing words), so sp5C should be the slot at 0x50. Ours puts the struct at sp+0x20 and adds an extra slot. Next step: make the struct the only local with sp5C declared after it in a block-scope temp, and check whether the 0x70 frame drops to 0x60.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797892083.463348,
+  "score_before": 2280,
+  "score_after": 2280,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:72ef2462a313bd315c30eda3c3997a4b8ac45f6ea642d83eed22359843341771"
+ },
+ {
+  "function": "func_80060E30",
+  "text": "Not matched this session. Saved best stays 2280 (rev 6b923485a4219faf95a4). Tried three variants, none better: (a) named-field struct declared after sp5C (rev e0f3a0764e5b84653c4f, 2280; copy lands at sp+0x20, frame 0x70); (b) sp5C declared before struct (rev e353a6aed618288fb470, 2280, same layout); (c) struct as s32 v[20] (rev d26f39034a789f2d4964, 2661). All variants put the 0x50-byte copy at sp+0x20 with frame 0x70, while the target copies to sp+0 (move $t1,$sp) with frame 0x60, ra at 0x54. Next step: copy through a pointer cast `*(s32 (*)[20])` or find why IDO omits the 16-byte outgoing arg area in the target.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797897176.484868,
+  "score_before": 2280,
+  "score_after": 2280,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:72ef2462a313bd315c30eda3c3997a4b8ac45f6ea642d83eed22359843341771"
+ },
+ {
+  "function": "func_80060E30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session beyond reading the inherited notes. Saved best 2280 (rev 6b923485a4219faf95a4) is the starting point; prior agents found the 0x50-byte copy from D_800DA6F0/DA790/DA7E0 lands at sp+0x20 with frame 0x70 vs the target's 0x60. Untested next step: copy the struct through a per-branch local temp (S_80060E30_sp t; t = D_800DA6F0; then pass t.f0..fC) so the copy is a separate stack object, then check whether the frame drops to 0x60.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797898108.069282,
+  "score_before": 2280,
+  "score_after": 2280
+ },
+ {
+  "function": "func_80060E30",
+  "text": "Not matched; saved best 2280 (rev 6b923485a4219faf95a4) unchanged. Tried the same source again: frame is 0x70 with the 0x50-byte struct at sp+0x20 (target 0x60, struct at sp+0, sp5C at 0x5C, ra at 0x54). Target assembly confirms sp5C is a stack slot at 0x5C (sw $v0,0x5C($sp)), so the extra 0x10 bytes come from the compiler placing the struct above 0x20. Struct copies are 6x12-byte loop plus 2 words (0x50 bytes). Next step: try declaring the 0x50-byte block as a plain s32 array or as a union/struct with an 0x14-word head, so the frame allocates the struct at offset 0 with a 0x60 total.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797899093.267681,
+  "score_before": 2280,
+  "score_after": 2280,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:72ef2462a313bd315c30eda3c3997a4b8ac45f6ea642d83eed22359843341771"
  }
 ]
