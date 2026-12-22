@@ -114014,6 +114014,92 @@
    "vram": 2148180300,
    "unit": "local_source_12884903091",
    "mode": "rom"
+  },
+  "func_800B5420": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "83fff25e82181a6993f28c91b9eeb8430396838b"
+   },
+   "symbols_sha256": "5f17e266dd65383bdd9571e95184ce62d631e47cb180780b102d701696718101",
+   "recorded_at": 1797955088.221072,
+   "attempt_id": 12884957130,
+   "source_sha256": "a5d740984726a84c24606eb77992eba0400807f97df8ea404f5c21dd923c269d",
+   "header_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa",
+   "context_version": 492,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "37a81152e50ee780a690732116de67687192d4b6b15e0dc9a5b58ab372286d9c",
+    "install_sha256": "5ea70e77f87b16375b5cc08c3b0626a0d784a6402fe28fe15af1e7ae2dbb8723",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips2",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "83fff25e82181a6993f28c91b9eeb8430396838b",
+     "game_code": "NRIE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Volumes/Data/Toolchains/decompnet/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_12884903245",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa"
+   },
+   "target_sha256": "f9edd6671e74b5afff2d95d60828a6a60540e1e843c7997fb43541966cff677b",
+   "relocations_sha256": "9da1c5fdacfe3ef50e29311a8b42ef29af2b036d7dbe200ab0b67d11a23f01fa",
+   "vram": 2148226080,
+   "unit": "local_source_12884903245",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -115342,7 +115428,8 @@
   "9565e73afc2b8a69d432e45f8be5e915867742f3bbac0ce0a9a3d55184290f80": "typedef s32 M2C_UNK;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n\ns32 func_800AA134(unsigned int);\ns16 func_800AA038(s32);\n\nvoid func_800A652C(void *arg0, void *arg1) {\n    s32 temp_s4;\n    s32 temp_v0;\n    s32 temp_v1;\n    s32 var_s2;\n    s32 temp_v0_3;\n    s32 val1, val2, val3;\n    u8 *var_s0;\n\n    if (arg1 != NULL) {\n        var_s2 = 0;\n        if (!(M2C_FIELD(arg1, s32 *, 0x14) & 1)) {\n            temp_s4 = M2C_FIELD(arg1, s32 *, 0x24);\n            M2C_FIELD(arg1, M2C_UNK **, 0x20) = (void *) M2C_FIELD(arg0, M2C_UNK **, 8);\n            M2C_FIELD(arg1, M2C_UNK **, 0x10) = arg0;\n            var_s0 = M2C_FIELD(arg1, M2C_UNK **, 0x28);\n            if (temp_s4 > 0) {\n                do {\n                    temp_v0 = func_800AA134(M2C_FIELD(var_s0, u32 *, 0));\n                    temp_v1 = M2C_FIELD(var_s0, s32 *, 0xC);\n                    switch (temp_v1) {\n                    case 0:\n                        temp_v0_3 = func_800AA038((s32) M2C_FIELD(var_s0, u32 *, 0));\n                        switch (temp_v0_3) {\n                        case 0: M2C_FIELD(var_s0, s32 *, 0x10) = (s32)(M2C_FIELD(var_s0, s32 *, 0x10) + temp_v0 + 8); break;\n                        case 1: M2C_FIELD(var_s0, s32 *, 0x10) = (s32)(M2C_FIELD(var_s0, s32 *, 0x10) + temp_v0 + 8); break;\n                        case 2: M2C_FIELD(var_s0, s32 *, 0x10) = (s32)(M2C_FIELD(var_s0, s32 *, 0x10) + temp_v0 + 0x10); break;\n                        case 3: M2C_FIELD(var_s0, s32 *, 0x10) = (s32)(M2C_FIELD(var_s0, s32 *, 0x10) + temp_v0 + 0x10); break;\n                        case 4: M2C_FIELD(var_s0, s32 *, 0x10) = (s32)(M2C_FIELD(var_s0, s32 *, 0x10) + temp_v0 + 8); break;\n                        case 5: M2C_FIELD(var_s0, s32 *, 0x10) = (s32)(M2C_FIELD(var_s0, s32 *, 0x10) + temp_v0 + 0x10); break;\n                        case 6: M2C_FIELD(var_s0, s32 *, 0x10) = (s32)(M2C_FIELD(var_s0, s32 *, 0x10) + temp_v0 + 0x20); break;\n                        }\n                        M2C_FIELD(var_s0, u32 *, 0) = (u32) temp_v0;\n                        break;\n                    case 1:\n                        val1 = (M2C_FIELD(var_s0, s32 *, 0x10) << 6) + M2C_FIELD(M2C_FIELD(arg1, M2C_UNK **, 0x20), s32 *, 0x28);\n                        M2C_FIELD(var_s0, s32 *, 0x10) = val1;\n                        M2C_FIELD(var_s0, u32 *, 0) = (u32) val1;\n                        break;\n                    case 2:\n                        M2C_FIELD(var_s0, s32 *, 0x10) = (M2C_FIELD(var_s0, s32 *, 0x10) * 20) + M2C_FIELD(temp_v0, s32 *, 0x2C) + 4;\n                        M2C_FIELD(var_s0, u32 *, 0) = (u32) temp_v0;\n                        break;\n                    case 3:\n                        M2C_FIELD(var_s0, s32 *, 0x10) = (M2C_FIELD(var_s0, s32 *, 0x10) * 8) + M2C_FIELD(M2C_FIELD(arg1, M2C_UNK **, 0x20), s32 *, 0x44);\n                        M2C_FIELD(var_s0, u32 *, 0) = (u32) temp_v0;\n                        break;\n                    }\n                    var_s2 += 1;\n                    var_s0 += 0x24;\n                } while (var_s2 != temp_s4);\n            }\n            M2C_FIELD(arg1, s32 *, 0x14) = (s32) (M2C_FIELD(arg1, s32 *, 0x14) | 1);\n        }\n    }\n}\n",
   "c4aa068ea28e7a61a72644ce29f92036d419fe3b560dc2008f61a65ccb671069": "typedef struct { s32 status; void *queue; s32 channel; u8 id[32]; u8 label[32]; s32 version; s32 dir_size; s32 inode_table; s32 minode_table; s32 dir_table; s32 inode_start_page; u8 banks; u8 activebank; } GbPfs;\ns32 __osContRamRead(void *, s32, u16, u8 *);\ns32 func_800B5800(void *, GbPfs *, s32);\n\ns32 func_800B5CF0(GbPfs *pfs, u8 *status) {\n    s32 i;\n    s32 ret;\n    u8 temp[32];\n\n    ret = __osContRamRead(pfs->queue, pfs->channel, 0x400, temp);\n    if (ret == 2 || temp[31] != 0x84) {\n        ret = func_800B5800(pfs->queue, pfs, pfs->channel);\n        if (ret != 0) { return ret; }\n    }\n    ret = __osContRamRead(pfs->queue, pfs->channel, 0x580, temp);\n    if (ret == 0) {\n        *status = temp[0];\n        for (i = 1; i < 32; i++) { *status |= *(&temp[0] + i); }\n        *status &= 0x44;\n        *status |= temp[31];\n        if (!(*status & 0x80)) {\n            ret = 12;\n        } else if (*status & 0x40) {\n            ret = 13;\n        }\n    } else if (ret == 2) {\n        ret = 4;\n    }\n    return ret;\n}\n",
   "e4814fb665ebbbf669500212e89d051bc9632f337264ef68282b880531c23842": "typedef struct { u32 w0, w1; } Packet;\ntypedef struct { s16 w, pad2, s, t, pad8, padA, h, padE; } Glyph;\ns32 find_char_index(u8 *str, u8 ch);\nextern Glyph D_800D8BEC[];\nextern u8 D_800D8B98[];\nextern s32 D_800D90F8, D_800D90FC, D_800D9100;\nextern s32 D_8012CAE0, D_8012CAE8, D_8012CAEC;\n\nvoid *func_800AC708(Packet *gfx, u8 *str, s32 width, s32 alpha) {\n    s32 idx;\n\n    if (width <= 0) width = 0x130;\n    if (alpha <= 0) alpha = 0xFF;\n    { Packet *g = gfx++; g->w0 = 0xFA000000; g->w1 = ((D_800D90F8 & 0xFF) << 24) | ((D_800D90FC & 0xFF) << 16) | ((D_800D9100 & 0xFF) << 8) | (alpha & 0xFF); }\n    { Packet *g = gfx++; g->w0 = 0xD7000002; g->w1 = 0x80008000; }\n    while (*str != 0) {\n        idx = find_char_index(D_800D8B98, *str);\n        if (idx != -1) {\n            { Packet *g = gfx++; g->w0 = 0xE4000000 | ((((D_8012CAE8 + D_800D8BEC[idx].w) * 4) & 0xFFF) << 12) | (((D_8012CAEC + D_800D8BEC[idx].h) * 4) & 0xFFF); g->w1 = (((D_8012CAE8 * 4) & 0xFFF) << 12) | ((D_8012CAEC * 4) & 0xFFF); }\n            { Packet *g = gfx++; g->w0 = 0xE1000000; g->w1 = (((D_800D8BEC[idx].s << 5) & 0xFFFF) << 16) | ((D_800D8BEC[idx].t << 5) & 0xFFFF); }\n            { Packet *g = gfx++; g->w0 = 0xF1000000; g->w1 = 0x04000400; }\n        }\n        if (*str == '\\n') {\n            D_8012CAE8 = D_8012CAE0;\n            D_8012CAEC += 16;\n        } else {\n            D_8012CAE8 += 8;\n            if (D_8012CAE8 >= width) {\n                D_8012CAE8 = D_8012CAE0;\n                D_8012CAEC += 16;\n            }\n        }\n        str++;\n    }\n    return gfx;\n}\n",
-  "2b3bd3dced15e4a9ccb1797f1f486e29a825ff447023d7481177c70284e621bb": "typedef struct { s16 type; s16 comp; s32 unk4; s32 size; s32 offset; } AssetInfo;\ntypedef struct { s32 count; void *data; } AssetSlot;\ntypedef struct { s32 count; s32 unk4; } AssetHead;\ntypedef void (*AssetFn)(void *);\nextern AssetSlot *D_800D7B00;\nextern s32 D_800D7B04;\nextern AssetFn D_800D7B08[];\nextern AssetFn D_800D7B3C[];\nextern s32 D_800D7B70[];\nextern s32 D_80129600;\nextern s32 D_80129604;\nextern s32 D_80129608;\nvoid *func_8007E03C(s32);\ns32 func_800A9F9C(s32, s32, s32, s32, s32);\nvoid func_800ABFF0(s32, s32, s32);\n\nvoid *func_800AA14C(s32 arg0) {\n    s32 pad[2];\n    AssetInfo info;\n    u8 *ptr;\n    s32 src;\n    s32 dst;\n\n    if ((arg0 < 0) || (arg0 >= D_80129608)) {\n        return NULL;\n    }\n    func_800ABFF0(D_80129600 + arg0 * 16 + 8, (s32) &info, 0x10);\n    if (D_800D7B04 != 0) {\n        ptr = func_8007E03C(D_800D7B70[info.type] + info.size);\n        src = D_80129604 + info.offset;\n func_800A9F9C(src, info.unk4, (s32) (ptr + D_800D7B70[info.type]), info.size, info.comp);\n        if (D_800D7B08[info.type] != NULL) {\n            D_800D7B08[info.type](ptr);\n        }\n        if (D_800D7B3C[info.type] != NULL) {\n            D_800D7B3C[info.type](ptr);\n        }\n        ((AssetHead *) ptr)->count = -1;\n        ((AssetHead *) ptr)->unk4 = 0;\n        D_800D7B00[arg0].data = ptr;\n        return ptr;\n    }\n    if (D_800D7B00[arg0].count != 0) {\n        D_800D7B00[arg0].count++;\n        if (D_800D7B3C[info.type] != NULL) {\n            D_800D7B3C[info.type](ptr);\n        }\n        return D_800D7B00[arg0].data;\n    }\n    ptr = func_8007E03C(D_800D7B70[info.type] + info.size);\n    src = D_80129604 + info.offset;\n func_800A9F9C(src, info.unk4, (s32) (ptr + D_800D7B70[info.type]), info.size, info.comp);\n    if (D_800D7B08[info.type] != NULL) {\n        D_800D7B08[info.type](ptr);\n    }\n    if (D_800D7B3C[info.type] != NULL) {\n        D_800D7B3C[info.type](ptr);\n    }\n    ((AssetHead *) ptr)->count = arg0;\n    ((AssetHead *) ptr)->unk4 = 0;\n    D_800D7B00[arg0].count = 1;\n    D_800D7B00[arg0].data = ptr;\n    return ptr;\n}\n"
+  "2b3bd3dced15e4a9ccb1797f1f486e29a825ff447023d7481177c70284e621bb": "typedef struct { s16 type; s16 comp; s32 unk4; s32 size; s32 offset; } AssetInfo;\ntypedef struct { s32 count; void *data; } AssetSlot;\ntypedef struct { s32 count; s32 unk4; } AssetHead;\ntypedef void (*AssetFn)(void *);\nextern AssetSlot *D_800D7B00;\nextern s32 D_800D7B04;\nextern AssetFn D_800D7B08[];\nextern AssetFn D_800D7B3C[];\nextern s32 D_800D7B70[];\nextern s32 D_80129600;\nextern s32 D_80129604;\nextern s32 D_80129608;\nvoid *func_8007E03C(s32);\ns32 func_800A9F9C(s32, s32, s32, s32, s32);\nvoid func_800ABFF0(s32, s32, s32);\n\nvoid *func_800AA14C(s32 arg0) {\n    s32 pad[2];\n    AssetInfo info;\n    u8 *ptr;\n    s32 src;\n    s32 dst;\n\n    if ((arg0 < 0) || (arg0 >= D_80129608)) {\n        return NULL;\n    }\n    func_800ABFF0(D_80129600 + arg0 * 16 + 8, (s32) &info, 0x10);\n    if (D_800D7B04 != 0) {\n        ptr = func_8007E03C(D_800D7B70[info.type] + info.size);\n        src = D_80129604 + info.offset;\n func_800A9F9C(src, info.unk4, (s32) (ptr + D_800D7B70[info.type]), info.size, info.comp);\n        if (D_800D7B08[info.type] != NULL) {\n            D_800D7B08[info.type](ptr);\n        }\n        if (D_800D7B3C[info.type] != NULL) {\n            D_800D7B3C[info.type](ptr);\n        }\n        ((AssetHead *) ptr)->count = -1;\n        ((AssetHead *) ptr)->unk4 = 0;\n        D_800D7B00[arg0].data = ptr;\n        return ptr;\n    }\n    if (D_800D7B00[arg0].count != 0) {\n        D_800D7B00[arg0].count++;\n        if (D_800D7B3C[info.type] != NULL) {\n            D_800D7B3C[info.type](ptr);\n        }\n        return D_800D7B00[arg0].data;\n    }\n    ptr = func_8007E03C(D_800D7B70[info.type] + info.size);\n    src = D_80129604 + info.offset;\n func_800A9F9C(src, info.unk4, (s32) (ptr + D_800D7B70[info.type]), info.size, info.comp);\n    if (D_800D7B08[info.type] != NULL) {\n        D_800D7B08[info.type](ptr);\n    }\n    if (D_800D7B3C[info.type] != NULL) {\n        D_800D7B3C[info.type](ptr);\n    }\n    ((AssetHead *) ptr)->count = arg0;\n    ((AssetHead *) ptr)->unk4 = 0;\n    D_800D7B00[arg0].count = 1;\n    D_800D7B00[arg0].data = ptr;\n    return ptr;\n}\n",
+  "a5d740984726a84c24606eb77992eba0400807f97df8ea404f5c21dd923c269d": "typedef struct {\n    s32 status;\n    s32 mq;\n    s32 channel;\n    u8 id[32];\n    u8 label[32];\n    s32 version;\n    s32 dir_size;\n    s32 inode_table;\n    s32 minode_table;\n    s32 dir_table;\n    s32 inode_start_page;\n    u8 banks;\n    u8 activebank;\n} Pfs;\n\ntypedef union {\n    struct {\n        u8 bank;\n        u8 page;\n    } inode_t;\n    u16 ipage;\n} InodeUnit;\n\ntypedef struct {\n    InodeUnit inode_page[128];\n} Inode;\n\ntypedef struct {\n    u32 game_code;\n    u16 company_code;\n    InodeUnit start_page;\n    u8 status;\n    s8 reserved;\n    u16 data_sum;\n    u8 ext_name[4];\n    u8 game_name[16];\n} Dir;\n\ntypedef struct {\n    u32 file_size;\n    u32 game_code;\n    u16 company_code;\n    char ext_name[4];\n    char game_name[16];\n} PfsState;\n\ns32 __osCheckId(Pfs *);\ns32 __osContRamRead(s32, s32, u16, u8 *);\ns32 __osPfsRWInode(Pfs *, Inode *, u8, u8);\ns32 __osPfsSelectBank(Pfs *, u8);\nvoid bcopy(void *, void *, s32);\n\ns32 func_800B5420(Pfs *pfs, s32 file_no, PfsState *state) {\n    s32 ret;\n    s32 pages;\n    Inode inode;\n    Dir dir;\n    InodeUnit next_page;\n    u8 bank;\n\n    if (file_no >= pfs->dir_size || file_no < 0) return 5;\n    if (!(pfs->status & 1)) return 5;\n    if ((ret = __osCheckId(pfs)) != 0) return ret;\n    if (pfs->activebank != 0) {\n        if ((ret = __osPfsSelectBank(pfs, 0)) != 0) return ret;\n    }\n    if ((ret = __osContRamRead(pfs->mq, pfs->channel, pfs->dir_table + file_no, (u8 *)&dir)) != 0) return ret;\n    if (dir.company_code == 0 || dir.game_code == 0) return 5;\n    next_page = dir.start_page;\n    pages = 0;\n    bank = 255;\n    for (;;) {\n        if (next_page.ipage < pfs->inode_start_page) break;\n        if (next_page.inode_t.bank != bank) {\n            bank = next_page.inode_t.bank;\n            if ((ret = __osPfsRWInode(pfs, &inode, 0, bank)) != 0) return ret;\n        }\n        pages++;\n        next_page = inode.inode_page[next_page.inode_t.page];\n    }\n    if (next_page.ipage != 1) return 3;\n    state->file_size = pages * 32 * 8;\n    state->company_code = dir.company_code;\n    state->game_code = dir.game_code;\n    bcopy(dir.game_name, state->game_name, 16);\n    bcopy(dir.ext_name, state->ext_name, 4);\n    return 0;\n}\n"
  },
  "headers": {
   "3213dd259bd854e8eb284193b287a40631e9c629859488795d49588082380d8b": "/* context.h for NEWTETRIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
