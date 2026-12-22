@@ -5,15 +5,10 @@ extern s32 D_800E20C0;
 
 void func_80071480(u32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     char sp44[20];
-    u32 var_s0;
+    s32 pad;
 
     arg0 = arg0 / 60U;
-    if (0) {
-        var_s0 = 0x4F1A00U - arg0;
-    } else {
-        var_s0 = arg0 + 0xFFB0E600;
-    }
-    if (var_s0 < 0x34BC0U) {
+    if ((arg0 - 0x4F1A00U >= 0 ? arg0 - 0x4F1A00U : 0x4F1A00U - arg0) < 0x34BC0U) {
         arg0 = 0U;
     }
     if (arg0 >= 0x8CA0U) {

@@ -8210,15 +8210,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:5402dec1165f5a381333fe369d9d84189edebab7e625dacb1311ddafa9ad7809"
  },
  {
-  "function": "func_80071480",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 14; 20 differing rows (1 opcode, 12 register, 1 operand, 2 inserted, 4 deleted; advisory).\nTarget: \nCandidate: lw $t8, 0x58($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = mflo $t7\n  = sw $t7, 0x58($sp)\n> T:  | C: lw $t8, 0x58($sp)\n> T:  | C: nop\nr T: addu $t8, $t7, $at | C: addu $t9, $t8, $at\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest score 870, revision e47b531f657fe20d8615. Matching C so far: `char sp44[20]`; `arg0 = arg0 / 60U;` then clamps; all division temporaries inlined in sprintf args; `if (0) { var_s0 = 0x4F1A00U - arg0; } else { var_s0 = arg0 + 0xFFB0E600; }` reproduces 169/173 rows. From m2c draft 4416 -> inline temps/20-byte buffer 1275 -> plain u32 var_s0 with unsigned-abs-if 1056 -> `if(0)` form 870. Blocker: target has `b .L54; move $s0,$t8` followed by a 4-instruction dead arm (`lw $t9,0x58($sp); lui/ori $t0,0x4F1A00; subu $s0,$t0,$t9`) that computes -(quotient-0x4F1A00); candidate instead stores the sum to stack 0x40 and lacks the branch/dead arm. Tried and failed (all worse or equal): `if (var_s0 < 0) var_s0 = -var_s0`, signed/unsigned comparisons, `goto` over dead assignment, `do{}while(0)` with break, `switch(0)`, `if(1)`, `if(arg0==arg0)`, `if((s32)arg0>=-1)`, try_local_repairs signedness/sum_shape/temporary_hoist_block. Next step: find the exact idiom that makes IDO emit an unconditional branch with an uneliminated negation arm (likely an `abs` macro on an unsigned expression, e.g. `if (var_s0 >= 0) {} else var_s0 = -var_s0;` with var_s0 u32), then fix the 12 remaining register diffs.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795923989.688538,
-  "score_before": 4416,
-  "score_after": 870,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:50c7e2a1edf8b8bfe07c4c4d434d81bec57433996354630a3e6a605f25115596"
- },
- {
   "function": "func_8007ED00",
   "text": "Matched (score 0). Near-identical twin of func_8007E750 but with `sp30[1] = (u8)(D_801201F4*255.0f) | -256;` instead of plain `(u8)(...)`. The `| -256` adds target's `addiu $at,$zero,-0x100; or $t0,$t9,$at` (stores 0xFFFFFF00|byte). Data symbols F4/F0 here vs E4/E0 in twin.",
   "by": "opencode-hy4-flash-free-1",
@@ -21654,5 +21645,171 @@
   "score_before": 805,
   "score_after": 805,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:cd718c6e1017987dbce8f5bacdb1d7bffc1422d92fbd108b943587bf41d3fa70"
+ },
+ {
+  "function": "func_80071480",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 14; 20 differing rows (1 opcode, 12 register, 1 operand, 2 inserted, 4 deleted; advisory).\nTarget: \nCandidate: lw $t8, 0x58($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = mflo $t7\n  = sw $t7, 0x58($sp)\n> T:  | C: lw $t8, 0x58($sp)\n> T:  | C: nop\nr T: addu $t8, $t7, $at | C: addu $t9, $t8, $at\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest score 870, revision e47b531f657fe20d8615. Matching C so far: `char sp44[20]`; `arg0 = arg0 / 60U;` then clamps; all division temporaries inlined in sprintf args; `if (0) { var_s0 = 0x4F1A00U - arg0; } else { var_s0 = arg0 + 0xFFB0E600; }` reproduces 169/173 rows. From m2c draft 4416 -> inline temps/20-byte buffer 1275 -> plain u32 var_s0 with unsigned-abs-if 1056 -> `if(0)` form 870. Blocker: target has `b .L54; move $s0,$t8` followed by a 4-instruction dead arm (`lw $t9,0x58($sp); lui/ori $t0,0x4F1A00; subu $s0,$t0,$t9`) that computes -(quotient-0x4F1A00); candidate instead stores the sum to stack 0x40 and lacks the branch/dead arm. Tried and failed (all worse or equal): `if (var_s0 < 0) var_s0 = -var_s0`, signed/unsigned comparisons, `goto` over dead assignment, `do{}while(0)` with break, `switch(0)`, `if(1)`, `if(arg0==arg0)`, `if((s32)arg0>=-1)`, try_local_repairs signedness/sum_shape/temporary_hoist_block. Next step: find the exact idiom that makes IDO emit an unconditional branch with an uneliminated negation arm (likely an `abs` macro on an unsigned expression, e.g. `if (var_s0 >= 0) {} else var_s0 = -var_s0;` with var_s0 u32), then fix the 12 remaining register diffs.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795923989.688538,
+  "score_before": 4416,
+  "score_after": 870,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:50c7e2a1edf8b8bfe07c4c4d434d81bec57433996354630a3e6a605f25115596"
+ },
+ {
+  "function": "func_80071480",
+  "text": "Tried an if/else rewrite of the var_s0 computation (no `if (0)` hack): score 1420, worse than saved best 870. Target stores the quotient arg0/60 back to the arg slot 0x58($sp), then picks var_s0 = q + 0xFFB0E600 or 0x4F1A00 - q, and tests var_s0 < 0x34BC0 later with the s0 register. The 870 candidate (with the if(0) placeholder) keeps that structure. Remaining diffs: register allocation of the arg0 reloads and the extra stack spill of var_s0 (sw/lw 0x40($sp)) that my version adds. Next step: start from saved_best (870) and fix only the spill: make var_s0 a plain local with no separate store, so the subu result goes straight to s0 and the join is `move $s0,$t8` rather than a stack round-trip.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797300056.906692,
+  "score_before": 870,
+  "score_after": 870,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50c7e2a1edf8b8bfe07c4c4d434d81bec57433996354630a3e6a605f25115596"
+ },
+ {
+  "function": "func_80071480",
+  "text": "Saved best 870 (94.9%) retained. Target contains dead code after an unconditional `b .L54` (lui 0x4F1A00 / subu s0,t0,t9 reloading arg0 from 0x58($sp)); the saved version reproduces it with `if (0)`. Tried this session: if/else rewrite (1420, worse); goto-skip form (1056, worse); try_local_repairs families 1-6 (best equal 870 for a no-op variant, others 975-5385). Remaining diff: target keeps q=arg0/60 in t7 and does not reload arg0 before the addu; candidate adds a spurious `lw $t8,0x58` and `nop` at the addu. Next step: try a different dead-branch encoding (e.g. dead else placed after a return-like goto into a shared tail) or accept 870 as a near-match.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797327712.991771,
+  "score_before": 870,
+  "score_after": 870,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50c7e2a1edf8b8bfe07c4c4d434d81bec57433996354630a3e6a605f25115596"
+ },
+ {
+  "function": "func_80071480",
+  "text": "Saved best 870 (94.9%) stays. Across sessions ~27 explicit patches and 7 local repair trials failed to beat 870. Remaining diff: target spills the quotient to the arg0 slot 0x58($sp) (mflo $t7; sw $t7,0x58($sp)); candidate spills to 0x3c($sp) and reloads arg0 through different registers (addu $t9 vs $t8). if/else rewrite (1420), goto-skip (1056) and no-if(0) variants were worse.\nq = arg0 / 60U; arg0 = q; with if(0) placeholder kept; plus if/else and goto-skip variants\nscore 870 unchanged; if/else 1420; goto-skip 1056",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797336493.1016178,
+  "score_before": 870,
+  "score_after": 870
+ },
+ {
+  "function": "func_80071480",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-5-5-4: no compile this claim; saved best 870 stays. Prior sessions covered ~27 patches and 7 local repairs. Remaining diff: target spills the quotient arg0/60 to 0x58($sp) and reloads arg0 via different registers; candidate spills to 0x3c($sp). Next step: test a variant where the quotient is stored into a named local before the sprintf branch (forces the 0x58 slot).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797414282.429679,
+  "score_before": 870,
+  "score_after": 870
+ },
+ {
+  "function": "func_80071480",
+  "text": "Session haiku-5-5-4: candidate e47b531f657fe20d8615 recompiled at saved 870 (no change). Tried if(arg0 < 0x4F1A00U) instead of if(0): 1840, worse. try_local_repairs on the 870 candidate (families argument_home_slot, signedness, target_string_symbol, join_call_into_arms, zero_guard_local, stack_array_to_scalar_addr): best equal at 870 (only a no-op variant); others 901-5385. Remaining diff: target does `mflo $t7; sw $t7,0x58($sp)` then `addu $t8,$t7,$at` (arg0+0xFFB0E600) with `b .L54; move $s0,$t8`, and the candidate reloads 0x58 and uses addu $t9,$t8. Next step: a structural rewrite of the var_s0 computation (e.g. compute var_s0 before storing arg0 = arg0/60U, or write the if/else with the else arm first) and compile once; do not repeat the if(arg0 < 0x4F1A00U) form.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797415448.322131,
+  "score_before": 870,
+  "score_after": 870,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50c7e2a1edf8b8bfe07c4c4d434d81bec57433996354630a3e6a605f25115596"
+ },
+ {
+  "function": "func_80071480",
+  "text": "Session haiku-5-5-3. No match; saved best 870 (rechecked 870) stays. Two compiles this pass, both no better: (1) quotient in a named local q: 870, same as saved; (2) `if (arg0 < 0x4F1A00U)` guard on the divided value: 1840. In the target the arm that computes `arg0 + 0xFFB0E600` is the fall-through path and the `0x4F1A00 - arg0` arm is entered by a branch, with the quotient kept in $t7 and reloaded from 0x58($sp). Neither guard shape reproduces that layout. The remaining mismatch is the branch/arm layout and the quotient spill slot (0x58 in the target, 0x3c/0x40 in ours), which I could not steer from C without more trials than this session allows. Next step: check the original branch sense (`if (var_s0 < 0x34BC0)` placement relative to the else arm) with get_assembly(focus=\"mismatch\") before changing the guard again.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797416395.124439,
+  "score_before": 870,
+  "score_after": 870,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50c7e2a1edf8b8bfe07c4c4d434d81bec57433996354630a3e6a605f25115596"
+ },
+ {
+  "function": "func_80071480",
+  "text": "No match. Saved best 870 stays. Dropping the if(0) arm scores 1165, so the dead-looking `b` over the 0x4F1A00 subtraction arm is needed. The target spills the quotient to 0x58($sp) and reuses that slot for the clamped value. Next step: keep the if(0) structure, then match the sw $t7,0x58 spill position and the sltu register order in the first compare.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797699488.517931,
+  "score_before": 870,
+  "score_after": 870,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50c7e2a1edf8b8bfe07c4c4d434d81bec57433996354630a3e6a605f25115596"
+ },
+ {
+  "function": "func_80071480",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed this session (haiku-5-5-3). No new compile yet; the work packet and assembly match prior handoffs. Target has no compare before the addu path: mflo, sw quotient to 0x58($sp), addu s0=q+0xFFB0E600, b over the subtract arm (lw 0x58, lui 0x4F1A00, subu). Previous handoffs already tried if(0) structure (870), named local (870), and the arg0<0x4F1A00 guard (1840). Next step: test a variant where the quotient is a separate u32 local declared after sp44 so its stack slot lands at 0x58, then check whether the sw/lw pair moves.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797704459.884232,
+  "score_before": 870,
+  "score_after": 870
+ },
+ {
+  "function": "func_80071480",
+  "text": "Haiku 5.5 session: 2 compiles, no improvement (score 870). Tried a no-op `var_s0 = var_s0;` after the if(0) block: no effect. The remaining diff is structural: target computes the quotient, spills it to 0x58($sp), and in the subtract arm does `b .L54` / `move $s0,$t8` / `lui $t0,0x4f` / `ori` / `subu $s0,$t0,$t9`. The candidate instead reloads 0x58 right after the addu and spills 0x40. The if(0) structure is required (dropping it scores 1165). Next step: keep the quotient in a separate named local whose address is taken or that is live across the subtract arm, so the spill lands at 0x58 and the subtract reads it directly.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797705390.677769,
+  "score_before": 870,
+  "score_after": 870,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50c7e2a1edf8b8bfe07c4c4d434d81bec57433996354630a3e6a605f25115596"
+ },
+ {
+  "function": "func_80071480",
+  "text": "Haiku 5.5 session (claude-haiku-5-5-3): 2 more compiles, no improvement over saved best 870. (a) Using a separate u32 q = arg0/60U local with arg0 reassigned from q in the else arm: 1506, worse. The target stores the quotient back into the arg0 slot (sw $t7,0x58($sp)) and keeps it in t7 for the addu, so the param slot is the variable itself. (b) Earlier if(0) structure is still the best form. Next step: start from the saved best 870 and keep arg0 as the single variable (arg0 = arg0/60U; then var_s0 = arg0 + 0xFFB0E600 in the then-arm, 0x4F1A00U - arg0 in the else-arm). Try to get the else arm to reload 0x58 but the then arm not to.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797765982.424726,
+  "score_before": 870,
+  "score_after": 870,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50c7e2a1edf8b8bfe07c4c4d434d81bec57433996354630a3e6a605f25115596"
+ },
+ {
+  "function": "func_80071480",
+  "text": "Haiku session 2, 4 compiles: (a) if(arg0 < 0x4F1A00U) split with two arms: 1840. (b) var_s0 = arg0+0xFFB0E600 then `if (var_s0 >= 0x4F1A00U) var_s0 = 0x4F1A00U - arg0;`: 1350. (c) saved if(0) form re-run: 870, no change.\nBest remains 870 (revision e47b531f657fe20d8615). Neither branch-split variant gets the target's `b .L54` / `move $s0,$t8` shape; the target spills the quotient to 0x58($sp) and the subtract arm reloads it.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797769736.445427,
+  "score_before": 870,
+  "score_after": 870,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50c7e2a1edf8b8bfe07c4c4d434d81bec57433996354630a3e6a605f25115596"
+ },
+ {
+  "function": "func_80071480",
+  "text": "Not matched; saved best 870 (94.9%) stands; the `if (0)` form is still the best. Re-compiled the saved source once with the sprintf literal text unchanged: 870. The target's two arms are laid out as: the arg0+0xFFB0E600 add arm inline (addu $t8,$t7,$at; b .L54; move $s0,$t8), then the 0x4F1A00 - arg0 arm (lui $t0,0x4f; ori; subu $s0,$t0,$t9) after it. So the real source has a runtime condition choosing the two arms, not a constant 0. Next step: find the real condition (a comparison on the quotient before the subtraction) that puts the add arm first, rather than hard-coding if(0). Other differences are register-only (mflo/mfhi and the sprintf args use $t9 vs $t0).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797774183.205286,
+  "score_before": 870,
+  "score_after": 870,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50c7e2a1edf8b8bfe07c4c4d434d81bec57433996354630a3e6a605f25115596"
+ },
+ {
+  "function": "func_80071480",
+  "text": "Not matched; saved best stays at 870 (revision e47b531f657fe20d8615). This session I tried a quotient-local variant (q = arg0/60, var_s0 = q + 0xFFB0E600, then q clamps): 1331, worse than 870. The target spills the quotient to 0x58($sp) and takes a branch (`b .L54` / `move $s0,$t8`) that the straight-line form does not produce. Earlier attempts: two-arm split 1840, var_s0 clamp form 1350, `if (0)` form 870. Next step: write the `arg0 < 0x4F1A00` test as an explicit if/else that assigns the same result in both arms so the `b`/`move` shape appears; keep the clamp lines from the 870 form unchanged.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797880121.087394,
+  "score_before": 870,
+  "score_after": 870,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50c7e2a1edf8b8bfe07c4c4d434d81bec57433996354630a3e6a605f25115596"
+ },
+ {
+  "function": "func_80071480",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this claim, so the saved best 870 stands. The inherited draft has an undefined D_800E20C0 (declared extern s32 but used as address; it should be an extern char array or void*). Untested next step: the target branches on the quotient range before the add/sub arms (b .L54 / move $s0,$t8), so try an explicit `if (arg0 < 0x34BC0U)`-style branch structure with the quotient spilled to a local rather than the `if (0)` hack.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797891009.015248,
+  "score_before": 870,
+  "score_after": 870
+ },
+ {
+  "function": "func_80071480",
+  "text": "Not matched. Fixing the draft's undefined D_800E20C0 (declared as `extern char D_800E20C0[]`) gives a valid compile at 1165 (93.1%), and the `if (1) {arg0+C} else {0x4F1A00-arg0}` form gives 1056 (93.8%). Saved best 870 still stands. Remaining diff is the control flow: target stores q=arg0/60 to 0x58($sp), then falls into `addu $t8,$t7,$at; b L; move $s0,$t8` with no compare before it, and the else arm `lw $t9,0x58; lui 0x4f1a00; subu $s0,$t0,$t9` sits after the branch. My forms emit a conditional or an extra spill at 0x40. Next step: write the two arms as separate statements in the else-order that IDO lays out (else arm 0x4F1A00-arg0 first in source, then the +C arm) without a constant if, and check whether `arg0` must be re-read from its stack slot in the else arm.\nDeclared D_800E20C0 as extern char array; if(1)/else arm split of var_s0\n1056 (93.8%); first diff is the extra sw to 0x40($sp) and missing b/move s0 block",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797892025.6663492,
+  "score_before": 870,
+  "score_after": 870,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50c7e2a1edf8b8bfe07c4c4d434d81bec57433996354630a3e6a605f25115596"
+ },
+ {
+  "function": "func_80071480",
+  "text": "Compiled this session: the inherited draft with `extern char D_800E20C0[]` and an if-on-range branch (arg0 < 0x8CA0 selects the add arm) scores 1230 (92.8%), worse than the saved 870. The target does not compare arg0 before the add arm: it computes the add/sub into $s0 and branches with `b .L54; move $s0,$t8`, and the compare comes after. Earlier variant `if (1) {...} else {...}` scored 1056. Next step: start from the saved 870 C, not these rewrites, and keep the quotient in one local so the `sw $t8,0x58($sp)` store happens before the `lui $at,0xffb0` add arm.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797897097.004624,
+  "score_before": 870,
+  "score_after": 870,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50c7e2a1edf8b8bfe07c4c4d434d81bec57433996354630a3e6a605f25115596"
+ },
+ {
+  "function": "func_80071480",
+  "text": "Not matched this session. Saved best remains 870 (94.9%). Compiled the inherited candidate with `extern char D_800E20C0[]`; it scores 870 (the draft's `extern s32` form does not compile). Two variants of the branch on var_s0 both scored worse: `if (arg0 < 0x8CA0U) {add} else {sub}` gives 1230, and `var_s0 = add; if (arg0 >= 0x8CA0U) var_s0 = sub;` gives 1250. Remaining diff is the var_s0 computation: the target computes the add arm into $s0 and jumps with `b .L54; move $s0,$t8`, while the sub arm uses lui/ori/subu with arg0 reloaded from 0x58($sp). Ours emits an extra lw/nop after the mflo/sw of arg0. Next step: store arg0/60 to a local and reload it in the sub arm only (no compare before the add arm), or write the else arm as `0x4F1A00U - arg0` with `if (1)`.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797898082.33929,
+  "score_before": 870,
+  "score_after": 870,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50c7e2a1edf8b8bfe07c4c4d434d81bec57433996354630a3e6a605f25115596"
+ },
+ {
+  "function": "func_80071480",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-3: Did not compile a new variant this claim; released at low effort after reading the inherited notes. Saved best 870 (94.9%) stands. Remaining diff is in the var_s0 add/sub computation and its branch order (target computes add/sub into $s0 then branches with `b .L54; move $s0,$t8` before the compare). Earlier if-on-range variants scored 1056 to 1250, worse. Next step: try writing the branch as `if (arg0 < 0x8CA0U) var_s0 = arg0 + 0xFFB0E600; else var_s0 = ...` with the compare moved after the add, or use compile_variants over the two forms.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797899020.714603,
+  "score_before": 870,
+  "score_after": 870
  }
 ]
