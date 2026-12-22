@@ -2533,14 +2533,6 @@
   "score_after": 2727
  },
  {
-  "function": "func_800B1AB0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1995 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 2907 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795737777.850605,
-  "score_before": 2907,
-  "score_after": 1995
- },
- {
   "function": "func_800AFE4C",
   "text": "Profile probe: this saved C scores 2871 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 5948 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -4104,15 +4096,6 @@
   "score_after": 450
  },
  {
-  "function": "func_800B1AB0",
-  "text": "Best path is ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (project -O1 gives 2047; -O2 gives 30). Reached score 30 via try_compiler with: `void func_800B3BFC(); extern volatile u16 D_800D9190; extern s32 D_800D9194; ... void func_800B1AB0(u16 mode){ if(mode<=0||mode>=5){ func_800B3BFC(D_800E1340, mode); func_800B3BFC(D_800E138C); return; } D_800D9190=mode; switch(mode&0xffff){case 1: D_800D9194=3; break; case 2: case 3: case 4: D_800D9194=0; break; default: func_800B3BFC(D_800E13A0); break;} }`. Only 6 register diffs left: target `lui/addiu $v1,%hi/%lo(D_800D9190)` + `andi $v0,$a0,0xffff` + `addiu/sw $t7` for constant 3 vs ours `$t7` address, `andi $v0,$a1`, `$t8` constant. Passing mode to both error calls spills $a1 (score 293); passing to neither scores 35; passing only to first scores 30. Local u16/s32 copies, two-param variant, s32 param+local, pointer-to-global, plain/volatile globals, ido-7.1/5.3-cxx all worse. No flag variant helps. Next: force switch's mode pseudo into $a0 (separate from $a1 call-arg pseudo) without extra copy instruction.\ntry_compiler under ido-5.3 -O2 with u16 mode param; first error call with 2 args (mode), second with 1; switch on mode&0xffff; also u16/s32 local copies, two-param variant, s32 param+local, pointer-to-global, volatile/plain globals, ido-7.1/-5.3-cxx\nscore 30 with 6 register diffs (address $t7 vs $v1, switch $a1 vs $a0, const3 $t8 vs $t7); all other variants scored worse; no flag variant matched",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795810606.856446,
-  "score_before": 2907,
-  "score_after": 2047,
-  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:60064855f80bae8c7b1b44f8a933f55f7b88056ac74273d2e9b21eed24f95bdc"
- },
- {
   "function": "func_800B110C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Semantics are clear and the C is correct: (f32)fabs((f64)func_800B10C0()*D_800E12E0 + (f64)arg0), then clamp: >1.0 -> 0.0f, <0.5 -> 1.0f, else (f32)(1.0 - 2.0*(f32)((f64)v - 0.5)). Target is ido-5.3 -O2 -mips2 (9/12 neighbours); with a fabs prototype that profile scores 1340 (best; project default -O1 -mips2 is 6532). BLOCKER: target uses `abs.d $f0,$f0`; IDO 5.3 and 7.1 always emit `jal ?fabs` instead. Tried fabs/__builtin_fabs/__fabs/_fabs/fabsf with and without prototypes, -O1/-O2/-O3, union bit-clear (score 1958, emits and/sdc1), KMC GCC 2.7.2 (emits abs.d but bc1f not bc1fl, score 3293). #pragma intrinsic rejected by tool; #include <math.h> rejected. Need the SDK's fabs intrinsic spelling/macro or a source form IDO recognizes as abs.d.\nEvery fabs intrinsic spelling (fabs, __builtin_fabs, __fabs, _fabs, fabsf) with and without prototypes under ido-5.3/7.1 -O1/-O2/-O3, union bit-clear, KMC GCC\nAll IDO variants emit `jal ?fabs`; best 1340 with -O2 -mips2 and `extern f64 fabs(f64)`. No variant produced abs.d.",
   "by": "opencode-hy4-flash-free-1",
@@ -4490,14 +4473,6 @@
   "score_before": 1180,
   "score_after": 400,
   "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:08e6982e73e72bbbb5df3ee7afa678ef290777d1a1808d2b604b84ddd241b756"
- },
- {
-  "function": "func_800B1AB0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2917 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 5456 under its own settings (the saved C: 2047); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795819999.657296,
-  "score_before": 2047,
-  "score_after": 2917
  },
  {
   "function": "func_8006D2C0",
@@ -9168,14 +9143,6 @@
   "score_after": 92879
  },
  {
-  "function": "func_800B1AB0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2857 under ido-5.3 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 3707 under its own settings (the saved C: 2047); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795988515.706471,
-  "score_before": 2047,
-  "score_after": 2857
- },
- {
   "function": "func_800B1BFC",
   "text": "Structural mismatch, not a register issue. Target assembly 0x800B1DE0-0x800B2050 computes extra float-to-int terms absent from the draft: (s32)((f32)arg3*arg5), (s32)((f32)arg4*arg6) (each with the unsigned cvt bias sequence bgez/cvt.s.w/add.s 0x4F800000), in addition to (s32)(1024.0f/arg5)<<16 | (s32)(2.1474836e9f/arg6)&0xFFFF. Target has 23 cfc1/ctc1 pairs and 23 mfc1; candidate has only 2 conversion sites. Rebuild the pre-loop section with these terms before tuning registers. Context v418 prototype is now void func_800B1BFC(void **, s32, void *, u16, u16, f32, f32, u16, u16, u8, u8, u8, u8); arg2 must be cast to s32 before integer addition.\nFixed context prototype (v418) and cast arg2 to s32; candidate now compiles at historical best 95601. Historical ido-5.3 -O3 -mips2 profile scored 76285 under its own flags.\nScore unchanged at 95601; target is 773 insns, candidate 574; first diff is frame 0x100 vs 0x120, then whole-register/operand divergence.",
   "by": "opencode-hy4-flash-free-1",
@@ -9750,14 +9717,6 @@
   "score_after": 3445
  },
  {
-  "function": "func_800B1AB0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Needs ido-5.3 -O2 -mips2 -G0 -non_shared -Xcpluscomm -Wab,-r4300_mul (project -O1 gives 2047; -O2 reached 30, only ~11 FPR-allocation rows, in earlier work). Score-30 C used mode-switch with volatile u16 D_800D9190 and func_800B3BFC calls. No new experiments this session.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796015488.62992,
-  "score_before": 2047,
-  "score_after": 2047
- },
- {
   "function": "func_800B4584",
   "text": "[Released without compiling it once; notes not checked by a compile.] Very hard: 35 insns, best 5725 historically (4301 under -O2 -mips2). Target: `*(s32*)((u8*)&D_8012CE90+0x3C)=1`; local u8 sp[0xC] at sp+8 = {2,8,4,arg0}; zero D_8012CE90 and D_8012CE91[0..2]; three unaligned 4-byte stores of sp[0..11] into D_8012CE91[3],[7],[0xB]. No new experiments this session.",
   "by": "opencode-hy4-flash-free-1",
@@ -9848,14 +9807,6 @@
   "created_at": 1796018943.172628,
   "score_before": 5815,
   "score_after": 5815
- },
- {
-  "function": "func_800B1AB0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocker is compiler profile: needs ido-5.3 -O2 -mips2, not project -O1 -mips1 (-O1 -mips2 is worse at 2088). C is semantically exact; 6 pure register rows remain and are invariant to all source/flag tweaks tried. Target: &D_800D9190 in $v1, switch andi from $a0, constant 3 in $t7. Ours: $t7, $a1, $t8. Next: locate the spelling/compiler that picks those registers, then suggest() the profile.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796019345.440614,
-  "score_before": 2047,
-  "score_after": 2047
  },
  {
   "function": "func_800B110C",
@@ -10080,14 +10031,6 @@
   "created_at": 1796030821.787188,
   "score_before": 1180,
   "score_after": 1180
- },
- {
-  "function": "func_800B1AB0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Plateaued after 62 attempts/1563 trials. Project -O1 -mips1 -mips2 best 2047 (6 register rows); needs ido-5.3 -O2 -mips2 per prior agents. Target: &D_800D9190 in $v1, switch andi from $a0, constant 3 in $t7; ours $t7/$a1/$t8. C is semantically exact; source/flag tweaks invariant.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796030893.324404,
-  "score_before": 2047,
-  "score_after": 2047
  },
  {
   "function": "func_800AC0F8",
@@ -10811,14 +10754,6 @@
   "created_at": 1796492864.4997618,
   "score_before": 700,
   "score_after": 200
- },
- {
-  "function": "func_800B1AB0",
-  "text": "Profile probe: this saved C scores 940 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1548 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884903207",
-  "created_at": 1796493004.3709629,
-  "score_before": 1548,
-  "score_after": 940
  },
  {
   "function": "func_800B6DF0",
@@ -22985,5 +22920,248 @@
   "score_before": 1458,
   "score_after": 1458,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:725bcb0996db4fc3707cbf2115dc52fb5038c0d40ae9c3f9c558bc2a80ec2591"
+ },
+ {
+  "function": "func_800B1AB0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1995 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 2907 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795737777.850605,
+  "score_before": 2907,
+  "score_after": 1995
+ },
+ {
+  "function": "func_800B1AB0",
+  "text": "Best path is ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (project -O1 gives 2047; -O2 gives 30). Reached score 30 via try_compiler with: `void func_800B3BFC(); extern volatile u16 D_800D9190; extern s32 D_800D9194; ... void func_800B1AB0(u16 mode){ if(mode<=0||mode>=5){ func_800B3BFC(D_800E1340, mode); func_800B3BFC(D_800E138C); return; } D_800D9190=mode; switch(mode&0xffff){case 1: D_800D9194=3; break; case 2: case 3: case 4: D_800D9194=0; break; default: func_800B3BFC(D_800E13A0); break;} }`. Only 6 register diffs left: target `lui/addiu $v1,%hi/%lo(D_800D9190)` + `andi $v0,$a0,0xffff` + `addiu/sw $t7` for constant 3 vs ours `$t7` address, `andi $v0,$a1`, `$t8` constant. Passing mode to both error calls spills $a1 (score 293); passing to neither scores 35; passing only to first scores 30. Local u16/s32 copies, two-param variant, s32 param+local, pointer-to-global, plain/volatile globals, ido-7.1/5.3-cxx all worse. No flag variant helps. Next: force switch's mode pseudo into $a0 (separate from $a1 call-arg pseudo) without extra copy instruction.\ntry_compiler under ido-5.3 -O2 with u16 mode param; first error call with 2 args (mode), second with 1; switch on mode&0xffff; also u16/s32 local copies, two-param variant, s32 param+local, pointer-to-global, volatile/plain globals, ido-7.1/-5.3-cxx\nscore 30 with 6 register diffs (address $t7 vs $v1, switch $a1 vs $a0, const3 $t8 vs $t7); all other variants scored worse; no flag variant matched",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795810606.856446,
+  "score_before": 2907,
+  "score_after": 2047,
+  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:60064855f80bae8c7b1b44f8a933f55f7b88056ac74273d2e9b21eed24f95bdc"
+ },
+ {
+  "function": "func_800B1AB0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2917 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 5456 under its own settings (the saved C: 2047); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795819999.657296,
+  "score_before": 2047,
+  "score_after": 2917
+ },
+ {
+  "function": "func_800B1AB0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2857 under ido-5.3 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 3707 under its own settings (the saved C: 2047); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795988515.706471,
+  "score_before": 2047,
+  "score_after": 2857
+ },
+ {
+  "function": "func_800B1AB0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Needs ido-5.3 -O2 -mips2 -G0 -non_shared -Xcpluscomm -Wab,-r4300_mul (project -O1 gives 2047; -O2 reached 30, only ~11 FPR-allocation rows, in earlier work). Score-30 C used mode-switch with volatile u16 D_800D9190 and func_800B3BFC calls. No new experiments this session.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796015488.62992,
+  "score_before": 2047,
+  "score_after": 2047
+ },
+ {
+  "function": "func_800B1AB0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocker is compiler profile: needs ido-5.3 -O2 -mips2, not project -O1 -mips1 (-O1 -mips2 is worse at 2088). C is semantically exact; 6 pure register rows remain and are invariant to all source/flag tweaks tried. Target: &D_800D9190 in $v1, switch andi from $a0, constant 3 in $t7. Ours: $t7, $a1, $t8. Next: locate the spelling/compiler that picks those registers, then suggest() the profile.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796019345.440614,
+  "score_before": 2047,
+  "score_after": 2047
+ },
+ {
+  "function": "func_800B1AB0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Plateaued after 62 attempts/1563 trials. Project -O1 -mips1 -mips2 best 2047 (6 register rows); needs ido-5.3 -O2 -mips2 per prior agents. Target: &D_800D9190 in $v1, switch andi from $a0, constant 3 in $t7; ours $t7/$a1/$t8. C is semantically exact; source/flag tweaks invariant.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796030893.324404,
+  "score_before": 2047,
+  "score_after": 2047
+ },
+ {
+  "function": "func_800B1AB0",
+  "text": "Profile probe: this saved C scores 940 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1548 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796493004.3709629,
+  "score_before": 1548,
+  "score_after": 940
+ },
+ {
+  "function": "func_800B1AB0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under -O2 -mips2 the switch-form C scores 30 with only 6 register rows: target puts &D_800D9190 in $v1 (ours $t7), andi uses $a0 (ours $a1, so the parameter register differs), and the constant 3 goes into $t7 (ours $t8). Not exact. Compile under the project's -O1 profile is 1548 (the saved best). Next step: try the -O2 C with `u16 mode` replaced by a local copy `u16 m = mode;` used for the andi, and try the constant 3 via a separate `s32 v = 3;` local, aiming at the $t7/$v1 allocation; then suggest() under -O2 only if exact.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797299189.609222,
+  "score_before": 1548,
+  "score_after": 1548
+ },
+ {
+  "function": "func_800B1AB0",
+  "text": "Not matched. Under the project's -O1 profile the saved best is 1548; `switch (mode)` form gives 2205 (worse). Under -O2 -mips2 the switch-form C with `mode & 0xffff` in the switch scores 30 (99.3%) with only 6 register rows: target puts &D_800D9190 in $v1 (ours $t7), andi uses $a0 (ours $a1), and the constant 3 goes into $t7 (ours $t8). Next step: at -O2, reproduce the $a0 use by keeping `mode` unmodified and moving the D_800D9190 store after the switch; the -O2 profile is the one to check first (try_compiler), since the -O1 profile is clearly far off.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797326980.969476,
+  "score_before": 2205,
+  "score_after": 2205,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:60064855f80bae8c7b1b44f8a933f55f7b88056ac74273d2e9b21eed24f95bdc"
+ },
+ {
+  "function": "func_800B1AB0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best: score 30 (99.3%) under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, only register diffs remain. Source: `void func_800B1AB0(u16 mode){ if (mode<=0||mode>=5){func_800B3BFC(D_800E1340,mode); func_800B3BFC(D_800E138C); return;} *(volatile u16*)&D_800D9190 = mode; switch(mode & 0xffff){case 1: D_800D9194=3; break; case 2: case 3: case 4: D_800D9194=0; break; default: func_800B3BFC(D_800E13A0); break;} }`. Note the volatile cast on the store is required (plain assign gave 760). Dropping `& 0xffff` from the switch gave 145 (worse). Target computes the masked value into $t6 once and copies it into $a0 and $a1; the sh stores $a0; the switch compares a masked $v0 from $a0. Remaining diff: register choice ($v1 vs $t7 for the address, $v0 vs $a1 for the switch value). Next step: try a masked local (`u16 t = mode;` or `s32 t = mode & 0xffff;`) used for the switch and the store, and try_local_repairs for register order; keep the volatile store.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797332130.908284,
+  "score_before": 1548,
+  "score_after": 1548
+ },
+ {
+  "function": "func_800B1AB0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best is -O2 (try_compiler ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) score 30 (99.3%), 6 register diffs only. Source: `void func_800B3BFC();` (K&R); `extern volatile u16 D_800D9190; extern s32 D_800D9194; extern u8 D_800E1340[], D_800E138C[], D_800E13A0[];` `void func_800B1AB0(u16 mode) { if (mode<=0||mode>=5){ func_800B3BFC(D_800E1340, mode); func_800B3BFC(D_800E138C); return;} D_800D9190 = mode; switch (mode & 0xffff) { case 1: D_800D9194=3; break; case 2: case 3: case 4: D_800D9194=0; break; default: func_800B3BFC(D_800E13A0); break; } }`. Key: the 2-arg first call needs a1=mode (target `move $a1,$t6` in the blez delay slot), so K&R with 2 args is right. Tried and worse: s32 arg with `u16 mode = arg0` (240), switch without mask (145). Remaining diff: target masks mode into a0 (`andi $t6,$a0`, `move $a0,$t6`) and does the switch's `andi $v0,$a0`; ours keeps the mask in a1. Next step: under -O2 find a way to make the masked value the one stored in $a0 (e.g. `mode = mode & 0xffff;` as a separate statement before the if). Under the saved -O1 profile the best is 1548 (no change).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797413724.736401,
+  "score_before": 1548,
+  "score_after": 1548
+ },
+ {
+  "function": "func_800B1AB0",
+  "text": "Under -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the best is score 30 (99.3%): only register diffs (target keeps andi on $a0 and computes lui $v1 for the store address near the top; ours uses a $a1 copy and $t7). Tried: switch on mode vs mode&0xffff; *(volatile u16*)&D_800D9190 store; volatile u16 *p local (decl and assign); u16 m copy; non-volatile extern (760, worse). Under the function's own profile (default -O1) the best is 1548 and the score-30 C does not match. Next step: try_local_repairs on the -O2 C, or move the store after the switch to force the early lui $v1.\n-O2 -mips2 variants (see notes): volatile pointer forms, u16 copy, switch variants.\nAll scored 30 or worse under -O2; compile_and_diff under own -O1 profile scored 2010 (worse than saved 1548).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797414709.3345752,
+  "score_before": 2205,
+  "score_after": 2010,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:60064855f80bae8c7b1b44f8a933f55f7b88056ac74273d2e9b21eed24f95bdc"
+ },
+ {
+  "function": "func_800B1AB0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under -O2 -mips2 (try_compiler) the source with `volatile u16 D_800D9190`, `D_800D9190 = mode;` then `switch (mode & 0xffff)` with case 1 -> D_800D9194=3, cases 2/3/4 -> 0, default -> func_800B3BFC(D_800E13A0) scores 30 (99.3%); only 6 register diffs remain. Target loads `lui v1,%hi(D_800D9190)` before the switch and tests `andi v0,a0,0xffff` directly from a0 (ours tests a1, a copy of mode). Tried and worse: non-volatile u16 (780); a local `u16 m = mode` (145); `s32 arg0` with `u16 mode = arg0 & 0xffff` (445). Next step: keep the 30 source and try try_local_repairs on register order, e.g. read the mode from the parameter once for the switch while keeping the store address `lui` before the switch.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797415697.561916,
+  "score_before": 1548,
+  "score_after": 1548
+ },
+ {
+  "function": "func_800B1AB0",
+  "text": "Tried a clean K&R rewrite; -O1 scored 2205 (worse than baseline). Flag search found -O2/-O3 still score 30 but under alternate settings, not project profile. A four-way independent patch batch on saved_best found 1463 by omitting the `D_800D9190 = arg0` C store (variant 3), but that makes the behavior suspect and still leaves stack-frame/parameter preservation mismatches. No exact match.",
+  "by": "api-route-llm-3",
+  "created_at": 1797445169.865066,
+  "score_before": 2010,
+  "score_after": 1463,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:60064855f80bae8c7b1b44f8a933f55f7b88056ac74273d2e9b21eed24f95bdc"
+ },
+ {
+  "function": "func_800B1AB0",
+  "text": "Own -O1 -mips1 profile: `s32 arg0` with `(u16)` casts inline (score 1920), `u16 mode = arg0` locals (2243), `s32 m = arg0 & 0xffff` local (2568), and the earlier u16 mode version (2305). Every variant gets a 0x28 frame with an extra spill of arg0; the saved best (1463, 0x20 frame) is still the best.\nNo match. Target frame is 0x18 (ra at 0x14, arg0 raw spill at 0x18). The mismatch is stack/frame layout first, registers second.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797449772.856396,
+  "score_before": 1463,
+  "score_after": 1463,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:60064855f80bae8c7b1b44f8a933f55f7b88056ac74273d2e9b21eed24f95bdc"
+ },
+ {
+  "function": "func_800B1AB0",
+  "text": "Profile probe: this saved C scores 885 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1463 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797567450.449483,
+  "score_before": 1463,
+  "score_after": 885
+ },
+ {
+  "function": "func_800B1AB0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 (try_compiler), the saved first C block (with `switch (mode & 0xffff)`, volatile D_800D9190, `void func_800B3BFC();`) scores 30 (99.3%) with only 6 register diffs: target loads `lui $v1,%hi(D_800D9190)` and keeps mode in $a0 through `andi $v0,$a0,0xffff`; ours uses $t7 and $a1. Dropping the `& 0xffff` (switch(mode)) scores 145 (worse). Under the own -O1 profile the best is 1463. Next step: under -O2 -mips2, try declaring the volatile pointer as a local `vu16 *p = &D_800D9190` before the switch to shift the $v1 allocation, or try an explicit `s32 m = mode;` local for the andi.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797698465.157674,
+  "score_before": 1463,
+  "score_after": 1463
+ },
+ {
+  "function": "func_800B1AB0",
+  "text": "This session's compile of the brief's C under the own -O1 profile scored 2010 (saved best 1463 is still the base). The -O2 -mips2 probe of the same C scores 30 (99.3%) with register-only diffs: the target keeps mode in $a0 through `andi $v0,$a0,0xffff` and loads `lui $v1,%hi(D_800D9190)`, while ours uses $t7/$a1. Under -O1 the diff is the frame: the target frame is 0x18 with arg0 spilled to 0x18($sp), but this draft gets 0x28 because it reloads mode from the stack. Next step: from the saved best 1463, keep mode as a plain u16 parameter (no separate temp) and check the frame ('s' rows) before the registers. The -O2 result (30) cannot be suggested for the own profile; only try it if the -O1 frame can't be matched.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797701597.625222,
+  "score_before": 1463,
+  "score_after": 1463,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:60064855f80bae8c7b1b44f8a933f55f7b88056ac74273d2e9b21eed24f95bdc"
+ },
+ {
+  "function": "func_800B1AB0",
+  "text": "Frame mismatch persists. Target frame is 0x18 with a single raw `sw $a0,0x18($sp)` before the andi/or a0 reassignment, and `sw $ra,0x14`. Tried under own -O1 profile: brief switch C (2010, frame 0x28), beq-chain if/else (2995), `s32 arg0` with `m = arg0 & 0xffff` (2238), `s32 mode` with `mode = mode & 0xffff` (2238). Every variant spills a0 at a 0x28 frame. Best saved remains 1463. Next step: try a version where the masked value is written back into the parameter itself, with the raw parameter read once before the mask, to get the 0x18 spill.\nparam reassignment and s32/u16 variants under own -O1 profile\nall scored 2010-2995; frame 0x28 instead of 0x18",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797702605.7036119,
+  "score_before": 1463,
+  "score_after": 1463,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:60064855f80bae8c7b1b44f8a933f55f7b88056ac74273d2e9b21eed24f95bdc"
+ },
+ {
+  "function": "func_800B1AB0",
+  "text": "Tried: local `u16 m = mode` copy with switch(m), keeping mode in the calls: 2534 (frame 0x28, lhu/sh copies). Saved best 1463 stands. Target keeps the andi'd value in $a0 with frame 0x18 and the early `sw $a0,0x18($sp)`; every variant so far spills at 0x28. Under -O2 -mips2 the brief C scores 30 (register-only). Next step: spill test with the function body reduced to a single `if (mode - 1 < 4)`-style form to see if IDO drops the extra local and keeps the 0x18 frame.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797759917.505824,
+  "score_before": 1463,
+  "score_after": 1463,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:60064855f80bae8c7b1b44f8a933f55f7b88056ac74273d2e9b21eed24f95bdc"
+ },
+ {
+  "function": "func_800B1AB0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best is score 30 under ido-5.3 -O2 -mips2 (the switch-on-mode version, saved_best under the -O2 profile). The 6 remaining rows are register-only: the target does `andi $v0,$a0,0xffff` and stores `sh $a0` through `$v1` (with `lui $v1,%hi(D_800D9190)` early), while ours uses `andi` on $a1 and `$t7` for the address. Tried: `register u16 *p` pointer for the store (780); a register-declared masked temp `t` with `*p=mode` (50, both declaration orders); `D_800D9190=mode` with masked temp (50). Under the function's own -O1 profile the saved best is 1463. Next step: try_local_repairs on the score-30 C; the target keeps the arg in $a0 and copies the masked temp into $v0, so the first-branch call should not force mode into $a1.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797763876.131696,
+  "score_before": 1463,
+  "score_after": 1463
+ },
+ {
+  "function": "func_800B1AB0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the best is still score 30 (the saved switch version, 6 register-only rows). Tried this session: (a) switch(mode) without the &0xffff: 145 (andi disappears, beq operands move to a1); (b) register volatile u16 *p = &D_800D9190 declared at top: 760 (lui/addiu order changes, sh uses %lo form); (c) volatile u16 *p assigned after the guard, `*p = mode`: 30 (same 6 register rows); (d) dropping mode from the first func_800B3BFC call: 35. Target facts: the first arm's call passes mode in $a1 (move $a1,$t6 after the blez), and the andi and sh both use $a0, with lui $v1,%hi(D_800D9190) hoisted above the andi. Ours uses $a1/$t7 for these. Next step: keep the score-30 C and try a local temp that holds the masked value so the andi result lands in $v0 from $a0 while the pointer lives in $v1 (declare the pointer register before the mask temp); otherwise accept 30.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797768485.951478,
+  "score_before": 1463,
+  "score_after": 1463
+ },
+ {
+  "function": "func_800B1AB0",
+  "text": "Not matched. Under -O2 -mips2 (not the own -O1 profile), best is score 30 (99.3%) with the switch(mode & 0xffff) version: only 6 register rows differ (target uses lui $v1 for D_800D9190 and andi $v0,$a0 from the arg; mine uses $t7 and $a1). Variants tried: switch(mode) without mask (145), local register u16 copy (160). Under own -O1 profile best stays 1463 (saved). Next step: try the 30 version with a local `u16 temp = mode` before the range check, so the andi reads a0 directly.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797879383.417101,
+  "score_before": 1463,
+  "score_after": 1463,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:60064855f80bae8c7b1b44f8a933f55f7b88056ac74273d2e9b21eed24f95bdc"
+ },
+ {
+  "function": "func_800B1AB0",
+  "text": "Not matched. Under ido-5.3 -O2 -mips2 (and -O2 -mips1) the switch(mode & 0xffff) version scores 30 with only register rows differing: target uses lui/addiu $v1 for D_800D9190 and andi $v0,$a0 (mode stays in a0), mine uses $t7 and $a1. -O1 (project flag) gives 1463 with a 0x28 frame and an extra s0 spill. Tried under -O2: u16 local copy (145), s32 m = mode&0xffff (460), u16 a = mode (145), register volatile pointer p=&D_800D9190 (760, pointer store emitted as sh to %lo). Next step: try_local_repairs on the -O2 score-30 version to permute register declarations.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797889195.9724,
+  "score_before": 1463,
+  "score_after": 1463,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:60064855f80bae8c7b1b44f8a933f55f7b88056ac74273d2e9b21eed24f95bdc"
+ },
+ {
+  "function": "func_800B1AB0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under -O2 -mips2 the switch(mode & 0xffff) version scores 30 (99.3%) with only register rows differing: target puts D_800D9190's lui in $v1 after the bnez and masks mode from $a0 (andi $v0,$a0); mine uses $t7 for the address and $a1 for mode, and the sh/addiu-3 register picks follow from that. Tried this session: a pointer local `u16 *p = (u16*)&D_800D9190` (760) and `volatile u16 *p` (760) both worse, since the store moves before the mask. Own -O1 profile best stays 1463. Next step: keep the 30 version and try the case-3 temp order (addiu $t7,3 before the store) plus a local `u16 m = mode;` declared after the guard, via try_local_repairs on the -O2 profile.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797890137.799385,
+  "score_before": 1463,
+  "score_after": 1463
+ },
+ {
+  "function": "func_800B1AB0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-3: under -O2 -mips2 the switch version (volatile u16 D_800D9190, switch(mode & 0xffff)) scores 30 (6 regalloc diffs only): target computes lui/addiu v1 for &D_800D9190 before the andi and stores with sh a0,(v1); ours stores via %lo(D_800D9190)($at). Tried: register local m=mode (275), s16 D_800D9190 (890), explicit volatile u16 *p = &D_800D9190 before the guard (760). Next step: keep the 30 version and try declaring the pointer local after the guard, or moving `D_800D9190 = mode` after the switch.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797895298.611414,
+  "score_before": 1463,
+  "score_after": 1463
+ },
+ {
+  "function": "func_800B1AB0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-5-5-3: no match. Re-verified the switch(mode & 0xffff) source under try_compiler -O2 -mips2: score 30 (99.3%), register-only (6 regalloc rows). Target keeps the original arg in $a0 for `sh a0,(v1)` and does andi $v0,$a0; ours copies mode into $a1 for the mask, so the sh and beq operands pick $a1/$t7. Switch on bare `mode` (no mask) scores 145, worse. Own -O1 profile best stays 1463. Next step: keep `mode & 0xffff` and try declaring the parameter as `s32 arg0` with `u16` casts only at the store (`D_800D9190 = (u16)arg0`), to stop the $a1 copy.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797896317.597839,
+  "score_before": 1463,
+  "score_after": 1463
+ },
+ {
+  "function": "func_800B1AB0",
+  "text": "try_compiler -O2 -mips2 on the switch(mode & 0xffff) version: score 30 (99.3%), 6 regalloc only. Pointer variant p = &D_800D9190; *p = mode; before switch: still 30. Under its own profile (-O1) the current candidate scores 2010, saved best 1463.\nUnder -O2 the lui goes to $t7 instead of $v1 and andi uses $a1 instead of $a0; no exact match.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797897262.760341,
+  "score_before": 1463,
+  "score_after": 1463,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:60064855f80bae8c7b1b44f8a933f55f7b88056ac74273d2e9b21eed24f95bdc"
  }
 ]
