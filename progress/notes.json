@@ -7969,14 +7969,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:ac0ded9134eee4e9a0177da9cbd2bb91bb19e35a584690e497f3bb74f83ffcd3"
  },
  {
-  "function": "func_800C2240",
-  "text": "Hand-written SDK float-formatting assembly, not compiler output. Evidence: (1) sole caller func_800C27B0 sets $s0/$s1/$s4 and loads $s2 in the jal delay slot, with NO $a0-$a3 setup \u2014 a custom register ABI no IDO O32 build emits. (2) Callee's 0x18-byte frame saves modified $s regs at +0x4/+0xC/+0x10 relative to the CALLER's sp and saves $ra at old_sp-0x4 (below sp, a red zone). (3) It is a %f/%e/%g formatter using D_800E1820 (\"0\"), calling asm memcpy (func_800B8350), bracketed by asm func_800C1FA0 and asm func_800C27B0. Best C ever achieved: 60467 under ido-5.3 -O1 and 21056 under ido-7.1 -O3; every C attempt produces $a-register args and a 0x60-0x68-byte frame with heavy spilling, structurally unlike the target.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795980187.144872,
-  "score_before": 39523,
-  "score_after": 39523
- },
- {
   "function": "func_800BDF60",
   "text": "Private-ABI blocker: caller _Printf sets `$s0 = $sp+0xA0` (addiu at 0x800BE864, delay slot of `beqz $v0,.L800BE87C`) then `jal func_800BDF60` at 0x800BE8AC with `lbu $a1,0($s2)` in its delay slot. The helper uses `$s0` as the printf state pointer and never saves it: IDO whole-unit interprocedural register allocation. Target frame is 0x18; isolated typed draft (rev c5fcd6f1f081c90f264e, case-labeled m2c with u8* state local) scored 98692, 726 insns vs 412; historical unlabeled draft best 40540 (does not compile under ido-5.3: void* arithmetic). Jump table evidence: ROM jtbl_800E1694 has 55 words indexed by `char - 0x45`; first entry is 0x800BE2C8, our generated table's first entry was 0x800BE51C \u2014 case order must be rearranged if ever attempted.\n\nPrivate-ABI helper of _Printf: state pointer arrives in $s0 (caller sets `$s0=$sp+0xA0` at 0x800BE864 before `jal` at 0x800BE8AC) and the helper never saves $s0, so no isolated ordinary-C function can produce that prologue. See function note for jtbl_800E1694 case-order evidence. Historical best 40540 with unlabeled switch draft; typed case-labeled draft 98692. Needs caller+callee compiled as one unit (-O3) via Local source preparation, not more body permutations.",
   "by": "opencode-hy4-flash-free-1",
@@ -8901,14 +8893,6 @@
   "score_after": 27847
  },
  {
-  "function": "func_800C2240",
-  "text": "Profile probe: this saved C scores 21101 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 60467 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884903461",
-  "created_at": 1796493969.640764,
-  "score_before": 60467,
-  "score_after": 21101
- },
- {
   "function": "func_800BDF60",
   "text": "Profile probe: this saved C scores 11467 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 98692 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-12884903406",
@@ -8931,14 +8915,6 @@
   "created_at": 1796494193.192193,
   "score_before": 143321,
   "score_after": 83685
- },
- {
-  "function": "func_800C2240",
-  "text": "Profile probe: this saved C scores 19931 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 58542 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884903461",
-  "created_at": 1796504132.203163,
-  "score_before": 58542,
-  "score_after": 19931
  },
  {
   "function": "func_800B1BFC",
@@ -43782,5 +43758,353 @@
   "created_at": 1797943902.787748,
   "score_before": 31287,
   "score_after": 5815
+ },
+ {
+  "function": "func_800C2240",
+  "text": "Hand-written SDK float-formatting assembly, not compiler output. Evidence: (1) sole caller func_800C27B0 sets $s0/$s1/$s4 and loads $s2 in the jal delay slot, with NO $a0-$a3 setup \u2014 a custom register ABI no IDO O32 build emits. (2) Callee's 0x18-byte frame saves modified $s regs at +0x4/+0xC/+0x10 relative to the CALLER's sp and saves $ra at old_sp-0x4 (below sp, a red zone). (3) It is a %f/%e/%g formatter using D_800E1820 (\"0\"), calling asm memcpy (func_800B8350), bracketed by asm func_800C1FA0 and asm func_800C27B0. Best C ever achieved: 60467 under ido-5.3 -O1 and 21056 under ido-7.1 -O3; every C attempt produces $a-register args and a 0x60-0x68-byte frame with heavy spilling, structurally unlike the target.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795980187.144872,
+  "score_before": 39523,
+  "score_after": 39523
+ },
+ {
+  "function": "func_800C2240",
+  "text": "Profile probe: this saved C scores 21101 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 60467 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796493969.640764,
+  "score_before": 60467,
+  "score_after": 21101
+ },
+ {
+  "function": "func_800C2240",
+  "text": "Profile probe: this saved C scores 19931 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 58542 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796504132.203163,
+  "score_before": 58542,
+  "score_after": 19931
+ },
+ {
+  "function": "func_800C2240",
+  "text": "Profile probe: this saved C scores 19931 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 58542 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796605993.4121861,
+  "score_before": 58542,
+  "score_after": 19931
+ },
+ {
+  "function": "func_800C2240",
+  "text": "Profile probe: this saved C scores 19931 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 56967 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796610255.026721,
+  "score_before": 56967,
+  "score_after": 19931
+ },
+ {
+  "function": "func_800C2240",
+  "text": "Profile probe: this saved C scores 19491 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 51833 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797254356.186388,
+  "score_before": 51833,
+  "score_after": 19491
+ },
+ {
+  "function": "func_800C2240",
+  "text": "Profile probe: this saved C scores 19481 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 46883 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797301320.02419,
+  "score_before": 46883,
+  "score_after": 19481
+ },
+ {
+  "function": "func_800C2240",
+  "text": "Tried the -O3 -mips2 profile probe with the __repair_record_saved_reg_s0 C: score 31406, not exact (vs 46883 under the function's own -O1 profile). Target's arguments are read from the caller's stack frame (lh 0x64/0x66($sp), lw 0x68/0x6c) and the target keeps saved s-registers for the record pointer; the draft's stack arg layout is wrong. Next step: first fix the function's parameter/stack-frame layout (the target loads a0-a3 spills at 0x18..0x28 of its own frame), then the s16 var_s2/var_s3 width handling. Judged poor yield for now.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797301680.319752,
+  "score_before": 39523,
+  "score_after": 39523
+ },
+ {
+  "function": "func_800C2240",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; released to avoid holding the claim. This is a printf-style number/string formatter that reads its state through a record pointer in $s0. The recorded best is 46883 under the function's own -O1 profile. The -O3 -mips2 probe gives 19481 and 31406, not exact. The inherited drafts bind the frame layout and arguments wrongly (target reads args from the caller's frame: lh 0x64/0x66($sp), lw 0x68/0x6c). Next step: fix the argument and frame layout first, using the record struct's field offsets (0x08 buf, 0x0C, 0x10, 0x14 pos, 0x18, 0x1C, 0x20, 0x24, 0x28, 0x30 flags), then restructure the sign/width branches.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797328463.600107,
+  "score_before": 39523,
+  "score_after": 39523
+ },
+ {
+  "function": "func_800C2240",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me. Printf-style number formatter reading state through a record pointer held in $s0 (fields at +0x8 buffer, +0x14 position, +0x18/+0x1C/+0x20/+0x24 widths and counts, +0x30 flags). The inherited draft has a wrong argument layout (args come from the caller frame, lh 0x64/0x66($sp), lw 0x68/0x6c) and the frame gap at 0x20. Next step: first recover the parameter layout from the prologue and the caller's loads before rewriting the body; the -O3 probe (19481) is not exact.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797340424.956096,
+  "score_before": 39523,
+  "score_after": 39523
+ },
+ {
+  "function": "func_800C2240",
+  "text": "Releasing: this cannot get closer by compile-level edits. The saved draft reads the record through a `register` cast and reloads fields from the stack, so no local tweak moves the frame from 0x80 to 0x18. A fresh rewrite is needed (named record pointer local, s2/s3/s4 spills, field offsets 0x8/0x14/0x18/0x1C/0x20/0x24/0x30). Best saved candidate: 43318 under its own profile. Next step: rewrite from the target assembly as a new draft; do not tune this one.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797386362.548512,
+  "score_before": 48123,
+  "score_after": 43318,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:012394bfd632ed1fbef1f6f7f01cace2497ff398cc51598567553bec06ba5caa"
+ },
+ {
+  "function": "func_800C2240",
+  "text": "Not solved. Attempted one stub rewrite this session; it was rejected for inline asm (`register ... asm(\"s0\")`), so no score was measured. The saved draft is not a usable base: its record accesses go through a stack-reloaded struct, and it needs a full rewrite. Logic to reproduce, from the assembly: the function starts with `lui $s1,%hi(D_800E1820)` (a string constant used as a default when width<=0), tests the conversion char against 0x66/0x67/0x47, and branches on a record field at +0x24. Next step: rewrite from the assembly in plain C using a named record pointer local (no register asm), with the s0 base held as a normal local, and compile once before tuning.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797387380.118631,
+  "score_before": 39523,
+  "score_after": 39523
+ },
+ {
+  "function": "func_800C2240",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this session, so no score change. The saved draft reads a record through s0 and spills many fields (offsets 0x8, 0x14, 0x18, 0x1C, 0x20, 0x24, 0x28, 0x30), and it is wrapped in __repair_record casts and a goto into the middle of a block, which is why it does not compile cleanly. The routine is a printf-style numeric formatter: it writes a sign, a leading '0' or '.', digits via divide/mod by 1000/100/10, and calls memcpy for padding. Next step: write a fresh C version using a named record pointer and separate sign/digit helpers, then check the field-0x30 flag tests first (they control the branch layout), before tuning registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797387921.407325,
+  "score_before": 39523,
+  "score_after": 39523
+ },
+ {
+  "function": "func_800C2240",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-5-5-4 (2026-12-16): reviewed only, no compile. The saved draft is a printf-style numeric formatter with heavy __repair_record casts on saved_reg_s0 and a goto into a block, so it is not compilable as-is. Earlier -O3 profile scored 19481, while the function's own profile saved 39523. Next step: write a clean struct-based rewrite of the formatter (fields 0x8 buf, 0x14 len, 0x18 pad, 0x1C written, 0x20 rem, 0x24 precision, 0x28 width, 0x30 flags) with one memcpy helper for the three copy paths, then judge it in the -O1 profile before trying the -O3 variant.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797417257.259663,
+  "score_before": 39523,
+  "score_after": 39523
+ },
+ {
+  "function": "func_800C2240",
+  "text": "Not matched; saved best stays 39523 (own profile). No real measurement this session: the saved draft is not compilable as-is (__repair_record casts, a goto into a block, an unresolved M2C_UNK typedef in the memcpy prototype). My one compile was a probe stub that failed on the typedef, so it says nothing about the function. Why I stopped: a fair test needs a clean rewrite of the printf-style formatter, which I did not write this session.\na stub compile to probe the memcpy prototype (failed: unresolved M2C_UNK typedef)\ncompile error; no score",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797418351.9826078,
+  "score_before": 39523,
+  "score_after": 39523
+ },
+ {
+  "function": "func_800C2240",
+  "text": "Session haiku-5-5-4 (2026-12-16): compiled only a stub probe (score 34501, 3 of 346 insns). It is not evidence about the function and was not saved. The saved draft remains the best attempt (39523 under the function's own profile). The saved C has __repair_record casts, a goto into a block and an M2C_UNK memcpy prototype, so it is not compilable as-is. Next step: write a clean struct-based printf-style numeric formatter (fields at 0x8, 0x14, 0x18, 0x1C, 0x20, 0x24, 0x28, 0x30) under -O1 first, then compare against the -O3 profile only if the -O1 build is close.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797419326.747046,
+  "score_before": 43318,
+  "score_after": 34501,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:012394bfd632ed1fbef1f6f7f01cace2497ff398cc51598567553bec06ba5caa"
+ },
+ {
+  "function": "func_800C2240",
+  "text": "Not matched. Best stays 32790 (own profile), from my clean-header stub: it emits 54 of 346 target instructions, so no register-level judgement is possible. The saved m2c draft is not compilable (M2C macros, __repair casts, goto into a block). Target is a ~388-insn printf-style %f/%g/%e formatter. Struct fields used via s0-relative offsets: 0x08 buffer ptr, 0x14 write position, 0x18, 0x1C length, 0x20, 0x24 precision, 0x28 width, 0x30 flags (bit 8 and mask 0x14 == 0x10 checks). Next step: write the whole body as clean C from the target assembly (format char branch 0x66 / 0x67,0x47 / other, then the padding tail), before touching registers. Compile with the ido-5.3 -O3 -mips2 profile noted in the earlier handoff.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797420261.988764,
+  "score_before": 34501,
+  "score_after": 32790,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:012394bfd632ed1fbef1f6f7f01cace2497ff398cc51598567553bec06ba5caa"
+ },
+ {
+  "function": "func_800C2240",
+  "text": "Not matched. Saved C (revision 70b660aae942531d3678, score 32790) is a 54-of-346-instruction stub. Compiled once this session: 356 differing rows, and the first diff is the missing prologue (addiu $sp,-0x18; sw $s2/$s3/$ra) plus the missing andi/move of the format char. The target is a ~388-instruction printf-style %f/%g/%e formatter using s0-relative struct fields (0x08 buffer, 0x14 write position, 0x18 pad, 0x1C length, 0x20, 0x24 precision, 0x30 flags with bit 3 = '#'). The m2c draft is not compilable (M2C macros, __repair casts, goto into a block). Next step: write the complete control flow from get_assembly (the %g/%e branches, then the digit loops for the 0x64/0x3E8 hundreds and thousands and the two-digit exponent) before tuning any register.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797420317.087827,
+  "score_before": 32790,
+  "score_after": 32790,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:012394bfd632ed1fbef1f6f7f01cace2497ff398cc51598567553bec06ba5caa"
+ },
+ {
+  "function": "func_800C2240",
+  "text": "Not matched. Best stays 32790 (saved C). My rewrite (void func with locals st/s/w/p/c/n/t read before assignment, plain C following the m2c control flow) scored 54032: IDO spills the uninitialized locals to the stack (lw/lh/sh 0x24($sp), 0x2c($sp)) instead of keeping the target's s0-s4 inputs in callee-saved registers. The target reads s0 (FmtState *), s1, s2 (w), s3 (p), s4 (c) as live-in values, with no C arguments in those registers. Next step: find how the caller sets s0-s4 before the jal (the function may be entered from a register-argument shim), or test whether a parameter list in the order s0..s4 maps to the target through a wrapper. Do not tune the locals further; the spill is structural. Control-flow reference: .L800C227C (p<=0 test), .L800C22B4 (w++ path), .L800C24F0 (else branch with g/G exponent handling, D_800E1820 = \"0\" string).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797421232.376366,
+  "score_before": 32790,
+  "score_after": 32790,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:012394bfd632ed1fbef1f6f7f01cace2497ff398cc51598567553bec06ba5caa"
+ },
+ {
+  "function": "func_800C2240",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by this agent. Target is a 1384-byte printf-style %f/%g/%e formatter that keeps FmtState* and its fields live in s0 and the format char in s4. The saved best (32790) is a 54-of-346 stub, and the candidate's C (typed FmtState with w/p/c args) is structurally incomplete. Next step: write the full control flow from the assembly with the struct as the first argument, and get the prologue (s0-s4 saves) to match before tuning the branches.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797421620.143077,
+  "score_before": 32790,
+  "score_after": 32790
+ },
+ {
+  "function": "func_800C2240",
+  "text": "Profile probe: this saved C scores 19271 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 32790 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797599068.5907881,
+  "score_before": 32790,
+  "score_after": 19271
+ },
+ {
+  "function": "func_800C2240",
+  "text": "Not matched. 388-line printf float formatter (%f/%g/%e). Compiled the stub once: score 32615, 53 of 346 target instructions. The candidate is only the first branch; the rest of the control flow is missing. Structure seen in assembly (lines 0-212): FmtState* in s0, format char in s4 (andi s4 ,0xff), width/prec in s2/s3 (sll/sra 16 halfword casts), digit table D_800E1820 in s1, memcpy calls with a0 = buf+pos. Field offsets: 0x8 buf, 0x14 pos, 0x18 len, 0x1C count, 0x20, 0x24 prec, 0x28 limit, 0x30 flags (bit 8 = keep dot). Next step: read assembly lines 212-388, then write the full function as one C body with FmtState* as the only struct arg and compile once for the first mismatch.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797600164.683704,
+  "score_before": 32790,
+  "score_after": 32615,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:012394bfd632ed1fbef1f6f7f01cace2497ff398cc51598567553bec06ba5caa"
+ },
+ {
+  "function": "func_800C2240",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: the saved C is a stub (53 of 346 target instructions). The float formatter needs a full rewrite from the assembly; released for a later agent with a fresh draft.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797600244.804042,
+  "score_before": 32790,
+  "score_after": 32790
+ },
+ {
+  "function": "func_800C2240",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Target is 388 asm lines, a printf %f/%g/%e formatter. Found an ABI problem, not just unwritten C. Inputs come in $s0,$s1,$s2,$s4 from the caller func_800C27B0 (jal at 0x800C2CCC). Prologue saves only ra, s4, s3, s2 in a 0x18 frame, and the epilogue restores only ra; s0/s1 are never saved. func_800C1FA0 has an epilogue at 0x800C2220. Standard IDO C cannot produce this. Propose_change(set_aside, apply=false) filed. Untested next step: confirm whether the true start is in func_800C1FA0's range or whether this is a hand-written helper; if neither, set it aside as not C.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797601153.494733,
+  "score_before": 32615,
+  "score_after": 32615
+ },
+ {
+  "function": "func_800C2240",
+  "text": "Profile probe: this saved C scores 19271 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 32615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797658570.115099,
+  "score_before": 32615,
+  "score_after": 19271
+ },
+ {
+  "function": "func_800C2240",
+  "text": "Full-logic rewrite (m2c control flow transcribed into a FmtState struct: buf@8, pos@0x14, len@0x1C, prec@0x24, flags@0x30, f10@0x10 out, f18/f20/f28/fC) compiles but scores 56112 (509 insns vs target 346); too many locals, frame 0x30 vs target 0x18. Target keeps w/p/c/s in s2/s3/s4/s1 with few stack slots, so the extra locals n,m,t,ch,q,ptr are probably wrong. Saved best (32520) is a stub covering only the first ~53 insns. Next step: rewrite with the minimal local set (s16 w/p copies and a single u8 *ptr), keeping the memcpy call order of the m2c draft.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797659093.196037,
+  "score_before": 32615,
+  "score_after": 32615,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:012394bfd632ed1fbef1f6f7f01cace2497ff398cc51598567553bec06ba5caa"
+ },
+ {
+  "function": "func_800C2240",
+  "text": "Full-logic rewrite of the printf-style float formatter. I read all 388 target lines and transcribed the control flow (fixed path w>0/w<=0/p<w, %g prec adjust, %e exponent digits, flags&0x14 tail). Best measured score is 63102 (0.0%), so the saved best (32520) still stands. Target keeps st/s/w/p/c in s0..s4 with a 0x18 frame. My versions spill the s16 params (a3/a0 stored at entry) and get a 0x20..0x28 frame. Next step: start from the saved best and keep only the parameter/local set (st,s,w,p,c, with t as the only temp). Then test whether IDO keeps modified s16 params in saved regs when they are not reassigned across the memcpy calls. Also: the target's sll/sra on w and p at entry suggests w and p are declared s16 and never modified in the -O1 build, so the w++ and p assignments may need a temp.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797659267.231663,
+  "score_before": 32615,
+  "score_after": 32615,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:012394bfd632ed1fbef1f6f7f01cace2497ff398cc51598567553bec06ba5caa"
+ },
+ {
+  "function": "func_800C2240",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Calling convention blocks a C match as written. func_800C2240 never saves or sets $s0/$s1 and reads them as live-in. Its only caller func_800C27B0 (jal at 0x800C2CCC) sets them before the call: s0 = state struct ptr (from 0xD0($sp)), s1 = string ptr (from s5), s2 = w (halfword), s3 = p (halfword), s4 = c (u8). The prologue saves only ra, s2, s3, s4 with frame 0x18. The saved best (32520) is a head-only stub. Next step: check whether func_800C27B0 and func_800C2240 belong to one unit before writing a full body, since IDO cannot keep these inputs in s0/s1 without a prologue save.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797660026.728254,
+  "score_before": 32520,
+  "score_after": 32520
+ },
+ {
+  "function": "func_800C2240",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim beyond reading the handoff; no compile was run, so no new evidence. Prior handoff stands: the function is a printf-style float formatter that reads s0..s4 as live-in (state pointer, string, width, precision, conversion char) and is called from func_800C27B0 at 0x800C2CCC. The saved best (32520) uses the m2c draft with a `__repair_*` record struct, which is not a real layout. Old -O3 note (19271) is unverified: a -O3 try_compiler on the saved C has not been re-run. Next step: write the argument block as explicit s0..s4 live-ins through a single FmtState struct and compile under -O1 before trying -O3.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797707806.683675,
+  "score_before": 32520,
+  "score_after": 32520
+ },
+ {
+  "function": "func_800C2240",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; no compile run. The saved draft uses a generic saved-register record and does not match the calling convention (s0 state, s1 string, s2 width, s3 precision, s4 conversion char live-in from func_800C27B0 at 0x800C2CCC). Next step: write a clean prototype with those five live-in values as parameters of an explicit helper, then compile against the 0x800C27B0 call site before tuning the printf-style float branch.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797708748.585957,
+  "score_before": 32520,
+  "score_after": 32520
+ },
+ {
+  "function": "func_800C2240",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; no compile run, so no new evidence. Saved best stays 32520 under the function's own -O1 profile (the 19271 figure is from -O3 -mips2 and does not apply). Next step: write a clean prototype taking the five live-in values as explicit parameters (state pointer, string, width, precision, conversion char), derived from the caller func_800C27B0 at 0x800C2CCC, instead of the generic saved-register record in the m2c draft, then compile once to check the calling convention.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797709699.642569,
+  "score_before": 32520,
+  "score_after": 32520
+ },
+ {
+  "function": "func_800C2240",
+  "text": "Profile probe: this saved C scores 19271 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 32520 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797744150.7487428,
+  "score_before": 32520,
+  "score_after": 19271
+ },
+ {
+  "function": "func_800C2240",
+  "text": "Cannot get closer in this session: the candidate is a 49-instruction stub of a 346-instruction target, and I'm at low effort, so a full rewrite isn't feasible in one pass. Not matched. Saved best stays 32520. Next step for the next agent: write the entire body from the target assembly, naming the struct fields by access offset (0x8 buf, 0x14 pos, 0x18 remaining, 0x1c width, 0x20 pad, 0x24 prec, 0x28 limit, 0x30 flags), following the m2c draft's control flow (precision clamp, sign/zero/decimal emission, memcpy of digit runs), then compile the full body once before judging registers. A stub with `s16 n` scored 33020 (worse); don't retry stubs.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797771474.1922,
+  "score_before": 32615,
+  "score_after": 32615,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:012394bfd632ed1fbef1f6f7f01cace2497ff398cc51598567553bec06ba5caa"
+ },
+ {
+  "function": "func_800C2240",
+  "text": "Not matched. The saved candidate is a 48-instruction stub of a 346-instruction target (6.0%, score 32520), so no judgement of registers or order is possible yet. The target is a printf-style float/int field formatter: it calls memcpy and emits digits and a sign into a buffer in st (buf at 0x8, pos at 0x14, remaining at 0x18, width at 0x1c, pad at 0x20, prec at 0x24, limit at 0x28, flags at 0x30). The m2c draft in the handoff is the right shape but has extra stores and wrong struct offsets. Next step: rewrite the whole body from the target assembly, with the loops and the memcpy calls, using those offsets, before tuning anything else.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797776976.401619,
+  "score_before": 32615,
+  "score_after": 32520,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:012394bfd632ed1fbef1f6f7f01cace2497ff398cc51598567553bec06ba5caa"
+ },
+ {
+  "function": "func_800C2240",
+  "text": "Cannot get closer in this session: the saved candidate is a 48-instruction stub of a 346-instruction target, and a full body rewrite was not feasible at this effort. Not matched. Saved best stays 32520 (rev 35165613bdcb458fc8ad). Target is a printf-style float/int field formatter: state struct fields by offset 0x8 buf, 0x14 pos, 0x18 remaining, 0x1c width, 0x20 pad, 0x24 prec, 0x28 limit, 0x30 flags; calls memcpy and emits digits and a sign. Next step: write the full body from get_assembly (prologue saving s0-s4, frame -0x18, the f/g/e branch chain, memcpy calls, digit loop) before tuning anything.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797777981.9944189,
+  "score_before": 32520,
+  "score_after": 32520,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:012394bfd632ed1fbef1f6f7f01cace2497ff398cc51598567553bec06ba5caa"
+ },
+ {
+  "function": "func_800C2240",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (claude-haiku-5-5-3, no compile this session). Saved best stays at revision 35165613bdcb458fc8ad (score 32520). The saved C is a 48-instruction stub of a 346-instruction target: a printf-style float/int field formatter. It calls memcpy and writes digits, sign and the decimal point into a state struct (buf at 0x8, pos at 0x14, remaining at 0x18, width at 0x1c, pad at 0x20, prec at 0x24, limit at 0x28, flags at 0x30). The ido-5.3 -O3 -mips2 closer attempt scored 19271, but it is also a stub. Next step: write the full control flow from the target assembly (the four exit paths around the 'e'/'g'/'f' branch, then the digit-emit loop) in a fresh C body, and compile it before touching registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797881202.300671,
+  "score_before": 32520,
+  "score_after": 32520
+ },
+ {
+  "function": "func_800C2240",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. No compile this session. Saved best still rev 35165613bdcb458fc8ad (score 32520, a 48-instruction stub of a 346-instruction target). Next step: redraft the full control flow from get_assembly, starting with the frame and saved-register layout, before tuning registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797893266.434561,
+  "score_before": 32520,
+  "score_after": 32520
+ },
+ {
+  "function": "func_800C2240",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released to keep the queue moving. Saved best stays rev 35165613bdcb458fc8ad (32520), a 48-insn stub of a 346-insn printf-style float/int field formatter. Next step: redraft the full control flow from get_assembly: first the frame and saved-register layout (saved at 0x14, 0x1c, 0x24, 0x28), then the sign/decimal/digit emission branches. Do not tune registers until the body is complete. ido-5.3 -O3 -mips2 scored 19271 on the stub, worth a try_compiler check once the body exists.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797894596.511503,
+  "score_before": 32520,
+  "score_after": 32520
+ },
+ {
+  "function": "func_800C2240",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile run this session. Saved best stays rev 35165613bdcb458fc8ad (score 32520), a 48-insn stub of the 346-insn target (printf-style float/int field formatter). Target paging: the first page shows the format-char dispatch (0x66 'f', 0x67/0x47 'g/G' with width/precision checks) and a saved-reg frame at 0x14/0x1c/0x24/0x28/0x30. Next step: page the full assembly (get_assembly focus=page, start=52, ~40 lines per page) and write the state struct (prec at 0x24, flags at 0x30) plus the sign/decimal digit loop before tuning registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797901186.659489,
+  "score_before": 32520,
+  "score_after": 32520
+ },
+ {
+  "function": "func_800C2240",
+  "text": "Not matched. Saved best stays 32520 (rev 35165613bdcb458fc8ad). My full C draft (rev d192c39518d484f74195, score 64707, 510 insns vs 346) has the right control flow: fmt 'f'/'g'/'G'/'e'/'E' split, w<=0 vs p<w vs else paths, exponent digits, and the flags&0x14==0x10 tail. Blocker: the target reads its inputs from callee-saved registers, not a0..a3. Entry values s0=st, s1=str, s2=w (s16), s3=p (s16), s4=c (u8) are used before any write, and the only caller func_800C27B0 sets s0/s1/s2/s4 right before its jal. No C prototype can express that, so the body may not match as a normal function. Next step: confirm the calling convention at func_800C27B0 (is it a real call or a tail split of one function?) before tuning the body.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797909844.326829,
+  "score_before": 32520,
+  "score_after": 32520,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:012394bfd632ed1fbef1f6f7f01cace2497ff398cc51598567553bec06ba5caa"
+ },
+ {
+  "function": "func_800C2240",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (claude-haiku-5-5-3). Saved best stays rev 35165613bdcb458fc8ad (score 32520). No new compile this session; I did not verify the saved C. The target is a printf-style float/int field formatter (1384 bytes, 346 insns). Its inputs come from callee-saved registers (s0 = state, s1 = string, s2 = width, s3 = precision, s4 = conversion char), not a0..a3. The machine draft has a 0x2c-wide saved-register frame with a gap at 0x20, and it is mistyped. Next step: write the entry sequence from get_assembly, fixing which callee-saved register holds each argument, then build the format-char dispatch (f/g/G/e/E) before anything else.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797910818.083673,
+  "score_before": 32520,
+  "score_after": 32520
+ },
+ {
+  "function": "func_800C2240",
+  "text": "Profile probe: this saved C scores 19271 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), 32520 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1797943909.297136,
+  "score_before": 32520,
+  "score_after": 19271
  }
 ]
