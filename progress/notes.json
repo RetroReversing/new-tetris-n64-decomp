@@ -8043,14 +8043,6 @@
   "score_after": 17923
  },
  {
-  "function": "func_800B46E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] PFS read/write-file routine (osPfsReadWriteFile shape). Saved best is the raw m2c draft (21571 under project -O1 -mips1; 3856 under -O3 -mips2). Typed rewrite from assembly (Pfs typedef from matched func_800B5300; RamBuf with s32@0x14C, u16@0x150, u8 bank[2]@0x152, u8 flags@0x154; u8 pageBuf[2]@0x48 passed to func_800B4610(pfs,u8*,u16*,u8*) per its own note) scored 3809 under ido-5.3 -O2 -mips2 via try_compiler (diagnostic only; not saved). Remaining structural mystery: target frame -0x170 with 0xFE-byte unused gap 0x4E..0x14B; our typed C has frame -0x80 and buf at 0x60. func_800B4610 itself is known to need -O2 -mips2 and is only at score 15, so this region's compiler profile is suspect. Do not retry raw M2C_FIELD permutations.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795955608.2891362,
-  "score_before": 18464,
-  "score_after": 18464
- },
- {
   "function": "func_80070820",
   "text": "Score-20 ceiling: only 4 register diffs remain \u2014 target uses $t8 for the middle 4-byte struct copy (lwl/lwr+swl/swr at arg1+4 -> arg0+8) but IDO uses $at. Tried statement reorder, temps, register temp, distinct typedefs, pointer staging: no change or worse. Next: compiler_experiments / try_local_repairs on register allocation.}",
   "by": "opencode-hy4-flash-free-1",
@@ -9547,14 +9539,6 @@
   "score_after": 4342
  },
  {
-  "function": "func_800B46E4",
-  "text": "Profile probe: this saved C scores 3856 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 21571 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796113407.568615,
-  "score_before": 21571,
-  "score_after": 3856
- },
- {
   "function": "func_800A2EF0",
   "text": "Profile probe: this saved C scores 200 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (106 functions of this project were built with it), 700 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-12884902918",
@@ -9721,14 +9705,6 @@
   "created_at": 1796493349.024362,
   "score_before": 18840,
   "score_after": 12477
- },
- {
-  "function": "func_800B46E4",
-  "text": "Profile probe: this saved C scores 3757 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 20339 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884903238",
-  "created_at": 1796493436.900387,
-  "score_before": 20339,
-  "score_after": 3757
  },
  {
   "function": "func_800B13A8",
@@ -33717,5 +33693,240 @@
   "created_at": 1797946179.0649102,
   "score_before": 9368,
   "score_after": 4988
+ },
+ {
+  "function": "func_800B46E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] PFS read/write-file routine (osPfsReadWriteFile shape). Saved best is the raw m2c draft (21571 under project -O1 -mips1; 3856 under -O3 -mips2). Typed rewrite from assembly (Pfs typedef from matched func_800B5300; RamBuf with s32@0x14C, u16@0x150, u8 bank[2]@0x152, u8 flags@0x154; u8 pageBuf[2]@0x48 passed to func_800B4610(pfs,u8*,u16*,u8*) per its own note) scored 3809 under ido-5.3 -O2 -mips2 via try_compiler (diagnostic only; not saved). Remaining structural mystery: target frame -0x170 with 0xFE-byte unused gap 0x4E..0x14B; our typed C has frame -0x80 and buf at 0x60. func_800B4610 itself is known to need -O2 -mips2 and is only at score 15, so this region's compiler profile is suspect. Do not retry raw M2C_FIELD permutations.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795955608.2891362,
+  "score_before": 18464,
+  "score_after": 18464
+ },
+ {
+  "function": "func_800B46E4",
+  "text": "Profile probe: this saved C scores 3856 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 21571 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796113407.568615,
+  "score_before": 21571,
+  "score_after": 3856
+ },
+ {
+  "function": "func_800B46E4",
+  "text": "Profile probe: this saved C scores 3757 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 20339 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796493436.900387,
+  "score_before": 20339,
+  "score_after": 3757
+ },
+ {
+  "function": "func_800B46E4",
+  "text": "Profile probe: this saved C scores 3757 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 20339 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796605775.567644,
+  "score_before": 20339,
+  "score_after": 3757
+ },
+ {
+  "function": "func_800B46E4",
+  "text": "Profile probe: this saved C scores 3757 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 20220 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797253676.655933,
+  "score_before": 20220,
+  "score_after": 3757
+ },
+ {
+  "function": "func_800B46E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth; no compile run. The saved draft is 880 bytes with many wrong types (the m2c-derived struct `__repair_record_arg0` and sp-slot names do not match the -O1 target), and its brief says 7 of 10 matched neighbours are built at -O2. Next step: check the target assembly for the arg0 field offsets (0x4, 0x8, 0x50, 0x5C, 0x60, 0x64, 0x65) and whether the profile is -O1 or -O2 via try_compiler before rewriting the body.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797300699.038118,
+  "score_before": 18464,
+  "score_after": 18464
+ },
+ {
+  "function": "func_800B46E4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 4006 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), the saved C scores 19987 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797301229.2977989,
+  "score_before": 19987,
+  "score_after": 4006
+ },
+ {
+  "function": "func_800B46E4",
+  "text": "Not matched. I compiled a clean rewrite of the saved candidate (current rechecked score 22100, worse than saved best 19987). Mismatch: the target frame is 0x170 with ra/s0-s3 saved, while my rewrite gets a 0x58 frame, so the locals that hold the 0x100-byte transfer buffer and the stack-spilled args are typed wrong. The control flow is also inlined differently. Next step: first find the size of the local buffer from the target's sp offsets (0x178 is the arg save area), then declare that local array explicitly and rewrite the three loops as while-loops with the buffer as the call target, then compile_and_diff. Also try -O2 (7 of 10 neighbours) using try_compiler before tuning the source.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797328186.85092,
+  "score_before": 22100,
+  "score_after": 22100,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:dd8e2f481b6dc30c26418d9bb02db922bb774bea935dc058bb0b4ff16252ecbf"
+ },
+ {
+  "function": "func_800B46E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-3: Not attempted in this session. The saved candidate is far from the target (19987 under its own profile; the -O2 draft scores 11063). The target frame is 0x170 with ra and s0-s3 saved, and the draft's locals and stack-spilled args are mistyped. Next step: fix the frame size first by typing the 0x100-byte transfer buffer and the spilled args as locals, then test the -O2 profile with try_compiler before further source spellings.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797338177.664901,
+  "score_before": 18464,
+  "score_after": 18464
+ },
+ {
+  "function": "func_800B46E4",
+  "text": "Not matched. Best under the function's own profile is still the saved 19987. The -O2 -mips2 try_compiler run of the m2c control flow scored 3463 (84.3%); -O2 -mips1 scored 10990. Revision 3dbe9bbe89407018c337 (my last compile) is a stub that dropped the loop bodies, scores 21857, and should not be used. Target frame is 0x170 with a 0x14c..0x16c transfer area: lw 0x14c is the first word, lhu 0x150 and lbu 0x152 read its fields, and sp+0x14c is passed as the buffer to __osContRamRead. Next step: restore the -mips2 m2c control flow, type that area as a byte buffer, and match the 0x170 frame before touching registers.\n-O2 -mips2 m2c control flow with retyped locals; stub compile\n3463 (84.3%) under -mips2 try_compiler; stub revision 3dbe9bbe89407018c337 scored 21857",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797338276.1283178,
+  "score_before": 22100,
+  "score_after": 21857,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:dd8e2f481b6dc30c26418d9bb02db922bb774bea935dc058bb0b4ff16252ecbf"
+ },
+ {
+  "function": "func_800B46E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (no compile). The saved drafts are far off: 19987 under the function's own profile, 3452 under -O2 -mips2 as a probe, and the target frame is 0x170 with ra and s0-s3 saved, which the draft's types do not reproduce. Next step: fix the frame first by typing the 0x100-byte transfer buffer, then the controller-pak read/write loop, before tuning the source.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797416904.693582,
+  "score_before": 18464,
+  "score_after": 18464
+ },
+ {
+  "function": "func_800B46E4",
+  "text": "Not matched. Compiled a typed-buffer stub (u8 transfer[0x100] local): 22212, worse than saved best 19987; it dropped the loop bodies and the frame came out 0x148 instead of 0x170. The earlier drafts are structurally far off (target saves ra and s0-s3, 0x14c..0x16c transfer area, loop bodies with move $s1,$a3 and beql branches). Next step: rebuild the full loop bodies from the m2c draft (not a stub) with the transfer buffer sized so the frame is 0x170, then compare; the -O2 -mips2 profile scored 3452 on the full draft and is the best lead.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797417854.876518,
+  "score_before": 21857,
+  "score_after": 21857,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:dd8e2f481b6dc30c26418d9bb02db922bb774bea935dc058bb0b4ff16252ecbf"
+ },
+ {
+  "function": "func_800B46E4",
+  "text": "haiku-5-5-4 (session 3): the -O2 -mips2 draft (pointer-style locals, no 0x100 transfer buffer) under ido-5.3 scores 3912 under the probe profile. Under the function's own profile the current candidate revision scores 21162, which is worse than saved best 19987; restore saved_best before patching. Target frame is 0x170 with ra and s0-s3 saved, and the 0x14c..0x154 region is a struct-like area (sp150/sp152/sp153/sp154, read with lhu/lbu). Our frames are 0x80-0x98, so the stack layout is the first thing to fix: type the 0x14c-0x154 area as one struct or buffer and check the 0x178 arg save slot. Next step: fix the frame size and the sp14C buffer offset first, then the loop bodies (move $s1,$a3 and beql branches), then registers.\n-O2 -mips2 probe draft with the sp14C/sp150/sp152 locals (3912) and the own-profile candidate (21162)\nno improvement; own-profile candidate regressed from saved best 19987",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797418885.9654112,
+  "score_before": 21857,
+  "score_after": 21162,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:dd8e2f481b6dc30c26418d9bb02db922bb774bea935dc058bb0b4ff16252ecbf"
+ },
+ {
+  "function": "func_800B46E4",
+  "text": "claude-haiku-5-5-3: clean hand-written C (m2c names stripped, locals renamed, no record-struct casts) compiles under the function's own -O1 profile at 20806 (5.4%), worse than saved 19987. Under -O2 -mips2 (try_compiler, ido-5.3) the same source scores 3452 (84.3%). Frame analysis at -O2: target frame 0x170, with the 0x100 transfer buffer at 0x4c..0x14c and the record (sp14C/sp150/sp152/sp154) directly above it. Adding `u8 sp4C[0x100]` as a local gives a 0x178 frame and the record moves to 0x160 (score 3463). Moving the array declaration after the scalars did not change the score (3463). Remaining diff: stack offsets, the `lhu $t5,0x150($sp)` / `lbu $t9,0x152($sp)` record loads (target uses halfword/byte loads of the record fields, ours uses word loads, so the record fields need u16/u8 types), and the block layout (target `b .L358` / `beqz` shape). Next step: under -O2, declare the record as a struct with u16 at 0x150 and u8 at 0x152/0x153 rather than separate s32 locals, and check whether the frame becomes 0x170.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797700432.659262,
+  "score_before": 21162,
+  "score_after": 20806,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:dd8e2f481b6dc30c26418d9bb02db922bb774bea935dc058bb0b4ff16252ecbf"
+ },
+ {
+  "function": "func_800B46E4",
+  "text": "No match. Best measured at ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: 2324 (89.4%), from a local struct `Xfer { u8 buf[0x100]; s32 rec0; s32 rec1; u16 rec2; u8 rec3; u8 rec4; s32 rec5; }` read into &x.rec0. Target frame is 0x170 with the record at 0x14c; that draft gives 0x168 and the record at 0x158, so the base is off by 0xC. Tried: rec1 as u16 (score 2523, worse). Under the function's own -O1 profile this same source scores 24098 (saved best 19987), so the -O2 probe is the one to use. Next step: find the 0xC of locals that sits between the frame top and the buffer (try ordering sp34/sp3B/sp4C/sp48 ahead of `x` in the declarations) so buf ends at 0x14c, then re-measure at -O2 -mips2.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797706178.359169,
+  "score_before": 20806,
+  "score_after": 20806,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:dd8e2f481b6dc30c26418d9bb02db922bb774bea935dc058bb0b4ff16252ecbf"
+ },
+ {
+  "function": "func_800B46E4",
+  "text": "No match. Under the function's own profile (-O1 -mips1) the Xfer-struct C scores 24488, worse than saved 19987. Under ido-5.3 -O2 -mips2 (try_compiler) it scores 2324 (89.4%); rec1 as u16 gives 2523; splitting buf and record into separate locals also 2523, because the unused buf is dropped. Frame mismatch persists: target frame 0x170, record at sp+0x14c, saved args at 0x174/0x178; the -O2 draft has frame 0x168 and record at 0x158. Target reads rec1 with lhu at 0x150, rec2 lhu at 0x152, rec3 lbu at 0x153, rec4 lbu at 0x154, rec0 lw at 0x14c. Next step: find which locals sit between the 0x100 buffer and the record (~12 bytes below, ~8 above) under -O2 -mips2 before tuning expressions; try a 4-byte local declared before buf.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797707153.895911,
+  "score_before": 20806,
+  "score_after": 20806,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:dd8e2f481b6dc30c26418d9bb02db922bb774bea935dc058bb0b4ff16252ecbf"
+ },
+ {
+  "function": "func_800B46E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Probe under ido-5.3 -O2 -mips1: the Xfer-struct C scores 8970 (59.2%), worse than -O2 -mips2 (2324). The target uses beql branch-likely throughout, which points toward -mips2. The frame is still off: target 0x170 with the arg save at 0x178, ours 0x168 with the save at 0x170. Next step: try the Xfer C under -O2 -mips2 with a 8-byte larger local to move the frame up, and recheck the rec1 type.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797770718.619616,
+  "score_before": 18464,
+  "score_after": 18464
+ },
+ {
+  "function": "func_800B46E4",
+  "text": "No match. Under the function's own profile (-O1 -mips1) every candidate scores worse than the saved best (19987). Under ido-5.3 -O2 -mips2 (try_compiler) the best layout scores 3172 (85.6%): `Xfer x` declared first (rec0 s32 @0, rec1 u16 @4, rec2 u8 @6, rec3 u8 @7, rec4 u8 @8, rec5 s32 @12, buf[0x10]; size 32), then `u8 blk[0x100]` passed where the target uses &sp4C, with no separate sp4C. Remaining mismatch: x is at sp+0x150 vs target 0x14c and blk at 0x50 vs 0x4c, so the frame is 4 bytes too big. Target reads rec2 as lhu 0x152 and rec3 as lbu 0x153, so rec2 may be a u16 overlapping rec3. Next step: under -O2 -mips2, remove one 4-byte local to bring x to 0x14c, then fix the loop-tail regalloc.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797775435.379656,
+  "score_before": 20806,
+  "score_after": 20806,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:dd8e2f481b6dc30c26418d9bb02db922bb774bea935dc058bb0b4ff16252ecbf"
+ },
+ {
+  "function": "func_800B46E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips2 (the profile the neighbours and the target's beql use) the best is 2109 (90.4%). Found so far: Xfer struct is {s32 rec0; u16 rec1; u16 rec2; u8 rec3; u8 rec4; s32 rec5; u8 buf[0x10]} (rec1 is tested for zero before rec0 in the target), and the 0x100-byte block `u8 blk[0x100]` is the target's sp4C slot, passed to func_800B4610 as blk. Remaining: frame is off by 4 bytes (target blk at sp+0x4c and Xfer at sp+0x14c; ours blk at sp+0x50, Xfer at sp+0x150), so the sp3B/sp48 locals need to sit 4 bytes lower. Next step: add or retype a small local below blk so the 0x4c block starts at the target offset, then compare the sp48 (u16, target 0x48) and sp3B (target 0x3b) placements.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797776461.788668,
+  "score_before": 18464,
+  "score_after": 18464
+ },
+ {
+  "function": "func_800B46E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-3, low effort: confirmed the -O2 -mips2 profile reproduces 2109 (90.4%). Two compiles, no improvement: (a) saved C as in handoff; (b) `Xfer x` declared before `u8 blk[0x100]`. Both give the same diff. In (b) the frame shifts by 4 bytes (x at 0x150, blk at 0x50); the target has x at 0x14c and blk at 0x4c, so declaration order is not the only factor.\nNext step: try declaring `u8 blk[0x100]` first with `s8 sp3B` and `u16 sp48` after it, aiming for x at 0x14c; then compare register rows with last_diff.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797880744.239938,
+  "score_before": 18464,
+  "score_after": 18464
+ },
+ {
+  "function": "func_800B46E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-3, low effort, one compile. Under ido-5.3 -O2 -mips2 the saved C from the previous handoff scores 2109 (90.4%), not a match. Remaining diff is stack layout: target has x (Xfer) at sp 0x14c (rec1 at 0x150, rec2 at 0x152, rec3 at 0x153, rec4 at 0x154); my C puts x at 0x50. Also 3 extra and 3 missing instructions from the rec2 reload pattern (target re-loads rec2 via lhu 0x152 in several places). Next step: declare `u8 blk[0x100]` first, then `Xfer x`, then `s8 sp3B`, `u16 sp48`, and check whether x lands at 0x14c; then make each rec2 test reload x.rec2 instead of using the cached sp48.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797891693.958012,
+  "score_before": 18464,
+  "score_after": 18464
+ },
+ {
+  "function": "func_800B46E4",
+  "text": "Not matched. Best under the function's own -O1 profile is the saved 18464/19987 candidate; under -O2 -mips2 the best is 2109-2116 (not a match). Stack layout is the blocker: target frame is 0x170, with blk[0x100] at 0x4c, x at 0x14c, sp3B at 0x3b, sp48 at 0x48. Declaration-order variants of the saved C both score 2116 (33 regalloc / 11 stack / 12 operand diffs). The pointer variant (px = &x) scores 3116 under -O2 and 26646 under the own -O1 profile (0x160 frame, extra spills), so it does not help. Target reads arg0+0x65 and +0x64 as lbu (u8). Next step: keep the -O2 declaration-order C, tune the frame so the total is 0x170 with x at 0x14c, and only then revisit field reloads.\nido-5.3 -O2 -mips2: (a) saved C with x before blk; (b) sp3B/sp48 before blk then x; (c) Xfer *px=&x pointer variant, under -O2 and the own -O1 profile.\n(a),(b) score 2116 in -O2; (c) scores 3116 in -O2 and 26646 in -O1, with extra spills and a 0x160 frame.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797892743.2996202,
+  "score_before": 20806,
+  "score_after": 20806,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:dd8e2f481b6dc30c26418d9bb02db922bb774bea935dc058bb0b4ff16252ecbf"
+ },
+ {
+  "function": "func_800B46E4",
+  "text": "claude-haiku-5-5-3, low effort. Tried the handoff step (blk[0x100] first, then s8 sp3B, u16 sp48, x last) in the clean Xfer-struct C at -O1: revision 5d89aa99a6425d2ccb21 scores 24376, worse than saved best 19987. Frame is 0x158 vs target 0x170; the target keeps arg0 in $s2 and uses beql x7 at 0x15c, which this C does not reproduce. Not matched.\nDeclaration reorder from handoff step: blk[0x100], s8 sp3B, u16 sp48, Xfer x, then temps; arg0 accessed via *(s32*)((s8*)arg0+off)\nScored 24376 (worse than saved best 19987). Frame 0x158 vs target 0x170; first mismatch is the prologue sw $ra/$s3..$s0 block.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797898665.07457,
+  "score_before": 20806,
+  "score_after": 20806,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:dd8e2f481b6dc30c26418d9bb02db922bb774bea935dc058bb0b4ff16252ecbf"
+ },
+ {
+  "function": "func_800B46E4",
+  "text": "claude-haiku-5-5-3, low effort. Under -O2 -mips2 (the profile that reproduces 2109 for the saved C), four declaration orders were compiled with try_compiler. Best is 2088 (90.5%): `s32 sp34; Xfer x; s8 sp3B; u16 sp48; u8 blk[0x100];` (temps after). Frame offsets match there: sp34=0x34, sp3B=0x3b, sp48=0x48, x=0x14c, rec2=0x152. Remaining diffs are register allocation and operand/branch order (regalloc 37, reordered 6, missing 3). Worse orders: blk first (2116); x first (2116); sp34,sp3B,sp48,blk,x (2097). The last compile_and_diff here used the function's own -O1 profile and scored 22656, so the candidate revision f9500d9e013b14632eab is not the best; the saved best under -O1 is 19987. Next step: under -O2 -mips2 with the 2088 C, permute the temp declarations (temp_v0, var_s0, var_s3, var_s1) and check last_diff for the lhu/lbu $t* register rows.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797899771.061372,
+  "score_before": 20806,
+  "score_after": 20806,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:dd8e2f481b6dc30c26418d9bb02db922bb774bea935dc058bb0b4ff16252ecbf"
+ },
+ {
+  "function": "func_800B46E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile taken this session. Carried over from prior handoffs: under ido-5.3 -O2 -mips2 the best is 2088 (declaration order s32 sp34; Xfer x; s8 sp3B; u16 sp48; u8 blk[0x100]), and frame offsets then match. Remaining diffs are register allocation and branch order. Next step: under -O2 -mips2, try the x.rec5/var_s0 index expression as a separate s32 local to fix the operand order at the loop head.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797900860.493354,
+  "score_before": 18464,
+  "score_after": 18464
+ },
+ {
+  "function": "func_800B46E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips2 (the profile neighbours suggest), the notes' C scores 1943 (91.2%). Trial: moving blk before sp3B/sp48 and x last (try_compiler) scored 1971, worse. The frame is aligned for x at 0x14c, but sp3B lands at 0x4b vs target 0x3b, and blk/sp3B order drives the offset. Remaining diffs are register allocation and branch order (x.rec2 loads, var_s1 pointer). Next step: under -O2 -mips2, keep the 1943 declaration order (sp34; Xfer x; blk; sp3B; sp48) and try a single-slot change to get sp3B to 0x3b.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797929081.992349,
+  "score_before": 18464,
+  "score_after": 18464
+ },
+ {
+  "function": "func_800B46E4",
+  "text": "Profile probe: this saved C scores 1943 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), 19987 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1797943803.802358,
+  "score_before": 19987,
+  "score_after": 1943
+ },
+ {
+  "function": "func_800B46E4",
+  "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 4470 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul against 19987 under its own settings, so func_800B46E4 now builds with it (this function only; score 4470). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "permuter-12884903238",
+  "created_at": 1797949473.2857878,
+  "score_before": 19987,
+  "score_after": 4470
  }
 ]
