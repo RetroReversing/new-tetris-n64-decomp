@@ -115912,6 +115912,92 @@
    "vram": 2148167240,
    "unit": "local_source_12884903054",
    "mode": "rom"
+  },
+  "func_8003E68C": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "83fff25e82181a6993f28c91b9eeb8430396838b"
+   },
+   "symbols_sha256": "5f17e266dd65383bdd9571e95184ce62d631e47cb180780b102d701696718101",
+   "recorded_at": 1797962727.648407,
+   "attempt_id": 12884957162,
+   "source_sha256": "41438210dae5df663299eb467489ab2d54654a0ecc20bbd7aeaa1fc12487508d",
+   "header_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa",
+   "context_version": 418,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O1",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "2b59e1c633fcfbfeed32867335b3aa65d29ecb9c831d083121b02a84b92db78d",
+    "install_sha256": "5ea70e77f87b16375b5cc08c3b0626a0d784a6402fe28fe15af1e7ae2dbb8723",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O1",
+      "-mips1",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "83fff25e82181a6993f28c91b9eeb8430396838b",
+     "game_code": "NRIE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Volumes/Data/Toolchains/decompnet/ido-5.3/cc",
+     "-c",
+     "-O1",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa"
+   },
+   "target_sha256": "ab127a5bf3c287d197725d303cb4c55c4a15a7bd8bef4b3cc3947504519b2c5e",
+   "relocations_sha256": "9fb6d74e08930a6e44689b7cafd5a7239bf92ecef45e2157e7d59e7e0f674b8f",
+   "vram": 2147739276,
+   "unit": "main",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -117262,7 +117348,8 @@
   "6bedfd52461bb8bd07553e747d578acb2edabc713e28473cd85f17b8ecf8eca2": "typedef struct { f32 m[4][4]; } GMtx;\ntypedef struct { s16 vscale[4]; s16 vtrans[4]; } GVp;\ntypedef struct { u8 pad[0x20]; } GLight;\ntypedef struct { u8 pad[0x188]; } GGeom;\ntypedef struct { s16 type; u8 kind; u8 state; s32 unk4; s32 unk8; GGeom *geom; f32 f[12]; } GNode;\ntypedef struct { s32 id; s32 unk4; f32 unk8; f32 unkC; f32 unk10; f32 unk14; GLight *light; } GItem;\ntypedef struct { s32 id; s32 unk4; u8 pad8[8]; f32 unk10; f32 unk14; f32 unk18; f32 unk1C; f32 unk20; f32 unk24; GVp *vp; void *mtx; } GCam;\ntypedef struct { s32 id; s32 unk4; void *mem; u8 padC[4]; s32 unk10; s32 unk14; s32 unk18; s32 unk1C; u8 pad20[4]; s32 unk24; GNode *nodes; s32 unk2C; u8 pad30[4]; GCam *cam; GItem **items; u8 pad3C[12]; s32 unk48; } GWorld;\ntypedef struct { s32 id; u8 unk4; u8 unk5; s16 unk6; GWorld *world; GMtx m0; GMtx m1; u8 pad8C[0x144]; s32 unk1D0; u8 unk1D4; u8 unk1D5; u8 unk1D6; u8 unk1D7; s32 unk1D8; s32 unk1DC; u8 pad1E0[8]; } GScene;\nvoid *func_8007E03C(s32);\nvoid guMtxIdentF(void *);\nextern f32 D_800E1170;\n\nvoid *func_800AC9C0(void) {\n    s32 size;\n    s32 i;\n    s32 j;\n    void *mem;\n    GScene *scene;\n    GWorld *world;\n    GNode *node;\n    GCam *cam;\n    GItem *item;\n    GItem **items;\n    GVp *vp;\n    GMtx *mtx;\n    GLight *light;\n    GGeom *geom;\n    u8 *p;\n\n    size = 0;\n    size += 2 * sizeof(GMtx);\n    size += 8 * sizeof(GLight);\n    size += 2 * sizeof(GVp);\n    size += sizeof(GScene);\n    size += sizeof(GWorld);\n    size += 9 * sizeof(GNode);\n    size += sizeof(GCam);\n    size += 8 * sizeof(GItem);\n    size += 8 * sizeof(GItem *);\n    size += 9 * sizeof(GGeom);\n    p = func_8007E03C(size);\n    if (p == NULL) {\n        return NULL;\n    }\n    mem = p;\n    mtx = (GMtx *) p;\n    p += 2 * sizeof(GMtx);\n    light = (GLight *) p;\n    p += 8 * sizeof(GLight);\n    vp = (GVp *) p;\n    p += 2 * sizeof(GVp);\n    scene = (GScene *) p;\n    p += sizeof(GScene);\n    world = (GWorld *) p;\n    p += sizeof(GWorld);\n    node = (GNode *) p;\n    p += 9 * sizeof(GNode);\n    cam = (GCam *) p;\n    p += sizeof(GCam);\n    item = (GItem *) p;\n    p += 8 * sizeof(GItem);\n    items = (GItem **) p;\n    p += 8 * sizeof(GItem *);\n    geom = (GGeom *) p;\n    p += 9 * sizeof(GGeom);\n\n    scene->id = 0x818;\n    scene->unk4 = 0;\n    scene->unk5 = 0;\n    scene->unk6 = 1;\n    scene->world = world;\n    guMtxIdentF(&scene->m0);\n    guMtxIdentF(&scene->m1);\n    scene->unk1D4 = 0;\n    scene->unk1D5 = 0;\n    scene->unk1D6 = 0;\n    scene->unk1D7 = 1;\n    scene->unk1D8 = 800;\n    scene->unk1DC = 1000;\n    scene->unk1D0 = 0;\n\n    world->id = -1;\n    world->unk4 = 0;\n    world->mem = mem;\n    world->unk10 = 2;\n    world->unk14 = 1;\n    world->unk1C = 0;\n    world->unk18 = 0;\n    world->unk24 = 0;\n    world->nodes = node;\n    world->unk2C = 0;\n    world->cam = cam;\n    world->items = items;\n    world->unk48 = 0;\n\n    node->type = 0x100;\n    node->kind = 1;\n    node->state = 0;\n    node->unk8 = 0;\n    node->unk4 = 0;\n    node->geom = geom;\n    for (i = 0; i < 6; i++) { node->f[i] = 0.0f; }\n    for (; i < 9; i++) { node->f[i] = 1.0f; }\n    node++;\n    geom++;\n\n    cam->id = -1;\n    cam->unk4 = 0;\n    cam->unk10 = 0.0f;\n    cam->unk14 = 45.0f;\n    cam->unk18 = 1.0f;\n    cam->unk1C = 4096.0f;\n    cam->unk20 = 1.0f;\n    cam->unk24 = D_800E1170;\n    cam->vp = vp;\n    cam->mtx = mtx;\n    for (i = 0; i < 2; i++) {\n        cam->vp[i].vscale[0] = 800;\n        cam->vp[i].vscale[1] = 600;\n        cam->vp[i].vscale[2] = 0x3FF;\n        cam->vp[i].vscale[3] = 0;\n        cam->vp[i].vtrans[0] = 800;\n        cam->vp[i].vtrans[1] = 600;\n        cam->vp[i].vtrans[2] = 0;\n        cam->vp[i].vtrans[3] = 0;\n    }\n    for (i = 8; i != 0; i--, node++, item++, items++, geom++, light++) {\n        *items = item;\n        item->id = -1;\n        item->unk4 = 0;\n        item->unk8 = 0.75f;\n        item->unkC = 0.75f;\n        item->unk10 = 0.75f;\n        item->unk14 = 0.75f;\n        item->light = light;\n        node->type = 0x100;\n        node->kind = 3;\n        node->state = 0;\n        node->geom = geom;\n        node->unk8 = 0;\n        node->unk4 = 0;\n        for (j = 0; j < 9; j++) { node->f[j] = 0.0f; }\n    }\n    return scene;\n}\n",
   "912cb93140e6d6b36ddd812ae547543a593356161476a46b232e197980c0028a": "typedef struct { u32 w0, w1; } GfxW;\ntypedef struct { s32 pad[4]; GfxW *dl; u8 *tex; } TexRec;\nextern TexRec D_800D91A0;\nextern u8 D_800D91A8[];\nextern GfxW D_800D91B8[];\nextern u8 D_8012CB80[];\n\nvoid func_800B2D60(void) {\n    u8 *p; GfxW *g;\n    s32 i, j; f32 r, x, v, y, t;\n    p = D_8012CB80;\n    for (i = 0; i < 16; i++) {\n        x = (f32)(i * 2 - 16) / (f32)16;\n        for (j = 0; j < 16; j++, p++) {\n            y = (f32)(j * 2 - 16) / (f32)16; v = 1.0 - (y * y + x * x);if (v < 0.0) { v = 0.0f; }*p = v * 255.0;\n        }\n    }\n    D_800D91A0.tex = D_8012CB80;\n    D_800D91A0.dl = D_800D91B8;\n    g = D_800D91B8;\n    { GfxW *_g = g++; _g->w0 = 0xFD900000; _g->w1 = (D_8012CB80 - D_800D91A8) + 0x0B000000; } { GfxW *_g = g++; _g->w0 = 0xF5900000; _g->w1 = 0x07010040; } { GfxW *_g = g++; _g->w0 = 0xE6000000; _g->w1 = 0; } { GfxW *_g = g++; _g->w0 = 0xF3000000; _g->w1 = 0x0707F400; } { GfxW *_g = g++; _g->w0 = 0xE7000000; _g->w1 = 0; } { GfxW *_g = g++; _g->w0 = 0xF5880400; _g->w1 = 0x10040; } { GfxW *_g = g++; _g->w0 = 0xF2000000; _g->w1 = 0x3C03C; }\n}\n",
   "bc72c2b65570ece0f398e7f57c59c3304fd6bfc37c32920842dd73413cce0c60": "typedef struct { u32 w0; u32 w1; } GfxW;\ntypedef struct { u8 pad0[0xF]; u8 mF; u8 pad10[4]; s32 m14; } Rec_arg2;\ns32 func_800B1B64(s32 arg0);\nextern u16 D_800D9190;\nextern s32 D_800D9194;\n#define _SHIFTL(v, s, w) ((u32) (((u32) (v) & ((0x01 << (w)) - 1)) << (s)))\n#define CMD(pkt, a, b) { GfxW *_g = (GfxW *) (pkt); _g->w0 = (a); _g->w1 = (u32) (b); }\n#define SETTILE0(fmt, siz, line) (_SHIFTL(0xF5, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL(line, 9, 9))\n#define TEXRECT(pkt, xl, yl, xh, yh, dsdx, dtdy) { GfxW *_g = (GfxW *) (pkt); \\\n    _g->w0 = (_SHIFTL(0xE4, 24, 8) | _SHIFTL(xh, 12, 12) | _SHIFTL(yh, 0, 12)); \\\n    _g->w1 = (_SHIFTL(0, 24, 3) | _SHIFTL(xl, 12, 12) | _SHIFTL(yl, 0, 12)); \\\n    CMD(pkt, _SHIFTL(0xE1, 24, 8), 0) \\\n    CMD(pkt, _SHIFTL(0xF1, 24, 8), (_SHIFTL(dsdx, 16, 16) | _SHIFTL(dtdy, 0, 16))) }\n\nvoid func_800B2810(GfxW **arg0, s32 arg1, Rec_arg2 *arg2, u16 arg3, u16 arg4,\n                   f32 arg5, f32 arg6, u16 arg7, u16 arg8,\n                   u8 arg9, u8 arg10, u8 arg11, u8 arg12) {\n    GfxW *p = *arg0;\n    GfxW **list;\n    u16 w;\n    u16 h;\n    u16 dsdx;\n    u16 dtdy;\n    u16 size;\n    u16 line;\n    Rec_arg2 *q;\n    q = arg2;\n    list = arg0;\n    w = (u32) arg3 * arg5;\n    h = (u32) arg4 * arg6;\n    dsdx = 1024.0f / arg5;\n    dtdy = 1024.0f / arg6;\n    size = arg3 * arg4 * 2;\n    line = arg3 * 16 / 64;\n    CMD(p++, _SHIFTL(0xE7, 24, 8), 0)\n    CMD(p++, _SHIFTL(0xFA, 24, 8), _SHIFTL(arg9, 24, 8) | _SHIFTL(arg10, 16, 8) | _SHIFTL(arg11, 8, 8) | _SHIFTL(arg12, 0, 8))\n    CMD(p++, _SHIFTL(0xDE, 24, 8), func_800B1B64(D_800D9190))\n    CMD(p++, _SHIFTL(0xFD, 24, 8) | _SHIFTL(D_800D9194, 21, 3) | _SHIFTL(2, 19, 2) | _SHIFTL(size - 1, 0, 12), q->m14)\n    CMD(p++, SETTILE0(D_800D9194, 2, line), 0)\n    CMD(p++, _SHIFTL(0xE6, 24, 8), 0)\n    CMD(p++, _SHIFTL(0xF3, 24, 8), _SHIFTL((size < 0x7FF ? size : 0x7FF), 12, 12))\n    CMD(p++, _SHIFTL(0xE7, 24, 8), 0)\n    CMD(p++, SETTILE0(D_800D9194, 2, line), _SHIFTL(q->mF, 14, 4) | _SHIFTL(q->mF, 4, 4))\n    CMD(p++, _SHIFTL(0xF2, 24, 8), _SHIFTL(arg3 - 1, 12, 12) | _SHIFTL(arg4 - 1, 0, 12))\n    CMD(p++, 0xD7000002, 0x80008000)\n    TEXRECT(p++, arg7 * 4, arg8 * 4, (arg7 + w) * 4, (arg8 + h) * 4, dsdx, dtdy)\n    *list = p;\n}\n",
-  "6d338a90a26ef14fa0cd708aad733c04924dbc426bf0a273f872542164b8ca31": "typedef struct {\n    s16 time;\n    s16 mask;\n    f32 *data;\n} AnimKey;\n\ntypedef struct {\n    s32 mode;\n    s16 length;\n    s16 time;\n    AnimKey *key;\n    AnimKey *keys;\n    f32 *values;\n} AnimChannel;\n\ntypedef struct {\n    u8 pad[0x18];\n    s32 count;\n    AnimChannel *channels;\n} AnimSet;\n\nvoid func_800A6AC8(AnimChannel *);\n\nvoid func_800A6E48(AnimSet *arg0) {\n    s32 count;\n    AnimChannel *chan;\n    AnimKey *key;\n    s32 mask;\n    s32 n;\n    f32 *src;\n    f32 *dst;\n\n    count = arg0->count;\n    chan = arg0->channels;\n    while (count != 0) {\n        if (chan->time == chan->length) {\n            switch (chan->mode) {\n                case 0:\n                    func_800A6AC8(chan);\n                    break;\n                case 1:\n                    func_800A6AC8(chan);\n                    break;\n                case 2:\n                    func_800A6AC8(chan);\n                    break;\n            }\n        } else {\n            n = 4;\n            key = chan->key;\n            if (chan->time == key[1].time) {\n                key++;\n                chan->key = key;\n                dst = chan->values;\n                src = key->data;\n                mask = key->mask;\n                do {\n                    if (mask & 1) {\n                        break;\n                    }\n                    n--;\n                    dst++;\n                    mask >>= 1;\n                } while (n != 0);\n                while (n != 0) {\n                    if (mask & 1) {\n                        *dst = *src++;\n                    } else {\n                        *dst = 0.0f;\n                    }\n                    dst++;\n                    mask >>= 1;\n                    n--;\n                }\n            }\n            key = chan->key;\n            mask = key->mask;\n            dst = chan->values;\n            src = dst + 1;\n            if (mask & 2) {\n                *dst += *src;\n                dst++;\n                src++;\n                if (mask & 4) {\n                    *dst += *src;\n                    dst++;\n                    src++;\n                    if (mask & 8) {\n                        *dst += *src;\n                    }\n                }\n            }\n            chan->time++;\n        }\n        count--;\n        chan++;\n    }\n}\n"
+  "6d338a90a26ef14fa0cd708aad733c04924dbc426bf0a273f872542164b8ca31": "typedef struct {\n    s16 time;\n    s16 mask;\n    f32 *data;\n} AnimKey;\n\ntypedef struct {\n    s32 mode;\n    s16 length;\n    s16 time;\n    AnimKey *key;\n    AnimKey *keys;\n    f32 *values;\n} AnimChannel;\n\ntypedef struct {\n    u8 pad[0x18];\n    s32 count;\n    AnimChannel *channels;\n} AnimSet;\n\nvoid func_800A6AC8(AnimChannel *);\n\nvoid func_800A6E48(AnimSet *arg0) {\n    s32 count;\n    AnimChannel *chan;\n    AnimKey *key;\n    s32 mask;\n    s32 n;\n    f32 *src;\n    f32 *dst;\n\n    count = arg0->count;\n    chan = arg0->channels;\n    while (count != 0) {\n        if (chan->time == chan->length) {\n            switch (chan->mode) {\n                case 0:\n                    func_800A6AC8(chan);\n                    break;\n                case 1:\n                    func_800A6AC8(chan);\n                    break;\n                case 2:\n                    func_800A6AC8(chan);\n                    break;\n            }\n        } else {\n            n = 4;\n            key = chan->key;\n            if (chan->time == key[1].time) {\n                key++;\n                chan->key = key;\n                dst = chan->values;\n                src = key->data;\n                mask = key->mask;\n                do {\n                    if (mask & 1) {\n                        break;\n                    }\n                    n--;\n                    dst++;\n                    mask >>= 1;\n                } while (n != 0);\n                while (n != 0) {\n                    if (mask & 1) {\n                        *dst = *src++;\n                    } else {\n                        *dst = 0.0f;\n                    }\n                    dst++;\n                    mask >>= 1;\n                    n--;\n                }\n            }\n            key = chan->key;\n            mask = key->mask;\n            dst = chan->values;\n            src = dst + 1;\n            if (mask & 2) {\n                *dst += *src;\n                dst++;\n                src++;\n                if (mask & 4) {\n                    *dst += *src;\n                    dst++;\n                    src++;\n                    if (mask & 8) {\n                        *dst += *src;\n                    }\n                }\n            }\n            chan->time++;\n        }\n        count--;\n        chan++;\n    }\n}\n",
+  "41438210dae5df663299eb467489ab2d54654a0ecc20bbd7aeaa1fc12487508d": "typedef struct { u8 x, y, z; } AiPos;\ntypedef struct { u8 pad[0x78]; u8 bits; u8 rest[0xA28 - 0x79]; } AiPlayer;\nextern u8 D_800C55B0[];\ntypedef struct { AiPos e[200]; } AiBoard; extern AiBoard *D_800E1F30;\nextern u8 *D_8011FB70;\nextern AiPlayer *D_8011FB80;\nu8 func_8003F300();\ns32 func_8003F4F4();\ns32 func_800413C0();\ns32 func_8004191C();\ns32 func_8004199C();\ns32 func_80041B48();\ns32 func_80067DD8();\ns32 func_8003E68C(AiPos *arg0, u8 arg1, u8 arg2, u8 arg3, s16 *arg4, u8 arg5)\n{\n  register u8 i;\n  register u8 saved;\n  register u8 shape;\n  register u8 x;\n  register u8 rot;\n  register u8 j;\n  register u8 *cell;\n  u8 sp58[4];\n  u8 sp57;\n  u8 sp56;\n  u8 sp55;\n  u8 sp54;\n  s8 sp44[16];\n  if (arg2 != 3)\n  {\n    return 1;\n  }\n  for (i = 0; i < 4; i++)\n  {\n    sp58[i] = 1 << D_8011FB80[i].bits;\n  }\n  saved = D_8011FB70[0x13];\n  for (shape = 0; shape < 7; shape++)\n  {\n    for (i = 0; i < 5; i++)\n    {\n      if (D_800C55B0[i] == (arg3 | shape))\n      {\n        break;\n      }\n    }\n    if (i == 5)\n    {\n      for (i = 0; i < 0x13; i++)\n      {\n        if (D_800C55B0[i] & (arg3 | shape))\n        {\n          break;\n        }\n      }\n    }\n    if (i != 0x13)\n    {\n      func_80067DD8(shape);\n      for (x = arg0->x; x < arg0->x + 4; x++)\n      {\n        for (rot = 0; rot < 4; rot++)\n        {\n          sp57 = arg0->y + 3;\n          while ((func_8004199C(x, &sp57, rot, arg5) != 0) && (sp57 >= arg0->y))\n          {\n            func_800413C0(x, sp57, rot, 8);\n            if ((func_80041B48(arg0->x, arg0->y, &sp56, &sp55, &sp54) != 0) && (sp56 == arg1) && (arg2 != sp55) && (arg3 != sp54))\n            {\n              for (j = 0; j < 4; j++)\n              {\n                for (i = 0; i < 4; i++)\n                {\n                  sp44[(i * 4) + j] = 0;\n                }\n              }\n              if (!(func_8003F300(sp44, arg0->x, arg0->y, arg0->x, arg0->y) % 4))\n              {\n                for (j = 0; j < 4; j++)\n                {\n                  for (i = 0; i < 4; i++)\n                  {\n                    cell = (u8 *) &D_800E1F30->e[(i + arg0->x) + (j + arg0->y) * 10];\n                    if (cell[0] == 7)\n                    {\n                      sp44[(i * 4) + j] = -1;\n                    }\n                    else\n                    {\n                      sp44[(i * 4) + j] = cell[1];\n                    }\n                  }\n                }\n                if (sp56 == 0)\n                {\n                  for (i = 0; i < 5; i++)\n                  {\n                    if ((func_8003F4F4(sp44, 0, sp54, i) != 0) && (func_8003E68C(arg0, sp56, sp55, sp54, arg4, arg5) != 0))\n                    {\n                      for (j = 0; j < 4; j++)\n                      {\n                        if (sp58[j] == shape)\n                        {\n                          *arg4 += 0x14;\n                          break;\n                        }\n                      }\n                      func_800413C0(x, sp57, rot, 7);\n                      func_80067DD8(saved);\n                      return 1;\n                    }\n                  }\n                }\n                for (i = 0; i < 0x13; i++)\n                {\n                  if ((func_8003F4F4(sp44, 1, sp54, i) != 0) && (func_8003E68C(arg0, sp56, sp55, sp54, arg4, arg5) != 0))\n                  {\n                    for (j = 0; j < 4; j++)\n                    {\n                      if (sp58[j] == shape)\n                      {\n                        *arg4 += 0x14;\n                        break;\n                      }\n                    }\n                    func_800413C0(x, sp57, rot, 7);\n                    func_80067DD8(saved);\n                    return 1;\n                  }\n                }\n              }\n            }\n            func_800413C0(x, sp57, rot, 7);\n            if ((sp57 == 0) || (func_8004191C(x, sp57) != 0))\n            {\n              break;\n            }\n            sp57--;\n          }\n        }\n      }\n    }\n  }\n  *arg4 = 0;\n  func_80067DD8(saved);\n  return 0;\n}\n"
  },
  "headers": {
   "3213dd259bd854e8eb284193b287a40631e9c629859488795d49588082380d8b": "/* context.h for NEWTETRIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
