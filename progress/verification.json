@@ -114272,6 +114272,92 @@
    "vram": 2148158704,
    "unit": "local_source_12884903021",
    "mode": "rom"
+  },
+  "func_800BFD40": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "83fff25e82181a6993f28c91b9eeb8430396838b"
+   },
+   "symbols_sha256": "5f17e266dd65383bdd9571e95184ce62d631e47cb180780b102d701696718101",
+   "recorded_at": 1797955999.405854,
+   "attempt_id": 12884957137,
+   "source_sha256": "91f13064ede2e69a39853fb3946dfc28ea112ddafef5f230e4dc19d7b4a066ee",
+   "header_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa",
+   "context_version": 495,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "2b59e1c633fcfbfeed32867335b3aa65d29ecb9c831d083121b02a84b92db78d",
+    "install_sha256": "5ea70e77f87b16375b5cc08c3b0626a0d784a6402fe28fe15af1e7ae2dbb8723",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips2",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "83fff25e82181a6993f28c91b9eeb8430396838b",
+     "game_code": "NRIE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Volumes/Data/Toolchains/decompnet/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_12884903435",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa"
+   },
+   "target_sha256": "608b07e6bf9af6ba1d0a64584ceb6238b185de0baf266855a67c76c9f952c994",
+   "relocations_sha256": "a30ace479917e88461763458d4bbbdfd6a43ea7a5d20f264f754d3e4e2c4fd42",
+   "vram": 2148269376,
+   "unit": "local_source_12884903435",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -115603,7 +115689,8 @@
   "2b3bd3dced15e4a9ccb1797f1f486e29a825ff447023d7481177c70284e621bb": "typedef struct { s16 type; s16 comp; s32 unk4; s32 size; s32 offset; } AssetInfo;\ntypedef struct { s32 count; void *data; } AssetSlot;\ntypedef struct { s32 count; s32 unk4; } AssetHead;\ntypedef void (*AssetFn)(void *);\nextern AssetSlot *D_800D7B00;\nextern s32 D_800D7B04;\nextern AssetFn D_800D7B08[];\nextern AssetFn D_800D7B3C[];\nextern s32 D_800D7B70[];\nextern s32 D_80129600;\nextern s32 D_80129604;\nextern s32 D_80129608;\nvoid *func_8007E03C(s32);\ns32 func_800A9F9C(s32, s32, s32, s32, s32);\nvoid func_800ABFF0(s32, s32, s32);\n\nvoid *func_800AA14C(s32 arg0) {\n    s32 pad[2];\n    AssetInfo info;\n    u8 *ptr;\n    s32 src;\n    s32 dst;\n\n    if ((arg0 < 0) || (arg0 >= D_80129608)) {\n        return NULL;\n    }\n    func_800ABFF0(D_80129600 + arg0 * 16 + 8, (s32) &info, 0x10);\n    if (D_800D7B04 != 0) {\n        ptr = func_8007E03C(D_800D7B70[info.type] + info.size);\n        src = D_80129604 + info.offset;\n func_800A9F9C(src, info.unk4, (s32) (ptr + D_800D7B70[info.type]), info.size, info.comp);\n        if (D_800D7B08[info.type] != NULL) {\n            D_800D7B08[info.type](ptr);\n        }\n        if (D_800D7B3C[info.type] != NULL) {\n            D_800D7B3C[info.type](ptr);\n        }\n        ((AssetHead *) ptr)->count = -1;\n        ((AssetHead *) ptr)->unk4 = 0;\n        D_800D7B00[arg0].data = ptr;\n        return ptr;\n    }\n    if (D_800D7B00[arg0].count != 0) {\n        D_800D7B00[arg0].count++;\n        if (D_800D7B3C[info.type] != NULL) {\n            D_800D7B3C[info.type](ptr);\n        }\n        return D_800D7B00[arg0].data;\n    }\n    ptr = func_8007E03C(D_800D7B70[info.type] + info.size);\n    src = D_80129604 + info.offset;\n func_800A9F9C(src, info.unk4, (s32) (ptr + D_800D7B70[info.type]), info.size, info.comp);\n    if (D_800D7B08[info.type] != NULL) {\n        D_800D7B08[info.type](ptr);\n    }\n    if (D_800D7B3C[info.type] != NULL) {\n        D_800D7B3C[info.type](ptr);\n    }\n    ((AssetHead *) ptr)->count = arg0;\n    ((AssetHead *) ptr)->unk4 = 0;\n    D_800D7B00[arg0].count = 1;\n    D_800D7B00[arg0].data = ptr;\n    return ptr;\n}\n",
   "a5d740984726a84c24606eb77992eba0400807f97df8ea404f5c21dd923c269d": "typedef struct {\n    s32 status;\n    s32 mq;\n    s32 channel;\n    u8 id[32];\n    u8 label[32];\n    s32 version;\n    s32 dir_size;\n    s32 inode_table;\n    s32 minode_table;\n    s32 dir_table;\n    s32 inode_start_page;\n    u8 banks;\n    u8 activebank;\n} Pfs;\n\ntypedef union {\n    struct {\n        u8 bank;\n        u8 page;\n    } inode_t;\n    u16 ipage;\n} InodeUnit;\n\ntypedef struct {\n    InodeUnit inode_page[128];\n} Inode;\n\ntypedef struct {\n    u32 game_code;\n    u16 company_code;\n    InodeUnit start_page;\n    u8 status;\n    s8 reserved;\n    u16 data_sum;\n    u8 ext_name[4];\n    u8 game_name[16];\n} Dir;\n\ntypedef struct {\n    u32 file_size;\n    u32 game_code;\n    u16 company_code;\n    char ext_name[4];\n    char game_name[16];\n} PfsState;\n\ns32 __osCheckId(Pfs *);\ns32 __osContRamRead(s32, s32, u16, u8 *);\ns32 __osPfsRWInode(Pfs *, Inode *, u8, u8);\ns32 __osPfsSelectBank(Pfs *, u8);\nvoid bcopy(void *, void *, s32);\n\ns32 func_800B5420(Pfs *pfs, s32 file_no, PfsState *state) {\n    s32 ret;\n    s32 pages;\n    Inode inode;\n    Dir dir;\n    InodeUnit next_page;\n    u8 bank;\n\n    if (file_no >= pfs->dir_size || file_no < 0) return 5;\n    if (!(pfs->status & 1)) return 5;\n    if ((ret = __osCheckId(pfs)) != 0) return ret;\n    if (pfs->activebank != 0) {\n        if ((ret = __osPfsSelectBank(pfs, 0)) != 0) return ret;\n    }\n    if ((ret = __osContRamRead(pfs->mq, pfs->channel, pfs->dir_table + file_no, (u8 *)&dir)) != 0) return ret;\n    if (dir.company_code == 0 || dir.game_code == 0) return 5;\n    next_page = dir.start_page;\n    pages = 0;\n    bank = 255;\n    for (;;) {\n        if (next_page.ipage < pfs->inode_start_page) break;\n        if (next_page.inode_t.bank != bank) {\n            bank = next_page.inode_t.bank;\n            if ((ret = __osPfsRWInode(pfs, &inode, 0, bank)) != 0) return ret;\n        }\n        pages++;\n        next_page = inode.inode_page[next_page.inode_t.page];\n    }\n    if (next_page.ipage != 1) return 3;\n    state->file_size = pages * 32 * 8;\n    state->company_code = dir.company_code;\n    state->game_code = dir.game_code;\n    bcopy(dir.game_name, state->game_name, 16);\n    bcopy(dir.ext_name, state->ext_name, 4);\n    return 0;\n}\n",
   "90ab626ceafaa352d6be9932ebe4b43c834a679a0fcf1ac7317759797346ecd6": "typedef struct {f32 m00;f32 m01;f32 m02;f32 m03;f32 m10;f32 m11;f32 m12;f32 m13;f32 m20;f32 m21;f32 m22;f32 m23;f32 m30;f32 m31;f32 m32;f32 m33;} M44;\nvoid func_800AE880(M44 *m, M44 *o) {\n    f32 a;\n    f32 b;\n    f32 c;\n\n    a = m->m00 * m->m00 + m->m01 * m->m01 + m->m02 * m->m02;\n    b = m->m10 * m->m10 + m->m11 * m->m11 + m->m12 * m->m12;\n    c = m->m20 * m->m20 + m->m21 * m->m21 + m->m22 * m->m22;\n    a = 1.0 / a;\n    b = 1.0 / b;\n    c = 1.0 / c;\n    o->m00 = m->m00 * a;\n    o->m10 = m->m01 * a;\n    o->m20 = m->m02 * a;\n    o->m01 = m->m10 * b;\n    o->m11 = m->m11 * b;\n    o->m21 = m->m12 * b;\n    o->m02 = m->m20 * c;\n    o->m12 = m->m21 * c;\n    o->m22 = m->m22 * c;\n    o->m30 = -o->m00 * m->m30 - o->m10 * m->m31 - o->m20 * m->m32;\n    o->m31 = -o->m01 * m->m30 - o->m11 * m->m31 - o->m21 * m->m32;\n    o->m32 = -o->m02 * m->m30 - o->m12 * m->m31 - o->m22 * m->m32;\n    o->m03 = 0.0f;\n    o->m13 = 0.0f;\n    o->m23 = 0.0f;\n    o->m33 = 1.0f;\n}\n",
-  "5241ef91ecc97c875a1846a1b3654e1855148c0a827a2bcda69058ee66d9d79b": "f32 func_800B7B40(f32);\nf32 func_800B81D0(f32);\nextern f64 D_800E09C8;\ntypedef struct { u8 pad_0[16]; f32 rx; f32 ry; f32 rz; f32 x; f32 y; f32 z; f32 sx; f32 sy; f32 sz; } SrtRecord;\n\nvoid func_800A4CF0(SrtRecord *arg0, f32 (*arg1)[4]) {\n    f32 a, b, c;\n    f32 ca, cb, cc;\n    f32 sb, sa, sc;\n    f32 sx, sy, sz;\n\n    a = arg0->rx;\n    b = arg0->ry;\n    c = arg0->rz;\n    a *= D_800E09C8;\n    b *= D_800E09C8;\n    c *= D_800E09C8;\n    sb = func_800B7B40(b);\n    cb = func_800B81D0(b);\n    sa = func_800B7B40(a);\n    ca = func_800B81D0(a);\n    sc = func_800B7B40(c);\n    cc = func_800B81D0(c);\n    sx = arg0->sx;\n    sy = arg0->sy;\n    sz = arg0->sz;\n    arg1[0][0] = (ca * cc + sa * sb * sc) * sx;\n    arg1[1][0] = (-ca * sc + sa * sb * cc) * sy;\n    arg1[2][0] = sa * cb * sz;\n    arg1[0][1] = cb * sc * sx;\n    arg1[1][1] = cb * cc * sy;\n    arg1[2][1] = -sb * sz;\n    arg1[0][2] = (-sa * cc + ca * sb * sc) * sx;\n    arg1[1][2] = (sa * sc + ca * sb * cc) * sy;\n    arg1[2][2] = ca * cb * sz;\n    arg1[3][0] = arg0->x;\n    arg1[3][1] = arg0->y;\n    arg1[3][2] = arg0->z;\n    arg1[0][3] = 1.0f;\n    arg1[1][3] = 1.0f;\n    arg1[2][3] = 1.0f;\n    arg1[3][3] = 1.0f;\n}\n"
+  "5241ef91ecc97c875a1846a1b3654e1855148c0a827a2bcda69058ee66d9d79b": "f32 func_800B7B40(f32);\nf32 func_800B81D0(f32);\nextern f64 D_800E09C8;\ntypedef struct { u8 pad_0[16]; f32 rx; f32 ry; f32 rz; f32 x; f32 y; f32 z; f32 sx; f32 sy; f32 sz; } SrtRecord;\n\nvoid func_800A4CF0(SrtRecord *arg0, f32 (*arg1)[4]) {\n    f32 a, b, c;\n    f32 ca, cb, cc;\n    f32 sb, sa, sc;\n    f32 sx, sy, sz;\n\n    a = arg0->rx;\n    b = arg0->ry;\n    c = arg0->rz;\n    a *= D_800E09C8;\n    b *= D_800E09C8;\n    c *= D_800E09C8;\n    sb = func_800B7B40(b);\n    cb = func_800B81D0(b);\n    sa = func_800B7B40(a);\n    ca = func_800B81D0(a);\n    sc = func_800B7B40(c);\n    cc = func_800B81D0(c);\n    sx = arg0->sx;\n    sy = arg0->sy;\n    sz = arg0->sz;\n    arg1[0][0] = (ca * cc + sa * sb * sc) * sx;\n    arg1[1][0] = (-ca * sc + sa * sb * cc) * sy;\n    arg1[2][0] = sa * cb * sz;\n    arg1[0][1] = cb * sc * sx;\n    arg1[1][1] = cb * cc * sy;\n    arg1[2][1] = -sb * sz;\n    arg1[0][2] = (-sa * cc + ca * sb * sc) * sx;\n    arg1[1][2] = (sa * sc + ca * sb * cc) * sy;\n    arg1[2][2] = ca * cb * sz;\n    arg1[3][0] = arg0->x;\n    arg1[3][1] = arg0->y;\n    arg1[3][2] = arg0->z;\n    arg1[0][3] = 1.0f;\n    arg1[1][3] = 1.0f;\n    arg1[2][3] = 1.0f;\n    arg1[3][3] = 1.0f;\n}\n",
+  "91f13064ede2e69a39853fb3946dfc28ea112ddafef5f230e4dc19d7b4a066ee": "typedef struct { u32 ctrl, width, burst, vSync, hSync, leap, hStart, xScale, vCurrent; } ViComRegs;\ntypedef struct { u32 origin, yScale, vStart, vBurst, vIntr; } ViFldRegs;\ntypedef struct { u8 type; ViComRegs comRegs; ViFldRegs fldRegs[2]; } ViMode;\ntypedef struct { f32 factor; u16 offset; u32 scale; } ViScale;\ntypedef struct {\n    u16 state;\n    u16 retraceCount;\n    void *framep;\n    ViMode *modep;\n    u32 control;\n    void *msgq;\n    void *msg;\n    ViScale x;\n    ViScale y;\n} ViCtx;\n\nextern u32 osVirtualToPhysical(void *);\nextern s32 D_800DA84C;\nextern ViCtx *D_800DB340;\nextern ViCtx *D_800DB344;\n\nvoid func_800BFD40(void) {\n    register ViMode *modep;\n    register ViCtx *vc;\n    u32 origin;\n    u32 hStart;\n    u32 vStart;\n    u32 nomValue;\n    s32 field;\n\n    vc = D_800DB344;\n    modep = vc->modep;\n    field = *(volatile u32 *)0xA4400010 & 1;\n    origin = osVirtualToPhysical(vc->framep) + modep->fldRegs[field].origin;\n    if (vc->state & 2) {\n        vc->x.scale |= modep->comRegs.xScale & ~0xFFF;\n    } else {\n        vc->x.scale = modep->comRegs.xScale;\n    }\n    if (vc->state & 4) {\n        nomValue = modep->fldRegs[field].yScale & 0xFFF;\n        vc->y.scale = vc->y.factor * nomValue;\n        vc->y.scale |= modep->fldRegs[field].yScale & ~0xFFF;\n    } else {\n        vc->y.scale = modep->fldRegs[field].yScale;\n    }\n    vStart = modep->fldRegs[field].vStart - (D_800DA84C << 16) + D_800DA84C;\n    hStart = modep->comRegs.hStart;\n    if (vc->state & 0x20) {\n        hStart = 0;\n    }\n    if (vc->state & 0x40) {\n        vc->y.scale = 0;\n        origin = osVirtualToPhysical(vc->framep);\n    }\n    if (vc->state & 0x80) {\n        vc->y.scale = (vc->y.offset << 16) & 0x3FF0000;\n        origin = osVirtualToPhysical(vc->framep);\n    }\n    *(volatile u32 *)0xA4400004 = origin;\n    *(volatile u32 *)0xA4400008 = modep->comRegs.width;\n    *(volatile u32 *)0xA4400014 = modep->comRegs.burst;\n    *(volatile u32 *)0xA4400018 = modep->comRegs.vSync;\n    *(volatile u32 *)0xA440001C = modep->comRegs.hSync;\n    *(volatile u32 *)0xA4400020 = modep->comRegs.leap;\n    *(volatile u32 *)0xA4400024 = hStart;\n    *(volatile u32 *)0xA4400028 = vStart;\n    *(volatile u32 *)0xA440002C = modep->fldRegs[field].vBurst;\n    *(volatile u32 *)0xA440000C = modep->fldRegs[field].vIntr;\n    *(volatile u32 *)0xA4400030 = vc->x.scale;\n    *(volatile u32 *)0xA4400034 = vc->y.scale;\n    *(volatile u32 *)0xA4400000 = vc->control;\n    D_800DB344 = D_800DB340;\n    D_800DB340 = vc;\n    *D_800DB344 = *D_800DB340;\n}\n"
  },
  "headers": {
   "3213dd259bd854e8eb284193b287a40631e9c629859488795d49588082380d8b": "/* context.h for NEWTETRIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
