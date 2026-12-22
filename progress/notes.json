@@ -7458,24 +7458,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:68599093ae98ba2d10d687961177d089d2c177b65c3f8cd6ee1bbfec86b72ee9:733300a702ee95f7cc3aa42a1e737be905ee31371cdd20c59688c9e73ccdfdb0"
  },
  {
-  "function": "func_8004A0A0",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 34; 18 differing rows (2 branch target, 6 operand, 2 reordered, 2 inserted, 6 deleted; advisory).\nTarget: \nCandidate: sw $t2, %lo(D_800CFE3C)($at)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $at, %hi(D_800CFE3C)\n  = addu $t2, $t9, $t1\no T:  | C: sw $t2, %lo(D_800CFE3C)($at)\n  = subu $t7, $t5, $t6\no T: sw $t2, %lo(D_800CFE3C)($at) | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795887268.79851,
-  "score_before": 1255,
-  "score_after": 460,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:68599093ae98ba2d10d687961177d089d2c177b65c3f8cd6ee1bbfec86b72ee9:202bfb09c5425fbd5f6e971db129e2ec7e779dd2572b036445d257dc533ab8cc"
- },
- {
-  "function": "func_8004A0A0",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 34; 6 differing rows (2 reordered, 4 deleted; advisory).\nTarget: \nCandidate: sw $t2, %lo(D_800CFE3C)($at)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $at, %hi(D_800CFE3C)\n  = addu $t2, $t9, $t1\no T:  | C: sw $t2, %lo(D_800CFE3C)($at)\n  = subu $t7, $t5, $t6\no T: sw $t2, %lo(D_800CFE3C)($at) | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest C (revision 2acb15f1564aa30abf1a) scores 460; only 6 diff rows: one reordered `sw $t2, D_800CFE3C` (target places it AFTER `subu $t7,$t5,$t6`, candidate before) and 4 missing trailing `nop`s before the epilogue (target has 6, candidate 2).\n\nEXPLORED (all judged, no improvement over 460):\n- Loop-body variants: operand swap `func_8003ADD0[sp28] + D_800CFE3C` (535), temp sum (749), for-loop (660), while+body-increment (1195), limit temp in body (compile error: scope), volatile cast (1670).\n- u32 vs s32 for D_800CFE3C / sp28, casts: all 460, zero diff change.\n- Switch variants: default/case3/continue/break swaps, for(;;), explicit return, do-while: all 460, zero diff change.\n- search_flags: project flags (-O1) best by far; -g/-O2/-O3 much worse.\n- try_local_repairs families (switch_layout/signedness/declaration_order) and prove_chain (214 children): no improvement.\n- compiler_experiments / try_compiler with alternate IDO versions: tool errors (unsupported here).\n\nKEY OBSERVATION: preceding function func_80049D78 ends with an infinite self-loop `b .L; nop` followed by exactly 4 nops before its epilogue \u2014 same trailing-nop pattern, so it is compiler-generated, not stray data. Target's epilogue is 16-byte aligned; candidate's is too, so the 4 missing nops are NOT simple alignment.\n\nNEXT STEP: Try regenerating with `redraft` using a context where the loop bound `(u32)&D_800C5590 - (u32)func_8003ADD0` is expressed as a pointer difference (`(u8*)&D_800C5590 - (u8*)func_8003ADD0`) or via a named `register` temp, and check whether the sw scheduling and epilogue padding shift. The reorder may require expressing the accumulation with an explicit temp whose lifetime crosses the subu.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795887667.905056,
-  "score_before": 460,
-  "score_after": 460,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:68599093ae98ba2d10d687961177d089d2c177b65c3f8cd6ee1bbfec86b72ee9:202bfb09c5425fbd5f6e971db129e2ec7e779dd2572b036445d257dc533ab8cc"
- },
- {
   "function": "func_8006D728",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest verified C is revision f20a92e1597326c361b1 (score 420). Key wins: (1) declare all four long-lived locals `register` in order u8 temp_s0, s8 temp_s1, s8 temp_s2, s32 var_s3 -> $s0..$s3 and frame prologue/epilogue; (2) first bitmask must be `var_s3 = (var_s3 | 0x80) & 0xFF;` (NOT the m2c-folded `var_s3 = 0x80 & 0xFF;`) to avoid constant folding (939 -> 429); (3) add `volatile s32 scratch;` pad local to grow frame 0x30 -> 0x38 (429 -> 420). Remaining 1 real instruction difference: target has an extra `lw $t8, 0x38($sp)` reloading arg0 right after the `beqz` guard, before the lb/lbu field reads; candidate reuses $t6. This shifts all downstream t-register numbering and branch offsets by 4. Tried without effect: removing `!= 0`, u8*/s8*/s32* param types, local alias pointer, `arg0 = arg0;`, struct-view records, moving pad local, no-prototype callee decls, volatile s32 var_s3. Prototypes that work: s32 func_8006E5E0(s32,s32); void func_80070818(char*,int); extern char *D_8011FCB0; Next step: find a source form that makes IDO reload arg0 after the branch (try a distinct pointer pseudo for the body field reads, e.g. a separate local pointer variable assigned from arg0 and used only there, or split guard/body into different helper expressions). Do NOT use `register` on that pointer or IDO will put it in $s4.",
   "by": "opencode-hy4-flash-free-1",
@@ -9898,15 +9880,6 @@
   "score_before": 100,
   "score_after": 0,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7935dc0e98ef2bc4b83dd154b7d0295c38bb3d40ceea2f21ef143ba3bc81d5c1"
- },
- {
-  "function": "func_8004A0A0",
-  "text": "Best C: plain `for (sp28 = 0; sp28 < (u32)&D_800C5590 - (u32)func_8003ADD0; sp28++)` loop (score 400). Only 4 target-only padding nops remain between the final loop-back `b .L8004A148; sw` and the epilogue (target 120 insns / candidate 116). `compiler_experiments`, `try_compiler` and `compiler_passes` all error in this session (IDO not supported by those tools).\n\nOnly 4 unmapped target-only nops remain (score 400). The large earlier mismatch was the loop guard: replacing `if (n != 0) { do ... while (++i < n); }` with a plain `for (i = 0; i < n; i++)` removed the extra `beqz` and took 460 -> 400. Repeated structural variants of the switch/outer loop and the repair library cannot touch the padding nops.\nfor-loop rotation (460->400), do/while(1) outer loop, while(1), for(;;), continue vs break, explicit default, trailing while(1);, return;, case 0, call_arity/temporary_hoist/field_width local repairs, prove_chain 196 children, IDO flag search; compiler_experiments/try_compiler/compiler_passes fail in this session\nAll source variants produce the identical 116-instruction stream; no change to the 4 target-only padding nops. Score stays 400.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796028235.967285,
-  "score_before": 460,
-  "score_after": 400,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:202bfb09c5425fbd5f6e971db129e2ec7e779dd2572b036445d257dc533ab8cc"
  },
  {
   "function": "func_8006D728",
@@ -23716,5 +23689,286 @@
   "score_before": 2092,
   "score_after": 2092,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a93b50744da2d54a9129e2e54ce6eb365ac0e7ab76d5e53fbe4c0fc08dad16a6"
+ },
+ {
+  "function": "func_8004A0A0",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 34; 18 differing rows (2 branch target, 6 operand, 2 reordered, 2 inserted, 6 deleted; advisory).\nTarget: \nCandidate: sw $t2, %lo(D_800CFE3C)($at)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $at, %hi(D_800CFE3C)\n  = addu $t2, $t9, $t1\no T:  | C: sw $t2, %lo(D_800CFE3C)($at)\n  = subu $t7, $t5, $t6\no T: sw $t2, %lo(D_800CFE3C)($at) | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795887268.79851,
+  "score_before": 1255,
+  "score_after": 460,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:68599093ae98ba2d10d687961177d089d2c177b65c3f8cd6ee1bbfec86b72ee9:202bfb09c5425fbd5f6e971db129e2ec7e779dd2572b036445d257dc533ab8cc"
+ },
+ {
+  "function": "func_8004A0A0",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 34; 6 differing rows (2 reordered, 4 deleted; advisory).\nTarget: \nCandidate: sw $t2, %lo(D_800CFE3C)($at)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $at, %hi(D_800CFE3C)\n  = addu $t2, $t9, $t1\no T:  | C: sw $t2, %lo(D_800CFE3C)($at)\n  = subu $t7, $t5, $t6\no T: sw $t2, %lo(D_800CFE3C)($at) | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest C (revision 2acb15f1564aa30abf1a) scores 460; only 6 diff rows: one reordered `sw $t2, D_800CFE3C` (target places it AFTER `subu $t7,$t5,$t6`, candidate before) and 4 missing trailing `nop`s before the epilogue (target has 6, candidate 2).\n\nEXPLORED (all judged, no improvement over 460):\n- Loop-body variants: operand swap `func_8003ADD0[sp28] + D_800CFE3C` (535), temp sum (749), for-loop (660), while+body-increment (1195), limit temp in body (compile error: scope), volatile cast (1670).\n- u32 vs s32 for D_800CFE3C / sp28, casts: all 460, zero diff change.\n- Switch variants: default/case3/continue/break swaps, for(;;), explicit return, do-while: all 460, zero diff change.\n- search_flags: project flags (-O1) best by far; -g/-O2/-O3 much worse.\n- try_local_repairs families (switch_layout/signedness/declaration_order) and prove_chain (214 children): no improvement.\n- compiler_experiments / try_compiler with alternate IDO versions: tool errors (unsupported here).\n\nKEY OBSERVATION: preceding function func_80049D78 ends with an infinite self-loop `b .L; nop` followed by exactly 4 nops before its epilogue \u2014 same trailing-nop pattern, so it is compiler-generated, not stray data. Target's epilogue is 16-byte aligned; candidate's is too, so the 4 missing nops are NOT simple alignment.\n\nNEXT STEP: Try regenerating with `redraft` using a context where the loop bound `(u32)&D_800C5590 - (u32)func_8003ADD0` is expressed as a pointer difference (`(u8*)&D_800C5590 - (u8*)func_8003ADD0`) or via a named `register` temp, and check whether the sw scheduling and epilogue padding shift. The reorder may require expressing the accumulation with an explicit temp whose lifetime crosses the subu.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795887667.905056,
+  "score_before": 460,
+  "score_after": 460,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:68599093ae98ba2d10d687961177d089d2c177b65c3f8cd6ee1bbfec86b72ee9:202bfb09c5425fbd5f6e971db129e2ec7e779dd2572b036445d257dc533ab8cc"
+ },
+ {
+  "function": "func_8004A0A0",
+  "text": "Best C: plain `for (sp28 = 0; sp28 < (u32)&D_800C5590 - (u32)func_8003ADD0; sp28++)` loop (score 400). Only 4 target-only padding nops remain between the final loop-back `b .L8004A148; sw` and the epilogue (target 120 insns / candidate 116). `compiler_experiments`, `try_compiler` and `compiler_passes` all error in this session (IDO not supported by those tools).\n\nOnly 4 unmapped target-only nops remain (score 400). The large earlier mismatch was the loop guard: replacing `if (n != 0) { do ... while (++i < n); }` with a plain `for (i = 0; i < n; i++)` removed the extra `beqz` and took 460 -> 400. Repeated structural variants of the switch/outer loop and the repair library cannot touch the padding nops.\nfor-loop rotation (460->400), do/while(1) outer loop, while(1), for(;;), continue vs break, explicit default, trailing while(1);, return;, case 0, call_arity/temporary_hoist/field_width local repairs, prove_chain 196 children, IDO flag search; compiler_experiments/try_compiler/compiler_passes fail in this session\nAll source variants produce the identical 116-instruction stream; no change to the 4 target-only padding nops. Score stays 400.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796028235.967285,
+  "score_before": 460,
+  "score_after": 400,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:202bfb09c5425fbd5f6e971db129e2ec7e779dd2572b036445d257dc533ab8cc"
+ },
+ {
+  "function": "func_8004A0A0",
+  "text": "Compiled saved best 077b1f4eff93cee00028: score 400, all 116 candidate instructions match in order; the only differences are 4 target-only nops at 0x8004A360..0x8004A36C (between the loop-back `b` + delay slot at 0x8004A350 and the epilogue `lw $ra,0x1C($sp)` at 0x8004A370). No edge in boundary evidence reaches those nops, and the epilogue is reached only from the case-free fall-through, so they look like compiler padding inside the function's range (possibly a dead `break`/label alignment), not C-expressible code. Not tried this pass: changing the loop-back shape or adding an unreachable statement. Next step: check whether the case 4 `break` ordering or a trailing `default: break;` shifts the epilogue label; otherwise treat as boundary padding and review with report_boundary.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797299495.571666,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:202bfb09c5425fbd5f6e971db129e2ec7e779dd2572b036445d257dc533ab8cc"
+ },
+ {
+  "function": "func_8004A0A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best remains saved 400: all 116 candidate instructions match in order; target has 4 extra nops at 0x8004A360..0x8004A36C before the epilogue, reached by no edge (the loop-back `b` at 0x8004A350 goes to the loop head). Boundary evidence shows no incomplete-end warning. Next step: check whether the 4 nops are IDO alignment or dead padding that a trailing empty statement or a switch arm without break could produce; if they are padding, the extent is probably right and the function is unmatchable as written.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797327338.203682,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_8004A0A0",
+  "text": "Saved C scores 400 (96.6%). Same blocker as func_80049AD0: all 116 candidate instructions match in order; the target has 4 extra nops (0x8004A360..0x8004A36C) after the loop-back `b`, before the epilogue `lw $ra`. The candidate has no nops there. No C edge reaches them. Local repair budget is 3/3 without improvement. Next step: test whether a dead `return;` after the `while (1)` (with the switch unchanged) or a `break`-out loop shape yields the 4 nops. A shared blocker here suggests an IDO tail-padding rule rather than a per-function fix.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797333860.466137,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:202bfb09c5425fbd5f6e971db129e2ec7e779dd2572b036445d257dc533ab8cc"
+ },
+ {
+  "function": "func_8004A0A0",
+  "text": "Cannot get closer from source: saved 400 (96.6%) has all 116 candidate instructions in order. The 4 target-only nops at 0x8004A360..0x8004A36C sit after the loop-back b and before the epilogue, and no C construct I tried emits them (while(1) and for(;;) both give 400). Next step: check boundary evidence for whether those nops are alignment padding before the next function, which would be a boundary report, not a source change.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797413891.353963,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:202bfb09c5425fbd5f6e971db129e2ec7e779dd2572b036445d257dc533ab8cc"
+ },
+ {
+  "function": "func_8004A0A0",
+  "text": "Best 400 (96.6%). All 116 candidate instructions match in order. The target has 4 extra nops at 0x8004A360..0x8004A36C after the loop-back `b` and before the epilogue `lw $ra`. Tried adding a trailing `return;` after while(1): still 400, no change. Earlier tries (for(;;), while(1), explicit patches) also gave 400. Next step: check boundary evidence to see whether those 4 nops are alignment padding before the next function. If so, report_boundary, not C tuning.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797414900.911096,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:202bfb09c5425fbd5f6e971db129e2ec7e779dd2572b036445d257dc533ab8cc"
+ },
+ {
+  "function": "func_8004A0A0",
+  "text": "Boundary check (get_boundary_evidence): no incomplete-end warning. The nops are inside the function range (start 0x8004A0A0, end 0x8004A380), not after its end, so this is not a padding-after-end boundary problem. The unmatched part is 6 nops after the loop-back `b` and its delay-slot `sw`, before the epilogue `lw $ra`; they are unreachable. Tried: for(;;), while(1), trailing return (all 400). Recompiled current candidate: still 400. Next step: try a source form that leaves an unreachable tail after the infinite loop, or accept 400 as not matchable from plain C.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797414950.650582,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:202bfb09c5425fbd5f6e971db129e2ec7e779dd2572b036445d257dc533ab8cc"
+ },
+ {
+  "function": "func_8004A0A0",
+  "text": "Recompiled inherited C at revision b485958abc74b12be10f: score 400, exactly the target's 116 instructions plus 4 target-only nops [112..115] after infinite loop. Function's own notes/history say attempted for(;;), while(1), trailing return, patches, and boundary check; all retain the four nops. Current compile used budget 3/3 with no improvement. No additional untested structured source idea identified; likely need induce dead-code epilogue padding via another loop/control flow form. No verified repair.",
+  "by": "api-route-llm-3",
+  "created_at": 1797451469.169438,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:202bfb09c5425fbd5f6e971db129e2ec7e779dd2572b036445d257dc533ab8cc"
+ },
+ {
+  "function": "func_8004A0A0",
+  "text": "Tried this session: for(;;) with default: break in the switch (400, 96.6%; target 120 insns, ours 116). Target has 4 nops after the loop-back branch (before epilogue) that our output lacks; the switch default did not change that. Same unmatched tail pattern as func_80049AD0 (where ours had 4 extra nops). Next step: check whether these trailing nops are alignment padding in the original image (get_boundary_evidence) before spending more compiles on source forms.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797605339.635838,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:202bfb09c5425fbd5f6e971db129e2ec7e779dd2572b036445d257dc533ab8cc"
+ },
+ {
+  "function": "func_8004A0A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; reviewed the inherited handoff only. Saved draft (400) is unchanged. Residual is the same as func_80049AD0: four nops after the infinite-loop branch, before the epilogue, which no loop-form variant removes. Both functions end in an infinite loop, so this may be a shared structure or a boundary issue. Next step: check the original bytes around the loop end with get_boundary_evidence before editing C; if the nops are padding, report the boundary rather than tuning the loop.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797688465.236871,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_8004A0A0",
+  "text": "Session 3 (claude-haiku-5-5-3): not matched, best 400 (96.6%). Boundary check: not a boundary problem. The function ends at 0x8004A280 where the next symbol starts, and the 4 nops at 0x8004A35C-0x8004A368 are inside the function, between the while(1) loop-back `b` and a dead epilogue (lw $ra / lw $s0 / jr $ra). The target emits 4 nops there and ours does not, so the difference is how the loop-body tail is laid out. The epilogue is unreachable, so this comes from the source ending after the infinite loop, likely a trailing statement or a different loop/switch shape. Tried: for(;;) and switch default:break (both 400). Next step: try a `return;` after the while(1) loop, which would emit the dead epilogue, and check whether the nop count changes.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797701874.719501,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:202bfb09c5425fbd5f6e971db129e2ec7e779dd2572b036445d257dc533ab8cc"
+ },
+ {
+  "function": "func_8004A0A0",
+  "text": "Score 400 (96.6%) on the saved C. The only residual is 4 target nops between the while(1) loop-back branch and the dead epilogue, the same residual as func_80049AD0. Not matched. Next step: check whether a shared loop-tail or boundary cause explains both functions' trailing nops before trying more loop forms.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797702901.998603,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:202bfb09c5425fbd5f6e971db129e2ec7e779dd2572b036445d257dc533ab8cc"
+ },
+ {
+  "function": "func_8004A0A0",
+  "text": "Not matched (claude-haiku-5-5-3). Saved best 400 stays. Tried `for (;;)` in place of `while (1)`: identical instructions, still 400. Residual is the same 4 target nops after the loop-back branch, before the dead epilogue, as in func_80049AD0. Next step: check whether a shared loop-tail/boundary cause explains both, before trying more loop forms.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797703898.346424,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:202bfb09c5425fbd5f6e971db129e2ec7e779dd2572b036445d257dc533ab8cc"
+ },
+ {
+  "function": "func_8004A0A0",
+  "text": "Best stays 400 (96.6%). Residual: target has 1 delay nop plus 5 padding nops after the while(1) loop-back `b`, before `lw $ra`; ours is 4 nops short. Tried this session: `for (;;)` and `while (1)` (identical), and a trailing `return;` after the loop (120 vs 116 insns, no better). find_similar finds no look-alikes, so there is no matched twin to compare the tail against. Same residual as func_80049AD0 (also ends in while(1) with a dead epilogue). Next step: check whether IDO emits these trailing nops for an unreachable epilogue after an infinite loop, using a matched while(1) function if one is found, before more loop forms.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797760225.210963,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:202bfb09c5425fbd5f6e971db129e2ec7e779dd2572b036445d257dc533ab8cc"
+ },
+ {
+  "function": "func_8004A0A0",
+  "text": "Stalled at 400 (96.6%). Tried `default: break;` in the switch: no change. get_boundary_evidence: no incomplete-end warning. The end is at 0x...87392 where func_8004A280 starts, and the 4 nops (787360-787372) and the epilogue (787376) are interior to this function. So the residual is inside the function, not a boundary issue. The epilogue is reached only after the while(1) loop-back `b` at 787344, so it is dead code the compiler kept. Candidates that could produce 4 dead nops are a non-returning path that falls through, or a different loop/return form. Trying `for (;;)`, `while (1)`, and a trailing `return;` all leave the same residual. Next step: test a loop whose exit is reachable only via a switch fallthrough or a `break` out of the switch (not the loop), to see whether IDO emits the nops for that shape.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797764281.971612,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:202bfb09c5425fbd5f6e971db129e2ec7e779dd2572b036445d257dc533ab8cc"
+ },
+ {
+  "function": "func_8004A0A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (claim limit reached). Inherited best 400 (96.6%); residual is the same loop-tail nop difference seen in func_80049AD0 (target has 1 delay nop plus 5 padding nops after the while(1) loop-back before lw $ra; ours is 4 short). Next step: compare with func_80049AD0's notes; both may need the same tail-scheduling insight.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797768633.269936,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_8004A0A0",
+  "text": "Stalled at 400 (96.6%). Residual is only 4 extra nops in the target (rows 112-115) after the while(1) loop-back, before the epilogue; candidate has none. Tried this session: `for (;;)` instead of `while (1)` (no change), `default: break;` (no change). Earlier agent tried `default: break;` too. Not a boundary issue (get_boundary_evidence clean). Next step: try the nop tail via an empty-statement or a separate tail function split, comparing with func_80049AD0 which has the same loop-tail nop pattern.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797848265.534173,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:202bfb09c5425fbd5f6e971db129e2ec7e779dd2572b036445d257dc533ab8cc"
+ },
+ {
+  "function": "func_8004A0A0",
+  "text": "Stalled at 400 (96.6%). Residual: target has 5 padding nops after the while(1) delay-slot nop, before `lw $ra`; candidate has none. Same shape as func_80049AD0. Not a boundary issue (get_boundary_evidence clean). Repair #12884902968 matched func_8008457C only with six matched contiguous predecessors in front to get its dead-epilogue padding; the predecessors here (func_8004xxxx-func_80049D78) are still open, so that route is blocked.\nTrailing `return;` after while(1); default:break; for(;;) vs while(1). All judged 400 (4-5 tail nops missing).\nNo change in the tail nop padding.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797855712.489057,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:202bfb09c5425fbd5f6e971db129e2ec7e779dd2572b036445d257dc533ab8cc"
+ },
+ {
+  "function": "func_8004A0A0",
+  "text": "Re-checked candidate 077b1f4eff93cee00028: score 400, unchanged. Residual is only 4-5 extra nops in the target after the while(1) loop-back, before the epilogue (rows 112-115). Same shape as func_80049AD0. Tried this session: no change from compile_and_diff on the stored candidate. Not a boundary issue. Suspect the trailing padding depends on neighbouring functions being matched first (see repair #12884902968 for func_8008457C). Next step: revisit once func_80049AD0 or the predecessors func_8004xxxx-func_80049D78 are matched, then test an empty statement or separate tail after the loop.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797856636.565559,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:202bfb09c5425fbd5f6e971db129e2ec7e779dd2572b036445d257dc533ab8cc"
+ },
+ {
+  "function": "func_8004A0A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-5-5-3: no compile this session; re-read the stored candidate only. Residual unchanged from the handoff: 4\u20135 padding nops after the while(1) loop-back before `lw $ra`. Not a boundary issue. Next step: match the predecessor functions (func_80049AD0 has the same shape) before retrying the padding, since the dead-epilogue padding depends on what comes before.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797881898.924663,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_8004A0A0",
+  "text": "Not matched; best 400 (96.1%). Target tail after the loop-back: `b .L8004A148; sw` then six `nop`s, then `lw $ra; lw $s0; jr $ra; addiu $sp` (dead epilogue). Adding `return;` after the while(1) gives 400 with 3 nops (target has 6 after the branch), so the nop count after the branch depends on the form of the dead tail. Same shape as func_80049AD0 (also 400). Next step: find a matched function with a while(1) switch loop that ends in the same dead epilogue, and copy its tail form; the first differing row is 112.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797889345.733702,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:202bfb09c5425fbd5f6e971db129e2ec7e779dd2572b036445d257dc533ab8cc"
+ },
+ {
+  "function": "func_8004A0A0",
+  "text": "Not matched; best 400 (96.6%). Why it can't get closer with these edits: the only remaining diff is the tail: target has six nops after `b .L8004A148` (delay slot `sw`) before the dead epilogue, and every C form I tried (while(1)+return, for(;;)+return, and earlier 50 patches / 9 local repairs) gives three nops. The loop body already matches. Same shape as func_80049AD0. Next step: find how IDO pads after an infinite loop in a matched sibling (func_80049AD0 or another while(1) dispatcher) before retrying the padding.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797890354.421758,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:202bfb09c5425fbd5f6e971db129e2ec7e779dd2572b036445d257dc533ab8cc"
+ },
+ {
+  "function": "func_8004A0A0",
+  "text": "Session haiku-5-5-3 (3rd pass): compiled the stored candidate, score 400 (96.6%), unchanged. Diff is only 3 target-only nops after the while(1) loop-back `b` (target has six nops before the dead `lw $ra` epilogue; the candidate emits three). Same padding pattern as func_80049AD0. No new variant tried. Next step: find how IDO emits trailing delay-slot nops for a dead epilogue after an infinite loop; a matched function with the same tail shape is the best template.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797895492.849235,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:202bfb09c5425fbd5f6e971db129e2ec7e779dd2572b036445d257dc533ab8cc"
+ },
+ {
+  "function": "func_8004A0A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-5-5-3 (3rd pass): not matched; best stays 400 (own profile). try_compiler with -g3 -O1 -mips1 on the stored C scored 600 (worse), missing 6 nops before the dead epilogue. Same nop-padding pattern as func_80049AD0 after an infinite loop. Next step: read get_assembly(focus=\"mismatch\") to see where the 6 target nops sit relative to the last switch case, then try a different placement of `break` or an empty statement at the end of case 4.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797896491.268322,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_8004A0A0",
+  "text": "Session haiku-5-5-3 (4th pass): tried for(;;), an explicit default: break;, and a trailing return; after the infinite loop. All still score 400 with the same 3 missing trailing nops. Not matched. The 6-nop padding pattern also appears in func_80049AD0.\nwhile(1) vs for(;;); explicit default: break; in the switch; trailing return; after the infinite loop\nAll still score 400. Target has 6 nops after the loop-back b before the dead epilogue; candidate emits 3",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797897430.114594,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:202bfb09c5425fbd5f6e971db129e2ec7e779dd2572b036445d257dc533ab8cc"
+ },
+ {
+  "function": "func_8004A0A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not compiled this session. Prior passes (best 400) already tried while(1)/for(;;), explicit default: break;, and a trailing return; the 3 missing trailing nops after the loop remain. Next step is unchanged from the earlier handoff: check get_assembly(focus=\"mismatch\") to see where the 6 target nops sit relative to the loop and the dead epilogue.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797898366.088138,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_8004A0A0",
+  "text": "Session (claude-haiku-5-5-3, low effort): not matched; best 400 (96.6%). Tried again: an empty statement `;` after the switch and `default: break;`, both still 400, same 3 trailing nops missing. Cannot get closer from here without a different structure for the post-loop padding; the three nops are in the function's own range (no boundary warning). Next step: inspect get_assembly(focus=\"mismatch\") to see whether the nops are alignment after the loop's `b` (then try a switch arm with an empty body) or part of the epilogue path, before retrying C edits.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797899354.957007,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:202bfb09c5425fbd5f6e971db129e2ec7e779dd2572b036445d257dc533ab8cc"
+ },
+ {
+  "function": "func_8004A0A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (claude-haiku-5-5, low effort). Saved C rechecked at 400 (96.6%). The only remaining differences are 4 unmapped target-only nops at 0x...87360-87372, inside the function range, just before the epilogue `lw $ra,0x1C` (which is only reachable from the switch-end path). Boundary evidence shows no incomplete-end warning. The next neighbour func_8004A280 starts after the nops, so they are in-function code, not padding. Next step: try placing the 'while (1)' loop as a for(;;) with the epilogue-like tail as an explicit 'break' out of the loop before the frame restore, or check whether the switch has a case that falls through to a common tail with the four nops; prior agents already tried default: break and trailing return.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797900310.278071,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_8004A0A0",
+  "text": "Not matched; saved best 077b1f4eff93cee00028 (score 400, 96.6%). This session I tried a trailing `return;` after the while(1) loop: score unchanged at 400, same 3 nops missing (revision c8a16b7cd8241b40a386, not kept). Remaining diff is 3 target-only nops right before the epilogue, which is reachable only from the switch-end path. Next step: check whether those nops are alignment padding that belongs to the next function's boundary (get_boundary_evidence) before changing the C.\nTrailing return; after while(1).\nScore unchanged at 400; the same 3 nops are missing.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797901240.7631721,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:202bfb09c5425fbd5f6e971db129e2ec7e779dd2572b036445d257dc533ab8cc"
+ },
+ {
+  "function": "func_8004A0A0",
+  "text": "Rechecked this session: saved best rev 077b1f4eff93cee00028 scores 400 (96.6%). Remaining diff is 3 target-only nops right before the epilogue (the lw $ra path reachable only from the switch end). Tried this session: trailing return; and default: break; variants, both still 400. Not compiled further (budget spent). Next step: the nops may be alignment or IDO scheduling for the switch fall-through; try a for(;;) loop form or move the D_800CFE38 += 0xF423F case into a separate block.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797909853.549192,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:202bfb09c5425fbd5f6e971db129e2ec7e779dd2572b036445d257dc533ab8cc"
  }
 ]

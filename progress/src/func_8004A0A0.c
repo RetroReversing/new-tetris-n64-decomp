@@ -1,0 +1,156 @@
+typedef struct { s32 w[20]; } ViMode;
+typedef struct { u8 b[0x2000]; } Stack;
+extern Stack D_801096D0;
+extern Stack D_801056D0;
+extern Stack D_8010BE28;
+extern u8 D_80103520[];
+extern u8 D_8010BAD0[];
+extern u8 D_8010B6D0[];
+extern u8 D_8010BBA0[];
+extern u8 D_801031C0[];
+extern u8 D_8038AD00[];
+extern s32 D_80000300;
+extern ViMode D_800DA6F0;
+extern ViMode D_800DA790;
+extern ViMode D_800DA7E0;
+void func_8004A0A0(void *arg0);
+void osCreateThread(void *t, s32 id, void (*entry)(void *), void *arg, void *sp, s32 pri);
+void osStartThread(void *t);
+void osSetThreadPri(void *t, s32 pri);
+void osCreatePiManager(s32 pri, void *cmdQ, void *cmdBuf, s32 cmdMsgCnt);
+void osCreateViManager(s32 pri);
+void func_800611E0(void);
+void func_80060D10(ViMode mode);
+void func_80061134(s32 arg0, s32 arg1);
+void func_8005EC10(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
+void func_80084630(s32 arg0, void *arg1, s32 arg2, s32 arg3);
+
+extern s8 D_800CFE34;
+extern u8 D_80110558[];
+extern u8 D_80110458[];
+extern u8 D_80103370[];
+extern Stack D_801076D0;
+void func_80061198(void);
+s32 func_800B6A90(s32 mask);
+void func_800B6B30(void);
+void osRecvMesg(void *queue, s32 *msg, s32 flag);
+void osCreateMesgQueue(void *queue, void *buf, s32 count);
+void osSetEventMesg(s32 event, void *queue, s32 msg);
+void func_80049D78(void *arg0);
+
+void func_80049C70(void *arg0) {
+    s32 sp1C;
+    s32 sp18;
+
+    sp1C = 0;
+    D_800CFE34 = 0;
+    osRecvMesg(D_80110558, &sp1C, 1);
+    sp18 = func_800B6A90(0x80401);
+    D_800CFE34 = 1;
+    func_80061198();
+    func_800B6A90(sp18);
+    while (1) {
+    }
+}
+
+void main(void *arg0) {
+    func_800B6B30();
+    osCreateMesgQueue(D_80110558, D_80110458, 0x40);
+    osSetEventMesg(0xE, D_80110558, 0x309);
+    func_80061134(0x190, 0x12C);
+    osCreateThread(D_80103370, 1, func_80049D78, arg0, &D_801076D0 + 1, 0xA);
+    osStartThread(D_80103370);
+}
+
+void func_80049D78(void *arg0) {
+    osCreateThread(D_80103520, 0x32, func_80049C70, 0, &D_801096D0 + 1, 0x7F);
+    osStartThread(D_80103520);
+    osCreatePiManager(0x96, D_8010BAD0, D_8010B6D0, 0x100);
+    func_800611E0();
+    if (D_80000300 == 1) {
+        func_80060D10(D_800DA6F0);
+    }
+    if (D_80000300 == 2) {
+        func_80060D10(D_800DA790);
+    }
+    if (D_80000300 == 0) {
+        func_80060D10(D_800DA7E0);
+    }
+    osCreateViManager(0xFE);
+    func_80061134(0x190, 0x12C);
+    if (D_80000300 == 1) {
+        func_8005EC10(D_8010BBA0, &D_8010BE28 + 1, 0xD, 2, 1);
+    }
+    if (D_80000300 == 2) {
+        func_8005EC10(D_8010BBA0, &D_8010BE28 + 1, 0xD, 0x1E, 1);
+    }
+    if (D_80000300 == 0) {
+        func_8005EC10(D_8010BBA0, &D_8010BE28 + 1, 0xD, 0x10, 1);
+    }
+    func_80084630(0, D_8038AD00, 0, 0);
+    osCreateThread(D_801031C0, 6, func_8004A0A0, arg0, &D_801056D0 + 1, 0xA);
+    osStartThread(D_801031C0);
+    osSetThreadPri(0, 0);
+    while (1) {
+    }
+}
+
+void func_80048B64(void);
+void func_8004A3A4(void);
+void func_80060E30(void);
+void func_8007C0EC(s32 arg0);
+void func_8008780C(void *arg0);
+void func_80088C14(void *arg0);
+void func_800AC06C(s32 arg0, s32 arg1);
+void func_800AC0F8(void);
+extern u8 func_8003ADD0[];
+extern u8 D_800C5590[];
+extern u32 D_800CFE38;
+extern s32 D_800CFE3C;
+extern s32 D_800CFE40;
+extern u32 D_800CFEEC;
+extern u16 D_800E20B0;
+extern u8 D_8010BB08[];
+extern u8 D_80120A70[];
+extern u8 D_80122010[];
+extern u8 D_801235B0[];
+
+void func_8004A0A0(void *arg0) {
+    s16 *sp2C;
+    u32 sp28;
+    u32 temp_t4;
+
+    sp2C = NULL;
+    func_800AC06C(0x14, 5);
+    func_8004A3A4();
+    func_800AC0F8();
+    func_8007C0EC(0);
+    for (sp28 = 0; sp28 < (u32)&D_800C5590 - (u32)func_8003ADD0; sp28++) {
+        D_800CFE3C += func_8003ADD0[sp28];
+    }
+    func_80060E30();
+    while (1) {
+        osRecvMesg(&D_8010BB08, (s32 *)&sp2C, 1);
+        switch (*sp2C) {
+        case 1:
+            if ((u32)D_800CFE38 < 2U) {
+                func_80048B64();
+                D_800CFE38 += 1;
+                D_800E20B0 ^= 1;
+                D_800CFE40 = 0;
+            }
+            break;
+        case 2:
+            D_800CFEEC += 1;
+            D_800CFE38 -= 1;
+            break;
+        case 4:
+            func_80061198();
+            func_80088C14(&D_801235B0);
+            func_8008780C(&D_80122010);
+            func_8008780C(&D_80120A70);
+            D_800CFE38 += 0xF423F;
+            break;
+        }
+    }
+}
