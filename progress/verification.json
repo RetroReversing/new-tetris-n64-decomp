@@ -112896,6 +112896,92 @@
    "vram": 2148195024,
    "unit": "local_source_12884903155",
    "mode": "rom"
+  },
+  "func_800AB794": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "83fff25e82181a6993f28c91b9eeb8430396838b"
+   },
+   "symbols_sha256": "5f17e266dd65383bdd9571e95184ce62d631e47cb180780b102d701696718101",
+   "recorded_at": 1797949967.288428,
+   "attempt_id": 12884957021,
+   "source_sha256": "5710585987936f33be1897fafedf9fba95ce80ef23f99efa194237951527049d",
+   "header_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa",
+   "context_version": 479,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "37a81152e50ee780a690732116de67687192d4b6b15e0dc9a5b58ab372286d9c",
+    "install_sha256": "5ea70e77f87b16375b5cc08c3b0626a0d784a6402fe28fe15af1e7ae2dbb8723",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips2",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "83fff25e82181a6993f28c91b9eeb8430396838b",
+     "game_code": "NRIE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Volumes/Data/Toolchains/decompnet/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_12884903115",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa"
+   },
+   "target_sha256": "cefd356d264142b6422206f88ab3406fa10c5e53e37c8f25c5e942bd5f95d10f",
+   "relocations_sha256": "97a4818b55b38f86646f2f0b116c1e5ca2a7d73f18a5676824361da7cd36cf36",
+   "vram": 2148186004,
+   "unit": "local_source_12884903115",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -114211,7 +114297,8 @@
   "bfdd038116c343bc6f50650e25bf7c38fee8d6caad3c82df9b8ca19199b674d6": "f32 func_800AEA80(f32 *arg0, s32 arg1, s32 arg2) {\n    f32 r;\n    switch (arg1) {\n    case 0:\n        switch (arg2) {\n        case 0:\n            return arg0[4] * arg0[8] - arg0[7] * arg0[5];\n        case 1:\n            return arg0[5] * arg0[6] - arg0[8] * arg0[3];\n        case 2:\n            return arg0[3] * arg0[7] - arg0[6] * arg0[4];\n        }\n    case 1:\n        switch (arg2) {\n        case 0:\n            return arg0[2] * arg0[7] + arg0[8] * -arg0[1];\n        case 1:\n            return arg0[0] * arg0[8] + arg0[6] * -arg0[2];\n        case 2:\n            return arg0[1] * arg0[6] + arg0[7] * -arg0[0];\n        }\n    case 2:\n        switch (arg2) {\n        case 0:\n            return arg0[1] * arg0[5] - arg0[4] * arg0[2];\n        case 1:\n            return arg0[2] * arg0[3] - arg0[5] * arg0[0];\n        case 2:\n            return arg0[0] * arg0[4] - arg0[3] * arg0[1];\n        }\n    }\n}\n",
   "ab56ab12aa57f5aaeecba1670fcfbe55fd7544edf5be241b9cdc6c0837392759": "f32 func_800B7B40(f32);\nf32 func_800B81D0(f32);\nvoid guNormalize(f32 *, f32 *, f32 *);\nextern f64 D_800E09E0;\ntypedef struct { f32 x, y, z; } LookVec;\ntypedef struct { f32 m[4][4]; } LookMtx;\ntypedef struct { u8 pad[0x10]; LookVec eye; LookVec at; f32 angle; } LookArg;\n\nvoid func_800A53E0(LookArg *arg0, LookMtx *arg1) {\n    f32 x, y, z;\n    LookVec a;\n    LookVec b;\n    LookVec c;\n    f32 angle;\n    LookMtx mtx;\n    f32 cs;\n    f32 sn;\n    f32 rad;\n\n    x = arg0->eye.x;\n    y = arg0->eye.y;\n    z = arg0->eye.z;\n    a.x = arg0->at.x;\n    a.y = arg0->at.y;\n    a.z = arg0->at.z;\n    angle = arg0->angle;\n    a.x = x - a.x;\n    a.y = y - a.y;\n    a.z = z - a.z;\n    mtx.m[3][0] = x;\n    mtx.m[3][1] = y;\n    mtx.m[3][2] = z;\n    if (a.x == 0.0 && a.y == 0.0 && a.z == 0.0) {\n        a.z = -1.0f;\n    }\n    guNormalize(&a.x, &a.y, &a.z);\n    b.x = a.z;\n    b.y = 0.0f;\n    b.z = -a.x;\n    guNormalize(&b.x, &b.y, &b.z);\n    c.x = a.y * b.z - b.y * a.z;\n    c.y = a.z * b.x - b.z * a.x;\n    c.z = a.x * b.y - b.x * a.y;\n    mtx.m[2][0] = a.x;\n    mtx.m[2][1] = a.y;\n    mtx.m[2][2] = a.z;\n    rad = angle * D_800E09E0;\n    cs = func_800B81D0(rad);\n    sn = func_800B7B40(rad);\n    mtx.m[0][0] = b.x * cs + c.x * sn;\n    mtx.m[0][1] = b.y * cs + c.y * sn;\n    mtx.m[0][2] = b.z * cs + c.z * sn;\n    mtx.m[1][0] = -b.x * sn + c.x * cs;\n    mtx.m[1][1] = -b.y * sn + c.y * cs;\n    mtx.m[1][2] = -b.z * sn + c.z * cs;\n    mtx.m[0][3] = 1.0f;\n    mtx.m[1][3] = 1.0f;\n    mtx.m[2][3] = 1.0f;\n    mtx.m[3][3] = 1.0f;\n    *arg1 = mtx;\n}\n",
   "99a88268f00fe5aab91ed64727dd87a6ac424af90e0959d7cb0e6dd53216d8cd": "typedef struct { u8 b[0x14]; } Sprite;\ntypedef struct { u8 pad[0x74]; u16 width; u8 pad76[2]; } Font;\ntypedef struct { u8 type; u8 unk1; u8 buttons; s8 row; u8 pad4[8]; Sprite icon[2]; Sprite count[8]; Sprite back; Font font[2]; } Panel;\nextern s32 func_80046218();\nextern s32 func_8004624C();\nextern s32 func_80046388();\nextern s32 func_80057338();\nextern s32 func_80057460();\nextern s32 func_8005BBFC();\nextern s32 func_8005BE40();\nextern s32 func_80077960();\nextern s32 func_80077D88();\nextern s32 sprintf();\nextern s8 D_800CF830;\nextern s8 D_800CF838;\nextern char *D_800CF844[];\nextern Panel *D_800CFB5C;\nextern s32 D_800E1F80;\nextern s32 D_800E1F84;\nextern char D_800E20C0[];\n\nvoid func_80046B28(void) {\n    register Panel *panel = D_800CFB5C;\n    register s8 level;\n    register s8 index;\n    register s32 count;\n    register u16 x;\n    register u16 y;\n    register u16 w;\n    register s8 row;\n    char text[12];\n    s32 height;\n    s32 tw;\n\n    if (panel != NULL) {\n        func_8005BBFC(D_800E20C0);\n        func_80057460(D_800E20C0, D_800E1F80, D_800E1F84, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);\n        func_80057338(&panel->back);\n        if ((panel->row != D_800CF838) || (func_80046218(D_800CF830) != panel->row)) {\n            level = func_8004624C(panel->row);\n        } else {\n            level = D_800CF830;\n        }\n        if ((D_800CF830 != 0x30) && (level < 0x31)) {\n            row = func_80046218(level);\n            count = func_80046388(row);\n            if (D_800CF830 >= level) {\n                index = level - func_80046218(level) * 7 + 1;\n            } else {\n                index = 0;\n            }\n        } else {\n            count = 0;\n            index = 7;\n        }\n        func_80057338(&panel->count[index]);\n        sprintf(text, \"%d\", count);\n        x = 0x46 - func_80077D88(&panel->font[0], text) / 2;\n        y = 0xB4;\n        func_80077960(D_800E20C0, &panel->font[0], x, y, text, 0xFF, 0xFF, 0xFF, 0xFF);\n        if (panel->buttons != 0) {\n            func_80057338(&panel->icon[0]);\n            func_80057338(&panel->icon[1]);\n        }\n        sprintf(text, \"%s\", D_800CF844[panel->row]);\n        x = 0xC8 - func_80077D88(&panel->font[0], text) / 2;\n        func_80077960(D_800E20C0, &panel->font[0], x, 0x50, text, 0xFF, 0xFF, 0xFF, 0xFF);\n        w = panel->font[0].width;\n        x = 0x82;\n        y = 0x10E;\n        if (panel->buttons != 0) {\n            sprintf(text, \"A\");\n            func_80077960(D_800E20C0, &panel->font[0], x, y, text, 0x7F, 0x7F, 0xFF, 0xFF);\n            x += w;\n            y += 1;\n            sprintf(text, \"ACCEPT\");\n            func_80077960(D_800E20C0, &panel->font[1], x, y, text, 0xFF, 0xFF, 0xFF, 0xFF);\n            tw = func_80077D88(&panel->font[1], text);\n            x += w + tw;\n            y -= 1;\n        } else {\n            sprintf(text, \"ACCEPT\");\n            tw = func_80077D88(&panel->font[1], text);\n            x += w * 2 + tw;\n        }\n        sprintf(text, \"B\");\n        func_80077960(D_800E20C0, &panel->font[0], x, y, text, 0x7F, 0xFF, 0x7F, 0xFF);\n        x += w;\n            y += 1;\n        sprintf(text, \"BACK\");\n        func_80077960(D_800E20C0, &panel->font[1], x, y, text, 0xFF, 0xFF, 0xFF, 0xFF);\n        func_8005BE40(D_800E20C0);\n    }\n}\n",
-  "abcf4905d719d5ef084a277506611d09ca53eba4ff411c7f2dac43ba11903b48": "typedef struct {\n    u32 w0;\n    u32 w1;\n} Gfx;\n\nvoid *func_800ADAD0(Gfx *gfx, void *img, u8 r, u8 g, u8 b, u8 a) {\n    s32 x;\n    s32 y;\n\n    { Gfx *_g = gfx++; _g->w0 = 0xE3000A01; _g->w1 = 0; }\n    { Gfx *_g = gfx++; _g->w0 = 0xE3000C00; _g->w1 = 0; }\n    { Gfx *_g = gfx++; _g->w0 = 0xE3001201; _g->w1 = 0; }\n    { Gfx *_g = gfx++; _g->w0 = 0xE3001801; _g->w1 = 0x80; }\n    { Gfx *_g = gfx++; _g->w0 = 0xF9000000; _g->w1 = 0; }\n    { Gfx *_g = gfx++; _g->w0 = 0xE2001E01; _g->w1 = 0; }\n    { Gfx *_g = gfx++; _g->w0 = 0xF8000000; _g->w1 = 0xFFFFFFFF; }\n    { Gfx *_g = gfx++; _g->w0 = 0xFC119623; _g->w1 = 0xFF2FFFFF; }\n    if (a == 0xFF) {\n        { Gfx *_g = gfx++; _g->w0 = 0xE200001C; _g->w1 = 0x0F0A4000; }\n    } else {\n        { Gfx *_g = gfx++; _g->w0 = 0xE200001C; _g->w1 = 0x04404340; }\n    }\n    { Gfx *_g = gfx++; _g->w0 = 0xFA000000; _g->w1 = ((u32) (((u32) (r) & ((1 << 8) - 1)) << 24)) | ((u32) (((u32) (g) & ((1 << 8) - 1)) << 16)) | ((u32) (((u32) (b) & ((1 << 8) - 1)) << 8)) | ((u32) (((u32) (a) & ((1 << 8) - 1)) << 0)); }\n    for (y = 0; y < 240; y += 30) {\n        for (x = 0; x < 320; x += 64) {\n            { Gfx *_g = gfx++; _g->w0 = 0xFD10013F; _g->w1 = (u32) img; } { Gfx *_g = gfx++; _g->w0 = 0xF5100000 | ((u32) (((u32) (((((x + 63) - x + 1) * 2) + 7) >> 3) & ((1 << 9) - 1)) << 9)); _g->w1 = 0x07080200; } { Gfx *_g = gfx++; _g->w0 = 0xE6000000; _g->w1 = 0; } { Gfx *_g = gfx++; _g->w0 = 0xF4000000 | ((u32) (((u32) (x << 2) & ((1 << 12) - 1)) << 12)) | ((u32) (((u32) (y << 2) & ((1 << 12) - 1)) << 0)); _g->w1 = 0x07000000 | ((u32) (((u32) ((x + 63) << 2) & ((1 << 12) - 1)) << 12)) | ((u32) (((u32) ((y + 29) << 2) & ((1 << 12) - 1)) << 0)); } { Gfx *_g = gfx++; _g->w0 = 0xE7000000; _g->w1 = 0; } { Gfx *_g = gfx++; _g->w0 = 0xF5100000 | ((u32) (((u32) (((((x + 63) - x + 1) * 2) + 7) >> 3) & ((1 << 9) - 1)) << 9)); _g->w1 = 0x00080200; } { Gfx *_g = gfx++; _g->w0 = 0xF2000000 | ((u32) (((u32) (x << 2) & ((1 << 12) - 1)) << 12)) | ((u32) (((u32) (y << 2) & ((1 << 12) - 1)) << 0)); _g->w1 = ((u32) (((u32) ((x + 63) << 2) & ((1 << 12) - 1)) << 12)) | ((u32) (((u32) ((y + 29) << 2) & ((1 << 12) - 1)) << 0)); }\n            { Gfx *_g = gfx++; _g->w0 = 0xF2000000; _g->w1 = 0x000FF077; }\n            { Gfx *_g = gfx++; _g->w0 = 0xE4000000 | ((u32) (((u32) (((x + 64) << 2) - 1) & ((1 << 12) - 1)) << 12)) | ((u32) (((u32) (((y + 30) << 2) - 1) & ((1 << 12) - 1)) << 0)); _g->w1 = ((u32) (((u32) (x << 2) & ((1 << 12) - 1)) << 12)) | ((u32) (((u32) (y << 2) & ((1 << 12) - 1)) << 0)); } { Gfx *_g = gfx++; _g->w0 = 0xE1000000; _g->w1 = 0; } { Gfx *_g = gfx++; _g->w0 = 0xF1000000; _g->w1 = 0x04000400; }\n        }\n    }\n    return gfx;\n}\n"
+  "abcf4905d719d5ef084a277506611d09ca53eba4ff411c7f2dac43ba11903b48": "typedef struct {\n    u32 w0;\n    u32 w1;\n} Gfx;\n\nvoid *func_800ADAD0(Gfx *gfx, void *img, u8 r, u8 g, u8 b, u8 a) {\n    s32 x;\n    s32 y;\n\n    { Gfx *_g = gfx++; _g->w0 = 0xE3000A01; _g->w1 = 0; }\n    { Gfx *_g = gfx++; _g->w0 = 0xE3000C00; _g->w1 = 0; }\n    { Gfx *_g = gfx++; _g->w0 = 0xE3001201; _g->w1 = 0; }\n    { Gfx *_g = gfx++; _g->w0 = 0xE3001801; _g->w1 = 0x80; }\n    { Gfx *_g = gfx++; _g->w0 = 0xF9000000; _g->w1 = 0; }\n    { Gfx *_g = gfx++; _g->w0 = 0xE2001E01; _g->w1 = 0; }\n    { Gfx *_g = gfx++; _g->w0 = 0xF8000000; _g->w1 = 0xFFFFFFFF; }\n    { Gfx *_g = gfx++; _g->w0 = 0xFC119623; _g->w1 = 0xFF2FFFFF; }\n    if (a == 0xFF) {\n        { Gfx *_g = gfx++; _g->w0 = 0xE200001C; _g->w1 = 0x0F0A4000; }\n    } else {\n        { Gfx *_g = gfx++; _g->w0 = 0xE200001C; _g->w1 = 0x04404340; }\n    }\n    { Gfx *_g = gfx++; _g->w0 = 0xFA000000; _g->w1 = ((u32) (((u32) (r) & ((1 << 8) - 1)) << 24)) | ((u32) (((u32) (g) & ((1 << 8) - 1)) << 16)) | ((u32) (((u32) (b) & ((1 << 8) - 1)) << 8)) | ((u32) (((u32) (a) & ((1 << 8) - 1)) << 0)); }\n    for (y = 0; y < 240; y += 30) {\n        for (x = 0; x < 320; x += 64) {\n            { Gfx *_g = gfx++; _g->w0 = 0xFD10013F; _g->w1 = (u32) img; } { Gfx *_g = gfx++; _g->w0 = 0xF5100000 | ((u32) (((u32) (((((x + 63) - x + 1) * 2) + 7) >> 3) & ((1 << 9) - 1)) << 9)); _g->w1 = 0x07080200; } { Gfx *_g = gfx++; _g->w0 = 0xE6000000; _g->w1 = 0; } { Gfx *_g = gfx++; _g->w0 = 0xF4000000 | ((u32) (((u32) (x << 2) & ((1 << 12) - 1)) << 12)) | ((u32) (((u32) (y << 2) & ((1 << 12) - 1)) << 0)); _g->w1 = 0x07000000 | ((u32) (((u32) ((x + 63) << 2) & ((1 << 12) - 1)) << 12)) | ((u32) (((u32) ((y + 29) << 2) & ((1 << 12) - 1)) << 0)); } { Gfx *_g = gfx++; _g->w0 = 0xE7000000; _g->w1 = 0; } { Gfx *_g = gfx++; _g->w0 = 0xF5100000 | ((u32) (((u32) (((((x + 63) - x + 1) * 2) + 7) >> 3) & ((1 << 9) - 1)) << 9)); _g->w1 = 0x00080200; } { Gfx *_g = gfx++; _g->w0 = 0xF2000000 | ((u32) (((u32) (x << 2) & ((1 << 12) - 1)) << 12)) | ((u32) (((u32) (y << 2) & ((1 << 12) - 1)) << 0)); _g->w1 = ((u32) (((u32) ((x + 63) << 2) & ((1 << 12) - 1)) << 12)) | ((u32) (((u32) ((y + 29) << 2) & ((1 << 12) - 1)) << 0)); }\n            { Gfx *_g = gfx++; _g->w0 = 0xF2000000; _g->w1 = 0x000FF077; }\n            { Gfx *_g = gfx++; _g->w0 = 0xE4000000 | ((u32) (((u32) (((x + 64) << 2) - 1) & ((1 << 12) - 1)) << 12)) | ((u32) (((u32) (((y + 30) << 2) - 1) & ((1 << 12) - 1)) << 0)); _g->w1 = ((u32) (((u32) (x << 2) & ((1 << 12) - 1)) << 12)) | ((u32) (((u32) (y << 2) & ((1 << 12) - 1)) << 0)); } { Gfx *_g = gfx++; _g->w0 = 0xE1000000; _g->w1 = 0; } { Gfx *_g = gfx++; _g->w0 = 0xF1000000; _g->w1 = 0x04000400; }\n        }\n    }\n    return gfx;\n}\n",
+  "5710585987936f33be1897fafedf9fba95ce80ef23f99efa194237951527049d": "void *func_8007E03C(s32);\ntypedef struct { s16 time; s16 flags; f32 *data; } AnimKey;\ntypedef struct { s32 unk0; s16 end; s16 step; AnimKey *cur; AnimKey *keys; f32 *out; } AnimChannel;\ntypedef struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; s32 unk10; s32 unk14; s32 count; AnimChannel *channels; void *owner; } AnimTrack;\ntypedef struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; s32 unk10; s32 unk14; f32 rate; s32 unk1C; s32 unk20; s32 count; AnimTrack *tracks; } Anim;\n\ns32 func_800AB794(Anim *anim) {\n    AnimTrack *track;\n    AnimChannel *chan;\n    AnimKey *key;\n    s32 i;\n    s32 j;\n    s32 n;\n    s32 k;\n    s32 m;\n    s32 total;\n    s32 flags;\n    f32 *src;\n    f32 *out;\n    f32 *dst;\n    AnimKey *key2;\n\n    anim->rate = 1.0f;\n    anim->unk14 = 0;\n    n = anim->count;\n    track = anim->tracks;\n    total = 0;\n    for (i = 0; i < n; i++) {\n        m = track->count;\n        track->owner = anim;\n        chan = track->channels;\n        for (j = 0; j < m; j++) {\n            key2 = chan->keys;\n            chan->step = 1;\n            chan->cur = key2;\n            key = key2;\n            while (1) {\n                if (key->time == chan->end) {\n                    break;\n                }\n                key++;\n            }\n            chan++;\n            total += 0x10;\n        }\n        track++;\n        track[-1].unk4 = 0;\n        track[-1].unk8 = 0;\n    }\n    out = func_8007E03C(total);\n    track = anim->tracks;\n    i = n;\n    while (i != 0) {\n        i--;\n        j = track->count;\n        chan = track->channels;\n        while (j != 0) {\n            j--;\n            key2 = chan->keys;\n            chan->out = out;\n            flags = key2->flags;\n            dst = out;\n            src = key2->data;\n            for (k = 0; k < 4; k++) {\n                if (flags & 1) {\n                    *dst = *src++;\n                } else {\n                    *dst = 0.0f;\n                }\n                dst++;\n                flags >>= 1;\n            }\n            chan++;\n            out += 4;\n        }\n        track++;\n    }\n    anim->unk8 = 0;\n    anim->unkC = 0;\n    return 0;\n}\n"
  },
  "headers": {
   "3213dd259bd854e8eb284193b287a40631e9c629859488795d49588082380d8b": "/* context.h for NEWTETRIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
