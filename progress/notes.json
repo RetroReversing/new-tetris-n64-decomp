@@ -7423,14 +7423,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:2351232e8295ae13d40ee1f07233003c404431bcc2f68dc5e255ea6a3a4722df:9f1631afaad461b7ea13e6e034936127ac28b22b33699c5d63599e30dd1c79bb"
  },
  {
-  "function": "func_800AE880",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Function = matrix inverse: normalize 3 columns of arg0 (4x4 matrix, V4 stride 0x10) by reciprocal of squared length computed with double division `1.0/(f64)dot`, store transposed normalized rotation + w row into arg1, and translation arg1->c[3] = (-c0.x*t.x - c1.x*t.y - c2.x*t.z) etc. Target frame 0x30, `sdc1 $fs0,8($sp)` (fs0 holds inv2), spills at 0x14/0x18/0x1C/0x20 for a[0], a[0x18]/a[0x28], a[0x20], a[0x24]. Moves: normalized col0 written to b[0],b[0x10],b[0x20]; col1 to b[4],b[0x14],b[0x24]; col2 to b[8],b[0x18],b[0x28]. Translation uses sub.s chain (neg first term then sub), not neg-of-sum. Best sources/templates: m2c draft under ido-5.3 -O1 -mips2 -> ~13967; my clean typed-struct C (V4/Mat, 4 spill locals s20/s14/s1C/s18, i0/i1/i2) -> ido-5.3 -O2 -mips2 = 12755 (captured as 'closer attempt'), -O1 -mips2 = 14896, m2c under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 = 12895. Target has sdc1/fs0 and frame 0x30 that none reproduced (ours -O2 frame 0x28, -O1 frame 0x20/0x38). find_similar: func_800B05A4 (61%, also unmatched). No twin available. Need source/locals that force IDO to allocate fs0 for inv2 and reserve 0x30 frame.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795914611.010936,
-  "score_before": 12895,
-  "score_after": 12895
- },
- {
   "function": "func_80040500",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 23 differing rows (21 stack, 1 operand, 1 inserted; advisory).\nTarget: addiu $sp, $sp, -0x40\nCandidate: addiu $sp, $sp, -0x48\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x40 | C: addiu $sp, $sp, -0x48\n  = sw $ra, 0x2c($sp)\ns T: sw $a0, 0x40($sp) | C: sw $a0, 0x48($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore-5 baseline: only diff is `addu $s2,$s1,$t9` (target) vs `addu $s2,$t9,$s1` (ours); everything else byte-identical.\nTried, all kept score 5 (operand order unchanged): source operand flip (`mult + base`), pointer arithmetic `temp_s1 + mult`, array-index `&temp_s1[mult]`, multiply order `3 * x`, casts `(s8)(3*x)` (compile error) and `(s32)(x*3)`.\nCompiler flags: ido-5.3 -O1 standard = 5; -O2/-O3 = 12186; ido-7.1 -O1 = 685; dropping -Wab,-r4300_mul still = 5.\nWorse: block-scoped temp split `s32 off = ...; base+off` / `off+base` / `u32 off` = 121; local repairs unused_param=135, temporary_hoist=831, parameter_mask=1185.\nNext step (untested): function-scope `register s32` temp declared at top, split multiplication and add into two statements; or read ido-5.3 commute/emit_add source to learn what fixes rs/rt order, then craft matching source.",
   "by": "opencode-hy4-flash-free-1",
@@ -9209,14 +9201,6 @@
   "score_after": 3575
  },
  {
-  "function": "func_800AE880",
-  "text": "Profile probe: this saved C scores 13035 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 18566 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796090016.288971,
-  "score_before": 18566,
-  "score_after": 13035
- },
- {
   "function": "func_800A4EC0",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 6208 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (105 functions of this project were built with it), the saved C scores 24290 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -9311,14 +9295,6 @@
   "created_at": 1796492864.4997618,
   "score_before": 700,
   "score_after": 200
- },
- {
-  "function": "func_800AE880",
-  "text": "Profile probe: this saved C scores 9971 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (106 functions of this project were built with it), 11976 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884903162",
-  "created_at": 1796493219.905338,
-  "score_before": 11976,
-  "score_after": 9971
  },
  {
   "function": "func_800BFD40",
@@ -36322,5 +36298,290 @@
   "created_at": 1797943472.9683342,
   "score_before": 11042,
   "score_after": 3250
+ },
+ {
+  "function": "func_800AE880",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Function = matrix inverse: normalize 3 columns of arg0 (4x4 matrix, V4 stride 0x10) by reciprocal of squared length computed with double division `1.0/(f64)dot`, store transposed normalized rotation + w row into arg1, and translation arg1->c[3] = (-c0.x*t.x - c1.x*t.y - c2.x*t.z) etc. Target frame 0x30, `sdc1 $fs0,8($sp)` (fs0 holds inv2), spills at 0x14/0x18/0x1C/0x20 for a[0], a[0x18]/a[0x28], a[0x20], a[0x24]. Moves: normalized col0 written to b[0],b[0x10],b[0x20]; col1 to b[4],b[0x14],b[0x24]; col2 to b[8],b[0x18],b[0x28]. Translation uses sub.s chain (neg first term then sub), not neg-of-sum. Best sources/templates: m2c draft under ido-5.3 -O1 -mips2 -> ~13967; my clean typed-struct C (V4/Mat, 4 spill locals s20/s14/s1C/s18, i0/i1/i2) -> ido-5.3 -O2 -mips2 = 12755 (captured as 'closer attempt'), -O1 -mips2 = 14896, m2c under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 = 12895. Target has sdc1/fs0 and frame 0x30 that none reproduced (ours -O2 frame 0x28, -O1 frame 0x20/0x38). find_similar: func_800B05A4 (61%, also unmatched). No twin available. Need source/locals that force IDO to allocate fs0 for inv2 and reserve 0x30 frame.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795914611.010936,
+  "score_before": 12895,
+  "score_after": 12895
+ },
+ {
+  "function": "func_800AE880",
+  "text": "Profile probe: this saved C scores 13035 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 18566 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796090016.288971,
+  "score_before": 18566,
+  "score_after": 13035
+ },
+ {
+  "function": "func_800AE880",
+  "text": "Profile probe: this saved C scores 9971 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (106 functions of this project were built with it), 11976 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796493219.905338,
+  "score_before": 11976,
+  "score_after": 9971
+ },
+ {
+  "function": "func_800AE880",
+  "text": "Profile probe: this saved C scores 9971 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (107 functions of this project were built with it), 11976 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796605620.943252,
+  "score_before": 11976,
+  "score_after": 9971
+ },
+ {
+  "function": "func_800AE880",
+  "text": "Profile probe: this saved C scores 8812 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (111 functions of this project were built with it), 11976 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797253267.576822,
+  "score_before": 11976,
+  "score_after": 8812
+ },
+ {
+  "function": "func_800AE880",
+  "text": "Index mapping from the m2c draft holds (offset = 4*index): column 0 from a[0..2] scaled by inv0 = 1/(a0\u00b2+a1\u00b2+a2\u00b2) into m[0],m[4],m[8]; column 1 from a[4..6] with inv1 into m[1],m[5],m[9]; column 2 from a[8..10] with inv2 into m[2],m[6],m[10]; translation m[12..14] = -(column dot a[12..14]); m[3],m[7],m[11]=0, m[15]=1. Results: rewrite under -O2 -mips3 -32 scores 15516 (0%); same rewrite under the function's own -O1 profile scores 18200. Target frame is 0x30 with `sdc1 $f20,8($sp)` and several `mtc1 $at,$f11` double-constant setups; rewrites use a 0x20 frame with f32 spills, so the double-precision division/temps are wrong. Best recorded remains 11931 (saved) / 7747 (m2c-style, -O2 -mips3 -32). Next step: model the inverse as an explicit f64 temp (`f64 d = a0*a0+...; f32 inv = (f32)(1.0/d);`) so the double constant and div.d appear, and keep one scalar live across the translation dots to force the $f20 save and 0x30 frame.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797299963.62737,
+  "score_before": 18200,
+  "score_after": 18200,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7668579c530ff9bca82cc68ba9b8d2636332dc41d774cbbe1946695596f35ad4"
+ },
+ {
+  "function": "func_800AE880",
+  "text": "Profile probe: this saved C scores 7747 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (111 functions of this project were built with it), 11931 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797301024.01032,
+  "score_before": 11931,
+  "score_after": 7747
+ },
+ {
+  "function": "func_800AE880",
+  "text": "Cannot get closer from this claim as it stands: the flat-pointer rewrite is 10000 points worse than the saved best (11931 own profile, 7747 under -O2 -mips3 -32), and the fix needs the saved draft's sp-local structure restored, which this session did not reach. Next step: restore saved_best, then give the $f20 spill a double (f64) temp so the frame is 0x30 (sdc1 $f20,8($sp)), and reorder the store of m[0] before the m[8] load.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797327644.538031,
+  "score_before": 18200,
+  "score_after": 18200,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7668579c530ff9bca82cc68ba9b8d2636332dc41d774cbbe1946695596f35ad4"
+ },
+ {
+  "function": "func_800AE880",
+  "text": "No match this session. Compiled offset-cast version (revision c05a37fac498dce27a41) scores 14361; the saved best (11931) is still better. Target frame is 0x30 with `sdc1 $f20, 8($sp)`; ours is 0x38 with spills to 0x10/0x20/0x30. The frame size and the f20 spill are the first thing to fix. Next step: restore saved_best, then give the $f20 spill a double (f64) temp so the frame becomes 0x30, then compare before touching register order.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797335800.149267,
+  "score_before": 18200,
+  "score_after": 14361,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7668579c530ff9bca82cc68ba9b8d2636332dc41d774cbbe1946695596f35ad4"
+ },
+ {
+  "function": "func_800AE880",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released at the start to keep the session within a bounded effort. The saved best under the function's own profile is 11931. Under ido-5.3 -O2 -mips3 -32 the closer attempt scores 7747. The draft's first problems are the flat M2C_FIELD offsets and the ordering of the 3x3 float stores (see the shared proposal about store order). Next step: restore saved_best, then give the $f20 spill a double temp so the frame is 0x30, then reorder the m[0]/m[8]/m[4] stores as in the shared rotation-matrix tip.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797414191.513257,
+  "score_before": 11931,
+  "score_after": 11931
+ },
+ {
+  "function": "func_800AE880",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-5-5-3. Saved best 11931 under its own profile, not beaten. Tried a clean rewrite (struct In m[12] in, Mat out, 1.0/(f64) normalisers) under ido-5.3 -O2 -mips3 -32: 14106 with f32 division, 12946 with (f64) division (target does use div.d, lui 0x3ff0). Both are scored with a guessed Mat layout (x,y,z at 0,4,8; a..c at 0x10..0x18; d..f at 0x20..0x28; g..i at 0x30..0x38) which is not verified. Target frame is 0x30 with `sdc1 $f20, 8($sp)` (a double temp is live across the normalise); my versions use 0x40 frames with f32 spills. Next step: first confirm the output field layout via get_assembly store offsets, then add an explicit double temp (`f64 t = 1.0 / (f64)...`) so the frame and the $f20 spill appear before tuning scheduling.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797415273.351397,
+  "score_before": 11931,
+  "score_after": 11931
+ },
+ {
+  "function": "func_800AE880",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No match. Tried the m2c-derived matrix draft under try_compiler ido-5.3 -O2 -mips3 -32: 13876 (0.0%), worse than saved best 11931. Target uses a 0x30 frame with sdc1/ldc1 of $f20 (a double temp), and the candidate does not. Stores of the 3x3 matrix were written in index order here, not the scheduled order in the proposal. Next step: first confirm the frame and double temp with the target's f64 usage, then reorder the 3x3 stores as in the shared proposal.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797416267.419061,
+  "score_before": 11931,
+  "score_after": 11931
+ },
+ {
+  "function": "func_800AE880",
+  "text": "Profile probe: this saved C scores 7747 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (113 functions of this project were built with it), 11931 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797582690.113618,
+  "score_before": 11931,
+  "score_after": 7747
+ },
+ {
+  "function": "func_800AE880",
+  "text": "Session haiku-5-5-4, not matched. Probes under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: saved candidate C scored 16681 (worse than the 7747 noted); a minimal f64-normaliser stub scored 13202 under the function's own profile but emits only ~38 of 128 target instructions, so it is not a basis. Target: 0x30 frame with sdc1 $f20 spill, ~21 mul.s over the 3x3 block, two div.d normalisers (lui $at,0x3ff0 / mtc1 $at,$f11; cvt.d.s/cvt.s.d pairs). Next step: rebuild the full 128-instruction body from the assembly (all dot products first, then the two 1.0/(f64) divides, then the cross-product stores) keeping the 0x30 frame and f20 spill, and only then tune registers. Saved best 11836 is still the historical start point.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797582933.934568,
+  "score_before": 14361,
+  "score_after": 13202,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7668579c530ff9bca82cc68ba9b8d2636332dc41d774cbbe1946695596f35ad4"
+ },
+ {
+  "function": "func_800AE880",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Probe: the saved C under ido-5.3 -O2 -mips3 -32 scores 11661 (worse than the 7747 recorded earlier). The target's 1/length normalisers are computed in f64 (mtc1 $at,$f11 / mtc1 $zero,$f10 build 1.0 as a double) and it has a 0x30 frame with a single sdc1 $f20 spill; ours uses f32 locals with a 0x40 frame and several swc1 temps. Next step: rewrite the three normalisers as explicit f64 temporaries (1.0 / (f64) sum) in the order the target's lwc1 sequence loads arg0+0x0,+0x4,+0x8, then check the frame size before tuning registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797583017.93224,
+  "score_before": 11836,
+  "score_after": 11836
+ },
+ {
+  "function": "func_800AE880",
+  "text": "Not matched. Tried (haiku-5-5-4, session 2): (a) the 7747-noted candidate under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul scores 16681; (b) f64-normaliser rewrite (f64 len, 1.0/len, src/dst as f32* pointers, 16 explicit stores) scores 19451, worse than saved best 11836. In (b) the target keeps arg0 in $a0 and spills only one double ($sdc1 $f20, 8($sp) with frame -0x30); ours spills arg0/arg1 to the stack (sw $a0/$a1) and uses frame -0x38, so the pointer-spill pattern is the first wrong thing. Next step: keep src/dst as plain arg0/arg1 (no local pointer copies, cast each access as *(f32*)((u8*)arg0+off)), and force a single f64 temp that must be live across the 3x3 block so the callee-saved $f20 is used and the frame becomes 0x30. Start from the saved best (get_candidate base=saved_best), not from (b).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797583870.626397,
+  "score_before": 13202,
+  "score_after": 13202,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7668579c530ff9bca82cc68ba9b8d2636332dc41d774cbbe1946695596f35ad4"
+ },
+ {
+  "function": "func_800AE880",
+  "text": "Profile probe: this saved C scores 7747 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (113 functions of this project were built with it), 11836 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797645314.301187,
+  "score_before": 11836,
+  "score_after": 7747
+ },
+ {
+  "function": "func_800AE880",
+  "text": "Not matched. Straight transcription (k_r = (f32)(1.0/(f64)rowdot), transpose out[4c+r]=m[4r+c]*k_r, out[3,7,11]=0, out[15]=1, out[12..14] = -(column . m[12..14])) scores 16785 on revision 5c054d16. Local-variable variant scores 16857/19706, worse than saved best 11791. Target frame is 0x30 with sdc1 $f20 save and float spill slots at 0x14..0x20; ours gets frame 0x10/0x20 without the double save. Next step: keep a double 1/len live in fs0 across the three divisions (hold the f64 reciprocal in a local before the cast) before reordering statements.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797646060.340177,
+  "score_before": 13202,
+  "score_after": 13202,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7668579c530ff9bca82cc68ba9b8d2636332dc41d774cbbe1946695596f35ad4"
+ },
+ {
+  "function": "func_800AE880",
+  "text": "Not matched. Best stays the saved 11791 (draft-based). My clean rewrite (reciprocal lengths r0..r8 loaded up front, k0..k2 as register f32, then transposed scale stores and -dot translation column) scored 17276 and is worse: the target has a 0x30 frame with sdc1 $f20 at 8($sp) and float spills at 0x14..0x20, which my version does not reproduce; it also loads fields in a different order (target loads 0x0 into a spill slot, then 0x4). Tried 1 compile, no local repairs. Next step: start from the saved 11791 C, keep its load order, and add a `register f32` temp so the $f20 callee-saved double is forced.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797646080.857283,
+  "score_before": 13202,
+  "score_after": 13202,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7668579c530ff9bca82cc68ba9b8d2636332dc41d774cbbe1946695596f35ad4"
+ },
+ {
+  "function": "func_800AE880",
+  "text": "Not matched. Two attempts this session: a flat float[] rewrite (arg0[0..10], arg1[0..15] with offsets) scored 18306, worse than saved best 11791. Target is a 0x30 frame with sdc1 $f20 at 8($sp) and float spills at 0x14..0x20, which the C never reproduces (it gets a 0x2c-0x30 spill layout and reloads fields in different order). Struct-field rewrite failed to compile (undefined names I typed); avoid that. Next step: start from saved_best (11791) rather than the flat rewrite, and try to force a double temp in $f20 (e.g. declare the 1.0/(f64) sum as a double local) before touching field order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797646988.427054,
+  "score_before": 13202,
+  "score_after": 13202,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7668579c530ff9bca82cc68ba9b8d2636332dc41d774cbbe1946695596f35ad4"
+ },
+ {
+  "function": "func_800AE880",
+  "text": "No match. Saved best stays 11791 (m2c-based, revision accb6ff2c80d303da146). A clean rewrite over a flat f32 view (three inverse-length-squared scales, transposed stores, and the negated dot-product translation column) scored 24332, far worse. It has no sdc1 $f20 spill and reloads the arg pointer from the stack; the target keeps arg0 in $a0 and uses a 0x30 frame with sdc1 $f20 at 8($sp). The -O2 -mips3 closer attempt scores 7747 and is not exact. Next step: start from the saved m2c C and first fix the frame: keep arg0 as a plain parameter (no f32 alias pointer) and see whether the float temps then spill to 0x14..0x20.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797703693.397659,
+  "score_before": 13202,
+  "score_after": 13202,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7668579c530ff9bca82cc68ba9b8d2636332dc41d774cbbe1946695596f35ad4"
+ },
+ {
+  "function": "func_800AE880",
+  "text": "Not matched. Attempt this session: a clean float rewrite (three reciprocal scales, transposed stores, negated dot-product translation column) scored 20221, worse than saved best 11791. Target reciprocals are computed in double: lui $at,0x3ff0 / mtc1, cvt.d.s, div.d, cvt.s.d, so the C needs (f32)(1.0 / (f64)x) as in the m2c draft. The target frame is 0x30 with sdc1 $f20 at 8($sp), and it keeps arg0 in $a0. Clean rewrites so far lose the spill layout. Next step: start from the saved m2c best (revision accb6ff2c80d303da146), keep the (f64) reciprocal form, then fix the 0x30 frame and sdc1 $f20 spill before touching register order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797704792.970556,
+  "score_before": 13202,
+  "score_after": 13202,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7668579c530ff9bca82cc68ba9b8d2636332dc41d774cbbe1946695596f35ad4"
+ },
+ {
+  "function": "func_800AE880",
+  "text": "Not matched this session. Plain-pointer rewrite of the m2c draft scored 16451 (worse than saved best 11791, revision accb6ff2c80d303da146). It uses a 0x40 frame where the target has 0x30, has no `sdc1 $f20,8($sp)` spill, and reloads arg fields inside store expressions. Target reciprocals go through the double path (lui $at,0x3ff0 / mtc1, cvt.d.s, div.d, cvt.s.d), so (f32)(1.0 / (f64)x) is right. Next step: start from saved_best and change only the local declarations to fix the 0x30 frame and f20 spill before touching expressions.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797705740.362817,
+  "score_before": 13202,
+  "score_after": 13202,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7668579c530ff9bca82cc68ba9b8d2636332dc41d774cbbe1946695596f35ad4"
+ },
+ {
+  "function": "func_800AE880",
+  "text": "Profile probe: this saved C scores 7747 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (113 functions of this project were built with it), 11791 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797732261.602894,
+  "score_before": 11791,
+  "score_after": 7747
+ },
+ {
+  "function": "func_800AE880",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile result. The saved C (revision accb6ff2c80d303da146, 11791 under own profile) is an m2c-style draft: a 4x4 normalize with many repeated `((__repair_record_arg0*)arg0)->field_N` reads and `M2C_FIELD(arg1,...)` stores, and the target frame is 0x30 with `sdc1 $f20,8($sp)`, while the draft frame is 0x38 with a spill of field_0 to ($sp). A try under -O2 -mips3 -32 failed only because the M2C_DEFINES header was omitted from my probe; rerun it with the header from the brief. Next step: rewrite the reciprocals as explicit `(f32)(1.0 / (f64)(sum))` terms with a named f32 per row (do not reuse temp_fa1 for two different sums), and keep the stores in target order (column 0 first, then 0x10, 0x20).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797765030.704324,
+  "score_before": 11791,
+  "score_after": 11791
+ },
+ {
+  "function": "func_800AE880",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Hand-written version of the 4x4 normalize under -O2 -mips3 -32 scores 9591 (25.1%), worse than the saved m2c-style draft (6887 under that profile). Target uses f64 reciprocals (1.0/(f64)) with a sdc1/ldc1 spill of $f20 in a 0x30 frame; my version loads field values in a different order and uses no double spill. Next step: build the target from the saved draft under -mips3 and add `f64` temporaries for the three 1.0/(f64) divisors so the sdc1 spill appears, before reordering the field loads.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797769541.37262,
+  "score_before": 11791,
+  "score_after": 11791
+ },
+ {
+  "function": "func_800AE880",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; released to avoid holding the claim. Best saved C is the m2c-style 4x4 normalize (11791 under own profile; 6887 under ido-5.3 -O2 -mips3 -32). Target uses f64 reciprocals (1.0/(f64)) with a sdc1/ldc1 spill of $f20 in a 0x30 frame; the drafts have a 0x38 frame with a different spill pattern. Next step: under -O2 -mips3 -32, write each reciprocal as `f64 r = 1.0 / (f64)dot;` declared once per dot product, load the field values in target order before the first dot product, then check whether the ldc1 spill appears.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797774022.214721,
+  "score_before": 11791,
+  "score_after": 11791
+ },
+ {
+  "function": "func_800AE880",
+  "text": "Not matched. My straightforward rewrite (locals loaded in source order, 1.0/(f64) reciprocal per row) scored 20617, worse than saved best 11791. Target frame is 0x30 with sdc1/ldc1 of $f20 at 8($sp); my candidate uses a 0x50 frame with int spills of $a0/$a1 and a different lwc1 order. Next step: restore saved best (get_candidate base=saved_best), try the ido-5.3 -O2 -mips3 -32 profile from the brief, and first find which expression keeps a double temp in $f20.\nPlain C rewrite: loads fields into locals, inv = (f32)(1.0/(f64)sum) per row, stores via f32* index.\nScored 20617 (0.0%), 138 insns vs 128 target, frame 0x50 vs 0x30; worse than saved best 11791.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797880018.7437901,
+  "score_before": 13202,
+  "score_after": 13202,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7668579c530ff9bca82cc68ba9b8d2636332dc41d774cbbe1946695596f35ad4"
+ },
+ {
+  "function": "func_800AE880",
+  "text": "claude-haiku-5-5-3, this session: a fresh rewrite (locals loaded in source order, f64 reciprocals per row, stores grouped by row) scored 26116 under the own profile, worse than the saved best 11791. Its frame is 0x50 with int spills of $a0/$a1, while the target is 0x30 with sdc1/ldc1 of $f20 at 8($sp). Not matched, and a rewrite from scratch does not get closer. Next step: restore saved_best and try the ido-5.3 -O2 -mips3 -32 profile with the saved m2c-style C (6887 there), then keep only the row-permutation edits to that C; do not rewrite the loads from scratch.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797889933.060722,
+  "score_before": 13202,
+  "score_after": 13202,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7668579c530ff9bca82cc68ba9b8d2636332dc41d774cbbe1946695596f35ad4"
+ },
+ {
+  "function": "func_800AE880",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips3 -32 a flat float-pointer rewrite (f32 *in / f32 *m, r0/r1/r2 as f64 reciprocals, negated dot products for m[12..14]) scores 16806 (0%), far worse than saved best 11791 under the own profile. Target keeps the squared sums in single precision (mul.s chain, no cvt.d.s before the first sum), and its frame is 0x30 with sdc1 $f20 at 8($sp) (ours 0x28, no sdc1). Also the target loads all 9 input floats into $f registers up front in a different order than the source order. Next step: start from the saved machine draft or saved_best C, not a rewrite; first match the sdc1 $f20 frame slot (one f64 live across the three reciprocals), then the lwc1 load order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797890947.449967,
+  "score_before": 11791,
+  "score_after": 11791
+ },
+ {
+  "function": "func_800AE880",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Tried under ido-5.3 -O2 -mips3 -32 (the 6887 candidate's profile) with a rewrite that drops the local temp-copy structure and writes the eight scaled products directly from the struct fields: score 13427, worse than saved best 11791. Target frame is 0x30 with sdc1 $f20 at 8($sp) and f64 reciprocals; my frame is 0x40 with int-spill-like f32 stack slots, so the local layout is wrong. Tried twice across sessions without progress. Next step: build the 0x30 frame first (one f32 spill at 0x20, sdc1 $f20 used for an f64 callee-saved temp holding 1.0/(...)) before tuning expressions.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797896111.213506,
+  "score_before": 11791,
+  "score_after": 11791
+ },
+ {
+  "function": "func_800AE880",
+  "text": "[Released without compiling it once; notes not checked by a compile.] This session: a clean rewrite under ido-5.3 -O2 -mips3 -32 (three normalized vectors via one f64 reciprocal each, arg1 stores in column order) scores 14125 (0%), far worse than the 6887 recorded for the m2c-style draft under the same profile. Target spills arg0 floats to the stack (0x20($sp)/0xc($sp)/8($sp) round-trips) and uses sdc1 $f20 with a 0x30 frame; my version has no such spills. Next step: start from the 6887 draft, not this rewrite, and reproduce the spill order (lwc1 field_0 -> 0x20($sp)) before tuning the reciprocal expressions.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797897042.972709,
+  "score_before": 11791,
+  "score_after": 11791
+ },
+ {
+  "function": "func_800AE880",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile this claim. Prior evidence: the -O2 -mips3 -32 candidate scores 6887 (best known, from the brief), and the own-profile best is 11791. Both drafts are m2c-style and carry the `(&temp_fa1)[0]` and misplaced-field artifacts, so they are not a clean base. Target spills arg0 floats to the stack (0x20/0xc/8 $sp round-trips) and uses f64 reciprocals with sdc1. Next step: start from the 6887 candidate under -O2 -mips3 -32, remove the `(&temp_fa1)[0]` artifact, and compare the frame size (target 0x30) before touching registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797897967.767101,
+  "score_before": 11791,
+  "score_after": 11791
+ },
+ {
+  "function": "func_800AE880",
+  "text": "Profile probe: this saved C scores 6687 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (112 functions of this project were built with it), 11791 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1797943492.8899682,
+  "score_before": 11791,
+  "score_after": 6687
  }
 ]
