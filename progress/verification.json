@@ -115132,6 +115132,98 @@
    "vram": 2148210544,
    "unit": "local_source_12884903205",
    "mode": "rom"
+  },
+  "func_800ABAB8": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "83fff25e82181a6993f28c91b9eeb8430396838b"
+   },
+   "symbols_sha256": "5f17e266dd65383bdd9571e95184ce62d631e47cb180780b102d701696718101",
+   "recorded_at": 1797959669.348586,
+   "attempt_id": 12884957150,
+   "source_sha256": "f32dd531d7dae8f66dfc29293a4933de52b20e588aee900aee6f2d92a4a68860",
+   "header_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa",
+   "context_version": 502,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-woff",
+     "649,838,712"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "2b59e1c633fcfbfeed32867335b3aa65d29ecb9c831d083121b02a84b92db78d",
+    "install_sha256": "5ea70e77f87b16375b5cc08c3b0626a0d784a6402fe28fe15af1e7ae2dbb8723",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips2",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul",
+      "-woff",
+      "649,838,712"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "83fff25e82181a6993f28c91b9eeb8430396838b",
+     "game_code": "NRIE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Volumes/Data/Toolchains/decompnet/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-woff",
+     "649,838,712",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_12884903118",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa"
+   },
+   "target_sha256": "e89ea4da9cef97de30c9232cc7348810a8fec61e4fddac3d12fe19626116d293",
+   "relocations_sha256": "57643da51ec8738091c7626fce8d06e1ef5fae635fd26fa68c2f50fedbc712f9",
+   "vram": 2148186808,
+   "unit": "local_source_12884903118",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -116473,7 +116565,8 @@
   "5ec3be20f26ccb602024287961375c074d2de8fd923f04bdad64402137ca9ab2": "s32 func_80081F0C(u8 *arg0, u32 arg1, u8 *arg2, u32 *arg3, void *arg4) {\n    register u8 *ip;\n    u8 *op;\n    u8 *in_end = arg0 + arg1;\n    u8 *ip_end = arg0 + arg1 - 13;\n    u8 *ii;\n    u8 **dict = (u8 **) arg4;\n\n    op = arg2;\n    ip = arg0;\n    ii = ip;\n    ip += 4;\n    for (;;) {\n        register u8 *m_pos;\n        u32 m_off;\n        u32 m_len;\n        u32 dindex;\n\n        dindex = ((0x21 * (((((((u32) ip[3] << 6) ^ ip[2]) << 5) ^ ip[1]) << 5) ^ ip[0])) >> 5) & 0x3FFF;\n        m_pos = dict[dindex];\n        if (m_pos < arg0 || (m_off = ip - m_pos) <= 0 || m_off > 0xBFFF) {\n            goto literal;\n        }\n        if (m_off <= 0x800 || m_pos[3] == ip[3]) {\n            goto try_match;\n        }\n        dindex = (dindex & 0x7FF) ^ 0x201F;\n        m_pos = dict[dindex];\n        if (m_pos < arg0 || (m_off = ip - m_pos) <= 0 || m_off > 0xBFFF) {\n            goto literal;\n        }\n        if (m_off <= 0x800 || m_pos[3] == ip[3]) {\n            goto try_match;\n        }\n        goto literal;\n\ntry_match:\n        if (m_pos[0] != ip[0] || m_pos[1] != ip[1]) {\n        } else {\n            if (m_pos[2] == ip[2]) {\n                goto match;\n            }\n        }\n\nliteral:\n        dict[dindex] = ip;\n        ++ip;\n        if (ip >= ip_end) {\n            break;\n        }\n        continue;\n\nmatch:\n        dict[dindex] = ip;\n        if (ip - ii > 0) {\n            register u32 t = ip - ii;\n\n            if (t <= 3) {\n                op[-2] |= (u8) t;\n            } else if (t <= 18) {\n                *op++ = (u8) (t - 3);\n            } else {\n                register u32 tt = t - 18;\n\n                *op++ = 0;\n                while (tt > 255) {\n                    tt -= 255;\n                    *op++ = 0;\n                }\n                *op++ = (u8) tt;\n            }\n            do {\n                *op++ = *ii++;\n            } while (--t > 0);\n        }\n\n        ip += 3;\n        if (m_pos[3] != *ip++ || m_pos[4] != *ip++ || m_pos[5] != *ip++ ||\n            m_pos[6] != *ip++ || m_pos[7] != *ip++ || m_pos[8] != *ip++) {\n            --ip;\n            m_len = ip - ii;\n            if (m_off <= 0x800) {\n                m_off -= 1;\n                *op++ = (u8) (((m_len - 1) << 5) | ((m_off & 7) << 2));\n                *op++ = (u8) (m_off >> 3);\n            } else if (m_off <= 0x4000) {\n                m_off -= 1;\n                *op++ = (u8) (0x20 | (m_len - 2));\n                goto m3_m4_offset;\n            } else {\n                m_off -= 0x4000;\n                *op++ = (u8) (0x10 | ((m_off & 0x4000) >> 11) | (m_len - 2));\n                goto m3_m4_offset;\n            }\n        } else {\n            {\n                u8 *end = in_end;\n                u8 *m = m_pos + 9;\n\n                while (ip < end && *m == *ip) {\n                    m++, ip++;\n                }\n                m_len = ip - ii;\n            }\n            if (m_off <= 0x4000) {\n                m_off -= 1;\n                if (m_len <= 33) {\n                    *op++ = (u8) (0x20 | (m_len - 2));\n                } else {\n                    m_len -= 33;\n                    *op++ = 0x20;\n                    goto m3_m4_len;\n                }\n            } else {\n                m_off -= 0x4000;\n                if (m_len <= 9) {\n                    *op++ = (u8) (0x10 | ((m_off & 0x4000) >> 11) | (m_len - 2));\n                } else {\n                    m_len -= 9;\n                    *op++ = (u8) (0x10 | ((m_off & 0x4000) >> 11));\nm3_m4_len:\n                    while (m_len > 255) {\n                        m_len -= 255;\n                        *op++ = 0;\n                    }\n                    *op++ = (u8) m_len;\n                }\n            }\nm3_m4_offset:\n            *op++ = (u8) ((m_off & 63) << 2);\n            *op++ = (u8) (m_off >> 6);\n        }\n        ii = ip;\n        if (ip >= ip_end) {\n            break;\n        }\n    }\n    *arg3 = op - arg2;\n    return in_end - ii;\n}\n",
   "9ce88a40065202fbdedcaf15fbb6100bafa9d8629fbd386fdd737a2bc4e8647a": "typedef struct { s32 unk0; s32 unk4; u8 pad8[0x38]; } Ent;\ntypedef struct {\n    s32 unk0; s32 unk4; u8 pad8[8]; s32 count; u8 pad14[0x14];\n    s32 unk28; s32 unk2C; s32 unk30; s32 unk34; s32 unk38; s32 unk3C; s32 unk40; s32 unk44; s32 unk48;\n} Hdr;\nvoid func_800ABAB8();\n\nvoid func_800AA980(Hdr *arg0) {\n    Ent *p;\n    s32 n;\n\n    if (*(u8 **)&arg0->unk28 != 0) {\n        arg0->unk28 = arg0->unk28 + (s32)arg0 + 0x10;\n        p = (Ent *)arg0->unk28;\n        for (n = arg0->count; n != 0; n--) {\n            p->unk4 = p->unk4 + (s32)arg0 + 0x10;\n            p++;\n        }\n    }\n    if (*(u8 **)&arg0->unk30 != 0) {\n        arg0->unk30 = arg0->unk30 + (s32)arg0 + 0x10;\n    }\n    if (*(u8 **)&arg0->unk2C != 0) {\n        arg0->unk2C = arg0->unk2C + (s32)arg0 + 0x10;\n        func_800ABAB8(arg0->unk2C, (s32)arg0 + 0x10);\n    }\n    if (*(u8 **)&arg0->unk38 != 0) {\n        arg0->unk38 = arg0->unk38 + (s32)arg0 + 0x10;\n    }\n    if (*(u8 **)&arg0->unk3C != 0) {\n        arg0->unk3C = arg0->unk3C + (s32)arg0 + 0x10;\n    }\n    if (*(u8 **)&arg0->unk40 != 0) {\n        arg0->unk40 = arg0->unk40 + (s32)arg0 + 0x10;\n    }\n    if (*(u8 **)&arg0->unk44 != 0) {\n        arg0->unk44 = arg0->unk44 + (s32)arg0 + 0x10;\n    }\n    arg0->unk4 = 0;\n    arg0->unk48 = arg0->unk48 + (s32)arg0 + 0x10;\n}\n",
   "f322bc05c1a454642096c5e3b5cd2498e6d5fccd28dfbf7b7879873a34fa77cd": "typedef struct { f32 r; f32 g; f32 b; f32 a; } ColorRGBA;\ntypedef struct { f32 h; f32 l; f32 s; f32 a; } ColorHLSA;\n\nvoid func_800B13A8(ColorRGBA *arg0, ColorHLSA *arg1) {\n    f32 max = 0.0f;\n    f32 min = 1.0f;\n    s32 idx;\n\n    if (arg0->r > 1.0) {\n        arg0->r = 1.0f;\n    }\n    if (arg0->g > 1.0) {\n        arg0->g = 1.0f;\n    }\n    if (arg0->b > 1.0) {\n        arg0->b = 1.0f;\n    }\n    if (arg0->r < 0.0) {\n        arg0->r = 0.0f;\n    }\n    if (arg0->r < 0.0) {\n        arg0->g = 0.0f;\n    }\n    if (arg0->b < 0.0) {\n        arg0->b = 0.0f;\n    }\n    if (arg0->r > max) {\n        max = arg0->r;\n        idx = 0;\n    }\n    if (arg0->g > max) {\n        max = arg0->g;\n        idx = 1;\n    }\n    if (arg0->b > max) {\n        max = arg0->b;\n        idx = 2;\n    }\n    if (arg0->r < min) {\n        min = arg0->r;\n    }\n    if (arg0->g < min) {\n        min = arg0->g;\n    }\n    if (arg0->b < min) {\n        min = arg0->b;\n    }\n    arg1->l = (max + min) * 0.5;\n    if ((max - min) < 0.001) {\n        arg1->s = 0.0f;\n        arg1->h = 0.0f;\n    } else {\n        if (arg1->l <= 0.5) {\n            arg1->s = (max - min) / (max + min);\n        } else {\n            arg1->s = (max - min) / (2.0 + max + min);\n        }\n        max -= min;\n        switch (idx) {\n        case 0:\n            arg1->h = (arg0->g - arg0->b) / max;\n            break;\n        case 1:\n            arg1->h = (arg0->b - arg0->r) / max + 2.0;\n            break;\n        case 2:\n            arg1->h = (arg0->r - arg0->g) / max + 4.0;\n            break;\n        }\n        arg1->h = arg1->h / 6.0;\n        if (arg1->h < 0.0) {\n            arg1->h = arg1->h + 1.0;\n        }\n    }\n    arg0->a = arg1->a;\n}\n",
-  "f5016749f19394c5d79640000bbaaec2bb75203fbcd981449294b9f7317cc009": "typedef struct {\n    u16 button;\n    s8 stick_x;\n    s8 stick_y;\n} PadRead;\n\ntypedef struct {\n    s32 held;\n    s32 previous;\n    s32 pressed;\n    s32 c0C, c10, c14, c18, c1C, c20, c24, c28, c2C, c30, c34, c38, c3C, c40, c44;\n    s16 deadX;\n    s16 deadY;\n    s16 x;\n    s16 y;\n    s16 outX;\n    s16 outY;\n} PadState;\n\nvoid func_800B1770(PadState *arg0, PadRead *arg1) {\n    s32 temp;\n\n    temp = arg1->button;\n    arg0->previous = arg0->held;\n    arg0->held = temp;\n    arg0->pressed = (arg0->previous ^ -1) & temp;\n    if (temp & 0x800) {\n        arg0->c0C++;\n    } else {\n        arg0->c0C = 0;\n    }\n    if (temp & 0x400) {\n        arg0->c10++;\n    } else {\n        arg0->c10 = 0;\n    }\n    if (temp & 0x100) {\n        arg0->c14++;\n    } else {\n        arg0->c14 = 0;\n    }\n    if (temp & 0x200) {\n        arg0->c18++;\n    } else {\n        arg0->c18 = 0;\n    }\n    if (temp & 0x8) {\n        arg0->c1C++;\n    } else {\n        arg0->c1C = 0;\n    }\n    if (temp & 0x4) {\n        arg0->c20++;\n    } else {\n        arg0->c20 = 0;\n    }\n    if (temp & 0x1) {\n        arg0->c24++;\n    } else {\n        arg0->c24 = 0;\n    }\n    if (temp & 0x2) {\n        arg0->c28++;\n    } else {\n        arg0->c28 = 0;\n    }\n    if (temp & 0x20) {\n        arg0->c2C++;\n    } else {\n        arg0->c2C = 0;\n    }\n    if (temp & 0x10) {\n        arg0->c30++;\n    } else {\n        arg0->c30 = 0;\n    }\n    if (temp & 0x2000) {\n        arg0->c34++;\n    } else {\n        arg0->c34 = 0;\n    }\n    if (temp & 0x1000) {\n        arg0->c38++;\n        arg0->c3C++;\n    } else {\n        arg0->c38 = arg0->c3C = 0;\n    }\n    if (temp & 0x8000) {\n        arg0->c40++;\n    } else {\n        arg0->c40 = 0;\n    }\n    if (temp & 0x4000) {\n        arg0->c44++;\n    } else {\n        arg0->c44 = 0;\n    }\n    arg0->x = arg1->stick_x;\n    arg0->y = arg1->stick_y;\n    if (arg0->x >= 0) {\n        temp = arg0->x;\n    } else {\n        temp = -arg0->x;\n    }\n    if (temp < arg0->deadX) {\n        arg0->x = 0;\n    }\n    if (arg0->y >= 0) {\n        temp = arg0->y;\n    } else {\n        temp = -arg0->y;\n    }\n    if (temp < arg0->deadY) {\n        arg0->y = 0;\n    }\n    if (arg0->x > 80) {\n        arg0->x = 80;\n    }\n    if (arg0->y > 80) {\n        arg0->y = 80;\n    }\n    if (arg0->x < -80) {\n        arg0->x = -80;\n    }\n    if (arg0->y < -80) {\n        arg0->y = -80;\n    }\n    arg0->outX = arg0->x * 255 / 80;\n    arg0->outY = arg0->y * 255 / 80;\n}\n"
+  "f5016749f19394c5d79640000bbaaec2bb75203fbcd981449294b9f7317cc009": "typedef struct {\n    u16 button;\n    s8 stick_x;\n    s8 stick_y;\n} PadRead;\n\ntypedef struct {\n    s32 held;\n    s32 previous;\n    s32 pressed;\n    s32 c0C, c10, c14, c18, c1C, c20, c24, c28, c2C, c30, c34, c38, c3C, c40, c44;\n    s16 deadX;\n    s16 deadY;\n    s16 x;\n    s16 y;\n    s16 outX;\n    s16 outY;\n} PadState;\n\nvoid func_800B1770(PadState *arg0, PadRead *arg1) {\n    s32 temp;\n\n    temp = arg1->button;\n    arg0->previous = arg0->held;\n    arg0->held = temp;\n    arg0->pressed = (arg0->previous ^ -1) & temp;\n    if (temp & 0x800) {\n        arg0->c0C++;\n    } else {\n        arg0->c0C = 0;\n    }\n    if (temp & 0x400) {\n        arg0->c10++;\n    } else {\n        arg0->c10 = 0;\n    }\n    if (temp & 0x100) {\n        arg0->c14++;\n    } else {\n        arg0->c14 = 0;\n    }\n    if (temp & 0x200) {\n        arg0->c18++;\n    } else {\n        arg0->c18 = 0;\n    }\n    if (temp & 0x8) {\n        arg0->c1C++;\n    } else {\n        arg0->c1C = 0;\n    }\n    if (temp & 0x4) {\n        arg0->c20++;\n    } else {\n        arg0->c20 = 0;\n    }\n    if (temp & 0x1) {\n        arg0->c24++;\n    } else {\n        arg0->c24 = 0;\n    }\n    if (temp & 0x2) {\n        arg0->c28++;\n    } else {\n        arg0->c28 = 0;\n    }\n    if (temp & 0x20) {\n        arg0->c2C++;\n    } else {\n        arg0->c2C = 0;\n    }\n    if (temp & 0x10) {\n        arg0->c30++;\n    } else {\n        arg0->c30 = 0;\n    }\n    if (temp & 0x2000) {\n        arg0->c34++;\n    } else {\n        arg0->c34 = 0;\n    }\n    if (temp & 0x1000) {\n        arg0->c38++;\n        arg0->c3C++;\n    } else {\n        arg0->c38 = arg0->c3C = 0;\n    }\n    if (temp & 0x8000) {\n        arg0->c40++;\n    } else {\n        arg0->c40 = 0;\n    }\n    if (temp & 0x4000) {\n        arg0->c44++;\n    } else {\n        arg0->c44 = 0;\n    }\n    arg0->x = arg1->stick_x;\n    arg0->y = arg1->stick_y;\n    if (arg0->x >= 0) {\n        temp = arg0->x;\n    } else {\n        temp = -arg0->x;\n    }\n    if (temp < arg0->deadX) {\n        arg0->x = 0;\n    }\n    if (arg0->y >= 0) {\n        temp = arg0->y;\n    } else {\n        temp = -arg0->y;\n    }\n    if (temp < arg0->deadY) {\n        arg0->y = 0;\n    }\n    if (arg0->x > 80) {\n        arg0->x = 80;\n    }\n    if (arg0->y > 80) {\n        arg0->y = 80;\n    }\n    if (arg0->x < -80) {\n        arg0->x = -80;\n    }\n    if (arg0->y < -80) {\n        arg0->y = -80;\n    }\n    arg0->outX = arg0->x * 255 / 80;\n    arg0->outY = arg0->y * 255 / 80;\n}\n",
+  "f32dd531d7dae8f66dfc29293a4933de52b20e588aee900aee6f2d92a4a68860": "typedef struct { s32 unk0; s32 unk4; } Wave;\ntypedef struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; } Inst;\ntypedef struct { u8 pad0[0x10]; s32 unk10; s32 unk14; } Key;\ntypedef struct { s32 unk0; s32 unk4; s32 unk8; } Env;\ntypedef struct {\n    s32 count0; s32 count4; s32 count8; s32 countC;\n    s32 unk10; s32 unk14; s32 unk18; s32 unk1C;\n} Bank;\nvoid func_800AB9B4();\n\nvoid func_800ABAB8(Bank *arg0, s32 arg1) {\n    s32 n;\n    Wave *w;\n    Inst *inst;\n    Key *k;\n    Env *e;\n\n    if (*(u8 **)&arg0->unk10 != 0) {\n        arg0->unk10 = arg0->unk10 + arg1;\n    }\n    if (*(u8 **)&arg0->unk14 != 0) {\n        arg0->unk14 = arg0->unk14 + arg1;\n    }\n    if (*(u8 **)&arg0->unk18 != 0) {\n        arg0->unk18 = arg0->unk18 + arg1;\n    }\n    if (*(u8 **)&arg0->unk1C != 0) {\n        arg0->unk1C = arg0->unk1C + arg1;\n    }\n    w = (Wave *)arg0->unk14;\n    for (n = arg0->count4; n != 0; n--) {\n        w->unk4 = w->unk4 + arg1;\n        w++;\n    }\n    inst = (Inst *)arg0->unk10;\n    for (n = arg0->count0; n != 0; n--, inst++) {\n        func_800AB9B4(inst, arg1);\n    }\n    k = (Key *)arg0->unk18;\n    for (n = arg0->count8; n != 0; n--) {\n        if (k->unk10 != 0) {\n            k->unk14 = k->unk14 + arg1;\n        }\n        k++;\n    }\n    e = (Env *)arg0->unk1C;\n    for (n = arg0->countC; n != 0; n--) {\n        e->unk0 = e->unk0 + arg1;\n        e->unk4 = e->unk4 + arg1;\n        e->unk8 = 0;\n        e++;\n    }\n}\n"
  },
  "headers": {
   "3213dd259bd854e8eb284193b287a40631e9c629859488795d49588082380d8b": "/* context.h for NEWTETRIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
