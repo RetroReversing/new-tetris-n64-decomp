@@ -2661,14 +2661,6 @@
   "score_after": 2891
  },
  {
-  "function": "func_800A2E2C",
-  "text": "Profile probe: this saved C scores 825 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1490 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795738605.3326552,
-  "score_before": 1490,
-  "score_after": 825
- },
- {
   "function": "func_800B3BFC",
   "text": "Identical target assembly to func_800B3BE0 (spills a0-a3 at 8/0xC/0x10/0x14($sp), frame -8). Matching C: `void func_800B3BFC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) { s32 dummy; (void)&dummy; }` \u2014 the unused local with its address taken forces the 8-byte frame and arg spills with no other instructions. Verified score 0 on the twin; signature with `unsigned long long` arg3 is wrong.",
   "by": "opencode-hy4-flash-free-1",
@@ -4270,14 +4262,6 @@
   "score_after": 4804
  },
  {
-  "function": "func_800A2E2C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] This global-init function is built at ido-5.3 -O2 (target has no stack frame; -O1 always adds addiu sp,-8/-8). Target first block has ONE `lui $at,%hi(D_800D5B21)` then `addiu t6,0xFE; addiu t7,0xFF; sb t6,%lo(D_800D5B21)($at); sb t7,%lo(D_800D5B20)($at)`. Saved best (730 -O1 / 630 -O2) incorrectly stores 0xFF to D_800D5B21 twice; the second store is D_800D5B20 (0x800D5B20). Cleaned source with two separate extern u8 globals scores 765 at -O2; best diagnostic 515 at -O2 is `u8 *p=&D_800D5B21; p[0]=0xFE; p[-1]=0xFF;` (trial 51bbee9bc8ebc030631d) or `(&D_800D5B21)[-1]=0xFF;` (27409bc9b5c26f237f4a). Remaining diff in the best: target's shared lui + $at-relative sb vs ours lui+addiu into $v0, and string pointer in $t1 (ours $v0) with t2/t3 constants shifted. Tried and rejected: sized/unsized arrays (lui+addiu), plain structs and bitfields (lui+addiu into $v1), absolute casts (numeric lui 0x800D), comma expression, swapped store order, volatile, ido-7.1/6.0/5.2/4.1/5.3-cxx (same 765).",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795812524.285173,
-  "score_before": 730,
-  "score_after": 730
- },
- {
   "function": "func_80081390",
   "text": "memmove-style function. Improved best from inherited 3177 to 470 with clean C (saved at revision e856cbe30d53966a0227): u8* d/s locals, use parameter arg2 directly (a local `s32 n=arg2` spills n and costs 1400 points), unsigned comparison `(u32)d < (u32)s`, do/while with arg2-- in body. Frame now exactly -8 with a0 at 4($sp), a1 at 0($sp). Remaining 8-row diff (2 missing nops, 3 reordered, 2 regalloc, 1 extra): target has `lw t6,4(sp); lw t7,0(sp); nop; bne ...` and the same nop before sltu; ours omits both nops. Target forward loop puts `addiu a2,-1` between lbu and sb; ours puts it before lbu. Target backward loop starts with `addiu t2,t1,-1; addiu t4,t3,-1` whereas ours starts with `addiu a2,-1` (count decrement) then pointer decrements; target has count decrement after lbu before bnez. Tried without effect: while(--n), while(n--), for loops, split increments/decrements, u32 locals with byte casts, -O2 (9205), -O, -G8, -g, ido-7.1 (same 470). ido-5.2/6.0/4.1 unavailable in this session.",
   "by": "opencode-hy4-flash-free-1",
@@ -5421,14 +5405,6 @@
   "created_at": 1795823828.21553,
   "score_before": 2623,
   "score_after": 2123
- },
- {
-  "function": "func_800A2E2C",
-  "text": "Profile probe: this saved C scores 630 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 730 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795823834.912294,
-  "score_before": 730,
-  "score_after": 630
  },
  {
   "function": "func_8006C09C",
@@ -10043,15 +10019,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1642df5cbf2a28f08fd89d76c2794e25eaf8845b7a7652fe1fbd2fc7e8b8d307"
  },
  {
-  "function": "func_800A2E2C",
-  "text": "Best C (score 515, rev 62c8d3ddbfcf810209f6) is the plain direct-store version: extern u8 D_800D5B20/D_800D5B21; D_800D5B20=0xFF; D_800D5B21=0xFE; ...; all four name pointers written from (s32*)D_800D2D80 (or one string literal \"GUEST\\0\\0\\0\\0  \" in a do{}while(0) wrapper). At ido-5.3 -O1 -mips1 with NO register locals, everything matches except the first 5-7 instructions: target merges the two lui's into ONE `lui $at,%hi(D_800D5B21)` and hoists both `addiu t6,0xfe`/`addiu t7,0xff` before both `sb`s; IDO emits a separate `lui` per symbol store. Tried and failed: reversed store order (520), comma expression, do{}while(0), u8* pointer to D_800D5B21 with p[0]/p[-1] (materialized address in v1), struct/bitfield/array declarations, absolute address casts, register u8 locals (adds sp frame), other IDO versions/flags, sn-n64-281, gcc. Profile -O1 is best (search_flags: 520 vs 765 at -O2). Next idea: find a source form that makes IDO CSE the two `%hi` values (possibly the globals defined adjacently in the original file), or accept 515.\n\nImproved best 730 \u2192 515 (rev 62c8d3ddbfcf810209f6): plain direct byte stores with u8 globals + (s32*)D_800D2D80 pointer, ido-5.3 -O1 -mips1, no register locals. Everything matches except the first block: target merges both global addresses into ONE `lui $at,%hi(D_800D5B21)`, hoists `addiu t6,0xfe`/`addiu t7,0xff` before both sb; IDO emits a separate lui per symbol store. Tried and judged worse/equal: reversed store order, comma expr, do-while, u8* pointer trick, struct/bitfield/array decls, absolute casts, register locals (sp frame), -O2/-O3, sn-n64-281. Full detail in add_note.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796016155.498729,
-  "score_before": 520,
-  "score_after": 515,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50edb9d0f63a8a379c4654712dd0fd88042114f470a3f333eb6e73dec72aa565"
- },
- {
   "function": "func_800AB700",
   "text": "[Released without compiling it once; notes not checked by a compile.] Excellent near-match ONLY under profile `ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul`: clean C scores 135 (96.4%). Function's current own profile is default -O1 -mips1 (score 5300), so a match requires `suggest(function, compiler=ido-5.3, flags=-O2 -mips2 ..., source=<exact C>)`. Best C is in get_function(section=\"brief\") under \"Closer attempt under another compiler profile\". Remaining diff at 135: 15 regalloc + 2 reordered. Target pattern repeated 5x: `addu $temp, $src, $a0 ; addiu $dest, $temp, 0x20` (temps t7,t2,t5,t8) whereas clean C coalesces into `addu $dest,$src,$a0 ; addiu $dest,$dest,0x20`. Also one `sw $a3,0x1c($v1)` vs `blez $a2` swap. Tried this session via try_compiler (diagnostic, -O2 -mips2): array-subscript `&arg0[field]+0x20` \u2192 135; Header struct `&h->data[field]` \u2192 135 (operand order swapped); -O3 -mips2 clean C \u2192 135; named temp locals + split cast \u2192 350 (addu operands swap to a0-first); two-statement `v=(u8*)(field+(s32)arg0); v+=0x20` \u2192 170 (v0/v1 swap); -O1 -mips2 \u2192 6075 (massive spills). find_similar: no twins.",
   "by": "opencode-hy4-flash-free-1",
@@ -10166,15 +10133,6 @@
   "created_at": 1796019355.4902232,
   "score_before": 3060,
   "score_after": 3060
- },
- {
-  "function": "func_800A2E2C",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 0; 7 differing rows (2 operand, 3 inserted, 2 deleted; advisory).\nTarget: \nCandidate: addiu $t6, $zero, -1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n> T:  | C: addiu $t6, $zero, -1\n> T:  | C: lui $at, %hi(D_800D5B20)\n> T:  | C: sb $t6, %lo(D_800D5B20)($at)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nHard structural mismatch, still open (best 515). Target first 5 insns, verbatim:\n  lui $at,%hi(D_800D5B21); addiu $t6,$zero,0xFE; addiu $t7,$zero,0xFF;\n  sb $t6,%lo(D_800D5B21)($at); sb $t7,%lo(D_800D5B20)($at);\ni.e. ONE merged lui (B20/B21 share a 64K page), both constants materialised up front, B21 store first. Everything after these 5 insns matches byte-for-byte with the plain direct-store C (rev 62c8d3ddbfcf810209f6, order B20=0xFF then B21=0xFE).\n\nTried and judged (all worse or equal):\n- Swapped source order B21=0xFE first then B20=0xFF: 520 (register order right: t6=0xFE, t7=0xFF, but two separate lui, 50 vs 49 insns).\n- Comma expression, (u8) casts, s8 decls with -1/-2 values: 515-520, no structural change.\n- Local u8/u32 temporaries for constants, local pointer `u8 *p=&D_800D5B20; p[1]=0xFE; p[0]=0xFF;`, struct-cast `((Pair*)&D_800D5B20)->f1/f0`, indexed casts `((u8*)&D_800D5B20)[1]`: 745-1645, all much worse (extra pointer arithmetic / extra insns).\n- compiler_experiments on ido-5.3 -O1/-O2/-O3, +/-g, +/-Wab: 515/760/3735; -O1 is correct, source shape is the blocker.\n- try_local_repairs families constant_store_chain/field_width/global_read_via_base: 745-6155.\n\nNext step: find a source form that makes IDO CSE the two global addresses into one lui and hoist both addiu above the stores. The target looks like it came from a translation unit where these globals were DEFINED (not extern) or were fields of a struct with a shared base; guide('ido') 'Original object definitions' note is relevant. Try a private header with original definitions/layout before more body permutations. If nothing works, this may be an unreachable 515 plateau.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796019710.9019442,
-  "score_before": 515,
-  "score_after": 515,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50edb9d0f63a8a379c4654712dd0fd88042114f470a3f333eb6e73dec72aa565"
  },
  {
   "function": "func_800A4A88",
@@ -10756,14 +10714,6 @@
   "created_at": 1796076206.541767,
   "score_before": 4908,
   "score_after": 55
- },
- {
-  "function": "func_800A2E2C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 825 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1860 under its own settings (the saved C: 515); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796076268.488502,
-  "score_before": 515,
-  "score_after": 825
  },
  {
   "function": "func_800A4A88",
@@ -19348,5 +19298,188 @@
   "score_before": 475,
   "score_after": 475,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8e888461af1a96e1783abd9d6f16c829f71c589bff454d1d9dcb768587b2bef1"
+ },
+ {
+  "function": "func_800A2E2C",
+  "text": "Profile probe: this saved C scores 825 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1490 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795738605.3326552,
+  "score_before": 1490,
+  "score_after": 825
+ },
+ {
+  "function": "func_800A2E2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] This global-init function is built at ido-5.3 -O2 (target has no stack frame; -O1 always adds addiu sp,-8/-8). Target first block has ONE `lui $at,%hi(D_800D5B21)` then `addiu t6,0xFE; addiu t7,0xFF; sb t6,%lo(D_800D5B21)($at); sb t7,%lo(D_800D5B20)($at)`. Saved best (730 -O1 / 630 -O2) incorrectly stores 0xFF to D_800D5B21 twice; the second store is D_800D5B20 (0x800D5B20). Cleaned source with two separate extern u8 globals scores 765 at -O2; best diagnostic 515 at -O2 is `u8 *p=&D_800D5B21; p[0]=0xFE; p[-1]=0xFF;` (trial 51bbee9bc8ebc030631d) or `(&D_800D5B21)[-1]=0xFF;` (27409bc9b5c26f237f4a). Remaining diff in the best: target's shared lui + $at-relative sb vs ours lui+addiu into $v0, and string pointer in $t1 (ours $v0) with t2/t3 constants shifted. Tried and rejected: sized/unsized arrays (lui+addiu), plain structs and bitfields (lui+addiu into $v1), absolute casts (numeric lui 0x800D), comma expression, swapped store order, volatile, ido-7.1/6.0/5.2/4.1/5.3-cxx (same 765).",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795812524.285173,
+  "score_before": 730,
+  "score_after": 730
+ },
+ {
+  "function": "func_800A2E2C",
+  "text": "Profile probe: this saved C scores 630 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 730 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795823834.912294,
+  "score_before": 730,
+  "score_after": 630
+ },
+ {
+  "function": "func_800A2E2C",
+  "text": "Best C (score 515, rev 62c8d3ddbfcf810209f6) is the plain direct-store version: extern u8 D_800D5B20/D_800D5B21; D_800D5B20=0xFF; D_800D5B21=0xFE; ...; all four name pointers written from (s32*)D_800D2D80 (or one string literal \"GUEST\\0\\0\\0\\0  \" in a do{}while(0) wrapper). At ido-5.3 -O1 -mips1 with NO register locals, everything matches except the first 5-7 instructions: target merges the two lui's into ONE `lui $at,%hi(D_800D5B21)` and hoists both `addiu t6,0xfe`/`addiu t7,0xff` before both `sb`s; IDO emits a separate `lui` per symbol store. Tried and failed: reversed store order (520), comma expression, do{}while(0), u8* pointer to D_800D5B21 with p[0]/p[-1] (materialized address in v1), struct/bitfield/array declarations, absolute address casts, register u8 locals (adds sp frame), other IDO versions/flags, sn-n64-281, gcc. Profile -O1 is best (search_flags: 520 vs 765 at -O2). Next idea: find a source form that makes IDO CSE the two `%hi` values (possibly the globals defined adjacently in the original file), or accept 515.\n\nImproved best 730 \u2192 515 (rev 62c8d3ddbfcf810209f6): plain direct byte stores with u8 globals + (s32*)D_800D2D80 pointer, ido-5.3 -O1 -mips1, no register locals. Everything matches except the first block: target merges both global addresses into ONE `lui $at,%hi(D_800D5B21)`, hoists `addiu t6,0xfe`/`addiu t7,0xff` before both sb; IDO emits a separate lui per symbol store. Tried and judged worse/equal: reversed store order, comma expr, do-while, u8* pointer trick, struct/bitfield/array decls, absolute casts, register locals (sp frame), -O2/-O3, sn-n64-281. Full detail in add_note.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796016155.498729,
+  "score_before": 520,
+  "score_after": 515,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50edb9d0f63a8a379c4654712dd0fd88042114f470a3f333eb6e73dec72aa565"
+ },
+ {
+  "function": "func_800A2E2C",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 0; 7 differing rows (2 operand, 3 inserted, 2 deleted; advisory).\nTarget: \nCandidate: addiu $t6, $zero, -1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n> T:  | C: addiu $t6, $zero, -1\n> T:  | C: lui $at, %hi(D_800D5B20)\n> T:  | C: sb $t6, %lo(D_800D5B20)($at)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nHard structural mismatch, still open (best 515). Target first 5 insns, verbatim:\n  lui $at,%hi(D_800D5B21); addiu $t6,$zero,0xFE; addiu $t7,$zero,0xFF;\n  sb $t6,%lo(D_800D5B21)($at); sb $t7,%lo(D_800D5B20)($at);\ni.e. ONE merged lui (B20/B21 share a 64K page), both constants materialised up front, B21 store first. Everything after these 5 insns matches byte-for-byte with the plain direct-store C (rev 62c8d3ddbfcf810209f6, order B20=0xFF then B21=0xFE).\n\nTried and judged (all worse or equal):\n- Swapped source order B21=0xFE first then B20=0xFF: 520 (register order right: t6=0xFE, t7=0xFF, but two separate lui, 50 vs 49 insns).\n- Comma expression, (u8) casts, s8 decls with -1/-2 values: 515-520, no structural change.\n- Local u8/u32 temporaries for constants, local pointer `u8 *p=&D_800D5B20; p[1]=0xFE; p[0]=0xFF;`, struct-cast `((Pair*)&D_800D5B20)->f1/f0`, indexed casts `((u8*)&D_800D5B20)[1]`: 745-1645, all much worse (extra pointer arithmetic / extra insns).\n- compiler_experiments on ido-5.3 -O1/-O2/-O3, +/-g, +/-Wab: 515/760/3735; -O1 is correct, source shape is the blocker.\n- try_local_repairs families constant_store_chain/field_width/global_read_via_base: 745-6155.\n\nNext step: find a source form that makes IDO CSE the two global addresses into one lui and hoist both addiu above the stores. The target looks like it came from a translation unit where these globals were DEFINED (not extern) or were fields of a struct with a shared base; guide('ido') 'Original object definitions' note is relevant. Try a private header with original definitions/layout before more body permutations. If nothing works, this may be an unreachable 515 plateau.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796019710.9019442,
+  "score_before": 515,
+  "score_after": 515,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50edb9d0f63a8a379c4654712dd0fd88042114f470a3f333eb6e73dec72aa565"
+ },
+ {
+  "function": "func_800A2E2C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 825 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1860 under its own settings (the saved C: 515); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796076268.488502,
+  "score_before": 515,
+  "score_after": 825
+ },
+ {
+  "function": "func_800A2E2C",
+  "text": "Saved best 515 (the original statement order, 89.4%). Remaining diff is only the first block: target does `lui $at,%hi(D_800D5B21)` once, then computes both constants (addiu t6,0xfe; addiu t7,0xff) before the two stores (sb t6 -> 5B21, sb t7 -> 5B20). Tried this session: swapping to `D_800D5B21=0xFE; D_800D5B20=0xFF;` (520, close but the 0xFF constant is still computed after the first sb); array form `D_800D5B20[1]/[0]` (1185, separate lui per store); local_repairs assignment_run_move / constant_store_chain (895, 1130, 6155). Next step: test whether the 0xFF store is the one that must be placed first in a two-statement pair with the 0xFE, or try `D_800D5B20 = 0xFF` placed after the 0xFE/0xFF pair in a separate `do {} while(0)` block to force both constant loads ahead of the sb.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797299237.315777,
+  "score_before": 515,
+  "score_after": 515,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50edb9d0f63a8a379c4654712dd0fd88042114f470a3f333eb6e73dec72aa565"
+ },
+ {
+  "function": "func_800A2E2C",
+  "text": "Not matched. Best saved is 515 (original statement order). Tried this session: (a) u8 *p=&D_800D5B21 with p[0]/p[-1] stores: 1500, stack spill and extra addiu. (b) D_800D5B21=0xFE then D_800D5B20=0xFF: 520, one lui per store; target shares a single lui %hi(D_800D5B21) and computes both constants before the first sb. (c) u8 local temporaries a=0xFE, b=0xFF then stores: 1550, stack spills. Untested next step: a struct overlay or a different declaration of D_800D5B20/B21 so IDO sees both stores on one base address, then compare against the 515 candidate.\npointer alias, direct reordered stores, and u8 local temporaries for the first-block constants\npointer 1500, reordered 520, temporaries 1550; saved 515 remains best",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797413356.9909718,
+  "score_before": 515,
+  "score_after": 515,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50edb9d0f63a8a379c4654712dd0fd88042114f470a3f333eb6e73dec72aa565"
+ },
+ {
+  "function": "func_800A2E2C",
+  "text": "Session haiku-5-5-3. Saved C rechecked at 515 (rev 2d9dec2969770b58d14f); not matched. Tried the constant-address-free form (direct global stores): unchanged 515 with the same diff. The diff: target stores 0xFF and 0xFE in the order the first `sb` goes to %lo(D_800D5B20) with a shared `lui $at,%hi(D_800D5B20)`; ours emits a separate lui before the 0xFF store and the 0xFE store targets %lo(D_800D5B21). Next step: test a `u8 *p = (u8 *)&D_800D5B20;` pointer with `p[0]=0xFF; p[1]=0xFE;` is already known to spill (1500), so instead try declaring D_800D5B20/D_800D5B21 as one `u16` (0xFFFE) store split by a `u8` cast, or check whether the target order is 0xFE then 0xFF with the lui at the top.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797414296.40408,
+  "score_before": 515,
+  "score_after": 515,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50edb9d0f63a8a379c4654712dd0fd88042114f470a3f333eb6e73dec72aa565"
+ },
+ {
+  "function": "func_800A2E2C",
+  "text": "Session haiku-5-5-3 (2nd attempt). Saved best 515 unchanged. Tried: (a) u8 array D_800D5B20[1]=0xFE; [0]=0xFF -> 1185 (extra lui per byte, reg diffs). (b) u8 *p=(u8*)0x800D5B20 with p[1]/p[0] -> 1515 (lui 0x800d/ori, extra sp frame). Target emits ONE `lui $at,%hi(D_800D5B21)` shared by both byte stores (0xFE to 5B21 first, then 0xFF to 5B20), and loads both addiu values before the first sb. Next step: try a struct/local-scope form where D_800D5B20 and D_800D5B21 are two fields of one aggregate (e.g. a 2-byte struct at 0x800D5B20) so IDO sees a single base address; or try assigning both values to locals before the stores.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797415241.147855,
+  "score_before": 515,
+  "score_after": 515,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50edb9d0f63a8a379c4654712dd0fd88042114f470a3f333eb6e73dec72aa565"
+ },
+ {
+  "function": "func_800A2E2C",
+  "text": "Still 515/520. Swapping order of B21/B20 stores gives 520. Target shares one lui $at (hi D_800D5B21) for both byte stores, with both addius loaded first. Next step: try a struct with two u8 fields or a local pointer p=&D_800D5B21 with p[0]=0xFE; p[-1]=0xFF.",
+  "by": "api-route-llm-3",
+  "created_at": 1797447697.683239,
+  "score_before": 515,
+  "score_after": 515,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50edb9d0f63a8a379c4654712dd0fd88042114f470a3f333eb6e73dec72aa565"
+ },
+ {
+  "function": "func_800A2E2C",
+  "text": "Saved best (515, 89.4%) stays. Tried: a u8 pointer local p=&D_800D5B21 with p[0]=0xFE, p[-1]=0xFF (1500, worse, adds a frame and a spill); two u8 locals assigned to B21 then B20 (1550, worse). Target loads both byte values first (addiu t6=0xFE, t7=0xFF), then one `lui $at,%hi(D_800D5B21)` serves both stores (sb to %lo(B21) then sb to %lo(B20)). Next step: keep the saved best's statement order (B20 first, B21 second) and test a register-only change: declare the two u8 values as `register` locals at the top of the function so the 0xFE/0xFF loads come before the first lui.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797698619.730847,
+  "score_before": 515,
+  "score_after": 515,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50edb9d0f63a8a379c4654712dd0fd88042114f470a3f333eb6e73dec72aa565"
+ },
+ {
+  "function": "func_800A2E2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (no compile). Saved best 515 stays. Prior agents found: the two global bases (B20/B21 and the 0xFE/0xFF byte pair) need one shared lui in the target; pointer-local and two-local variants scored worse (1500, 1550). Next step: try a private definition of the B20/B21 pair as a single u8 array with the lui shared, per the 'Original object definitions' note in guide('ido').",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797701688.36546,
+  "score_before": 515,
+  "score_after": 515
+ },
+ {
+  "function": "func_800A2E2C",
+  "text": "This session tried: (a) saved 515 form: baseline; (b) u8 array D_800D5B20[2]: 1185; (c) pointer `((u8*)&D_800D5B21)[-1]=0xFF`: 645; (d) separate globals with B21 stored before B20: 520 (closest, 5 points behind saved 515, only an extra lui/addiu ordering diff left); (e) u8 hi/lo locals: 1550. Target hoists both constants (0xFE, 0xFF) above the stores and loads lui %hi(D_800D5B21) first. Next step: under variant (d), move the `D_800D5B84 = 1` and following constant stores ahead of the B21/B20 pair in a single block, to see whether the leading lui can be hoisted without the extra row.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797702717.591074,
+  "score_before": 515,
+  "score_after": 515,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50edb9d0f63a8a379c4654712dd0fd88042114f470a3f333eb6e73dec72aa565"
+ },
+ {
+  "function": "func_800A2E2C",
+  "text": "Tried moving the B21=0xFE store to the top and B20=0xFF last: 660, worse than saved 515. The target puts 0xFE into a register first (addiu $t6,0xfe) but its 0xFF store to B20 is the last of the pair, and its lui $t1 for D_800D2D80 is later, so the register numbering shifts (t0/t1 vs t1/t8). Saved best 515 (89.4%) stands. Next step: keep the saved source and try declaring the 0xFE value as a register-qualified s32 temp assigned before the first store, so IDO allocates $t6 to it and the $t7 store-to-B20 lands last.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797759946.09335,
+  "score_before": 515,
+  "score_after": 515,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50edb9d0f63a8a379c4654712dd0fd88042114f470a3f333eb6e73dec72aa565"
+ },
+ {
+  "function": "func_800A2E2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No match. The saved 515 (ido-5.3 own profile) stands. Under -O2 -mips2 the saved order scores 760 and swapping the B21=0xFE / B20=0xFF statements scores 765. The remaining diff is register-only plus one store order: the target computes 0xFE into $t6 and 0xFF into $t7 after the B21 lui, and stores the B20 byte after the B21 store. Also the target builds D_800D2D80's address into $t1 right before the four pointer stores, while ours uses $v0 and hoists it. Next step: under the own profile, write the four `D_800D5xxx = (s32 *)D_800D2D80` lines with a single `register s32 *base` local and check whether the lui $t1 is emitted in the right slot.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797764013.909439,
+  "score_before": 515,
+  "score_after": 515
+ },
+ {
+  "function": "func_800A2E2C",
+  "text": "Session haiku-5-5-3 (low effort, not matched). Own profile: saved C scores 515 (89.4%); the B21/B20 statement swap scores 520 (worse). Target's first two stores are `li 0xfe -> sb B21` then `li 0xff -> sb B20`, the reverse of source order; the remaining diff is the lui %hi(D_800D5B21) shared base and its addiu/sb ordering. No better compile this session. Next step: try a register temp for the 0xFE value declared before the 0xFF store, or take the shared base once (`u8 *b = &D_800D5B20;`) and store through b[0]/b[1].",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797768340.244948,
+  "score_before": 515,
+  "score_after": 515,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50edb9d0f63a8a379c4654712dd0fd88042114f470a3f333eb6e73dec72aa565"
+ },
+ {
+  "function": "func_800A2E2C",
+  "text": "Not matched. Saved C scores 515 (89.4%) under own profile. Target preloads both constants (li 0xfe to t6, li 0xff to t7) before the two sb's (sb t6->D_800D5B21, sb t7->D_800D5B20). Tried register locals a=0xFE, b=0xFF assigned in that order: 855 (worse; extra lui/addiu ordering). Remaining diff: the lui %hi(D_800D5B20) base placement and the 0xFE/0xFF stores. Next step: keep the saved C; try the two constants as a local array or a single u16 store pair to get both li's before the sb's without a second lui.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797879419.94343,
+  "score_before": 515,
+  "score_after": 515,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50edb9d0f63a8a379c4654712dd0fd88042114f470a3f333eb6e73dec72aa565"
+ },
+ {
+  "function": "func_800A2E2C",
+  "text": "Not matched; saved C (515, 89.4%) stays best. Target does lui $at,%hi(D_800D5B21) once, then li 0xFE and li 0xFF, then the two sb's (constants hoisted above the first store). Mine stores 0xFE first (lui, li, sb) then reloads lui for B20. Tried: separate u8 temps t1/t2 assigned before the stores at -O1 (1550, locals spilled to stack); direct stores swapped (520); u8 b=0xFF declared before the stores (1490, b spilled to 7($sp) and frame grows to 8). Next step: keep the 515 C; try declaring the 0xFF/0xFE constants as register-qualified s32 locals in a block so IDO hoists both li before the first sb, without a stack slot.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797889260.1566,
+  "score_before": 515,
+  "score_after": 515,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50edb9d0f63a8a379c4654712dd0fd88042114f470a3f333eb6e73dec72aa565"
+ },
+ {
+  "function": "func_800A2E2C",
+  "text": "Saved best stays 515 (89.4%). This session tried: an explicit `D_800D5B21 = 0xFE; D_800D5B20 = 0xFF;` ordering (520, the lui is repeated before the second store), a `u8 D_800D5B20[2]` array index form (1185, the compiler CSEs differently and uses $t7 for the base), and `register u8` temps for 0xFE/0xFF (855, the temps land in $a0/$a1). Target: one `lui $at,%hi(D_800D5B21)` followed by `addiu $t6,$zero,0xFE`, `addiu $t7,$zero,0xFF`, and then the two sb's, using the same $at for both stores. Next step: try plain (non-register) `u8` locals declared in the order t6-then-t7 with their initial values, so both constants are materialized before the stores, and check the frame stays empty.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797890236.674457,
+  "score_before": 515,
+  "score_after": 515,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50edb9d0f63a8a379c4654712dd0fd88042114f470a3f333eb6e73dec72aa565"
+ },
+ {
+  "function": "func_800A2E2C",
+  "text": "claude-haiku-5-5-3: struct form `extern struct { u8 a; u8 b; } D_800D5B20;` with b=0xFE then a=0xFF scores 520 (saved best 515 stays). Register-u8 temps for the two constants score 855 (the lui is hoisted above the constants in the wrong place). Separate-symbol offset form scores 1185. Next step: the target has ONE lui $at,%hi(D_800D5B21) before both constant loads, then sb to %lo(B21) and %lo(B20) with the same $at. Try writing the two stores as one expression that the compiler lowers to a single base, e.g. a local `u8 *p = &D_800D5B20.b;` then `p[0] = 0xFE; p[-1] = 0xFF;`.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797895348.952101,
+  "score_before": 515,
+  "score_after": 515,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50edb9d0f63a8a379c4654712dd0fd88042114f470a3f333eb6e73dec72aa565"
  }
 ]
