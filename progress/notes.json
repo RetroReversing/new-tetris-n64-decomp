@@ -7800,15 +7800,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:f5aae0dfc1937e3b1e147d095dbefc1a4b29c58bba852a79fdfbc8e05edfb743"
  },
  {
-  "function": "func_800A53E0",
-  "text": "Adler-style? No \u2014 this is a float 3D look-at matrix builder (guNormalize x2, func_800B81D0 cos, func_800B7B40 sin, D_800E09E0 deg->rad f64, final 64-byte Mtx copy). Target 160 insns, frame -0xA0, $ra@0x14, $a1@0xA4, 29 f32 locals at 0x18..0x90 (0x24 unused; 0x94-0x9C unused). arg0 stays in $a0 (7 direct lwc1 loads at top) and is NOT spilled. Exact arithmetic/calls are believed correct. Main blocker: at -O1 -mips1 IDO spills arg0 to 0xA0($sp) then reloads into $t2, and places my 29 locals 3 words too high (sp88@0x94 vs target 0x88) even though frame matches. At -O2 -mips2 (diagnostic try_compiler) the spill disappears (score ~10358-11323) but memcpy is called instead of the target's inlined 12-byte-per-iteration copy loop. The 3 unused top slots (0x94-0x9C) suggest the original had 3 register-only locals declared before sp90.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795935942.600011,
-  "score_before": 12990,
-  "score_after": 12449,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:970cb69c7f60b79f186ee4e09435f76d6eee280ce80e21d549de4ee5d0c119b5"
- },
- {
   "function": "func_800ACEA0",
   "text": "Cannot get closer under the function's assigned profile: project uses ido-5.3 -O1 -mips1 but the 160-insn target (frame 0x40, t6-t9, IDO peel/unroll loops) is an -O2 -mips3 build. The same clean C scores 37247 under -O1 but 4288 under `ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul`; an exact result there via compiler_experiments is needed before suggest() can apply the profile. Tried and judged: m2c explicit-unroll draft 38147/17804; clean plain-for loops 4288 (-O2 -mips3), 4626 (-O2 -mips2), 17804 (-O2 -mips3 draft); countdown loops `while(n-- > 0)` 7082 and `for(i=n;i!=0;i--)` 3723; `& -16` unchanged; local declaration reorder unchanged (a3 spill moved 0x40->0x44, score same). func_800B303C must be declared `void *func_800B303C(void)` (matched definition takes no args) to avoid an extra `move $a0,$a1`. Remaining -O2 diff is only regalloc/scheduling: mask in $at vs $t7, shift in $t7 vs $t8, 0x3C in $t8 vs $t9, frame 0x48 vs 0x40, `mtc1 $zero,$f2` hoisted, duplicated `sw 0xd4`, loop counts up (`blez`/`+1`/`bne`) vs target countdown (`negu`/`-1`/`bnez`).",
   "by": "opencode-hy4-flash-free-1",
@@ -9517,14 +9508,6 @@
   "score_after": 650
  },
  {
-  "function": "func_800A53E0",
-  "text": "Profile probe: this saved C scores 10042 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 12449 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796101282.6411169,
-  "score_before": 12449,
-  "score_after": 10042
- },
- {
   "function": "func_800ACEA0",
   "text": "Profile probe: this saved C scores 3723 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (106 functions of this project were built with it), 37247 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -9619,14 +9602,6 @@
   "created_at": 1796492864.4997618,
   "score_before": 700,
   "score_after": 200
- },
- {
-  "function": "func_800A53E0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 12538 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 15661 under its own settings (the saved C: 8641); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884903025",
-  "created_at": 1796493169.796833,
-  "score_before": 8641,
-  "score_after": 12538
  },
  {
   "function": "func_800B4EE0",
@@ -32345,5 +32320,211 @@
   "created_at": 1797943358.2853298,
   "score_before": 8225,
   "score_after": 840
+ },
+ {
+  "function": "func_800A53E0",
+  "text": "Adler-style? No \u2014 this is a float 3D look-at matrix builder (guNormalize x2, func_800B81D0 cos, func_800B7B40 sin, D_800E09E0 deg->rad f64, final 64-byte Mtx copy). Target 160 insns, frame -0xA0, $ra@0x14, $a1@0xA4, 29 f32 locals at 0x18..0x90 (0x24 unused; 0x94-0x9C unused). arg0 stays in $a0 (7 direct lwc1 loads at top) and is NOT spilled. Exact arithmetic/calls are believed correct. Main blocker: at -O1 -mips1 IDO spills arg0 to 0xA0($sp) then reloads into $t2, and places my 29 locals 3 words too high (sp88@0x94 vs target 0x88) even though frame matches. At -O2 -mips2 (diagnostic try_compiler) the spill disappears (score ~10358-11323) but memcpy is called instead of the target's inlined 12-byte-per-iteration copy loop. The 3 unused top slots (0x94-0x9C) suggest the original had 3 register-only locals declared before sp90.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795935942.600011,
+  "score_before": 12990,
+  "score_after": 12449,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:970cb69c7f60b79f186ee4e09435f76d6eee280ce80e21d549de4ee5d0c119b5"
+ },
+ {
+  "function": "func_800A53E0",
+  "text": "Profile probe: this saved C scores 10042 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 12449 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796101282.6411169,
+  "score_before": 12449,
+  "score_after": 10042
+ },
+ {
+  "function": "func_800A53E0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 12538 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 15661 under its own settings (the saved C: 8641); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796493169.796833,
+  "score_before": 8641,
+  "score_after": 12538
+ },
+ {
+  "function": "func_800A53E0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 11983 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 15661 under its own settings (the saved C: 8641); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797208057.361911,
+  "score_before": 8641,
+  "score_after": 11983
+ },
+ {
+  "function": "func_800A53E0",
+  "text": "Releasing early: five compiles since the claim, none better than the saved best 8451. The C semantics are now fully worked out (see the handoff above), but every variant I tried gets an 0x88 stack frame and spills arg0, while the target uses an 0xA0 frame with arg0 kept in $a0. Without a frame-layout breakthrough, further compiles only shuffle registers. Next step: as in the handoff, find a local layout that reproduces the 0xA0 frame with arg0 unspilled.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797300377.516391,
+  "score_before": 15661,
+  "score_after": 15661,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:970cb69c7f60b79f186ee4e09435f76d6eee280ce80e21d549de4ee5d0c119b5"
+ },
+ {
+  "function": "func_800A53E0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 11983 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 15661 under its own settings (the saved C: 8451); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797300946.0809228,
+  "score_before": 8451,
+  "score_after": 11983
+ },
+ {
+  "function": "func_800A53E0",
+  "text": "Releasing for session budget, not matched. The saved draft measures 8451 (47.1%), the same as the saved best. The source is a patched-up draft with placeholder `do { ... } while (0)` blocks, an undefined `D_800E09E0` in the decl, and `func_800B81D0(arg0)` in place of a float argument. Target frame 0xA0 vs draft 0x98, with stack slots and arg0 spills in different places. Next step: rewrite the source from the assembly, starting from the stack layout (target 0xA0, a1 at 0xA4) and the float-argument calls, instead of editing this draft.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797327812.472595,
+  "score_before": 15661,
+  "score_after": 8451,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:970cb69c7f60b79f186ee4e09435f76d6eee280ce80e21d549de4ee5d0c119b5"
+ },
+ {
+  "function": "func_800A53E0",
+  "text": "Released, not matched. One clean rewrite (vx/vy/vz from arg0[4..9], zero-vector guard, guNormalize on the two vectors, cross product, then s/c from func_800B7B40/func_800B81D0 of arg0[10]*D_800E09E0, writing 5 matrix entries) scored 15070, worse than the saved best 8451. Target frame is 0xA0 with the normalized vectors at sp 0x88..0x90 and the output at sp 0x2C..; the rewrite gets 0x50 and spills arg0. Next step: the target keeps the arg0 pointer in $a0 for all loads, so declare the locals as an in-memory array (f32 sp[..]) that is passed to guNormalize, not separate scalars, to force the 0xA0 frame; the saved draft's junk (undefined D_800E09E0 decl, do-while placeholders) should be dropped.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797336931.431352,
+  "score_before": 8451,
+  "score_after": 8451,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:970cb69c7f60b79f186ee4e09435f76d6eee280ce80e21d549de4ee5d0c119b5"
+ },
+ {
+  "function": "func_800A53E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-5-5-4 (low effort): no compile this claim; not matched. The inherited draft is placeholder-heavy (`do { ... } while (0)` wrappers, `sp6C = func_800B81D0(arg0)` where a float argument is meant, and an undefined `D_800E09E0` declared as f64 array while the code indexes it as a scalar). Its saved best 8451 (47%) is therefore not a usable base. Next step: rewrite from the assembly rather than patching this draft. Start by reading the target's first 10 instructions to confirm the arg0 field offsets (4..10 as f32) and the float constant from D_800E09E0, then write the vector normalize and cross product as plain C before the matrix stores.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797416383.225035,
+  "score_before": 8451,
+  "score_after": 8451
+ },
+ {
+  "function": "func_800A53E0",
+  "text": "Session haiku-5-5-3 (low effort): clean rewrite from asm scored 11972, worse than saved best 8451. Target uses a 0xA0 frame with arg0 kept in $a0 and direct loads from arg0 offsets 0x10..0x24; my draft gets 0x70 and spills arg0. Not matched; releasing to move on rather than continue at this effort.\nclean rewrite: sp88/sp8C/sp90 from arg0[4..9], zero guard, two guNormalize calls, cross product, func_800B81D0(sp20)/func_800B7B40(sp20), 5 matrix stores\nscored 11972 (worse than saved best 8451); frame 0x70 instead of 0xA0, arg0 spilled to 0x70($sp)",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797417334.382139,
+  "score_before": 8451,
+  "score_after": 8451,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:970cb69c7f60b79f186ee4e09435f76d6eee280ce80e21d549de4ee5d0c119b5"
+ },
+ {
+  "function": "func_800A53E0",
+  "text": "Not matched. Compiled the inherited placeholder-heavy draft (revision 56e96ba471e3): 8451, same as the saved best (47%). Target frame is 0xA0 and the candidate's is 0x98 (an extra mtc1 $zero,$f4 and a spill of $a0 at 0x98 that the target lacks); arg0 is read from $a0 offsets 0x10..0x24 in the target but via a stack copy in the candidate. The clean rewrite tried earlier scored 11972. Why I stopped: the draft's do-while wrappers and reuse of sp6C as both input and func_800B81D0 result make the frame shape wrong at source level. Fixing it needs a fresh rewrite that reads arg0 directly; not done this session.\ncompiled the inherited draft under the own profile\n8451 (unchanged from saved best); frame 0x98 vs target 0xA0; arg0 spilled",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797418255.183497,
+  "score_before": 8451,
+  "score_after": 8451,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:970cb69c7f60b79f186ee4e09435f76d6eee280ce80e21d549de4ee5d0c119b5"
+ },
+ {
+  "function": "func_800A53E0",
+  "text": "Not matched. Best 8451 (rev 4585eb8524a6892bd747). Compiled the candidate and six try_local_repairs variants: stage-swap 12210, run-move 9848, fenced-use 9689, temp-store 9742, parameter/source-reuse 8451 (no change). First mismatch is stack layout: target frame 0xA0 with arg1 spilled at 0xA4($sp); candidate frame 0x98 with an extra `sw $a0` spill and seven `mtc1 $zero` zero loads. Next step: cut the unused placeholders (sp58, sp68, sp6C reset, temp4, duplicated sp50/sp54 writes), keep only the values live across the two guNormalize calls, and fix the func_800B81D0 argument (target passes the converted sp20, not arg0) before touching register order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797699820.38638,
+  "score_before": 8451,
+  "score_after": 8451,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:970cb69c7f60b79f186ee4e09435f76d6eee280ce80e21d549de4ee5d0c119b5"
+ },
+ {
+  "function": "func_800A53E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released on the inherited notes. Saved best 8451 (rev 4585eb8524a6892bd747). The inherited C is placeholder-heavy (do{...}while(0) wrappers, sp-named temps, a __repair_fzero local) and misses the frame: target frame 0xA0 with arg1 spilled at 0xA4($sp), candidate 0x98 with an extra $a0 spill and extra mtc1 $zero loads. Also the -O1 twin with a bare `D_800E09E0` fails to compile (extern is an array; needs D_800E09E0[0] consistently). Next step: rewrite from the assembly as a clean function with an explicit f32 stack layout rather than tuning the draft; check the call to func_800B81D0 takes a f32 argument (the inherited draft passes arg0 there, which is wrong).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797705049.938753,
+  "score_before": 8451,
+  "score_after": 8451
+ },
+ {
+  "function": "func_800A53E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not compiled this pass. The inherited C is placeholder-heavy (do{...}while(0) wrappers, sp-named temps, __repair_fzero) and needs a rewrite, not tuning. Target frame 0xA0 with arg1 spilled at 0xA4($sp); candidate frame 0x98 with an extra $a0 spill and extra mtc1 $zero loads. The -O1 -mips2 profile variant scored 8131 and is worth one try_compiler pass before rewriting. Next step: rewrite the body from the matrix math (normalize, cross products, sin/cos block) as plain statements, then fix the frame.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797705979.800429,
+  "score_before": 8451,
+  "score_after": 8451
+ },
+ {
+  "function": "func_800A53E0",
+  "text": "Not matched. The inherited C is placeholder-heavy (do{}while(0) wrappers, sp-named temps, __repair_fzero) and should be rewritten from the asm, not tuned. The func_800B81D0 call takes an f32 (sp20), not arg0, or it fails to compile. Saved best 8451 is still the best; the rewrite above is worse.\nRewrote the top block to read arg0 in the target's order, and used func_800B81D0(sp20) per its f32 prototype. Compiled under the function's own profile.\nScored 8641 (45.9%), worse than the saved best 8451. Under -O1 -mips2 it scored 8131. Both candidates spill $a0 to 0x98($sp) and reload arg0 through $t6, so the target's direct $a0 loads (0x10..0x28($a0)) are lost. The target frame is 0xA0; the candidate is 0x98.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797770017.029879,
+  "score_before": 8451,
+  "score_after": 8451,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:970cb69c7f60b79f186ee4e09435f76d6eee280ce80e21d549de4ee5d0c119b5"
+ },
+ {
+  "function": "func_800A53E0",
+  "text": "Stalled, no match. Compiled the cleaned inherited C once (revision 705a9431d2fb4b097404): score 8641, saved best 8451, so the saved C is the better start. Target frame is 0xA0 (candidate 0x98) with an extra $a0 spill at 0x98($sp) that the candidate lacks, plus extra mtc1 $zero loads. The C is still placeholder-heavy (do{}while(0) wrappers, sp-named temps, __repair_fzero). Next step: rewrite the top block from the target asm (first 52 lines: normalize setup) with named locals instead of the sp-named temps, then fix the frame size before touching registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797774602.426391,
+  "score_before": 8451,
+  "score_after": 8451,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:970cb69c7f60b79f186ee4e09435f76d6eee280ce80e21d549de4ee5d0c119b5"
+ },
+ {
+  "function": "func_800A53E0",
+  "text": "Not matched (claude-haiku-5-5-3). Math recovered from asm: sp88=a0[4]-a0[7], sp8C=a0[5]-a0[8], sp90=a0[6]-a0[9] (sp90=-1 if all zero), guNormalize(&sp88,&sp8C,&sp90); sp80=0, sp84=-sp88, sp7C=sp90, guNormalize(&sp7C,&sp80,&sp84); sp70/sp74/sp78 are the cross products; sp20=(f32)((f64)a0[10]*D_800E09E0); r1=func_800B81D0(sp20) is stored to sp28 in the delay slot, then r2=func_800B7B40(sp20). Matrix rows: [sp7C*r1+sp70*r2, sp80*r1+sp74*r2, sp84*r1+sp78*r2, 1], [-sp7C*r2+sp70*r1, -sp80*r2+sp74*r1, -sp84*r2+sp78*r1, 1], [sp88, sp8C, sp90, 1], [a0[4], a0[5], a0[6], 1]; copy 16 words from sp2C to arg1. The sp-named layout with these expressions scored 13500 at -0xA0 frame (best 8451 is still the saved C). Remaining diff: the candidate spills arg0 to sp+0xA0 and reloads it, but the target keeps arg0 in $a0 and stores arg1 at sp+0xA4; the target also loads a0[4..6] before any call and has ra at 0x14. Next step: keep arg0 live in a0 by loading all a0[] values (including a0[10]) before the first guNormalize, and check whether arg1 homes to 0xA4 (declare a local before arg0 use), then compare the frame.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797775700.080906,
+  "score_before": 8451,
+  "score_after": 8451,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:970cb69c7f60b79f186ee4e09435f76d6eee280ce80e21d549de4ee5d0c119b5"
+ },
+ {
+  "function": "func_800A53E0",
+  "text": "Not matched. A clean rewrite (locals a..f, cross products, scalar matrix stores through f32 *arg1) scores 14759 (7.7%), worse than saved best 8451. The target keeps arg0 in $a0 and uses a 0xA0 frame with many spill slots at 0x88..0x90 and 0x5C..0x6C; my version gets a 0x48 frame and reloads the pointer. Also, the target branches on c.eq.d with the -1.0 store (bc1f chain) at the guard, which my && chain does not reproduce. Next step: keep the saved best and reproduce the 0xA0 frame by adding the spill locals the target uses (sp58..sp68 and sp88..sp90 as separate f32 locals), then fix the guard as a nested if chain.\nclean rewrite of the matrix math with scalar stores through f32 *arg1\n14759 (7.7%), worse than saved best 8451; frame 0x48 vs target 0xA0",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797880345.132554,
+  "score_before": 8451,
+  "score_after": 8451,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:970cb69c7f60b79f186ee4e09435f76d6eee280ce80e21d549de4ee5d0c119b5"
+ },
+ {
+  "function": "func_800A53E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim: the saved best C is an incoherent draft (nested do{}while(0) blocks, a wrong func_800B81D0 argument, and an undefined D_800E09E0 scale) and does not describe the target. Its math is in the previous handoff: sp88=a0[4]-a0[7], sp8C=a0[5]-a0[8], sp90=a0[6]-a0[9], then guNormalize twice and cross products, then a rotation of a0[10] with func_800B81D0/func_800B7B40 results stored into a 4x4 matrix. Next step: start a clean rewrite from that math with the 0xA0 frame (the target spills to 0x5C..0x6C and 0x88..0x90), not from the saved best, and compile once under ido-5.3 -O1 -mips2 to see the frame size.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797891217.484745,
+  "score_before": 8451,
+  "score_after": 8451
+ },
+ {
+  "function": "func_800A53E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim. Saved C is an incoherent draft (nested do-while(0) blocks, func_800B81D0 called with arg0 instead of a float, undefined D_800E09E0 scale). Its math (guNormalize twice, cross products, then a rotation) is worth keeping, but a coherent rewrite is needed before a compile means anything. Target has a 0xA0 frame with spill slots at 0x88..0x90 and 0x5C..0x6C, keeps arg0 in $a0, and branches on c.eq.d for the -1.0 guard. Next step: write the whole body as one clean function from the assembly, starting with the three guNormalize inputs (arg0[4]-arg0[7], arg0[5]-arg0[8], arg0[6]-arg0[9]) and the cross products.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797892271.526091,
+  "score_before": 8451,
+  "score_after": 8451
+ },
+ {
+  "function": "func_800A53E0",
+  "text": "claude-haiku-5-5-3: not matched, stopping here. The saved C is an incoherent draft (nested do{}while(0), func_800B81D0 called with arg0 instead of a float, undefined D_800E09E0 scale), and at low effort I could not reconstruct the 0xA0 frame from the assembly in this session. Compiled once under the function's own profile: 8451 (47.1%), same as saved best. Nothing improved across the compiles.\nNext step: rewrite from the assembly, not from this draft: read the arg0 loads (offsets 0x10..0x28) and the two guNormalize calls, then fix the 0xA0 frame before touching register choices.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797898222.517269,
+  "score_before": 8451,
+  "score_after": 8451,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:970cb69c7f60b79f186ee4e09435f76d6eee280ce80e21d549de4ee5d0c119b5"
+ },
+ {
+  "function": "func_800A53E0",
+  "text": "Not matched. Saved best (8451) is an incoherent draft: nested do/while(0) blocks, func_800B81D0 called with arg0 instead of a float, and an undefined D_800E09E0 scale. A coherent rewrite (flat statements, scale as D_800E09E0[0], t = func_800B81D0(&sp20), stores of the three rotated rows to arg1) scores 13438 (worse). Target frame is 0xA0 (ours 0x50), so local count and spill layout are still wrong: the target spills to 0x88 and keeps the arg0 loads (0x10..0x28) live into the callee-saved/FP regs. Next step: read the arg0 loads and the two guNormalize calls from get_assembly first, then restore the 0xA0 frame by declaring the full set of sp-named temporaries (including the 4x4 output copy) before touching register choices.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797899232.89092,
+  "score_before": 8451,
+  "score_after": 8451,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:970cb69c7f60b79f186ee4e09435f76d6eee280ce80e21d549de4ee5d0c119b5"
+ },
+ {
+  "function": "func_800A53E0",
+  "text": "Not matched. Read the full assembly and the math is now clear: arg0 is a float[16]-style input (translation at [4..6], scale arg at [10], extra at [7..9]). n = (a4-a7, a5-a8, a6-a9) with the all-zero guard setting n[2]=-1; guNormalize(&n[0],&n[1],&n[2]); q = (n[2], 0, -n[0]) normalized; r = cross(n,q); s20 = (f32)(a10 * D_800E09E0[0]); c = func_800B81D0(s20) and s = func_800B7B40(s20) (c is the first call's result). The 4x4 result is m[0..2]=q*c+r*s, m[3]=1, m[4..6]=-q*s+r*c, m[7]=1, m[8..10]=n, m[11]=1, m[12..14]=a4..a6, m[15]=1, copied to arg1 as 16 words. The matrix lives at sp+0x2C..0x68. The target frame is 0xA0 with arg1 saved at 0xA4. Two rewrites (a4..a10 locals read first, and the plain form) scored 27559 and 27624, both far worse than the saved 8451. The mismatch is mainly frame layout: the target keeps arg0 in $a0 for the early loads, and my C spills arg0 and uses a 0x88-0x98 frame. Next step: make the scalars n[] and q[] separate locals in the order the target stores them (n at 0x88..0x90, q at 0x7C..0x84), keep the matrix as one f32 m[16] at the bottom, and add dead locals to reach 0xA0 before tuning the a0 reloads.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797900245.364351,
+  "score_before": 8451,
+  "score_after": 8451,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:970cb69c7f60b79f186ee4e09435f76d6eee280ce80e21d549de4ee5d0c119b5"
+ },
+ {
+  "function": "func_800A53E0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 11983 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), 15661 under its own settings (the saved C: 8451); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1797943361.963783,
+  "score_before": 8451,
+  "score_after": 11983
  }
 ]
