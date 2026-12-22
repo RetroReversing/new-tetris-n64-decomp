@@ -9153,15 +9153,6 @@
   "score_after": 39523
  },
  {
-  "function": "func_80040930",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 311 differing rows (206 register, 3 stack, 19 branch target, 51 operand, 2 reordered, 28 inserted, 2 deleted; advisory).\nTarget: \nCandidate: addiu $sp, $sp, -0x50\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n> T:  | C: addiu $sp, $sp, -0x50\ni T: addiu $sp, $sp, -0x40 | C: addiu $t6, $sp, 0x48\n  = sw $ra, 0x2c($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest score 377 at revision 867a7231c7140ae2bd5b (saved_best). KEY FIX: declare the four loop counters `var_s1..var_s4` as `register s32`, NOT u8. This removed all the extra `andi/move` truncation pairs (target emits a single `andi/or` per `(x+1)&0xFF`, which is the s32 style seen in matched func_80040784). Score dropped 4227 -> 377 in one patch. REMAINING: only frame allocation differs \u2014 target frame 0x40, locals sp[]@0x30 and sp34..37@0x34..0x37; candidate frame 0x50, locals@0x48..0x4f (three extra 8-byte spill slots). All 54 remaining diff rows are 47 stack + 2 register + 1 operand + 2 reordered + 2 deleted. FAILED approaches: (a) single `u8 sp[8]` array with outputs at sp[4..7] scored 11433 \u2014 IDO emits a base pointer `addiu $t6,$sp,0x48` and indexed `lbu $t2,5($t1)` instead of direct `lbu $t6,0x34($sp)`; original uses four separate u8 locals plus separate u8 sp[4], NOT one array. (b) plain (non-register) s32 vars = 13339; (c) register u32 = 1377; (d) changing var_s0 s8 or var_s5 s16 to s32 = 3623/6872; (e) return s32, branch orientation, assignment_at_use, statement_slide, explicit_loop_backedge all neutral/worse. NEXT STEP: find what creates the three dead 8-byte spill slots. Try `--` local-lifetime edits: moving the `u8 sp[4];` declaration and the four output locals to different positions relative to the register declarations, or changing the order of the `register` declarations. Also try `if (0 < 0xA)` rewritten as a real for/while loop (m2c artifact) \u2014 changing loop shape may drop a dead pseudo.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795980805.4458508,
-  "score_before": 4227,
-  "score_after": 377,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:0b39e779accf9c40304e100b4617f054145f1ffbc31ed619cf63e239c0e9f790"
- },
- {
   "function": "func_800798F0",
   "text": "Best score 1145 (2 agents, ~66 compiles). All 417 instruction forms match; 229 differences are register-only. Frame 160 target/candidate, stack offsets identical. First diff: target `lb $t4,0x8f($sp)`/`lw $t3,0xa4($sp)` vs candidate `lb $t3,0x8f($sp)`/`lw $t5,0xa4($sp)` \u2014 a global register-coloring rotation, not a value/control bug. Tried and failed: declaration_order swaps (sp9C->sp98 gave 1267, worse); type changes u32 sp94/sp90->s32 and `D_800CF838<7`->`D_8011FCFC<7` all no-op; loop_weight, allocation_schedule_bridge, loop_goto_form repair families (prior agent) 0 improvements over 61 trials; changing sp8F to s32 gave 2330 (worse). The C likely needs a structural rewrite that changes IDO's variable reference order, not local tweaks.",
   "by": "opencode-hy4-flash-free-1",
@@ -18353,5 +18344,147 @@
   "created_at": 1797894884.56641,
   "score_before": 325,
   "score_after": 325
+ },
+ {
+  "function": "func_80040930",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 311 differing rows (206 register, 3 stack, 19 branch target, 51 operand, 2 reordered, 28 inserted, 2 deleted; advisory).\nTarget: \nCandidate: addiu $sp, $sp, -0x50\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n> T:  | C: addiu $sp, $sp, -0x50\ni T: addiu $sp, $sp, -0x40 | C: addiu $t6, $sp, 0x48\n  = sw $ra, 0x2c($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest score 377 at revision 867a7231c7140ae2bd5b (saved_best). KEY FIX: declare the four loop counters `var_s1..var_s4` as `register s32`, NOT u8. This removed all the extra `andi/move` truncation pairs (target emits a single `andi/or` per `(x+1)&0xFF`, which is the s32 style seen in matched func_80040784). Score dropped 4227 -> 377 in one patch. REMAINING: only frame allocation differs \u2014 target frame 0x40, locals sp[]@0x30 and sp34..37@0x34..0x37; candidate frame 0x50, locals@0x48..0x4f (three extra 8-byte spill slots). All 54 remaining diff rows are 47 stack + 2 register + 1 operand + 2 reordered + 2 deleted. FAILED approaches: (a) single `u8 sp[8]` array with outputs at sp[4..7] scored 11433 \u2014 IDO emits a base pointer `addiu $t6,$sp,0x48` and indexed `lbu $t2,5($t1)` instead of direct `lbu $t6,0x34($sp)`; original uses four separate u8 locals plus separate u8 sp[4], NOT one array. (b) plain (non-register) s32 vars = 13339; (c) register u32 = 1377; (d) changing var_s0 s8 or var_s5 s16 to s32 = 3623/6872; (e) return s32, branch orientation, assignment_at_use, statement_slide, explicit_loop_backedge all neutral/worse. NEXT STEP: find what creates the three dead 8-byte spill slots. Try `--` local-lifetime edits: moving the `u8 sp[4];` declaration and the four output locals to different positions relative to the register declarations, or changing the order of the `register` declarations. Also try `if (0 < 0xA)` rewritten as a real for/while loop (m2c artifact) \u2014 changing loop shape may drop a dead pseudo.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795980805.4458508,
+  "score_before": 4227,
+  "score_after": 377,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:0b39e779accf9c40304e100b4617f054145f1ffbc31ed619cf63e239c0e9f790"
+ },
+ {
+  "function": "func_80040930",
+  "text": "Best saved C (rev 367c821d9d2765a70a80) rechecked at score 363. Remaining mismatch is the stack frame: target frame is 0x40, candidate 0x50 (sw $ra at 0x2c, a0 spill at 0x40 in target). Tried shrinking the local `u8 sp[4]` to `u8 sp[1]`: score 1113, worse, frame still 0x50. Local-repair families tried (branch orientation, loop backedge, signedness, declaration order, narrowing, constant local): none beat 363. Next step: find which local set costs 16 bytes of frame (try removing the `u8 sp37/sp36/sp35/sp34` declarations in favour of a single array passed to func_80040784, which may match the target's 0x40 frame and the 0x34..0x37 slot layout).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797301720.0368,
+  "score_before": 363,
+  "score_after": 363,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0b39e779accf9c40304e100b4617f054145f1ffbc31ed619cf63e239c0e9f790"
+ },
+ {
+  "function": "func_80040930",
+  "text": "Best saved C (rev 367c821d9d2765a70a80, score 363). Remaining mismatch is stack frame: target 0x40, candidate 0x50. Tried sp[] size sweep (1,2,3,5,6,8,0x14), try_local_repairs branch_orientation, declaration-order permutations of the u8 locals, and padding locals (u32 pad, s32 pad[2], u8 pad[8]). Frame-changing variants were worse (1127 to 1173). Target layout: outgoing 0x00-0x0f, s0-s5 at 0x14-0x28, ra 0x2c, u8 locals at 0x34-0x37, incoming a0/a1 at 0x40/0x44. Next step: find what reserves the extra 16 bytes; try a different argument order for the func_80040784 call or pass a struct instead of four local addresses, and verify the frame before touching control flow.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797328544.775182,
+  "score_before": 363,
+  "score_after": 363,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0b39e779accf9c40304e100b4617f054145f1ffbc31ed619cf63e239c0e9f790"
+ },
+ {
+  "function": "func_80040930",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this session; saved best 363 (rev 367c821d9d2765a70a80) left unchanged. The residual is the stack frame (target 0x40, ours 0x50), and local-array and declaration-order variants have all been worse. Next step: the target stores sp35 at 0x35($sp) and ours at 0x39($sp), so try declaring the sp[] array after the u8 locals in one block, or drop the sp[] array and use four separate u8 flags, then re-check the frame size before anything else.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797340199.408324,
+  "score_before": 363,
+  "score_after": 363
+ },
+ {
+  "function": "func_80040930",
+  "text": "Saved best remains rev 1d178446d665b9b0ae49 (363). This session: compiled it (363, unchanged); try_local_repairs stack_padding/spill_normalization had no untried variants; moved sp[4] to the top of the u8 local block, which scored 707 (worse, rev a380418d67432369a480). Do not reuse that ordering. Frame is still 0x50 vs target 0x40, and the target puts sp35/sp34 at 0x35/0x34 with sp[] presumably in the 0x38 region. Next step: keep the 363 revision and try shrinking the frame by changing only the sp[4] array size to match the target's temp usage (e.g., sp[3] or sp[2] together with the u8 locals kept in the original order), checking with compile_patch for a frame of 0x40 before other edits.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797417292.688827,
+  "score_before": 363,
+  "score_after": 363,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0b39e779accf9c40304e100b4617f054145f1ffbc31ed619cf63e239c0e9f790"
+ },
+ {
+  "function": "func_80040930",
+  "text": "Stalled at 363 (rev 367c821d9d2765a70a80). This session: reversed u8 local order (sp37,sp36,sp35,sp34) gave 377 (rev 6a1be4146f4788faa07e); stack_padding local repairs had nothing untried. Frame is 0x50 vs target 0x40 and the u8 block shifts with each reorder, so local ordering alone is not closing the gap. Next step: work out what fills the extra 0x10 of frame (the sp[4] array or an outgoing-arg area) before more declaration-order trials.\nreversed u8 local declaration order; stack_padding local repairs\n377 (worse); no local repair left",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797418378.978802,
+  "score_before": 363,
+  "score_after": 363,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0b39e779accf9c40304e100b4617f054145f1ffbc31ed619cf63e239c0e9f790"
+ },
+ {
+  "function": "func_80040930",
+  "text": "Best stays 363 (rev 367c821d9d2765a70a80, 99.1%). Target wants the u8 block sp34..sp37 at 0x34..0x37 in a 0x40 frame (ra at 0x2c). Ours puts that block at 0x38..0x3b in a 0x50 frame, so the extra 0x10 sits above the locals. Tried this session, all worse: sp[4] moved to top of decls (707); sp[4] deleted (compile error, undeclared sp); sp[8] (1127; frame 0x58). Changing the sp array size only moves the frame, it does not reduce it. Next step: find what occupies the extra space above the locals (outgoing-arg area for the calls, or a saved-register count), not the local array size.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797419340.39907,
+  "score_before": 363,
+  "score_after": 363,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0b39e779accf9c40304e100b4617f054145f1ffbc31ed619cf63e239c0e9f790"
+ },
+ {
+  "function": "func_80040930",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-5-5-3 (2026-12-19): claimed at saved best 363 (rev 367c821d9d2765a70a80), no compile run this session, so nothing new measured. Stall is the frame: target 0x40 with u8 block at 0x34..0x37, ours 0x50 with block at 0x38..0x3b. Previous agents already tried moving sp[4], sp[8], and reordering the u8 locals (377 worst-case recorded). Next step: check whether the extra 0x10 is an outgoing-argument area for the func_80040784 call (four pointer args), e.g. by making the call take &sp37 etc. through a single struct, before more reorder attempts.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797700907.841127,
+  "score_before": 363,
+  "score_after": 363
+ },
+ {
+  "function": "func_80040930",
+  "text": "Not matched; saved best 363 (99.1%, rev 367c821d9d2765a70a80) kept. Tried this session: moving sp[4] to the top of the locals (compiled: 707, frame 0x50 vs target 0x40, u8 block at 0x30..0x33 vs target 0x34..0x37). Frame is the blocker: target 0x40 with the u8 block at sp34..sp37; ours always reserves 0x10 more above the scalars. Next step (untested): declare the sp[4] array inside a nested block around its uses so it does not reserve a separate 0x10 slot; do not repeat the top-of-locals move.\nsp[4] moved to top of locals\n707 (frame 0x50 vs 0x40); saved best 363 stays",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797708137.009185,
+  "score_before": 363,
+  "score_after": 363,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0b39e779accf9c40304e100b4617f054145f1ffbc31ed619cf63e239c0e9f790"
+ },
+ {
+  "function": "func_80040930",
+  "text": "(claude-haiku-5-5-3) Not matched. Saved best 363 (99.1%, revision 367c821d9d2765a70a80) re-measured this session: the code body matches; only the stack layout differs. Frame is 0x50 against the target's 0x40, so the four u8 scalars (sp34..sp37) sit at 0x38..0x3b instead of 0x34..0x37, and the sp[4] array is shifted the same way. Register and control-flow rows are all stack-offset rows. Next step: find which local adds the extra 0x10 (candidates: the `sp[4]` array being 16-byte aligned, or one more spill word); try removing the array by using the four scalars directly, or shrinking sp[4] to a s32 with byte access, then check frame size first.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797709165.418881,
+  "score_before": 363,
+  "score_after": 363,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0b39e779accf9c40304e100b4617f054145f1ffbc31ed619cf63e239c0e9f790"
+ },
+ {
+  "function": "func_80040930",
+  "text": "Not matched. Saved best 363 (rev 367c821d9d2765a70a80) matches the code body; the only difference is the frame: ours is 0x50, target 0x40, and the target's scalars are direct stack slots at sp+0x34..0x37 (addiu a2/a0/a1 = sp+0x35/0x37/0x36). Tried this session: array-first declaration (707, frame still 0x50); sp[] sizes 1,2,3,5,6,8 (frame still 0x50; sizes 1,2 worse); local repairs (branch_orientation, compare_sides, narrowing, register byte counter, loop_table, guarded_do_for: none beat 363); a single blk[4] array with #define aliases (10568, worse; the target uses separate sp+off slots, not an array). Next step: the frame is the blocker, so check whether the extra 0x10 comes from the sp[] array's alignment at the 0x30..0x3b area, e.g. by declaring sp[] as a separate u8 pair or by moving it to a nested block so its slots don't extend the frame.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797771529.867015,
+  "score_before": 363,
+  "score_after": 363,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0b39e779accf9c40304e100b4617f054145f1ffbc31ed619cf63e239c0e9f790"
+ },
+ {
+  "function": "func_80040930",
+  "text": "Not matched; releasing. Saved best remains revision 367c821d9d2765a70a80 (score 363): the code body matches, and only the stack layout differs. Frame 0x50 vs target 0x40; target scalars sit at sp+0x34..0x37 and ours at 0x38..0x3b.\n\nTried this session: moving the sp[4] array first and the scalars after it (score 707, frame still 0x50, scalars now at 0x30..0x33). Previous agents also tried sp[] sizes 1,2,3,5,6,8 (frame still 0x50). Both results rule out a declaration-order or array-size fix.\n\nObservation: the four-argument call to func_80040784 needs 16 bytes of outgoing arg space in O32. That may be the extra 0x10 in the frame. Check whether the target's frame reserves it by declaring the four u8 locals so they sit above it.\n\nNext step: test whether a dummy 4-arg call of a different shape (or passing fewer address-taken locals) changes the frame, before any register rows.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797777041.719852,
+  "score_before": 363,
+  "score_after": 363,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0b39e779accf9c40304e100b4617f054145f1ffbc31ed619cf63e239c0e9f790"
+ },
+ {
+  "function": "func_80040930",
+  "text": "Cannot get closer in this session: the body matches and the only difference is the stack frame (ours -0x50 with scalars at sp+0x38..0x3b; target -0x40 with scalars at sp+0x34..0x37, ra at 0x2c). Saved best 363 (rev 367c821d9d2765a70a80, 99.1%) is kept. Prior attempts: array-first declaration (707), sp[] sizes 1,2,3,5,6,8 (frame stays 0x50), 26 local-repair trials (best 363). Next step: find what adds the extra 0x10 frame bytes (an extra local, or a dummy call argument) before touching registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797777998.776756,
+  "score_before": 363,
+  "score_after": 363,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0b39e779accf9c40304e100b4617f054145f1ffbc31ed619cf63e239c0e9f790"
+ },
+ {
+  "function": "func_80040930",
+  "text": "Not matched. Saved best rev 367c821d9d2765a70a80 (score 363): body matches, only the stack frame differs (ours -0x50 with scalars at sp+0x38..0x3b; target -0x40 with scalars at sp+0x34..0x37, ra at 0x2c). This session: 2 compiles. Adding a pad local (s32 pad_a) made it worse (1127, frame -0x58), so the excess is not padding; the target frame is smaller, so something in ours is extra. Earlier sessions: 26 local-repair trials and 23 patches, best 363; sp[] sizes 1,2,3,5,6,8 all leave the frame at 0x50. Next step: start from the saved best and find which of the 4 address-taken scalars or the sp[] array is larger than in the target (e.g. try sp[] declared as the arg-pointer shape of func_80040784 with fewer address-taken locals), before any register rows.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797881236.732344,
+  "score_before": 363,
+  "score_after": 363,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0b39e779accf9c40304e100b4617f054145f1ffbc31ed619cf63e239c0e9f790"
+ },
+ {
+  "function": "func_80040930",
+  "text": "Not matched. Saved best rev 367c821d9d2765a70a80 (score 363): body matches, only the stack frame differs (ours -0x50, scalars sp34..sp37 at sp+0x38..0x3b; target -0x40, scalars at sp+0x34..0x37, sw $a0 at 0x40). Tried this session: sp[8] -> score 1127 (frame -0x58); sp[1] -> score 1113 (frame -0x50, scalars still at 0x38). Array size only moves the frame in steps, so the extra 0x10 is not the u8 array. Earlier sessions: pad local made it 1127; 26 local repairs and 23 patches left 363.\nNext step: try changing the type of sp34..sp37 (e.g. declaring them as s32 or as one u32 packed local) so the four scalars sit at the target's 0x34..0x37, then re-check the frame before register rows.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797893289.322661,
+  "score_before": 363,
+  "score_after": 363,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0b39e779accf9c40304e100b4617f054145f1ffbc31ed619cf63e239c0e9f790"
+ },
+ {
+  "function": "func_80040930",
+  "text": "Not matched. Saved best remains rev 367c821d9d2765a70a80 (score 363): body matches; only the stack frame differs (ours 0x50, target 0x40; target scalars sp34..37 at sp+0x34..0x37, ours at 0x38..0x3b).\nTried this session: (1) sp34..37 as s32 -> 7694 (worse, the lbu/sb byte ops disappear). (2) moving the u8 sp[4] array declaration before the u8 scalars -> 1127 (rev f35e04a1092b24f04106): every remaining row is a stack-offset row (frame 0x50, scalars at 0x48..0x4b), the body is otherwise identical. Lower score is better, so 363 stays best.\nNext step: the target keeps the 0x40 outgoing-arg area at the top of the frame and places the byte locals below it. Try compiler_experiments on the frame size (or a size-8 array variant) before any register rows.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797894644.296963,
+  "score_before": 363,
+  "score_after": 363,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0b39e779accf9c40304e100b4617f054145f1ffbc31ed619cf63e239c0e9f790"
  }
 ]
