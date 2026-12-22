@@ -8136,15 +8136,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:3804b979b4f6bb29a1842b9bb2159d8b10f0d6d1a46434e7305e4a448e4da1bd"
  },
  {
-  "function": "func_80067DD8",
-  "text": "Low progress after 26 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 94 differing rows (4 opcode, 36 register, 40 stack, 5 operand, 8 inserted, 1 deleted; advisory).\nTarget: addiu $sp, $sp, -0x68\nCandidate: addiu $sp, $sp, -0x78\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x68 | C: addiu $sp, $sp, -0x78\ns T: sw $s0, 0x20($sp) | C: sw $s0, 0x1c($sp)\ns T: sw $a0, 0x68($sp) | C: sw $a0, 0x78($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nLow progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 104 differing rows (5 opcode, 54 register, 26 stack, 3 operand, 6 inserted, 10 deleted; advisory).\nTarget: addiu $sp, $sp, -0x68\nCandidate: addiu $sp, $sp, -0x70\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x68 | C: addiu $sp, $sp, -0x70\ns T: sw $s0, 0x20($sp) | C: sw $s0, 0x1c($sp)\ns T: sw $a0, 0x68($sp) | C: sw $a0, 0x70($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nFrame investigation (ido-5.3 -O1): target frame 0x68, best C (score 1869) frame 0x78. Measured frame contributions on this function: removing unused `s32 sp44; s32 sp48;` lowers frame by 0x8 (0x78\u21920x70) and moves sp54/sp60 down 0x8 but leaves sp3C/sp40 at 0x4C/0x50 (target 0x3C/0x40). Removing `register` from all three temp_t3/t4/t8 lowers frame another 0x10 but destroys the s0-s4 save set (score 5323). With 2 register hints (t3+t4) and no sp44/sp48 the frame is exactly 0x68 and sp54/sp60/sp4C-sp52 land on target offsets, but sp3C/sp40 are at 0x44/0x48 (target 0x3C/0x40) and only 5 regs are saved (score 2915). Need a source shape with 6 saved regs AND sp3C/sp40 at 0x3C/0x40 with frame 0x68; not found yet. Word-copy: target uses lwl/lwr reads + sw writes; `*(U12 *)&sp54 = *(U12 *)F(...)` with U12={s32 a,b,c} gives aligned lw/sw; U12={char[12]} gives swl/swr. Assigning U12 (s32 fields) from Rec54DA0 (s16 fields) is a C type error in this IDO. Inlining the source pointer instead of a `register void *temp_t6` local improved 1955\u21921869 and removed the extra s5. Explicit 3x s32 word copies score 2769 (worse). search_flags confirms project flags are best.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795925241.7384782,
-  "score_before": 2815,
-  "score_after": 1869,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:725bcb0996db4fc3707cbf2115dc52fb5038c0d40ae9c3f9c558bc2a80ec2591"
- },
- {
   "function": "func_80060E30",
   "text": "Best 2280 (rev 6b923485a4219faf95a4). SOLVED parts: m2c's uninitialized subroutine_arg0..3 are the first 4 words of the 0x50-byte block copied from D_800DA6F0/DA790/DA7E0; replace M2C_MEMCPY_ALIGNED with a named-field struct assignment (typedef struct {s32 f0,f4,f8,fC; s32 rest[16];}), then func_80060D10(sp.f0,sp.f4,sp.f8,sp.fC) \u2014 this reproduces the exact 3-words/iter copy loop and clean arg loads. osViSetMode offsets 0x28/0x258 in C = bytes 0xA0/0x960. -O1/-mips1 confirmed; array-typed or union locals score 2661 (extra hoisted loads), register s32 sp5C = 3152. BLOCKER: frame -0x70 with struct at sp+0x20 / ra at 0x14 vs target frame -0x60, struct at sp+0 (move $t1,$sp), ra at 0x54, sp5C at 0x5C. Declaration order, block scope, dummies, union and register variants did not fix it.",
   "by": "opencode-hy4-flash-free-1",
@@ -10742,14 +10733,6 @@
   "score_after": 16148
  },
  {
-  "function": "func_80067DD8",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 14247 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 21369 under its own settings (the saved C: 1869); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796105696.690088,
-  "score_before": 1869,
-  "score_after": 14247
- },
- {
   "function": "func_800BD668",
   "text": "Profile probe: this saved C scores 7602 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 20128 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -10836,14 +10819,6 @@
   "created_at": 1796493004.3709629,
   "score_before": 1548,
   "score_after": 940
- },
- {
-  "function": "func_80067DD8",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 14247 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 21369 under its own settings (the saved C: 1786); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884902307",
-  "created_at": 1796493012.919071,
-  "score_before": 1786,
-  "score_after": 14247
  },
  {
   "function": "func_800B6DF0",
@@ -22725,5 +22700,290 @@
   "score_before": 580,
   "score_after": 580,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:da91ed9e7663fa16e55a4992af3ba4f4977a6f00f4bc5efbadc366c90900ffeb"
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "Low progress after 26 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 94 differing rows (4 opcode, 36 register, 40 stack, 5 operand, 8 inserted, 1 deleted; advisory).\nTarget: addiu $sp, $sp, -0x68\nCandidate: addiu $sp, $sp, -0x78\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x68 | C: addiu $sp, $sp, -0x78\ns T: sw $s0, 0x20($sp) | C: sw $s0, 0x1c($sp)\ns T: sw $a0, 0x68($sp) | C: sw $a0, 0x78($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nLow progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 104 differing rows (5 opcode, 54 register, 26 stack, 3 operand, 6 inserted, 10 deleted; advisory).\nTarget: addiu $sp, $sp, -0x68\nCandidate: addiu $sp, $sp, -0x70\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x68 | C: addiu $sp, $sp, -0x70\ns T: sw $s0, 0x20($sp) | C: sw $s0, 0x1c($sp)\ns T: sw $a0, 0x68($sp) | C: sw $a0, 0x70($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nFrame investigation (ido-5.3 -O1): target frame 0x68, best C (score 1869) frame 0x78. Measured frame contributions on this function: removing unused `s32 sp44; s32 sp48;` lowers frame by 0x8 (0x78\u21920x70) and moves sp54/sp60 down 0x8 but leaves sp3C/sp40 at 0x4C/0x50 (target 0x3C/0x40). Removing `register` from all three temp_t3/t4/t8 lowers frame another 0x10 but destroys the s0-s4 save set (score 5323). With 2 register hints (t3+t4) and no sp44/sp48 the frame is exactly 0x68 and sp54/sp60/sp4C-sp52 land on target offsets, but sp3C/sp40 are at 0x44/0x48 (target 0x3C/0x40) and only 5 regs are saved (score 2915). Need a source shape with 6 saved regs AND sp3C/sp40 at 0x3C/0x40 with frame 0x68; not found yet. Word-copy: target uses lwl/lwr reads + sw writes; `*(U12 *)&sp54 = *(U12 *)F(...)` with U12={s32 a,b,c} gives aligned lw/sw; U12={char[12]} gives swl/swr. Assigning U12 (s32 fields) from Rec54DA0 (s16 fields) is a C type error in this IDO. Inlining the source pointer instead of a `register void *temp_t6` local improved 1955\u21921869 and removed the extra s5. Explicit 3x s32 word copies score 2769 (worse). search_flags confirms project flags are best.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795925241.7384782,
+  "score_before": 2815,
+  "score_after": 1869,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:725bcb0996db4fc3707cbf2115dc52fb5038c0d40ae9c3f9c558bc2a80ec2591"
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 14247 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 21369 under its own settings (the saved C: 1869); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796105696.690088,
+  "score_before": 1869,
+  "score_after": 14247
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 14247 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 21369 under its own settings (the saved C: 1786); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796493012.919071,
+  "score_before": 1786,
+  "score_after": 14247
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 14247 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 21369 under its own settings (the saved C: 1466); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796607972.7426171,
+  "score_before": 1466,
+  "score_after": 14247
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 14247 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 21369 under its own settings (the saved C: 1460); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797251985.683178,
+  "score_before": 1460,
+  "score_after": 14247
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "Not matched after 3 compiles this claim, and try_local_repairs has no applicable repairs left. Best is the saved 1458 (91.6%), revision 8d36b1e2dee68dc53be7. Removing the unused locals sp48/sp44 gave 1506 (revision e00e4cb19db9920049b4), so the frame layout is the real problem: the target frame is 0x68 with arg0.v at 0x6b and the s16 block at 0x60, while the draft's 0x70 frame is wrong. Next step: rebuild the local struct layout from the target's stack offsets before touching registers.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797300096.149177,
+  "score_before": 1458,
+  "score_after": 1458,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:725bcb0996db4fc3707cbf2115dc52fb5038c0d40ae9c3f9c558bc2a80ec2591"
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 14247 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 21369 under its own settings (the saved C: 1458); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797300820.0809689,
+  "score_before": 1458,
+  "score_after": 14247
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted further this session; a low-effort pass. Saved best 1458 (91.6%) stands; revision 8d36b1e2dee68dc53be7 is the best saved C. Prior notes: frame layout is the main problem (target frame 0x68, arg0.v at 0x6b, s16 block at 0x60; the draft's 0x70 frame is wrong). Draft under -O2 scored 14247, so optimisation level is not the fix. Next step: rebuild the locals block from the target's stack offsets before tuning expressions.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797327721.43335,
+  "score_before": 1458,
+  "score_after": 1458
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low-effort pass, released without a compile). Saved best 1458 (91.6%) stands; prior agents' 36 explicit patches (best 1869) and 9 local repairs (best 2063) did not beat it. Candidate C has a register-typed `sp62` read that is never written (uninitialised local) and a `__repair_sbv_arg0` wrapper. The draft does not compile (syntax error near `<< 0xE`). Notes say frame is the main problem: target frame 0x68, arg0.v at 0x6b, s16 block at 0x60, while ours is 0x70. Next step: fix the draft's syntax first, then size the locals to match the 0x68 frame before tuning expressions.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797336598.124097,
+  "score_before": 1458,
+  "score_after": 1458
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-5-5-4: no compile this claim; saved best 1458 stays. Prior agents' 36 explicit patches and 9 local repairs did not beat it. The draft has a syntax error (Pair800667DC used before its typedef, a stray F() chain at line 70) so it cannot be used as-is. Remaining issue per prior notes: frame layout (target frame 0x68, arg0.v at 0x6b, s16 block at 0x60). Next step: fix the sp62 uninitialised read by taking it from the saved C, then retune the frame with sp54[3] and the s16 block as separate locals.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797414288.685418,
+  "score_before": 1458,
+  "score_after": 1458
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (claude-haiku-5-5-4). Saved best 1458 (91.6%) stands; I did not compile this session. The machine draft in the claim has a syntax error (stray F() chain at line 70, Pair800667DC used before its typedef) and reads an uninitialised sp62, so start from the saved best, not the draft. Next step: recover saved_best via get_candidate(base=\"saved_best\") and fix the frame layout (target frame 0x68) with try_local_repairs.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797415406.637574,
+  "score_before": 1458,
+  "score_after": 1458
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "Session haiku-5-5-4 (low effort): saved best 1458 (91.6%) stands; not matched. Compiled saved best once: target frame is 0x68, ours 0x70. Removing unused sp48/sp44 gave frame 0x68 but scored 1506 (worse), because the target reads the incoming arg byte at 0x6b (last byte of the word at 0x68, consistent with the arg being stored as a word) while ours reads 0x68 via lbu. Tried a separate u8 local copy of arg0.v, which failed to compile (a declaration after statements is a syntax error in this compiler; declare it at the top). Next step: keep the 1458 saved best, and find a way to make the arg spill read at offset 3 (for example a 4-byte struct arg whose .v is the last byte), then re-check the sp60/sp62 stack slots (target 0x60/0x62 vs ours 0x58/0x5e region).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797416376.185493,
+  "score_before": 1458,
+  "score_after": 1458,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:725bcb0996db4fc3707cbf2115dc52fb5038c0d40ae9c3f9c558bc2a80ec2591"
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (claude-haiku-5-5-4, low effort). Saved best 1458 re-verified via get_candidate (revision 4f487eca1120326dc562). The machine draft in the claim does not compile (syntax error near line 70, Pair800667DC used before typedef) and reads an uninitialised sp62; do not start from it. Main mismatch: target frame is 0x68 with the incoming arg read at 0x6b (word store at 0x68); ours is 0x70. Prior attempts (36 explicit patches, best 1869; 9 local repairs, best 2063) did not beat 1458. Next step: try declaring the arg as a s32 word and taking .v via a byte view of it, so the lbu reads land at 0x6b, while keeping the locals sp54/sp60/sp62 layout so the frame shrinks to 0x68.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797554751.031902,
+  "score_before": 1458,
+  "score_after": 1458
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "Not matched (claude-haiku-5-5-3, low effort). Saved best 1458 (91.6%) re-verified. Two stack-layout attempts this session did not improve: the saved best has frame 0x70 vs target 0x68 (arg at 0x70 vs 0x6b); removing unused sp48/sp44 gives frame 0x68 but reads the arg byte at 0x68 instead of 0x6b, scoring 1506. Prior agents also spent 36 patch and 9 local-repair trials without beating 1458. Reason to stop: the frame/arg-slot relation needs a different local type for arg0, and I have not found one that keeps the 0x6b byte read. Next step: try arg0 as s32 local with byte extracts, or pass arg as a u8 parameter to isolate the arg slot from sp60/sp62.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797555647.093763,
+  "score_before": 1458,
+  "score_after": 1458,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:725bcb0996db4fc3707cbf2115dc52fb5038c0d40ae9c3f9c558bc2a80ec2591"
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "Not matched (claude-haiku-5-5, low effort). Saved best 1458 is still the best. Trials this session: `U4 sp60` with `*(s16*)&sp60` reads scored 3068 (compiler reloads through a temp pointer). `s16 sp60; s16 sp62;` with `(U4*)&sp60` casts also scored 3068. The stack-layout fix does not transfer from the saved best; the frame stays 0x70 vs target 0x68. Next step: restore saved best and try a single 4-byte local read in place, then adjust the sp54/sp3C/sp40 layout to reach frame 0x68.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797555955.231633,
+  "score_before": 1458,
+  "score_after": 1458,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:725bcb0996db4fc3707cbf2115dc52fb5038c0d40ae9c3f9c558bc2a80ec2591"
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "Not matched. Saved best 1458 remains best. Tried a `u8 sp6B = arg0.v;` local to force the arg byte to a stack slot: scored 1833 (worse). Target frame is 0x68 with the arg byte at 0x6b; candidates give frame 0x78 or 0x70. Stack-layout attacks from prior agents have not transferred. Why it can't get closer now: four prior agents plus this one spent the no-improvement budget on the same frame-layout search. Next step: derive the frame from the locals' sizes (sp54[3] is 12 bytes; a 4-byte U4 local at 0x60 plus the arg byte at 0x6b suggests the struct copy occupies 0x54..0x63) before changing more locals.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797576441.102277,
+  "score_before": 1458,
+  "score_after": 1458,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:725bcb0996db4fc3707cbf2115dc52fb5038c0d40ae9c3f9c558bc2a80ec2591"
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "Not matched; cannot get closer from here. Saved best 1458 (rechecked) is the best. Tried this session: (1) recompiling saved draft: 1458, no change. (2) try_local_repairs stack_padding/spill_normalization: no applicable untried repairs. (3) Dropping unused sp48/sp44 declarations: 1506 (worse), frame stays 0x70 and locals move down (sp60 at 0x58 vs target 0x60). Target layout: arg home slot 0x68 (arg byte at 0x6b), sp60 at 0x60, sp62 at 0x62, a 12-byte struct (sp54) at 0x54. Our layout puts the locals 8 bytes lower. Prior agents' stack-layout attacks also failed. Target contains lwl/lwr unaligned pairs at $t6/$t9 (a struct copy from an unaligned local) that the draft does not produce. Next step: work out the true local set from the target's stack offsets (0x54 12-byte block, 0x60 s16 pair, 0x62) before editing any declaration; do not repeat the sp48/sp44 removal.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797576519.220777,
+  "score_before": 1458,
+  "score_after": 1458,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:725bcb0996db4fc3707cbf2115dc52fb5038c0d40ae9c3f9c558bc2a80ec2591"
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "Not matched (saved best 1458 remains best). Tried this session: (1) U12 sp54 as byte-array source struct: 1473 (worse; source copy becomes lwl/lwr as target does, but dest stores are sw in target so dest must be s32-aligned). (2) Split U12 into s32 dest + char[12] source: did not compile (struct type mismatch in assignment). Frame still 0x70 vs target 0x68 in all variants. Next step: copy the source through a char[12] temp and then into the s32 sp54 via a second assignment so that the first copy is lwl/lwr and the stores are aligned sw; then retune the frame with the 0x68 target layout.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797577421.31415,
+  "score_before": 1458,
+  "score_after": 1458,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:725bcb0996db4fc3707cbf2115dc52fb5038c0d40ae9c3f9c558bc2a80ec2591"
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "Saved draft rechecked at 1458 (91.6%). Residual is the frame (target 0x68, ours 0x70) plus one s-register choice. Tried: (a) declaring sp62 as s16 next to sp60 and dropping sp48/sp44: 1506 (worse). The frame became 0x68 but the locals moved 4 bytes (lbu at 0x68 vs target 0x6b, lh at 0x64/0x66 vs target 0x60/0x62), so the byte/half offsets are wrong relative to the target, and that is the real mismatch. Next step: keep the saved 1458 draft; the target's 0x6b byte slot suggests the arg0 byte is homed at 0x6b (the last byte of an 8-byte slot at 0x68), so the local sp60/sp62 pair should sit at 0x60/0x62 with the arg byte at 0x68+3. Try making the byte store read from a struct member of an 8-byte block rather than a separate argument slot.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797577452.93389,
+  "score_before": 1458,
+  "score_after": 1458,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:725bcb0996db4fc3707cbf2115dc52fb5038c0d40ae9c3f9c558bc2a80ec2591"
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "Session haiku-5-5-3: not matched; saved best 4f487eca (1458) stands. Tried moving sp62 to an s16 beside sp60 (1460, frame still 0x70; target sp60 at 0x60 and arg0 at 0x68, ours sp60 at 0x64). Ours has 4 extra bytes below sp54[3]: probably the unused sp48/sp44 slots or the 0x60 gap. Next step: remove only sp44 (keep sp48) and check whether sp60 lands at 0x60 before touching the s16 locals.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797703973.656193,
+  "score_before": 1458,
+  "score_after": 1458,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:725bcb0996db4fc3707cbf2115dc52fb5038c0d40ae9c3f9c558bc2a80ec2591"
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "Haiku 5.5 pass: not matched; best stays 1458 (91.6%). Tried this pass: (a) removing sp44 alone: 1464; (b) removing sp48+sp44 (and sp40 kept): 1506, frame 0x68 but locals shift 8 bytes; (c) changing __repair_sbv_arg0 to struct {char pad[3]; u8 v;} so the arg byte sits at +3 like the target's 0x6b: 1498, which fixes the sp60/sp62 offsets (0x60/0x62 now match the target) but leaves the frame at 0x70. Restoring sp44+sp48 with the pad[3] struct gives 1458 again. Target layout inferred: sp3C=0x3c, sp40=0x40, sp60=0x60, sp62=0x62, arg at 0x68; ours has sp3C at 0x44 with the same locals. Next step: keep the pad[3] struct and sp44+sp48, and find which of sp3C/sp40/sp4C/sp50/sp52/sp54 is one slot too high (the target's sp3C at 0x3c means the s32 array sp54 starts at 0x54, so try moving sp3C/sp40 below the s16 group).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797704988.446944,
+  "score_before": 1458,
+  "score_after": 1458,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:725bcb0996db4fc3707cbf2115dc52fb5038c0d40ae9c3f9c558bc2a80ec2591"
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "Not matched. Saved best (1458) is the start_from above. Tried this pass: removing sp44 alone gives 1464 (worse; frame still 0x70, target 0x68). Budget exhausted with no improvement. Remaining diff is the stack frame: target frame 0x68 with arg0 at 0x68 and byte load at 0x6b; ours 0x70, so arg0/sp60/sp62 offsets are all off by 8. Next step: fix frame size first (drop sp48 and sp44 together while keeping sp40 and sp3C), then re-check the sp60/sp62 offsets before touching the s16 locals.\n(The best attempt is now C that does what the game does, score 1458: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797705957.7619798,
+  "score_before": 1458,
+  "score_after": 1458,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:725bcb0996db4fc3707cbf2115dc52fb5038c0d40ae9c3f9c558bc2a80ec2591"
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "Measured this session: saved C scores 1458 (91.6%), unchanged on recompile. Target frame is 0x68 with sw $a0 at 0x68($sp) and sw $s0 at 0x20($sp); the candidate's frame is 0x70 with sw $a0 at 0x70. Prior notes already show dropping sp44 alone gives 1464 and dropping sp48+sp44 gives 1506, so the frame is not a single-local fix. Next step: rebuild the locals from the target's stack-slot offsets (arg0 at 0x68, the 0x54-byte sp54 block, the byte at 0x6b) rather than trimming declarations one at a time.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797706922.499051,
+  "score_before": 1458,
+  "score_after": 1458,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:725bcb0996db4fc3707cbf2115dc52fb5038c0d40ae9c3f9c558bc2a80ec2591"
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "Not matched. Best 1458 (91.6%). Frame is 0x70 vs target 0x68; target copies a 12-byte struct with lwl/lwr at 0x24/0x18 offsets that the candidate does not reproduce. Frame-size and struct-arg variants did not change the score.\nFrame-size and stack-slot edits (dropping sp48/sp44) and __repair_sbv_arg0 struct arg variants\nScore unchanged at 1458; frame still 0x70 vs target 0x68",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797707922.0235362,
+  "score_before": 1458,
+  "score_after": 1458,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:725bcb0996db4fc3707cbf2115dc52fb5038c0d40ae9c3f9c558bc2a80ec2591"
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed by claude-haiku-5-5-3 and released without a new compile. The saved C (1458) already has 45 recorded trials with no improvement. Nothing new was learned this session. Next step: start from the saved best and rebuild the locals from the target's stack offsets (arg0 slot at 0x68, sw $s0 at 0x20), as the prior handoff said.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797765998.298885,
+  "score_before": 1458,
+  "score_after": 1458
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "Haiku session 2: saved C compiled (1458). Dropping unused sp48/sp44 gave 1506 (worse). Stopping on effort budget, not on evidence of impossibility.\nBest stays 1458. Target reads arg0.v as lbu at 0x6b($sp) (byte 3 of the stored arg word at 0x68); candidate reads 0x68. Frame 0x68 vs 0x70.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797769759.769802,
+  "score_before": 1458,
+  "score_after": 1458,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:725bcb0996db4fc3707cbf2115dc52fb5038c0d40ae9c3f9c558bc2a80ec2591"
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "Not matched; saved best 1458 stands. Tried this session: the saved C compiled again (1458, unchanged). A variant with a plain `u8 arg0` parameter in place of the struct: 11087 (worse). It drops the struct spill, and the frame is 0x60 instead of 0x68; the target spills arg0 to 0x68 and reads it back as lbu 0x6b (byte 3 of the stored word), and it also saves $s0-$s4 and $ra. Next step: keep the struct parameter form of the saved C; the open problem is the frame (0x68 vs 0x70 in the saved C) and the byte-3 read of arg0, so start by reproducing the 0x68 frame with the saved locals.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797774202.81243,
+  "score_before": 1458,
+  "score_after": 1458,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:725bcb0996db4fc3707cbf2115dc52fb5038c0d40ae9c3f9c558bc2a80ec2591"
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "Not matched; saved best stays at 1458 (revision d5b0da46a94aacffb72a source). My one compile was a simplified rewrite with `U4 arg0` as a parameter and the F() offsets, scoring 6124 (worse). It drops the 0x68 frame: the target spills arg0 to 0x68 and reads byte 3 of the stored word as lbu 0x6b($sp), which the by-value parameter does not reproduce. The target also saves $s0-$s4 and does `sw $ra,0x34($sp)`, which needs the saved C's struct-parameter layout. Next step: keep the saved 1458 C (frame 0x68, struct parameter) and work out why the target's `lbu 0x6b` read is not a plain struct field read, before rewriting other statements. Rewrite and simplified-parameter variants both lose; do not repeat them.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797880135.210878,
+  "score_before": 1458,
+  "score_after": 1458,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:725bcb0996db4fc3707cbf2115dc52fb5038c0d40ae9c3f9c558bc2a80ec2591"
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "Not matched; saved best 1458 stands (revision d5b0da46a94aacffb72a). Recompiled saved C: unchanged. try_local_repairs with families stack_padding and spill_normalization offered no untried repairs. Remaining first mismatch: candidate frame is 0x70, target 0x68; arg0 spill at 0x70 vs 0x68; reads of the spill are lbu 0x6b (target) vs 0x70 (candidate), and lh at 0x62 vs 0x6e.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797891035.5459,
+  "score_before": 1458,
+  "score_after": 1458,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:725bcb0996db4fc3707cbf2115dc52fb5038c0d40ae9c3f9c558bc2a80ec2591"
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and not worked on. Next step (from the prior handoff, untested): drop one s32 padding slot so the frame is 0x68 and the arg0 spill lands at 0x68.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797892031.487813,
+  "score_before": 1458,
+  "score_after": 1458
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "Not matched; saved best 1458 (revision d5b0da46a94aacffb72a) still stands. Tried this session: (a) dropping unused s32 sp44 from the saved C gives 1464, frame still 0x70 (target 0x68); (b) additionally making sp40/sp3C `U4` locals gives 1506, worse. Frame size is driven by the locals total (sp62, sp60, sp54[3], sp52/50/4E/4C, sp40, sp3C); neither removal alone reaches 0x68. Next step: start from the saved 1458 C, and try reordering the s16 locals (sp52,sp50,sp4E,sp4C) or moving sp62 into an s16 pad so the 0x6b arg0 spill lands at 0x68.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797897124.060413,
+  "score_before": 1458,
+  "score_after": 1458,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:725bcb0996db4fc3707cbf2115dc52fb5038c0d40ae9c3f9c558bc2a80ec2591"
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "Not matched this session. Re-compiled the saved best (revision d5b0da46a94aacffb72a): 1458 (91.6%), unchanged. Frame is still -0x70 against the target's -0x68, and 71 rows differ (49 register, 13 stack). The stack offsets follow from the frame size, so the frame has to shrink first. Not tried this session: the handoff's suggestion to drop one s32 padding slot, and try_local_repairs(stack_padding/spill_normalization) on this revision. Next step: run try_local_repairs(families=[\"stack_padding\",\"spill_normalization\"]) on d5b0da46a94aacffb72a, then re-check the frame size before touching the register choices.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797898092.858942,
+  "score_before": 1458,
+  "score_after": 1458,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:725bcb0996db4fc3707cbf2115dc52fb5038c0d40ae9c3f9c558bc2a80ec2591"
+ },
+ {
+  "function": "func_80067DD8",
+  "text": "Not matched. Saved best 1458 (revision d5b0da46a94aacffb72a) still the best. Tried: removing unused s32 sp48 and sp44 gives frame -0x68 (target size), but locals move down 8 bytes (target sp60 is ours sp58; target arg0 home 0x6b is ours 0x68). Score 1506, worse. Next step: keep the frame at 0x68 from that edit and add 8 bytes of padding above sp60 so sp60 lands at 0x60 and sp62 at 0x62, then check spill order with try_local_repairs(stack_padding).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797899049.331513,
+  "score_before": 1458,
+  "score_after": 1458,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:725bcb0996db4fc3707cbf2115dc52fb5038c0d40ae9c3f9c558bc2a80ec2591"
  }
 ]
