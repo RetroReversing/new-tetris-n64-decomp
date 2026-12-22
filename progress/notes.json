@@ -8511,15 +8511,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:37de7e5e1e64ddd24b4c23967232ce7dd37ec98bbd360c9cb149a4ad325a4935"
  },
  {
-  "function": "func_80091440",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 50; 102 differing rows (76 register, 2 branch target, 1 operand, 6 reordered, 7 inserted, 10 deleted; advisory).\nTarget: addu $t5, $s0, $t4\nCandidate: addu $t5, $t4, $s0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = subu $t4, $t4, $t3\n  = sll $t4, $t4, 3\nr T: addu $t5, $s0, $t4 | C: addu $t5, $t4, $s0\n  = lhu $t6, 0x24($t5)\n  = nop\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest verified score 2290 (revision 5e46c2a2b49fe9c414ae). Productive edits, in order: (1) `register u8 *temp_s0;` is essential \u2014 forces the pointer into $s0 and drops score 10149 -> 2720; (2) inline/remove m2c temps temp_t4 and temp_t8 but keep the loop increment as `sp28 = sp28 + 1;` (restoring temp_t5 is worse, 2440) -> 2341; (3) swap declarations to `s32 sp24; s32 sp28;` -> 2300; (4) add an unused `s32 filler;` first and restore order `s32 sp28; s32 sp24;` -> 2290. No effect: reversing pointer-add operand order, array-index address form `&temp_s0[sp28*0x38]`, `sp28++`. Much worse: changing temp_s0 to s32*/u16* (3895), adding a second filler (2380). Remaining 102 rows are mostly register allocation (76); first real mismatch is target `addu $t5,$s0,$t4` (base first) vs compiled `addu $t5,$t4,$s0`. Also target stores sp24 at 0x24($sp) while candidate uses 0x2c($sp), and target delays the sp28 store until after the address calc while candidate stores then reloads.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795951493.460286,
-  "score_before": 10149,
-  "score_after": 2290,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:da91ed9e7663fa16e55a4992af3ba4f4977a6f00f4bc5efbadc366c90900ffeb"
- },
- {
   "function": "func_800B0A98",
   "text": "Profile: project -mips1 gives 8145; ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul gives 1653 for the same C (neighbour func_800B0914 matches byte-for-byte with -mips2). Best C is the brief's 'closer attempt' with `register M4x4 *out; register Vec3_ *v4;`. Target diff (1653): frame 0xd8 matches; local offsets 0x2c/0x6c/0x90/0xb4 all match; float temps match. Remaining: target keeps incoming a1/a2/a3 in place (`lwc1 ... ($a2)`, `or $s0,$a0,$zero`, `lw $s2,0xe8($sp)`) while our build spills a0-a3 to 0xd8..0xe4 and reloads into t6/t7/t8; also saved-register slots shifted 4 bytes (target ra@0x24,s2@0x20,s1@0x1c,s0@0x18). Tried and failed (judged with -mips2 try_compiler): casting products, swapped statement blocks (6009), 3x3 and 1D arrays (17298), dead third register var (2110-2259, frame 0xe0), register params (3004), no-v4 (3744), only-out register (1941), base-pointer call args (3298), p0/p1/p2 pointer locals (3983), declaration reorder (2005-2145), other compilers/flags; ido-7.1 same as ido-5.3. search_flags only offers -mips1 variants.",
   "by": "opencode-hy4-flash-free-1",
@@ -22582,5 +22573,157 @@
   "created_at": 1797897445.245936,
   "score_before": 1065,
   "score_after": 1065
+ },
+ {
+  "function": "func_80091440",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 50; 102 differing rows (76 register, 2 branch target, 1 operand, 6 reordered, 7 inserted, 10 deleted; advisory).\nTarget: addu $t5, $s0, $t4\nCandidate: addu $t5, $t4, $s0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = subu $t4, $t4, $t3\n  = sll $t4, $t4, 3\nr T: addu $t5, $s0, $t4 | C: addu $t5, $t4, $s0\n  = lhu $t6, 0x24($t5)\n  = nop\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest verified score 2290 (revision 5e46c2a2b49fe9c414ae). Productive edits, in order: (1) `register u8 *temp_s0;` is essential \u2014 forces the pointer into $s0 and drops score 10149 -> 2720; (2) inline/remove m2c temps temp_t4 and temp_t8 but keep the loop increment as `sp28 = sp28 + 1;` (restoring temp_t5 is worse, 2440) -> 2341; (3) swap declarations to `s32 sp24; s32 sp28;` -> 2300; (4) add an unused `s32 filler;` first and restore order `s32 sp28; s32 sp24;` -> 2290. No effect: reversing pointer-add operand order, array-index address form `&temp_s0[sp28*0x38]`, `sp28++`. Much worse: changing temp_s0 to s32*/u16* (3895), adding a second filler (2380). Remaining 102 rows are mostly register allocation (76); first real mismatch is target `addu $t5,$s0,$t4` (base first) vs compiled `addu $t5,$t4,$s0`. Also target stores sp24 at 0x24($sp) while candidate uses 0x2c($sp), and target delays the sp28 store until after the address calc while candidate stores then reloads.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795951493.460286,
+  "score_before": 10149,
+  "score_after": 2290,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:da91ed9e7663fa16e55a4992af3ba4f4977a6f00f4bc5efbadc366c90900ffeb"
+ },
+ {
+  "function": "func_80091440",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Saved best 2290 after 18 explicit patches; the current candidate is a raw draft with goto/do-while scaffolding that is not reviewed C. Next step: rewrite the first scan loop (the `temp_s0[sp28 * 0x38]` element walk with flags 0x24 and 0x8000) as a plain for loop and compile once.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797300586.730021,
+  "score_before": 580,
+  "score_after": 580
+ },
+ {
+  "function": "func_80091440",
+  "text": "Best stays 580 (revision 462e8352bf4d980f841a). Remaining diff is control-flow layout, not registers: the target puts the `return arg1` / `func_8008A5C8` tail after the loop with `b .L2f4` and `lw $v0,0x28($sp)` out of line, so `bltz $t4` lands at 0x2ec (ours 0x2f4) and `beqz $t7` at 0x2a8 (ours 0x2d4). Tried this session with no gain: plain-loop rewrite (9516, frame 0x28), restoring `register u8 *temp_s0` plus a pad local (755, frame 0x38), `temp_s0 + sp28*0x38` in the first scan loop (580, unchanged), `if` instead of do-while(0) at the tail (1100), and the local-repair batch (all worse or equal). Next step: restructure the tail so the two returns share one exit (e.g. store the result in a local and goto a single epilogue) and recheck the bltz target.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797328061.17378,
+  "score_before": 580,
+  "score_after": 580,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:da91ed9e7663fa16e55a4992af3ba4f4977a6f00f4bc5efbadc366c90900ffeb"
+ },
+ {
+  "function": "func_80091440",
+  "text": "Tried a plain-loop rewrite of the scan (`do { ... sp28++; } while (flags of elem[sp28] & 0x8000 != 0x8000)`, with and without `s32 filler;`). Scores 2591 without filler and 2400 with it, both worse than saved best 580. The diff is in stack layout: target keeps sp28 at 0x28($sp), while the plain loop puts it at 0x2c or 0x28 with different temps, and the target computes `*56` as `sll t,x,3; subu; sll 3` where ours folds it. Saved 580 structure (the do/while(0) + goto scaffold) is better, so keep it as the base. Next step: start from saved_best and fix only the 0x28/0x24 spill slots (add or drop one leading s32 local) before touching the loop shape.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797337768.098089,
+  "score_before": 580,
+  "score_after": 580,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:da91ed9e7663fa16e55a4992af3ba4f4977a6f00f4bc5efbadc366c90900ffeb"
+ },
+ {
+  "function": "func_80091440",
+  "text": "Saved best 580 (rev 462e8352bf4d980f841a) is still the best. Tried this session: (a) plain `while (sp28 >= 0)` tail without the do{}while(0): 1965; (b) saved-best tail with the first loop as a do-while: 580 again (rev 5d91ff82e48aafc6174a), same diff; (c) standalone `if (sp28 < 0) return ...` before a `for(;;)` tail: 2480 (rev b5c250a0ea8f6d09f7e2, worse). Remaining diff in the 580 form: the target keeps `return arg1` / func_8008A5C8 tail after the loop (`b .L2f4` out of line, `lw $v0,0x28($sp)` after the jal), so bltz lands at 0x2ec vs ours 0x2f4 and beqz at 0x2a8 vs ours 0x2d4. The target's `*56` index is `sll 3; subu; sll 3`, and register choices cascade from it.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797416868.461568,
+  "score_before": 580,
+  "score_after": 580,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:da91ed9e7663fa16e55a4992af3ba4f4977a6f00f4bc5efbadc366c90900ffeb"
+ },
+ {
+  "function": "func_80091440",
+  "text": "Saved best 580 (rev 462e8352bf4d980f841a) remains best; this session re-verified it (rev 8836b3e3a0db61d47e1f, same 580 diff). Tried: (1) pointer-arithmetic rewrite `temp_s0 + sp28*0x38 + off` with do-while tail: 2591 (stack slot 0x2c, lost the sll/subu/sll index multiply); (2) declaring `filler` before sp28 in the 580 form: still 580, no change. Remaining diff: operand order of `addu $t5,$s0,$t4` (target base first) and the `bltz` target / `bgez` byte encoding (target 05a1ffcf vs ours 05a1ffd8), i.e. the scan loop's branch layout.\nNext step: try the `bgez` byte mismatch by changing the post-loop `if (sp28 < 0) return arg1;` to a `while` with an explicit exit, keeping the 580 head; do not repeat the pointer-arithmetic rewrite.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797417827.593525,
+  "score_before": 580,
+  "score_after": 580,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:da91ed9e7663fa16e55a4992af3ba4f4977a6f00f4bc5efbadc366c90900ffeb"
+ },
+ {
+  "function": "func_80091440",
+  "text": "Not matched; best stays 580 (rev 462e8352bf4d980f841a). This session: re-verified 580 (rev 5d91ff82e48aafc6174a, same diff). Tried `if (sp28 > -1)` in place of `>= 0` (rev 3c7ed2c69b983663de6e): no score effect, same bltz target mismatch. try_local_repairs target_constant: no untried repairs. Remaining diff: the `if (sp28 >= 0)` branch target (0x2ec vs 0x2f4) and addu operand order across 6 sites (target `addu $tX, $s0, idx`). Next step: restructure the first loop so the base pointer is a separate u8 local (`u8 *p = temp_s0 + sp28*0x38`) and see if addu order flips; do not repeat the full pointer-arithmetic rewrite already tried.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797418811.961024,
+  "score_before": 580,
+  "score_after": 580,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:da91ed9e7663fa16e55a4992af3ba4f4977a6f00f4bc5efbadc366c90900ffeb"
+ },
+ {
+  "function": "func_80091440",
+  "text": "Tried the suggested next step (post-loop `if (sp28 < 0) return arg1;` rewritten as an explicit goto loop_10). Result: score 2400 (rev b896ff3d6d4478d62567), worse than saved best 580 (rev 462e8352bf4d980f841a). The target computes `addu $t5,$s0,$t4` after `subu $t4,$t4,$t3; sll $t4,$t4,3` and reloads sp28 from 0x28($sp) several times, which the candidate does not reproduce. Unresolved: the sp28*0x38 index is reused in the target through $t8/$t1 rather than recomputed per store. Next step: start from saved best 580 and only change the scalar local declaration order for sp28/sp24, not the loop body.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797700312.082387,
+  "score_before": 580,
+  "score_after": 580,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:da91ed9e7663fa16e55a4992af3ba4f4977a6f00f4bc5efbadc366c90900ffeb"
+ },
+ {
+  "function": "func_80091440",
+  "text": "Not matched. Saved best stays 580 (rev 462e8352bf4d980f841a). This session's full rewrite (pointer index temp_s0 + sp28*0x38 + off, while loops) scored 9356, worse. Target frame is 0x30 with sw $a0/$a1/$a2/$ra at 0x30/0x34/0x38/0x1c and a callee-saved $s0 spill at 0x18; the rewrite gets 0x28 and drops the $s0 save. Releasing without more compiles: the remaining fix needs the frame/spill set reproduced on the 580 base, and I did not get there this session. Next step: restore the 580 candidate and add the $s0 local that holds temp_s0 to fix the frame before any expression changes.\nfull rewrite with pointer index and while loops\nscore 9356 (worse than saved 580)",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797705822.682967,
+  "score_before": 580,
+  "score_after": 580,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:da91ed9e7663fa16e55a4992af3ba4f4977a6f00f4bc5efbadc366c90900ffeb"
+ },
+ {
+  "function": "func_80091440",
+  "text": "Not matched; releasing now. Saved best 580 (rev 462e8352bf4d980f841a) remains best. Tried the suggested `while (sp28 >= 0) {}` exit (rev 25a6f5f6a7ec834bba10): 1120, worse. Earlier pointer-index rewrite scored 9356. Both attempts fail to reproduce the target's 0x28($sp) spill/reload order around the sp28 -= 1 path and the bltz at 0x2ec, so further compiles at low effort are unlikely to close the gap. Next step: from saved best 580, restructure only the sp28 decrement and bounds check so sp28 is spilled to 0x28($sp) before the bounds test and reloaded after the nop, keeping the do/while loop_0 head unchanged.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797706823.815424,
+  "score_before": 580,
+  "score_after": 580,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:da91ed9e7663fa16e55a4992af3ba4f4977a6f00f4bc5efbadc366c90900ffeb"
+ },
+ {
+  "function": "func_80091440",
+  "text": "Not matched. Saved best stays 580 (rev 462e8352bf4d980f841a). This session tried: (a) swapping declaration order sp28/sp24 with filler kept: 739; (b) sp24,sp28 order with filler removed: 582 (rev 1d0997151eb33621fa3e), the closest of this session; (c) sp28,sp24 order with filler removed: 739. Stack-offset difference: target keeps sp28 at 0x28($sp) and sp24 at 0x24, which needs filler before them. Remaining diffs in every variant: the bltz at the post-loop check (target 0x2ec, candidate 0x2f4), and the `addu $tX, $s0, $tY` operand order in the sp28*0x38 index expression. Next step: keep filler and sp28,sp24 order (layout matches target), then try the post-loop `if (sp28 < 0) return arg1;` as an `if (sp28 >= 0) {...} else return arg1;` split to remove the extra branch word.\nsp24/sp28 declaration order and filler removal (score 582, stack offsets 0x2c vs target 0x24/0x28)\n582 vs saved 580; still differs in bltz offset and addu operand order",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797770508.92163,
+  "score_before": 580,
+  "score_after": 580,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:da91ed9e7663fa16e55a4992af3ba4f4977a6f00f4bc5efbadc366c90900ffeb"
+ },
+ {
+  "function": "func_80091440",
+  "text": "Not matched. Saved best 580 (rev 462e8352bf4d980f841a) stands. This claim tried the suggested post-loop change: replacing `do { if (sp28 < 0) return arg1; } while (0); goto loop_10;` with a plain `if`/`goto` and keeping the rest (filler, sp24 order). Result: 1160 (93.9%), worse than 580; target has 193 insns, candidate 190; differences include register order in `addu` (s0 vs t-register operand order), bltz/beqz targets, and the sp28 reload after the inner loop, which the candidate misses. Next step: start from saved_best 580, and try only the bgez/bltz target-offset difference via try_local_repairs; do not repeat the plain-if rewrite.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797880590.733672,
+  "score_before": 580,
+  "score_after": 580,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:da91ed9e7663fa16e55a4992af3ba4f4977a6f00f4bc5efbadc366c90900ffeb"
+ },
+ {
+  "function": "func_80091440",
+  "text": "Not matched (saved best 580 unchanged). This claim tried the handoff's post-loop change (plain `if (sp28 < 0) return arg1;` instead of do/while(0)) and got 1100 (94.3%): target 193 insns, ours 190; bltz/beqz targets differ by 4 bytes, the addu operands are swapped (target $s0 first), and the target has an extra lw $t1,0x28($sp) / addiu -1 / bgez / sw tail that our C lacks. Next step: keep the 580 head and make the sp24 spill explicit (store sp24 to 0x28($sp), reload before the decrement at loop_10) rather than changing the post-loop check.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797891536.77148,
+  "score_before": 580,
+  "score_after": 580,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:da91ed9e7663fa16e55a4992af3ba4f4977a6f00f4bc5efbadc366c90900ffeb"
+ },
+ {
+  "function": "func_80091440",
+  "text": "Still 580 (96.9%) after the plain `if (sp28 < 0) return arg1;` tail. 25 differing rows: the target's second 1U call block sits after the loop as `b .L2f4`, and the addu operand order is swapped. Next step: try the 1U call block as the loop tail with a goto to a shared return, rather than two separate calls.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797892521.365381,
+  "score_before": 580,
+  "score_after": 580,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:da91ed9e7663fa16e55a4992af3ba4f4977a6f00f4bc5efbadc366c90900ffeb"
+ },
+ {
+  "function": "func_80091440",
+  "text": "Saved best 580 (rev 462e8352bf4d980f841a) unchanged. Tried this session: (1) reformatting the do/goto block with braces (640, worse); (2) replacing the post-loop `do { if (sp28<0) return arg1; } while(0); goto loop_10;` with `if (sp28>=0) goto loop_10; return arg1;` (1100, worse: it drops the `lw $t1,0x28($sp)` reload and the nop). Why stopping: both tail rewrites move the 0x28 stack reload and the branch shape; the remaining 25 rows follow from that. Next step: keep the 580 head and try an explicit stack temp for sp28 so the reload before `addiu $t2,$t1,-1` appears, rather than changing the tail control flow.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797898559.561614,
+  "score_before": 580,
+  "score_after": 580,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:da91ed9e7663fa16e55a4992af3ba4f4977a6f00f4bc5efbadc366c90900ffeb"
+ },
+ {
+  "function": "func_80091440",
+  "text": "Re-verified saved best 580 (rev 462e8352bf4d980f841a) this session; same diff. Remaining diff is tail code layout: target places the two func_8008A5C8(...,1U) paths plus return sp28 after the loop, jumping to a shared epilogue (b .L80091734), and returns arg1 via lw $v0,0x34($sp); candidate inlines lw $v0,0x28($sp) returns. Target also stores sw $t4,0x28($sp), reloads, then bgez; the if(sp28<0) forms drop the reload (score 1100). Tried this session: while(sp28>=0){goto loop_10;} (1100); plain if(sp28<0){return arg1;} goto loop_10; (1100); restoring do/while(0) (580, same as saved).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797899595.28216,
+  "score_before": 580,
+  "score_after": 580,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:da91ed9e7663fa16e55a4992af3ba4f4977a6f00f4bc5efbadc366c90900ffeb"
+ },
+ {
+  "function": "func_80091440",
+  "text": "Tried (claude-haiku-5-5-3): copying arg1 into `s32 ret` and returning ret from both tail returns. Result 1917, worse than saved best 580. Compiler adds an extra `sw $a1,0x3c($sp)`/`lw $t6` pair and frame grows to 0x38 vs target 0x30, so the named local is wrong. Saved best 580 (rev 462e8352bf4d980f841a) remains the starting point. Blocker: the target's shared epilogue (b .L80091734, lw $v0,0x34($sp)) and the 0x30 frame; earlier agents found no C tail that reproduces both. Next step: test the original tail with the sp28 loop unchanged, but emit arg1 via a stack-spilled parameter copy, only if a compiler_experiments flag hypothesis supports it.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797900768.556543,
+  "score_before": 580,
+  "score_after": 580,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:da91ed9e7663fa16e55a4992af3ba4f4977a6f00f4bc5efbadc366c90900ffeb"
  }
 ]
