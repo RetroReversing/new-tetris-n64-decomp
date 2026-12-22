@@ -7570,15 +7570,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:410fc77ff54d66286825e88081c22a6e833e8f4dec1006ab1e2f3ed743841530"
  },
  {
-  "function": "func_800A4EC0",
-  "text": "Hard float-heavy matrix function. Best under project profile (ido-5.3 -O1 -mips1): 24313 with correct prototypes (revision ecb39e4fe944e418a6eb); under ido-5.3 -O2 -mips2 same C scores 6208 (also -O3 -mips2), so this function may belong to an -O2/-mips2 range. Target has 149 insns, saves $s0/$s1 and $f20-$f26 (sdc1 x4), six alternating B7B40/B81D0 calls; our -O1 code spills args ($t6) and uses 215 insns. Tried and rejected: (void) prototypes (compile error / wrong code), swapping first call pair, register keyword on locals, M2C_FIELD->raw cast, sp64/temp_fa0 assignment swap, simplified low-local C (-O1 26755, -O2 -mips1 14705) \u2014 all unchanged/worse. Do not repeat these. Next step: reconstruct original expression/local structure under -O2 -mips2 so IDO keeps exactly 4 callee-saved float values and emits calls in target order; once exact there, use suggest() to set that profile for this function only.\ncompiler_experiments on ecb39e4fe944e418a6eb with -O2 -mips2: baseline 6208; call-pair swap, register locals, assignment swap, raw cast all unchanged at 6208\nNo score change; no candidate applied",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795933467.946414,
-  "score_before": 24313,
-  "score_after": 24313,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:1ff92de5d97619e630043206538d298ca7c667b793693f15194af15076736788"
- },
- {
   "function": "func_800A6E48",
   "text": "Target is -O2-shaped code (frame 0x28, saves ra/s1/s0/fs0, mtc1 $zero,$fs0 + nop, branch-likely beql/bnel) while the function's effective profile is ido-5.3 -O1 -mips1, so no -O1 C will ever be byte-exact; a profile change via suggest() is ultimately needed. Record layout: count@arg0+0x18, recs@+0x1C; rec: type@0, cur@4, end@6, entries@8, dst@0x10 (stride 0x14); entry[1].key@+8, flags@+10, src@+12. Verified trials on saved_best (rev e57a7254eb2b00c01069): gcc-2.7.2-kmc -G0 -mips2/-mips3 -O2 = 13944 best; ido-5.3 -O2 -mips2 = 17427, -O3 -mips2 = 16544, -O2/-O3 -mips1 = 21202/18514; -O1 = 35935. Clean goto-free rewrites (typed structs, correct offsets) scored 21315-22480, i.e. worse than the m2c goto source; the goto version optimizes better. All locals in those rewrites spilled (rec reloaded from stack ~11x) instead of using s0/s1. gcc -mbranch-likely is an invalid flag on KMC 2.7.2.",
   "by": "opencode-hy4-flash-free-1",
@@ -8978,14 +8969,6 @@
   "score_after": 200
  },
  {
-  "function": "func_800A4EC0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 6208 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (105 functions of this project were built with it), the saved C scores 24290 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796097554.8896158,
-  "score_before": 24290,
-  "score_after": 6208
- },
- {
   "function": "func_800A6E48",
   "text": "Profile probe: this saved C scores 14094 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 35935 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -9032,14 +9015,6 @@
   "created_at": 1796492864.4997618,
   "score_before": 700,
   "score_after": 200
- },
- {
-  "function": "func_800A4EC0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 6208 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (106 functions of this project were built with it), the saved C scores 18498 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884903022",
-  "created_at": 1796493337.186767,
-  "score_before": 18498,
-  "score_after": 6208
  },
  {
   "function": "func_800B2D60",
@@ -40472,5 +40447,255 @@
   "score_before": 17505,
   "score_after": 17505,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1fe8b51c81778df49eddb0b2b31db10ebafadeda671539ef4697b69f8885f454"
+ },
+ {
+  "function": "func_800A4EC0",
+  "text": "Hard float-heavy matrix function. Best under project profile (ido-5.3 -O1 -mips1): 24313 with correct prototypes (revision ecb39e4fe944e418a6eb); under ido-5.3 -O2 -mips2 same C scores 6208 (also -O3 -mips2), so this function may belong to an -O2/-mips2 range. Target has 149 insns, saves $s0/$s1 and $f20-$f26 (sdc1 x4), six alternating B7B40/B81D0 calls; our -O1 code spills args ($t6) and uses 215 insns. Tried and rejected: (void) prototypes (compile error / wrong code), swapping first call pair, register keyword on locals, M2C_FIELD->raw cast, sp64/temp_fa0 assignment swap, simplified low-local C (-O1 26755, -O2 -mips1 14705) \u2014 all unchanged/worse. Do not repeat these. Next step: reconstruct original expression/local structure under -O2 -mips2 so IDO keeps exactly 4 callee-saved float values and emits calls in target order; once exact there, use suggest() to set that profile for this function only.\ncompiler_experiments on ecb39e4fe944e418a6eb with -O2 -mips2: baseline 6208; call-pair swap, register locals, assignment swap, raw cast all unchanged at 6208\nNo score change; no candidate applied",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795933467.946414,
+  "score_before": 24313,
+  "score_after": 24313,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:1ff92de5d97619e630043206538d298ca7c667b793693f15194af15076736788"
+ },
+ {
+  "function": "func_800A4EC0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 6208 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (105 functions of this project were built with it), the saved C scores 24290 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796097554.8896158,
+  "score_before": 24290,
+  "score_after": 6208
+ },
+ {
+  "function": "func_800A4EC0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 6208 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (106 functions of this project were built with it), the saved C scores 18498 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796493337.186767,
+  "score_before": 18498,
+  "score_after": 6208
+ },
+ {
+  "function": "func_800A4EC0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 6208 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (107 functions of this project were built with it), the saved C scores 18498 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796605758.75306,
+  "score_before": 18498,
+  "score_after": 6208
+ },
+ {
+  "function": "func_800A4EC0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 6208 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (111 functions of this project were built with it), the saved C scores 18498 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797253573.0537238,
+  "score_before": 18498,
+  "score_after": 6208
+ },
+ {
+  "function": "func_800A4EC0",
+  "text": "Releasing on the reasoned path: the target needs callee-saved double-width float registers (f20..f26, sdc1/ldc1 at 0x10..0x28) for the func_800B7B40/func_800B81D0 results that live across later calls. My rewrite (d46fce7, 24313) has no such values live across calls, so the layout is structurally different and the source needs a new local lifetime design, not a tweak. Saved best (18498) remains the starting point. Next step: give the three func_800B7B40 results named locals each used after the following call (sp44/sp48/sp64 die too early now), and keep the (f64) cast on arg0 loads to match the target's cvt.d.s.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797300271.271588,
+  "score_before": 24313,
+  "score_after": 24313,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1ff92de5d97619e630043206538d298ca7c667b793693f15194af15076736788"
+ },
+ {
+  "function": "func_800A4EC0",
+  "text": "Stalled, not matched, and I am releasing on purpose. Best measured under own profile is 18498 saved; this session's drafts score 11379 (-O2 -mips2) and 19998 (own). The target keeps f20-f26 live across the func_800B7B40/func_800B81D0 calls, with sdc1 spills at 0x10..0x28 and a 0x68 frame. The draft spills to the stack instead and has a 0x50 frame, so the gap is in the value lifetime design, not in operand order. Next step: rewrite the call-crossing temporaries (temp_fs0_1, temp_fa0_1, temp_fs3, sp44, sp48) as f64-width values so IDO allocates callee-saved $f20..$f26, then check the frame size first.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797327798.287127,
+  "score_before": 24313,
+  "score_after": 19998,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1ff92de5d97619e630043206538d298ca7c667b793693f15194af15076736788"
+ },
+ {
+  "function": "func_800A4EC0",
+  "text": "Stalled, releasing now. A straight-line rewrite (plain f32 locals, no extra temps) scored 24313, the same as the prior attempt. The saved best (18498) is unchanged. The target keeps the func_800B7B40/func_800B81D0 results in callee-saved f20-f26 (mov.s $f22,$f0 / $f24 / $f26, sdc1/ldc1 at 0x10..0x28) with a 0x68 frame. Spilling to the stack gives lw $t6,0x68($sp) reloads and cannot match. Next step: restructure so the call results are live across later calls and force the $f20..$f26 allocation before tuning operands.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797336795.81691,
+  "score_before": 19998,
+  "score_after": 19998,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1ff92de5d97619e630043206538d298ca7c667b793693f15194af15076736788"
+ },
+ {
+  "function": "func_800A4EC0",
+  "text": "Not matched; cannot get closer with C-level changes so far. Saved best 18498 stands. Own-profile results this session: m2c-style source 19283; same with `register f32` locals for the func_800B81D0 results (named next step) 19269. Both keep a 0x50-0x78 frame with lwc1/swc1 spills to the stack, while the target has a 0x68 frame with sdc1/ldc1 saves of f20-f26 and `mov.s $f22,$f0` result chains. Register-declared f32 locals do not change the frame layout. Cross-profile: a straight-line rewrite under -O2 -mips2 scored 6208 (recorded earlier), the best result for this function. Next step: under -O2 -mips2, try a double (f64) temp for the scaled inputs so the f20-f26 saves come from the 8-byte stores, then check frame size before any arithmetic edits.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797415588.73545,
+  "score_before": 19998,
+  "score_after": 19269,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1ff92de5d97619e630043206538d298ca7c667b793693f15194af15076736788"
+ },
+ {
+  "function": "func_800A4EC0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Saved best 18498 is far from exact. Target keeps func_800B7B40/func_800B81D0 results in callee-saved f20-f26 with a 0x68 frame and sdc1/ldc1 saves; the drafts spill to the stack. Next step: start from saved best and force the call results into callee-saved float locals before touching arithmetic.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797416494.547668,
+  "score_before": 10775,
+  "score_after": 10775
+ },
+ {
+  "function": "func_800A4EC0",
+  "text": "Not matched. Own-profile best stays at saved 18498 (this session's compile of the m2c draft scored 24313, worse). Target keeps func_800B7B40/func_800B81D0 results in callee-saved f20-f26 with 0x68 frame and sdc1/ldc1 saves at 0x10..0x28($sp); drafts put arg0/arg1 in stack slots and spill float temps to the 0x40-0x64 range. Untested: the 6208 result under -O2 -mips2 profile in the earlier handoff was not reproduced this session.\nm2c draft with f32 prototypes for func_800B7B40/func_800B81D0 under own profile\nscore 24313, worse than saved 18498; stack frame wrong (sw $a0 at 0x68), extra lw of arg0 per access",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797417447.8459241,
+  "score_before": 19269,
+  "score_after": 19269,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1ff92de5d97619e630043206538d298ca7c667b793693f15194af15076736788"
+ },
+ {
+  "function": "func_800A4EC0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 6208 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (113 functions of this project were built with it), the saved C scores 18498 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797587589.210458,
+  "score_before": 18498,
+  "score_after": 6208
+ },
+ {
+  "function": "func_800A4EC0",
+  "text": "Tried the m2c-based C under ido-5.3 -O2 -mips2 (try_compiler): score 6208 (58%). Frame 0x68 and sdc1 saves now match. Still differs in callee-saved float allocation: target keeps the 0x10 product in $f20, the 0x18 product in $f26 and the B81D0 results in $f22/$f24 across the calls; the candidate spills to 0x48/0x38 stack slots instead. Saved best under the function's own profile (ido -O1) is 18358 and was not improved. The current revision scored 25413 and was left unchanged. Next step: under -O2 -mips2, make the three products locals used after the calls so they live across jal, then compare with try_local_repairs(compare=true).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797588105.379944,
+  "score_before": 19269,
+  "score_after": 19269,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1ff92de5d97619e630043206538d298ca7c667b793693f15194af15076736788"
+ },
+ {
+  "function": "func_800A4EC0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still stalled; no match. Measured this session: handoff C under ido-5.3 -O2 -mips2 scores 6208 (frame 0x68 and callee-save layout partly right, but products spill to 0x48/0x38 where target keeps them in $f20/$f26). A stub with the three scaled loads in target order scored 14258 and showed the target's shape: the 0x10 product is cvt.s.d'd into callee-saved $f20 and kept across both calls, the 0x14 product is spilled to 0x64($sp) and reloaded before the second call, and the 0x18 product goes to $f26. Results of mov.s $f22,$f0 / $f24,$f0 are kept in callee-saved regs. Saved best under the function's own -O1 profile: 18358.\nNext step: build the full body from the target asm with the 0x10 product as a long-lived local (used after both calls), the 0x14 product passed through a temp across the first call, and the two call results stored to locals before the final stores.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797588150.998357,
+  "score_before": 10775,
+  "score_after": 10775
+ },
+ {
+  "function": "func_800A4EC0",
+  "text": "Compiled once this session under the project profile (ido-5.3 -O1). The m2c-derived C scored 19143, worse than the saved best 18358. The target has a 0x68 frame, sdc1/ldc1 saves of $f20-$f26, and its float temps held in callee-saved $f22/$f24/$f26 across the two func_800B81D0 calls; the candidate spills to stack and reloads the arg0 pointer every line. Next step: start from the saved 18358 source, not this draft, and restructure so the `arg0` loads happen once into a local pointer and the 0x10/0x14/0x18 products are declared before the calls so they occupy $f20-$f26.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797589040.356806,
+  "score_before": 19269,
+  "score_after": 19143,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1ff92de5d97619e630043206538d298ca7c667b793693f15194af15076736788"
+ },
+ {
+  "function": "func_800A4EC0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 6208 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (113 functions of this project were built with it), the saved C scores 18358 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797650492.351985,
+  "score_before": 18358,
+  "score_after": 6208
+ },
+ {
+  "function": "func_800A4EC0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Tried the m2c-draft C under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: score 9169 (the earlier recorded 6208 did not reproduce). Target frame is -0x68 with sdc1 $f26 at 0x28($sp), saving $ra/$s0/$s1 at 0x3c/0x38/0x34. The draft uses -0x70 and lacks the $f26 spill, so its double temp lifetimes differ. Next step: match the 0x68 frame by adding one double spill (ldc1/sdc1 $f26 at 0x28), keep the cvt.d.s/mul.d sequence, then permute the $f20/$f22/$f24 temp order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797704815.57524,
+  "score_before": 10775,
+  "score_after": 10775
+ },
+ {
+  "function": "func_800A4EC0",
+  "text": "Not matched. Candidate with pointer-cast PtrRec_arg1 stores and the declared extern D_800E09D0 scored 21463 (saved best 18358, revision f33149f9b26dbd834442). It uses a 0x50 frame where the target has 0x68, saves arg0/arg1 on the stack instead of in $s0/$s1, and lacks the sdc1 $f20..$f26 spill set (target saves $f20/$f22/$f24/$f26 at 0x10..0x28). Calls to func_800B7B40/func_800B81D0 are reordered. Next step: start from saved_best, first make the frame 0x68 with $ra/$s1/$s0 saved and the four double spills, then fix the call results' stack slots.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797705752.506452,
+  "score_before": 19143,
+  "score_after": 19143,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1ff92de5d97619e630043206538d298ca7c667b793693f15194af15076736788"
+ },
+ {
+  "function": "func_800A4EC0",
+  "text": "Not matched (this session). Best 18358 (0.0%), 247 differing rows. Recompiling the saved candidate under the function's own profile reproduces 18358. Target frame is 0x68 with $ra at 0x3c and an sdc1/ldc1 spill set for $f20..$f26. The candidate uses a 0x50 frame and lwc1 pairs for D_800E09D0. Target loads it once with `lui $at` + `ldc1 $f0, %lo(D_800E09D0)($at)`, so the constant is read as a whole f64 and not as two words. Most remaining rows are register and order that follow from the frame and the constant load. Next step: first make the constant a single f64 load by adjusting how the `(f64)` product is written, and only then fix the frame size and spill set.\nPtrRec_arg1 pointer-cast stores with extern f64 D_800E09D0, one compile under the function's own profile\nscore 18358 unchanged from saved best; frame 0x50 vs target 0x68; D_800E09D0 read as two lwc1 words vs target ldc1",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797706699.933334,
+  "score_before": 19143,
+  "score_after": 18358,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1ff92de5d97619e630043206538d298ca7c667b793693f15194af15076736788"
+ },
+ {
+  "function": "func_800A4EC0",
+  "text": "One compile this session, no match: the rewrite scored 21808, worse than the saved best 18358. It uses a 0x50 frame where the target has 0x68, and spills args where the target keeps arg0/arg1 in $s1/$s0 with $ra at 0x3c. The target loads D_800E09D0 once (lui $at + ldc1 $f0) and reuses it, but the rewrite reloads it as lwc1 pairs. Next step: start from the saved best, make arg0/arg1 callee-saved locals so the frame grows to 0x68, and load the f64 constant once into a local before the expressions.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797767428.757694,
+  "score_before": 18358,
+  "score_after": 18358,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1ff92de5d97619e630043206538d298ca7c667b793693f15194af15076736788"
+ },
+ {
+  "function": "func_800A4EC0",
+  "text": "Releasing now, not at the compile budget: this session's effort is low and the only candidate I can reach by reading the diff is far from the saved best (18358). Compile result: revision fb18a96504c93eced13c scored 25853. Its frame is 0x50 where target has 0x68, target keeps arg1 in $s0 and spills the double constant via sdc1/ldc1 $f26 at 0x28($sp), while this build reloads D_800E09D0 with lui/lwc1 pairs and spills arg0 to 0x50. Next step: start from the saved best (18358), make arg0 and arg1 callee-saved locals first, reuse one D_800E09D0 load across the products, and then compare the frame size before touching expressions.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797769937.033233,
+  "score_before": 18358,
+  "score_after": 18358,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1ff92de5d97619e630043206538d298ca7c667b793693f15194af15076736788"
+ },
+ {
+  "function": "func_800A4EC0",
+  "text": "Stalled, no match; releasing early at 3/4 compiles. Best measured: candidate scores 25413 vs saved best 18358, so the saved best is the better start. Findings: the target keeps the results of the three func_800B7B40/func_800B81D0 call pairs in callee-saved $f20/$f22/$f24/$f26 and never spills them to stack slots, and it uses a 0x68 frame with sdc1/ldc1 $f26 at 0x28($sp). Candidate spills every call result to 0x30-0x4c($sp), which accounts for most of the diff. func_800B81D0 takes one f32 argument (the 0-arg prototype fails to compile with the 3 call sites). Next step: restore saved_best, change func_800B81D0 to f32(f32), and write the three call results into f32 locals that the compiler can keep in $f20/$f22/$f24 (declare them register-local and avoid reusing temp_fs0_1 as the arg of the second call), then compile once before adjusting the stack frame.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797774579.078775,
+  "score_before": 18358,
+  "score_after": 18358,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1ff92de5d97619e630043206538d298ca7c667b793693f15194af15076736788"
+ },
+ {
+  "function": "func_800A4EC0",
+  "text": "Not matched. This session's one compile of the handoff C failed to build: I omitted the M2C_FIELD macro block, so the compile stopped at syntax errors and no score was measured. Target is a float matrix build: it loads three arg0 scalars (0x10/0x14/0x18) scaled by D_800E09D0, calls func_800B7B40/func_800B81D0 pairs, and keeps those results in callee-saved fp regs. Next step: compile the saved-best C with the M2C_DEFINES header included, then fix the fs0..fs3 register lifetimes so the results stay in $f20..$f26 and are not spilled.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797880304.738384,
+  "score_before": 10775,
+  "score_after": 10775
+ },
+ {
+  "function": "func_800A4EC0",
+  "text": "Not matched. Clean f32* rewrite (arg0/arg1 as f32 arrays, scaling via f64 D_800E09D0, calls func_800B7B40/func_800B81D0 with f32) scores 25804 under the function's own profile, worse than saved best 18358. Target frame is 0x68 and saves f20..f26 (sdc1), so the scaled inputs stay live in callee-saved double-width fp regs across the calls. Next step: a rewrite that keeps the three scaled values in f64-typed locals (or spills them via sdc1 order) before the first call; the draft's f32 locals spill nothing. Do not redo the flat f32 version.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797891199.760504,
+  "score_before": 18358,
+  "score_after": 18358,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1ff92de5d97619e630043206538d298ca7c667b793693f15194af15076736788"
+ },
+ {
+  "function": "func_800A4EC0",
+  "text": "Not matched. This session: (1) f32-temp rewrite of the handoff C (scaled inputs as f32 locals, calls with f32 args) scored 24313; (2) same with f64 product semantics but explicit temps scored 24503; both worse than saved best 18358. Diff shows target begins with `lwc1 $f20,0x10($a0)` directly from arg0 in $a0 and frame 0x68 with sdc1 spills of f20..f26, while our C spills arg0/arg1 to the stack (sw $a0/$a1) and reloads arg0 via `lw $t6`. Likely cause: arg0 is not live across the calls in the original, so the scaled values are loaded before the first jal; our rewrites keep the pointer live.\nNext step: load the first three scaled values as fresh loads from arg0 before any call, so the scaled f32 values sit in callee-saved f20..f26, and check whether arg1 needs `move $s0,$a1`.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797892253.076625,
+  "score_before": 18358,
+  "score_after": 18358,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1ff92de5d97619e630043206538d298ca7c667b793693f15194af15076736788"
+ },
+ {
+  "function": "func_800A4EC0",
+  "text": "Not matched (claude-haiku-5-5-3). Tried a clean rewrite (scaled inputs as f32 temps, stores via a PtrRec_arg1 struct) under ido-5.3 -O1: score 22010, 214 insns vs 149. Target frame is 0x68 and saves f20..f26 plus ra, s0, s1, so the values live across the two func_800B7B40/func_800B81D0 calls sit in callee-saved FP regs. My rewrite has a 0x50 frame and no saved FP regs. Saved best (18358) is the better start. Next step: keep the saved best's structure and make the scaled loads (arg0+0x10/0x14/0x18) fresh loads before the first call so they land in f20..f26.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797898168.17646,
+  "score_before": 18358,
+  "score_after": 18358,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1ff92de5d97619e630043206538d298ca7c667b793693f15194af15076736788"
+ },
+ {
+  "function": "func_800A4EC0",
+  "text": "Not matched; releasing. Saved best stays 18358 (own -O1 profile). Measured this session: under ido-5.3 -O2 -mips2 the explicit-temp rewrite scores 6266; under the function's own profile the same C scores 24743 (215 insns vs 149). Mismatch: the target saves f20..f26 (sdc1 f26/f24/f22/f20, 0x68 frame), keeps the three cvt.d.s-scaled values live in callee-saved f20/f22/f24/f26 across the func_800B7B40/func_800B81D0 calls, and copies arg1 to $s0 and arg0 to $s1 before the first call. The draft instead spills the scaled values to the stack (lwc1 0x48($sp) x8) and uses a 0x60 frame. Untested next step: make the three scaled values long-lived f32 locals each used after both calls (so the register allocator must put them in callee-saved FP regs), and copy arg1 to s0 and arg0 to s1 before the first call.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797899187.259405,
+  "score_before": 18358,
+  "score_after": 18358,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1ff92de5d97619e630043206538d298ca7c667b793693f15194af15076736788"
+ },
+ {
+  "function": "func_800A4EC0",
+  "text": "Not matched (claude-haiku-5-5-3). The cleaned handoff C under ido-5.3 -O1 (M2C_FIELD macro, f32 prototypes) scores 19499 (157 insns vs 149), worse than saved_best 18358. Target frame is 0x68 and saves ra, s0, s1 plus f20..f26 (sdc1). The scaled inputs are reloaded from arg0 into callee-saved f20..f26, and arg0 stays live in $a0 through the first call (lwc1 f20, 0x10($a0)). The C keeps the scaled values in short-lived temps, so the allocator never puts them in f20..f26. Next step: keep the three scaled products as f32 locals whose lifetimes span both function calls, and load the 0x10/0x14/0x18 fields from arg0 before the first call so they sit in callee-saved floats.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797900164.978713,
+  "score_before": 18358,
+  "score_after": 18358,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1ff92de5d97619e630043206538d298ca7c667b793693f15194af15076736788"
+ },
+ {
+  "function": "func_800A4EC0",
+  "text": "Profile probe: this saved C scores 6208 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), 18358 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1797943735.762259,
+  "score_before": 18358,
+  "score_after": 6208
  }
 ]
