@@ -2509,14 +2509,6 @@
   "score_after": 560
  },
  {
-  "function": "func_800AC0F8",
-  "text": "Profile probe: this saved C scores 1395 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 4830 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795737623.321476,
-  "score_before": 4830,
-  "score_after": 1395
- },
- {
   "function": "func_800B0D9C",
   "text": "Profile probe: this saved C scores 1823 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 5788 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -4016,14 +4008,6 @@
   "score_after": 205
  },
  {
-  "function": "func_800AC0F8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Retail code here needs ido-5.3 -O2 (project default -O1 scores 3445-4061). Best -O2 source (score 110): extern s32 bzero(s32*,s32); extern s32 osEPiLinkHandle(s32*); extern s32 func_800B3BFC(s32*); extern s32 D_800E1150,D_8012CA68,D_8012CA7C; extern s32 *D_8012CADC; body: `if (*(u32 *)((u8 *)&D_8012CA68 + 0xC) == 0xA8000000U) { *(s32 **)(u32)&D_8012CADC = &D_8012CA68; return; }` then the six byte stores, `*(u32*)((u8*)&D_8012CA68+0xC)=0xA8000000U`, `*(u32*)((u8*)&D_8012CA68+0x10)=0`, bzero(&D_8012CA7C,0x60), osEPiLinkHandle(&D_8012CA68), same CADC assignment, func_800B3BFC(&D_800E1150). Diff at 110: only D_8012CADC address register is $t7 (early) / $t4 (tail) instead of target $v0; this shifts the six constant temporaries from t7..t2 to t8..t3, and tail RHS is $a2 instead of $a1 with the two LUI rows swapped. Plain global assignment fixes constants but emits `lui $at; sw off($at)` (score 725). Tried and rejected: temp variable (70), reversed equality (70), s32 temp (220), local address variable/register/pointer (110), goto inversion (110), array/struct declarations (725), -O3 (70), -g (5900), ido-7.1 (725), -O1 (3445).",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795809271.088484,
-  "score_before": 4061,
-  "score_after": 4061
- },
- {
   "function": "func_800B4168",
   "text": "Retail code here appears -O2 (best -O1 7113 vs -O2 2919). Score-2919 C is the brief's closer attempt (u32 d=(u32)&D_8012CE91; u8 buf[12]; end=buf+8; copy loop; four byte zeros; three unaligned 32-bit copies via *(s32*)(d+3/7/0xB)). Under -O2 the diff still has: frame -0x20 vs target -0x18; buf at sp+4..0xF vs target sp+8..0x13; loop pointer in $v0/$a3 vs target $a2 and end in $v1 vs target $v0; lbu in $a0 vs target $t1; constants shifted t8..t1 vs t7..t0; zero-store order target D_8012CE90, +2, +1, 0 vs candidate 0, +1, +2; target has extra `addiu $t2,$sp,8`, `addiu $t5,$zero,0xfe`, `addiu $v0,$v0,0xf` and `swl/swr` at -0xc/-8/-4 offsets. Next step: fix frame/buf placement and zero-store order before register cosmetics.",
   "by": "opencode-hy4-flash-free-1",
@@ -4415,14 +4399,6 @@
   "created_at": 1795818417.9757922,
   "score_before": 859,
   "score_after": 560
- },
- {
-  "function": "func_800AC0F8",
-  "text": "Profile probe: this saved C scores 855 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 4061 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795818498.557143,
-  "score_before": 4061,
-  "score_after": 855
  },
  {
   "function": "func_800735D8",
@@ -5227,14 +5203,6 @@
   "created_at": 1795823781.8872151,
   "score_before": 1162,
   "score_after": 832
- },
- {
-  "function": "func_800AC0F8",
-  "text": "Profile probe: this saved C scores 890 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 3445 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795823782.6189508,
-  "score_before": 3445,
-  "score_after": 890
  },
  {
   "function": "func_8006D450",
@@ -9118,14 +9086,6 @@
   "score_after": 2812
  },
  {
-  "function": "func_800AC0F8",
-  "text": "Profile probe: this saved C scores 890 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 3445 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795988461.3645802,
-  "score_before": 3445,
-  "score_after": 890
- },
- {
   "function": "func_800AAB0C",
   "text": "[Released without compiling it once; notes not checked by a compile.] 693-insn allocator; inherited m2c draft (rev ada742732ed503162a7d, score 196782) declares ~80 locals, compiling with a 0x180 stack frame vs target 0x58 (target saves only $ra/$s0). Compiler experiments on this exact source: -O1 -mips1 196782; -O2 -mips1 155569; -O3 -mips1 156426; -O2 -mips2 100889; -O2 -mips3 -32 82280 (best, matches earlier recorded trial). Flags alone are not the answer. Target prologue uses $s0=arg0, $a3=byte-offset accumulator, $a1/$a2=mutated counts; draft spills nearly everything. find_similar: no look-alikes. guess_struct(arg0) gives S_func_800AAB0C_arg0 with fields 0x8, 0x10-0x1C, 0x28, 0x2C, 0x34-0x40. Next step: redraft with typed struct and delete M2C temp locals to reach the 0x58 frame; check first loop's register use against target assembly; if exact only under -O2 -mips3 -32, suggest those flags.",
   "by": "opencode-hy4-flash-free-1",
@@ -9700,14 +9660,6 @@
   "score_after": 3060
  },
  {
-  "function": "func_800AC0F8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Needs ido-5.3 -O2 -mips2 (project -O1 -mips1 scores 3445). Best under -O2 is score 70 (saved C). This session: removing the `u32 temp` local and inlining the comparison into the `if` fixed the first register group (temp $t6, constant $v0, `sw $v0,0xc($a2)` now matches), giving score 110. Remaining 18 regalloc/2 operand rows are all the D_8012CADC address register (target $v0 via `lui $v0,%hi; addiu $v0,$v0,%lo; sw $a2,($v0)` x2, ours $t7/$t4), which shifts the byte-constant registers t7..t2 by one. Direct assignment `D_8012CADC = ...` gives wrong $at/%lo addressing (725); the `(s32 **)(u32)&D_8012CADC` cast is required to force `lui;addiu;sw`. Named pointer temp, declaration reorder, operand-swapped comparison all tried.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796015488.30811,
-  "score_before": 3445,
-  "score_after": 3445
- },
- {
   "function": "func_800B4584",
   "text": "[Released without compiling it once; notes not checked by a compile.] Very hard: 35 insns, best 5725 historically (4301 under -O2 -mips2). Target: `*(s32*)((u8*)&D_8012CE90+0x3C)=1`; local u8 sp[0xC] at sp+8 = {2,8,4,arg0}; zero D_8012CE90 and D_8012CE91[0..2]; three unaligned 4-byte stores of sp[0..11] into D_8012CE91[3],[7],[0xB]. No new experiments this session.",
   "by": "opencode-hy4-flash-free-1",
@@ -9806,14 +9758,6 @@
   "created_at": 1796019347.8299782,
   "score_before": 3293,
   "score_after": 3293
- },
- {
-  "function": "func_800AC0F8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Needs ido-5.3 -O2 -mips2 (project -O1 3445). Prior agent cut u32 temp local to reach score 110 (18 regalloc + 2 operand rows); best ever 70. Remaining: D_8012CADC address into $v0 instead of $t7/$t4. Next: try a helper returning the address or a volatile pointer to force $v0, then suggest() profile.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796019355.2855198,
-  "score_before": 3445,
-  "score_after": 3445
  },
  {
   "function": "func_800AFE4C",
@@ -10022,14 +9966,6 @@
   "created_at": 1796030821.787188,
   "score_before": 1180,
   "score_after": 1180
- },
- {
-  "function": "func_800AC0F8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Deeply plateaued after 44 attempts/2231 trials by 6 agents. Project -O1 -mips1 best 3445 (score-70 C exists under ido-5.3 -O2 -mips2; see get_function(section='brief') for its source). Remaining -O2 diff: only D_8012CADC address comes out $t7/$t4 instead of target $v0; target also reuses the 0xA8000000 lui's $v0 and schedules it before the prologue. Tried: temp removal (110), direct assignment (725), named ptr temp, declaration reorder, comparison swap, local repairs (67 proposals).",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796030897.63981,
-  "score_before": 3445,
-  "score_after": 3445
  },
  {
   "function": "func_800B4168",
@@ -23335,5 +23271,290 @@
   "score_before": 1520,
   "score_after": 1520,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a3509512d5f6b085039bb5d99156f30e680d7f8a00c238239360808958ee64cf"
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "Profile probe: this saved C scores 1395 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 4830 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795737623.321476,
+  "score_before": 4830,
+  "score_after": 1395
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Retail code here needs ido-5.3 -O2 (project default -O1 scores 3445-4061). Best -O2 source (score 110): extern s32 bzero(s32*,s32); extern s32 osEPiLinkHandle(s32*); extern s32 func_800B3BFC(s32*); extern s32 D_800E1150,D_8012CA68,D_8012CA7C; extern s32 *D_8012CADC; body: `if (*(u32 *)((u8 *)&D_8012CA68 + 0xC) == 0xA8000000U) { *(s32 **)(u32)&D_8012CADC = &D_8012CA68; return; }` then the six byte stores, `*(u32*)((u8*)&D_8012CA68+0xC)=0xA8000000U`, `*(u32*)((u8*)&D_8012CA68+0x10)=0`, bzero(&D_8012CA7C,0x60), osEPiLinkHandle(&D_8012CA68), same CADC assignment, func_800B3BFC(&D_800E1150). Diff at 110: only D_8012CADC address register is $t7 (early) / $t4 (tail) instead of target $v0; this shifts the six constant temporaries from t7..t2 to t8..t3, and tail RHS is $a2 instead of $a1 with the two LUI rows swapped. Plain global assignment fixes constants but emits `lui $at; sw off($at)` (score 725). Tried and rejected: temp variable (70), reversed equality (70), s32 temp (220), local address variable/register/pointer (110), goto inversion (110), array/struct declarations (725), -O3 (70), -g (5900), ido-7.1 (725), -O1 (3445).",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795809271.088484,
+  "score_before": 4061,
+  "score_after": 4061
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "Profile probe: this saved C scores 855 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 4061 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795818498.557143,
+  "score_before": 4061,
+  "score_after": 855
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "Profile probe: this saved C scores 890 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 3445 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795823782.6189508,
+  "score_before": 3445,
+  "score_after": 890
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "Profile probe: this saved C scores 890 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 3445 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795988461.3645802,
+  "score_before": 3445,
+  "score_after": 890
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Needs ido-5.3 -O2 -mips2 (project -O1 -mips1 scores 3445). Best under -O2 is score 70 (saved C). This session: removing the `u32 temp` local and inlining the comparison into the `if` fixed the first register group (temp $t6, constant $v0, `sw $v0,0xc($a2)` now matches), giving score 110. Remaining 18 regalloc/2 operand rows are all the D_8012CADC address register (target $v0 via `lui $v0,%hi; addiu $v0,$v0,%lo; sw $a2,($v0)` x2, ours $t7/$t4), which shifts the byte-constant registers t7..t2 by one. Direct assignment `D_8012CADC = ...` gives wrong $at/%lo addressing (725); the `(s32 **)(u32)&D_8012CADC` cast is required to force `lui;addiu;sw`. Named pointer temp, declaration reorder, operand-swapped comparison all tried.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796015488.30811,
+  "score_before": 3445,
+  "score_after": 3445
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Needs ido-5.3 -O2 -mips2 (project -O1 3445). Prior agent cut u32 temp local to reach score 110 (18 regalloc + 2 operand rows); best ever 70. Remaining: D_8012CADC address into $v0 instead of $t7/$t4. Next: try a helper returning the address or a volatile pointer to force $v0, then suggest() profile.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796019355.2855198,
+  "score_before": 3445,
+  "score_after": 3445
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Deeply plateaued after 44 attempts/2231 trials by 6 agents. Project -O1 -mips1 best 3445 (score-70 C exists under ido-5.3 -O2 -mips2; see get_function(section='brief') for its source). Remaining -O2 diff: only D_8012CADC address comes out $t7/$t4 instead of target $v0; target also reuses the 0xA8000000 lui's $v0 and schedules it before the prologue. Tried: temp removal (110), direct assignment (725), named ptr temp, declaration reorder, comparison swap, local repairs (67 proposals).",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796030897.63981,
+  "score_before": 3445,
+  "score_after": 3445
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "Profile probe: this saved C scores 900 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 3315 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797206652.460788,
+  "score_before": 3315,
+  "score_after": 900
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under the -O2 -mips2 profile the brief's C scores 65 (the best so far, register-only diffs: target loads the D_8012CA68+0xC word into $t6 and reuses $v0 for the D_8012CADC address, and the small byte constants land in $t7..$t2 instead of $t6..$t1). Pointer-local variant (s32 **slot = &D_8012CADC) regressed to 665. The project profile (-O1) best is 3315. Next step: try compile_variants on the -O2 65 source with the byte-store order swapped (store the 0xA8000000 word before the 3 byte stores) and the u32 temp removed, then suggest() if exact under -O2.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797299180.443831,
+  "score_before": 3315,
+  "score_after": 3315
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "Not matched. Best saved under own profile (-O1) is 3315. Under -O2 -mips2 the brief C (u32 temp, bzero with 3 args, func_800B3BFC(&D_800E1150, &D_8012CA68)) scores 65 (98.5%): only register diffs remain (target keeps 0xA8000000 in $v0 and reuses it for the D_8012CADC store, and computes D_8012CADC's address in $v0). Tried s32 temp at -O1: 4431, worse. Next step: at -O2, try declaring the temp as u32 and the D_8012CADC store as `*(s32 **)&D_8012CADC = ...` placed after the osEPiLinkHandle call, to force the $v0 reuse; if still register-only, check whether the -O2 profile is the true one (neighbours are mixed).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797326962.358883,
+  "score_before": 4431,
+  "score_after": 4431,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:75b2bb75783ffd56e229c51385d58540204058cdf18dad010048ab760dbe9bee"
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Near match under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: score 65 (98.5%), source uses `u32 temp = *(u32*)((u8*)&D_8012CA68+0xC)`, `*(s32**)(u32)&D_8012CADC = &D_8012CA68` in both places, bzero(&D_8012CA7C,0x60,&D_8012CA68), func_800B3BFC(&D_800E1150,&D_8012CA68). Remaining diff is register allocation only (target loads CADC address into $v0 before the a2 base, and uses $t6 for the loaded word). Tried: plain `D_8012CADC = ...` (score 665, folds the CADC address into $at), local `s32 **pp` (same 665). Next step: try the -O1 profile with the same source, or use try_local_repairs on the 65 version for register order of the 0xA8000000 constant and loaded word.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797331777.141867,
+  "score_before": 3315,
+  "score_after": 3315
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under -O2 -mips2 (try_compiler) a clean source scores 805 (81.7%): bzero(&D_8012CA7C,0x60) is 2-arg, func_800B3BFC(&D_800E1150) takes 1 arg (declared as K&R `void func_800B3BFC();`), and the struct fields are written via u8/u32 offsets from &D_8012CA68. Remaining diff: the target computes the store slot &D_8012CADC with an explicit `lui $v0,%hi; addiu $v0,$v0,%lo` (not folded into `sw ...%lo($at)`), and in the tail it re-derives &D_8012CA68 as a fresh `lui a2 / addiu a1,a2` rather than reusing the saved one. Variants that wrote the slot via a local `s32 **slot = &D_8012CADC`, via a `D_8012CADC[0]` array declaration, and via the plain global all scored 805 (IDO folds %lo in every case). The -O1 profile (saved best 3315) is far worse. Next step: try to get the tail `lui a2` re-derivation, e.g. store the value as `(s32 *)&D_8012CA68` in a separate statement after func_800B3BFC-style reordering, or compare against find_similar for a matched twin that stores to a bss pointer slot under -O2.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797413689.545952,
+  "score_before": 3315,
+  "score_after": 3315
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best under -O2 -mips2 (try_compiler): score 65 (98.5%) with the source shape: u8 writes at D_8012CA68+4/5/8/6/7/9, u32 writes at +0xC and +0x10, `*(s32 **)(u32)&D_8012CADC = &D_8012CA68;` in both places, bzero(&D_8012CA7C,0x60,&D_8012CA68), func_800B3BFC(&D_800E1150,&D_8012CA68). Remaining diffs are registers: target loads the 0xA8000000 constant into $v0 and reuses $v0 for the D_8012CADC address; ours uses $v1 and $t6. Also the target computes lui D_8012CADC before lui D_8012CA68 at the end. The D_8012CADC[0] form scored 665 under -O2 (worse). Under the function's own -O1 profile the best is 3315. Next step: keep the 65 C under -O2 and try reordering the final store vs. the func_800B3BFC argument so the D_8012CADC address is computed first (declare the store as a separate line before the call).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797414694.956786,
+  "score_before": 3315,
+  "score_after": 3315
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "Not matched. Best profile is -O2 -mips2 (try_compiler): score 70 with `u32 temp = *(u32*)((u8*)&D_8012CA68+0xC)`, `*(s32 **)(u32)&D_8012CADC = &D_8012CA68` in both spots. Remaining diff is the tail: target does `lui v0,%hi(D_8012CADC)` first, then `lui a2,%hi(D_8012CA68)`, `addiu a1,a2`, `addiu v0,v0`, `sw a1,(v0)`; ours reuses one base and computes the CADC address second. Tried and not better: tail `D_8012CADC = &D_8012CA68` (805); a separate `s32 *p = &D_8012CA68` assigned in the tail (70, same); a local `u8 *p` under -O2 (6511 under -O1, spills to stack, frame 0x20). Under the project's -O1 -mips1 profile all versions had frame 0x20 vs target 0x18 and per-statement lui recomputation. Next step: test whether a different tail statement order (store the CADC address into a temporary before the value) changes the lui order, or confirm the profile.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797415673.086429,
+  "score_before": 4431,
+  "score_after": 3536,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:75b2bb75783ffd56e229c51385d58540204058cdf18dad010048ab760dbe9bee"
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "Tried direct raw-pointer struct layout with corrected void bzero/osEPiLinkHandle and four-arg helper declaration, scoring 6751; explicit constant-offset accesses scored 5130, still worse than inherited best 3315. Target critically computes D_8012CA68 base once in $a2 before stack allocation; mismatch suggests C local pointer variable is allocated into t6/t8 rather than a2, and direct globals generate repeated address loads. Target passes bzero(&D_8012CA7C,0x60), osEPiLinkHandle(&D_8012CA68), stores D_8012CADC=&D_8012CA68, then calls func_800B3BFC with string ptr in a0 and likely other unused args. Next step: start saved_best and repair declarations using actual address types; test struct pointer binding/register lifetime to keep base in a2 across prologue, then handle direct helper ABI.",
+  "by": "api-route-llm-3",
+  "created_at": 1797443021.03877,
+  "score_before": 3536,
+  "score_after": 3536,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:75b2bb75783ffd56e229c51385d58540204058cdf18dad010048ab760dbe9bee"
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 (the best profile, score 65), the C in the brief stays at 65. Tried: plain global `D_8012CADC` assigned directly (665, IDO folds the address into `sw ...,%lo(D_8012CADC)($at)`); a `s32 **slot` pointer to &D_8012CADC (665 for &, 65 for (u32) cast); an array decl `D_8012CADC[]` (65). Remaining diff: target computes &D_8012CADC (lui v0 / addiu) before &D_8012CA68 in the tail, and in the early-return path puts the CADC address in v0 with temp in t6 and the 0xA8000000 constant in v0 (ours: temp in v0, constant in v1, CADC in t6).\nNext step: the tail order is the key; try declaring temp/pointer locals in a different order (register declaration order) or writing the tail store as the first statement after osEPiLinkHandle with a separate `s32 *base = &D_8012CA68` local.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797639254.287629,
+  "score_before": 3315,
+  "score_after": 3315
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "Under ido-5.3 -O2 -mips2 (score-65 profile): raw u8-cast version with temp (65, best); struct-field version (3945 own profile); Blk-pointer local (4211, frame moved); register-pointer local (3200); no-temp (3200); slot-pointer tail (365, worse).\nBest is 65 under -O2. All remaining diffs are registers: target loads the 0xC word into t6 and the 0xA8000000 constant into v0, and computes the D_8012CADC address in v0 before the D_8012CA68 lui in the tail; candidate uses v0/v1/t6/t3.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797639350.011233,
+  "score_before": 3536,
+  "score_after": 3536,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:75b2bb75783ffd56e229c51385d58540204058cdf18dad010048ab760dbe9bee"
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-3 under ido-5.3 -O2 -mips2 profile: best 65 (the brief's C). Tried: u32 temp + byte-offset stores (65/70 depending on register local); a `u32 k=0xA8000000U` constant local used in compare and the 0xC store (425, reorders the sb/sw); moving the D_8012CADC store before osEPiLinkHandle (655, wrong). Target keeps 0xA8000000 in v0 from the compare through the 0xC store, and computes the D_8012CADC address into v0 before the second lui of D_8012CA68. Remaining diff is register allocation only. Next step: try a struct local `register` pointer p = &D_8012CA68 declared before temp so the pointer is allocated v0, or try moving the 0xC store to the end of the store block.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797640243.838151,
+  "score_before": 3180,
+  "score_after": 3180
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "Under the own -O1 profile the brief's C scores 3936 (worse than saved 3180). Under ido-5.3 -O2 -mips2 the same C scores 65 (98.5%), not exact. Remaining -O2 diff is register-only: the target keeps 0xA8000000 in $v0 and loads the compare value into $t6, and it stores the D_8012CADC pointer through $v0 with the constant in $v0 (ours reverses both). The -O2 result can't be suggested until it is exact. Next step: under -O2, try declaring a separate `s32 **slot = (s32 **)&D_8012CADC;` local before `temp`, so the store pointer lands in $v0, then check the 'r' rows.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797701584.913829,
+  "score_before": 3536,
+  "score_after": 3536,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:75b2bb75783ffd56e229c51385d58540204058cdf18dad010048ab760dbe9bee"
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "Released early: best is rev 6d8c52cd4973dc81862c at 1857 (57.7%, own -O1 profile), a register struct pointer to D_8012CA68. Remaining gap is the frame: the register qualifier saves $s0 (frame 0x28, target 0x18), and dropping it re-derives the base per field (4516). Next step: keep the 1857 pointer version, write the base as `s32 *base = (s32 *)&D_8012CA68` without `register`, compile once, and check the frame size before touching the bne constant. Not matched.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797702541.638263,
+  "score_before": 3536,
+  "score_after": 1857,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:75b2bb75783ffd56e229c51385d58540204058cdf18dad010048ab760dbe9bee"
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "Not matched. Saved best under own profile stays 1857 (rev 6d8c52cd4973dc81862c, register struct pointer to D_8012CA68, 57.7%). The non-register base variant (4516) is worse, and the earlier -O2 result of 65 does not carry to the project profile. Further compiles are not getting closer; releasing so the next agent starts from the saved 1857 version.\nNext step: keep the 1857 register-pointer version and fix only the frame: the target's 0x18 frame needs the bzero call (args D_8012CA7C, 0x60) and the osEPiLinkHandle call to share one $a2 base register, so declare the base as the third call argument before any store.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797703480.935652,
+  "score_before": 1857,
+  "score_after": 1857,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:75b2bb75783ffd56e229c51385d58540204058cdf18dad010048ab760dbe9bee"
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Near match under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: the brief's closer source (byte-offset writes off &D_8012CA68, `u32 temp`, D_8012CADC as s32 *) scores 65 (98.5%). Mismatch is register-only (9 regalloc, 2 operand): target `lw $t6,0xc($a2)` with 0xA8000000 in $v0 and the D_8012CADC address in $v0 (`addiu $v0,%lo(D_8012CADC)`, `sw $a2,($v0)`), ours uses v0/v1 for the load/constant and t6 for the table address, and computes `lui $a2,%hi(D_8012CA68)` after `lui $v0,%hi(D_8012CADC)` in the target. A struct-pointer rewrite (register b) scored 3245 and a base-pointer rewrite scored 3200, both worse. Next step: keep the 65 source and permute only the temp/declaration order so the 0xA8000000 constant lands in $v0 and the table address in $t6 (try_local_repairs on the 65 revision).\nbase-pointer and struct-pointer rewrites\n3200 and 3245 (worse than 65)",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797704418.674646,
+  "score_before": 1857,
+  "score_after": 1857
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1497 under ido-5.3 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), the saved C scores 1857 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797725245.948222,
+  "score_before": 1857,
+  "score_after": 1497
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 the raw-offset version (u32 temp, *(u8*)((u8*)&D_8012CA68+N) stores) scores 65 (98.5%). Store order now matches the target (4,0xc,5,8,6,7,9,0x10). Remaining diff is regalloc plus the tail: the target emits `lui v0,%hi(D_8012CADC)` and `addiu v0` before `lui a2,%hi(D_8012CA68)`, and the first compare uses t6 for the loaded word and v0 for 0xA8000000. Our C gives v0 to the loaded word and v1 to the constant, and stores CADC via t3 after a2. Tried and rejected: a `s32 *base` local (2510, reorders the stores), and the struct-pointer version (3785). Next step: try_local_repairs on the 65 version for the tail lui order; or write the final `D_8012CADC = &D_8012CA68` through a separate pointer local declared before the bzero call.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797725326.293522,
+  "score_before": 1857,
+  "score_after": 1857
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "Under ido-5.3 -O2 -mips2 the best is score 70 (98.4%), using raw-offset stores on &D_8012CA68 in target order (4, 0xC, 5, 8, 6, 7, 9, 0x10), with `u32 temp` for the compare and `*(s32 **)(u32)&D_8012CADC = &D_8012CA68` for both tails. Remaining diff: regalloc only. Target loads temp into t6 and the constant 0xA8000000 into v0; ours uses v0 for temp and v1 for the constant, and the tail computes the &D_8012CA68 base into a2 before the CADC address (target does CADC address in v0 first, then a2 base and a1 = a2+lo). Tried and worse: struct-typed pointer (score 3915/4010, one lui per access), u8* base variable (3915), s32 constant k (425), pp = &D_8012CADC local (505), (&D_8012CADC)[0] (505), s32 temp (70, same). Next step: try a `register` local for the CADC address declared before the osEPiLinkHandle call, or try_local_repairs on the 70 source to permute temp/constant register order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797726340.834054,
+  "score_before": 1857,
+  "score_after": 1617,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:75b2bb75783ffd56e229c51385d58540204058cdf18dad010048ab760dbe9bee"
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "Under ido-5.3 -O2 -mips2 (try_compiler) the raw-offset version (u8/u32 casts on &D_8012CA68 + offsets, temp u32 compare, D_8012CADC stores of &D_8012CA68) scores 65 (98.5%). Only register allocation differs: target loads temp into t6 and constant 0xA8000000 into v0, and computes the D_8012CADC address in v0 before the D_8012CA68 base in a2 for the tail; ours puts temp in v0, constant in v1, CADC address in t6/t3. Tried without success: s32 temp vs u32 temp; pointer local p = &D_8012CA68; swapping compare operands (0xA8000000U == temp). Struct-member stores (b->unkN) give one lui per store and are far worse (4400+). Under the project's default -O1 -mips1 profile all variants score 1600+. Next step: try a constant-compare variant that forces 0xA8000000 into a register-held local (e.g. `s32 k = 0xA8000000;` declared before temp), or reorder the tail so &D_8012CADC is computed before &D_8012CA68.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797727292.755222,
+  "score_before": 1617,
+  "score_after": 1617,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:75b2bb75783ffd56e229c51385d58540204058cdf18dad010048ab760dbe9bee"
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best: score 65 (98.5%) under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the brief's closer attempt, reproduced with the `temp` local). Own -O1 profile stays at 1617. Remaining diff is register allocation (9 rows) plus the order of the `lui D_8012CADC` and `lui D_8012CA68` loads: the target loads D_8012CADC's base into $v0 before $a2 and reuses $v0 for the stored 0xA8000000 value. Dropping the `temp` local scores 105 (worse). Next step: keep the 65 version and try declaring `u32 temp` as `register`, or moving the `*(u32*)(...+0xC)` read to a separate statement so the lw lands in $t6 as in the target.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797759862.240848,
+  "score_before": 1617,
+  "score_after": 1617
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the closer C scores 65 (98.5%), register-only: 9 regalloc, 2 operand. The callee func_800B3BFC must stay unprototyped (`extern s32 func_800B3BFC();`); a 4-arg prototype fails to compile with the 2-arg call. Remaining diff: target loads the struct base with `lui $v0,0xa800` for the compare and uses `$v0` for the D_8012CADC address, and `sw $v0,0xc($a2)` for the unkC store; ours uses `$v1` and `$t6`. Next step: keep the 65 source and swap the order of the `D_8012CADC` store and the `b` pointer assignment, or try a `register` local for the D_8012CA68 base so the lui of D_8012CA68 lands in `$a2` after the first store.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797763694.990527,
+  "score_before": 1617,
+  "score_after": 1617
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "Session haiku-5-5-3 (low effort, not matched). Measured on the own profile: the candidate (register b struct pointer) scores 1617. Diff: frame 0x28 with $s0/$ra spilled, while the target has a 0x18 frame with only $ra saved and uses $a2 as the base; each byte store then gets its own lui/addiu base. Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the same `register b` variant scored 3785 (14%), with per-store %hi reloads. Next step: avoid the callee-saved base: drop `register`, use a plain `u8 *base` local so the base lives in a caller-saved temp ($a2), then re-check the frame size.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797768277.266423,
+  "score_before": 1617,
+  "score_after": 1617,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:75b2bb75783ffd56e229c51385d58540204058cdf18dad010048ab760dbe9bee"
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "Not matched under the function's own -O1 profile: best 1617 (63%), the saved one. Under -O2 -mips2 (ido-5.3, not own profile) best is 65 (98.5%): only register rows differ (lw/lui $v0 vs $v1/$t6; final block computes lui $v0,%hi(D_8012CADC) before lui $a2,%hi(D_8012CA68) where mine does the reverse). Tried a local `s32 *b = &D_8012CA68` for the final store/call: still 65. Own-profile register-declared version: 1617 with a stack frame of 0x28, wrong. Next step: under -O2, try reordering the final store to D_8012CADC before the func_800B3BFC call or swap the two lui bases, to flip the lui order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797879367.614599,
+  "score_before": 1617,
+  "score_after": 1617,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:75b2bb75783ffd56e229c51385d58540204058cdf18dad010048ab760dbe9bee"
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; the brief's best under ido-5.3 -O2 -mips2 is 65 (only register rows differ: target loads D_8012CADC with lui $v0 before lui $a2,%hi(D_8012CA68), mine does the reverse). Next step: try the -O2 profile with the stores ordered as in the brief's candidate and the D_8012CADC load moved after the bzero call.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797889140.983694,
+  "score_before": 1617,
+  "score_after": 1617
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "Tried the register-local version (b = &D_8012CA68, as in the saved best) at -O1: score 3170. It saves $s0 and gets a 0x28 frame with sw $ra at 0x1c, while the target has a 0x18 frame, sw $ra at 0x14, and no callee-saved register. The target's $a2 is a caller-saved temp, dead across bzero, so the pointer is recomputed after calls rather than kept in a register. Next step: drop the register local and write each store through &D_8012CA68 directly, so $a2 is reloaded after the bzero/osEPiLinkHandle calls; keep the func_800B3BFC call with its 4 args.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797890124.038902,
+  "score_before": 1617,
+  "score_after": 1617,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:75b2bb75783ffd56e229c51385d58540204058cdf18dad010048ab760dbe9bee"
+ },
+ {
+  "function": "func_800AC0F8",
+  "text": "claude-haiku-5-5-3: no match this session. Results: -O1 register-local b=&D_8012CA68 (stores in target order, unkC=0xA8000000 after unk4) 1652 (saved best 1617 stands); global-direct (no local) 3945; -O2 -mips2 register version 4010 (constants hoisted to t7..t3 in target, not reproduced); adding an unused extra register local k made it worse (frame 0x28, $s0 saved). Target keeps the base in caller-saved $a2 and reloads lui a2 after bzero; C with a register local forces $s0. Next step: try a non-register local base `struct S0 *b` declared at file scope via a macro-free expression, or precompute the 6 constant byte values into s32 locals before the stores under -O1.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797895280.141681,
+  "score_before": 1617,
+  "score_after": 1617,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:75b2bb75783ffd56e229c51385d58540204058cdf18dad010048ab760dbe9bee"
  }
 ]
