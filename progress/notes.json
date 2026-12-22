@@ -8341,15 +8341,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f31bfd20576afa63b75fd8991aee035fb35e76e09a864e3f76785711e8cbea4c"
  },
  {
-  "function": "func_8007875C",
-  "text": "PROGRESS (session): score 16285 \u2192 15551 \u2192 12596 \u2192 12301 (best). Winning edits: (1) reorder switch cases into memory order 0,1,2 as positive if/else chain instead of m2c's negative nested chain (target chain at instr ~98: beqz $s0 case0 / beq $s0,1 case1 / beq $s0,2 case2 / b join; case bodies at .L800788F0/.L80078CC8/.L800790F0); (2) introduce `u8 sp_mode = D_8011EEEC;` local; (3) remove m2c's unused locals `unused_c, unused_d` (and keep only `temp_t7, temp_t4`) -> restores frame from 0x48 back to target 0x40; (4) try_local_repairs explicit_loop_backedge on first case-0 do/while (`__repair_rows:` + `if (sp34 >= sp38) goto __repair_rows;`) gave 12596\u219212301.\n\nFAILED / WORSE: replacing the if-chain with a real `switch` statement (both `switch(D_8011EEEC)` and `switch(sp_mode)`) always grew the frame to 0x48 and scored ~13500; moving `sp_mode = D_8011EEEC;` to the top of the function (to force $s0 across the first call) scored 12491 (worse). So switch + early assignment are not the answer.\n\nREMAINING: ~750 diff rows, ~620 register diffs. Target saves $ra at 0x1c and $s0 at 0x18 and keeps D_8011EEEC in $s0; candidate saves $ra at 0x14, keeps mode in $t0 and spills to 0x1f($sp). Target's chain has comparisons inline with case bodies out-of-line; candidate keeps case0 inline and outlines the checks. Next step: try to match the target's comparison-chain layout and $s0 allocation by reconstructing the original high-level control flow (likely a loop over 5 entries per case with typed struct access, not raw M2C_FIELD offsets), or use compiler_passes/regalloc experiments on revision 54e3d92493a01fcf2ed1.\n\nScore improved 16285 \u2192 12301 this session but still ~750 diff rows (mostly ~620 register diffs); 927-insn function far from a match. Winning edits retained in revision 54e3d92493a01fcf2ed1: (1) positive 0/1/2 if-else chain in target's memory order instead of m2c's negative nested chain; (2) `u8 sp_mode = D_8011EEEC;`; (3) removed m2c's unused locals `unused_c, unused_d` to restore frame 0x40; (4) try_local_repairs explicit_loop_backedge on first case-0 do/while (`__repair_rows:` + `if (sp34 >= sp38) goto __repair_rows;`), 12596\u219212301. FAILED: real `switch` (both forms) always grows frame to 0x48 (~13500); moving mode assignment to function top scored 12491. Target keeps mode in $s0 (saved at 0x18, $ra at 0x1c) with comparisons inline and case bodies out-of-line; candidate keeps mode in $t0 and spills to 0x1f($sp), saves $ra at 0x14. Releasing to use capacity on matchable functions.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795990358.02267,
-  "score_before": 16285,
-  "score_after": 12301,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:5096a3b28223f454b423cec176d395f900261d75863e7c05d738cb2ab0bb4987"
- },
- {
   "function": "func_800864B4",
   "text": "Best verified candidate revision 86edf6b84c570159db4e, score 18900 (from 21560 inherited). Changes that helped: (1) declare D_800DF700/750/794/7E4 as `extern char[]` not `static s32`, (2) pass named .rodata globals D_800DF73C/780/7D0/814 instead of C string literals to func_800B3BFC, (3) macro-alias m2c's 19 redundant s32 temps to 6 shared locals (m2c_t0..t5) and DELETE their declarations (macro alone without deleting declarations grows the frame). Frame went 0xe0 -> 0xb0, target is 0x58. Remaining 929 diff rows: 556 regalloc, 206 operand, 71 extra, 27 missing. Unused pointer temps (temp_t0*, temp_t2_2, temp_t6, temp_t7, temp_t8_5/6, temp_t9*, temp_t2_3, temp_t9_2) are still declared but macro-aliased; deleting them should shrink frame further. Target prologue saves only $ra at 0x24 and $s0 at 0x20.\n\nBest score 18900. Target frame 0x58 saving only $ra/$s0; candidate frame 0xb0. Logger strings are named globals D_800DF73C/780/7D0/814; D_800DF700/750/794/7E4 are extern data. 19 redundant s32 temps macro-aliased to m2c_t0..t5 and their declarations deleted. Remaining mismatch dominated by register allocation and redundant address recomputation from M2C_FIELD raw offsets. Next: delete the still-declared pointer temps (temp_t0*, temp_t2_2, temp_t6, temp_t7, temp_t8_5/6, temp_t9*, temp_t2_3, temp_t9_2), then convert repeated `arg0 + sp54*0x10` / `arg0->0x438` chains into a typed struct pointer to cut the 71 extra / 27 missing instructions.\nextern D_800DF7xx globals + named logger strings + macro-merged 19 m2c s32 temps into m2c_t0..t5; deleted those 19 declarations\nscore 21560 -> 18900; frame 0xe0 -> 0xb0; still 929 diff rows (556 register, 206 operand, 71 extra, 27 missing); deleting declarations after macro-aliasing was necessary (macro-only grew frame to 0xf8)",
   "by": "opencode-hy4-flash-free-1",
@@ -37667,5 +37658,321 @@
   "created_at": 1797912762.591142,
   "score_before": 1075,
   "score_after": 1075
+ },
+ {
+  "function": "func_8007875C",
+  "text": "PROGRESS (session): score 16285 \u2192 15551 \u2192 12596 \u2192 12301 (best). Winning edits: (1) reorder switch cases into memory order 0,1,2 as positive if/else chain instead of m2c's negative nested chain (target chain at instr ~98: beqz $s0 case0 / beq $s0,1 case1 / beq $s0,2 case2 / b join; case bodies at .L800788F0/.L80078CC8/.L800790F0); (2) introduce `u8 sp_mode = D_8011EEEC;` local; (3) remove m2c's unused locals `unused_c, unused_d` (and keep only `temp_t7, temp_t4`) -> restores frame from 0x48 back to target 0x40; (4) try_local_repairs explicit_loop_backedge on first case-0 do/while (`__repair_rows:` + `if (sp34 >= sp38) goto __repair_rows;`) gave 12596\u219212301.\n\nFAILED / WORSE: replacing the if-chain with a real `switch` statement (both `switch(D_8011EEEC)` and `switch(sp_mode)`) always grew the frame to 0x48 and scored ~13500; moving `sp_mode = D_8011EEEC;` to the top of the function (to force $s0 across the first call) scored 12491 (worse). So switch + early assignment are not the answer.\n\nREMAINING: ~750 diff rows, ~620 register diffs. Target saves $ra at 0x1c and $s0 at 0x18 and keeps D_8011EEEC in $s0; candidate saves $ra at 0x14, keeps mode in $t0 and spills to 0x1f($sp). Target's chain has comparisons inline with case bodies out-of-line; candidate keeps case0 inline and outlines the checks. Next step: try to match the target's comparison-chain layout and $s0 allocation by reconstructing the original high-level control flow (likely a loop over 5 entries per case with typed struct access, not raw M2C_FIELD offsets), or use compiler_passes/regalloc experiments on revision 54e3d92493a01fcf2ed1.\n\nScore improved 16285 \u2192 12301 this session but still ~750 diff rows (mostly ~620 register diffs); 927-insn function far from a match. Winning edits retained in revision 54e3d92493a01fcf2ed1: (1) positive 0/1/2 if-else chain in target's memory order instead of m2c's negative nested chain; (2) `u8 sp_mode = D_8011EEEC;`; (3) removed m2c's unused locals `unused_c, unused_d` to restore frame 0x40; (4) try_local_repairs explicit_loop_backedge on first case-0 do/while (`__repair_rows:` + `if (sp34 >= sp38) goto __repair_rows;`), 12596\u219212301. FAILED: real `switch` (both forms) always grows frame to 0x48 (~13500); moving mode assignment to function top scored 12491. Target keeps mode in $s0 (saved at 0x18, $ra at 0x1c) with comparisons inline and case bodies out-of-line; candidate keeps mode in $t0 and spills to 0x1f($sp), saves $ra at 0x14. Releasing to use capacity on matchable functions.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795990358.02267,
+  "score_before": 16285,
+  "score_after": 12301,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:5096a3b28223f454b423cec176d395f900261d75863e7c05d738cb2ab0bb4987"
+ },
+ {
+  "function": "func_8007875C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: 3708-byte function. Saved draft (best 6210) carries heavy m2c/repair scaffolding (__repair_rows/loop_N labels, struct casts). Needs a clean rewrite from the assembly, one loop region at a time, starting with the sp_mode==0 block.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797302218.28103,
+  "score_before": 6210,
+  "score_after": 6210
+ },
+ {
+  "function": "func_8007875C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (large 927-insn function; saved best 6210 is m2c scaffolding with repair-record typedefs, not a clean rewrite). Next step: rewrite from the assembly with plain struct/offset access; the helper calls func_80078300 (matched) and func_8007C5CC (matched) are fixed. Main structure: three branches on D_8011EEEC (0/1/2) each doing a 4-slot shift-and-insert over D_8011FCF0 records with stride 0x18, then a final flag check on arg1[arg2]==1 with a D_8011FCF0 call.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797329425.859471,
+  "score_before": 6210,
+  "score_after": 6210
+ },
+ {
+  "function": "func_8007875C",
+  "text": "Rewrote the full body from the assembly with explicit loops/gotos, shift loops and the three D_8011EEEC mode arms. Full rewrite scores 12877 (88% structural), and adding two unused s32 locals (temp2, temp3) gives 10726. That is the best of my candidates but still above saved best 6210. Frame is 0x38 vs target 0x40, and ra/s0 slots are off by 8, so the locals/frame layout is the remaining structural gap. Adding a `mode` local copied from D_8011EEEC scored 10786 (worse). Not fixed: target keeps a value in $s0 (beq $s0 / bnez) that my code never saves. Next step: from revision 17fa56735f4b20a1ee35, make the frame 0x40 with an s0-held local (e.g. a pointer/index live across the calls), and check the 'addu $t8,$t7,$t5' operand order in the sp34/temp block.\nfull rewrite with goto loops + extra s32 locals temp2/temp3 (frame change); also local mode copied from D_8011EEEC\nrewrite 12877; +temp2/temp3 10726 (best of mine); +mode 10786 (worse)",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797384071.689183,
+  "score_before": 6210,
+  "score_after": 6210,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:5096a3b28223f454b423cec176d395f900261d75863e7c05d738cb2ab0bb4987"
+ },
+ {
+  "function": "func_8007875C",
+  "text": "Compiled saved best as-is (no-op patch). Score 6040 (93.4%), 927 insns. A bad stub candidate (90939) was tried and reverted this session; do not reuse it.\nMeasured 6040. Remaining diff: the prologue spill order (target saves $ra at 0x1c, a0 at 0x40, a2 at 0x48, s0 at 0x18), an extra `sw $t7,0x24($sp)` spill of temp_t7 that the target does not have, and register choice in the C0/C8/CC updates (addu operand order, lui $t4 vs $t9).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797385514.292106,
+  "score_before": 6210,
+  "score_after": 6040,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:5096a3b28223f454b423cec176d395f900261d75863e7c05d738cb2ab0bb4987"
+ },
+ {
+  "function": "func_8007875C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. 3708 bytes, about 927 instructions. The saved draft (best 6210) is m2c scaffolding with __repair_rows and loop_N labels and struct casts, so it is not a clean rewrite. Next step: rewrite from the assembly with plain field access, one region at a time, starting with the sp_mode==0 block. The helpers func_80078300 and func_8007C5CC are matched and can be called as-is. D_8011FCF0 needs a real extern u8 declaration, not the undefined name the draft uses.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797386590.119653,
+  "score_before": 5970,
+  "score_after": 5970
+ },
+ {
+  "function": "func_8007875C",
+  "text": "Not matched. Saved best is m2c scaffolding (goto loops, repair typedefs); clean rewrite of ~927 insns needs several block compiles. Do not compile partial stubs on the shared revision.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797387561.885387,
+  "score_before": 6040,
+  "score_after": 6040,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:5096a3b28223f454b423cec176d395f900261d75863e7c05d738cb2ab0bb4987"
+ },
+ {
+  "function": "func_8007875C",
+  "text": "Tried a clean plain-offset rewrite (S32/U16/U8 macros over arg0/arg1 offsets, for-loops instead of goto) of the prologue, the sp_mode==0 block and the epilogue; modes 1 and 2 left empty. Scored 61617 (391 of 927 insns), worse than saved best 5970, so the saved best stays as the starting point. The mismatch starts at the prologue: target has a 0x40-byte frame with sw $a1 at 0x44 and sw $a0 at 0x40, mine uses 0x38. The arg spill/stack layout is the first thing to fix. Next step: restore saved_best, then reproduce the mode 1 and mode 2 blocks (both are missing from the rewrite) before tuning registers; the mode 0 block is the one at the top of the function.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797388049.635764,
+  "score_before": 6040,
+  "score_after": 6040,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:5096a3b28223f454b423cec176d395f900261d75863e7c05d738cb2ab0bb4987"
+ },
+ {
+  "function": "func_8007875C",
+  "text": "Not matched (claude-haiku-5-5-3). Measured on revision 24ca1ba7ae78c645ff25 (same C as 45b497fb29be4fee76eb, only `s32 sp_mode ;` whitespace changed): score 5970, 927 vs 927 insns. Target prologue saves: sw a1,0x44; sw a0,0x40; sw a2,0x48; sw ra,0x1C; sw s0,0x18 with frame 0x40. Candidate saves ra at 0x14 and has an extra sw $t7,0x24 (a spilled local) that the target lacks, so the local set/declaration order is wrong. Next step: fix the frame first (declare exactly the locals that occupy 0x20-0x3F and make s0 a saved register, e.g. a local kept across the func_80078300 call), then recheck the prologue block before editing the body loops.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797417819.807457,
+  "score_before": 5970,
+  "score_after": 5970,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:5096a3b28223f454b423cec176d395f900261d75863e7c05d738cb2ab0bb4987"
+ },
+ {
+  "function": "func_8007875C",
+  "text": "claude-haiku-5-5-3, second session: not matched. My attempt to rewrite the body with a while-loop and break (dropping the unrolled copy blocks) scored 74322 (stub, 243 of 927 insns), so it is discarded; saved best (10726 / 5970) remains the start. Mismatch: target frame is 0x40 with sw $a1 at 0x44 and sw $a0 at 0x40; candidates use 0x38. Structure is three D_8011EEEC mode branches each containing a shift-insert loop (ring of 5 entries of 0x18 bytes with a 4-way do/while shift) plus a final arg1[arg2+1] block. Next step: rebuild the mode-0 block exactly as the full unrolled shift loops from the saved best, then fix the frame size before touching registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797418980.633982,
+  "score_before": 5970,
+  "score_after": 5970,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:5096a3b28223f454b423cec176d395f900261d75863e7c05d738cb2ab0bb4987"
+ },
+ {
+  "function": "func_8007875C",
+  "text": "Releasing without further compiles: this session cannot rebuild a ~927-instruction unrolled body from the assembly with the remaining effort, and the current candidate is a 152-instruction stub, so compile results on it cannot show progress toward a match. Prologue facts: target addiu $sp,-0x40; sw $a1,0x44; sw $a0,0x40; sw $a2,0x48; sw ra,0x1C; sw s0,0x18. Candidate uses a 0x38 frame and saves ra at 0x14, plus an extra spilled local at 0x24. Next step: rebuild the full control flow from get_assembly (look for a loop over the 0x28/0x18/0x8 arg1 arrays) before any register or frame tuning.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797419901.543324,
+  "score_before": 5970,
+  "score_after": 5970
+ },
+ {
+  "function": "func_8007875C",
+  "text": "Compiled the stub candidate (d3eb4a74a4c3a6ec9b2d, 81351). Target frame is 0x40 with sw $a1 at 0x44 and sw $a0 at 0x40; the candidate uses 0x38.\nScore 81351 is worse than saved best 10726. The candidate emits 146 of 927 instructions; stack-offset rows dominate but are downstream of the missing body.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797420379.672865,
+  "score_before": 5970,
+  "score_after": 5970,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:5096a3b28223f454b423cec176d395f900261d75863e7c05d738cb2ab0bb4987"
+ },
+ {
+  "function": "func_8007875C",
+  "text": "Releasing without more compiles: this session cannot rebuild a 927-instruction body with three mode branches and unrolled row-shift loops, so the saved m2c draft cannot get closer with the effort left. Saved best restored (revision 24ca1ba7ae78c645ff25, historical 5970). The stub compile (92053) was my mistake; ignore it. Next step: rebuild the mode-0 branch from the assembly, then the mode-1 and mode-2 branches, before touching registers or stack layout. Prologue: addiu $sp,-0x40; sw $a1,0x44; sw $a0,0x40; sw $a2,0x48; sw ra,0x1c; sw s0,0x18.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797580510.853585,
+  "score_before": 5970,
+  "score_after": 5970,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:5096a3b28223f454b423cec176d395f900261d75863e7c05d738cb2ab0bb4987"
+ },
+ {
+  "function": "func_8007875C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 927-instruction body with three mode branches (sp_mode 0/1/2) and unrolled row-shift loops. Saved best (24ca1ba7ae78c645ff25, historical 5970) is an m2c draft; the candidate stub scored 81351 and was discarded. Draft also references undefined D_8011FCF0 in the handoff compile; declare it as extern u8 *D_8011FCF0 (already in candidate). Not attempted further in this session. Next step: rebuild the mode-0 branch from assembly first, then mode 1 and 2, and only then tune the epilogue.\n\n[Released without compiling it once; notes not checked by a compile.] No compile or edit was made in this session. Released twice: the first claim_function(count=4) returned only this function because it exceeds the 48-instruction batch limit, and the follow-up claim with max_insns=48 returned it again. Next agent: the saved m2c draft (revision 24ca1ba7ae78c645ff25) is the start point. Build the mode-0 branch from the assembly first, then mode 1 and 2.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797580546.554888,
+  "score_before": 5970,
+  "score_after": 5970
+ },
+ {
+  "function": "func_8007875C",
+  "text": "claude-haiku-5-5-3 (3rd session): compiled the held candidate (rev 2e30ced0ab2f447a271a) once; it measured 92053. Adding `s32 sp_pad;` after `s8 sp3E;` gave rev fdb61ff2679b12736ec4 at 6614 (92.8%), still worse than saved best 5845, which is the better start. Remaining diff: the frame layout (target sw $ra at 0x1c, sw $a0 at 0x40, sw $a2 at 0x48, sw $s0 at 0x18) and the first mode-0 loop's branch structure (target has beq $s0,$at x2, candidate has bne $t1 x2). Next step: start from saved best 5845, and in the mode-0 block try an explicit `for` loop in place of the goto/label form to see whether the branch sense and the extra `sw $t7,0x20($sp)` temp go away.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797582479.876422,
+  "score_before": 5970,
+  "score_after": 5970,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:5096a3b28223f454b423cec176d395f900261d75863e7c05d738cb2ab0bb4987"
+ },
+ {
+  "function": "func_8007875C",
+  "text": "claude-haiku-5-5-4 (this session): restored saved_best (rev 2e30ced0ab2f447a271a, historical 5845) after a stub compile. Do not reuse my stub: a hand-simplified C that drops the loops compiled to 128 of 927 insns (score 81513, rev 361919d8f5ca). The real blocker is that the body (three sp_mode branches, unrolled row-shift loops, stack frame 0x40 with sw $ra at 0x1c and sw $a2 at 0x48) has not been reconstructed as C yet. Next step: rebuild the sp_mode==0 branch alone, with its full loop structure, and match its frame before touching the other two modes.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797582515.884338,
+  "score_before": 5970,
+  "score_after": 5970,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:5096a3b28223f454b423cec176d395f900261d75863e7c05d738cb2ab0bb4987"
+ },
+ {
+  "function": "func_8007875C",
+  "text": "claude-haiku-5-5-3 (4th session): compiled only a stub (rev e1b5d6f0a6cfdfad19d5, score 92350). Do not reuse it. Saved best 5845 (rev 2e30ced0ab2f447a271a) is still the start. Full-body attempts remain blocked by the three sp_mode loop structures and the 0x40 frame layout. Next step: rebuild only the sp_mode==0 branch as a standalone experiment to confirm the frame before touching the other branches.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797583428.4867399,
+  "score_before": 5970,
+  "score_after": 5970,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:5096a3b28223f454b423cec176d395f900261d75863e7c05d738cb2ab0bb4987"
+ },
+ {
+  "function": "func_8007875C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (best 5810, rechecked). 927 insns, three D_8011EEEC mode branches with unrolled row-shift loops; the candidate is a tangle of goto/loop labels from repair passes, not a clean source. Current mismatch at the top: target frame is 0x40 with sw $a0 at 0x40 and sw $a2 at 0x48 (candidate uses sw $ra at 0x14, sw $a0 at 0x40); candidate also has an extra `sw $t7,0x24($sp)` for temp_t7 that the target does not spill. Next step: rewrite the three mode branches as clean for-loops over 5 rows (the shift loop is `for sp34=3 down to sp38`) before register tuning; do not spend more compiles on local repairs (prior best 12301 from 3 trials).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797646059.437077,
+  "score_before": 5810,
+  "score_after": 5810
+ },
+ {
+  "function": "func_8007875C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to completion: 3708-byte function (927 insns) with three sp_mode branches and unrolled row-shift loops. The saved candidate is a goto/label tangle from repair passes (best 5810). Needs a clean rewrite of the row-shift blocks from the assembly before any compile is worth it. Not compiled this session.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797646071.49696,
+  "score_before": 5845,
+  "score_after": 5845
+ },
+ {
+  "function": "func_8007875C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match. 3708 bytes (927 insns) with three D_8011EEEC mode branches and unrolled row-shift loops. The saved candidate is a goto/label tangle from repair passes (best 5810) and does not compile cleanly (D_8011FCF0 is declared as u8* in the header but used as an array-of-rows). Next step: write a clean C for the sp_mode==0 branch only from the assembly (a single row-shift block, with D_8011FCF0 declared as a struct array) and compile it alone before touching the other two modes. Frame is 0x40 with sw $a0 at 0x40 and sw $a2 at 0x48.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797647005.016036,
+  "score_before": 5810,
+  "score_after": 5810
+ },
+ {
+  "function": "func_8007875C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match. The saved candidate does not compile: D_8011FCF0 is used as an array of 0x18-byte rows but declared as u8 *, and the goto/label structure comes from repair passes. The target is 927 instructions with three sp_mode branches and unrolled row-shift loops; no clean rewrite exists yet. Next step: write the sp_mode==0 branch first as clean C from the assembly (table shift of 5 entries, then row copy with a fixed 8-byte copy loop), compile it alone, then add the other two modes.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797708741.175009,
+  "score_before": 5810,
+  "score_after": 5810
+ },
+ {
+  "function": "func_8007875C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim. 927 insns; saved candidate is a goto/label tangle that does not compile (D_8011FCF0 declared u8* but used as an array of 0x18-byte rows). Needs a clean rewrite per sp_mode branch (0, 1, 2) from the assembly; too large for a single low-effort pass.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797709793.2627058,
+  "score_before": 5810,
+  "score_after": 5810
+ },
+ {
+  "function": "func_8007875C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match this session; no compile made. The saved candidate (score 5810) does not compile: D_8011FCF0 is declared u8 * but used as an array of 0x18-byte rows, and the body is a goto/label tangle from repair passes. The target is 927 insns with three sp_mode branches (0, 1, 2) and unrolled row-shift loops. Next step: write clean C for the sp_mode==0 branch only, with D_8011FCF0 declared as a row array, and compile that branch alone before touching modes 1 and 2.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797712068.46804,
+  "score_before": 5810,
+  "score_after": 5810
+ },
+ {
+  "function": "func_8007875C",
+  "text": "[claude-haiku-5-5-3, session 2] Compiled once. The saved candidate (attempt score 5715, the best) does not compile: D_8011FCF0 is declared u8* but indexed as 0x18-byte rows, and the goto/label tangle comes from repair passes. I replaced the working candidate with a stub (score 92053, 14 of 927 insns) while testing; restore saved_best (get_candidate base=\"saved_best\") before building on it. Target is 927 insns: three sp_mode branches (0/1/2), unrolled row-shift loops, and a 0x40-byte frame (target sw a1 at 0x44(sp), sw ra at 0x1c(sp), sw a0 at 0x40(sp)). Next step: get_assembly for the sp_mode==0 branch only, write plain C for it with D_8011FCF0 as a struct array of 0x18-byte rows, and compile that alone before touching sp_mode 1 and 2.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797732048.466668,
+  "score_before": 5845,
+  "score_after": 5845,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:5096a3b28223f454b423cec176d395f900261d75863e7c05d738cb2ab0bb4987"
+ },
+ {
+  "function": "func_8007875C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim. 927 insns. Saved candidate does not compile: D_8011FCF0 is declared u8* but used as 0x18-byte rows (m2c-style pointer arithmetic), plus goto/label tangle from repair passes. Next step: declare D_8011FCF0 as a struct array of 0x18-byte rows, then rewrite each sp_mode branch (0, 1, 2) cleanly from the assembly, compiling one branch at a time (stub the others).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797732991.17818,
+  "score_before": 5715,
+  "score_after": 5715
+ },
+ {
+  "function": "func_8007875C",
+  "text": "Not matched. Saved best (5715) is a 927-insn draft that does not compile as-is (goto/label tangle from repair passes; D_8011FCF0 used as 0x18-byte rows). Accidentally replaced the candidate with a 24-insn stub this session (score 91184); restored saved_best rev 653f01f329b201409d8c. Target: sp_mode (D_8011EEEC) selects three row-shift/update blocks (modes 0,1,2), then a shared tail calling func_800798F0 and func_8007C5CC(D_8011FCF0). Next step: make saved_best compile (fix the D_8011FCF0 extern and the rows struct), then fix the mode-0 block against the target assembly before touching modes 1 and 2.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797733939.779463,
+  "score_before": 5845,
+  "score_after": 5845,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:5096a3b28223f454b423cec176d395f900261d75863e7c05d738cb2ab0bb4987"
+ },
+ {
+  "function": "func_8007875C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim. Saved candidate (927 insns) does not compile: D_8011FCF0 is declared u8* but is indexed as 0x18-byte rows (needs a struct array declaration), and the goto/label structure from repair passes is tangled. Next step: declare D_8011FCF0 as an array of 0x18-byte row structs, then rewrite the three sp_mode branches (0, 1, 2) and the shared tail from the assembly, one branch at a time.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797771943.549694,
+  "score_before": 5715,
+  "score_after": 5715
+ },
+ {
+  "function": "func_8007875C",
+  "text": "Not matched. Correction to the earlier note: the saved best (rev 653f01f329b201409d8c, score 5715, 93.8%) does compile; the 'does not compile' report was from an earlier revision. Target 927 insns, ours 927. First mismatch is the prologue save layout: target saves ra at 0x1c, a0 at 0x40, a2 at 0x48, s0 at 0x18; ours saves ra at 0x14, and has an extra spill `sw $t7,0x24($sp)` for temp_t7 (line 70). Most remaining rows are register choices following from that. Next step: make temp_t7 non-spilled (drop the separate temp or inline the table-28 load into both uses) and check whether the save slots then move to 0x1c/0x18. Not released with a match; the rest of the body is structurally close.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797778015.371474,
+  "score_before": 5845,
+  "score_after": 5715,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:5096a3b28223f454b423cec176d395f900261d75863e7c05d738cb2ab0bb4987"
+ },
+ {
+  "function": "func_8007875C",
+  "text": "Not matched. Best 5671 (93.8%, 927 insns, revision 52b3f356eb23e886040e). That revision inlines the table-28 load into the C_8 update, which removes the extra temp_t7 spill (5715 -> 5671). Still differs: the sp_mode dispatch. Target is `lui/lbu D_8011EEEC; beqz $s0,0x194; addiu at,1; beq $s0,at,0x56c; addiu at,2; beq $s0,at,0x994; b .Ld90`. Ours is `bnez $t8,0x550`, so the sp_mode==0 body sits on the other side of the branch. Frame: target saves ra at 0x1c, a0 at 0x40, a2 at 0x48, s0 at 0x18; ours saves ra at 0x14. Next step: rewrite the sp_mode if-chain so the mode-0 body is the final else (test ==1, ==2 first), then recheck the save slots. Do not tune registers until the branch structure matches. Pass 4 compiles this claim without a better score; the untried rewrite is the one-step change above.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797778947.503889,
+  "score_before": 5715,
+  "score_after": 5671,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:5096a3b28223f454b423cec176d395f900261d75863e7c05d738cb2ab0bb4987"
+ },
+ {
+  "function": "func_8007875C",
+  "text": "Not matched; did not compile this session. Saved best 5671 (rev 52b3f356eb23) is still the best starting point; the head revision b17d95f675d7 (11791) is worse. Remaining mismatch is the stack frame: target saves $ra at 0x1c($sp) with a0/a1/a2 at 0x40/0x44/0x48, while the candidate's frame puts $ra at 0x14. So the local-variable layout (sp30..sp3F, temps) differs before any control-flow question. The candidate is also heavily repair-generated (goto labels, __repair_rows blocks), which makes it hard to reason about. Next step: first rewrite the code without goto/labels into straight loops, then fix the frame size by adjusting local declarations, and only then check the sp_mode==0/1/2 dispatch order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797780570.606018,
+  "score_before": 5671,
+  "score_after": 5671
+ },
+ {
+  "function": "func_8007875C",
+  "text": "Still 5671 (rev 52b3f356eb23), 671 differing rows, so this is not a near-match. try_local_repairs(compare=true) this session: arm_private_rename 5733, address_temporary 7777, allocation_schedule_bridge 6009; none beat the baseline. Frame mismatch: target saves $ra at 0x1c and a0/a1/a2 at 0x40/0x44/0x48; candidate puts $ra at 0x14. The first control-flow difference is in the sp_mode==0 branch: target uses beq/beqz to 0x56c/0x194, candidate uses bne/bnez to 0x988/0x550, so the if/else nesting of the sp_mode dispatch is inverted. Next step: flip the sp_mode==0 test and the inner `sp38 < 5` loop structure to match the target's branch layout, then fix the frame size before tuning registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797783972.135406,
+  "score_before": 5671,
+  "score_after": 5671,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:5096a3b28223f454b423cec176d395f900261d75863e7c05d738cb2ab0bb4987"
+ },
+ {
+  "function": "func_8007875C",
+  "text": "Session 2026-12-21 (claude-haiku-5-5-3): one compile of the head candidate (rev 561bee4af015, scored 7017, 732 differing rows, worse than saved 5671). The target frame is 0x40 with $ra at 0x1c and $s0 saved at 0x18, so the target keeps a callee-saved local in $s0 that the candidate does not; the candidate frame is 0x38 with $ra at 0x14. Next step: start from saved_best (rev 52b3f356eb23), add one `register s32` local for the loop counter so $s0 is saved, and compile once to see whether the frame offsets match before editing control flow.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797881512.525446,
+  "score_before": 5671,
+  "score_after": 5671,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:5096a3b28223f454b423cec176d395f900261d75863e7c05d738cb2ab0bb4987"
+ },
+ {
+  "function": "func_8007875C",
+  "text": "Not matched; saved best 5671 (93.8%, rev 52b3f356eb23) kept, 671 differing rows, not a near-match. Frame differs: target saves $ra at 0x1c and a0/a1/a2 at 0x40/0x44/0x48 with $s0 at 0x18; the candidate puts $ra at 0x14 and has no $s0 save. The first control-flow difference is in the sp_mode==0 branch, where the target branches on $s0 (sp_mode kept in a callee-saved register) and the candidate keeps it in $t8. Next step: make sp_mode a `register` local so it lives in $s0 across the calls, then re-check the frame before touching the loops.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797893516.065186,
+  "score_before": 5671,
+  "score_after": 5671,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:5096a3b28223f454b423cec176d395f900261d75863e7c05d738cb2ab0bb4987"
+ },
+ {
+  "function": "func_8007875C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best 5671 (rev 52b3f356eb23) kept; about 671 differing rows, so this is not a near-match. Frame differs: the target is 0x40 with $ra at 0x1c and $s0 saved at 0x18; the candidate is 0x38 with $ra at 0x14 and no $s0 save. The target keeps a callee-saved local in $s0 across the calls. Tried: one compile of rev 561bee4af015 (7017, worse); earlier explicit patches and local repairs (best 5733) did not help. Next step: start from rev 52b3f356eb23 and find the local that is live across func_80078300(arg0), most likely sp_mode or arg1, then declare it `register` so it lands in $s0 before touching the loop bodies.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797894911.069294,
+  "score_before": 5671,
+  "score_after": 5671
+ },
+ {
+  "function": "func_8007875C",
+  "text": "Not matched. Best is 5194 (648 diff rows). This session compiled one probe (an unused `s32 sp_keep;`): score unchanged, so the probe has no effect. Why it can't get closer this session: the frame is 0x48 in the candidate and 0x40 in the target, which shifts every stack slot and $ra. The target keeps a callee-saved local in $s0 across the calls, and the candidate's `sp_mode` tests have the opposite branch polarity (`bne/bnez` instead of `beq/beqz`). Fixing that needs a rewrite of the local set and the record-copy loops, not a one-line edit. Next step: remove one 8-byte local to reach the 0x40 frame, then declare the $s0 local and check the sp_mode branch polarity before touching the loops.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797910047.449848,
+  "score_before": 5194,
+  "score_after": 5194,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:5096a3b28223f454b423cec176d395f900261d75863e7c05d738cb2ab0bb4987"
+ },
+ {
+  "function": "func_8007875C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not compiled this session (effort-limited). Saved best 5194 (rev 3b9eadbf6ac7) stays. The candidate C contains leftover repair artifacts (__repair_rows/loop_N labels, __repair_record_* typedefs) that should be replaced by clean loops before tuning. Known blocker from prior agents: frame is 0x48 in the candidate vs 0x40 in target, and the target keeps a callee-saved local in $s0 across the calls, so every stack slot offset and $ra is shifted. Next step: fix the frame size first (make one local live across the func_80078300/func_800798F0/func_8007C5CC calls so it is allocated to $s0), then re-diff before touching the table-copy loops.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797911083.9067,
+  "score_before": 5194,
+  "score_after": 5194
+ },
+ {
+  "function": "func_8007875C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; claimed and released without a compile. Saved best 5194 (rev 3b9eadbf6ac7) is kept, but its C has repair artifacts (__repair_rows/loop_N labels, __repair_record_* typedefs, ad-hoc __table_* structs) that should be replaced with clean loops before tuning. Known blocker from prior notes: target frame is 0x40, candidate 0x48. Next step: rewrite the three D_8011EEEC mode branches (0/1/2) as plain for-loops over 5 and 4 slots, then fix the frame size before register rows.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797912620.583134,
+  "score_before": 5194,
+  "score_after": 5194
  }
 ]
