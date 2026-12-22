@@ -9055,15 +9055,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:b496faf5251a3d1d4a789aa6f4d92a1768cf129d02d886e7f79207adf38f44aa"
  },
  {
-  "function": "func_80055000",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 5; 173 differing rows (89 register, 46 stack, 30 operand, 3 reordered, 2 inserted, 3 deleted; advisory).\nTarget: sw $zero, %lo(D_800D014C)($at)\nCandidate: sb $zero, %lo(D_800D0148)($at)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addu $t7, $t6, $at\n  = lui $at, %hi(D_800D014C)\no T: sw $zero, %lo(D_800D014C)($at) | C: sb $zero, %lo(D_800D0148)($at)\n  = lui $at, %hi(D_8011F254)\n  = sb $zero, %lo(D_8011F254)($at)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest C = saved_best revision 4f7c6a3901afbfbfea9b, score 1121 (96.5%). Started from machine draft 3999.\n\nWORKED (in order): (1) Replaced all m2c `temp_*` locals with plain `for(sp34=0;...;sp34++)` loops -> 3999->2019 (target compares the incremented value in a register and stores in the branch delay slot; temps caused spurious 0x2c spills). (2) Cast the two D_8011FCF0 offsets to byte pointers `(u8 *)D_8011FCF0 + ...` (it is `s32*` in our C, but target uses byte offsets: addiu $a0,$a0,4 not 0x10) -> 2019->1451. (3) Added unused `u8 dummy[16];` local: IDO reserves stack for unused arrays, growing frame -0x28 -> -0x38 exactly and shifting all locals +0x10 -> 1451->1281. (4) Reordered prologue statements to `sp28=...; D_800D0148=0; D_8011F254=0; D_800D014C=0;` via score_permutations on the 4 lines -> 1281->1191->1121.\n\nREMAINING BLOCKER: 114 register-allocation diffs + target saves `$s0,0x18($sp)` and `$ra,0x1c($sp)` while ours saves only `$ra,0x14($sp)`. Target keeps the masked byte `(lbu 0xB(sp2C) & 0xF)` in $s0 across the calls. I tried introducing an explicit `s32 sp3C` local for it at function scope: it grew the frame to -0x40 and scored 1391 (much worse) -- undo that, keep saved_best.\n\nFAILED: branch_orientation repairs (2156/3556/2946); all declaration-order permutations of locals (1210-1289); splitting pad into two arrays at different declaration positions (1219-1289); moving dummy to first declaration (1449).\n\nNEXT STEP: target `sw $s0,0x18($sp); sw $ra,0x1c($sp)` implies a 4-slot save area; ours is 2-slot. Try forcing a second callee-saved register by making the masked byte local live across the call with a smaller scope (declare it at the start of the `if (sp2C != NULL)` block, not function scope) and compensate the frame with a smaller pad (e.g. u8 dummy[12]) so it stays -0x38. Then reassess the 114 regalloc diffs.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795975933.913877,
-  "score_before": 3999,
-  "score_after": 1121,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:8e888461af1a96e1783abd9d6f16c829f71c589bff454d1d9dcb768587b2bef1"
- },
- {
   "function": "func_80042B88",
   "text": "Low progress after 29 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: calls / arguments; first differing row 0; 133 differing rows (2 opcode, 75 register, 22 stack, 1 branch target, 10 operand, 23 inserted; advisory).\nTarget: addiu $sp, $sp, -0x60\nCandidate: addiu $sp, $sp, -0x78\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x60 | C: addiu $sp, $sp, -0x78\n  = sw $ra, 0x3c($sp)\n  = sw $s7, 0x38($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest current C: revision 2b6a13ca0d15dc82da51, verified score 3627 (was 10953 at session start). Big wins this session, in order: (1) `register u8 var_s1` gives the target's `andi $s1,$v0,0xff` after func_80040500; (2) D_800E1F40 reads must be `*(s16 *)((u8 *)((s32)*D_800E1F40 + var_i * 8))` (target uses sll N,3 + lh, not lw); (3) pass var_s4 (initialised 0 right after the D_800E1F54 store, in the delay slot of `beqz var_s0`) to func_800427B8, not literal 0; (4) `if (var_s0 != 0) var_s3 = 0;` is CONDITIONAL, not unconditional; (5) collapse temp_s5/temp_s3/temp_s4/temp_s5_2/var_s3_2 into the long-lived var_s3/var_s4/var_s5 (target reuses $s3/$s4/$s5 later, e.g. final `lb $s3,0x11`, `lb $s4,0x12`, `lbu $s5,0xA`); (6) `register s8 var_s3` and `register s8 var_s4` produce the target's `sll 24 / sra 24` sign extension in both loops; (7) inline temp_t3/temp_t5 as `D_800E1F53 = (sp4F < 4); sp40 = (sp4E > 0x5A); if (!sp40) sp40 = (D_800E1F53 != 0);` \u2014 removes two spill slots and dropped frame 0x70 -> 0x68.\n\nSTRUCTURE NOW MATCHES: 133 diff rows, mostly regalloc/stack offsets. Remaining hard problem: frame is `addiu $sp,$sp,-0x68` vs target `-0x60`; all locals are shifted +0x18 (candidate sp40 0x58, sp44 0x5c, sp48 0x60, sp4E 0x66, sp4F 0x67; target 0x40, 0x44, 0x48, 0x4E, 0x4F). Candidate has an unexplained unused 24-byte gap at 0x40-0x57; target has unused 16 bytes at 0x50-0x5F.\n\nFAILED / DO NOT REPEAT: removing `register` from the six scalar vars (score 15448); removing `register` from the two pointers (7631); declaring an unused `u8 sp50[16]` or `s32 sp50[4]` first (IDO eliminates unused locals \u2014 no effect); changing func_800413C0's first arg from `var_s6[5]` to `((u8*)temp_s7)[0]` alone (4398 vs 4548 at that revision, but it did help slightly and was never combined with the later s8 fix).\n\nNEXT STEP: the 0x18 shift is likely a stack-allocation-order effect, not a semantic one. Try two precise pieces in one revision: (a) declare sp40/sp44/sp48 BEFORE sp4F/sp4E (changes which local IDO places at the top), and (b) combine the temp_s7[0] arg form. If the frame stays 0x68, investigate whether the target's extra 16 bytes at 0x50-0x5F come from a 16-byte local that IS referenced somewhere in the original (e.g. an argument buffer for func_8003F760) rather than an unused declaration.",
   "by": "opencode-hy4-flash-free-1",
@@ -19178,5 +19169,184 @@
   "score_before": 1572,
   "score_after": 1572,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
+ },
+ {
+  "function": "func_80055000",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 5; 173 differing rows (89 register, 46 stack, 30 operand, 3 reordered, 2 inserted, 3 deleted; advisory).\nTarget: sw $zero, %lo(D_800D014C)($at)\nCandidate: sb $zero, %lo(D_800D0148)($at)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addu $t7, $t6, $at\n  = lui $at, %hi(D_800D014C)\no T: sw $zero, %lo(D_800D014C)($at) | C: sb $zero, %lo(D_800D0148)($at)\n  = lui $at, %hi(D_8011F254)\n  = sb $zero, %lo(D_8011F254)($at)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest C = saved_best revision 4f7c6a3901afbfbfea9b, score 1121 (96.5%). Started from machine draft 3999.\n\nWORKED (in order): (1) Replaced all m2c `temp_*` locals with plain `for(sp34=0;...;sp34++)` loops -> 3999->2019 (target compares the incremented value in a register and stores in the branch delay slot; temps caused spurious 0x2c spills). (2) Cast the two D_8011FCF0 offsets to byte pointers `(u8 *)D_8011FCF0 + ...` (it is `s32*` in our C, but target uses byte offsets: addiu $a0,$a0,4 not 0x10) -> 2019->1451. (3) Added unused `u8 dummy[16];` local: IDO reserves stack for unused arrays, growing frame -0x28 -> -0x38 exactly and shifting all locals +0x10 -> 1451->1281. (4) Reordered prologue statements to `sp28=...; D_800D0148=0; D_8011F254=0; D_800D014C=0;` via score_permutations on the 4 lines -> 1281->1191->1121.\n\nREMAINING BLOCKER: 114 register-allocation diffs + target saves `$s0,0x18($sp)` and `$ra,0x1c($sp)` while ours saves only `$ra,0x14($sp)`. Target keeps the masked byte `(lbu 0xB(sp2C) & 0xF)` in $s0 across the calls. I tried introducing an explicit `s32 sp3C` local for it at function scope: it grew the frame to -0x40 and scored 1391 (much worse) -- undo that, keep saved_best.\n\nFAILED: branch_orientation repairs (2156/3556/2946); all declaration-order permutations of locals (1210-1289); splitting pad into two arrays at different declaration positions (1219-1289); moving dummy to first declaration (1449).\n\nNEXT STEP: target `sw $s0,0x18($sp); sw $ra,0x1c($sp)` implies a 4-slot save area; ours is 2-slot. Try forcing a second callee-saved register by making the masked byte local live across the call with a smaller scope (declare it at the start of the `if (sp2C != NULL)` block, not function scope) and compensate the frame with a smaller pad (e.g. u8 dummy[12]) so it stays -0x38. Then reassess the 114 regalloc diffs.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795975933.913877,
+  "score_before": 3999,
+  "score_after": 1121,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:8e888461af1a96e1783abd9d6f16c829f71c589bff454d1d9dcb768587b2bef1"
+ },
+ {
+  "function": "func_80055000",
+  "text": "Not matched. Best saved is 477 (historical). Adding `u8 dummy[16];` back to the locals moved the current candidate from 1146 to 1005 (revision da51289ed8a3199d7550). Remaining mismatch: target frame is 0x38 with ra at 0x1c and s0 at 0x18, so the target keeps a callee-saved register (likely sp28 or a loop counter in $s0) and places sp34 at 0x34, sp30 at 0x30, sp2C at 0x2C. The candidate's frame is smaller and its locals are at 0x24/0x18. Next step: try making sp28 (or sp34) a register-resident local that survives the calls (for example declare it in an inner block or change its type) so IDO allocates $s0 and reproduces the 0x38 frame.\nre-added u8 dummy[16] to locals (1146 -> 1005); the stack frame is still 0x28 vs target 0x38 in the prior diff\nscore 1005, 133 differing rows; frame and $s0 save still wrong",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797301417.042388,
+  "score_before": 477,
+  "score_after": 477,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8e888461af1a96e1783abd9d6f16c829f71c589bff454d1d9dcb768587b2bef1"
+ },
+ {
+  "function": "func_80055000",
+  "text": "Best 475 (98.5%) at revision fdf7bd79c493dabaefc6. Removing the unused dummy[16] local fixed the frame (0x48 to 0x38). Remaining diff is about 75 register-choice rows in the sp28 base and sp34*4 temporaries, plus a bnez delay-slot byte. Next step: restructure the pointer-base temporaries in the first for-loop.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797328383.095689,
+  "score_before": 477,
+  "score_after": 475,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8e888461af1a96e1783abd9d6f16c829f71c589bff454d1d9dcb768587b2bef1"
+ },
+ {
+  "function": "func_80055000",
+  "text": "Best 475 (98.5%) at revision 2f4347a78e341951f763, unchanged. Compiled once; the remaining diff is register choice in the sp28/sp34 temporaries (75 rows) plus one word difference before the final bnez (bytes ...8c vs ...8d), so one instruction is missing or extra in the loop body. Six local repairs (branch orientation, loop counter swap, signedness, declaration order, fresh loop counters) were all worse (best 482). Cannot get closer without finding that one extra instruction; it needs a structural read of the target around rows 110-137 (get_assembly focus=mismatch). Next step: identify the one-word difference first, e.g. hoist the `sp28 + 5` count read into a local before the second loop, then re-judge the registers.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797339880.653523,
+  "score_before": 475,
+  "score_after": 475,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8e888461af1a96e1783abd9d6f16c829f71c589bff454d1d9dcb768587b2bef1"
+ },
+ {
+  "function": "func_80055000",
+  "text": "Session 2026-12-15 (haiku-5-5-4): saved best stays 475 at revision 2f4347a78e34 (re-compiled, unchanged). Tried: try_local_repairs on pointer_integer_phase_union, paired_integer_lifetimes, split_integer_lifetime (no untried repairs). Tried hoisting the element pointer (`s32 *ent = (s32 *)(sp28 + sp34*4)`) in the first loop body with `*(ent+2)` store: regressed to 1460 (revision eacd22c04c43), adds an extra lw/addu and reorders the lui/addu chain. Do not reuse that form. Remaining mismatch on the 475 candidate: ~75 register rows around sp28/sp34*4 temporaries, plus target 'move $s0,$t5' and bnez byte 1420ff8c vs ours 1420ff8d. Next step: keep the 475 source and try reordering the two statements that use D_8011EB2C at lines 46-52 (the func_8005282C store before the /60 store) to see if the lui/addu pair moves; avoid adding a named element pointer.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797341433.829975,
+  "score_before": 475,
+  "score_after": 475,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8e888461af1a96e1783abd9d6f16c829f71c589bff454d1d9dcb768587b2bef1"
+ },
+ {
+  "function": "func_80055000",
+  "text": "Session haiku-5-5-4 (2026-12-16): compiled the saved best (475, revision 4bce5b0dec670e9fbf44, equivalent to 2f4347a78e34). Still no improvement. Remaining diff: about 75 register rows around sp28/sp34 temporaries, plus one instruction-level difference before the final bnez: target has `move $s0,$t5` and `bnez $at,0x2f4` (bytes 1420ff8c), ours has bnez bytes 1420ff8d. Not tried this session beyond one compile. Earlier attempts (per prior notes) covered local repairs and hoisting the element pointer (regressed to 1460). Next step: find the missing move $s0,$t5 by reshaping the second loop's `sp34` counter/loop-exit as a separate variable, not register renaming.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797417212.222015,
+  "score_before": 475,
+  "score_after": 475,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8e888461af1a96e1783abd9d6f16c829f71c589bff454d1d9dcb768587b2bef1"
+ },
+ {
+  "function": "func_80055000",
+  "text": "Not matched. Recompiled the saved best (475, revision 2f4347a78e34) under its own profile: unchanged. Remaining diff is register allocation around the sp28/sp34 temporaries (about 75 rows: t4/t9/t0 swapped in the >=0xB3 block, the sp28+0 zero check, and the func_80050E60 store), plus one branch-encoding difference before the final bnez (target `move $s0,$t5` + bnez bytes 1420ff8c, ours 1420ff8d). Prior attempts (16 explicit patches, best 1121; 11 local repairs, best 482) and a hoisted element-pointer variant (1460) did not help. Why I stopped: this is a register-only plateau at 475 with no structural lead; the next attempt would be a repair on the sp34 lifetime, which earlier local repairs already tried.\nrecompile of saved best under own profile, unchanged 475\nno change; 77 differing rows, 75 register, 1 operand/deleted",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797418239.956797,
+  "score_before": 475,
+  "score_after": 475,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8e888461af1a96e1783abd9d6f16c829f71c589bff454d1d9dcb768587b2bef1"
+ },
+ {
+  "function": "func_80055000",
+  "text": "Session haiku-5-5-3 (2026-12-16): recompiled the candidate written from the printed source (revision 0d8db68417e75ce34e75, score 1146, worse than saved best 475). The main diff is frame layout: target allocates a 0x38-byte frame with sw $ra at 0x1c, s0 at 0x18, sp34 at 0x34, sp28 at 0x28, while ours allocates 0x28 with the locals at 0x24/0x18. Missing: the extra saved-register and local slots, so every stack access shifts. Next step: add two more s32 locals (or a dummy temp) to force the 0x38 frame before tuning registers; start from the saved best (475) only if the frame matches.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797419176.223254,
+  "score_before": 475,
+  "score_after": 475,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8e888461af1a96e1783abd9d6f16c829f71c589bff454d1d9dcb768587b2bef1"
+ },
+ {
+  "function": "func_80055000",
+  "text": "Stalled at 475 (same as saved best). Six local-repair variants and one fresh compile gave no gain; the remaining diff is register allocation of sp28/sp34 plus a `move $s0,$t5` before the final bnez (1420ff8c vs 1420ff8d). Next step: try sp28 as a fresh local inside the loop-body block, or make the func_8007AA5C do/while a plain statement to shift the $s0 move.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797550187.29905,
+  "score_before": 475,
+  "score_after": 475,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8e888461af1a96e1783abd9d6f16c829f71c589bff454d1d9dcb768587b2bef1"
+ },
+ {
+  "function": "func_80055000",
+  "text": "Measured revision b3c8093bafd3ba971b15 once: score 475 (98.5%), same as saved best. Control flow and all calls match. Remaining diff: register allocation of sp34/sp28 in the later loops (75 register rows), plus one target-only `move $s0,$t5` before the final bnez (the bnez byte is 1420ff8c vs ours 1420ff8d, i.e. target has one extra instruction in that block). try_local_repairs on families pointer_integer_phase_union, paired_integer_lifetimes, split_integer_lifetime: no applicable untried repairs. Next step: find the source that makes IDO keep a second copy of sp34 in $s0 across the func_8007AA5C do/while(0) block, e.g. declare the loop counter for the last loop as a separate local (s32 sp34b) and copy it, which would produce the extra move.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797550923.839957,
+  "score_before": 475,
+  "score_after": 475,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8e888461af1a96e1783abd9d6f16c829f71c589bff454d1d9dcb768587b2bef1"
+ },
+ {
+  "function": "func_80055000",
+  "text": "Session (claude-haiku-5-5-4): 4 branch_orientation local repairs all worse (1685 to 2780) than retained 475. A hand-cleaned rewrite (dropped the (0, D_8011FCF0) comma expr and the do/while around func_8007AA5C) scored 1146: frame is 0x28 with sw $ra at 0x14 instead of the target's 0x38 frame with sw ra at 0x1c / s0 at 0x18, so the extra locals are being allocated differently. Saved best 475 remains the start point; the remaining diff is register allocation of sp28/sp34 in later loops plus one extra `move $s0,$t5` before the final bnez. Next step: keep the saved C's `(0, D_8011FCF0)` expression and the do/while, then try a local `int idx = sp34 * 4;` in the loop body to shift the $s0 move.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797551856.589476,
+  "score_before": 475,
+  "score_after": 475,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8e888461af1a96e1783abd9d6f16c829f71c589bff454d1d9dcb768587b2bef1"
+ },
+ {
+  "function": "func_80055000",
+  "text": "Score stays 475 (98.5%). Re-submitted the saved C unchanged: same 475, no new information. Remaining differences: (1) one target-only `move $s0,$t5` before the final bnez (target bytes 1420ff8c, ours 1420ff8d); (2) register allocation of sp34/sp28/sp2C in the later loops (75 register rows, cascading from (1)). Next step: untested idea, try making the `D_8011FCF0` comma-expression block a separate temp (s32 *p = D_8011FCF0 before the sp30 loop) to see if the extra move appears; do not try the hand-cleaned rewrite again (scored 1146).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797700843.932068,
+  "score_before": 475,
+  "score_after": 475,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8e888461af1a96e1783abd9d6f16c829f71c589bff454d1d9dcb768587b2bef1"
+ },
+ {
+  "function": "func_80055000",
+  "text": "Tried the untested idea from the handoff: replacing the (0, D_8011FCF0) comma expression with a `u8 *fcf0 = (u8 *)D_8011FCF0` local. Result 2062 (vs saved 475). The extra local grows the frame from 0x30 to 0x38 and shifts every stack slot, so the change is wrong. Saved best (475) is kept. Next step: keep the frame at 0x38 by not adding a named local; instead try writing the comma-expression address inline and reordering only the `(1 << sp30) & *D_8011FCF0` test, then fix the remaining `move $s0,$t5` before the final bnez.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797707065.348305,
+  "score_before": 475,
+  "score_after": 475,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8e888461af1a96e1783abd9d6f16c829f71c589bff454d1d9dcb768587b2bef1"
+ },
+ {
+  "function": "func_80055000",
+  "text": "Near match, not exact; saved best 475 (98.5%) kept. Tried: sp34/sp30 declaration swap (529, moves loop counter stack slot 0x34\u21920x30) and try_local_repairs variants (best 482). Remaining target-only difference: one `move $s0,$t5` before the final `bnez` (bytes 1420ff8c vs ours 1420ff8d), with 75 register rows cascading from it. Not yet tried: a single temp for the `*(sp28+5)` loop bound declared in the final loop only, to remove the extra live copy. Do not re-try the declaration swap.\nsp34/sp30 declaration swap; local repairs\nswap 529 (stack slot moved); repairs best 482; saved best stays 475",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797708123.509703,
+  "score_before": 475,
+  "score_after": 475,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8e888461af1a96e1783abd9d6f16c829f71c589bff454d1d9dcb768587b2bef1"
+ },
+ {
+  "function": "func_80055000",
+  "text": "No improvement this session; saved best stays at 475 (same source, rechecked). Tried: try_local_repairs compare on fdf7bd79c493dabaefc6, branch-orientation flips of the D_800CFED4 test, the 0xC/0xD status test, and the sp2C+0xC != 0 test scored 1685, 2705, 2120, all worse. Added a `s32 bound = *(u8*)(sp28+5)` temp for the final loop (revision 2a5f2506b980acd0f5fe): 1310, worse; it moves the loop-bound load and an extra sw $t4,0x24($sp) into the final block. Remaining target-only difference is one `move $s0,$t5` before the final bnez (1420ff8c vs ours 1420ff8d), with 75 register rows cascading from it (lw $t4,0x34(sp) vs $t9; sll $t0 vs $t4). Earlier: sp34/sp30 declaration swap (529), u8 fcf0 local (2062, frame grows 0x30 to 0x38). Next step: keep the frame at 0x30 and try the reordered final-loop register choice via declaration order of sp30/sp2C only; do not add locals.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797771203.200817,
+  "score_before": 475,
+  "score_after": 475,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8e888461af1a96e1783abd9d6f16c829f71c589bff454d1d9dcb768587b2bef1"
+ },
+ {
+  "function": "func_80055000",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-3: restored the saved best (rev fdf7bd79c493dabaefc6, 475, rechecked). Ran try_local_repairs compare (6 trials): branch-orientation flip 2780, independent swap 495, loop-counter split 565. None beat 475. Remaining: one target-only `move $s0,$t5` before the final bnez, with register rows cascading from it (lw $t4/$t9 at 0x34/0x28 swapped). Next step: try the loop-counter reuse for the final loop instead of a new sp34_b.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797776724.137599,
+  "score_before": 475,
+  "score_after": 475
+ },
+ {
+  "function": "func_80055000",
+  "text": "claude-haiku-5-5-3: no match. Saved best stays at 475 (rev fdf7bd79c493dabaefc6). Tried `register void *sp2C;` in the final loop: 2822, worse. It changes the register assignment for the whole sp2C block, so the target's register order is not reproduced. The target-only `move $s0,$t5` before the final bnez is still unexplained. Next step: work out which C value the target keeps in $s0 across the final loop before changing any declaration; use last_diff rows 100-140 to see that register's first use.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797777733.608023,
+  "score_before": 475,
+  "score_after": 475,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8e888461af1a96e1783abd9d6f16c829f71c589bff454d1d9dcb768587b2bef1"
+ },
+ {
+  "function": "func_80055000",
+  "text": "claude-haiku-5-5-3: compiled the saved best (rev fdf7bd79c493dabaefc6) once: 475 (98.5%), not matched. Only non-register difference: a target-only `move $s0,$t5` before the final `bnez`, shifting register rows that follow (lines 54-91). Earlier local repairs (best 475) and `register void *sp2C;` (2822) did not help. Why I stopped: the remaining gap is one extra copy that no tried local edit reproduces, and this session is at low effort. Next step: find which C value the target keeps in $s0 across the final sp2C loop and introduce a named temp for it before changing the sp2C block.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797881075.199107,
+  "score_before": 475,
+  "score_after": 475,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8e888461af1a96e1783abd9d6f16c829f71c589bff454d1d9dcb768587b2bef1"
+ },
+ {
+  "function": "func_80055000",
+  "text": "claude-haiku-5-5-3 (this session): recompiled the saved best once: 475 (98.5%), unchanged. The only non-register difference is the target-only `move $s0,$t5` before the final `bnez $at` (bytes 1420ff8c vs ours 1420ff8d, so the branch itself also differs by one instruction slot). Register rows follow from that extra move. Not matched.\nNext step: find which C value the target keeps in $s0 across the final `sp30` loop (candidates: the `(sp28 + sp34*4)` address, or the `D_8011FCF0` load) and hoist that single value into a named local so the extra move appears.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797891969.102066,
+  "score_before": 475,
+  "score_after": 475,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8e888461af1a96e1783abd9d6f16c829f71c589bff454d1d9dcb768587b2bef1"
+ },
+ {
+  "function": "func_80055000",
+  "text": "claude-haiku-5-5-3: tried a hoisted `register u8 *sp24 = sp28 + sp34*4;` at the top of the final loop (rev 994ac08a93d667071798): worse, 1332 (95.9%). Saved best stays 475 at rev fdf7bd79c493dabaefc6. Remaining gap is the target's extra `move $s0,$t5` before the final `bnez`, plus stack layout (target keeps sw $ra at 0x1c, $s0 at 0x18). Next step: add an `s32` local assigned from `sp2C+0xC` before the func_8007875C call so an extra $s0 copy appears across the call.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797893133.921891,
+  "score_before": 475,
+  "score_after": 475,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8e888461af1a96e1783abd9d6f16c829f71c589bff454d1d9dcb768587b2bef1"
  }
 ]
