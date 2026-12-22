@@ -9040,15 +9040,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:9af535eed6d1e95416dd630f522826e8acf0290af85f96cbc4a8aa88c2ec9801"
  },
  {
-  "function": "func_8003ED40",
-  "text": "Low progress after 35 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 154 differing rows (124 register, 8 stack, 1 branch target, 11 operand, 3 inserted, 7 deleted; advisory).\nTarget: addiu $sp, $sp, -0x70\nCandidate: addiu $sp, $sp, -0x80\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x70 | C: addiu $sp, $sp, -0x80\ns T: sw $a0, 0x70($sp) | C: sw $a0, 0x80($sp)\ns T: sw $a1, 0x74($sp) | C: sw $a1, 0x84($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nProgress by opencode-hy4-flash-free-1: best score 1338 (revision b7d89fb99ac30327893b), down from inherited 2404. Two independent source wins, both retained in that revision: (1) add an unused `register s32 var_s5;` AFTER `register u8 *base;` \u2014 this makes IDO put base in s7 and s5/s6/s7 out pointers like the target (2404 -> 1818); (2) change `register u8 var_s0;` to `register s32 var_s0;` (1818 -> 1338). All stack-local offsets now match the target exactly (sp40 0x40, sp52 0x52, sp55 0x55..sp5B 0x5B); the only frame mismatch is `addiu $sp,$sp,-0x80` vs target `-0x70` (all incoming arg loads +0x10). Remaining ~151 diff rows are almost all t-register rotations plus one missing `bgez $v0` on the `% 4` test. Tried with NO effect: swapping var_s1/var_s0 init order, swapping arg0/arg1 in the s8 load, reassociating the temp_s4 pointer expression, swapping D_800E1F20+arg3, reassociating the base pointer expression. Worse: dummy as u8 (2404), dummy initialized (=0) or assigned (2017), dummy moved before base (3326), dummy as pointer (1818), reordering base vs temp_s5/temp_s6 (2429). Next step: find what reserves the extra 16 bytes of frame (likely an extra spilled 4-byte slot from one of the 9 `register` declarations); try making the dummy a non-register local or removing one other register declaration while keeping base in s7, then rejudge. Also try declaring func_8003F300 as returning a signed type differently to restore `bgez`.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795978414.554212,
-  "score_before": 2404,
-  "score_after": 1338,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:169eb1543576c022632714613f006b79edf0aba5f8edabe49cb7d0263db6d8de"
- },
- {
   "function": "func_8008A088",
   "text": "Progress by opencode-hy4-flash-free-1: 8107 (autopilot) -> 1645, revision 22ecb14d0bf0d3ad78ea. First 127 of 336 target instructions now match byte-for-byte. Wins, in order: replace m2c's fake `u8 sp[256]` with `u8 sp[11]` and index it directly as sp[sp24]; return `&D_80128AB0[0]` (base, NOT +0x110) on both error paths; declare locals in descending stack order sp37,sp36,sp35,sp34,sp33,sp[11],sp24,sp20,sp1C (this gives the exact -0x38 frame and exact local offsets 0x1C/0x20/0x24/0x28/0x33..0x37); delete all m2c temp_* locals and inline their increments (removes 24 bytes of frame); put increments in loop conditions (`while (++sp24 < ...)`) so stores land in branch delay slots; return directly (`return (u8*)arg0 + (sp33*0x24) + 0x110;`) instead of via var_v0/goto; swap `sp35 = ...` before `sp24 = 0` (fixes store scheduling at instruction ~74). Remaining ~158 diff rows from instruction 127 onward are almost entirely a cyclic t-register rotation: target uses t3=sp33, t8=sp37, t9=arg0, computed offset in t5; candidate uses t9=sp33, t8=sp37, t5=arg0, computed offset in t3. Also 1 extra instruction (`addu $t3,$t8,$t9` vs target `nop` around target instr 263) and a missing `nop` in the unk_11C add. Tried with NO score change: removing unused var_v0 declaration, `if (arg3)` vs `if (arg3 != 0)`. Worse: swapping sp33/sp37 or sp36/sp35 declaration order, moving sp[11] after sp24, `(sp33*9)*4` spellings, swapping sp20/sp1C, u8->s32 for sp33/sp34/sp37, `break` instead of goto (does not compile with this CFE). Compiler flags -mips2/-O2/-G 8 all much worse; current profile is correct. Next step: find the source construct that rotates IDO's t-registers from instruction 127 onward \u2014 try splitting the `ent->unk_110 = arg0 + sp33*0x24 + 0x114` assignment into an explicit pointer temporary declared at a different point, or rewriting the repeated `arg0 + sp37*0x24` address computations via one shared pointer variable, then rejudge.\n\nScore 8107 -> 1645 (revision 22ecb14d0bf0d3ad78ea); first 127/336 target instructions byte-exact. Remaining blocker is a global t-register rotation from instruction 127 onward plus one extra addu near target instr 263. See add_note for the full list of wins and failed experiments.",
   "by": "opencode-hy4-flash-free-1",
@@ -11120,14 +11111,6 @@
   "created_at": 1796492875.9195552,
   "score_before": 755,
   "score_after": 10402
- },
- {
-  "function": "func_8003ED40",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 23221 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 30252 under its own settings (the saved C: 910); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884901933",
-  "created_at": 1796492926.027095,
-  "score_before": 910,
-  "score_after": 23221
  },
  {
   "function": "func_800B1AB0",
@@ -20058,5 +20041,171 @@
   "score_before": 541,
   "score_after": 541,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4773419237bb49762a25c9a88a9bed8a2fe5ddffdd4b353847b1c5e9d6ff46e2"
+ },
+ {
+  "function": "func_8003ED40",
+  "text": "Low progress after 35 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 154 differing rows (124 register, 8 stack, 1 branch target, 11 operand, 3 inserted, 7 deleted; advisory).\nTarget: addiu $sp, $sp, -0x70\nCandidate: addiu $sp, $sp, -0x80\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x70 | C: addiu $sp, $sp, -0x80\ns T: sw $a0, 0x70($sp) | C: sw $a0, 0x80($sp)\ns T: sw $a1, 0x74($sp) | C: sw $a1, 0x84($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nProgress by opencode-hy4-flash-free-1: best score 1338 (revision b7d89fb99ac30327893b), down from inherited 2404. Two independent source wins, both retained in that revision: (1) add an unused `register s32 var_s5;` AFTER `register u8 *base;` \u2014 this makes IDO put base in s7 and s5/s6/s7 out pointers like the target (2404 -> 1818); (2) change `register u8 var_s0;` to `register s32 var_s0;` (1818 -> 1338). All stack-local offsets now match the target exactly (sp40 0x40, sp52 0x52, sp55 0x55..sp5B 0x5B); the only frame mismatch is `addiu $sp,$sp,-0x80` vs target `-0x70` (all incoming arg loads +0x10). Remaining ~151 diff rows are almost all t-register rotations plus one missing `bgez $v0` on the `% 4` test. Tried with NO effect: swapping var_s1/var_s0 init order, swapping arg0/arg1 in the s8 load, reassociating the temp_s4 pointer expression, swapping D_800E1F20+arg3, reassociating the base pointer expression. Worse: dummy as u8 (2404), dummy initialized (=0) or assigned (2017), dummy moved before base (3326), dummy as pointer (1818), reordering base vs temp_s5/temp_s6 (2429). Next step: find what reserves the extra 16 bytes of frame (likely an extra spilled 4-byte slot from one of the 9 `register` declarations); try making the dummy a non-register local or removing one other register declaration while keeping base in s7, then rejudge. Also try declaring func_8003F300 as returning a signed type differently to restore `bgez`.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795978414.554212,
+  "score_before": 2404,
+  "score_after": 1338,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:169eb1543576c022632714613f006b79edf0aba5f8edabe49cb7d0263db6d8de"
+ },
+ {
+  "function": "func_8003ED40",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 23221 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 30252 under its own settings (the saved C: 910); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796492926.027095,
+  "score_before": 910,
+  "score_after": 23221
+ },
+ {
+  "function": "func_8003ED40",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 23221 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 30252 under its own settings (the saved C: 705); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796607659.427834,
+  "score_before": 705,
+  "score_after": 23221
+ },
+ {
+  "function": "func_8003ED40",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 23221 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 30252 under its own settings (the saved C: 660); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797205191.946604,
+  "score_before": 660,
+  "score_after": 23221
+ },
+ {
+  "function": "func_8003ED40",
+  "text": "Releasing with reason: the frame-size blocker needs a deeper restructure of the saved-register set that my bounded edits did not reach. Best 660 (98.1%), revision ae0f92738b106aff1b05 (the inherited candidate, saved as best). Only blocker found: frame 0x70 in target vs 0x80 ours, with identical local offsets (sp5B at 0x5b). Target saves s0..s7 + ra (sw $s7 at 0x38 down to $s0 at 0x1c). Experiments: removing `register s32 var_s5;` shifted locals (1224, worse); adding a second var_s5 declaration in the wrong place (2402, worse). Next step: keep var_s5 used (it drives the s5 save), and find the 16-byte difference in the local area below 0x5b (placement of sp40[16] and sp52/sp55) by reading the stack rows of the best candidate with last_diff, not by changing declarations.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797301611.464355,
+  "score_before": 660,
+  "score_after": 660,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:169eb1543576c022632714613f006b79edf0aba5f8edabe49cb7d0263db6d8de"
+ },
+ {
+  "function": "func_8003ED40",
+  "text": "Released at 660 (98.1%), revision 658fdf8fa40b62fee383. Only blocker is the frame: target 0x70, ours 0x80, with the same argument-home offsets shifted by 0x10. Local offsets are otherwise identical. try_local_repairs with families stack_padding and spill_normalization had no applicable repairs. Unused `register s32 var_s5;` is still declared. Remaining register diff is downstream of the frame shift.\ntry_local_repairs families stack_padding and spill_normalization\nNo applicable variants generated; no compile run.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797328447.3790169,
+  "score_before": 660,
+  "score_after": 660,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:169eb1543576c022632714613f006b79edf0aba5f8edabe49cb7d0263db6d8de"
+ },
+ {
+  "function": "func_8003ED40",
+  "text": "Tried removing the unused `register s32 var_s5;` declaration from the saved candidate: score 1224 (worse than saved best 660). The frame changes to 0x80 with the locals shifted up by 0x10, so removing the declaration did not fix the 0x70 frame. Saved best 660 (revision ae0f92738b106aff1b05) remains. Next step: keep the saved 660 candidate and try a different local declaration order (sp5B..sp55 and sp52 as one struct-like group) to reduce the frame by 0x10.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797340084.161033,
+  "score_before": 660,
+  "score_after": 660,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:169eb1543576c022632714613f006b79edf0aba5f8edabe49cb7d0263db6d8de"
+ },
+ {
+  "function": "func_8003ED40",
+  "text": "Session haiku-5-5-4 (2026-12-16): restored saved_best revision d360bcbebad098310d42 (historical 660) but a fresh compile of it gave 1224 (frame 0x80 vs target 0x70, plus stack/register diffs). Tried removing unused `register s32 var_s5;` (1224, no help) and reordering the sp40/sp52/sp5x declarations (1224, no effect on frame). Handoff: the frame is the blocker. The target frame is 0x70 with arg homes at 0x70..0x7c and sp40 at 0x40; ours is 0x80. Next step: shrink the locals rather than reorder them, e.g. check whether sp40 needs to be s8 sp40[16] or whether a 0x10 local is spurious (the unused var_s5 is the first suspect), and verify the 660 revision ae0f92738b106aff1b05 compiles at 660 before building on it.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797417228.00725,
+  "score_before": 660,
+  "score_after": 660,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:169eb1543576c022632714613f006b79edf0aba5f8edabe49cb7d0263db6d8de"
+ },
+ {
+  "function": "func_8003ED40",
+  "text": "Not matched. Saved best is 660 (revision ae0f92738b10); recompiled this session at 660, unchanged. Why I stopped: the blocker is the frame (target 0x70, candidate 0x80, every stack slot shifted by 0x10), and the prior removal of `register s32 var_s5;` only moved it to 1224. I did not get to test the sp40[16] table size or alignment (the untested next step), so the frame cause is unresolved, not ruled out.\nrecompile of the saved best under the own profile\n660 unchanged; frame 0x80 vs target 0x70, stack slots shifted by 0x10",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797418298.6721978,
+  "score_before": 660,
+  "score_after": 660,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:169eb1543576c022632714613f006b79edf0aba5f8edabe49cb7d0263db6d8de"
+ },
+ {
+  "function": "func_8003ED40",
+  "text": "Not matched. Best measured this session: 1108 (revision 0fa05b33275222cfd288: sp40[12] instead of sp40[16]); saved best remains 660 (d360bcbebad098310d42). Frame is 0x80 vs target 0x70 in both sp40 sizes, so the array size is not the frame cause. Removing unused var_s5 gave 1224 earlier. try_local_repairs on 0fa05b3: goto shared return 1513, swapped `== 7`/`!= 7` branch 2208, arg3*0x4B0 as (arg3*75)<<4 1278; none beat 1108. Next step: find what makes the target frame 0x70 (fewer saved registers or a smaller local set, e.g. collapse sp55/sp56-sp58 into fewer u8 locals), and check the stack_padding family.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797419287.45461,
+  "score_before": 660,
+  "score_after": 660,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:169eb1543576c022632714613f006b79edf0aba5f8edabe49cb7d0263db6d8de"
+ },
+ {
+  "function": "func_8003ED40",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No new measurement this session; I released without a compile. Saved best 660 is unchanged. The blocker from the previous handoff still stands: the candidate frame is 0x80 against the target's 0x70, with every stack slot shifted by 0x10. Untested next step: check whether `sp40[16]` should be a different size or alignment, and whether the `sp5B..sp55` byte locals are packed differently, before touching the register allocation.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797700849.744464,
+  "score_before": 660,
+  "score_after": 660
+ },
+ {
+  "function": "func_8003ED40",
+  "text": "Not matched. Saved best 660 (d360bcbebad098310d42) remains best. Measured this session: dca8ccc2d9ed19bc14d5 (unused var_s5 renamed var_s7) = 660, same 0x80 frame; moving `s16 sp52` ahead of sp40 (7ddd9ba...) = compile error due to duplicate declaration; moving it to top before the byte locals (d53ae26...) = 776, worse. Target locals: sp52 at 0x52, sp5B/sp5A/sp59 at 0x5b/0x5a/0x59, saves s0-s7 at 0x1C..0x38, arg spills at 0x70. Candidate frame is 0x80 in every variant, so the 16-byte excess is not explained by local order or sp40 size (sp40[12] was 1108). Next step: study which slot IDO reserves in 0x3c..0x51 of the target (the gap between saves and sp52) before any register tuning.\nmoved s16 sp52 declaration to the top of the byte locals, dropping it before sp40\nscore 776, worse than 660; target sp52 is at 0x52 but candidate places it at 0x54/0x5a",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797707352.9732742,
+  "score_before": 660,
+  "score_after": 660,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:169eb1543576c022632714613f006b79edf0aba5f8edabe49cb7d0263db6d8de"
+ },
+ {
+  "function": "func_8003ED40",
+  "text": "Not matched. Saved best 660 re-verified (revision ae0f92738b106aff1b05 compiled this session, also 660). Local repairs this session (shared-return goto 1065, branch-sense flip 1905, base mul-shift 840) all scored worse. Open blocker: candidate frame is 0x80 vs target 0x70, so every stack slot is shifted by 0x10; the register/order differences follow from it. Untested next step: find which 16-byte local is extra (sp40[16] is the likely one) and whether it overlaps the byte locals; fix the frame size before any register work.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797708347.730111,
+  "score_before": 660,
+  "score_after": 660,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:169eb1543576c022632714613f006b79edf0aba5f8edabe49cb7d0263db6d8de"
+ },
+ {
+  "function": "func_8003ED40",
+  "text": "No improvement; saved best stays 660 (rev d360bcbebad098310d42). Compiled a nested sp40[4][4] variant (revision 81995403930b7e600853): still 660 with identical instruction diff, so sp40 is not the extra 16 bytes. try_local_repairs on the saved revision: shared-return goto 1065, branch-sense flip 1905, (unsigned char) narrowing of var_s0 660 (no change). Frame is the open blocker: candidate 0x80, target 0x70, every stack slot offset by 0x10. Target stack locals: sp52 at 0x52, sp5B/sp5A/sp59 at 0x5b/0x5a/0x59; saves s0-s7 at 0x1C..0x38. Next step: test the extra 16 bytes by removing the `register u8 *base` and `register s32 var_s5` declarations (unused temps may be reserving stack), and by checking whether temp_s5/temp_s6 need to be non-register; do not change the sp40 shape again.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797771289.932381,
+  "score_before": 660,
+  "score_after": 660,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:169eb1543576c022632714613f006b79edf0aba5f8edabe49cb7d0263db6d8de"
+ },
+ {
+  "function": "func_8003ED40",
+  "text": "Fresh draft compiled once under the claim profile (-O1): 1224, worse than the saved best 660, so not adopted. Earlier sessions also tried a nested sp40[4][4] and local repairs.\nSaved best 660 still stands. Frame is 0x80 in the draft against the target's 0x70, so every stack slot is shifted by 0x10. Releasing now because this needs a local-lifetime change, and the low-effort session cannot carry that through.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797776910.550595,
+  "score_before": 660,
+  "score_after": 660,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:169eb1543576c022632714613f006b79edf0aba5f8edabe49cb7d0263db6d8de"
+ },
+ {
+  "function": "func_8003ED40",
+  "text": "claude-haiku-5-5-3: not matched; cannot get closer in this session. Saved best stays 660 (revision d360bcbebad098310d42). The `u8 sp40[16]` change (revision 4e67fe17fbf65dbe252d) scored 805, worse, so it was not kept. The frame is 0x80 against the target's 0x70 and every stack slot is 0x10 high. The 16-byte excess needs a local-lifetime change that this session did not reach. Next step: find which local the target does not keep on the stack (compare the sb/lbu slots sp5B/sp5A/sp59 with the sp40 buffer), then re-measure the frame before any register tuning.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797777901.419977,
+  "score_before": 660,
+  "score_after": 660,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:169eb1543576c022632714613f006b79edf0aba5f8edabe49cb7d0263db6d8de"
+ },
+ {
+  "function": "func_8003ED40",
+  "text": "Not matched; cannot get closer in this session. Saved best 660 (rev d360bcbebad098310d42) stands. Probe result: sp40[16]->sp40[8] gives frame 0x78 but scores 776, so sp40's size drives the frame but the remaining 8 bytes come from other locals. Next step: find which u8 sp5x/sp55-sp57 local can share a slot or be made a register (lifetime change), targeting frame 0x70, then fix the lui/lw D_800E1F20 order and the lbu 0x7f/0x87 slot swap.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797881153.139305,
+  "score_before": 660,
+  "score_after": 660,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:169eb1543576c022632714613f006b79edf0aba5f8edabe49cb7d0263db6d8de"
+ },
+ {
+  "function": "func_8003ED40",
+  "text": "claude-haiku-5-5-3: compiled saved best d360bcbebad098310d42 and one probe: adding `s32 sp_pad[1];` (rev c47d31f0c329e06fac68) scored 1224, worse than saved 660. Frame is 0x88 in the probe vs target 0x70, so padding adds frame rather than removing it. The saved best's excess is 16 bytes of locals (sp40[16] plus the u8 sp55-sp5B and sp52 group). Next step: shrink sp40 to a u8 array sized to what the block actually uses, or move sp52 into a register, and re-measure the frame before any other edit. Do not add padding.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797893162.897867,
+  "score_before": 660,
+  "score_after": 660,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:169eb1543576c022632714613f006b79edf0aba5f8edabe49cb7d0263db6d8de"
+ },
+ {
+  "function": "func_8003ED40",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best 660 (rev d360bcbebad098310d42) stands after 33 trials in total. Frame is 0x88 in the probes vs target 0x70; sp40[16]->sp40[8] gives frame 0x78 but scores 776. Next step: find which u8 local (sp55-sp5B, sp52) can share a slot or become a register, targeting frame 0x70 before touching the lui/lw D_800E1F20 order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797894543.030671,
+  "score_before": 660,
+  "score_after": 660
  }
 ]
