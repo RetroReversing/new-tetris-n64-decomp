@@ -113498,6 +113498,92 @@
    "vram": 2148282112,
    "unit": "local_source_12884903468",
    "mode": "rom"
+  },
+  "func_800BF6C0": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "83fff25e82181a6993f28c91b9eeb8430396838b"
+   },
+   "symbols_sha256": "5f17e266dd65383bdd9571e95184ce62d631e47cb180780b102d701696718101",
+   "recorded_at": 1797953147.2438662,
+   "attempt_id": 12884957124,
+   "source_sha256": "2c13c360eaeec5e01ce79d06839ddd1e0f2ace7cd3323c2af62abfb6742e561b",
+   "header_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa",
+   "context_version": 486,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "37a81152e50ee780a690732116de67687192d4b6b15e0dc9a5b58ab372286d9c",
+    "install_sha256": "5ea70e77f87b16375b5cc08c3b0626a0d784a6402fe28fe15af1e7ae2dbb8723",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips2",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "83fff25e82181a6993f28c91b9eeb8430396838b",
+     "game_code": "NRIE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Volumes/Data/Toolchains/decompnet/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_12884903432",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa"
+   },
+   "target_sha256": "c816933b80a0350a71c28ce322e697be6a29e31a255eb1fa14ccf56fca5540be",
+   "relocations_sha256": "8c9b3b805196de02e79c9f7b0586b7f89351cecb6a2dc74199dfa7d74905266b",
+   "vram": 2148267712,
+   "unit": "local_source_12884903432",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -114820,7 +114906,8 @@
   "72105bdedb1b44c05c87736a1fa71fb44476917486706274b97d066075166727": "typedef struct {\n    s32 status;\n    void *queue;\n    s32 channel;\n    u8 pad0C[0x44];\n    s32 dir_size;\n    s32 inode_table;\n    s32 minode_table;\n    s32 dir_table;\n} Pfs;\n\ntypedef struct {\n    u32 game_code;\n    u16 company_code;\n    u16 start_page;\n    u8 status;\n    s8 reserved;\n    u16 data_sum;\n    u8 ext_name[4];\n    u8 game_name[16];\n} DirEntry;\n\ns32 __osCheckId(Pfs *);\ns32 __osContRamRead(void *, s32, u16, u8 *);\n\ns32 func_800B4EE0(Pfs *pfs, u16 arg1, u32 arg2, u8 *arg3, u8 *arg4, s32 *arg5) {\n    s32 j;\n    s32 i;\n    DirEntry dir;\n    s32 ret;\n    s32 fail;\n\n    if (!(pfs->status & 1)) return 5;\n    ret = __osCheckId(pfs);\n    if (ret != 0) return ret;\n    for (j = 0; j < pfs->dir_size; j++) {\n        ret = __osContRamRead(pfs->queue, pfs->channel, pfs->dir_table + j, (u8 *)&dir);\n        if (ret != 0) return ret;\n        if ((dir.company_code == arg1) && (dir.game_code == arg2)) {\n            fail = 0;\n            if (arg3 != NULL) {\n                for (i = 0; i < 16; i++) {\n                    if (dir.game_name[i] != arg3[i]) {\n                        fail = 1;\n                        break;\n                    }\n                }\n            }\n            if ((arg4 != NULL) && (fail == 0)) {\n                for (i = 0; i < 4; i++) {\n                    if (dir.ext_name[i] != arg4[i]) {\n                        fail = 1;\n                        break;\n                    }\n                }\n            }\n            if (fail == 0) {\n                *arg5 = j;\n                return ret;\n            }\n        }\n    }\n    *arg5 = -1;\n    return 5;\n}\n",
   "d2cdd66826c23317cb68a03f3d83350eb282f944ac4ff729cec97f5c9f8f24a9": "f32 func_800B110C(f32);\n\ntypedef struct {\n    f32 h;\n    f32 s;\n    f32 l;\n    f32 a;\n} Hsl;\n\ntypedef struct {\n    f32 r;\n    f32 g;\n    f32 b;\n    f32 a;\n} Rgb;\n\nvoid func_800B11C4(Hsl *a, Rgb *b) {\n    f32 h;\n    f32 m;\n    f32 e;\n    f32 z;\n    f32 y;\n    f32 x;\n\n    h = a->h * 3.0;\n    while (h > 3.0) {\n        h -= 3.0;\n    }\n    while (h < 0.0) {\n        h += 3.0;\n    }\n    x = func_800B110C(h) + func_800B110C(h - 3.0);\n    y = func_800B110C(h - 1.0);\n    z = func_800B110C(h - 2.0);\n    h = a->s;\n    if (h <= 0.5) {\n        h = h * (2.0 * a->l);\n        b->r = x * h;\n        b->g = y * h;\n        b->b = z * h;\n    } else {\n        e = 2.0 * (a->s - 0.5);\n        h = (1.0 - e) * a->l;\n        b->r = x * h + e;\n        b->g = y * h + e;\n        b->b = z * h + e;\n    }\n    b->a = a->a;\n}\n",
   "f344fd5392426eb2558ac78ec9fa545cdac24c99339ccf11ed8bf5c39f4d7891": "typedef union {\n    struct {\n        u8 bank;\n        u8 page;\n    } inode_t;\n    u16 ipage;\n} PakInodeUnit;\n\ntypedef struct {\n    PakInodeUnit inode_page[128];\n} PakInode;\n\ntypedef struct {\n    PakInode inode;\n    u8 bank;\n    u8 map[256];\n} PakInodeCache;\n\ntypedef struct {\n    u8 pad0[0x60];\n    s32 inode_start_page;\n    u8 banks;\n    u8 activebank;\n} PakPfs;\n\ns32 __osPfsRWInode(PakPfs *, PakInode *, u8, u8);\n\ns32 func_800BD668(PakPfs *pfs, PakInodeCache *cache) {\n    s32 i;\n    s32 n;\n    s32 offset;\n    u8 bank;\n    PakInodeUnit tpage;\n    PakInode tmp_inode;\n    s32 ret;\n\n    for (i = 0; i < 256; i++) {\n        cache->map[i] = 0;\n    }\n    cache->bank = 255;\n    for (bank = 0; bank < pfs->banks; bank++) {\n        if (bank > 0) {\n            offset = 1;\n        } else {\n            offset = pfs->inode_start_page;\n        }\n        ret = __osPfsRWInode(pfs, &tmp_inode, 0, bank);\n        if (ret != 0 && ret != 3) {\n            return ret;\n        }\n        for (i = offset; i < 128; i++) {\n            tpage = tmp_inode.inode_page[i];\n            if (tpage.ipage >= pfs->inode_start_page && tpage.inode_t.bank != bank) {\n                n = tpage.inode_t.page / 4 + (tpage.inode_t.bank % 8) * 32;\n                cache->map[n] |= 1 << (bank % 8);\n            }\n        }\n    }\n    return 0;\n}\n",
-  "f6458e962425459b24f203a223df0b9ec2919febc6a0a626b7f03629af4d7ed7": "\ntypedef struct PiHandleRec {\n    struct PiHandleRec *next;\n    volatile u8 type;\n    u8 latency;\n    u8 pageSize;\n    u8 relDuration;\n    u8 pulse;\n    u8 domain;\n    u32 baseAddress;\n} PiHandleRec;\n\nextern PiHandleRec *D_800DA780[2];\n\n#define IO_READ(addr) (*(volatile u32 *) (addr))\n#define IO_WRITE(addr, data) (*(volatile u32 *) (addr) = (u32) (data))\n#define UPDATE_REG(reg, var) if (cHandle->var != pihandle->var) IO_WRITE(reg, pihandle->var);\n\ns32 func_800C2F00(PiHandleRec *pihandle, u32 devAddr, u32 *data) {\n    register u32 stat;\n    register u32 domain;\n\n    stat = IO_READ(0xA4600010);\n    while (stat & 3) stat = IO_READ(0xA4600010);\n    domain = pihandle->domain;\n    if (D_800DA780[domain]->type != pihandle->type) {\n        PiHandleRec *cHandle = D_800DA780[domain];\n        if (domain == 0) {\n            UPDATE_REG(0xA4600014, latency);\n            UPDATE_REG(0xA460001C, pageSize);\n            UPDATE_REG(0xA4600020, relDuration);\n            UPDATE_REG(0xA4600018, pulse);\n        } else {\n            UPDATE_REG(0xA4600024, latency);\n            UPDATE_REG(0xA460002C, pageSize);\n            UPDATE_REG(0xA4600030, relDuration);\n            UPDATE_REG(0xA4600028, pulse);\n        }\n        cHandle->type = pihandle->type;\n        cHandle->latency = pihandle->latency;\n        cHandle->pageSize = pihandle->pageSize;\n        cHandle->relDuration = pihandle->relDuration;\n        cHandle->pulse = pihandle->pulse;\n    }\n    *data = IO_READ(pihandle->baseAddress | devAddr | 0xA0000000);\n    return 0;\n}\n\n"
+  "f6458e962425459b24f203a223df0b9ec2919febc6a0a626b7f03629af4d7ed7": "\ntypedef struct PiHandleRec {\n    struct PiHandleRec *next;\n    volatile u8 type;\n    u8 latency;\n    u8 pageSize;\n    u8 relDuration;\n    u8 pulse;\n    u8 domain;\n    u32 baseAddress;\n} PiHandleRec;\n\nextern PiHandleRec *D_800DA780[2];\n\n#define IO_READ(addr) (*(volatile u32 *) (addr))\n#define IO_WRITE(addr, data) (*(volatile u32 *) (addr) = (u32) (data))\n#define UPDATE_REG(reg, var) if (cHandle->var != pihandle->var) IO_WRITE(reg, pihandle->var);\n\ns32 func_800C2F00(PiHandleRec *pihandle, u32 devAddr, u32 *data) {\n    register u32 stat;\n    register u32 domain;\n\n    stat = IO_READ(0xA4600010);\n    while (stat & 3) stat = IO_READ(0xA4600010);\n    domain = pihandle->domain;\n    if (D_800DA780[domain]->type != pihandle->type) {\n        PiHandleRec *cHandle = D_800DA780[domain];\n        if (domain == 0) {\n            UPDATE_REG(0xA4600014, latency);\n            UPDATE_REG(0xA460001C, pageSize);\n            UPDATE_REG(0xA4600020, relDuration);\n            UPDATE_REG(0xA4600018, pulse);\n        } else {\n            UPDATE_REG(0xA4600024, latency);\n            UPDATE_REG(0xA460002C, pageSize);\n            UPDATE_REG(0xA4600030, relDuration);\n            UPDATE_REG(0xA4600028, pulse);\n        }\n        cHandle->type = pihandle->type;\n        cHandle->latency = pihandle->latency;\n        cHandle->pageSize = pihandle->pageSize;\n        cHandle->relDuration = pihandle->relDuration;\n        cHandle->pulse = pihandle->pulse;\n    }\n    *data = IO_READ(pihandle->baseAddress | devAddr | 0xA0000000);\n    return 0;\n}\n\n",
+  "2c13c360eaeec5e01ce79d06839ddd1e0f2ace7cd3323c2af62abfb6742e561b": "\ntypedef struct PiHandleRec {\n    struct PiHandleRec *next;\n    volatile u8 type;\n    u8 latency;\n    u8 pageSize;\n    u8 relDuration;\n    u8 pulse;\n    u8 domain;\n    u32 baseAddress;\n} PiHandleRec;\n\nextern PiHandleRec *D_800DA780[2];\n\n#define IO_READ(addr) (*(volatile u32 *) (addr))\n#define IO_WRITE(addr, data) (*(volatile u32 *) (addr) = (u32) (data))\n#define UPDATE_REG(reg, var) if (cHandle->var != pihandle->var) IO_WRITE(reg, pihandle->var);\n\nextern u32 osVirtualToPhysical(void *);\n\ns32 func_800BF6C0(PiHandleRec *pihandle, s32 direction, u32 devAddr, void *dramAddr, u32 size) {\n    register u32 stat;\n    register u32 domain;\n\n    stat = IO_READ(0xA4600010);\n    while (stat & 3) stat = IO_READ(0xA4600010);\n    domain = pihandle->domain;\n    if (D_800DA780[domain]->type != pihandle->type) {\n        PiHandleRec *cHandle = D_800DA780[domain];\n        if (domain == 0) {\n            UPDATE_REG(0xA4600014, latency);\n            UPDATE_REG(0xA460001C, pageSize);\n            UPDATE_REG(0xA4600020, relDuration);\n            UPDATE_REG(0xA4600018, pulse);\n        } else {\n            UPDATE_REG(0xA4600024, latency);\n            UPDATE_REG(0xA460002C, pageSize);\n            UPDATE_REG(0xA4600030, relDuration);\n            UPDATE_REG(0xA4600028, pulse);\n        }\n        cHandle->type = pihandle->type;\n        cHandle->latency = pihandle->latency;\n        cHandle->pageSize = pihandle->pageSize;\n        cHandle->relDuration = pihandle->relDuration;\n        cHandle->pulse = pihandle->pulse;\n    }\n    IO_WRITE(0xA4600000, osVirtualToPhysical(dramAddr));\n    IO_WRITE(0xA4600004, (pihandle->baseAddress | devAddr) & 0x1FFFFFFF);\n    switch (direction) {\n    case 0:\n        IO_WRITE(0xA460000C, size - 1);\n        break;\n    case 1:\n        IO_WRITE(0xA4600008, size - 1);\n        break;\n    default:\n        return -1;\n    }\n    return 0;\n}\n\n"
  },
  "headers": {
   "3213dd259bd854e8eb284193b287a40631e9c629859488795d49588082380d8b": "/* context.h for NEWTETRIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
