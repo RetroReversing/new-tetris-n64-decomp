@@ -7640,15 +7640,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:d55de6722af647d322d97b8ae3b3ec0ed983080e2e56cfcd2a0a0f368c048e33"
  },
  {
-  "function": "func_800B2D60",
-  "text": "Semantics reconstructed: m2c draft's second sample wrongly used (f64)clamped v; target uses loop counter k=j+2 divided by 16. Draft's `unset_f17` is double literal 1.0. Saved-best C (21995, revision c3d697ee5d41eb5e809f) fixes both and matches all end-of-function data stores. Remaining blocker: target's two double->int conversions use IDO's long checked sequence (cfc1/ctc1 cvt.w.d, andi 0x78, 2^31 adjustment, saturate -1); ours emits the short rounding-mode sequence. Target keeps D_800E1450 in fs2 and p in v1 with sb in delay slots; ours recomputes &D_8012CB80 18 times and spills scale. Tried and worse: plain float locals + do/while (23145), (u32) cast (23060), f64 prod temporary (22251); -O1/-O2/-O3 -mips2, -O0/-O3 -mips1, ido-7.1 -O1 all <=14172 diagnostic, no match.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795940028.8084202,
-  "score_before": 21995,
-  "score_after": 21995,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:d92bfe2d5b0beb6e513ad7592a2f2f9230633a1b9156231a9271400a231b9a30"
- },
- {
   "function": "func_80080B50",
   "text": "Matched. m2c's `volatile unsigned short temp_t1` and the temp_t5/temp_t8 locals caused stack spills (frame -0x48 instead of -0x40). Fix: drop those locals entirely (use the globals directly, e.g. `D_80120218 = D_80120218 - 1; if (D_80120218 == 0 ...)`, `D_800D32CC = D_800D32CC + 1; if (D_800D32CC == 1)`) and let IDO CSE the updated value into a register. Score 822 -> 385 -> 0.",
   "by": "opencode-hy4-flash-free-1",
@@ -8977,14 +8968,6 @@
   "score_after": 650
  },
  {
-  "function": "func_800B2D60",
-  "text": "Profile probe: this saved C scores 12492 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (106 functions of this project were built with it), 21995 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796107913.2985952,
-  "score_before": 21995,
-  "score_after": 12492
- },
- {
   "function": "func_800BC720",
   "text": "Profile probe: this saved C scores 4342 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 35854 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -8999,14 +8982,6 @@
   "created_at": 1796492864.4997618,
   "score_before": 700,
   "score_after": 200
- },
- {
-  "function": "func_800B2D60",
-  "text": "Profile probe: this saved C scores 12477 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (106 functions of this project were built with it), 18840 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884903211",
-  "created_at": 1796493349.024362,
-  "score_before": 18840,
-  "score_after": 12477
  },
  {
   "function": "func_800A6E48",
@@ -40944,5 +40919,258 @@
   "created_at": 1797943740.526459,
   "score_before": 18707,
   "score_after": 11116
+ },
+ {
+  "function": "func_800B2D60",
+  "text": "Semantics reconstructed: m2c draft's second sample wrongly used (f64)clamped v; target uses loop counter k=j+2 divided by 16. Draft's `unset_f17` is double literal 1.0. Saved-best C (21995, revision c3d697ee5d41eb5e809f) fixes both and matches all end-of-function data stores. Remaining blocker: target's two double->int conversions use IDO's long checked sequence (cfc1/ctc1 cvt.w.d, andi 0x78, 2^31 adjustment, saturate -1); ours emits the short rounding-mode sequence. Target keeps D_800E1450 in fs2 and p in v1 with sb in delay slots; ours recomputes &D_8012CB80 18 times and spills scale. Tried and worse: plain float locals + do/while (23145), (u32) cast (23060), f64 prod temporary (22251); -O1/-O2/-O3 -mips2, -O0/-O3 -mips1, ido-7.1 -O1 all <=14172 diagnostic, no match.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795940028.8084202,
+  "score_before": 21995,
+  "score_after": 21995,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:d92bfe2d5b0beb6e513ad7592a2f2f9230633a1b9156231a9271400a231b9a30"
+ },
+ {
+  "function": "func_800B2D60",
+  "text": "Profile probe: this saved C scores 12492 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (106 functions of this project were built with it), 21995 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796107913.2985952,
+  "score_before": 21995,
+  "score_after": 12492
+ },
+ {
+  "function": "func_800B2D60",
+  "text": "Profile probe: this saved C scores 12477 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (106 functions of this project were built with it), 18840 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796493349.024362,
+  "score_before": 18840,
+  "score_after": 12477
+ },
+ {
+  "function": "func_800B2D60",
+  "text": "Profile probe: this saved C scores 12477 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (107 functions of this project were built with it), 18840 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796605762.200338,
+  "score_before": 18840,
+  "score_after": 12477
+ },
+ {
+  "function": "func_800B2D60",
+  "text": "Profile probe: this saved C scores 11692 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (111 functions of this project were built with it), 18810 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797253577.33109,
+  "score_before": 18810,
+  "score_after": 11692
+ },
+ {
+  "function": "func_800B2D60",
+  "text": "No match. Under ido-5.3 -O2 -mips3 (probe profile), best is 10590 (42%): register f64 scale = D_800E1450 plus register f32 div = 16.0f as divisor. Volatile divisor is worse (15837). Default profile best still 18800. Next: start from that variant, fix prologue order (target loads D_800E1450 into $f24 first, then 0x4180 into $f18), and permute the divide/multiply temporaries. Do not use volatile.\nregister f64 scale and register f32 div locals under -O2 -mips3 probe profile, plus volatile divisor and loop-body load variants\nbest 10590 (42.1%) under probe profile; no match",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797300475.125029,
+  "score_before": 21845,
+  "score_after": 21845,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d92bfe2d5b0beb6e513ad7592a2f2f9230633a1b9156231a9271400a231b9a30"
+ },
+ {
+  "function": "func_800B2D60",
+  "text": "Profile probe: this saved C scores 10590 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (111 functions of this project were built with it), 18800 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797301222.5076602,
+  "score_before": 18800,
+  "score_after": 10590
+ },
+ {
+  "function": "func_800B2D60",
+  "text": "One compile (rewritten candidate with D_800E1450 as the f64 scale in a while-loop form): 18955, worse than saved best 18800, 0% match. Target has a 0x20 frame, saves $f20/$f22/$f24 and loads D_800E1450 into $f24 first (ldc1), then 0x4180 into $f18/$f10. My draft has no saved FP registers and loads D_8012CB80 first. Next step: keep the 18800 saved best, write the table loop as the for-loop form with the f64 scale in a register local, and only then fix the prologue order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797327973.487886,
+  "score_before": 21845,
+  "score_after": 18955,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d92bfe2d5b0beb6e513ad7592a2f2f9230633a1b9156231a9271400a231b9a30"
+ },
+ {
+  "function": "func_800B2D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session. try_compiler with the saved -O2 -mips3 -32 C scored 10590 (42.1%). Changing the float-to-int casts from (s8)(s32)(...) to (s8)(u32)(...) scored 12120, worse. The target has a cfc1/ctc1 FCSR-save conversion sequence (about 6 each), and it loads D_800E1450 into $f24 before the 0x4180 constant. The frame is 0x20 with $f20/$f22/$f24 saved. Next step: keep the 10590 C, try the (u32) cast only on the f32 value before the f64 multiply (the cfc1 idiom comes from that cast), and write the table loop so D_800E1450 is loaded first.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797337404.44181,
+  "score_before": 18800,
+  "score_after": 18800
+ },
+ {
+  "function": "func_800B2D60",
+  "text": "Saved best 18745 (0%) under own profile; 10250 (44%) under ido-5.3 -O2 -mips3 -32. (s8)(u32) casts worse (11910). Missing: FCSR-save float-to-int sequence and early ldc1 of D_800E1450 into $f24. Next: under -O2 -mips3 try casting the float product (not the double) to (s32); then start the scale load into $f24 before the 0x4180 constant.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797385625.052563,
+  "score_before": 18955,
+  "score_after": 18745,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d92bfe2d5b0beb6e513ad7592a2f2f9230633a1b9156231a9271400a231b9a30"
+ },
+ {
+  "function": "func_800B2D60",
+  "text": "Not matched. Under -O2 -mips3 the variable-div form (div = 16.0f; (f32)i / div) fixes the div.s vs mul-by-reciprocal mismatch, scoring 10250 (best -O2 result). A (s8)(u32) cast was worse (11910). The target's 6 cfc1/ctc1 FCSR-save conversion blocks are missing in every -O2 variant. The project profile (-O1 -mips1) is what produces cvt.w.d with FCSR save, so the own-profile form is the right base. The current candidate (92e565, score 22161) is worse than the saved best 18745; start from saved best. Scale load (ldc1 D_800E1450 into $f24 before the 0x4180 constant) is still wrong. Next step: under own profile, keep the variable-div form and try hoisting `scale = D_800E1450;` into a double local loaded before the div constant.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797386574.467896,
+  "score_before": 18745,
+  "score_after": 18745,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d92bfe2d5b0beb6e513ad7592a2f2f9230633a1b9156231a9271400a231b9a30"
+ },
+ {
+  "function": "func_800B2D60",
+  "text": "Not matched. Under the own profile (-O1 -mips1) the best is still the saved 18745. Two variants this session: register f64 scale gives 22541; plain f64 scale gives 22056. Both differ at the first load: the target has `ldc1 $f24, %lo(D_800E1450)($at)` with a `sdc1 $f24,0x18($sp)` save, while the candidate splits the double into two lwc1 loads. The target also uses a 0x20-byte frame, with the `lui $at,0x4180` constant after the scale load. Next step: try a local keeping scale as a double that is only read inside the inner loop (so IDO schedules ldc1 before the loops), or write the div as a float constant instead of a variable.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797387505.368971,
+  "score_before": 18745,
+  "score_after": 18745,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d92bfe2d5b0beb6e513ad7592a2f2f9230633a1b9156231a9271400a231b9a30"
+ },
+ {
+  "function": "func_800B2D60",
+  "text": "Not matched. Saved best under own profile (-O1 -mips1) is 18745 (candidate d60d5bc30569f79acd1d). Tried this session: a register f64 local `scale = D_800E1450;` assigned before the loops, giving 21366 (worse; it emits per-iteration lwc1 pairs from D_800E1450 and drops the 0x20 frame). Target has a 0x20 frame with `ldc1 $f24, %lo(D_800E1450)` hoisted to the top, saved via `sdc1 $f24,0x18($sp)`, and 4 cfc1/ctc1 FCSR-save f64->s32 conversion blocks; no candidate here reproduces the hoisting. The -O2 -mips3 profile (best 10250) lacks the FCSR blocks, so it is not the right profile. Next step: restore saved_best and look at why the target keeps the f64 constant in $f24 across the whole function (likely a second use of D_800E1450 or a scale variable declared before the outer loop), rather than tuning registers.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797416596.408325,
+  "score_before": 18745,
+  "score_after": 18745,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d92bfe2d5b0beb6e513ad7592a2f2f9230633a1b9156231a9271400a231b9a30"
+ },
+ {
+  "function": "func_800B2D60",
+  "text": "Stalled, not matched. Own-profile best 18745 (revision 9a1580d62458df925c50); the rewrite I compiled this session scored 18745 too, no improvement. Target keeps the scale double in $f24 (ldc1 hoisted to the top, sdc1 save, 0x20 frame); ours reloads D_800E1450 per use as lwc1 pairs. Register-scale variants scored 21366/22541/22056, worse. Why it stalls: the loop structure (inner loop with two stores per iteration, clamp branch) is right but the double-load hoisting and the 0x20 frame need a different source shape I did not find. Next step: test the scale as a local double initialized before the loop under ido-5.3 -O1 -mips1 with the clamp written as a separate if; if still stuck, consider the -O2 -mips3 profile (saved 10250).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797417538.85151,
+  "score_before": 18745,
+  "score_after": 18745,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d92bfe2d5b0beb6e513ad7592a2f2f9230633a1b9156231a9271400a231b9a30"
+ },
+ {
+  "function": "func_800B2D60",
+  "text": "Not matched. Tried this session under own profile (-O1 -mips1): (u32) casts 22316; explicit f32 temp then (s32) cast 23446 (both worse than saved best 18745, which stays the start point). Under -O2 -mips3 the (s32) cast gives 10250 and (u32) gives 11910 (dsll/dmfc1 64-bit path, wrong). The target's cfc1/ctc1 x6 + cvt.w.d x4 FCSR-save conversion is still not reproduced, and the scale ldc1 hoisted to top with 0x20 frame is not reproduced. Next step: restore saved_best and find which conversion idiom gives cfc1/ctc1 under -O1 -mips1 (try compiler_experiments on the cast form), before touching the frame.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797418479.936295,
+  "score_before": 18745,
+  "score_after": 18745,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d92bfe2d5b0beb6e513ad7592a2f2f9230633a1b9156231a9271400a231b9a30"
+ },
+ {
+  "function": "func_800B2D60",
+  "text": "Profile probe: this saved C scores 10245 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (113 functions of this project were built with it), 18745 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797588100.066775,
+  "score_before": 18745,
+  "score_after": 10245
+ },
+ {
+  "function": "func_800B2D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Re-ran the 10245 candidate (the register-declared version) under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: score 10245 (44.0%), so the profile lead is confirmed but still not exact. Remaining diff: the target's float-to-int conversion is the FCSR-save form (cfc1/ctc1 x6, cvt.w.d x4, addiu $t7,$zero,1 x4), while ours emits trunc.w.d x2 and an sb with $t7. The target also hoists the scale ldc1 to the top and uses a different register set (lui $a2/$v0 swap). Under the function's own -O1 -mips1 profile, (u32) casts scored 22316 and an f32 temp scored 23446, both worse than the saved 18745. Next step: try (u32)(f64) casts for the two (s8)(s32)((f64)v*scale) stores under the -O2 -mips3 profile and the ldc1-hoisted scale, then compare the cfc1/ctc1 count.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797699956.235636,
+  "score_before": 18745,
+  "score_after": 18745
+ },
+ {
+  "function": "func_800B2D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best judged under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: score 2375 (87.0%). That is the first candidate with 'register f64 scale = D_800E1450' and (s8)(u32)((f64)v*scale) casts. Under -O2 -mips3 -32 the same source scores 11905 (u32 cast takes the 64-bit trunc.l path). Using D_800E1450 directly in the loop (no scale local) scores 3127: the target keeps scale in $f24, loaded once before the loop. Remaining diffs at 2375 are regalloc of the loop locals (a0/a1/a2 vs a1/a2/a3) and the tail stores: the target writes sb $t7,-1($v1) and sw to 0x10/0x14($v1), not ($v1)/(s8 stores).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797705653.281274,
+  "score_before": 18745,
+  "score_after": 18745
+ },
+ {
+  "function": "func_800B2D60",
+  "text": "Not matched. Best measured under the function's own profile (ido-5.3 -O1): 18745 (saved candidate, revision d60d5bc30569f79acd1d). Under -O2 -mips2 the register-scale variant scores 2375 (87.0%); moving the D_800D91A0 stores after the loop gives 2380 (87.0%); the version with a local scale declared as register f64 and the byte loop rewritten scores 21376 under the function's profile and is worse. Remaining diffs under -O2 -mips2: the target loads D_800E1450 with a single ldc1 before the sdc1 saves; the candidate uses lwc1 pairs, so the scale is not being held as an f64 register. The target also keeps the byte pointer in $v1 and the table base in $v0 with lui/addiu of D_8012CB80, while the candidate loads it into $a0/$a2. The tail stores to D_800D91A0 (sb/sw at -1($v1), 0x10($v1), 0x14($v1)) are still missing. Next step: keep the scale as a plain global f64 read (not copied to a local) and check whether the first ldc1 comes from the scale multiply, before changing the loop.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797706583.547235,
+  "score_before": 18745,
+  "score_after": 18745,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d92bfe2d5b0beb6e513ad7592a2f2f9230633a1b9156231a9271400a231b9a30"
+ },
+ {
+  "function": "func_800B2D60",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 13037 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), the saved C scores 18745 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797737784.560711,
+  "score_before": 18745,
+  "score_after": 13037
+ },
+ {
+  "function": "func_800B2D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. The -O2 -mips2 ido-5.3 variant (register scale = D_800E1450, register div = 16.0f, nested for loop with j/k) scores 2375 (87.0%) in this profile. Remaining diff is almost entirely register allocation plus the position of the D_800E1450 load: the target loads it late (lui $at,%hi(D_800E1450) ; ldc1 $f24 after the div setup), ours loads it first. The table pointer uses $v0 in the target and $a2 in ours, and the 0x3ff0/0x4180 constants land in different FP registers. Next step: under -O2 -mips2, move `scale = D_800E1450;` down to just before the first loop, and try declaring p as `register u8 *` so the store base lands in $v1. Not tried: O3 profile probe from the draft (13037) \u2014 the saved C is under O1 and scores 18745 there.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797770158.88707,
+  "score_before": 18745,
+  "score_after": 18745
+ },
+ {
+  "function": "func_800B2D60",
+  "text": "Session (haiku-5-5-3): no match. Under the function's own profile (ido-5.3 -O1 -mips1) the saved C scores 18745 (0%). The handoff C under ido-5.3 -O2 -mips2 scores 2375 (87%) via try_compiler, but that is not exact. The remaining diff there is register allocation plus the D_800E1450 load: the target loads it late (`lui $at,%hi(D_800E1450)` then `ldc1 $f24` after the first div setup), while the candidate loads it at the top into $f0. Next step: move `scale = D_800E1450;` to just after the first `div` assignment, or read D_800E1450 inside the inner loop, and permute the `register` declarations of p/i/j/k so that the base pointer lands in $v1 and the scale in $f24. Check the -O2 probe before compiling under the -O1 profile.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797774856.810469,
+  "score_before": 18745,
+  "score_after": 18745,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d92bfe2d5b0beb6e513ad7592a2f2f9230633a1b9156231a9271400a231b9a30"
+ },
+ {
+  "function": "func_800B2D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (claude-haiku-5-5-3). Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the handoff's first C block (register scale local = D_800E1450, div = 16.0f, nested j/k loop) scores 2375 (87.0%). Structure matches; the diff is 53 regalloc rows plus the late D_800E1450 load (target: `lui $at,%hi(D_800E1450); ldc1 $f24` after the div setup, we load it first into $f0). Using the global directly in the two multiplies (no scale local) is worse: 3652 (80%), because the load moves into the loop and the frame goes 0x18. Next step: keep the scale local but declare it after `div` so the load lands after the div setup, and make the store of `(f32)k / div` use the same `xx` register as the target.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797775852.032358,
+  "score_before": 18745,
+  "score_after": 18745
+ },
+ {
+  "function": "func_800B2D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session (haiku-5-5-3): no match. Under ido-5.3 -O2 -mips2 the `register f64 scale = D_800E1450` version scores 2375 (87%). Declaration order of the register locals made no difference (identical output in 3 variants). First mismatch: the target saves $f24 first (`sdc1 $f24,0x18($sp)`), loads `lui $at,%hi(D_800E1450); ldc1 $f24` right after the frame setup, and keeps scale in $f24. Ours loads scale into $f0 at the top and saves $f20 first, so the register allocation shifts downstream. Using the global D_800E1450 directly scores 3652 (worse). `0.0 > (f64)v` instead of `(f64)v < 0.0` gives the same 2375.\nNext step: get scale into $f24 by making it the last-used double, e.g. a local declared after div and used only in the second multiply, or check the -O1 form (work C scores 18745 under the function's own profile, so it is far off).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797880520.075441,
+  "score_before": 18745,
+  "score_after": 18745
+ },
+ {
+  "function": "func_800B2D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No match. Verified under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: the recorded nested j/k C scores 2375 (87.0%): 53 regalloc, 25 operand, 8 reordered. The structural diff is the scale load. Target loads D_800E1450 once at the top into $f24 (`lui $at,%hi(D_800E1450)` then `ldc1 $f24`, before the 0x4180 constant). Ours emits an extra `ldc1 $f0,%lo(D_800E1450)($at)` at the top and no `ldc1 $f24`. Tried: moving `register f64 scale` to the end of the register list: identical output (2375), so declaration order doesn't steer the fp allocation here. Why I stopped: the next lever is the load of the global itself (a local copy vs using the global directly in the multiply), and I have not tested it. Next step: keep the 2375 C; try `scale` as a plain f64 local (not `register`) initialised from the global at the top, and check whether IDO then places the ldc1 into $f24 rather than $f0.\ndeclaration reorder of register scale (identical 2375)\n2375 (87.0%): 53 regalloc, 25 operand; extra ldc1 $f0 at top, missing ldc1 $f24",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797891423.444971,
+  "score_before": 18745,
+  "score_after": 18745
+ },
+ {
+  "function": "func_800B2D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (claude-haiku-5-5-3). Re-verified the recorded nested j/k C under ido-5.3 -O2 -mips2: score 2375 (87.0%). Its differences: target loads D_800E1450 once at the top (`lui $at,%hi; ldc1 $f24`) before the 0x4180 constant, while ours emits a dead `ldc1 $f0` after the lui of 0x4180 and keeps scale in $f20-$f24 differently; 53 regalloc rows follow. Tried a variant with `div` removed and `/ 16.0f` written inline: 4250, worse, because IDO turns the constant division into a multiply by reciprocal, which the target does not do. So keep the `f32 div = 16.0f` local. Next step: keep the 2375 C and reorder only the global load: write `scale = D_800E1450;` as the very first statement after the register declarations and declare `scale` after `div`, so that the `%hi(D_800E1450)` lui is emitted before the 0x4180 constant. Not yet tested.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797892433.941201,
+  "score_before": 18745,
+  "score_after": 18745
+ },
+ {
+  "function": "func_800B2D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (claude-haiku-5-5-3). Under ido-5.3 -O2 -mips2 the register-scale nested-loop C scores 2375 (87.0%). Tried: a plain `scale = D_800E1450` without a temp and `register f32 div` declared before scale; both give the identical 2375 output. Remaining diff: target does `lui $at,%hi(D_800E1450); ldc1 $f24` at the top, before `lui $at,0x4180`; ours emits a dead `ldc1 $f0,%lo(D_800E1450)($at)` after the 0x4180 constant, so the global is loaded twice. Also the target's sb/sw indexing at the end differs (`sb $t7,-1($v1)`, `sw $v0,0x14($v1)`). Next step: make the 16.0f divide use a literal that IDO will not hoist (e.g. `div` as a function-scope f32 assigned from a volatile-free expression) so that the D_800E1450 load is the first float load, then compare the `sb ..,-1($v1)` addressing with a post-increment-free loop.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797898455.036062,
+  "score_before": 18745,
+  "score_after": 18745
+ },
+ {
+  "function": "func_800B2D60",
+  "text": "Not matched (claude-haiku-5-5-3). Project profile (-O1 -mips1) best C scores 18745. Under ido-5.3 -O2 -mips2 the register-scale C scores 2375 (87%). Re-tried: declaring `register f32 div` before `register f64 scale` gives the identical 2375 output, so declaration order alone changes nothing. Target loads D_800E1450 into $f24 at function top (lui $at / ldc1 $f24 before the 0x4180 constant), but ours re-loads scale inside the loop as $f0; saved-register set also differs ($f20/$f22/$f24 at 8/0x10/0x18). Next step: keep scale live across the loops (use it before the first loop) so it is hoisted to $f24, then fix the div register ($f18 in target) before touching the loop body.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797899482.925608,
+  "score_before": 18745,
+  "score_after": 18745,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d92bfe2d5b0beb6e513ad7592a2f2f9230633a1b9156231a9271400a231b9a30"
+ },
+ {
+  "function": "func_800B2D60",
+  "text": "Session (claude-haiku-5-5-3, second pass): no match. Under ido-5.3 -O2 -mips2 the best is the `register f64 scale = D_800E1450` version at 2375 (87%). Declaring scale first or last gives identical output. Reading D_800E1450 directly in the two multiplies (no scale local) scores 3652 (80%) and drops the hoisted lui/ldc1 $f24, so it is worse. Under the project profile (-O1 -mips1) the scale-local version scores 23486, worse than the saved 18745, so the project profile is far from this code. The remaining diff under -O2: the target loads D_800E1450 once into $f24 right after the stack saves; ours emits an extra ldc1 and reorders the lui.\nNext step: under -O2 -mips2, keep the scale local and try a statement that forces the ldc1 before `div = 16.0f`, or check with search_flags whether -O1 mips2 matches the target's saves better.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797900691.356513,
+  "score_before": 18745,
+  "score_after": 18745,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d92bfe2d5b0beb6e513ad7592a2f2f9230633a1b9156231a9271400a231b9a30"
+ },
+ {
+  "function": "func_800B2D60",
+  "text": "Profile probe: this saved C scores 2375 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), 18745 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1797943790.610466,
+  "score_before": 18745,
+  "score_after": 2375
  }
 ]
