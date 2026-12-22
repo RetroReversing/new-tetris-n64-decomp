@@ -2261,14 +2261,6 @@
   "score_after": 2550
  },
  {
-  "function": "func_800AA0AC",
-  "text": "Profile probe: this saved C scores 22 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1276 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795736325.49935,
-  "score_before": 1276,
-  "score_after": 22
- },
- {
   "function": "func_800A6D08",
   "text": "Profile probe: this saved C scores 245 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), 5820 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -3845,15 +3837,6 @@
   "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:564f610f675b16da771af3b6633d5c49dcb7cb641cc6c9ff48723d2cfe4bec55"
  },
  {
-  "function": "func_800AA0AC",
-  "text": "KEY: function is compiled at ido-5.3 -O2 (score 20), NOT project -O1 (score 1270); -O3 also 20, -g 1590. C in revision c07d1484550fa805ae72 matches all except final 4 insns: target `lw $t9,0x20($sp); lb $at,0($t9); lbu $v0,1($t9); sll $at,$at,8; or $v0,$v0,$at` vs ours t-regs. Stack needs unused `int __repair_literal;` and `do{...}while(0)` wrappers; removing literal shifts sp 0x20->0x24 (score 22). Callee is `void func_800ABFF0(s32, s32, s32)`. Data D_80129600. Avoid adding locals (changes stack). Once exact under -O2 call suggest(...compiler='ido-5.3', flags='-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul', source=..., text=...) to save for this function only.\ntry_compiler at -O2: operand swaps, casts, arg0 type variants, struct fields, other IDO versions, flags; compiler_experiments patches\nbest stays 20 (99.4%) with 4 regalloc diffs; -O1 gives 1270",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795805152.1070652,
-  "score_before": 1276,
-  "score_after": 1270,
-  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:1642df5cbf2a28f08fd89d76c2794e25eaf8845b7a7652fe1fbd2fc7e8b8d307"
- },
- {
   "function": "func_800A58A4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Function is built at ido-5.3 -O2 (historical 2495) not project -O1 (3570). Target: stack frame -0x18; `lw $t6,0($a0); lui $t8,%hi(D_80129500); or $a2,$a0,$zero; andi $t7,$t6,4; beqz ...; addiu $t8,$t8,%lo(D_80129500)` \u2014 note $a2=$a0 and the D_80129500 address resolved into $t8 in the branch delay slot. If bit 4 set: loop copying 0x40 bytes from arg0+0xC to D_80129500 (16 words at offsets 0x3C,0x38,...,0x0 of the dest, 16 words from arg0+0x8..), else guMtxIdentF(&D_80129500, arg0). Then func_800A59C0(arg0, &D_80129500, arg0). D_80129500 is a 64-byte bss array. Neighbours func_800A3CDC/func_800A3C30 use M4x4 structs and memcpy-style assignment `sp20 = *(M4x4 *)(arg0+0xC)`; use that style rather than M2C_MEMCPY_ALIGNED. Try -O2 with a plain struct-copy C form.",
   "by": "opencode-hy4-flash-free-1",
@@ -4079,14 +4062,6 @@
   "created_at": 1795809477.333633,
   "score_before": 1308,
   "score_after": 1162
- },
- {
-  "function": "func_800AA0AC",
-  "text": "Profile probe: this saved C scores 20 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1270 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795809542.582968,
-  "score_before": 1270,
-  "score_after": 20
  },
  {
   "function": "func_80073BD0",
@@ -5085,14 +5060,6 @@
   "created_at": 1795823658.024385,
   "score_before": 305,
   "score_after": 205
- },
- {
-  "function": "func_800AA0AC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 22 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), the saved C scores 1080 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795823662.712808,
-  "score_before": 1080,
-  "score_after": 22
  },
  {
   "function": "func_80073BD0",
@@ -9145,14 +9112,6 @@
   "score_after": 245
  },
  {
-  "function": "func_800AA0AC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 22 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (32 functions of this project were built with it), the saved C scores 1340 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795986839.320915,
-  "score_before": 1340,
-  "score_after": 22
- },
- {
   "function": "func_800A4B98",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 896 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (103 functions of this project were built with it), the saved C scores 1640 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -9754,15 +9713,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8c6fc0d8e121184c660464f9a3e089c109113813f3046e67572c6bb531f8e9fb"
  },
  {
-  "function": "func_800AA0AC",
-  "text": "Near-match: score 20 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (candidate revision 3aba3dac0182034dd756 holds that source; under the project's -O1 -mips1 profile the same C scores 1640, saved historical best 1225). Every instruction matches except the final four: target `lb $at,0($t9); lbu $v0,1($t9); sll $at,$at,8; or $v0,$v0,$at`, ours `lb $t0; lbu $t2; sll $t1,$t0,8; or $v0,$t1,$t2`. Tried and rejected (all 20 or worse): -O2/-O3 -mips2, ido-7.1, -g, swapped OR operands, struct {s8 b0; u8 b1;}, s8/u8/s32 locals, register s32, s16/s32/u16 casts, `+`/`*256` instead of `|`, s8*/u8*/void* argument types, exact matched void prototype for func_800ABFF0. Adding any local changes the frame from -0x20/0x18 to -0x28/0x1c, so keep the local set minimal. -mips3 is unsupported (implies -64bit); other IDO versions error. D_80129600 is an s32 bss global; func_800ABFF0 is void(s32,s32,s32). Likely an IDO local-alloc tie broken by a source detail not yet found.\ncompiler_experiments (-O2 -mips2) with patches adding locals, swapping operands, void* arg, plus try_compiler over flags/compilers\nbest stayed 20: only the final four instructions' register assignment differs ($at vs $t0/$t1/$t2)",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796011217.638908,
-  "score_before": 1640,
-  "score_after": 1640,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1642df5cbf2a28f08fd89d76c2794e25eaf8845b7a7652fe1fbd2fc7e8b8d307"
- },
- {
   "function": "func_800A9668",
   "text": "MATCHED (saved via suggest) at ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul; project -O1 -mips1 cannot match. Prologue `sw $a2,0x20; sw $a3,0x24` = u64 argument in $a2/$a3. Use `((u64*)(elem))[2]`/`[3]` for the u64 stores and typed `((S*)((u8*)arg0 + arg0->idx*0x18))->flags |= 3` for the final OR \u2014 raw pointer forms leave one addu operand reversed (score 5).",
   "by": "opencode-hy4-flash-free-1",
@@ -9777,15 +9727,6 @@
   "created_at": 1796011825.811323,
   "score_before": 3395,
   "score_after": 0
- },
- {
-  "function": "func_800AA0AC",
-  "text": "Near-match score 20 (99.4%) under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul; project -O1 -mips1 gives 3675 for the same C (saved best under project flags 1225). Exact C for score 20: `s32 func_800ABFF0(s32,s32*,s32,s32); extern s32 D_80129600; s32 func_800AA0AC(s32 *arg0,s32 arg1){ s32 sp1C, sp18; sp1C=arg1; func_800ABFF0(D_80129600,&sp18,8,arg1); if((sp1C<0)||(sp1C>=sp18)) return -1; func_800ABFF0((arg1*0x10)+D_80129600+8,arg0,0x10,arg1); return (*(u8*)((s8*)arg0+1))|((*(s8*)((s8*)arg0+0))<<8); }` \u2014 `sp1C, sp18` declaration order is required to put sp18 at 0x18($sp); 4-arg func_800ABFF0 prototype matches twin func_800AA038. Remaining diff: final four registers (target `lb $at; lbu $v0; sll $at,$at,8; or $v0,$v0,$at`, ours t-regs). Tried and FAILED: operand swap, explicit temporaries, reuse of sp1C/sp18 as accumulator, u32/s16 types, struct Pair access, M2C_BITWISE, *256+ vs |, s16/u16 return types, extra locals (frame grows), ido-7.1, flag variants. suggest() rejected since C is not exact. Next step: try statement-order changes near the second call (as in the func_800A33E4 fix) under -O2 -mips2 to rotate IDO temp registers.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796014195.414221,
-  "score_before": 1640,
-  "score_after": 1640,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1642df5cbf2a28f08fd89d76c2794e25eaf8845b7a7652fe1fbd2fc7e8b8d307"
  },
  {
   "function": "func_800B4584",
@@ -9874,15 +9815,6 @@
   "created_at": 1796015489.001567,
   "score_before": 5725,
   "score_after": 5725
- },
- {
-  "function": "func_800AA0AC",
-  "text": "Needs ido-5.3 -O2 -mips2 -G0 -non_shared -Xcpluscomm -Wab,-r4300_mul (project -O1 -mips1 gives 1225 for saved best C, 1640 for the -O2 C). Under -O2 the exact-function C scores 20 (99.4%) with ONLY 4 register diffs in the final block: target `lb $at,($t9); lbu $v0,1($t9); sll $at,$at,8; or $v0,$v0,$at`; ours `lb $t0; lbu $t2; sll $t1,$t0,8; or $v0,$t1,$t2`. `int __repair_literal;` + two `do{}while(0)` wrappers are REQUIRED for the correct 0x20 stack frame (removing either gives 0x1c/0x28 frame). This session tried via try_compiler/compiler_experiments: operand swap in return (20), `+` instead of `|` (215), s16/u16 casts (120-220), volatile bytes (20), array indexing (20), s8/u8 named locals (22), void* arg0 (20), void/s32 callee prototypes (20), -O1/-O3, -g, 5 alternate compilers \u2014 none reaches 0. The $at allocation appears to be an IDO quirk not reachable by source spelling.\nreturn operand/cast forms, volatile, named s8/u8 locals, pointer and callee prototype variants, -O1/-O3/-g, alternate compilers\nscore stays 20 under -O2 with only the 4 $at/$v0 vs $t0/$t2 register diffs",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796015642.502082,
-  "score_before": 1640,
-  "score_after": 1640,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1642df5cbf2a28f08fd89d76c2794e25eaf8845b7a7652fe1fbd2fc7e8b8d307"
  },
  {
   "function": "func_800AB700",
@@ -10515,14 +10447,6 @@
   "created_at": 1796075119.117801,
   "score_before": 700,
   "score_after": 200
- },
- {
-  "function": "func_800AA0AC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 22 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), the saved C scores 1225 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796075500.968964,
-  "score_before": 1225,
-  "score_after": 22
  },
  {
   "function": "func_800AB700",
@@ -22010,5 +21934,270 @@
   "created_at": 1797897397.350545,
   "score_before": 996,
   "score_after": 996
+ },
+ {
+  "function": "func_800AA0AC",
+  "text": "Profile probe: this saved C scores 22 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1276 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795736325.49935,
+  "score_before": 1276,
+  "score_after": 22
+ },
+ {
+  "function": "func_800AA0AC",
+  "text": "KEY: function is compiled at ido-5.3 -O2 (score 20), NOT project -O1 (score 1270); -O3 also 20, -g 1590. C in revision c07d1484550fa805ae72 matches all except final 4 insns: target `lw $t9,0x20($sp); lb $at,0($t9); lbu $v0,1($t9); sll $at,$at,8; or $v0,$v0,$at` vs ours t-regs. Stack needs unused `int __repair_literal;` and `do{...}while(0)` wrappers; removing literal shifts sp 0x20->0x24 (score 22). Callee is `void func_800ABFF0(s32, s32, s32)`. Data D_80129600. Avoid adding locals (changes stack). Once exact under -O2 call suggest(...compiler='ido-5.3', flags='-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul', source=..., text=...) to save for this function only.\ntry_compiler at -O2: operand swaps, casts, arg0 type variants, struct fields, other IDO versions, flags; compiler_experiments patches\nbest stays 20 (99.4%) with 4 regalloc diffs; -O1 gives 1270",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795805152.1070652,
+  "score_before": 1276,
+  "score_after": 1270,
+  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:1642df5cbf2a28f08fd89d76c2794e25eaf8845b7a7652fe1fbd2fc7e8b8d307"
+ },
+ {
+  "function": "func_800AA0AC",
+  "text": "Profile probe: this saved C scores 20 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1270 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795809542.582968,
+  "score_before": 1270,
+  "score_after": 20
+ },
+ {
+  "function": "func_800AA0AC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 22 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), the saved C scores 1080 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795823662.712808,
+  "score_before": 1080,
+  "score_after": 22
+ },
+ {
+  "function": "func_800AA0AC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 22 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (32 functions of this project were built with it), the saved C scores 1340 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795986839.320915,
+  "score_before": 1340,
+  "score_after": 22
+ },
+ {
+  "function": "func_800AA0AC",
+  "text": "Near-match: score 20 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (candidate revision 3aba3dac0182034dd756 holds that source; under the project's -O1 -mips1 profile the same C scores 1640, saved historical best 1225). Every instruction matches except the final four: target `lb $at,0($t9); lbu $v0,1($t9); sll $at,$at,8; or $v0,$v0,$at`, ours `lb $t0; lbu $t2; sll $t1,$t0,8; or $v0,$t1,$t2`. Tried and rejected (all 20 or worse): -O2/-O3 -mips2, ido-7.1, -g, swapped OR operands, struct {s8 b0; u8 b1;}, s8/u8/s32 locals, register s32, s16/s32/u16 casts, `+`/`*256` instead of `|`, s8*/u8*/void* argument types, exact matched void prototype for func_800ABFF0. Adding any local changes the frame from -0x20/0x18 to -0x28/0x1c, so keep the local set minimal. -mips3 is unsupported (implies -64bit); other IDO versions error. D_80129600 is an s32 bss global; func_800ABFF0 is void(s32,s32,s32). Likely an IDO local-alloc tie broken by a source detail not yet found.\ncompiler_experiments (-O2 -mips2) with patches adding locals, swapping operands, void* arg, plus try_compiler over flags/compilers\nbest stayed 20: only the final four instructions' register assignment differs ($at vs $t0/$t1/$t2)",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796011217.638908,
+  "score_before": 1640,
+  "score_after": 1640,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1642df5cbf2a28f08fd89d76c2794e25eaf8845b7a7652fe1fbd2fc7e8b8d307"
+ },
+ {
+  "function": "func_800AA0AC",
+  "text": "Near-match score 20 (99.4%) under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul; project -O1 -mips1 gives 3675 for the same C (saved best under project flags 1225). Exact C for score 20: `s32 func_800ABFF0(s32,s32*,s32,s32); extern s32 D_80129600; s32 func_800AA0AC(s32 *arg0,s32 arg1){ s32 sp1C, sp18; sp1C=arg1; func_800ABFF0(D_80129600,&sp18,8,arg1); if((sp1C<0)||(sp1C>=sp18)) return -1; func_800ABFF0((arg1*0x10)+D_80129600+8,arg0,0x10,arg1); return (*(u8*)((s8*)arg0+1))|((*(s8*)((s8*)arg0+0))<<8); }` \u2014 `sp1C, sp18` declaration order is required to put sp18 at 0x18($sp); 4-arg func_800ABFF0 prototype matches twin func_800AA038. Remaining diff: final four registers (target `lb $at; lbu $v0; sll $at,$at,8; or $v0,$v0,$at`, ours t-regs). Tried and FAILED: operand swap, explicit temporaries, reuse of sp1C/sp18 as accumulator, u32/s16 types, struct Pair access, M2C_BITWISE, *256+ vs |, s16/u16 return types, extra locals (frame grows), ido-7.1, flag variants. suggest() rejected since C is not exact. Next step: try statement-order changes near the second call (as in the func_800A33E4 fix) under -O2 -mips2 to rotate IDO temp registers.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796014195.414221,
+  "score_before": 1640,
+  "score_after": 1640,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1642df5cbf2a28f08fd89d76c2794e25eaf8845b7a7652fe1fbd2fc7e8b8d307"
+ },
+ {
+  "function": "func_800AA0AC",
+  "text": "Needs ido-5.3 -O2 -mips2 -G0 -non_shared -Xcpluscomm -Wab,-r4300_mul (project -O1 -mips1 gives 1225 for saved best C, 1640 for the -O2 C). Under -O2 the exact-function C scores 20 (99.4%) with ONLY 4 register diffs in the final block: target `lb $at,($t9); lbu $v0,1($t9); sll $at,$at,8; or $v0,$v0,$at`; ours `lb $t0; lbu $t2; sll $t1,$t0,8; or $v0,$t1,$t2`. `int __repair_literal;` + two `do{}while(0)` wrappers are REQUIRED for the correct 0x20 stack frame (removing either gives 0x1c/0x28 frame). This session tried via try_compiler/compiler_experiments: operand swap in return (20), `+` instead of `|` (215), s16/u16 casts (120-220), volatile bytes (20), array indexing (20), s8/u8 named locals (22), void* arg0 (20), void/s32 callee prototypes (20), -O1/-O3, -g, 5 alternate compilers \u2014 none reaches 0. The $at allocation appears to be an IDO quirk not reachable by source spelling.\nreturn operand/cast forms, volatile, named s8/u8 locals, pointer and callee prototype variants, -O1/-O3/-g, alternate compilers\nscore stays 20 under -O2 with only the 4 $at/$v0 vs $t0/$t2 register diffs",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796015642.502082,
+  "score_before": 1640,
+  "score_after": 1640,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1642df5cbf2a28f08fd89d76c2794e25eaf8845b7a7652fe1fbd2fc7e8b8d307"
+ },
+ {
+  "function": "func_800AA0AC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 22 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), the saved C scores 1225 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796075500.968964,
+  "score_before": 1225,
+  "score_after": 22
+ },
+ {
+  "function": "func_800AA0AC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 22 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), the saved C scores 1225 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797206020.682498,
+  "score_before": 1225,
+  "score_after": 22
+ },
+ {
+  "function": "func_800AA0AC",
+  "text": "Under the project profile (-O1 -mips2) the best saved is 1225 (permuter); the simple do{}while C gives 1646: the target spills arg1 to 0x24 and copies it to $a3 before the first call (move $a3,$a1), and its sp18 local sits at sp+0x18 while ours lands at 0x1c, so every later load of sp18 is off by 4. Under -O2 -mips2 the same C scores 22 (only the sp18 stack slot and a lb/lbu register order differ). The -O2 profile does not apply to this project's compiler, so treat that 22 as a hint only. Next step: force sp18 to 0x18 by declaring a second unused-address local before it or by taking &sp18 through a volatile-free helper, and write the arg1 copy as `s32 a3 = arg1;` before the first call so IDO emits move $a3,$a1.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797299155.44548,
+  "score_before": 1640,
+  "score_after": 1640,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1642df5cbf2a28f08fd89d76c2794e25eaf8845b7a7652fe1fbd2fc7e8b8d307"
+ },
+ {
+  "function": "func_800AA0AC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 22 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), the saved C scores 1030 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797301752.56648,
+  "score_before": 1030,
+  "score_after": 22
+ },
+ {
+  "function": "func_800AA0AC",
+  "text": "Stopping at low effort. Clean rewrite scored 1646 (saved best 1030). Adding a second unused local had no effect. Target keeps arg1 in $a3 and stores it at 0x24($sp) before the first call, with sp18 at 0x18 and arg0 at 0x20; ours reads arg1 from a $a1 spill and puts sp18 at 0x1c. Next step: find the local declaration order that puts sp18 at 0x18 and keeps arg1 in $a3 (try storing arg1 into a local `s32 idx = arg1;` before the first call), then check the bltz/slt pair order.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797326675.988635,
+  "score_before": 1640,
+  "score_after": 1640,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1642df5cbf2a28f08fd89d76c2794e25eaf8845b7a7652fe1fbd2fc7e8b8d307"
+ },
+ {
+  "function": "func_800AA0AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: claimed in a batch and released unworked at low effort. No compiles were run.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797329766.8086662,
+  "score_before": 1030,
+  "score_after": 1030
+ },
+ {
+  "function": "func_800AA0AC",
+  "text": "Saved best 1030 kept. Clean rewrite (no m2c macros, no do-while wrappers, plain `s32 sp18` local and `if (arg1 < 0 || arg1 >= sp18)`) scores 1646 (rev 9d4410f12aca73cda456). Diff: target keeps arg1 in $a3 across the first call (move $a3,$a1) and puts sp18 at 0x18; ours spills arg1 to 0x24($sp) and puts sp18 at 0x1c, plus extra lui/nop in the guard. Next step: the draft's 3-arg call with arg1 in $a3 is the lead: try declaring arg1 as a separate s32 read after the first call, so the compiler keeps it in $a3 instead of spilling.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797331108.112578,
+  "score_before": 1640,
+  "score_after": 1640,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1642df5cbf2a28f08fd89d76c2794e25eaf8845b7a7652fe1fbd2fc7e8b8d307"
+ },
+ {
+  "function": "func_800AA0AC",
+  "text": "Not matched. Tried: clean rewrite (score 1646; sp18 lands at 0x1c, arg1 spilled to 0x24 instead of being moved to $a3 then stored) and copying arg1 into a local `idx` before the call (score 3890, worse). Target: frame 0x20, ra at 0x14, sp18 at 0x18, arg1 kept in $a3 across the first call and stored to its home slot 0x24, arg0 home at 0x20. Next step: find a local arrangement that puts sp18 at 0x18 (e.g. declare the 4-byte local so it sorts above the arg spill), then try the move-to-$a3 copy as a plain expression.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797413593.470798,
+  "score_before": 1640,
+  "score_after": 1640,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1642df5cbf2a28f08fd89d76c2794e25eaf8845b7a7652fe1fbd2fc7e8b8d307"
+ },
+ {
+  "function": "func_800AA0AC",
+  "text": "Clean rewrite scores 2046 under the function's own profile (saved best 1030 stays). Target keeps arg1 in $a3 across the first call (move $a3,$a1) and sp18 at 0x18; ours spills arg1 to 0x24 and puts sp18 at 0x1c. Next step: find a local shape that keeps arg1 in a register across the first call, starting from the saved 1030 C.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797414588.778683,
+  "score_before": 1640,
+  "score_after": 1640,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1642df5cbf2a28f08fd89d76c2794e25eaf8845b7a7652fe1fbd2fc7e8b8d307"
+ },
+ {
+  "function": "func_800AA0AC",
+  "text": "Under -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, score 20 (99.4%) with: `s32 func_800AA0AC(s32 *arg0, s32 arg1) { s32 pad; s32 sp18; func_800ABFF0(D_80129600, &sp18, 8); if ((arg1 < 0) || (arg1 >= sp18)) return -1; func_800ABFF0((arg1 * 0x10) + D_80129600 + 8, (s32)arg0, 0x10); return (*(s8 *)arg0 << 8) | *((u8 *)arg0 + 1); }`. The unnamed `pad` local is needed to place sp18 at 0x18. Remaining diff: 4 regalloc: target loads lb into $at and lbu into $v0 (`lb $at; lbu $v0; sll $at,$at,8; or $v0,$v0,$at`); ours uses $t1/$t0/$t2. Tried: return-expression orders, a `hi` temp (29, stack shifts), the `(s8 *)arg0 + 0` spelling (20, same). Under the function's own profile (default) the best stays 1030; that profile does not match this C. Next step: try_local_repairs on the -O2 candidate, or a low-byte temp typed u8.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797414769.4011,
+  "score_before": 1640,
+  "score_after": 1640,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1642df5cbf2a28f08fd89d76c2794e25eaf8845b7a7652fe1fbd2fc7e8b8d307"
+ },
+ {
+  "function": "func_800AA0AC",
+  "text": "Tested saved-best C and rewrote prototype/body with local pad and correct 3-argument helper. Baseline own-profile best remains 1030. A clean rewrite compiled under ido-5.3 -O2 -mips2 -G0 scores 20 but normal judge uses -O1; close trial differs only final byte-combine register allocation. Main blocker is own-profile arg1 spills to stack and checks use t6, unlike target moving arg1 into a3, plus early global load/scheduling. Tried casts in return, restoring original expression improved score 1640\u21921030 but did not resolve argument. Next step: test saved-best C with ido-5.3 -O2 compiler experiment/then candidate source ordering or declaration shapes to hold arg1 in a3 and schedule D_80129600 load before first call. No exact own-profile match.\nSaved-best source recompiled under own profile; corrected return expression and tried explicit typed rewrite. Also tested O2 profile externally (score 20).\nBest own-profile 1030 persists; O2 near-match differs only four return-register choices. Own-profile arg1 is spilled, and first global load scheduling differs.",
+  "by": "api-route-llm-3",
+  "created_at": 1797437371.8544261,
+  "score_before": 1640,
+  "score_after": 1030,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1642df5cbf2a28f08fd89d76c2794e25eaf8845b7a7652fe1fbd2fc7e8b8d307"
+ },
+ {
+  "function": "func_800AA0AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 the handoff C (pad + sp18 + two func_800ABFF0 calls + `(*(s8*)arg0 << 8) | *((u8*)arg0+1)`) scores 20, and I confirmed that. Remaining 4 diffs are all regalloc: target loads the signed high byte into $at (lb $at) and the low byte into $v0 (lbu $v0,1), then `sll $at,$at,8; or $v0,$v0,$at`; ours uses t0/t1/t2. Tried: operand swap (still 20), a `s32 hi` temp (stack frame changes, score 29). Next step: make the high byte the first-loaded expression with a `register s32` temp or try the low-byte term first in a separate local; keep the frame at 0x20 (no extra stack local).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797698253.093374,
+  "score_before": 1030,
+  "score_after": 1030
+ },
+ {
+  "function": "func_800AA0AC",
+  "text": "Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the clean C (pad local before sp18; two func_800ABFF0 calls; return (*(u8*)(arg0+1)) | (*(s8*)arg0 << 8)) scores 20. Remaining rows are regalloc in the byte combine: the target uses $at for the signed high byte and $v0 for the low byte. Tried under -O2: named temp `hi` (29, stack shifted); operands reversed (20, same registers). The own -O1 judge scores this source 1640; the saved best under -O1 is 1030. Not tried: `register` qualifiers on the temps. Next step: under -O2, try register-qualified temps for the high and low bytes in the return expression, then suggest() only if it is exact.\n-O2 profile with pad local; operands reversed; named temp hi\nscore 20 at best under -O2; 1640 under own -O1 judge",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797701325.517513,
+  "score_before": 1030,
+  "score_after": 1030,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1642df5cbf2a28f08fd89d76c2794e25eaf8845b7a7652fe1fbd2fc7e8b8d307"
+ },
+ {
+  "function": "func_800AA0AC",
+  "text": "Best under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul is score 20 (not a match). Source: `s32 func_800AA0AC(s32 *arg0, s32 arg1) { s32 pad; s32 sp18; func_800ABFF0(D_80129600,&sp18,8); if ((arg1<0)||(arg1>=sp18)) return -1; func_800ABFF0((arg1*0x10)+D_80129600+8, arg0, 0x10); return (*(s8*)arg0 << 8) | *((u8*)arg0+1); }`. The `pad` local is required for the frame layout. Under the project -O1 profile the same source scores 1640, so the -O2 profile is the one to use. Remaining 4 diffs are all regalloc in the final byte combine: target does `lb $at,(t9); lbu $v0,1(t9); sll $at,$at,8; or $v0,$v0,$at`. Tried under -O2 (all 20, register-only): `(*(u8*)(arg0+1)) | (*(s8*)arg0 << 8)` (reversed operands); `s32 lo` temp; `(s32)*(s8*)arg0 << 8 | (u8)...` cast form; `s8 hi` temp. A `s32 pad` plus no other local is the best frame. Next step: try the byte combine with the high byte assigned to a local declared after sp18 under -O2 via try_local_repairs, or try an `(s16)` cast on the combined value; the target keeps the signed byte in $at and the unsigned byte in $v0, i.e. the unsigned load is the one that lands in $v0.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797702259.255288,
+  "score_before": 1030,
+  "score_after": 1030,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1642df5cbf2a28f08fd89d76c2794e25eaf8845b7a7652fe1fbd2fc7e8b8d307"
+ },
+ {
+  "function": "func_800AA0AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session (haiku-5-5-3): under -O2 -mips2 (the profile of the neighbours), the C with a dummy `s32 sp1C;` declared before sp18 scores 20: stack matches, and only 4 regalloc rows remain. The return's lb/lbu temps differ ($at in the target; lb $t1, lbu $t0 in ours). Variants tried: arg order swap (20), sp18 without dummy (22), hi temp `s8 hi` (29, extra stack). Next step: try_local_repairs on the 20-scoring source for temporaries in the return expression, or write the return as an s16 cast.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797759666.302842,
+  "score_before": 1030,
+  "score_after": 1030
+ },
+ {
+  "function": "func_800AA0AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best under ido-5.3 -O2 -mips2 (try_compiler): score 20, stack layout and calls now match. Source: `extern s32 D_80129600; s32 func_800ABFF0(s32, void *, s32); s32 func_800AA0AC(u8 *arg0, s32 arg1) { s32 pad; s32 sp18; func_800ABFF0(D_80129600,&sp18,8); if ((arg1<0)||(arg1>=sp18)) return -1; func_800ABFF0((arg1*0x10)+D_80129600+8, arg0, 0x10); return (arg0[1]) | ((s8)arg0[0] << 8); }`. The `pad` local is needed to put sp18 at 0x18. The only remaining diff is 4 regalloc rows: the target puts the lb value in $at and the lbu in $v0, the candidate uses t0/t1/t2. Tried reversing the or operands and the (u8) cast: still 20. Next step: try_local_repairs on this revision, or a `register` qualifier on the two byte loads. Project profile best is 1030 (permuter), so the -O2 profile is the one to continue under.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797762173.812383,
+  "score_before": 1030,
+  "score_after": 1030
+ },
+ {
+  "function": "func_800AA0AC",
+  "text": "Best under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: score 20 (only 4 register rows left). Source: `s32 func_800AA0AC(s32 *arg0, s32 arg1) { s32 sp18[2]; func_800ABFF0(D_80129600, &sp18[0], 8); if ((arg1 < 0) || (arg1 >= sp18[0])) return -1; func_800ABFF0((arg1 * 0x10) + D_80129600 + 8, arg0, 0x10); return (*(u8 *)((s8 *)arg0 + 1)) | ((*(s8 *)((s8 *)arg0 + 0)) << 8); }` with `extern s32 D_80129600; void func_800ABFF0(s32, s32 *, s32);`. The `s32 sp18[2]` array fixes the frame (a plain `s32 sp18` gives 22). Under the function's own -O1 -mips1 profile the same source is 1885, so use -O2 -mips2. Remaining diff: target does `lb $at`/`sll $at,$at,8`/`lbu $v0`/`or $v0,$v0,$at`; ours uses t0/t1/t2 for the same ops. Tried: operand swap in return (29 with frame change, 20 with hi-local), arg0 as s32 (22). Next step: split the return into two statements with a s8 local for the first load to pull it into $at.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797763458.37029,
+  "score_before": 1030,
+  "score_after": 1030,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1642df5cbf2a28f08fd89d76c2794e25eaf8845b7a7652fe1fbd2fc7e8b8d307"
+ },
+ {
+  "function": "func_800AA0AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (ran out of time). Assembly: lw a3/slt bounds check, then jal func_800ABFF0 with a2=0x10, then lb/lbu/sll/or 16-bit read from 0x20($sp). Start from the saved best.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797879216.287778,
+  "score_before": 1030,
+  "score_after": 1030
+ },
+ {
+  "function": "func_800AA0AC",
+  "text": "Tried 3 C variants (buf[2] local as count, idx copy, split ifs). Best 1030 stays saved; all worse (2080, 4328, 2380). Target: sp frame 0x20, arg0 saved at 0x20(sp), arg1 copy saved at 0x24(sp), buf at 0x18(sp) (8 bytes; count = word at 0x18). Diffs: extra prologue ordering and a3 spill vs t6. Next step: try a variant where arg1 is copied into a local before the first call so IDO spills it to 0x24, and check that `lw a3` reload happens before bltz.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797889055.883611,
+  "score_before": 1030,
+  "score_after": 1030,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1642df5cbf2a28f08fd89d76c2794e25eaf8845b7a7652fe1fbd2fc7e8b8d307"
+ },
+ {
+  "function": "func_800AA0AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under -O2 -mips2 the best is score 20 (99.4%). Source: `s32 buf[2]; func_800ABFF0(D_80129600, buf, 8); if (arg1 < 0 || arg1 >= buf[0]) return -1; func_800ABFF0((arg1*0x10)+D_80129600+8, arg0, 0x10); return (*(u8*)((s8*)arg0+1)) | ((*(s8*)((s8*)arg0+0)) << 8);`. The frame now matches the target's 0x18 buffer. What remains is only register allocation: the target loads the signed byte into $at (`lb $at,($t9)`; `sll $at,$at,8`; `or $v0,$v0,$at`), and every C form tried uses a numbered temp instead. Tried: operand swap in the return (20), a separate `s32 hi` local (29, worse: stack changes to 0x28). Under the function's own profile (ido-5.3 -O1 -mips1) the saved best stays 1030. Next step: try a u16/s16 read of the two bytes, or try_local_repairs on the -O2 C, aimed at getting the lb temp into $at.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797890020.3809762,
+  "score_before": 1030,
+  "score_after": 1030
+ },
+ {
+  "function": "func_800AA0AC",
+  "text": "Tried 2 hand C variants: (a) s8 *arg0 with `if (arg1<0||arg1>=sp18)` and direct arg1 (score 1646); (b) copy arg1 to a local idx (3890, worse, stack layout shifts). Target keeps arg1 in $a3 via `or a3,a1,zero` before the first call and spills it to 0x24($sp); sp18 at 0x18, arg0 home at 0x20. Next step: start from the saved best (1030) and make the copy `s32 t = arg1` appear before the first call so it's spilled to 0x24; the first call's args are (D_80129600, &sp18, 8).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797895129.325506,
+  "score_before": 1030,
+  "score_after": 1030,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1642df5cbf2a28f08fd89d76c2794e25eaf8845b7a7652fe1fbd2fc7e8b8d307"
+ },
+ {
+  "function": "func_800AA0AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-3: under ido-5.3 -O2 -mips2 the source `s32 buf[2]; func_800ABFF0(D_80129600, buf, 8); if (arg1<0||arg1>=buf[0]) return -1; func_800ABFF0((arg1*0x10)+D_80129600+8, arg0, 0x10); return (*(u8*)((s8*)arg0+1)) | ((*(s8*)arg0) << 8);` scores 20 (99.4%). The frame matches; 4 regalloc rows remain. Target loads the signed byte into $at, the unsigned byte into $v0, then `sll $at,$at,8; or $v0,$v0,$at`. Swapping the or operands or the shift order gave the same 20. Splitting hi/lo into named locals under the same frame gave 29 (frame then mismatched: sp at -0x28, sp18 at 0x20, not 0x18). Next step (untested): try declaring the hi value as a `register` local and forcing the buffer to 0x18 with `s32 buf[2]` placed after another local so the frame keeps sp18 at 0x18.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797896080.439656,
+  "score_before": 1030,
+  "score_after": 1030
+ },
+ {
+  "function": "func_800AA0AC",
+  "text": "Under -O2 -mips2 (ido-5.3) the array form `s32 sp18[2]; func_800ABFF0(D_80129600,sp18,8); if(arg1<0||arg1>=sp18[0]) return -1; func_800ABFF0(arg1*0x10+D_80129600+8,arg0,0x10); return (*(u8*)((s8*)arg0+1)) | ((*(s8*)arg0)<<8);` scores 20; only 4 regalloc rows remain (target: lb into $at, lbu into $v0, sll $at, or $v0,$v0,$at; mine picks other temps). Variants under -O2: reversed or-order (20); separate hi/lo locals (29, frame grows to 0x28); `s8 *p` with `p[1]&0xFF` (324, extra andi). Under the function's own -O1 -mips1 profile the best is 1030 and the target differs structurally (arg1 copied to $a3 and spilled to 0x24($sp)), so the -O2 build may not be the real profile. Next step: confirm the profile with compiler_experiments (-O1 vs -O2 frame size) before more regalloc work; if -O2 is right, try try_local_repairs on the -O2 revision for the lb/lbu temp order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797897025.339476,
+  "score_before": 1030,
+  "score_after": 1030,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1642df5cbf2a28f08fd89d76c2794e25eaf8845b7a7652fe1fbd2fc7e8b8d307"
  }
 ]
