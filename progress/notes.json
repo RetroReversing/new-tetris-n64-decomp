@@ -7327,15 +7327,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7c16c7da79b4c8106501b0cd42a1e62ba6c094f6505b11c38089d51d82299cb9:f15516763a6e05b3f26ad29e1f91d1a3d80b606b2408d201f7045067755d13b9"
  },
  {
-  "function": "func_800B5CF0",
-  "text": "IDO 5.3 register-local declaration order controls s-register assignment (first declared -> lowest $s). Best C declares `register u8 *r1 = a1_;` before `register void *r0 = a0_;` (score 13967). Remaining blocker: parameter home slots at 0x60/0x64 push frame to -0x60 and buffer to 0x30; target frame -0x50, buffer 0x28, dead locals at 0x20/0x24. Plain params, register params, K&R, -O2, -g and other compilers did not remove them (see release notes).\n\nTarget: 88 insns, frame -0x50, buffer at sp+0x28, dead locals sp20/sp24 at 0x20/0x24, prologue `move $s0,$a1; move $s1,$a0`, no parameter home slots. Best C (score 13967) declares `register u8 *r1 = a1_;` before `register void *r0 = a0_;` via #define arg0 r0/arg1 r1; correct s-reg assignment but keeps a0_/a1_ home slots at 0x60/0x64, frame -0x60, buffer 0x30. Tested and rejected: plain params (15730), register params (15930), register params + register locals (13967, no change), K&R register declarations (15730), -O2 (15214/15792), -g (13961 plain / 15792 register locals), removing sp20/sp24 (no change), compiler_experiments/try_compiler for ido-5.2/6.0/7.1/4.1/5.3-cxx (tool execution errors). Next step: find C shape with no parameter home slots (possibly an IDO-specific declaration form), then re-check frame and loop scheduling.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795899938.33327,
-  "score_before": 14407,
-  "score_after": 13967,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7c16c7da79b4c8106501b0cd42a1e62ba6c094f6505b11c38089d51d82299cb9:b1288904cb9af89229730b5910c0687923fe900ead6bbeb20c5805b8684d197b"
- },
- {
   "function": "func_800B81D0",
   "text": "PROFILE: this leaf target has NO stack frame; it spills arg0 with `swc1 $f12, 0($sp)` and reads it back via lw/lwc1. That is IDO -O2 leaf codegen, not the profile's -O1 -mips1. Correct C scores 15905 under -O1 -mips1 vs 740 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Do not judge this C with compile_and_diff under -O1; iterate with try_compiler/compiler_experiments at -O2 -mips2 and, if exact, call suggest(function, compiler=\"ido-5.3\", flags=\"-O2 -mips2 ...\", source=<exact C>) to apply the profile. The +0.5 in temp_fa1_2 and the +/-0.5 in the (s32) round ARE required: removing them introduced a stack frame and score jumped to 4795. Declaration order of locals has no effect at -O2. Naming the bit-pattern temp (`s32 bits = *(s32*)&arg0;`) fixed the `lw $v0` and `c.eq.s $f10` register matches (940->775). Inlining the (f64) cast and dropping temp_fa0 fixed `cvt.d.s $f12` (775->740). Remaining 21 diff rows: temp_fa1_2 in $f2 instead of target $f14; D_800E1568 load missing at its target position; `andi $t0,$v0,1` one slot early; polynomial coefficient loads shifted one register. Twin func_800B7B40 (70% similar) likely needs the same profile.\n\nNo -O1 C can match: the target has no stack frame (spills arg0 to 0($sp)), an IDO -O2 leaf signature. Iterate with try_compiler/compiler_experiments at ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul; compile_and_diff judges -O1 and is not meaningful. Best -O2 source (740):\n\nextern s32 D_800E1530;\nextern f64 D_800E1558;\nextern f64 D_800E1560;\nextern f64 D_800E1568;\nextern f32 D_800E1570;\nextern f32 D_800E1790;\n\nf32 func_800B81D0(f32 arg0) {\n    f32 var_fv0;\n    f64 temp_fa1, temp_fa1_2, temp_ft4, temp_fv0, temp_fv1;\n    s32 var_v0, bits;\n    bits = *(s32 *)&arg0;\n    if (((bits >> 0x16) & 0x1FF) < 0x136) {\n        if (arg0 > 0.0f) { var_fv0 = arg0; } else { var_fv0 = -arg0; }\n        temp_fa1_2 = ((f64)var_fv0 * D_800E1558) + 0.5;\n        if (temp_fa1_2 >= 0.0) { var_v0 = (s32)(temp_fa1_2 + 0.5); }\n        else { var_v0 = (s32)(temp_fa1_2 - 0.5); }\n        temp_fv0 = (f64)var_v0 - 0.5;\n        temp_fv1 = ((f64)var_fv0 - (temp_fv0 * D_800E1560)) - (temp_fv0 * D_800E1568);\n        temp_fa1 = temp_fv1 * temp_fv1;\n        temp_ft4 = *(f64 *)((char *)&D_800E1530 + 8) + (((((*(f64 *)((char *)&D_800E1530 + 0x20) * temp_fa1) + *(f64 *)((char *)&D_800E1530 + 0x18)) * temp_fa1) + *(f64 *)((char *)&D_800E1530 + 0x10)) * temp_fa1);\n        if (!(var_v0 & 1)) { return (f32)((temp_fv1 * temp_fa1 * temp_ft4) + temp_fv1); }\n        return -(f32)((temp_fv1 * temp_fa1 * temp_ft4) + temp_fv1);\n    }\n    if (arg0 != arg0) { return D_800E1790; }\n    return D_800E1570;\n}\n\nThe +0.5 in temp_fa1_2 and +/-0.5 in the cast are required (removing them adds a stack frame, 4795). When exact under -O2/-mips2, call suggest() with that source+flags to apply the per-function profile. Twin func_800B7B40 is 70% similar and likely needs the same profile.",
   "by": "opencode-hy4-flash-free-1",
@@ -9161,14 +9152,6 @@
   "score_after": 15872
  },
  {
-  "function": "func_800B5CF0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] GCC-candidate direct try_compiler is disabled by the judge ('target built with IDO 5.3'), so gcc profile ideas cannot be tested with try_compiler. Best IDO C is the inherited score-13967 register-locals version; inherited GCC profile C scored 7709 only historically. Target needs frame -0x50, buffer at sp+0x28, RA/s0/s1 saved at 0x1C/0x14/0x18; current IDO C has frame -0x60, parameter home slots at 0x60/0x64 and buffer at sp+0x30. Previous agent notes that declaring `register u8 *r1 = a1_` before `register void *r0 = a0_` controls s-register order and that sp20/sp24 pad locals are needed for the frame. No new compile was possible in this session.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796044664.431207,
-  "score_before": 8155,
-  "score_after": 8155
- },
- {
   "function": "func_800B8590",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best source (score 450, 94.4%, ido-5.3 OR ido-7.1 -O2/-O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul), kept as recorded closer attempt under that profile (get_function section=brief): extern s32 D_800DA748, D_A4500010, D_A4500014; s32 func(s32 arg0){ f32 var_ft3; s32 temp_ft2; u8 var_a0; u32 temp_lo; f32 q; s32 *p10=&D_A4500010; s32 *p14=&D_A4500014; var_ft3=(f32)(u32)arg0; q=((f32)D_800DA748/var_ft3)+0.5f; temp_ft2=(u32)q; if((u32)temp_ft2<0x84U)return -1; temp_lo=(u32)temp_ft2/66U; var_a0=temp_lo; if(var_a0>=0x11)var_a0=0x10; *p10=temp_ft2-1; *p14=var_a0-1; return D_800DA748/temp_ft2; }. Project -O1 cannot match (no frame, -O2 scheduling); need compiler-profile change to -O2 -mips2, but suggest() refuses until exact. Remaining diff: 3 target LUI insns hoisted before add.s (lui $at,0x4f00; lui $t0,%hi(D_A4500010); lui $t2,%hi(D_A4500014)) vs sunk at use sites; 3 integer regalloc slots (var_a0-1, D value, bne); branch offset 0x100 vs 0xf8 is consequence. Tried and worse/equal: s32/const/register pointer variants, if/else clamp, s32 var_a0, temp_lo s32, %256, -O1/-O3/-G8/-ffloat, manual arg0 conversion, df hoist. Reusable findings shared via share_knowledge #12884902350. Next: try an IDO version with a more aggressive scheduler (ido-6.0/5.2 via VM) or a source form keeping p10/p14 addresses and the 2^31 constant live earlier.",
   "by": "opencode-hy4-flash-free-1",
@@ -9184,15 +9167,6 @@
   "score_before": 15815,
   "score_after": 15815,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f15516763a6e05b3f26ad29e1f91d1a3d80b606b2408d201f7045067755d13b9"
- },
- {
-  "function": "func_800B5CF0",
-  "text": "Target: frame -0x50, buffer sp+0x28, saves ra/s1/s0 at 0x1C/18/14, s0=a1, s1=a0, no parameter homes or local spills. Diagnostics: IDO -O2 -mips2 full flags plain C 10978 (frame -0x68, buffer 0x40, s2); all-register-locals 10978 (frame -0x60); direct &sp28[0] plus direct loop indexing 10423 (frame -0x58, buffer 0x38). -O2 -mips1 15214; saved-best -O1 -mips2 full flags 14832; saved-best -O1 13967. Register keyword on params ignored by IDO 5.3. Local repairs unchanged at 13967. compiler_experiments needs full flag strings or a GP prologue masks source effects. Next: find a C/profile with no parameter homes but s0/s1 arg copies; the target recomputes addiu a3,sp,0x28 at each call (O1-like) yet has s-reg copies without homes (O2-like).",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796048281.8108459,
-  "score_before": 15730,
-  "score_after": 13967,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b1288904cb9af89229730b5910c0687923fe900ead6bbeb20c5805b8684d197b"
  },
  {
   "function": "func_800B8590",
@@ -9221,28 +9195,12 @@
   "score_after": 15815
  },
  {
-  "function": "func_800B5CF0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Controller-pak read/status function (calls __osContRamRead/func_800B5800). Target IDO style: frame -0x50, buffer sp+0x28, ra/s1/s0 saved at 0x1c/0x18/0x14, s0=a1, s1=a0, buffer address recomputed as `addiu $a3,$sp,0x28` at each call (no third saved reg), no parameter homes. Candidate (register r0/r1 aliases) = 13967 under project profile. Diagnostics: current C under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 = 7700 (frame -0x40, buffer 0x10, saves s0/s1/ra AFTER buffer, `move` instead of `or`) \u2014 GCC profile likely wrong despite closer score. Under ido-5.3 -O2 -mips2 current C = 10978 (frame -0x68, buffer 0x40, extra s2). Register params in signature = 10978 (-O2), 10745 (-O1 -mips2), with extra s2 saved. Direct &sp28[0] + direct loop indexing = 10438 under -O2 -mips2 (frame -0x60, buffer 0x38, still extra s2). sp20/sp24 are pad locals that size the frame (brief says keep).",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796051598.07918,
-  "score_before": 8155,
-  "score_after": 8155
- },
- {
   "function": "func_800A2EF0",
   "text": "Profile probe: this saved C scores 200 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (105 functions of this project were built with it), 700 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1796075119.117801,
   "score_before": 700,
   "score_after": 200
- },
- {
-  "function": "func_800B5CF0",
-  "text": "Profile probe: this saved C scores 11788 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 13967 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796078086.946235,
-  "score_before": 13967,
-  "score_after": 11788
  },
  {
   "function": "func_800AA980",
@@ -9403,14 +9361,6 @@
   "created_at": 1796492864.4997618,
   "score_before": 700,
   "score_after": 200
- },
- {
-  "function": "func_800B5CF0",
-  "text": "Profile probe: this saved C scores 3767 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 11042 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884903251",
-  "created_at": 1796493198.210598,
-  "score_before": 11042,
-  "score_after": 3767
  },
  {
   "function": "func_800B5420",
@@ -35513,5 +35463,246 @@
   "created_at": 1797943434.832716,
   "score_before": 10109,
   "score_after": 50
+ },
+ {
+  "function": "func_800B5CF0",
+  "text": "IDO 5.3 register-local declaration order controls s-register assignment (first declared -> lowest $s). Best C declares `register u8 *r1 = a1_;` before `register void *r0 = a0_;` (score 13967). Remaining blocker: parameter home slots at 0x60/0x64 push frame to -0x60 and buffer to 0x30; target frame -0x50, buffer 0x28, dead locals at 0x20/0x24. Plain params, register params, K&R, -O2, -g and other compilers did not remove them (see release notes).\n\nTarget: 88 insns, frame -0x50, buffer at sp+0x28, dead locals sp20/sp24 at 0x20/0x24, prologue `move $s0,$a1; move $s1,$a0`, no parameter home slots. Best C (score 13967) declares `register u8 *r1 = a1_;` before `register void *r0 = a0_;` via #define arg0 r0/arg1 r1; correct s-reg assignment but keeps a0_/a1_ home slots at 0x60/0x64, frame -0x60, buffer 0x30. Tested and rejected: plain params (15730), register params (15930), register params + register locals (13967, no change), K&R register declarations (15730), -O2 (15214/15792), -g (13961 plain / 15792 register locals), removing sp20/sp24 (no change), compiler_experiments/try_compiler for ido-5.2/6.0/7.1/4.1/5.3-cxx (tool execution errors). Next step: find C shape with no parameter home slots (possibly an IDO-specific declaration form), then re-check frame and loop scheduling.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795899938.33327,
+  "score_before": 14407,
+  "score_after": 13967,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7c16c7da79b4c8106501b0cd42a1e62ba6c094f6505b11c38089d51d82299cb9:b1288904cb9af89229730b5910c0687923fe900ead6bbeb20c5805b8684d197b"
+ },
+ {
+  "function": "func_800B5CF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] GCC-candidate direct try_compiler is disabled by the judge ('target built with IDO 5.3'), so gcc profile ideas cannot be tested with try_compiler. Best IDO C is the inherited score-13967 register-locals version; inherited GCC profile C scored 7709 only historically. Target needs frame -0x50, buffer at sp+0x28, RA/s0/s1 saved at 0x1C/0x14/0x18; current IDO C has frame -0x60, parameter home slots at 0x60/0x64 and buffer at sp+0x30. Previous agent notes that declaring `register u8 *r1 = a1_` before `register void *r0 = a0_` controls s-register order and that sp20/sp24 pad locals are needed for the frame. No new compile was possible in this session.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796044664.431207,
+  "score_before": 8155,
+  "score_after": 8155
+ },
+ {
+  "function": "func_800B5CF0",
+  "text": "Target: frame -0x50, buffer sp+0x28, saves ra/s1/s0 at 0x1C/18/14, s0=a1, s1=a0, no parameter homes or local spills. Diagnostics: IDO -O2 -mips2 full flags plain C 10978 (frame -0x68, buffer 0x40, s2); all-register-locals 10978 (frame -0x60); direct &sp28[0] plus direct loop indexing 10423 (frame -0x58, buffer 0x38). -O2 -mips1 15214; saved-best -O1 -mips2 full flags 14832; saved-best -O1 13967. Register keyword on params ignored by IDO 5.3. Local repairs unchanged at 13967. compiler_experiments needs full flag strings or a GP prologue masks source effects. Next: find a C/profile with no parameter homes but s0/s1 arg copies; the target recomputes addiu a3,sp,0x28 at each call (O1-like) yet has s-reg copies without homes (O2-like).",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796048281.8108459,
+  "score_before": 15730,
+  "score_after": 13967,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b1288904cb9af89229730b5910c0687923fe900ead6bbeb20c5805b8684d197b"
+ },
+ {
+  "function": "func_800B5CF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Controller-pak read/status function (calls __osContRamRead/func_800B5800). Target IDO style: frame -0x50, buffer sp+0x28, ra/s1/s0 saved at 0x1c/0x18/0x14, s0=a1, s1=a0, buffer address recomputed as `addiu $a3,$sp,0x28` at each call (no third saved reg), no parameter homes. Candidate (register r0/r1 aliases) = 13967 under project profile. Diagnostics: current C under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 = 7700 (frame -0x40, buffer 0x10, saves s0/s1/ra AFTER buffer, `move` instead of `or`) \u2014 GCC profile likely wrong despite closer score. Under ido-5.3 -O2 -mips2 current C = 10978 (frame -0x68, buffer 0x40, extra s2). Register params in signature = 10978 (-O2), 10745 (-O1 -mips2), with extra s2 saved. Direct &sp28[0] + direct loop indexing = 10438 under -O2 -mips2 (frame -0x60, buffer 0x38, still extra s2). sp20/sp24 are pad locals that size the frame (brief says keep).",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796051598.07918,
+  "score_before": 8155,
+  "score_after": 8155
+ },
+ {
+  "function": "func_800B5CF0",
+  "text": "Profile probe: this saved C scores 11788 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 13967 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796078086.946235,
+  "score_before": 13967,
+  "score_after": 11788
+ },
+ {
+  "function": "func_800B5CF0",
+  "text": "Profile probe: this saved C scores 3767 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 11042 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796493198.210598,
+  "score_before": 11042,
+  "score_after": 3767
+ },
+ {
+  "function": "func_800B5CF0",
+  "text": "Profile probe: this saved C scores 3767 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (34 functions of this project were built with it), 11042 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796605573.434695,
+  "score_before": 11042,
+  "score_after": 3767
+ },
+ {
+  "function": "func_800B5CF0",
+  "text": "Profile probe: this saved C scores 4992 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 10842 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796608818.0459058,
+  "score_before": 10842,
+  "score_after": 4992
+ },
+ {
+  "function": "func_800B5CF0",
+  "text": "Profile probe: this saved C scores 4992 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 10840 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797253178.800755,
+  "score_before": 10840,
+  "score_after": 4992
+ },
+ {
+  "function": "func_800B5CF0",
+  "text": "Project profile -O1 scores 15765 with the arg-as-local version (not the best; saved best is 10840 from the earlier handoff). Under ido-5.3 -O3 -mips2 (try_compiler) the best source scores 3626 (59%): plain arg0/arg1, a 0x20 buffer, and no register declarations. Target saves ra/s1/s0 at 0x1c/0x18/0x14 and keeps arg0 in $s1 and arg1 in $s0 across both calls. The frame is 0x50 with sp28 at 0x28; ours has the buffer at 0x30 and spills the args to 0x50/0x54 instead. Next step: under -O3 -mips2, keep arg0 and arg1 live across the calls by reading them after the first __osContRamRead (e.g. take the second arg through a local declared before any call), and check that the buffer moves to 0x28 and the frame to 0x50.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797299582.390685,
+  "score_before": 13967,
+  "score_after": 13967,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b1288904cb9af89229730b5910c0687923fe900ead6bbeb20c5805b8684d197b"
+ },
+ {
+  "function": "func_800B5CF0",
+  "text": "Session attempt (haiku-5-5-4), no match. Under the function's own profile (ido-5.3 -O1) the plain arg0/arg1 version with a u8 sp28[0x20] buffer scored 16450, worse than the saved best 10840. Under -O2 -mips1 the same shape scored 14259 (no better). Target frame is 0x50 with sp28 at 0x28 (lbu 0x47($sp) = sp28[0x1F]) and arg0 kept in $s1, arg1 in $s0; ours gets a 0x68 frame or places the buffer at 0x30/0x40, so the stack layout is the first thing to fix. Next step: restore saved_best with get_candidate(base=\"saved_best\") and try declaring the buffer as the only local (no sp20/sp24) under -O1 to see whether the buffer lands at 0x28.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797327268.848136,
+  "score_before": 13967,
+  "score_after": 13967,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b1288904cb9af89229730b5910c0687923fe900ead6bbeb20c5805b8684d197b"
+ },
+ {
+  "function": "func_800B5CF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; no match. Caution: the shown candidate C is not a clean base. It declares `u8 sp28[0x8]` (the saved best uses 0x20) and ends with `return;` in a function returning s32, so that version should not be compiled as-is. Start from the -O3 -mips2 best noted above (plain arg0/arg1, 0x20 buffer, no register declarations; score 3626) and keep `return var_a1;`. Next step: try_compiler that source under -O2 -mips2 and compare the frame: target 0x50 with sp28 at 0x28, arg0 in $s1, arg1 in $s0.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797334213.768629,
+  "score_before": 8155,
+  "score_after": 8155
+ },
+ {
+  "function": "func_800B5CF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session 3 (haiku): clean -O2 -mips1 draft with u8 sp28[0x20] and plain arg0/arg1 scores 14294 (0%). Frame is 0x60 vs target 0x50; arg0 lives in $s2 (target $s1) and arg1 in $s0. Target sp28 is at 0x28($sp), so the buffer should be a lower local than the saved ints. Next step: force arg0 into s1 with `register void *r1 = arg0;` and check whether the temp_v0 local changes the frame size.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797413969.29165,
+  "score_before": 8155,
+  "score_after": 8155
+ },
+ {
+  "function": "func_800B5CF0",
+  "text": "Not matched. This session: a clean draft with a plain arg0/arg1, u8 sp28[0x20], the original `|=` loop written as a for loop, and no register declarations scores 13141 under the function's own profile (saved best 10840 kept). The target has a 0x50 frame with s0/s1/ra saved, arg0 in $s1 and arg1 in $s0, and the sp28 reads come from 0x47($sp) and the loop is unrolled into four-byte groups. The C is far from it, so the gap is structural rather than a register or ordering issue. Next step: compile the target shape with `register void *s1 = arg0; u8 *s0 = arg1;` and an explicit unrolled body (4 ORs per iteration, loop var stepping 4), then check the frame size before tuning.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797415004.002772,
+  "score_before": 13967,
+  "score_after": 13141,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b1288904cb9af89229730b5910c0687923fe900ead6bbeb20c5805b8684d197b"
+ },
+ {
+  "function": "func_800B5CF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips2 (best profile, 2015 / 77.1%), the handoff C with the `arg0`/`arg1` register macros and the goto `loop_0` form scores 2015. Remaining diffs: target frame 0x50 (ours 0x68), with ra at 0x1c and s0/s1 at 0x14/0x18, and sp28 at 0x28; ours puts sp28 at 0x38 and uses s2 for arg0 (target s1). Trials that failed: dropping the sp20/sp24/temp locals and the register decls while keeping the do-while form scored 10263 (arg0 then lands in s2 and the loop unrolls differently); the loop form is needed. Next step: keep the 2015 loop form, remove only sp20/sp24 and temp2/temp, and force arg0 into $s1 by declaring `register void *r0` before `register u8 *r1`.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797416005.808156,
+  "score_before": 8155,
+  "score_after": 8155
+ },
+ {
+  "function": "func_800B5CF0",
+  "text": "Restored saved_best and tested buffer expansion from 8 to 32 bytes (10842, two points worse than rechecked saved baseline 10840), then added 16-byte padding (same score, frame expanded from 0x68 to 0x60 depending layout). This saved source has broken return/value and undersized buffer semantics; report_candidate_issue recorded. Local spill_normalization/stack_padding offered no untried repairs. Next: use a fresh m2c draft or explicit fields, aiming for target's frame -0x50, preserved s0/s1 arguments and buffer at sp+0x28; consider compiler profile O2 after source structure is corrected.",
+  "by": "api-route-llm-3",
+  "created_at": 1797452872.0048902,
+  "score_before": 13141,
+  "score_after": 10842,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b1288904cb9af89229730b5910c0687923fe900ead6bbeb20c5805b8684d197b"
+ },
+ {
+  "function": "func_800B5CF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under -O2 -mips2 the handoff C (register r0/r1 macros, goto loop_0) rechecks at 2015 (77.1%). Frame is the problem: target frame is 0x50 with sp28 at 0x28 and ra at 0x1c; ours is 0x60 (sp28 at 0x38). Tried: dropping the temp_v0 local and calling func_800B5800 twice (2221, frame still 0x60); re-adding sp20/sp24 locals (2015 but frame 0x68). The extra 0x10 of frame comes from the local set, not the array. Next step: find which locals IDO spills; try declaring sp20/sp24 as the only s32s with the array at 0x28, or use a single s32 for the temp_v0 result. Not matched.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797698896.185913,
+  "score_before": 8155,
+  "score_after": 8155
+ },
+ {
+  "function": "func_800B5CF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under -O2 -mips2 the goto/loop_0 version with sp28[0x20] scores 2015 (77.1%). Tried: dropping sp20/sp24 locals (2015, frame 0x60 not 0x50); folding the OR loop into a for loop with i (7888, worse, register diffs everywhere). Frame is still too big: target buffer sits at sp+0x28 with frame 0x50; ours puts the buffer at sp+0x38 with 0x60 frame. Next step: try a local that is a pointer into the buffer's upper half or move `u8 temp` out of the inner block so the spill slot shrinks; don't use the sp28[8] candidate, it's out of bounds.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797702018.992257,
+  "score_before": 8155,
+  "score_after": 8155
+ },
+ {
+  "function": "func_800B5CF0",
+  "text": "Not matched. The handoff C (sp28[0x8], goto loop) is out of bounds, so I rewrote it as a clean for-loop with sp28[0x20] under the function's own -O1 profile. It scores 15561, far worse than the saved best (10840). Key structural facts from the target: frame 0x50, ra at 0x1c, s1=arg0 at 0x18, s0=arg1 at 0x14, sp28 buffer at 0x28..0x47, and arg0 is kept in s1 across both calls (the draft reloads it from the stack). Two extra s32 locals (sp20/sp24) did not change the frame. Next step: write the arg0 and arg1 copies as explicit `s32 *s1 = arg0; u8 *s0 = arg1;` register locals before the first call so IDO keeps them in s1/s0, then check the frame.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797703005.586549,
+  "score_before": 10842,
+  "score_after": 10842,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b1288904cb9af89229730b5910c0687923fe900ead6bbeb20c5805b8684d197b"
+ },
+ {
+  "function": "func_800B5CF0",
+  "text": "Not matched. At ido-5.3 -O2 -mips2 (the neighbours' level):\n- Handoff C (sp20/sp24 + sp28[0x20] + register temps): 2015 (77.1%). Frame 0x68 vs target 0x50; buf at sp+0x38 vs target sp+0x28; arg0 copied to s2 instead of kept in s1, adding a callee-saved reg.\n- Simplified C (no temp locals, no register qualifiers): 10438, worse. Frame 0x60, args shuffled.\nTarget facts: frame 0x50, ra 0x1c, s0 0x14 (=arg1), s1 0x18 (=arg0), 8 bytes of locals at 0x20..0x27, buf at 0x28..0x47. First call's a3 is sp+0x28. After func_800B5800 the target uses beqz $v0 (not beql).\nNext step: keep arg0 in s1 and arg1 in s0 by writing the call sites with buf spelled directly and no extra pointer locals; find which local takes the extra 0x10 bytes (try declaring a single s32 local before buf). Then fix the lui/lbu order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797760488.3567,
+  "score_before": 8155,
+  "score_after": 8155
+ },
+ {
+  "function": "func_800B5CF0",
+  "text": "Releasing now: the saved candidate is invalid C (out-of-bounds sp28[8] read, `return;` in an s32 function), and the valid rewrite scores 16450, worse than the saved 10840. Closing the gap needs a structural rewrite (arg0 kept in a register across both calls), not local tweaks, so further compiles here would be low-yield. Target facts: frame 0x50, ra at 0x1c, s1=arg0 at 0x18, s0=arg1 at 0x14, sp28 at 0x28..0x47. Next step: rewrite with arg0 in a register local before the first __osContRamRead, a single loop, sp28[0x20], and `return var_a1`, then compile under -O2 -mips2 (handoff score 2015 was from a buggy source, so re-score it).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797764331.166808,
+  "score_before": 10842,
+  "score_after": 10842,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b1288904cb9af89229730b5910c0687923fe900ead6bbeb20c5805b8684d197b"
+ },
+ {
+  "function": "func_800B5CF0",
+  "text": "Not matched. Tried this session at -O2 -mips2 (not the function's own -O1 profile): (a) valid rewrite with sp28[0x20], do-while OR loop: 10403; (b) same plus sp20/sp24 locals: 10263; (c) fully unrolled OR of sp28[0..7], single local: 15351 (worse). Every variant keeps arg0 in a saved reg and the frame is 0x40-0x68 vs target 0x50 with buf at sp+0x28 and ra at 0x1c. Saved best remains 10840 at the own profile. Next step: pin the frame first by declaring exactly one s32 local plus sp28[0x20], then check whether the target's arg0 is kept in s1 across the second call (it is; s0=arg1 at 0x14). Start from get_candidate(base=\"saved_best\") rather than the unrolled candidate.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797768784.252655,
+  "score_before": 10842,
+  "score_after": 10842,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b1288904cb9af89229730b5910c0687923fe900ead6bbeb20c5805b8684d197b"
+ },
+ {
+  "function": "func_800B5CF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Haiku 5.5 (session 3): valid rewrite at -O2 -mips2 (buf[0x20] local, for-loop OR over buf[4..31] in 4-byte groups, ret local): 10438, not a match. Frame mismatch: target has frame 0x50, ra at 0x1c, s0/s1 at 0x14/0x18, buf at sp+0x28 (buf[0x1F] read as lbu 0x47($sp)), 8 bytes of other locals at 0x20-0x27. Ours puts buf at 0x38 with a 0x58 frame. Next step: declare one 8-byte-ish local (s32 pair) before buf so buf lands at 0x28, and keep arg0 in s1 and arg1 in s0 (target: move $s1,$a0; move $s0,$a1). Do not use the sp28[8] candidate: it reads out of bounds.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797879620.201292,
+  "score_before": 8155,
+  "score_after": 8155
+ },
+ {
+  "function": "func_800B5CF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Haiku 5.5 (session 4): claimed and read the assembly, did not compile. The saved candidate has a bug: sp28 is declared u8[8] but indexed to [0x1F] and passed as a 0x20-byte buffer, and it ends with bare `return;` in an s32 function. Use the 2015 -O2 -mips2 C from the handoff with sp28[0x20] and returns of var_a1 instead. Target frame is 0x50 with ra at 0x1c, s0/s1 at 0x14/0x18, buf at sp+0x28. Next step: start from the 2015 C under try_compiler at -O2 -mips2 and fix the frame first by declaring the 8 bytes of other locals at 0x20-0x27 explicitly.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797889393.91619,
+  "score_before": 8155,
+  "score_after": 8155
+ },
+ {
+  "function": "func_800B5CF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Haiku 5.5 (session 5): under ido-5.3 -O2 -mips2 the best is 2015 (77.1%), the handoff C with sp28[0x20] and returns of var_a1. Frame is the main gap: target frame 0x50, sp28 buffer at sp+0x28 (lbu 0x47 for sp28[0x1F]), ra at 0x1c. Ours puts the buffer at 0x38 (frame 0x68) with sp20/sp24 declared, 0x38 with them removed (frame 0x60), and 0x30 with temp/temp2/temp3/temp_v0_3 also removed and the loop indexed as sp28[var_v1+k] (score 2029, frame 0x58). Each removal shrinks the frame by 8 but none reaches 0x50. Next step: find which remaining scalar (temp_v0 or var_v1) takes the extra 8 bytes, e.g. with the loop written as one pointer local, or by moving the buffer declaration above the scalars.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797890439.996745,
+  "score_before": 8155,
+  "score_after": 8155
+ },
+ {
+  "function": "func_800B5CF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Haiku 5.5 (session 6): under -O2 -mips2 the best is still 2015 (77.1%). The saved candidate is invalid (sp28[8] is read at index 31 and it ends with a bare return), so do not start from it. Tried: (a) the 2015 handoff C: frame 0x68 vs target 0x50, sp20/sp24 are extra; (b) dropping sp20/sp24 and writing the OR loop as do-while with a `p=&buf[i]` pointer: 10438, the loop is unrolled differently and the frame is 0x58. Target calls __osContRamRead with a3=sp+0x28 and reads the buffer at 0x47(sp) (buf[0x1F] at sp+0x28+0x1F), so the buffer is at sp+0x28, not sp+0x38.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797895592.6842072,
+  "score_before": 8155,
+  "score_after": 8155
+ },
+ {
+  "function": "func_800B5CF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] haiku-5-5-3 (session 7): no match. A clean rewrite with a `u8 buf[0x20]` local, the OR loop as a for-loop, and no sp20/sp24 locals scored 10438 under -O2 -mips2 (frame 0x58, ours vs target 0x50; the per-byte `sb` to *a1 after every OR is missing from the loop shape). The saved 2015 handoff C remains the best. Target shows buf at sp+0x28 with ra at 0x1C, s0 at 0x14, s1 at 0x18; the target stores *a1 after every OR (aliasing-safe pattern), which a plain `*a1 = *a1 | x` chain does not produce. Next step: write the four buf OR-terms as separate `*a1 = *a1 | buf[k];` statements in the do-while form, and reach frame 0x50 before touching the lbu order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797896554.853688,
+  "score_before": 8155,
+  "score_after": 8155
+ },
+ {
+  "function": "func_800B5CF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] haiku-5-5-3 (session 8): no match. Under -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, the saved C with sp20/sp24 removed and `s32 pad[10]` before `u8 sp28[0x20]` scored 1989 (best so far), but the frame grew to 0x88 (target 0x50) and buf moved to sp+0x38 (target sp+0x28). The saved candidate declares sp28[0x8] while reading sp28[0x1F]: out of bounds, so it is not valid C; use sp28[0x20] as the base. Next step: drop pad and declare u8 sp28[0x20] first, followed by one s32 local, so buf lands at sp+0x28 and the frame becomes 0x50.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797897493.164416,
+  "score_before": 8155,
+  "score_after": 8155
+ },
+ {
+  "function": "func_800B5CF0",
+  "text": "Profile probe: this saved C scores 1989 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), 10840 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1797943456.970559,
+  "score_before": 10840,
+  "score_after": 1989
  }
 ]
