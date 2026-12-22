@@ -9012,15 +9012,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:9650c6601670502310db51c446f8384dc8f60509e4b8b8974f04ded3568d99b6"
  },
  {
-  "function": "func_8008CD1C",
-  "text": "Best 460 (98.2%; 259 insns both): only 92 pure register-allocation differences remain, starting at target insn 64 (t9,t2,t1,t0,t4,t5 vs ours t1,t0,t2,t4,t9,t5 for the sp3C field-4 expression). Fixes that worked: remove 8 m2c temp locals (4952\u21921760), byte-pointer increments (\u2192580), swap second table multiply to `M2C_FIELD(...,0x1A) * D_800D3CAE[-...]` (\u2192460). Rejected: first-table operand swap (605), both swaps (480), s16 temp local (frame -0x58, 766), u16 casts, named s32 temp, declaration reorder (722-780), 8-byte struct rewrite of all sp pointers (identical 460), all IDO flag variants. D_800D3BB0/D_800D3CAE are `extern s16 []`; arg2[0] is halfword. compiler_experiments/try_compiler errored.\nstruct-pointer rewrite, m2c temporaries, declaration reorder, u16 casts, named temps, flag search\nidentical 92-row register-only diff at score 460 for every source shape tried",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795973028.41522,
-  "score_before": 1760,
-  "score_after": 460,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:ccebbddbba6014b2fbb135a8d1e97243be671ac79c0272bed4e2b5471ea7cd79"
- },
- {
   "function": "func_800A98E4",
   "text": "Decoded the 13-arg func_800B1BFC prototype and added it to context.h v414. Second call args from target assembly: (&arg0,0,&D_800D7430,0x120,3,var_fs0/288.0f,1.0f,(s32)var_fs1,var_s2,(s32)fld70,(s32)fld71,(s32)fld72,0x85). Target: 281 insns, frame 0xD8, saves $s0-$s5 + $fs0-$fs5; long-lived locals live in s/fs registers. Best saved candidate 0e3728 (score 35181 under -O1 -mips1). Diagnostic compiler trials on it: -O2/-O3 -mips2 = 15613 (frame 0xE0, saves s0-s7+fp), -O2 -mips1 = 26804, -O1 -mips2 = 30269. No profile matches; deep register-allocation/scheduling gap remains (64 regalloc, 62 missing, 48 reordered at -O3).",
   "by": "opencode-hy4-flash-free-1",
@@ -18205,5 +18196,162 @@
   "score_before": 260,
   "score_after": 260,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4dae6fe89bc24a81fc2baa681f9aef1f84f34369c4c1c12a7ff934f95b52e625"
+ },
+ {
+  "function": "func_8008CD1C",
+  "text": "Best 460 (98.2%; 259 insns both): only 92 pure register-allocation differences remain, starting at target insn 64 (t9,t2,t1,t0,t4,t5 vs ours t1,t0,t2,t4,t9,t5 for the sp3C field-4 expression). Fixes that worked: remove 8 m2c temp locals (4952\u21921760), byte-pointer increments (\u2192580), swap second table multiply to `M2C_FIELD(...,0x1A) * D_800D3CAE[-...]` (\u2192460). Rejected: first-table operand swap (605), both swaps (480), s16 temp local (frame -0x58, 766), u16 casts, named s32 temp, declaration reorder (722-780), 8-byte struct rewrite of all sp pointers (identical 460), all IDO flag variants. D_800D3BB0/D_800D3CAE are `extern s16 []`; arg2[0] is halfword. compiler_experiments/try_compiler errored.\nstruct-pointer rewrite, m2c temporaries, declaration reorder, u16 casts, named temps, flag search\nidentical 92-row register-only diff at score 460 for every source shape tried",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795973028.41522,
+  "score_before": 1760,
+  "score_after": 460,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:ccebbddbba6014b2fbb135a8d1e97243be671ac79c0272bed4e2b5471ea7cd79"
+ },
+ {
+  "function": "func_8008CD1C",
+  "text": "Best remains 325 (98.7%, 259 insns both), revision 0019bd46d65b7e7bd94d. Tried this session: 6 local-repair variants reordering the sp4C/sp48/sp44 declarations (all worse, 382-457, baseline kept); and splitting the 0x6C0 term into a block-local temporary on the sp3C+4 store (worse, 1513, adds stack frame to -0x58). The saved-best source is still the right starting point; restore it before continuing. Untried: reorder the two `(arg2[0]+...)` terms in that store without a temporary, and reorder the D_800D3BB0 lui/sll against the lh of sp48+0x18 (target insns 79-84). Releasing at low effort budget; the remaining 65 differences are register allocation only.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797300967.393416,
+  "score_before": 325,
+  "score_after": 325,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ccebbddbba6014b2fbb135a8d1e97243be671ac79c0272bed4e2b5471ea7cd79"
+ },
+ {
+  "function": "func_8008CD1C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 325 (same source as current revision e37b7f5f00b305b37605). Remaining diff is register allocation only: t9/t1/t2/t0 for the addiu 0x6c0 / andi / addiu 0x800 temporaries (target keeps 0x6c0 in $t9, ours in $t1), plus D_800D3BB0 lui/sll and sp48+0x24 addiu register swaps. try_local_repairs on the saved source: all 6 allocation_schedule_bridge variants worse (382-457); reordering the sp4C/sp48/sp44 declarations is also worse. Next step: try computing the 0x6C0 term into a block-local s32 before the sp3C+4 store, or reorder the 0x800/0x6C0 expression operands in the sp3C+4 store.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797328306.784164,
+  "score_before": 325,
+  "score_after": 325
+ },
+ {
+  "function": "func_8008CD1C",
+  "text": "Saved best remains rev e37b7f5f00b305b37605 at 325 (register-allocation-only diff: $t9/$t1 for the addiu 0x6c0 temp, $t2/$t9 for lui D_800D3BB0 vs sll, sp48+0x24 addiu register swap, lw of sp48+0x48 register). Prior agents: 19 local repairs (best 382), 10 patches (best 460), sp-declaration reordering, block-local 0x6C0 temp (1513). This session: splitting the D_800D3BB0 index into a local `idx` before the lui scored 1002; it adds a stack frame (-0x58 vs target -0x50), so reject it. Next step: keep the saved 325 source as the base; try an unnamed index expression or reorder only the sp-declarations for the lui/sll pair, without adding any new local.\nidx local for D_800D3BB0 index before lui\nscore 1002, stack frame -0x58 vs target -0x50 (worse than saved 325)",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797339699.148681,
+  "score_before": 325,
+  "score_after": 325,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ccebbddbba6014b2fbb135a8d1e97243be671ac79c0272bed4e2b5471ea7cd79"
+ },
+ {
+  "function": "func_8008CD1C",
+  "text": "Still 325 (register-only diff, 65 rows). This session: a block-local `s32 t6c0` temp for the 0x6C0 term added a stack frame (-0x58 vs -0x50) and scored 1613; do not repeat it. try_local_repairs (scratch_role_reuse, parameter_carriers, dead_copy_source) found no applicable repairs. Next step: keep the saved best source (rev e37b7f5f00b305b37605) and try writing the 0x6C0 store as its own statement before the 0x800 store, without adding new locals.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797417125.784023,
+  "score_before": 325,
+  "score_after": 325,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ccebbddbba6014b2fbb135a8d1e97243be671ac79c0272bed4e2b5471ea7cd79"
+ },
+ {
+  "function": "func_8008CD1C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not released with a new compile (claude-haiku-5-5, this session). Saved best 325 (revision e37b7f5f00b305b37605) is a register-only diff: $t9/$t1 for the addiu 0x6c0 temp, $t2/$t9 for lui D_800D3BB0 vs sll, sp48+0x24 addiu register swap. Prior agents' local repairs (best 382) and patches (best 460) did not help. Do not repeat the block-local 0x6C0 temp (adds a frame). Next step: write the D_800D3BB0 index as its own statement before the store, and check the lui/sll order.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797418141.624536,
+  "score_before": 325,
+  "score_after": 325
+ },
+ {
+  "function": "func_8008CD1C",
+  "text": "Saved best stays 325 (rev e37b7f5f00b305b37605, register-only, 65 rows). This session: swapped the operands of the `|` in the 0x800/0x6C0 word (line 37) gave 340, worse, not kept. Remaining diff is register allocation across the whole function (lui/lh/mflo/sp slots). Untested next step: keep the saved best and change the order of the D_800D3BB0 table load (line 41) relative to the 0x34 field read, or split the 0x6C0 term into its own temp, but do not use a block-local s32 temp (adds a frame).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797419120.987306,
+  "score_before": 325,
+  "score_after": 325,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ccebbddbba6014b2fbb135a8d1e97243be671ac79c0272bed4e2b5471ea7cd79"
+ },
+ {
+  "function": "func_8008CD1C",
+  "text": "Saved best stays 325 (rev 0019bd46d65b7e7bd94d, register-only, 65 rows; first mismatch is the temp order in line 37: target's addiu 0x6c0 goes to $t9 before addiu 0x800 into $t1). Tried this session: fresh compile of saved best (325); a block-scoped `{ s32 hi6c0 = ...; }` temp for the 0x6C0 term (rev 2ef35905050a0884719f) scored 1513 because the block adds a 0x58 frame against the target's 0x50, so it is not kept. Earlier: operand swap of `|` (340), local repairs (best 382), patches (best 460). Do not use block-scoped temps here; the frame must stay 0x50.\nblock-scoped temp for the 0x6C0 term (frame grew to 0x58, score 1513); operand swap of | (340)\nworse; saved best unchanged at 325",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797700773.586398,
+  "score_before": 325,
+  "score_after": 325,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ccebbddbba6014b2fbb135a8d1e97243be671ac79c0272bed4e2b5471ea7cd79"
+ },
+ {
+  "function": "func_8008CD1C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without compiling this claim (low effort budget); the saved best (rev e37b7f5, score 325) is unchanged and was not re-verified here. Previous agents' notes say the remaining diff is register allocation across the whole function (lui/lh/mflo/sp slots); a block-scoped temp for the 0x6C0 term adds a stack frame (1513). Next step: keep the saved best and change the order of the D_800D3BB0 table load relative to the 0x34 field read.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797706973.279324,
+  "score_before": 325,
+  "score_after": 325
+ },
+ {
+  "function": "func_8008CD1C",
+  "text": "Saved best stays 325 (rev 0019bd46d65b7e7bd94d). Remaining diff is 65 register-only rows. First mismatch: target computes `addiu $t9,$t6,0x6c0` before `addiu $t1,$t6,0x800` (the 0x6C0 term's temp is declared/scheduled first). Tried: fresh compile of the full C (325); block-scoped temp for 0x6C0 (1513, adds stack frame); six try_local_repairs variants reordering the sp* declarations (382-457, all worse). Next step: try reordering the arg2[0]+0x6C0 and +0x800 expressions as separate statements into named s32 temps declared in the order that makes 0x6C0 land in $t9, keeping the frame at 0x50.\nstatement reorder of sp* declarations and block-scoped 0x6C0 temp\nno improvement; best remains 325",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797708011.85851,
+  "score_before": 325,
+  "score_after": 325,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ccebbddbba6014b2fbb135a8d1e97243be671ac79c0272bed4e2b5471ea7cd79"
+ },
+ {
+  "function": "func_8008CD1C",
+  "text": "Tried the suggested next step (block-scoped `register s32 t6C0 = (arg2[0]+0x6C0)&0xFFFF` before the 0x800 store): score 1821, adds a 0x60 stack frame vs target 0x50. Same frame problem as the earlier block-scoped temp (1513). Saved best remains rev 0019bd46d65b7e7bd94d at 325 (verified this session: 65 register-only rows). try_local_repairs compare on that rev: 424/382/457, all worse. Next step: declare the 0x6C0 temp at function top (not in a block) so no frame growth, and keep the sp* declaration order from the saved best; check the `andi`/`addiu` order is $t9 before $t1.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797771070.428689,
+  "score_before": 325,
+  "score_after": 325,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ccebbddbba6014b2fbb135a8d1e97243be671ac79c0272bed4e2b5471ea7cd79"
+ },
+ {
+  "function": "func_8008CD1C",
+  "text": "claude-haiku-5-5-3: restored the saved best (rev 0019bd46d65b7e7bd94d) and compiled it: score 325, 65 register-only rows, no stack or instruction differences. Not improved this session. The 0x6C0 temp is the first mismatch (target `addiu $t9,$t6,0x6c0` before `addiu $t1,$t6,0x800`). Source already judged 6 times by 2 agents. Block-scoped temps add a stack frame (1513 to 1821), and reordering sp* declarations was worse (382 to 457).\nCompiled the saved best (325) and the block-scoped 0x6C0 temp. The block temp adds a stack frame and scores 1513 to 1821.\n325 unchanged; 65 register rows remain.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797776664.923841,
+  "score_before": 325,
+  "score_after": 325,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ccebbddbba6014b2fbb135a8d1e97243be671ac79c0272bed4e2b5471ea7cd79"
+ },
+ {
+  "function": "func_8008CD1C",
+  "text": "claude-haiku-5-5-3 (this session): re-compiled saved best rev 0019bd46d65b7e7bd94d: score 325, 65 register-only rows, no instruction or stack diffs. try_local_repairs compare (3 allocation_schedule_bridge variants moving sp44/sp48/sp4C declarations): 415, 457, 457, all worse. Declaration-order permutations do not fix the 0x6C0 temp: target wants t9 for addiu 0x6c0 then andi t2,t9; candidate gives t1/t0. Already judged 7+ times; do not resubmit the same source. Next step: change the lifetime of the (arg2[0]+0x6C0)&0xFFFF value directly, e.g. a register-qualified s32 declared at function top and assigned after the 0x800 store, keeping the frame at 0x50 (block-scoped temps grow it to 0x60).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797777653.920103,
+  "score_before": 325,
+  "score_after": 325,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ccebbddbba6014b2fbb135a8d1e97243be671ac79c0272bed4e2b5471ea7cd79"
+ },
+ {
+  "function": "func_8008CD1C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released on the handoff. The saved best (325) is register-only with no stack or instruction differences. Per the prior notes, the first mismatch is the 0x6C0 temp: target has `addiu $t9,$t6,0x6c0` before `addiu $t1,$t6,0x800`, while the candidate gives t1/t0. Declaration-order permutations and block-scoped temps were already tried and were worse (415-457, frame grows 1513 to 1821). Next step: try an expression-order change that computes `arg2[0] + 0x6C0` as a separate statement before the `+0x800` store, not via declarations.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797880967.065413,
+  "score_before": 325,
+  "score_after": 325
+ },
+ {
+  "function": "func_8008CD1C",
+  "text": "Saved best 325 (rev 0019bd46d65b7e7bd94d) re-verified: 65 register-only rows, no stack or instruction diffs. Tried a block-scoped `register s32 t6c0 = (arg2[0]+0x6C0)&0xFFFF` used in the sp3C+4 store: frame grew to 0x60, score 1821 (worse). Block-scoped register temps are a bad fit here.\nBlock-scoped register temp for the 0x6C0 term (compile_patch).\nScore 325 -> 1821: frame spilled to 0x60; register rows not reached.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797891878.895871,
+  "score_before": 325,
+  "score_after": 325,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ccebbddbba6014b2fbb135a8d1e97243be671ac79c0272bed4e2b5471ea7cd79"
+ },
+ {
+  "function": "func_8008CD1C",
+  "text": "Best stays at 325 (rev 0019bd46d65b7e7bd94d), re-verified: 65 register-only rows, no stack or instruction diffs. Tried: (1) try_local_repairs families scratch_role_reuse/parameter_carriers/dead_copy_source: nothing applicable. (2) Swapping the two terms of the sp3C+4 store (0x6C0 term first): 340, worse. Earlier: block-scoped register temp for the 0x6C0 term gave 1821 (frame grew to 0x60). Next step: the first mismatch is the 0x6C0 temp (target: addiu $t9,$t6,0x6c0 before addiu $t1,$t6,0x800). Try a statement-level temp for the 0x6C0 term declared before the sp3C store, keeping the frame at 0x40, then tune registers.\n(The best attempt is now C that does what the game does, score 325: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797893027.870668,
+  "score_before": 325,
+  "score_after": 325,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ccebbddbba6014b2fbb135a8d1e97243be671ac79c0272bed4e2b5471ea7cd79"
+ },
+ {
+  "function": "func_8008CD1C",
+  "text": "claude-haiku-5-5-3: Still 325 (65 register-only rows, 259 insns match, no stack diff). Tried: try_local_repairs on rev 0019bd46d65b7e7bd94d, six sp44/sp48/sp4C declaration-order permutations, all worse (382-457). compile_patch adding an explicit (s32) cast on the (arg2[0]+0x6C0)&0xFFFF term: no effect (rev 00dc3a2df918a013c459). Earlier notes: swapping sp3C+4 store terms gives 340; block-scoped register temp gives 1821 (frame spills to 0x60). Mismatch: target puts the 0x6C0 addiu in $t9 and andi in $t2; candidate uses $t1/$t0. Next step: try a different statement order that computes the 0x800 term first into a non-block temp declared before sp40, keeping frame 0x58.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797893953.901815,
+  "score_before": 325,
+  "score_after": 325,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ccebbddbba6014b2fbb135a8d1e97243be671ac79c0272bed4e2b5471ea7cd79"
+ },
+ {
+  "function": "func_8008CD1C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best 325 kept (rev 0019bd46d65b7e7bd94d). This session: one work-section read, no new compile. The measured mismatch is unchanged: 259 instructions match, 65 register-only rows, no stack or instruction differences. Previous attempts already covered: sp44/sp48/sp4C declaration-order permutations (382-457), swapping the sp3C+4 store terms (340), block-scoped temp for the 0x6C0 term (1821), and an explicit (s32) cast on that term (no effect). Next step (untested): the register differences start at the first `lh`/`addu` after the `sp48+0x38` branch; compare last_diff rows against the osVirtualToPhysical arguments, since the arg-register order there has not been tried.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797894884.56641,
+  "score_before": 325,
+  "score_after": 325
  }
 ]
