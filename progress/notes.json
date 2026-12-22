@@ -8495,15 +8495,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:0d5c1b4a5c646dcfd6ba2a784082964b48fb2e4ea2e54116a7cd1c94cbef4981"
  },
  {
-  "function": "func_800413C0",
-  "text": "Score 940 (195 insns both sides). Diff is almost entirely register allocation/scheduling: target `addu $t5, $s0, $s1` / `addu $t1, $s0, $s1` for `&temp_s0[var_s1]` vs candidate's index-first form, plus shifted sign-extension temporaries in both loops. Tried and judged: explicit `*(temp_s0 + var_s1)` for all four loop subscripts \u2014 identical instruction diff, still 940; temporary hoists (`u8`/`u8 *`/`s8 *temp` for the initial load) 1182/1427/1427; sign-compare flip ~2275; removing a do-while produced the current 940 shape. Saved best a99c2389160584c2dd0c; a99c2389160584c2dd0c and 81e3f1eeb231406b443c are different C with identical 940 instructions.\nexplicit pointer-plus-index spelling; temporary hoists; sign-compare and do-while variants\nno instruction change from the pointer spelling; hoists and compare flips were worse (1182-2275)",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795941586.342894,
-  "score_before": 940,
-  "score_after": 940,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
- },
- {
   "function": "func_80077098",
   "text": "MATCHED (rev a03c4d3597f9d88f6bc4, 195 insns). Exact source shape: 6 `void *sp38/sp34/sp30/sp2C/sp28/sp24` locals; `register s32 var_s0` declared FIRST (its home slot takes 0x3C, so the six command pointers land at 0x38/0x34/0x30/0x2C/0x28/0x24 as in the ROM). Outer null guard is an early `if (arg0->0 == NULL) return;` (nested `if` kept arg0 in a register and cost 1340 points; early return makes IDO reload the parameter in each successor block). Do NOT use a `u8` or `u32` temp for the final flag: both spill (0x23 / 0x20) and shift all six pointers; write the two `&= ~1` / `&= ~4` updates with direct field expressions so CSE reuses the test's `lbu`. Assign the call result directly: `D_800E20C0 = (u8 *) func_800A724C(...)`. Score path: 2422 -> 1470 (register var_s0 + direct call result) -> 1455 (declaration-order lever) -> 115 (early return) -> 18 (no temp) -> 0 (var_s0 declared first).",
   "by": "opencode-hy4-flash-free-1",
@@ -21176,5 +21167,200 @@
   "score_before": 285,
   "score_after": 285,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3f6c81b6ef163f0cf72bb399d9a8253b4629d3642b2c9cb660f3bda9c9678e4e"
+ },
+ {
+  "function": "func_800413C0",
+  "text": "Score 940 (195 insns both sides). Diff is almost entirely register allocation/scheduling: target `addu $t5, $s0, $s1` / `addu $t1, $s0, $s1` for `&temp_s0[var_s1]` vs candidate's index-first form, plus shifted sign-extension temporaries in both loops. Tried and judged: explicit `*(temp_s0 + var_s1)` for all four loop subscripts \u2014 identical instruction diff, still 940; temporary hoists (`u8`/`u8 *`/`s8 *temp` for the initial load) 1182/1427/1427; sign-compare flip ~2275; removing a do-while produced the current 940 shape. Saved best a99c2389160584c2dd0c; a99c2389160584c2dd0c and 81e3f1eeb231406b443c are different C with identical 940 instructions.\nexplicit pointer-plus-index spelling; temporary hoists; sign-compare and do-while variants\nno instruction change from the pointer spelling; hoists and compare flips were worse (1182-2275)",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795941586.342894,
+  "score_before": 940,
+  "score_after": 940,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
+ },
+ {
+  "function": "func_800413C0",
+  "text": "Best 605 (96.8%, 195 insns both sides). All remaining diffs are register choice: target computes &temp_s0[var_s1] as addu $t5,$s0,$s1 (base first) and the loop-tail sll/addu temps use $t7/$s3 differently. Swapping the operands of `temp_s2 = arg0 + temp_s0[var_s1]` had no effect (same 605). Tried families pointer_integer_phase_union, paired_integer_lifetimes, split_integer_lifetime: no applicable untried repairs. Next step: try declaring temp_s2/temp_s3 in a different order, or express the loop-tail index as `temp_s0 + var_s1` with the base as the first operand of an explicit pointer add.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797300492.015345,
+  "score_before": 605,
+  "score_after": 605,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
+ },
+ {
+  "function": "func_800413C0",
+  "text": "Stopping with the saved best (605, 96.8%, candidate 87eaa715ebe8a48107b5). Tried this session: (1) first-loop statement swap, temp_s3 before temp_s2: 1065, worse. (2) Pointer local temp_s4 = &temp_s0[var_s1] in the first loop: compile error (temp_s4 is void*). Reverting it returned to 605. The remaining diff is register allocation only: the target forms &temp_s0[var_s1] as addu $t5,$s0,$s1 (base first), and the lui/lw of D_800E1F30 and the sll/addu index temps land in different registers. Next step: try declaring a dedicated `register s8 *temp_p` for the first loop's address and use it in both loads, or try the original statement order with arg0/arg1 as the add's first operand in the second loop.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797328009.5580978,
+  "score_before": 605,
+  "score_after": 605,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
+ },
+ {
+  "function": "func_800413C0",
+  "text": "Tried this session: caching the `D_8011FB70+0x13` byte in a local `temp_t4` before the final loop scored 1756 (worse than the saved 605). It grew the frame to 0x48 (target 0x40), so the extra local is the wrong lever. The saved best (605, 87eaa715ebe8a48107b5) is still the baseline. Next step: find which local adds the extra 8 bytes of frame, then fix the lbu $t4 vs $t5 register choice.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797337446.912683,
+  "score_before": 605,
+  "score_after": 605,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
+ },
+ {
+  "function": "func_800413C0",
+  "text": "Not matched; saved best now 590 (was 605), candidate revision 61acce7c27a3bdaf1d99. Change: subscripts of temp_s0 spelled as `*((s8 *)temp_s0 + var_s1)` (signed, so the target's `lb`, not `lbu`) and the &temp_s0[var_s1] spelled as `(s8 *)temp_s0 + var_s1`; the u8 spelling gave 1130 because it emitted lbu. Remaining diff is register allocation only (sll/addu $t6 vs $t7 in the arg3==8 check; the second loop's temps). Tried and worse: wrapping func_80050800 in do-while (no change in local-repair variant 1). Next step: try temp_s2/temp_s3 declaration order or swapping the two statements in the second loop body to shift the $t9/$t1 temporaries.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797416606.915205,
+  "score_before": 605,
+  "score_after": 590,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
+ },
+ {
+  "function": "func_800413C0",
+  "text": "Not matched. try_local_repairs on revision 61acce7c27a3bdaf1d99 (6 variants) found nothing better than 590: the do-while wrap and the arg3 copy were equal, the u8->s32 width change gave 1975, the temp reorder gave 935, and the other two did not compile. Remaining diff is register allocation of the temp/offset chain (target `sll $t7,$s3,2; addu $t7,$t7,$s3; sll $t7,$t7,1`, candidate uses $t6 for the first two). Next step: try compile_variants on the arg3==8 branch that computes (temp_s2 + 2*temp_s3*5)*3 as a separate expression, so the multiply by 3 is shared with the later loop.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797417571.348671,
+  "score_before": 590,
+  "score_after": 590
+ },
+ {
+  "function": "func_800413C0",
+  "text": "Session haiku-5-5-4 (low effort): recompiled saved best (rev 1de282984f34d686f432): 590 (96.9%), unchanged; 195 insns each. Remaining diff is register-only in the arg3==8 check: target `sll $t7,$s3,2; addu $t7,$t7,$s3; sll $t7,$t7,1`, ours uses $t6 for the first two steps. Previous agent's 19 local repairs did not move it. Next step: write the arg3==8 index as `(temp_s2 + 2*(temp_s3*5))*3` with the temp_s3 term built in a separate statement so IDO allocates $t7 for the first shift, then re-compile.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797418520.59802,
+  "score_before": 590,
+  "score_after": 590,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
+ },
+ {
+  "function": "func_800413C0",
+  "text": "Not matched. Re-verified candidate d9da210f4bcbd3683966 scores 565 (195 insns, 65 differing rows, mostly register allocation). Compile this session: no improvement on the single patch tried. Remaining diff: target computes the D_800E1F30 offset chain in $t7 (sll/addu/sll) for the arg3==8 check and loads the D_800E1F30 base into $t6 before the store loop, while candidate uses $t6 and $t1/$s4. Also the first loop's temp_s2/temp_s3 keep different registers. Next step: rewrite the second loop's address computation (temp_s4 pointer arithmetic) as a single u8 pointer expression so the base lui/lw lands in the target's register, and confirm the $s1 sign-extension chain (sll 0x18 / sra 0x18 pairs) matches the target before touching register names.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797567731.801785,
+  "score_before": 590,
+  "score_after": 565,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
+ },
+ {
+  "function": "func_800413C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session claude-haiku-5-5-3 (low effort). Did not compile: saved candidate already scores 565 (195 insns, 65 differing rows, mostly register allocation) and the saved C has odd casts (`3 & 0xFFFFFFFFu`, mixed s8/u8 pointer arithmetic) that need cleanup before register-level tuning is meaningful. Next step: rewrite the D_800E1F30 offset chain as one expression per field (index = x + y*10, times 3) and check whether target keeps the `sll $t7,$s3,2; addu $t7,$t7,$s3; sll $t7,$t7,1` form before changing temporaries.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797567804.523382,
+  "score_before": 565,
+  "score_after": 565
+ },
+ {
+  "function": "func_800413C0",
+  "text": "Not matched. Saved best 565 (d9da210f4bcbd3683966) remains the best attempt. Tried this session: rewriting the first-loop index as (temp_s2 + temp_s3*10)*3 instead of (2*(temp_s3*5))*3 scored 680 (worse). Target computes the index as sll/addu/sll on $s3 into $t7 and keeps the D_800E1F30 base in $t6 for the store loop; candidate allocates differently. Next step: restructure the stack arg3 checks (lbu 0x4F($sp)) and the temp_s2/temp_s3 types (s8 vs s32) rather than the index expression.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797568722.793875,
+  "score_before": 565,
+  "score_after": 565,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
+ },
+ {
+  "function": "func_800413C0",
+  "text": "claude-haiku-5-5-3 (low effort): saved candidate rev d9da210f4bcbd3683966 rechecks at 565 (195 vs 195 insns, 65 differing rows, mostly register). Warning: the saved C has casts that are not clean C (`3 & 0xFFFFFFFFu`, mixed s8/u8 pointer arithmetic) and IDO warns on pointer/int mixes (func_80050714 call with `D_800E1F30 + 0x258`). Residual: target computes `(temp_s2 + 2*(temp_s3*5))*3` as sll $t7,$s3,2 / addu / sll $t7,$t7,1 in a different register than ours ($t6). Not tried in this session beyond the baseline compile. Next step: change the D_800E1F30 base to a `u8 *` local declared once and index it, so the scratch register for the index matches the target's $t7 chain, then retry the first-loop guard.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797568770.779854,
+  "score_before": 565,
+  "score_after": 565,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
+ },
+ {
+  "function": "func_800413C0",
+  "text": "Not matched. Saved best stays 565 (d9da210f4bcbd3683966). Tried this session: (temp_s2 + (temp_s3*5)*2)*3 in the first-loop index, unchanged 565. Folding D_800E1F30 into the store-loop address (char*)(D_800E1F30)+... scored 600 (worse). Earlier handoffs: (temp_s2+temp_s3*10)*3 index = 680; 19 local repair trials best 590. Remaining diff: target computes s3*5 via sll $t7,$s3,2 / addu / sll $t7,1 and keeps the D_800E1F30 base in a register loaded before the index; candidate uses $t6/$t1 for the shift, so the register allocation of the index temps differs. Next step (untested): declare the store-loop index as its own register temp, computed after the check loop, and compare the lui/lw placement.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797700038.658222,
+  "score_before": 565,
+  "score_after": 565,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
+ },
+ {
+  "function": "func_800413C0",
+  "text": "Haiku 5.5 session (low effort), stopping here: this function cannot get closer in this session. Saved candidate rechecks at 565 (65 differing rows, 61 register), and the one compile I ran did not improve it. Its C relies on non-clean casts (`3 & 0xFFFFFFFFu`, s8/u8 pointer mixes) that IDO flags (709/712). Next step: rewrite the pointer arithmetic with a clean `u8 *base = (u8 *)D_800E1F30;` local and explicit `base + index`, then check the first differing row at [160]-[161] (the D_800E1F30 load should land in $t6 before the loop, not $s4).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797705403.497082,
+  "score_before": 565,
+  "score_after": 565,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
+ },
+ {
+  "function": "func_800413C0",
+  "text": "Not matched. Best saved stays 565 (d9da210f4bcbd3683966). Two rewrites tried this session (u8 pointer arithmetic: 8638; s8 base/cur with s8 element reads: 7968), both worse than 565. Target frame is 0x40 with args spilled at 0x40..0x4c and ra at 0x2c; drafts use 0x50. Target index uses sll 0x18/sra 0x18 signed round-trips that the drafts lack. Next step: restore saved_best via get_candidate, fix the frame to 0x40 by dropping the extra locals, then add the sign-extension round-trip on the index temps as explicit s8 casts.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797706366.976103,
+  "score_before": 565,
+  "score_after": 565,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
+ },
+ {
+  "function": "func_800413C0",
+  "text": "Haiku 5.5 session, low effort. Restored saved best (rev d9da210f4bcbd3683966, 565). A clean rewrite with a lvl/base local and explicit index math scored 18967 and was dropped. try_local_repairs on the saved best: 6 variants, none better (565 unchanged; `func_80050714(unsigned char)(...)` is a syntax error; a `s32` deref gave 760; a flag-variable guard gave 1176). Remaining diff is register choice in the index chain (target `sll $t7,$s3,2; addu $t7,$t7,$s3; sll $t7,$t7,1`, candidate uses `$t6` for the first temp) plus the 0x40 frame with args at 0x40..0x4c. Next step: fix the 0x40 frame first by making the loop index an s32 that is spilled, then permute the `temp_s2/temp_s3` declarations to match the `sll $t7` temp chain.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797770334.453777,
+  "score_before": 565,
+  "score_after": 565,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
+ },
+ {
+  "function": "func_800413C0",
+  "text": "Session (haiku-5-5-3): saved best rev d9da210f4bcbd3683966 is still 565 (97.1%), the same as the rechecked saved C. The remaining diff is register choice in the `(temp_s2 + 2*(temp_s3*5))*3` index chain: the target does `sll $t7,$s3,2; addu $t7,$t7,$s3; sll $t7,$t7,1`, while the candidate uses $t6 for the first two steps. try_local_repairs (scratch_role_reuse, parameter_carriers, dead_copy_source) had no untried applicable repairs, and the scratch repair was declined. Why it can't get closer in this session: this exact source has already been judged at this best 7 times by 4 agents, and the frame/register variants tried earlier were worse. Next step: write the index as `temp_s3 * 5 * 2` (or `(temp_s3 * 10 + temp_s2 * 2) * 3` with the multiplies reordered) to change which temp holds the intermediate, and check the frame (target 0x40, args at 0x40..0x4c, ra at 0x2c) before tuning registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797774875.01862,
+  "score_before": 565,
+  "score_after": 565,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
+ },
+ {
+  "function": "func_800413C0",
+  "text": "Haiku 5.5 session 2 (low effort): 4 compiles, none better than saved best 565. (a) `((temp_s3 * 5) << 1)` instead of `2 * (temp_s3 * 5)`: same asm, 565. (b) Added `register s32 scratch` assigned `temp_s3 * 5` in the first loop: 1272, worse. It adds a stack slot (frame 0x50 vs 0x40) and the scratch lands in $s6, not $t7. Do not add a register local there. Remaining diff: the target does `sll $t7,$s3,2; addu $t7,$t7,$s3; sll $t7,$t7,1` (scratch $t7); the candidate uses $t6 for the first two steps. Next step: find a spelling that keeps the scratch as a plain temp (no new local), e.g. reorder the `temp_s2 + ...` addend or swap the `* 3` operands, and check that the frame stays 0x40.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797775908.957797,
+  "score_before": 565,
+  "score_after": 565,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
+ },
+ {
+  "function": "func_800413C0",
+  "text": "Haiku 5.5 session 3 (low effort): 1 compile of the saved candidate with the `((temp_s3 * 5) << 1)`-style rewrite not retried. Result: 565 (97.1%), no improvement. Diff is register allocation in the first-loop index chain: target uses $t7 for `sll $t7,$s3,2; addu $t7,$t7,$s3; sll $t7,$t7,1`, candidate uses $t6. Source already reached 11 times by 4 agents, so the same spelling will not help. Next step: try a different statement order in the first loop (compute the `temp_s3*10` index from the loop's own temp before the bounds check), or try_local_repairs with parameter_carriers only.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797880553.987508,
+  "score_before": 565,
+  "score_after": 565,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
+ },
+ {
+  "function": "func_800413C0",
+  "text": "(claude-haiku-5-5-3) No improvement; saved best 565 (97.1%) kept. Tried this session: try_local_repairs on the saved revision (6 variants, all 565 or worse, one compile error); `((temp_s3 * 5) * 2)` spelling (identical asm, 565); swapping the declaration order of temp_s2 and temp_s3 (805, worse: it moves the s2/s3 assignment of the first loop, and the diff spreads to 85 rows). Remaining diff: the target computes s3*10 index in $t7 with $t6 for the first step; the first-loop temps are $s2/$s3 in the target, the reverse in our declaration-swap variant. Next step: keep the saved declaration order and try swapping only the first-loop temp_s3 assignment with the temp_s2 assignment inside the loop body (statement order, not declaration order).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797891469.805994,
+  "score_before": 565,
+  "score_after": 565,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
+ },
+ {
+  "function": "func_800413C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (claude-haiku-5-5-3). Re-measured the saved candidate: 565 (97.1%), unchanged. try_local_repairs ran 6 variants, all 565 or worse (565 for the do-while wrap of the func_80050840 call and for the volatile global; 725, 885, 895 and 1260 for the others). The only remaining diff is register choice in the first-loop index chain: the target computes `sll $t7,$s3,2; addu $t7,$t7,$s3; sll $t7,$t7,1` and the candidate uses $t6 for the first temp. Next step: none that the local repair families can reach; try a different temp declaration order only for the s3/s2 index temps, one test, and otherwise release as near-match.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797892453.711345,
+  "score_before": 565,
+  "score_after": 565
+ },
+ {
+  "function": "func_800413C0",
+  "text": "Not matched (claude-haiku-5-5-3). Saved best 565 (97.1%) re-measured unchanged. Compiled the saved C once more: still 565, 65 differing rows (61 register). First mismatch: the index chain in the first loop. Target: `sll $t7,$s3,2; addu $t7,$t7,$s3; sll $t7,$t7,1` (s3*5*2 in one temp). Candidate uses $t6 for the first two steps, then $t7. Only register choice differs. Earlier: 37 try_local_repairs trials and the `((temp_s3*5)*2)` spelling all stayed at 565 or worse; swapping the s2/s3 declaration order gave 805. The 2nd-loop lbu $t4/$t5 and $t5/$t6 register swaps look like a knock-on effect of the same temp choice.\nNext step: declare a dedicated temp for the (temp_s3 * 5) product so the first loop's index chain gets its own register, then re-check the second loop's temp order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797898489.389894,
+  "score_before": 565,
+  "score_after": 565,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
+ },
+ {
+  "function": "func_800413C0",
+  "text": "Not matched. Saved best 565 (97.1%) re-verified; 65 rows, 61 register-only. Tried an unused s32 temp for the (temp_s3*5) product: 603, frame grew 8 bytes, dead end. Remaining diff: first-loop index chain (sll/addu/sll on $s3) takes $t6 in ours vs $t7 in target, cascading into lbu/lb and lui/lw register choices. Not explored: try_local_repairs families scratch_role_reuse, parameter_carriers, dead_copy_source. Next step: try a register-declared temp for the index chain so it allocates $t7, then re-check the second loop.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797899526.487369,
+  "score_before": 565,
+  "score_after": 565,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
  }
 ]
