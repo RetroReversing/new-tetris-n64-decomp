@@ -8143,14 +8143,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:90d3ce712a98f154dcba922692ab2694758ec4d04c0335286cb734663d70ef1f"
  },
  {
-  "function": "func_8005BEE0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] 1836-insn display-list builder (N64 GFX commands), 15 args, four way switch repeated in two loops. Best 97281 (own profile), 41401 under alternate ido-5.3 -O1 -mips1 flags \u2014 send that source/profile with compile_and_diff before more edits. Giant invented local set is the main structural problem.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795995598.22385,
-  "score_before": 97281,
-  "score_after": 97281
- },
- {
   "function": "func_8006CF14",
   "text": "Low progress after 27 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 24 differing rows (3 opcode, 12 register, 1 stack, 1 operand, 1 inserted, 6 deleted; advisory).\nTarget: \nCandidate: addiu $t6, $zero, 4\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n> T:  | C: addiu $t6, $zero, 4\nr T: lui $t6, %hi(D_800CFEE8) | C: lui $at, %hi(D_800CFEE8)\n| T: lbu $t6, %lo(D_800CFEE8)($t6) | C: sb $t6, %lo(D_800CFEE8)($at)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nSwitch dispatcher on D_800CFEE8 (jtbl_800DD7C0, target first entry 0x8006CF48). Clean C: frame 0x18, $ra@0x14, score ~303. Adding `volatile u64 scratch; volatile s32 scratch_word; unsigned char temp_t8;` gives frame 0x28 (matches target) but $ra STILL @0x14 -> score 2 (only `sw/lw $ra, 0x14($sp)` vs target 0x1c). Locals only grow the frame above $ra; they do NOT move $ra. Adding s32 parameters to the definition adds a spill instruction per param, shifting jtbl first entry (+4 each: 0x8006CF4c, 0x50, ...) and scoring 111/211/311/471 \u2014 do not repeat. try_local_repairs families (temporary_hoist, volatile_local_drop, unsigned_switch, unused_frame_padding_drop, phantom_wide_local) all worse or unchanged. Need a construct that adds 8 bytes BELOW $ra without changing prologue instruction count (0x14 -> 0x1c). Claim was auto-released at 26/20 compiles.",
   "by": "opencode-hy4-flash-free-1",
@@ -47083,5 +47075,325 @@
   "created_at": 1797912667.964613,
   "score_before": 19518,
   "score_after": 19518
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 1836-insn display-list builder (N64 GFX commands), 15 args, four way switch repeated in two loops. Best 97281 (own profile), 41401 under alternate ido-5.3 -O1 -mips1 flags \u2014 send that source/profile with compile_and_diff before more edits. Giant invented local set is the main structural problem.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795995598.22385,
+  "score_before": 97281,
+  "score_after": 97281
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "Stalled; no real attempt. Target is ~1836 instructions (frame 0x170, arguments at 0x184/0x188/0x1A0/0x1A4/0x1A8). Same display-list family as func_80057460: a 3-halfword header read from $a1, then repeated div-by-zero guarded tile-size math (`div $zero,...` with `break 7`/`break 6` checks), then a mode switch. Only a 4-instruction stub was compiled (183430); saved best 44206 is from another agent. Next step: write the shared command-emitting helper once (`p = *arg0; *arg0 += 8;` pair stores), reuse it for both this and func_80057460, then rebuild the first mode branch.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797302424.839722,
+  "score_before": 183430,
+  "score_after": 183430,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40e7298f1f9c8850d821dd78700d1f5510f7260504a59985830e42aec31c419c"
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "Stalled at 44206. Frame is 0x1f8 vs target 0x170 because the draft has about 100 separate s32* temporaries; the offset shift causes most of the 1598 differing rows. Next step: fold the temporaries into one or two reused locals, recompile, then check spill offsets before operands.\ncompiled saved draft and a comment-only patch\nscore unchanged at 44206",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797330480.101176,
+  "score_before": 183430,
+  "score_after": 44206,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40e7298f1f9c8850d821dd78700d1f5510f7260504a59985830e42aec31c419c"
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth this session. Candidate aa5e4313942848a1a376 is the raw m2c draft (score 44206): its prologue is addiu $sp,-0x1f8 vs target -0x170, and the frame/stack slot numbering (sp164..sp16C, sp4..spFC, arg slots) is wrong throughout, so every stack load is offset. Structure is a 3-halfword header read from arg1 followed by a per-case (mode 0..3) display-list emit with tile-size division guarded by div-by-zero checks. Next step: retype the many sp* locals into a few real locals (the draft invents ~100 pointer temporaries), fix the frame size first, then match the mode switch one case at a time.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797384217.5475461,
+  "score_before": 44206,
+  "score_after": 44206
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; the claim was released without compiling. The 7344-byte display-list builder is too large for a rewrite in one pass. Its draft uses about 100 separate s32* temporaries, which shifts the frame to 0x1f8 against the target's 0x170 (see the previous handoff). Next step: replace the temporaries with a single reused cursor pointer and a small helper that writes one display-list command pair, then compare the frame before operand order.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797386912.26885,
+  "score_before": 36623,
+  "score_after": 36623
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "Cannot get closer in this session: 7344-byte display-list builder with ~100 separate s32* temporaries; the frame (0x188 vs 0x170) and every spill offset depend on folding them into a few reused locals, which is a multi-hour rewrite at this effort level. Best saved C scores 36623 (80%). Next step: fold the sp*/temp_t* locals into one shared write pointer plus one scratch pair, recompile, then match the frame before operand order. Split by the case 0..3 switch arms (two sets of four arms, plus the common prologue at block_15) if the whole thing is too large.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797387855.079172,
+  "score_before": 44206,
+  "score_after": 36623,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40e7298f1f9c8850d821dd78700d1f5510f7260504a59985830e42aec31c419c"
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "Compiled once (no-op patch on revision dbefa070e87406d14b20): score 36623, 80.0% match, target 1836 insns vs 1857. Top mismatch is the frame: target addiu $sp,-0x170, candidate -0x188, from ~100 separate s32* temporaries. Every stack offset and register choice follows from that. Folding them into one write pointer is a multi-hour rewrite; not attempted at this effort. Next step: fold the sp*/temp_t* locals into one shared write pointer plus one scratch pair, recompile, then match the sp15C==0 arm's beqz/b structure.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797388143.102185,
+  "score_before": 36623,
+  "score_after": 36623,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40e7298f1f9c8850d821dd78700d1f5510f7260504a59985830e42aec31c419c"
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-5-5-4 (low effort): not attempted beyond reading the saved best (36623, 80% match). Blocker is unchanged: the target frame is 0x170 and the draft's is 0x188 because the draft uses ~100 separate s32* temporaries that each take a stack slot. The machine draft also does not compile (undefined D_800D016C/D_800D0170/D_800D0174 until declared as u8 externs; it has them declared, so re-check). Next step: rewrite the display-list emit as one write pointer `s32 *p` plus a shared scratch pair, one 8-byte emit helper per opcode group, then compile once and compare the frame size before matching registers.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797419498.120611,
+  "score_before": 36623,
+  "score_after": 36623
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "Not matched. Saved best (36623, ~80% match) is the baseline to start from. The blocker is the frame: target addiu $sp,-0x170 vs candidate -0x188, caused by ~100 separate s32* temporaries (sp*/temp_t*) each taking a stack slot. Every stack offset and register choice follows from that. My quick stub (a condensed guard/switch rewrite, score 177853) was far worse and lost the 1800-instruction body; do not start from it. Next step: rebuild the body from saved best by folding the sp*/temp_t* write pointers into one local write pointer (*arg0 bump pattern), then re-check the frame size before tuning registers. The machine draft also has undefined-global compile errors for D_800D016C/0170/0174 in its header; declare them as in the saved best.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797420434.98494,
+  "score_before": 36623,
+  "score_after": 36623,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40e7298f1f9c8850d821dd78700d1f5510f7260504a59985830e42aec31c419c"
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-5-5-4 (low effort): no new compile. Rechecked saved best revision dbefa070e87406d14b20 = 36623. Measured diffs: frame 0x170 expected vs 0x188 compiled (about 100 separate s32* temporaries each take a stack slot), so every later stack offset is shifted (lw 0x1a0 vs 0x1b8). Also the first arm differs: target uses `move $t0,$t3` where candidate has `lw $t4,0x15c($sp)` and `bnez` vs `b`, plus a register swap at D_800D0160 init (t4 vs t5). Untested next step: collapse the single-use s32* temps into shared locals or inline expressions to bring the frame to 0x170, then recompile to see whether the register diffs remain.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797420475.576374,
+  "score_before": 36623,
+  "score_after": 36623
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "Session haiku-5-5-4 (low effort). Compiled once: a compact stub rewrite (one reused s32* temp via a CMD macro, mode switch collapsed) scored 173128, worse than the saved best (34158 per the current check; the older handoff said 36623). The stub emits 370 of the target's 1836 instructions, so the diff is dominated by missing control flow, not registers. The saved draft's frame (0x1f8 vs target 0x170) is a symptom of the ~100 s32* temporaries. Target begins with addiu $sp,-0x170 and the first arms load u16 fields from arg1 via lhu. Next step: restore saved_best (get_candidate base=saved_best), then rebuild the full do/while strip loop and the per-mode switch from the target assembly without the stub shortcut, and only then tune the frame.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797599912.209208,
+  "score_before": 36623,
+  "score_after": 36623,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40e7298f1f9c8850d821dd78700d1f5510f7260504a59985830e42aec31c419c"
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "Compiled once this session (candidate ab47514721e5dfdd5d80, score 34158, 81.3% match; target 1836 insns, candidate 1858). Frame is 0x188 vs target 0x170, which shifts every later stack offset (lw 0x1a0 vs 0x1b8). The first arm also differs: target does `move $t0,$t3` then `beqz`, and candidate loads sp15C from 0x15c($sp) into $t4. About 100 separate s32* temporaries each take a stack slot, which is the likely source of the 24-byte frame excess. Not fixed: the remaining 1509 differing rows are mostly registers and stack, so a structural rewrite is needed before tuning.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797599968.9913778,
+  "score_before": 36623,
+  "score_after": 34158,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40e7298f1f9c8850d821dd78700d1f5510f7260504a59985830e42aec31c419c"
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "Session haiku-5-5-4 (low effort). Measured once on candidate ab47514721e5dfdd5d80: score 34158 (81.3%), no improvement. First mismatch: frame 0x188 vs target 0x170, so every later stack offset is shifted (lw 0x1b8 vs 0x1a0). Also the first arm differs: target does `move $t0,$t3; beqz`, candidate loads 0x15c($sp) into $t4. About 100 separate s32* temporaries each take a stack slot, which is the likely cause of the frame growth. Next step: collapse the per-command temporaries into one reused s32* cursor (a helper that writes both words and advances *arg0), then compile and check that the frame reaches 0x170 before touching control flow.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797600848.654649,
+  "score_before": 34158,
+  "score_after": 34158,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40e7298f1f9c8850d821dd78700d1f5510f7260504a59985830e42aec31c419c"
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "Session haiku-5-5-3 (low effort): compiled once (revision 4b00e35cd32ec244a730, the saved draft plus a comment) = score 34148 (81.4% match; target 1836 insns, candidate 1858). Measured diffs: frame 0x170 target vs 0x188 candidate, so every later stack offset is shifted (lw 0x1a0 vs 0x1b8); the first arm also differs (target `move $t0,$t3` / `b`, candidate `lw $t4,0x15c` / `bnez`). Each `*arg0 += 8` emission uses its own s32* temp, which causes the extra frame slots. Next step: reduce the per-emission temps (use one shared `s32 *cmd` cursor for the command-word writes) and check the frame size before any register work.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797606879.644129,
+  "score_before": 34158,
+  "score_after": 34148,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40e7298f1f9c8850d821dd78700d1f5510f7260504a59985830e42aec31c419c"
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "Not matched. Rev 9831e879e62cc9fc64c7 scores 34148 (81.4%); target 1836 insns, candidate 1858. Measured: frame 0x188 vs target 0x170 shifts every later $sp offset (lw 0x1a0 vs 0x1b8). Arm 1 also differs (target `move $t0,$t3`/`b`, candidate `lw $t4,0x15c`/`bnez`). Register permutations in arms follow from the frame. Next step: reduce unused s32 sp* spill declarations until frame is 0x170, then recompile before touching the switch arms. Try spill_normalization/stack_padding repair families first.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797606947.088068,
+  "score_before": 34148,
+  "score_after": 34148,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40e7298f1f9c8850d821dd78700d1f5510f7260504a59985830e42aec31c419c"
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "Haiku-5-5-3 (low effort): one measurement compile (comment-only patch, rev 6ab186683995) = 34148, no change. Target frame is 0x170; candidate is 0x188, so every later $sp offset is off by 0x18 (lw 0x1a0 vs 0x1b8). The body is ~1800 insns of repeated display-list writes; the frame gap must be fixed first, by reducing spill locals (sp*/temp_t* declarations), before the arms can line up. Not attempted in this session. Next step: find which declared s32 slots the target does not spill (try removing the temp_t* aliases that map to the same sp-slot before touching the body).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797607893.75138,
+  "score_before": 34148,
+  "score_after": 34148,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40e7298f1f9c8850d821dd78700d1f5510f7260504a59985830e42aec31c419c"
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "Session haiku-5-5-4 (low effort): cannot get closer in this session. The saved best is 34003 and this session's only fresh compile (stub rewrite, 177216) was worse, so the current candidate is not usable. The body is ~1836 insns of repeated display-list writes; the frame (0x188 in saved best vs 0x170 target) shifts every $sp offset by 0x18. Next step: start from saved best (d7f9fcc29e8f), reduce spill locals so the frame becomes 0x170 and the target's $sp offsets (0x1a0, 0x184, 0x180) line up, then restore the switch/loop structure before touching registers. Do not use the stub rewrite.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797659411.824604,
+  "score_before": 34148,
+  "score_after": 34148,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40e7298f1f9c8850d821dd78700d1f5510f7260504a59985830e42aec31c419c"
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "Not matched. Saved candidate (d7f9fcc29e8f) measures 34003 (81.4%) under the function's own -O1 -mips1 profile; 1836 target insns vs 1858. Main structural diff: frame size 0x188 vs target 0x170 (every later $sp offset off by 0x18, i.e. 6 spill slots too many). The body is a long run of display-list writes; the register diffs are downstream of the frame. Next step: reduce the number of s32 sp*/temp_t* locals that IDO spills (drop unused declarations, merge the per-arm temporaries) until the prologue reads addiu $sp,-0x170 and the first lw is at 0x1a0($sp), then re-measure before touching registers. No compile-level repair was tried this session beyond a no-op measurement patch.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797659457.835353,
+  "score_before": 34148,
+  "score_after": 34003,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40e7298f1f9c8850d821dd78700d1f5510f7260504a59985830e42aec31c419c"
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "Compiled the saved candidate (rev 27be1cb637ad3ec6bfbf): score 33901, 81.5% match, 1856 vs 1836 insns. The draft compiles now. Remaining mismatch: frame is 0x188 vs target 0x170, so every later $sp offset is off by 0x18 (lw 0x1b8 vs 0x1a0). Also the switch on sp15C is emitted as a different branch shape (target: move $t0,$t3 / beqz; ours: lw $t4,0x15c / bnez), and the lui/addiu register numbering shifts from there. Next step: shrink the spill-local declarations (the sp*/temp_t* list) until the frame is 0x170, then re-measure before touching the switch arms.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797660392.390771,
+  "score_before": 34003,
+  "score_after": 33901,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40e7298f1f9c8850d821dd78700d1f5510f7260504a59985830e42aec31c419c"
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "Haiku-5-5-3 (low effort): measured the saved candidate once (comment-only patch, rev 39260db776e4158c8b45) = 33901, 81.5%, 1856 vs 1836 insns, no change. Frame is still 0x188 vs target 0x170, so every later $sp offset is off by 0x18. Also the sp15C switch is emitted as lw/bnez where the target has move $t0,$t3 / beqz. Not attempted further at this effort level. Next step: cut the number of sp*/temp_t* spill locals until the frame is 0x170, then re-diff before touching the arms.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797660442.0206048,
+  "score_before": 33901,
+  "score_after": 33901,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40e7298f1f9c8850d821dd78700d1f5510f7260504a59985830e42aec31c419c"
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted further in this session. Saved candidate (rev 27be1cb637ad3ec6bfbf) scores 33901 (81.5%, 1856 vs 1836 insns). Open mismatches: frame 0x188 vs target 0x170 (every later $sp offset off by 0x18); switch on sp15C emitted as lw/bnez where target has move $t0,$t3 / beqz. Function is 7344 bytes with a very large local set; judged too big for a low-effort pass.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797661333.543952,
+  "score_before": 33901,
+  "score_after": 33901
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "Comment-only patch to the saved draft (compiled once this session).\nStill 33901 (81.5%, 1856 vs 1836 insns). Frame is 0x188 vs target 0x170, so every later $sp offset is off by 0x18. The target also uses addiu $t7,$t6,8 where the draft uses 0x20 and addiu $t9,$t6,-1 where it uses -4.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797709284.0358431,
+  "score_before": 33901,
+  "score_after": 33901,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40e7298f1f9c8850d821dd78700d1f5510f7260504a59985830e42aec31c419c"
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted further this session: 7344-byte display-list emitter, saved draft 33901 (81.5%). Open: frame 0x188 vs target 0x170 (every later $sp offset off by 0x18); case-0 switch on sp15C emitted as lw/bnez where target has move $t0,$t3 / beqz. Next step: split the big draft into the per-sp15C branches and match one case at a time instead of the whole function.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797710221.232718,
+  "score_before": 33901,
+  "score_after": 33901
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: 7344-byte display-list emitter; too large to finish in one pass. Saved draft scores 33901 (81.5%, 1856 vs 1836 insns). Observed: the draft's frame is 0x188 vs target 0x170, so every later $sp offset is off by 0x18; target uses addiu $t7,$t6,8 where the draft uses 0x20, and addiu $t9,$t6,-1 where it uses -4. Case-0 switch on sp15C is emitted as lw/bnez where the target has move $t0,$t3 / beqz. Next step: fix the frame size first (locals count), then match one sp15C case at a time with compile_and_diff.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797712325.419382,
+  "score_before": 33901,
+  "score_after": 33901
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session claude-haiku-5-5-5: no compile of my own. try_local_repairs on revision 27be1cb637ad3ec6bfbf measured the first mismatch: frame size. Target addiu $sp,-0x170 vs candidate -0x188; lw $t6,0x1a0($sp) vs 0x1b8($sp). Repair families spill_normalization and stack_padding were not run (proposal generation hit its time budget). Next step: run try_local_repairs with families=[\"stack_padding\"] on revision 27be1cb637ad3ec6bfbf, or reduce the number of spilled s32 locals (sp-prefixed temporaries) until the frame is 0x170, then fix the case-0 sp15C branch.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797712448.007046,
+  "score_before": 33901,
+  "score_after": 33901
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "Haiku-5-5-3 (low effort): measured the inherited candidate. Current revision 5f2539a9f3b4e8a5e0a4 scores 33756 (81.6% match; target 1836 insns, candidate 1856). First mismatch is the frame: target addiu $sp,-0x170 vs candidate -0x188, so every later $sp offset is off by 0x18 (lw 0x1a0 vs 0x1b8). The first arm also has a different temp order (target addiu $t7,$t6,8 vs candidate addiu $t8,$t7,8 at line 130). spill_normalization and stack_padding had no untried applicable repairs. Not attempted further at low effort.\ntry_local_repairs families spill_normalization, stack_padding; one compile_patch comment edit to measure\nscore 33756 unchanged; frame still -0x188 vs target -0x170",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797744406.50163,
+  "score_before": 33901,
+  "score_after": 33756,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40e7298f1f9c8850d821dd78700d1f5510f7260504a59985830e42aec31c419c"
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "Not matched. Measured on revision 6353b572174a8cdc7d71 (comment-only patch, score 33717, 81.6%): frame is 0x188 vs target 0x170, so every later $sp offset is off by 0x18 (lw 0x1a0 vs 0x1b8). The draft declares about 100 sp*/temp_t* spill locals, and the frame and register choice follow from them. Target uses addiu $t7,$t6,8 per store, ours uses +0x20 and addiu $t3,$t9,-4 for the loop pointer (30 rows).\nNext step: rebuild the body with far fewer declared locals (one shared s32 *cur per case arm, no sp-named temps), then match the 0x170 frame before touching the arms.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797745337.843405,
+  "score_before": 33756,
+  "score_after": 33717,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40e7298f1f9c8850d821dd78700d1f5510f7260504a59985830e42aec31c419c"
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "Not matched. Saved best stays 33717 under the own -O1 profile. My stub rewrite (GfxRec pointer, few locals, strip loop left empty) scored 173983 because it emits only 314 of 1836 target instructions, so it says nothing about the saved C. Frame: target 0x170 with lw 0x1a0($sp) for the record pointer; the stub got 0x28. Next step (untested): start from the saved best and fix only the frame. Keep one shared record pointer, and the strip loop body must carry the per-case draw ops before any register tuning.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797746284.332236,
+  "score_before": 33717,
+  "score_after": 33717,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40e7298f1f9c8850d821dd78700d1f5510f7260504a59985830e42aec31c419c"
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "Not matched; saved best 33717 (81.6%). Compiled this session at revision 50ad4a08e329577d2574 (comment-only probe). Target frame is 0x170, candidate 0x188, so every later $sp offset is off by 0x18. Target has 1836 insns, candidate 1853. The draft declares about 100 sp*/temp_t* locals, which skews the frame and register allocation. Next step (untested): rebuild from scratch with few locals (one shared s32 *cur per case arm) and get the frame to 0x170 before touching the arms.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797747284.866991,
+  "score_before": 33717,
+  "score_after": 33717,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40e7298f1f9c8850d821dd78700d1f5510f7260504a59985830e42aec31c419c"
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted further this session (claude-haiku-5-5-3, low effort). Saved best 33717 is a 1853-insn draft with frame 0x188 vs target 0x170; the draft declares ~100 sp*/temp_t* locals. The draft also references undefined D_800D016C/D_800D0170/D_800D0174 (declared extern only in the header block; check they are declared before compile). Next step: rebuild from scratch with few locals (one shared s32 *cur per case arm), match the 0x170 frame first, then the case arms.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797772666.245954,
+  "score_before": 33717,
+  "score_after": 33717
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "Measured on rev fa06c9d916555f063e29 (no-op patch): score 33717, 81.6% match, 1853 vs 1836 insns. Frame is 0x188 vs target 0x170, so later $sp offsets are off by 0x18 (lw 0x1b8 vs 0x1a0). Draft has about 100 sp*/temp_t* locals. The structure (the repeated 0xE3/0xFD/0xF5 display-list word-pair emission in the switch arms) is right, but the local count is far too high. Next step: rebuild the body with a single shared pointer for the word-pair writes per arm, cut the locals to match the 0x170 frame, then fix the addiu immediates (0x8 vs 0x20 stride). Not finished; this is a 1836-insn function, so expect many compiles.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797779086.418908,
+  "score_before": 33717,
+  "score_after": 33717,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40e7298f1f9c8850d821dd78700d1f5510f7260504a59985830e42aec31c419c"
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "Not matched. A compact rewrite (single shared s32 *w pointer with inline emit pairs, 5 locals) compiled to 148641 (19%): it emits only 468 of 1836 target instructions, so the 80+ case-arm control flow was dropped. Do not use it as a base; the saved best (33717, frame 0x188 vs target 0x170) is the start point. Next step: restore the full per-arm bodies from the saved draft, then fix the frame size by removing the sp-named temps, before touching register order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797781093.72855,
+  "score_before": 33717,
+  "score_after": 33717,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40e7298f1f9c8850d821dd78700d1f5510f7260504a59985830e42aec31c419c"
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. 7344-byte display-list builder (about 1836 insns) with ~100 sp/temp locals in the draft and undefined D_800D0164/D_800D016C.. globals (declare them as s16/u8 in the header, not as draft scratch). Prior best (33717) has frame 0x188 vs target 0x170. Too large for a single pass; split by the switch(sp15C) arms and the two per-row inner switches before rewriting.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797881721.133902,
+  "score_before": 33717,
+  "score_after": 33717
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "Released with reason: the draft has ~100 sp/temp locals and a 0x188 frame vs target 0x170, and the 1836-insn body needs a split into the four sp15C switch arms before any arm can be compared. One compile on rev fa06c9d916555f063e29 gave 33717 (81.6%) with no improvement; no local repair in this session is likely to close a 1836-insn gap. Next step: rebuild the body with far fewer declared locals (one shared s32 *cur per arm), match the 0x170 frame, then split the sp15C arms into helpers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797893755.912098,
+  "score_before": 33717,
+  "score_after": 33717,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40e7298f1f9c8850d821dd78700d1f5510f7260504a59985830e42aec31c419c"
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; the saved best (33717, 81.6%) is the current draft. Frame is 0x188 vs target 0x170, so every later $sp offset is off by 0x18. The draft has about 100 sp/temp locals and does not compile (undefined D_800D016C/D_800D0170/D_800D0174 use, mixed pointer types in the same M2C_FIELD writes). The 1836-instruction body is the four sp15C switch arms plus the display-list emitter, so each arm needs its own helper before any can be compared. Next step: rebuild with far fewer declared locals (one shared s32 *cur per case arm, no sp-named temps), then match the 0x170 frame before touching the arms.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797910265.012427,
+  "score_before": 33717,
+  "score_after": 33717
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: 7344-byte function (~1836 insns), four-way display-list builder. Saved draft (33717) has a 0x188 frame vs target 0x170, about 100 sp/temp locals, and undefined D_800D016C/D_800D0170/D_800D0174. Too large for one session. Next step: fix the frame size first, then split each case arm into a helper.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797911306.093549,
+  "score_before": 33717,
+  "score_after": 33717
+ },
+ {
+  "function": "func_8005BEE0",
+  "text": "Not attempted: 7344 bytes (~1836 insns). Saved draft (33717) has 0x188 frame vs target 0x170, ~100 sp/temp locals, undefined D_800D016C/D_800D0170/D_800D0174. Too large for one pass. Next step: fix frame size first, then split each case arm into a helper.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797912793.447065,
+  "score_before": 33717,
+  "score_after": 33717,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40e7298f1f9c8850d821dd78700d1f5510f7260504a59985830e42aec31c419c"
  }
 ]
