@@ -7748,14 +7748,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:37de7e5e1e64ddd24b4c23967232ce7dd37ec98bbd360c9cb149a4ad325a4935"
  },
  {
-  "function": "func_800AC9C0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] func_800AC9C0 (199 insns) is a large allocator/initializer. Inherited best score 44339 (raw-offset m2c draft, revision f06cf739c16e29015c5b); a separate -O3 -mips2 attempt scores 14959. This pass confirmed: search_flags over ido-5.3 variants gives 15329 (-O3 -mips1), 16022 (-O2 -mips1), 44339 (-O1), 54788 (-g); try_compiler -O3 -mips2 on current C still 14959, with an 8-register -0xc8 stack frame vs the target's -0x58 frame saving only $ra/$s0. No flag setting comes close to a match, so the C shape (too many simultaneously live raw u8* locals) is the blocker, not compiler settings. Target calls guMtxIdentF with ONE argument ($a0=t5+0xC, then t5+0x4C); first call func_8007E03C(0x150C) has its addiu in the jal delay slot. find_similar found no look-alike. Next step: rewrite with explicit typed struct pointers so only a few address temporaries stay live, matching the small frame; do not spend more time on flag permutations.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795953554.636524,
-  "score_before": 14643,
-  "score_after": 14643
- },
- {
   "function": "func_8003F4F4",
   "text": "Near-match at score 2: 139/139 instructions identical except prologue/epilogue frame size (target -8 / +8, candidate -0x18 / +0x18), i.e. only 2 differing bytes. Saved best revision 31acce0285aa31de8242 uses `register s32 var_t0, var_t1, var_t2, var_t3, var_t4;`. Rechecked under current inputs: score 2. Tried this pass: removing `register` from all five locals \u2192 score 17407 (spills everywhere); compile_variants with every partial-register combination (6 variants) \u2192 2522..8487, all worse; search_flags \u2192 -O1 is best (2), -g 2052, -O2 10845, -O3 10910. The extra 0x10 frame looks like IDO reserving spill slots for the four register-hinted locals. Next step: find a source shape that keeps the exact register allocation with no register declarations (e.g. shorter local lifetimes / split variables per branch), so IDO emits an -8 frame.",
   "by": "opencode-hy4-flash-free-1",
@@ -8993,14 +8985,6 @@
   "score_after": 12492
  },
  {
-  "function": "func_800AC9C0",
-  "text": "Profile probe: this saved C scores 14959 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 44339 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796110107.020938,
-  "score_before": 44339,
-  "score_after": 14959
- },
- {
   "function": "func_800BC720",
   "text": "Profile probe: this saved C scores 4342 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 35854 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -9047,14 +9031,6 @@
   "created_at": 1796493807.6546052,
   "score_before": 37424,
   "score_after": 16976
- },
- {
-  "function": "func_800AC9C0",
-  "text": "Profile probe: this saved C scores 11415 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 39694 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884903134",
-  "created_at": 1796493852.566596,
-  "score_before": 39694,
-  "score_after": 11415
  },
  {
   "function": "func_800AD2FC",
@@ -40697,5 +40673,276 @@
   "created_at": 1797943735.762259,
   "score_before": 18358,
   "score_after": 6208
+ },
+ {
+  "function": "func_800AC9C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] func_800AC9C0 (199 insns) is a large allocator/initializer. Inherited best score 44339 (raw-offset m2c draft, revision f06cf739c16e29015c5b); a separate -O3 -mips2 attempt scores 14959. This pass confirmed: search_flags over ido-5.3 variants gives 15329 (-O3 -mips1), 16022 (-O2 -mips1), 44339 (-O1), 54788 (-g); try_compiler -O3 -mips2 on current C still 14959, with an 8-register -0xc8 stack frame vs the target's -0x58 frame saving only $ra/$s0. No flag setting comes close to a match, so the C shape (too many simultaneously live raw u8* locals) is the blocker, not compiler settings. Target calls guMtxIdentF with ONE argument ($a0=t5+0xC, then t5+0x4C); first call func_8007E03C(0x150C) has its addiu in the jal delay slot. find_similar found no look-alike. Next step: rewrite with explicit typed struct pointers so only a few address temporaries stay live, matching the small frame; do not spend more time on flag permutations.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795953554.636524,
+  "score_before": 14643,
+  "score_after": 14643
+ },
+ {
+  "function": "func_800AC9C0",
+  "text": "Profile probe: this saved C scores 14959 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 44339 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796110107.020938,
+  "score_before": 44339,
+  "score_after": 14959
+ },
+ {
+  "function": "func_800AC9C0",
+  "text": "Profile probe: this saved C scores 11415 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 39694 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796493852.566596,
+  "score_before": 39694,
+  "score_after": 11415
+ },
+ {
+  "function": "func_800AC9C0",
+  "text": "Profile probe: this saved C scores 11415 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 39694 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796605946.165405,
+  "score_before": 39694,
+  "score_after": 11415
+ },
+ {
+  "function": "func_800AC9C0",
+  "text": "Profile probe: this saved C scores 11415 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 39559 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796610228.878978,
+  "score_before": 39559,
+  "score_after": 11415
+ },
+ {
+  "function": "func_800AC9C0",
+  "text": "Profile probe: this saved C scores 11256 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 39494 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797254137.928524,
+  "score_before": 39494,
+  "score_after": 11256
+ },
+ {
+  "function": "func_800AC9C0",
+  "text": "Not matched. Two compiles this session: (1) the saved-draft C under ido-5.3 -O3 -mips2 scored 15203 (23.6%) after fixing pointer-arithmetic-on-void errors; (2) my own-profile rewrite scored 44849, worse than saved best 39199. Target is 199 insns with a 0x58 frame and a single guMtxIdentF pair; the drafts are 362 insns with a 0x80 frame, a loop-based structure, and reloads of arg spills from 0x5c($sp). Next step: write the C from the target assembly top to bottom, starting from the 0x58 prologue and the two guMtxIdentF calls, not from the m2c draft. Don't reuse the saved candidate.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797300648.868278,
+  "score_before": 44849,
+  "score_after": 44849,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a19a74db1df106e93dd3d3aa0374945ae4eda2733154965f5ff5fb49a412aa37"
+ },
+ {
+  "function": "func_800AC9C0",
+  "text": "Profile probe: this saved C scores 11116 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 39199 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797301290.403272,
+  "score_before": 39199,
+  "score_after": 11116
+ },
+ {
+  "function": "func_800AC9C0",
+  "text": "Not matched. Stub compiles only: saved draft under ido-5.3 -O3 -mips2 scored 19306; a stub with just the func_8007E03C(0x150C) call and NULL return scored 19007 (16 of 199 target insns). Target needs a 0x58 frame that saves $ra and $s0, two guMtxIdentF calls, record-init stores (0x320/0x3FF/0x258) and a 0x188-stride loop. Next step: write the full body from the target assembly in one pass before tuning registers.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797328139.6604202,
+  "score_before": 44849,
+  "score_after": 19007,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a19a74db1df106e93dd3d3aa0374945ae4eda2733154965f5ff5fb49a412aa37"
+ },
+ {
+  "function": "func_800AC9C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unchanged. The saved draft is a machine draft that does not compile (cfe: unacceptable operand of '+' at the M2C_FIELD(temp_a3, s8 **, 0x28) loop, lines 261-262). The C at the 11116 score under ido-5.3 -O3 -mips2 is the better profile to test first. Next step: check the draft's pointer arithmetic on the 0x28 field, then rewrite the body from the target assembly in one pass (guMtxIdentF x2, 0x188-stride loop, record-init stores).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797337983.710982,
+  "score_before": 14643,
+  "score_after": 14643
+ },
+ {
+  "function": "func_800AC9C0",
+  "text": "Not matched. Full-body rewrite (one pass, pointer-offset macro F(p,off,T), 8-iteration record loop, 2-iteration 0x320/0x3FF/0x258 init loop) compiles at 35612, worse than saved best 19007, so the saved best was kept. Mismatch: frame. Target has addiu sp,-0x58, sw $ra,0x1C(sp), sw $s0,0x18(sp) before the jal func_8007E03C(0x150C) and the NULL return path; my C spills $v0 to 0x54(sp) and reloads it, which the target never does. Target keeps base in $v0 and sets $t3 = $v0+0x80 right after the bnez. Also target uses $s0 = -1 as a constant store value and $ra as a temporary for 0x100. Next step: restructure the prologue so the NULL check is `if (v0 == 0) return NULL` directly on the jal result (no temp), and keep base in a single s32 so the frame becomes 0x58 with $s0 as a callee-saved -1 constant.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797339216.786882,
+  "score_before": 19007,
+  "score_after": 19007,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a19a74db1df106e93dd3d3aa0374945ae4eda2733154965f5ff5fb49a412aa37"
+ },
+ {
+  "function": "func_800AC9C0",
+  "text": "Not matched. Two compiles this session. Rewrite 1 (pointer macro FLD, flat loops) hit a compile error on an undeclared temp; rewrite 2 compiled at 46039, worse than saved best 18707. Mismatch is the stack frame: target is addiu sp,-0x58 with sw ra 0x1C / sw s0 0x18 and no spills, while my C spills many temps (0x5c, 0x54..0x4c). Structure I derived from the asm (base=v0 from func_8007E03C(0x150C); a=base+0x80; b=a+0x100; c=b+0x20 (0x818 header, ptr at +8 = d); d=c+0x1E8; e=d+0x4C; f=e+0x240; g=f+0x30; h=g+0xE0; t1=h+0x20). Floats at e+0x10..0x30 are 0,0,0,0,0,0,1,1,1. Loop 2 runs 8 times, storing t0/g into h array, and t1 advances 0x188 per iteration. Next step: write it with fewer live locals (reuse a single pointer), and get the frame right before tuning registers.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797385866.208471,
+  "score_before": 19007,
+  "score_after": 19007,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a19a74db1df106e93dd3d3aa0374945ae4eda2733154965f5ff5fb49a412aa37"
+ },
+ {
+  "function": "func_800AC9C0",
+  "text": "Not matched this session. 3 compiles, best 45739 (saved best 18707 still stands). Frame is 0x58 with ra at 0x1C and s0 at 0x18; my draft gets 0x50 and never saves s0. The -1 constant lives in s0 across the body, first set right before the a1 stores (not at the top). Target also starts with `or $a0,$zero` then `addiu $a0,$a0,0x150C` before the first jal, so the call argument is 0+0x150C in some form. guMtxIdentF takes ONE argument (the draft that passed 3 args was wrong). Layout that matched the asm in my reading: t3=base+0x80, v1=t3+0x100 (also saved to 0x2C), t5=v1+0x20, a1=t5+0x1E8 (t5->+0 = 0x818, +8 = a1), a2=a1+0x4C, a3=a2+0x240, t0=a3+0x30, t2=t0+0xE0, t1=t2+0x20. Inner loops: an 8-iteration outer loop (counter a1) with a 2-iteration zero loop (v1 from 1 by 4 until 9). Next step: move the neg=-1 local to just before the first `F(a1,...)=-1` store, drop the top-level neg, and fix the frame to 0x58 before touching register order.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797386898.860487,
+  "score_before": 19007,
+  "score_after": 19007,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a19a74db1df106e93dd3d3aa0374945ae4eda2733154965f5ff5fb49a412aa37"
+ },
+ {
+  "function": "func_800AC9C0",
+  "text": "claude-haiku-5-5-3, low effort, no match. Stopping here: the claim is a 199-insn function with a 0x58-byte frame, and the drafts in the record don't reproduce it. The saved best (18707) is unchanged. Next step: rebuild the body from the asm, starting with the 0x150C allocation and the struct field writes after the call, then fix the frame size.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797387617.201538,
+  "score_before": 19007,
+  "score_after": 18707,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a19a74db1df106e93dd3d3aa0374945ae4eda2733154965f5ff5fb49a412aa37"
+ },
+ {
+  "function": "func_800AC9C0",
+  "text": "claude-haiku-5-5-3, low effort, not matched. Saved best stays 18707. I rewrote the body from the full 208-line target asm as a pointer-arithmetic C draft (F(p,off,T) macro). It compiles (revision 6d39c7d3d2441ab6f9a0) but scores 46247 under the function's -O1 profile. Main problem: `base` (the func_8007E03C result) is spilled to the stack and reloaded; the target keeps it in $v0 for the null check, then `addiu $t3,$v0,0x80`, and spills it to 0x48/0x28(sp) only afterwards. Target frame is 0x58 with ra at 0x1C and s0 at 0x18 (s0 holds -1 for the a1/a3 stores). Next step: make the null check the first use of base with no other locals live across the call, then fix the struct stores in target order (t5 block, a1 block, a2, then a3 with the 0x28/0x2C spills). The revision is a usable structure, not a stub.\nfull-body pointer-arithmetic rewrite under -O1\nscored 46247, worse than saved best 18707; base is spilled and reloaded, and the stack frame differs",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797416987.644192,
+  "score_before": 18707,
+  "score_after": 18707,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a19a74db1df106e93dd3d3aa0374945ae4eda2733154965f5ff5fb49a412aa37"
+ },
+ {
+  "function": "func_800AC9C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] haiku-5-5-4 (session 2): claimed and read the handoff only; no measured attempt. The current candidate in the record is a stub (only the func_8007E03C(0x150C) null check, returns NULL), so it is not a usable base. The saved best 18707 (own profile) is the start to use. The m2c draft scored 11116 under ido-5.3 -O3 -mips2, the closest measured result. Next step: rebuild the body from the asm with the 0x150C allocation and the struct field writes after the call, then fix the 0x58 frame. Treat the 0x80/0x100/0x20/0x1E8 offsets in the draft as candidate addresses, not verified fields.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797417933.099674,
+  "score_before": 14643,
+  "score_after": 14643
+ },
+ {
+  "function": "func_800AC9C0",
+  "text": "claude-haiku-5-5-3 (session 3, low effort): not matched. Wrote a compact pointer-offset draft covering the first ~50 target instructions (base=func_8007E03C(0x150C), NULL check, field stores at p+0x0..p+0x1E8, two guMtxIdentF calls). It compiles at revision 950452abdc64858aa736 and scores 20842, worse than the saved best 18707. It is a stub: 75 of 199 target instructions. The target has a 0x58-byte frame that saves $ra and $s0; the draft has 0x38. The loop tail (the 3x9 f32 zeroing and the 0x188/0x1C/0x20 strides) is not written yet. Next step: start from the saved best (get_candidate base=\"saved_best\"), then rebuild full control flow from the target asm, beginning with the frame size (-0x58, sw $ra/$s0) and keeping `base` in $v0 for the null check.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797418875.994183,
+  "score_before": 18707,
+  "score_after": 18707,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a19a74db1df106e93dd3d3aa0374945ae4eda2733154965f5ff5fb49a412aa37"
+ },
+ {
+  "function": "func_800AC9C0",
+  "text": "Profile probe: this saved C scores 11116 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 19007 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797385507.9483662,
+  "score_before": 19007,
+  "score_after": 11116
+ },
+ {
+  "function": "func_800AC9C0",
+  "text": "Profile probe: this saved C scores 11116 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 18707 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797588046.606889,
+  "score_before": 18707,
+  "score_after": 11116
+ },
+ {
+  "function": "func_800AC9C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by this agent; released at session end to free the claim. Read the saved notes: the -O1 draft scores 18707, and 7 of 10 neighbours use -O2. Next step: try the -O2 flags via try_compiler on the saved draft before any source rewrite.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797700317.666215,
+  "score_before": 14643,
+  "score_after": 14643
+ },
+ {
+  "function": "func_800AC9C0",
+  "text": "Not matched; only a stub was compiled. The saved -O1 draft (18707) is the best under its own profile; the 11116 score under -O3 is the nearest. Neighbours mostly use -O2. The stub at -O2 -mips1 scored 19811 because it omits the body: the target is 199 instructions with a 0x58 frame and a loop storing the record fields. Next step: rebuild the body from the saved draft at -O2 (the M2C_FIELD offsets look right; replace the goto loops with real for/while loops), then tune with compile_and_diff.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797705922.56643,
+  "score_before": 18707,
+  "score_after": 18707,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a19a74db1df106e93dd3d3aa0374945ae4eda2733154965f5ff5fb49a412aa37"
+ },
+ {
+  "function": "func_800AC9C0",
+  "text": "Tried -O2 -mips1 (try_compiler) on a fresh rewrite of the body with FLD offset macros: score 18492, not close. The compiler folds t5/a3 into one base and spills the base pointers (base, base+0x80, v1, t2) to stack slots 0x20-0x48 across the guMtxIdentF calls, which my version does not reproduce. The saved -O1 stub scores 18707. Next step: keep base/t3/v1/t2 as separate live locals across the two guMtxIdentF calls so they spill, and check the 0x58 frame (ra at 0x1C, s0 at 0x18) against the target before editing field offsets.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797706897.313618,
+  "score_before": 18707,
+  "score_after": 18707,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a19a74db1df106e93dd3d3aa0374945ae4eda2733154965f5ff5fb49a412aa37"
+ },
+ {
+  "function": "func_800AC9C0",
+  "text": "Not matched; releasing without a further compile. The fresh rewrite is 25000+ points behind the saved -O1 draft (18707) and its frame (0x50 vs 0x58) and spill pattern differ at the structure level, so a next compile from it cannot close the gap. Saved best 18707 stays. Next step for the next agent: start from the saved -O1 draft and fix the 0x58 frame and the spill slots 0x20..0x48 (see the earlier handoff).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797770580.915504,
+  "score_before": 18707,
+  "score_after": 18707,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a19a74db1df106e93dd3d3aa0374945ae4eda2733154965f5ff5fb49a412aa37"
+ },
+ {
+  "function": "func_800AC9C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best 18707 (m2c-based -O1 draft) stays. Prior agent results: -O2 fresh rewrite scored 18492; -O3 -mips2 profile of the m2c draft 11116 (not the function's profile). The m2c draft does not compile as written (line 261-262: unacceptable operand of '+' on the `((Rec*)temp_a3)->m28 + var_v0_2` expression). Target frame 0x58 with spills at 0x20..0x48 across the two guMtxIdentF calls; the -O1 draft has frame 0x50. Next step: start from the saved -O1 draft, fix the frame to 0x58 and the spill slots 0x20..0x48 by keeping base/t3/v1/t2 as separate live locals across the guMtxIdentF calls, and fix the non-compiling expression by using a typed local pointer for the sp28 base.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797775146.013527,
+  "score_before": 14643,
+  "score_after": 14643
+ },
+ {
+  "function": "func_800AC9C0",
+  "text": "Not matched. Why it cannot get closer from the current candidate: revision 294c0837fb4dbc872e8e is a stub with 56 of 199 target instructions (score 19524, worse than saved best 18707), so register and stack tuning cannot be judged on it. The loops and frame must be rebuilt from get_assembly first. Next step: restore saved_best and rebuild the two loops (9-iteration f32 zero/one loop, outer loop over 0x188-byte records) before fixing the 0x58 frame.\nHand-written partial body (allocation, struct stores, two guMtxIdentF calls, early NULL return) without the loops.\nScored 19524, worse than saved best 18707. Output has 56 of 199 target instructions; frame 0x50 vs target 0x58.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797776396.418496,
+  "score_before": 18707,
+  "score_after": 18707,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a19a74db1df106e93dd3d3aa0374945ae4eda2733154965f5ff5fb49a412aa37"
+ },
+ {
+  "function": "func_800AC9C0",
+  "text": "No match. Saved best 18707 kept. I rebuilt the whole body from get_assembly (C at rev 147eab12632466913313, score 46104, 366 insns vs target 199): the structure follows the target order, but the frame is wrong (we emit addiu sp,-0x50 with ra at 0x14; target is -0x58, ra at 0x1c, s0 at 0x18). Locals live across the guMtxIdentF calls are spilled at sp 0x20..0x48: sp20[0]=vB (t2+0x20), sp20[1]=t3, sp20[2]=temp_v0, sp2C=vA (t3+0x100), sp30=t2, sp34=t0, sp38=a3, sp3C=a2, sp40=a1, sp44=t5, sp48=temp_v0. The target does not reload temp_v0 through the null check, and it sets a0=0 then a0+=0x150C for the call. The 16-bit loop (0x20 bytes, step 0x10) reloads the base from a3+0x28 every store. The outer loop is do/while with k=8 counting down and i=1 -> 9 by 4 inside. Next step: fix the frame first (declare the spilled values so the compiler keeps them across the calls, perhaps as register-less locals assigned later), then compare the 0x0/0x20 loop and outer-loop register choices.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797880684.937757,
+  "score_before": 18707,
+  "score_after": 18707,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a19a74db1df106e93dd3d3aa0374945ae4eda2733154965f5ff5fb49a412aa37"
+ },
+ {
+  "function": "func_800AC9C0",
+  "text": "Not matched this session. Full-body draft (rev 8ee60d58f936c5daf0a2) scored 31841, worse than saved best 18707, so saved best stands. Why it cannot get closer yet: the draft uses flat s8* offsets everywhere, which gives a 0x54 frame with ra at 0x14 and an extra spill at 0x54. Target is a 0x58 frame with ra at 0x1c, s0 at 0x18, and base spilled at 0x48/0x28. The s0 = -1 constant lives across the stores, and the 9-iteration f32 loop pair is not reproduced. Next step: keep a local `s32 neg1 = -1` live across the function, rebuild the two loops from get_assembly lines 74-100, and fix the frame before touching registers. The -O3 -mips2 profile candidate (score 11116) is worth a try only after the -O1 frame matches.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797891587.027696,
+  "score_before": 18707,
+  "score_after": 18707,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a19a74db1df106e93dd3d3aa0374945ae4eda2733154965f5ff5fb49a412aa37"
+ },
+ {
+  "function": "func_800AC9C0",
+  "text": "Not matched (claude-haiku-5-5-3). Full-body rewrite from get_assembly with byte-offset stores and loops (rev 4fa439935f9d359c8f79) scored 39254, worse than saved best 18707. Frame is wrong: we emit addiu sp,-0x50 with ra at 0x14, target is -0x58 with ra at 0x1c and s0 at 0x18. The first call's arg setup also differs (target uses `or a0,zero,zero` then `addiu a0,a0,0x150C`). Next step: start from the saved best, fix the 0x58 frame and the spill slots (sp 0x20..0x48) before touching the loops. The -O2 profile suggestion from earlier notes is untested in this session.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797892638.290299,
+  "score_before": 18707,
+  "score_after": 18707,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a19a74db1df106e93dd3d3aa0374945ae4eda2733154965f5ff5fb49a412aa37"
+ },
+ {
+  "function": "func_800AC9C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best 18707 stands. Not compiled this claim. Why stopping: the handed-over candidate is a stub (returns NULL after one call), and the saved draft is a machine draft with compile errors (`Unacceptable operand of '+'` on the `M2C_FIELD(...)+var_v0_2` lines around line 261). Previous full-body rewrites scored 31841 and 39254, so the frame layout (target -0x58, ra at 0x1c, s0 at 0x18, base spilled at 0x48/0x28) is the blocker. Next step: first fix the three compile errors in the saved draft by replacing the nested M2C_FIELD(...)+var_v0_2 with a local `s8 *temp_p = M2C_FIELD(temp_a3, s8 **, 0x28) + var_v0_2;`, then check the frame size before touching the loops. Suggested flags to try if it still differs: -O2 -mips1 per the neighbour note.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797898591.782801,
+  "score_before": 14643,
+  "score_after": 14643
+ },
+ {
+  "function": "func_800AC9C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (claude-haiku-5-5-3). Handed-over candidate is a stub that returns NULL after one call; saved draft (m2c) has compile errors at the `M2C_FIELD(...)+var_v0_2` lines (~line 261). Neighbours suggest -O2: a draft at -O2 scored 13106 per the handoff, versus saved best 18707 under -O1. Next step: start from a fresh -O2 draft with the frame fixed to -0x58 (ra at 0x1c, s0 at 0x18) and fix the three M2C_FIELD+index expressions by casting to u8 pointer arithmetic before compiling.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797899648.925953,
+  "score_before": 14643,
+  "score_after": 14643
+ },
+ {
+  "function": "func_800AC9C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim. The handed-over candidate is a stub that returns NULL after one call. The saved m2c draft has compile errors (Unacceptable operand of '+' at func.c line 261-262, the M2C_FIELD(...)+var_v0_2 lines). Neighbours suggest ido-5.3 -O2 (7 of 10 nearest matched use -O2), and a draft at -O2 scored 13106 vs saved best 18707 under -O1. Next step: fix the draft's M2C_FIELD(...)+var_v0_2 expressions with explicit (s8 *) pointer arithmetic, then try_compiler at -O2 -mips1 before any further rewrite.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797900816.715468,
+  "score_before": 14643,
+  "score_after": 14643
+ },
+ {
+  "function": "func_800AC9C0",
+  "text": "Profile probe: this saved C scores 11116 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), 18707 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1797943740.526459,
+  "score_before": 18707,
+  "score_after": 11116
  }
 ]
