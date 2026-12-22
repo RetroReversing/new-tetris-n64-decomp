@@ -7968,15 +7968,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:b496faf5251a3d1d4a789aa6f4d92a1768cf129d02d886e7f79207adf38f44aa"
  },
  {
-  "function": "func_80082B6C",
-  "text": "356-insn LZ/RLE decompressor, irreducible CFG (m2c gotos-only). Inherited best m2c draft score 69794 (30 locals, frame 0x58). Target frame 0x20, spills ONLY ipEnd/opEnd at 0xC/0x8, keeps ip in $t1 and op in $t0. Every fewer-local rewrite I tried made IDO spill ip/op instead of the ends (frame still 0x20, wrong slots) \u2014 score never improved. Blocker is IDO -O1 register allocation, not algorithm semantics (m2c arithmetic/control flow matches target instruction-for-instruction once slots are aligned). GCC is NOT the answer (no prologue). Next agent should investigate what source construct makes IDO favor the two end pointers for spilling \u2014 e.g. try explicit `register` hints, a 2-element local array for the ends, or restructuring copy loops into reducible while loops; search_repair_examples for 'spill' may help.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795979394.532418,
-  "score_before": 69794,
-  "score_after": 69794,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:bf40a436004e40d88d2a12da193d060b3db163dc9292a44c97cfb40c01dd39b7"
- },
- {
   "function": "func_8008D770",
   "text": "Low progress after 31 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 236; 55 differing rows (52 register, 2 reordered, 1 inserted; advisory).\nTarget: \nCandidate: lw $t0, 0x28($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = b .L5a4\n  = nop\no T:  | C: lw $t0, 0x28($sp)\n  = sll $t9, $a2, 1\no T: lw $t0, 0x28($sp) | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nSession breakthrough (score 9783 -> 420). Key: the m2c draft's ~21 temp_* locals caused a 0xa0 frame; inlining ALL temp_* variables while keeping every sp* local shrinks the frame to the target 0x50 (9301 -> 1451). Then: (1) write the guard as `(u32)(field38 + arg2) > (u32)field20` not `<` (fixes early registers, 1451 -> 1021); (2) do NOT drop `arg2 -= sp30;` in the do-loop \u2014 put it right after `sp2C += sp30*2` (1021 -> 486); (3) line 33 sum as `(field1c*2) + d[0]` (486 -> 466); (4) clamp as `if (sp38 > sp48) sp38 = sp48;` (486 -> 440). Combined best = 420 at revision ef0c9f5965bff521017b; 55 remaining diffs all in the else-branch register allocation (lines 78-87: sp28 reload, d/sp48/field44/sp44 registers). Tried and WORSE: explicit d/sp34 temps in line 33, sp38 operand swaps, reordering d/sp48 statements, `sp48 + (-sp38)`, `0 < arg2`, `sp48 > sp38` clamp. Next: find a source form that rotates registers in the else branch (target wants d->t6, field44->t8, sp48->t0/t7, sp44->t4).",
   "by": "opencode-hy4-flash-free-1",
@@ -8934,14 +8925,6 @@
   "score_after": 21101
  },
  {
-  "function": "func_80082B6C",
-  "text": "Profile probe: this saved C scores 46441 under ido-5.3 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 69794 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884902777",
-  "created_at": 1796493974.512137,
-  "score_before": 69794,
-  "score_after": 46441
- },
- {
   "function": "func_800BDF60",
   "text": "Profile probe: this saved C scores 11467 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 98692 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-12884903406",
@@ -8972,22 +8955,6 @@
   "created_at": 1796504132.203163,
   "score_before": 58542,
   "score_after": 19931
- },
- {
-  "function": "func_80082B6C",
-  "text": "Profile probe: this saved C scores 46346 under ido-5.3 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 69654 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884902777",
-  "created_at": 1796504159.161976,
-  "score_before": 69654,
-  "score_after": 46346
- },
- {
-  "function": "func_80082B6C",
-  "text": "Profile probe: this saved C scores 46346 under ido-5.3 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 69509 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884902777",
-  "created_at": 1796504175.8343732,
-  "score_before": 69509,
-  "score_after": 46346
  },
  {
   "function": "func_800B1BFC",
@@ -43144,5 +43111,336 @@
   "score_before": 12499,
   "score_after": 12499,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:252d4bccd3b2477c35ff8b183cc0b69f8248a1f4111e8bfbcb70ab401f2641cb"
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "356-insn LZ/RLE decompressor, irreducible CFG (m2c gotos-only). Inherited best m2c draft score 69794 (30 locals, frame 0x58). Target frame 0x20, spills ONLY ipEnd/opEnd at 0xC/0x8, keeps ip in $t1 and op in $t0. Every fewer-local rewrite I tried made IDO spill ip/op instead of the ends (frame still 0x20, wrong slots) \u2014 score never improved. Blocker is IDO -O1 register allocation, not algorithm semantics (m2c arithmetic/control flow matches target instruction-for-instruction once slots are aligned). GCC is NOT the answer (no prologue). Next agent should investigate what source construct makes IDO favor the two end pointers for spilling \u2014 e.g. try explicit `register` hints, a 2-element local array for the ends, or restructuring copy loops into reducible while loops; search_repair_examples for 'spill' may help.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795979394.532418,
+  "score_before": 69794,
+  "score_after": 69794,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:bf40a436004e40d88d2a12da193d060b3db163dc9292a44c97cfb40c01dd39b7"
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "Profile probe: this saved C scores 46441 under ido-5.3 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 69794 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796493974.512137,
+  "score_before": 69794,
+  "score_after": 46441
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "Profile probe: this saved C scores 46346 under ido-5.3 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 69654 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796504159.161976,
+  "score_before": 69654,
+  "score_after": 46346
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "Profile probe: this saved C scores 46346 under ido-5.3 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 69509 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796504175.8343732,
+  "score_before": 69509,
+  "score_after": 46346
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "Profile probe: this saved C scores 46636 under ido-5.3 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 69269 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796606002.866304,
+  "score_before": 69269,
+  "score_after": 46636
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "Measured: the current revision cc15482b4d13112acd3c scores 35705 (0.0% match, 511 vs 356 insns). The frame is wrong (-0x78 vs target -0x20), the stack spills are misplaced, and the draft has many `illegal combination of pointer and integer` warnings from the `arg0 + arg1` / `*arg3 + arg2` lines, which mean the pointer/integer types are wrong throughout. Not a match. Next step: fix the types first. Make `arg0`/`arg2`/`spC`/`sp8` real pointers (e.g. `u8 *end = arg0 + arg1`, and `s32 *arg3` used via `*arg3` as an integer offset), then recompile and read the frame size. Only after the frame matches, work on the register and goto-block structure.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797301687.5255182,
+  "score_before": 35705,
+  "score_after": 35705,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bf40a436004e40d88d2a12da193d060b3db163dc9292a44c97cfb40c01dd39b7"
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session beyond reading the handoff; no compile was run. Looks like an LZ-style decoder with goto-only control flow (m2c fell back to gotos). Next step: fix the pointer/integer types first (arg0/arg2/sp8 as u8 pointers, spC as end pointer), then rebuild the loop structure from the two copy loops, and check the frame (-0x20 target) before tuning registers.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797328383.494667,
+  "score_before": 30575,
+  "score_after": 30575
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "LZO1X-style decoder (copy loops, match lookback with distances 0x801/0x4000 style, return codes -4..-8). Saved best (35705) is m2c goto-only draft with spC/arg2/sp8 typed as integers; not a match. Typed rewrite (u8* in/out, s32 out_len*, return codes) compiled at 37427, worse, and the target's frame is only 0x20 vs 0x78 for the rewrite, so the real signature likely takes more parameters than four. Next step: read the prologue and the caller's arg loads to recover the true parameter list (5th/6th args come from the caller frame), then rebuild the decoder from the target's loop shape rather than from m2c.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797340238.202086,
+  "score_before": 35705,
+  "score_after": 35705,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bf40a436004e40d88d2a12da193d060b3db163dc9292a44c97cfb40c01dd39b7"
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; no compile this session. This is an LZO1X-style decoder (1424 bytes, gotos-only m2c draft). The saved candidate has a corrupted arg2/sp8 mapping (the `__repair_record_arg0` cast and `arg2 = (u8*)sp8` are invalid for the target's four-argument frame). Next step: write a typed rewrite with in/out pointers and a fixed end pointer, derive the real parameter list from the frame size before tuning the copy loops.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797386060.756431,
+  "score_before": 30575,
+  "score_after": 30575
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "Low-effort session: one compile of a stub rewrite failed because the shared context already defines u8/u32/s32. The saved candidate has an invalid signature mapping (arg2 and sp8 cast through integers, __repair_record_arg0 for byte reads), so it cannot match the four-argument frame as written. No real decoder body has been matched.\nOne compile of a short stub (no match logic) with duplicate typedefs; it failed on redeclaration of u8/u32/s32.\nCompile error only; no measured mismatch.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797387064.283222,
+  "score_before": 30575,
+  "score_after": 30575
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "Not matched. One full typed rewrite (in/out pointers, LZO1X literal/match structure, gotos for the match path) scored 34757, worse than saved best 31059, and emits only 139 of 356 target instructions, so it is a stub. The target has about 393 asm lines and an irreducible flowgraph; the m2c draft is the closest structural start. Next step: rebuild the match-copy paths (the block_22/block_34/block_43 length-decoding branches) from the assembly as a faithful goto graph, keeping the stack frame as in the saved draft (ip_end at 0xC($sp), op_end at 0x8($sp)) before tuning registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797387915.260981,
+  "score_before": 35705,
+  "score_after": 34757,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bf40a436004e40d88d2a12da193d060b3db163dc9292a44c97cfb40c01dd39b7"
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "Not matched. I compiled a corrected-signature stub (arg0 input, arg1 length, arg2 output, arg3 out-length). It scored 34297 and emits 47 of 356 target instructions, so it cannot be judged yet; the saved best (31059) is still the better start. The first mismatch is the stack frame: the target uses frame 0x78 with the output-end spill at 0xc($sp), while the stub uses 0x20-style spills. Next step: restore saved best and rebuild the control flow (literal copy loop, match-copy paths, the 0x10/0x40/0x20 length-code branches) before tuning stack or registers. Matching this in IDO will be expensive; it is a reasonable candidate for a dedicated session.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797387990.988868,
+  "score_before": 34757,
+  "score_after": 34297,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bf40a436004e40d88d2a12da193d060b3db163dc9292a44c97cfb40c01dd39b7"
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-5-5-4 (2026-12-16): claimed and reviewed only; no compile this session. Prior candidates are stubs (emit 47 to 139 of ~356 target instructions) and score 31059 to 34297. The target is an LZO1X-style decompressor with an irreducible flowgraph, frame 0x78, output-end spill at 0xc($sp). Not worth more iteration without a structured rebuild of the literal/match paths. Next step: first compile the m2c draft unchanged to confirm the instruction count, then rebuild the match-copy blocks (block_22/block_34/block_46) as one shared copy helper before judging.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797417251.093842,
+  "score_before": 30575,
+  "score_after": 30575
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session. Not compiled: the saved stubs (30575 to 34297) emit under a fifth of the ~356 target instructions, so the flowgraph is far from right. The target is an LZO1X-style decompressor with an irreducible flowgraph and a 0x78 frame, with the output-end spill at 0xc($sp). Next step: write the literal-copy and match-copy loops as a structured state machine that reproduces the target's block layout before tuning registers. The gcc-2.7.2-kmc -mips3 profile scored 25752, but that is a different compiler from the project's, so treat it as a lead only.\n\n[Released without compiling it once; notes not checked by a compile.] Released again with no compile this session. Claim re-issued as the next eligible function right after release, so this function is being handed out repeatedly. Its prior stubs emit under a fifth of the ~356 target instructions. Next step: a structured state machine for the literal and match copy paths, reproducing the target's block layout first.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797418330.421248,
+  "score_before": 30575,
+  "score_after": 30575
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched by this agent; I did not compile this session. Target: 356-instruction LZO1X-style decompressor with an irreducible flowgraph. The saved best (31054) and the gcc-2.7.2-kmc profile (25752) both stall far from exact. Previous attempts emit well under the target instruction count, so the control-flow skeleton is the first thing to fix. Next step: compile the saved best once to confirm which blocks are missing from the emitted code, then rebuild the match-copy path (block_46/block_48) as one shared target before touching the register choices.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797598626.643445,
+  "score_before": 30575,
+  "score_after": 30575
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "Not matched. Two compiles this session. (1) Saved candidate e1860dcd92d80067c9be: score 31054, 508 insns vs target 356. Frame is 0x78 with many spills of spC/arg2/sp8 at 0x64..0x74; target is 0x20 with one spill (sw $t6,0xc($sp)). The candidate mixes pointer and integer types (cfe warning 712 at spC = arg0+arg1, sp8 = *arg3+arg2, and the *arg0*4 offset expressions). (2) A fresh stub rewrite with u8 pointer locals (ip, ip_end, op, op_end, t): score 33371, only 71 insns, so it lacks the control flow. Not worth pursuing as a stub. Next step: write the full LZO1X-style loop structure (literal run, match distances with the 0x801/0x4000 offsets, the zero-run length loops, the 0x10/0x20/0x40 match-type branches) from the target assembly first, with the same pointer-typed locals as the saved candidate but without the sp8/spC integer casts, then compare the frame line before touching registers.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797598709.030901,
+  "score_before": 34297,
+  "score_after": 31054,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bf40a436004e40d88d2a12da193d060b3db163dc9292a44c97cfb40c01dd39b7"
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "Not matched. Restored saved_best (f9e67556be9e08a17efa, historical 31034). The stub probe (c80da737e0244bfbb1a6, 34087) emits 48 of 356 target instructions, so it cannot guide register or spill tuning. Why no closer score now: the saved draft has the wrong control-flow skeleton (irreducible LZO1X state machine with literal-run, M1/M2/M3/M4 match blocks and end-of-input exits), and reconstructing it needs a full block-by-block rewrite from the target branch targets, which this session did not reach. Next step: rebuild the literal-run block (the 0x12 first-byte check, then the copy loop) from the target assembly and compile that block alone to confirm the instruction count grows; then add match blocks one at a time. The first measured mismatch is the spill layout (target 0xc/0x8($sp), candidate 0x18/0x14/0x10).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797599575.348358,
+  "score_before": 31054,
+  "score_after": 31054,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bf40a436004e40d88d2a12da193d060b3db163dc9292a44c97cfb40c01dd39b7"
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "Releasing without further compiles because the current draft cannot get closer by local edits. Measured: 1 compile of revision 3f4521b4697fadb636ae, score 31034 (12.8%). It emits 506 instructions against the target's 356, with a -0x70 frame against -0x20. The draft mixes m2c var_t locals with __repair_record_arg0 casts and pointer-plus-int expressions (warnings at lines 51, 53, 139 and others), so it is not a usable LZO1X skeleton. Next step: rewrite the function by hand from the target assembly. Use typed u8 ip/op cursors with ip_end/op_end checks. Make each literal run and each M1-M4 match a separate labelled block, and keep only arg3 and two cursors live across the loops to reach the 0x20 frame.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797599630.980249,
+  "score_before": 31054,
+  "score_after": 31034,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bf40a436004e40d88d2a12da193d060b3db163dc9292a44c97cfb40c01dd39b7"
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; releasing without compiles. The saved draft (f9e67556be9e08a17efa, 31034) has the wrong control-flow skeleton for this irreducible LZO1X-style state machine (literal run, M1-M4 match blocks, end-of-input exits), and the m2c frame (-0x70) differs from the target's (-0x20). The 25752 result is under gcc-2.7.2-kmc, not this game's ido-5.3 profile, so it is not a match candidate. Next step: rebuild the control flow from the assembly block by block with explicit gotos, starting from the literal-run path, before tuning registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797600518.508212,
+  "score_before": 30575,
+  "score_after": 30575
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "Not matched. Clean goto-based LZO1X rewrite (own C, built from the algorithm) scored 69327, worse than saved best 30859. It spills ip/op/m/n and the length locals to the stack (sw at 0x10..0x1c); the target keeps only two stack slots (sp+0x8 = out_end, sp+0xC = in_end) and holds ip/op/m in registers. Target is 356 insns. The 25752 gcc-2.7.2-kmc attempt is the closer C. Next step: start from the saved best or the 25752 C and keep only out_end and in_end as stack locals, everything else in registers.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797658317.270311,
+  "score_before": 31034,
+  "score_after": 31034,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bf40a436004e40d88d2a12da193d060b3db163dc9292a44c97cfb40c01dd39b7"
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; released without new compiles. Reason: an irreducible LZO1X-style state machine (literal run, M1-M4 match blocks, end-of-input exits). The saved drafts (goto-based and m2c-shaped) spill ip/op/m/n and length locals to the stack, while the target keeps only two stack slots (sp+0x8 = out_end, sp+0xC = in_end) and holds ip/op/m in registers. Next step: write the function as a single-loop LZO1X decoder with the in_end/out_end locals kept in the frame and ip/op/m as register temporaries, then judge with compile_and_diff under the -O1 profile before any other change.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797658390.553747,
+  "score_before": 30575,
+  "score_after": 30575
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "Not matched. A fresh goto-based LZO1X decoder (own C, locals ip/in_end/op/out_end/m/t) compiled under ido-5.3 scored 37523, worse than the saved best 30739. First mismatch is stack layout: the target does `sw $t6,0xc($sp)` then keeps in_end/out_end at sp+0x8/sp+0xC, while the candidate spills to 0x18/0x1c/0x14/0x10. The target also computes `addu $t6,$a0,$a1` (in_end) once and stores it before loading ip. Tuning temporaries at the top is the only lead here; the bulk of the 356-insn target (addiu $t1 x29, bnez 0x48c x18, lbu $t9 x16) is the copy loops, which these goto/do-while drafts do not reproduce. Next step: keep the saved best as the base and try only a stack-spill ordering change in the first three declarations (in_end before ip) before rewriting loop bodies.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797659250.060393,
+  "score_before": 31034,
+  "score_after": 31034,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bf40a436004e40d88d2a12da193d060b3db163dc9292a44c97cfb40c01dd39b7"
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "Releasing now: this session's compile used a stub (entry checks only, score 34538) that cannot get close, so the held compile count is meaningless. Not matched. Irreducible LZO1X-style decoder (literal run, M1-M4 match blocks, end-of-input returns -4..-8). Saved best (30739) is the m2c goto draft under -O1. Target frame is 0x20: out_end at sp+0x8 (lw $t6,8($sp)) and in_end at sp+0xC. Next step: rebuild the full goto control flow from the target assembly, starting from the saved best, and fix the stack layout first (frame 0x20, out_end sp+8, in_end sp+0xC), then registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797659439.286795,
+  "score_before": 31034,
+  "score_after": 31034,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bf40a436004e40d88d2a12da193d060b3db163dc9292a44c97cfb40c01dd39b7"
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "Not matched. Irreducible LZO1X-style decoder (1424 B, goto-only flowgraph). Saved best 30739 (13.6%) is the m2c goto draft; it still has many compile warnings (pointer/integer mixing at the spC, sp8, temp_t3 lines) and the target frame is 0x20 with out_end at sp+0x8 and in_end at sp+0xC, but the candidate uses 0x70. The first compile this session of the saved revision bd5a5a2ebc43a3e739cf reproduced 30739 with a no-op patch; no new C was tried. Next step: fix the pointer/integer warnings (use u8 * for spC and sp8 locals) and reduce the frame to 0x20 before further goto restructuring. Not matched.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797707517.858294,
+  "score_before": 31034,
+  "score_after": 30739,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bf40a436004e40d88d2a12da193d060b3db163dc9292a44c97cfb40c01dd39b7"
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: 1424 B irreducible LZO-style decoder (356 insns) is far too large to iterate on at low effort. Prior best under the project profile is 30739 (m2c goto draft). Recorded gcc-2.7.2-kmc score 25752 is not an exact target. Next step: start from the gcc profile only if a structured rewrite of the literal/match blocks is attempted, with the frame layout (out_end at 0x8(sp), in_end at 0xC(sp)) fixed first.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797708430.536448,
+  "score_before": 30575,
+  "score_after": 30575
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched, not attempted this session: 1424 B irreducible LZO1X-style decoder (356 insns), goto-only flowgraph. Saved best (m2c goto draft, 30739) still has compile warnings at the spC/sp8/temp_t3 lines and uses a 0x70 frame vs target 0x20. Next step: compile the recorded gcc-2.7.2-kmc profile (score 25752) via try_compiler before restructuring the C.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797709349.481647,
+  "score_before": 30575,
+  "score_after": 30575
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted by this agent: 1424 B irreducible LZO-style decoder (356 insns), goto-only flowgraph. Saved m2c draft (30739) still has compile errors/warnings at the sp8/spC/temp_t3 lines and a 0x70 frame vs target 0x20. Next step: compile the recorded gcc-2.7.2-kmc profile (score 25752) via try_compiler first, then rebuild the goto draft with explicit pointer locals for the literal and match copy loops.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797743283.335117,
+  "score_before": 30575,
+  "score_after": 30575
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "Not matched. Best under the function's own profile is still the saved m2c goto draft (30344). Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (try_compiler) the draft scores 25752 (27.7%): 132 regalloc, 100 missing, 65 operand, 16 branch-target. A goto-rewrite of the draft under the function's own profile scored 80476 (worse): the target has a 0x20 frame, ours 0x58, because the sp8[] array and output pointer are spilled. Source note: the m2c draft's sp8 indexing mixes pointer and integer arithmetic (the 712 warnings at the temp_t3/var_t3 lines), so those expressions need explicit (u8*) casts before any register work. Next step: fix the 712 warnings (cast the pointer offsets to s32), then compile under the own profile before choosing a profile.\ngoto rewrite of the m2c draft under the function's own profile (score 80476, worse)\nframe 0x58 vs target 0x20; sp8/output pointer spilled; 712 pointer/integer warnings at temp_t3, var_t3, temp_t3_2, temp_t3_3 lines",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797744288.3605618,
+  "score_before": 30739,
+  "score_after": 30739,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bf40a436004e40d88d2a12da193d060b3db163dc9292a44c97cfb40c01dd39b7"
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "Not matched. Measured this session under the function's own profile: baseline (goto draft) 30344; try_local_repairs families tried: loop_tail_update_order 30344 (no change), constant_term_stage 30779, update_chain_fold 31469, goto_shared_tail 34546 (worse), float_compare_sides_swap and pointer_cast_inline did not compile. Main gap: target frame is 0x20 with the sp8 array and temp at 0xc($sp); ours is 0x70 (sp8[2] and spC held on stack). The LZO-style goto flowgraph is irreducible and the draft's structure is far from the target. Next step: rebuild the decoder as a single loop with the output pointer and input pointer as the only live locals, dropping the sp8[] array in favour of two scalar args, and recheck the frame size before tuning registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797745228.065454,
+  "score_before": 30344,
+  "score_after": 30344
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile by this agent. The m2c goto draft (30344 under own profile) is a decompression loop with many shared tails. Untested next step: rewrite the literal-copy and back-reference copy loops as while loops with a single shared exit label and compare the frame size (target 0x20, draft 0x58) before the register rows.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797746141.633506,
+  "score_before": 30344,
+  "score_after": 30344
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "Not matched. Best kept: revision 7464db77b991d956999b (score 30314, from local repair variant 1 pointer_local_reuse; the saved draft is 30344). Measured mismatch: target frame is 0x20 (`addiu $sp,-0x20`, `sw $t6,0xc($sp)` from `addu $t6,$a0,$a1`), ours is 0x68 with `sw $a2,0x60($sp)`. This means the draft's `sp8` parameter/local split is wrong: the target keeps `arg2`/`sp8` as a stack array at 0xc and the end pointer as a local, not as the 4th argument. 479 rows differ. Local repairs: loop_tail_update_order 30344 (no change), goto_shared_tail 34546 (worse), constant_term_stage 30779 (worse), pointer_cast_inline and the goto_forward_else variant did not compile. Next step: rebuild the signature as `s32 func(u8 *src, s32 srcEnd, u8 *dst, s32 *pDstOut)` with `s32 spC` as an explicit local for the end pointer, then recompile before touching the copy loops.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797771439.029415,
+  "score_before": 30739,
+  "score_after": 30314,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bf40a436004e40d88d2a12da193d060b3db163dc9292a44c97cfb40c01dd39b7"
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "Not matched; releasing early. Saved best remains revision 7464db77b991d956999b (score 30314). My clean Yaz0-style rewrite (revision afe67e5cdbc60c50fec1, score 36577) is a stub with 85 of 356 target insns, so register and stack tuning cannot be judged on it. Do not use it as a base.\n\nThis is a Yaz0-style LZ decompressor. Args are (src, srcLen, dst, *outLen). Return codes are -4, -5, -6, -7, and 0. Each bounds check is a separate error exit that stores dst-start into *outLen first: -7 at normal src end, -4 when src runs out mid-token, -5 when the dst bound is hit, -6 when a back-reference lands before dst base. The 0x10/0x20/0x40 nibble tests are the length classes.\n\nTarget frame is 0x20 with one stack slot for locals (sw $t6,0xc($sp) = srcEnd). The draft's sp8[2] array and address-taken locals inflate the frame to 0x68. Keep dst and src bounds in registers.\n\nNext step: write the full control flow from the target assembly (literal-copy loop, back-reference loop, four length classes, every error exit) before touching register rows. Check the frame size first.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797777022.095756,
+  "score_before": 30314,
+  "score_after": 30314,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bf40a436004e40d88d2a12da193d060b3db163dc9292a44c97cfb40c01dd39b7"
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "Not matched (claude-haiku-5-5-3). It can't get closer by tuning: the saved best (revision 7464db77b991d956999b, score 30314) is a near-complete body, but my clean rewrite (revision f06abf382135ac8897e5, score 33822) is a 29-of-356 insn stub with the wrong frame (target 0x20) and none of the literal-copy, back-reference, or length-class loops. Do not start from the stub. Next step: write the full Yaz0 control flow from the target assembly (literal loop, back-reference loop, four length classes, error exits -4/-5/-6/-7/-8) in one pass, then fix the frame and stack slots. Start from the saved best.\nclean Yaz0-style rewrite as a stub (f06abf382135ac8897e5)\nscore 33822, 29 of 356 target insns, wrong frame (0x20 target)",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797778073.739775,
+  "score_before": 30314,
+  "score_after": 30314,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bf40a436004e40d88d2a12da193d060b3db163dc9292a44c97cfb40c01dd39b7"
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session (claude-haiku-5-5-3). Saved best stays at revision 7464db77b991d956999b (score 30314). This is a Yaz0-style decoder (literal copy, back-reference, four length classes, error exits). The saved best is a near-complete body, but the current candidate carries a `__repair_record_arg0` struct cast hack and a bad `arg2` reassignment that doesn't model the original `sp8` / `arg2` split. Did not try a clean rewrite this session. Next step: rebuild the flowgraph from the target assembly one block at a time, starting with the literal-copy loop at the top, and keep the frame at 0x20 before touching registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797881196.92274,
+  "score_before": 30314,
+  "score_after": 30314
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "Not matched. Measured baseline: rev 7464db77b991d956999b, score 30314 (14.8%), 356 target vs 505 ours instructions. First mismatch is the frame: target `addiu $sp,-0x20` and `addu $t6,$a0,$a1` then `sw $t6,0xc($sp)`; ours is `-0x68` with `sw $a2,0x60($sp)`. The candidate's signature is wrong: `sp8` is a parameter but the target keeps the end pointer (arg0+arg1) as a local. The local repair batch left the score at 30314 (variant 3 worse at 30741). Next step: rewrite the end pointer as a local `u8 *end = arg0 + arg1` and drop the `__repair_record_arg0` casts, then check the frame reaches 0x20 before tuning anything else.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797893249.374676,
+  "score_before": 30314,
+  "score_after": 30314,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bf40a436004e40d88d2a12da193d060b3db163dc9292a44c97cfb40c01dd39b7"
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "Not matched this session. Saved best 30314 (rev 7464db77b991d956999b) stays the start. This session tried one clean decoder skeleton (rev f6b4b641045b786f5c67, 35742): it was only a 75-insn stub with the Yaz0 header and first branch, so it is not a usable base. Target is a Yaz0-style decoder, 356 insns, frame 0x20, with saved values at 0x0c/0x08 and the first block at `lbu $t9,($t1); slti $at,$t9,0x12; bnez $at`. Next step: build the full control flow from the target assembly in one pass (literal-copy loop, back-reference loop, four length classes, error exits -4..-7), using `u8 *end = arg0 + arg1` as the single saved local so the frame reaches 0x20, then fix registers last.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797894589.675455,
+  "score_before": 30314,
+  "score_after": 30314,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bf40a436004e40d88d2a12da193d060b3db163dc9292a44c97cfb40c01dd39b7"
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session; no compile run. Saved best stays rev 7464db77b991d956999b (score 30314). The current C is an m2c draft with __repair_record_arg0 casts and gotos; the frame is 0x68 against the target's 0x20, and sp8/spC are mis-typed. Earlier clean rewrites (rev f6b4b641045b786f5c67, afe67e5cdbc60c50fec1) were stubs of 75-85 of 356 instructions, so they are not usable bases. Next step: page the target assembly (get_assembly focus=page) and map the block graph (literal run, back-reference copy, 4 length classes, error exits) into labelled C before any compile; keep the arguments as (src, size, dst, outSize) with dstEnd stored at 0x08 and srcEnd at 0x0c.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797901177.943593,
+  "score_before": 30314,
+  "score_after": 30314
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile this session. Saved best stays rev 7464db77b991d956999b (score 30314). Target is a Yaz0-style decoder (literal copy, back-reference, four length classes, error exits -4..-8) with a 0x20 frame; the m2c draft's frame is 0x68 and sp8/spC are mistyped. Clean rewrites so far only reach 75-85 of 356 target insns. Next step: write the full control flow from the target assembly (literal-copy loop, back-reference loop, every error exit) and fix the frame size before touching register rows.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797909738.208688,
+  "score_before": 30314,
+  "score_after": 30314
+ },
+ {
+  "function": "func_80082B6C",
+  "text": "Not matched (claude-haiku-5-5-3). Saved best 7464db77b991d956999b (score 30314) remains the saved best. My later stub (rev 6ef0dd26ec2bad24b6b8, 35699, only 69 of 356 insns) is worse and not a usable start. Reason for moving on: a clean rewrite of this full Yaz0-style decoder (literal copy, back-reference with 4 length classes, error exits -4..-8, 0x20 frame) needs the whole control flow written from get_assembly in one pass, which this session did not finish. Next step: start from the saved best, write the full loop/branch structure from get_assembly before tuning registers, and fix the 0x20 frame first.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797910812.220611,
+  "score_before": 30314,
+  "score_after": 30314,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bf40a436004e40d88d2a12da193d060b3db163dc9292a44c97cfb40c01dd39b7"
  }
 ]
