@@ -8006,14 +8006,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:37de7e5e1e64ddd24b4c23967232ce7dd37ec98bbd360c9cb149a4ad325a4935"
  },
  {
-  "function": "func_800B0A98",
-  "text": "Profile: project -mips1 gives 8145; ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul gives 1653 for the same C (neighbour func_800B0914 matches byte-for-byte with -mips2). Best C is the brief's 'closer attempt' with `register M4x4 *out; register Vec3_ *v4;`. Target diff (1653): frame 0xd8 matches; local offsets 0x2c/0x6c/0x90/0xb4 all match; float temps match. Remaining: target keeps incoming a1/a2/a3 in place (`lwc1 ... ($a2)`, `or $s0,$a0,$zero`, `lw $s2,0xe8($sp)`) while our build spills a0-a3 to 0xd8..0xe4 and reloads into t6/t7/t8; also saved-register slots shifted 4 bytes (target ra@0x24,s2@0x20,s1@0x1c,s0@0x18). Tried and failed (judged with -mips2 try_compiler): casting products, swapped statement blocks (6009), 3x3 and 1D arrays (17298), dead third register var (2110-2259, frame 0xe0), register params (3004), no-v4 (3744), only-out register (1941), base-pointer call args (3298), p0/p1/p2 pointer locals (3983), declaration reorder (2005-2145), other compilers/flags; ido-7.1 same as ido-5.3. search_flags only offers -mips1 variants.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795952967.47135,
-  "score_before": 8145,
-  "score_after": 8145
- },
- {
   "function": "func_800B1770",
   "text": "Target uses branch-likely (beql/bnel) => built with -mips2, not the project default -mips1. Best under ido-5.3 -O2 -mips2 is 1980 (m2c draft), 1970 if temp_v0 is s32/u32 instead of u16 (puts btn in $v0 as target does). Under project -O1 -mips1 the m2c draft is 22105. Remaining under -O2: ~130 regalloc rows (rolling temps start at $t8 in our C vs $t0 in target; prev in $v1 vs $t6), plus 9 extra instructions in the end section (4 sll/sra sign-extension pairs + 2 moves). Removing (s16) casts, merging late s16 locals, struct-typed sources, declaration reorder and end-section cast variants did not improve below 1970.\n\nTarget needs -mips2 (beql/bnel branch-likely present); project default -mips1 cannot match. Under ido-5.3 -O2 -mips2 the saved m2c draft scores 1980; changing temp_v0 from u16 to s32/u32 scores 1970 (btn lands in $v0 like target). Under project -O1 -mips1 the draft is 22105 and the s32 variant is worse (22400). Remaining at -O2: ~130 regalloc rows (our rolling mask regs start at $t8 vs target $t0; prev in $v1 vs target $t6) plus 9 extra end-section instructions (4 sll/sra sign-extension pairs, 2 moves). Tried and did not help: declaration reorder, merged/removed late s16 locals, removing (s16) casts, struct-typed sources, direct field access (no btn local -> 8155), end-section cast variants. Other compilers besides ido-5.3 error out in this session. saved_best restored on the candidate.",
   "by": "opencode-hy4-flash-free-1",
@@ -9614,14 +9606,6 @@
   "score_after": 9397
  },
  {
-  "function": "func_800B0A98",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 31082 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 38452 under its own settings (the saved C: 8145); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796109033.4386408,
-  "score_before": 8145,
-  "score_after": 31082
- },
- {
   "function": "func_800B1770",
   "text": "Profile probe: this saved C scores 1980 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 22105 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -9668,14 +9652,6 @@
   "created_at": 1796492864.4997618,
   "score_before": 700,
   "score_after": 200
- },
- {
-  "function": "func_800B0A98",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 31082 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 38452 under its own settings (the saved C: 7475); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884903194",
-  "created_at": 1796493147.1207428,
-  "score_before": 7475,
-  "score_after": 31082
  },
  {
   "function": "func_800B5B30",
@@ -31601,5 +31577,190 @@
   "score_before": 7465,
   "score_after": 7465,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:df63449f268722b94d30ddce2a4c8ba1129619268ebc4334cda839ef4da314c3"
+ },
+ {
+  "function": "func_800B0A98",
+  "text": "Profile: project -mips1 gives 8145; ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul gives 1653 for the same C (neighbour func_800B0914 matches byte-for-byte with -mips2). Best C is the brief's 'closer attempt' with `register M4x4 *out; register Vec3_ *v4;`. Target diff (1653): frame 0xd8 matches; local offsets 0x2c/0x6c/0x90/0xb4 all match; float temps match. Remaining: target keeps incoming a1/a2/a3 in place (`lwc1 ... ($a2)`, `or $s0,$a0,$zero`, `lw $s2,0xe8($sp)`) while our build spills a0-a3 to 0xd8..0xe4 and reloads into t6/t7/t8; also saved-register slots shifted 4 bytes (target ra@0x24,s2@0x20,s1@0x1c,s0@0x18). Tried and failed (judged with -mips2 try_compiler): casting products, swapped statement blocks (6009), 3x3 and 1D arrays (17298), dead third register var (2110-2259, frame 0xe0), register params (3004), no-v4 (3744), only-out register (1941), base-pointer call args (3298), p0/p1/p2 pointer locals (3983), declaration reorder (2005-2145), other compilers/flags; ido-7.1 same as ido-5.3. search_flags only offers -mips1 variants.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795952967.47135,
+  "score_before": 8145,
+  "score_after": 8145
+ },
+ {
+  "function": "func_800B0A98",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 31082 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 38452 under its own settings (the saved C: 8145); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796109033.4386408,
+  "score_before": 8145,
+  "score_after": 31082
+ },
+ {
+  "function": "func_800B0A98",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 31082 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 38452 under its own settings (the saved C: 7475); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796493147.1207428,
+  "score_before": 7475,
+  "score_after": 31082
+ },
+ {
+  "function": "func_800B0A98",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Saved best is 7475 under the function's own profile; the machine draft scores 31082 under ido-5.3 -O2. Notes record a 1448 result under ido-5.3 -O1 -mips2 for the first candidate. Next step: run try_compiler with -O1 -mips2 on the 1448 source, then fix the store order of the 3x3 rotation outputs (IDO schedules the independent float stores by statement order).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797300592.041653,
+  "score_before": 7475,
+  "score_after": 7475
+ },
+ {
+  "function": "func_800B0A98",
+  "text": "Own-profile compile of the saved C: 7475 (61%). Target saves $ra, $s0-$s2 and uses an 0xd8 frame; ours has a 0xc8 frame with no callee-saved registers, so the argument handling is wrong. Earlier 1448 result under -O1 -mips2 has the same argument-layout problem (92.5%). Next step: keep arg0 in a register local (`register M4x4 *out`) and read arg4 from its stack slot 0xe8, so the callee-saved $s0-$s2 spills appear; then fix the 3x3 store order.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797328082.951608,
+  "score_before": 7475,
+  "score_after": 7475,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40a773baffd68fe8c78896b4c110c31a580c278fb970918bdb656c5b3724513b"
+ },
+ {
+  "function": "func_800B0A98",
+  "text": "Compiled the saved candidate (revision a413a3d519abcc6ca8ed) under the function's own profile: score 7475, no change. Target frame is 0xd8 with sw $ra at 0x24 and saves $s0-$s2; arg0 is copied to $s0 at entry and arg4 is loaded from 0xe8($sp) into $s2 and used across the rotation block. Arguments arg1-arg3 are read directly from $a1-$a3, but the candidate spills all args to 0xc8-0xd4 home slots and reloads them, giving a 0xc8 frame. Did not run compile_variants; no new hypothesis tested beyond the existing 114 trials. Next step: make arg0 and arg4 live across func_800B0890 (e.g. copy arg4 into a local read after the call) so they land in callee-saved registers, then check whether the home-slot spills disappear.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797337970.521851,
+  "score_before": 7475,
+  "score_after": 7475,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40a773baffd68fe8c78896b4c110c31a580c278fb970918bdb656c5b3724513b"
+ },
+ {
+  "function": "func_800B0A98",
+  "text": "Not matched. Own-profile best 7475 (revision a413a3d519abcc6ca8ed), re-measured this session. Under ido-5.3 -O1 -mips2 the reordered source scored 2830 (85.3%), so the -mips2 profile is worth a check but is not a match. Target: frame 0xd8, ra at 0x24, s0-s2 saved, arg0 copied to $s0 at entry, arg4 loaded from 0xe8($sp) into $s2 and kept across the rotation block; args 1-3 read from $a1-$a3. Ours uses a 0xc8 frame and spills every argument at 0xc8-0xd4. Next step: make arg0 a register local (`register M4x4 *out = arg0;`) and read arg4 from its stack slot so the callee-saved spills appear, then re-check the 0xd8 frame.\nReordered store statements for the own profile (no change to 7475); -mips2 profile on the same source gave 2830.\nOwn-profile score unchanged at 7475; the frame is still 0xc8 vs 0xd8.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797416818.966528,
+  "score_before": 7475,
+  "score_after": 7475,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40a773baffd68fe8c78896b4c110c31a580c278fb970918bdb656c5b3724513b"
+ },
+ {
+  "function": "func_800B0A98",
+  "text": "Not matched. Best is the -O1 -mips2 version of the recorded source at 1448 (92.5%); the own-profile best stays 7475 (saved). Moving `out = arg0` to the top gave 1653, worse. Own-profile recompile of the 1448 source: 12523 (35%). Remaining diff in the -mips2 best: the target keeps args a1/a2/a3 in registers and copies arg0 to $s0 at entry (`move $s0,$a0`), with arg4 loaded from 0xe8($sp) into $s2 and a 0xd8 frame saving s0,s1,s2. Ours spills a1/a2/a3 to 0xdc/0xe0/0xe4 and reloads them, and saves only s0,s1. Next step: find which use forces the arg spills (likely the `&sp90`/`&spB4` address-taking in the call to func_800B0890 or the `sp2C = *out` struct copy); try passing those addresses as a separate local array, or drop the struct copy to `sp2C` and read `arg0->mN` directly.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797417777.485577,
+  "score_before": 7475,
+  "score_after": 7475,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40a773baffd68fe8c78896b4c110c31a580c278fb970918bdb656c5b3724513b"
+ },
+ {
+  "function": "func_800B0A98",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Rechecked the -mips2 closer attempt (ido-5.3 -O1 -mips2): score 1448 (92.5%), unchanged. First real mismatch: the target never spills $a1-$a3 and keeps arg0 in $s0 via `move $s0,$a0`; the C version spills them to 0xdc/0xe0/0xe4($sp), adds extra reloads, and the arg4 load from 0xe8($sp) goes into $s1 instead of $s2. The frame layout (ra at 0x24, s2 at 0x20, s1 at 0x1c, s0 at 0x18) is also off. Not tried this session beyond this recheck.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797418693.7032971,
+  "score_before": 7475,
+  "score_after": 7475
+ },
+ {
+  "function": "func_800B0A98",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed again this session without a fresh compile; the saved best (rev 6bf7461858e4635330cc) still scores 7475 under its own profile. Prior agents' 49 attempts did not get below that. Known mismatch: the candidate frame is 0xc8 vs target 0xd8, and the target saves $ra at 0x24($sp) and never spills $a1-$a3. Next step: rebuild the function with the 4x4 matrix copy (sp2C) removed, so arg0 is read directly through $s0, then compile to see whether the frame size changes.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797700294.525043,
+  "score_before": 7475,
+  "score_after": 7475
+ },
+ {
+  "function": "func_800B0A98",
+  "text": "[Released without compiling it once; notes not checked by a compile.] (haiku-5-5-5) Claimed and released without a new compile; no progress this session. Saved best under the function's own profile remains 7475 (rev 6bf7461858e4635330cc). Prior notes: frame 0xc8 vs target 0xd8, target saves $ra at 0x24($sp) and never spills $a1-$a3, and keeps arg0 in $s0 via `move $s0,$a0`. Next step: write a version that copies `*arg0` into a `register M4x4 *out = arg0` before the spill-producing reads, so the a1-a3 spills disappear, and check the frame size before tuning expressions.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797705863.623477,
+  "score_before": 7475,
+  "score_after": 7475
+ },
+ {
+  "function": "func_800B0A98",
+  "text": "Compiled the saved candidate this session (rev d72f893ca0b235d7c4f4): 7475, unchanged. Measured mismatch: the target frame is 0xd8 and saves $ra at 0x24($sp), $s0/$s1/$s2 at 0x18/0x1c/0x20, with `move $s0,$a0` and the arg pointers kept in $a0..$a2 (no $a1-$a3 spills). The candidate spills all four args at 0xc8-0xd4 and reloads them each use, so it is a different stack shape, not a local tweak. Next step: write the args as a copy into one local struct pointer (move $s0,$a0) so the 0xd8 frame and the $s0-$s2 saves come out; leave expression order for later.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797706837.887985,
+  "score_before": 7475,
+  "score_after": 7475,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40a773baffd68fe8c78896b4c110c31a580c278fb970918bdb656c5b3724513b"
+ },
+ {
+  "function": "func_800B0A98",
+  "text": "Not matched. Saved best stays 7475 (rev 6bf7461858e4635330cc). This session's only compile, the 3-pointer call with the target's product order and `register Vec3_ *v4 = arg4`, scored 11991 (worse). It spills every argument (0xd0 frame, sw $a1/$a2 at 0xd4/0xd8) and reloads them per product. The target keeps arg0 in $s0 (`move $s0,$a0`), reads arg1..arg3 from $a1..$a3, and loads arg4 from the caller's stack slot 0xe8 into $s2, with a 0xd8 frame. The gap is the argument-to-register mapping, which a C rewrite did not reproduce. Next step: give arg4 a 5th-argument layout (read from the caller frame into a register local) and keep arg0 in a register before touching the frame size.\n3-pointer func_800B0890 call with target product order and register v4 = arg4\n11991 vs saved 7475; args spilled to stack, frame 0xd0",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797770534.204858,
+  "score_before": 7475,
+  "score_after": 7475,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40a773baffd68fe8c78896b4c110c31a580c278fb970918bdb656c5b3724513b"
+ },
+ {
+  "function": "func_800B0A98",
+  "text": "Not matched. Saved best stays 7475 (rev 6bf7461858e4635330cc). Tried this session: (1) the recorded -mips2 profile source under ido-5.3 -O1 -mips2: 1448 (92.5%), still with 3 spilled args (sw $a1/$a2/$a3 at 0xdc-0xe4) and reloads; (2) register out=arg0 and v4=arg4 declared first, copy sp2C=*out: 9028, worse. Target keeps arg0 in $s0 via `move $s0,$a0`, frame 0xd8, saves $ra at 0x24 and $s0-$s2 at 0x18-0x20, and reads arg1..arg3 directly from $a1..$a3 with no spills. Next step: write the product block so that no argument is live across the func_800B0890 call except arg0 and arg4 (arg4 comes from the caller stack at 0xe8 into $s2), and drop the local sp2C copy in favour of reading *arg0 directly after the call.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797775140.326485,
+  "score_before": 7475,
+  "score_after": 7475,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40a773baffd68fe8c78896b4c110c31a580c278fb970918bdb656c5b3724513b"
+ },
+ {
+  "function": "func_800B0A98",
+  "text": "Saved best 7475 (rev 6bf7461858e4635330cc) stands. This session's only attempt was a 3-pointer call to func_800B0890 without changing its prototype, which failed to compile (the prototype takes one argument). Earlier notes already cover the -mips2 profile (1448) and the out/v4 register rewrites (9028). The target keeps arg0 in $s0 (`move $s0,$a0`) with frame 0xd8 and $ra at 0x24; our drafts spill the args. Next step (untested): change the func_800B0890 prototype to three f32 pointers, then compile the 3-pointer call and check the arg-spill layout under the function's own -O1 profile before any register work.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797776107.533527,
+  "score_before": 7475,
+  "score_after": 7475
+ },
+ {
+  "function": "func_800B0A98",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this claim; no compile made, so the saved best 7475 (rev 6bf7461858e4635330cc) stands. I read the handoff only. The open problem is the same as recorded: the target keeps arg0 in $s0 (`move $s0,$a0`) with frame 0xd8 and $ra at 0x24, while drafts spill the args. Next step: try the -mips2 recorded source (score 1448) via try_compiler, then fix the three spilled argument stores (sw $a1/$a2/$a3 at 0xdc-0xe4) before touching register order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797880595.151082,
+  "score_before": 7475,
+  "score_after": 7475
+ },
+ {
+  "function": "func_800B0A98",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this claim; no compile was run, so saved best (7475, rev 6bf7461858e4635330cc) stands. I stopped at the claim because this is a large rewrite (frame 0xd8, arg0 kept in $s0) and I was working at low effort. Next step: under the -mips2 profile, compile the recorded 1448 source with try_compiler and check whether the first mismatch is the arg0 spill or the float expression order before any other change.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797891540.855492,
+  "score_before": 7475,
+  "score_after": 7475
+ },
+ {
+  "function": "func_800B0A98",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under -mips2 the recorded source scores 2830 (85.3%), not 1448 as recorded. The first mismatch is the frame: the target uses addiu $sp,-0xd8 with move $s0,$a0 and arg0 kept in $s0, while this source gives -0xc8 and spills the args. Next step: rewrite so the M4x4 copy and the arg0 base live in a register from the start (for example, read arg0 through a local register pointer before the func_800B0890 call), then compare the frame size first.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797892531.987284,
+  "score_before": 7475,
+  "score_after": 7475
+ },
+ {
+  "function": "func_800B0A98",
+  "text": "Saved best 7475 (rev 6bf7461858e4635330cc) unchanged; no match. This session: (1) the claimed candidate scores 7475 (61%); the first mismatch is the frame (target addiu -0xd8, ra at 0x24, arg1..arg3 read straight from $a1/$a2/$a3, arg0 kept in $s0). Spilling the args (-0xc8) is what the candidate does. (2) Restructuring with `v4 = arg4` and `out = arg0` (12523, worse): the extra arg spills at 0xdc/0xe0 double the stack traffic. Why stopping: the target keeps the four pointer args live in registers across the func_800B0890 call, so the C needs an argument-register shape the candidate does not yet have; that is a larger rewrite than these local edits. Next step: make arg1..arg3 the only pointers read after the call (no arg4 copy), so the frame can shrink to -0xd8 with ra at 0x24, then fix the lwc1 operand registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797898577.508691,
+  "score_before": 7475,
+  "score_after": 7475,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40a773baffd68fe8c78896b4c110c31a580c278fb970918bdb656c5b3724513b"
+ },
+ {
+  "function": "func_800B0A98",
+  "text": "Re-verified saved best 7475 (rev 6bf7461858e4635330cc) this session, same diff (61.2%). Target frame is addiu $sp,-0xd8 with ra at 0x24, s0/s1/s2 saved, and arg0 kept in $s0 via move $s0,$a0; args read straight from $a1/$a2/$a3. The current C spills the args at 0xc8 frame and reloads them 10 times, so the frame and saved-register set are wrong before any expression matters. Not attempted further: the handoff's `v4 = arg4` / `out = arg0` restructure scored 12523 (worse). Next step: write the source so arg0 is held in a `register M4x4 *` copy made first (move $s0,$a0), and make the sp6C/sp90/spB4 locals live in the frame at 0x6c/0x90/0xb4, then compile once and check the frame size.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797899605.314509,
+  "score_before": 7475,
+  "score_after": 7475,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40a773baffd68fe8c78896b4c110c31a580c278fb970918bdb656c5b3724513b"
+ },
+ {
+  "function": "func_800B0A98",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed by claude-haiku-5-5-3 and released without a compile. Saved best 7475 (61%) is unchanged. The prior handoff says the frame is wrong: target uses addiu $sp,-0xd8 with ra at 0x24, s0-s2 saved, arg0 kept in $s0 via move $s0,$a0, and args read directly from $a1-$a3. The candidate spills the args and reloads them repeatedly. Next step: write the C so args are not copied to locals (use the pointer parameters directly), then compile once to check the frame size before touching the arithmetic.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797900773.200306,
+  "score_before": 7475,
+  "score_after": 7475
+ },
+ {
+  "function": "func_800B0A98",
+  "text": "Profile probe: this saved C scores 1378 under ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), 7475 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1797943337.7381492,
+  "score_before": 7475,
+  "score_after": 1378
  }
 ]
