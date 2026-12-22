@@ -111001,6 +111001,92 @@
    "vram": 2148222480,
    "unit": "local_source_12884903237",
    "mode": "rom"
+  },
+  "func_800B110C": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "83fff25e82181a6993f28c91b9eeb8430396838b"
+   },
+   "symbols_sha256": "5f17e266dd65383bdd9571e95184ce62d631e47cb180780b102d701696718101",
+   "recorded_at": 1797929409.642727,
+   "attempt_id": 12884956851,
+   "source_sha256": "67c5ff7c6b415bcabda57e12b2430a2657b9f2205f0601be377ebeb4473e3181",
+   "header_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa",
+   "context_version": 463,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "37a81152e50ee780a690732116de67687192d4b6b15e0dc9a5b58ab372286d9c",
+    "install_sha256": "5ea70e77f87b16375b5cc08c3b0626a0d784a6402fe28fe15af1e7ae2dbb8723",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips2",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "83fff25e82181a6993f28c91b9eeb8430396838b",
+     "game_code": "NRIE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Volumes/Data/Toolchains/decompnet/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_12884903201",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa"
+   },
+   "target_sha256": "1fba733e12678d7fa8e559b4a54777f23c013f3c4ca9529ef2539dbf996dd98f",
+   "relocations_sha256": "a4cd1cdb8c12ed51b600f77b5c5eadd3a3ed85aa6ba51390759bf193e6394c04",
+   "vram": 2148208908,
+   "unit": "local_source_12884903201",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -112294,7 +112380,8 @@
   "981cf7247a66fe7c2dafe9e4f2d727c772a96846ea583b740b800a2221fed11e": "typedef struct { u32 ramarray[15]; u32 pifstatus; } PifRam;\ntypedef struct { u8 txsize; u8 rxsize; u8 cmd; u8 address; u8 data[8]; } EepFormat;\nextern PifRam __osEepPifRam;\n\nvoid func_800B4168(u8 address, u8 *buffer) {\n    u8 *ptr;\n    EepFormat fmt;\n    s32 i;\n\n    ptr = (u8 *) &__osEepPifRam;\n    __osEepPifRam.pifstatus = 1;\n    fmt.txsize = 10;\n    fmt.rxsize = 1;\n    fmt.cmd = 5;\n    fmt.address = address;\n    for (i = 0; i < 8; i++) {\n        fmt.data[i] = *buffer++;\n    }\n    for (i = 0; i < 4; i++) {\n        *ptr++ = 0;\n    }\n    *(EepFormat *) ptr = fmt;\n    ptr += sizeof(EepFormat);\n    ptr[0] = 0xFE;\n}\n",
   "0b77f11b5351a7679bebafc68033d873863eb46e65dafe5b6232bae4e030fda0": "typedef struct {\n    s32 f0;\n    s32 f4;\n} S_800A7374_entry;\n\ntypedef struct {\n    u8 pad[0x3C];\n    s32 unk_3C;\n    s32 unk_40;\n    s32 unk_44;\n    u8 unk_48;\n    u8 unk_49;\n    u8 unk_4A;\n    u8 unk_4B;\n    s32 unk_4C;\n    s32 unk_50;\n    s32 unk_54;\n    u8 pad2[8];\n} S_800A7374_global;\n\nextern S_800A7374_global D_801293F0;\nextern S_800A7374_global D_80129390;\n\nS_800A7374_entry *func_800A7374(S_800A7374_entry *arg0) {\n\n    D_801293F0.unk_3C = 0x220405;\n    D_801293F0.unk_40 = 0xD0000;\n    D_801293F0.unk_4C = 0;\n    D_801293F0.unk_48 = 0;\n    D_801293F0.unk_49 = 0;\n    D_801293F0.unk_4A = 0;\n    D_801293F0.unk_4B = 0;\n    D_801293F0.unk_50 = 0x442078;\n    D_801293F0.unk_54 = 0x112078;\n    D_801293F0.unk_44 = 0x2000;\n    { S_800A7374_entry *p = arg0++; p->f0 = 0xD9000000 | (~D_801293F0.unk_40 & 0xFFFFFF); p->f4 = 0; }\n    { S_800A7374_entry *p = arg0++; p->f0 = 0xD9FFFFFF; p->f4 = D_801293F0.unk_3C; }\n    { S_800A7374_entry *p = arg0++; p->f0 = 0xE3000A01; p->f4 = D_801293F0.unk_4C; }\n    { S_800A7374_entry *p = arg0++; p->f0 = 0xFA000000; p->f4 = ((D_801293F0.unk_48 & 0xFF) << 24) | ((D_801293F0.unk_49 & 0xFF) << 16) | ((D_801293F0.unk_4A & 0xFF) << 8) | (D_801293F0.unk_4B & 0xFF); }\n    { S_800A7374_entry *p = arg0++; p->f0 = 0xE200001C; p->f4 = D_801293F0.unk_50 | D_801293F0.unk_54; }\n    { S_800A7374_entry *p = arg0++; p->f0 = 0xE3001201; p->f4 = D_801293F0.unk_44; }\n    D_80129390 = D_801293F0;\n    return arg0;\n}\n",
   "bb94b9bdbc804eecae6e753385ff642cbf3f16d7dcc7898803b5971d2eb268bd": "typedef struct { f32 x, y, z; } Delta;\ntypedef struct { f32 m[4][4]; } Matrix;\ntypedef struct { Matrix m[4]; } NodeMatrices;\ntypedef struct { u16 flags; char pad2[0xA]; NodeMatrices *mtx; char pad10[0x30]; } Node;\ntypedef struct { char pad0[0x10]; s32 count; char pad14[0x14]; Node *nodes; } Model;\ntypedef struct { char pad0[8]; Model *model; } Object;\n\nvoid func_800A5F00(Object *arg0, Delta *d) {\n    s32 i;\n    s32 n;\n    Node *node;\n    Matrix *m;\n    node = arg0->model->nodes;\n    n = arg0->model->count;\n    for (i = 0; i < n; i++) {\n        if (node->flags & 2) {\n            m = &node->mtx->m[3];\n            m->m[3][0] += d->x;\n            m->m[3][1] += d->y;\n            m->m[3][2] += d->z;\n            m = &node->mtx->m[2];\n            m->m[3][0] += d->x * 16.0f;\n            m->m[3][1] += d->y * 16.0f;\n            m->m[3][2] += d->z * 16.0f;\n        }\n        node++;\n    }\n}\n",
-  "15f7e3d4f4687bf76d565c8666009841d95299b2cbf1c400a37fd69abdae3c40": "typedef struct { u8 bank; u8 page; } InodeT;\ntypedef union { InodeT inode_t; u16 ipage; } InodeUnit;\ntypedef struct { InodeUnit inode_page[128]; } Inode;\ntypedef struct { u8 pad0[0x60]; s32 inode_start_page; u8 banks; } Pfs;\ns32 __osPfsRWInode(Pfs *, Inode *, u8, u8);\n\ns32 func_800B4610(Pfs *pfs, u8 *bank, Inode *inode, InodeUnit *page)\n{\n    s32 ret;\n\n    if (page->inode_t.bank != *bank)\n    {\n        *bank = page->inode_t.bank;\n        ret = __osPfsRWInode(pfs, inode, 0, *bank);\n        if (ret != 0)\n            return ret;\n    }\n    *page = inode->inode_page[page->inode_t.page];\n    if ((page->ipage < pfs->inode_start_page) || (page->inode_t.bank >= pfs->banks) || (page->inode_t.page <= 0) || (page->inode_t.page >= 128))\n    {\n        if (page->ipage == 1)\n            return 5;\n        return 3;\n    }\n    return 0;\n}\n"
+  "15f7e3d4f4687bf76d565c8666009841d95299b2cbf1c400a37fd69abdae3c40": "typedef struct { u8 bank; u8 page; } InodeT;\ntypedef union { InodeT inode_t; u16 ipage; } InodeUnit;\ntypedef struct { InodeUnit inode_page[128]; } Inode;\ntypedef struct { u8 pad0[0x60]; s32 inode_start_page; u8 banks; } Pfs;\ns32 __osPfsRWInode(Pfs *, Inode *, u8, u8);\n\ns32 func_800B4610(Pfs *pfs, u8 *bank, Inode *inode, InodeUnit *page)\n{\n    s32 ret;\n\n    if (page->inode_t.bank != *bank)\n    {\n        *bank = page->inode_t.bank;\n        ret = __osPfsRWInode(pfs, inode, 0, *bank);\n        if (ret != 0)\n            return ret;\n    }\n    *page = inode->inode_page[page->inode_t.page];\n    if ((page->ipage < pfs->inode_start_page) || (page->inode_t.bank >= pfs->banks) || (page->inode_t.page <= 0) || (page->inode_t.page >= 128))\n    {\n        if (page->ipage == 1)\n            return 5;\n        return 3;\n    }\n    return 0;\n}\n",
+  "67c5ff7c6b415bcabda57e12b2430a2657b9f2205f0601be377ebeb4473e3181": "f32 func_800B10C0(void);\nextern f64 D_800E12E0;\n\nf32 func_800B110C(f32 arg0) {\n    arg0 = fabs(func_800B10C0() * D_800E12E0 + arg0);\n    if (arg0 > 1.0) {\n        return 0.0f;\n    }\n    if (arg0 < 0.5) {\n        return 1.0f;\n    }\n    arg0 = arg0 - 0.5;\n    return 1.0 - 2.0 * arg0;\n}\n"
  },
  "headers": {
   "3213dd259bd854e8eb284193b287a40631e9c629859488795d49588082380d8b": "/* context.h for NEWTETRIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

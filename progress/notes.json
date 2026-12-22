@@ -3973,14 +3973,6 @@
   "score_after": 450
  },
  {
-  "function": "func_800B110C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Semantics are clear and the C is correct: (f32)fabs((f64)func_800B10C0()*D_800E12E0 + (f64)arg0), then clamp: >1.0 -> 0.0f, <0.5 -> 1.0f, else (f32)(1.0 - 2.0*(f32)((f64)v - 0.5)). Target is ido-5.3 -O2 -mips2 (9/12 neighbours); with a fabs prototype that profile scores 1340 (best; project default -O1 -mips2 is 6532). BLOCKER: target uses `abs.d $f0,$f0`; IDO 5.3 and 7.1 always emit `jal ?fabs` instead. Tried fabs/__builtin_fabs/__fabs/_fabs/fabsf with and without prototypes, -O1/-O2/-O3, union bit-clear (score 1958, emits and/sdc1), KMC GCC 2.7.2 (emits abs.d but bc1f not bc1fl, score 3293). #pragma intrinsic rejected by tool; #include <math.h> rejected. Need the SDK's fabs intrinsic spelling/macro or a source form IDO recognizes as abs.d.\nEvery fabs intrinsic spelling (fabs, __builtin_fabs, __fabs, _fabs, fabsf) with and without prototypes under ido-5.3/7.1 -O1/-O2/-O3, union bit-clear, KMC GCC\nAll IDO variants emit `jal ?fabs`; best 1340 with -O2 -mips2 and `extern f64 fabs(f64)`. No variant produced abs.d.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795811023.009475,
-  "score_before": 3293,
-  "score_after": 3293
- },
- {
   "function": "func_80072248",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1312 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 3086 under its own settings (the saved C: 565); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -7408,29 +7400,12 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:68599093ae98ba2d10d687961177d089d2c177b65c3f8cd6ee1bbfec86b72ee9:8c9cd90a4a8eb2ce551f180ac05fd9ec0a0923b28e8b8d3c8eaea81c94d1150a"
  },
  {
-  "function": "func_800B110C",
-  "text": "BREAKTHROUGH for the abs.d blocker: add `extern f64 fabs(f64);` plus `#pragma intrinsic (fabs)` to context.h (source pragmas are rejected, header pragmas work for fabs). IDO then emits inlined `abs.d` instead of `jal ?fabs`. func_800AECFC matched at score 0 this way under ido-5.3 -O2 -mips3 -32 with the reciprocal expression inlined into each product (no named temp local, which otherwise adds an 8-byte frame slot). Retry func_800B110C with this context and -O2 -mips2/-mips3.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795897222.0762398,
-  "score_before": 3293,
-  "score_after": 3293
- },
- {
   "function": "func_800B036C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best C (score 1206 under ido-5.3 -O2 -mips2/-mips3), full source below. Inherited m2c draft scored 12180 at -O1, 3445 at -O2; fixing callee prototype to one float arg and rewriting with clean locals got 1206. Remaining diff: 14 regalloc, 6 stack, 3 operand, 1 opcode, 4 inserted, 5 deleted. Target spill slots sinC@0x34, cosA@0x40, cosB@0x38 (gap at 0x3C); candidate varies slots with declaration order but cannot hit target pattern (s0,s1,s2,c0,c1,c2 -> 0x3C/0x38/0x34; reversed cos -> 0x3C/0x30/0x34; c0,c2,c1,s0,s1,s2 -> 0x30/0x44/0x3C). Temp regs differ (target neg.s f18,f20 vs candidate neg.s f4,f20). Tried: extra tmp=c0*c1 local (4261, worse), sub.s instead of neg.s+add.s (2716, worse), row-major store order (3386, worse). Frame 0x48 in both. Requires exact IDO -O2 scheduling that is very source-layout sensitive.\n\nBEST SOURCE:\nextern f64 D_800E12D0;\nf32 func_800B7B40(f32);\nf32 func_800B81D0(f32);\nvoid func_800B036C(f32 *m, f32 a, f32 b, f32 c) {\n    f32 s0, s1, s2, c0, c1, c2;\n    a = (f32)((f64)a * D_800E12D0);\n    b = (f32)((f64)b * D_800E12D0);\n    c = (f32)((f64)c * D_800E12D0);\n    s0 = func_800B81D0(a);\n    s1 = func_800B81D0(b);\n    s2 = func_800B81D0(c);\n    c0 = func_800B7B40(a);\n    c1 = func_800B7B40(b);\n    c2 = func_800B7B40(c);\n    m[0] = s0*s2 + c0*c1*c2;\n    m[8] = c0*s1;\n    m[4] = -s0*c2 + c0*c1*s2;\n    m[1] = s1*c2;\n    m[9] = -c1;\n    m[5] = s1*s2;\n    m[2] = -c0*s2 + s0*c1*c2;\n    m[10] = s0*s1;\n    m[6] = c0*c2 + s0*c1*s2;\n}",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795897359.784265,
   "score_before": 9359,
   "score_after": 9359
- },
- {
-  "function": "func_800B110C",
-  "text": "Target body is shape-identical to this C under ido-5.3 -O2/-O3 -mips2 -G0 -non_shared -Xcpluscomm -Wab,-r4300_mul (score 55, only 11 FPR-allocation rows). Project default -O1 -mips1 is wrong here (4908, 67 insns, 0x38 frame). Need exact under -O2 -mips2 before suggest() can apply the profile. Tried declaration order, named intermediates, operand swaps, cast removal, if reorder, goto join, unused locals, and flag/compiler grid; all stay at 55 or worse. Constants, bc1fl polarity, abs.d and cvt pattern already match.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795897787.088437,
-  "score_before": 4908,
-  "score_after": 4908,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:fe339e440b2ac6ea9b37da9651068f1a643320dc76dd472aad4114e164c3a381:14a8f6a0abbc645cb7ba147377b6441becf517ae6676e639200ce25d3b9f6eac"
  },
  {
   "function": "func_800A6BB0",
@@ -9293,14 +9268,6 @@
   "score_after": 1865
  },
  {
-  "function": "func_800B110C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] C is exact in shape; only compiler profile is wrong. Identical C scores 55 under ido-5.3 -O2 -mips2 -G0 -non_shared -Xcpluscomm -Wab,-r4300_mul vs 4908 under project -O1 -mips1. Remaining 55 = 11 FPR-allocation rows. Need to reach 0 under -O2 then suggest() that profile. No new experiments this session (verified brief: closer attempt C is identical to saved best).",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796015468.295827,
-  "score_before": 3293,
-  "score_after": 3293
- },
- {
   "function": "func_800AB700",
   "text": "[Released without compiling it once; notes not checked by a compile.] Excellent near-match ONLY under profile `ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul`: clean C scores 135 (96.4%). Function's current own profile is default -O1 -mips1 (score 5300), so a match requires `suggest(function, compiler=ido-5.3, flags=-O2 -mips2 ..., source=<exact C>)`. Best C is in get_function(section=\"brief\") under \"Closer attempt under another compiler profile\". Remaining diff at 135: 15 regalloc + 2 reordered. Target pattern repeated 5x: `addu $temp, $src, $a0 ; addiu $dest, $temp, 0x20` (temps t7,t2,t5,t8) whereas clean C coalesces into `addu $dest,$src,$a0 ; addiu $dest,$dest,0x20`. Also one `sw $a3,0x1c($v1)` vs `blez $a2` swap. Tried this session via try_compiler (diagnostic, -O2 -mips2): array-subscript `&arg0[field]+0x20` \u2192 135; Header struct `&h->data[field]` \u2192 135 (operand order swapped); -O3 -mips2 clean C \u2192 135; named temp locals + split cast \u2192 350 (addu operands swap to a0-first); two-statement `v=(u8*)(field+(s32)arg0); v+=0x20` \u2192 170 (v0/v1 swap); -O1 -mips2 \u2192 6075 (massive spills). find_similar: no twins.",
   "by": "opencode-hy4-flash-free-1",
@@ -9343,14 +9310,6 @@
   "score_before": 2,
   "score_after": 2,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3cf7e67644811e78c87333d97c5579b8bbafa005050ed9cb764657f2ed4a3fa2"
- },
- {
-  "function": "func_800B110C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocker is compiler profile: needs ido-5.3 -O2 -mips2 (-O1 -mips1 4908, -O1 -mips2 6282, -O2 -mips1 1230). C exact in shape; 11 FPR register rows remain, invariant to spelling and ido-7.1. Next: find form selecting $fa1 for the reloaded arg0/temp_fv1, then suggest() the profile.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796019347.8299782,
-  "score_before": 3293,
-  "score_after": 3293
  },
  {
   "function": "func_800A4A88",
@@ -9494,14 +9453,6 @@
   "created_at": 1796030818.9646568,
   "score_before": 1865,
   "score_after": 1865
- },
- {
-  "function": "func_800B110C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Inherited queued claim, no work done this session. Function details on demand via get_function(section='brief').",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796030928.0234501,
-  "score_before": 3293,
-  "score_after": 3293
  },
  {
   "function": "func_80045190",
@@ -9700,14 +9651,6 @@
   "created_at": 1796075620.198667,
   "score_before": 5300,
   "score_after": 1105
- },
- {
-  "function": "func_800B110C",
-  "text": "Profile probe: this saved C scores 55 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 4908 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796076206.541767,
-  "score_before": 4908,
-  "score_after": 55
  },
  {
   "function": "func_800A4A88",
@@ -27995,5 +27938,276 @@
   "score_before": 4127,
   "score_after": 4127,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4abfd0cd4b5ca9092e5dc28fafac51b6b748ad42426b05dc960b47cde4940efb"
+ },
+ {
+  "function": "func_800B110C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Semantics are clear and the C is correct: (f32)fabs((f64)func_800B10C0()*D_800E12E0 + (f64)arg0), then clamp: >1.0 -> 0.0f, <0.5 -> 1.0f, else (f32)(1.0 - 2.0*(f32)((f64)v - 0.5)). Target is ido-5.3 -O2 -mips2 (9/12 neighbours); with a fabs prototype that profile scores 1340 (best; project default -O1 -mips2 is 6532). BLOCKER: target uses `abs.d $f0,$f0`; IDO 5.3 and 7.1 always emit `jal ?fabs` instead. Tried fabs/__builtin_fabs/__fabs/_fabs/fabsf with and without prototypes, -O1/-O2/-O3, union bit-clear (score 1958, emits and/sdc1), KMC GCC 2.7.2 (emits abs.d but bc1f not bc1fl, score 3293). #pragma intrinsic rejected by tool; #include <math.h> rejected. Need the SDK's fabs intrinsic spelling/macro or a source form IDO recognizes as abs.d.\nEvery fabs intrinsic spelling (fabs, __builtin_fabs, __fabs, _fabs, fabsf) with and without prototypes under ido-5.3/7.1 -O1/-O2/-O3, union bit-clear, KMC GCC\nAll IDO variants emit `jal ?fabs`; best 1340 with -O2 -mips2 and `extern f64 fabs(f64)`. No variant produced abs.d.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795811023.009475,
+  "score_before": 3293,
+  "score_after": 3293
+ },
+ {
+  "function": "func_800B110C",
+  "text": "BREAKTHROUGH for the abs.d blocker: add `extern f64 fabs(f64);` plus `#pragma intrinsic (fabs)` to context.h (source pragmas are rejected, header pragmas work for fabs). IDO then emits inlined `abs.d` instead of `jal ?fabs`. func_800AECFC matched at score 0 this way under ido-5.3 -O2 -mips3 -32 with the reciprocal expression inlined into each product (no named temp local, which otherwise adds an 8-byte frame slot). Retry func_800B110C with this context and -O2 -mips2/-mips3.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795897222.0762398,
+  "score_before": 3293,
+  "score_after": 3293
+ },
+ {
+  "function": "func_800B110C",
+  "text": "Target body is shape-identical to this C under ido-5.3 -O2/-O3 -mips2 -G0 -non_shared -Xcpluscomm -Wab,-r4300_mul (score 55, only 11 FPR-allocation rows). Project default -O1 -mips1 is wrong here (4908, 67 insns, 0x38 frame). Need exact under -O2 -mips2 before suggest() can apply the profile. Tried declaration order, named intermediates, operand swaps, cast removal, if reorder, goto join, unused locals, and flag/compiler grid; all stay at 55 or worse. Constants, bc1fl polarity, abs.d and cvt pattern already match.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795897787.088437,
+  "score_before": 4908,
+  "score_after": 4908,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:fe339e440b2ac6ea9b37da9651068f1a643320dc76dd472aad4114e164c3a381:14a8f6a0abbc645cb7ba147377b6441becf517ae6676e639200ce25d3b9f6eac"
+ },
+ {
+  "function": "func_800B110C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] C is exact in shape; only compiler profile is wrong. Identical C scores 55 under ido-5.3 -O2 -mips2 -G0 -non_shared -Xcpluscomm -Wab,-r4300_mul vs 4908 under project -O1 -mips1. Remaining 55 = 11 FPR-allocation rows. Need to reach 0 under -O2 then suggest() that profile. No new experiments this session (verified brief: closer attempt C is identical to saved best).",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796015468.295827,
+  "score_before": 3293,
+  "score_after": 3293
+ },
+ {
+  "function": "func_800B110C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocker is compiler profile: needs ido-5.3 -O2 -mips2 (-O1 -mips1 4908, -O1 -mips2 6282, -O2 -mips1 1230). C exact in shape; 11 FPR register rows remain, invariant to spelling and ido-7.1. Next: find form selecting $fa1 for the reloaded arg0/temp_fv1, then suggest() the profile.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796019347.8299782,
+  "score_before": 3293,
+  "score_after": 3293
+ },
+ {
+  "function": "func_800B110C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Inherited queued claim, no work done this session. Function details on demand via get_function(section='brief').",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796030928.0234501,
+  "score_before": 3293,
+  "score_after": 3293
+ },
+ {
+  "function": "func_800B110C",
+  "text": "Profile probe: this saved C scores 55 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 4908 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796076206.541767,
+  "score_before": 4908,
+  "score_after": 55
+ },
+ {
+  "function": "func_800B110C",
+  "text": "Profile probe: this saved C scores 55 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 4908 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797207090.42032,
+  "score_before": 4908,
+  "score_after": 55
+ },
+ {
+  "function": "func_800B110C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 the brief's C scores 55 (98.8%): only register differences (11 regalloc). The target loads arg0 with lwc1 into $f14 and converts it to f64 in $f10 for add.d; ours uses $f10 for the load and $f4 for the convert. Tried: same C with arg0 converted to a separate f64 local first (also 55, identical diff). The -O1 project profile scores 4908 and is far off, so the -O2 -mips2 profile is the likely one. Not yet tried: the same C under -O2 -mips1, or a one-statement reorder of the two cvt.d.s uses in the fabs expression. Next step: try_compiler with -O2 -mips1 first; if that is exact, suggest() it for this function.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797299288.652226,
+  "score_before": 3293,
+  "score_after": 3293
+ },
+ {
+  "function": "func_800B110C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips2 the brief C scores 55 (98.8%), and the only remaining differences are FP register allocation: target loads arg0 into $f14 and converts from there, ours loads into $f10. Three variants all scored 55: the original, dropping temp_fa0, and swapping the add operands. Next step: try a version that reads arg0 once into a local f32 before the fabs call, or try_local_repairs on the -O2 candidate revision once it is recorded.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797327027.628169,
+  "score_before": 3293,
+  "score_after": 3293
+ },
+ {
+  "function": "func_800B110C",
+  "text": "Not matched. Best under the function's own -O1 profile: 4908 (saved C). Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the same C scores 55 with only 11 FP register-allocation diffs: target reloads arg0 into $f14 (lwc1 $f14,0x18($sp)) and converts it into $f10 for add.d; ours loads into $f10 and converts into $f4. The -O2 frame (0x18) matches the target, so -O2 is probably the right profile, but that profile is not exact, so suggest refused it. Tried under -O2, all still 55: dropping temp_fa0; (f64)arg0 as the first add operand; a separate f64 local for (f64)arg0. Next step: under -O2 vary the statement order of the two comparisons, or hold 0.0f/1.0f in f32 locals, to change the FP allocation; do not change the arithmetic.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797331783.535403,
+  "score_before": 4908,
+  "score_after": 4908,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:14a8f6a0abbc645cb7ba147377b6441becf517ae6676e639200ce25d3b9f6eac"
+ },
+ {
+  "function": "func_800B110C",
+  "text": "Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the brief C scores 55 (98.8%); the only remaining diffs are 11 FP register allocations. Target loads arg0 into $f14 (lwc1 $f14,0x18($sp)) and converts it to $f10 for add.d; ours loads into $f10 and converts into $f4. Tried this session under -O2: no-temp_fa0 variant (55), d0=(f64)arg0 local (55), add operands swapped with (f64)arg0 first (55). Under the function's own -O1 profile the same C scores 4908 with a 0x38 frame (target 0x18), so -O2 is the right profile. Next step: under -O2, try writing the final return with temp_fv1 recomputed from the stack (a separate f32 local for the reload) to change which register holds arg0.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797413668.311555,
+  "score_before": 4908,
+  "score_after": 4908,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:14a8f6a0abbc645cb7ba147377b6441becf517ae6676e639200ce25d3b9f6eac"
+ },
+ {
+  "function": "func_800B110C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips2 the brief C scores 55 (98.8%); only 11 FP register diffs remain (target loads arg0 into $f14 and converts to $f10 for add.d; ours loads into $f10 and converts to $f4). Tried this session: add operands swapped as (f64)arg0 + mul (still 55, identical). Next step: try_local_repairs on the -O2 -mips2 C, or introduce a separate f64 local for (f64)arg0 before the call.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797414644.660783,
+  "score_before": 3293,
+  "score_after": 3293
+ },
+ {
+  "function": "func_800B110C",
+  "text": "Near-match only under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: score 55 (98.8%), all 11 remaining diffs are register allocation (f14/f10/f4/f6 choices for the arg0 reload and the 2nd cvt.d.s). The function's own profile (-O1 -mips1, project flags) gives 4908 and -O1 -mips2 gives 6282, so the target is probably -O2 -mips2 and the project default is wrong for this function. Tried: swapping the add operand order (still 55, identical), using temp_fa0 in the final return (885, worse: target keeps the f32 rounding of temp-0.5 before doubling). Next step: suggest the -O2 -mips2 profile for this function if the other agents agree; then try local register repairs on the `(f64)arg0 + func()*D` vs `(f64)temp_fv1` reloads (the target reloads arg0 from 0x18($sp) into $f14 and converts it there).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797415663.583014,
+  "score_before": 4908,
+  "score_after": 4908,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:14a8f6a0abbc645cb7ba147377b6441becf517ae6676e639200ce25d3b9f6eac"
+ },
+ {
+  "function": "func_800B110C",
+  "text": "Project profile (-O1 -mips1) scores 4908; target uses ldc1/abs.d/bc1fl so it's -O2 -mips2 (score 55, only FP reg diffs). Not matched. Next step: try_compiler with ido-5.3 -O2 -mips2 and vary temporaries (separate locals for (f64)arg0, mul result) to change $f10/$f14 allocation, then suggest() the profile.",
+  "by": "api-route-llm-3",
+  "created_at": 1797446803.9316921,
+  "score_before": 4908,
+  "score_after": 4908,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:14a8f6a0abbc645cb7ba147377b6441becf517ae6676e639200ce25d3b9f6eac"
+ },
+ {
+  "function": "func_800B110C",
+  "text": "Target looks like ido-5.3 -O2 -mips2 (ldc1/abs.d/bc1fl). Under that profile the best is score 55 (98.8%), 11 register diffs only; reproduced with this source, with the 'f64 temp_fa0' split, and with '(f64)arg0 + ...' operand order. Worse under -O2: dropping the inner (f32) cast (245), separate f64 temp for the mul (205), 'f32 temp_fa1 = arg0' local (4993 under project profile). Under the project -O1 profile local_repairs found nothing better than 4793. Target reloads arg0 into $f14 then cvt.d.s $f10,$f14; ours loads into $f10. Next step: under -O2 -mips2, try compiler_experiments for regalloc, or put the arg0 conversion after the fabs call as the last use.\n(The best attempt is now C that does what the game does, score 4793: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797575600.075698,
+  "score_before": 4908,
+  "score_after": 4793,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:14a8f6a0abbc645cb7ba147377b6441becf517ae6676e639200ce25d3b9f6eac"
+ },
+ {
+  "function": "func_800B110C",
+  "text": "Project profile (-O1 -mips1) is wrong for this function: the target uses ldc1/abs.d/bc1fl, so it is -O2 -mips2. Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the best C scores 55 (98.8%) with 11 register-only diffs. Tried under -O2 -mips2: dropping the inner (f32) cast on the final return -> 245 (worse; target needs cvt.s.d/cvt.d.s round trip); swapping add operands -> still 55; separate f32 local copy of arg0 -> still 55. Remaining diff: target loads arg0 into $f14 and converts it to $f10 for the add, ours reloads into $f10. Not yet tried: a register-qualified temp for the func_800B10C0()*D_800E12E0 product. Compile under the project profile scores 4793 and is not the right baseline.\ntry_compiler ido-5.3 -O2 -mips2 with operand-order, arg-copy and cast-drop variants\nscores 55 for the operand-order and arg-copy variants (11 regalloc), 245 with the inner cast dropped; project-profile compile 4793",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797575667.098628,
+  "score_before": 4793,
+  "score_after": 4793,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:14a8f6a0abbc645cb7ba147377b6441becf517ae6676e639200ce25d3b9f6eac"
+ },
+ {
+  "function": "func_800B110C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-4: reproduced score 55 (98.8%) under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul with the register-local source. All 11 diffs are regalloc: target loads arg0 via lwc1 into $f14 and reuses $f14 for the later cvt.d.s and cvt.s.d; mine uses $f10/$f4/$f6. Tried a separate `register f32 temp_fa1 = arg0;` local: same 55. Untested next step: move the arg0 cast order (`(f64) arg0` before the mul, or `(f64) temp_fv1` reuse) so the first cvt.d.s lands in $f14 rather than $f10.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797576519.508615,
+  "score_before": 3293,
+  "score_after": 3293
+ },
+ {
+  "function": "func_800B110C",
+  "text": "Profile probe: this saved C scores 55 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 4793 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797641080.4787378,
+  "score_before": 4793,
+  "score_after": 55
+ },
+ {
+  "function": "func_800B110C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under -O2 -mips2 the brief's C scores 55 (98.8%), register-only: target keeps arg0 in $f14 for the first cvt.d.s and uses $f10 for the abs/add temp; ours reloads arg0 into $f10. Tried 3 variants (temp_fa0_d declared/ordered differently, inline casts in the compare) -> all 55, unchanged. Own -O1 profile best is 4793. Next step: try register-qualified f64 temp, or assign arg0 to a local f32 before the call so the reload lands in $f14.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797701677.06221,
+  "score_before": 3293,
+  "score_after": 3293
+ },
+ {
+  "function": "func_800B110C",
+  "text": "Under -O2 -mips2 (try_compiler) the brief C scores 55 with 11 register-only diffs. Tried this session: (a) original temp_fa0 form: 55; (b) `(f64)arg0 + (\u2026)` operand order swap: 55; (c) separate f64 local d_arg0 = (f64)arg0 before the call: 55. Target keeps arg0 in $f14 (lwc1 $f14 reload) and uses $f10 for the add operand; ours uses $f10 for the reload and $f4 for the add operand. Under own -O1 profile the candidate is 4793 and try_local_repairs variants were all worse or equal. Next step: under -O2 try declaring temp_fv1 as `register f32` and swapping the order of the temp_fa0 and d_arg0 declarations, to move the reload into $f14.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797702676.223235,
+  "score_before": 4793,
+  "score_after": 4793,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:14a8f6a0abbc645cb7ba147377b6441becf517ae6676e639200ce25d3b9f6eac"
+ },
+ {
+  "function": "func_800B110C",
+  "text": "No match. Under the project profile (-O1 -mips1) the best is the saved 4793. Variants tried this session all scored worse: dropping temp_fa0 gave 5263; splitting (f64)arg0 gave 4908; register f32/f64 locals gave 6113. Each one grows the frame to 0x28-0x48 with spills of arg0 and temp_fv1 across the jal. The target frame is 0x18 with sw $ra at 0x14 and swc1 $f12 at 0x18 (the o32 arg home slot), and it has no extra spills. Under -O2 -mips2 the closer attempt scores 55, register-only. Next step: under -O1, find a form that keeps the f32 arg in its home slot without a second spill (for example, make the post-call use of arg0 the only one), then retry the register order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797703640.72243,
+  "score_before": 4793,
+  "score_after": 4793,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:14a8f6a0abbc645cb7ba147377b6441becf517ae6676e639200ce25d3b9f6eac"
+ },
+ {
+  "function": "func_800B110C",
+  "text": "Tried: removing `register` from temp_fv1: 4883, worse than saved 4793 (frame 0x28, f20-f22 spills). Saved best 4793 stands. Target frame is 0x18 with a single arg spill and uses ldc1 of D_800E12E0 with bc1fl branches; our C uses a double-precision path that keeps f20 live. Next step: write the fabs argument as a single f64 expression assigned to a register f64 temp, then cast to f32 only at the comparison, to remove the f20 spill.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797759920.035981,
+  "score_before": 4793,
+  "score_after": 4793,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:14a8f6a0abbc645cb7ba147377b6441becf517ae6676e639200ce25d3b9f6eac"
+ },
+ {
+  "function": "func_800B110C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No match. Under ido-5.3 -O2 -mips2 the best is 55 (the saved C with register temp_fv1). The 11 remaining rows are float-register only: the target reloads arg0 into $f14 from 0x18($sp) and the (f64)arg0 cvt goes into $f10, and the final compare and cvts use $f14/$f2. Tried: dropping `register` on temp_fv1 (55, same); swapping the add operands (55, same); splitting the mul into a local f64 `m` (205, worse: mov.s $f14,$f2 appears and the register chain changes). Next step: try the -O1 profile's saved C only if the -O2 layout is ruled out; otherwise try declaring the arg as a temp `register f32 a = arg0;` so the reloaded value is named, and keep the fabs argument order as in the 55 version.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797763956.581161,
+  "score_before": 3293,
+  "score_after": 3293
+ },
+ {
+  "function": "func_800B110C",
+  "text": "Session haiku-5-5-3 (low effort, not matched). Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the register temp_fv1 candidate scores 55 (98.8%), the only remaining diffs are 11 register rows (target loads arg0 into $f14 from 0x18($sp) and the cvt.d.s chain uses $f10/$f14/$f2). A variant with an f64 `sum` temporary before fabs scored 205 (worse). Own profile: same candidate scores 4793 (saved best; frame 0x30 with extra arg spills vs target 0x18). No better compile in this session. Next step: under -O2 -mips2, permute the declaration order of the f64 temps so the arg0 reload lands in $f14, rather than rewriting the expression.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797768317.525199,
+  "score_before": 4793,
+  "score_after": 4793,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:14a8f6a0abbc645cb7ba147377b6441becf517ae6676e639200ce25d3b9f6eac"
+ },
+ {
+  "function": "func_800B110C",
+  "text": "Not matched under own -O1 profile (saved best 4793, frame/float mismatch). Under -O2 -mips2 best is 55 (98.8%): 11 float-register-only diffs. Target reloads arg0 into $f14 from 0x18($sp) and does cvt.d.s $f10,$f14; mine loads into $f10 and cvts into $f4. Next step: under -O2, add a second f32 temp `t = arg0;` before the fabs so arg0 is reloaded into $f14 on the compare path.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797879405.60709,
+  "score_before": 4793,
+  "score_after": 4793,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:14a8f6a0abbc645cb7ba147377b6441becf517ae6676e639200ce25d3b9f6eac"
+ },
+ {
+  "function": "func_800B110C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched under the own -O1 profile (saved 4793). Under ido-5.3 -O2 -mips2 the f64 version with temp_fa0 scores 55 (98.8%) with only 11 fp register rows differing: target reloads arg0 with lwc1 into $f14 and uses it as the add.d operand, mine reloads into $f10; the later cvt.s.d/sub.d chain also shifts. Tried under -O2: register-qualified temp_fv1 (55), operand order swapped in the fabs add (55). Target frame 0x18 with arg0 spilled to 0x18 before the jal; the -O1 draft uses 0x30. Next step: under -O2, try declaring the arg as the spilled copy (f32 a = arg0 after the call) so the reload happens in the add, or try_local_repairs on the -O2 55 version for fp register order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797889238.974029,
+  "score_before": 3293,
+  "score_after": 3293
+ },
+ {
+  "function": "func_800B110C",
+  "text": "Under the function's own ido-5.3 -O1 profile the best stays 4793 (frame 0x30 vs target 0x18, float spills). Under -O2 -mips2 the best is 55 (98.8%), with 11 float-register rows differing. Tried in -O2: (a) f32 copy temp_fa0 = arg0 before the fabs, (b) swapping the declaration order of the f64 and f32 temps, (c) the handoff's temp_fa0 variant. All give 55 with identical rows, so declaration order and the extra arg0 copy don't change the allocation. The target reloads arg0 into $f14 and reuses it on the compare path; mine loads into $f10. Next step: under -O2, try keeping arg0 as a direct operand in both the fabs and the final sub, with no f64 temp, or compile_variants over the cvt placement on the compare path.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797890175.446763,
+  "score_before": 4793,
+  "score_after": 4793,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:14a8f6a0abbc645cb7ba147377b6441becf517ae6676e639200ce25d3b9f6eac"
+ },
+ {
+  "function": "func_800B110C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-3: under -O2 -mips2 the saved C (temp_fa0 = (f64)temp_fv1 path) scores 55 with 11 register-only diffs (target loads arg0 into $f14 and reuses it for cvt.d.s; ours uses $f10). Tried: casting the second use as (f64)temp_fa0 - 0.5 instead of (f64)temp_fv1 -> 695 (worse). Next step: try swapping which of the two cvt.d.s uses reads temp_fv1 vs arg0, or make temp_fv1 a register local, under -O2 with try_compiler.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797895318.805693,
+  "score_before": 3293,
+  "score_after": 3293
+ },
+ {
+  "function": "func_800B110C",
+  "text": "claude-haiku-5-5-3: The target uses ldc1 and mips2 instructions, so the real profile is ido-5.3 -O2 -mips2, not the function's -O1 -mips1. Under -O2 -mips2 the best is 55 (98.8%), with 11 regalloc rows: the target loads arg0 with lwc1 into $f14 and keeps it live for both cvt.d.s uses, while ours loads into $f10. Tried under -O2, all 55 with identical rows: (a) swapping add operands to (f64)arg0 + (f64)func()*D; (b) register f32 temp_fa1 = arg0 copy before the call. Under the function's own -O1 profile, a separate-sum variant scored 4278, which is worse than the 55 profile. Next step: under -O2 -mips2, try separate statements for the sum (so the arg0 conversion comes after fabs) or try_local_repairs(compare=true) in that profile; consider propose_change for the function's profile.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797896362.807736,
+  "score_before": 4793,
+  "score_after": 4278,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:14a8f6a0abbc645cb7ba147377b6441becf517ae6676e639200ce25d3b9f6eac"
+ },
+ {
+  "function": "func_800B110C",
+  "text": "try_compiler -O2 -mips2: temp_fa0 draft = 55 (98.8%), 11 regalloc only (target lwc1 into $f14, ours into $f10). Split-sum variant = 210. Pinned a=(f64)arg0 local = 55, no change. Stalled: remaining diff is only register allocation of arg0, which the C-level variants so far have not moved.\nOwn-profile (-O1) compile of the temp_fa0 draft = 4908 (worse than saved 4278); the -O2 profile is the one to work under.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797897296.579102,
+  "score_before": 4278,
+  "score_after": 4278,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:14a8f6a0abbc645cb7ba147377b6441becf517ae6676e639200ce25d3b9f6eac"
+ },
+ {
+  "function": "func_800B110C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 the temp_fa0 draft scores 55 (11 regalloc rows, no other diffs). Tried this session: (a) same draft via try_compiler = 55 again; (b) `register f32 a = arg0` copy used in the add = 55, identical rows. Target reloads arg0 with lwc1 into $f14 after the call and keeps it live for both cvt.d.s uses; ours reloads into $f10. Next step: try a version where the post-call reload is the only use of arg0 (e.g. read arg0 after the func_800B10C0 call in a separate statement), or try_local_repairs on the 55 draft.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797898263.270305,
+  "score_before": 3293,
+  "score_after": 3293
  }
 ]
