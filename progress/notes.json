@@ -8296,15 +8296,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:ba65a0fab44dfef4aec8bcca31e1928046902c839ac6fcaa7766260771b41b07"
  },
  {
-  "function": "func_8006A050",
-  "text": "Best 4722 rev 72ed98b4256a34bd7d1d. 127 diff rows (73 registers). Remaining: sp78/sp3C stack slots shifted ~0x14; address recomputation for D_800CFFF0/CFFE4 word copies (offsets 0,8,4); `var_s0 += 4` scheduled after second beqz instead of first beqz delay slot; `lbu 0x11(s0)` vs target `0x12(s0)`. func_8006B050 arg1 is word at &sp70. See add_note for full detail.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795949652.581511,
-  "score_before": 5980,
-  "score_after": 4722,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:eda8f426d1374ee23659df1e8dd9ba6757a70ce6e1ec50fc51bd76d9fb5324ef"
- },
- {
   "function": "func_8007AB10",
   "text": "Matched source: `void func_8007AB10(u8 arg0, u8 *arg1)`. dst = D_80110A00 + 0xE13C + arg0*0xD8 (stride 0xD8); arg1 is S_D_800D2D80, its +0xC field is a pointer to a 0xD4-byte copy record (9 s32 rows at +0xC..+0xAC, u16 at +0xC0/+0xC2, s32 +0xC4/+0xC8/+0xCC, byte +0xD0); arg1+0xB is copied to dst+0xD4. Key compiler details: u8 param gives the entry andi; locals declared `s32 i; u8 *dst;` for sp slots; for-loops for delay-slot counter store.",
   "by": "opencode-hy4-flash-free-1",
@@ -25883,5 +25874,273 @@
   "score_before": 2812,
   "score_after": 2812,
   "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d45a0ef97b495296eab666baaebc602f2f61eddfcb6e3a03aabe51a9008e71d9"
+ },
+ {
+  "function": "func_8006A050",
+  "text": "Best 4722 rev 72ed98b4256a34bd7d1d. 127 diff rows (73 registers). Remaining: sp78/sp3C stack slots shifted ~0x14; address recomputation for D_800CFFF0/CFFE4 word copies (offsets 0,8,4); `var_s0 += 4` scheduled after second beqz instead of first beqz delay slot; `lbu 0x11(s0)` vs target `0x12(s0)`. func_8006B050 arg1 is word at &sp70. See add_note for full detail.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795949652.581511,
+  "score_before": 5980,
+  "score_after": 4722,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:eda8f426d1374ee23659df1e8dd9ba6757a70ce6e1ec50fc51bd76d9fb5324ef"
+ },
+ {
+  "function": "func_8006A050",
+  "text": "Best this session: revision a24db3cb95e1ead25f7b, score 4597 (80%). Saved historical best is 3514 from a different source. Path to here: `register` on var_s0..var_s3, temp_s4/s5/s7/temp_s6 (15143 -> 6435); removed unused `s32 sp3C` so frame is 0x88 (-> 6247); arg2 branch rewritten as `if (arg2 != 1) { if (arg2 == 2) copy D_800CFFF0 } else copy D_800CFFE4` (-> 4597, IDO emits beq to the copy block). Tried and worse: declaring `s32 *src` / `s32 *dst` inside the copy blocks (5869 / 7075; the block-scope pointer costs a stack slot and the frame grows to 0x90/0x98). Remaining diff: target keeps `sw $t9,0x3c($sp)` (a stored copy of arg2 to a stack temp), which I could not reproduce without growing the frame; the D_800CFFE4/FFF0 address is recomputed per word; the first do-while loop emits `beqz` at a different offset. Next step: find a local whose stack slot is 0x3C (a 4-byte s32 assigned from arg2 before the branch) that does not change the frame size, e.g. reuse sp78's unused word or move the arg2 test before the first block.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797300665.170137,
+  "score_before": 4258,
+  "score_after": 4258,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eda8f426d1374ee23659df1e8dd9ba6757a70ce6e1ec50fc51bd76d9fb5324ef"
+ },
+ {
+  "function": "func_8006A050",
+  "text": "Not closer this session: one compile of the saved C gave 4597 (80%); the mismatch is loop and copy structure (the first scan loop shape and the three repeated lui/addiu reloads of D_800CFFF0 for the arg2==2 copy), not registers. The backend was also slow this session. Next step: rewrite the arg2 copy as one pointer `s32 *src` chosen by arg2, then check the scan-loop shape against the target.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797385105.514129,
+  "score_before": 4258,
+  "score_after": 4258,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eda8f426d1374ee23659df1e8dd9ba6757a70ce6e1ec50fc51bd76d9fb5324ef"
+ },
+ {
+  "function": "func_8006A050",
+  "text": "Not matched. Tried the handoff's next step (single `s32 *src` chosen by arg2, with `if (arg2 == 1 || arg2 == 2)` copy): score 6020 (73.9%), worse than saved best 4597. Frame is 0x90 vs target 0x88 (the extra `src` local adds 8 bytes), and IDO emits separate lui/addiu for both D_800CFFE4 and D_800CFFF0 instead of the target's shared-branch copy. Next step: restore the saved best (get_candidate base=saved_best), then remove a 4-byte local to get frame 0x88 before touching the arg2 copy.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797386047.296852,
+  "score_before": 4258,
+  "score_after": 4258,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eda8f426d1374ee23659df1e8dd9ba6757a70ce6e1ec50fc51bd76d9fb5324ef"
+ },
+ {
+  "function": "func_8006A050",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; releasing without a new compile. The current candidate is the raw m2c draft, which does not compile (cfe errors at the func_80070860 call and the D_8011FBD0 pointer arithmetic), so it cannot be judged. The prior best (saved 3348) is the only usable starting point; earlier trials stalled on loop and copy structure (the arg2==2 copy reloads D_800CFFF0 three times, and the first scan loop shape), not registers. Next step: start from the saved best, fix the D_8011FBD0 index expression and the func_80070860 argument type so it compiles, then compare the frame (target 0x88) before changing the loop structure.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797386962.424456,
+  "score_before": 3348,
+  "score_after": 3348
+ },
+ {
+  "function": "func_8006A050",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released to avoid holding it. Current candidate is raw m2c and does not compile (func_80070860 operand error, pointer arithmetic on D_8011FBD0). Prior best 3348 is the usable start. Next step: restore saved_best and compile once for a fresh diff before editing.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797387569.084179,
+  "score_before": 3348,
+  "score_after": 3348
+ },
+ {
+  "function": "func_8006A050",
+  "text": "Not matched (claude-haiku-5-5-4). Two compiles from scratch: clean rewrite 17455 (190 insns vs 231 target); adding `register` locals for p/i/j/k/t gave 11412 (181 insns). Both far from saved best 3348, so restore saved_best revision 4c908ebd09ae as the start. Remaining diffs: target frame is 0x88 with s0-s7 spilled; candidate uses a 0x60 frame; target keeps arg2 at 0x93(sp) and spills arg args at 0x88-0x90(sp); the `+0x28` on row[3] feeds func_80070860.\nfrom-scratch C rewrite with register locals (2 compiles, best 11412)\nworse than saved best 3348; frame 0x60 vs target 0x88",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797387923.470131,
+  "score_before": 4258,
+  "score_after": 4258,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eda8f426d1374ee23659df1e8dd9ba6757a70ce6e1ec50fc51bd76d9fb5324ef"
+ },
+ {
+  "function": "func_8006A050",
+  "text": "Not matched. Saved best 3348 (revision 4c908ebd09aeae82a171) remains the start; my clean rewrite (revision 7248eb14de0c61a9fe99) scored 16155, worse. Releasing now: the target needs a full frame reconstruction (0x88 frame, s0-s7 spilled, a 4-byte lwl/lwr copy of func_80071100's output, 12-byte sp78 struct copy from D_800CFFE4/D_800CFFF0, a 0x2C-entry scan of D_8011FBA0 with stride 0x12, and (x+y*10)*4 indexing into D_8011FBD0). That is more than a single local-tuning pass can reach at this effort level.\nClean rewrite with typed sp78[3] and for-loops (16155), worse than the draft.\nDraft still the best (3348).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797416796.500177,
+  "score_before": 4258,
+  "score_after": 4258,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eda8f426d1374ee23659df1e8dd9ba6757a70ce6e1ec50fc51bd76d9fb5324ef"
+ },
+ {
+  "function": "func_8006A050",
+  "text": "Not matched. Saved best (rev 4c908ebd09ae, score 3348) is still the start. This session I compiled a from-scratch rewrite that dropped the m2c loops: score 19550 (130 insns vs 231 target). The target frame is 0x88 with s0-s7 spilled and a sp78 buffer at 0x88+; my version's frame is 0x40, so the spill layout is the first mismatch. The 0x12-stride scan of D_8011FBA0 and the 4-iteration row loop are also not yet right. Next step: keep saved_best, fix the prologue frame size and the sp78 struct copy (D_800CFFE4/D_800CFFF0 offsets 0/4/8) before touching loops or registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797417717.923282,
+  "score_before": 4258,
+  "score_after": 4258,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eda8f426d1374ee23659df1e8dd9ba6757a70ce6e1ec50fc51bd76d9fb5324ef"
+ },
+ {
+  "function": "func_8006A050",
+  "text": "Session claude-haiku-5-5-3 (low effort): compiled the unchanged saved candidate: 3348 (85.5%), no improvement. Why I stopped: the mismatches are in the frame and the first row-scan loop shape (target does `addiu $s0,$s0,4` before the `slti $at,$s1,0x2c` guard, reads `lbu 0x12($s0)`; ours puts the add in the delay slot and reads `0x11`), plus a frame of 0x88 with the sp78 copy at 0x78. Fixing these needs the full frame reconstruction the earlier agents also described, which is more than a local edit. Next step: restructure the first scan as a do-while with the +4 placed before the guard, then check the frame size against 0x88 before touching register choices.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797418663.299542,
+  "score_before": 4258,
+  "score_after": 3348,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eda8f426d1374ee23659df1e8dd9ba6757a70ce6e1ec50fc51bd76d9fb5324ef"
+ },
+ {
+  "function": "func_8006A050",
+  "text": "Not matched (claude-haiku-5-5-3). Best remains saved revision 4c908ebd09ae (score 3323). try_local_repairs on 4a963f40 gave 6 variants, none better (hoisting D_800CFFE4, u16 sp70, wide_sum temp equal or worse). Probe: adding `s32 sp80[8];` gave 3360 (worse) and shifted the frame to 0xa8, so the baseline frame is already 0x88 and the 0x88 vs 0x60 note was wrong. Remaining diffs are stack-slot layout: target puts sp3C at 0x3c and the sp78 struct at 0x78 with arg2 spilled at 0x93; candidate puts sp3C at 0x54 and the struct at 0x8c. Also the loop guard/delay slot (addiu s0,4 in the slot) differs. Next step: fix the local declaration order (sp3C/sp40/sp48/sp4C vs sp78) so sp78 lands at 0x78 before touching the loop; do not add arrays.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797572801.509803,
+  "score_before": 3348,
+  "score_after": 3348,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eda8f426d1374ee23659df1e8dd9ba6757a70ce6e1ec50fc51bd76d9fb5324ef"
+ },
+ {
+  "function": "func_8006A050",
+  "text": "claude-haiku-5-5-4: one compile of a clean rewrite (locals sp78[3] + sp68/sp6A/sp6C + a flat loop over the 4x4 record grid) scored 19900, worse than saved best 3323 (revision 4c908ebd09ae). The diff is mostly frame layout: target frame is 0x88 with s0-s7 spilled and sp78 at 0x88-relative offsets; my candidate got a 0x50 frame. Also the raw address diff shows D_800CFFF0 vs D_800CFFF8/D_800CFFE4 offsets, so the struct copy source offsets need checking. Start from saved best 3323. Next step: derive the struct copy offsets (sp78 from D_800CFFE4 / D_800CFFF0 at +0/+4/+8) from the assembly before touching the loops.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797572838.411301,
+  "score_before": 3348,
+  "score_after": 3348,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eda8f426d1374ee23659df1e8dd9ba6757a70ce6e1ec50fc51bd76d9fb5324ef"
+ },
+ {
+  "function": "func_8006A050",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Current m2c draft does not compile: `func_80070860(((Rec*)temp_s5)->mC + 0x28, ...)` gives \"Unacceptable operand of '+'\" (the 0xC field is a pointer; cast to s8* before adding 0x28), and `D_8011FBD0 + ...` is used as pointer arithmetic on an s32 global (declare it as void **/s32 array). Fix compile errors first, then judge the diff. Frame is 0x88 with s0-s7 spilled; the 12-byte sp78 struct copies from D_800CFFE4/D_800CFFF0 (branch on arg2 1/2) and the 0x2C-entry scan of D_8011FBA0 with stride 0x12 are the main structure. Next step: fix the compile errors in the draft, then compile once to get the first measured mismatch.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797573720.317488,
+  "score_before": 3242,
+  "score_after": 3242
+ },
+ {
+  "function": "func_8006A050",
+  "text": "Not matched. Rewritten C (compiles, revision dfc49f48264e7c168ff9) scored 14295 vs saved best 3242 (revision 4c908ebd09ae); keep the saved best as the start. Main mismatch: target frame is 0x88 with s0-s7 spilled (sw $s0 0x14, sw $ra 0x34, sw $a0-a2 at 0x88-0x90, sw $s7..$s0 at 0x30 down); mine is 0x68 with no s-register spills, because the locals are not register-allocated the same way. Also the global arg loads: target loads D_8011FBA0 into $s0 once (lui/lw), mine into $t6 with a repeat lw. Raw address diff: D_800CFFF0 vs D_800CFFF4 and D_800CFFE4 vs D_800CFFF0, so the sp78 copy offsets are off by 4 in the struct reads. Next step: start from saved best 3242 (get_candidate base=saved_best) and fix the frame size first by declaring the locals to match the target's 0x88 spill area (sp78[3] + 4 s16 + temps), not by rewriting the loops.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797573737.40992,
+  "score_before": 3348,
+  "score_after": 3348,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eda8f426d1374ee23659df1e8dd9ba6757a70ce6e1ec50fc51bd76d9fb5324ef"
+ },
+ {
+  "function": "func_8006A050",
+  "text": "Not matched. Best rewrite this session: revision 0bc45745af5c5f820f5c scored 7919 (saved best 3242 remains the start). Clean C with typed Cell/Sub structs, GRID macro, local arrays sp78/sp68/sp70, explicit 4x4 loops, and register on p/n/x/y/b4/cell/cell0 compiles. Remaining diffs: frame is 0x90 vs target 0x88 (the pad8 local overshoots; target's arg slots sit at 0x88..0x90, so arg2 should be read from 0x93), s7 is not used for the second pass pointer, and the sp78 copies from D_800CFFE4/D_800CFFF0 load in the wrong order (target: offsets 0, 8, 4).\nClean C rewrite with register qualifiers on p, n, x, y, b4, cell, cell0 and an extra s32 pad8[2] local.\nScore 7919 (65.7%); frame 0x90 vs target 0x88; s0..s6 now spilled but s7 is not the second-pass pointer; sp78 copies are reordered.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797573866.5160441,
+  "score_before": 3348,
+  "score_after": 3348,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eda8f426d1374ee23659df1e8dd9ba6757a70ce6e1ec50fc51bd76d9fb5324ef"
+ },
+ {
+  "function": "func_8006A050",
+  "text": "Not matched. My hand-written C from the assembly (candidate revision 8341a1c43a1426abe04f, score 7983) is worse than saved best 3238, so keep the saved best as the start. Findings from the target asm: (1) the first block does s0+=4 unconditionally in a delay slot; the s1++ in the loop is also a delay slot, so it runs even on the break path. (2) arg2 is reloaded from 0x93($sp) each use, not held in a register. (3) the struct at sp78 is copied in word order 0,8,4 from D_800CFFE4 or D_800CFFF0. (4) the cell loop index is s2 + ((s3*5)<<1), with the pointer at +4 of the table entry; the 0xC pointer field holds the sub-record, with +0x48 read and +0x4A written as (0xFF - x)/16 (signed). Main blocker: my frame is 0x90 (target 0x88) and my locals spill (t6/t7 go to stack). Next step: match the frame first. Remove the sp68 s16 array and sp70 struct locals, and try a single sp3C..sp4C block of 5 s32 locals only. Then fix register allocation by making the loop counters register-declared.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797639940.130564,
+  "score_before": 3348,
+  "score_after": 3348,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eda8f426d1374ee23659df1e8dd9ba6757a70ce6e1ec50fc51bd76d9fb5324ef"
+ },
+ {
+  "function": "func_8006A050",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released without compiling. The draft in the claim is m2c output with several compile errors (func_80070860 pointer+offset on a struct member, D_8011FBD0 typed as s32 but used as a base pointer, the sp4C/temp_t9 loop is a mis-decoded do-while). Saved best (~3238) is a near start point. Two prior rewrites scored 7983 and 14295. The target has a 0x88 frame with s0..s7 and $ra saved, which a rewrite must reproduce before tuning expressions. Next step: declare D_8011FBD0 as a pointer-to-pointer global and fix the func_80070860 call before compiling the saved C.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797705777.33438,
+  "score_before": 3238,
+  "score_after": 3238
+ },
+ {
+  "function": "func_8006A050",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match this session; the claimed draft has compile errors (func_80070860 pointer+offset on a struct member, D_8011FBD0 typed s32 but used as a base pointer, mis-decoded sp4C/temp_t9 do-while). Saved best 3238 is the start point. Next step: rebuild the outer loop from the target asm, getting the s1 loop and the arg2 reload from 0x93($sp) right first, then the 4x4 inner loop.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797706719.214469,
+  "score_before": 3238,
+  "score_after": 3238
+ },
+ {
+  "function": "func_8006A050",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match. Asm read for the prologue and first ~120 lines only. Observed: frame 0x88; `sp70` is a 4-byte copy done with lwl/lwr/swl/swr at 0x70/0x4 (unaligned struct copy, not a plain s32 load), D_8011FBA0 is a byte pointer (lbu 4 / lbu 0x12 stride walk over up to 0x2C entries), and the outer loops use s-regs s0..s7. The machine draft has compile errors (pointer+offset on a struct member, D_8011FBD0 declared s32 but indexed as a base pointer). Next step: rebuild from the asm, starting with the struct-copy at 0x70/0x4 and the D_8011FBA0 walk before the loops.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797707692.008536,
+  "score_before": 3238,
+  "score_after": 3238
+ },
+ {
+  "function": "func_8006A050",
+  "text": "Full asm read (247 lines). Structure fully decoded, C not yet matched. Facts: frame 0x88; s0=rec (D_8011FBA0 record, 0x12-byte stride, loop i<0x2C finds free slot); s1=i; s2=col (arg0..arg0+4); s3=row (arg1..arg1+4); s4=byte rec[2]; s5=cell ptr from D_8011FBD0 + (col+row*10)*4 + 4; s6=temp; s7=pointer walk (stride 4 inner, +0x18 per row; 4x4 loops). Slot-search loop: the byte at rec[0x12] is loaded and rec advances 0x12 BEFORE the zero test (delay slot), i++ also before the test; do not use a stack temp for t. sp78 is a 12-byte copy (D_800CFFE4 for arg2==1, D_800CFFF0 for ==2). sp68/sp70 are s16 buffers; the 4-byte copy of sp70 uses lwl/lwr. Best candidate so far: revision 3dceb0753376 (score 9315), saved best 3236. Next step: keep the loop counters i,row,col in s1,s3,s2 (register), declare the slot-search temp without a stack spill, and put sp4C/sp48 in registers so the stack frame shrinks to 0x88 with s0..s7 saved at 0x14..0x30.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797725824.879908,
+  "score_before": 3348,
+  "score_after": 3348,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eda8f426d1374ee23659df1e8dd9ba6757a70ce6e1ec50fc51bd76d9fb5324ef"
+ },
+ {
+  "function": "func_8006A050",
+  "text": "Not matched. Best saved score remains 3236; my three rewrites this session scored 4389, 5280 and 5245, so none beat it. Verified structure: (1) record search: `flag=rec[4]; rec+=4` happens unconditionally before the `if (flag)` test (the addiu sits in the beqz delay slot); the loop body reads rec[0x12] then adds 0x12. A local temp (`c`/`flag`) spills to stack (0x66) and costs many diffs, so avoid temps there. (2) arg2 is a u8 param spilled at 0x93(sp); 12-byte struct copy from D_800CFFE4 (arg2==1) or D_800CFFF0 (arg2==2) into sp78. (3) sp70 is a 4-byte s16 pair copied via lwl/lwr into 0x4(sp) and passed by value as s32 to func_8006B050. (4) Cell index = arg0 + arg1*10 (mul by 5 then <<1); entry = *(D_8011FBD0 + idx*4 + 4). (5) Second loop: 4 outer x 4 inner, row stride 10 entries. Next step: fix the record-search block first (unconditional s0+=4 and loop-with-break shape, no temps), then the struct-copy register order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797726803.531516,
+  "score_before": 3348,
+  "score_after": 3348,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eda8f426d1374ee23659df1e8dd9ba6757a70ce6e1ec50fc51bd76d9fb5324ef"
+ },
+ {
+  "function": "func_8006A050",
+  "text": "Not matched. Current candidate (m2c draft, rev 063285ccfcbe7cf9a3e8) doesn't compile: 'Unacceptable operand of +' at the func_80070860 call and mismatched braces around the __repair_rows goto block. My from-scratch skeleton (rev 84653ec559c13e108585) scored 15556, far worse than saved best 3236: it's missing the 4x4 loops and the 0x88-byte frame, so it emits 103 of 231 target insns. Next step: restore saved_best with get_candidate(base=\"saved_best\") and rebuild the 4x4 loop nest (pointer walk s7 with +1 per inner step and +0x18 per row, record stride 0x12) before tuning registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797727743.554488,
+  "score_before": 3348,
+  "score_after": 3348,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eda8f426d1374ee23659df1e8dd9ba6757a70ce6e1ec50fc51bd76d9fb5324ef"
+ },
+ {
+  "function": "func_8006A050",
+  "text": "claude-haiku-5-5-3 (low effort): the draft now compiles after casting the func_80070860 first argument to (void *). Score 3236 (85.9%), same as saved best. Diff starts at the record search: target does `addiu $s0,$s0,4` in the beqz delay slot and reads `lbu 0x12($s0)` (the loop reads 0x12 past the advanced pointer), while the candidate reads 0x11. Also the 0x78 vs 0x70 sp layout and the D_800CFFF0 pointer loads use different registers. Next step: rewrite the search loop so the pointer bump happens before the flag test and the byte read uses offset 0x12, then recheck the frame layout.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797770461.438777,
+  "score_before": 3348,
+  "score_after": 3236,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eda8f426d1374ee23659df1e8dd9ba6757a70ce6e1ec50fc51bd76d9fb5324ef"
+ },
+ {
+  "function": "func_8006A050",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; I did not get a clean improvement. The saved best (3236, 85.9%) is the m2c-style draft. Its diff is the record-search loop: the target advances s0 by 4 in the beqz delay slot and then reads 0x12 past it, while the draft reads 0x11. The target stack slot for sp3C is 0x3c and the draft's is 0x58, so the frame layout differs too. The draft at rev 063285ccfcbe7cf9a3e8 does not compile as written (an 'Unacceptable operand of +' at the func_80070860 call and the goto block), so restore a compiling base before testing the next step.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797775077.096846,
+  "score_before": 3236,
+  "score_after": 3236
+ },
+ {
+  "function": "func_8006A050",
+  "text": "Saved best 3236 (rev 063285ccfcbe7cf9a3e8) stands. The record-search reorder (test `*(s0 + 0x11)` before `var_s0 += 0x12`) gave 3356, worse: the target has the `addiu s0,s0,4` in the beqz delay slot and reads 0x12, which this spelling does not produce, and the sp3C slot is still 0x58 vs 0x3c. Why I'm stopping: this draft's frame and loop shape are both off, and several local spellings already failed. Next step (untested): rewrite the record loop as a do/while that advances var_s0 by 4 before the 0x12 read, then fix the sp3C slot before touching registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797776095.591602,
+  "score_before": 3236,
+  "score_after": 3236,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eda8f426d1374ee23659df1e8dd9ba6757a70ce6e1ec50fc51bd76d9fb5324ef"
+ },
+ {
+  "function": "func_8006A050",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this claim. The saved m2c-style draft (rev 063285ccfcbe7cf9a3e8, score 3236) does not compile: the `func_80070860((*(s8 **)...)+0x28` expression is an unacceptable '+' operand, and `temp_s7 = D_8011FBD0 + ...` is pointer+integer. Frame layout is off too (sp3C slot 0x58 vs target 0x3c). Earlier attempts (13 explicit patches, 6 local repairs) did not improve on 3236. Next step: rewrite the body from the assembly with proper D_8011FBD0 as a `void **` table, not from this draft; first fix the compile errors, then compare the record-search loop against the target's beqz delay slot.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797880580.542076,
+  "score_before": 3236,
+  "score_after": 3236
+ },
+ {
+  "function": "func_8006A050",
+  "text": "Haiku session 5: a clean, minimal rewrite (record-search loop + initial store only) scored 21151 (target frame 0x88, saves s0-s7/ra; ours 0x38). The inherited saved best 3236 stands. Untested next step: start from the saved m2c draft, fix only its three compile errors (the '+' operand at the func_80070860 call, pointer+int at D_8011FBD0, and the pointer assignment at var_s7), then compare the frame with get_function(section=work).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797891511.902196,
+  "score_before": 3236,
+  "score_after": 3236,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eda8f426d1374ee23659df1e8dd9ba6757a70ce6e1ec50fc51bd76d9fb5324ef"
+ },
+ {
+  "function": "func_8006A050",
+  "text": "Session 4 (low effort): fixed the non-compiling '+' operand at the func_80070860 call by casting the field pointer to void*. Score unchanged at 3236, so this edit only removes the compile error. Released now because the remaining first diff is the first loop's structure and needs a rewrite of the draft, which this low-effort session did not attempt. Next step: rewrite the first loop with the break check reading the byte at offset 0x12 after the increment (target uses `lbu 0x12($s0)`, ours reads 0x11), then fix the sp3C stack slot (target 0x3c, ours 0x58) and the D_800CFFF0 load order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797892499.12649,
+  "score_before": 3236,
+  "score_after": 3236,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eda8f426d1374ee23659df1e8dd9ba6757a70ce6e1ec50fc51bd76d9fb5324ef"
+ },
+ {
+  "function": "func_8006A050",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth (claude-haiku-5-5-3). Saved best 3236 is the m2c-derived draft with three compile errors (the '+' operand on `(temp_s5->mC) + 0x28` at the func_80070860 call, pointer+int on D_8011FBD0, and the pointer assignment to var_s7). Its first diff is the first loop's structure, and the frame is 0x38 against the target's 0x88 (target saves s0-s7 and ra). A rewrite (record-search loop plus initial store only) scored 21151, so a clean rewrite is far off.\nNext step: fix only the three compile errors in the saved draft (cast the field pointer to void*, use an `(s32)` cast on the D_8011FBD0 offset, and declare var_s7 as `s32 *`), then compare the frame size before touching the loop.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797898528.831713,
+  "score_before": 3236,
+  "score_after": 3236
+ },
+ {
+  "function": "func_8006A050",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this claim; I did not compile. The saved draft still has the non-compiling `+` operand at the func_80070860 call and the `temp_s7 = D_8011FBD0 + ...` pointer-arithmetic warnings, so its score (3236) is not a real baseline. The function is 924 bytes with three loops: a multisquare scan, a 4x4 repair loop calling func_80070860, and a func_8006D450/func_8006E64C double loop. The draft's loop structure does not match the assembly. Next step: rewrite the draft from the assembly as plain for-loops with register s32 counters and struct fields accessed via `*(u8 *)((s8 *)p + off)`, then compile once to see the first mismatch.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797899555.798762,
+  "score_before": 3236,
+  "score_after": 3236
+ },
+ {
+  "function": "func_8006A050",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth (claude-haiku-5-5-3, low effort). I did not compile this session. The saved m2c draft (score 3236) does not compile: `func_80070860((...)->mC) + 0x28` is an invalid operand of '+', `temp_s7 = D_8011FBD0 + ...` is pointer/integer arithmetic on an s32 global, and `var_s7 = temp_s7 + 4` is an incompatible pointer type. So the saved score is not a real baseline. Function is 924 bytes with three loops: a multisquare scan, a 4x4 repair loop calling func_80070860, and an inner loop calling func_8006D450/func_8006E64C. Next step: fix only the three compile errors (cast the field pointer to void*, use an (s32) cast on the D_8011FBD0 offset, declare var_s7 as s32 *), compile once, then compare the frame size before touching the loops.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797900742.289217,
+  "score_before": 3236,
+  "score_after": 3236
  }
 ]
