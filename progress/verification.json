@@ -112552,6 +112552,92 @@
    "vram": 2148227888,
    "unit": "local_source_12884903250",
    "mode": "rom"
+  },
+  "func_800AEA80": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "83fff25e82181a6993f28c91b9eeb8430396838b"
+   },
+   "symbols_sha256": "5f17e266dd65383bdd9571e95184ce62d631e47cb180780b102d701696718101",
+   "recorded_at": 1797948934.0445518,
+   "attempt_id": 12884957007,
+   "source_sha256": "bfdd038116c343bc6f50650e25bf7c38fee8d6caad3c82df9b8ca19199b674d6",
+   "header_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa",
+   "context_version": 476,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "37a81152e50ee780a690732116de67687192d4b6b15e0dc9a5b58ab372286d9c",
+    "install_sha256": "5ea70e77f87b16375b5cc08c3b0626a0d784a6402fe28fe15af1e7ae2dbb8723",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips2",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "83fff25e82181a6993f28c91b9eeb8430396838b",
+     "game_code": "NRIE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Volumes/Data/Toolchains/decompnet/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_12884903163",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa"
+   },
+   "target_sha256": "e856ea04cde8a91650a198ee9921ef446160456c951a47812d06315005492efd",
+   "relocations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "vram": 2148199040,
+   "unit": "local_source_12884903163",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -113863,7 +113949,8 @@
   "a0c7edb0ffd703633aecb10990d5cc91378ce5edc83711a70527404761e26c82": "f32 func_800B7B40(f32);\nf32 func_800B81D0(f32);\n\nvoid func_800B0140(f32 *arg0, f32 *arg1, f32 arg2) {\n    f32 w, s, half, x, y, z, xx, yy, zz, ww, xy, zw, xz, yw, yz, xw;\n\n    arg2 *= 0.5f;\n    w = func_800B81D0(arg2);\n    s = func_800B7B40(arg2);\n    x = arg1[0] * s;\n    y = arg1[1] * s;\n    z = arg1[2] * s;\n    yy = y * y;\n    zz = z * z;\n    xw = 2.0 * x * w;\n    yw = 2.0 * y * w;\n    yz = 2.0 * y * z;\n    xz = 2.0 * z * x;\n    ww = w * w;\n    xx = x * x;\n    xy = 2.0 * x * y;\n    zw = 2.0 * z * w;\n    arg0[0] = ww + xx - yy - zz;\n    arg0[4] = xy - zw;\n    arg0[8] = xz + yw;\n    arg0[1] = xy + zw;\n    arg0[5] = ww - xx + yy - zz;\n    arg0[9] = yz - xw;\n    arg0[2] = xz - yw;\n    arg0[6] = yz + xw;\n    arg0[10] = ww - xx - yy + zz;\n}\n",
   "eb68040a3ba70bf5627da04b4288c75d3dc4b4eb104bac358c86de466b4b995f": "typedef struct { s16 lo; s16 hi; } Pair;\ntypedef struct { u8 pad0[0xA]; Pair size; u8 padE[0x10]; u8 scale; } Shape;\ntypedef struct { Shape *shape; u8 frame; } Anim;\ntypedef struct { u8 state; u8 kind; u8 pad2[0x51E]; u8 pad520[0x18]; u8 fade[0x510]; } Panel;\ntypedef struct { u8 pad0[8]; u16 scale; Pair size; Pair pos; } Obj;\ntypedef struct { u8 state; u8 pad1[0x12]; u8 kind; u8 pad14[0xC]; Obj obj; } Src;\ntypedef struct { Panel panel[2]; Pair target; u8 current; u8 active; u8 time; u8 pad1497; Anim anim; } Swap;\n\nextern Shape *D_800D0110[];\nvoid func_8006D090(Anim *, u8);\nPair func_8006D0AC(Anim *);\nPair func_8006D11C(Anim *);\nvoid func_80065E20(Panel *, Pair, Pair, u16, s32, u16);\nvoid func_80065720(u8 *, s32);\nvoid func_80065C74(Panel *, u8, Pair, Pair, u16, s16);\nvoid func_8006576C(u8 *, u8, Pair, Pair, u16, s16, s32);\nvoid func_800664C0(Swap *);\n\nvoid func_800661D4(Swap *arg0, Src *arg1) {\n    register Panel *panel;\n    register Shape *shape;\n    register Obj *obj;\n    s32 pad;\n\n    if (!arg0->active) {\n        return;\n    }\n    panel = &arg0->panel[arg0->current];\n    shape = D_800D0110[panel->kind];\n    func_8006D090(&arg0->anim, panel->kind);\n    func_80065E20(panel, func_8006D0AC(&arg0->anim), func_8006D11C(&arg0->anim), arg0->anim.shape->scale << 14, 0x100, arg0->time);\n    panel->state = 2;\n    func_80065720(panel->fade, arg0->time);\n    panel = &arg0->panel[1 - arg0->current];\n    obj = &arg1->obj;\n    shape = D_800D0110[arg1->kind];\n    func_80065C74(panel, arg1->kind, obj->pos, obj->size, obj->scale, 0x100);\n    func_80065E20(panel, arg0->target, shape->size, shape->scale << 14, 0xC0, arg0->time);\n    panel->state = 1;\n    arg1->state = 0;\n    func_8006576C(panel->fade, arg1->kind, arg0->target, shape->size, shape->scale << 14, 0xC0, arg0->time);\n    arg0->current = 1 - arg0->current;\n    func_800664C0(arg0);\n}\n",
   "b36a526f2bb72b5d715e67143ab6a5ed3ef93385958292282e5e23e0c12ecf11": "typedef struct { f32 m00, m01, m02, m10, m11, m12, m20, m21, m22; } M3x3;\ntypedef struct { f32 x, y, z; } Vec3_;\ntypedef struct { f32 m00, m01, m02, m03, m10, m11, m12, m13, m20, m21, m22, m23, m30, m31, m32, m33; } M4x4;\nvoid func_800B0890(f32 *, f32 *, f32 *);\n\nvoid func_800B0A98(M4x4 *arg0, Vec3_ *arg1, Vec3_ *arg2, Vec3_ *arg3, Vec3_ *arg4) {\n    M3x3 a;\n    M3x3 b;\n    M3x3 c;\n    M4x4 t;\n\n    a.m00 = arg1->x * arg2->x;\n    a.m01 = arg1->x * arg2->y;\n    a.m02 = arg1->x * arg2->z;\n    a.m10 = arg1->y * arg3->x;\n    a.m11 = arg1->y * arg3->y;\n    a.m12 = arg1->y * arg3->z;\n    a.m20 = arg1->z * arg4->x;\n    a.m21 = arg1->z * arg4->y;\n    a.m22 = arg1->z * arg4->z;\n    b.m00 = arg2->x;\n    b.m10 = arg2->y;\n    b.m20 = arg2->z;\n    b.m01 = arg3->x;\n    b.m11 = arg3->y;\n    b.m21 = arg3->z;\n    b.m02 = arg4->x;\n    b.m12 = arg4->y;\n    b.m22 = arg4->z;\n    func_800B0890((f32 *) &c, (f32 *) &b, (f32 *) &a);\n    t = *arg0;\n    arg0->m00 = c.m00 * t.m00 + c.m01 * t.m01 + c.m02 * t.m02;\n    arg0->m10 = c.m00 * t.m10 + c.m01 * t.m11 + c.m02 * t.m12;\n    arg0->m20 = c.m00 * t.m20 + c.m01 * t.m21 + c.m02 * t.m22;\n    arg0->m01 = c.m10 * t.m00 + c.m11 * t.m01 + c.m12 * t.m02;\n    arg0->m11 = c.m10 * t.m10 + c.m11 * t.m11 + c.m12 * t.m12;\n    arg0->m21 = c.m10 * t.m20 + c.m11 * t.m21 + c.m12 * t.m22;\n    arg0->m02 = c.m20 * t.m00 + c.m21 * t.m01 + c.m22 * t.m02;\n    arg0->m12 = c.m20 * t.m10 + c.m21 * t.m11 + c.m22 * t.m12;\n    arg0->m22 = c.m20 * t.m20 + c.m21 * t.m21 + c.m22 * t.m22;\n}\n",
-  "daec5f9c6f8380aa371df0ee694ed8ed3514d4673bedf4da2453ffb853decdd9": "typedef struct { u8 pad0[0x4C]; s32 unk4C; s32 unk50; } GbpakPfs;\ntypedef struct { u8 pad0[0x47]; u8 unk47; u8 unk48; u8 unk49; u8 pad4A[6]; } GbpakId;\ns32 bcmp();\nvoid bcopy();\ns32 func_800B5CF0();\ns32 osGbpakPower();\ns32 osGbpakReadWrite();\nextern u8 D_800D9520[];\nextern u8 D_800D9550[];\n\ns32 func_800B5B30(GbpakPfs *pfs, GbpakId *id, u8 *status) {\n    s32 i;\n    s32 ret;\n    u8 isum;\n    u8 temp[0x60];\n\n    ret = func_800B5CF0(pfs, status);\n    if (ret == 0xD) {\n        ret = func_800B5CF0(pfs, status);\n    }\n    if (ret == 0xD) {\n        return 4;\n    }\n    if (ret == 0) {\n        if (!(*status & 1)) {\n            ret = osGbpakPower(pfs, 1);\n            if (ret != 0) {\n                return ret;\n            }\n        }\n        ret = osGbpakReadWrite(pfs, 0, 0x100, temp, 0x60);\n        if (ret != 0) {\n            return ret;\n        }\n        ret = func_800B5CF0(pfs, status);\n        if (ret == 0xD) {\n            ret = 4;\n        }\n        if (ret != 0) {\n            return ret;\n        }\n        if (bcmp(D_800D9520, &temp[4], 0x30) != 0) {\n            return 4;\n        }\n        isum = 0;\n        for (i = 0x34; i < 0x4E; i++) {\n            isum += temp[i];\n        }\n        if (((isum + 0x19) & 0xFF) != 0) {\n            return 4;\n        }\n        bcopy(temp, (u8 *) id, 0x50);\n        if (id->unk47 < 0x14) {\n            pfs->unk4C = D_800D9550[id->unk47];\n        }\n        pfs->unk50 = id->unk49;\n    }\n    return ret;\n}\n"
+  "daec5f9c6f8380aa371df0ee694ed8ed3514d4673bedf4da2453ffb853decdd9": "typedef struct { u8 pad0[0x4C]; s32 unk4C; s32 unk50; } GbpakPfs;\ntypedef struct { u8 pad0[0x47]; u8 unk47; u8 unk48; u8 unk49; u8 pad4A[6]; } GbpakId;\ns32 bcmp();\nvoid bcopy();\ns32 func_800B5CF0();\ns32 osGbpakPower();\ns32 osGbpakReadWrite();\nextern u8 D_800D9520[];\nextern u8 D_800D9550[];\n\ns32 func_800B5B30(GbpakPfs *pfs, GbpakId *id, u8 *status) {\n    s32 i;\n    s32 ret;\n    u8 isum;\n    u8 temp[0x60];\n\n    ret = func_800B5CF0(pfs, status);\n    if (ret == 0xD) {\n        ret = func_800B5CF0(pfs, status);\n    }\n    if (ret == 0xD) {\n        return 4;\n    }\n    if (ret == 0) {\n        if (!(*status & 1)) {\n            ret = osGbpakPower(pfs, 1);\n            if (ret != 0) {\n                return ret;\n            }\n        }\n        ret = osGbpakReadWrite(pfs, 0, 0x100, temp, 0x60);\n        if (ret != 0) {\n            return ret;\n        }\n        ret = func_800B5CF0(pfs, status);\n        if (ret == 0xD) {\n            ret = 4;\n        }\n        if (ret != 0) {\n            return ret;\n        }\n        if (bcmp(D_800D9520, &temp[4], 0x30) != 0) {\n            return 4;\n        }\n        isum = 0;\n        for (i = 0x34; i < 0x4E; i++) {\n            isum += temp[i];\n        }\n        if (((isum + 0x19) & 0xFF) != 0) {\n            return 4;\n        }\n        bcopy(temp, (u8 *) id, 0x50);\n        if (id->unk47 < 0x14) {\n            pfs->unk4C = D_800D9550[id->unk47];\n        }\n        pfs->unk50 = id->unk49;\n    }\n    return ret;\n}\n",
+  "bfdd038116c343bc6f50650e25bf7c38fee8d6caad3c82df9b8ca19199b674d6": "f32 func_800AEA80(f32 *arg0, s32 arg1, s32 arg2) {\n    f32 r;\n    switch (arg1) {\n    case 0:\n        switch (arg2) {\n        case 0:\n            return arg0[4] * arg0[8] - arg0[7] * arg0[5];\n        case 1:\n            return arg0[5] * arg0[6] - arg0[8] * arg0[3];\n        case 2:\n            return arg0[3] * arg0[7] - arg0[6] * arg0[4];\n        }\n    case 1:\n        switch (arg2) {\n        case 0:\n            return arg0[2] * arg0[7] + arg0[8] * -arg0[1];\n        case 1:\n            return arg0[0] * arg0[8] + arg0[6] * -arg0[2];\n        case 2:\n            return arg0[1] * arg0[6] + arg0[7] * -arg0[0];\n        }\n    case 2:\n        switch (arg2) {\n        case 0:\n            return arg0[1] * arg0[5] - arg0[4] * arg0[2];\n        case 1:\n            return arg0[2] * arg0[3] - arg0[5] * arg0[0];\n        case 2:\n            return arg0[0] * arg0[4] - arg0[3] * arg0[1];\n        }\n    }\n}\n"
  },
  "headers": {
   "3213dd259bd854e8eb284193b287a40631e9c629859488795d49588082380d8b": "/* context.h for NEWTETRIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
