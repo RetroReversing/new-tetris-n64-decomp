@@ -112294,6 +112294,92 @@
    "vram": 2148204864,
    "unit": "local_source_12884903183",
    "mode": "rom"
+  },
+  "func_800661D4": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "83fff25e82181a6993f28c91b9eeb8430396838b"
+   },
+   "symbols_sha256": "5f17e266dd65383bdd9571e95184ce62d631e47cb180780b102d701696718101",
+   "recorded_at": 1797947986.829859,
+   "attempt_id": 12884956980,
+   "source_sha256": "eb68040a3ba70bf5627da04b4288c75d3dc4b4eb104bac358c86de466b4b995f",
+   "header_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa",
+   "context_version": 418,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O1",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "37a81152e50ee780a690732116de67687192d4b6b15e0dc9a5b58ab372286d9c",
+    "install_sha256": "5ea70e77f87b16375b5cc08c3b0626a0d784a6402fe28fe15af1e7ae2dbb8723",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O1",
+      "-mips1",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "83fff25e82181a6993f28c91b9eeb8430396838b",
+     "game_code": "NRIE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Volumes/Data/Toolchains/decompnet/ido-5.3/cc",
+     "-c",
+     "-O1",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa"
+   },
+   "target_sha256": "30695b980a1dddebcedbd65bd07d9b06cb95b88724dd6674b8299802a2bd5a6d",
+   "relocations_sha256": "1213429ab75dc60e6206130bc791f753a2ae53e115762e5566ebe7508ef68604",
+   "vram": 2147901908,
+   "unit": "main",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -113602,7 +113688,8 @@
   "9e17915eb582c0e908da12ecc0d1726eb049857ea600126c20bc75cc7c1e271b": "typedef struct { u32 w0, w1; } Packet;\ntypedef struct { s16 w, pad2, s, t, pad8, padA, h, padE; } Glyph;\ns32 find_char_index(u8 *str, u8 ch);\nextern Glyph D_800D8BEC[];\nextern u8 D_800D8B98[];\nextern s32 D_800D90F8, D_800D90FC, D_800D9100;\nextern s32 D_8012CAE0, D_8012CAE8, D_8012CAEC;\n\nvoid *func_800AC4E0(Packet *gfx, u8 *str) {\n    s32 idx;\n\n    { Packet *g = gfx++; g->w0 = 0xFA000000; g->w1 = ((D_800D90F8 & 0xFF) << 24) | ((D_800D90FC & 0xFF) << 16) | ((D_800D9100 & 0xFF) << 8) | 0xFF; }\n    { Packet *g = gfx++; g->w0 = 0xD7000002; g->w1 = 0x80008000; }\n    while (*str != 0) {\n        idx = find_char_index(D_800D8B98, *str);\n        if (idx != -1) {\n            { Packet *g = gfx++; g->w0 = 0xE4000000 | ((((D_8012CAE8 + D_800D8BEC[idx].w) * 4) & 0xFFF) << 12) | (((D_8012CAEC + D_800D8BEC[idx].h) * 4) & 0xFFF); g->w1 = (((D_8012CAE8 * 4) & 0xFFF) << 12) | ((D_8012CAEC * 4) & 0xFFF); }\n            { Packet *g = gfx++; g->w0 = 0xE1000000; g->w1 = (((D_800D8BEC[idx].s << 5) & 0xFFFF) << 16) | ((D_800D8BEC[idx].t << 5) & 0xFFFF); }\n            { Packet *g = gfx++; g->w0 = 0xF1000000; g->w1 = 0x04000400; }\n        }\n        if (*str == '\\n') {\n            D_8012CAE8 = D_8012CAE0;\n            D_8012CAEC += 16;\n        } else {\n            D_8012CAE8 += 8;\n            if (D_8012CAE8 >= 0x130) {\n                D_8012CAE8 = D_8012CAE0;\n                D_8012CAEC += 16;\n            }\n        }\n        str++;\n    }\n    return gfx;\n}\n",
   "1fb0311918bd4331232cacc12eb3c2f5188594b4575c870c2d255bbde6318e72": "s32 func_800827EC(u8 *arg0, s32 arg1, u8 *arg2, s32 *arg3, s32 arg4) {\n    register u8 *op;\n    register u8 *ip;\n    register u32 t;\n    register u8 *m_pos;\n    u8 *ip_end = arg0 + arg1;\n\n    *arg3 = 0;\n    op = arg2;\n    ip = arg0;\n    if (*ip > 17) {\n        t = *ip++ - 17;\n        if (t < 4) goto match_next;\n        do *op++ = *ip++; while (--t > 0);\n        goto first_literal_run;\n    }\n    while (1) {\n        t = *ip++;\n        if (t >= 16) goto match;\n        if (t == 0) {\n            while (*ip == 0) {\n                t += 255;\n                ip++;\n            }\n            t += 15 + *ip++;\n        }\n        *op++ = *ip++; *op++ = *ip++; *op++ = *ip++;\n        do *op++ = *ip++; while (--t > 0);\nfirst_literal_run:\n        t = *ip++;\n        if (t >= 16) goto match;\n        m_pos = op - 0x801;\n        m_pos -= t >> 2;\n        m_pos -= *ip++ << 2;\n        *op++ = *m_pos++; *op++ = *m_pos++; *op++ = *m_pos;\n        goto match_done;\n        while (1) {\nmatch:\n            if (t >= 64) {\n                m_pos = op - 1;\n                m_pos -= (t >> 2) & 7;\n                m_pos -= *ip++ << 3;\n                t = (t >> 5) - 1;\n            } else if (t >= 32) {\n                t &= 31;\n                if (t == 0) {\n                    while (*ip == 0) {\n                        t += 255;\n                        ip++;\n                    }\n                    t += 31 + *ip++;\n                }\n                m_pos = op - 1;\n                m_pos -= (ip[0] >> 2) + (ip[1] << 6);\n                ip += 2;\n            } else if (t >= 16) {\n                m_pos = op;\n                m_pos -= (t & 8) << 11;\n                t &= 7;\n                if (t == 0) {\n                    while (*ip == 0) {\n                        t += 255;\n                        ip++;\n                    }\n                    t += 7 + *ip++;\n                }\n                m_pos -= (ip[0] >> 2) + (ip[1] << 6);\n                ip += 2;\n                if (m_pos == op) goto eof_found;\n                m_pos -= 0x4000;\n            } else {\n                m_pos = op - 1;\n                m_pos -= t >> 2;\n                m_pos -= *ip++ << 2;\n                *op++ = *m_pos++; *op++ = *m_pos;\n                goto match_done;\n            }\n            *op++ = *m_pos++; *op++ = *m_pos++;\n            do *op++ = *m_pos++; while (--t > 0);\nmatch_done:\n            t = ip[-2] & 3;\n            if (t == 0) break;\nmatch_next:\n            do *op++ = *ip++; while (--t > 0);\n            t = *ip++;\n        }\n    }\neof_found:\n    *arg3 = op - arg2;\n    return (ip == ip_end ? 0 : (ip < ip_end ? -8 : -4));\n}\n",
   "fd32745de41c39554f913a14b12feaf759a870d08083dd499c626d43a683be9e": "typedef struct { s32 status; void *queue; s32 channel; u8 id[32]; u8 label[32]; s32 version; s32 dir_size; s32 inode_table; s32 minode_table; s32 dir_table; s32 inode_start_page; u8 banks; u8 activebank; } GbPfs;\ntypedef struct { void *mtqueue; void *fullqueue; s32 validCount; s32 first; s32 msgCount; void **msg; } GbQueue;\ntypedef struct { void *next; void *prev; u64 interval; u64 value; void *mq; void *msg; } GbTimer;\ns32 __osContRamWrite(void *, s32, u16, u8 *, s32);\ns32 __osContRamRead(void *, s32, u16, u8 *);\nvoid osCreateMesgQueue(GbQueue *, void **, s32);\ns32 osSetTimer(GbTimer *, u64, u64, GbQueue *, void *);\ns32 osRecvMesg(GbQueue *, void **, s32);\nextern GbTimer D_8012CED0;\nextern GbQueue D_8012CEF0;\nextern void *D_8012CF08[1];\n\ns32 func_800B5800(void *mq, GbPfs *pfs, s32 channel) {\n    s32 i;\n    s32 ret;\n    u8 temp[32];\n\n    pfs->status = 0;\n    for (i = 0; i < 32; i++) { temp[i] = 254; }\n    ret = __osContRamWrite(mq, channel, 0x400, temp, 0);\n    if (ret == 2) { ret = __osContRamWrite(mq, channel, 0x400, temp, 0); }\n    if (ret != 0) { return ret; }\n    ret = __osContRamRead(mq, channel, 0x400, temp);\n    if (ret == 2) { ret = 4; }\n    if (ret != 0) { return ret; }\n    if (temp[31] == 254) { return 11; }\n    for (i = 0; i < 32; i++) { temp[i] = 132; }\n    ret = __osContRamWrite(mq, channel, 0x400, temp, 0);\n    if (ret == 2) { ret = 4; }\n    if (ret != 0) { return ret; }\n    ret = __osContRamRead(mq, channel, 0x400, temp);\n    if (ret == 2) { ret = 4; }\n    if (ret != 0) { return ret; }\n    if (temp[31] != 132) { return 11; }\n    osCreateMesgQueue(&D_8012CEF0, D_8012CF08, 1);\n    osSetTimer(&D_8012CED0, 9000000, 0, &D_8012CEF0, D_8012CF08);\n    osRecvMesg(&D_8012CEF0, 0, 1);\n    pfs->queue = mq;\n    pfs->status = 0x10;\n    pfs->channel = channel;\n    pfs->activebank = 132;\n    pfs->banks = 255;\n    pfs->version = 255;\n    pfs->dir_size = 255;\n    return 0;\n}\n",
-  "a0c7edb0ffd703633aecb10990d5cc91378ce5edc83711a70527404761e26c82": "f32 func_800B7B40(f32);\nf32 func_800B81D0(f32);\n\nvoid func_800B0140(f32 *arg0, f32 *arg1, f32 arg2) {\n    f32 w, s, half, x, y, z, xx, yy, zz, ww, xy, zw, xz, yw, yz, xw;\n\n    arg2 *= 0.5f;\n    w = func_800B81D0(arg2);\n    s = func_800B7B40(arg2);\n    x = arg1[0] * s;\n    y = arg1[1] * s;\n    z = arg1[2] * s;\n    yy = y * y;\n    zz = z * z;\n    xw = 2.0 * x * w;\n    yw = 2.0 * y * w;\n    yz = 2.0 * y * z;\n    xz = 2.0 * z * x;\n    ww = w * w;\n    xx = x * x;\n    xy = 2.0 * x * y;\n    zw = 2.0 * z * w;\n    arg0[0] = ww + xx - yy - zz;\n    arg0[4] = xy - zw;\n    arg0[8] = xz + yw;\n    arg0[1] = xy + zw;\n    arg0[5] = ww - xx + yy - zz;\n    arg0[9] = yz - xw;\n    arg0[2] = xz - yw;\n    arg0[6] = yz + xw;\n    arg0[10] = ww - xx - yy + zz;\n}\n"
+  "a0c7edb0ffd703633aecb10990d5cc91378ce5edc83711a70527404761e26c82": "f32 func_800B7B40(f32);\nf32 func_800B81D0(f32);\n\nvoid func_800B0140(f32 *arg0, f32 *arg1, f32 arg2) {\n    f32 w, s, half, x, y, z, xx, yy, zz, ww, xy, zw, xz, yw, yz, xw;\n\n    arg2 *= 0.5f;\n    w = func_800B81D0(arg2);\n    s = func_800B7B40(arg2);\n    x = arg1[0] * s;\n    y = arg1[1] * s;\n    z = arg1[2] * s;\n    yy = y * y;\n    zz = z * z;\n    xw = 2.0 * x * w;\n    yw = 2.0 * y * w;\n    yz = 2.0 * y * z;\n    xz = 2.0 * z * x;\n    ww = w * w;\n    xx = x * x;\n    xy = 2.0 * x * y;\n    zw = 2.0 * z * w;\n    arg0[0] = ww + xx - yy - zz;\n    arg0[4] = xy - zw;\n    arg0[8] = xz + yw;\n    arg0[1] = xy + zw;\n    arg0[5] = ww - xx + yy - zz;\n    arg0[9] = yz - xw;\n    arg0[2] = xz - yw;\n    arg0[6] = yz + xw;\n    arg0[10] = ww - xx - yy + zz;\n}\n",
+  "eb68040a3ba70bf5627da04b4288c75d3dc4b4eb104bac358c86de466b4b995f": "typedef struct { s16 lo; s16 hi; } Pair;\ntypedef struct { u8 pad0[0xA]; Pair size; u8 padE[0x10]; u8 scale; } Shape;\ntypedef struct { Shape *shape; u8 frame; } Anim;\ntypedef struct { u8 state; u8 kind; u8 pad2[0x51E]; u8 pad520[0x18]; u8 fade[0x510]; } Panel;\ntypedef struct { u8 pad0[8]; u16 scale; Pair size; Pair pos; } Obj;\ntypedef struct { u8 state; u8 pad1[0x12]; u8 kind; u8 pad14[0xC]; Obj obj; } Src;\ntypedef struct { Panel panel[2]; Pair target; u8 current; u8 active; u8 time; u8 pad1497; Anim anim; } Swap;\n\nextern Shape *D_800D0110[];\nvoid func_8006D090(Anim *, u8);\nPair func_8006D0AC(Anim *);\nPair func_8006D11C(Anim *);\nvoid func_80065E20(Panel *, Pair, Pair, u16, s32, u16);\nvoid func_80065720(u8 *, s32);\nvoid func_80065C74(Panel *, u8, Pair, Pair, u16, s16);\nvoid func_8006576C(u8 *, u8, Pair, Pair, u16, s16, s32);\nvoid func_800664C0(Swap *);\n\nvoid func_800661D4(Swap *arg0, Src *arg1) {\n    register Panel *panel;\n    register Shape *shape;\n    register Obj *obj;\n    s32 pad;\n\n    if (!arg0->active) {\n        return;\n    }\n    panel = &arg0->panel[arg0->current];\n    shape = D_800D0110[panel->kind];\n    func_8006D090(&arg0->anim, panel->kind);\n    func_80065E20(panel, func_8006D0AC(&arg0->anim), func_8006D11C(&arg0->anim), arg0->anim.shape->scale << 14, 0x100, arg0->time);\n    panel->state = 2;\n    func_80065720(panel->fade, arg0->time);\n    panel = &arg0->panel[1 - arg0->current];\n    obj = &arg1->obj;\n    shape = D_800D0110[arg1->kind];\n    func_80065C74(panel, arg1->kind, obj->pos, obj->size, obj->scale, 0x100);\n    func_80065E20(panel, arg0->target, shape->size, shape->scale << 14, 0xC0, arg0->time);\n    panel->state = 1;\n    arg1->state = 0;\n    func_8006576C(panel->fade, arg1->kind, arg0->target, shape->size, shape->scale << 14, 0xC0, arg0->time);\n    arg0->current = 1 - arg0->current;\n    func_800664C0(arg0);\n}\n"
  },
  "headers": {
   "3213dd259bd854e8eb284193b287a40631e9c629859488795d49588082380d8b": "/* context.h for NEWTETRIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
