@@ -3917,14 +3917,6 @@
   "score_after": 205
  },
  {
-  "function": "func_800B4168",
-  "text": "Retail code here appears -O2 (best -O1 7113 vs -O2 2919). Score-2919 C is the brief's closer attempt (u32 d=(u32)&D_8012CE91; u8 buf[12]; end=buf+8; copy loop; four byte zeros; three unaligned 32-bit copies via *(s32*)(d+3/7/0xB)). Under -O2 the diff still has: frame -0x20 vs target -0x18; buf at sp+4..0xF vs target sp+8..0x13; loop pointer in $v0/$a3 vs target $a2 and end in $v1 vs target $v0; lbu in $a0 vs target $t1; constants shifted t8..t1 vs t7..t0; zero-store order target D_8012CE90, +2, +1, 0 vs candidate 0, +1, +2; target has extra `addiu $t2,$sp,8`, `addiu $t5,$zero,0xfe`, `addiu $v0,$v0,0xf` and `swl/swr` at -0xc/-8/-4 offsets. Next step: fix frame/buf placement and zero-store order before register cosmetics.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795809283.04995,
-  "score_before": 5815,
-  "score_after": 5815
- },
- {
   "function": "func_800A4B98",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 896 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), the saved C scores 1360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -6515,14 +6507,6 @@
   "created_at": 1795846275.623391,
   "score_before": 1735,
   "score_after": 1735
- },
- {
-  "function": "func_800B4168",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Own-profile -O1 best 7563; retail looks -O2 (diagnostic -O2 -mips2 score 2919 with the score-2919 C in the brief: u32 d=(u32)&D_8012CE91; u8 buf[12]; end=buf+8; copy loop; four byte zeros; three unaligned 32-bit copies). Under -O2 the remaining diff: frame -0x20 vs target -0x18; buf at sp+4..0xF vs target sp+8..0x13; loop pointer in $v0/$a3 vs target $a2 and end in $v1 vs target $v0; extra lb. Data addresses D_8012CE90..D_8012CEA0 in bss.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795846277.3310971,
-  "score_before": 5815,
-  "score_after": 5815
  },
  {
   "function": "func_8006093C",
@@ -9350,14 +9334,6 @@
   "score_after": 1865
  },
  {
-  "function": "func_800B4168",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Copies 8 bytes from arg1 into a local buffer, zeroes bytes at D_8012CE90..93, copies 12 bytes to D_8012CE91+3..+0xE, sets D_8012CEA0=0xFE. Target has frame -0x18 and uses small stack bytes sp8..spB. Best 7563 under project flags, 2919 under -O2 -mips2. Use the clean C from the closer attempt (u8 buf[12], pointer loop, `*(s32*)(d+3)` etc.) and iterate under -O2 -mips2. Note D_8012CECC is at D_8012CE90+0x3C per the m2c draft.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796015131.3171468,
-  "score_before": 5815,
-  "score_after": 5815
- },
- {
   "function": "func_800B110C",
   "text": "[Released without compiling it once; notes not checked by a compile.] C is exact in shape; only compiler profile is wrong. Identical C scores 55 under ido-5.3 -O2 -mips2 -G0 -non_shared -Xcpluscomm -Wab,-r4300_mul vs 4908 under project -O1 -mips1. Remaining 55 = 11 FPR-allocation rows. Need to reach 0 under -O2 then suggest() that profile. No new experiments this session (verified brief: closer attempt C is identical to saved best).",
   "by": "opencode-hy4-flash-free-1",
@@ -9408,14 +9384,6 @@
   "score_before": 2,
   "score_after": 2,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3cf7e67644811e78c87333d97c5579b8bbafa005050ed9cb764657f2ed4a3fa2"
- },
- {
-  "function": "func_800B4168",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Copies 12 bytes from arg1 into stack bytes and writes them to D_8012CE91+3..+0xE, zeroes D_8012CE90..93, sets D_8012CEA0=0xFE. Frame -0x18, stack bytes sp8..spB. GCC profile suggested by m2c draft.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796018943.172628,
-  "score_before": 5815,
-  "score_after": 5815
  },
  {
   "function": "func_800B110C",
@@ -9575,14 +9543,6 @@
   "created_at": 1796030818.9646568,
   "score_before": 1865,
   "score_after": 1865
- },
- {
-  "function": "func_800B4168",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Plateaued after 29 attempts. C copies 12 bytes from arg1 into stack bytes and writes them to D_8012CE91+3..+0xE, zeroes D_8012CE90..93, sets D_8012CEA0=0xFE. Frame -0x18, stack bytes sp8..spB. GCC profile suggested by m2c draft; IDO best 7563/historical 5815.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796030898.887198,
-  "score_before": 5815,
-  "score_after": 5815
  },
  {
   "function": "func_800B110C",
@@ -27065,5 +27025,390 @@
   "created_at": 1797912985.629695,
   "score_before": 2110,
   "score_after": 2110
+ },
+ {
+  "function": "func_800B4168",
+  "text": "Retail code here appears -O2 (best -O1 7113 vs -O2 2919). Score-2919 C is the brief's closer attempt (u32 d=(u32)&D_8012CE91; u8 buf[12]; end=buf+8; copy loop; four byte zeros; three unaligned 32-bit copies via *(s32*)(d+3/7/0xB)). Under -O2 the diff still has: frame -0x20 vs target -0x18; buf at sp+4..0xF vs target sp+8..0x13; loop pointer in $v0/$a3 vs target $a2 and end in $v1 vs target $v0; lbu in $a0 vs target $t1; constants shifted t8..t1 vs t7..t0; zero-store order target D_8012CE90, +2, +1, 0 vs candidate 0, +1, +2; target has extra `addiu $t2,$sp,8`, `addiu $t5,$zero,0xfe`, `addiu $v0,$v0,0xf` and `swl/swr` at -0xc/-8/-4 offsets. Next step: fix frame/buf placement and zero-store order before register cosmetics.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795809283.04995,
+  "score_before": 5815,
+  "score_after": 5815
+ },
+ {
+  "function": "func_800B4168",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Own-profile -O1 best 7563; retail looks -O2 (diagnostic -O2 -mips2 score 2919 with the score-2919 C in the brief: u32 d=(u32)&D_8012CE91; u8 buf[12]; end=buf+8; copy loop; four byte zeros; three unaligned 32-bit copies). Under -O2 the remaining diff: frame -0x20 vs target -0x18; buf at sp+4..0xF vs target sp+8..0x13; loop pointer in $v0/$a3 vs target $a2 and end in $v1 vs target $v0; extra lb. Data addresses D_8012CE90..D_8012CEA0 in bss.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795846277.3310971,
+  "score_before": 5815,
+  "score_after": 5815
+ },
+ {
+  "function": "func_800B4168",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Copies 8 bytes from arg1 into a local buffer, zeroes bytes at D_8012CE90..93, copies 12 bytes to D_8012CE91+3..+0xE, sets D_8012CEA0=0xFE. Target has frame -0x18 and uses small stack bytes sp8..spB. Best 7563 under project flags, 2919 under -O2 -mips2. Use the clean C from the closer attempt (u8 buf[12], pointer loop, `*(s32*)(d+3)` etc.) and iterate under -O2 -mips2. Note D_8012CECC is at D_8012CE90+0x3C per the m2c draft.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796015131.3171468,
+  "score_before": 5815,
+  "score_after": 5815
+ },
+ {
+  "function": "func_800B4168",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Copies 12 bytes from arg1 into stack bytes and writes them to D_8012CE91+3..+0xE, zeroes D_8012CE90..93, sets D_8012CEA0=0xFE. Frame -0x18, stack bytes sp8..spB. GCC profile suggested by m2c draft.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796018943.172628,
+  "score_before": 5815,
+  "score_after": 5815
+ },
+ {
+  "function": "func_800B4168",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Plateaued after 29 attempts. C copies 12 bytes from arg1 into stack bytes and writes them to D_8012CE91+3..+0xE, zeroes D_8012CE90..93, sets D_8012CEA0=0xFE. Frame -0x18, stack bytes sp8..spB. GCC profile suggested by m2c draft; IDO best 7563/historical 5815.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796030898.887198,
+  "score_before": 5815,
+  "score_after": 5815
+ },
+ {
+  "function": "func_800B4168",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not worked: this session reached its claim cap. No attempt made.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797299165.099541,
+  "score_before": 5815,
+  "score_after": 5815
+ },
+ {
+  "function": "func_800B4168",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 4576 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), the saved C scores 7563 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797300982.1572511,
+  "score_before": 7563,
+  "score_after": 4576
+ },
+ {
+  "function": "func_800B4168",
+  "text": "Not matched. Saved C (7563) and a for-loop rewrite (8000) both fail; the -O2 try gave 2919. Target: 0x18 frame, buf at sp+8 (header 0xA,1,5 at sp+8..10, arg0 at sp+0xb), arg0 spill at 0x18(sp). Ours get a 0x20 frame and buf at sp+4 or sp+0xc, and the `d` local adds lui/addiu pairs. Next step: drop the `d` local, use &D_8012CE91 directly, and keep the do-while over p; check the frame size first.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797326970.308941,
+  "score_before": 7837,
+  "score_after": 7837,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8088d43be7b3337cf6e26dcfc8dbe7a63d8401f43f8a200b51a36e946b8441a"
+ },
+ {
+  "function": "func_800B4168",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Builds an EEPROM/PIF command block. The target stores bytes 0xA,1,5,arg0 at sp+8, copies arg1 into sp+0xB..., clears __osEepPifRam and D_8012CE91..93, stores the 12-byte block with swl/swr pairs at D_8012CE91+0xF-0xC, and writes 0xFE at D_8012CEA0. The m2c draft is far off. My hand rewrite under ido-5.3 -O2 -mips2 scored 6022: it emits jal __builtin_memcpy calls, and the target has inline swl/swr with no calls. Next step: write the 12-byte store as explicit unaligned stores (or a u32 union), so no memcpy call is made; keep the byte stores in the target's order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797331609.303149,
+  "score_before": 5815,
+  "score_after": 5815
+ },
+ {
+  "function": "func_800B4168",
+  "text": "Not matched. Best stays the saved C (own -O1 profile 7393; -O2 -mips2 profile 2919 from the earlier agent). Findings: the target's swl/swr come from storing a 4-byte U4 struct (typedef struct{u8 b[4];}) to the unaligned PIF address; source loads are aligned lw. `*(U4*)dst = *(U4*)&buf[i]` with u8 buf gives lwl/lwr on the source; a u32 buf[3] with bp=(u8*)buf, or a union {s32 w; U4 u;} temp, gets the swl/swr stores but scores 5109-5284 under -O2, and the frame is 0x20-0x28 instead of 0x18 (target: 12-byte buf at sp+8, arg0 spilled at 0x18). Next step: force the 12-byte buffer to be the lowest local (declare it first, or as the only local) and then fix the global address order (target loads __osEepPifRam first, then D_8012CE91+0xF).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797332144.71767,
+  "score_before": 7837,
+  "score_after": 7732,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8088d43be7b3337cf6e26dcfc8dbe7a63d8401f43f8a200b51a36e946b8441a"
+ },
+ {
+  "function": "func_800B4168",
+  "text": "Not matched. This session: the saved -O1 C compiled to 7837 (its own profile; saved best 7393), and the -O2 -mips2 source gave 2919 (32.1%). Target frame 0x18 with the 12-byte buf at sp+8; both compiles use frame 0x20 with buf at sp+4, so the stack layout is the first thing to fix. Next step: force buf to sp+8 with an 8-byte pad declared before it, then compare the swl/swr copy base (target shares D_8012CE91+0xF with the 0xFE store).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797333570.021069,
+  "score_before": 7732,
+  "score_after": 7732,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8088d43be7b3337cf6e26dcfc8dbe7a63d8401f43f8a200b51a36e946b8441a"
+ },
+ {
+  "function": "func_800B4168",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (released unworked at low effort). Current C is a gcc-2.7.2 machine draft; the closer -O2 attempt (2919) under IDO is the better start. Next step: start from that closer attempt and check the EEPROM/PIF command-buffer layout (sp8..spB, sp10) before any compile.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797413618.225977,
+  "score_before": 5815,
+  "score_after": 5815
+ },
+ {
+  "function": "func_800B4168",
+  "text": "Not matched. Under ido-5.3 -O2 -mips2 the p=buf+1 form scored 2634 (best of three: pad form 2919, buf-only with direct global writes 3366). Target frame is 0x18 with buf at sp+8 and loop end at sp+0x10, arg0 spilled at 0x18(sp); ours is 0x20 in every variant, so the local layout is the first thing to fix. The compile_and_diff under the function's own -O1 profile scored 7801 (saved best 7393). Next step: use a single 12-byte buf local with no separate scalar temporaries (read c straight into the store) to try to reach frame 0x18.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797414604.933763,
+  "score_before": 7732,
+  "score_after": 7732,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8088d43be7b3337cf6e26dcfc8dbe7a63d8401f43f8a200b51a36e946b8441a"
+ },
+ {
+  "function": "func_800B4168",
+  "text": "Not matched. Tried: `p = buf + 1` source under -O2 -mips1 scored 2634; under the function's own -O1 profile the same source scored 7801 (saved best 7393 stays). Tried the buf-copy restructuring (three 4-byte copies to d+3, d+7, d+0xB): identical output to the 7801 source, so the copy shape is not what changes the frame. Target frame is 0x18 with buf at sp+8, arg0 at 0x18(sp), and a bnez loop ending at sp+0x10; ours is 0x20 in every variant. Next step: build the frame from a 0x18 local layout by declaring `u8 buf[8]` plus a separate s32 end pointer, or check whether `arg0` needs to be a parameter spilled at 0x18(sp) before any further edits.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797415563.240568,
+  "score_before": 7732,
+  "score_after": 7732,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8088d43be7b3337cf6e26dcfc8dbe7a63d8401f43f8a200b51a36e946b8441a"
+ },
+ {
+  "function": "func_800B4168",
+  "text": "Rewrote unsafe builtin memcpy draft into explicit unaligned word transfers to output D_8012CE91+3/+7/+11 and zero bytes; score improved 7393 to 6202 but still large divergence. Target prologue requires storing s8 arg0 at sp+0x18 and base frame 0x18; loop uses pointers initialized sp+8 and sp+0x10, increments a2 before storing t1 at 3(a2), with a1 increment and bnez delay-slot store. Current C gets 0x18 frame but extra arg sign-extension and spills arg1; output globals are incorrectly modeled by D_8012CE91 symbol plus offsets as compiler emits relocations from that byte datum, while target uses base address 0x8012CE90 (__osEepPifRam) then address increments. Next step: declare a proper byte array/global base at __osEepPifRam and express all destination accesses from it; inspect target end sequence and align stack locals to 8..0x10.",
+  "by": "api-route-llm-3",
+  "created_at": 1797441412.338584,
+  "score_before": 7732,
+  "score_after": 6202,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8088d43be7b3337cf6e26dcfc8dbe7a63d8401f43f8a200b51a36e946b8441a"
+ },
+ {
+  "function": "func_800B4168",
+  "text": "Releasing: my fresh drafts are far off (8055 and 7855) and the next change is a structural rewrite that I did not get to. Saved best 6202 stays (the earlier agent's C). Fresh draft with `u8 buf[12]`, `p = buf`, `end = buf + 8` and the loop `do { c = *arg1++; p++; p[3] = c; } while ((u32)p < (u32)end);` gives addiu $tN,$sp,0xc for every byte store. The target does not take buf's address: it writes buf[0..3] as direct `sb ..., 8($sp)` stores, and only the loop uses `addiu $a2,$sp,8` as the pointer. Target facts: frame 0x18; buf at sp+8..sp+0x13 (12 bytes, read back as lw at 8, 0xC, 0x10); loop end sp+0x10; stores to D_8012CE91 use one base `addiu $v0,$v0,%lo` with offsets +2,+1,+0, then swl/swr at +3 and +7, sb at +15, swl at +11. Next step: write buf[0..3] directly, keep the loop pointer as a separate local, and avoid `&buf` outside the loop. Check whether `s32 arg0` (spill at 0x18) matches.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797443022.234114,
+  "score_before": 6202,
+  "score_after": 6202,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8088d43be7b3337cf6e26dcfc8dbe7a63d8401f43f8a200b51a36e946b8441a"
+ },
+ {
+  "function": "func_800B4168",
+  "text": "Stalled after several shapes. Best remains saved 6202 (scalar sp8/sp9/spA/spB locals, 0x18 frame). Buf-array + byte loop (p=buf, p[3]=c) scored 7210; buf+1 variant 7801/7210. Target copies 8 bytes via unaligned swl/swr pairs at D_8012CE91+3/+7/+0xB from sp+8..sp+0x13. Untested: keep saved-best shape and compare the frame with try_local_repairs.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797455637.938322,
+  "score_before": 6202,
+  "score_after": 6202,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8088d43be7b3337cf6e26dcfc8dbe7a63d8401f43f8a200b51a36e946b8441a"
+ },
+ {
+  "function": "func_800B4168",
+  "text": "Tried 2 more shapes this session, both worse than saved best 6202: (a) buf[12] array with p=buf, p[0..3] stores, loop `do{c=*arg1++;p++;*(p+3)=c;}while((u32)p<(u32)(buf+8))` scored 8825, IDO spills p to 8($sp) and reloads it per byte; (b) same with buf+0 and addiu per byte, scored 8295. Target facts: arg0 is spilled to 0x18($sp) at entry (sw $a0,0x18($sp) before the buffer stores); buf occupies sp+8..sp+0x13; the loop pointer a2 starts at sp+8, is pre-incremented, and stores at a2+3 with end test sltu against sp+0x10; the 8-byte copy uses lw/swl/swr pairs from sp+8,+0xC,+0x10 into D_8012CE91 offsets 3,7,0xB. Next step: keep the saved-best 0x18-frame shape, and try a loop whose pointer is an s8/u8 local so IDO keeps it in a register (a2) rather than spilling; or try the -O2 profile suggested in the handoff.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797460420.135022,
+  "score_before": 6202,
+  "score_after": 6202,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8088d43be7b3337cf6e26dcfc8dbe7a63d8401f43f8a200b51a36e946b8441a"
+ },
+ {
+  "function": "func_800B4168",
+  "text": "Profile probe: this saved C scores 4235 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 6202 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797576662.010284,
+  "score_before": 6202,
+  "score_after": 4235
+ },
+ {
+  "function": "func_800B4168",
+  "text": "Not matched. Best under own profile remains saved 5376. This session's four compiles (ido-5.3 -O1 mips1): 7685, 7801, 7210, 7210 (p[3] variant, no change). Under -O2 mips1 the handoff sp8-array source scored 4270, still wrong layout (compiler emits extra lui/addiu for D_8012CE91 and spills p). Target facts: frame 0x18; buf at sp+8..sp+0x13; loop ends at sp+0x10 with stores at 3(a2) after a2++; arg0 saved to 0x18($sp); __osEepPifRam+0x3C word=1 first; D_8012CE91 base computed once in $v0 and reused for all stores. Next step: the compiler keeps re-materialising &D_8012CE91 and buf addresses, so try a source where D_8012CE91 is written through one pointer local assigned once (s8 *dst = (s8*)&D_8012CE91 declared after the loop) and where buf is written through indexed stores buf[0..3] in the order target uses (sb t8 8, t9 9, t0 0xa, a0 0xb), then the loop.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797576749.364107,
+  "score_before": 6202,
+  "score_after": 6202,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8088d43be7b3337cf6e26dcfc8dbe7a63d8401f43f8a200b51a36e946b8441a"
+ },
+ {
+  "function": "func_800B4168",
+  "text": "Profile probe: this saved C scores 4410 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 5376 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797642074.766471,
+  "score_before": 5376,
+  "score_after": 4410
+ },
+ {
+  "function": "func_800B4168",
+  "text": "Still unmatched. Tried this session: (a) handoff C with corrected loop (p=buf, p++, *(p+3)=c, while p<buf+8) under -O1 mips1: 7837; (b) same under -O2 mips1: 3651; (c) plus unused u32 pad[2] before buf under -O2 mips1: 3653 (no help). Target frame is 0x18 with buf at sp+8..sp+0x13 (sb stores at 8,9,0xa,0xb; loop stores at 3(a2) for a2=sp+9..sp+0x10); the copy is lw sp+8 / sp+12 / sp+16 into swl/swr at d+3, d+7, d+0xB; arg0 saved at 0x18(sp). Our -O2 builds place buf at sp+0 and a 0x20 frame, so the buf offset is the main gap. Next step: find a local layout that puts a 12-byte buf at sp+8 with a 0x18 frame (e.g. a struct/array local declared before buf whose size fills 8 bytes and is actually used), then re-check the copy.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797642165.918466,
+  "score_before": 6202,
+  "score_after": 6202,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8088d43be7b3337cf6e26dcfc8dbe7a63d8401f43f8a200b51a36e946b8441a"
+ },
+ {
+  "function": "func_800B4168",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still unmatched. This session: (a) handoff C with corrected loop (p=buf; do{c=*arg1++; p++; *(p+3)=c;} while(p<buf+8)) under -O2 -mips2: 2919 (same as -mips1 2919); (b) same loop with direct &D_8012CE91 indexing and no d/p/end/c locals under -O2 -mips1: 3966, worse. Locals (d,p,end,c) push the frame to 0x20 and move buf to sp+4; target frame is 0x18 with buf at sp+8 and the copy reads it through a pointer (addiu t2,sp,8; lw at,(t2)). Target also writes __osEepPifRam=0 via lui $at after the loop. Next step: try fewer locals so the frame becomes 0x18 (e.g. only buf plus one pointer), and check that the copy loads come from a pointer alias of buf rather than buf[] indexing.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797642230.603606,
+  "score_before": 4801,
+  "score_after": 4801
+ },
+ {
+  "function": "func_800B4168",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still unmatched. This session under ido-5.3 -O2 -mips2: (a) the saved closer C (locals d,p,end,c; buf[12]) scores 2634 (38.7%). Target frame is 0x18 with buf at sp+8 and the loop starts at `addiu $a2,$sp,8`, ends at sp+0x10. (b) Dropping d/end and using p=buf with `while (p < buf+8)` and direct &D_8012CE91 indexing scored 3685, worse. Target computes lui of __osEepPifRam once into $a3 (used for the `sw ...,0x3c` store), and a separate `lui $at,%hi(__osEepPifRam)` for the later `sb $zero` store, so the two globals are addressed via separate temps. Next step: keep the 2634 C and try to reproduce the two separate lui's for __osEepPifRam by splitting the global address into two pointer expressions; the register/operand rows are downstream of that.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797643111.394459,
+  "score_before": 4801,
+  "score_after": 4801
+ },
+ {
+  "function": "func_800B4168",
+  "text": "Tried two rewrites; neither beat the saved best (4801). The current C in the claim is a repair artifact. Target (0x18 frame): stores 10,1,5,arg0 to sp+8..sp+0xB, then copies 8 bytes from arg1 to sp+0xC..0x13 via a loop with the store in the branch delay slot, then clears __osEepPifRam and D_8012CE91[0..2], then assembles the struct at sp+8 into D_8012CE91 with swl/swr. Rewrite with a u8 buf[12] plus for-loop scored 6120 (worse). Next step: write the struct copy as explicit swl/swr-shaped stores from a 12-byte local, keeping the arg0 store at sp+0xB (not sp+0x18), and match the single `addiu $a3` base for both __osEepPifRam writes.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797698583.629111,
+  "score_before": 6202,
+  "score_after": 4801,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8088d43be7b3337cf6e26dcfc8dbe7a63d8401f43f8a200b51a36e946b8441a"
+ },
+ {
+  "function": "func_800B4168",
+  "text": "Released on purpose: the draft (rev 7696aef3e08363e7c24e, score 7210) is structurally off from the target, so more compiles of it won't get closer. Saved best 4801 stays. Target structure (from asm, frame 0x18): arg0 spills to 0x18($sp); buf = sp+8 (12 bytes), buf[0..3] = 10,1,5,arg0; the loop keeps its pointer in $a2 (starts sp+8), pre-increments, stores arg1[i] at 3($a2), bound sp+0x10. The clear writes __osEepPifRam=0 and D[0..2]=0. The buf words are then copied to D+3, D+7, D+11 with swl/swr, and D+15=0xFE. Next step: from saved best 4801, make the loop pointer a `register u8 *p` and keep arg0 as s32 so it spills to 0x18; then check the 's' rows before registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797701529.681502,
+  "score_before": 4801,
+  "score_after": 4801,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8088d43be7b3337cf6e26dcfc8dbe7a63d8401f43f8a200b51a36e946b8441a"
+ },
+ {
+  "function": "func_800B4168",
+  "text": "Tried the -O2-derived buf[] C (2634 under -O2) under own -O1 profile: scored 6797, worse than saved 4801. The buf[] version spills each byte to a separate stack slot and loses the target's compact `sb $t8,8($sp)`-style layout. Saved best (4801, permuter) remains the start. Next step: start from the saved 4801 C and only change the unaligned swl/swr tail (`*(u32 *)` stores at d+3/d+7/d+11) to see whether the byte-loop prologue is the source of the remaining diff.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797702616.963179,
+  "score_before": 4801,
+  "score_after": 4801,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8088d43be7b3337cf6e26dcfc8dbe7a63d8401f43f8a200b51a36e946b8441a"
+ },
+ {
+  "function": "func_800B4168",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 4576 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 9181 under its own settings (the saved C: 4801); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797727579.489491,
+  "score_before": 4801,
+  "score_after": 4576
+ },
+ {
+  "function": "func_800B4168",
+  "text": "Not matched. Saved best 4792 under own -O1 -mips1 profile (permuter C); -O2 variant of it scores 4430, still not exact. Fresh rewrites with a `u8 buf[12]` local (buf at sp+8, loop `do{c=*arg1++;p++;*(p+3)=c;}while(p<buf+8)`, tail as u32 stores at D+3/D+7/D+11, 0xFE at D+15) scored 7260 and 8525: the compiler spills p to the stack and rebuilds sp+0xc addresses per statement. Target frame is 0x18 with buf at sp+8..0x13, arg0 stored straight to sp+0xB, loop bound in v0=sp+0x10. Next step: start from the saved 4792 C, not the buf[] rewrite; try local-scoped `register`-style temps for the buf pointer, or try_local_repairs on the register rows (permute declaration order of the byte temps).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797727646.402735,
+  "score_before": 4801,
+  "score_after": 4792,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8088d43be7b3337cf6e26dcfc8dbe7a63d8401f43f8a200b51a36e946b8441a"
+ },
+ {
+  "function": "func_800B4168",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best source so far scores 2584 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: the 2634 structure (u32 d, buf[12] header bytes, loop p=buf+1 end=buf+8 with *(p+2), __osEepPifRam=1 at +0x3C first) with zero stores reversed (D+2, D+1, D+0) and tail as u32 copies at d+3, d+7, d+0xB, 0xFE at d+0xF last. Not matched. Tried: loop pointer starting at buf with *(p+3) store (4320, worse); buf as u32 buf[3] with u8 alias (2584, unchanged). Frame is still 0x20 vs target 0x18, buf at sp+4 vs target sp+8. Next step: fix the frame size and buf offset (add a pad local to shift buf to sp+8; type the 0xFE store as u8 so it is not -2) before more store-order tweaks.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797728611.313962,
+  "score_before": 4787,
+  "score_after": 4787
+ },
+ {
+  "function": "func_800B4168",
+  "text": "Not matched. Under ido-5.3 -O2 -mips2 (the neighbours' level) the best is score 2569 (buf[16] variant) / 2584 (buf[12]); under the function's own -O1 profile my latest rewrite scored 8730, so the saved best 4787 stays the own-profile start. Target frame is 0x18 with buf at sp+8 and a0 spilled at 0x18; my drafts put buf at sp+0..5 with frame 0x20. Adding s32 pad[2] before or after buf does not move buf to sp+8 (frame grows to 0x28). Fixed: `*(u8 *)(d+0xF) = 0xFE` gives the target's `addiu $t5,$zero,0xfe` (a signed s8 constant gives -2). Tail copies match structurally (swl/swr pairs at d+3, d+7, d+0xB). Remaining at -O2: the target re-materialises &__osEepPifRam with a fresh `lui $at` for the final `sb $zero` (%lo form), but my compile CSEs it into the register from the 0x3C store (`sw` via lui+addiu pointer).\nNext step: at -O2, find a source form that keeps the 0x3C store as a pointer (lui+addiu) while the zero store stays a direct %lo symbol access (try writing `__osEepPifRam = 0` before the d-address line, or a separate u8 pointer for the 0x3C store), then fix the stack offsets so buf sits at sp+8.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797729586.06329,
+  "score_before": 4792,
+  "score_after": 4792,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8088d43be7b3337cf6e26dcfc8dbe7a63d8401f43f8a200b51a36e946b8441a"
+ },
+ {
+  "function": "func_800B4168",
+  "text": "Under the function's own profile (ido-5.3 -O1), a new best of 3701 came from: buf[12] local (sp+8 target), `register u8 *p; register u8 c; register u8 *d;` (no q, no extra locals), `*(s32*)((u8*)&__osEepPifRam+0x3C)=1` first, header bytes via buf[0..3], loop `p=buf; do{c=*arg1++; p++; *(p+3)=c;} while(p<buf+8);`, then `__osEepPifRam=0; d[2]=d[1]=d[0]=0;`, copies via *(u32*) at d+3, d+7, then d[0xF]=0xFE, then the d+0xB copy last. Remaining diff: buf lands at sp+0xC instead of sp+8 (frame 0x18 is right with buf[12]; buf[16] makes frame 0x20 and buf at 0x10, worse at 3837). Also the 0x3C store uses lui/addiu of &__osEepPifRam as a pointer in target ($a3), but my version folds it into a $t7 pointer; the sb zero uses %lo symbol directly.\nNext step: find what pushes buf to sp+0xC (try buf declared as u32 buf[3] for the header/copy, or put the 0x3C store after the header bytes) and keep the register-declared p/c/d.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797730550.745976,
+  "score_before": 4792,
+  "score_after": 3701,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8088d43be7b3337cf6e26dcfc8dbe7a63d8401f43f8a200b51a36e946b8441a"
+ },
+ {
+  "function": "func_800B4168",
+  "text": "Not matched. Frame is 0x18 (buf at sp+8, arg0 home at sp+0x18). buf[16] or buf[12] local layouts give frame 0x20 and worse scores; the u32 buf32[4] + u8* alias variant scored 5876 (frame 0x20 plus extra spills). Best remains the saved 3701 (buf[12] variant, -O1). Under -O2 the notes' buf[16] variant scored 2569. Next step: find a local layout that yields a 0x18 frame with buf at sp+8 (e.g. only buf[16] plus no other stack locals, or a 16-byte array declared after the scalars); keep the 0x3C store as a pointer-based store.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797731500.637613,
+  "score_before": 3701,
+  "score_after": 3701,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8088d43be7b3337cf6e26dcfc8dbe7a63d8401f43f8a200b51a36e946b8441a"
+ },
+ {
+  "function": "func_800B4168",
+  "text": "Not matched. Under -O1 (own profile) best stays 3701: the target's frame is 0x18 with buf at sp+8 and arg0 stored to 0x18(sp) (caller slot); candidate puts buf at sp+0xc and spills nothing. Under -O2 -mips2 the 2569 variant has the right shape (lui/addiu of __osEepPifRam, sb zero to D_8012CE91 via lui $at) but the frame is 0x20 and the 0xFE/ swl/swr copy order differs; target copies d+3/d+7/d+0xB via swl/swr from buf with buf at sp+8 and the 0xFE store after the copy, which the -O2 variant does before.\nNext step: at -O2, shrink buf to exactly 8 bytes plus a separate 4-byte header so the frame is 0x18 and buf lands at sp+8; then move the `*(u8*)(d+0xF)=0xFE` store after the three word copies.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797732447.041228,
+  "score_before": 3701,
+  "score_after": 3701,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8088d43be7b3337cf6e26dcfc8dbe7a63d8401f43f8a200b51a36e946b8441a"
+ },
+ {
+  "function": "func_800B4168",
+  "text": "No match. Adding `s32 pad[2]` before `u8 buf[12]` scores 3842, worse than the saved best 3701, and gives a 0x20 frame instead of 0x18. The target's buffer sits at sp+8..0x13 with frame 0x18, and `addiu $a2,$sp,8` / `addiu $v0,$sp,0x10` bound the copy loop (buf+8 end). Same frame-placement blocker as func_800B4584 (its sibling: same Pif buffer and copy). Next step: solve the frame layout once for both functions (try a `u8 buf[8]` + 4-byte tail, or a struct with 8 bytes of leading padding that is not a pad array), then fix the `lui $a3` base register and the `addiu $t9,$zero` constant order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797759823.842778,
+  "score_before": 3701,
+  "score_after": 3701,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8088d43be7b3337cf6e26dcfc8dbe7a63d8401f43f8a200b51a36e946b8441a"
+ },
+ {
+  "function": "func_800B4168",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Tried the recorded closer C (buf[16], p/end loop, u32 copies) under ido-5.3 -O2 -mips1: 2719; under -O2 -mips2: 2569 (matches the recorded score). Both put the frame at 0x20 where target is 0x18, and the target's struct copy uses lw/swl/swr (unaligned word copies from sp+8 into D_8012CE91+3/+7/+0xB), with `addiu $t2,$sp,8` as the base for all three, and the 0xFE store uses `addiu $t5,$zero,0xfe` before the final sb. Own-profile best (3701) remains. Next step: make the buf a 12-byte array (sp+8..sp+0x13 range) so the frame shrinks to 0x18, and write the three copies as `*(u32 *)(d+3)` from `buf+0`, `buf+4`, `buf+8` in that order so the swl/swr pairs come out in target order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797763555.149929,
+  "score_before": 3701,
+  "score_after": 3701
+ },
+ {
+  "function": "func_800B4168",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under -O2 -mips1 (try_compiler) the closest C scores 3685 (14%). Target's buf sits at sp+8 (writes 0x8..0xb before the loop, arg0 saved at 0x18(sp), 0x3c store first); ours places buf at sp+0xc with a different frame, so the sp offsets and the first ~10 register rows differ. Next step: force the buffer to sp+8 (e.g. a u32 array of three words plus byte view) and re-check the store order before the EEPROM-table writes.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797764518.639244,
+  "score_before": 3701,
+  "score_after": 3701
+ },
+ {
+  "function": "func_800B4168",
+  "text": "Not matched after 4 compiles this session with no improvement over 3501 (own profile ido-5.3 -O1). Blocker: target places buf at sp+8 (frame 0x18, sb 10/1/5/arg0 at 8..0xb), my candidate always places buf at sp+0xc. Adding `s32 pad[2]` before buf shifts the frame to 0x20 and scores 3642; u32 buf[3] with ((u8*)buf) indexing scored 6670. Under -O2 -mips2 the buf[12] source scores 3685; buf[16] scores 2569 (frame 0x20). Also target spills arg0 (`sw $a0,0x18($sp)`) which no variant reproduces.\nNext step: find a local declaration order / type that makes IDO put a 12-byte buf at sp+8 with frame 0x18 (e.g. buf as the only local and the arg0 copy kept as a separate s32 that IDO spills to the caller slot), then fix the d-store order (target: sb zero to d+2,d+1,d+0; lw buf0/swl/swr; lw buf4/swl/swr; sb 0xFE at d+0xF; lw buf8/swl/swr).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797785536.200804,
+  "score_before": 3701,
+  "score_after": 3501,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8088d43be7b3337cf6e26dcfc8dbe7a63d8401f43f8a200b51a36e946b8441a"
+ },
+ {
+  "function": "func_800B4168",
+  "text": "Not matched after 6 compiles this session. Best under own -O1 profile stays 3501 (saved_best). The 3701 candidate (rev 29a63972386a66ad9448) has no frame setup in the first rows; target needs addiu sp,-0x18, buf at sp+8 (12 bytes, read via lw at 8/4/0 offsets), arg0 spilled to 0x18(sp), then the 0xFE store to d+0xF after the two word copies. Tried: moving d[0xF]=0xFE before the buf[8] copy (3701, worse order). try_local_repairs compare families (offset_store_order_descending, raw_store_width, deref_postinc_split) gave no improvement.\nreordered d[0xF]=0xFE store and register-only changes via try_local_repairs compare\nno improvement; all variants 3701 or worse",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797786480.746876,
+  "score_before": 3501,
+  "score_after": 3501,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8088d43be7b3337cf6e26dcfc8dbe7a63d8401f43f8a200b51a36e946b8441a"
+ },
+ {
+  "function": "func_800B4168",
+  "text": "Not matched (best 3501, saved candidate f97ba53). Target frame is 0x18 with buf at sp+8 (buf bytes sp+8..0x13), arg0 stored to 0x18(sp), and the 0x3C store uses a3 = &__osEepPifRam via lui/addiu before the loop. Tried this session: taking &arg0 to force a home-slot spill gave 4391 (frame 0x20, worse). Next step: find a local layout that places buf at sp+8 with frame 0x18 (e.g. buf[12] as the only local plus a separate s32 copy of arg0), then reorder the post-loop stores to match target (sb zero x3, lw/swl/swr at d+3 and d+7, sb 0xFE at d+0xF, then lw buf8/swl/swr).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797787410.0349178,
+  "score_before": 3501,
+  "score_after": 3501,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8088d43be7b3337cf6e26dcfc8dbe7a63d8401f43f8a200b51a36e946b8441a"
+ },
+ {
+  "function": "func_800B4168",
+  "text": "Not matched. Best under own -O1 profile: 3496 (saved best, buf[8] version). Tried buf[12], buf[8], and buf[8] with a leading s32 pad: none put the array at sp+8 with frame 0x18. Target puts buf at sp+8 and spills arg0 to 0x18(sp) (caller home slot); candidates put buf at sp+0xc/0x10 and never spill arg0. Untested next step: make arg0 address-taken (e.g. pass &arg0 to an opaque use) to force the 0x18(sp) spill, then recheck buf offset.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797879350.651136,
+  "score_before": 3501,
+  "score_after": 3496,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8088d43be7b3337cf6e26dcfc8dbe7a63d8401f43f8a200b51a36e946b8441a"
+ },
+ {
+  "function": "func_800B4168",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Prior best 3496 (buf[8] version) under the own -O1 profile. Target puts buf at sp+8 and spills arg0 to 0x18(sp); candidates put buf at sp+0xc/0x10 and never spill arg0. Next step: make arg0 address-taken (pass &arg0 to an opaque use) to force the spill.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797889134.817631,
+  "score_before": 3496,
+  "score_after": 3496
+ },
+ {
+  "function": "func_800B4168",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Saved best under the function's own profile is 3496 (97 attempts). Under -O2 -mips2 the saved C scores 2569. Target has a 0x18 frame with the 12-byte struct at sp+8 and sw $a0 at 0x18(sp); the existing C does not reproduce that layout. Next step: try a struct local `struct { s32 a; u8 b[8]; } buf` in place of u8 buf[8] to force the sp+8 placement, compiled at -O2 -mips2.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797890125.084592,
+  "score_before": 3496,
+  "score_after": 3496
+ },
+ {
+  "function": "func_800B4168",
+  "text": "Compiled current C once: score 3496 (18.6%), worse than the saved closer 2569 under -O2 -mips2. Target frame 0x18 with $a3 holding __osEepPifRam; candidate has frame 0x18 but puts the base in $t7 and uses per-byte stores with addiu $t9,$sp,0x10 repeated. Next step: restore the saved 2569 C under -O2 -mips2, then reshape the buf copy loop so the stores use a single buf pointer.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797895245.47744,
+  "score_before": 3496,
+  "score_after": 3496,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8088d43be7b3337cf6e26dcfc8dbe7a63d8401f43f8a200b51a36e946b8441a"
+ },
+ {
+  "function": "func_800B4168",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-5-5-3: no match. Own-profile (-O1) best stays 3496. Under try_compiler -O2 -mips2 (not own profile): the `u8 buf[8]` + `p=buf+1; end=buf+8; *(p+2)=c` source gives frame 0x18 (matches target) and score 2816, but buf sits at sp+0 where the target has it at sp+8 (sb constants at 8..0xB), and the struct copy uses sp-relative lw/swl/swr with a2=sp+8. The `p=buf; *(p+3)` form (the saved best's loop) scores 3545 under -O2 with a 0x18 frame and a different buf layout. Next step: keep buf[8] but add a leading `u8 pad[8];` (or s32 pad) before it so buf lands at sp+8 while the frame stays 0x18, then re-judge the struct copy as swl/swr.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797896304.379792,
+  "score_before": 3496,
+  "score_after": 3496
  }
 ]
