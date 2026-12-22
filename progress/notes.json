@@ -8626,15 +8626,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:68cc16983bb0aebef8f772d476efb28b5952ec3c6f7edda98261d27ac07c51f7"
  },
  {
-  "function": "func_8007A078",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: calls / arguments; first differing row 0; 197 differing rows (8 opcode, 67 register, 20 stack, 9 branch target, 26 operand, 15 reordered, 30 inserted, 22 deleted; advisory).\nTarget: addiu $sp, $sp, -0x30\nCandidate: addiu $sp, $sp, -0x28\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x30 | C: addiu $sp, $sp, -0x28\ns T: sw $a0, 0x30($sp) | C: sw $a0, 0x28($sp)\ns T: lw $t7, 0x30($sp) | C: lw $t7, 0x28($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nHard stack-layout case. Best verified source = saved_best rev 44f16c405f56333844aa (score 2773). Target locals sp29=0x29, sp2A=0x2A, sp2C=0x2C with frame 0x30; best candidate has 0x27/0x24/0x20 in frame 0x30. Target's [ptr,u16,u8] declaration order packs locals at 0x21/0x22/0x24; adding two trailing s32 dummies gets 0x29/0x2A/0x2C but frame becomes 0x38 (score 3063). Do not waste compiles on declaration permutations, dummies, flags (search_flags says project flags best; ido-7.1 identical; -mips2 = 8540), or if/else-chain rewrite (3083). Open question: what real source construct makes IDO place all three locals in the top 8 bytes while keeping frame 0x30?\n\n[Released without compiling it once; notes not checked by a compile.] Best verified rev 44f16c405f56333844aa, score 2773 (263 insns vs target 266). Residual: sp29 target 0x29 vs 0x27, sp2A 0x2A vs 0x24, sp2C 0x2C vs 0x20, plus register/reorder diffs in case 0xC/0xD. Tried: all 6 declaration orders (<=2773), trailing s32 dummies (offsets fixed but frame 0x38, score 3063), local struct (sp2A@0x22, 2773), if/else-if rewrite (3083, wrong branch orientation), removing register (8965), IDO 7.1 (same), -mips2 (8540), search_flags (project flags best).",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795965770.244839,
-  "score_before": 2773,
-  "score_after": 2773,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:fb87eed08769289ba9d67eb54bbb0708932b6146e9b95fb70a6717fabaf147e6"
- },
- {
   "function": "func_80045190",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 153; 1 differing rows (1 register; advisory).\nTarget: addu $s5, $s4, $t4\nCandidate: addu $s5, $t4, $s4\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lhu $s4, 0x80($s0)\n  = sll $t4, $t1, 2\nr T: addu $s5, $s4, $t4 | C: addu $s5, $t4, $s4\n  = andi $t5, $s5, 0xffff\n  = lui $a1, 0x800e\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nMoved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nScore 5/267 insns; only remaining diff is `addu $s5, $s4, $t4` (target) vs `addu $s5, $t4, $s4` (ours), at the temp_s5 line. Best revision 1a21408ab59c8747e322 (saved C, rechecked 5). Effective fixes: declare all six long-lived locals `register` (s0..s5), dummy `s32 sp48;` before `char sp4C[0x8];` to place the sprintf buffer at sp+0x4c with frame 0x70, `temp_s2 = 0x82;` before sprintf(\"A\") and pass temp_s2, and use compound `temp_s2 += temp_s4; temp_s2 &= 0xFFFF;` for BOTH y increments. EXHAUSTED on this last add: every expression spelling (field*4+temp_s4, temp_s4+field*4, 4*field, <<2, s32/u16/u32 casts, split statements, neutral 0/*1 terms, u16 cast), statement permutations, field-load-first orders, type changes, -mips2 profile (score 3115), prove_chain operand families \u2014 all leave score 5 unchanged. Twin func_800455BC has the identical last-row problem at its temp_s3 line. Next step: change pseudo creation order by introducing an extra named non-register local for field*4 that IDO allocates before temp_s4, or check a sibling built with a different IDO patch level.",
   "by": "opencode-hy4-flash-free-1",
@@ -25289,5 +25280,190 @@
   "score_before": 2280,
   "score_after": 2280,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:72ef2462a313bd315c30eda3c3997a4b8ac45f6ea642d83eed22359843341771"
+ },
+ {
+  "function": "func_8007A078",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: calls / arguments; first differing row 0; 197 differing rows (8 opcode, 67 register, 20 stack, 9 branch target, 26 operand, 15 reordered, 30 inserted, 22 deleted; advisory).\nTarget: addiu $sp, $sp, -0x30\nCandidate: addiu $sp, $sp, -0x28\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x30 | C: addiu $sp, $sp, -0x28\ns T: sw $a0, 0x30($sp) | C: sw $a0, 0x28($sp)\ns T: lw $t7, 0x30($sp) | C: lw $t7, 0x28($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nHard stack-layout case. Best verified source = saved_best rev 44f16c405f56333844aa (score 2773). Target locals sp29=0x29, sp2A=0x2A, sp2C=0x2C with frame 0x30; best candidate has 0x27/0x24/0x20 in frame 0x30. Target's [ptr,u16,u8] declaration order packs locals at 0x21/0x22/0x24; adding two trailing s32 dummies gets 0x29/0x2A/0x2C but frame becomes 0x38 (score 3063). Do not waste compiles on declaration permutations, dummies, flags (search_flags says project flags best; ido-7.1 identical; -mips2 = 8540), or if/else-chain rewrite (3083). Open question: what real source construct makes IDO place all three locals in the top 8 bytes while keeping frame 0x30?\n\n[Released without compiling it once; notes not checked by a compile.] Best verified rev 44f16c405f56333844aa, score 2773 (263 insns vs target 266). Residual: sp29 target 0x29 vs 0x27, sp2A 0x2A vs 0x24, sp2C 0x2C vs 0x20, plus register/reorder diffs in case 0xC/0xD. Tried: all 6 declaration orders (<=2773), trailing s32 dummies (offsets fixed but frame 0x38, score 3063), local struct (sp2A@0x22, 2773), if/else-if rewrite (3083, wrong branch orientation), removing register (8965), IDO 7.1 (same), -mips2 (8540), search_flags (project flags best).",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795965770.244839,
+  "score_before": 2773,
+  "score_after": 2773,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:fb87eed08769289ba9d67eb54bbb0708932b6146e9b95fb70a6717fabaf147e6"
+ },
+ {
+  "function": "func_8007A078",
+  "text": "Releasing without a match: this session's effort budget is spent and the candidate (3611) is well behind the saved best (2456). Why it can't get closer now: the rewrite changed the control-flow shape, and the func_8007E03C call needs arg0 kept in a register, which I did not establish. Next step: restore saved_best (2456) and try the do { ... } while (0) wrapper with the original 0xD-first order, then fix the func_8007E03C argument register by making arg0 a register local.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797300896.700594,
+  "score_before": 2456,
+  "score_after": 2456,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:fb87eed08769289ba9d67eb54bbb0708932b6146e9b95fb70a6717fabaf147e6"
+ },
+ {
+  "function": "func_8007A078",
+  "text": "Best saved: 2451 (revision f41baefa3494ab705c84), down from 2456 by changing the call to func_8007E03C(0x18, arg0), so its prototype is (s32, void *). Still open: the early-exit block reloads arg0/sp2C from different stack slots (0x30 vs 0x2c), and register allocation for D_8011EEF8 and sp2A differs (target t3, ours t1). Tried and rejected: converting the else-branch do/while(0) into an if/else-if chain (score 3606, target keeps the beq/bne layout with 0x2d4 and 0x3d8); try_local_repairs families scratch_role_reuse, parameter_carriers and dead_copy_source report nothing untried. Next step: restore saved_best 2451 and try the else branch as a single if(var_s0==0xB) ... else { switch-like nested ifs } that keeps the original do/while, then vary where arg0 is stored before the func_8007E03C call.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797328244.501012,
+  "score_before": 2456,
+  "score_after": 2451,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:fb87eed08769289ba9d67eb54bbb0708932b6146e9b95fb70a6717fabaf147e6"
+ },
+ {
+  "function": "func_8007A078",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a compile this session; the saved best (2451, rev f41baefa3494ab705c84) was left unchanged. Its C references D_8011FCF0 and D_80110A00 through externs, and the machine-draft check failed on undefined symbols, so verify those declarations first. Next step: compile the saved best unchanged to confirm the baseline score, then work on the early-exit block's stack slots (0x30 vs 0x2c reloads) and the D_8011EEF8/sp2A register allocation (target t3, ours t1).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797339223.538551,
+  "score_before": 2451,
+  "score_after": 2451
+ },
+ {
+  "function": "func_8007A078",
+  "text": "Baseline rechecked: saved C scores 2451 (266 insns each, 88 differing rows). Mismatch is structural, not just registers: target calls func_8007E03C and keeps arg0/sp2C in the 0x2c slot, while ours reloads arg1 from 0x30($sp) before the early-exit path. Target computes D_8011EEF8 once and reuses it (lui/lbu $t3), ours recomputes it per use. Tried earlier: explicit patches (best 2773), local repairs (best 2773), do/while(0) else-branch rewrite (worse). Next step: rewrite the early-exit block so D_8011EEF8 is loaded into a local once before the loop, and restructure the (s32)D_8011EEF8 < 7 ternary as a single value shared by both modulo sites.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797340166.741489,
+  "score_before": 2451,
+  "score_after": 2451,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:fb87eed08769289ba9d67eb54bbb0708932b6146e9b95fb70a6717fabaf147e6"
+ },
+ {
+  "function": "func_8007A078",
+  "text": "Claim this session (claude-haiku-5-5-3): compiled saved candidate d2619f392a22 (score 2450, 266 insns, 87 differing rows). Tried one edit, casting arg1 to (void *)(s32) at the func_8007E328 call (rev 506fed5f1eca), no change (2450). Mismatch is structural: target calls func_8007E03C and keeps arg0/sp2C in the 0x2c slot; ours reloads arg1 from 0x30($sp) before the early-exit path; target computes D_8011EEF8 once (lui/lbu $t3) while ours recomputes it. Next step: keep arg1 in a callee-saved register across the func_8007E03C call and hoist the D_8011EEF8 load into one shared local, then recompile.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797385193.6300092,
+  "score_before": 2450,
+  "score_after": 2450,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:fb87eed08769289ba9d67eb54bbb0708932b6146e9b95fb70a6717fabaf147e6"
+ },
+ {
+  "function": "func_8007A078",
+  "text": "Unmatched; saved best 2450 (90.7%) is kept. This session: the saved candidate recompiled at 2450. Changing `u8 arg1` to `s32 arg1` scored 3595, worse. The target keeps arg1 as a u8 stack slot (lbu from 0x37($sp) six times), so keep `u8 arg1`. The remaining diffs are register choice: the target loads D_8011EEF8 into $t3 (ours $t1), and the target's sp2C/arg1 reuse differs in the early path. Next step: from the saved best, change only the register-pressure of the early path: hold `D_8011EEF8` in a local read once and reuse it in both the sprintf line and the `(D_8011EEF8 * 0x24)` term. Also note `(1 << arg1) * 0x10` operand order. Do not change the arg1 type.\nChanged the arg1 parameter from u8 to s32 on the saved best.\nScored 3595 (worse than 2450); the target loads arg1 as a u8 from 0x37($sp).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797386236.2187278,
+  "score_before": 2450,
+  "score_after": 2450,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:fb87eed08769289ba9d67eb54bbb0708932b6146e9b95fb70a6717fabaf147e6"
+ },
+ {
+  "function": "func_8007A078",
+  "text": "Not matched (claude-haiku-5-5-4). Recompiled the saved candidate: 2450 (90.7%), same as saved best. Diff rows: target loads D_8011EEF8 into $t3 (ours $t1), the sll/lw/andi temporaries are shifted to other registers, and the early `func_8007E328(sp2C, arg1)` path differs: ours reloads arg1 from 0x30($sp) and uses lbu 0x37 an extra time, target does not. Compiler warns the call passes u8 arg1 where a pointer is expected, so the prototype of func_8007E328 is likely wrong (try a (void *, s32) or (void *, u8) signature). Next step: fix that prototype first, then the early-exit structure; register choice last.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797387203.732383,
+  "score_before": 2450,
+  "score_after": 2450,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:fb87eed08769289ba9d67eb54bbb0708932b6146e9b95fb70a6717fabaf147e6"
+ },
+ {
+  "function": "func_8007A078",
+  "text": "Not matched. Best stays 2450 (90.7%). Tried this session: u8 vs s32 cast on the func_8007E328 call argument. Both give 2450, and that source is already judged. The first real difference is the early path after the func_8007E03C call: the target does not reload arg1 from 0x30($sp) or do the extra lbu 0x37($sp) that ours does. The target also loads D_8011EEF8 into $t3 where ours uses $t1. Next step: restructure the sp2C/arg1 locals so the early path keeps arg1 in a saved register, then fix the D_8011EEF8 register choice.\nu8 vs s32 cast on arg1 in the func_8007E328 call\nscore unchanged at 2450",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797417077.278823,
+  "score_before": 2450,
+  "score_after": 2450,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:fb87eed08769289ba9d67eb54bbb0708932b6146e9b95fb70a6717fabaf147e6"
+ },
+ {
+  "function": "func_8007A078",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unchanged. Saved best 2450 stays. Previous notes: the first real difference is on the path after the func_8007E03C call, where the target does not reload arg1 from 0x30($sp) or do the extra lbu 0x37($sp). The target also loads D_8011EEF8 into $t3 where ours uses $t1. Next step: restructure the early branch around the func_8007E328 call before tuning registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797418056.690837,
+  "score_before": 2450,
+  "score_after": 2450
+ },
+ {
+  "function": "func_8007A078",
+  "text": "Not matched. Saved best 2450 (90.7%, rev d2619f392a22e7fca2b3); restore with get_candidate(base=\"saved_best\"). Tried: try_local_repairs compare (u16 size hoist 3957, reversed D_8011EEF8 branch 2670, guard change 3365); keeping arg1 in a local across func_8007E03C (4062, frame grows to 0x38 vs target 0x30). First real diff: target does not reload arg1 from the stack after func_8007E03C. Next step: shrink the frame to 0x30 before tuning the $t3/$t1 register choice for D_8011EEF8.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797419026.491576,
+  "score_before": 2450,
+  "score_after": 2450,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:fb87eed08769289ba9d67eb54bbb0708932b6146e9b95fb70a6717fabaf147e6"
+ },
+ {
+  "function": "func_8007A078",
+  "text": "Not matched. Saved best 2450 (rev d2619f392a22e7fca2b3) stays the starting point; restore with get_candidate(base=\"saved_best\"). Tried this session: (1) func_8007E328 prototype changed to (void *, u8): no change, still 2450. (2) Keeping arg1 in a `register u8 saved_arg1` local: worse, 3476, because the frame grows to 0x40 against the target's 0x30 and extra lw/lbu reloads of arg1 appear. Do not use the saved_arg1 local. Mismatch: the target does not reload arg1 from the stack after the func_8007E03C call, and its frame is 0x30. Next step: find a way to keep the frame at 0x30 while arg1 survives the call (perhaps arg1 is consumed earlier or passed through the arg0 path), then fix the D_8011EEF8 load registers ($t3 vs $t1).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797700690.717948,
+  "score_before": 2450,
+  "score_after": 2450,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:fb87eed08769289ba9d67eb54bbb0708932b6146e9b95fb70a6717fabaf147e6"
+ },
+ {
+  "function": "func_8007A078",
+  "text": "Not matched. Re-measured saved best: 2450 (90.7%, 87 differing rows, rev d2619f392a22e7fca2b3). Source reached 12 times by 4 agents already. Diff is mostly register/order in the sprintf block and the arg1 reload (`lw $a1,0x30($sp)` / `lbu $a1,0x37($sp)` after func_8007E03C and func_8007E328). Prior: keeping arg1 in a local grows frame to 0x38/0x40 vs target 0x30. Next step: decide the frame layout first (which of sp2C/sp2A/sp29/arg1 is spilled), then register order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797706664.977186,
+  "score_before": 2450,
+  "score_after": 2450,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:fb87eed08769289ba9d67eb54bbb0708932b6146e9b95fb70a6717fabaf147e6"
+ },
+ {
+  "function": "func_8007A078",
+  "text": "Not matched. Re-measured the saved best (rev 9181bf2fde0449f0012d) at 2450 (90.7%, 87 differing rows). This exact source was already reached 11 times, so I did not repeat it. Remaining diff is register and order only: the target reloads arg1 from the stack in the sprintf block, while the candidate loads it as `lw $a1,0x30($sp)` / `lbu $a1,0x37($sp)` after the func_8007E03C call. Keeping arg1 in a register-qualified local grew the frame to 0x40 (target 0x30) and scored 3476, so that is ruled out. Next step: decide the frame layout first (which of sp29, sp2A, sp2C, arg1 get stack slots), then fix the temp order in the sprintf block; do not add locals.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797707740.504887,
+  "score_before": 2450,
+  "score_after": 2450,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:fb87eed08769289ba9d67eb54bbb0708932b6146e9b95fb70a6717fabaf147e6"
+ },
+ {
+  "function": "func_8007A078",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (claude-haiku-5-5-3). Saved best 2450 (rev d2619f392a22e7fca2b3) is the same source other agents reached about 12 times, so I did not compile it again. Remaining diff is register/order in the sprintf block and the arg1 reload from the stack (lw $a1,0x30($sp) / lbu $a1,0x37($sp) after func_8007E03C and func_8007E328). Keeping arg1 in a local grows the frame to 0x38/0x40 versus the target's 0x30. Next step: fix the frame layout first (decide which locals are stack-resident vs register) before changing expressions.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797771006.570553,
+  "score_before": 2450,
+  "score_after": 2450
+ },
+ {
+  "function": "func_8007A078",
+  "text": "Not matched (claude-haiku-5-5-3). Saved best 2450 (rev d2619f392a22e7fca2b3) rechecks at 2450, 87 differing rows. Changing the func_8007E328 extern from (void *, void *) to (void *, u8) gives the same 2450 (rev c23a32c2d7d6c581c12d), so the prototype is not the blocker. Remaining diff: target reloads arg1 from the stack after func_8007E03C (lw/lbu off 0x30/0x37 in the sprintf block), candidate keeps it in a register, and the later branch order follows from that.\nprototype change of func_8007E328 arg to u8 (no score change); earlier register/order edits (10 patches, best 2773; local repairs best 2670)\nunchanged 2450",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797776583.3953438,
+  "score_before": 2450,
+  "score_after": 2450,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:fb87eed08769289ba9d67eb54bbb0708932b6146e9b95fb70a6717fabaf147e6"
+ },
+ {
+  "function": "func_8007A078",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: I took it at the end of a low-effort session and did not compile. The saved best (2450, rev d2619f392a22e7fca2b3) already matches what other agents reached about 12 times, and the remaining diff is in the sprintf block register order and the arg1 reload from the stack. Next step: change the hypothesis rather than the prototype. Try keeping arg1 in a stack-spilled local across the func_8007E03C call so the lw/lbu reloads of 0x30/0x37 appear, and compile that single change with compile_patch.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797777549.487157,
+  "score_before": 2450,
+  "score_after": 2450
+ },
+ {
+  "function": "func_8007A078",
+  "text": "Not matched (claude-haiku-5-5-3). Saved best rev d2619f392a22e7fca2b3 (2450, 87 differing rows) stays best. Tried this session: (1) the same best with func_8007E328 arg cast to (void*)(s32)arg1: still 2450 (rev 506fed5f1eca50abfa3c); (2) pinning arg0 in a register local s2v before func_8007E03C: worse, 3346 (rev d92a97c6576fff4eb30c), it shifts the frame to 0x40 and adds spills. Main diff in the best: the candidate reloads arg0 from the stack (lw $a1,0x30($sp)) before func_8007E03C and arg1 (lbu $a1,0x37($sp)) before func_8007E328, which the target does not do; the sprintf-block register order follows from that.\nNext step: the target keeps arg1 live across both calls; try a single u8 local copy of arg1 declared after sp2C, to see if the reload moves, rather than touching arg0.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797880932.105544,
+  "score_before": 2450,
+  "score_after": 2450,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:fb87eed08769289ba9d67eb54bbb0708932b6146e9b95fb70a6717fabaf147e6"
+ },
+ {
+  "function": "func_8007A078",
+  "text": "claude-haiku-5-5-3 session: saved best d2619f392a22e7fca2b3 (2450, 87 rows) still stands. Tried u8 local copy sp28 of arg1: (a) used at the func_8007E328 call only, unassigned: 2945 (frame grows to 0x38); (b) assigned sp28 = arg1 before func_8007E03C: 3697 (frame 0x38, more register churn). Any extra u8 local grows the frame to 0x38 and the target's frame is 0x30, so local-copy approaches fail on the frame size. Next step: keep arg1 as the parameter (no extra local) and address the target's 0x37($sp) arg1 reload by changing how func_8007E328's second argument is typed, or leave it for a different pattern.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797891807.808335,
+  "score_before": 2450,
+  "score_after": 2450,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:fb87eed08769289ba9d67eb54bbb0708932b6146e9b95fb70a6717fabaf147e6"
+ },
+ {
+  "function": "func_8007A078",
+  "text": "claude-haiku-5-5-3: saved best d2619f392a22e7fca2b3 re-verified at 2450 (87 rows). Not matched. Target frame is 0x30; the extra `lbu $a1,0x37($sp)` after func_8007E328(sp2C, arg1) and the `lw $a1,0x30($sp)` before func_8007E03C are the main structural mismatch. Extra u8 locals grow frame to 0x38 (2945, 3697). Tested moving `D_8011FD00 = 0xA;` before the func_8007E03C assignment: 2630, worse, discarded. Next step: try the call-argument arrangement for func_8007E328 (e.g. pass a different value than arg1) rather than local reordering.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797898797.481625,
+  "score_before": 2450,
+  "score_after": 2450,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:fb87eed08769289ba9d67eb54bbb0708932b6146e9b95fb70a6717fabaf147e6"
+ },
+ {
+  "function": "func_8007A078",
+  "text": "Not matched (claude-haiku-5-5-3). Saved best d2619f392a22e7fca2b3 re-verified at 2450 (87 rows), judged 20+ times by 4 agents. Tried this session: (1) cast arg1 to (void*)(s32) in func_8007E328 call: still 2450 (rev 506fed5f1eca50abfa3c, no effect). (2) Earlier: moving `D_8011FD00 = 0xA;` earlier gave 2630; extra u8 locals grow frame to 0x38 (2945, 3697). Structural mismatch remains: target has no extra `lbu $a1,0x37($sp)` after func_8007E328(sp2C, arg1), and reloads arg1 differently before func_8007E03C. Also the candidate C has a warning: func_8007E328 is declared (void*, void*) but called with u8 arg1 (cfe warning 712). Next step: fix the func_8007E328 prototype to take s32 and check how the target uses a1 after the jal to func_8007E03C.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797899920.143028,
+  "score_before": 2450,
+  "score_after": 2450,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:fb87eed08769289ba9d67eb54bbb0708932b6146e9b95fb70a6717fabaf147e6"
  }
 ]
