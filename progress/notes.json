@@ -8151,14 +8151,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:90d3ce712a98f154dcba922692ab2694758ec4d04c0335286cb734663d70ef1f"
  },
  {
-  "function": "func_80057460",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Giant display-list builder (~1414 insns, m2c draft with 100+ s32 locals and 3 irregular switches). Historical best score 143321; 100+ attempts across 2 agents; 243 known local-repair proposals and discovery paused at generation budget. Far past move-on. Machine draft is structurally complete but scores are dominated by stack/register allocation mismatch, not control flow. Not worth further session time while many near-matches (score < 20) remain.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795995304.4311051,
-  "score_before": 153489,
-  "score_after": 153489
- },
- {
   "function": "func_8005BEE0",
   "text": "[Released without compiling it once; notes not checked by a compile.] 1836-insn display-list builder (N64 GFX commands), 15 args, four way switch repeated in two loops. Best 97281 (own profile), 41401 under alternate ido-5.3 -O1 -mips1 flags \u2014 send that source/profile with compile_and_diff before more edits. Giant invented local set is the main structural problem.",
   "by": "opencode-hy4-flash-free-1",
@@ -8806,14 +8798,6 @@
   "created_at": 1796492864.4997618,
   "score_before": 700,
   "score_after": 200
- },
- {
-  "function": "func_80057460",
-  "text": "Profile probe: this saved C scores 83685 under ido-5.3 -g -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 143321 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884902166",
-  "created_at": 1796494193.192193,
-  "score_before": 143321,
-  "score_after": 83685
  },
  {
   "function": "func_800767C0",
@@ -46477,5 +46461,329 @@
   "created_at": 1797912757.944778,
   "score_before": 18313,
   "score_after": 18313
+ },
+ {
+  "function": "func_80057460",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Giant display-list builder (~1414 insns, m2c draft with 100+ s32 locals and 3 irregular switches). Historical best score 143321; 100+ attempts across 2 agents; 243 known local-repair proposals and discovery paused at generation budget. Far past move-on. Machine draft is structurally complete but scores are dominated by stack/register allocation mismatch, not control flow. Not worth further session time while many near-matches (score < 20) remain.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795995304.4311051,
+  "score_before": 153489,
+  "score_after": 153489
+ },
+ {
+  "function": "func_80057460",
+  "text": "Profile probe: this saved C scores 83685 under ido-5.3 -g -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 143321 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796494193.192193,
+  "score_before": 143321,
+  "score_after": 83685
+ },
+ {
+  "function": "func_80057460",
+  "text": "Profile probe: this saved C scores 83824 under ido-5.3 -g -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 143121 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796606033.6389482,
+  "score_before": 143121,
+  "score_after": 83824
+ },
+ {
+  "function": "func_80057460",
+  "text": "Profile probe: this saved C scores 91996 under ido-5.3 -g -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 139221 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797301392.075339,
+  "score_before": 139221,
+  "score_after": 91996
+ },
+ {
+  "function": "func_80057460",
+  "text": "Stalled. Saved best 139221 (candidate 9c2d1f3daf7b) is structurally invalid: switch cases contain declarations and stores between labels, so it emits nothing like the target. My stub (12afd14fe944) compiles but emits only 50 of 1786 target instructions; the target frame is addiu $sp,-0x168 with 0x188/0x15c stack slots, which the stub does not reproduce. Next step: rebuild from the target assembly as a plain if/else chain over the mode value (sp154 in 0..3), keep each command push as `p = *arg0; *arg0 += 8; p[0]=..; p[1]=..;`, and get the frame size right before tuning registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797302409.625548,
+  "score_before": 176131,
+  "score_after": 176131,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:52c89d7db68daac393092a3056d873848ea9042107f81c1c02885e7568399996"
+ },
+ {
+  "function": "func_80057460",
+  "text": "Not matched. Saved best is 139221 (m2c draft, broken control flow: switch arms contain statements after break/goto without case labels; frame -0x1e8 vs target -0x168). Closer attempt at 41179 exists (get_function section=\"brief\"). Stub compile this session scored 178610 and is not useful. Next step: rewrite as a clean switch on sp154 (cases 0-3), rebuild the display-list emit blocks from target assembly, then fix the frame size before touching registers.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797330186.40511,
+  "score_before": 176131,
+  "score_after": 176131,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:52c89d7db68daac393092a3056d873848ea9042107f81c1c02885e7568399996"
+ },
+ {
+  "function": "func_80057460",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Target is ~1818 asm lines (RDP display-list emitter: switch on sp154 with cases 0-3, several 8-byte DL word emitters, a do/while loop over sp160). Current saved draft (139221) is broken: switch arms contain statements after break/goto with no case labels, so control flow is wrong. Frame is -0x168 in target, -0x1e8 in draft. Next step: rewrite from scratch as if/else on sp154 (not a switch with orphan statements), emit each DL block in target order, and get the frame to -0x168 before tuning anything else.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797384189.705169,
+  "score_before": 139221,
+  "score_after": 139221
+ },
+ {
+  "function": "func_80057460",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: the candidate (d6a94fb0546e) is a 1786-insn display-list builder whose draft has switch arms containing declarations/stores between labels; it emits a 0x1e8 frame vs target 0x168. Needs a full rewrite from the target assembly, which is too large for one pass. Next step: rebuild as nested if/else around the 4 switch sites with explicit FIFO sp slots, starting from the target's first 50 instructions.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797386682.944312,
+  "score_before": 138715,
+  "score_after": 138715
+ },
+ {
+  "function": "func_80057460",
+  "text": "Not compiled this session. The brief is over 120k characters, so it cannot be read in one get_function call; use section=\"summary\" or paged sections. The saved draft (best 136046) is known to be broken: switch arms have statements after break/goto with no case labels. Next step: rebuild the switch on sp154 (cases 0-3) from the assembly, starting with the control-flow skeleton, and compile before adding the 8-byte DL word emitters.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797387748.65431,
+  "score_before": 136046,
+  "score_after": 136046
+ },
+ {
+  "function": "func_80057460",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Best candidate ec45164d8d9fc6589cc9 (score 135756) has switch arms with stores between labels and a 0x1e8 frame vs target 0x168. Needs a full rewrite from target assembly as nested if/else in fixed stack-slot order; too large for a single pass. Next step: rebuild the outer guard and the switch 1 arm (the sp154 == 3 path) first, then the switch 2/3 blocks.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797388195.577697,
+  "score_before": 135756,
+  "score_after": 135756
+ },
+ {
+  "function": "func_80057460",
+  "text": "Not matched. Compiled an empty stub this session (b511cf14d31d0b61c377, score 178460), which emits 2 of 1786 target instructions, so it measures nothing useful. The saved best (135176) is a draft with broken switch control flow and a 0x1e8 frame vs target 0x168. Target is an RDP display-list emitter: switch on sp154 (cases 0-3), 8-byte DL word emitters (`lw $t6,0x188($sp)`, `addiu $t8,$t7,8`, `sw ...,($a0)` patterns), and a do/while over sp160. Claim output is about 62k chars, so claim_function returns too much to read here. Next step: get_assembly in pages, write a plain if/else chain on sp154 (0..3), emit DL blocks in target order, and get the frame to -0x168 before touching registers.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797388783.17142,
+  "score_before": 136191,
+  "score_after": 136191,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:52c89d7db68daac393092a3056d873848ea9042107f81c1c02885e7568399996"
+ },
+ {
+  "function": "func_80057460",
+  "text": "Not matched. Compiled the candidate 393dbd20ad6cbb8b0ca0 once (no-op patch): score 135031, 24.3% match, 478 of the target's 1786 instructions emitted. The candidate is a stub: the switch-based RDP display-list builder is not expressed as real control flow (case bodies follow `break`, stores sit between labels), and the frame is 0x1e8 vs target 0x168. Next step: rewrite from target assembly as nested if/else with a fixed stack-slot order, starting with the outer guard (arg1 != NULL && arg8 != 0 && sp15C>0 && sp158>0) and the sp154 switch, then match the first arm before touching the rest.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797389230.381232,
+  "score_before": 136191,
+  "score_after": 135031,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:52c89d7db68daac393092a3056d873848ea9042107f81c1c02885e7568399996"
+ },
+ {
+  "function": "func_80057460",
+  "text": "Not matched. Compiled the saved candidate once this session (try_local_repairs, revision 09ee7bb827224c026c73): score 176365, first mismatch is the prologue (candidate has addiu $sp,-0x10 and stores of $a0/$a2 that the target lacks at that point). Target is a ~1786-insn RDP display-list emitter; the m2c draft under the 41179 profile is a stub with broken switch control flow (switch on sp154 with cases 0-3, nested switch on sp154 inside do/while over sp160), frame 0x1e8 vs target 0x168. Local repair families (priority_tie_declaration_order, address_temporary) gave no improvement. Next step: rewrite from target assembly as a fresh body: first emit the prologue and the sp154 switch as nested if/else, then fill one DL-word emitter at a time (each is lw/addiu/sw pairs on the arg0 pointer) and check frame size before tuning registers.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797389741.77619,
+  "score_before": 134596,
+  "score_after": 134596
+ },
+ {
+  "function": "func_80057460",
+  "text": "Not matched; released without a new compile. The m2c draft and the 134451 candidate are switch-shaped stubs: case bodies follow `break` and stores sit between labels, so the RDP display-list control flow is not modelled. The frame is 0x1e8 vs target 0x168. Next step: rebuild from target assembly (get_assembly in pages) as a real nested switch over sp154 with one helper-free if/else per mode, then compile the 0x168 frame before tuning stores.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797390191.85831,
+  "score_before": 134451,
+  "score_after": 134451
+ },
+ {
+  "function": "func_80057460",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Target is ~1786-insn RDP display-list emitter; best saved candidate scores 134161 (historical), m2c draft has broken switch control flow. Left unfinished for a dedicated agent. Next step: rebuild the switch structure from the jump table before tuning registers.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797390700.503127,
+  "score_before": 134161,
+  "score_after": 134161
+ },
+ {
+  "function": "func_80057460",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Measured on rev 49ce539a122c3565bd0d: score 134016, 1686 differing rows (1182 deleted, 139 reordered), frame 0x1e8 vs target 0x168. The m2c draft is a switch-shaped stub: case bodies follow `break`, stores sit between labels, and the RDP display-list control flow is not modelled. Local repairs (declaration_order) do nothing useful.\nlocal declaration_order repair; no change\nscore unchanged at 134016; diff dominated by control flow, not registers",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797391231.473073,
+  "score_before": 134016,
+  "score_after": 134016
+ },
+ {
+  "function": "func_80057460",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked. Claim payload (~62k chars) exceeds the tool output limit, so the agent could not read it in its context (this session has no Read/Bash). Not matched; best saved candidate 945da2a717e1275ccfe7 (score 133726). Next step: get_function(section=\"work\") for the candidate, then rebuild the switch arms from the jump table before tuning the frame size.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797391719.994526,
+  "score_before": 133726,
+  "score_after": 133726
+ },
+ {
+  "function": "func_80057460",
+  "text": "Not matched. Target is 1786 insns (RDP display-list builder: three irregular switches on mode, each arm emitting several 8-byte commands via *arg0 += 8, a do/while over chunk height, and a state-compare header). My compile of a hand-cut stub (switch on mode with two arms) gave 66 insns, score 174683, far worse than saved best 133726. Frame: target 0x168, drafts 0x1e8/0x28. The arms and the loop body are not yet written, so tuning registers is meaningless until they are.\nHand-cut stub with two switch arms and no loop\nScore 174683 (66 insns vs 1786), worse than saved best 133726",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797392200.340058,
+  "score_before": 134451,
+  "score_after": 134451,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:52c89d7db68daac393092a3056d873848ea9042107f81c1c02885e7568399996"
+ },
+ {
+  "function": "func_80057460",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile run by me. Claim payload exceeds the tool output limit (~62k chars), so I could only read the work view. The current m2c draft has switch bodies whose statements sit after `case`-less breaks/gotos (unreachable as written), so it is not a usable structure. Best saved candidate 945da2a717e1275ccfe7 (score 133726); a closer attempt at 41179 is noted in the work view.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797392683.343425,
+  "score_before": 133726,
+  "score_after": 133726
+ },
+ {
+  "function": "func_80057460",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; I did not compile this session. Claim and work view are too large for my output limit, so I could not read the full assembly here. The candidate draft (945da2a717e1) is an m2c output whose switch arms contain unreachable statements after case-less breaks, so it is not a usable structure. Next step: rebuild from get_assembly as a fresh C of the RDP display-list builder (one block per switch arm), not from this draft.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797419274.583771,
+  "score_before": 133726,
+  "score_after": 133726
+ },
+ {
+  "function": "func_80057460",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me. Saved draft (rev 945da2a717e1275ccfe7) scores 133726: m2c output is a large display-list builder with many irregular switch blocks and goto-style jumps, and the frame is 0x1e8 vs target 0x168. Needs a manual rewrite of the switch and the stack-local layout before any compile is useful. Next step: first decide the switch structure (case values for sp154) from the assembly, then rewrite one case at a time.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797420209.790053,
+  "score_before": 133726,
+  "score_after": 133726
+ },
+ {
+  "function": "func_80057460",
+  "text": "Releasing without matching. Target is 1818 lines of assembly (a large RDP display-list builder with a 0x168-byte frame and a stack argument at 0x188($sp)). A body this size can't be reached by a stub: my one compile was a void stub (score 178460, worse than saved best 133726), so there is no measured signal yet. Saved best stays 133726. Next step: write the first arm (.L800574F0, the 0x800 / 0xE3001001 block) as a typed Gfx-pointer C snippet and compile that alone before the whole body.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797420278.211011,
+  "score_before": 134451,
+  "score_after": 134451,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:52c89d7db68daac393092a3056d873848ea9042107f81c1c02885e7568399996"
+ },
+ {
+  "function": "func_80057460",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 105027 under ido-5.3 -g -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), the saved C scores 133726 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797608085.016614,
+  "score_before": 133726,
+  "score_after": 105027
+ },
+ {
+  "function": "func_80057460",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me. The saved m2c draft (rev 36b4dc173cc3b0c0a670, score 133719) is a GPU display-list builder whose switch blocks contain statements before the first case label and gotos into them, so it cannot be a valid starting point. Frame is 0x1e8 in the draft vs 0x168 in the target. Needs a full hand rewrite of the display-list emission as if/else chains per (mode, sp154) before any compile is informative. Next step: rewrite the sp154 dispatch as explicit if/else and check the frame size with a compile before tuning expressions.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797685961.401888,
+  "score_before": 133719,
+  "score_after": 133719
+ },
+ {
+  "function": "func_80057460",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Large display-list builder (~1300+ insns). Saved best 133719 is an m2c draft with a broken switch (case bodies are unreachable statements after `switch` labels), frame size -0x1e8 vs target -0x168, and branch targets far off. Not attempted in this session. Next step: rebuild the switch-on-sp154 structure from the assembly (three switch arms, each emitting a fixed pattern of 8-byte display-list words) before tuning expressions.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797688521.350364,
+  "score_before": 133719,
+  "score_after": 133719
+ },
+ {
+  "function": "func_80057460",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted beyond reading the saved draft. Saved best (36b4dc173cc3, score 133719) is an m2c draft with unreachable case bodies after `switch` labels, and it declares ~100 unused sp-locals, which is why its frame is -0x1e8 vs target -0x168. Each switch arm is an independent display-list emit (G_ texture/fill/tile/load sequences), so the proper route is to write the switch bodies as real case arms, declare only the locals the target uses, and match the frame size first.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797689547.1359282,
+  "score_before": 133719,
+  "score_after": 133719
+ },
+ {
+  "function": "func_80057460",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 105027 under ido-5.3 -g -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), the saved C scores 133719 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797691372.9591238,
+  "score_before": 133719,
+  "score_after": 105027
+ },
+ {
+  "function": "func_80057460",
+  "text": "Target is 1786 instructions with a 0x168-byte frame: an RSP display-list (GBI) builder that switches on sp154 (0..3) and writes 0xFD/0xF5/0xE6/0xF2/0xE7 command pairs in 8-byte chunks through *arg0. The saved best (133719, rechecked) is the draft from the earlier session; the m2c draft is invalid C (case bodies with declarations, gotos into switch arms). My stub (23 insns) scored 177747 and I replaced the candidate with it, so the saved best is the one to restore with get_candidate(base=\"saved_best\"). Not matched.\nstub body only; compiled as 23-instruction candidate, scored 177747 (worse than saved 133719)\nstack layout and register differences not meaningful until the control flow is rebuilt",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797709332.013459,
+  "score_before": 134451,
+  "score_after": 134451,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:52c89d7db68daac393092a3056d873848ea9042107f81c1c02885e7568399996"
+ },
+ {
+  "function": "func_80057460",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: 1786-insn target; the brief is ~94k chars and too large to read in one pass. Next agent: split the work (get_function section=work / history) or start from the score-41179 candidate with compile_and_diff.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797710296.393683,
+  "score_before": 133719,
+  "score_after": 133719
+ },
+ {
+  "function": "func_80057460",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to match in this session. The current draft (score 133719) is structurally invalid: statements sit before the first case label inside switch bodies, so most of the display-list emission is unreachable as written. Next step: start from the score-41179 candidate (get_function section=brief) and check it compiles, then split the function into per-case helpers or if/else chains traced from get_assembly, rather than tuning the m2c switch. Target is ~1786 instructions, so work one switch arm at a time.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797712317.424791,
+  "score_before": 133719,
+  "score_after": 133719
+ },
+ {
+  "function": "func_80057460",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Current candidate (rev 36b4dc173cc3b0c0a670, score 133719) is structurally invalid: statements sit before the first case label inside switch bodies (switch 1/2/3 blocks), and goto labels block_16/block_17 are misplaced. Frame size is wrong (target addiu $sp,-0x168; current -0x1e8). The function is a large display-list emitter (many 0xF2/0xF4/0xFD/0xE7 word pairs, sp-indexed arg0 pointer bumps by 8 or 2 per store). Next step: start from the older score-41179 candidate (get_function section=brief), confirm it compiles, then fix switch layout before register work.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797772586.3443031,
+  "score_before": 133719,
+  "score_after": 133719
+ },
+ {
+  "function": "func_80057460",
+  "text": "Not matched. Saved best 133719 is an m2c draft whose switch has statements before case labels and unreachable code after gotos, so it does not express the real control flow. Target is 1786 insns: an RSP display-list builder. Shape: `arg1` is a 6-byte record read as u16 at offsets 0,2,4 (sp15C, sp158, sp154); guard `arg1!=NULL && arg8!=0 && sp15C>0 && sp158>0`; then `D_800D0164 != sp154` selects a 4-way switch on sp154 (cases 0-3) that emits 8-byte display-list words through `*arg0`; then a color-compare block on D_800D0168..0174 and a do/while over sp160. Tried this pass: a minimal stub (guard + switch with empty cases) compiled to 41 insns and scored 176799, worse than the saved best; a stub cannot be tuned. Next step: rewrite the function from the assembly, starting with the guard and the 4 switch arms as separate blocks, and keep the saved best's per-arm word stores. Do not tune registers until the instruction count is near 1786.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797779007.674875,
+  "score_before": 134451,
+  "score_after": 134451,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:52c89d7db68daac393092a3056d873848ea9042107f81c1c02885e7568399996"
+ },
+ {
+  "function": "func_80057460",
+  "text": "Not matched. Measured: candidate 36b4dc173cc3b0c0a670 scores 133719 (25.1% match; 478 of the target's 1786 insns emitted). The candidate is a stub: the m2c draft's switch has statements before case labels and unreachable code after gotos, so the real control flow is missing. Local repair families (signedness, declaration_order, spill_normalization, stack_padding) gave no improvement. Target stack frame is addiu $sp,-0x168; candidate is -0x1e8. Target is an RSP display-list builder: arg1 is a 6-byte record read as u16 at offsets 0,2,4 (sp15C, sp158, sp154); guard arg1!=NULL && arg8!=0 && sp15C>0 && sp158>0; then D_800D0164 != sp154 selects a switch whose cases emit F-command pairs (lw/sw to (*arg0)+offset, addiu 8 per command). Next step: discard the draft and rewrite from get_assembly with real per-case blocks and far fewer declared locals, aiming for the -0x168 frame first; then match the tail loop around sp160 and temp_lo before touching registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797780957.893892,
+  "score_before": 134451,
+  "score_after": 133719,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:52c89d7db68daac393092a3056d873848ea9042107f81c1c02885e7568399996"
+ },
+ {
+  "function": "func_80057460",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no C written by this agent. Current candidate 36b4dc173cc3 is an m2c stub: switch arms contain statements before case labels and unreachable code after gotos, so control flow is missing (about 25% of the 1786 target insns emitted). Claim output (brief plus draft) is about 62k chars and claim_function errored on it in this session, so the brief could not be paged here. Next step: rebuild the outer switch on sp154 from the target assembly (one arm per case, no statements before labels), then add the per-arm display-list writers as separate helpers before trying the whole function.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797881695.842543,
+  "score_before": 133719,
+  "score_after": 133719
+ },
+ {
+  "function": "func_80057460",
+  "text": "Not matched. This agent compiled only a hand-written skeleton (score 171800, worse than saved best 133719), so no C from it should be reused. Function is an N64 RDP/RSP display-list builder: it writes 8-byte gSP/gDP command pairs through *arg0 (2-word stores, e.g. 0xFD100000/0xE8000000/0xF5000100/0xE6000000/0xF0000000/0xE7000000 setup list), with a 3-way switch on sp154 and loops that emit tile-strip commands. The m2c draft (36b4dc173cc3) has switch arms with statements before case labels and misplaced goto targets (block_16/block_17), so control flow is wrong. Claim payload is ~62k chars and exceeds the tool output limit, so claim_function errors in this session and get_function(section=\"work\") is the usable view. Next step: start from the closer attempt (score 41179, get_function(section=\"brief\")) and rebuild the switch as real case arms with the block_16/block_17 goto structure; do not start from the m2c draft.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797893726.132777,
+  "score_before": 133719,
+  "score_after": 133719,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:52c89d7db68daac393092a3056d873848ea9042107f81c1c02885e7568399996"
+ },
+ {
+  "function": "func_80057460",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile attempted this session. The function is about 1800 asm lines (an RDP display-list builder with a 3-way switch on sp154). The m2c draft is structurally wrong: it has statements after `break` and `goto`-style jumps into switch bodies. Needs a full rewrite as if/else blocks per sp154 (0..3), not tuning. Do not reuse the 171800-score hand skeleton.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797895088.8958569,
+  "score_before": 133719,
+  "score_after": 133719
+ },
+ {
+  "function": "func_80057460",
+  "text": "Not matched. This session compiled only a 27-instruction stub (rev c189d221be0690ab2d6c, score 176750, 1.0%), which is not a real attempt. The target frame is `addiu $sp,$sp,-0x168` with locals at 0x15C/0x158/0x154, so the 0x10 frame of the stub is wrong from the first line. The m2c draft (rev 36b4dc173cc3) is structurally wrong: statements follow `break`, and the switches on sp154 (0..3) have gotos into their bodies. Needs a rewrite as if/else blocks per sp154 with the command-building sequences written out, not local tuning. Next step: build the sp154 == 0 branch (the `D_800D0160 = 0x800` path with the 0xE3001001 and 0xFD100000 stores) as a real skeleton, and compile that to get the first mismatch.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797910240.119223,
+  "score_before": 133719,
+  "score_after": 133719,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:52c89d7db68daac393092a3056d873848ea9042107f81c1c02885e7568399996"
+ },
+ {
+  "function": "func_80057460",
+  "text": "Not matched. This session only compiled a throwaway 8-instruction stub (rev 1ceafb78c91c, score 178466), which is not a real attempt and is worse than saved best 133719. The target is an F3D/RSP display-list builder with a 0x168 frame (`addiu $sp,$sp,-0x168`, locals at 0x15C/0x158/0x154), 1786 instructions, and sw/lw against $a0 (the display-list pointer, arg0). The m2c draft (rev 36b4dc173cc3) is structurally wrong: statements follow `break` inside the switch arms. Next step: restore saved_best (get_candidate base=\"saved_best\") and rebuild the control flow from the target assembly: the outer `if (arg1 && arg8 && ...)`, the sp154 switch, and the sp160 loop. Do not tune registers until the body exists.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797911282.353886,
+  "score_before": 133719,
+  "score_after": 133719,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:52c89d7db68daac393092a3056d873848ea9042107f81c1c02885e7568399996"
+ },
+ {
+  "function": "func_80057460",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released only for its size (1786 instructions), nothing compiled. Read from the target: it is IDO 5.3 -O1 -mips1, NOT -O2 -mips2: a nop follows every load, no bnel, each local is reloaded from its home ($sp+0x15C/0x158/0x154/0x150) before each use. Every display-list packet is one SDK-style macro through the cursor pointer: { Gfx *g = (*arg0)++; g->w0 = ..; g->w1 = ..; } with its own frame home counting down from 0x150. Locals: s32 w = arg1->w (u16 at 0), h (u16 at 2), fmt (u16 at 4). Guards: if (arg1 && arg8) ... if (w > 0 && h > 0). if (D_800D0164 != fmt) switch (fmt) with arms in the order 0, 2, 1, 3 and default leaving the function; it is a compare chain (beqz; beq 1; beq 2; beq 3), no jump table. Start from the closer attempt under -O1 -mips1 (41179, section=brief), or write it from the macros, and work it region by region with regions.py.",
+  "by": "manual-0161bb40104e4719",
+  "created_at": 1797954180.980299,
+  "score_before": 133719,
+  "score_after": 133719
  }
 ]
