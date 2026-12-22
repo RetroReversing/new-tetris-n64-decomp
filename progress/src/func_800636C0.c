@@ -1,0 +1,335 @@
+typedef struct { s32 w0; s32 w1; } Packet;
+typedef struct { s32 e[7]; s32 last; } Panel;
+typedef struct {
+    u8 pad0[8];
+    u8 font[0xE134];
+    u8 name[4][0xD8];
+    u8 padE49C[0x4C];
+    u32 elapsed;
+    u8 mode;
+    u32 limit;
+    s32 lines;
+    u8 scene;
+} Game;
+s32 func_80050AC4 ( Game * ) ;
+void func_8005BBFC ( Packet * * ) ;
+void func_8005BE40 ( Packet * * ) ;
+void func_80074EC4 ( u8 * ) ;
+void func_80075180 ( void ) ;
+void func_800751C0 ( void ) ;
+void func_80075218 ( void * , s32 , s32 ) ;
+s32 func_800A3AF0 ( void ) ;
+void func_80057460 ( Packet * * , s32 , s32 , s32 , s32 , s32 , s32 , s32 , s32 ) ;
+void func_80071480 ( u32 , u8 * , s32 , s32 , s32 , s32 , s32 , s32 ) ;
+void func_80074F3C ( u8 * ) ;
+void func_800767C0 ( s32 * ) ;
+void func_80077098 ( s32 * ) ;
+void func_80077960 ( Packet * * , u8 * , s32 , s32 , u8 * , s32 , s32 , s32 , s32 ) ;
+s32 sprintf ( u8 * , u8 * , s32 ) ;
+extern s16 D_800CFED4 ;
+extern u8 D_800CFEE8 ;
+extern u8 D_800D02B0 ;
+extern u8 D_800D02B4 ;
+extern s32 D_800D02B8 ;
+extern f32 D_800D02CC ;
+extern s32 D_800D02E8 ;
+extern f32 D_800D02FC ;
+extern s32 D_800D0318 ;
+extern s32 D_800D0348 ;
+extern s32 D_800D0378 ;
+extern s32 D_800D03A8 ;
+extern f32 D_800D03BC ;
+extern s32 D_800D03D8 ;
+extern s32 D_800D0408 ;
+extern s32 D_800D0438 ;
+extern s32 D_800D0468 ;
+extern f32 D_800D04B4 ;
+extern s32 D_800D04B8 ;
+extern s32 D_800D1030 ;
+extern s32 D_800D10CC ;
+extern s32 D_800D1168 ;
+extern s32 D_800D1204 ;
+extern s32 D_800D12A0 ;
+extern s32 D_800D133C ;
+extern s32 D_800D13D8 ;
+extern s32 D_800D1474 ;
+extern s32 D_800D1510 ;
+extern s32 D_800D15AC ;
+extern s32 D_800D1648 ;
+extern s32 D_800D16E4 ;
+extern s32 D_800D1780 ;
+extern s32 D_800D181C ;
+extern s32 D_800D18B8 ;
+extern s32 D_800D1954 ;
+extern s32 D_800D19F0 ;
+extern s32 D_800D1A8C ;
+extern s32 D_800D1B28 ;
+extern s32 D_800D1BC4 ;
+extern s32 D_800D1C60 ;
+extern s32 D_800D1CFC ;
+extern s32 D_800D1D98 ;
+extern s32 D_800D1E34 ;
+extern s32 D_800D1ED0 ;
+extern s32 D_800D1F6C ;
+extern s32 D_800D2008 ;
+extern s32 D_800D20A4 ;
+extern s32 D_800D2140 ;
+extern s32 D_800D21DC ;
+extern s32 D_800D2278 ;
+extern s32 D_800D2314 ;
+extern s32 D_800D23B0 ;
+extern s32 D_800D244C ;
+extern s32 D_800D24E8 ;
+extern s32 D_800D2584 ;
+extern s32 D_800D2620 ;
+extern s32 D_800D26BC ;
+extern s32 D_800D2758 ;
+extern s32 D_800D27F4 ;
+extern s32 D_800D2890 ;
+extern s32 D_800D292C ;
+extern s32 D_800D29C8 ;
+extern s32 D_800D2A64 ;
+extern s32 D_800D2C38 ;
+extern Packet * D_800E20C0 ;
+extern Game D_80110A00 ;
+extern s32 D_8011FAE0 ;
+extern s32 D_8011FAE4 ;
+extern s32 D_8011FAE8 ;
+extern s32 D_8011FAEC ;
+extern s32 D_8011FAF0 ;
+extern s32 D_8011FAF4 ;
+extern s32 D_8011FAF8 ;
+extern s32 D_8011FAFC ;
+extern s32 D_8011FB00 ;
+extern s32 D_8011FB04 ;
+extern s32 D_8011FB08 ;
+extern s32 D_8011FB0C ;
+extern s32 D_8011FB10 ;
+extern s32 D_8011FB14 ;
+extern s32 D_8011FB18 ;
+extern s32 D_8011FB1C ;
+extern s32 D_8011FB20 ;
+extern s32 D_8011FB24 ;
+extern s32 D_8011FB28 ;
+extern s32 D_8011FB2C ;
+extern s32 D_8011FB30 ;
+extern s32 D_8011FB34 ;
+extern s32 D_8011FB38 ;
+extern s32 D_8011FB3C ;
+extern u8 D_8011FB40 ;
+void func_800636C0 ( void ) {
+Game *spA4;
+u8 spA3;
+Packet *sp9C;
+register u32 var_s0;
+u8 sp84[20];
+u8 sp70[20];
+Packet *sp6C;
+u8 sp58[20];
+Packet *sp54;
+u8 sp40[20];
+Packet *sp3C;
+spA4 = & D_80110A00 ;
+if ( D_800CFEE8 == 9 ) {
+if ( --D_800D02B0 == 0 ) {
+spA3 = func_80050AC4 ( spA4 ) ;
+if ( D_800D02B4 == spA3 ) {
+} else {
+D_800D02B4 = spA3 ;
+}
+D_800D02B0 = 0xA ;
+}
+}
+if ( D_800CFED4 == 1 ) {
+switch ( ( spA4->scene ) ) {
+case 0 : D_800D02CC += D_800D04B4 ;
+func_8005BBFC ( & D_800E20C0 ) ;
+func_80057460 ( & D_800E20C0 , D_8011FAE0 , D_8011FAFC , D_8011FAE4 , D_8011FAE8 , D_8011FAEC , D_8011FAF0 , D_8011FAF4 , D_8011FAF8 ) ;
+func_8005BE40 ( & D_800E20C0 ) ;
+func_80077098 ( & D_800D02B8 ) ;
+func_8005BBFC ( & D_800E20C0 ) ;
+func_80057460 ( & D_800E20C0 , D_8011FB00 , D_8011FB1C , D_8011FB04 , D_8011FB08 , D_8011FB0C , D_8011FB10 , D_8011FB14 , D_8011FB18 ) ;
+func_80057460 ( & D_800E20C0 , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
+sp9C = D_800E20C0++ ; sp9C->w0 = 0xE7000000 ; sp9C->w1 = 0 ;
+func_80077960 ( & D_800E20C0 , spA4->font , 0x122 , 0xCA , spA4->name[0] , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+func_800767C0 ( & D_800D1030 ) ;
+func_800767C0 ( & D_800D10CC ) ;
+func_800767C0 ( & D_800D1168 ) ;
+func_800767C0 ( & D_800D1204 ) ;
+func_800767C0 ( & D_800D12A0 ) ;
+func_800767C0 ( & D_800D133C ) ;
+func_800767C0 ( & D_800D13D8 ) ;
+func_800767C0 ( & D_800D1474 ) ;
+func_8005BE40 ( & D_800E20C0 ) ;
+func_80074EC4 ( & D_8011FB40 ) ;
+func_80075180 ( ) ;
+func_80075218 ( & D_8011FB40 , 0x4A , 0xD0 ) ;
+func_80074F3C ( & D_8011FB40 ) ;
+func_80075218 ( & D_8011FB40 , 0xCD , 0xD0 ) ;
+func_80074F3C ( & D_8011FB40 ) ;
+func_800751C0 ( ) ;
+break ;
+case 1 : D_800D03BC += D_800D04B4 ;
+func_80077098 ( & D_800D03A8 ) ;
+func_8005BBFC ( & D_800E20C0 ) ;
+func_80057460 ( & D_800E20C0 , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
+func_80077960 ( & D_800E20C0 , spA4->font , 0x125 , 0xC9 , spA4->name[0] , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+func_800767C0 ( & D_800D2890 ) ;
+func_8005BE40 ( & D_800E20C0 ) ;
+func_80077098 ( & D_800D0468 ) ;
+break ;
+case 2 : func_8005BBFC ( & D_800E20C0 ) ;
+func_80057460 ( & D_800E20C0 , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
+func_80077960 ( & D_800E20C0 , spA4->font , 0x125 , 0xCA , spA4->name[0] , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+func_800767C0 ( & D_800D292C ) ;
+func_800767C0 ( & D_800D29C8 ) ;
+func_800767C0 ( & D_800D2A64 ) ;
+func_8005BE40 ( & D_800E20C0 ) ;
+break ;
+case 3 : func_80077098 ( & D_800D0318 ) ;
+func_8005BBFC ( & D_800E20C0 ) ;
+func_80057460 ( & D_800E20C0 , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
+func_80077960 ( & D_800E20C0 , spA4->font , 0x125 , 0xCA , spA4->name[0] , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+func_800767C0 ( & D_800D2008 ) ;
+func_8005BE40 ( & D_800E20C0 ) ;
+func_80077098 ( & D_800D0408 ) ;
+break ;
+case 4 : func_80077098 ( & D_800D0378 ) ;
+func_8005BBFC ( & D_800E20C0 ) ;
+func_80057460 ( & D_800E20C0 , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
+func_80077960 ( & D_800E20C0 , spA4->font , 0x125 , 0xCA , spA4->name[0] , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+func_800767C0 ( & D_800D2C38 ) ;
+func_8005BE40 ( & D_800E20C0 ) ;
+break ;
+case 5 : D_800D02FC -= D_800D04B4 ;
+func_80077098 ( & D_800D02E8 ) ;
+func_8005BBFC ( & D_800E20C0 ) ;
+func_80057460 ( & D_800E20C0 , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
+func_80077960 ( & D_800E20C0 , spA4->font , 0x125 , 0xCA , spA4->name[0] , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+func_800767C0 ( & D_800D181C ) ;
+func_800767C0 ( & D_800D1510 ) ;
+func_800767C0 ( & D_800D15AC ) ;
+func_800767C0 ( & D_800D1648 ) ;
+func_800767C0 ( & D_800D16E4 ) ;
+func_800767C0 ( & D_800D1780 ) ;
+func_8005BE40 ( & D_800E20C0 ) ;
+func_80077098 ( & D_800D03D8 ) ;
+break ;
+case 6 : func_80077098 ( & D_800D0348 ) ;
+func_8005BBFC ( & D_800E20C0 ) ;
+func_80057460 ( & D_800E20C0 , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
+func_80077960 ( & D_800E20C0 , spA4->font , 0x125 , 0xCA , spA4->name[0] , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+func_800767C0 ( & D_800D20A4 ) ;
+func_800767C0 ( & D_800D2140 ) ;
+func_800767C0 ( & D_800D21DC ) ;
+func_800767C0 ( & D_800D2278 ) ;
+func_800767C0 ( & D_800D2314 ) ;
+func_800767C0 ( & D_800D23B0 ) ;
+func_800767C0 ( & D_800D244C ) ;
+func_800767C0 ( & D_800D24E8 ) ;
+func_800767C0 ( & D_800D2584 ) ;
+func_800767C0 ( & D_800D2620 ) ;
+func_800767C0 ( & D_800D26BC ) ;
+func_800767C0 ( & D_800D2758 ) ;
+func_800767C0 ( & D_800D27F4 ) ;
+func_8005BE40 ( & D_800E20C0 ) ;
+func_80077098 ( & D_800D0438 ) ;
+break ;
+case 7 : func_8005BBFC ( & D_800E20C0 ) ;
+func_80057460 ( & D_800E20C0 , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
+func_80077960 ( & D_800E20C0 , spA4->font , 0x125 , 0xCA , spA4->name[0] , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+func_800767C0 ( & D_800D18B8 ) ;
+func_800767C0 ( & D_800D1954 ) ;
+func_800767C0 ( & D_800D19F0 ) ;
+func_800767C0 ( & D_800D1A8C ) ;
+func_800767C0 ( & D_800D1B28 ) ;
+func_800767C0 ( & D_800D1BC4 ) ;
+func_800767C0 ( & D_800D1C60 ) ;
+func_800767C0 ( & D_800D1CFC ) ;
+func_800767C0 ( & D_800D1D98 ) ;
+func_800767C0 ( & D_800D1E34 ) ;
+func_800767C0 ( & D_800D1ED0 ) ;
+func_800767C0 ( & D_800D1F6C ) ;
+func_8005BE40 ( & D_800E20C0 ) ;
+break ;
+}
+if ( spA4->mode == 1 ) {
+if (spA4->limit > spA4->elapsed) {
+var_s0 = spA4->limit - spA4->elapsed;
+} else {
+var_s0 = 0;
+}
+func_8005BBFC ( & D_800E20C0 ) ;
+func_80071480 ( var_s0 , spA4->font , 0x157 , 0xE6 , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+func_8005BE40 ( & D_800E20C0 ) ;
+}
+if ( spA4->mode == 2 ) {
+func_8005BBFC ( & D_800E20C0 ) ;
+func_80071480 ( spA4->elapsed , spA4->font , 0x157 , 0xE6 , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+sprintf ( sp84 , "%d" , spA4->lines ) ;
+func_80077960 ( & D_800E20C0 , spA4->font , 0x118 , 0x104 , sp84 , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+func_8005BE40 ( & D_800E20C0 ) ;
+}
+}
+if ( D_800CFED4 == 2 ) {
+func_8005BBFC ( & D_800E20C0 ) ;
+func_80057460 ( & D_800E20C0 , D_8011FAE0 , D_8011FAFC , D_8011FAE4 , D_8011FAE8 , D_8011FAEC , D_8011FAF0 , D_8011FAF4 , D_8011FAF8 ) ;
+func_80077960 ( & D_800E20C0 , spA4->font , 0xA9 , 0xC8 , spA4->name[0] , 0xFF , 0 , 0 , 0xFF ) ;
+func_80077960 ( & D_800E20C0 , spA4->font , 0xA9 , 0xE7 , spA4->name[1] , 0 , 0xFF , 0 , 0xFF ) ;
+if ( spA4->mode == 1 ) {
+func_80057460 ( & D_800E20C0 , D_8011FB00 , D_8011FB1C , D_8011FB04 , D_8011FB08 , D_8011FB0C , D_8011FB10 , D_8011FB14 , D_8011FB18 ) ;
+func_80071480 ( spA4->limit - spA4->elapsed , spA4->font , D_8011FB04 + 0x32 , D_8011FB08 + 0xF , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+}
+if ( spA4->mode == 2 ) {
+sprintf ( sp70 , "%d" , spA4->lines ) ;
+func_80077960 ( & D_800E20C0 , spA4->font , 0xBE , 0x117 , sp70 , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+func_80057460 ( & D_800E20C0 , D_8011FB00 , D_8011FB1C , D_8011FB04 , D_8011FB08 , D_8011FB0C , D_8011FB10 , D_8011FB14 , D_8011FB18 ) ;
+func_80071480 ( spA4->elapsed , spA4->font , D_8011FB04 + 0x32 , D_8011FB08 + 0xF , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+}
+func_8005BE40 ( & D_800E20C0 ) ;
+sp6C = D_800E20C0++ ; sp6C->w0 = 0xE7000000 ; sp6C->w1 = 0 ;
+}
+if ( D_800CFED4 == 3 ) {
+func_8005BBFC ( & D_800E20C0 ) ;
+func_80057460 ( & D_800E20C0 , D_8011FAE0 , D_8011FAFC , D_8011FAE4 , D_8011FAE8 , D_8011FAEC , D_8011FAF0 , D_8011FAF4 , D_8011FAF8 ) ;
+func_80077960 ( & D_800E20C0 , spA4->font , 0x27 , 0xEA , spA4->name[0] , 0xFF , 0 , 0 , 0xFF ) ;
+func_80077960 ( & D_800E20C0 , spA4->font , 0x7B , 0xEA , spA4->name[1] , 0 , 0xFF , 0 , 0xFF ) ;
+func_80077960 ( & D_800E20C0 , spA4->font , 0xCF , 0xEA , spA4->name[2] , 0 , 0 , 0xFF , 0xFF ) ;
+if ( spA4->mode == 1 ) {
+func_80071480 ( spA4->limit - spA4->elapsed , spA4->font , 0xD8 , 0x10A , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+}
+if ( spA4->mode == 2 ) {
+sprintf ( sp58 , "%d" , spA4->lines ) ;
+func_80077960 ( & D_800E20C0 , spA4->font , 0xBC , 0x109 , sp58 , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+func_80071480 ( spA4->elapsed , spA4->font , 0xD9 , 0x116 , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+}
+func_8005BE40 ( & D_800E20C0 ) ;
+sp54 = D_800E20C0++ ; sp54->w0 = 0xE7000000 ; sp54->w1 = 0 ;
+}
+if ( D_800CFED4 == 4 ) {
+func_8005BBFC ( & D_800E20C0 ) ;
+func_80057460 ( & D_800E20C0 , D_8011FAE0 , D_8011FAFC , D_8011FAE4 , D_8011FAE8 , D_8011FAEC , D_8011FAF0 , D_8011FAF4 , D_8011FAF8 ) ;
+func_80077960 ( & D_800E20C0 , spA4->font , 0x27 , 0xEA , spA4->name[0] , 0xFF , 0 , 0 , 0xFF ) ;
+func_80077960 ( & D_800E20C0 , spA4->font , 0x7B , 0xEA , spA4->name[1] , 0 , 0xFF , 0 , 0xFF ) ;
+func_80077960 ( & D_800E20C0 , spA4->font , 0xCF , 0xEA , spA4->name[2] , 0 , 0 , 0xFF , 0xFF ) ;
+func_80077960 ( & D_800E20C0 , spA4->font , 0x124 , 0xEA , spA4->name[3] , 0xFF , 0xFF , 0 , 0xFF ) ;
+if ( spA4->mode == 1 ) {
+func_80071480 ( spA4->limit - spA4->elapsed , spA4->font , 0xD8 , 0x10A , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+}
+if ( spA4->mode == 2 ) {
+sprintf ( sp40 , "%d" , spA4->lines ) ;
+func_80077960 ( & D_800E20C0 , spA4->font , 0xBC , 0x109 , sp40 , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+func_80071480 ( spA4->elapsed , spA4->font , 0xD9 , 0x116 , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+}
+func_8005BE40 ( & D_800E20C0 ) ;
+sp3C = D_800E20C0++ ; sp3C->w0 = 0xE7000000 ; sp3C->w1 = 0 ;
+}
+if ( D_800CFEE8 == 0xC ) {
+if ( D_800D04B8 < 0x14 ) {
+func_8005BBFC ( & D_800E20C0 ) ;
+func_80077960 ( & D_800E20C0 , spA4->font , 0x109 , 0x6E , "PRESS START" , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+func_8005BE40 ( & D_800E20C0 ) ;
+}
+D_800D04B8 = ( func_800A3AF0 ( ) + D_800D04B8 ) % 30 ;
+}
+}
