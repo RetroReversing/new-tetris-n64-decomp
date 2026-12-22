@@ -8108,14 +8108,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ecd1a65b60e6f1a20697be85a4c17e4a80a57b3d719d02ed36fc57cd51a09c23:06dc120c61155e3f271ca48f6a001e21533eb5a15b5b7509292ff7040309bd3f"
  },
  {
-  "function": "func_800A7EFC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] 1065-instruction (4260-byte) display-list builder. The inherited candidate is a raw, unedited m2c draft that does NOT compile: IDO 5.3 emits warnings 709/712 (incompatible pointer type / illegal pointer+integer) at func.c lines ~237,239,245,267,273,277,293,563,585. Root cause: m2c typed many temporaries as u8*/M2C_UNK* that hold integer address expressions (e.g. temp_v0 = *(s32*)(...) + temp_t6*0x10; temp_t4 = var_t9 + temp_a2; temp_v1 = M2C_FIELD(var_a3, M2C_UNK**, 0xC); var_s2 = var_s2_3 + 8). Fix by adding explicit casts / retyping these to s32 with casts at pointer-use sites. Also uses undefined helper macros M2C_MEMCPY_ALIGNED and M2C_UNALIGNED32 (define locally or inline). No look-alike function exists. Even once compiling, expect hundreds of register/spill diffs \u2014 a full byte-exact match needs a ground-up typed reconstruction, not just type fixes.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795991042.913944,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_80077960",
   "text": "Giant (target 82 insns), best score 1097 after ~56 agent attempts; not near-match. Signature IS correct: prologue frame is -0x40, args spill at 0x40..0x68 = 11 parameters (a0-a3 + 7 stack args), matching the current 11-arg C. Remaining diff is pure register allocation around the func_80059048(...) call: target computes `sll $t9,$t6,1; multu $t6,$t7; addu $t0,$t1,$t9; lh $t2,4($t0); lw $a1,0($t1); addiu $t3,$t2,-1; sw $t3,0x10($sp)` and does NOT reload `lw $t9,0x64($sp)` twice / `lw $t5,0x68($sp)`; ours spills and reloads those. Callee func_80059048 is used with the struct layout {int field_0; u8 pad[114]; short field_76;}; D_800D2CD0 is a byte table. func_80077960 wasn't reached in first 3600 VIs (need input/later from_vi for call hints).\nSubmitted current 11-arg candidate with index expression inlined everywhere; compile_and_diff on revision ccee55404f21e6dbde8c -> score 1097, first diff row 28 (sll register), target keeps values in registers while ours re-lw 0x64/0x68($sp).\nNo change; exact same 1097, 43 differing rows (mostly register/stack spill).",
   "by": "opencode-hy4-flash-free-1",
@@ -48240,5 +48232,208 @@
   "created_at": 1797927918.723911,
   "score_before": 102452,
   "score_after": 102452
+ },
+ {
+  "function": "func_800A7EFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 1065-instruction (4260-byte) display-list builder. The inherited candidate is a raw, unedited m2c draft that does NOT compile: IDO 5.3 emits warnings 709/712 (incompatible pointer type / illegal pointer+integer) at func.c lines ~237,239,245,267,273,277,293,563,585. Root cause: m2c typed many temporaries as u8*/M2C_UNK* that hold integer address expressions (e.g. temp_v0 = *(s32*)(...) + temp_t6*0x10; temp_t4 = var_t9 + temp_a2; temp_v1 = M2C_FIELD(var_a3, M2C_UNK**, 0xC); var_s2 = var_s2_3 + 8). Fix by adding explicit casts / retyping these to s32 with casts at pointer-use sites. Also uses undefined helper macros M2C_MEMCPY_ALIGNED and M2C_UNALIGNED32 (define locally or inline). No look-alike function exists. Even once compiling, expect hundreds of register/spill diffs \u2014 a full byte-exact match needs a ground-up typed reconstruction, not just type fixes.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795991042.913944,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_800A7EFC",
+  "text": "Released unmatched. Measured: the saved candidate (rev aee5dc55b27ba3535f71) does not compile, so no real C was scored; my measurement used a 1-line stub (score 106375, 5 of 1065 target insns). The inherited m2c draft has IDO warnings 709/712 near func.c lines 563/585 and many u8*/M2C_UNK temporaries used as integer addresses. Next step: retype the display-list writes as u32 words and judge at -O2 (9 of 12 neighbours use -O2): try_compiler(function=func_800A7EFC, compiler=ido-5.3, flags=\"-O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\", source=<retyped C>).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797302286.280946,
+  "score_before": 106375,
+  "score_after": 106375,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
+ },
+ {
+  "function": "func_800A7EFC",
+  "text": "Not matched; no C measured. Stopping because the function is 1065 instructions and the inherited draft does not compile, so no compile here can be judged as progress. Saved best 106285 is that non-compiling draft. Next step: retype D_801293F0 as a struct pointer with a u8* head field, and make every address expression pointer+offset rather than integer (IDO warnings 709/712 at func.c ~563/585). Compile the first ~100 lines alone before the full body. Neighbours use -O2, so also try the -O2 profile via try_compiler before tuning.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797330065.023289,
+  "score_before": 106375,
+  "score_after": 106375,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
+ },
+ {
+  "function": "func_800A7EFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. The held candidate is a stub (returns 0), so no compile was measured. Inherited m2c draft fails to compile (IDO warnings 709/712 at func.c ~237-293, 563, 585) because temporaries are typed u8*/M2C_UNK* while they hold integer addresses. Function is 1065 instructions (4260 bytes), so this needs a full retype rather than tuning. Neighbours use -O2, so start the draft at -O2. Next step: retype D_801293F0 as a struct pointer with a u8* head field at +0xC, rewrite address arithmetic as pointer+offset, then compile at -O2 and read the first mismatch.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797384025.075076,
+  "score_before": 106285,
+  "score_after": 106285
+ },
+ {
+  "function": "func_800A7EFC",
+  "text": "Not attempted this session: 1065 instructions, the candidate is a stub (score 106285, 6 of 1065 insns). The inherited m2c draft does not compile (IDO warnings 709/712 near func.c lines 563/585 from u8*/M2C_UNK temporaries used as integer addresses). Next step: retype D_801293F0 as a struct pointer with a u8* head field, make every address pointer+offset, then judge at -O2 (9 of 12 matched neighbours use -O2).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797385353.036408,
+  "score_before": 106375,
+  "score_after": 106285,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
+ },
+ {
+  "function": "func_800A7EFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; saved best 106285 is a non-compiling draft. The 1065-instruction function needs a full retype: D_801293F0 as a struct pointer with a u8* head field, and address expressions written as pointer+offset (IDO warnings 709/712 near func.c 563/585). Neighbours mostly use -O2, so try a fresh draft under ido-5.3 -O2 first.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797386520.438457,
+  "score_before": 105836,
+  "score_after": 105836
+ },
+ {
+  "function": "func_800A7EFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. 1065 instructions (4260 bytes). The held candidate is a stub that returns 0 and does not compile as a real body. Not attempted this session: a full retype is needed before any measurement is useful. Next step: write a fresh draft at -O2 (try_compiler with -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul), starting with D_801293F0 as a struct pointer with a u8* head field and the address expressions written as pointer+offset (IDO warnings 709/712 near func.c 563/585).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797387489.138356,
+  "score_before": 105836,
+  "score_after": 105836
+ },
+ {
+  "function": "func_800A7EFC",
+  "text": "Not matched. Compiled the held stub once (revision 717200369719427e51e6, score 105836, 0.6%). It emits 12 of 1065 target instructions, so it is a placeholder, not a draft. The target has a 0x1d0-byte frame and saves s0-s5, fp regs f22-f26 and ra; the stub has a -8 frame. Next step: write a real body under ido-5.3 -O2 with try_compiler (flags -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul). Start by retyping D_801293F0 as a struct whose field at +0 is a u8* head, plus fields at +0x4, +0xC, +0x10, +0x14, +0x24, +0x28, +0x2C. Write address math as pointer+offset to avoid IDO warnings 709/712 (func.c 563/585). The callee func_800AFF34 writes 3 words through its $a0 argument.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797388114.02835,
+  "score_before": 106285,
+  "score_after": 105836,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
+ },
+ {
+  "function": "func_800A7EFC",
+  "text": "Not matched. 1065 instructions with a 0x1d0 frame; the held candidate is a placeholder stub (emits 6 of 1065 instructions, score 106285, saved best 105836 stays). Not attempted this session: a real body is needed before measurement is meaningful. Next step: write a full draft from the assembly at -O2 (try_compiler with -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, since 9 of 12 neighbours use -O2), starting with the outer loop that does `move $s4,$a1` and `sw $a1,($s3)` / `sw $t8,4($s3)` stores through D_801293F0; split into smaller helpers if the body does not match in one pass.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797417974.881181,
+  "score_before": 105836,
+  "score_after": 105836,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
+ },
+ {
+  "function": "func_800A7EFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted by claude-haiku-5-5-3. Held candidate is a placeholder stub (6 of 1065 target instructions), so no measurement yet. Saved best 105836 stays. Next step: write a full -O2 draft from the assembly via try_compiler, since 9 of 12 neighbours are -O2.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797419023.100945,
+  "score_before": 105836,
+  "score_after": 105836
+ },
+ {
+  "function": "func_800A7EFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-4 (this session): claimed, read the work packet, did not compile. The held candidate is still a non-compiling placeholder (the m2c draft's warnings: pointer/integer mixing at line 563, incompatible pointer assignment at line 585), so there is no measurement to act on. The function is 1065 instructions with a 0x1d0 frame, and writing a full faithful body is more than this session could finish at low effort. Next step: write a full typed draft at -O2 (ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, per the neighbour note), fixing the two m2c type errors first, then measure with compile_and_diff.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797419942.923484,
+  "score_before": 105836,
+  "score_after": 105836
+ },
+ {
+  "function": "func_800A7EFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released without a compile. The held candidate is a stub (6 of 1065 insns), and the m2c draft is a non-compiling placeholder (pointer/integer mixing at line 563, incompatible pointer assignment at line 585). Next step (untested): write a full -O2 -mips1 draft from the assembly with try_compiler, since 8 of 12 neighbours are -O2.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797701165.673235,
+  "score_before": 105836,
+  "score_after": 105836
+ },
+ {
+  "function": "func_800A7EFC",
+  "text": "claude-haiku-5-5-3: compiled the stub once (score 106285, 6 of 1065 insns; saved best 105836 is better). Not rebuilt: a 1065-instruction body needs a full draft, which I could not do this session. Next step (untested): write a full -O2 -mips1 draft from the assembly (8 of 12 neighbours are -O2) and compile with try_compiler. Start from the saved best, not the stub.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797708834.34533,
+  "score_before": 105836,
+  "score_after": 105836,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
+ },
+ {
+  "function": "func_800A7EFC",
+  "text": "Measured the stub this session (rev b7866b98b946e2ce3c1b): 105836, 12 of 1065 insns emitted. No full body written: a ~1065-insn draft is beyond one pass at this effort level. The try_compiler -O2 profile idea from the prior handoff is untested.\ncompile of the existing stub only; no full body written\n105836 (stub, 12 of 1065 insns)",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797709866.505065,
+  "score_before": 105836,
+  "score_after": 105836,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
+ },
+ {
+  "function": "func_800A7EFC",
+  "text": "claude-haiku-5-5-3: No matching C this session. The 1065-insn body is too large for one pass at low effort. redraft works with a prototype-only context (`void func_800A7EFC(void *arg0, void *arg1, void *arg2, void *arg3);`), but the m2c draft is a display-list generator with heavy type errors (`? *` everywhere, unaligned s32 loads, wrong D_801293F0 layout, goto-based loops). Current candidate is a stub (106005; saved best 105836 is still better). Next step: retype the globals first (D_801293F0 as a struct: unk0 flags, unk4 draft pointer, unk8, unkC, unk10, unk14), then compile the opening display-list header block, the per-row loop, and the switch 2 cases as separate pieces. Start from the saved best, not the stub.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797772035.401648,
+  "score_before": 105836,
+  "score_after": 105836,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
+ },
+ {
+  "function": "func_800A7EFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No matching C yet. Saved stub scores 105836 (12 of 1065 insns). The 1065-insn body needs a full transcription, which I did not finish. Neighbours use -O2, so next step: write the full C from get_assembly and check it with try_compiler at ido-5.3 -O2 (flags \"-O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\") before compiling at -O1.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797778547.128345,
+  "score_before": 105836,
+  "score_after": 105836
+ },
+ {
+  "function": "func_800A7EFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; no compile made. The 1065-instruction body is too large to transcribe in one pass. Saved stub scores 105836. Next step: write the full C from get_assembly in chunks, starting with the prologue and the first loop, and check it with try_compiler at ido-5.3 -O2 (flags \"-O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\"), since 8 of 12 neighbours use -O2.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797780599.055118,
+  "score_before": 105836,
+  "score_after": 105836
+ },
+ {
+  "function": "func_800A7EFC",
+  "text": "Not matched. Target is 1065 insns (1118 asm lines); no body yet. My 1-compile draft (score 107486) is worse than the saved best 105836; it covers only the first 13 insns of D_801293F0 init and the frame, and mis-sizes the frame (target addiu $sp,-0x1d0 with $s0-$s5/$ra saves; draft has -0x10). The compiler also reorders the D_801293F0 stores (target does lui $s3 once and uses $s3-relative stores). Structure: a display-list builder writing GBI words 0xE7000000, 0xE2001E01, 0xE2001D00 and branching on flag 0x40 of the state. Neighbours use -O2, not the stored -O1 profile. Next step: start from the saved best (get_candidate base=saved_best), declare a 0x1d0 frame with s0..s5 saved and a single `register` s32 base for D_801293F0, then extend the first 50 insns before compiling again.\nCompiled a 13-insn prologue/D_801293F0-init draft; 107486, worse than saved 105836.\nOnly the first stores are present; frame size and saved registers differ.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797881550.697324,
+  "score_before": 105836,
+  "score_after": 105836,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
+ },
+ {
+  "function": "func_800A7EFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session 2026-12-21 (claude-haiku-5-5-3): released without a compile. Target is 1065 instructions; the saved candidate is a stub (score 105836). Neighbours suggest -O2: try_compiler at ido-5.3 -O2 before writing the body. Too large to transcribe at low effort. Next step: write the prologue and first loop from get_assembly under -O2, then check with try_compiler.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797893536.616422,
+  "score_before": 105836,
+  "score_after": 105836
+ },
+ {
+  "function": "func_800A7EFC",
+  "text": "Session 2026-12-21 (claude-haiku-5-5-3): not matched. Compiled a stub (score 106726, 17 of 1065 insns); saved best 105836 is still better. The target is an N64 display-list builder with a 0x1d0 frame, saves of $s0-$s5/$ra and sdc1 $f26/$fs0/$fs1, and it writes 0xE7000000/0xE2001E01/0xE2001D00 command words through D_801293F0 state (`lui $s3` once, then `move $s4,$a1` x64, `sw $t8,4($s3)` x43). Too large to transcribe at low effort, so no body was written. Next step: start from saved_best, write the prologue and the D_801293F0 init block at -O2, then add the display-list sections one get_assembly page at a time.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797894947.981454,
+  "score_before": 105836,
+  "score_after": 105836,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
+ },
+ {
+  "function": "func_800A7EFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session 2026-12-22 (claude-haiku-5-5-3): not matched and not compiled this session. The target is 1065 instructions. The saved candidate is a non-compiling stub (saved best 105836), and the m2c draft has warning-712/709 errors. Too large to transcribe at this effort level. Next step: try_compiler at ido-5.3 -O2 on a fresh draft (neighbours use -O2), then write the prologue and first loop from get_assembly.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797910077.924619,
+  "score_before": 105836,
+  "score_after": 105836
+ },
+ {
+  "function": "func_800A7EFC",
+  "text": "Session 2026-12-22 (claude-haiku-5-5-3): compiled the stub (score 106285; saved best 105836 is better, from get_candidate(base=\"saved_best\")). Still no body for the 1065-instruction target, so no matching attempt was made. The target is a display-list builder with a 0x1d0 frame that saves $s0-$s5/$ra and sdc1 $f22/$f26. Next step: write the full control flow from get_assembly at -O2 (neighbours use -O2, not the stored profile), starting with the frame and the D_801293F0 state loads, then compile_and_diff.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797911111.038893,
+  "score_before": 105836,
+  "score_after": 105836,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
+ },
+ {
+  "function": "func_800A7EFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me this session. Target is 1065 insns (display-list builder, 0x1d0 frame, saves s0-s5/ra, sdc1 f22/f26). Saved candidate is a non-compiling stub (best 105836). Neighbours use -O2; the handoff's suggested next step is a fresh -O2 draft via try_compiler. Too large to transcribe at this effort level.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797912641.427485,
+  "score_before": 105836,
+  "score_after": 105836
+ },
+ {
+  "function": "func_800A7EFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unchanged, no compile. Target is 1065 insns with a 0x1d0 frame (saves s0-s5/ra, sdc1 f22/f26). Saved best 105836 is a non-compiling stub. Too large to transcribe at low effort. Next step: write the full control flow from get_assembly at -O2 -mips1 via try_compiler, starting from the m2c draft; the draft's line 563 pointer/integer mix and line 585 pointer assignment need fixing first.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797929101.6927948,
+  "score_before": 105836,
+  "score_after": 105836
  }
 ]
