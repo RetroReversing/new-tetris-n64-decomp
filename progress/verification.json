@@ -110313,6 +110313,92 @@
    "vram": 2147917904,
    "unit": "main",
    "mode": "rom"
+  },
+  "func_800AFE4C": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "83fff25e82181a6993f28c91b9eeb8430396838b"
+   },
+   "symbols_sha256": "5f17e266dd65383bdd9571e95184ce62d631e47cb180780b102d701696718101",
+   "recorded_at": 1797914600.705869,
+   "attempt_id": 12884956834,
+   "source_sha256": "b4b555affe183ab7d1de0ca4366849bc06758c8917ce97993054c2f92f13b22e",
+   "header_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa",
+   "context_version": 455,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "37a81152e50ee780a690732116de67687192d4b6b15e0dc9a5b58ab372286d9c",
+    "install_sha256": "5ea70e77f87b16375b5cc08c3b0626a0d784a6402fe28fe15af1e7ae2dbb8723",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips2",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "83fff25e82181a6993f28c91b9eeb8430396838b",
+     "game_code": "NRIE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Volumes/Data/Toolchains/decompnet/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_12884903175",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa"
+   },
+   "target_sha256": "5be3179e44c6131a564a48523fabd47b383cc7fbd8c9294750f89e32c4a1810a",
+   "relocations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "vram": 2148204108,
+   "unit": "local_source_12884903175",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -111598,7 +111684,8 @@
   "ffd4b97fc52ed217c8b6c26b5782d79e651b0570fb7b16e28f8c0e3f39ab97af": "#define F(expr, type, off) (*(type *)((s8 *)(expr) + (off)))\n\nextern s32 func_8007A5D4(void *);\nextern void func_8007A648(void *, s32);\nextern void func_8007C5CC(void *);\nextern void *func_8007E03C(s32);\nextern void func_8007E328(void *);\nextern s32 func_800A35EC(s32, s32);\nextern void func_8007AB10(u8, void *);\nextern void func_8007AF88(void *, void *, s32);\nextern s32 sprintf(void *, char *, ...);\nextern char D_800D2D80[];\nextern char D_800D2D98[];\nextern u16 D_800D2E1C;\nextern char *D_800D2E20[][9];\nextern char D_800DDE04[];\nextern char D_80110A00[];\nextern u8 D_8011EEF8;\nextern u8 *D_8011FCF0;\nextern u8 D_8011FD00;\n\nvoid func_8007A078(void *arg0, u8 arg1) {\n    void *sp2C;\n    u16 sp2A;\n    u8 sp29;\n\n    if ((D_800D2D98 == arg0) || (D_800D2D80 == arg0)) {\n        sp2A = 0;\n        sp2C = func_8007E03C(0x18);\n        D_8011FD00 = 0xA;\n        sp2A = func_800A35EC(0, 0xFF) % ((D_8011EEF8 < 7) ? 7 : 9);\n        while ((1 << sp2A) & D_800D2E1C) {\n            sp2A = func_800A35EC(0, 0xFF) % ((D_8011EEF8 < 7) ? 7 : 9);\n            if (D_8011FD00-- == 0) {\n                sp2A = 0;\n                break;\n            }\n        }\n        D_800D2E1C |= 1 << sp2A;\n        sprintf(sp2C, D_800DDE04, D_800D2E20[D_8011EEF8][sp2A]);\n        F(sp2C, s8, 9) = 0;\n        F(sp2C, s8, 0xA) = 0;\n        F(sp2C, s8, 0xB) = (s8)(((1 << arg1) * 0x10) | 0xE);\n        F(sp2C, s32, 0x10) = 0;\n        F(sp2C, s32, 0x14) = 0;\n        F(sp2C, s32, 0xC) = 0;\n        func_8007AB10(arg1, sp2C);\n        func_8007E328(sp2C);\n        return;\n    }\n    sp29 = ((s32)F(arg0, u8, 0xB) >> 4) & 0xF;\n    switch (F(arg0, u8, 0xB) & 0xF) {\n    case 0xD:\n        func_8007AB10(arg1, arg0);\n        F(F(arg0, s32 *, 0xC), s8, 0xD0) = 1;\n        F(arg0, u8, 0xB) &= 0xF;\n        break;\n    case 0xB:\n        F(arg0, u8, 0xB) = (u8)((sp29 * 0x10) | 0xD);\n        F(F(arg0, s32 *, 0xC), s8, 0xD4) = (s8)((sp29 * 0x10) | 0xD);\n        F(F(arg0, s32 *, 0xC), u8, 9) = F(arg0, u8, 9);\n        F(F(arg0, s32 *, 0xC), u8, 0xA) = F(arg0, u8, 0xA);\n        func_8007AB10(arg1, arg0);\n        func_8007AF88((arg1 * 0xD8) + 0xE13C + D_80110A00, D_8011FCF0 + 4, func_8007A5D4(D_8011FCF0) * 0x78);\n        func_8007A648(D_8011FCF0, func_8007A5D4(D_8011FCF0));\n        func_8007C5CC(D_8011FCF0);\n        break;\n    case 0xC:\n        func_8007AB10(arg1, arg0);\n        F(arg0, u8, 0xB) &= 0xF;\n        F(F(arg0, s32 *, 0xC), s8, 0xD0) = 1;\n        break;\n    }\n}\n",
   "68eaab80b9dc53ade905779d8308824198aaf9ee65d21eff4c5a3ddcc8d7366b": "typedef struct {\n    u32 w0;\n    u32 w1;\n} GfxWords;\n\ntypedef struct {\n    u8 pad0[0x14];\n    s32 count;\n    s32 unk18;\n    void **lists;\n    void *segment[2];\n    s32 animated;\n} DrawModel;\n\nu32 osVirtualToPhysical(void *);\n\nGfxWords *func_800A4C20(GfxWords *gfx, DrawModel *model, s32 frame) {\n    s32 count;\n    void **list;\n\n    if (model->animated) {\n        GfxWords *g = gfx++; g->w0 = 0xDB060028; g->w1 = osVirtualToPhysical(model->segment[frame]);\n    } else {\n        GfxWords *g = gfx++; g->w0 = 0xDB060028; g->w1 = osVirtualToPhysical(model->segment[0]);\n    }\n    for (count = model->count, list = model->lists; count != 0; count--, list++) {\n        GfxWords *g = gfx++; g->w0 = 0xDE000000; g->w1 = osVirtualToPhysical(*list);\n    }\n    return gfx;\n}\n",
   "9a2800362c2d2b2e50529136fc2b02e9be08e3cd4a0e03020e15d217079bb2b2": "f32 func_800AEC54(f32 *m) {\n    f32 det;\n\n    det = 0.0f;\n    det += m[0]*m[4]*m[8];\n    det -= m[0]*m[5]*m[7];\n    det += m[1]*m[5]*m[6];\n    det -= m[1]*m[3]*m[8];\n    det += m[2]*m[3]*m[7];\n    det -= m[2]*m[4]*m[6];\n    return det;\n}\n",
-  "5fac9d21bfe2196ac98b31fe49df207d6ddb2fda96630863bca240ebb6266237": "typedef struct { s32 x, y, z; } V3i_6A050;\ntypedef struct { s16 x, y; } P2_6A050;\ntypedef struct { s16 x, y, z; } P3_6A050;\ntypedef struct { u8 kind; u8 left; u8 id; u8 pad3; u8 anim[14]; } Square_6A050;\ntypedef struct { u8 pad0[3]; u8 count; Square_6A050 sq[0x2C]; } Squares_6A050;\ntypedef struct { u8 pad0[0x28]; u8 f28[0x20]; s16 f48; s16 f4A; } Cube_6A050;\ntypedef struct { u8 pad0[3]; u8 square; u8 pad4[5]; s8 x; s8 y; u8 padB; Cube_6A050 *cube; } Block_6A050;\ntypedef struct { s32 f0; Block_6A050 *b[200]; } Board_6A050;\ntypedef struct { u16 f0; u16 f2; } Tick_6A050;\n\nvoid func_8006E64C(s32, s32);\nvoid func_80070860(void *, void *, int);\nvoid func_80071100(s16 *, s16 *);\nvoid func_80083560(u8 *, void *);\nvoid *func_8008A5C8(s32, s32, u8);\nvoid func_8006B050(void *, P2_6A050, u8);\nvoid func_8006D450(void *, void *);\nextern V3i_6A050 D_800CFFE4;\nextern V3i_6A050 D_800CFFF0;\nextern s32 D_800D3A90;\nextern Squares_6A050 *D_8011FBA0;\nextern Board_6A050 *D_8011FBD0;\nextern Tick_6A050 *D_8011FC10;\nextern s32 D_801235B0;\n\nvoid *func_8006A050(s32 arg0, s32 arg1, u8 arg2) {\n    register Square_6A050 *p;\n    V3i_6A050 sp78;\n    register s32 i;\n    P2_6A050 sp70;\n    P3_6A050 sp68;\n    register s32 col;\n    register s32 row;\n    register u8 id;\n    register Block_6A050 *block;\n    register Block_6A050 *first;\n    register Block_6A050 **pp;\n    s32 sp4C;\n    s32 sp48;\n    s32 sp44;\n    s32 sp40;\n\n    p = D_8011FBA0->sq;\n    for (i = 0; p->kind != 0 && i < 0x2C; p++, i++) {\n    }\n    if (i == 0x2C) {\n        func_80083560(\"Multisquares:\", \"Out of multisquares\");\n    }\n    p->kind = arg2;\n    switch (arg2) {\n    case 2:\n        sp78 = D_800CFFF0;\n        break;\n    case 1:\n        sp78 = D_800CFFE4;\n        break;\n    }\n    sp68.x = (arg0 << 8) - 0x80; sp68.y = (arg1 << 8) - 0x80;\n    sp68.z = 0;\n    func_80071100((s16 *) &sp70, (s16 *) &sp68);\n    func_8006B050(p->anim, sp70, D_8011FC10->f2 >> 8);\n    id = p->id;\n    for (row = arg1; row < arg1 + 4; row++) {\n        for (col = arg0; col < arg0 + 4; col++) {\n            block = D_8011FBD0->b[col + row * 10];\n            block->square = id;\n            block->cube->f4A = (0xFF - block->cube->f48) / 16;\n            func_80070860(block->cube->f28, &sp78, 0x10);\n        }\n    }\n    pp = &D_8011FBD0->b[arg0 + arg1 * 10];\n    first = *pp;\n    for (sp48 = 4; sp48 > 0; sp48--) {\n        for (sp4C = 4; sp4C > 0; sp4C--) {\n            func_8006D450(first, *pp);\n            sp44 = (*pp)->x;\n            sp40 = (*pp)->y;\n            func_8006E64C(sp44, sp40);\n            pp++;\n        }\n        pp += 6;\n    }\n    p->left = 0x10;\n    D_8011FBA0->count++;\n    if (arg2 == 1) {\n        func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3A90, 3);\n    } else if (arg2 == 2) {\n        func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3A90, 3);\n        func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3A90, 4);\n    }\n    return p;\n}\n"
+  "5fac9d21bfe2196ac98b31fe49df207d6ddb2fda96630863bca240ebb6266237": "typedef struct { s32 x, y, z; } V3i_6A050;\ntypedef struct { s16 x, y; } P2_6A050;\ntypedef struct { s16 x, y, z; } P3_6A050;\ntypedef struct { u8 kind; u8 left; u8 id; u8 pad3; u8 anim[14]; } Square_6A050;\ntypedef struct { u8 pad0[3]; u8 count; Square_6A050 sq[0x2C]; } Squares_6A050;\ntypedef struct { u8 pad0[0x28]; u8 f28[0x20]; s16 f48; s16 f4A; } Cube_6A050;\ntypedef struct { u8 pad0[3]; u8 square; u8 pad4[5]; s8 x; s8 y; u8 padB; Cube_6A050 *cube; } Block_6A050;\ntypedef struct { s32 f0; Block_6A050 *b[200]; } Board_6A050;\ntypedef struct { u16 f0; u16 f2; } Tick_6A050;\n\nvoid func_8006E64C(s32, s32);\nvoid func_80070860(void *, void *, int);\nvoid func_80071100(s16 *, s16 *);\nvoid func_80083560(u8 *, void *);\nvoid *func_8008A5C8(s32, s32, u8);\nvoid func_8006B050(void *, P2_6A050, u8);\nvoid func_8006D450(void *, void *);\nextern V3i_6A050 D_800CFFE4;\nextern V3i_6A050 D_800CFFF0;\nextern s32 D_800D3A90;\nextern Squares_6A050 *D_8011FBA0;\nextern Board_6A050 *D_8011FBD0;\nextern Tick_6A050 *D_8011FC10;\nextern s32 D_801235B0;\n\nvoid *func_8006A050(s32 arg0, s32 arg1, u8 arg2) {\n    register Square_6A050 *p;\n    V3i_6A050 sp78;\n    register s32 i;\n    P2_6A050 sp70;\n    P3_6A050 sp68;\n    register s32 col;\n    register s32 row;\n    register u8 id;\n    register Block_6A050 *block;\n    register Block_6A050 *first;\n    register Block_6A050 **pp;\n    s32 sp4C;\n    s32 sp48;\n    s32 sp44;\n    s32 sp40;\n\n    p = D_8011FBA0->sq;\n    for (i = 0; p->kind != 0 && i < 0x2C; p++, i++) {\n    }\n    if (i == 0x2C) {\n        func_80083560(\"Multisquares:\", \"Out of multisquares\");\n    }\n    p->kind = arg2;\n    switch (arg2) {\n    case 2:\n        sp78 = D_800CFFF0;\n        break;\n    case 1:\n        sp78 = D_800CFFE4;\n        break;\n    }\n    sp68.x = (arg0 << 8) - 0x80; sp68.y = (arg1 << 8) - 0x80;\n    sp68.z = 0;\n    func_80071100((s16 *) &sp70, (s16 *) &sp68);\n    func_8006B050(p->anim, sp70, D_8011FC10->f2 >> 8);\n    id = p->id;\n    for (row = arg1; row < arg1 + 4; row++) {\n        for (col = arg0; col < arg0 + 4; col++) {\n            block = D_8011FBD0->b[col + row * 10];\n            block->square = id;\n            block->cube->f4A = (0xFF - block->cube->f48) / 16;\n            func_80070860(block->cube->f28, &sp78, 0x10);\n        }\n    }\n    pp = &D_8011FBD0->b[arg0 + arg1 * 10];\n    first = *pp;\n    for (sp48 = 4; sp48 > 0; sp48--) {\n        for (sp4C = 4; sp4C > 0; sp4C--) {\n            func_8006D450(first, *pp);\n            sp44 = (*pp)->x;\n            sp40 = (*pp)->y;\n            func_8006E64C(sp44, sp40);\n            pp++;\n        }\n        pp += 6;\n    }\n    p->left = 0x10;\n    D_8011FBA0->count++;\n    if (arg2 == 1) {\n        func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3A90, 3);\n    } else if (arg2 == 2) {\n        func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3A90, 3);\n        func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3A90, 4);\n    }\n    return p;\n}\n",
+  "b4b555affe183ab7d1de0ca4366849bc06758c8917ce97993054c2f92f13b22e": "void func_800AFE4C(f32 *arg0, u32 *arg1) {\n    s32 i, j;\n    u32 e1, e2;\n    u32 *ai, *af;\n    s32 q1, q2;\n    f32 *p0, *p1;\n\n    ai = arg1;\n    af = arg1 + 8;\n    p0 = arg0;\n    p1 = arg0 + 2;\n    for (i = 0; i < 4; i++) {\n        for (j = 0; j < 2; j++) {\n            e1 = (*ai & 0xffff0000) | ((*af >> 16) & 0xffff);\n            e2 = ((*(ai++) << 16) & 0xffff0000) | (*(af++) & 0xffff);\n            q1 = *((s32 *)&e1);\n            q2 = *((s32 *)&e2);\n            *p0 = (f32)q1 / 65536.0f;\n            *p1 = (f32)q2 / 65536.0f;\n            p0 += 2;\n            p1 += 2;\n        }\n    }\n}\n"
  },
  "headers": {
   "3213dd259bd854e8eb284193b287a40631e9c629859488795d49588082380d8b": "/* context.h for NEWTETRIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

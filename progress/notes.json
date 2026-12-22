@@ -1141,14 +1141,6 @@
   "score_after": 3167
  },
  {
-  "function": "func_800AFE4C",
-  "text": "Profile probe: this saved C scores 2786 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 6981 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795724015.6890361,
-  "score_before": 6981,
-  "score_after": 2786
- },
- {
   "function": "func_80074D7C",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2440 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (56 functions of this project were built with it), the saved C scores 5135 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -2507,14 +2499,6 @@
   "created_at": 1795737707.543305,
   "score_before": 3147,
   "score_after": 2727
- },
- {
-  "function": "func_800AFE4C",
-  "text": "Profile probe: this saved C scores 2871 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 5948 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795738124.2564359,
-  "score_before": 5948,
-  "score_after": 2871
  },
  {
   "function": "func_800B0E50",
@@ -4052,14 +4036,6 @@
   "created_at": 1795811221.9952698,
   "score_before": 565,
   "score_after": 1312
- },
- {
-  "function": "func_800AFE4C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Target is ido-5.3 -O2 -mips2 (9/12 neighbours). Semantics: nested 4x2 loop converting 16 s32 at arg1 into 16 f32 at arg0: x = (*hi>>16 & 0xFFFF) | (*lo & 0xFFFF0000), y = (*hi & 0xFFFF) | ((*lo<<16) & 0xFFFF0000), each /(f32)65536.0f; hi=(u32*)arg1+8, lo=arg1, p0=arg0, p1=arg0+8. Best C score 2075 under -O2 (project -O1 is much worse). BLOCKER is register allocation/spills: target has frame -0x10, four memory loads of *hi/*lo per iteration, `sw $t6,4($sp)` (x) then reload x into $a1, `sw $t1,($sp)` (y), all constants in $t2/$t3/$t4 and no $s registers. Best C keeps x/y in registers with no frame. Inline-expression versions (4 loads) get the loads right but emit $s0 spill + frame -8 (score 2196/2636) because IDO puts loop bound 4 in $s0. u32 x/y triggers unsigned conversion with 0x4f80/add.s (score 3606) - must be s32. -g and -mips1 were worse (8632/2425).\nLocals a/b/x/y (2075, no spills); inline s32 x/y (2196, $s0+frame -8); u32 x/y (3606, unsigned conversion); s32 tmp[2] array (2622); register pointer hints (2636); -g (8632); -O2 -mips1 (2425)\nNo variant produced frame -0x10 with both `sw $t6,4($sp)`/`sw $t1,($sp)` and all loop constants in $t registers.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795811257.6299,
-  "score_before": 3060,
-  "score_after": 3060
  },
  {
   "function": "func_8007257C",
@@ -9472,14 +9448,6 @@
   "score_after": 3293
  },
  {
-  "function": "func_800AFE4C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Needs ido-5.3 -O2 -mips2 (project -O1 much worse). Semantics understood: nested 4x2 loop converting 16 s32 at arg1 into 16 f32 at arg0 (x = (*hi>>16 & 0xFFFF)|(*lo & 0xFFFF0000), y = (*hi & 0xFFFF)|((*lo<<16)&0xFFFF0000), each /(f32)65536.0f; hi=(u32*)arg1+8, lo=arg1, p0=arg0, p1=arg0+8). Best under -O2 historically 2075. No new experiments this session.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796015486.604168,
-  "score_before": 3060,
-  "score_after": 3060
- },
- {
   "function": "func_800B4584",
   "text": "[Released without compiling it once; notes not checked by a compile.] Very hard: 35 insns, best 5725 historically (4301 under -O2 -mips2). Target: `*(s32*)((u8*)&D_8012CE90+0x3C)=1`; local u8 sp[0xC] at sp+8 = {2,8,4,arg0}; zero D_8012CE90 and D_8012CE91[0..2]; three unaligned 4-byte stores of sp[0..11] into D_8012CE91[3],[7],[0xB]. No new experiments this session.",
   "by": "opencode-hy4-flash-free-1",
@@ -9562,14 +9530,6 @@
   "created_at": 1796019347.8299782,
   "score_before": 3293,
   "score_after": 3293
- },
- {
-  "function": "func_800AFE4C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Needs ido-5.3 -O2 -mips2. Semantics documented in brief: 4x2 loop converting 16 s32 at arg1 into 16 f32 at arg0. Best -O2 score 2075 historically; no new experiments. Next agent should start from the saved C and verify under -O2 before more edits.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796019355.4902232,
-  "score_before": 3060,
-  "score_after": 3060
  },
  {
   "function": "func_800A4A88",
@@ -9753,14 +9713,6 @@
   "created_at": 1796030928.0234501,
   "score_before": 3293,
   "score_after": 3293
- },
- {
-  "function": "func_800AFE4C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Inherited plateaued case; needs ido-5.3 -O2 -mips2 (project -O1 best 6443). Semantics: nested 4x2 loop, 16 s32 at arg1 -> 16 f32 at arg0; hi=(u32*)arg1+8, lo=arg1, p0=arg0, p1=arg0+8; x=(hi>>16&0xffff)|(lo&0xffff0000), y=(hi&0xffff)|((lo<<16)&0xffff0000), each /(f32)65536.0f. Best -O2 2075 historically.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796030930.864156,
-  "score_before": 3060,
-  "score_after": 3060
  },
  {
   "function": "func_80045190",
@@ -10028,14 +9980,6 @@
   "created_at": 1796075829.839355,
   "score_before": 5142,
   "score_after": 1376
- },
- {
-  "function": "func_800AFE4C",
-  "text": "Profile probe: this saved C scores 2871 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 6443 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796076150.456853,
-  "score_before": 6443,
-  "score_after": 2871
  },
  {
   "function": "func_800B110C",
@@ -10460,14 +10404,6 @@
   "created_at": 1796493125.410228,
   "score_before": 5519,
   "score_after": 3230
- },
- {
-  "function": "func_800AFE4C",
-  "text": "Profile probe: this saved C scores 2871 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 5973 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884903175",
-  "created_at": 1796493131.532476,
-  "score_before": 5973,
-  "score_after": 2871
  },
  {
   "function": "func_800AC350",
@@ -26142,5 +26078,347 @@
   "created_at": 1797900742.289217,
   "score_before": 3236,
   "score_after": 3236
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "Profile probe: this saved C scores 2786 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 6981 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795724015.6890361,
+  "score_before": 6981,
+  "score_after": 2786
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "Profile probe: this saved C scores 2871 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 5948 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795738124.2564359,
+  "score_before": 5948,
+  "score_after": 2871
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Target is ido-5.3 -O2 -mips2 (9/12 neighbours). Semantics: nested 4x2 loop converting 16 s32 at arg1 into 16 f32 at arg0: x = (*hi>>16 & 0xFFFF) | (*lo & 0xFFFF0000), y = (*hi & 0xFFFF) | ((*lo<<16) & 0xFFFF0000), each /(f32)65536.0f; hi=(u32*)arg1+8, lo=arg1, p0=arg0, p1=arg0+8. Best C score 2075 under -O2 (project -O1 is much worse). BLOCKER is register allocation/spills: target has frame -0x10, four memory loads of *hi/*lo per iteration, `sw $t6,4($sp)` (x) then reload x into $a1, `sw $t1,($sp)` (y), all constants in $t2/$t3/$t4 and no $s registers. Best C keeps x/y in registers with no frame. Inline-expression versions (4 loads) get the loads right but emit $s0 spill + frame -8 (score 2196/2636) because IDO puts loop bound 4 in $s0. u32 x/y triggers unsigned conversion with 0x4f80/add.s (score 3606) - must be s32. -g and -mips1 were worse (8632/2425).\nLocals a/b/x/y (2075, no spills); inline s32 x/y (2196, $s0+frame -8); u32 x/y (3606, unsigned conversion); s32 tmp[2] array (2622); register pointer hints (2636); -g (8632); -O2 -mips1 (2425)\nNo variant produced frame -0x10 with both `sw $t6,4($sp)`/`sw $t1,($sp)` and all loop constants in $t registers.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795811257.6299,
+  "score_before": 3060,
+  "score_after": 3060
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Needs ido-5.3 -O2 -mips2 (project -O1 much worse). Semantics understood: nested 4x2 loop converting 16 s32 at arg1 into 16 f32 at arg0 (x = (*hi>>16 & 0xFFFF)|(*lo & 0xFFFF0000), y = (*hi & 0xFFFF)|((*lo<<16)&0xFFFF0000), each /(f32)65536.0f; hi=(u32*)arg1+8, lo=arg1, p0=arg0, p1=arg0+8). Best under -O2 historically 2075. No new experiments this session.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796015486.604168,
+  "score_before": 3060,
+  "score_after": 3060
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Needs ido-5.3 -O2 -mips2. Semantics documented in brief: 4x2 loop converting 16 s32 at arg1 into 16 f32 at arg0. Best -O2 score 2075 historically; no new experiments. Next agent should start from the saved C and verify under -O2 before more edits.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796019355.4902232,
+  "score_before": 3060,
+  "score_after": 3060
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Inherited plateaued case; needs ido-5.3 -O2 -mips2 (project -O1 best 6443). Semantics: nested 4x2 loop, 16 s32 at arg1 -> 16 f32 at arg0; hi=(u32*)arg1+8, lo=arg1, p0=arg0, p1=arg0+8; x=(hi>>16&0xffff)|(lo&0xffff0000), y=(hi&0xffff)|((lo<<16)&0xffff0000), each /(f32)65536.0f. Best -O2 2075 historically.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796030930.864156,
+  "score_before": 3060,
+  "score_after": 3060
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "Profile probe: this saved C scores 2871 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 6443 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796076150.456853,
+  "score_before": 6443,
+  "score_after": 2871
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "Profile probe: this saved C scores 2871 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 5973 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796493131.532476,
+  "score_before": 5973,
+  "score_after": 2871
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "Profile probe: this saved C scores 2810 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 5878 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796608409.0578518,
+  "score_before": 5878,
+  "score_after": 2810
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "Profile probe: this saved C scores 2810 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 5868 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797207239.546783,
+  "score_before": 5868,
+  "score_after": 2810
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2926 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), the saved C scores 5577 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797252611.630089,
+  "score_before": 5577,
+  "score_after": 2926
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "Target is -O1 (project profile). The -O2 -mips2 C from the brief scores 2075 there. Under -O1 the target spills two values to the frame (sw t6,4(sp) for the hi word, then reload to a1 for cvt; sw t1,0(sp) for the lo word) and re-loads *v1/*v0 for the second expression, with a 0x10 frame. Tried: (a) volatile locals: 7481, too many stack slots; (b) a s32 buf[2] local for the two words: 8786, array makes IDO spill the pointers too. Neither reproduces only the two spills. Next step: try a block-scoped temp (declared inside the inner loop body, with the first word's conversion done before the second expression) so only sp4/temp get stack slots, or try a union/bitfield form for the hi/lo split; keep the loop as the brief's -O2 C shape for the pointer increments.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797299273.604459,
+  "score_before": 7481,
+  "score_after": 7481,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6bdb177ac1c7fd5be9095899548009f9641126efaf4c984fc85c519abcc11861"
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2926 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), the saved C scores 5292 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797300829.225268,
+  "score_before": 5292,
+  "score_after": 2926
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "Not matched. The -O2 -mips1 profile for the brief C scores 2425 (47.3%). Target at -O1 spills the first converted word to 4(sp) and reloads it for the cvt, and spills the second word to (sp) before the second float store. Reordering the arithmetic and adding a local pair scored 8171 at -O1, worse than the saved 5292; the spill pattern is not produced by plain int locals. Next step: test whether the target was built from a separate helper or from a struct copy of the two words before the float stores.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797327010.296,
+  "score_before": 7481,
+  "score_after": 7481,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6bdb177ac1c7fd5be9095899548009f9641126efaf4c984fc85c519abcc11861"
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "Not matched; saved best stays 5292 (own -O1 profile). Under ido-5.3 -O2 -mips1 the brief C scores 2425 and under -O2 -mips2 it scores 2075 (both register/spill diffs). Target -O1 frame is 0x10 with x spilled to 4(sp) and y to (sp), reloaded for cvt. Tried: local s32 tmp[2] array (8816, worse); a 1-reg variant (8171, worse). Next step: a -O2 source where x and y are kept in block-scope locals and stored after both conversions, checking whether the -O1 spill slots come from address-taken locals; else treat as a profile mismatch and check try_compiler at -O1 variants with different loop nesting.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797332306.723632,
+  "score_before": 7481,
+  "score_after": 7481,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6bdb177ac1c7fd5be9095899548009f9641126efaf4c984fc85c519abcc11861"
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked at low effort. Inherited handoff: -O1 saved best 5292, brief C under -O2 -mips1 scores 2425, -O2 -mips2 scores 2075. Target at -O1 spills the first converted word to 4(sp) and reloads it for the cvt. Next step: try_compiler with the -O2 -mips1 profile on the brief C, then adjust the two float stores' order.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797413627.619424,
+  "score_before": 3060,
+  "score_after": 3060
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under -O2 -mips1 the brief C scores 2425 (47.3%). Target spills the first converted word to 4(sp), reloads both words, and interleaves two loads before the cvt chain; ours keeps the values in registers. Tried: -O2 -mips1 try_compiler on brief C (2425, no better). Next step: a source form that stores x to a block-local before converting, under -O2 -mips1.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797414645.65647,
+  "score_before": 3060,
+  "score_after": 3060
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "Not matched. Target facts: arg0 is an f32 array (stores at arg0[2k] and arg0[2k+1], pointer bumps of 8 bytes), arg1 an s32 array read at v0=arg1 and v1=arg1+8 words; loop nest 4 (outer, t0) x 2 (inner, a0); frame only 0x10 with a single spill of the temp at 0($sp) and no spill of the pointers; 65536.0f is loaded once at the top as `lui $at,0x4780; mtc1 $at,$fv0`. Tried: (a) locals sp4/temp with per-iteration pointer stores: score 6981 (frame 0x20, every pointer spilled). (b) inline expressions, no sp4/temp: score 7406 (still spills). The saved draft (5292) is the m2c draft with `do {} while(0)` wrappers. Next step: drop all the scalar locals, do the two halves as direct expressions using the arg pointers themselves (no var_ copies), and check whether IDO keeps the pointers in $a2/$a3/$v0/$v1 only when the loop has no extra declarations.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797415633.284847,
+  "score_before": 7481,
+  "score_after": 6981,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6bdb177ac1c7fd5be9095899548009f9641126efaf4c984fc85c519abcc11861"
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "Not matched; do not treat this as handwritten assembly. Target is normal C-shaped loops and conversions. The saved C scores 5292; my cleaner volatile-array rewrite scored 7276. Independent source variants: correct pointer-type edit was neutral; removing the apparent inner-counter initialization was worse; try_local_repairs found only stack/address experiments and neither helped. Address the 0x20 stack frame/argument spills versus target 0x10 next. Target sequence starts by loading 65536.0f once, then initializes v0=arg1, v1=arg1+0x20, a2=arg0, a3=arg0+8, t0=0, t4=4, t3=2, and uses a0 as inner count. Next step: compile a fresh C formulation using pointers as explicit loop-carried variables and exact two-level loop bounds; seek to keep arg1 directly in v0 and avoid spills while causing the first converted integer to spill at 4(sp).",
+  "by": "api-route-llm-3",
+  "created_at": 1797445720.8579671,
+  "score_before": 6981,
+  "score_after": 6981,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6bdb177ac1c7fd5be9095899548009f9641126efaf4c984fc85c519abcc11861"
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "Not matched. Target is -O1 (project profile) with a 0x10 frame: it reloads hi/lo from memory per half, keeps x in a stack slot (sw to 4(sp), reloaded before its mtc1/cvt), while y stays in a register. Tried this session: -O2 -mips1 try_compiler on the cached-load C gives 2425 (not better); the per-half unreloaded-memory version (*hi/*lo read directly) at -O1 scores 7766 (many extra stack spills, worse than saved best 5227). Remaining ideas untested: a block-local x that is spilled by register pressure, or statement order that makes x live across the y computation.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797641361.239201,
+  "score_before": 6981,
+  "score_after": 6981,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6bdb177ac1c7fd5be9095899548009f9641126efaf4c984fc85c519abcc11861"
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2926 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), the saved C scores 5227 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797641413.106812,
+  "score_before": 5227,
+  "score_after": 2926
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under ido-5.3 -O2 -mips2 (the neighbours' profile, not this function's saved -O1): score 1072 with `volatile s32 x;` declared inside the outer do-loop body, y plain s32, x=(*hi>>16&0xffff)|(*lo&0xffff0000), y=(*hi&0xffff)|((*lo<<16)&0xffff0000), *p0=(f32)x/65536.0f, *p1=(f32)y/65536.0f, p0+=2, p1+=2, lo++, hi++, inner j loop of 2, outer i loop of 4. The volatile forces the target's x spill to 4(sp) and the reloads of *hi/*lo for y. Remaining diff: target frame is 0x10 (ours 0x20), target also stores y to (sp) (sw t1,(sp)) with y never reloaded, target reloads x from 4(sp) only; register allocation differs throughout. Tried and worse: non-volatile x/y (2075, 2595), local buf[2] array (2652), volatile x at function scope (1212), volatile x and y (5877). Next step: find a source shape that gives a 0x10 frame with two stack slots (e.g. a 2-word local with one field volatile), or test the -O1 profile with the volatile-x form.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797641430.472944,
+  "score_before": 3060,
+  "score_after": 3060
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Tried via try_compiler: (a) -O2 -mips1, volatile s32 x, plain s32 y: score 1182 (best so far, 0x20 frame vs target 0x10, x spilled to 4($sp) matches target's spill pattern); (b) -O2 -mips1 no volatile: 2541; (c) -O2 -mips1 both volatile: 3197; (d) -O1 -mips2 volatile x: 7616 (-O1 clearly wrong, neighbours are -O2). Target shows x spilled to 4($sp) and reloaded, y stored to ($sp) with no reload, frame 0x10 \u2014 a single extra stack-slot pattern not yet reproduced.\nNext step: at -O2 -mips1, try a variant where x is spilled but y is computed from a fresh pointer read (lw of *lo/*hi re-evaluated in y), or reduce locals to one stack temp; the 0x10 frame suggests only two 4-byte slots (0 and 4).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797642289.890199,
+  "score_before": 3060,
+  "score_after": 3060
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "Best 3512 (not matched) with register-declared locals: `register s32 *lo=arg1; register u32 *hi=(u32*)arg1+8; register f32 *p0=(f32*)arg0; register f32 *p1=(f32*)(arg0+8); register s32 i,j; volatile s32 x; s32 y;` and the do/do loop from the closer attempt. Declaring the register locals is what moved the score from 7816 to 3997. Remaining diffs: (1) target frame is 0x10 (x at 4($sp), y at 0($sp)), ours 0x20; making y volatile too gave 3712 (worse). (2) Register assignment: target lo=$v0, hi=$v1, p0=$a2, p1=$a3, i=$t0, j=$a0, constant mask $t2, 2 in $t3, 4 in $t4, 65536.0f hoisted into $fv0 before the loop. Declaration-order permutations (i,j first) gave 3512 with different regs (t0/t1/...), not the target set.\nregister declarations for lo,hi,p0,p1,i,j with volatile s32 x and plain s32 y, in several orders (lo-first 3512; i,j-first 3512; all-volatile 3712)\nall these score 3512 or worse; registers still differ (ours t0/t1/a2/a3 vs target v0/v1/a2/a3) and frame is 0x20 vs 0x10",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797642388.556915,
+  "score_before": 6981,
+  "score_after": 3512,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6bdb177ac1c7fd5be9095899548009f9641126efaf4c984fc85c519abcc11861"
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Tried -O2 -mips2 (the suggested profile): best 1072 with plain s32 y and volatile s32 x, locals declared in the function (same as the 1072 candidate). Remaining diff is structural: target frame is 0x10 (x at 4($sp), y stored at 0($sp)), ours 0x20; target inner loop uses a0 as counter with bne a0,t3, and the outer loop is bnel t0,t4. Both-volatile x/y with register locals scores 5737 (loop shape changes). Next step: find a C shape that yields a 0x10 frame (e.g. only one stack slot for x, with y computed through a second fresh read of *hi/*lo), and check -O2 -mips1 with the same source.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797643238.855114,
+  "score_before": 3060,
+  "score_after": 3060
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "Not matched. Tried this session: -O2 -mips1 with volatile x and volatile y (try_compiler 3197; own profile both-volatile 7666, which spills i/j/pointers to the stack). Best remains 3512 (volatile x, plain y, register-declared pointers). Target frame is 0x10 (x at 4($sp), y at 0($sp)) while every variant gets 0x20, so the stack layout is the first structural difference. Target keeps i/j/pointers in registers and reloads x after y is computed. Target loads 65536.0f via lui $at,0x4780 / mtc1 before the loop. Next step: find a source shape that gives exactly two 4-byte stack slots with no other spills, then fix register order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797643359.383512,
+  "score_before": 3512,
+  "score_after": 3512,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6bdb177ac1c7fd5be9095899548009f9641126efaf4c984fc85c519abcc11861"
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under -O2 -mips2 the brief's C scores 1072 (76.7%). Diff: target frame is 0x10 with a single `sw $t1,($sp)` spill (we use 0x20 and 4($sp)); target stores y into 0(sp), and the lo/hi loads are in the other order (lw t6,(v1) first). Under the own -O1 profile the saved best is 3512. Next step: at -O2, make only one spilled local (drop the volatile x; keep y as the stack temp) and reorder the lo/hi loads so the frame becomes 0x10.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797701661.810042,
+  "score_before": 3060,
+  "score_after": 3060
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "Tried under own -O1 profile: saved best (volatile x, register i/j/lo/hi/p0/p1) scores 3512; both x and y volatile scores 3712. Target has a 0x10 frame (x at 4($sp), y at 0($sp)) and hoists `lui $at,0x4780; mtc1 $at,$f0` at entry; ours is 0x20 with the constant loaded mid-loop. Next step: try the constant as a register f32 local (`register f32 k = 65536.0f`) declared before the loops, and drop the register qualifier on p0/p1 to see whether the 0x20 frame shrinks to 0x10.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797702634.400058,
+  "score_before": 3512,
+  "score_after": 3512,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6bdb177ac1c7fd5be9095899548009f9641126efaf4c984fc85c519abcc11861"
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "Not matched. Best under -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul is the saved C at 1072 (76.7%); under the own profile the saved best is 3512. Tested this session: x and y both volatile under -O2 gives 5737; the register-qualified form under the own profile gives 7816. Further compiles on this stack-frame shape are not getting closer, so releasing.\nNext step: under -O2 -mips2, keep the 1072 C with only x volatile and move the 0xffff0000 mask into one local declared before the loops; check the 0x10 frame (x at 4($sp), y at 0($sp)) before touching registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797703591.357241,
+  "score_before": 3512,
+  "score_after": 3512,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6bdb177ac1c7fd5be9095899548009f9641126efaf4c984fc85c519abcc11861"
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "Profile probe: this saved C scores 1072 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 3512 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797726818.6592588,
+  "score_before": 3512,
+  "score_after": 1072
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Tried this session under ido-5.3 flags: (a) -O2 -mips1, volatile s32 x + plain s32 y, p0 store first: 1182 (best, 74.3%); frame is 0x20 not target's 0x10. (b) -O2 -mips1 both x and y volatile: 3197. (c) -O2 -mips1 volatile s32 buf[2] (buf[1]=x, buf[0]=y): 3251, frame still 0x20. (d) -O1 -mips1 volatile x: 7816, wrong shape (target is -O2-like: lui $at,0x4780 hoisted). Target facts: frame 0x10, x stored to 4($sp) then reloaded into $a1 for mtc1; y stored to 0($sp) AFTER its cvt/mtc1 and never reloaded; p0 (x) stored before p1 (y). Next step: find a local arrangement that yields a 0x10 frame with exactly two 4-byte slots (try one volatile s32 plus one address-taken or dead-store s32 with no extra locals), keeping -O2 -mips1 and the ido-5.3 flags.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797726919.668361,
+  "score_before": 3060,
+  "score_after": 3060
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Tried this session under ido-5.3 -O2 -mips1: (a) volatile s32 x, plain s32 y, p0 store before p1: score 1182 (74.3%). Frame is 0x10 in target, mine is 0x20; target stores y to 0($sp) but never reloads it, reloads x from 4($sp). (b) both x and y volatile: score 3197, worse (extra loads/stores, frame still 0x20). Next step: find a local arrangement that gives only two 4-byte stack slots with x reloaded and y kept in a register, e.g. declare x volatile at function scope and y as a register temp, then check frame size before touching registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797727849.049726,
+  "score_before": 3060,
+  "score_after": 3060
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "Not matched. Tested under own profile (ido-5.3 -O1 -mips1): (a) register locals + volatile x, plain y, p0-then-p1 store order: 3502 (saved best 3402 still better); (b) all plain locals: 7816, spills everything; (c) mask hoisted into a register local shared by both expressions: 4038. Target keeps only x and y in a 0x10 frame (x at 4($sp), reloaded into a1 for mtc1; y at 0($sp)). Target register map: lo=v0, hi=v1, j=a0, p0=a2, p1=a3, i=t0; loop bounds in t3/t4, mask in t2 (lui 0xffff hoisted before loops). Next step: reorder the register declarations so IDO's declaration-order allocation gives lo=v0, hi=v1 and j=a0 first, keeping x volatile, y plain and the mask hoisted; check the 0x10 frame before tuning registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797728832.888488,
+  "score_before": 3512,
+  "score_after": 3502,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6bdb177ac1c7fd5be9095899548009f9641126efaf4c984fc85c519abcc11861"
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "Tried: dropping the register qualifiers (plain s32/u32/f32 pointer locals): 7566, worse than saved 3402. Register locals with volatile x stays best. The target has a 0x10 frame with no stack spills; the plain-local form spills everything to 0x20+. Saved best 3402 stands. Next step: keep the register locals and remove only the `volatile s32 x` so the frame shrinks, then check the lui $at,0x4780 (65536.0f) constant placement.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797759918.844346,
+  "score_before": 3502,
+  "score_after": 3402,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6bdb177ac1c7fd5be9095899548009f9641126efaf4c984fc85c519abcc11861"
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No match. Under ido-5.3 -O2 -mips2 the best is 1072 (volatile s32 x declared inside the outer loop, y local). Its remaining rows: frame is 0x20 where the target has 0x10 (target spills only x to 4($sp), with one 8-byte slot at 0($sp)), 18 register rows, and 2 operand rows. Tried: declaring volatile x at the top of the function (1212, frame becomes 0x8); making both x and y volatile (5877, the schedule is wrecked). Next step: in the -O2 1072 C, keep only x volatile and find a declaration order that gives a 0x10 frame, then fix the lo/hi register order (target keeps v0=arg1 and v1=arg1+0x20).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797763938.231233,
+  "score_before": 3060,
+  "score_after": 3060
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "Session haiku-5-5-3 (low effort, not matched). Under -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: the 1072 C with a `u32 mask = 0xffff0000` local scored 1082 (76.5%, slightly worse). Own profile: register-local candidate scores 3402 (= saved best); no better compile this session. Remaining diff: target frame 0x10 with one 4-byte slot (sw t6,4($sp)), ours 0x20 with two slots; target loads the hi word first and computes mask as `lui $t2,0xffff` once. Next step: force a single stack temp (only y spilled, x computed inline in the store) and fix the register order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797768295.439005,
+  "score_before": 3402,
+  "score_after": 3402,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6bdb177ac1c7fd5be9095899548009f9641126efaf4c984fc85c519abcc11861"
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under -O2 -mips2 best is 1072 (76.7%): the version with volatile x only and y as a plain local inside the outer loop. Target has frame 0x10 with x spilled to 4(sp) and y to (sp), computing both before the conversions; mine has frame 0x20. Tried: non-volatile x,y (2196), both volatile (5737, wrong). Own -O1 profile best stays 3402. Next step: in the 1072 version, make y the spilled one only (declare x as volatile, y plain at function scope) to get the 0x10 frame.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797879395.445635,
+  "score_before": 3060,
+  "score_after": 3060
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "Not matched. Under -O1 (own profile) the saved 3402 remains best; both-volatile x/y variant scored 3712 (only 19% match: the target hoists 65536.0f into $f0 via lui $at,0x4780 / mtc1 before the frame setup, and the stores go p0 then p1 after both int computations). Under ido-5.3 -O2 -mips2 the same register-local draft scores 5737: the target re-reads *hi and *lo after the volatile x store (IDO does not CSE loads across stores), which the draft does not reproduce in the right order. Next step: test the -O1 draft with explicit reloads of *hi/*lo for y and a hoisted f32 constant local, then compare the register rows.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797889220.857861,
+  "score_before": 3402,
+  "score_after": 3402,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6bdb177ac1c7fd5be9095899548009f9641126efaf4c984fc85c519abcc11861"
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under -O2 -mips2 the saved 1072 C (volatile x, y plain) reproduces at 1072 (76.7%): target has a 0x10 frame, mine 0x20; target holds x in a register, stores it to 4($sp) and y to 0($sp), and reloads x into $a1 for mtc1. Tried this session: volatile y instead of x scores 2317 (worse). Own -O1 profile best stays 3512. Next step: write the loop with one stack temp (x only, y consumed immediately) so the frame shrinks to 0x10; check that the target's pointer increments are addiu $v0/$v1 by 4 and $a2/$a3 by 8.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797890147.177749,
+  "score_before": 3060,
+  "score_after": 3060
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-3: under -O2 -mips2 the saved volatile-x version scores 1072 with frame 0x20 vs target 0x10 (spills at 4($sp) and (sp)). Making y volatile too scores 5737 (worse, 0x20 frame, 37 extra insns). Target keeps x in a single 4($sp) spill and reloads it as $a1; y is stored to (sp) only. Next step: find a single-volatile arrangement that yields a 0x10 frame (e.g. one volatile s32 declared at function scope and y as a register temp), and check whether the two f32 pointers should be a single base register.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797895309.903134,
+  "score_before": 3060,
+  "score_after": 3060
+ },
+ {
+  "function": "func_800AFE4C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-5-5-3: no match. Re-ran the register-local form under try_compiler -O2 -mips2: 1927 (58%). Frame is 0x20 with a 4($sp) slot; target frame is 0x10 with one slot at 0($sp) (sw t1,($sp)), and the target computes the low half via sll then and before the hi word load. The handoff's 1072 variant did not reproduce from its text. Next step: drop the volatile and use a single 0($sp) s32 temp for the packed word so the frame shrinks to 0x10, then reorder the lo/hi loads (hi first in the target).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797896326.928007,
+  "score_before": 3060,
+  "score_after": 3060
  }
 ]
