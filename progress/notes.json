@@ -8906,15 +8906,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:a3509512d5f6b085039bb5d99156f30e680d7f8a00c238239360808958ee64cf"
  },
  {
-  "function": "func_80085030",
-  "text": "Best verified C is revision 1927dcf8784cfb4de9c4 (score 446, 98.1%). Key facts: strings must be named rodata symbols (extern char D_800DFxxx[]), not literals; func_8007E4A4 returns s32; an explicit `__repair_rows:` label + goto backedge for the loop beats do/while (do/while 887, explicit goto 717 on same source). `register s32 s0; register s32 s2;` keeps the right callee-saved regs but forces sp3C to stack slot 0x44 instead of target 0x3C. Remaining 17 diffs are register allocation around the loop plus sp3C slot. Do not re-try: distinct avail variables (score 3396), all-register declarations (861), s1=avail;s0=s1 copy (1111), func_80088C84 arity change (646), hoisted &D_801235B0 (2415).\n\nBest: rev 1927dcf8784cfb4de9c4, score 446 (98.1%), from 7415. Remaining 17 diffs: sp3C slot 0x44 vs 0x3C; func_8007E4F4 result copied to s2 in delay slot (target nop + sltu v0); loop call order and call 7 a2/a3 regs; call 8 temp in s2 vs s0; branch off by one word (245 vs 246 insns). Wins: named rodata symbols, s32 func_8007E4A4, register s0+s2, explicit goto backedge, call 7 reusing s0. Losses: distinct avail vars 3396, s1/s0 copy 1111, all-register 861, pointer sp3C unchanged, other repair families worse.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795963362.0239758,
-  "score_before": 2368,
-  "score_after": 446,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
- },
- {
   "function": "func_8008FF78",
   "text": "Matched exactly. Key form: two IDO-style for loops (outer `for (sp27 = 0; (F(P(arg0) + sp27*0x38, u16, 0x24) & 0x8000) != 0x8000; sp27++)`, inner `for (sp26 = 0; sp26 < *sp1C; sp26++)`), locals u8 sp27/sp26 and s8* sp20/sp1C/sp18 only (no temps \u2014 a local temp grows the frame). For the 0x400 flag's two freed words, use a BYTE pointer base: `F(F(sp1C, u8 *, 4) + (sp26 * 0x24), s32, 0/4)`. An `s32 *` base with `sp26 * 9` compiled to different arithmetic and failed to reuse the loaded value in the call's delay slot (extra `lw $a0`). Flag array uses `F(F(sp1C, s32 *, 8) + sp26*2, s32, 0)` \u2014 that form already matched. Prototype `void func_8007E328(void *)` with (void*) casts matched; the s32-protocol variant compiled identically.",
   "by": "opencode-hy4-flash-free-1",
@@ -18486,5 +18477,285 @@
   "score_before": 363,
   "score_after": 363,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0b39e779accf9c40304e100b4617f054145f1ffbc31ed619cf63e239c0e9f790"
+ },
+ {
+  "function": "func_80085030",
+  "text": "Best verified C is revision 1927dcf8784cfb4de9c4 (score 446, 98.1%). Key facts: strings must be named rodata symbols (extern char D_800DFxxx[]), not literals; func_8007E4A4 returns s32; an explicit `__repair_rows:` label + goto backedge for the loop beats do/while (do/while 887, explicit goto 717 on same source). `register s32 s0; register s32 s2;` keeps the right callee-saved regs but forces sp3C to stack slot 0x44 instead of target 0x3C. Remaining 17 diffs are register allocation around the loop plus sp3C slot. Do not re-try: distinct avail variables (score 3396), all-register declarations (861), s1=avail;s0=s1 copy (1111), func_80088C84 arity change (646), hoisted &D_801235B0 (2415).\n\nBest: rev 1927dcf8784cfb4de9c4, score 446 (98.1%), from 7415. Remaining 17 diffs: sp3C slot 0x44 vs 0x3C; func_8007E4F4 result copied to s2 in delay slot (target nop + sltu v0); loop call order and call 7 a2/a3 regs; call 8 temp in s2 vs s0; branch off by one word (245 vs 246 insns). Wins: named rodata symbols, s32 func_8007E4A4, register s0+s2, explicit goto backedge, call 7 reusing s0. Losses: distinct avail vars 3396, s1/s0 copy 1111, all-register 861, pointer sp3C unchanged, other repair families worse.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795963362.0239758,
+  "score_before": 2368,
+  "score_after": 446,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
+ },
+ {
+  "function": "func_80085030",
+  "text": "Best is the 247 source (rev 60bb484117e3aef8d664). Still open: the 3-call row loop (func_80074888 / func_8007E03C / func_800746C0 / func_80089030) has the wrong register allocation: target keeps the first func_80074888 result in $s0 and the second in $s2 (move $s2,$v0 right after the 3rd call); ours swaps them. Tried: splitting `(s0 = func_8007E4A4())` out of the first func_800B3BFC call into its own statement, score 282 (worse). Also the target has an extra `sw $s0, 0x14($sp)` (5th argument to a variadic call) which we never produce. Next step: try declaring func_800B3BFC with a fixed prototype of 6 args (char*, s32, s32, s32, s32, s32) for the D_800DF4F8 call so the stack argument appears, then re-check the loop's register swap.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797300810.933505,
+  "score_before": 247,
+  "score_after": 247,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
+ },
+ {
+  "function": "func_80085030",
+  "text": "Saved best 247 (rev 60bb484117e3aef8d664) remains the best. A clean rewrite with a plain do/while loop and no repair labels scored 3622 (rev 1059fcd6f0ff0fefc8b5). Its frame is 0x40 with sw $a0 at 0x40, while the target frame is 0x50 with sw $ra at 0x2c, sw $s2 at 0x28, and sw $s1 at 0x24. The rewrite also lacks the extra func_800B3BFC argument spill in the first printf-style call, so the register use and call order differ.\nclean do/while rewrite with typed s32 pointer accesses, no repair labels\nscore 3622; frame 0x40 vs target 0x50; saved registers and arg spills differ",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797328194.802191,
+  "score_before": 247,
+  "score_after": 247,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
+ },
+ {
+  "function": "func_80085030",
+  "text": "Clean rewrite (rev 3280b248561c3a6a45f2, score 3033) is worse than saved best 247 (rev 60bb484117e3aef8d664). Its frame is 0x48, the target's is 0x50, and the row-loop register allocation differs (target keeps the first func_80074888 result in $s0 and the second in $s2). The 3-compile result did not improve on the rewrite. Next step: add one more s32 local so the frame becomes 0x50, then re-check the row-loop allocation starting from the saved best 247.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797339078.276838,
+  "score_before": 247,
+  "score_after": 247,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
+ },
+ {
+  "function": "func_80085030",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in a measured way this session; claimed and released without a compile. Saved best 247 (rev 60bb484117e3aef8d664) keeps a goto/__repair_rows artifact and an undefined-symbol problem (D_800DF574, D_800DF5C0 need extern char[] declarations). Clean rewrites scored 3033 and 3622, both worse. Next step: start from the saved best, declare the missing D_800DF* strings, then add one s32 local so the frame is 0x50 (target has sw $ra at 0x2c, $s2 at 0x28, $s1 at 0x24) before touching registers.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797417039.741371,
+  "score_before": 247,
+  "score_after": 247
+ },
+ {
+  "function": "func_80085030",
+  "text": "(claude-haiku-5-5-3) Releasing now: three measured tries from the current candidate all scored worse than saved best 247 (960 after splitting the D_800DF3E8 call, 1095 after adding a 6-arg loop call, 1065 before). The remaining unknown is the loop's argument count (target stores 0x10 and 0x14 stack args), which needs the format strings checked before further edits. Next step: start from saved best rev 60bb484117e3aef8d664, apply the D_800DF3E8 split, then verify the loop call's arguments with get_assembly before editing.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797418108.234414,
+  "score_before": 247,
+  "score_after": 247,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
+ },
+ {
+  "function": "func_80085030",
+  "text": "claude-haiku-5-5-3, session 2: best still 616 (rev a27169 = 616, same as saved rev 60bb4). Tried: sp3C moved to last local (619); extra unused s32 sp40 (616, frame stays 0x50); extra s32 sp44 on top (654: frame grows to 0x58, so an unused local is not free). Stack finding: target frame is 0x50 with sp48 at 0x48, sp4C at 0x4c, sp3C at 0x3c; ours at 616 has sp3C at 0x44. So the target has an 8-byte object at 0x40-0x47 that our C does not declare, and it must be used (unused locals are dropped). Next step: find an 8-byte value used in the loop (a struct or pair of s32 that is live across the func_80074888/func_8007E03C calls) and declare it so its use lands at 0x40; then fix the func_8007E4F4 compare (target keeps result in $v0, no move to $s2).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797419080.472544,
+  "score_before": 247,
+  "score_after": 247,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
+ },
+ {
+  "function": "func_80085030",
+  "text": "Not matched. Saved best 616 is the reference. Main gap: frame and callee-saved set (target 0x50 with $ra/$s0/$s1/$s2). Data symbols D_800DF3D0.. need correct char-array types. The printf-style argument counts (stores at 0x10/0x14) are unverified.\nRewrote with sp48/sp3C locals and the full extern list; the rewrite scored 3494 and was discarded.\nWorse than saved best 616. Target frame 0x50 saves $ra, $s0-$s2; candidate frame 0x40 saves none of them. The fix needs a structural rewrite (callee-saved values across calls), which I am not making at this effort level.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797419867.0279522,
+  "score_before": 247,
+  "score_after": 247,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
+ },
+ {
+  "function": "func_80085030",
+  "text": "Still not matched; saved best 616 (rev 045588377a1441af04a0) remains. Measured this session: 97.4%, 31 differing rows, all stack or register. Target puts sp3C at 0x3c, sp48 at 0x48, sp4C at 0x4c; ours puts sp3C at 0x44. Two variants failed: sp48 declared before sp4C (626, sp48 moves to 0x4c) and the sp3C-last variant (619). Next step: the target has one more 4-byte slot below sp3C, so try a dummy s32 local between sp3C and sp48 that is referenced, then compare offsets.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797420287.11864,
+  "score_before": 247,
+  "score_after": 247,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
+ },
+ {
+  "function": "func_80085030",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Baseline 606 (rev 57c332174580f344b73c). Target prologue: frame 0x50, saves $ra/$s0/$s1/$s2; sp48 at 0x48, sp3C at 0x3c. Local-repair variants: hoisting &D_801235B0 into a local 2505, char* addr temp 1061, sp4C as u32 801, sp48 re-declared 616 (all worse). First mismatch: target has `nop` before `lw $t7,0x50($sp)` where candidate puts `move $s2,$v0` in the delay slot. Next step: move the func_8007E4F4() compare or the s2 assignment so the delay slot is filled by a nop (e.g. separate the u32 compare into its own statement).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797439239.001443,
+  "score_before": 247,
+  "score_after": 247
+ },
+ {
+  "function": "func_80085030",
+  "text": "Not matched; releasing because the remaining local edits cannot get closer. Saved best 606 (97.5%) stands. Declaration-order and type variants of sp3C/sp48/sp4C all scored worse (609, 613, 613). Target stack: sp3C=0x3c, sp48=0x48, sp4C=0x4c, frame 0x50; no variant reached the 0x3c slot for sp3C. Remaining first mismatch: target `nop` vs candidate `move $s2,$v0` before the func_8007E4F4 sltu guard. Next step: stack_padding or spill_normalization on the 606 revision to move sp3C to the low slot.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797440302.231324,
+  "score_before": 247,
+  "score_after": 247,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
+ },
+ {
+  "function": "func_80085030",
+  "text": "Releasing: the local edits I tried cannot get closer. Saved best 606 (rev 57c332174580f344b73c) stands. Local repairs (signedness, pointer cast, call arity) gave no gain (best 606, others 806). Making `s2` non-register gave 1398 (rev e886631020c50fffbf33): frame -0x48 and extra moves, so keep `register s32 s2`. Next step: the first mismatch in the saved best is the target `nop` after the func_8007E4F4 call versus candidate `move $s2,$v0`. Check whether the target keeps the call result in a temp that is not reused, or whether the sltu compare should use a fresh temporary before the sp48/sp4C stores.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797442579.981252,
+  "score_before": 247,
+  "score_after": 247,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
+ },
+ {
+  "function": "func_80085030",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me this session; stopped because the saved candidate has __repair_rows/__repair_field_10 artifacts and undefined-symbol errors (D_800DF574, D_800DF5C0, D_8011FEB0) that must be declared before any score means anything. Prior agents: saved best 606 (rev 57c332174580f344b73c); first measured mismatch is target nop vs candidate `move $s2,$v0` before the func_8007E4F4 sltu guard; sp3C stack slot (target 0x3c) unresolved. Next step: declare the missing extern char arrays, rebuild from rev 57c332174580f344b73c, compile to confirm the 606 baseline before editing.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797567741.511488,
+  "score_before": 247,
+  "score_after": 247
+ },
+ {
+  "function": "func_80085030",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released so the claim is not held. The saved candidate still has __repair_* artifacts and undefined symbols (D_800DF574, D_800DF5C0, D_8011FEB0) that must be declared before any score is meaningful. Saved best 606 stands.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797700566.418832,
+  "score_before": 247,
+  "score_after": 247
+ },
+ {
+  "function": "func_80085030",
+  "text": "Not matched. A clean rewrite (no __repair_* artifacts, while-loop instead of goto, arg fields read as *(s32*)((u8*)arg0+off)) scores 1270, and splitting the first (s0 = func_8007E4A4()) assignment out of the call argument gives 1165 (95.2%). The saved best is 247, so the rewrite is worse than the saved C. Remaining diffs: the target has a nop where the candidate has `move $s2,$v0` before the `func_8007E4F4() < arg0->0x10` compare, and the target stores s0 to 0x14($sp) twice, which the candidate does not. The call-result registers inside the loop are swapped (the target uses s2 for the func_80074888 result and s1 for the second, the candidate does the reverse). Casting the compare to (u32) changed nothing. Next step: keep the saved best (247) as the base and fix the loop register order (s2/s1 assignment for the func_80074888 results) before touching the pre-loop compare.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797706603.018619,
+  "score_before": 247,
+  "score_after": 247,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
+ },
+ {
+  "function": "func_80085030",
+  "text": "Clean rewrite from the asm (no __repair artifacts) reaches 727 (97.0%), far from the 247 saved best (which has __repair junk and undefined symbols). Remaining diff: a 4th callee-saved reg s3 is used for the func_8007E4F4() result (target compares v0 directly after a nop), and the stack frame is 0x50 with buf at 0x3c; the candidate puts buf at 0x44 and saves s3 at 0x28. Call order inferred from delay slots: A=func_80074888(&D_5B9AB0,idx)->s0; B=func_8007E03C(s0)->buf; C->s2; D->s1; E=func_8007E4A4()->s0 for printf. Tried: removing the (u32) cast or using the arg0 offset form on the compare (no change), first-branch split into s0= statement (737->727), local-repair families (none better).\nrewrite with register s0/s1/s2 and do-while row loop; local repairs families 1-6\n727 (97.0%); extra move $s3,$v0 for the E4F4 result and buf stored at 0x44 instead of 0x3c",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797707680.7153971,
+  "score_before": 247,
+  "score_after": 247,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
+ },
+ {
+  "function": "func_80085030",
+  "text": "Releasing early: the clean rewrite (revision e9217b66727c, 1275) is worse than the saved 247, and the remaining diff is a call-order and register-assignment problem in the loop body (func_80074888 results go to s2/s1 in the target, and the first func_8007E4A4 result stays in s0). I could not close it within this session's effort budget. Next step: fix the loop-body call order (first func_80074888 result into s0, second into s2), then recompare before touching the frame (target buffer at 0x3c, candidate at 0x40).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797770978.330058,
+  "score_before": 247,
+  "score_after": 247,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
+ },
+ {
+  "function": "func_80085030",
+  "text": "Not matched; no improvement this session. My clean rewrite (rev 5ca5ebbe3b5bb7ed6501) failed to compile only because the extern D_800DF*/D_80126788/D_5B9AB0/D_80121FF0/D_800D3B50 declarations were missing from the context; the prior agent's clean rewrite compiled at 727 (97.0%) and is still worse than the saved 247. Remaining diff per earlier notes: call order in the row loop (func_80074888 results go to s2/s1 in the target, first func_8007E4A4 result stays in s0), a 4th callee-saved reg s3 for func_8007E4F4(), and the frame (0x50, buf at 0x3c; ours at 0x44). Next step: restore the extern block from the candidate C, then fix the row-loop call order before touching the frame.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797776530.20138,
+  "score_before": 247,
+  "score_after": 247
+ },
+ {
+  "function": "func_80085030",
+  "text": "Not matched. Saved best (rev 60bb484117e3aef8d664, score 247) still uses __repair_rows goto/struct artifacts. A clean rewrite using arg0[n] indexing and a do-while (rev c5f472ecdff71f5ab6da) scores 3477, worse. Its first mismatch is the stack frame: target uses addiu sp,-0x50 with ra at 0x2c, s2 at 0x28, s1 at 0x24, a0 spill at 0x50; mine is -0x48. The target also has 8x `move $a3,$s0` where mine reloads from the stack. Next step: fix the frame size first by adding the missing saved-register locals (s1/s2/ra spill), then recheck the call-argument order around func_800B3BFC(D_800DF3E8, ...) (target loads $a2 from D_80128AD4[2] before $a3=s0). Stopping here: the remaining diff is structural and I could not close it this session.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797777491.202544,
+  "score_before": 247,
+  "score_after": 247,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
+ },
+ {
+  "function": "func_80085030",
+  "text": "Not matched this session. Clean do-while rewrite (rev 9d8b60b1244aed382471) scores 1065, worse than saved 247. Its diffs sit in the row loop: the target calls func_8007E4A4 once and copies the result to both s1 and s0 (s0 is set after the lw of sp3C), and the variadic printf passes s2, that value, sp3C, and the value again on the stack. Next step: model the loop body with explicit temps (s1 = func_8007E4A4(); s0 = s1; then printf with the 4 vararg values) and restore the saved 247 base first.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797837943.740956,
+  "score_before": 247,
+  "score_after": 247,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
+ },
+ {
+  "function": "func_80085030",
+  "text": "Not matched (claude-haiku-5-5-3). Saved best 606 (rev 6a802afa1d43aa34e59b). Making s2 non-register (rev e23b888cb51b50889440) scored 1398, worse. Biggest blocker is the stack frame: target uses addiu sp,-0x50 with ra at 0x2c, s2 at 0x28, s1 at 0x24, s0 at 0x20, a0 spill at 0x50; my versions use -0x48 and compute the wrong slots. Also the target has a nop after `jal func_8007E4F4` and compares v0 directly (`sltu $at,$v0,$t8`) without copying to s2. Next step: add an extra local (or the 0x8 spill slot) so the frame becomes 0x50, keeping the s2 register declaration, then re-check the 'move $s2,$v0' ordering around the loop's func_80074888 calls.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797838887.776403,
+  "score_before": 247,
+  "score_after": 247,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
+ },
+ {
+  "function": "func_80085030",
+  "text": "Not matched (claude-haiku-5-5-3). Best remains rev 6a802afa1d43aa34e59b (606). Tried this session: (1) first compare swapped to `u32 > call()` -> 794, worse. (2) Adding unused `s32 sp44;` before sp3C (rev 0343264e...) keeps 606 but moves sp3C from 0x44 to 0x40 (target 0x3c). (3) Adding a further unused `s32 sp40;` (rev e5316cdf...) jumps the frame to -0x58 and scores 644, worse. So unused locals do change the frame, but in 8-byte steps, and the frame is -0x40 in the candidate vs -0x50 in the target. Target layout: a0 spill 0x50, sp4C 0x4c, sp48 0x48, sp3C 0x3c, ra 0x2c, s2 0x28, s1 0x24, s0 0x20. Remaining blocker: the target's first compare uses v0 directly (nop), ours copies v0 to s2 (`move $s2,$v0`) and the loop body's stack slot is off by 4 or 8.\nUnused s32 locals sp44/sp40 for frame padding; swapped compare operands\nFrame size moves in 8-byte steps (-0x40 -> -0x58); best stays 606. Stack slot of sp3C still off by 4 from target",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797839855.2764108,
+  "score_before": 247,
+  "score_after": 247,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
+ },
+ {
+  "function": "func_80085030",
+  "text": "Best 606 (rev 6a802afa1d43aa34e59b), not matched after several sessions. Blocker is the stack frame: target frame 0x50 with sp3C at 0x3c and ra at 0x2c; candidate frame 0x48 with sp3C at 0x44. Unused-local experiments shift slots unpredictably (sp44 alone -> sp3C 0x40; sp40+sp44 -> frame 0x58). First statement-level mismatch: target has nop after func_8007E4F4 where candidate has move $s2,$v0. Next step: find a local set giving frame 0x50 with sp3C at 0x3c, then recheck the nop/move.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797840796.585234,
+  "score_before": 247,
+  "score_after": 247,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
+ },
+ {
+  "function": "func_80085030",
+  "text": "Still 606 at best (saved best rev 6a802afa1d43aa34e59b). Tried this session, all worse: (1) declaring `void *sp3C` before `s32 sp4C; s32 sp48;` -> 616 (sp3C moves to 0x3c but sp48/sp4C move, 'sw $t5,0x44' vs target 0x48); (2) adding unused `s32 sp44; s32 sp40;` ahead of sp3C -> 644, frame jumps to -0x58. Target layout: frame 0x50, ra 0x2c, sp3C 0x3c, sp48 0x48, sp4C 0x4c, so two extra 4-byte slots sit at 0x40/0x44 that unused locals do not reproduce. Also the first-diff row is a nop vs `move $s2,$v0` after func_8007E4F4 (the target has the result unused in the delay slot).\nNext step: try making the 0x40/0x44 slots real: give a used temp at 0x44 (e.g. a `s32` assigned from func_80074888 that is then passed to func_800B3BFC) rather than an unused local, and keep sp3C declared last.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797845831.242994,
+  "score_before": 247,
+  "score_after": 247,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
+ },
+ {
+  "function": "func_80085030",
+  "text": "Saved best 606 (rev 6a802afa1d43aa34e59b) re-verified by compile: target has `nop` in the delay slot after jal func_8007E4F4 (its return value is compared directly from $v0), while candidate does `move $s2,$v0` / `move $s1,$v0`. Frame: target 0x50 with ra at 0x2c, s2 at 0x28, s1 0x24, s0 0x20; sp3C at 0x3c. This session: removing `register s32 s2` gave 1398 (worse, frame shrinks to 0x48). Prior notes: unused-local experiments shift slots unpredictably. Next step: try a declaration order that saves s2 (so it is used by the loop) while keeping the func_8007E4F4 result unassigned: e.g. drop `s1` and use `if ((u32)func_8007E4F4() < ...)` with no temp, and check whether the loop's `s0/s2` allocation then matches.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797846775.018404,
+  "score_before": 247,
+  "score_after": 247,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
+ },
+ {
+  "function": "func_80085030",
+  "text": "Best 436 (rev f5fba07b0f5c5c135103, 98.2%): for-loop form (local repair variant 6) and `sp3C = func_8007E03C(s0);` without the (s32) cast. Remaining diff: target has `nop` after `jal func_8007E4F4` in the if-guard, candidate does `move $s2,$v0` (bnez offset off by one word). Tried: operand-swapped compare `*(u32*)(arg0+0x10) > func_8007E4F4()` -> 612 (frame shrinks to 0x40; worse). Earlier: dropping `register s2` -> 1398. Stopping here: two bounded attempts this session failed to reduce the diff further. Next step: restore rev f5fba07b0f5c5c135103 and try keeping the if-guard but computing the return value into a temp used only by sltu, or try a `register s32 s0` reassignment for the guard call.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797847740.061251,
+  "score_before": 247,
+  "score_after": 247,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
+ },
+ {
+  "function": "func_80085030",
+  "text": "Best 436 (98.2%). Residual at guard line 69: target jal func_8007E4F4; nop; sltu $at,$v0,$t8. Ours: jal; move $s2,$v0; sltu $at,$s2,$t8. Target frame 0x50 saves $s2 at 0x28, so s2 must stay saved. Current candidate revision is 3a3f (historical 606); restore 9f3c (436) before patching.\nDropping register on s2 (1216), local repairs address_temporary (961), loop_address_hoist (2405), u32 sp4C (836). None beat 436.\nAll worse; baseline 436 kept.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797855755.0946739,
+  "score_before": 247,
+  "score_after": 247,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
+ },
+ {
+  "function": "func_80085030",
+  "text": "Best 436 (98.2%) at revision 8a66f0128f5c327c08d9 (saved best; sp3C assigned without (s32) cast; guard `if (func_8007E4F4() < *(u32 *)((u8 *)arg0 + 0x10))`). Residual: target calls func_8007E4F4 then nop and compares $v0 directly (sltu $at,$v0,$t8); ours does move $s2,$v0 before the compare. Branch at 0x230 differs in its low byte. Tried: dropping register on s2 (1216), u32 sp4C (836), reversing the guard (612), local repairs (29 trials, best 436), storing the discarded func_80074888 result in a new s32 sp44 (536: target has no 0x44 slot; frame slot for sp3C is 0x3c). Next step: restore saved best 8a66f0128f5c and try reordering the two func_80074888 calls with the func_8007E4F4 guard so s2 is not written before the compare.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797856704.281977,
+  "score_before": 247,
+  "score_after": 247,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
+ },
+ {
+  "function": "func_80085030",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stalled at 436 (98.2%) in this session after no progress on the residual; revision 3a3f8b4b845288de4e46 == saved best 8a66f0128f5c327c08d9 (436). Residual: target calls func_8007E4F4 then nop and compares $v0 directly (sltu $at,$v0,$t8); ours copies to $s2 first. Also the loop's sw of sp3C lands at 0x44 vs target 0x3c, and the bnez delay-slot encoding differs in its low byte. Earlier attempts: sp3C declared before sp48/sp4C (616), u32 sp4C (836), dropping register on s2 (1216). Next step: force the func_8007E4F4 result to be consumed directly, e.g. compare via a temp that is not an s-register, and try making sp3C the first stack slot as a plain s32 with a real use.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797857617.797702,
+  "score_before": 247,
+  "score_after": 247
+ },
+ {
+  "function": "func_80085030",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; the inherited candidate (rev 3a3f8b4b845288de4e46) fails to compile: func_800B3BFC is declared variadic but line 97 call has a arity mismatch with its prototype, and line 107 has an invalid '-' on a pointer-derived operand (D_80126788 - *(arg0+8)). Saved best (247, rev 6a802afa1d43aa34e59b) is the start point; the handoff's residual is at 436 with the sp3C slot at 0x44 vs 0x3c. Next step: restore saved best, fix the two compile errors by using (s32) casts, then fix the sp3C slot per the prior handoff.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797891771.582074,
+  "score_before": 247,
+  "score_after": 247
+ },
+ {
+  "function": "func_80085030",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-3: Not compiled this claim. get_candidate rechecked the saved source (rev 6a802afa1d43aa34e59b, shown as 3a3f8b4b845288de4e46) at 436, so the earlier \"does not compile\" note is stale. Remaining differences from the target: sp3C is stored at 0x44($sp) where the target uses 0x3c; a `s0`/`s2` reorder around the func_80074888 call and the func_8007E4F4 compare (move $s2,$v0 in the target is a nop). Next step: move the `void *sp3C` declaration before sp4C/sp48 and keep the s2 call as the first use, then compile_patch once; the earlier attempt that moved sp3C to 0x3c broke sp48/sp4C offsets (616), so adjust those together.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797892924.420062,
+  "score_before": 247,
+  "score_after": 247
+ },
+ {
+  "function": "func_80085030",
+  "text": "claude-haiku-5-5-3: saved candidate rev 45deb6fde07e7544593a stays at 436. Six try_local_repairs variants (address temp, separate accumulate, hoisted &D_801235B0, u32 sp4C, declaration reorder, for-init to declaration) all scored worse (446 to 2405); none kept. Retrying with sp3C declared as s32 (not void*) gives the same 436 and same first mismatch. First mismatch: target has `nop` after the func_8007E4F4 jal and uses $v0 directly in sltu; candidate inserts `move $s2,$v0`. Stack slot for sp3C is 0x44 in candidate vs 0x3c in target. Next step: move the loop-invariant s2 use out of the loop-body assignment order (e.g. s2 assigned from the third func_80074888 call first, then s0), or give the stack slot 0x3c via a declared-before-sp4C sp3C while keeping s2 in the loop only.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797893906.89484,
+  "score_before": 247,
+  "score_after": 247,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
  }
 ]
