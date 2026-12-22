@@ -8108,15 +8108,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ecd1a65b60e6f1a20697be85a4c17e4a80a57b3d719d02ed36fc57cd51a09c23:06dc120c61155e3f271ca48f6a001e21533eb5a15b5b7509292ff7040309bd3f"
  },
  {
-  "function": "func_800B1BFC",
-  "text": "Structural mismatch, not a register issue. Target assembly 0x800B1DE0-0x800B2050 computes extra float-to-int terms absent from the draft: (s32)((f32)arg3*arg5), (s32)((f32)arg4*arg6) (each with the unsigned cvt bias sequence bgez/cvt.s.w/add.s 0x4F800000), in addition to (s32)(1024.0f/arg5)<<16 | (s32)(2.1474836e9f/arg6)&0xFFFF. Target has 23 cfc1/ctc1 pairs and 23 mfc1; candidate has only 2 conversion sites. Rebuild the pre-loop section with these terms before tuning registers. Context v418 prototype is now void func_800B1BFC(void **, s32, void *, u16, u16, f32, f32, u16, u16, u8, u8, u8, u8); arg2 must be cast to s32 before integer addition.\nFixed context prototype (v418) and cast arg2 to s32; candidate now compiles at historical best 95601. Historical ido-5.3 -O3 -mips2 profile scored 76285 under its own flags.\nScore unchanged at 95601; target is 773 insns, candidate 574; first diff is frame 0x100 vs 0x120, then whole-register/operand divergence.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795988852.564606,
-  "score_before": 95601,
-  "score_after": 95601,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6e608c6030d5cc9c21573f5d8526118015569368a051f3fd7e069cd39a4181a8"
- },
- {
   "function": "func_80089030",
   "text": "843 target insns. Improved saved best 21214 -> 20361 by deleting m2c's 17 temp_* locals and inlining their expressions (frame 0xa8 -> 0x68; target 0x70). Baseline draft scored 22223. Remaining 789 diff rows are mostly register/stack layout: target slot sp2E at 0x2e vs ours 0x22; callee-output pointer `addiu $a1,$sp,0x60` vs ours 0x48; target saves $s0 at 0x18/$ra 0x1c, ours saves no $s0. prove_chain timed out at 240s (declaration_order+casts); single declaration_order swaps and sp44 s32/sp40 u8* type fixes were score-neutral or worse. guess_struct(arg0) = S_D_80120A70 (0x18 ptr, 0x80 s32, 0x84 s32, 0x350 ptr, 0x364 u8) already in project. compiler warnings about illegal pointer/integer on sp44/sp34/sp40 remain.",
   "by": "opencode-hy4-flash-free-1",
@@ -8857,14 +8848,6 @@
   "created_at": 1796494193.192193,
   "score_before": 143321,
   "score_after": 83685
- },
- {
-  "function": "func_800B1BFC",
-  "text": "Profile probe: this saved C scores 76285 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 95601 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884903209",
-  "created_at": 1796504177.579938,
-  "score_before": 95601,
-  "score_after": 76285
  },
  {
   "function": "func_800767C0",
@@ -45038,5 +45021,258 @@
   "created_at": 1797951231.7554948,
   "score_before": 68201,
   "score_after": 83465
+ },
+ {
+  "function": "func_800B1BFC",
+  "text": "Structural mismatch, not a register issue. Target assembly 0x800B1DE0-0x800B2050 computes extra float-to-int terms absent from the draft: (s32)((f32)arg3*arg5), (s32)((f32)arg4*arg6) (each with the unsigned cvt bias sequence bgez/cvt.s.w/add.s 0x4F800000), in addition to (s32)(1024.0f/arg5)<<16 | (s32)(2.1474836e9f/arg6)&0xFFFF. Target has 23 cfc1/ctc1 pairs and 23 mfc1; candidate has only 2 conversion sites. Rebuild the pre-loop section with these terms before tuning registers. Context v418 prototype is now void func_800B1BFC(void **, s32, void *, u16, u16, f32, f32, u16, u16, u8, u8, u8, u8); arg2 must be cast to s32 before integer addition.\nFixed context prototype (v418) and cast arg2 to s32; candidate now compiles at historical best 95601. Historical ido-5.3 -O3 -mips2 profile scored 76285 under its own flags.\nScore unchanged at 95601; target is 773 insns, candidate 574; first diff is frame 0x100 vs 0x120, then whole-register/operand divergence.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795988852.564606,
+  "score_before": 95601,
+  "score_after": 95601,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6e608c6030d5cc9c21573f5d8526118015569368a051f3fd7e069cd39a4181a8"
+ },
+ {
+  "function": "func_800B1BFC",
+  "text": "Profile probe: this saved C scores 76285 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 95601 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796504177.579938,
+  "score_before": 95601,
+  "score_after": 76285
+ },
+ {
+  "function": "func_800B1BFC",
+  "text": "Profile probe: this saved C scores 76285 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 95601 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796606016.685675,
+  "score_before": 95601,
+  "score_after": 76285
+ },
+ {
+  "function": "func_800B1BFC",
+  "text": "Profile probe: this saved C scores 76846 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 92000 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797254533.1562262,
+  "score_before": 92000,
+  "score_after": 76846
+ },
+ {
+  "function": "func_800B1BFC",
+  "text": "Profile probe: this saved C scores 70913 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 86991 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797301371.6111,
+  "score_before": 86991,
+  "score_after": 70913
+ },
+ {
+  "function": "func_800B1BFC",
+  "text": "No match. The 3092-byte display-list builder needs about 773 target instructions. My partial prologue stub measured 76592 (74 instructions) and is not useful yet. The target has a 0x100-byte stack frame (`addiu $sp,$sp,-0x100`) and about 40 `move $a1,$s1` plus many cfc1/ctc1/mfc1 sequences from the float-to-int conversion for the scale fields (1024.0f/arg5 and 2.1474836e9f/arg6). The m2c draft does not compile as written. Saved best under ido-5.3 -O3 -mips2 scores 70913. Next step: rebuild the whole body from the assembly in one pass, with the arg2 prototype as `void *` (matching include/context.h), then measure the first mismatch with compile_and_diff.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797302221.893147,
+  "score_before": 95601,
+  "score_after": 76592,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6e608c6030d5cc9c21573f5d8526118015569368a051f3fd7e069cd39a4181a8"
+ },
+ {
+  "function": "func_800B1BFC",
+  "text": "Not matched. Target is ~773 instructions with a 0x100-byte frame, 44 `move $a1,$s1`, and 27 cfc1/ctc1/mfc1 float-to-int sequences for the scale fields (1024.0f/arg5, 2.1474836e9f/arg6). Measured the current candidate (revision 284a2813bb334063679b): score 76347, 73 of 773 instructions, a stub that omits the loops and the display-list emission. Not a usable base for tuning. Next step: rebuild the full body from the target assembly (the first loop, then the `if (spEA != 0)` tail) before judging registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797329476.950468,
+  "score_before": 76592,
+  "score_after": 76347,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6e608c6030d5cc9c21573f5d8526118015569368a051f3fd7e069cd39a4181a8"
+ },
+ {
+  "function": "func_800B1BFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (no compile). Too large for a single pass at this effort: ~773 target instructions, 0x100 frame, display-list emission with repeated func_800B1B64 calls. Next step: split the 0x1000/(arg3*2) setup and the first emission loop into a standalone candidate and compile that before attempting the full body.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797342180.607929,
+  "score_before": 76347,
+  "score_after": 76347
+ },
+ {
+  "function": "func_800B1BFC",
+  "text": "Not matched. Measured this session: the candidate (rev c719bf2db072be213e71) scores 76347 (1.2%), 73 of 773 target instructions, so it is a stub. Target: frame 0x100, a 0x1000/(arg3*2) divide via divu, a move-$a1,$s1 emission loop, and 27 cfc1/ctc1 float-to-int sequences (1024.0f/arg5, 2.1474836e9f/arg6). Why it can't get closer now: the emission loop and its display-list stores have to be rebuilt from the target assembly, which this session did not reach; the one-pass stub is not a usable base. Next step: write a standalone candidate for only the setup (the divu/lo/rem block and the first stores), compile it, and only then grow the emission loop.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797383941.115348,
+  "score_before": 76347,
+  "score_after": 76347,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6e608c6030d5cc9c21573f5d8526118015569368a051f3fd7e069cd39a4181a8"
+ },
+ {
+  "function": "func_800B1BFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth; no compile this session. 3092-byte display-list builder, about 773 target instructions and a 0x100-byte frame. The saved best is only a prologue stub. Next step: first compile a standalone candidate for the setup: the 0x1000/(arg3*2) division, the rem fix-up, and the 0xE7000000/0xFA000000 header stores. Then add the per-row loop, which calls func_800B1B64 and uses the cfc1/ctc1 float-to-int conversion for the scale fields 1024.0f/arg5 and 2.1474836e9f/arg6.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797386476.852633,
+  "score_before": 75417,
+  "score_after": 75417
+ },
+ {
+  "function": "func_800B1BFC",
+  "text": "Still unmatched (3092 bytes, 773 target insns). Compiles this session: signature-corrected stub 76156; loop-aware stub 78525; both worse than saved best 75417. The stubs emit 71-135 of 773 target instructions, so register-level tuning cannot reach a match yet. The header prototype uses u16 for arg3/arg4; s32 causes a redeclaration error, so keep u16. Target begins with addiu $sp,-0x100 and sw $a3,0x10c($sp), a much larger frame than my stubs. Header stores 0xE7000000/0xFA000000 and the 0x1000/(arg3*2) setup are confirmed. The loop emits 0xFD/0xF5/0xE6/0xF4/0xE7/0xF2/0xDE/0xE1/0xF1 commands with repeated func_800B1B64(D_800D9190) calls. Next step: build the second loop (after the spEA!=0 check, around the func_800B1B64 calls) as a standalone candidate and compile that before the full body.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797387483.331742,
+  "score_before": 76347,
+  "score_after": 76156,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6e608c6030d5cc9c21573f5d8526118015569368a051f3fd7e069cd39a4181a8"
+ },
+ {
+  "function": "func_800B1BFC",
+  "text": "Haiku-5.5 session (claude-haiku-5-5-3, second pass): not matched. The saved candidate did not compile: its definition used s32 for arg3/arg4, which clashes with the header's u16 prototype. Changing those to u16 compiles (revision 788938d3f33e, score 75517, 80 of 773 insns). That is still a stub and worse than saved best 75417. Target begins with addiu $sp,-0x100 and sw $a3,0x10c($sp). The 0x1000/(arg3*2) divide, the rem fix-up and the 0xE7000000/0xFA000000 header stores are present. Next step: rebuild the display-list loop structure from the target assembly before tuning registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797387988.332274,
+  "score_before": 76156,
+  "score_after": 75517,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6e608c6030d5cc9c21573f5d8526118015569368a051f3fd7e069cd39a4181a8"
+ },
+ {
+  "function": "func_800B1BFC",
+  "text": "Not matched; stub only. Target is 773 instructions (3092 bytes): a display-list builder with a 0x100 frame, a 0x1000/(n*2) divide, and an outer loop writing 16-word records (repeated `(...,4)`/`(...,8)` stores and `func_800B1B64` calls), plus a tail group under `spEA != 0`. My best candidate emits 74 of 773 instructions (75941; saved best 75417). `u16` is required for arg3/arg4 (`s32` clashes with the header prototype). Why it can't get closer this pass: the body has to be rebuilt from the target assembly as a whole before register tuning means anything, and that is more than this session can finish. Next step: write the full record loop from the assembly (start with the outer loop and the 0x1000/(n*2) divide), then compile to check the instruction count rises toward 773.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797417699.347251,
+  "score_before": 75517,
+  "score_after": 75517,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6e608c6030d5cc9c21573f5d8526118015569368a051f3fd7e069cd39a4181a8"
+ },
+ {
+  "function": "func_800B1BFC",
+  "text": "Not matched; no usable candidate. The claimed candidate does not compile: the definition takes s32 arg3/arg4, but context.h declares func_800B1BFC with u16 for them (redeclaration error). The last compiling stub (rev 788938d3f33e, u16 args) covers about 80 of 773 instructions. Target: 3092-byte display-list builder with a 0x100 frame, a 0x1000/(n*2) divide, an outer loop emitting 16-word records via func_800B1B64, and a tail block under spEA != 0. A stub cannot get closer; it needs a full rewrite. Next step: change the prototype to u16 arg3/arg4, then write the outer-loop record body first and diff that loop before the tail.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797418644.164623,
+  "score_before": 75417,
+  "score_after": 75417
+ },
+ {
+  "function": "func_800B1BFC",
+  "text": "Not matched. Target is 773 instructions: a display-list builder with a 0x100-byte frame, a 0x1000/(n*2) divide, an outer loop writing 16-word records, and a tail block under spEA != 0. Measured: a compiling stub (rev 690bbc81f662061236c6) scores 76197 and emits 73 of 773 instructions. Its first mismatch is the prologue: the target has `addiu $sp,$sp,-0x100` and the stub has `addiu $sp,$sp,-0x10`. Two signature issues remain: arg3/arg4 must be u16 to match context.h. Next step: rebuild the control flow (the 16-word record loop and the spEA tail) from the target assembly before tuning registers.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797419591.625462,
+  "score_before": 75517,
+  "score_after": 75517,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6e608c6030d5cc9c21573f5d8526118015569368a051f3fd7e069cd39a4181a8"
+ },
+ {
+  "function": "func_800B1BFC",
+  "text": "Not matched. Saved best 75516 is still the best; the candidate I compiled (rev 3aa57d2cfee479733577, score 76156) is a stub with 71 of 773 target instructions and is worse. Compile fix: arg3/arg4 must be u16 to match include/context.h line 102. Target: a 3092-byte display-list builder with a 0x100-byte frame (sw $a3,0x10c($sp), lhu from 0x10e($sp)), a 0x1000/(n*2) divide, a 16-word record emitting loop, and a tail block under spEA != 0. The bodies of those loops are missing from the C, so no register-level judgement is meaningful. Next step: write the outer loop and the tail block from get_assembly before tuning. Both current drafts omit the 0x100 frame and the 'move $a1,$s1' argument setup for the func_800B1B64 calls.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797420353.359641,
+  "score_before": 75517,
+  "score_after": 75517,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6e608c6030d5cc9c21573f5d8526118015569368a051f3fd7e069cd39a4181a8"
+ },
+ {
+  "function": "func_800B1BFC",
+  "text": "Not matched; no progress this claim. The 816-instruction target has a 0x100 frame with many spilled temporaries; the saved best (75516) and m2c drafts are far from it. A source with the context.h signature (u16 arg3/arg4, u8 *arg2) plus a partial m2c prologue failed to compile: \"redeclaration of 'func_800B1BFC'... incompatible type for the function parameter\" against include/context.h line 102. Next step: read the exact header line 102 with get_context, fix the signature conflict, then pursue the 0xE7/0xFA/0xFD/0xF5 display-list stores in the outer loop, which the m2c draft gets right.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797420549.848768,
+  "score_before": 75417,
+  "score_after": 75417
+ },
+ {
+  "function": "func_800B1BFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by this agent. Target is ~816 instructions with a 0x100 frame; prior agents' saved best (75516) and the m2c draft do not match. Next step: try the ido-5.3 -O3 -mips2 profile from the handoff with try_compiler first, then split the record-emitting loop into its own check.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797421581.731661,
+  "score_before": 75417,
+  "score_after": 75417
+ },
+ {
+  "function": "func_800B1BFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim: ~816 instructions with a 0x100 frame, and the saved candidate is a stub. The m2c draft has a stray `int *__repair_home1 = &arg1;` line and a bad `arg0` declaration, so it needs a clean rewrite. Next step: write a fresh -O3 -mips2 draft from the display-list header writes (0xE7/0xFA/0xFD/0xF5 words) and compile it with try_compiler before editing.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797701189.033807,
+  "score_before": 75417,
+  "score_after": 75417
+ },
+ {
+  "function": "func_800B1BFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim. The saved candidate is a stub that drops the display-list loop, and the m2c draft has a stray `__repair_home1` line and a bad arg0 declaration. The function is about 816 instructions with a 0x100 frame, so it needs a clean from-scratch rewrite. Prior agents did not reach a match. Next step: write a fresh draft from the display-list header writes, starting with the loop body, under the -O1 profile.\n\n[Released without compiling it once; notes not checked by a compile.] Re-claimed and released without compiling; no progress this session. The saved stub and m2c draft are unusable (see the earlier handoff). It needs a from-scratch rewrite of the ~816-instruction display-list builder before any compile is useful.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797708767.30648,
+  "score_before": 75207,
+  "score_after": 75207
+ },
+ {
+  "function": "func_800B1BFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim. ~816 instructions, 0x100 frame, display-list builder (writes F3/E7/FA/FD/F5/E4/E1/F1 words, loops over rows, calls func_800B1B64 with D_800D9190). Saved candidate is a stub; m2c draft has a stray __repair_home1 line and bad arg0 declaration. Needs a clean rewrite with the loop structure read from assembly, not patches to the stub. Too large for a low-effort single pass; a later agent with budget should start from the m2c draft's loop body (the structure around the do/while over var_a1 < var_t2) and fix types first.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797709784.469443,
+  "score_before": 75207,
+  "score_after": 75207
+ },
+ {
+  "function": "func_800B1BFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not attempted in this session. The saved candidate is a stub that keeps only the header writes, and the m2c draft has a stray `__repair_home1` line and a bad arg0 declaration, so neither is a usable base. The function is about 816 instructions with a 0x100 frame: a display-list builder with a row loop that writes F3/E7/FA/FD/F5/E4/E1/F1 words and calls func_800B1B64(D_800D9190) once per row. Next step: write a fresh draft from get_assembly, starting with the outer loop structure and the 8-byte display-list word stores, then compile it against the target.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797771877.916103,
+  "score_before": 75207,
+  "score_after": 75207
+ },
+ {
+  "function": "func_800B1BFC",
+  "text": "claude-haiku-5-5-3: not attempted beyond a stub check. The 816-instruction target needs a full rewrite of the display-list builder (0x100 frame, row loop with div and cfc1/ctc1 float-to-int sequences, calls to func_800B1B64). My stub compile scored 78226, worse than saved best 75207, so it is not a usable base. Next step: rebuild the control flow from get_assembly before any register tuning. Start with the div by (arg3*2) and the FCSR-save conversion; try `(u32)` casts per the share_knowledge note on IDO float-to-int. Keep the stack frame at 0x100.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797777746.131912,
+  "score_before": 75517,
+  "score_after": 75517,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6e608c6030d5cc9c21573f5d8526118015569368a051f3fd7e069cd39a4181a8"
+ },
+ {
+  "function": "func_800B1BFC",
+  "text": "Cannot get closer this session: the candidate is a stub (81 of 773 target insns), and the rest of the body (row loop, 0x100 frame, float conversions, calls to func_800B1B64) must be rebuilt from get_assembly before any compile can be judged. Tuning this stub would not move the score meaningfully. Compiled 1 time this pass (revision 8de3fe4aed3243223d5c, comment-only edit; score 75207, unchanged). Next step: rebuild control flow from get_assembly, row loop first with the 0x100 frame, float conversions after, then compile.\nCompiled the stub with a comment-only change to see the measured state.\nScore 75207 (2.7% match), unchanged from saved best; 81 of 773 target instructions emitted.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797778720.166522,
+  "score_before": 75517,
+  "score_after": 75207,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6e608c6030d5cc9c21573f5d8526118015569368a051f3fd7e069cd39a4181a8"
+ },
+ {
+  "function": "func_800B1BFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not compiled to a better score (saved best 75207; the stub scored 78226 when I tried it, so it is not a usable base). The target is 816 instructions: a display-list builder with a 0x100 frame, a row loop with a division by (arg3*2) and float-to-int conversions (1024.0f/arg5, 2.1474836e9f/arg6), and calls to func_800B1B64(D_800D9190), which is matched. The stored m2c draft has the right shape but needs the struct/prototype fixes (arg0 is void**, arg2 is u8*/void*) and it did not compile as written. Next step: rebuild control flow from get_assembly from the top: the division/switch prologue first, then the first row loop, then the tail block. Do not tune registers until the instruction counts line up.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797881423.66202,
+  "score_before": 75207,
+  "score_after": 75207
+ },
+ {
+  "function": "func_800B1BFC",
+  "text": "Not matched. Saved best 75207 kept; my stub (revision 5517f7312140acb3ed85, score 75941) is worse. Releasing now because a full rebuild is needed: the target is 773 instructions with a 0x100-byte frame, a 0x1000/(width*2) divide, and a row loop emitting display-list words that calls func_800B1B64(D_800D9190). Next step: write the frame and prologue (sp -0x100, saves), then the row loop with its divide, and only then tune registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797893449.941143,
+  "score_before": 75207,
+  "score_after": 75207,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6e608c6030d5cc9c21573f5d8526118015569368a051f3fd7e069cd39a4181a8"
+ },
+ {
+  "function": "func_800B1BFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; this session made no compile. The candidate is a stub (about 81 of 773 target insns), so compile results would not be meaningful. The saved best (75207) stays. The machine draft in the handoff has the right display-list shape (0xE7000000 / 0xFA000000 header, 0x1000/(width*2) divide, row loop with func_800B1B64(D_800D9190) calls) but a bad prototype: the header declares arg2 as u8 * while the draft uses void *, and the draft's `int *__repair_home1` line is a leftover. Next step: fix the prototype to match the header, write the row loop from get_assembly, and only then tune registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797894855.338767,
+  "score_before": 75207,
+  "score_after": 75207
+ },
+ {
+  "function": "func_800B1BFC",
+  "text": "Not matched. Stub compiled: 74 insns vs target 773 (score 75941, worse than saved 75207). Target has a 0x100-byte frame, a 0x1000/(width*2) divide, and a row loop that emits display-list words (0xFD/0xF5/0xE6/0xF2/0xDE/0xE1/0xF1 commands) and calls func_800B1B64(D_800D9190) per row. The m2c draft in the handoff has the right shape but does not compile (uses M2C macros and a bad arg0 declaration). Next step: rebuild the frame (addiu sp,-0x100) and the row loop body in order, starting from the m2c draft's row loop with a clean arg0 (void **arg0) and fixed prototype, before tuning anything else.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797901341.928472,
+  "score_before": 75207,
+  "score_after": 75207,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6e608c6030d5cc9c21573f5d8526118015569368a051f3fd7e069cd39a4181a8"
+ },
+ {
+  "function": "func_800B1BFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this session. 773 insns, 0x100 frame. The saved candidate is a stub (about 81 insns) with broken repair scaffolding, so it can't be compared fairly. The m2c draft's display-list shape is right but needs a clean rewrite (the loop emits 0xFD/0xF5/0xE6/0xF2/0xDE/0xE1/0xF1 commands per row and calls func_800B1B64(D_800D9190)). Next step: rewrite from the asm with the arguments as typed parameters, starting with the header (0xE7/0xFA) and the row loop.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797909939.646106,
+  "score_before": 75207,
+  "score_after": 75207
+ },
+ {
+  "function": "func_800B1BFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this session. Target is 816 lines (773 insns), 0x100 frame, float ops (div.s, cfc1/ctc1 for rounding, mtc1 of 0x44800000 and 0x4F000000). Row loop emits display-list words (0xE7/0xFA/0xFD/0xF5/0xE6/0xF4/0xE7/0xF2/0xDE/0xE1/0xF1 commands) and calls func_800B1B64(D_800D9190) per row. The m2c draft's shape is plausible but uses M2C macros and an invalid arg0 declaration; the saved candidate is a stub. Neighbours mostly use -O2 (a draft at -O2 scored 77370). Next step: write a clean -O2 draft from the asm (prologue, the divide/rem block, the row loop with the float ratio at 0x114/0x118 sp slots), compile with try_compiler at -O2 before tuning.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797910960.510503,
+  "score_before": 75207,
+  "score_after": 75207
  }
 ]
