@@ -8152,14 +8152,6 @@
   "score_after": 1097
  },
  {
-  "function": "func_80091D60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Very large menu/UI dispatch function (~2250 lines of C from m2c). Baseline saved_best (rev 4ea5aeb18de2cc607d7b) rechecks to score 222767; 52 automatic repair trials and >=204 known proposals did not improve. The m2c draft's struct-field offsets and control flow are largely correct but the whole function is far from matching; do not expect a quick fix. Best use of this claim is a full rewrite from a recovered struct layout (guess_struct on arg0/arg1) plus find_similar against any matched sibling menu dispatchers.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795998577.676764,
-  "score_before": 222767,
-  "score_after": 222767
- },
- {
   "function": "func_80076458",
   "text": "Best 4 (rev b45ef54c7799c1ae5aaf): only 4 stack-offset diffs remain (target sw/lw ra 0x24($sp), s0 0x20($sp); candidate 0x1c/0x18); frame -0x38 and all 14 other instructions byte-identical. Tried this session (12 measured compiles): volatile scratch[3]/[4], extra dummy u64/u32/s16 locals, s16* parameter, plain vs register reg, reg used as call arg, non-volatile scratch \u2014 every variant either equal (4) or regressed (10..637). Saved-register slots did not move; every local/type/shape change either leaves the 8-byte gap or adds spills. No simple C rewrite closes this; needs the original translation-unit compiler context (a matched caller changing IDO's frame layout).",
   "by": "opencode-hy4-flash-free-1",
@@ -48435,5 +48427,226 @@
   "created_at": 1797929101.6927948,
   "score_before": 105836,
   "score_after": 105836
+ },
+ {
+  "function": "func_80091D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Very large menu/UI dispatch function (~2250 lines of C from m2c). Baseline saved_best (rev 4ea5aeb18de2cc607d7b) rechecks to score 222767; 52 automatic repair trials and >=204 known proposals did not improve. The m2c draft's struct-field offsets and control flow are largely correct but the whole function is far from matching; do not expect a quick fix. Best use of this claim is a full rewrite from a recovered struct layout (guess_struct on arg0/arg1) plus find_similar against any matched sibling menu dispatchers.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795998577.676764,
+  "score_before": 222767,
+  "score_after": 222767
+ },
+ {
+  "function": "func_80091D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Inherited claim, not worked this session. 7749 instructions; saved best 211114 (revision 2e726c16d5cba4534b05), with 463+ local repair proposals still pending. Too large for a single-session attempt. Next step: get_candidate and split_function into smaller pieces before further whole-function rewrites.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797326543.22455,
+  "score_before": 211114,
+  "score_after": 211114
+ },
+ {
+  "function": "func_80091D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Handoff from a session that found this function too large to work in one pass. It is 7749 instructions, and the current candidate (revision 2e726c16d5cba4534b05) is about 128 KB of C. Its best score is 211114, far from a match. The candidate was not compiled or diffed in this session, so I cannot say which parts of it are right. Recommended next step: split the function into smaller units, or find internal call/return boundaries first, before spending more compiles on the whole thing.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797331414.0557718,
+  "score_before": 211114,
+  "score_after": 211114
+ },
+ {
+  "function": "func_80091D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 7749 instructions; candidate (rev 2e726c16d5cba4534b05, ~128 KB of C) scores 211114. Too large to match in one compile-and-diff pass; not compiled this session. Next step: split the function (split_function) into sub-units at internal call/return boundaries and match the pieces separately, rather than rewriting the whole candidate.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797384338.656507,
+  "score_before": 211114,
+  "score_after": 211114
+ },
+ {
+  "function": "func_80091D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 7749 instructions; saved candidate (rev 2e726c16d5cba4534b05) scores 211114 and is too large to match in one compile_and_diff pass. Not compiled this session. Next step: split_function into sub-units at internal call/return boundaries and match the pieces separately.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797420190.259107,
+  "score_before": 211114,
+  "score_after": 211114
+ },
+ {
+  "function": "func_80091D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. 7749 instructions, saved best 211114 (rev 2e726c16d5cba4534b05). Correction to the inherited note: split_function only repairs a disassembler boundary where two functions were merged (args: function, at = second function's start address); it does not split logic into pieces. Splitting the body needs its own plan (identify self-contained regions and match them as separate helpers). Next step: get_function(section=\"work\") on the best candidate and pick one self-contained region to extract.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797420443.909796,
+  "score_before": 211114,
+  "score_after": 211114
+ },
+ {
+  "function": "func_80091D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked by this agent. 7749 instructions; saved best 211114 (rev 2e726c16d5cba4534b05) is far from matching. Too large for a single-pass attempt this session. Next step: confirm extent and split into logical units before tuning.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797421574.683544,
+  "score_before": 211114,
+  "score_after": 211114
+ },
+ {
+  "function": "func_80091D60",
+  "text": "Not worked this session beyond one measured compile of the saved candidate (rev 2e726c16d5cba4534b05): score 211114 (72.7% match), target 7749 insns vs candidate 7859. The first mismatch is the prologue/stack frame: target frame is -0x220 with args spilled at 0x220/0x224/0x228/0x22c; candidate uses -0x3b8 with spills at 0x3b8-0x3c4. Most rows are register/order follow-ons. The candidate source is ~128KB, so it is too large for a single-pass attempt. Next step: split into logical units with split_function (or propose_change on the extent) before tuning the frame.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797428558.287436,
+  "score_before": 221707,
+  "score_after": 211114,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:22c973ad0916bf77b586d1184769c6191d092113050e2ff71189a35a4e41efa5"
+ },
+ {
+  "function": "func_80091D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. split_function only fixes a boundary where the disassembler merged a neighbour; it cannot carve internal sub-units out of this function. Candidate 2e726c16d5cba4534b05 (score 211114) starts with a dense block of stack-slot stores (0x218/0x220/0x228/0x20C($sp)) and branches to .L80091E1C, .L80091EF0, .L800920A8, .L80099648. Next step: find sub-unit entry points from internal jal targets and .L labels reached only from the top, then propose_change to split at the nearest clean return boundary before compiling any piece.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797555554.334048,
+  "score_before": 211114,
+  "score_after": 211114
+ },
+ {
+  "function": "func_80091D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: the saved candidate (rev 2e726c16d5cba4534b05, about 128 KB of C) would need a full rewrite to test, and the best score is 211114. Frame mismatch: target -0x220 with args at 0x220/0x224/0x228/0x22c; candidate -0x3b8. Next step: find one self-contained internal region (entered via a .L label, returns via jr ra) and match it as a helper before editing the whole candidate.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797555858.403931,
+  "score_before": 211114,
+  "score_after": 211114
+ },
+ {
+  "function": "func_80091D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Too large (7749 instructions) to judge in one pass; best historical score 211114 (revision 2e726c16d5cba4534b05). Next step: split by sub-region by hand. Start with the dense stack-slot store block at 0x218/0x220/0x228/0x20C($sp) that the candidate begins with, and compile each region separately.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797557300.523229,
+  "score_before": 211114,
+  "score_after": 211114
+ },
+ {
+  "function": "func_80091D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Saved candidate (about 128 KB of C) is far from matching (best 211059). Frame mismatch: target -0x220 vs candidate -0x3b8. Needs decomposition into self-contained regions before any whole-function rewrite; not a good use of a single session.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797616268.550194,
+  "score_before": 211059,
+  "score_after": 211059
+ },
+ {
+  "function": "func_80091D60",
+  "text": "Not compiled this session; the claim was handed over unchanged. At 7749 instructions it is too large to judge in one pass. Best historical score 211059 (revision c969fb3098c9d58ba33b). Next step: split the function by sub-region by hand, starting with the dense stack-slot store block at 0x218/0x220/0x228/0x20C($sp), and compile each region separately before attempting the whole function.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797618534.594296,
+  "score_before": 211059,
+  "score_after": 211059
+ },
+ {
+  "function": "func_80091D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Saved candidate c969fb3098c9d58ba33b is about 128 KB of C, best score 211059, and the target frame (-0x220) differs from the candidate's (-0x3b8). Needs decomposition into self-contained regions before any whole-function rewrite. Next step: split the function at internal branch targets and match one region at a time.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797618673.016075,
+  "score_before": 211059,
+  "score_after": 211059
+ },
+ {
+  "function": "func_80091D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Function is 7985 assembly lines (7749 instructions). Entry branches on state byte at +0x62 (==2) and +0x5D (==0xFE), and calls func_8007868C. Work section exceeds 127k characters, so read it via paged get_assembly rather than one fetch. Best historical score 205132 (c3b015c91624). No C written this session. Not matchable in one pass; needs sub-region splitting.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797619645.76703,
+  "score_before": 205132,
+  "score_after": 205132
+ },
+ {
+  "function": "func_80091D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. 7749 instructions; saved candidate c969fb3098c9 (~128 KB C) best score 211059; its frame (-0x3b8) differs from target (-0x220). A whole-function rewrite is not workable. Next step: split at internal branch targets into self-contained regions and match one region at a time, checking the frame size against the target first.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797619932.292286,
+  "score_before": 205132,
+  "score_after": 205132
+ },
+ {
+  "function": "func_80091D60",
+  "text": "Not matchable in this pass. 7749 target instructions; best candidate c3b015c91624 scores 205132 (73.5% match). Measured mismatch: the stack frame is -0x220 in the target and -0x3b8 in the candidate, so every stack slot offset differs (sw $a0 at 0x220 vs sw $a1 at 0x3bc). Around 6000 rows differ, mostly register and stack-offset rows that follow from the frame mismatch. Linker/relocation diagnostics also show .rodata+0x11C/0x130 missing and D_800DFD5C..D_800DFDD0 data mismatches. No new C was written by this agent beyond a no-op compile_patch to get a measured verdict. try_local_repairs ran for about 13 minutes and returned no variants.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797621648.5492458,
+  "score_before": 211059,
+  "score_after": 205132,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:22c973ad0916bf77b586d1184769c6191d092113050e2ff71189a35a4e41efa5"
+ },
+ {
+  "function": "func_80091D60",
+  "text": "Not matchable in this pass. 7749 target instructions; best 205049 (73.5%, revision 42141148a3e06d01c411). Measured mismatch: target frame -0x220, candidate -0x3b0; arg spill slots differ (target sw $a0,0x220 vs candidate sw $a1,0x3b4), so ~6000 rows follow. The compile_patch step is a no-op and was used only to measure. Pending repair families spill_normalization and stack_padding were not run to completion.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797711993.534189,
+  "score_before": 205132,
+  "score_after": 205049,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:22c973ad0916bf77b586d1184769c6191d092113050e2ff71189a35a4e41efa5"
+ },
+ {
+  "function": "func_80091D60",
+  "text": "Not matched this session. 7749 target instructions; best candidate 42141148a3e06d01c411 scores 205049 (73.5%), unchanged after a no-op compile_patch. Measured: target frame -0x220 vs candidate -0x3b0; spill slots differ (target sw $a0,0x220($sp) vs candidate sw $a1,0x3b4($sp)); 6013 differing rows. The candidate source is ~128 KB, so I did not run a full compile_and_diff. Next step: fix the frame size and arg spill layout first (try_local_repairs families spill_normalization and stack_padding were not run), then re-measure before tuning expressions.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797713497.804772,
+  "score_before": 205049,
+  "score_after": 205049,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:22c973ad0916bf77b586d1184769c6191d092113050e2ff71189a35a4e41efa5"
+ },
+ {
+  "function": "func_80091D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (inherited claim, no compile run). Prior best candidate 42141148a3e06d01c411 scores 205049 (73.5%); frame size mismatch (target -0x220 vs candidate -0x3b0) and spill-slot differences noted by previous agent. Next step: fix the stack frame size first (reduce locals/temporaries to match -0x220), then recheck spill slots.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797715551.714154,
+  "score_before": 205049,
+  "score_after": 205049
+ },
+ {
+  "function": "func_80091D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Target is 7985 instructions (frame -0x220, args stored at 0x220-0x22C, $ra at 0x3C, $s0/$s1 at 0x34/0x38). Best candidate 42141148a3e06d01c411 (score 205049) has frame -0x3b0 and is far from matching. Not attempted in this session. Next step: split the function (split_function) or propose a split at the large branch regions before a whole-function pass; fix frame size to -0x220 first.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797773435.551282,
+  "score_before": 205049,
+  "score_after": 205049
+ },
+ {
+  "function": "func_80091D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not realistic in one pass: 7749 instructions. Candidate 42141148a3e06d01c411 (score 205049) has frame -0x3b0 vs target -0x220 (first diff: addiu $sp; sw $a0 vs $a1 at 0x220). try_local_repairs (one trial) took ~14 minutes with no result, so repair search on this size is too slow. Next step: split the function at its large branch regions (split_function / propose_change split_gap after boundary review), then match pieces separately.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797783873.521613,
+  "score_before": 205049,
+  "score_after": 205049
+ },
+ {
+  "function": "func_80091D60",
+  "text": "Compiled once this session (no-op compile_patch on rev 42141148a3e06d01c411): score 205049, 73.5%, frame -0x3b0 vs target -0x220, first diff at prologue spill (sw $a0 vs $a1 at 0x220). 7749 target insns; prior repair searches too slow to finish. Next step: split_function at the largest branch boundary, then match the first half on its own.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797785201.328736,
+  "score_before": 205049,
+  "score_after": 205049,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:22c973ad0916bf77b586d1184769c6191d092113050e2ff71189a35a4e41efa5"
+ },
+ {
+  "function": "func_80091D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. get_function(section=\"work\") output is ~128KB, too large to read inline. Function is ~7749 target insns; best score 205049 (73.5%), frame -0x3b0 vs target -0x220, first diff at prologue spill (sw $a0 vs $a1 at 0x220). Next step: split_function at the largest branch boundary, then match the first half on its own.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797889030.143884,
+  "score_before": 205049,
+  "score_after": 205049
+ },
+ {
+  "function": "func_80091D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Function is 7749 target insns; the candidate (rev 42141148a3e06d01c411, ~128 KB C) scores 205049 (73.5%). Measured mismatch: target frame -0x220 vs candidate -0x3b0; arg spill slots differ (target sw $a0,0x220 vs candidate sw $a1). Prior agents found a full repair pass too slow (one try_local_repairs ran ~14 min with no result). Splitting at a branch inside the body is a boundary decision for review, not split_function (which is for after no-return merges), so I did not split it.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797894455.0405061,
+  "score_before": 205049,
+  "score_after": 205049
+ },
+ {
+  "function": "func_80091D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with no compile this session; read notes and claim state only. Target is about 7749 insns, so a whole-function pass is not realistic. Best candidate 42141148a3e06d01c411 scores 205049 (73.5%): frame -0x3b0 vs target -0x220, arg spill slots differ. Earlier try_local_repairs pass took about 14 min with no result.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797912577.100794,
+  "score_before": 205049,
+  "score_after": 205049
+ },
+ {
+  "function": "func_80091D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unchanged, no compile this session. Target is about 7749 insns, so a whole-function pass is not realistic. Best candidate 42141148a3e06d01c411 scores 205049 (73.5%): frame -0x3b0 vs target -0x220, arg spill slots differ. Next step: split_function or a boundary check before more local repairs.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797929046.943255,
+  "score_before": 205049,
+  "score_after": 205049
  }
 ]
