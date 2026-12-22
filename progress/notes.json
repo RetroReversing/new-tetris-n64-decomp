@@ -8207,14 +8207,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:31ed119e239014e95fa1f4026d4ddc4ba1ea9d5c13ab288da3d6482bdaf14e18"
  },
  {
-  "function": "func_80046B28",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Very large 315-insn UI/text function, best score 32714 under own profile (32119 under ido-5.3 -O1 -mips2). No work done this lease \u2014 switched to near-match functions with much higher yield. No findings to pass on.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795971041.075947,
-  "score_before": 32119,
-  "score_after": 32119
- },
- {
   "function": "func_8009EED4",
   "text": "Matched by declaration order: `register u8 *temp_s0;` must be declared before the five `void *sp*` locals (revision 04b8fab30bfbb3888fa8, score 0). Declaring it last leaves its home at 0x20 and shifts all five pointers +4 (score 15); removing `register` spills temp_s0 and shrinks the frame (score 6024). IDO slot allocation follows declaration order.",
   "by": "opencode-hy4-flash-free-1",
@@ -9802,14 +9794,6 @@
   "created_at": 1796493694.4863849,
   "score_before": 30577,
   "score_after": 6381
- },
- {
-  "function": "func_80046B28",
-  "text": "Profile probe: this saved C scores 24176 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 32574 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884902010",
-  "created_at": 1796493732.863648,
-  "score_before": 32574,
-  "score_after": 24176
  },
  {
   "function": "func_800ABAB8",
@@ -32526,5 +32510,302 @@
   "created_at": 1797943361.963783,
   "score_before": 8451,
   "score_after": 11983
+ },
+ {
+  "function": "func_80046B28",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Very large 315-insn UI/text function, best score 32714 under own profile (32119 under ido-5.3 -O1 -mips2). No work done this lease \u2014 switched to near-match functions with much higher yield. No findings to pass on.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795971041.075947,
+  "score_before": 32119,
+  "score_after": 32119
+ },
+ {
+  "function": "func_80046B28",
+  "text": "Profile probe: this saved C scores 24176 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 32574 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796493732.863648,
+  "score_before": 32574,
+  "score_after": 24176
+ },
+ {
+  "function": "func_80046B28",
+  "text": "Profile probe: this saved C scores 24176 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 28341 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796605854.901976,
+  "score_before": 28341,
+  "score_after": 24176
+ },
+ {
+  "function": "func_80046B28",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 24941 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 34243 under its own settings (the saved C: 25494); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796609768.4889998,
+  "score_before": 25494,
+  "score_after": 24941
+ },
+ {
+  "function": "func_80046B28",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 24941 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 34243 under its own settings (the saved C: 22509); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797253843.675651,
+  "score_before": 22509,
+  "score_after": 24941
+ },
+ {
+  "function": "func_80046B28",
+  "text": "Not matched. Best measured this session: 23077 (char sp58[32] variant), saved best 21105 is still the starting point. Tried: (a) original candidate 23357; (b) char sp58[32] buffer 23077; (c) separate s32 var_s6 for field_15C with s32 sp58 kept 28206 (worse). Main gap: target frame is -0x78 and saves s0-s7 plus ra, keeping the D_800CFB5C pointer in $s0 across all calls, while every candidate reloads the global into t6 and spills the pointer and sp58 offsets to stack slots (0x40/0x48/0x4b). Pointer-in-register and frame size are not fixed by declaration spelling alone. Next step: try a struct pointer type for temp_s0 (e.g. a typed record of size 0x160+) so the `->field` accesses keep s0 live, then re-check frame size before touching the sprintf buffer.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797300968.921317,
+  "score_before": 33743,
+  "score_after": 23077,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:c2afcc57f7a493c4709c25306186c80084785d1a72baf27a6c15a4441ebd3df8"
+ },
+ {
+  "function": "func_80046B28",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 24941 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 34243 under its own settings (the saved C: 21105); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797301245.446155,
+  "score_before": 21105,
+  "score_after": 24941
+ },
+ {
+  "function": "func_80046B28",
+  "text": "Not matched. Best 18397 (rev 86fff477987521090a62; down from saved 21105). Gains came from declaring `register u8 *temp_s0;` (20636) and `register s8 var_s1, var_s2;` (18397). Remaining diff: frame is -0x80 vs target -0x78; target keeps D_800CFB5C in $s0 with first save at 0x2c, while the candidate picks $s2 and saves ra at 0x44. Moving the temp_s0 declaration to the top of the function did nothing. Also the target's var_s1 handling (move $s1,$t3 after sb/lb) and the sll/sra by 0x18 for the s8 cast suggest var_s1 should be a plain s32 cast to s8 at the assignment. Next step: try the s8 cast form for var_s1 assignments, and the m2c draft under -O2 -mips1 via try_compiler.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797328314.398356,
+  "score_before": 23077,
+  "score_after": 18397,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:c2afcc57f7a493c4709c25306186c80084785d1a72baf27a6c15a4441ebd3df8"
+ },
+ {
+  "function": "func_80046B28",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best saved C scores 18261 (rev 48671e54d97ab6694453). try_local_repairs (6 variants: address temp, sp58 unsigned, sp50 reorder, return compare, cast on return) gave no improvement; the candidate's structure is wrong (frame -0x70 vs target -0x78, 280 differing rows, 64 inserted / 69 deleted), so the register-level tweaks cannot close it. Next step: redraft from the machine draft with the frame layout fixed first (the target keeps D_800CFB5C in $s0 and saves it at 0x2c), then tune the sprintf/func_80077960 argument order.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797339417.13779,
+  "score_before": 18261,
+  "score_after": 18261
+ },
+ {
+  "function": "func_80046B28",
+  "text": "Not matched. Best 18207 (rev 9e0eb982fd14bfbbad62). Target saves s0-s7 plus ra (frame 0x78), keeps D_800CFB5C in $s0 and a value in $s7 across calls; candidate has frame 0x70, uses $s2 for the base pointer and lacks the s7 live value, and its sp58 buffer sits at 0x74 where the target has 0x58. Reasoning for release: this is the fourth session's worth of local repairs with no gain beyond 18207, and the fix needs a rewritten local-variable structure (not a one-line change). Next step: rebuild the locals from the target's stack map (sp58 buffer at 0x58, one extra callee-saved value live across func_80077960 calls), then re-check save order. Draft under ido-5.3 -O2 scored 24941, so keep -O1.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797340496.943894,
+  "score_before": 18397,
+  "score_after": 18207,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:c2afcc57f7a493c4709c25306186c80084785d1a72baf27a6c15a4441ebd3df8"
+ },
+ {
+  "function": "func_80046B28",
+  "text": "Session 2026-12-15 (haiku-5-5-4): saved best 18207 at revision 9e0eb982fd14 (restored and re-compiled: 18207). Dropping `register` from var_s1 gave 19238, so keep it. Remaining diff: frame 0x78 vs ours 0x70/0x80 depending on the variant; target keeps D_800CFB5C in $s0 with the first save at 0x2c and an extra s5 save at 0x40 (live value across the func_80057460 call); ours picks $s2 for the base and saves ra at 0x44. Next step: add one more live s32 across the calls (a value that the target keeps in $s5) before adjusting register hints.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797341737.748266,
+  "score_before": 18207,
+  "score_after": 18207,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:c2afcc57f7a493c4709c25306186c80084785d1a72baf27a6c15a4441ebd3df8"
+ },
+ {
+  "function": "func_80046B28",
+  "text": "Not matched. Re-checked this session: best under own profile 18207 (rev 9e0eb982fd14bfbbad62, compiled this session, unchanged). Under ido-5.3 -g -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the same C scores 14596 (53.7%). Target keeps 8 callee-saved values live (s0-s7 + ra, frame 0x78): sp58 buffer at 0x58 (17 uses); ours puts it at 0x74 and saves only s0-s4 + ra. Next step: change which locals are live across the func_80057460 / sprintf calls so the target's eight s-register saves appear (try var_s3..var_s5 plus temp/temp_t6 as separate register locals), then check that the sp58 slot lands at 0x58.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797383879.377625,
+  "score_before": 18207,
+  "score_after": 18207,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:c2afcc57f7a493c4709c25306186c80084785d1a72baf27a6c15a4441ebd3df8"
+ },
+ {
+  "function": "func_80046B28",
+  "text": "Saved best measured 14537 (53.8%) under own profile; 13926 (55.8%) under ido-5.3 -g -mips1. Remaining diff: callee-saved register set (target base in $s0 with saves s0..s7, frame 0x78; candidate puts base in $s3, frame 0x90 via the extra register local m). Next: drop the `{ register u8 *m }` block and use temp_s0 directly, then assign var_s1/var_s2 so the first global load lands in $s0.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797385641.996446,
+  "score_before": 18207,
+  "score_after": 14537,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:c2afcc57f7a493c4709c25306186c80084785d1a72baf27a6c15a4441ebd3df8"
+ },
+ {
+  "function": "func_80046B28",
+  "text": "Dropping the `{ register u8 *m }` block and using temp_s0 directly is worse: -g profile 16593, own profile 20683 (saved best 14537 stays the start). Both drafts only use $s0..$s2 with frame -0x70/-0x78 mismatches; the target keeps $s0..$s7 and spills var_s1 through $s1, never through 0x4f($sp). The byte temporaries (var_s1/var_s2 typed s8) are being spilled to stack by IDO here, which the target doesn't do. Next step: from the saved best, declare var_s1/var_s2 as `register s32` (not s8) so they land in $s1/$s2 and avoid the sb/lb spill at 0x4f($sp).\ndropped the register m block; temp_s0 direct; var_s1/var_s2 as s8\n20683 own profile (worse than saved 14537); 16593 under -g (worse than 13926)",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797386612.8680818,
+  "score_before": 14537,
+  "score_after": 14537,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:c2afcc57f7a493c4709c25306186c80084785d1a72baf27a6c15a4441ebd3df8"
+ },
+ {
+  "function": "func_80046B28",
+  "text": "Not matched. Best remains saved 14537 (own profile) / 13926 under ido-5.3 -g -mips1. Tried this session: (1) -g profile on the 13926 source: unchanged 13926. (2) Restructured source with temp_s0 = D_800CFB5C first and only var_s1/var_s2 as register locals: 15526, worse. Its prologue is `addiu $sp,-0x68`, target is -0x78 with 8 callee-saved registers ($s0..$s7 saved, the first store being `sw $s0,0x2c($sp)`), so the candidate keeps too few values live across calls. Next step: add the missing live values as distinct long-lived locals (the target also keeps `temp_s6`-like values in $s6/$s7 and needs a `sw $ra` at 0x4c), and compare with last_diff before changing any expression.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797387544.713659,
+  "score_before": 14537,
+  "score_after": 14537,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:c2afcc57f7a493c4709c25306186c80084785d1a72baf27a6c15a4441ebd3df8"
+ },
+ {
+  "function": "func_80046B28",
+  "text": "Not matched. Tried two more variants this session, both worse than the saved best (14537): (a) the `{ register u8 *m }` block removed with temp_s0 as the only base, scoring 15526; (b) the same with the byte locals declared `register s8` at function scope, scoring 15526. The target frame is -0x78 and saves $s0..$s7 with $s0 as the base; the candidates get -0x70 with $s2 as the base. Next step: restore the saved best (a9690ab537c0d8610791) and fix the frame size first (add locals that force 8 callee-saved slots), then re-check register assignment for var_s1/var_s2.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797417125.60491,
+  "score_before": 14537,
+  "score_after": 14537,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:c2afcc57f7a493c4709c25306186c80084785d1a72baf27a6c15a4441ebd3df8"
+ },
+ {
+  "function": "func_80046B28",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (claude-haiku-5-5, this session). No new compile: the saved best (14537, or 13926 under ido-5.3 -g -mips1) is far off. The prior approaches show the frame at -0x70 vs target -0x78 with $s2 as base, not $s0. Next step: start from a fresh draft that keeps temp_s0 as the single callee-saved base across all calls, then tune the frame size.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797418135.311688,
+  "score_before": 14537,
+  "score_after": 14537
+ },
+ {
+  "function": "func_80046B28",
+  "text": "claude-haiku-5-5-3: not matched. Clean rewrite with temp_s0 as the base scored 24132; declaring the var_s* locals as `register s32` scored 27021 (worse). Saved best 14537 is still the start. The target saves s0..s7 (frame 0x78, ra at 0x4c); the rewrites save only s0..s5 with frame 0x70, so the callee-saved set and the block structure are the first mismatch. Next step: keep the saved 14537 candidate, and first make the outer frame match (add locals that stay live across the sprintf/func_80077960 calls so s4..s7 are used) before touching registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797419098.953546,
+  "score_before": 14537,
+  "score_after": 14537,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:c2afcc57f7a493c4709c25306186c80084785d1a72baf27a6c15a4441ebd3df8"
+ },
+ {
+  "function": "func_80046B28",
+  "text": "Profile probe: this saved C scores 13926 under ido-5.3 -g -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 18207 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797385421.9428961,
+  "score_before": 18207,
+  "score_after": 13926
+ },
+ {
+  "function": "func_80046B28",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 24941 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 34243 under its own settings (the saved C: 14537); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797584577.391423,
+  "score_before": 14537,
+  "score_after": 24941
+ },
+ {
+  "function": "func_80046B28",
+  "text": "Not matched. Saved best 14537 (rev a9690ab537c0d8610791, 53.8%). Measured this session with one compile: frame is 0x90 against target 0x78; the target saves s6/s7 and ra at 0x44-0x4c, ours saves ra at 0x44 and uses s3/s5 where the target uses s1/s7. The first mismatch is the saved-register set and stack layout, so fix the local count and the register-qualified declarations before touching the expressions. Next step: drop the `__repair_*` temps and duplicate `sp50` declarations, then rewrite with one `register` pointer for the record base (target keeps it in s0) and see whether the frame drops toward 0x78.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797700713.626892,
+  "score_before": 14537,
+  "score_after": 14537,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:c2afcc57f7a493c4709c25306186c80084785d1a72baf27a6c15a4441ebd3df8"
+ },
+ {
+  "function": "func_80046B28",
+  "text": "No match this session. Saved best 14537 (rev a9690ab537c0d8610791) is intact; I restored it with get_candidate(base=\"saved_best\"). Warning: my single compile of a stub overwrote the current candidate (scored 31360), so do not use compile_and_diff with a stub on this function. Target is 315 instructions with a 0x78 frame (s0 at 0x2c, s6/s7 and ra at 0x44-0x4c). The saved C has a 0x90 frame and uses s3/s5 where the target uses s1/s7. Next step: fix the saved-register set and local count, then declare the register-qualified locals to match, before touching the call expressions. Releasing now because this session is ending with the function unfinished and no compile budget to spare.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797706912.031134,
+  "score_before": 14537,
+  "score_after": 14537,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:c2afcc57f7a493c4709c25306186c80084785d1a72baf27a6c15a4441ebd3df8"
+ },
+ {
+  "function": "func_80046B28",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session beyond restoring the saved best. Saved best 14537 (53.8%) is intact (rev a9690ab537c0d8610791). The prior agent's measured mismatch is the stack frame (0x90 vs target 0x78) and the saved-register set (target saves s6/s7 and ra at 0x44-0x4c; ours uses s3/s5 where target uses s1/s7). Also: the prior note warns a stub compile overwrote the candidate, so don't compile stubs against this function.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797707973.0695949,
+  "score_before": 14537,
+  "score_after": 14537
+ },
+ {
+  "function": "func_80046B28",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (claude-haiku-5-5-3). Saved best 14537 (rev a9690ab537c0d8610791) rechecked unchanged, not recompiled with edits. Measured diffs: frame is 0x90 vs target 0x78; the target saves s6 at 0x44($sp) where we save ra; the block `{ register u8 *m = temp_s0; ... }` makes the compiler copy temp_s0 into s4 (target uses s0 directly). Also a candidate under ido-5.3 with -g scored 13375 (see earlier handoff). Next step: remove the `register u8 *m` block and write the field accesses on temp_s0 directly, then fix the s6/ra save order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797771022.314193,
+  "score_before": 14537,
+  "score_after": 14537
+ },
+ {
+  "function": "func_80046B28",
+  "text": "claude-haiku-5-5-3: compiled one rewrite (revision ea185422238c995ef56c): the m block and the duplicate sp50 declarations removed, temp_s0 used directly, locals var_s1/var_s2 typed s8. Score 17521, worse than the saved best 14537 (rev a9690ab537c0d8610791, rechecked unchanged). The rewrite has a 0x68 frame vs target 0x78, and the target's var_s1 comes from `move $s1,$t3` after the func_8004624C call, which we do not reproduce. The saved best is still the one to start from. Next step: take the saved best and fix the frame size (0x78) and the saved-register set (s6 at 0x44) before touching expressions.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797776635.374262,
+  "score_before": 14537,
+  "score_after": 14537,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:c2afcc57f7a493c4709c25306186c80084785d1a72baf27a6c15a4441ebd3df8"
+ },
+ {
+  "function": "func_80046B28",
+  "text": "Not matched (claude-haiku-5-5-3). Did not improve on saved best 14537. One attempt: rewrote the body without the `{ register u8 *m = temp_s0; ... }` block (so temp_s0 is used directly), with var_s1/var_s2 as register s8 locals. It failed to compile only because my snippet omitted the __repair_record_temp_s0 typedef and the declarations from the file header, so no diff was measured. Next step: paste the full candidate with its typedef, then test the no-m-block variant against the 0x78 frame (target saves s6 at 0x44($sp)).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797777610.271421,
+  "score_before": 14537,
+  "score_after": 14537
+ },
+ {
+  "function": "func_80046B28",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under the function's own profile the saved best is 14537; under ido-5.3 with -g (try_compiler, same flags as the recorded 13375 result) the candidate scores 13375 (57.5%). Remaining differences are structural, not just registers: target frame is 0x78 and yours is 0x90; the target saves s0..s7 and ra at different offsets; the target keeps the record pointer in s4 (copied from s0 after the D_800CFB5C load) and does not reload it from the stack. Also the target has `move $s1,$t3` after the func_8004624C call and an `andi $t3,$s4,0xffff` pattern, which the candidate does not reproduce. Next step: rebuild the locals so the frame size matches (0x78) before tuning registers; try a single `u8 *rec` local holding D_800CFB5C for the whole body rather than temp_s0 plus the m block.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797880961.548916,
+  "score_before": 14537,
+  "score_after": 14537
+ },
+ {
+  "function": "func_80046B28",
+  "text": "claude-haiku-5-5-3: compiled saved rev a9690ab537c0d8610791, measured 14537 (53.8%), same as saved best. Not released for a rewrite this session because the next step needs a full-body rewrite (remove the inner \"{ register u8 *m = temp_s0; ... }\" block so temp_s0 is used directly, plain s8 locals for var_s1/var_s2). The gap: target frame 0x78 vs ours 0x90, and the target saves s0..s7 and ra at 0x44-0x4c where the candidate does not. Next step: do that rewrite, then compile_and_diff to check the frame size first.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797891844.792184,
+  "score_before": 14537,
+  "score_after": 14537,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:c2afcc57f7a493c4709c25306186c80084785d1a72baf27a6c15a4441ebd3df8"
+ },
+ {
+  "function": "func_80046B28",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (claude-haiku-5-5-3). Saved best 14537 (rev a9690ab537c0d8610791) stays best; I did not compile it this claim. Only a register-only change was checked earlier: under ido-5.3 with -g the candidate scores 13375. Target frame is 0x78 and the candidate's is 0x90. The target saves ra at 0x44 and s6 there; the candidate saves ra there and the s0 copy is a separate s4 because of the inline block `{ register u8 *m = temp_s0; ... }`. Next step: remove that inner block so every use goes through temp_s0 directly, make var_s1/var_s2 plain s8 locals, and drop the sp50/__repair_result_sp50 duplicates before tuning registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797892981.898321,
+  "score_before": 14537,
+  "score_after": 14537
+ },
+ {
+  "function": "func_80046B28",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-3: not matched; no new compile this claim. Saved best a9690ab537c0d8610791 scores 14537 under the function's profile (13375 under ido-5.3 -g, which is only a recorded earlier result). The candidate has __repair_* artifacts and inner block scoping that make the frame 0x90 vs target 0x78 and save s0..s7 differently. Needs a full clean rewrite of the locals: remove the inner \"{ register u8 *m = temp_s0; ... }\" block so temp_s0 is used directly, use plain s8 locals for var_s1/var_s2, and keep the string calls in target order. Next step: rewrite cleanly from the assembly, then check the frame size first.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797898810.432413,
+  "score_before": 14537,
+  "score_after": 14537
+ },
+ {
+  "function": "func_80046B28",
+  "text": "claude-haiku-5-5-3: not matched; stopping at low effort. Best saved: 11818 (rev 15bfad6a8f1d6baec49b): clean rewrite with register-declared temps (temp_s0, var_s1..var_s5, temp_s6) and temp_s0[3] read as ((s8 *)temp_s0)[3]. Tried since: dummy s32 sp50 (11820) and char sp58[32] (frame 0x98, 11820). Both discarded. Remaining diffs: frame is 0x78 in target; the sprintf buffer is at sp+0x58 in target and the frame size moves it in ours. Also D_800CF830 loads use different temps (target t4/t6, ours t3/t4), and the var_s2/var_s3 producer picks differ ($t7/$t5 vs $t5). Next step: find a local layout that gives frame 0x78 with the buffer at sp+0x58 (the buffer must sit at the top of the locals, under the saved regs), then re-permute declarations for the D_800CF830 temps.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797899982.273443,
+  "score_before": 14537,
+  "score_after": 11818,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:c2afcc57f7a493c4709c25306186c80084785d1a72baf27a6c15a4441ebd3df8"
+ },
+ {
+  "function": "func_80046B28",
+  "text": "claude-haiku-5-5-3: Not matched. Re-verified saved best (rev 15bfad6a8f1d6baec49b, 11818). The first measured mismatch is the sprintf buffer: target keeps `sp58` at 0x58($sp) (frame 0x78) and the candidate places it at 0x74($sp). Every later `addiu $a0,$sp,...` row follows from that offset. The earlier char[32] and dummy-int frame experiments left the score unchanged (11818-11820). I did not compile a new variant this claim.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797901037.3187578,
+  "score_before": 11818,
+  "score_after": 11818,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:c2afcc57f7a493c4709c25306186c80084785d1a72baf27a6c15a4441ebd3df8"
+ },
+ {
+  "function": "func_80046B28",
+  "text": "Not matched; best 11818 (rev 15bfad6a8f1d6baec49b) kept. Releasing: no compile improved the score this session (0/4). The remaining 224 differing rows come from the frame layout (sprintf buffer at 0x74 vs target 0x58, frame 0x78), which earlier char[32] and dummy-int padding did not move. Next step: swap the first guard's comparison operands so the func_80046218 call is on the left of != (target branches on $v0 vs $t2), then re-check the sp58 offset.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797909695.575135,
+  "score_before": 11818,
+  "score_after": 11818,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:c2afcc57f7a493c4709c25306186c80084785d1a72baf27a6c15a4441ebd3df8"
+ },
+ {
+  "function": "func_80046B28",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 24941 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 34243 under its own settings (the saved C: 11818); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1797943492.501846,
+  "score_before": 11818,
+  "score_after": 24941
+ },
+ {
+  "function": "func_80046B28",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 24941 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 34243 under its own settings (the saved C: 9231); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1797947305.832835,
+  "score_before": 9231,
+  "score_after": 24941
  }
 ]

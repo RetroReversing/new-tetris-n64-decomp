@@ -112724,6 +112724,92 @@
    "vram": 2148160480,
    "unit": "local_source_12884903025",
    "mode": "rom"
+  },
+  "func_80046B28": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "83fff25e82181a6993f28c91b9eeb8430396838b"
+   },
+   "symbols_sha256": "5f17e266dd65383bdd9571e95184ce62d631e47cb180780b102d701696718101",
+   "recorded_at": 1797949401.004183,
+   "attempt_id": 12884957013,
+   "source_sha256": "99a88268f00fe5aab91ed64727dd87a6ac424af90e0959d7cb0e6dd53216d8cd",
+   "header_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa",
+   "context_version": 418,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O1",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "37a81152e50ee780a690732116de67687192d4b6b15e0dc9a5b58ab372286d9c",
+    "install_sha256": "5ea70e77f87b16375b5cc08c3b0626a0d784a6402fe28fe15af1e7ae2dbb8723",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O1",
+      "-mips1",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "83fff25e82181a6993f28c91b9eeb8430396838b",
+     "game_code": "NRIE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Volumes/Data/Toolchains/decompnet/ido-5.3/cc",
+     "-c",
+     "-O1",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa"
+   },
+   "target_sha256": "b0122fa2607c1c193593bfa1e9051d36374516f94b87563bb78d656c4d1206a6",
+   "relocations_sha256": "efc6d9248e6ff3335231efc97277013f006410e514f4ca254abc35db3f6e16dc",
+   "vram": 2147773224,
+   "unit": "main",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -114037,7 +114123,8 @@
   "b36a526f2bb72b5d715e67143ab6a5ed3ef93385958292282e5e23e0c12ecf11": "typedef struct { f32 m00, m01, m02, m10, m11, m12, m20, m21, m22; } M3x3;\ntypedef struct { f32 x, y, z; } Vec3_;\ntypedef struct { f32 m00, m01, m02, m03, m10, m11, m12, m13, m20, m21, m22, m23, m30, m31, m32, m33; } M4x4;\nvoid func_800B0890(f32 *, f32 *, f32 *);\n\nvoid func_800B0A98(M4x4 *arg0, Vec3_ *arg1, Vec3_ *arg2, Vec3_ *arg3, Vec3_ *arg4) {\n    M3x3 a;\n    M3x3 b;\n    M3x3 c;\n    M4x4 t;\n\n    a.m00 = arg1->x * arg2->x;\n    a.m01 = arg1->x * arg2->y;\n    a.m02 = arg1->x * arg2->z;\n    a.m10 = arg1->y * arg3->x;\n    a.m11 = arg1->y * arg3->y;\n    a.m12 = arg1->y * arg3->z;\n    a.m20 = arg1->z * arg4->x;\n    a.m21 = arg1->z * arg4->y;\n    a.m22 = arg1->z * arg4->z;\n    b.m00 = arg2->x;\n    b.m10 = arg2->y;\n    b.m20 = arg2->z;\n    b.m01 = arg3->x;\n    b.m11 = arg3->y;\n    b.m21 = arg3->z;\n    b.m02 = arg4->x;\n    b.m12 = arg4->y;\n    b.m22 = arg4->z;\n    func_800B0890((f32 *) &c, (f32 *) &b, (f32 *) &a);\n    t = *arg0;\n    arg0->m00 = c.m00 * t.m00 + c.m01 * t.m01 + c.m02 * t.m02;\n    arg0->m10 = c.m00 * t.m10 + c.m01 * t.m11 + c.m02 * t.m12;\n    arg0->m20 = c.m00 * t.m20 + c.m01 * t.m21 + c.m02 * t.m22;\n    arg0->m01 = c.m10 * t.m00 + c.m11 * t.m01 + c.m12 * t.m02;\n    arg0->m11 = c.m10 * t.m10 + c.m11 * t.m11 + c.m12 * t.m12;\n    arg0->m21 = c.m10 * t.m20 + c.m11 * t.m21 + c.m12 * t.m22;\n    arg0->m02 = c.m20 * t.m00 + c.m21 * t.m01 + c.m22 * t.m02;\n    arg0->m12 = c.m20 * t.m10 + c.m21 * t.m11 + c.m22 * t.m12;\n    arg0->m22 = c.m20 * t.m20 + c.m21 * t.m21 + c.m22 * t.m22;\n}\n",
   "daec5f9c6f8380aa371df0ee694ed8ed3514d4673bedf4da2453ffb853decdd9": "typedef struct { u8 pad0[0x4C]; s32 unk4C; s32 unk50; } GbpakPfs;\ntypedef struct { u8 pad0[0x47]; u8 unk47; u8 unk48; u8 unk49; u8 pad4A[6]; } GbpakId;\ns32 bcmp();\nvoid bcopy();\ns32 func_800B5CF0();\ns32 osGbpakPower();\ns32 osGbpakReadWrite();\nextern u8 D_800D9520[];\nextern u8 D_800D9550[];\n\ns32 func_800B5B30(GbpakPfs *pfs, GbpakId *id, u8 *status) {\n    s32 i;\n    s32 ret;\n    u8 isum;\n    u8 temp[0x60];\n\n    ret = func_800B5CF0(pfs, status);\n    if (ret == 0xD) {\n        ret = func_800B5CF0(pfs, status);\n    }\n    if (ret == 0xD) {\n        return 4;\n    }\n    if (ret == 0) {\n        if (!(*status & 1)) {\n            ret = osGbpakPower(pfs, 1);\n            if (ret != 0) {\n                return ret;\n            }\n        }\n        ret = osGbpakReadWrite(pfs, 0, 0x100, temp, 0x60);\n        if (ret != 0) {\n            return ret;\n        }\n        ret = func_800B5CF0(pfs, status);\n        if (ret == 0xD) {\n            ret = 4;\n        }\n        if (ret != 0) {\n            return ret;\n        }\n        if (bcmp(D_800D9520, &temp[4], 0x30) != 0) {\n            return 4;\n        }\n        isum = 0;\n        for (i = 0x34; i < 0x4E; i++) {\n            isum += temp[i];\n        }\n        if (((isum + 0x19) & 0xFF) != 0) {\n            return 4;\n        }\n        bcopy(temp, (u8 *) id, 0x50);\n        if (id->unk47 < 0x14) {\n            pfs->unk4C = D_800D9550[id->unk47];\n        }\n        pfs->unk50 = id->unk49;\n    }\n    return ret;\n}\n",
   "bfdd038116c343bc6f50650e25bf7c38fee8d6caad3c82df9b8ca19199b674d6": "f32 func_800AEA80(f32 *arg0, s32 arg1, s32 arg2) {\n    f32 r;\n    switch (arg1) {\n    case 0:\n        switch (arg2) {\n        case 0:\n            return arg0[4] * arg0[8] - arg0[7] * arg0[5];\n        case 1:\n            return arg0[5] * arg0[6] - arg0[8] * arg0[3];\n        case 2:\n            return arg0[3] * arg0[7] - arg0[6] * arg0[4];\n        }\n    case 1:\n        switch (arg2) {\n        case 0:\n            return arg0[2] * arg0[7] + arg0[8] * -arg0[1];\n        case 1:\n            return arg0[0] * arg0[8] + arg0[6] * -arg0[2];\n        case 2:\n            return arg0[1] * arg0[6] + arg0[7] * -arg0[0];\n        }\n    case 2:\n        switch (arg2) {\n        case 0:\n            return arg0[1] * arg0[5] - arg0[4] * arg0[2];\n        case 1:\n            return arg0[2] * arg0[3] - arg0[5] * arg0[0];\n        case 2:\n            return arg0[0] * arg0[4] - arg0[3] * arg0[1];\n        }\n    }\n}\n",
-  "ab56ab12aa57f5aaeecba1670fcfbe55fd7544edf5be241b9cdc6c0837392759": "f32 func_800B7B40(f32);\nf32 func_800B81D0(f32);\nvoid guNormalize(f32 *, f32 *, f32 *);\nextern f64 D_800E09E0;\ntypedef struct { f32 x, y, z; } LookVec;\ntypedef struct { f32 m[4][4]; } LookMtx;\ntypedef struct { u8 pad[0x10]; LookVec eye; LookVec at; f32 angle; } LookArg;\n\nvoid func_800A53E0(LookArg *arg0, LookMtx *arg1) {\n    f32 x, y, z;\n    LookVec a;\n    LookVec b;\n    LookVec c;\n    f32 angle;\n    LookMtx mtx;\n    f32 cs;\n    f32 sn;\n    f32 rad;\n\n    x = arg0->eye.x;\n    y = arg0->eye.y;\n    z = arg0->eye.z;\n    a.x = arg0->at.x;\n    a.y = arg0->at.y;\n    a.z = arg0->at.z;\n    angle = arg0->angle;\n    a.x = x - a.x;\n    a.y = y - a.y;\n    a.z = z - a.z;\n    mtx.m[3][0] = x;\n    mtx.m[3][1] = y;\n    mtx.m[3][2] = z;\n    if (a.x == 0.0 && a.y == 0.0 && a.z == 0.0) {\n        a.z = -1.0f;\n    }\n    guNormalize(&a.x, &a.y, &a.z);\n    b.x = a.z;\n    b.y = 0.0f;\n    b.z = -a.x;\n    guNormalize(&b.x, &b.y, &b.z);\n    c.x = a.y * b.z - b.y * a.z;\n    c.y = a.z * b.x - b.z * a.x;\n    c.z = a.x * b.y - b.x * a.y;\n    mtx.m[2][0] = a.x;\n    mtx.m[2][1] = a.y;\n    mtx.m[2][2] = a.z;\n    rad = angle * D_800E09E0;\n    cs = func_800B81D0(rad);\n    sn = func_800B7B40(rad);\n    mtx.m[0][0] = b.x * cs + c.x * sn;\n    mtx.m[0][1] = b.y * cs + c.y * sn;\n    mtx.m[0][2] = b.z * cs + c.z * sn;\n    mtx.m[1][0] = -b.x * sn + c.x * cs;\n    mtx.m[1][1] = -b.y * sn + c.y * cs;\n    mtx.m[1][2] = -b.z * sn + c.z * cs;\n    mtx.m[0][3] = 1.0f;\n    mtx.m[1][3] = 1.0f;\n    mtx.m[2][3] = 1.0f;\n    mtx.m[3][3] = 1.0f;\n    *arg1 = mtx;\n}\n"
+  "ab56ab12aa57f5aaeecba1670fcfbe55fd7544edf5be241b9cdc6c0837392759": "f32 func_800B7B40(f32);\nf32 func_800B81D0(f32);\nvoid guNormalize(f32 *, f32 *, f32 *);\nextern f64 D_800E09E0;\ntypedef struct { f32 x, y, z; } LookVec;\ntypedef struct { f32 m[4][4]; } LookMtx;\ntypedef struct { u8 pad[0x10]; LookVec eye; LookVec at; f32 angle; } LookArg;\n\nvoid func_800A53E0(LookArg *arg0, LookMtx *arg1) {\n    f32 x, y, z;\n    LookVec a;\n    LookVec b;\n    LookVec c;\n    f32 angle;\n    LookMtx mtx;\n    f32 cs;\n    f32 sn;\n    f32 rad;\n\n    x = arg0->eye.x;\n    y = arg0->eye.y;\n    z = arg0->eye.z;\n    a.x = arg0->at.x;\n    a.y = arg0->at.y;\n    a.z = arg0->at.z;\n    angle = arg0->angle;\n    a.x = x - a.x;\n    a.y = y - a.y;\n    a.z = z - a.z;\n    mtx.m[3][0] = x;\n    mtx.m[3][1] = y;\n    mtx.m[3][2] = z;\n    if (a.x == 0.0 && a.y == 0.0 && a.z == 0.0) {\n        a.z = -1.0f;\n    }\n    guNormalize(&a.x, &a.y, &a.z);\n    b.x = a.z;\n    b.y = 0.0f;\n    b.z = -a.x;\n    guNormalize(&b.x, &b.y, &b.z);\n    c.x = a.y * b.z - b.y * a.z;\n    c.y = a.z * b.x - b.z * a.x;\n    c.z = a.x * b.y - b.x * a.y;\n    mtx.m[2][0] = a.x;\n    mtx.m[2][1] = a.y;\n    mtx.m[2][2] = a.z;\n    rad = angle * D_800E09E0;\n    cs = func_800B81D0(rad);\n    sn = func_800B7B40(rad);\n    mtx.m[0][0] = b.x * cs + c.x * sn;\n    mtx.m[0][1] = b.y * cs + c.y * sn;\n    mtx.m[0][2] = b.z * cs + c.z * sn;\n    mtx.m[1][0] = -b.x * sn + c.x * cs;\n    mtx.m[1][1] = -b.y * sn + c.y * cs;\n    mtx.m[1][2] = -b.z * sn + c.z * cs;\n    mtx.m[0][3] = 1.0f;\n    mtx.m[1][3] = 1.0f;\n    mtx.m[2][3] = 1.0f;\n    mtx.m[3][3] = 1.0f;\n    *arg1 = mtx;\n}\n",
+  "99a88268f00fe5aab91ed64727dd87a6ac424af90e0959d7cb0e6dd53216d8cd": "typedef struct { u8 b[0x14]; } Sprite;\ntypedef struct { u8 pad[0x74]; u16 width; u8 pad76[2]; } Font;\ntypedef struct { u8 type; u8 unk1; u8 buttons; s8 row; u8 pad4[8]; Sprite icon[2]; Sprite count[8]; Sprite back; Font font[2]; } Panel;\nextern s32 func_80046218();\nextern s32 func_8004624C();\nextern s32 func_80046388();\nextern s32 func_80057338();\nextern s32 func_80057460();\nextern s32 func_8005BBFC();\nextern s32 func_8005BE40();\nextern s32 func_80077960();\nextern s32 func_80077D88();\nextern s32 sprintf();\nextern s8 D_800CF830;\nextern s8 D_800CF838;\nextern char *D_800CF844[];\nextern Panel *D_800CFB5C;\nextern s32 D_800E1F80;\nextern s32 D_800E1F84;\nextern char D_800E20C0[];\n\nvoid func_80046B28(void) {\n    register Panel *panel = D_800CFB5C;\n    register s8 level;\n    register s8 index;\n    register s32 count;\n    register u16 x;\n    register u16 y;\n    register u16 w;\n    register s8 row;\n    char text[12];\n    s32 height;\n    s32 tw;\n\n    if (panel != NULL) {\n        func_8005BBFC(D_800E20C0);\n        func_80057460(D_800E20C0, D_800E1F80, D_800E1F84, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);\n        func_80057338(&panel->back);\n        if ((panel->row != D_800CF838) || (func_80046218(D_800CF830) != panel->row)) {\n            level = func_8004624C(panel->row);\n        } else {\n            level = D_800CF830;\n        }\n        if ((D_800CF830 != 0x30) && (level < 0x31)) {\n            row = func_80046218(level);\n            count = func_80046388(row);\n            if (D_800CF830 >= level) {\n                index = level - func_80046218(level) * 7 + 1;\n            } else {\n                index = 0;\n            }\n        } else {\n            count = 0;\n            index = 7;\n        }\n        func_80057338(&panel->count[index]);\n        sprintf(text, \"%d\", count);\n        x = 0x46 - func_80077D88(&panel->font[0], text) / 2;\n        y = 0xB4;\n        func_80077960(D_800E20C0, &panel->font[0], x, y, text, 0xFF, 0xFF, 0xFF, 0xFF);\n        if (panel->buttons != 0) {\n            func_80057338(&panel->icon[0]);\n            func_80057338(&panel->icon[1]);\n        }\n        sprintf(text, \"%s\", D_800CF844[panel->row]);\n        x = 0xC8 - func_80077D88(&panel->font[0], text) / 2;\n        func_80077960(D_800E20C0, &panel->font[0], x, 0x50, text, 0xFF, 0xFF, 0xFF, 0xFF);\n        w = panel->font[0].width;\n        x = 0x82;\n        y = 0x10E;\n        if (panel->buttons != 0) {\n            sprintf(text, \"A\");\n            func_80077960(D_800E20C0, &panel->font[0], x, y, text, 0x7F, 0x7F, 0xFF, 0xFF);\n            x += w;\n            y += 1;\n            sprintf(text, \"ACCEPT\");\n            func_80077960(D_800E20C0, &panel->font[1], x, y, text, 0xFF, 0xFF, 0xFF, 0xFF);\n            tw = func_80077D88(&panel->font[1], text);\n            x += w + tw;\n            y -= 1;\n        } else {\n            sprintf(text, \"ACCEPT\");\n            tw = func_80077D88(&panel->font[1], text);\n            x += w * 2 + tw;\n        }\n        sprintf(text, \"B\");\n        func_80077960(D_800E20C0, &panel->font[0], x, y, text, 0x7F, 0xFF, 0x7F, 0xFF);\n        x += w;\n            y += 1;\n        sprintf(text, \"BACK\");\n        func_80077960(D_800E20C0, &panel->font[1], x, y, text, 0xFF, 0xFF, 0xFF, 0xFF);\n        func_8005BE40(D_800E20C0);\n    }\n}\n"
  },
  "headers": {
   "3213dd259bd854e8eb284193b287a40631e9c629859488795d49588082380d8b": "/* context.h for NEWTETRIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
