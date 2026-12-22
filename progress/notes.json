@@ -7843,15 +7843,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7c16c7da79b4c8106501b0cd42a1e62ba6c094f6505b11c38089d51d82299cb9:a0bf4128efd70c07e911412ac1634a637d1000ee2895757aee52e6780c40f20e"
  },
  {
-  "function": "func_8008CB88",
-  "text": "Low progress after 25 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 8; 50 differing rows (1 opcode, 40 register, 6 reordered, 2 inserted, 1 deleted; advisory).\nTarget: beqz $t6, 0x30\nCandidate: bnez $t6, 0x30\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s0, 0x18($sp)\n  = sw $t6, 0x2c($sp)\n| T: beqz $t6, 0x30 | C: bnez $t6, 0x30\n  = sw $t6, 0x28($sp)\n< T: bnez $t6, 0x38 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest candidate C (revision 34813dd5c4a9b97891ea, verified score 1320) is in the saved candidate: switch case ORDER is case3, case4, case9, case1, default (matching target assembly layout); locals declared sp2C first then sp28 (declaration order matters: fixes all operand offsets, field accesses use 0x28(sp), deref uses 0x2c(sp)); first check `if (arg0 == NULL) return 0;`, second `else if (sp2C != NULL)`. Earlier drafts scored 4686 (raw m2c), 2175, 2050, 1910, 1320. Reordering case1 before default gave 1910->1320. Moving case1 to the very end (after default) gave 1910 from 1990. Spelling variants of the null checks (`!arg0`, `arg0 == 0`, `NULL == arg0`, `sp28 != NULL`, plain `arg0`) all scored exactly 1320 \u2014 no effect. Adding an inner `if (arg0 == NULL) return 0;` scored 2005 (worse). `void **` for sp2C changed nothing. Compiler flags are correct (search_flags: -O1 best, -O2/-O3 ~10431). The ONLY structural mismatch left: target prologue has `beqz $t6, .Lexit0; sw $t6,0x28(sp); bnez $t6,.Lmain; nop; .Lexit0: b .Lend; move v0,zero` while ours has `bnez $t6,.Lnext; sw $t6,0x28(sp); b .Lreturn0; move v0,zero; .Lnext: lw $t7,0x2c(sp); nop; beqz $t7,.Lfinal; nop`. This extra reload shifts all later registers by 1 (40 register diffs) and adds two `sw $t1,0x24(sp)` in callback paths where target has `nop`. Next step: find C source shape that makes IDO emit a non-inverted first branch while keeping t6 live across both checks (e.g. assign sp28/sp2C in different basic blocks, or a different if/else nesting); then register diffs should collapse.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795905291.227492,
-  "score_before": 4686,
-  "score_after": 1320,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7c16c7da79b4c8106501b0cd42a1e62ba6c094f6505b11c38089d51d82299cb9:4773419237bb49762a25c9a88a9bed8a2fe5ddffdd4b353847b1c5e9d6ff46e2"
- },
- {
   "function": "func_800AB794",
   "text": "Target is 104 insns, frame -0x38, saves only $ra@0x1c and $s0@0x18, keeps root pointer in $s0 across the jal, and spills only n once at 0x20($sp). Project -O1 -mips1 rechecks at 26137 (historical best 9335); 73 prior attempts by 4 agents never matched. Tried under alternative profiles: original m2c C -O2 -mips2 = 11680, -O3 -mips2 = 11080, -O1 -mips2 = 23798, -O3 -mips1 = 12050, ido-7.1 -O2 -mips2 = 12164; typed-struct clean C -O2 -mips2 = 12809; shared-locals m2c variants -O2/-O3 -mips2 = 11185/11390; prior agent's hacked -O2 C -O2 -mips2 = 8152. No alternative profile reached exact. Repeated blockers: IDO keeps root in caller-saved $t4 and spills it (target uses $s0); for-loop spelling duplicates the blez guard; float-copy block emits `andi $v0,$t0,1` x9 / `addiu $v1,$v1,4` x9 / `beqz` x8 instead of the target's sra-chain with `or $v1,$tN,$zero` delay slots; using s16* for the search pointer doubles its increment to 0x10 (target 0x8) - keep it char*.",
   "by": "opencode-hy4-flash-free-1",
@@ -19793,5 +19784,279 @@
   "created_at": 1797898917.3576,
   "score_before": 100,
   "score_after": 100
+ },
+ {
+  "function": "func_8008CB88",
+  "text": "Low progress after 25 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 8; 50 differing rows (1 opcode, 40 register, 6 reordered, 2 inserted, 1 deleted; advisory).\nTarget: beqz $t6, 0x30\nCandidate: bnez $t6, 0x30\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s0, 0x18($sp)\n  = sw $t6, 0x2c($sp)\n| T: beqz $t6, 0x30 | C: bnez $t6, 0x30\n  = sw $t6, 0x28($sp)\n< T: bnez $t6, 0x38 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest candidate C (revision 34813dd5c4a9b97891ea, verified score 1320) is in the saved candidate: switch case ORDER is case3, case4, case9, case1, default (matching target assembly layout); locals declared sp2C first then sp28 (declaration order matters: fixes all operand offsets, field accesses use 0x28(sp), deref uses 0x2c(sp)); first check `if (arg0 == NULL) return 0;`, second `else if (sp2C != NULL)`. Earlier drafts scored 4686 (raw m2c), 2175, 2050, 1910, 1320. Reordering case1 before default gave 1910->1320. Moving case1 to the very end (after default) gave 1910 from 1990. Spelling variants of the null checks (`!arg0`, `arg0 == 0`, `NULL == arg0`, `sp28 != NULL`, plain `arg0`) all scored exactly 1320 \u2014 no effect. Adding an inner `if (arg0 == NULL) return 0;` scored 2005 (worse). `void **` for sp2C changed nothing. Compiler flags are correct (search_flags: -O1 best, -O2/-O3 ~10431). The ONLY structural mismatch left: target prologue has `beqz $t6, .Lexit0; sw $t6,0x28(sp); bnez $t6,.Lmain; nop; .Lexit0: b .Lend; move v0,zero` while ours has `bnez $t6,.Lnext; sw $t6,0x28(sp); b .Lreturn0; move v0,zero; .Lnext: lw $t7,0x2c(sp); nop; beqz $t7,.Lfinal; nop`. This extra reload shifts all later registers by 1 (40 register diffs) and adds two `sw $t1,0x24(sp)` in callback paths where target has `nop`. Next step: find C source shape that makes IDO emit a non-inverted first branch while keeping t6 live across both checks (e.g. assign sp28/sp2C in different basic blocks, or a different if/else nesting); then register diffs should collapse.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795905291.227492,
+  "score_before": 4686,
+  "score_after": 1320,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7c16c7da79b4c8106501b0cd42a1e62ba6c094f6505b11c38089d51d82299cb9:4773419237bb49762a25c9a88a9bed8a2fe5ddffdd4b353847b1c5e9d6ff46e2"
+ },
+ {
+  "function": "func_8008CB88",
+  "text": "Best saved 1211 (88%) still differs in stack frame layout. Target: sw $s0,0x18 (save), then sw $t6,0x2c (arg0 -> sp2C) before the arg0==NULL beqz, then sw $t6,0x28 (sp28) after it, and the else-if reuses $t6 with no reload. Tried (all worse than 1211): sp28 replaced by arg0 directly -> 1336; sp28 assigned after the null check as a statement -> 1541; declaration order sp28 then sp2C -> 1266. The current C keeps reloading sp2C/sp28 from the stack (lw $t7,0x28 / lw $t8,0x2c) where the target does not. Next step: the target's null test uses the register holding arg0 directly, so try an explicit local copy of arg0 for the test and check whether IDO then CSEs the reload. Low expected yield at low effort; leaving it for a higher-effort pass.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797299675.562095,
+  "score_before": 1211,
+  "score_after": 1211,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4773419237bb49762a25c9a88a9bed8a2fe5ddffdd4b353847b1c5e9d6ff46e2"
+ },
+ {
+  "function": "func_8008CB88",
+  "text": "Still 1211 at best. Two variants of the sp28/sp2C layout were judged worse (1541, plus earlier 1336, 1266). Untried: a u32 cast for the sp2C store so IDO sees a single word store; or assigning sp2C inside the else-if only. No match this session. Stop on this function unless a new hypothesis appears.\nMoved sp28 = arg0 after the arg0 NULL test (declared before, assigned after).\nWorse: 1541 (84.7%), not 1211. It adds a second reload of the sp2C slot and flips the NULL-test branch to bnez. Saved best 1211 is still the best source.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797327355.372534,
+  "score_before": 1211,
+  "score_after": 1211,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4773419237bb49762a25c9a88a9bed8a2fe5ddffdd4b353847b1c5e9d6ff46e2"
+ },
+ {
+  "function": "func_8008CB88",
+  "text": "Tried the untried hypothesis from the last handoff: `*(u32 *)sp2C = (u32)arg2;` in case 1. Result 1211 (88.0%), same as best, not better. The first mismatch is still the stack frame: target saves $s0 at 0x18, then stores arg0 to 0x2c before the NULL test and to 0x28 after it, while the candidate spills arg0 to 0x2c/0x28 and also uses 0x3c and 0x34/0x38 slots. Next step: restructure so arg0 is stored to sp2C once before the `arg0 == NULL` branch (e.g. declare sp2C only and take `&arg0` address-free) so the frame matches the target's 0x18-based save area; do not retune the case bodies, which already match.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797334706.329619,
+  "score_before": 1211,
+  "score_after": 1211,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4773419237bb49762a25c9a88a9bed8a2fe5ddffdd4b353847b1c5e9d6ff46e2"
+ },
+ {
+  "function": "func_8008CB88",
+  "text": "No match this session. Tried: (a) arg0 used directly without sp2C/sp28 locals, 1491; (b) copying arg1/arg2 into locals sp34/sp30 before the switch, 1759 (adds 0x38 frame). Both worse than saved best 1211. Target frame is 0x30; a0/a1/a2 spill at 0x30/0x34/0x38 and s0 at 0x18. Next step: from saved best 1211, find a signature or local split that yields a 0x30 frame with no extra spills for arg1/arg2 (the candidates all add 0x38-0x40 frames).\narg0 used directly, and arg1/arg2 copied to locals before switch\n1491 and 1759, both worse than saved best 1211",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797414057.0013518,
+  "score_before": 1211,
+  "score_after": 1211,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4773419237bb49762a25c9a88a9bed8a2fe5ddffdd4b353847b1c5e9d6ff46e2"
+ },
+ {
+  "function": "func_8008CB88",
+  "text": "Not matched. Best now 1139 (88.7%), from dropping the `sp2C`/`sp28` aliases and using `arg0` directly with `if (arg0 == NULL) return 0;` before the switch (the earlier 1211 version had the aliases). Remaining diff is the stack frame: target is addiu -0x30 with arg homes a0/a1/a2 at 0x30/0x34/0x38, and s0 saved at 0x18; ours is -0x28 with homes at 0x28/0x2c/0x30 and a3 at 0x34. So the target has 8 extra bytes of frame below the arg homes, and the arg homes sit 8 bytes higher. Tried earlier: copying arg1/arg2 into locals (frame 0x38, 1759). Next step: add an 8-byte local (for example a `s32 pad[2]` that is used, or split the tmp into two locals) so the frame becomes 0x30 while keeping the switch and the `if (arg0 == NULL)` test as in the 1139 candidate, then check the 0x34/0x38 arg homes.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797415062.885102,
+  "score_before": 1211,
+  "score_after": 1139,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4773419237bb49762a25c9a88a9bed8a2fe5ddffdd4b353847b1c5e9d6ff46e2"
+ },
+ {
+  "function": "func_8008CB88",
+  "text": "claude-haiku-5-5-4: not matched. Compiled the saved clean version without the f32 unused_parameter (signature s32 func_8008CB88(S8008CB88Arg0 *, s32, void *)): score 1219, 87.9%. The target frame is 0x30 with a0/a1/a2 at 0x30/0x34/0x38; ours is 0x28. The target also spills the loaded arg0->unk_00 value (t6) to 0x2c and 0x28 and branches on it (beqz/bnez) before the switch, which our NULL check does not produce. Next step: write the NULL test as a load into a local, e.g. `S8008CB88Inner *head = arg0->unk_00;` before the `if (arg0 == NULL)`, or try an extra s32 local to force the 0x30 frame. Saved best remains 1139 (from the previous handoff).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797416049.533633,
+  "score_before": 1139,
+  "score_after": 1139,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4773419237bb49762a25c9a88a9bed8a2fe5ddffdd4b353847b1c5e9d6ff46e2"
+ },
+ {
+  "function": "func_8008CB88",
+  "text": "Not matched. Best 1005 (90.0%) at revision 1380172f518d9a4f11d0 (sp2C = (void **)arg0; sp28 = arg0; if (arg0 == NULL) return 0 before switch). Remaining diff is the frame: target is 0x30 with a0/a1/a2 homes at 0x30/0x34/0x38 and arg0 spills at 0x2c and 0x28; ours spills at 0x24, so 8 bytes of frame are missing. Tried without gain: sp2C==NULL check (1005); restructuring as if (sp28 != NULL) { switch } (1205, branch targets wrong); try_local_repairs stack_padding/spill_normalization (no applicable repairs). Next step: find a source form that adds one 4-byte stack local so the frame reaches 0x30 while keeping the beqz-to-return shape.\ntwo pointer locals sp2C (void**) and sp28 (Arg0*) with if(arg0==NULL) return 0 before switch; sp2C==NULL check; if(sp28!=NULL){switch} wrapper\nscore 1219 -> 1005 best; wrapper variant 1205; frame still 8 bytes short",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797417026.751831,
+  "score_before": 1139,
+  "score_after": 1005,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4773419237bb49762a25c9a88a9bed8a2fe5ddffdd4b353847b1c5e9d6ff46e2"
+ },
+ {
+  "function": "func_8008CB88",
+  "text": "Not matched. Saved best 1005 at revision 1380172f518d9a4f11d0 (`if (arg0 == NULL) return 0;` early exit, switch after). Tried: inverting the guard to `if (arg0 != NULL) { switch } return 0;` scored 1205 (worse: the guard becomes beqz to 0x170 and the switch arms branch to the wrong label). try_local_repairs on the saved best with spill_normalization and stack_padding found no applicable untried repairs. Remaining diff is the frame: target is 0x30 with arg0 spilled at 0x2c and 0x28, plus a0/a1/a2 homes at 0x30/0x34/0x38 and s0 at 0x18; ours spills arg0 at 0x24. Next step: from saved best, try a local of type S8008CB88Arg0 * declared after the switch (or a second void ** alias) to move the spill to 0x2c without adding arg1/arg2 spills. Do not reintroduce copies of arg1/arg2 (they add 0x38 frame).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797417965.672,
+  "score_before": 1005,
+  "score_after": 1005,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4773419237bb49762a25c9a88a9bed8a2fe5ddffdd4b353847b1c5e9d6ff46e2"
+ },
+ {
+  "function": "func_8008CB88",
+  "text": "Not matched. Saved best 1005 at revision 1380172f518d9a4f11d0 remains the best; restore it with get_candidate(base=\"saved_best\") before reuse. Target frame is 0x30 with a0/a1/a2 homes at 0x30/0x34/0x38 and locals sp28 at 0x28, sp2C at 0x2c. Every extra local tried grows our frame instead of shifting the locals: `s32 pad[2]` gave 1023 (frame 0x38); `s32 pad` gave 1015 (frame 0x38); swapping the sp28/sp2C declaration order gave 1013 with locals one slot low. Next step: check whether the target's extra slot comes from a non-pointer local or a different struct type for arg0 (e.g. the struct's first member as a typed local) before changing register choices.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797418941.18816,
+  "score_before": 1005,
+  "score_after": 1005,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4773419237bb49762a25c9a88a9bed8a2fe5ddffdd4b353847b1c5e9d6ff46e2"
+ },
+ {
+  "function": "func_8008CB88",
+  "text": "Best 542 at rev 73862b1ce849d89c3ed2 (sp2C declared before sp28). Swapping the sp28/sp2C declaration order scored 568 (rev 123ea68a63ab7c6c1c55), so the 542 version is the one to start from. Target reloads arg0 from 0x30($sp) after storing it and puts `sw sp28` in the beqz delay slot; the candidate's frame has sp2C/sp28 at the wrong offsets and the switch variable lives in $s1 instead of $s0. Next step: try `S8008CB88Arg0 *sp28 = arg0; void **sp2C = (void **)arg0;` with the NULL guard written against sp28 so the arg0 reload from its home slot is reproduced.\nswapping sp2C/sp28 declaration order\nscore 568 (worse than 542)",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797438689.714016,
+  "score_before": 542,
+  "score_after": 542,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4773419237bb49762a25c9a88a9bed8a2fe5ddffdd4b353847b1c5e9d6ff46e2"
+ },
+ {
+  "function": "func_8008CB88",
+  "text": "Still 542 at best (revision 73862b1ce849d89c3ed2, `register` kept). Removing `register` from tmp scored 1000 (revision 2879ab2ba415a3aec01a): tmp leaves $s0, the null guard flips to bnez, and stack stores of $t0/$t4/$t8 at 0x24 appear. Restored the register form and it returned to 542. Remaining diff: arg1 sits in $s1 vs target $s0, and the stack slots at 0x18/0x28/0x2c differ. Earlier perm and local-repair trials did not improve it.\nRemoving the `register` keyword from tmp (revision 2879ab2ba415a3aec01a)\nScore worsened 542 -> 1000; restoring it gave 542 again.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797440109.879894,
+  "score_before": 542,
+  "score_after": 542,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4773419237bb49762a25c9a88a9bed8a2fe5ddffdd4b353847b1c5e9d6ff46e2"
+ },
+ {
+  "function": "func_8008CB88",
+  "text": "Still 542 at best (the 542 source with `register tmp`, as in start_from). Tried: removing `register` from tmp gives 1000; block-scoped tmp per case gives 1028 (frame -0x38, null guard flips to bnez). Both worse. Target has a second `bnez $t6,0x38`+nop after the `sw $t6,0x28` delay slot that no candidate reproduces; arg1 is in $s0 in target, $s1 in the 542 candidate. Next step: find a source form giving the redundant second test on arg0 while keeping `register tmp` so arg1 gets $s0.\n(The best attempt is now C that does what the game does, score 542: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797441584.468117,
+  "score_before": 542,
+  "score_after": 542,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4773419237bb49762a25c9a88a9bed8a2fe5ddffdd4b353847b1c5e9d6ff46e2"
+ },
+ {
+  "function": "func_8008CB88",
+  "text": "Rechecked baseline 542; only useful local-family trial branch_orientation scored worse (1062). Existing variants already explored extensively. Primary mismatch remains arg1 in s1 versus target s0, and missing `beqz t6` guard; target also has initial stores to 0x2c and 0x28 using t6 rather than candidate's local spills. No further compiling attempt warranted under current objective.",
+  "by": "api-route-llm-3",
+  "created_at": 1797455397.744908,
+  "score_before": 542,
+  "score_after": 542,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4773419237bb49762a25c9a88a9bed8a2fe5ddffdd4b353847b1c5e9d6ff46e2"
+ },
+ {
+  "function": "func_8008CB88",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: prior handoffs record 542 as best after exhaustive variants (register tmp, block-scoped tmp, branch_orientation repair). No new hypothesis to test, so released without spending compiles. Next step: a fresh structural hypothesis for the arg1 register (s0 in target) and the second bnez t6 guard after the sw t6,0x28 delay slot.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797460429.472921,
+  "score_before": 542,
+  "score_after": 542
+ },
+ {
+  "function": "func_8008CB88",
+  "text": "claude-haiku-5-5-4 (restart): Not matched. Removing the sp2C/sp28 aliases and using arg0 directly scored 1219 (worse than saved 542): frame becomes 0x28 vs target 0x30, and target stores arg0 to 0x2c/0x28 and guards with beqz/bnez on it, which the alias locals provide. Keep the sp2C/sp28 locals from the saved 542 source. Remaining diff is arg1 in $s0 vs candidate $s1 plus the missing beqz guard. Next step: keep the saved 542 aliases, then try ordering the `sp2C = arg0; sp28 = arg0;` assignments after the NULL check so the t6 guard becomes the first forward branch.\nremoved sp2C/sp28 aliases, use arg0 and tmp directly\nscore 1219 (worse than saved 542); frame 0x28 vs 0x30",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797550113.063767,
+  "score_before": 542,
+  "score_after": 542,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4773419237bb49762a25c9a88a9bed8a2fe5ddffdd4b353847b1c5e9d6ff46e2"
+ },
+ {
+  "function": "func_8008CB88",
+  "text": "Stalled at 541 (94.6%). Tried this session: replacing `arg0 == NULL` with `sp2C == NULL` (no score change, same diff). Target spills arg0 to 0x2c($sp) via t6 and branches on t6 (`beqz $t6`) before the switch; candidate has no such guard. Residual is register allocation (s0 vs s1 for arg1) plus the missing beqz guard. Next step: test a structure where the null check happens after a `sp2C = arg0` copy and the switch reads arg1 from a saved temp, not from a register-only path.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797567696.490019,
+  "score_before": 542,
+  "score_after": 541,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4773419237bb49762a25c9a88a9bed8a2fe5ddffdd4b353847b1c5e9d6ff46e2"
+ },
+ {
+  "function": "func_8008CB88",
+  "text": "[Released without compiling it once; notes not checked by a compile.] (claude-haiku-5-5-4) Not compiled this session; released to avoid holding the claim while no new hypothesis was tested. Prior handoffs record 541-542 as the best after many variants and a deep permuter pass. The residual is the missing `bnez $t6` guard after `sw $t6,0x2c($sp)` (target branch at 0x38, ours 0x34) plus s0/s1 register choice for arg1. Next step: write the sp2C spill as the first statement in a block that also holds the NULL check, so the guard is emitted after the store instead of before it.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797567855.568116,
+  "score_before": 541,
+  "score_after": 541
+ },
+ {
+  "function": "func_8008CB88",
+  "text": "claude-haiku-5-5-3 (this session): tested 2 more variants on candidate rev 89833b2652bad8ae17db. (a) null check on sp2C instead of arg0: 541, same diff. (b) null check on sp28 (compile_patch rev 08dcae306dfd9618b2c7): 541, same diff. Residual unchanged: target `sw $t6,0x2c($sp)` + `beqz $t6,0x30` guard vs candidate `sw $s0,0x14($sp)`; s0/s1 register choice for arg1. Next step: try a version where arg0 is copied into a `register` local at function entry before the first use, so the spill slot 0x2c is a real local and the guard tests that copy.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797568649.693021,
+  "score_before": 541,
+  "score_after": 541,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4773419237bb49762a25c9a88a9bed8a2fe5ddffdd4b353847b1c5e9d6ff46e2"
+ },
+ {
+  "function": "func_8008CB88",
+  "text": "No match. Saved best 541 (94.6%) remains. This session 4 variants, all worse: sp2C/sp28 before null check with register cmd switch var -> 898; null check on sp2C with sp28 after -> 927; whole switch inside if(sp2C!=NULL) -> 926. Target frame 0x30 stores arg0 to 0x2c before the first null test, then 0x28, and has a second bnez on t6 before the switch; no C form reproduced that double test. Next step: try a second null-checked pointer local so the switch dispatches on a copy.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797699011.443013,
+  "score_before": 541,
+  "score_after": 541,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4773419237bb49762a25c9a88a9bed8a2fe5ddffdd4b353847b1c5e9d6ff46e2"
+ },
+ {
+  "function": "func_8008CB88",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: claimed as the eighth function at the batch limit and released without a compile. Saved best 541 (94.6%) stays. Prior agents' residual: the target stores arg0 to sp+0x2c and tests it with `beqz` before the first null check, then stores to sp+0x28, and has a second `bnez` on t6 before the switch; the candidate's `sw $s0,0x14($sp)` spill and the s0/s1 choice for arg1 differ. The double null test does not reproduce from any C form tried (sp2C/sp28 before the check, whole switch in an if). Next step: try a version where arg0 is copied into a register ahead of sp2C and check the t6 guard before the switch.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797702395.854468,
+  "score_before": 541,
+  "score_after": 541
+ },
+ {
+  "function": "func_8008CB88",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; no compile. Saved best 541 (94.6%) stands. Prior agents' four variants (sp2C/sp28 before the null check: 898; null check on sp2C with sp28 after: 927; whole switch in if(sp2C!=NULL): 926; explicit patches best 1320) are all worse. The target stores arg0 to sp+0x2c and tests it with beqz before the first null check, then stores sp+0x28, and has a second bnez on t6 before the switch that no C form reproduced. Next step: check the switch jump table order with get_assembly before editing; the second bnez may come from the default arm's null test being shared.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797703323.859631,
+  "score_before": 541,
+  "score_after": 541
+ },
+ {
+  "function": "func_8008CB88",
+  "text": "Two compiles this claim, neither better than saved 541. (1) Saved 541 source re-measured: first diff is the arg0 copy stored at sp+0x2c and tested with beqz before the switch; the candidate uses sp+0x14 and loads it later. (2) Local sp2C (S8008CB88Arg0*) null-checked first, sp28 = sp2C after: 943, worse (stores at 0x28/0x2c shuffled, bnez-based early return). Next step: try a void** local whose null test is written as `if (!sp2C)`, or keep the 541 source and try_local_repairs on the register rows only after the sp+0x2c store matches.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797764581.653275,
+  "score_before": 541,
+  "score_after": 541,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4773419237bb49762a25c9a88a9bed8a2fe5ddffdd4b353847b1c5e9d6ff46e2"
+ },
+ {
+  "function": "func_8008CB88",
+  "text": "Not matched; saved 541 remains best. This claim's trials (all worse than 541): dropping `register` on tmp gives 1002 (s0 saved slot moves, sp28/sp2C swap to 0x28/0x2c, beqz becomes bnez); swapping the two declarations gives 569; swapping the two assignments (sp2C = arg0 first) gives 568, the best after 541 and the closest diff: only the target's `sw $t6,0x2c` store and the s0 vs s1 saved register differ; wrapping the switch in `if (arg0 != NULL)` gives 926 (branch orientation and early return change). Target stores arg0 to sp+0x2c then beqz on it, with sp28 at sp+0x28 (the sp28 store sits in the delay slot), then bnez; arg1 lives in s0 (saved at 0x18) and tmp in a t-register. Next step: keep the 568 variant (sp2C assignment first, register tmp) and try an explicit `arg1` copy into a register-qualified local so the switch value lands in s0, and check whether the sp2C store is only needed once before the null test (the target has no second store of arg0 before the switch).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797769116.348218,
+  "score_before": 541,
+  "score_after": 541,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4773419237bb49762a25c9a88a9bed8a2fe5ddffdd4b353847b1c5e9d6ff46e2"
+ },
+ {
+  "function": "func_8008CB88",
+  "text": "Not matched; saved best 541 (94.6%) kept. Measured this claim: swapping `sp2C = arg0` before `sp28 = arg0` and null-checking sp2C gives 542 (worse). Remaining diff in the 541 source: target stores arg0 copy to 0x2c($sp) at entry, then beqz on it, with s0 holding the switch value (saved at 0x18); candidate stores the copy at 0x2c/0x28 differently and uses s1 for the switch value, so every later branch and tmp load is register-shifted. Earlier notes: dropping `register` on tmp gives 1002; swapping declarations 569. Next step: try the switch value in a separate `register s32 sw = arg1` declared before tmp so it takes s0, and keep sp2C/sp28 as in the 541 source.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797773555.003016,
+  "score_before": 541,
+  "score_after": 541,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4773419237bb49762a25c9a88a9bed8a2fe5ddffdd4b353847b1c5e9d6ff46e2"
+ },
+ {
+  "function": "func_8008CB88",
+  "text": "Not matched. Saved best 541 (94.6%) re-judged this session as 541 (same source). Tried this session: (a) `register s32 sel = arg1` before tmp -> 1115, worse: adds a 0x40 frame and extra stack spills; target frame is 0x30. Budget exhausted after one non-improving patch. Target shape: arg1 stored at 0x34, arg2 at 0x38, a copy of arg0 stored at 0x2c and tested with beqz at entry; s0 holds the switch value reloaded from 0x34. Next step: write a version where the entry null-check tests a stored copy of arg0 with no extra local, so the frame stays 0x30.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797879707.388528,
+  "score_before": 541,
+  "score_after": 541,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4773419237bb49762a25c9a88a9bed8a2fe5ddffdd4b353847b1c5e9d6ff46e2"
+ },
+ {
+  "function": "func_8008CB88",
+  "text": "Dropped const from arg0 (no change); replaced arg0 NULL test with sp2C == NULL (no change); added a register s32 sw0 = arg1 local before sp2C (1125, worse: frame grows to 0x40 with extra spills).\nBest still 541 (94.6%). Target has frame 0x30, arg0 copy stored at 0x2c($sp) then beqz on $t6 at entry, s0 holds the switch value; candidate puts the switch value in s1 and misses the entry null-check layout.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797889529.404856,
+  "score_before": 541,
+  "score_after": 541,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4773419237bb49762a25c9a88a9bed8a2fe5ddffdd4b353847b1c5e9d6ff46e2"
+ },
+ {
+  "function": "func_8008CB88",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No new match this session. Saved best 541 (94.6%) is still the base. I did not compile new variants: the handoff notes already record the failed approaches (register sel = arg1 gives 1115 with a 0x40 frame; the target frame is 0x30). Next step: keep the saved 541 source and change only the entry layout. Target stores arg0 at 0x2c($sp) and tests it with beqz at entry, so try a pointer local copied from arg0 before the NULL test, not a second copy.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797890533.025299,
+  "score_before": 541,
+  "score_after": 541
+ },
+ {
+  "function": "func_8008CB88",
+  "text": "Session (haiku-5-5-3): no match. Saved best 541. Dropping 'register' on tmp gives 1002 (target stores sp2C at 0x2c then sp28 at 0x28; candidate reverses them and uses bnez). 'register s32 sel = arg1' with plain tmp gives 1163 (frame grows to 0x38, extra spill). Next step: keep the 541 source, make the switch value the only register local so it lands in s0, then fix the sp2C/sp28 store order against the entry beqz.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797895705.642897,
+  "score_before": 541,
+  "score_after": 541,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4773419237bb49762a25c9a88a9bed8a2fe5ddffdd4b353847b1c5e9d6ff46e2"
+ },
+ {
+  "function": "func_8008CB88",
+  "text": "Not matched (claude-haiku-5-5-3). Restored saved 541 (rechecked 541, 94.6%). Local repairs this session (compare=true, 3 variants) were all worse: moving `sp2C = arg0` after the guard 926, splitting `tmp` into per-case temps 999, moving `sp28->unk_1A = 1` 951. Why no closer compile now: the remaining diff is the register assignment of the switch value (target $s0, ours $s1) and the stack slot order, which the earlier handoffs already tried (dropping `register` on tmp 1002, making arg1 a register local 1115-1163). Next step: from the 541 source, change only the entry layout so the `tmp` register lands in $s1 and the switch value in $s0, leaving the case bodies untouched.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797896672.417566,
+  "score_before": 541,
+  "score_after": 541,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4773419237bb49762a25c9a88a9bed8a2fe5ddffdd4b353847b1c5e9d6ff46e2"
+ },
+ {
+  "function": "func_8008CB88",
+  "text": "Not matched (claude-haiku-5-5-3). Re-verified saved 541 (94.6%). Tried hoisting `tmp = *sp2C` above the switch, scored 2701 (73.2%): the target keeps the switch value in $s0 and tests `beqz $t6` after storing t6 to 0x2c(sp), which the hoist does not reproduce; the candidate's register is $s1. Same source as saved 541 with `register` on tmp only: unchanged 541. Next step: the target's stack layout (sw $t6,0x2c; sw $s0,0x18; lw $s0,0x34) suggests the switch value is a separate local kept in $s0 and the null test uses a second temp; try two temps (one for *sp2C, one for the switch copy) before changing the cases.\nHoisted tmp = *sp2C above the switch and used it in each case.\nScored 2701 (73.2%), worse than saved 541; target sw $t6,0x2c and beqz $t6 are missing, and the switch register is $s1 instead of $s0.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797897655.673868,
+  "score_before": 541,
+  "score_after": 541,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4773419237bb49762a25c9a88a9bed8a2fe5ddffdd4b353847b1c5e9d6ff46e2"
  }
 ]
