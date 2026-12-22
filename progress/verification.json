@@ -111431,6 +111431,92 @@
    "vram": 2148185856,
    "unit": "local_source_12884903114",
    "mode": "rom"
+  },
+  "func_800B71E0": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "83fff25e82181a6993f28c91b9eeb8430396838b"
+   },
+   "symbols_sha256": "5f17e266dd65383bdd9571e95184ce62d631e47cb180780b102d701696718101",
+   "recorded_at": 1797930249.40911,
+   "attempt_id": 12884956857,
+   "source_sha256": "e7fb235b445c7acc9774d2ac10f66a12e6e705ffad82cbedcd5061e694719455",
+   "header_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa",
+   "context_version": 467,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "37a81152e50ee780a690732116de67687192d4b6b15e0dc9a5b58ab372286d9c",
+    "install_sha256": "5ea70e77f87b16375b5cc08c3b0626a0d784a6402fe28fe15af1e7ae2dbb8723",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips2",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "83fff25e82181a6993f28c91b9eeb8430396838b",
+     "game_code": "NRIE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Volumes/Data/Toolchains/decompnet/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_12884903273",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa"
+   },
+   "target_sha256": "225fa80a988650ce45bb856c4b256de91fd97c79335906fbed8fad68c24670ba",
+   "relocations_sha256": "fb0b691a14fd3844c1de582e3ca73caf238aa436531dc1bc92b0bd9a577413a7",
+   "vram": 2148233696,
+   "unit": "local_source_12884903273",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -112729,7 +112815,8 @@
   "ce94df452057100b7c648175b2b93dbc9e82624c7a5e6eef1597ad1f8d966ed0": "typedef struct {\n    s32 unk0;\n    u8 pad4[0x18E0];\n    u32 unk18E4;\n    u32 unk18E8;\n    s32 unk18EC;\n    s32 unk18F0;\n    u32 unk18F4;\n    u8 magic[4];\n    u32 checksum;\n} SaveRecord;\n\nextern s32 bcmp(void *, void *, s32);\nextern void bzero(void *, s32);\nextern void func_80045E50(void);\nextern u32 func_8007BCC4(void *, u32);\nextern void func_8007BDD8(void *);\nextern void *func_8007E03C(s32);\nextern void func_800875EC(u16, void *);\nextern void func_80087618(u16);\nextern void func_800AC1A8(void *, u32, u32);\nextern void func_800AC22C(void *, u32, u32);\nextern u64 osGetTime(void);\nextern s32 D_80000300;\nextern s32 D_8000030C;\nextern s8 D_800CF838;\nextern s8 D_800D4914;\nextern s8 D_800D4CD8;\nextern s8 D_800D4DD0;\nextern s8 D_8011EEF8;\nextern SaveRecord *D_8011FCF0;\nextern s32 D_80120A70;\n\nvoid func_8007C0EC(u8 arg0) {\n    SaveRecord *rec;\n\n    if (arg0 == 0) {\n        D_8011FCF0 = func_8007E03C(0x1900);\n        rec = D_8011FCF0;\n        func_800AC1A8(rec, 0x08000000, 0x1900);\n    }\n    rec = D_8011FCF0;\n    if (bcmp(rec->magic, \"0.0b\", 4) != 0 || arg0 == 1) {\n        bzero(rec, 0x1900);\n        rec->unk0 = 0;\n        rec->magic[0] = '0';\n        rec->magic[1] = '.';\n        rec->magic[2] = '0';\n        rec->magic[3] = 'b';\n        rec->unk18E4 = 0x5B68;\n        rec->unk18E8 = 0x7000;\n        rec->unk18EC = 0;\n        rec->unk18F4 = (u64)(osGetTime()) * 64LL / 3LL;\n        func_8007BDD8(D_8011FCF0);\n        rec->checksum = func_8007BCC4(rec, 0x18FC);\n        func_800AC22C(rec, 0x08000000, 0x1900);\n        func_800AC22C(rec, 0x08001900, 0x1900);\n        func_800AC22C(rec, 0x08003200, 0x1900);\n        func_80087618(rec->unk18E8);\n        func_800875EC(rec->unk18E4, &D_80120A70);\n        D_800D4914 = rec->unk18E4 / 2340;\n        D_800D4CD8 = rec->unk18E8 / 2340;\n    } else {\n        if (func_8007BCC4(rec, 0x18FC) != rec->checksum) {\n            func_800AC1A8(rec, 0x08001900, 0x1900);\n            if (func_8007BCC4(rec, 0x18FC) != rec->checksum) {\n                func_800AC1A8(rec, 0x08003200, 0x1900);\n                if (func_8007BCC4(rec, 0x18FC) != rec->checksum) {\n                    rec->unk0 = 0;\n                    bzero(rec, 0x1900);\n                    rec->magic[0] = '0';\n                    rec->magic[1] = '.';\n                    rec->magic[2] = '0';\n                    rec->magic[3] = 'b';\n                    rec->unk18E4 = 0x5B68;\n                    rec->unk18E8 = 0x7000;\n                    rec->unk18EC = 0;\n                    rec->unk18F4 = (u64)(osGetTime() + D_80000300 + D_8000030C + rec->checksum) * 64LL / 3LL;\n                    func_8007BDD8(D_8011FCF0);\n                    rec->checksum = func_8007BCC4(rec, 0x18FC);\n                    func_800AC22C(rec, 0x08000000, 0x1900);\n                    func_800AC22C(rec, 0x08001900, 0x1900);\n                    func_800AC22C(rec, 0x08003200, 0x1900);\n                    func_80087618(rec->unk18E8);\n                    func_800875EC(rec->unk18E4, &D_80120A70);\n                    D_800D4914 = rec->unk18E4 / 2340;\n                    D_800D4CD8 = rec->unk18E8 / 2340;\n                }\n            }\n        }\n        func_800875EC(rec->unk18E4, &D_80120A70);\n        func_80087618(rec->unk18E8);\n        D_800D4DD0 = rec->unk18F0;\n        func_80045E50();\n        D_800D4914 = rec->unk18E4 / 2340;\n        D_800D4CD8 = rec->unk18E8 / 2340;\n    }\n    D_8011EEF8 = D_800CF838;\n}\n",
   "147728369d4c77eb3711844901e6a35ed78251a02445955d220c6aececacdeb6": "typedef union {\n    struct { u32 w0; u32 w1; } words;\n    long long force;\n} Acmd;\ntypedef struct {\n    s32 order;\n    s32 npredictors;\n    s16 book[1];\n} ALADPCMBook;\ntypedef struct {\n    void *loop;\n    ALADPCMBook *book;\n} ALADPCMWaveInfo;\ntypedef struct ALWaveTable_s {\n    u8 *base;\n    s32 len;\n    u8 type;\n    u8 flags;\n    union { ALADPCMWaveInfo adpcmWave; } waveInfo;\n} ALWaveTable;\ntypedef struct {\n    u32 start;\n    u32 end;\n    u32 count;\n} ALRawLoop;\ntypedef struct ALFilter_s {\n    struct ALFilter_s *source;\n    void *handler;\n    void *setParam;\n    s16 inp;\n    s16 outp;\n    s32 type;\n} ALFilter;\ntypedef struct {\n    ALFilter filter;\n    void *state;\n    void *lstate;\n    ALRawLoop loop;\n    ALWaveTable *table;\n    s32 bookSize;\n    s32 (*dma)(s32 addr, s32 len, void *state);\n    void *dmaState;\n    s32 sample;\n    s32 lastsam;\n    s32 first;\n    s32 memin;\n} ALLoadFilter;\n#define _SHIFTL(v, s, w) ((unsigned int) (((unsigned int)(v) & ((0x01 << (w)) - 1)) << (s)))\n#define K0_TO_PHYS(x) ((u32)(x)&0x1FFFFFFF)\n#define MIN(a,b) (((a)<(b))?(a):(b))\n#define ADPCMFSIZE 16\n#define ADPCMFBYTES 9\n#define LFSAMPLES 4\n#define AL_DECODER_IN 0\n#define A_LOOP 2\n#define A_ADPCM 1\n#define A_CLEARBUFF 2\n#define A_SETBUFF 8\n#define A_LOADBUFF 4\n#define A_DMEMMOVE 10\n#define A_LOADADPCM 11\n#define A_SETLOOP 15\n#define\taADPCMdec(pkt, f, s)\t\t\t\t\t\t\\\n{\t\t\t\t\t\t\t\t\t\\\n\tAcmd *_a = (Acmd *)pkt;\t\t\t\t\t\t\\\n\t\t\t\t\t\t\t\t\t\\\n\t_a->words.w0 = _SHIFTL(A_ADPCM, 24, 8) | _SHIFTL(f, 16, 8);     \\\n\t_a->words.w1 = (unsigned int)(s);\t\t\t\t\\\n}\n#define\taClearBuffer(pkt, d, c)\t\t\t\t\t\t\\\n{\t\t\t\t\t\t\t\t\t\\\n\tAcmd *_a = (Acmd *)pkt;\t\t\t\t\t\t\\\n\t\t\t\t\t\t\t\t\t\\\n\t_a->words.w0 = _SHIFTL(A_CLEARBUFF, 24, 8) | _SHIFTL(d, 0, 24);\t\\\n\t_a->words.w1 = (unsigned int)(c);\t\t\t\t\\\n}\n#define\taSetBuffer(pkt, f, i, o, c)\t\t\t\t\t\\\n{\t\t\t\t\t\t\t\t\t\\\n\tAcmd *_a = (Acmd *)pkt;\t\t\t\t\t\t\\\n\t\t\t\t\t\t\t\t\t\\\n\t_a->words.w0 = (_SHIFTL(A_SETBUFF, 24, 8) | _SHIFTL(f, 16, 8) |\t\\\n\t\t\t_SHIFTL(i, 0, 16)); \t\t\t\t\\\n\t_a->words.w1 = _SHIFTL(o, 16, 16) | _SHIFTL(c, 0, 16);\t\t\\\n}\n#define\taLoadBuffer(pkt, s)\t\t\t\t\t\t\\\n{\t\t\t\t\t\t\t\t\t\\\n\tAcmd *_a = (Acmd *)pkt;\t\t\t\t\t\t\\\n\t\t\t\t\t\t\t\t\t\\\n\t_a->words.w0 = _SHIFTL(A_LOADBUFF, 24, 8);\t\t\t\\\n\t_a->words.w1 = (unsigned int)(s);\t\t\t\t\\\n}\n#define\taDMEMMove(pkt, i, o, c)\t\t\t\t\t\t\\\n{\t\t\t\t\t\t\t\t\t\\\n\tAcmd *_a = (Acmd *)pkt;\t\t\t\t\t\t\\\n\t\t\t\t\t\t\t\t\t\\\n\t_a->words.w0 = _SHIFTL(A_DMEMMOVE, 24, 8) | _SHIFTL(i, 0, 24);\t\\\n\t_a->words.w1 = _SHIFTL(o, 16, 16) | _SHIFTL(c, 0, 16);\t\t\\\n}\n#define\taLoadADPCM(pkt, c, d)\t\t\t\t\t\t\\\n{\t\t\t\t\t\t\t\t\t\\\n\tAcmd *_a = (Acmd *)pkt;\t\t\t\t\t\t\\\n\t\t\t\t\t\t\t\t\t\\\n\t_a->words.w0 = _SHIFTL(A_LOADADPCM, 24, 8) | _SHIFTL(c, 0, 24);\t\\\n        _a->words.w1 = (unsigned int) d;                                \\\n}\n#define aSetLoop(pkt, a)                                                \\\n{                                                                       \\\n        Acmd *_a = (Acmd *)pkt;                                         \\\n        _a->words.w0 = _SHIFTL(A_SETLOOP, 24, 8);                       \\\n        _a->words.w1 = (unsigned int)(a);                               \\\n}\nstatic\nAcmd *func_800C1340(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);\n\nAcmd *alAdpcmPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p) \n{\n    Acmd        *ptr = p;\n    s16         inp;\n    s32         tsam;\n    s32         nframes;\n    s32         nbytes;\n    s32         overFlow;\n    s32         startZero;\n    s32         nOver;\n    s32         nSam;\n    s32         op;\n    s32         nLeft;\n    s32         bEnd;\n    s32         decoded = 0;\n    s32         looped = 0;\n    \n    ALLoadFilter *f = (ALLoadFilter *)filter;\n\n\n    if (outCount == 0)\n        return ptr;\n\n    inp = AL_DECODER_IN;\n    aLoadADPCM(ptr++, f->bookSize,\n               K0_TO_PHYS(f->table->waveInfo.adpcmWave.book->book));\n\n    looped = (outCount + f->sample > f->loop.end) && (f->loop.count != 0);\n    if (looped)\n        nSam = f->loop.end - f->sample;\n    else\n        nSam = outCount;\n    \n    if (f->lastsam)\n        nLeft = ADPCMFSIZE - f->lastsam;\n    else\n        nLeft = 0;\n    tsam = nSam - nLeft;\n    if (tsam<0) tsam = 0;\n    \n    nframes = (tsam+ADPCMFSIZE-1)>>LFSAMPLES;\n    nbytes =  nframes*ADPCMFBYTES;\n\n    if (looped){\n\n        ptr = func_800C1340(ptr, f, tsam, nbytes, *outp, inp, f->first);\n\n        /*\n         * Fix up output pointer, which will be used as the input pointer\n         * by the following module.\n         */\n        if (f->lastsam)\n            *outp += (f->lastsam<<1);\n        else\n            *outp += (ADPCMFSIZE<<1);\n\n        /*\n         * Now fix up state info to reflect the loop start point\n         */\n        f->lastsam = f->loop.start &0xf;\n        f->memin = (s32) f->table->base + ADPCMFBYTES *\n            ((s32) (f->loop.start>>LFSAMPLES) + 1);\n        f->sample = f->loop.start;\n\n        bEnd = *outp;\n        while (outCount > nSam){\n            \n            outCount -= nSam;\n            \n            /*\n             * Put next one after the end of the last lot - on the\n             * frame boundary (32 byte) after the end.\n             */\n            op = (bEnd + ((nframes+1)<<(LFSAMPLES+1))) & ~0x1f;\n\n            /*\n             * The actual end of data\n             */\n            bEnd += (nSam<<1);\n            \n            /*\n             * -1 is loop forever - the loop count is not exact now\n             * for small loops!\n             */\n            if ((f->loop.count != -1) && (f->loop.count != 0))\n                f->loop.count--;\n            \n            /*\n             * What's left to compute.\n             */\n            nSam = MIN(outCount, f->loop.end - f->loop.start);\n            tsam = nSam - ADPCMFSIZE + f->lastsam;  \n            if (tsam<0) tsam = 0;\n            nframes = (tsam+ADPCMFSIZE-1)>>LFSAMPLES;\n            nbytes =  nframes*ADPCMFBYTES;\n            ptr = func_800C1340(ptr, f, tsam, nbytes, op, inp, f->first | A_LOOP);\n            /*\n             * Merge the two sections in DMEM.\n             */\n            aDMEMMove(ptr++, op+(f->lastsam<<1), bEnd, nSam<<1);\n\n        }\n        \n        f->lastsam = (outCount + f->lastsam) & 0xf;\n        f->sample += outCount;\n        f->memin += ADPCMFBYTES*nframes;    \n        return ptr;\n    }\n\n    /*\n     * The unlooped case, which is executed most of the time\n     */\n\n    nSam = nframes<<LFSAMPLES;\n    \n    /*\n     * overFlow is the number of bytes past the end\n     * of the bitstream I try to generate\n     */\n    overFlow = f->memin + nbytes - ((s32) f->table->base + f->table->len);\n    if (overFlow < 0)\n        overFlow = 0;\n    nOver = (overFlow/ADPCMFBYTES)<<LFSAMPLES;\n    if (nOver > nSam + nLeft)\n        nOver = nSam + nLeft;\n    \n    nbytes -= overFlow;\n\n    if ((nOver - (nOver & 0xf))< outCount){\n        decoded = 1;\n        ptr = func_800C1340(ptr, f, nSam - nOver, nbytes, *outp, inp, f->first);\n    \n        if (f->lastsam)\n            *outp += (f->lastsam<<1);\n        else\n            *outp += (ADPCMFSIZE<<1);\n\n        f->lastsam = (outCount + f->lastsam) & 0xf;\n        f->sample += outCount;\n        f->memin += ADPCMFBYTES*nframes;    \n    } else {        \n        f->lastsam = 0;\n        f->memin += ADPCMFBYTES*nframes;    \n    }\n\n    /*\n     * Put zeros in if necessary\n     */\n    if (nOver){\n        f->lastsam = 0;\n        if (decoded)\n            startZero = (nLeft + nSam - nOver)<<1;\n        else\n            startZero = 0;\n        aClearBuffer(ptr++, startZero + *outp, nOver<<1);\n    }\n\n    return ptr;\n}\n\n\nAcmd *func_800C1340(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags)\n\n{\n\n    s32\n        dramAlign,\n        dramLoc;\n    \n    if (nbytes > 0){\n        dramLoc = (f->dma)(f->memin, nbytes, f->dmaState);\n        /*\n         * Make sure enough is loaded into DMEM to take care\n         * of 8 byte alignment\n         */\n        dramAlign = dramLoc & 0x7;\n        nbytes += dramAlign;\n        aSetBuffer(ptr++, 0, inp, 0, nbytes + 8 - (nbytes & 0x7));\n        aLoadBuffer(ptr++, dramLoc - dramAlign);\n    } else\n        dramAlign = 0;\n\n    if (flags & A_LOOP){\n        aSetLoop(ptr++, K0_TO_PHYS(f->lstate));\n    }\n    \n    aSetBuffer(ptr++, 0, inp + dramAlign, outp, tsam<<1);\n    aADPCMdec(ptr++, flags, K0_TO_PHYS(f->state));\n    f->first = 0;\n\n    return ptr;\n}\n\n\n\n",
   "aa55c235353dc372698dc64d33dcf46762ddb16f6a11b8acc3e2aa5f7960af21": "typedef __unaligned f32 uf32;\ntypedef struct { u8 pad[8]; struct { u8 pad[0x3C]; struct { u8 pad[0x2C]; u8 *e; } **t; } *m; } Own;\nvoid func_800A4A88(Own *arg0, s32 arg1, s32 arg2, f32 *arg3) {\n    u8 *p;\n    p = arg0->m->t[arg1]->e + arg2 * 0x14;\n    *(uf32 *)(p + 4) = arg3[0];\n    *(uf32 *)(p + 8) = arg3[1];\n    *(uf32 *)(p + 0xC) = arg3[2];\n    if (arg3[3] == 0.0) {\n        *(uf32 *)(p + 0x10) = 1.0f;\n    } else {\n        *(uf32 *)(p + 0x10) = 1.0 - arg3[3];\n    }\n}",
-  "a2140603f8b13efee554573500ffed16e9dfb54347fb79871baae3fdb14e141e": "typedef struct { s16 id; s16 pad; s32 data; } Entry;\ntypedef struct { s32 a; s16 last; s16 b; s32 c; Entry *entries; s32 d; } Seq;\ntypedef struct { u8 pad[0x18]; s32 count; Seq *seqs; void *base; } Group;\ntypedef struct { u8 pad[0x24]; s32 count; Group *groups; } Bank;\nvoid func_800AB700(Bank *arg0)\n{\n  Group *g;\n  Seq *q;\n  Entry *e;\n  s32 i;\n  s32 j;\n  s32 n;\n  s32 m;\n  n = arg0->count;\n  arg0->groups = (Group *) ((s32) arg0->groups + (s32) arg0 + 0x20);\n  g = arg0->groups;\n  for (i = 0; i < n; i++, g++)\n  {\n    g->base = arg0;\n    m = g->count;\n    g->seqs = (Seq *) ((s32) g->seqs + (s32) arg0 + 0x20);\n    q = g->seqs;\n    for (j = 0; j < m; j++, q++)\n    {\n      q->entries = (Entry *) ((s32) q->entries + (s32) arg0 + 0x20);\n      e = q->entries;\n      while (1)\n      {\n        e->data = e->data + (s32) arg0 + 0x20;\n        if (e->id == q->last) break;\n        e++;\n      }\n    }\n  }\n}\n"
+  "a2140603f8b13efee554573500ffed16e9dfb54347fb79871baae3fdb14e141e": "typedef struct { s16 id; s16 pad; s32 data; } Entry;\ntypedef struct { s32 a; s16 last; s16 b; s32 c; Entry *entries; s32 d; } Seq;\ntypedef struct { u8 pad[0x18]; s32 count; Seq *seqs; void *base; } Group;\ntypedef struct { u8 pad[0x24]; s32 count; Group *groups; } Bank;\nvoid func_800AB700(Bank *arg0)\n{\n  Group *g;\n  Seq *q;\n  Entry *e;\n  s32 i;\n  s32 j;\n  s32 n;\n  s32 m;\n  n = arg0->count;\n  arg0->groups = (Group *) ((s32) arg0->groups + (s32) arg0 + 0x20);\n  g = arg0->groups;\n  for (i = 0; i < n; i++, g++)\n  {\n    g->base = arg0;\n    m = g->count;\n    g->seqs = (Seq *) ((s32) g->seqs + (s32) arg0 + 0x20);\n    q = g->seqs;\n    for (j = 0; j < m; j++, q++)\n    {\n      q->entries = (Entry *) ((s32) q->entries + (s32) arg0 + 0x20);\n      e = q->entries;\n      while (1)\n      {\n        e->data = e->data + (s32) arg0 + 0x20;\n        if (e->id == q->last) break;\n        e++;\n      }\n    }\n  }\n}\n",
+  "e7fb235b445c7acc9774d2ac10f66a12e6e705ffad82cbedcd5061e694719455": "typedef struct ViContext {\n    u16 state;\n    u16 retraceCount;\n    void *framep;\n    void *modep;\n    u32 control;\n    void *msgq;\n    void *msg;\n} ViContext;\ntypedef struct DevMgr {\n    s32 active;\n    void *thread;\n    void *cmdQueue;\n    void *evtQueue;\n} DevMgr;\ntypedef struct IoMesgHdr {\n    u16 type;\n    u8 pri;\n    u8 status;\n    void *retQueue;\n} IoMesgHdr;\ntypedef struct IoMesg {\n    IoMesgHdr hdr;\n} IoMesg;\n\nViContext *func_800BFD30(void);\nvoid __osTimerInterrupt(void);\nvoid func_800BFD40(void);\nu32 osGetCount(void);\ns32 osRecvMesg(void *, void **, s32);\ns32 osSendMesg(void *, void *, s32);\nextern u64 __osCurrentTime;\nextern u32 __osBaseCounter;\nextern u32 D_8012F5AC;\n\nvoid func_800B71E0(void *arg0) {\n    static u16 D_8012F430;\n    ViContext *vc;\n    DevMgr *dm;\n    IoMesg *mb;\n    s32 first;\n    u32 count;\n\n    mb = NULL;\n    first = 0;\n    vc = func_800BFD30();\n    D_8012F430 = vc->retraceCount;\n    if (D_8012F430 == 0) {\n        D_8012F430 = 1;\n    }\n    dm = (DevMgr *) arg0;\n    while (1) {\n        osRecvMesg(dm->evtQueue, (void **) &mb, 1);\n        switch (mb->hdr.type) {\n        case 13:\n            func_800BFD40();\n            D_8012F430--;\n            if (D_8012F430 == 0) {\n                vc = func_800BFD30();\n                if (vc->msgq != NULL) {\n                    osSendMesg(vc->msgq, vc->msg, 0);\n                }\n                D_8012F430 = vc->retraceCount;\n            }\n            D_8012F5AC++;\n            if (first) {\n                count = osGetCount();\n                __osCurrentTime = count;\n                first = 0;\n            }\n            count = __osBaseCounter;\n            __osBaseCounter = osGetCount();\n            count = __osBaseCounter - count;\n            __osCurrentTime = __osCurrentTime + count;\n            break;\n        case 14:\n            __osTimerInterrupt();\n            break;\n        }\n    }\n}\n"
  },
  "headers": {
   "3213dd259bd854e8eb284193b287a40631e9c629859488795d49588082380d8b": "/* context.h for NEWTETRIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
