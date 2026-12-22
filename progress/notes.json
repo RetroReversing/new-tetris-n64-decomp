@@ -8088,15 +8088,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:bd4110abd57e0d6dbb799dba0b79271e979bf6bc5be21896b4705029e58f5259:cc01c059f5217e331a4abb438e5a688ee0e0c7afe55ced82704d5a3bd128647a"
  },
  {
-  "function": "func_80041B48",
-  "text": "Target (150 insns) decoded: frame -0x18; all counters u8 in registers ($t0=var_t0, $t1=var_t1, $t2=var_t2, $t3=var_t3, $t5=var_t5, $t4=unset_t4, never initialized before first use at beq $t4,$t8 in .L80041BF0). Local struct at 0x0-0xF: unk[2]@0, sp2@2, sp3@3, sp4[4]@4, sp8[4]@8, spC(ptr)@0xC; arg4 is 5th arg loaded from 0x28($sp) at the end. spC is reloaded from 0xC($sp) each use. unset_t4 = lbu spC[1] and then used as shift amount (sllv). Best candidate uses goto structure with s32 var_t0/t1/t2 and s8 var_t3/t5; score 8921. Tried and REJECTED this session: all locals u8 + plain nested for loops (9201), all locals u8 keeping goto structure (9231), only unset_t4 u8 (equal 8921 but 2 diff rows changed), var_t5 |= 1 << unset_t4 (9696). So simply changing types does not recover the target register allocation. Next agent should focus on why the compiler spills var_t1/var_t3/var_t5 and allocates a -0x28 frame instead of -0x18; likely a different struct declaration (or fewer named locals) is needed.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795920339.2842612,
-  "score_before": 8921,
-  "score_after": 8921,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:bd4110abd57e0d6dbb799dba0b79271e979bf6bc5be21896b4705029e58f5259:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
- },
- {
   "function": "func_80043C7C",
   "text": "MATCHED (revision 8b58c0efdcb5b38cd948). Exact source:\ntypedef struct { s8 unk_00; s8 unk_01; u8 unk_02[2]; void *unk_04; void **unk_08; } S_func_80043C7C_arg0;\nextern void *D_800CF59C[]; extern void *D_800CF7D0[];\nprotos: func_8004A34C(void); s32 func_80046218(s8); void func_800476F0(s8,s32); void func_80076EC0(void*,s32); void func_800773B8(void*); void func_800A4620(s32*); void func_800A4644(s32*); void func_800A4654(s32);\nBody: register s32 var_s0; register s8 temp_s1; func_8004A34C(); temp_s1=(s8)func_80046218(arg0->unk_01); arg0->unk_08=(void**)D_800CF59C[temp_s1]; temp_s1=(s8)func_80046218(arg0->unk_01); arg0->unk_04=D_800CF7D0[temp_s1]; var_s0=0; while (arg0->unk_08[var_s0]!=0) { func_80076EC0(arg0->unk_08[var_s0],1); if (var_s0!=0) func_800A4620(*(s32**)arg0->unk_08[var_s0]); if (var_s0==1) func_800A4654(*(s32*)arg0->unk_08[var_s0]); else func_800A4644(*(s32**)arg0->unk_08[var_s0]); if (var_s0==2) { ((u8*)arg0->unk_08[var_s0])[0x20]|=4; (*(s32**)((s8*)*(s32**)arg0->unk_08[var_s0]+8))[12]=0; } func_800773B8(arg0->unk_08[var_s0]); var_s0=(var_s0+1)&0xFF; } temp_s1=(s8)func_80046218(arg0->unk_01); func_800476F0(temp_s1,1);\nKey gotchas: 76EC0/773B8 receive the array entry itself; A4620/A4644/A4654 receive *(s32*)entry; the +0x30 store needs [12] indexing on s32* (not +0x30 byte offset in s32* arithmetic); reuse ONE register s8 temp for both 46218 results to avoid spilling an extra $s2.",
   "by": "opencode-hy4-flash-free-1",
@@ -10879,14 +10870,6 @@
   "created_at": 1796113407.568615,
   "score_before": 21571,
   "score_after": 3856
- },
- {
-  "function": "func_80041B48",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Reference-source inventory: this function has only a prototype/call sites in KiritoDv/tnt, not a completed C body. No candidate submitted.",
-  "by": "manual-4bacdc8eea864832",
-  "created_at": 1796492718.140597,
-  "score_before": 7673,
-  "score_after": 7673
  },
  {
   "function": "func_800A2EF0",
@@ -22199,5 +22182,227 @@
   "score_before": 1030,
   "score_after": 1030,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1642df5cbf2a28f08fd89d76c2794e25eaf8845b7a7652fe1fbd2fc7e8b8d307"
+ },
+ {
+  "function": "func_80041B48",
+  "text": "Target (150 insns) decoded: frame -0x18; all counters u8 in registers ($t0=var_t0, $t1=var_t1, $t2=var_t2, $t3=var_t3, $t5=var_t5, $t4=unset_t4, never initialized before first use at beq $t4,$t8 in .L80041BF0). Local struct at 0x0-0xF: unk[2]@0, sp2@2, sp3@3, sp4[4]@4, sp8[4]@8, spC(ptr)@0xC; arg4 is 5th arg loaded from 0x28($sp) at the end. spC is reloaded from 0xC($sp) each use. unset_t4 = lbu spC[1] and then used as shift amount (sllv). Best candidate uses goto structure with s32 var_t0/t1/t2 and s8 var_t3/t5; score 8921. Tried and REJECTED this session: all locals u8 + plain nested for loops (9201), all locals u8 keeping goto structure (9231), only unset_t4 u8 (equal 8921 but 2 diff rows changed), var_t5 |= 1 << unset_t4 (9696). So simply changing types does not recover the target register allocation. Next agent should focus on why the compiler spills var_t1/var_t3/var_t5 and allocates a -0x28 frame instead of -0x18; likely a different struct declaration (or fewer named locals) is needed.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795920339.2842612,
+  "score_before": 8921,
+  "score_after": 8921,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:bd4110abd57e0d6dbb799dba0b79271e979bf6bc5be21896b4705029e58f5259:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
+ },
+ {
+  "function": "func_80041B48",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Reference-source inventory: this function has only a prototype/call sites in KiritoDv/tnt, not a completed C body. No candidate submitted.",
+  "by": "manual-4bacdc8eea864832",
+  "created_at": 1796492718.140597,
+  "score_before": 7673,
+  "score_after": 7673
+ },
+ {
+  "function": "func_80041B48",
+  "text": "Local struct {unk_0[2], sp2, sp3, sp4[4], sp8[4], spC} with uninitialized unset_t4 declared at top. Score 7673 (saved best). Variant with unset_t4 = 0 initializer scored 8042. A repeat compile of the same source gave no change.\nFrame is 0x28 vs target 0x18; the stack layout is the first measured mismatch. Registers and order follow from it.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797299997.631857,
+  "score_before": 8042,
+  "score_after": 7673,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
+ },
+ {
+  "function": "func_80041B48",
+  "text": "Cannot get closer in this session without restructuring the whole body: the candidate is a messy goto-based draft with an out-of-scope `unset_t4` and a struct carrying a pointer, and the frame (0x28 vs 0x18) follows from that layout. Next step: rewrite from scratch as plain loops with two u8 scalars for the search state and no struct, then match the 0x18 frame before the register order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797327656.515395,
+  "score_before": 7673,
+  "score_after": 7673,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
+ },
+ {
+  "function": "func_80041B48",
+  "text": "No match this session. Saved best 7673 still stands. Three attempts without the Local struct or with it: 10244, 9641, 9964 (last one, separate u8 locals sp2/sp3/sp4[4]/sp8[4]/spC plus u8 loop counters and uninitialized s32 unset_t4). All give frame 0x20 or 0x28 vs target 0x18, and the target keeps loop counters in registers. Next step: test whether the frame shrinks when the 8-byte sp8 array is dropped in favour of a single 4-byte packed word, or when the outer and inner loops are written as counted for loops over s32 counters without any u8 locals.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797336032.947393,
+  "score_before": 7673,
+  "score_after": 7673,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
+ },
+ {
+  "function": "func_80041B48",
+  "text": "Session haiku-5-5-3. Wrote a plain-loop version (no goto, no Local struct, separate u8 sp4[4]/sp8[4] arrays, for-loops over r/c). Scored 8987 (40%), worse than saved best 7673. The target keeps all loop counters and arg0/arg1 in registers with a 0x18 frame; this version spills arg1, arg0 and the loop counters to the stack (frame 0x20+). Also the target stores `sp3` late (after the `*arg2 = 0` store), so the store order differs. Next step: keep the saved best (7673) and only fix its out-of-scope `unset_t4` and the goto structure; do not add new stack locals, since each one grows the frame past 0x18.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797414261.779918,
+  "score_before": 7673,
+  "score_after": 7673,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
+ },
+ {
+  "function": "func_80041B48",
+  "text": "Plain loop rewrite (u8 flag/cnt/mask, seen[4]/vals[4] arrays, for-loops over r/c, cell pointer += 3 and += 0x12) scored 10729; saved best 7673 still stands. Target frame is 0x18 with stack slots: sp2 @0x2, sp3 @0x3 (flag), sp4[4] @0x4 (seen counts), sp8[4] @0x8 (vals), spC @0xC (cell pointer, kept in memory). The candidate's 0x20 frame and separate loop-counter spills are the first mismatch. Next step: keep the saved best's Local struct layout (sp2, sp3, sp4[4], sp8[4], spC) and only fix the loop counters so they stay in registers; do not add separate seen/vals arrays.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797415354.794064,
+  "score_before": 7673,
+  "score_after": 7673,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
+ },
+ {
+  "function": "func_80041B48",
+  "text": "Session haiku-5-5-3. No match; saved best 7673 still stands. Best this session 9497 (var_t0..var_t5 as s32 loop counters in for-loops, sp3/sp2 u8 locals, sp4[4]/sp8[4] u8 arrays, spC u8* stepped +=3 and +=0x12, *arg2=0 and sp3=1 before the mask/count init). Remaining diff is mainly the frame: target is addiu $sp,-0x18 with sp3 at 0x3 and spC at 0xC, while ours is -0x28 with the loop counters spilled to 0x10/0x14/0x18 and sp3 at 0x27. Also the target stores `sb $t6,3($sp)` right after the early checks and `*arg2=0` as sb $zero,($a2). Next step: drop the separate var_t0/var_t1 locals and use arg0/arg1 directly as loop bounds (they are u8 args; the target keeps them in $a0/$a1 with andi 0xff each iteration), and shrink the frame to 0x18 by removing the unused s32 temporaries before retrying the spC store.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797416353.243329,
+  "score_before": 7673,
+  "score_after": 7673,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
+ },
+ {
+  "function": "func_80041B48",
+  "text": "No match. Saved best 7673 stands; clean rewrite (a1c8977073cb68fabd6b) scored 10345. Every attempt has frame -0x28 vs target -0x18 with loop counters spilled. Next step: rebuild the locals so the frame fits 0x18 (sp2@2, sp3@3, sp4@4, sp8@8, spC@0xC) before any ordering changes.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797699446.342564,
+  "score_before": 7673,
+  "score_after": 7673,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
+ },
+ {
+  "function": "func_80041B48",
+  "text": "No match this session (haiku-5-5-3, 2 more compiles). Tried: (a) Local struct {u8 pad[2]; sp2; sp3; sp4[4]; sp8[4]; u8 *spC} with x/y/cnt/mask/prev as s32/u8 locals: 9646; (b) flat locals in the same order (sp2, sp3, sp4[4], sp8[4], spC, then cnt, i, x, y, prev, mask): 9226. Both still allocate a -0x28 frame, and the loop counters spill to the stack, while the target keeps x/y/cnt/mask/i in t0/t1/t3/t5/t2 and uses 0x18 frame. The register `prev` (t4) is read in the sp3==0 check and set only in the new-colour block; the target has no explicit init for it. Next step: reduce the number of simultaneously live scalars (e.g. fold `i` into a pointer walk over sp8/sp4, or drop `mask` to compute the bitmask after the loop from sp8) before any ordering change; keep the saved best 7673 as the start point.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797703825.87106,
+  "score_before": 7673,
+  "score_after": 7673,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
+ },
+ {
+  "function": "func_80041B48",
+  "text": "Not matched. This session: a struct-local rewrite (Local with sp2@2, sp3@3, sp4[4]@4, sp8[4]@8, spC@0xC; loops as while) scored 10940, worse than saved best 7673. It still allocates a -0x28 frame; target is -0x18, and the loop counters spill to stack (lw from 0x10($sp)). The rewrite also dropped the unset_t4 read via a placeholder condition, so its C is not semantically valid yet. Next step: keep the saved best (7673); first get the frame to 0x18 by making var_t1/var_t0 plain register locals with no address-taken struct fields, then fix ordering.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797704805.298132,
+  "score_before": 7673,
+  "score_after": 7673,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
+ },
+ {
+  "function": "func_80041B48",
+  "text": "Not matched (claude-haiku-5-5-3). Plain struct-local rewrite (Local{u8 pad[2]; sp2; sp3; sp4[4]; sp8[4]; u8 *spC}, i/j as u8, k/n/mask/prev as s32, loops as for) scored 9362, worse than saved best 7673. Frame is -0x28 vs target -0x18; loop counters and n/mask spill to stack. Target facts: sp2 flag @0x2, sp3 flag @0x3, sp4 @0x4, sp8 @0x8, spC pointer @0xC (kept in memory, reloaded each iteration), arg4 is a caller stack arg read at 0x28($sp). 'prev' is t4 (set from spC[1] only when sp3 is cleared, so never read uninitialised at runtime); mask update is 1<<spC[1] via sllv. Next step: start from the saved best (7673); avoid extra s32 temps; try t-register order t0=i, t1=j, t2=k, t3=n, t5=mask, t4=prev.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797765934.778749,
+  "score_before": 7673,
+  "score_after": 7673,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
+ },
+ {
+  "function": "func_80041B48",
+  "text": "Not matched. Saved best 7673 still stands. The saved candidate (rev b3ea3527e90c182d219e) is not valid C: it reads `unset_t4` before assignment, declares locals inside blocks, and uses a `loop_0: {...} if (...) goto loop_0;` label-block. A clean while/for rewrite (rev 73a0b6c62a428c88e55f, unset_t4 initialised to 0) compiled at 9722, worse. Its frame is -0x28 vs target -0x18, and the loop counters and `arg1` spill to stack (sw/lw 0x10($sp)); the target keeps them in registers. Next step: the stack frame is the first mismatch. Try reducing the address-taken locals (use a plain array pointer instead of the Local struct) so the frame drops to -0x18, then fix the loop counters.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797769681.330286,
+  "score_before": 7673,
+  "score_after": 7673,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
+ },
+ {
+  "function": "func_80041B48",
+  "text": "Haiku 5.5 pass, not matched; best now 1356 (rev 8f664f984f14040cc4fc, valid C, replaces the invalid saved candidate). Key fixes: loop counters t0,t1,t2,t3,t5 as `register u8` and t4 as `register s32` removes the spills (9101 -> 1811); variant \"continue\" on the sp8 match loop (1811 -> 1356). Remaining diff is the frame: target frame 0x18 with struct at sp+0 (sp2@0x2, sp3@0x3, sp4@0x4, sp8@0x8, spC@0xC); candidate frame 0x20 with the struct at sp+0x10. Tried: pad as u8[2] vs u16 (no change), stack-padding local repairs (none helped). Next step: find what reserves the extra 0x10 below the struct (try a struct declared as 0x10 bytes with a register-only u8 spC pointer instead of a stack field, or drop the pad field by using `sp.sp2` offsets via a u8 array sp[16]).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797774351.669308,
+  "score_before": 7673,
+  "score_after": 1356,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
+ },
+ {
+  "function": "func_80041B48",
+  "text": "claude-haiku-5-5-3: Not matched. Rev 41fa663 compiled this session: 1356 (90.9%), same as the saved best. First mismatch is the frame: target `addiu $sp,$sp,-0x18`, ours -0x20, with the struct at sp+0 in the target (sp2@2, sp3@3, sp4@4, sp8@8, spC@0xC). try_local_repairs (spill_normalization, stack_padding) had no applicable repairs. Released without a further trial because the source of the extra 8 bytes is not yet identified and the remaining edits are guesses. Next step: find which of the 5 arguments or the t-register spills gets the extra 8-byte slot in our frame, then remove only that.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797775303.809484,
+  "score_before": 1356,
+  "score_after": 1356,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
+ },
+ {
+  "function": "func_80041B48",
+  "text": "Not matched. Saved best (rev 41fa663, 1356) remains the best. Both trials this pass were worse: (1) t4 as plain s32 gave 2890 and added a 0x1c spill; (2) spC moved to a register-qualified u8* local (struct kept only sp2..sp8) gave 4747. The target keeps spC in the struct at 0xC, so that split is wrong. Frame: target leaf, `addiu $sp,-0x18`, struct at sp+0 (sp2@2, sp3@3, sp4@4, sp8@8, spC@0xC), arg4 read from 0x28($sp). Ours is -0x20. Next step: keep the saved best's struct (spC inside it) and find which register-local lifetime forces the extra 8 bytes, e.g. try declaring t2 as s32 for the sp8 scan loop, checking whether the frame falls to 0x18.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797776276.72585,
+  "score_before": 1356,
+  "score_after": 1356,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
+ },
+ {
+  "function": "func_80041B48",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; saved best 1356 (rev 41fa6633c89cf21c6e55) stands. First mismatch is the frame: target is a leaf with addiu $sp,-0x18 and the struct at sp+0 (sp2@2, sp3@3, sp4@4, sp8@8, spC@0xC); candidate uses -0x20. Splitting spC out to a register local (4747) and making t4 a plain s32 (2890) both made it worse. Next step: make the struct a local array with only the bytes actually addressed (sp4/sp8 are 4-byte arrays, spC pointer) and drop the extra 8-byte slot; check frame size with a single compile before any loop-body edits.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797788812.512397,
+  "score_before": 1356,
+  "score_after": 1356
+ },
+ {
+  "function": "func_80041B48",
+  "text": "Saved best stays at revision 41fa6633c89cf21c6e55 (score 1356, rechecked). Not matched. Target frame is `addiu $sp,-0x18` with the struct at sp+0 (sp2@2, sp3@3, sp4@4, sp8@8, spC@0xC). Every candidate has `-0x20` and the struct at sp+0x10, so every stack offset is off by 0x10. Tried: pad-less struct (revision ab23316cc81e864d19dd) still 1356 with the same -0x20 frame; try_local_repairs (const_mul_shift_factor 1618, target_constant 1646, zero_extended_store_temp 2188 worse; loop_statement_bound_fence, loop_guard_early_continue, frame_record_copy_slots equal). Earlier: spC as a register local 4747, t4 as plain s32 2890. Next step: find what IDO reserves in the 0x10 bytes below the struct. The target's 0x18 frame suggests the struct is the whole frame, so check whether some local (t4 or the spC pointer) needs to be a register-only value so no stack slot is reserved below the struct.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797880095.637773,
+  "score_before": 1356,
+  "score_after": 1356,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
+ },
+ {
+  "function": "func_80041B48",
+  "text": "Not matched. Best is now 1063 (revision 2c71af66a15ed0a7502c): locals are scalar `u8 *spC; u8 sp8[4]; u8 sp4[4]; u8 sp3; u8 sp2;` in that order, not a struct. Frame is 0x20 vs target 0x18, and every local sits 8 bytes higher than in the target (sp3 at 0xb vs 3, spC at 0x14 vs 0xc). The 8-byte offset is the remaining stack difference. Tried and worse: spare locals (frame 0x28), a tail pad on the struct, and declaring sp3/sp2 first (1066). Next step: find what makes IDO put an 8-byte gap below the locals, e.g. a different scalar type for sp2/sp3, or a single u8 sp23[2] array in place of sp2/sp3.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797890673.598481,
+  "score_before": 1356,
+  "score_after": 1063,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
+ },
+ {
+  "function": "func_80041B48",
+  "text": "Best is now 1040 (93.0%, rev 1037bacbe6953b6a30dc): locals in order `u8 pad0[2]; u8 sp2; u8 sp3; u8 sp4[4]; u8 sp8[4]; u8 *spC;` plus the same register temps. Not matched. The remaining diff is the frame: target is `addiu $sp,-0x18` with sp2@2, sp3@3, sp4@4, sp8@8, spC@0xC. Ours is `addiu $sp,-0x20` and every local sits at 0x10 or higher (sp3 at 0x1a, sp4 at 0x14), so the locals are 8 bytes too high. The pad0 array adds the 8 bytes, and removing it gave 1063. Next step: put sp2, sp3, sp4, sp8, spC in one struct laid out exactly at offsets 2,3,4,8,0xC with no pad, then check whether the frame drops to 0x18 before touching registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797891612.516376,
+  "score_before": 1063,
+  "score_after": 1040,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
+ },
+ {
+  "function": "func_80041B48",
+  "text": "Not matched; best stays 1040 (rev 1037bacbe6953b6a30dc). Target frame is addiu $sp,-0x18 with sp2@2, sp3@3, sp4@4, sp8@8, spC@0xC, so the 2-byte pad must come before sp2. Ours is -0x20 with every local 8 bytes higher. Tried without gain: identical-source recompile; stack_padding pad0[1] (1066); moving pad0 after sp3 (1066, worse). Next step: a different local packing, e.g. one u8 array for sp2/sp3 or spC declared as a struct member, to see whether the frame becomes 0x18.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797892560.79116,
+  "score_before": 1040,
+  "score_after": 1040,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
+ },
+ {
+  "function": "func_80041B48",
+  "text": "Saved best 1040 (93.0%) kept; no improvement this session. The frame is the only blocker: target is addiu $sp,-0x18 with sp2@2, sp3@3, sp4@4, sp8@8, spC@0xC (0x10 of locals plus 8 unexplained bytes). Ours is -0x20 with the locals at 0x10 and up, in reverse order. Tried without gain: no pad0 (1066, worse); t4 as a plain stack s32 instead of register (2550, worse). Next step: find which declaration gives a 0x18 frame with sp2/sp3 at the bottom, e.g. one extra 8-byte local declared first, or a u8 array for sp2/sp3 together.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797893508.243622,
+  "score_before": 1040,
+  "score_after": 1040,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
+ },
+ {
+  "function": "func_80041B48",
+  "text": "Still 93% (saved best 1040, rev 1037bacbe6953b6a30dc). This session: the no-pad variant scores 1066; with `u8 pad0[2]` first under the project's -O1 -mips1 profile it scores 1040 (same as best). Both use a 0x20 frame with locals at 0x10..0x1b, while the target is addiu $sp,-0x18 with sp2@2, sp3@3, sp4@4..7, sp8@8..11, spC@0xC (locals packed at the bottom, no 0x10 offset). Likely cause: IDO reserves 0x10 below the locals for something the target does not reserve. Next step: find a declaration set that makes the locals start at 0 (try dropping `t4` to a stack s32 along with `pad0` removed, or splitting sp4/sp8 into scalars), then fix the t5/t4 register swap. The remaining register rows all follow from the frame change.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797897064.931791,
+  "score_before": 1040,
+  "score_after": 1040,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
+ },
+ {
+  "function": "func_80041B48",
+  "text": "Not matched; saved best 1040 (93.0%) kept, revision 1037bacbe6953b6a30dc. Blocker is the stack frame: target is addiu $sp,-0x18 with sp2@2, sp3@3, sp4@4, sp8@8, spC@0xC, while ours is -0x20 with locals at 0x10 and up. Tried without gain: no pad (1066, worse), `u8 pad0[2]` first (1040, same), t4 as a stack s32 (2550, worse), and sp2/sp3 declared first with spC last and no pad (revision b587d0746ddd7779833c, 1066, worse). Next step: try_local_repairs(stack_padding) on the saved best 1040 to see whether any pad size gives 0x18.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797898046.955282,
+  "score_before": 1040,
+  "score_after": 1040,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
+ },
+ {
+  "function": "func_80041B48",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; released without new evidence. Saved best stays at revision 1037bacbe6953b6a30dc (score 1040, 93%). The only blocker is the stack frame: target is addiu $sp,-0x18 with sp2@2, sp3@3, sp4@4, sp8@8, spC@0xC, while the saved C gives a -0x20 frame with locals at 0x10 and up. Prior no-pad (1066) and u8 pad0[2] (1040) variants did not change it.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797898995.122347,
+  "score_before": 1040,
+  "score_after": 1040
  }
 ]
