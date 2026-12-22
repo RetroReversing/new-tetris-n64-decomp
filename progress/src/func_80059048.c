@@ -240,6 +240,7 @@ block_16:
                             M2C_FIELD(sp8C, s32 *, 4) = 0x04000400;
                             sp130 -= sp134;
                             arg7 += sp134;
+                            arg3 += sp134;
                         } else {
                             switch (sp124) {
                             case 0:
