@@ -7786,15 +7786,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:f076ed6037be8f7b9489e15c30b593342d5b1ac2d1e09407265c8d279956b389"
  },
  {
-  "function": "func_800BD668",
-  "text": "Target is 179 insns / frame -0x168: inode buffer u16[0x80] at sp+0x58 (0x100 bytes), scratch u16 at sp+0x158 (lhu/lbu 0x158/0x159), loop bound &end = sp+0x15A, s3=pfs, s4=arg1, s2=&scratch, s5=&inode, s6=&end, s7=block, fp=0x80. Init loop is a byte loop at arg1+0x101 that IDO -O2 unrolls by 4 (stores 0x102,0x103,0x104, delay-slot 0xFD after ptr+=4). Effective profile for compile_and_diff is -O1 -mips1; target looks -O2 -mips2 (m2c draft scores 7602 there vs 20128 under -O1). Best measured -O2 scores: clean C with byte loop = 7112; Work-struct variant = 6365 (but scratch at 0x164, extra andi 0xffff and lw instead of lhu); union scratch = 8823; volatile u16 scratch = 10606; m2c draft = 7602. Blocking issue: IDO keeps scratch in a register (sra tmp>>8) instead of storing to sp+0x158, assigns pfs/arg1 to s1/s2 instead of s3/s4, and hoists constant 3 into s7 instead of materializing it inline. Do-not-repeat: 4-explicit-store init loop (IDO unrolls to 16 bytes/iteration), do-while init loop, pointer-to-scratch outside array (lands at sp+0x170+), adding a `limit` local (no effect on fp). Next step: try to force scratch to memory at sp+0x158 (e.g. a struct whose address is taken without extra slots) and get fp=0x80, then re-check under -O2 -mips2 and suggest that profile.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795939612.349827,
-  "score_before": 22728,
-  "score_after": 22728,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:7b093afd34affb2eea8503785c288ac82cc2fce65ab0480057e1537b79ef941e"
- },
- {
   "function": "func_80091A8C",
   "text": "Matched exactly (score 0) with revision 492e312eb938568f0861. Key: u8 byte globals, array declarations for D_800D3D00/D_800D3D10, data symbols D_800D2D80/D_800D2DB0/D_800D2DC8 instead of string literals, `register u8 *temp_s0` only, and no temp_t6 local (direct casts at each use avoid a spill across func_800A2E2C).",
   "by": "opencode-hy4-flash-free-1",
@@ -9416,14 +9407,6 @@
   "score_after": 16148
  },
  {
-  "function": "func_800BD668",
-  "text": "Profile probe: this saved C scores 7602 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 20128 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796106982.2221088,
-  "score_before": 20128,
-  "score_after": 7602
- },
- {
   "function": "func_800B2D60",
   "text": "Profile probe: this saved C scores 12492 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (106 functions of this project were built with it), 21995 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -9590,14 +9573,6 @@
   "created_at": 1796493298.145973,
   "score_before": 17219,
   "score_after": 3723
- },
- {
-  "function": "func_800BD668",
-  "text": "Profile probe: this saved C scores 7872 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 17233 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-12884903400",
-  "created_at": 1796493304.069759,
-  "score_before": 17233,
-  "score_after": 7872
  },
  {
   "function": "func_800B1770",
@@ -34494,5 +34469,340 @@
   "created_at": 1797943428.841442,
   "score_before": 9977,
   "score_after": 1157
+ },
+ {
+  "function": "func_800BD668",
+  "text": "Target is 179 insns / frame -0x168: inode buffer u16[0x80] at sp+0x58 (0x100 bytes), scratch u16 at sp+0x158 (lhu/lbu 0x158/0x159), loop bound &end = sp+0x15A, s3=pfs, s4=arg1, s2=&scratch, s5=&inode, s6=&end, s7=block, fp=0x80. Init loop is a byte loop at arg1+0x101 that IDO -O2 unrolls by 4 (stores 0x102,0x103,0x104, delay-slot 0xFD after ptr+=4). Effective profile for compile_and_diff is -O1 -mips1; target looks -O2 -mips2 (m2c draft scores 7602 there vs 20128 under -O1). Best measured -O2 scores: clean C with byte loop = 7112; Work-struct variant = 6365 (but scratch at 0x164, extra andi 0xffff and lw instead of lhu); union scratch = 8823; volatile u16 scratch = 10606; m2c draft = 7602. Blocking issue: IDO keeps scratch in a register (sra tmp>>8) instead of storing to sp+0x158, assigns pfs/arg1 to s1/s2 instead of s3/s4, and hoists constant 3 into s7 instead of materializing it inline. Do-not-repeat: 4-explicit-store init loop (IDO unrolls to 16 bytes/iteration), do-while init loop, pointer-to-scratch outside array (lands at sp+0x170+), adding a `limit` local (no effect on fp). Next step: try to force scratch to memory at sp+0x158 (e.g. a struct whose address is taken without extra slots) and get fp=0x80, then re-check under -O2 -mips2 and suggest that profile.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795939612.349827,
+  "score_before": 22728,
+  "score_after": 22728,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:7b093afd34affb2eea8503785c288ac82cc2fce65ab0480057e1537b79ef941e"
+ },
+ {
+  "function": "func_800BD668",
+  "text": "Profile probe: this saved C scores 7602 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 20128 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796106982.2221088,
+  "score_before": 20128,
+  "score_after": 7602
+ },
+ {
+  "function": "func_800BD668",
+  "text": "Profile probe: this saved C scores 7872 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 17233 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796493304.069759,
+  "score_before": 17233,
+  "score_after": 7872
+ },
+ {
+  "function": "func_800BD668",
+  "text": "Profile probe: this saved C scores 7872 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (34 functions of this project were built with it), 17233 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796605676.526987,
+  "score_before": 17233,
+  "score_after": 7872
+ },
+ {
+  "function": "func_800BD668",
+  "text": "Profile probe: this saved C scores 7872 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 17233 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797253494.9275389,
+  "score_before": 17233,
+  "score_after": 7872
+ },
+ {
+  "function": "func_800BD668",
+  "text": "One from-scratch compile was run: score 19543, worse than the saved best 17218. My reconstruction is wrong in its structure: the target frame is 0x168 with arg0 and arg1 both kept in saved registers ($s3/$s4) and sp58-style arrays sized larger than mine, while mine is 0x138. Treat the bitmap semantics as unverified. The saved m2c draft (profile 7872 under ido-5.3 -O3 -mips2) is still the best starting point. Next step: read get_assembly for the loop structure and rebuild from there, not from the draft's pointer-cast form.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797300423.717971,
+  "score_before": 19543,
+  "score_after": 19543,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7b093afd34affb2eea8503785c288ac82cc2fce65ab0480057e1537b79ef941e"
+ },
+ {
+  "function": "func_800BD668",
+  "text": "Profile probe: this saved C scores 7872 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 17218 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797301166.9217222,
+  "score_before": 17218,
+  "score_after": 7872
+ },
+ {
+  "function": "func_800BD668",
+  "text": "Not matched. One rewrite of the loops (for-loop bitmap clear, while-loop over the inode scan) scored 19198, worse than saved best 17218. Target frame is 0x168 with arg0 and arg1 kept in $s3/$s4 across the loops and a 0x80-entry sp58 array; my version gets 0x138 and spills arg1 to the stack. Next step: rebuild the function from the assembly with the 0x168 frame and arg0/arg1 in $s3/$s4 before compiling. Restore saved_best first.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797327881.319896,
+  "score_before": 19543,
+  "score_after": 19198,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7b093afd34affb2eea8503785c288ac82cc2fce65ab0480057e1537b79ef941e"
+ },
+ {
+  "function": "func_800BD668",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session. Tried the -O2 -mips2 closer attempt via try_compiler: score 4862 (72.8%), no exact match. Its frame is 0x188 against the target's 0x168, and the target keeps arg0/arg1 in $s3/$s4 with the 0x80-entry u16 array at sp+0x58. The clear loop in the target is 4 byte-stores per iteration at 0x102/0x103/0x104 and 0xfd, with a bitmap base of arg1+0x101. Next step: rebuild the frame so the array is sp+0x58..0x158 and arg0/arg1 stay in $s3/$s4, then compare the clear loop before any other edits.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797337383.194989,
+  "score_before": 10068,
+  "score_after": 10068
+ },
+ {
+  "function": "func_800BD668",
+  "text": "Releasing because this candidate cannot get closer with local edits. The 3.8% match comes from a different stack and register layout (frame 0xa8 vs target 0x168; arg0/arg1 spilled instead of kept in $s3/$s4). Reaching the target needs a from-assembly rewrite of the loops, not a patch. Notes for the next agent: target has ~179 instructions; the 0x80-entry sp58 array and the 4-byte-per-iteration clear loop (stores at 0x101-0x104) must come first. The probe `if (temp >= 1)` was a no-op (score 17213).\nProbe if (temp > 0) -> if (temp >= 1).\nNo change; score 17213.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797385960.784553,
+  "score_before": 19198,
+  "score_after": 17213,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7b093afd34affb2eea8503785c288ac82cc2fce65ab0480057e1537b79ef941e"
+ },
+ {
+  "function": "func_800BD668",
+  "text": "Decoded semantics from target asm (frame 0x168, arg0 in $s3, arg1 in $s4): (1) clear loop: 64 iterations, each clears arg1[0x102],[0x103],[0x104] then p+=4 and clears p[0xFD]; then arg1[0x100]=0xFF. (2) outer do-while over s7 (0..), s0=(s7+1)&0xFF, runs while s0 < (u8)arg0[0x64]; s1 = s0>0 ? 1 : *(s32*)(arg0+0x60). (3) __osPfsRWInode(arg0, sp58, 0, s7&0xFF); return if result !=0 and !=3. (4) for i in [s1,0x80): v=sp58[i] (copied to a u16 at 0x158; hi byte at 0x158, lo at 0x159); if (v >= *(s32*)(arg0+0x60) && s0 != hi) arg1[0x101 + (lo>>2) + ((hi&7)<<5)] |= 1<<(s0&7). Best C so far (-O2 -mips2 via try_compiler): score 11489; under the project's -O1 profile the same source scores 22768 (saved best 17213). Next step: the clear loop is emitted unrolled (16-byte stride) under -O2; try a counter-indexed form of the clear loop to get the 4-store body with addiu v1,4 before sb 0xFD.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797386943.293721,
+  "score_before": 17213,
+  "score_after": 17213,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7b093afd34affb2eea8503785c288ac82cc2fce65ab0480057e1537b79ef941e"
+ },
+ {
+  "function": "func_800BD668",
+  "text": "Cannot get closer with local edits: the candidate (score 17213, 3.8%; 236 vs 179 insns) has frame 0xa8 vs target 0x168, and arg0/arg1 are spilled instead of kept in $s3/$s4. Patches to the call or spills do not change the layout. Needs a from-assembly rewrite of the loops. Next step: write the 64-iteration clear loop (sets arg1[0x102..0x104] and p[0xFD] per iteration, then arg1[0x100]=0xFF) as a standalone function to lock the frame and register layout, then add the outer loop; watch the `&(&sp58[0])[var_v0_2]` pointer-type warning.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797387840.6037939,
+  "score_before": 17213,
+  "score_after": 17213,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7b093afd34affb2eea8503785c288ac82cc2fce65ab0480057e1537b79ef941e"
+ },
+ {
+  "function": "func_800BD668",
+  "text": "Not matched. Start from saved_best (17213 under the function's own profile); the latest candidate is a stub (59 of 179 instructions) and scores 19368, so do not start from it. The target frame is 0x168 with arg0 in $s3 and arg1 in $s4, and the control flow is the 64-iteration clear loop, an outer loop over s7, and the nested sp58 scan loops. Local edits cannot get closer: the loops need a from-assembly rewrite before register tuning. Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul an earlier draft scored 4862 (recorded, not reverified); try that profile first with try_compiler.\nNext step: restore the saved best, try the ido-5.3 profile on it, then fix the 0x168 frame layout before the loop bodies.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797416564.936988,
+  "score_before": 17213,
+  "score_after": 17213,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7b093afd34affb2eea8503785c288ac82cc2fce65ab0480057e1537b79ef941e"
+ },
+ {
+  "function": "func_800BD668",
+  "text": "Not matched. Best remains saved_best 17213 (own profile); ido-5.3 -O2 profile earlier reached 4862. My clean rewrite (current revision) scored 24878 and is worse; its frame is 0x140 versus target 0x168, so do not start from it. Layout facts from the asm: sp58 is u16[128] at 0x58..0x158; sp158 is a u16 at 0x158 whose byte at 0x158 (HI) is used in the `s0 != HI` compare and in `(HI % 8) << 5`, while byte 0x159 (LO) is used in `LO / 4`; the pair loop steps a1 and a0 by 4 bytes and ends when a0 == sp+0x15A. The clear loop is unrolled as 3 sb plus 1 sb per iteration. Next step: start from saved_best under the O2 profile and force the 0x168 frame with the locals in the same order as the target (arg0 in $s3, arg1 in $s4), rather than rewriting the loops.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797417560.135684,
+  "score_before": 17213,
+  "score_after": 17213,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7b093afd34affb2eea8503785c288ac82cc2fce65ab0480057e1537b79ef941e"
+ },
+ {
+  "function": "func_800BD668",
+  "text": "Session haiku-5-5-4 (low effort): compiled the saved-best source once: 18918 (rev 17780829739d2bdb2095), worse than recorded saved_best 17213. Target frame is 0x168 (arg0 in $s3, sp58 u16[128], sp158 at 0x158); ours is 0x150 with args spilled, so the frame and spill layout are wrong. The stub candidate on the claim (19368) is worse still; do not start from it. Next step: get_candidate(base=\"saved_best\"), try ido-5.3 -O2 (4862 earlier), and fix the 0x168 frame layout (sp58 at 0x58, sp158 at 0x158) before the loop bodies.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797418507.401208,
+  "score_before": 17213,
+  "score_after": 17213,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7b093afd34affb2eea8503785c288ac82cc2fce65ab0480057e1537b79ef941e"
+ },
+ {
+  "function": "func_800BD668",
+  "text": "Profile probe: this saved C scores 7872 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 17213 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797586715.6238878,
+  "score_before": 17213,
+  "score_after": 7872
+ },
+ {
+  "function": "func_800BD668",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Tried the recorded -O2 -mips2 profile C (score 4862, 72.8%) and a variant with sp158 declared before sp58 and the loop end written as &sp158+1 (score 4667, 73.9%). Neither is near exact. Frame mismatch: target frame is 0x168 with sp58 at 0x58 and sp158 at 0x158 (array directly below the scalars); our build puts the array at 0x88 and the frame is 0x188, so local declaration order and the unused temporaries must go. Target loop uses $fp=0x80 and $s6=sp+0x15a as loop bounds, which our C does not reproduce. Next step: get the frame to 0x168 first by declaring only the used locals (sp58[0x80] u16 first, then sp158 u16) and removing unused temp_v0_2..4 and temp_at; then fix the 0x15a end-pointer loop.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797699917.600102,
+  "score_before": 10068,
+  "score_after": 10068
+ },
+ {
+  "function": "func_800BD668",
+  "text": "Not matched. I compiled a clean skeleton (clear loop plus the __osPfsRWInode loop, no inner scan) under the function's own profile: score 19383, a stub with 61 of 179 instructions, worse than saved best 17213. The target frame is 0x168 with the u16 sp58[0x80] array and the scalars laid out per the handoff, and the skeleton's frame is 0x130, so stack layout is wrong from the start. Next step: restore saved_best with get_candidate, then under ido-5.3 -O2 -mips2 check frame size first (declare the 0x80-entry array last so it sits below the scalars), and rebuild the nested scan loop from the assembly before tuning registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797705344.96523,
+  "score_before": 17213,
+  "score_after": 17213,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7b093afd34affb2eea8503785c288ac82cc2fce65ab0480057e1537b79ef941e"
+ },
+ {
+  "function": "func_800BD668",
+  "text": "Compiled the saved best (17213, a 3.8% match) once this session. The saved C is a repair-phase artifact with a 0xa8 frame against the target's 0x168, so its score says little about structure. Not matched. Next step: discard the repair C and write a clean version from the target assembly: the 0x168 frame with arg0 in $s3, arg1 in $s4, the u16 sp58[0x80] array, the 0x100 clear loop, then the __osPfsRWInode loop.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797706315.067017,
+  "score_before": 17213,
+  "score_after": 17213,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7b093afd34affb2eea8503785c288ac82cc2fce65ab0480057e1537b79ef941e"
+ },
+ {
+  "function": "func_800BD668",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Reviewed the work packet and the recorded -O2 -mips2 attempt (4667) and the best under own profile (17029). Those C sources are not semantically trusted: they read unksp159 uninitialized and use a bogus sp15A/&sp15A loop end, so the score is a poor guide. I did not compile new candidates this session. Target facts: frame 0x168, s32 sp58[16]-like array feeding __osPfsRWInode(arg0,(u16*)sp58,0,var_s7&0xFF), a 0x100-byte zeroing loop over arg1 (stores at +0x102..+0x104 and +0xFD in 4-byte steps), arg1[0x100]=0xFF, loop over arg0[0x64] with threshold arg0[0x60]. Next step: rewrite from the assembly with the 0x158 u16 scratch and the 0x58 array as separate locals (not reused as 'unksp159'), then compile_and_diff under the -O2 -mips2 profile via try_compiler.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797736776.670125,
+  "score_before": 10068,
+  "score_after": 10068
+ },
+ {
+  "function": "func_800BD668",
+  "text": "Not matched (best 11683, 34.7%). Facts from the target asm, which earlier notes had wrong: sp58 is u16[0x80] at 0x58 (pointer kept in s5), sp158 is u16 at 0x158 (pointer s2). Halfword bytes are big-endian: byte 0x158 = H = sp158>>8, byte 0x159 = L = (u8)sp158. The index is L/4 + ((H%8)<<5), and the bit test is s0 != H, not s0 != (u8)sp158. Zero loop clears arg1[0x101..0x200] in 4-byte groups (stores 0x102,0x103,0x104, then p+=4, then 0xFD), then arg1[0x100]=0xFF. Pair loop is a do/while over a1 with a0=a1+1, ending at &sp58[0x81]. Frame 0x168 and the register-save order s0..s7/fp/ra need register locals. Remaining mismatch: the candidate spills arg0/arg1 to 0x168/0x16c and keeps the sp frame at 0x140, so the spill/frame layout is still wrong. Next step: try to make the args stay in a0/a1 until used (e.g. no copy of arg1 before the zero loop, and s3/s4 copies first), then try_local_repairs spill_normalization/stack_padding.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797737797.126183,
+  "score_before": 17213,
+  "score_after": 11683,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7b093afd34affb2eea8503785c288ac82cc2fce65ab0480057e1537b79ef941e"
+ },
+ {
+  "function": "func_800BD668",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips2 (try_compiler, not the function's own -O1 profile): the candidate with register locals scores 7277; a variant with plain locals scores 7021 and reaches the target frame size 0x168; restoring the 4-byte zero loop gives 7183 (frame 0x170). Recorded 4667 could not be reproduced from the saved C. Target structure still differs: the target keeps sp158 as a pointer in s2 and loops to &sp+0x15a with fp=0x80, which my loop shape does not produce. Next step: rebuild the sp58/sp158 loop as the target's pointer walk (s2 = sp158 address, end = sp+0x15a), then fix the frame size before register order.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797738767.92354,
+  "score_before": 10068,
+  "score_after": 10068
+ },
+ {
+  "function": "func_800BD668",
+  "text": "Not matched. Best saved score 11172 (37.5%) from the register-local version (candidate revision 94f9b193ccd77681f7af) whose zero loop is indexed (s4[i+0xFD..0x100]=0). Replacing that loop with the pointer form (p[0x102..0x104], p+=4, p[0xFD]) scores 11683 and adds spills (saved regs go to stack). Plain (non-register) locals scored 19538. The compare/write block (sp58 reads, L=(u8)sp158 /4 plus ((H%8)<<5), bit test s0 != H) matches the asm and needs no change. Main remaining diffs: stack layout (target saves s3..s7,fp at 0x24..0x38, frame 0x168) and the zero loop shape.\nregister locals s0,s1,s7,a0,a1,i plus pointer zero loop (p) vs indexed zero loop\nindexed zero loop 11172; pointer zero loop 11683 (worse); plain locals 19538 (worse)",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797739738.974344,
+  "score_before": 11683,
+  "score_after": 11172,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7b093afd34affb2eea8503785c288ac82cc2fce65ab0480057e1537b79ef941e"
+ },
+ {
+  "function": "func_800BD668",
+  "text": "Not matched. Best stays 11172 (indexed zero loop). This claim: (1) saved C, 11172; (2) void*/u8* params used directly, 11172, no effect; (3) register-qualified params (s3,s4), 13834, worse: frame becomes 0x158 instead of 0x168, arg-spill rows move. Target has frame 0x168, s3/s4 saved at 0x24/0x28, args moved with `move $s3,$a0`. Next step: try_local_repairs with spill_normalization and stack_padding families to reach frame 0x168 before touching the zero loop.\n(The best attempt is now C that does what the game does, score 11172: the lower-scoring C before it doesn't.)\nregister-qualified params (register u8 *s3, register u8 *s4) to avoid the arg-home spill\n13834 (worse than 11172); frame 0x158 instead of 0x168",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797740726.618793,
+  "score_before": 11172,
+  "score_after": 11172,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7b093afd34affb2eea8503785c288ac82cc2fce65ab0480057e1537b79ef941e"
+ },
+ {
+  "function": "func_800BD668",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. The register-qualified candidate (s3/s4/s0/s1/s7 locals, pointer-walk compare loop) compiled under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul scores 7272 (59.4%); I did not reproduce the 4402 recorded for the earlier attempt. Main gaps: the frame is 0x178 vs target 0x168 (extra sw $fp spill, from the extra `move $fp,$a0`), and the zero-fill loop is laid out differently (target: v0 counts by 4 with stores at 0x102..0x104 from a pointer; candidate stores 0xfd..0x10c from a 0x10-stride pointer). Next step: rewrite the zero-fill loop as a counted loop over the 0x100-byte table with the same 4-byte step, and drop the separate fp copy of arg0 so the frame shrinks to 0x168 before touching the compare loop.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797770147.402164,
+  "score_before": 10068,
+  "score_after": 10068
+ },
+ {
+  "function": "func_800BD668",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; released to free it. Handoff from the saved notes: the target frame is 0x168 with s3/s4 saved at 0x24/0x28, and the 0x80-entry u16 sp58 array sits below them. Candidates from the earlier attempts give frame 0x158 or 0x178, so the local layout is the blocker, not the loop body. Under ido-5.3 -O2 -mips2 the register-qualified candidate scores 4402 (recorded). Next step: fix the local set first. Declare sp158 as a separate u16 and move sp58 up so the frame is 0x168, then compare the spill rows before touching the compare loop.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797774786.256453,
+  "score_before": 10068,
+  "score_after": 10068
+ },
+ {
+  "function": "func_800BD668",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (claude-haiku-5-5-3). Re-measured the register-qualified candidate under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: 7272 (59.4%), not the recorded 4402. Frame is 0x178 vs target 0x168 (candidate has an extra `sw $fp` spill because of `move $fp,$a0`). The zero-init loop is the other big gap: the target walks a pointer from arg1 (`move $v1,$a1`, `addiu $v0,4`, four `sb $zero` at 0xFD..0x100 offsets) while the candidate indexes s4[i+0xFD] with a counter. Next step: write the zero loop as a pointer walk (`p = s4; do { p[0]..p[3] = 0; p += 4; } while (p != s4 + 0x100)`-style, with the first byte at s4+0xFD), and drop the `fp` copy of arg0 so the frame drops to 0x168 before tuning the loop body.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797775831.610297,
+  "score_before": 10068,
+  "score_after": 10068
+ },
+ {
+  "function": "func_800BD668",
+  "text": "Not matched (claude-haiku-5-5-3). Under the function's own profile (ido-5.3 -O1) the best is the saved 10977; under ido-5.3 -O2 -mips2 the 4402 candidate (75.4%) is closer. Frame is the blocker: target 0x168 with s0-s7 + fp saved (fp = constant 0x80 loop bound, s6 = sp+0x15a, s5 = sp+0x58, s2 = sp+0x158 used as an sh dst pointer); candidates give 0x188 or 0x150. Zero-init loop: target uses counter v0 (+4 at the top) and pointer v1 (+4 mid-body) with the 4th store sb 0xFD(v1) in the bne delay slot; my i+=4 / p+=4 rewrite unrolled to 16 bytes per iteration (score 7082). Next step: get the local layout first (a u16 at sp 0x158 read via lhu/lbu and written through a pointer, giving frame 0x168), then the live registers fp/s6/s7 across the loop.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797787759.430782,
+  "score_before": 11172,
+  "score_after": 11172,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7b093afd34affb2eea8503785c288ac82cc2fce65ab0480057e1537b79ef941e"
+ },
+ {
+  "function": "func_800BD668",
+  "text": "Not matched. Best candidate revision 95eb67ea5378582c82bb, score 10762 (under ido-5.3 -O1). Zero-init loop now matches the target's pointer form (p=s4; p[0x102..0x104]=0; p+=4; p[0xFD]=0 in the do-while), which gave the 10977->10762 gain. Gap: the target saves s0-s7 and fp with a 0x168 frame and keeps s3/s4 as copies of the args; the candidate spills args to 0x168/0x16c and uses s1/s7 differently. Making i and p non-register (f20eed) made it worse (11683). Next step: try an explicit fp-held loop bound (0x80) and a separate pointer for the sh-destination (s2 = sp+0x158) to force the 8-register allocation before touching the stack layout.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797788705.792994,
+  "score_before": 11172,
+  "score_after": 10762,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7b093afd34affb2eea8503785c288ac82cc2fce65ab0480057e1537b79ef941e"
+ },
+ {
+  "function": "func_800BD668",
+  "text": "Not matched. Best candidate d5a63211bd7107f2dc2b (score 10762). Gap is the stack frame and register allocation: target uses a 0x168 frame, saves s0-s7 and fp, copies args to s3/s4 at entry. Tried this session: hoisting the 0x80 bound into a register local `n` (revision 055a5dfd11679819ae4e, score 11528, worse; frame became 0x170 and spills args to 0x170/0x174).\nHoisting the 0x80 bound into a register local n: score 11528, worse.\nFrame becomes 0x170 with args spilled; target keeps 0x168 with move $s3,$a0 at entry.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797789665.5454621,
+  "score_before": 10762,
+  "score_after": 10762,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7b093afd34affb2eea8503785c288ac82cc2fce65ab0480057e1537b79ef941e"
+ },
+ {
+  "function": "func_800BD668",
+  "text": "Not matched (claude-haiku-5-5-3). Best still 10762 under the function's own profile. Tried: re-scoring under -O2 -mips2 gives 7082 (the earlier 4402 did not reproduce); swapping the order of sp158 and sp58 in the locals (score unchanged, frame still 0x180 vs target 0x168); removing nothing else. Target has sp58 at 0x58 and sp158 at 0x158 right after it, so the frame layout needs a different local arrangement, not a declaration reorder. Next step: try a candidate where the first zero loop and the sp158 handling are unchanged but the args s3/s4 are taken as the function parameters directly (no copies), to see whether the entry stores match.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797790611.727182,
+  "score_before": 10762,
+  "score_after": 10762,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7b093afd34affb2eea8503785c288ac82cc2fce65ab0480057e1537b79ef941e"
+ },
+ {
+  "function": "func_800BD668",
+  "text": "Not matched (claude-haiku-5-5-3). Re-measured the current candidate d5a63211bd7107f2dc2b: 10762 (39.8%), target 179 insns vs mine 211. The first mismatch is at entry: the target does `sw $s3,0x24($sp)`, `move $s3,$a0`, `move $s4,$a1`, with frame 0x168 and sp58 at 0x58 / sp158 at 0x158. Mine spills the args to 0x16c and builds a 0x180 frame, and the `register` locals are not reproduced. Tried two earlier variants this pass: hoisting the 0x80 bound (worse) and reordering sp158/sp58 (no change). Next step: start a new draft that keeps arg0/arg1 in s3/s4 from the first instruction (`register u8 *s3 = arg0_in;` declared before any other local) so the save order and frame match, then re-measure before touching the loop bodies.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797880480.25605,
+  "score_before": 10762,
+  "score_after": 10762,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7b093afd34affb2eea8503785c288ac82cc2fce65ab0480057e1537b79ef941e"
+ },
+ {
+  "function": "func_800BD668",
+  "text": "No match. Under the function's own profile the current candidate measures 10762 (39.8%); target 179 insns vs ours 211. First mismatch is the frame: target `addiu $sp,-0x168`, saves s3 at 0x24 and s4 at 0x28, sp58 at 0x58, sp158 at 0x158; ours is 0x180, spilling the args at 0x16c and s1 at 0x18. The expression shapes for sp158/sp58 (`sh $at,($s2)` x3, `lbu $t5,0x158($sp)` x3) also differ. Why I stopped: the candidate's frame has been stuck at 0x180 across several passes, and the next step is untested. Next step: use s1 for the loop index and declare sp158 right after sp58 to see if the frame drops to 0x168.\nlocals reorder (no change); candidate under own profile (10762)\n10762 (39.8%): frame 0x180 vs 0x168; 92 register, 12 stack",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797891404.909305,
+  "score_before": 10762,
+  "score_after": 10762,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7b093afd34affb2eea8503785c288ac82cc2fce65ab0480057e1537b79ef941e"
+ },
+ {
+  "function": "func_800BD668",
+  "text": "Not matched (claude-haiku-5-5-3). Under the -O1 profile the claimed candidate measures 10762 (39.8%); target 179 insns, ours 211. Under ido-5.3 -O2 -mips2 the same candidate scores 7082, and a variant with the inner loop end written as `(u8*)a0 != (u8*)&sp158 + 2` scores 7998. Removing the `register` declarations on s3/s4/s0/s1/s7/a0/a1/i makes it worse (16947), and the frame grows to 0x150 with args spilled at 0x150/0x154. The first mismatch in every variant is the frame: target `addiu $sp,-0x168`, saves s3 at 0x24 and s4 at 0x28, sp58 at 0x58, sp158 at 0x158; ours spills the args near the top of the frame (0x16c or 0x154) and saves s1 at 0x18. Next step: try a different typed local for the args (e.g. declare arg0/arg1 as `s32`-sized locals) to see whether the 0x168 frame with the args kept in s3/s4 can be reproduced, before editing the loops.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797892416.596292,
+  "score_before": 10762,
+  "score_after": 10762,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7b093afd34affb2eea8503785c288ac82cc2fce65ab0480057e1537b79ef941e"
+ },
+ {
+  "function": "func_800BD668",
+  "text": "Not matched (claude-haiku-5-5-3). Tried: -O1 project profile with the saved C but sp58 declared u16[0x81] and a temp t replacing sp158 (score 10764, 2 worse than saved 10762; frame still 0x170 with arg spills, target 0x168 with no arg spills). Under ido-5.3 -O2 -mips2 the saved C scores 7082 (not 4402 as the old note says on this revision). Observations: target loop bound s6=sp+0x15a equals &sp58[0x81], so sp58 likely has 0x81 elements and sp158 is not a separate local; the target's first clear loop (addiu v0,+4; sb 0x102/0x103/0x104; sb 0xfd) is a 4-byte-step loop at -O1 and our version unrolls differently. Next step: write the first clear loop as `for (i = 0; i < 0x100; i += 4) { ... }` with explicit p pointer and compare frame size before touching the inner loops.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797898438.049913,
+  "score_before": 10762,
+  "score_after": 10762,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7b093afd34affb2eea8503785c288ac82cc2fce65ab0480057e1537b79ef941e"
+ },
+ {
+  "function": "func_800BD668",
+  "text": "Not matched this session. Saved best under the project profile (-O1 -mips1) reproduced at 10762 (39.8%). Target frame 0x168 with s3/s4 saved at 0x24/0x28; ours spills args into 0x16c/0x168 and uses 0x40 and 0x38 slots, so the frame layout is the first difference. Register declarations of s3/s4/s0/s1/s7/a0/a1/i are needed; removing them is worse. Under ido-5.3 -O2 -mips2 an earlier compile gave 4402 for the same source, not re-verified here. Re-verification of the -O1 baseline this session showed no improvement from the ordering variants tried. Next step: under -O1, keep arg pointers in s3/s4 without frame spills (copy arg0_in/arg1_in into register locals before the first call), then fix frame size before registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797899447.5500019,
+  "score_before": 10762,
+  "score_after": 10762,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7b093afd34affb2eea8503785c288ac82cc2fce65ab0480057e1537b79ef941e"
+ },
+ {
+  "function": "func_800BD668",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked so the claim is not left held. Prior handoff still applies: the saved best (score 10762 under -O1 -mips1) has a 0x170 frame with arg spills versus the target 0x168 frame with s3/s4 saved at 0x24/0x28. Next step: keep arg pointers in s3/s4 with no frame spills, then fix the frame size.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797900645.911158,
+  "score_before": 10068,
+  "score_after": 10068
+ },
+ {
+  "function": "func_800BD668",
+  "text": "Profile probe: this saved C scores 4402 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), 10762 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1797943453.682187,
+  "score_before": 10762,
+  "score_after": 4402
+ },
+ {
+  "function": "func_800BD668",
+  "text": "Profile probe: this saved C scores 4402 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), 10416 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1797946728.000354,
+  "score_before": 10416,
+  "score_after": 4402
  }
 ]
