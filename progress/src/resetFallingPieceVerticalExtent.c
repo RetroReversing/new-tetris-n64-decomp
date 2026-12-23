@@ -16,6 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+/**
+ * Clears the falling-piece vertical extent values and sets its final extent field to one. The caller
+ * uses this to reset the piece's vertical tracking state.
+ */
 void resetFallingPieceVerticalExtent(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
