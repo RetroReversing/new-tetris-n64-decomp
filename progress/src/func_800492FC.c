@@ -20,7 +20,7 @@ M2C_UNK waitForAssetTransfers();                            /* extern */
 s32 func_8007E03C(s32);                             M2C_UNK func_8007E328();                         /* extern */
 extern s32 D_800CFD40;
 extern s32 D_800CFD44;
-extern u16 D_800E20B0;
+extern u16 gEndScrollerPlayerIndex;
 extern M2C_UNK D_800E20B8;
 extern s32 gDisplayListHead;
 extern s32 D_800E20C4;
@@ -47,8 +47,8 @@ void func_800481C0(s32 arg0, s32 arg1) {
         M2C_FIELD(&D_800E20C8, s32 *, 0) = func_8007E03C(D_800E20D4);
         M2C_FIELD(&D_800E20C8, s32 *, 4) = func_8007E03C(D_800E20D4);
     }
-    gDisplayListHead = *(&D_800E20B8 + D_800E20B0);
-    D_800E20D0 = *(&D_800E20C8 + D_800E20B0);
+    gDisplayListHead = *(&D_800E20B8 + gEndScrollerPlayerIndex);
+    D_800E20D0 = *(&D_800E20C8 + gEndScrollerPlayerIndex);
 }
 
 
@@ -73,7 +73,7 @@ extern f32 m2c_fbits;
                             /* extern */
 s32 func_8007E03C(s32);                                                      /* extern */
 extern s32 D_800CFD40;
-extern u16 D_800E20B0;
+extern u16 gEndScrollerPlayerIndex;
 extern M2C_UNK D_800E20B8;
 extern s32 gDisplayListHead;
 extern s32 D_800E20C4;
@@ -89,7 +89,7 @@ void func_8004831C(s32 arg0) {
     }
         M2C_FIELD(&D_800E20B8, s32 *, 0) = func_8007E03C(D_800E20C4);
         M2C_FIELD(&D_800E20B8, s32 *, 4) = func_8007E03C(D_800E20C4);
-        gDisplayListHead = *(&D_800E20B8 + D_800E20B0);
+        gDisplayListHead = *(&D_800E20B8 + gEndScrollerPlayerIndex);
 }
 
 
@@ -114,7 +114,7 @@ extern f32 m2c_fbits;
                             /* extern */
 s32 func_8007E03C(s32);                                                      /* extern */
 extern s32 D_800CFD44;
-extern u16 D_800E20B0;
+extern u16 gEndScrollerPlayerIndex;
 extern M2C_UNK D_800E20C8;
 extern s32 D_800E20D0;
 extern s32 D_800E20D4;
@@ -129,7 +129,7 @@ void func_800483E8(s32 arg0) {
 do {
         (*(s32 *)((s8 *)((s32 (*)) &D_800E20C8) + 0)) = func_8007E03C(D_800E20D4);
         (*(s32 *)((s8 *)((s32 (*)) &D_800E20C8) + 4)) = func_8007E03C(D_800E20D4);
-        D_800E20D0 = *(((s32 (*)) &D_800E20C8) + D_800E20B0);
+        D_800E20D0 = *(((s32 (*)) &D_800E20C8) + gEndScrollerPlayerIndex);
 } while (0);
 }
 }
@@ -341,7 +341,7 @@ extern s32 D_800CFED8;
 extern u8 D_800CFEE0;
 extern s32 D_800CFEF0;
 extern s32 D_800E1FA0;
-extern u16 D_800E20B0;
+extern u16 gEndScrollerPlayerIndex;
 extern M2C_UNK D_800E20B8;
 extern s32 gDisplayListHead;
 extern M2C_UNK D_800E20C8;
@@ -380,11 +380,11 @@ void func_80048B64(void) {
 
     func_800A3A8C(D_8010BE1C);
     D_801295E8 = osGetCount();
-    sp6C = (D_800E20B0 * 0x68) + ((char (*)) &D_800E1FA0);
+    sp6C = (gEndScrollerPlayerIndex * 0x68) + ((char (*)) &D_800E1FA0);
     (*(s64 *)((s8 *)(*(s32 **)((s8 *)sp6C + 0x54)) + 8)) = osGetTime();
     do {
-    gDisplayListHead = *((s32 *)((s8 *)((char (*)) &D_800E20B8) + (D_800E20B0 * 4)));
-    D_800E20D0 = *((s32 *)((s8 *)((char (*)) &D_800E20C8) + (D_800E20B0 * 4)));
+    gDisplayListHead = *((s32 *)((s8 *)((char (*)) &D_800E20B8) + (gEndScrollerPlayerIndex * 4)));
+    D_800E20D0 = *((s32 *)((s8 *)((char (*)) &D_800E20C8) + (gEndScrollerPlayerIndex * 4)));
     } while (0);
     sp68 = ((s32 *) gDisplayListHead);
     gDisplayListHead += 2;
@@ -393,13 +393,13 @@ void func_80048B64(void) {
     sp64 = ((s32 *) gDisplayListHead);
     gDisplayListHead += 2;
     (*(s32 *)((s8 *)sp64 + 0)) = 0xDB060008;
-    (*(s32 **)((s8 *)sp64 + 4)) = (void *) ((D_800E20B0 * 0x3A980) + 0x80000000 + ((char (*)) &D_8038AD00));
+    (*(s32 **)((s8 *)sp64 + 4)) = (void *) ((gEndScrollerPlayerIndex * 0x3A980) + 0x80000000 + ((char (*)) &D_8038AD00));
     sp60 = ((s32 *) gDisplayListHead);
     gDisplayListHead += 2;
     (*(s32 *)((s8 *)sp60 + 0)) = 0xDB06000C;
     (*(s32 **)((s8 *)sp60 + 4)) = (void *) ((s32 *)((s8 *)((char (*)) &D_80000400) + 0x80000000));
-    gDisplayListHead = func_80048A6C(((s32 *) gDisplayListHead), D_800E20B0);
-    gDisplayListHead = func_80048934(((s32 *) gDisplayListHead), D_800E20B0);
+    gDisplayListHead = func_80048A6C(((s32 *) gDisplayListHead), gEndScrollerPlayerIndex);
+    gDisplayListHead = func_80048934(((s32 *) gDisplayListHead), gEndScrollerPlayerIndex);
     sp5C = ((s32 *) gDisplayListHead);
     gDisplayListHead += 2;
     (*(s32 *)((s8 *)sp5C + 0)) = 0xE7000000;
@@ -407,7 +407,7 @@ void func_80048B64(void) {
     sp58 = ((s32 *) gDisplayListHead);
     gDisplayListHead += 2;
     (*(s32 *)((s8 *)sp58 + 0)) = (s32) (((D_800CFD50 - 1) & 0xFFF) | 0xFF100000);
-    (*(s32 **)((s8 *)sp58 + 4)) = (void *) ((D_800E20B0 * 0x3A980) + 0x80000000 + ((char (*)) &D_8038AD00));
+    (*(s32 **)((s8 *)sp58 + 4)) = (void *) ((gEndScrollerPlayerIndex * 0x3A980) + 0x80000000 + ((char (*)) &D_8038AD00));
     sp54 = ((s32 *) gDisplayListHead); gDisplayListHead += 2; (*(s32 *)((s8 *)sp54 + 0)) = (s32) ((((s32) ((f32) D_800CFD60 * 4.0f) & 0xFFF) << 0xC) | 0xED000000 | ((s32) ((f32) D_800CFD64 * 4.0f) & 0xFFF)); (*(s32 *)((s8 *)sp54 + 4)) = (s32) ((((s32) ((f32) (D_800CFD68 - 1) * 4.0f) & 0xFFF) << 0xC) | ((s32) ((f32) (D_800CFD6C - 1) * 4.0f) & 0xFFF));
     sp50 = ((s32 *) gDisplayListHead);
     gDisplayListHead += 2;
@@ -473,7 +473,7 @@ void func_80048B64(void) {
     func_80048020();
     func_800480E0();
     func_80048150();
-    (*(s32 *)((s8 *)sp6C + 0x44)) = (s32) ((s32) ((s32 *) gDisplayListHead) - *((s32 *)((s8 *)((char (*)) &D_800E20B8) + (D_800E20B0 * 4))));
+    (*(s32 *)((s8 *)sp6C + 0x44)) = (s32) ((s32) ((s32 *) gDisplayListHead) - *((s32 *)((s8 *)((char (*)) &D_800E20B8) + (gEndScrollerPlayerIndex * 4))));
     (*(s32 *)((s8 *)sp6C + 4)) = 0;
     (*(s32 *)((s8 *)sp6C + 0)) = 0;
     (*(s64 *)((s8 *)sp6C + 96)) = 0;
@@ -521,7 +521,7 @@ extern s32 D_800CFD6C;
 extern char D_800CFD70[];
 extern s32 D_800CFED8;
 extern s32 D_800E1FA0;
-extern u16 D_800E20B0;
+extern u16 gEndScrollerPlayerIndex;
 extern M2C_UNK D_800E20B8;
 extern s32 gDisplayListHead;
 extern M2C_UNK D_800E20C8;
@@ -563,27 +563,27 @@ void func_800492FC(void) {
     osCreateMesgQueue(D_800E2108, D_800E2128, 1);
     osViSetEvent(D_800E2108, 0, 1);
     while (1) {
-    sp5C = (D_800E20B0 * 0x68) + ((char (*)) &D_800E1FA0);
+    sp5C = (gEndScrollerPlayerIndex * 0x68) + ((char (*)) &D_800E1FA0);
     M2C_FIELD(M2C_FIELD(sp5C, s32 **, 0x54), s64 *, 8) = osGetTime();
-    sp58 = (u8 *) *((s32 *)((s8 *)((char (*)) &D_800E20B8) + (D_800E20B0 * 4)));
+    sp58 = (u8 *) *((s32 *)((s8 *)((char (*)) &D_800E20B8) + (gEndScrollerPlayerIndex * 4)));
     gDisplayListHead = sp58;
-    D_800E20D0 = *((s32 *)((s8 *)((char (*)) &D_800E20C8) + (D_800E20B0 * 4)));
+    D_800E20D0 = *((s32 *)((s8 *)((char (*)) &D_800E20C8) + (gEndScrollerPlayerIndex * 4)));
     gDisplayListHead = sp58 + 8;
     M2C_FIELD(sp58, s32 *, 0) = 0xDB060000;
     M2C_FIELD(sp58, s32 *, 4) = 0;
     sp54 = ((u8 *) gDisplayListHead);
     gDisplayListHead += 8;
     M2C_FIELD(sp54, s32 *, 0) = 0xDB060008;
-    M2C_FIELD(sp54, s32 **, 4) = (void *) ((D_800E20B0 * 0x3A980) + 0x80000000 + ((char (*)) &D_8038AD00));
+    M2C_FIELD(sp54, s32 **, 4) = (void *) ((gEndScrollerPlayerIndex * 0x3A980) + 0x80000000 + ((char (*)) &D_8038AD00));
     sp50 = ((u8 *) gDisplayListHead);
     gDisplayListHead += 8;
     M2C_FIELD(sp50, s32 *, 0) = 0xDB06000C;
     M2C_FIELD(sp50, s32 **, 4) = (void *) ((s32 *)((s8 *)((char (*)) &D_80000400) + 0x80000000));
     if (D_800CFD4C != 0) {
-        gDisplayListHead = (u8 *) func_80048A6C(((u8 *) gDisplayListHead), D_800E20B0);
+        gDisplayListHead = (u8 *) func_80048A6C(((u8 *) gDisplayListHead), gEndScrollerPlayerIndex);
     }
     if (D_800CFD48 != 0) {
-        gDisplayListHead = (u8 *) func_80048934(((u8 *) gDisplayListHead), D_800E20B0);
+        gDisplayListHead = (u8 *) func_80048934(((u8 *) gDisplayListHead), gEndScrollerPlayerIndex);
     }
     sp4C = ((u8 *) gDisplayListHead);
     gDisplayListHead += 8;
@@ -592,7 +592,7 @@ void func_800492FC(void) {
     sp48 = ((u8 *) gDisplayListHead);
     gDisplayListHead += 8;
     M2C_FIELD(sp48, s32 *, 0) = (s32) (((D_800CFD50 - 1) & 0xFFF) | 0xFF100000);
-    M2C_FIELD(sp48, s32 **, 4) = (void *) ((D_800E20B0 * 0x3A980) + 0x80000000 + ((char (*)) &D_8038AD00));
+    M2C_FIELD(sp48, s32 **, 4) = (void *) ((gEndScrollerPlayerIndex * 0x3A980) + 0x80000000 + ((char (*)) &D_8038AD00));
     sp44 = ((u8 *) gDisplayListHead); gDisplayListHead += 8; M2C_FIELD(sp44, s32 *, 0) = (s32) ((((s32) ((f32) D_800CFD60 * 4.0f) & 0xFFF) << 0xC) | 0xED000000 | ((s32) ((f32) D_800CFD64 * 4.0f) & 0xFFF));
     M2C_FIELD(sp44, s32 *, 4) = (s32) ((((s32) ((f32) (D_800CFD68 - 1) * 4.0f) & 0xFFF) << 0xC) | ((s32) ((f32) (D_800CFD6C - 1) * 4.0f) & 0xFFF));
     sp40 = ((u8 *) gDisplayListHead);
@@ -639,7 +639,7 @@ void func_800492FC(void) {
     func_80048020();
     func_800480E0();
     func_80048150();
-    M2C_FIELD(sp5C, s32 *, 0x44) = (s32) (((u8 *) gDisplayListHead) - *((s32 *)((s8 *)((char (*)) &D_800E20B8) + (D_800E20B0 * 4))));
+    M2C_FIELD(sp5C, s32 *, 0x44) = (s32) (((u8 *) gDisplayListHead) - *((s32 *)((s8 *)((char (*)) &D_800E20B8) + (gEndScrollerPlayerIndex * 4))));
     M2C_FIELD(sp5C, s32 *, 4) = 0;
     M2C_FIELD(sp5C, s32 *, 0) = 0;
     M2C_FIELD(sp5C, s64 *, 0x60) = 0;
@@ -649,12 +649,12 @@ void func_800492FC(void) {
     osRecvMesg(D_800E20D8, 0, 1);
     osDpSetNextBuffer(((char (*)) &D_800E31C0), *(u64 *)((s8 *)((char (*)) &D_800E31C0) + 8));
     osRecvMesg(D_800E20F0, 0, 1);
-    osViSwapBuffer((D_800E20B0 * 0x3A980) + ((char (*)) &D_8038AD00));
+    osViSwapBuffer((gEndScrollerPlayerIndex * 0x3A980) + ((char (*)) &D_8038AD00));
     if (D_800E2110 >= D_800E2118) {
         osRecvMesg(D_800E2108, 0, 1);
     }
     osRecvMesg(D_800E2108, 0, 1);
-    D_800E20B0 ^= 1;
+    gEndScrollerPlayerIndex ^= 1;
     M2C_FIELD(M2C_FIELD(sp5C, s32 **, 0x54), s64 *, 0x10) = osGetTime();
     D_800CFED8 += 1;
     }

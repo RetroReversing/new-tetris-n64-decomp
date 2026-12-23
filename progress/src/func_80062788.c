@@ -6,7 +6,7 @@ s32 waitForAssetTransfers();
 s32 func_80061A3C();
 s32 func_8007523C();
 s32 func_800764A0();
-s32 func_800764B8();
+s32 loadWonderSceneImages();
 extern s16 D_800CFED4;
 extern s32 *D_800D02B8;
 extern s32 *D_800D02E8;
@@ -82,7 +82,7 @@ void func_80062788(u32 arg0) {
         waitForAssetTransfers();
         switch (arg0) {
         case 0:
-            func_800764B8(D_800D1030);
+            loadWonderSceneImages(D_800D1030);
             func_800764A0(D_800D10CC, D_800D1030);
             func_800764A0(D_800D1168, D_800D1030);
             func_800764A0(D_800D1204, D_800D1030);
@@ -98,36 +98,36 @@ void func_80062788(u32 arg0) {
             func_8007523C(D_8011FB40, &sp20);
             break;
         case 1:
-            func_800764B8(D_800D2890);
+            loadWonderSceneImages(D_800D2890);
             func_80076EC0(&D_800D03A8, 1U);
             func_80076EC0(&D_800D0468, 1U);
             break;
         case 2:
-            func_800764B8(D_800D292C);
-            func_800764B8(D_800D29C8);
-            func_800764B8(D_800D2A64);
+            loadWonderSceneImages(D_800D292C);
+            loadWonderSceneImages(D_800D29C8);
+            loadWonderSceneImages(D_800D2A64);
             break;
         case 3:
-            func_800764B8(D_800D2008);
+            loadWonderSceneImages(D_800D2008);
             func_80076EC0(&D_800D0318, 1U);
             func_80076EC0(&D_800D0408, 1U);
             break;
         case 4:
-            func_800764B8(D_800D2C38);
+            loadWonderSceneImages(D_800D2C38);
             func_80076EC0(&D_800D0378, 1U);
             break;
         case 5:
-            func_800764B8(D_800D1510);
+            loadWonderSceneImages(D_800D1510);
             func_800764A0(D_800D15AC, D_800D1510);
             func_800764A0(D_800D1648, D_800D1510);
             func_800764A0(D_800D16E4, D_800D1510);
             func_800764A0(D_800D1780, D_800D1510);
-            func_800764B8(D_800D181C);
+            loadWonderSceneImages(D_800D181C);
             func_80076EC0(&D_800D02E8, 1U);
             func_80076EC0(&D_800D03D8, 1U);
             break;
         case 6:
-            func_800764B8(D_800D20A4);
+            loadWonderSceneImages(D_800D20A4);
             func_800764A0(D_800D2140, D_800D20A4);
             func_800764A0(D_800D21DC, D_800D20A4);
             func_800764A0(D_800D2278, D_800D20A4);
@@ -144,10 +144,10 @@ void func_80062788(u32 arg0) {
             func_80076EC0(&D_800D0438, 1U);
             break;
         case 7:
-            func_800764B8(D_800D18B8);
+            loadWonderSceneImages(D_800D18B8);
             func_800764A0(D_800D1954, D_800D18B8);
             func_800764A0(D_800D19F0, D_800D18B8);
-            func_800764B8(D_800D1A8C);
+            loadWonderSceneImages(D_800D1A8C);
             func_800764A0(D_800D1B28, D_800D1A8C);
             func_800764A0(D_800D1BC4, D_800D1A8C);
             func_800764A0(D_800D1C60, D_800D1A8C);
@@ -155,7 +155,7 @@ void func_80062788(u32 arg0) {
             func_800764A0(D_800D1D98, D_800D1A8C);
             func_800764A0(D_800D1E34, D_800D1A8C);
             func_800764A0(D_800D1ED0, D_800D1A8C);
-            func_800764B8(D_800D1F6C);
+            loadWonderSceneImages(D_800D1F6C);
             break;
         }
         func_80061A3C(&D_8011FAE0[0], &D_800D0930[arg0 * 3]);

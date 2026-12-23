@@ -12,7 +12,7 @@ typedef struct Rec_func_80077610_arg0 {
     s16 m74;
     s16 m76;
 } Rec_func_80077610_arg0;
-void func_80077408(Rec_func_80077610_arg0 *arg0, s32 arg1) {
+void loadWonderImagePaletteMap(Rec_func_80077610_arg0 *arg0, s32 arg1) {
     s32 sp24;
 
     if (arg1 != 0) {

@@ -24,7 +24,7 @@ void func_8008F280(void *, s32, s32, s32, s32);
 void func_800A3550(void);
 f32 func_800A36F0(f32, f32);
 M2C_UNK loadWonderImage(M2C_UNK *, void *, M2C_UNK);
-M2C_UNK func_80077408(M2C_UNK *, M2C_UNK);
+M2C_UNK loadWonderImagePaletteMap(M2C_UNK *, M2C_UNK);
 M2C_UNK loadSfxBank(M2C_UNK *);
 M2C_UNK func_8008F360(M2C_UNK *, M2C_UNK *, M2C_UNK *);
 M2C_UNK configureMenuTextEntries(M2C_UNK *);
@@ -107,9 +107,9 @@ void initializeVersusMenu(u8 preservePlayerSettings) {
         *(s32 *)((u8 *)&D_800D40B4 + playerIndex * 0x38) = 0xFF;
         *(s32 *)((u8 *)&D_800D40B8 + playerIndex * 0x38) = 0xFF;
     }
-    func_80077408(&D_80128EB0, 7);
-    func_80077408(&D_80128F28, 8);
-    func_80077408(&D_80128FA0, 9);
+    loadWonderImagePaletteMap(&D_80128EB0, 7);
+    loadWonderImagePaletteMap(&D_80128F28, 8);
+    loadWonderImagePaletteMap(&D_80128FA0, 9);
     configureMenuTextEntries(&D_801290D0);
     D_800D3CF8 = 0;
 }

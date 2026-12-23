@@ -6,7 +6,7 @@ extern u8 *D_800CFB5C;
 extern s32 D_800CFD50;
 extern s32 D_800E1F80;
 extern s32 D_800E1F84;
-extern u16 D_800E20B0;
+extern u16 gEndScrollerPlayerIndex;
 extern u8 *gDisplayListHead;
 extern char D_801290D0[];
 extern s32 D_801291DC;
@@ -33,7 +33,7 @@ void func_80047064(void)
     sp38 = gDisplayListHead;
     gDisplayListHead += 8;
     *((s32 *) (((char *) sp38) + 0)) = (s32) (((D_800CFD50 - 1) & 0xFFF) | 0xFF100000);
-    *((s32 **) (((char *) sp38) + 4)) = (void *) ((D_800E20B0 * 0x3A980) + 0x80000000 + D_8038AD00);
+    *((s32 **) (((char *) sp38) + 4)) = (void *) ((gEndScrollerPlayerIndex * 0x3A980) + 0x80000000 + D_8038AD00);
     finishDisplayListBatch(&gDisplayListHead);
   }
 }

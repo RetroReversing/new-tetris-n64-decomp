@@ -34,7 +34,7 @@ extern s32 D_800CFED8;
 extern u8 D_800CFEE0;
 extern s32 D_800CFEF0;
 extern char D_800E1FA0[];
-extern u16 D_800E20B0;
+extern u16 gEndScrollerPlayerIndex;
 extern char D_800E20B8[];
 extern s32 *gDisplayListHead;
 extern char D_800E20C8[];
@@ -73,11 +73,11 @@ void func_80048B64(void) {
 
     func_800A3A8C(D_8010BE1C);
     D_801295E8 = osGetCount();
-    sp6C = (D_800E20B0 * 0x68) + D_800E1FA0;
+    sp6C = (gEndScrollerPlayerIndex * 0x68) + D_800E1FA0;
     (*(s64 *)((s8 *)(*(s32 **)((s8 *)sp6C + 0x54)) + 8)) = osGetTime();
     do {
-    gDisplayListHead = *((s32 *)((s8 *)D_800E20B8 + (D_800E20B0 * 4)));
-    D_800E20D0 = *((s32 *)((s8 *)D_800E20C8 + (D_800E20B0 * 4)));
+    gDisplayListHead = *((s32 *)((s8 *)D_800E20B8 + (gEndScrollerPlayerIndex * 4)));
+    D_800E20D0 = *((s32 *)((s8 *)D_800E20C8 + (gEndScrollerPlayerIndex * 4)));
     } while (0);
     sp68 = gDisplayListHead;
     gDisplayListHead += 2;
@@ -86,13 +86,13 @@ void func_80048B64(void) {
     sp64 = gDisplayListHead;
     gDisplayListHead += 2;
     (*(s32 *)((s8 *)sp64 + 0)) = 0xDB060008;
-    (*(s32 **)((s8 *)sp64 + 4)) = (void *) ((D_800E20B0 * 0x3A980) + 0x80000000 + D_8038AD00);
+    (*(s32 **)((s8 *)sp64 + 4)) = (void *) ((gEndScrollerPlayerIndex * 0x3A980) + 0x80000000 + D_8038AD00);
     sp60 = gDisplayListHead;
     gDisplayListHead += 2;
     (*(s32 *)((s8 *)sp60 + 0)) = 0xDB06000C;
     (*(s32 **)((s8 *)sp60 + 4)) = (void *) ((s32 *)((s8 *)D_80000400 + 0x80000000));
-    gDisplayListHead = func_80048A6C(gDisplayListHead, D_800E20B0);
-    gDisplayListHead = func_80048934(gDisplayListHead, D_800E20B0);
+    gDisplayListHead = func_80048A6C(gDisplayListHead, gEndScrollerPlayerIndex);
+    gDisplayListHead = func_80048934(gDisplayListHead, gEndScrollerPlayerIndex);
     sp5C = gDisplayListHead;
     gDisplayListHead += 2;
     (*(s32 *)((s8 *)sp5C + 0)) = 0xE7000000;
@@ -100,7 +100,7 @@ void func_80048B64(void) {
     sp58 = gDisplayListHead;
     gDisplayListHead += 2;
     (*(s32 *)((s8 *)sp58 + 0)) = (s32) (((D_800CFD50 - 1) & 0xFFF) | 0xFF100000);
-    (*(s32 **)((s8 *)sp58 + 4)) = (void *) ((D_800E20B0 * 0x3A980) + 0x80000000 + D_8038AD00);
+    (*(s32 **)((s8 *)sp58 + 4)) = (void *) ((gEndScrollerPlayerIndex * 0x3A980) + 0x80000000 + D_8038AD00);
     sp54 = gDisplayListHead; gDisplayListHead += 2; (*(s32 *)((s8 *)sp54 + 0)) = (s32) ((((s32) ((f32) D_800CFD60 * 4.0f) & 0xFFF) << 0xC) | 0xED000000 | ((s32) ((f32) D_800CFD64 * 4.0f) & 0xFFF)); (*(s32 *)((s8 *)sp54 + 4)) = (s32) ((((s32) ((f32) (D_800CFD68 - 1) * 4.0f) & 0xFFF) << 0xC) | ((s32) ((f32) (D_800CFD6C - 1) * 4.0f) & 0xFFF));
     sp50 = gDisplayListHead;
     gDisplayListHead += 2;
@@ -166,7 +166,7 @@ void func_80048B64(void) {
     func_80048020();
     func_800480E0();
     func_80048150();
-    (*(s32 *)((s8 *)sp6C + 0x44)) = (s32) ((s32) gDisplayListHead - *((s32 *)((s8 *)D_800E20B8 + (D_800E20B0 * 4))));
+    (*(s32 *)((s8 *)sp6C + 0x44)) = (s32) ((s32) gDisplayListHead - *((s32 *)((s8 *)D_800E20B8 + (gEndScrollerPlayerIndex * 4))));
     (*(s32 *)((s8 *)sp6C + 4)) = 0;
     (*(s32 *)((s8 *)sp6C + 0)) = 0;
     (*(s64 *)((s8 *)sp6C + 96)) = 0;

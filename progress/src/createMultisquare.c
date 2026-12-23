@@ -20,7 +20,7 @@ extern V3i_6A050 D_800CFFF0;
 extern s32 D_800D3A90;
 extern Squares_6A050 *D_8011FBA0;
 extern Board_6A050 *D_8011FBD0;
-extern Tick_6A050 *D_8011FC10;
+extern Tick_6A050 *gTrailGeometryState;
 extern s32 D_801235B0;
 
 /** Allocates a multisquare, assigns its four-by-four board blocks, and initializes its visual state.
@@ -60,7 +60,7 @@ void *createMultisquare(s32 originX, s32 originY, u8 squareType) {
     worldOrigin.x = (originX << 8) - 0x80; worldOrigin.y = (originY << 8) - 0x80;
     worldOrigin.z = 0;
     func_80071100((s16 *) &screenOrigin, (s16 *) &worldOrigin);
-    func_8006B050(square->anim, screenOrigin, D_8011FC10->f2 >> 8);
+    func_8006B050(square->anim, screenOrigin, gTrailGeometryState->f2 >> 8);
     squareId = square->id;
     for (row = originY; row < originY + 4; row++) {
         for (column = originX; column < originX + 4; column++) {

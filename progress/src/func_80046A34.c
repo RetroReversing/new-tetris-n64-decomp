@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void func_800467F8(void *); /* matched callee */
 void func_8009F338(void *); /* matched callee */
-M2C_UNK func_80046400(u8 *);                        /* extern */
+M2C_UNK updateHallOfFamePlayerState(u8 *);                        /* extern */
 M2C_UNK func_80046610(u8 *);                        /* extern */
 M2C_UNK func_80046840(u8 *);                        /* extern */
 M2C_UNK finishMenuSelection();                            /* extern */
@@ -37,7 +37,7 @@ void func_80046A34(void) {
     } else {
         switch (*temp_s0) {
         case 0:
-            func_80046400(temp_s0);
+            updateHallOfFamePlayerState(temp_s0);
             return;
         case 1:
             if (D_801291E4 != 0) {

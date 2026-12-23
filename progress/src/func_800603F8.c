@@ -1,5 +1,5 @@
 void buildMultisquareTrail(s16 *);
-void func_80070A34(void);
+void updateTrailGeometryState(void);
 void func_80070C40(u16);
 void func_80070C70(s16, s16);
 void func_80070CB8(s16, s16);
@@ -18,7 +18,7 @@ void func_800603F8(s32 arg0) {
     func_80070C40(0x800);
     func_80070C70(0x500, 0xA00);
     func_80070CB8(*(s16 *)(D_8011F260 + 0xB0), *(s16 *)(D_8011F260 + 0xB2));
-    func_80070A34();
+    updateTrailGeometryState();
     sp28[0] = 0x100;
     sp28[1] = -0x500;
     sp28[2] = 0x480;

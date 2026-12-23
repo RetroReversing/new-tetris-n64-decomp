@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void func_800535B8(u8 *);
 void func_80071730(void *, void *, s32, s32, s32);
 void func_80071B08(void *);
-void func_80077408(s32, s32);
+void loadWonderImagePaletteMap(s32, s32);
 void *func_8007E03C(s32);
 void loadSfxBank(void *);
 extern char D_800D3988[];
@@ -42,7 +42,7 @@ typedef struct S_func_80071BF0_arg0 {
 
 void func_80071BF0(S_func_80071BF0_arg0 *arg0) {
     loadSfxBank(&D_800D3988);
-    func_80077408((u8 *)arg0 + 4, 7);
+    loadWonderImagePaletteMap((u8 *)arg0 + 4, 7);
     arg0->unk_7C = 3;
     arg0->unk_80 = (u8 *)func_8007E03C(arg0->unk_7C * 0x34);
     func_80071730(arg0->unk_80, (u8 *)arg0 + 4, "CONTINUE", 0xC8, 0x82);

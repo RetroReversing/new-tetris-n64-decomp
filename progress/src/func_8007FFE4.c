@@ -1,7 +1,7 @@
 typedef struct { u8 b[0x78]; } R78;
 typedef struct { s32 m0; R78 m4[2]; } S0;
 void initializeVideoBuffers(void *arg0);
-void func_80077408(void *arg0, s32 arg1);
+void loadWonderImagePaletteMap(void *arg0, s32 arg1);
 s32 func_80080B08(u8 *arg0);
 s32 func_8007E03C(s32 arg0);
 void func_8007FEF4(s32 arg0, u8 *arg1, u8 *arg2);
@@ -20,8 +20,8 @@ void func_8007FFE4(u8 *arg0, u8 *arg1)
   register s32 var_s1;
 
   initializeVideoBuffers(arg0 + 0x104);
-  func_80077408(arg0 + 4, 9);
-  func_80077408(arg0 + 0x7C, 8);
+  loadWonderImagePaletteMap(arg0 + 4, 9);
+  loadWonderImagePaletteMap(arg0 + 0x7C, 8);
   *(s32 *)(arg0 + 0xF4) = func_80080B08(arg1);
   *(s32 *)(arg0 + 0xF8) = func_8007E03C(*(s32 *)(arg0 + 0xF4) * 0x1C);
   audioDebugPrint(D_800DE910, *(s32 *)(arg0 + 0xF4));

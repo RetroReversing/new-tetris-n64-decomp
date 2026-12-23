@@ -21,7 +21,7 @@ s32 func_8007E03C(s32);                             /* extern */
 M2C_UNK func_8007E328(s32);                         /* extern */
 extern s32 D_800CFD40;
 extern s32 D_800CFD44;
-extern u16 D_800E20B0;
+extern u16 gEndScrollerPlayerIndex;
 extern M2C_UNK D_800E20B8;
 extern s32 gDisplayListHead;
 extern s32 D_800E20C4;
@@ -48,6 +48,6 @@ void func_800481C0(s32 arg0, s32 arg1) {
         M2C_FIELD(&D_800E20C8, s32 *, 0) = func_8007E03C(D_800E20D4);
         M2C_FIELD(&D_800E20C8, s32 *, 4) = func_8007E03C(D_800E20D4);
     }
-    gDisplayListHead = *(&D_800E20B8 + D_800E20B0);
-    D_800E20D0 = *(&D_800E20C8 + D_800E20B0);
+    gDisplayListHead = *(&D_800E20B8 + gEndScrollerPlayerIndex);
+    D_800E20D0 = *(&D_800E20C8 + gEndScrollerPlayerIndex);
 }

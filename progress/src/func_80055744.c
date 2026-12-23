@@ -53,7 +53,7 @@ void func_8007B420(void *); /* matched callee */
 void * func_8007E03C(s32); /* matched callee */
 void func_8007E328(void *); /* matched callee */
 M2C_UNK bzero(void *, M2C_UNK);                     /* extern */
-M2C_UNK func_80052570();                            /* extern */
+M2C_UNK deinitializeGame();                            /* extern */
 M2C_UNK func_80057460(Gfx **, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK drawFormattedTimeRightAligned(s32, s32 *, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK drawMenuText(Gfx **, s32 *, s32, s32, void *, s32, s32, s32, s32); /* extern */
@@ -127,7 +127,7 @@ void func_80055744(void) {
 
     if (D_800D0144 != 0 && D_800D0140 != 0) {
         waitForAssetTransfers();
-        func_80052570();
+        deinitializeGame();
         D_800D014C = 0;
         if (g->count >= 2 && players[1].cpu == 0) {
             initializeMenuScene(&D_800D5D48, &D_800D5CE8);

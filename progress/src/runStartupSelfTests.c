@@ -1,6 +1,6 @@
 s32 func_80081000();
 s32 calculateAdler32();
-s32 func_80081490();
+s32 initializeStartupCheckOne();
 s32 func_80081530();
 s32 checkStackAlignmentAndMemory();
 s32 func_80081C74();
@@ -8,7 +8,7 @@ s32 func_80081CC8();
 extern u32 D_800D32D0;
 extern char D_80120230[];
 
-s32 func_80081A68(void) {
+s32 runStartupSelfTests(void) {
     s32 sp44;
     s32 sp40;
     s32 sp3C;
@@ -17,7 +17,7 @@ s32 func_80081A68(void) {
     register s32 var_s1;
 
     sp44 = 1;
-    var_s1 = func_80081490();
+    var_s1 = initializeStartupCheckOne();
     sp44 &= var_s1;
     var_s1 = func_80081530();
     sp44 &= var_s1;

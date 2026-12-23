@@ -38,7 +38,7 @@ typedef struct {
 } Ctl;
 s32 osGbpakReadWrite();
 s32 func_800B3620(); s32 transferPfsFileData(); s32 osPfsAllocateFile(); s32 func_800B4EE0(); s32 osPfsDeleteFile();
-s32 func_800B5300(); s32 func_800B5420(); s32 osPfsRepairId(); s32 osPfsFreeBlocks(); s32 func_800B5800();
+s32 func_800B5300(); s32 func_800B5420(); s32 osPfsRepairId(); s32 osPfsFreeBlocks(); s32 initializeGbPak();
 s32 osGbpakPower(); s32 func_800B5B30(); s32 func_800B5CF0(); s32 osMotorInit(); s32 __osMotorAccess();
 s32 osRecvMesg(); s32 osSendMesg(); s32 osEepromRead(); s32 osEepromWrite(); s32 osContStartReadData();
 s32 osContStartQuery(); void osContGetQuery(); void osContGetReadData(); void func_800A3300(); void func_8005ED58();
@@ -295,7 +295,7 @@ void func_8003BF90(Ctl *arg0) {
                     switch (gb->type) {
                     case 0:
 audioDebugPrint(D_800DB3BC);
-gb->ret = func_800B5800(&D_800E1F18->siQ, &D_800E1F18->pfs[gb->ch], gb->ch);
+gb->ret = initializeGbPak(&D_800E1F18->siQ, &D_800E1F18->pfs[gb->ch], gb->ch);
 if (gb->ret != 0) {
     gb->ret = ((gb->ret << 4) & 0xF0) | 0xF;
 }

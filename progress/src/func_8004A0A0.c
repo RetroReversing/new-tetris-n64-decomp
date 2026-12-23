@@ -109,7 +109,7 @@ extern u32 D_800CFE38;
 extern s32 D_800CFE3C;
 extern s32 D_800CFE40;
 extern u32 D_800CFEEC;
-extern u16 D_800E20B0;
+extern u16 gEndScrollerPlayerIndex;
 extern u8 D_8010BB08[];
 extern u8 gWonderBackdropState[];
 extern u8 D_80122010[];
@@ -136,7 +136,7 @@ void func_8004A0A0(void *arg0) {
             if ((u32)D_800CFE38 < 2U) {
                 func_80048B64();
                 D_800CFE38 += 1;
-                D_800E20B0 ^= 1;
+                gEndScrollerPlayerIndex ^= 1;
                 D_800CFE40 = 0;
             }
             break;

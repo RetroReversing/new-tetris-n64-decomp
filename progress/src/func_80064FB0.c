@@ -5,7 +5,7 @@ void func_80070D30(u8);
 void func_80070EC8(void *);
 void func_80070F70(void *);
 void func_8007116C(u8);
-extern void *D_8011FC10;
+extern void *gTrailGeometryState;
 
 typedef struct { s16 lo; s16 hi; } UnkPair;
 
@@ -17,7 +17,7 @@ void func_80064FB0(u8 *arg0) {
 
     func_80070D30(*arg0);
     func_8006CF08("AFTER", "Minos_SetAlpha");
-    func_80070EC8(D_8011FC10);
+    func_80070EC8(gTrailGeometryState);
     func_8006CF08("AFTER", "Minos_BeginRender");
     func_8007116C(1);
     func_8006CF08("AFTER", "Minos_SetVtxTransform");
@@ -48,6 +48,6 @@ void func_80064FB0(u8 *arg0) {
     }
 
     *(u16 *)(arg0 + 8) = temp_s0;
-    func_80070F70(D_8011FC10);
+    func_80070F70(gTrailGeometryState);
     func_8006CF08("AFTER", "Minos_EndRender");
 }

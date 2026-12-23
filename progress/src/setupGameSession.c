@@ -23,7 +23,7 @@ extern void *func_80072D38(s32, s32 *);
 extern void *func_80072E2C(s32, s32);
 extern u8 D_8011EF20;
 extern u8 D_8011EF21;
-extern void *D_8011FC10;
+extern void *gTrailGeometryState;
 extern void *D_8011FC70;
 extern s32 D_8011FC80;
 /**
@@ -51,7 +51,7 @@ void setupGameSession(u8 *gameSession, void *gameSettings)
   func_80054760(gameSession, gameSettings);
   func_80052A28(gameSession + 0x6808);
   func_8005FE68(&tileSize, gameSession + 0x6750);
-  func_8006D2C0(gameSession + 0x6838, tileSize, ((s32) (*((u16 *) (((s8 *) D_8011FC10) + 2)))) >> 8);
+  func_8006D2C0(gameSession + 0x6838, tileSize, ((s32) (*((u16 *) (((s8 *) gTrailGeometryState) + 2)))) >> 8);
   func_80053DF8(gameSession + 8, gameSession + 0x51F0, gameSession + 0x6840, gameSession + 0x6838);
   *((s32 *) (((s8 *) gameSession) + 0x674C)) = func_8007283C();
   D_8011FC80 = *((s32 *) (((s8 *) gameSession) + 0x674C));

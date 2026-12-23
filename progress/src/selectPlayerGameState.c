@@ -13,7 +13,7 @@ extern u8 *D_8011FBD0;
 extern u8 *D_8011FBE0;
 extern u8 *D_8011FBF0;
 extern s32 *D_8011FC00;
-extern u8 *D_8011FC10;
+extern u8 *gTrailGeometryState;
 extern u8 *D_8011FC70;
 extern s32 D_8011FC80;
 extern u8 *D_8011FCB0;
@@ -27,7 +27,7 @@ void selectPlayerGameState(u8 arg0) {
     D_8011FC70 = base + 0xE0E8;
     D_8011FC80 = *(s32 *)(D_8011F230 + 0x674C);
     D_8011F220 = D_8011F230 + 8;
-    D_8011FC10 = D_8011F230 + 0x7D0;
+    gTrailGeometryState = D_8011F230 + 0x7D0;
     D_8011FB90 = D_8011F230 + 0x54;
     D_8011FBA0 = D_8011F230 + 0x44C;
     D_8011FBC0 = D_8011F230 + 0x768;

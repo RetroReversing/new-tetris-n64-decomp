@@ -6,7 +6,7 @@ s32 guPerspective(void *, u16 *, s32, s32, f32, f32, f32);
 extern char D_800D3F10[];
 extern s32 D_800D3FAC;
 extern f32 D_800E0410;
-extern u16 D_800E20B0;
+extern u16 gEndScrollerPlayerIndex;
 extern u8 *gDisplayListHead;
 extern char D_80129040[];
 extern u16 D_801290C0;
@@ -29,8 +29,8 @@ void updatePlayerSceneRendering(void *scene) {
     gDisplayListHead += 8;
     *(s32 *)((s8 *)lookAtCommand + 0) = 0xDB0E0000;
     *(s32 *)((s8 *)lookAtCommand + 4) = (s32)D_801290C0;
-    guPerspective((D_800E20B0 << 6) + D_80129040, &D_801290C0, 0x426C0000, 0x3F800000, 1.0f, D_800E0410, 1.0f);
-    guMtxCatL(&viewMatrix, (void *)((D_800E20B0 << 6) + D_80129040), (void *)((D_800E20B0 << 6) + D_80129040));
+    guPerspective((gEndScrollerPlayerIndex << 6) + D_80129040, &D_801290C0, 0x426C0000, 0x3F800000, 1.0f, D_800E0410, 1.0f);
+    guMtxCatL(&viewMatrix, (void *)((gEndScrollerPlayerIndex << 6) + D_80129040), (void *)((gEndScrollerPlayerIndex << 6) + D_80129040));
     segmentCommand = gDisplayListHead;
     gDisplayListHead += 8;
     *(s32 *)((s8 *)segmentCommand + 0) = 0xDC080008;
@@ -38,7 +38,7 @@ void updatePlayerSceneRendering(void *scene) {
     projectionCommand = gDisplayListHead;
     gDisplayListHead += 8;
     *(s32 *)((s8 *)projectionCommand + 0) = 0xDA380007;
-    *(void **)((s8 *)projectionCommand + 4) = (void *)((D_800E20B0 << 6) + D_80129040);
+    *(void **)((s8 *)projectionCommand + 4) = (void *)((gEndScrollerPlayerIndex << 6) + D_80129040);
     completedPlayers = 0;
     for (playerIndex = 0; playerIndex < 0x10; playerIndex += 1) {
 

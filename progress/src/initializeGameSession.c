@@ -31,7 +31,7 @@ M2C_UNK func_8007287C(void *);
 M2C_UNK func_80075C98(void *);
 M2C_UNK func_80075EB0(void *);
 M2C_UNK func_8007635C();
-M2C_UNK func_80077408(void *, M2C_UNK);
+M2C_UNK loadWonderImagePaletteMap(void *, M2C_UNK);
 M2C_UNK func_8007C5CC(void *);
 s32 func_8007E03C(M2C_UNK);
 M2C_UNK audioDebugPrint();
@@ -111,7 +111,7 @@ void initializeGameSession(u8 playerCount, s32 handicapValues) {
     func_8007635C();
     func_8006B248(playerCount);
     func_8005344C(playerCount);
-    func_80077408(gameState + 8, 9);
+    loadWonderImagePaletteMap(gameState + 8, 9);
     M2C_FIELD(gameState, f32 *, 0xE4FC) = 0.0f;
     M2C_FIELD(gameState, f32 *, 0xE504) = 255.0f;
     M2C_FIELD(gameState, f32 *, 0xE500) = (f32) ((255.0f - M2C_FIELD(gameState, f32 *, 0xE4FC)) / 16.0f);

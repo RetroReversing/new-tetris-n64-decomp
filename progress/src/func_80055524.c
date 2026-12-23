@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #endif
 
 s32 waitForAssetTransfers();
-s32 func_80052570();
+s32 deinitializeGame();
 s32 loadWonderImage();
 s32 func_80074888();
-s32 func_80077408();
+s32 loadWonderImagePaletteMap();
 void *func_8007E03C();
 s32 func_80084F80();
 s32 loadSfxBank();
@@ -46,7 +46,7 @@ extern s32 D_801291E4;
 void func_80055524(void) {
     waitForAssetTransfers();
     func_80084F80();
-    func_80052570();
+    deinitializeGame();
     loadSfxBank(D_800D3988);
     D_8011F250 = func_8007E03C(0x3A988);
     M2C_FIELD(D_8011F250, s8 *, 0) = 1;
@@ -68,7 +68,7 @@ void func_80055524(void) {
     loadWonderImage(D_273A00, D_8011F240, 0x55);
     D_8011F258 = func_8007E03C(func_80074888(D_273A00, 0x9C));
     loadWonderImage(D_273A00, D_8011F258, 0x9C);
-    func_80077408(D_80128EB0, 7);
-    func_80077408(D_80128F28, 8);
-    func_80077408(D_80128FA0, 9);
+    loadWonderImagePaletteMap(D_80128EB0, 7);
+    loadWonderImagePaletteMap(D_80128F28, 8);
+    loadWonderImagePaletteMap(D_80128FA0, 9);
 }

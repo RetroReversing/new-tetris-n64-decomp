@@ -1,6 +1,6 @@
 extern u32 D_800CFD40;
 extern u32 D_800CFD44;
-extern u16 D_800E20B0;
+extern u16 gEndScrollerPlayerIndex;
 extern s32 D_800E20B8;
 extern s32 gDisplayListHead;
 extern s32 D_800E20C4;
@@ -12,7 +12,7 @@ void func_80048020(void)
   register s32 temp_t1;
   if (D_800E20C4 != 0)
   {
-    temp_t1 = ((s32) (gDisplayListHead - (*((&D_800E20B8) + D_800E20B0)))) >> 3;
+    temp_t1 = ((s32) (gDisplayListHead - (*((&D_800E20B8) + gEndScrollerPlayerIndex)))) >> 3;
     if (((u32) D_800CFD40) < ((u32) temp_t1))
     {
       D_800CFD40 = (u32) temp_t1;
@@ -20,7 +20,7 @@ void func_80048020(void)
   }
   if (D_800E20D4 != 0)
   {
-    temp_t1 = ((s32) (D_800E20D0 - (*((&D_800E20C8) + D_800E20B0)))) >> 4;
+    temp_t1 = ((s32) (D_800E20D0 - (*((&D_800E20C8) + gEndScrollerPlayerIndex)))) >> 4;
     if (((u32) D_800CFD44) < ((u32) temp_t1))
     {
       D_800CFD44 = (u32) temp_t1;

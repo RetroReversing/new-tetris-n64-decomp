@@ -6,7 +6,7 @@ s32 func_8008777C();
 s32 func_8008780C();
 extern char D_5B9AB0[];
 extern u8 D_800CFEE8;
-extern u16 D_800E20B0;
+extern u16 gEndScrollerPlayerIndex;
 extern void *D_8011FCF0;
 extern s32 D_80126788;
 extern char D_8038AD00[];
@@ -25,7 +25,7 @@ void func_80084E20(s32 arg0, void *arg1, u8 arg2) {
         waitForAssetTransfers();
         *(s8 *)((s8 *)arg1 + 0x1598) = 0;
         waitForAssetTransfers();
-        sp18 = (D_800E20B0 * 0x3A980) + D_8038AD00;
+        sp18 = (gEndScrollerPlayerIndex * 0x3A980) + D_8038AD00;
         loadWonderImage(D_5B9AB0, sp18, arg0);
         D_80126788 = loadAudioSequence(arg1, sp18, 0, 2);
         *(s16 *)((s8 *)arg1 + 0x157E) = 0;

@@ -2,7 +2,7 @@
 #define P(a) F(a, s8 *, 0x124)
 
 extern void waitForAssetTransfers(void);
-extern void func_80077408(void *, s32);
+extern void loadWonderImagePaletteMap(void *, s32);
 extern void *func_8007E03C(s32);
 extern void func_8008F280(void *, s32, s32, s32, s32);
 extern void func_8008F360(void *, s32, s32);
@@ -54,9 +54,9 @@ loop_3:
         D_801291DC = (s32)func_8007E03C(0x3A988);
         func_800A8FC8(D_801291DC, 0x1D4C4, 0);
         func_8008F280(&D_801290D0, -1, 0x190, 0x12C, D_801291DC);
-        func_80077408(&D_80128EB0, 7);
-        func_80077408(&D_80128F28, 8);
-        func_80077408(&D_80128FA0, 9);
+        loadWonderImagePaletteMap(&D_80128EB0, 7);
+        loadWonderImagePaletteMap(&D_80128F28, 8);
+        loadWonderImagePaletteMap(&D_80128FA0, 9);
         D_800D3CF4 = 0;
         D_800D3CF8 = 0;
         if (D_800D3D90 == 0) {
