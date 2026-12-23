@@ -18,18 +18,21 @@ extern f32 m2c_fbits;
 
 extern void *assetHeapFreeList;
 
-s32 func_8007E5A4(void) {
-    register s32 var_a0;
-    register void *var_a1;
+/**
+ * Counts the linked blocks in the asset heap free list and returns the number of blocks.
+ */
+s32 countAssetHeapBlocks(void) {
+    register s32 blockCount;
+    register void *block;
 
-    var_a1 = assetHeapFreeList;
-    var_a0 = 0;
-    if (var_a1 != NULL) {
+    block = assetHeapFreeList;
+    blockCount = 0;
+    if (block != NULL) {
         
         do {
-            var_a1 = (*(s32 **)((s8 *)var_a1 + 8));
-            var_a0 += 1;
-        } while (var_a1 != NULL);
+            block = (*(s32 **)((s8 *)block + 8));
+            blockCount += 1;
+        } while (block != NULL);
     }
-    return var_a0;
+    return blockCount;
 }

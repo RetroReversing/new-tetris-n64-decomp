@@ -18,7 +18,10 @@ extern f32 m2c_fbits;
 
 extern void *gCurrentTrail;
 
-void setActiveTrailPieceCount(u16 arg0) {
-    M2C_FIELD(gCurrentTrail, s16 *, 2) = arg0;
+/**
+ * Stores the piece count in the active trail state and sets its active flag.
+ */
+void setActiveTrailPieceCount(u16 pieceCount) {
+    M2C_FIELD(gCurrentTrail, s16 *, 2) = pieceCount;
     M2C_FIELD(gCurrentTrail, u8 *, 0) = (u8) (M2C_FIELD(gCurrentTrail, u8 *, 0) | 1);
 }
