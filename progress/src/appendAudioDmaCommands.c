@@ -1,18 +1,22 @@
 typedef s32 (*S_8008DD18_cb)(s32, s32, s32);
 
-void *appendAudioDmaCommands(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *arg4) {
+/**
+ * Appends audio DMA commands for a transfer, splitting it at the configured buffer boundary and
+ * updating the stream cursors.
+ */
+void *appendAudioDmaCommands(void *dmaState, s16 *commandOffset, s32 transferLength, s32 arg3, void *commandBuffer) {
     u8 *sp4C;
     s32 sp48, sp44, sp40, sp3C, sp38, sp34, sp30, sp2C;
     s32 unusedA, unusedB;
     void *sp28, *sp24, *sp20, *sp1C, *sp18, *sp14, *sp10, *spC, *sp8, *sp4;
 
-    sp4C = (u8 *)arg4;
-    sp28 = arg0;
-    sp24 = arg0;
-    if (arg2 == 0) return sp4C;
-    if (arg0 == NULL || arg1 == NULL || arg2 == 0 || arg4 == NULL) return sp4C;
+    sp4C = (u8 *)commandBuffer;
+    sp28 = dmaState;
+    sp24 = dmaState;
+    if (transferLength == 0) return sp4C;
+    if (dmaState == NULL || commandOffset == NULL || transferLength == 0 || commandBuffer == NULL) return sp4C;
 
-    if (((u32)((*(s32 *)((s8 *)sp28 + 0x38)) + arg2) > (*(u32 *)((s8 *)sp28 + 0x20))) &&
+    if (((u32)((*(s32 *)((s8 *)sp28 + 0x38)) + transferLength) > (*(u32 *)((s8 *)sp28 + 0x20))) &&
         ((*(s32 *)((s8 *)sp28 + 0x24)) != 0)) {
         sp30 = (*(u32 *)((s8 *)sp28 + 0x20)) - (*(s32 *)((s8 *)sp28 + 0x38));
         sp48 = sp30 * 2;
@@ -23,7 +27,7 @@ void *appendAudioDmaCommands(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *ar
             sp48 = sp48 + sp40;
             sp20 = sp4C;
             sp4C += 8;
-            *(s32 *)((s8 *)sp20 + 0) = (s32)((*arg1 & 0xFFFF) | 0x08000000);
+            *(s32 *)((s8 *)sp20 + 0) = (s32)((*commandOffset & 0xFFFF) | 0x08000000);
             *(s32 *)((s8 *)sp20 + 4) = (s32)(((sp48 - (sp48 & 7)) + 8) & 0xFFFF);
             sp1C = sp4C;
             sp4C += 8;
@@ -32,19 +36,19 @@ void *appendAudioDmaCommands(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *ar
         } else {
             sp40 = 0;
         }
-        *arg1 += sp40;
+        *commandOffset += sp40;
         *(s32 *)((s8 *)sp28 + 0x44) = (*(s32 *)((s8 *)sp28 + 0x1C)) + (*(s32 **)((s8 *)sp28 + 0x28))[0];
         *(s32 *)((s8 *)sp28 + 0x38) = *(s32 *)((s8 *)sp28 + 0x1C);
-        sp2C = (s32)*arg1;
-        if (arg2 > sp30) {
+        sp2C = (s32)*commandOffset;
+        if (transferLength > sp30) {
             do {
                 sp2C += sp30 * 2;
-                arg2 -= sp30;
+                transferLength -= sp30;
                 if (((*(s32 *)((s8 *)sp28 + 0x24)) != -1) && ((*(s32 *)((s8 *)sp28 + 0x24)) != 0)) {
                     *(s32 *)((s8 *)sp28 + 0x24) = (*(s32 *)((s8 *)sp28 + 0x24)) - 1;
                 }
-                if ((u32)arg2 < (u32)((*(u32 *)((s8 *)sp28 + 0x20)) - (*(s32 *)((s8 *)sp28 + 0x1C)))) {
-                    sp30 = arg2;
+                if ((u32)transferLength < (u32)((*(u32 *)((s8 *)sp28 + 0x20)) - (*(s32 *)((s8 *)sp28 + 0x1C)))) {
+                    sp30 = transferLength;
                 } else {
                     sp30 = (*(u32 *)((s8 *)sp28 + 0x20)) - (*(s32 *)((s8 *)sp28 + 0x1C));
                 }
@@ -72,18 +76,18 @@ void *appendAudioDmaCommands(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *ar
                     *(s32 *)((s8 *)sp10 + 0) = (s32)(((sp2C + sp40 + sp3C) & 0xFFFFFF) | 0x0A000000);
                     *(s32 *)((s8 *)sp10 + 4) = (s32)(((sp2C & 0xFFFF) << 0x10) | ((sp30 * 2) & 0xFFFF));
                 }
-            } while (arg2 > sp30);
+            } while (transferLength > sp30);
         }
-        *(s32 *)((s8 *)sp28 + 0x38) = (*(s32 *)((s8 *)sp28 + 0x38)) + arg2;
-        *(s32 *)((s8 *)sp28 + 0x44) = (*(s32 *)((s8 *)sp28 + 0x44)) + arg2;
+        *(s32 *)((s8 *)sp28 + 0x38) = (*(s32 *)((s8 *)sp28 + 0x38)) + transferLength;
+        *(s32 *)((s8 *)sp28 + 0x44) = (*(s32 *)((s8 *)sp28 + 0x44)) + transferLength;
         return sp4C;
     }
-    sp48 = arg2 * 2;
+    sp48 = transferLength * 2;
     sp38 = ((*(s32 *)((s8 *)sp28 + 0x44)) + sp48) - ((*(s32 **)((s8 *)sp28 + 0x28))[1] + (*(s32 **)((s8 *)sp28 + 0x28))[0]);
     if (sp38 < 0) sp38 = 0;
     if (sp38 > sp48) sp38 = sp48;
     if (sp38 < sp48) {
-        if (arg2 > 0) {
+        if (transferLength > 0) {
             sp48 = sp48 - sp38;
             sp44 = ((S_8008DD18_cb)(*(s32 (**)(s32, s32, s32))((s8 *)sp28 + 0x30)))(
                        *(s32 *)((s8 *)sp28 + 0x44), sp48 >> 1, *(s32 *)((s8 *)sp28 + 0x34));
@@ -91,7 +95,7 @@ void *appendAudioDmaCommands(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *ar
             sp48 = sp48 + sp40;
             spC = sp4C;
             sp4C += 8;
-            *(s32 *)((s8 *)spC + 0) = (s32)((*arg1 & 0xFFFF) | 0x08000000);
+            *(s32 *)((s8 *)spC + 0) = (s32)((*commandOffset & 0xFFFF) | 0x08000000);
             *(s32 *)((s8 *)spC + 4) = (s32)(((sp48 - (sp48 & 7)) + 8) & 0xFFFF);
             sp8 = sp4C;
             sp4C += 8;
@@ -100,18 +104,18 @@ void *appendAudioDmaCommands(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *ar
         } else {
             sp40 = 0;
         }
-        *arg1 += sp40;
-        *(s32 *)((s8 *)sp28 + 0x38) = (*(s32 *)((s8 *)sp28 + 0x38)) + arg2;
-        *(s32 *)((s8 *)sp28 + 0x44) = (*(s32 *)((s8 *)sp28 + 0x44)) + arg2;
+        *commandOffset += sp40;
+        *(s32 *)((s8 *)sp28 + 0x38) = (*(s32 *)((s8 *)sp28 + 0x38)) + transferLength;
+        *(s32 *)((s8 *)sp28 + 0x44) = (*(s32 *)((s8 *)sp28 + 0x44)) + transferLength;
     } else {
-        *(s32 *)((s8 *)sp28 + 0x44) = (*(s32 *)((s8 *)sp28 + 0x44)) + arg2;
+        *(s32 *)((s8 *)sp28 + 0x44) = (*(s32 *)((s8 *)sp28 + 0x44)) + transferLength;
     }
     if (sp38 != 0) {
-        sp34 = (arg2 * 2) - sp38;
+        sp34 = (transferLength * 2) - sp38;
         if (sp34 < 0) sp34 = 0;
         sp4 = sp4C;
         sp4C += 8;
-        *(s32 *)((s8 *)sp4 + 0) = (s32)(((*arg1 + sp34) & 0xFFFFFF) | 0x02000000);
+        *(s32 *)((s8 *)sp4 + 0) = (s32)(((*commandOffset + sp34) & 0xFFFFFF) | 0x02000000);
         *(s32 *)((s8 *)sp4 + 4) = sp38;
     }
     return sp4C;

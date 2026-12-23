@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798005716.877351,
- "revision": 14674,
+ "saved_at": 1798005749.5898,
+ "revision": 14678,
  "title": "NEW TETRIS",
  "platform": "n64",
  "game": {
@@ -793,7 +793,7 @@
   },
   "474400:2148194976": {
    "vram": 2148194976,
-   "function": "func_800ADAA0",
+   "function": "setActorTargetPosition",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -4043,7 +4043,7 @@
   },
   "541152:2148261728": {
    "vram": 2148261728,
-   "function": "func_800BDF60",
+   "function": "formatPrintfConversion",
    "toolchain": "ido-5.3",
    "flags": [
     "-O3",
@@ -4110,21 +4110,6 @@
     "-Xcpluscomm",
     "-Wab,-r4300_mul"
    ]
-  },
-  "471968:2148192544": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O1",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "freeVersusWonderSceneAllocation",
-   "vram": 2148192544
   }
  },
  "instructions": "",
@@ -4628,8 +4613,7 @@
   "local_source_12884903459": "common_local_source_12884903459.h",
   "local_source_12884903461": "common_local_source_12884903461.h",
   "local_source_12884903467": "common_local_source_12884903467.h",
-  "local_source_12884903468": "common_local_source_12884903468.h",
-  "main": "common_main.h"
+  "local_source_12884903468": "common_local_source_12884903468.h"
  },
  "functions": {
   "initializeControllerQueues": {
@@ -4912,11 +4896,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
   },
-  "func_80040930": {
+  "scoreAiPiecePlacement": {
    "vram": 2147748144,
    "matched_by": "manual-07dbf91b9b1543f0",
-   "readable": false,
-   "build": "src/main/func_80040930.c"
+   "readable": true
   },
   "buildAiDisplayPlacements": {
    "vram": 2147749788,
@@ -9527,7 +9510,7 @@
   "appendAudioDmaCommands": {
    "vram": 2148064536,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "configureAudioCommandList": {
    "vram": 2148066152,
@@ -9812,11 +9795,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
   },
-  "func_800A2148": {
+  "drawNameEntryInstructions": {
    "vram": 2148147528,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false,
-   "build": "src/main/func_800A2148.c"
+   "readable": true
   },
   "drawSelectedScoreScreen": {
    "vram": 2148149180,
@@ -11024,11 +11006,10 @@
    "readable": false,
    "build": "src/main/func_800ADA98.c"
   },
-  "func_800ADAA0": {
+  "setActorTargetPosition": {
    "vram": 2148194976,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800ADAA0.c"
+   "readable": true
   },
   "func_800ADAC0": {
    "vram": 2148195008,
@@ -11628,11 +11609,10 @@
    "matched_by": "manual-86eb091165dd4ad0",
    "readable": true
   },
-  "func_800BDF60": {
+  "formatPrintfConversion": {
    "vram": 2148261728,
    "matched_by": "manual-7c51cc40946e4c32",
-   "readable": false,
-   "build": "src/main/func_800BDF60.c"
+   "readable": false
   },
   "func_800BF160": {
    "vram": 2148266336,
@@ -12233,7 +12213,7 @@
   "transferPiDma": "local_source_12884903377",
   "repairControllerPakId": "local_source_12884903394",
   "buildPakInodeCacheMap": "local_source_12884903400",
-  "func_800BDF60": "local_source_12884903406",
+  "formatPrintfConversion": "local_source_12884903406",
   "startPiDmaTransfer": "local_source_12884903432",
   "applyVideoInterfaceMode": "local_source_12884903435",
   "decodeAdpcmFrames": "local_source_12884903451",
@@ -12574,7 +12554,7 @@
    "status": "open"
   },
   {
-   "name": "func_80040930",
+   "name": "scoreAiPiecePlacement",
    "vram": 2147748144,
    "size": 1644,
    "status": "open"
@@ -18370,7 +18350,7 @@
    "status": "open"
   },
   {
-   "name": "func_800A2148",
+   "name": "drawNameEntryInstructions",
    "vram": 2148147528,
    "size": 1652,
    "status": "open"
@@ -19828,7 +19808,7 @@
    "status": "open"
   },
   {
-   "name": "func_800ADAA0",
+   "name": "setActorTargetPosition",
    "vram": 2148194976,
    "size": 32,
    "status": "open"
@@ -21346,7 +21326,7 @@
    "status": "asm"
   },
   {
-   "name": "func_800BDF60",
+   "name": "formatPrintfConversion",
    "vram": 2148261728,
    "size": 1648,
    "status": "open"
@@ -22089,6 +22069,12 @@
    "name": "hasPieceOpeningAtOffset",
    "address": 2147748016,
    "size": 120,
+   "kind": "func"
+  },
+  {
+   "name": "scoreAiPiecePlacement",
+   "address": 2147748144,
+   "size": 1644,
    "kind": "func"
   },
   {
@@ -27252,6 +27238,12 @@
    "kind": "func"
   },
   {
+   "name": "drawNameEntryInstructions",
+   "address": 2148147528,
+   "size": 1652,
+   "kind": "func"
+  },
+  {
    "name": "drawSelectedScoreScreen",
    "address": 2148149180,
    "size": 176,
@@ -28305,6 +28297,12 @@
    "name": "emitMatrixTransform",
    "address": 2148194732,
    "size": 136,
+   "kind": "func"
+  },
+  {
+   "name": "setActorTargetPosition",
+   "address": 2148194976,
+   "size": 32,
    "kind": "func"
   },
   {
@@ -29703,6 +29701,12 @@
    "name": "__osGbpakSetBank",
    "address": 2148261520,
    "size": 208,
+   "kind": "func"
+  },
+  {
+   "name": "formatPrintfConversion",
+   "address": 2148261728,
+   "size": 1648,
    "kind": "func"
   },
   {
@@ -35289,7 +35293,7 @@
   },
   {
    "address": 2148409136,
-   "type": "s32",
+   "type": "s32 *",
    "source": "match"
   },
   {

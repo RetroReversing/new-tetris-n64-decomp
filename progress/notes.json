@@ -10007,7 +10007,7 @@
   "score_after": 39523
  },
  {
-  "function": "func_80040930",
+  "function": "scoreAiPiecePlacement",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 311 differing rows (206 register, 3 stack, 19 branch target, 51 operand, 2 reordered, 28 inserted, 2 deleted; advisory).\nTarget: \nCandidate: addiu $sp, $sp, -0x50\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n> T:  | C: addiu $sp, $sp, -0x50\ni T: addiu $sp, $sp, -0x40 | C: addiu $t6, $sp, 0x48\n  = sw $ra, 0x2c($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest score 377 at revision 867a7231c7140ae2bd5b (saved_best). KEY FIX: declare the four loop counters `var_s1..var_s4` as `register s32`, NOT u8. This removed all the extra `andi/move` truncation pairs (target emits a single `andi/or` per `(x+1)&0xFF`, which is the s32 style seen in matched func_80040784). Score dropped 4227 -> 377 in one patch. REMAINING: only frame allocation differs \u2014 target frame 0x40, locals sp[]@0x30 and sp34..37@0x34..0x37; candidate frame 0x50, locals@0x48..0x4f (three extra 8-byte spill slots). All 54 remaining diff rows are 47 stack + 2 register + 1 operand + 2 reordered + 2 deleted. FAILED approaches: (a) single `u8 sp[8]` array with outputs at sp[4..7] scored 11433 \u2014 IDO emits a base pointer `addiu $t6,$sp,0x48` and indexed `lbu $t2,5($t1)` instead of direct `lbu $t6,0x34($sp)`; original uses four separate u8 locals plus separate u8 sp[4], NOT one array. (b) plain (non-register) s32 vars = 13339; (c) register u32 = 1377; (d) changing var_s0 s8 or var_s5 s16 to s32 = 3623/6872; (e) return s32, branch orientation, assignment_at_use, statement_slide, explicit_loop_backedge all neutral/worse. NEXT STEP: find what creates the three dead 8-byte spill slots. Try `--` local-lifetime edits: moving the `u8 sp[4];` declaration and the four output locals to different positions relative to the register declarations, or changing the order of the `register` declarations. Also try `if (0 < 0xA)` rewritten as a real for/while loop (m2c artifact) \u2014 changing loop shape may drop a dead pseudo.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795980805.4458508,
@@ -10088,7 +10088,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:72bcb4ad8bcbeb2b364ef934e2385e80feb4a01a65688ba568bc706a88691a85"
  },
  {
-  "function": "func_800BDF60",
+  "function": "formatPrintfConversion",
   "text": "Private-ABI blocker: caller _Printf sets `$s0 = $sp+0xA0` (addiu at 0x800BE864, delay slot of `beqz $v0,.L800BE87C`) then `jal func_800BDF60` at 0x800BE8AC with `lbu $a1,0($s2)` in its delay slot. The helper uses `$s0` as the printf state pointer and never saves it: IDO whole-unit interprocedural register allocation. Target frame is 0x18; isolated typed draft (rev c5fcd6f1f081c90f264e, case-labeled m2c with u8* state local) scored 98692, 726 insns vs 412; historical unlabeled draft best 40540 (does not compile under ido-5.3: void* arithmetic). Jump table evidence: ROM jtbl_800E1694 has 55 words indexed by `char - 0x45`; first entry is 0x800BE2C8, our generated table's first entry was 0x800BE51C \u2014 case order must be rearranged if ever attempted.\n\nPrivate-ABI helper of _Printf: state pointer arrives in $s0 (caller sets `$s0=$sp+0xA0` at 0x800BE864 before `jal` at 0x800BE8AC) and the helper never saves $s0, so no isolated ordinary-C function can produce that prologue. See function note for jtbl_800E1694 case-order evidence. Historical best 40540 with unlabeled switch draft; typed case-labeled draft 98692. Needs caller+callee compiled as one unit (-O3) via Local source preparation, not more body permutations.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795983059.528811,
@@ -10097,7 +10097,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:aa5b65ac72709325156bac255b2bc488432f68cde8aa603968359bb86158f541"
  },
  {
-  "function": "func_800A2148",
+  "function": "drawNameEntryInstructions",
   "text": "Matched (score 0, revision 3e8691b2f754ac2b1a4a). The source uses a distinct D_ string symbol at EVERY call site (D_800E05AC..D_800E06D0, including duplicate \"PRESS \"/\"A \" texts), an unused char pad[0x50] to force the 0x90 frame with u16 sp3E/sp3C at 0x3E/0x3C, and `sp3C += func_80077D88(...)` for width measuring. Do not use string literals or a shared temp per branch.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795983263.2724218,
@@ -13355,7 +13355,7 @@
   "score_after": 68427
  },
  {
-  "function": "func_800BDF60",
+  "function": "formatPrintfConversion",
   "text": "Profile probe: this saved C scores 11467 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 98692 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796494105.771552,
@@ -13443,7 +13443,7 @@
   "score_after": 76285
  },
  {
-  "function": "func_800BDF60",
+  "function": "formatPrintfConversion",
   "text": "Profile probe: this saved C scores 11422 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 98192 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796504225.962498,
@@ -13459,7 +13459,7 @@
   "score_after": 30705
  },
  {
-  "function": "func_800BDF60",
+  "function": "formatPrintfConversion",
   "text": "Profile probe: this saved C scores 11422 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 98152 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796505908.297159,
@@ -13859,7 +13859,7 @@
   "score_after": 76285
  },
  {
-  "function": "func_800BDF60",
+  "function": "formatPrintfConversion",
   "text": "Profile probe: this saved C scores 11422 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 97692 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796606025.639195,
@@ -14067,7 +14067,7 @@
   "score_after": 19931
  },
  {
-  "function": "func_800BDF60",
+  "function": "formatPrintfConversion",
   "text": "Profile probe: this saved C scores 11422 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 89607 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796610326.019331,
@@ -14603,7 +14603,7 @@
   "score_after": 67227
  },
  {
-  "function": "func_800BDF60",
+  "function": "formatPrintfConversion",
   "text": "Profile probe: this saved C scores 10647 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 86842 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797254377.377984,
@@ -16145,7 +16145,7 @@
   "score_after": 67776
  },
  {
-  "function": "func_800BDF60",
+  "function": "formatPrintfConversion",
   "text": "Profile probe: this saved C scores 10012 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 83482 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1797301329.7609441,
@@ -16289,7 +16289,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bf40a436004e40d88d2a12da193d060b3db163dc9292a44c97cfb40c01dd39b7"
  },
  {
-  "function": "func_80040930",
+  "function": "scoreAiPiecePlacement",
   "text": "Best saved C (rev 367c821d9d2765a70a80) rechecked at score 363. Remaining mismatch is the stack frame: target frame is 0x40, candidate 0x50 (sw $ra at 0x2c, a0 spill at 0x40 in target). Tried shrinking the local `u8 sp[4]` to `u8 sp[1]`: score 1113, worse, frame still 0x50. Local-repair families tried (branch orientation, loop backedge, signedness, declaration order, narrowing, constant local): none beat 363. Next step: find which local set costs 16 bytes of frame (try removing the `u8 sp37/sp36/sp35/sp34` declarations in favour of a single array passed to func_80040784, which may match the target's 0x40 frame and the 0x34..0x37 slot layout).",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797301720.0368,
@@ -16358,7 +16358,7 @@
   "score_after": 31344
  },
  {
-  "function": "func_800BDF60",
+  "function": "formatPrintfConversion",
   "text": "Profile probe: this saved C scores 10012 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 42915 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797301868.474296,
@@ -16366,7 +16366,7 @@
   "score_after": 10012
  },
  {
-  "function": "func_800BDF60",
+  "function": "formatPrintfConversion",
   "text": "Not matched. The draft's out-buffer stores are byte-sized in the target (sb ..., not sh), so every `*(s16 *)(arg3+...)` store in the m2c draft should be `*(s8 *)`. Target frame is 0x18 (draft 0xc0): the state struct is reached through $s0, with fields used at 0x0/0x4 (64-bit value), 0x8 (end pointer), 0xc (out index), 0x14, 0x24 (precision), 0x2c (value), 0x30 (flags), 0x34 (size char). The 'arg' cursor lives at $a2 in the target. A stub with s32 locals scored 42915, worse than the draft's 10012 profile score, so don't use it. Next step: rewrite with s8 out stores and a state pointer kept in $s0, then compare the first 40 rows only.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797301872.897474,
@@ -17898,7 +17898,7 @@
   "score_after": 39523
  },
  {
-  "function": "func_800BDF60",
+  "function": "formatPrintfConversion",
   "text": "Not matched; releasing because a faithful match needs a full rebuild, which this session's low effort budget can't cover. Current candidate is a stub (78 of 412 target instructions); the clean first-arm rewrite also scored 41532. Target frame 0x18, $ra at 0x14, $s0 holds the state struct (fields: 0x0/0x4 64-bit value, 0x8 end pointer, 0xc out index, 0x14 length, 0x24 precision, 0x2c value, 0x30 flags, 0x34 size char). Out-buffer stores are byte-sized (sb). Missing: all switch arms except 0x63 (d/i, x/X/o/u, e/f/g, n, p, s, 0x64/0x69, 0x70), and the 0x34 size-char branches for l/h/L widths. Next step: rebuild the full switch from the m2c draft in the work packet, starting with the 0x34 size-char branches, before any register tuning.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797328498.767099,
@@ -17907,7 +17907,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:aa5b65ac72709325156bac255b2bc488432f68cde8aa603968359bb86158f541"
  },
  {
-  "function": "func_80040930",
+  "function": "scoreAiPiecePlacement",
   "text": "Best saved C (rev 367c821d9d2765a70a80, score 363). Remaining mismatch is stack frame: target 0x40, candidate 0x50. Tried sp[] size sweep (1,2,3,5,6,8,0x14), try_local_repairs branch_orientation, declaration-order permutations of the u8 locals, and padding locals (u32 pad, s32 pad[2], u8 pad[8]). Frame-changing variants were worse (1127 to 1173). Target layout: outgoing 0x00-0x0f, s0-s5 at 0x14-0x28, ra 0x2c, u8 locals at 0x34-0x37, incoming a0/a1 at 0x40/0x44. Next step: find what reserves the extra 16 bytes; try a different argument order for the func_80040784 call or pass a struct instead of four local addresses, and verify the frame before touching control flow.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797328544.775182,
@@ -19519,7 +19519,7 @@
   "score_after": 34239
  },
  {
-  "function": "func_80040930",
+  "function": "scoreAiPiecePlacement",
   "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this session; saved best 363 (rev 367c821d9d2765a70a80) left unchanged. The residual is the stack frame (target 0x40, ours 0x50), and local-array and declaration-order variants have all been worse. Next step: the target stores sp35 at 0x35($sp) and ours at 0x39($sp), so try declaring the sp[] array after the u8 locals in one block, or drop the sp[] array and use four separate u8 flags, then re-check the frame size before anything else.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797340199.408324,
@@ -19695,7 +19695,7 @@
   "score_after": 14565
  },
  {
-  "function": "func_800BDF60",
+  "function": "formatPrintfConversion",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted beyond reading the handoff this session: the saved candidate is a stub (78 of 412 target instructions), so no compile was run. This is a printf-style formatter (switch on the conversion char, va_list-like cursor `arg2` advanced with `(x + 3) & ~3) + 4` / `(x + 7) & ~7) + 8` for 8-byte args, state struct in $s0 with fields 0x0/0x4 (64-bit value), 0x8 (end ptr), 0xc (out index), 0x14 (length), 0x24 (precision), 0x2c (value), 0x30 (flags), 0x34 (size char)). Target frame 0x18 (draft 0xc0), out-buffer stores are byte-sized (sb) so `*(s8 *)` not `*(s16 *)`. Next step: rebuild the full switch from the target assembly (the 0x6E/0x70/0x73 cases and the shared sign/flags tail) before tuning registers; try the -O3 profile first (handoff measured 10012 under -O3 -mips2 vs 41532 under the function's own profile).",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797341781.038804,
@@ -19842,7 +19842,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:72bcb4ad8bcbeb2b364ef934e2385e80feb4a01a65688ba568bc706a88691a85"
  },
  {
-  "function": "func_800BDF60",
+  "function": "formatPrintfConversion",
   "text": "Not matched. Measured this session: the stub (rev 6e510977f65f233a3dc0) scores 41532 under the own profile, 78 of 412 target instructions. Target: frame 0x18, $ra at 0x14, a1 saved at 0x20, jump table on the conversion char (jtbl_800E1694), $s0 as the state struct (0x0/0x4 64-bit value, 0x8 end pointer, 0xc out index, 0x14 length, 0x24 precision, 0x2c value, 0x30 flags, 0x34 size char). The -O3 -mips2 profile gave 10012 on an earlier recorded variant; not re-measured here. Why it can't get closer now: the full printf-style switch (all conversion arms with 8-byte va_list alignment) must be rebuilt from the target assembly, and this session's three compiles only confirmed the stub's frame and call mismatch. Next step: under -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, keep the state struct as a local (s32 *st) and reproduce the switch on c with a jump table, arm by arm, starting from the 0x63/0x64/0x69 arm.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797383929.927205,
@@ -20498,7 +20498,7 @@
   "score_after": 27574
  },
  {
-  "function": "func_800BDF60",
+  "function": "formatPrintfConversion",
   "text": "Not matched; released without a match. Findings: (1) The target never writes $s0 but stores through it (sw ...,0xC($s0) etc.) and passes it on as a0 to func_800C1FA0/func_800C27B0, so the state struct arrives in $s0 from outside the C ABI; no plain C parameter reproduces that. The saved best and m2c drafts all treat it as an ordinary arg and emit a prologue that saves s0, which is a structural mismatch. (2) Signature implied by the body: varargs-style (a1 spilled to 0x20(sp) = caller arg save area; a2 is a va cursor pointer; a3 is the output buffer), switch on c-0x45 over 0x34 entries with jtbl_800E1694, cases from 0x45 to 0x78. (3) My one probe (a 49-insn stub with the state in a0) scored 39986, so it does not help. Next step: check whether the original is a hand-written or differently-entered routine (is there a caller that sets $s0 before jal?) before writing more C; if the caller is a C function that keeps the state in s0 and calls this as a helper, a not_c or boundary review may be the right verdict.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797386436.502415,
@@ -20872,7 +20872,7 @@
   "score_after": 89091
  },
  {
-  "function": "func_800BDF60",
+  "function": "formatPrintfConversion",
   "text": "[Released without compiling it once; notes not checked by a compile.] Haiku-5.5 session: try_compiler with ido-5.3 -O3 -mips2 on the 9517 C gave 39985, but that source is a stub (39 of 412 target instructions emitted). The target keeps its state struct in $s0 and does not write $s0 itself, so treat the struct as a pointer parameter with the fixed register. Next step: rewrite from the target assembly as a full printf-style switch (format-spec dispatch with jtbl_800E1694, va_list cursor in arg2, state fields at +0x0..+0x30, output at arg3[st->0xC]) before tuning registers.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797387415.995326,
@@ -21195,7 +21195,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eda8f426d1374ee23659df1e8dd9ba6757a70ce6e1ec50fc51bd76d9fb5324ef"
  },
  {
-  "function": "func_800BDF60",
+  "function": "formatPrintfConversion",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this session, so no score change. This is a printf-style format dispatcher (switch on the conversion character, with %c/%d/%x/%e/%s/%n arms that fetch varargs through a pointer and call func_800C1FA0 / func_800C27B0 for the number and float formatting). The state struct is kept in $s0 and is never written by the function, so it reaches the C body as an externally supplied pointer, which the saved drafts do not reproduce (they spill it as a normal argument). Next step: write the state as a named struct pointer parameter and check whether a register-pinned pointer local reproduces the $s0 use before tuning the switch layout.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797387926.432587,
@@ -24574,7 +24574,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
  },
  {
-  "function": "func_80040930",
+  "function": "scoreAiPiecePlacement",
   "text": "Saved best remains rev 1d178446d665b9b0ae49 (363). This session: compiled it (363, unchanged); try_local_repairs stack_padding/spill_normalization had no untried variants; moved sp[4] to the top of the u8 local block, which scored 707 (worse, rev a380418d67432369a480). Do not reuse that ordering. Frame is still 0x50 vs target 0x40, and the target puts sp35/sp34 at 0x35/0x34 with sp[] presumably in the 0x38 region. Next step: keep the 363 revision and try shrinking the frame by changing only the sp[4] array size to match the target's temp usage (e.g., sp[3] or sp[2] together with the u8 locals kept in the original order), checking with compile_patch for a frame of 0x40 before other edits.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797417292.688827,
@@ -24626,7 +24626,7 @@
   "score_after": 267
  },
  {
-  "function": "func_800BDF60",
+  "function": "formatPrintfConversion",
   "text": "Not matched. My stub rewrite (53 of 412 target insns, score 42991) was worse than saved best 39115; I did not rebuild the switch. Target is a printf-style dispatcher: state struct in $s0 (fields at 0,4,0xC count,0x10..0x20 zeroed, 0x24 prec, 0x2C value, 0x30 flags, 0x34 length-modifier), va_list in arg2 with 4/8-byte arg fetch, and per-conversion arms calling func_800C1FA0 (integer) / func_800C27B0 (float). Next step: start from the saved best (get_candidate base=saved_best) and first add the 0x26-range switch arms, one conversion class at a time, before tuning registers.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797417364.840189,
@@ -25281,7 +25281,7 @@
   "score_after": 39523
  },
  {
-  "function": "func_80040930",
+  "function": "scoreAiPiecePlacement",
   "text": "Stalled at 363 (rev 367c821d9d2765a70a80). This session: reversed u8 local order (sp37,sp36,sp35,sp34) gave 377 (rev 6a1be4146f4788faa07e); stack_padding local repairs had nothing untried. Frame is 0x50 vs target 0x40 and the u8 block shifts with each reorder, so local ordering alone is not closing the gap. Next step: work out what fills the extra 0x10 of frame (the sp[4] array or an outgoing-arg area) before more declaration-order trials.\nreversed u8 local declaration order; stack_padding local repairs\n377 (worse); no local repair left",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797418378.978802,
@@ -25351,7 +25351,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eb7e726528cced1e56be9ef087a00f3e8ba5b0e80668c1fe7090426fcd860878"
  },
  {
-  "function": "func_800BDF60",
+  "function": "formatPrintfConversion",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved candidate (score 39115) is a stub covering only 47 of 412 target instructions. I tried ido-5.3 -O3 -mips2 with a prologue/%c-arm stub: score 38542, still a stub. Target is a printf-style dispatcher with a jump table (jtbl_800E1694) over conversions 0x45..0x78 and default, plus va_arg fetches and calls to func_800C1FA0 (integer) and func_800C27B0 (float). Next step: rebuild the full body from the assembly (jump table arms first), then tune registers.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797418438.169686,
@@ -25929,7 +25929,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:012394bfd632ed1fbef1f6f7f01cace2497ff398cc51598567553bec06ba5caa"
  },
  {
-  "function": "func_80040930",
+  "function": "scoreAiPiecePlacement",
   "text": "Best stays 363 (rev 367c821d9d2765a70a80, 99.1%). Target wants the u8 block sp34..sp37 at 0x34..0x37 in a 0x40 frame (ra at 0x2c). Ours puts that block at 0x38..0x3b in a 0x50 frame, so the extra 0x10 sits above the locals. Tried this session, all worse: sp[4] moved to top of decls (707); sp[4] deleted (compile error, undeclared sp); sp[8] (1127; frame 0x58). Changing the sp array size only moves the frame, it does not reduce it. Next step: find what occupies the extra space above the locals (outgoing-arg area for the calls, or a saved-register count), not the local array size.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797419340.39907,
@@ -25999,7 +25999,7 @@
   "score_after": 27574
  },
  {
-  "function": "func_800BDF60",
+  "function": "formatPrintfConversion",
   "text": "Releasing early on purpose: the function needs a full rebuild of the 412-instruction switch and arm bodies, which is not reachable by tuning the 160-insn stub. Not matched. Target is a printf-style dispatcher: $s0 = state struct (0 hi-word, 4 lo, 8 ptr, 0xC out count, 0x10..0x20 zeroed, 0x24 precision, 0x2C value, 0x30 flags, 0x34 length modifier), arg2 = va_list cursor, arg3 = output buffer. Frame is 0x18 (sw $ra at 0x14, sw $a1 at 0x20), not the 0x38 in the m2c draft. My stub (160 of 412 insns) scored 51007, worse than saved best 39115. Next step: rebuild the full switch from the jump table (jtbl_800E1694) and the arm bodies (%d/%u/%x group 0x58/0x6F/0x75/0x78, float group 0x45/0x47/0x65-0x67, %n at 0x6E, %s at 0x73) before tuning registers.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797419434.011285,
@@ -27378,7 +27378,7 @@
   "score_after": 20292
  },
  {
-  "function": "func_800BDF60",
+  "function": "formatPrintfConversion",
   "text": "Profile probe: this saved C scores 9517 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 41532 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797385875.810264,
@@ -29860,7 +29860,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40e7298f1f9c8850d821dd78700d1f5510f7260504a59985830e42aec31c419c"
  },
  {
-  "function": "func_800BDF60",
+  "function": "formatPrintfConversion",
   "text": "Profile probe: this saved C scores 9517 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 39115 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797600095.551318,
@@ -29919,7 +29919,7 @@
   "score_after": 30705
  },
  {
-  "function": "func_800BDF60",
+  "function": "formatPrintfConversion",
   "text": "Not matchable as a standalone C function, as far as I can tell. The body reads $s0 as a state struct (stores to 0xC, 0x10..0x20, 0x24, 0x2C, 0x30, 0x34) but the prologue only saves $ra and $a1 (frame 0x18) and never sets $s0. _Printf (func at 0x800BE5..., entry jal at 2148264108) owns $s0 and calls this helper per conversion. Standalone IDO C would save s0 in its prologue, so the body cannot be reproduced without _Printf's register state. Evidence: get_boundary_evidence shows the entry is a real jal target and no incomplete end. Next step: decompile _Printf (2148263376, 1608 bytes) together with this helper as one unit, or check whether the project allows a split-entry approach. I did not compile any C for this claim beyond the stub.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797600410.301686,
@@ -29927,7 +29927,7 @@
   "score_after": 39115
  },
  {
-  "function": "func_800BDF60",
+  "function": "formatPrintfConversion",
   "text": "Compiled the standalone candidate (score 40027, saved best 39020). The candidate is a stub: 53 of the target's 412 instructions. The target body reads a state struct through $s0 (stores at 0xC, 0x10..0x20, 0x24, 0x2C, 0x30, 0x34) but its prologue (addiu $sp,-0x18; sw $a1,0x20($sp); sw $ra,0x14($sp)) never sets or saves $s0. This points to a caller-owned state pointer, so a standalone C function cannot reproduce the frame. Untested: the ido-5.3 -O3 -mips2 profile probe (score 9517); not run because the frame mismatch comes first. Next step: check whether the enclosing _Printf routine has an extent that includes this body, then re-examine the boundary before writing a full switch body.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797600448.511818,
@@ -30013,7 +30013,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:2f402580a3d79944c0aa919af07f960cf49fa02247399f9940824471a18a9698"
  },
  {
-  "function": "func_800BDF60",
+  "function": "formatPrintfConversion",
   "text": "Not matchable as standalone C under IDO. Verified via get_assembly/get_boundary_evidence: the prologue (addiu sp,-0x18; sw a1; sw ra) never sets or saves $s0, yet the body stores through $s0 at 0xC, 0x10..0x20, 0x24, 0x2C, 0x30, 0x34 (caller-owned state, passed from _Printf at 2148264108). Any C that uses $s0 as a local makes IDO add an s0 save/restore to the prologue, which the target lacks. Boundary looks clean (next symbol _Printf starts at 2148263376, this one ends at 2148263372). Next step: needs confirmation of the caller-side state convention; not tried.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797601397.2087529,
@@ -31856,7 +31856,7 @@
   "score_after": 8186
  },
  {
-  "function": "func_800BDF60",
+  "function": "formatPrintfConversion",
   "text": "Profile probe: this saved C scores 9517 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 39020 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797659734.259704,
@@ -32862,7 +32862,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:c662937d48331fd28f056746274534e91603659f89471775875fa8308171d594"
  },
  {
-  "function": "func_80040930",
+  "function": "scoreAiPiecePlacement",
   "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-5-5-3 (2026-12-19): claimed at saved best 363 (rev 367c821d9d2765a70a80), no compile run this session, so nothing new measured. Stall is the frame: target 0x40 with u8 block at 0x34..0x37, ours 0x50 with block at 0x38..0x3b. Previous agents already tried moving sp[4], sp[8], and reordering the u8 locals (377 worst-case recorded). Next step: check whether the extra 0x10 is an outgoing-argument area for the func_80040784 call (four pointer args), e.g. by making the call take &sp37 etc. through a single struct, before more reorder attempts.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797700907.841127,
@@ -35196,7 +35196,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8e888461af1a96e1783abd9d6f16c829f71c589bff454d1d9dcb768587b2bef1"
  },
  {
-  "function": "func_80040930",
+  "function": "scoreAiPiecePlacement",
   "text": "Not matched; saved best 363 (99.1%, rev 367c821d9d2765a70a80) kept. Tried this session: moving sp[4] to the top of the locals (compiled: 707, frame 0x50 vs target 0x40, u8 block at 0x30..0x33 vs target 0x34..0x37). Frame is the blocker: target 0x40 with the u8 block at sp34..sp37; ours always reserves 0x10 more above the scalars. Next step (untested): declare the sp[4] array inside a nested block around its uses so it does not reserve a separate 0x10 slot; do not repeat the top-of-locals move.\nsp[4] moved to top of locals\n707 (frame 0x50 vs 0x40); saved best 363 stays",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797708137.009185,
@@ -35564,7 +35564,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:19ae944b64a2ec6c74ae07bc68fc270db9900944494d926f1800140376d8635c"
  },
  {
-  "function": "func_80040930",
+  "function": "scoreAiPiecePlacement",
   "text": "(claude-haiku-5-5-3) Not matched. Saved best 363 (99.1%, revision 367c821d9d2765a70a80) re-measured this session: the code body matches; only the stack layout differs. Frame is 0x50 against the target's 0x40, so the four u8 scalars (sp34..sp37) sit at 0x38..0x3b instead of 0x34..0x37, and the sp[4] array is shifted the same way. Register and control-flow rows are all stack-offset rows. Next step: find which local adds the extra 0x10 (candidates: the `sp[4]` array being 16-byte aligned, or one more spill word); try removing the array by using the four scalars directly, or shrinking sp[4] to a s32 with byte access, then check frame size first.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797709165.418881,
@@ -37223,7 +37223,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40e7298f1f9c8850d821dd78700d1f5510f7260504a59985830e42aec31c419c"
  },
  {
-  "function": "func_800BDF60",
+  "function": "formatPrintfConversion",
   "text": "Profile probe: this saved C scores 9517 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 38875 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797744745.434007,
@@ -39216,7 +39216,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:012394bfd632ed1fbef1f6f7f01cace2497ff398cc51598567553bec06ba5caa"
  },
  {
-  "function": "func_80040930",
+  "function": "scoreAiPiecePlacement",
   "text": "Not matched. Saved best 363 (rev 367c821d9d2765a70a80) matches the code body; the only difference is the frame: ours is 0x50, target 0x40, and the target's scalars are direct stack slots at sp+0x34..0x37 (addiu a2/a0/a1 = sp+0x35/0x37/0x36). Tried this session: array-first declaration (707, frame still 0x50); sp[] sizes 1,2,3,5,6,8 (frame still 0x50; sizes 1,2 worse); local repairs (branch_orientation, compare_sides, narrowing, register byte counter, loop_table, guarded_do_for: none beat 363); a single blk[4] array with #define aliases (10568, worse; the target uses separate sp+off slots, not an array). Next step: the frame is the blocker, so check whether the extra 0x10 comes from the sp[] array's alignment at the 0x30..0x3b area, e.g. by declaring sp[] as a separate u8 pair or by moving it to a nested block so its slots don't extend the frame.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797771529.867015,
@@ -40474,7 +40474,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bf40a436004e40d88d2a12da193d060b3db163dc9292a44c97cfb40c01dd39b7"
  },
  {
-  "function": "func_80040930",
+  "function": "scoreAiPiecePlacement",
   "text": "Not matched; releasing. Saved best remains revision 367c821d9d2765a70a80 (score 363): the code body matches, and only the stack layout differs. Frame 0x50 vs target 0x40; target scalars sit at sp+0x34..0x37 and ours at 0x38..0x3b.\n\nTried this session: moving the sp[4] array first and the scalars after it (score 707, frame still 0x50, scalars now at 0x30..0x33). Previous agents also tried sp[] sizes 1,2,3,5,6,8 (frame still 0x50). Both results rule out a declaration-order or array-size fix.\n\nObservation: the four-argument call to func_80040784 needs 16 bytes of outgoing arg space in O32. That may be the extra 0x10 in the frame. Check whether the target's frame reserves it by declaring the four u8 locals so they sit above it.\n\nNext step: test whether a dummy 4-arg call of a different shape (or passing fewer address-taken locals) changes the frame, before any register rows.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797777041.719852,
@@ -40769,7 +40769,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:012394bfd632ed1fbef1f6f7f01cace2497ff398cc51598567553bec06ba5caa"
  },
  {
-  "function": "func_80040930",
+  "function": "scoreAiPiecePlacement",
   "text": "Cannot get closer in this session: the body matches and the only difference is the stack frame (ours -0x50 with scalars at sp+0x38..0x3b; target -0x40 with scalars at sp+0x34..0x37, ra at 0x2c). Saved best 363 (rev 367c821d9d2765a70a80, 99.1%) is kept. Prior attempts: array-first declaration (707), sp[] sizes 1,2,3,5,6,8 (frame stays 0x50), 26 local-repair trials (best 363). Next step: find what adds the extra 0x10 frame bytes (an extra local, or a dummy call argument) before touching registers.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797777998.776756,
@@ -42657,7 +42657,7 @@
   "score_after": 32520
  },
  {
-  "function": "func_80040930",
+  "function": "scoreAiPiecePlacement",
   "text": "Not matched. Saved best rev 367c821d9d2765a70a80 (score 363): body matches, only the stack frame differs (ours -0x50 with scalars at sp+0x38..0x3b; target -0x40 with scalars at sp+0x34..0x37, ra at 0x2c). This session: 2 compiles. Adding a pad local (s32 pad_a) made it worse (1127, frame -0x58), so the excess is not padding; the target frame is smaller, so something in ours is extra. Earlier sessions: 26 local-repair trials and 23 patches, best 363; sp[] sizes 1,2,3,5,6,8 all leave the frame at 0x50. Next step: start from the saved best and find which of the 4 address-taken scalars or the sp[] array is larger than in the target (e.g. try sp[] declared as the arg-pointer shape of func_80040784 with fewer address-taken locals), before any register rows.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797881236.732344,
@@ -44553,7 +44553,7 @@
   "score_after": 32520
  },
  {
-  "function": "func_80040930",
+  "function": "scoreAiPiecePlacement",
   "text": "Not matched. Saved best rev 367c821d9d2765a70a80 (score 363): body matches, only the stack frame differs (ours -0x50, scalars sp34..sp37 at sp+0x38..0x3b; target -0x40, scalars at sp+0x34..0x37, sw $a0 at 0x40). Tried this session: sp[8] -> score 1127 (frame -0x58); sp[1] -> score 1113 (frame -0x50, scalars still at 0x38). Array size only moves the frame in steps, so the extra 0x10 is not the u8 array. Earlier sessions: pad local made it 1127; 26 local repairs and 23 patches left 363.\nNext step: try changing the type of sp34..sp37 (e.g. declaring them as s32 or as one u32 packed local) so the four scalars sit at the target's 0x34..0x37, then re-check the frame before register rows.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797893289.322661,
@@ -44914,7 +44914,7 @@
   "score_after": 32520
  },
  {
-  "function": "func_80040930",
+  "function": "scoreAiPiecePlacement",
   "text": "Not matched. Saved best remains rev 367c821d9d2765a70a80 (score 363): body matches; only the stack frame differs (ours 0x50, target 0x40; target scalars sp34..37 at sp+0x34..0x37, ours at 0x38..0x3b).\nTried this session: (1) sp34..37 as s32 -> 7694 (worse, the lbu/sb byte ops disappear). (2) moving the u8 sp[4] array declaration before the u8 scalars -> 1127 (rev f35e04a1092b24f04106): every remaining row is a stack-offset row (frame 0x50, scalars at 0x48..0x4b), the body is otherwise identical. Lower score is better, so 363 stays best.\nNext step: the target keeps the 0x40 outgoing-arg area at the top of the frame and places the byte locals below it. Try compiler_experiments on the frame size (or a size-8 array variant) before any register rows.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797894644.296963,
@@ -48754,7 +48754,7 @@
   "score_after": 15613
  },
  {
-  "function": "func_800BDF60",
+  "function": "formatPrintfConversion",
   "text": "Profile probe: this saved C scores 9107 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), 38875 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
   "created_at": 1797943986.6896582,
