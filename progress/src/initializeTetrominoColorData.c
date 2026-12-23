@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80075DBC(M2C_UNK *);                   /* extern */
+M2C_UNK shiftTetrominoColorNibbles(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_800D0690;
 extern M2C_UNK D_800D06B0;
 extern M2C_UNK D_800D06D0;
@@ -36,17 +36,17 @@ extern M2C_UNK D_800D0810;
  * left by four bits.
  */
 void initializeTetrominoColorData(void) {
-    func_80075DBC(&D_800D0690);
-    func_80075DBC(&D_800D06B0);
-    func_80075DBC(&D_800D06F0);
-    func_80075DBC(&D_800D06D0);
-    func_80075DBC(&D_800D0710);
-    func_80075DBC(&D_800D0730);
-    func_80075DBC(&D_800D0750);
-    func_80075DBC(&D_800D0770);
-    func_80075DBC(&D_800D0790);
-    func_80075DBC(&D_800D07F0);
-    func_80075DBC(&D_800D0810);
-    func_80075DBC(&D_800D07B0);
-    func_80075DBC(&D_800D07D0);
+    shiftTetrominoColorNibbles(&D_800D0690);
+    shiftTetrominoColorNibbles(&D_800D06B0);
+    shiftTetrominoColorNibbles(&D_800D06F0);
+    shiftTetrominoColorNibbles(&D_800D06D0);
+    shiftTetrominoColorNibbles(&D_800D0710);
+    shiftTetrominoColorNibbles(&D_800D0730);
+    shiftTetrominoColorNibbles(&D_800D0750);
+    shiftTetrominoColorNibbles(&D_800D0770);
+    shiftTetrominoColorNibbles(&D_800D0790);
+    shiftTetrominoColorNibbles(&D_800D07F0);
+    shiftTetrominoColorNibbles(&D_800D0810);
+    shiftTetrominoColorNibbles(&D_800D07B0);
+    shiftTetrominoColorNibbles(&D_800D07D0);
 }

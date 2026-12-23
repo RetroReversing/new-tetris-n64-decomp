@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 void advanceWonderPieceCountdown(void *);
-void func_8006A9BC(void *);
+void updateWonderPieceCounter(void *);
 M2C_UNK findNextClearingRow(u8 *);
 M2C_UNK createBoardMultisquares(u8 *);
 extern u8 *gWonderPieceState;
@@ -31,7 +31,7 @@ u8 updateWonderPieceTransition(void) {
         case 1: findNextClearingRow(wonderState); break;
         case 2: advanceWonderPieceCountdown(wonderState); break;
         case 3: createBoardMultisquares(wonderState); break;
-        case 4: func_8006A9BC(wonderState); break;
+        case 4: updateWonderPieceCounter(wonderState); break;
     }
     return wonderState[1];
 }

@@ -18,7 +18,11 @@ extern f32 m2c_fbits;
 
 M2C_UNK freeHeapBlock(s32);                         /* extern */
 
-void func_800756A8(s32 *arg0) {
-    freeHeapBlock(*arg0);
-    *arg0 = 0;
+/**
+ * Releases the heap allocation referenced by the caller's handle, then clears the handle to prevent
+ * reuse.
+ */
+void freeAndClearHeapBlock(s32 *allocationHandle) {
+    freeHeapBlock(*allocationHandle);
+    *allocationHandle = 0;
 }
