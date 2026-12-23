@@ -5,7 +5,7 @@ typedef s32 M2C_UNK;
 #endif
 
 void * playPieceMoveSound(s32, s32, u8); /* matched callee */
-void func_8009DDF4(s32); /* matched callee */
+void resetMenuEntryBlockTransforms(s32); /* matched callee */
 s32 chooseRandomPieceVariant(s32, s32); /* matched callee */
 extern s32 wonderPauseMenuSoundBank;
 extern s32 D_800D3D20;
@@ -30,7 +30,7 @@ s32 updateMenuEntrySelection(void *menuState, s32 selectedEntryIndex, s32 *previ
         return selectedEntryIndex;
     }
     if ((*(s32 *)((s8 *)menuState + 0x114)) == 0) {
-        func_8009DDF4((s32) menuState);
+        resetMenuEntryBlockTransforms((s32) menuState);
         if (D_800D3D20 != 0) {
             D_800D3D20 = 0;
         }

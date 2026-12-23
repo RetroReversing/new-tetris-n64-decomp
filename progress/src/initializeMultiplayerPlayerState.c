@@ -17,9 +17,13 @@ extern f32 m2c_fbits;
 #endif
 
 void resetMultiplayerPlayerSubstate(void *); /* matched callee */
-void initializeMultiplayerPlayerState(u8 *arg0) {
-    resetMultiplayerPlayerSubstate(arg0 + 0x62);
-    M2C_FIELD(arg0, s8 *, 0) = 8;
-    M2C_FIELD(arg0, s8 *, 1) = 0;
-    M2C_FIELD(arg0, s8 *, 2) = 0;
+/**
+ * Initializes the multiplayer player's embedded state by resetting its substate and setting the
+ * initial status fields.
+ */
+void initializeMultiplayerPlayerState(u8 *player) {
+    resetMultiplayerPlayerSubstate(player + 0x62);
+    M2C_FIELD(player, s8 *, 0) = 8;
+    M2C_FIELD(player, s8 *, 1) = 0;
+    M2C_FIELD(player, s8 *, 2) = 0;
 }

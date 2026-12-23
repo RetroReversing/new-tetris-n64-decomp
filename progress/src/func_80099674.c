@@ -27,7 +27,7 @@ s32 selectNextMenuEntry(MenuState *, s32, s32 *);
 s32 updateMenuEntrySelection(MenuState *, s32, s32 *);
 s32 resetMenuTextOnSelection(MenuState *);
 s32 func_80091D60(void *, MenuState *, s32, f32);
-s32 func_8009DDF4(MenuState *);
+s32 resetMenuEntryBlockTransforms(MenuState *);
 s32 getGameUpdateDelta(void);
 extern u8 gWonderViewerConfig;
 extern s32 D_800CFD50;
@@ -566,7 +566,7 @@ void func_80099674(MenuState *arg0) {
                 }
                 if (D_800D3E34 == 0 && (wonderPauseMenuTextBuffers[0].pressed & 0x8000)) {
                     D_800D3E2C = 0.0f;
-                    func_8009DDF4(arg0);
+                    resetMenuEntryBlockTransforms(arg0);
                     if (D_800D3D20) {
                         D_800D3D20 = 0;
                     }

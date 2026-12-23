@@ -6,7 +6,7 @@ void resetAudioPlayerVoices(u8 *audioPlayer) {
     u32 voiceIndex;
     voiceIndex = 0;
     sendGraphicsStopMessageAndWait(audioPlayer);
-    func_8008A7C0();
+    initializeAudioVoiceSlots();
     for (voiceIndex = 0; voiceIndex < *(u32 *)(audioPlayer + 0x8C); voiceIndex++) {
         u8 *voice = *(u8 **)(audioPlayer + 0x1C) + voiceIndex * 0x2C;
         u32 dummy[2];

@@ -1,6 +1,6 @@
 s32 playPieceMoveSound();
 extern char D_80128DE8[];
-extern char D_80128DF2[];
+extern char audioVoiceSlots[];
 /**
  * Decrements the timer for each active piece move event. When a timer reaches zero, it plays the
  * queued sound and marks the event slot as free.
@@ -16,7 +16,7 @@ void updateTimedPieceMoveEvents(void)
       if ((*((s16 *) (((s8 *) ((slotIndex * 0xC) + D_80128DE8)) + 0xA))) <= 0)
       {
         playPieceMoveSound(*((s32 *) (((s8 *) ((slotIndex * 0xC) + D_80128DE8)) + 0)), *((s32 *) (((s8 *) ((slotIndex * 0xC) + D_80128DE8)) + 4)), *((u8 *) (((s8 *) ((slotIndex * 0xC) + D_80128DE8)) + 8)));
-        *((u16 *) (D_80128DF2 + (slotIndex * 0xC))) = 0x7D00;
+        *((u16 *) (audioVoiceSlots + (slotIndex * 0xC))) = 0x7D00;
       }
     }
   }
