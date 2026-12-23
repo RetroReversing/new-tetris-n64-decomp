@@ -145,5 +145,5 @@ typedef struct S_func_8006BA24_arg0 {
     /* 0x13 */ s8 unk_13;
 } S_func_8006BA24_arg0;
 
-extern s32 *gSidewaysPiecePreviewAllocation;
+extern s32 *sidewaysPiecePreviewAllocation;
 

@@ -1,4 +1,4 @@
-extern s32 *gSidewaysPiecePreviewAllocation;
+extern s32 *sidewaysPiecePreviewAllocation;
 void copyPieceCell(void *, void *);
 
 /**
@@ -7,9 +7,9 @@ void copyPieceCell(void *, void *);
  */
 void copySidewaysPiecePreviewRows(s32 destinationColumnOffset) {
     register s32 previewRow;
-    if (gSidewaysPiecePreviewAllocation != NULL) {
+    if (sidewaysPiecePreviewAllocation != NULL) {
         for (previewRow = 0; previewRow < 3; previewRow = (u8)(previewRow + 1)) {
-            copyPieceCell((previewRow * 3) + destinationColumnOffset, *gSidewaysPiecePreviewAllocation + (previewRow * 8) + 2);
+            copyPieceCell((previewRow * 3) + destinationColumnOffset, *sidewaysPiecePreviewAllocation + (previewRow * 8) + 2);
         }
     }
 }

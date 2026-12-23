@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK *allocateScrollerAssetBuffer(M2C_UNK);                    /* extern */
-extern M2C_UNK *gSidewaysPiecePreviewAllocation;
+extern M2C_UNK *sidewaysPiecePreviewAllocation;
 
 /**
  * Allocates the small holder for the sideways piece preview and, when that succeeds, allocates its
@@ -25,8 +25,8 @@ extern M2C_UNK *gSidewaysPiecePreviewAllocation;
  * code.
  */
 void initializeSidewaysPiecePreview(void) {
-    gSidewaysPiecePreviewAllocation = allocateScrollerAssetBuffer(4);
-    if (gSidewaysPiecePreviewAllocation != NULL) {
-        *gSidewaysPiecePreviewAllocation = allocateScrollerAssetBuffer(0x640);
+    sidewaysPiecePreviewAllocation = allocateScrollerAssetBuffer(4);
+    if (sidewaysPiecePreviewAllocation != NULL) {
+        *sidewaysPiecePreviewAllocation = allocateScrollerAssetBuffer(0x640);
     }
 }

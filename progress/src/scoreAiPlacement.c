@@ -15,7 +15,7 @@ typedef struct { AiTri c[200]; } AiGrid;
 typedef struct { AiTri c[20][10]; } AiGrid2;
 typedef struct { u8 x, y, z; } AiPos;
 extern AiTri *gBoardCells;
-extern s32 *gSidewaysPiecePreviewAllocation;
+extern s32 *sidewaysPiecePreviewAllocation;
 /**
  * Evaluates candidate AI piece placements against the board, scores the valid positions and appends
  * them to the score list. It returns early with a maximum-score entry when a placement completes the
@@ -63,7 +63,7 @@ s32 scoreAiPlacement(AiPiece *arg0, u8 arg1, u8 *arg2, u8 arg3, u8 arg4)
       {
         if (sp58 == 4)
         {
-          temp_s5 = (u8 *) &((AiScore *) *gSidewaysPiecePreviewAllocation)[var_s0];
+          temp_s5 = (u8 *) &((AiScore *) *sidewaysPiecePreviewAllocation)[var_s0];
           *(temp_s5 + 2) = sp5B;
           *(temp_s5 + 3) = sp5A;
           *(temp_s5 + 4) = sp59;
@@ -130,7 +130,7 @@ s32 scoreAiPlacement(AiPiece *arg0, u8 arg1, u8 *arg2, u8 arg3, u8 arg4)
       }
         if (sp52 != 0)
         {
-          temp_s5 = (u8 *) &((AiScore *) *gSidewaysPiecePreviewAllocation)[var_s0];
+          temp_s5 = (u8 *) &((AiScore *) *sidewaysPiecePreviewAllocation)[var_s0];
           *(temp_s5 + 2) = sp5B;
           *(temp_s5 + 3) = sp5A;
           *(temp_s5 + 4) = sp59;

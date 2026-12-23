@@ -4,7 +4,7 @@ u32 __osGetSR(void);
 void __osSetSR(u32);
 u32 __osSetFpcCsr(u32);
 s32 readPhysicalAddressWord(u32, u32 *);
-s32 func_800BF320(u32, u32);
+s32 writeSerialInterfaceWord(u32, u32);
 s32 osPiRawReadIo(u32, u32 *);
 void osWritebackDCache(void *, s32);
 void osInvalICache(void *, s32);
@@ -34,7 +34,7 @@ void initializeN64Hardware(void) {
     __osSetFpcCsr(0x01000800);
     while (readPhysicalAddressWord(0x1FC007FC, &ramEnd)) {
     }
-    while (func_800BF320(0x1FC007FC, ramEnd | 8)) {
+    while (writeSerialInterfaceWord(0x1FC007FC, ramEnd | 8)) {
     }
     *(ExcVec *) 0x80000000 = func_800BB7D0;
     *(ExcVec *) 0x80000080 = func_800BB7D0;

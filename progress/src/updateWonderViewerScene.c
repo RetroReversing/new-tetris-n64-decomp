@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800467F8(void *); /* matched callee */
+void refreshHallOfFameEntry(void *); /* matched callee */
 void releaseSceneAssetBlocks(void *); /* matched callee */
 M2C_UNK updateHallOfFamePlayerState(u8 *);                        /* extern */
 M2C_UNK setupHallOfFameEntry(u8 *);                        /* extern */
@@ -61,7 +61,7 @@ void updateWonderViewerScene(void) {
             setupHallOfFameEntry(sceneState);
             return;
         case 5:
-            func_800467F8(sceneState);
+            refreshHallOfFameEntry(sceneState);
             return;
         case 6:
         case 7:
