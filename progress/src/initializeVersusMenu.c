@@ -26,7 +26,7 @@ f32 randomFloatInRange(f32, f32);
 M2C_UNK loadWonderImage(M2C_UNK *, void *, M2C_UNK);
 M2C_UNK loadScrollerImagePaletteMap(M2C_UNK *, M2C_UNK);
 M2C_UNK loadSfxBank(M2C_UNK *);
-M2C_UNK func_8008F360(M2C_UNK *, M2C_UNK *, M2C_UNK *);
+M2C_UNK initializeSceneAndControllerAssets(M2C_UNK *, M2C_UNK *, M2C_UNK *);
 M2C_UNK initializeWonderViewerMenuText(M2C_UNK *);
 M2C_UNK clearWonderViewerBuffer(void *, M2C_UNK, M2C_UNK);
 extern M2C_UNK gWonderImageAsset;
@@ -80,7 +80,7 @@ void initializeVersusMenu(u8 preservePlayerSettings) {
     D_80129038 = 0x32;
     D_8012903C = 0x25;
     randomFloatInRange(-50.0f, 50.0f);
-    func_8008F360(&gWonderViewerMenuText, &D_800D3FF8, &D_800D3FB0);
+    initializeSceneAndControllerAssets(&gWonderViewerMenuText, &D_800D3FF8, &D_800D3FB0);
     gWonderViewerRenderBuffer = allocateScrollerAssetBuffer(0x3A988);
     clearWonderViewerBuffer(gWonderViewerRenderBuffer, 0x1D4C4, 0);
     initializeWonderViewerFramebuffer(&gWonderViewerMenuText, -1, 0x190, 0x12C, (s32)gWonderViewerRenderBuffer);

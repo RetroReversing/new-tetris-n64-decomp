@@ -20,7 +20,7 @@ s32 waitForAssetTransfers();
 void *allocateScrollerAssetBuffer();
 s32 initializeEndScrollerText();
 s32 initializeWonderViewerFramebuffer();
-s32 func_8008F360();
+s32 initializeSceneAndControllerAssets();
 s32 clearWonderViewerBuffer();
 extern s32 D_800D31F0;
 extern s32 D_800D3CF4;
@@ -50,7 +50,7 @@ void setupWonderViewerScene(void) {
     M2C_FIELD(D_80120240, s8 *, 7) = 0;
     clearWonderViewerBuffer(D_80120240, 0x1D4C4, 0);
     initializeWonderViewerFramebuffer(gWonderViewerMenuText, -1, 0x190, 0x12C, D_80120240);
-    func_8008F360(gWonderViewerMenuText, D_800D6138, D_800D6128);
+    initializeSceneAndControllerAssets(gWonderViewerMenuText, D_800D6138, D_800D6128);
     D_800D3CF4 = 0;
     D_800D3CF8 = 0;
     D_800D3CFC = 0;

@@ -25,7 +25,7 @@ void *allocateScrollerAssetBuffer();
 s32 unloadSoundEffects();
 s32 loadSfxBank();
 s32 initializeWonderViewerFramebuffer();
-s32 func_8008F360();
+s32 initializeSceneAndControllerAssets();
 s32 clearWonderViewerBuffer();
 extern char gWonderImageAsset[];
 extern char wonderPauseMenuSoundBank[];
@@ -63,7 +63,7 @@ void initializeWonderSceneAssets(void) {
     M2C_FIELD(D_8011F250, s8 *, 7) = 0;
     clearWonderViewerBuffer(D_8011F250, 0x1D4C4, 0);
     initializeWonderViewerFramebuffer(gWonderViewerMenuText, -1, 0x190, 0x12C, D_8011F250);
-    func_8008F360(gWonderViewerMenuText, D_800D6010, D_800D5FE8);
+    initializeSceneAndControllerAssets(gWonderViewerMenuText, D_800D6010, D_800D5FE8);
     D_800D3CF4 = 0;
     D_800D3CF8 = 0;
     D_800D3CFC = 0;

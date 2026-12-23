@@ -27,7 +27,12 @@ extern s32 D_80129020;
 extern s32 D_80129024;
 extern s32 D_80129028;
 
-void func_8008F360(void *arg0, void *arg1, s32 arg2) {
+/**
+ * Loads image assets referenced by a scene’s display entries, then applies controller-specific state
+ * changes for menu and Wonder scenes. It also ensures shared controller prompt images are resident and
+ * marks scene setup complete.
+ */
+void initializeSceneAndControllerAssets(void *arg0, void *arg1, s32 arg2) {
     u8 sp37;
     u8 sp36;
     s8 *sp30;

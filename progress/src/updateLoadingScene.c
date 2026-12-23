@@ -24,7 +24,7 @@ M2C_UNK loadScrollerImagePaletteMap(M2C_UNK *, M2C_UNK);          /* extern */
 void freeHeapBlock(void *);                         /* extern */
 void loadWonderSceneAssets(s32, void *, u8);     /* extern */
 M2C_UNK waitForGraphicsTaskCompletion(M2C_UNK *);                   /* extern */
-M2C_UNK func_8008F360(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
+M2C_UNK initializeSceneAndControllerAssets(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK freeModelResources(M2C_UNK *);                   /* extern */
 M2C_UNK releaseSceneObjectAssets(M2C_UNK *);                   /* extern */
 void reloadMenuModel(void *);                 /* extern */
@@ -70,7 +70,7 @@ void updateLoadingScene(void) {
         debugPrint(&D_800E0364, M2C_FIELD(wonderBackdropState, s32 *, 0x18EC));
         loadWonderSceneAssets(M2C_FIELD(wonderBackdropState, s32 *, 0x18EC), &gWonderBackdropState, 1);
         waitForAssetTransfers();
-        func_8008F360(&gWonderViewerMenuText, &D_800D4E1C, &D_800D4DD4);
+        initializeSceneAndControllerAssets(&gWonderViewerMenuText, &D_800D4E1C, &D_800D4DD4);
         loadScrollerImagePaletteMap(&D_80128EB0, 7);
         loadScrollerImagePaletteMap(&D_80128F28, 8);
         loadScrollerImagePaletteMap(&D_80128FA0, 9);

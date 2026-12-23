@@ -23,7 +23,7 @@ void initializeWonderViewerFramebuffer(void *, s32, s32, s32, s32);
 M2C_UNK loadWonderImage(M2C_UNK *, void *, M2C_UNK);
 M2C_UNK loadScrollerImagePaletteMap(M2C_UNK *, M2C_UNK);
 M2C_UNK loadSfxBank(M2C_UNK *);
-M2C_UNK func_8008F360(M2C_UNK *, s32, s32);
+M2C_UNK initializeSceneAndControllerAssets(M2C_UNK *, s32, s32);
 M2C_UNK initializeWonderViewerMenuText(M2C_UNK *);
 M2C_UNK clearWonderViewerBuffer(void *, M2C_UNK, M2C_UNK);
 extern M2C_UNK gWonderImageAsset;
@@ -61,7 +61,7 @@ void initializeMenuScene(s32 menuMode, s32 selectedPlayerCount) {
     }
     pieceRenderDataInitialized = 4;
     D_800D3CF0 = 0;
-    func_8008F360(&gWonderViewerMenuText, menuMode, selectedPlayerCount);
+    initializeSceneAndControllerAssets(&gWonderViewerMenuText, menuMode, selectedPlayerCount);
     gWonderViewerRenderBuffer = allocateScrollerAssetBuffer(0x3A988);
     clearWonderViewerBuffer(gWonderViewerRenderBuffer, 0x1D4C4, 0);
     initializeWonderViewerFramebuffer(&gWonderViewerMenuText, -1, 0x190, 0x12C, (s32)gWonderViewerRenderBuffer);
