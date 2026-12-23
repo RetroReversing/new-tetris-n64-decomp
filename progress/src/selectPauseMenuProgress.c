@@ -18,7 +18,11 @@ extern f32 m2c_fbits;
 
 M2C_UNK freePauseMenuContinueResources(void *);                      /* extern */
 
-void selectPauseMenuProgress(void *arg0) {
-    freePauseMenuContinueResources(arg0);
-    M2C_FIELD(arg0, s8 *, 1) = 2;
+/**
+ * Releases the pause menu's continue resources and sets its progress state to 2. This prepares the
+ * menu to move to the next pause screen stage.
+ */
+void selectPauseMenuProgress(void *menu) {
+    freePauseMenuContinueResources(menu);
+    M2C_FIELD(menu, s8 *, 1) = 2;
 }
