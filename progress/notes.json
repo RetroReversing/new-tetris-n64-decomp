@@ -6329,14 +6329,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:0a335ba9163f6e131f775cc6d7edeb25e5b4e551ab13b3616d68d15ec10c753d"
  },
  {
-  "function": "readPieceTypeDimensions",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Historical best score 3291 (far from match). Current candidate revision 6d9adfd9ed5a05df559b. Many automatic repair trials recorded (39) with no progress; remaining local repairs are speculative. Releasing to reclaim func_80077D38, where a score-27 candidate exists and only frame size + register allocation remain.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795828350.947857,
-  "score_before": 1881,
-  "score_after": 1881
- },
- {
   "function": "func_80072FC4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Historical best score 1062 after 3143 reuse trials by 5 agents; very hard and no productive next step. Released to work on func_80077D38, where a score-27 candidate has only frame-size and register-allocation diffs left.",
   "by": "opencode-hy4-flash-free-1",
@@ -10735,14 +10727,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0a335ba9163f6e131f775cc6d7edeb25e5b4e551ab13b3616d68d15ec10c753d"
  },
  {
-  "function": "readPieceTypeDimensions",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Historical best score 2321 (far from match); many automatic repair trials (92+ recorded) with no meaningful progress. Current candidate revision c14c261b33b035eeda82. Not worked on this session; releasing to reclaim capacity for functions with near-match candidates. Next step: inspect the full target assembly and rebuild the C from scratch rather than tuning the current large candidate; local repairs are speculative.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795999824.321418,
-  "score_before": 1881,
-  "score_after": 1881
- },
- {
   "function": "countPlayersWithLandfillState",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 1; 22 differing rows (18 register, 1 operand, 2 inserted, 1 deleted; advisory).\nTarget: \nCandidate: lui $t7, %hi(D_8011EF20)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $t6, %hi(D_8011EF20)\n> T:  | C: lui $t7, %hi(D_8011EF20)\n> T:  | C: lw $t6, %lo(D_8011FC70)($t6)\nr T: lbu $t6, %lo(D_8011EF20)($t6) | C: lbu $t7, %lo(D_8011EF20)($t7)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 210 at revision 8fc581c11a69796c026f (best candidate: while-loop over i, count, plus `s32 sp0;` pad local that fixed frame to -0x10). Only 4 rows remain: target has dead pre-loop `lui $a0,%hi(D_8011FC70); lw $a0,%lo(...)` that candidate lacks, plus count allocated to $a0 instead of $a2. Judged failures from this revision: declaration/assignment/for-loop permutations (212-242); adding `sp0 = (s32)*D_8011FC70`, `sp1`, `u8/s8/s32/void *base` reads before or inside loop (540-985); giving the function an unused parameter and assigning `*D_8011FC70` to it (550). Next untested idea: the dead load may come from a macro/inlined helper that reads the global; try `get_call_hints`/matched twin func_800510A4 source context, or accept the 4-row 210 plateau and move on.",
   "by": "opencode-hy4-flash-free-1",
@@ -10959,14 +10943,6 @@
   "score_after": 20
  },
  {
-  "function": "readPieceTypeDimensions",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Far from match (historical best 2321); no productive new experiment this session.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796005575.9547021,
-  "score_before": 1881,
-  "score_after": 1881
- },
- {
   "function": "initializeFallingPieceDisplayState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Far from match (historical best 1280); no new experiment this session.",
   "by": "opencode-hy4-flash-free-1",
@@ -11051,14 +11027,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4bf2cea6e909c8dd23393e4b76f529c2034beac80c60257bd2856b96202b092f"
- },
- {
-  "function": "readPieceTypeDimensions",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Large function, historical best 1881-2321, far from match. Closer attempt (1423) exists under ido-5.3 -O3 -mips2 per brief but still not viable. No productive experiment this session; no compile spent here.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1796008126.780858,
-  "score_before": 1881,
-  "score_after": 1881
  },
  {
   "function": "func_80057080",
@@ -14628,15 +14596,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0a335ba9163f6e131f775cc6d7edeb25e5b4e551ab13b3616d68d15ec10c753d"
  },
  {
-  "function": "readPieceTypeDimensions",
-  "text": "Stuck after 6 compiles: the 4-byte buffer copy to *arg0 is emitted as swl/swr (unaligned dest) with a plain lw source. Struct/union Q4 copies gave lwl/lwr on the source (1035); s32 store via u8 cast gave 1260; s16 array + *(s32*)arg0 gave 1040. Address math also comes out commuted (addu $t8,$t7,$a1 vs target $a1,$t7). Next step: try arg1 indexed via a local `u8 idx = arg1[0x1E]` to fix operand order, and find a 4-byte destination type with align 1 that keeps the source as lw.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797298973.860622,
-  "score_before": 1040,
-  "score_after": 1035,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d6c79d30b597edea9e0d9e36074b7f51c37dafa8f4cb10d2e794e0fc2880d351"
- },
- {
   "function": "loadSpriteTextureTile",
   "text": "Best 160 (96%): u32 *sp1C/sp18 display-list writes with D_800E20C0 += 2, then D_8011FC50 = 2; D_8011FC51 = 1; The only diff: target computes both byte constants (addiu t9,2; addiu t0,1) before the sb pair and uses a single lui $at for both stores; ours re-emits lui for D_8011FC51. Tried: swapped store order (480), s8* pointer p[0]=2,p[1]=1 (1155), try_local_repairs families (all worse). Next step: try declaring D_8011FC50/51 as one s16 store or a u16 combined value, or check whether they are adjacent in a struct.",
   "by": "claude-haiku-5-5-4",
@@ -15746,14 +15705,6 @@
   "score_after": 992
  },
  {
-  "function": "readPieceTypeDimensions",
-  "text": "Profile probe: this saved C scores 510 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1035 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797300818.7372968,
-  "score_before": 1035,
-  "score_after": 510
- },
- {
   "function": "drawSprite",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 10402 under ido-5.3 -g -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 12778 under its own settings (the saved C: 660); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -16665,15 +16616,6 @@
   "score_before": 27,
   "score_after": 27,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0a335ba9163f6e131f775cc6d7edeb25e5b4e551ab13b3616d68d15ec10c753d"
- },
- {
-  "function": "readPieceTypeDimensions",
-  "text": "Best score 10 (revision 46a3ea0db91449c2e79c): struct S2 {s16 a; s16 b;}; v.a = (*(s8*)((s8*)arg1 + (((*(u8*)((s8*)arg1+0x1E))) << 1) + 0xE)) << 8; v.b = same with +0xF; *(S2*)arg0 = v; return arg0. Only two addu operand orders differ (target addu $t8,$a1,$t7 and addu $t3,$a1,$t2; we emit t7,a1). Tried and worse: local s8* p = arg1 + idx*2 (725), u32 off variable (880), v.b=0 variant (800), 'p[0xE]' form. Next step: find an expression form that makes IDO put arg1 first in the addu (e.g. a pointer-typed arg1 local, or cast the index to s32 before the multiply).",
-  "by": "claude-haiku-5-5-4",
-  "created_at": 1797326584.782198,
-  "score_before": 1035,
-  "score_after": 10,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d6c79d30b597edea9e0d9e36074b7f51c37dafa8f4cb10d2e794e0fc2880d351"
  },
  {
   "function": "copyPieceDisplayData",
@@ -48971,5 +48913,63 @@
   "score_before": 520,
   "score_after": 520,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:96d0b349dfc4208070b7f849e24d91a86fd4baa3616d3b89f831ae4ace1ddb1c:86c33676306eae263c7b46b20e4720ecce3115e77c82f5c709dd29c79725d880"
+ },
+ {
+  "function": "readPieceTypeDimensions",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Historical best score 3291 (far from match). Current candidate revision 6d9adfd9ed5a05df559b. Many automatic repair trials recorded (39) with no progress; remaining local repairs are speculative. Releasing to reclaim func_80077D38, where a score-27 candidate exists and only frame size + register allocation remain.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795828350.947857,
+  "score_before": 1881,
+  "score_after": 1881
+ },
+ {
+  "function": "readPieceTypeDimensions",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Historical best score 2321 (far from match); many automatic repair trials (92+ recorded) with no meaningful progress. Current candidate revision c14c261b33b035eeda82. Not worked on this session; releasing to reclaim capacity for functions with near-match candidates. Next step: inspect the full target assembly and rebuild the C from scratch rather than tuning the current large candidate; local repairs are speculative.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795999824.321418,
+  "score_before": 1881,
+  "score_after": 1881
+ },
+ {
+  "function": "readPieceTypeDimensions",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Far from match (historical best 2321); no productive new experiment this session.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796005575.9547021,
+  "score_before": 1881,
+  "score_after": 1881
+ },
+ {
+  "function": "readPieceTypeDimensions",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Large function, historical best 1881-2321, far from match. Closer attempt (1423) exists under ido-5.3 -O3 -mips2 per brief but still not viable. No productive experiment this session; no compile spent here.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1796008126.780858,
+  "score_before": 1881,
+  "score_after": 1881
+ },
+ {
+  "function": "readPieceTypeDimensions",
+  "text": "Stuck after 6 compiles: the 4-byte buffer copy to *arg0 is emitted as swl/swr (unaligned dest) with a plain lw source. Struct/union Q4 copies gave lwl/lwr on the source (1035); s32 store via u8 cast gave 1260; s16 array + *(s32*)arg0 gave 1040. Address math also comes out commuted (addu $t8,$t7,$a1 vs target $a1,$t7). Next step: try arg1 indexed via a local `u8 idx = arg1[0x1E]` to fix operand order, and find a 4-byte destination type with align 1 that keeps the source as lw.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797298973.860622,
+  "score_before": 1040,
+  "score_after": 1035,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d6c79d30b597edea9e0d9e36074b7f51c37dafa8f4cb10d2e794e0fc2880d351"
+ },
+ {
+  "function": "readPieceTypeDimensions",
+  "text": "Profile probe: this saved C scores 510 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1035 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797300818.7372968,
+  "score_before": 1035,
+  "score_after": 510
+ },
+ {
+  "function": "readPieceTypeDimensions",
+  "text": "Best score 10 (revision 46a3ea0db91449c2e79c): struct S2 {s16 a; s16 b;}; v.a = (*(s8*)((s8*)arg1 + (((*(u8*)((s8*)arg1+0x1E))) << 1) + 0xE)) << 8; v.b = same with +0xF; *(S2*)arg0 = v; return arg0. Only two addu operand orders differ (target addu $t8,$a1,$t7 and addu $t3,$a1,$t2; we emit t7,a1). Tried and worse: local s8* p = arg1 + idx*2 (725), u32 off variable (880), v.b=0 variant (800), 'p[0xE]' form. Next step: find an expression form that makes IDO put arg1 first in the addu (e.g. a pointer-typed arg1 local, or cast the index to s32 before the multiply).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797326584.782198,
+  "score_before": 1035,
+  "score_after": 10,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d6c79d30b597edea9e0d9e36074b7f51c37dafa8f4cb10d2e794e0fc2880d351"
  }
 ]
