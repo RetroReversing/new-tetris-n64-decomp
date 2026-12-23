@@ -17,12 +17,16 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK *loadVoiceSample(s32, s32, u8, M2C_UNK);      /* extern */
-extern M2C_UNK D_80128AB0;
+extern M2C_UNK gSoundEffectVoiceState;
 extern s32 soundEffectsBankHandle;
 
-M2C_UNK *playPieceMoveSound(s32 arg0, s32 arg1, u8 arg2) {
+/**
+ * Starts the requested piece movement voice when the sound effects bank is loaded. If the bank is
+ * unavailable, returns the zeroed fallback voice state.
+ */
+M2C_UNK *playPieceMoveSound(s32 sampleId, s32 voiceId, u8 priority) {
     if (soundEffectsBankHandle != 0) {
-        return loadVoiceSample(arg0, arg1, arg2, 0);
+        return loadVoiceSample(sampleId, voiceId, priority, 0);
     }
-    return &D_80128AB0;
+    return &gSoundEffectVoiceState;
 }
