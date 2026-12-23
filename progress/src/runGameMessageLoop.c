@@ -108,7 +108,7 @@ extern u8 D_800C5590[];
 extern u32 D_800CFE38;
 extern s32 D_800CFE3C;
 extern s32 D_800CFE40;
-extern u32 D_800CFEEC;
+extern u32 gAssetTransferReadCount;
 extern u16 gEndScrollerPlayerIndex;
 extern u8 D_8010BB08[];
 extern u8 gWonderBackdropState[];
@@ -145,7 +145,7 @@ void runGameMessageLoop(void *arg0) {
             }
             break;
         case 2:
-            D_800CFEEC += 1;
+            gAssetTransferReadCount += 1;
             D_800CFE38 -= 1;
             break;
         case 4:

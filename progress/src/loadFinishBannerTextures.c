@@ -22,8 +22,12 @@ extern M2C_UNK finishBannerTextureType0;
 extern M2C_UNK finishBannerTextureType1;
 extern M2C_UNK finishBannerTextureType2;
 
-void func_8005344C(u8 arg0) {
-    D_800CFF7C = arg0;
+/**
+ * Sets the asset region used by wonder image loading, then loads the three finish banner texture
+ * assets. initializeGameSession calls this during session setup.
+ */
+void loadFinishBannerTextures(u8 assetRegion) {
+    D_800CFF7C = assetRegion;
     loadWonderImageAssetIntoBuffer(&finishBannerTextureType2, 0x98);
     loadWonderImageAssetIntoBuffer(&finishBannerTextureType0, 0x96);
     loadWonderImageAssetIntoBuffer(&finishBannerTextureType1, 0x97);

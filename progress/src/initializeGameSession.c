@@ -21,7 +21,7 @@ void func_80041260(void);
 void func_8004A5A0(char *, char *, s32);
 M2C_UNK selectPlayerGameState(s32);
 void func_8005061C(u8);
-void func_8005344C(u8);
+void loadFinishBannerTextures(u8);
 M2C_UNK setupGameSession(s32, u32 *);
 void func_80060AD4(s32);
 void initializeSelectedPieceStates(void *, s32, u8, u8);
@@ -110,7 +110,7 @@ void initializeGameSession(u8 playerCount, s32 handicapValues) {
     initializeLandfillScroller(gameState + 0xE0E8);
     func_8007635C();
     loadWonderImageForPlayerCount(playerCount);
-    func_8005344C(playerCount);
+    loadFinishBannerTextures(playerCount);
     loadScrollerImagePaletteMap(gameState + 8, 9);
     M2C_FIELD(gameState, f32 *, 0xE4FC) = 0.0f;
     M2C_FIELD(gameState, f32 *, 0xE504) = 255.0f;
