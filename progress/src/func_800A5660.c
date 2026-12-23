@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 buildRotationScaleMatrix();                            /* extern */
 s32 buildSrtPivotMatrix();                            /* extern */
 s32 buildEulerRotationTranslationMatrix();                            /* extern */
-s32 func_800A52E4();                            /* extern */
+s32 buildNormalizedDirectionMatrix();                            /* extern */
 s32 buildRotatedLookAtMatrix();                            /* extern */
 
 void func_800A5660(void *arg0) {
@@ -35,7 +35,7 @@ void func_800A5660(void *arg0) {
         buildEulerRotationTranslationMatrix();
         return;
     case 3:
-        func_800A52E4();
+        buildNormalizedDirectionMatrix();
         return;
     case 4:
         buildRotatedLookAtMatrix();

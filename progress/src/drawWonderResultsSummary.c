@@ -1,6 +1,6 @@
 s32 drawMenuText(s32 *, s32 *, u16, u16, s32 *, s32, s32, s32, s32);
 u8 getWonderRankFromRate(void *);
-s32 func_8007BCB4(void *);
+s32 getWonderAssetLoadProgress(void *);
 s32 sprintf(s32 *, s32 *, s32);
 extern s32 gDisplayListHead;
 extern s32 D_8011FCF0;
@@ -30,7 +30,7 @@ void drawWonderResultsSummary(void *menuState, f32 opacity)
   x = 0x38;
   if (((*((u8 *) (((char *) ((Rec_func_800A1C98_arg0 *) menuState)->m8) + 0xB))) & 0xF) == 9)
   {
-    sprintf(&lineText, "TOTAL WONDER LINES: %d", func_8007BCB4(D_8011FCF0));
+    sprintf(&lineText, "TOTAL WONDER LINES: %d", getWonderAssetLoadProgress(D_8011FCF0));
     drawMenuText(&gDisplayListHead, &D_80128FA0, x, y, &lineText, 0xFF, 0xFF, 0xFF, (s32) (255.0f * opacity));
     y += 0xF;
     return;

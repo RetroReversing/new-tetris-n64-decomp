@@ -23,10 +23,10 @@ void updatePlayerTurnAnimation(S_func_8006BC8C_arg0 *turnState, s32 frameStep) {
     if (turnState->unk_00 != 0) {
         return;
     }
-    func_8006BC8C(turnState, frameStep);
-    func_8006BD94(turnState, frameStep);
+    advanceLeftPieceTurnAnimation(turnState, frameStep);
+    updateFallingPieceTurnAnimation(turnState, frameStep);
     if (((turnState->unk_10 == 0) && (turnState->unk_12 == 0)) || ((turnState->unk_11 == 0) && (turnState->unk_13 == 0))) {
-        func_8006BE9C(turnState);
+        startBoardPieceTurnAnimation(turnState);
     }
     if ((turnState->unk_10 == 0) && (turnState->unk_12 != 0) && (turnState->unk_11 == 0) && (turnState->unk_13 != 0)) {
         turnState->unk_00 = 1;

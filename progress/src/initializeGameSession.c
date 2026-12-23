@@ -27,7 +27,7 @@ void func_80060AD4(s32);
 void func_80060B04(void *, s32, u8, u8);
 M2C_UNK func_80062788(u8);
 M2C_UNK loadWonderImageForPlayerCount(u8);
-M2C_UNK func_8007287C(void *);
+M2C_UNK initializeLandfillScroller(void *);
 M2C_UNK initializeCubeTileMappings(void *);
 M2C_UNK func_80075EB0(void *);
 M2C_UNK func_8007635C();
@@ -107,7 +107,7 @@ void initializeGameSession(u8 playerCount, s32 handicapValues) {
     activePlayerCount = playerCount;
     initializeCubeTileMappings(gameState + 0x80);
     func_80075EB0(gameState + 0xE080);
-    func_8007287C(gameState + 0xE0E8);
+    initializeLandfillScroller(gameState + 0xE0E8);
     func_8007635C();
     loadWonderImageForPlayerCount(playerCount);
     func_8005344C(playerCount);

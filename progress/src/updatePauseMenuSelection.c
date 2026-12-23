@@ -9,7 +9,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80051104();
-s32 func_80051790();
+s32 beginPauseMenuTransition();
 s32 func_80051880();
 extern u8 D_800CFF50;
 extern u32 gFrameDelta;
@@ -38,7 +38,7 @@ void updatePauseMenuSelection(u8 *menuState) {
         }
     }
     if (hasSelectedPlayer != 0) {
-        func_80051790(menuState, selectedPlayerIndex);
+        beginPauseMenuTransition(menuState, selectedPlayerIndex);
         return;
     }
     if (func_80051104(menuState) == 0) {

@@ -1,5 +1,5 @@
 #define F(expr, type, off) (*(type *)((s8 *)(expr) + (off)))
-extern void func_80064F54(s32, s32);
+extern void updateHeldPieceAudioMorphs(s32, s32);
 extern void func_800655C4(void *, s32);
 extern void updatePieceDisplayAndEffects(u8 *, s32);
 extern s32 func_80067020(void *);
@@ -20,7 +20,7 @@ u8 updatePlayerMovement(u8 *player, volatile int frameCount)
   register s16 targetHeight;
   positionState = player + 0x20;
   func_800655C4(player + 0x518, frameCount);
-  func_80064F54((s32)(player + 0x20), frameCount);
+  updateHeldPieceAudioMorphs((s32)(player + 0x20), frameCount);
   if (frameCount != 0)
   {
     loop_1:

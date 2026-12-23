@@ -1,4 +1,4 @@
-void *func_8008A5C8(s32, s32, u8);
+void *playPieceMoveSound(s32, s32, u8);
 void func_800675A8(void);
 void func_80066CC8(void);
 extern u8 *gCurrentFallingPiece;
@@ -10,7 +10,7 @@ void func_80067604(void) {
     register s32 var_s1;
 
     temp_s0 = gCurrentFallingPiece;
-    func_8008A5C8((s32)&D_801235B0, (s32)&D_800D3A90, 2);
+    playPieceMoveSound((s32)&D_801235B0, (s32)&D_800D3A90, 2);
     func_800675A8();
     func_80066CC8();
     var_s1 = 0;

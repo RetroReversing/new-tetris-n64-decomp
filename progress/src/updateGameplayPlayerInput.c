@@ -19,7 +19,7 @@ M2C_UNK updatePieceSwapAnimation(void *, void *);
 M2C_UNK func_800676AC(void *);
 M2C_UNK func_80072508(u8);
 M2C_UNK func_8007257C(u8);
-M2C_UNK func_8008A5C8(M2C_UNK *, M2C_UNK *, M2C_UNK);
+M2C_UNK playPieceMoveSound(M2C_UNK *, M2C_UNK *, M2C_UNK);
 extern M2C_UNK D_800D3A90;
 extern u8 activePlayerCount;
 extern u8 D_8011EF21;
@@ -46,7 +46,7 @@ void updateGameplayPlayerInput(void) {
     if (M2C_FIELD(playerRuntime, u8 *, 0) == 1) {
         if (M2C_FIELD(controllerInput, s32 *, 0x8C) & 0x20) {
             updatePieceSwapAnimation(playerInput + 0x51F0, playerRuntime);
-            func_8008A5C8(&D_801235B0, &D_800D3A90, 1);
+            playPieceMoveSound(&D_801235B0, &D_800D3A90, 1);
         }
         if (M2C_FIELD(controllerInput, s32 *, 0x84) & 0x200) {
             M2C_FIELD(playerRuntime, u8 *, 2) = (u8) (M2C_FIELD(playerRuntime, u8 *, 2) | 1);
@@ -74,14 +74,14 @@ void updateGameplayPlayerInput(void) {
         }
         if (M2C_FIELD(controllerInput, s32 *, 0x8C) & 0x400) {
             M2C_FIELD(playerRuntime, s16 *, 6) = 0x100;
-            func_8008A5C8(&D_801235B0, &D_800D3A90, 0xE);
+            playPieceMoveSound(&D_801235B0, &D_800D3A90, 0xE);
         }
         if (!(M2C_FIELD(controllerInput, s32 *, 0x88) & 0x400)) {
             M2C_FIELD(playerRuntime, s16 *, 6) = (s16) M2C_FIELD(playerRuntime, s16 *, 8);
         }
         if (M2C_FIELD(controllerInput, s32 *, 0x8C) & 0x800) {
             func_800676AC(playerRuntime);
-            func_8008A5C8(&D_801235B0, &D_800D3A90, 0xE);
+            playPieceMoveSound(&D_801235B0, &D_800D3A90, 0xE);
         }
     }
     if (((s32) activePlayerCount >= 3) && (M2C_FIELD(D_8011FC70, u8 *, 5) == 2)) {

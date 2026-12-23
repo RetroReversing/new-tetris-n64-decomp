@@ -23,7 +23,7 @@ void func_800534A4(void);
 void func_8006B384(void);
 void func_800763B4(void);
 void func_800773D0(void *);
-void func_80072988(void *);
+void destroyLandfill(void *);
 void func_80075DB4(void *);
 void func_80075F5C(void *);
 
@@ -69,7 +69,7 @@ void deinitializeGame(void) {
     func_8006B384();
     func_800763B4();
     func_800773D0(gameState + 8);
-    func_80072988(gameState + 0xE0E8);
+    destroyLandfill(gameState + 0xE0E8);
     func_80075DB4(gameState + 0x80);
     func_80075F5C(gameState + 0xE080);
     activePlayerCount = 0;

@@ -1,4 +1,4 @@
-extern void func_80068FF0(void *, u8);
+extern void advanceWonderHallEffect(void *, u8);
 extern void func_800690E4(void *, u8);
 extern void advanceWonderHallAnimation(void *, u8);
 extern void prepareWonderHallPieces(void *, u8);
@@ -22,7 +22,7 @@ u8 updateWonderHallEffect(u8 *effect, u8 playerIndex) {
             effect[3] = 1;
             break;
         case 2:
-            func_80068FF0(effect, playerIndex);
+            advanceWonderHallEffect(effect, playerIndex);
             break;
         case 3:
             func_800690E4(effect, playerIndex);

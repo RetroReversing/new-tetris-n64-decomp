@@ -2,7 +2,7 @@
 s32 waitForAssetTransfers();
 s32 func_8006307C();
 s32 func_80075400();
-s32 func_800766C8();
+s32 freeHallOfFameEntries();
 s32 func_80077028();
 extern s16 D_800CFED4;
 extern char D_800D02B8[];
@@ -39,43 +39,43 @@ void drawHallOfFamePageEntries(s32 arg0) {
         switch (D_8011FB5C) {
         case 0:
             func_80077028(D_800D02B8);
-            func_800766C8(D_800D1030);
+            freeHallOfFameEntries(D_800D1030);
             func_80075400(D_8011FB40);
             break;
         case 1:
             func_80077028(D_800D0468);
             func_80077028(D_800D03A8);
-            func_800766C8(D_800D2890);
+            freeHallOfFameEntries(D_800D2890);
             break;
         case 2:
-            func_800766C8(D_800D2A64);
-            func_800766C8(D_800D29C8);
-            func_800766C8(D_800D292C);
+            freeHallOfFameEntries(D_800D2A64);
+            freeHallOfFameEntries(D_800D29C8);
+            freeHallOfFameEntries(D_800D292C);
             break;
         case 3:
             func_80077028(D_800D0408);
             func_80077028(D_800D0318);
-            func_800766C8(D_800D2008);
+            freeHallOfFameEntries(D_800D2008);
             break;
         case 4:
             func_80077028(D_800D0378);
-            func_800766C8(D_800D2C38);
+            freeHallOfFameEntries(D_800D2C38);
             break;
         case 5:
             func_80077028(D_800D03D8);
             func_80077028(D_800D02E8);
-            func_800766C8(D_800D181C);
-            func_800766C8(D_800D1510);
+            freeHallOfFameEntries(D_800D181C);
+            freeHallOfFameEntries(D_800D1510);
             break;
         case 6:
             func_80077028(D_800D0438);
             func_80077028(D_800D0348);
-            func_800766C8(D_800D20A4);
+            freeHallOfFameEntries(D_800D20A4);
             break;
         case 7:
-            func_800766C8(D_800D1F6C);
-            func_800766C8(D_800D1A8C);
-            func_800766C8(D_800D18B8);
+            freeHallOfFameEntries(D_800D1F6C);
+            freeHallOfFameEntries(D_800D1A8C);
+            freeHallOfFameEntries(D_800D18B8);
             break;
         }
         func_8006307C(D_8011FAE0);

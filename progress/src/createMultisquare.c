@@ -12,7 +12,7 @@ void func_8006E64C(s32, s32);
 void calculatePieceMotionStep(void *, void *, int);
 void func_80071100(s16 *, s16 *);
 void reportGameError(u8 *, void *);
-void *func_8008A5C8(s32, s32, u8);
+void *playPieceMoveSound(s32, s32, u8);
 void initializeMultisquareGlow(void *, P2_6A050, u8);
 void connectBoardPieceNodes(void *, void *);
 extern V3i_6A050 D_800CFFE4;
@@ -85,10 +85,10 @@ void *createMultisquare(s32 originX, s32 originY, u8 squareType) {
     square->left = 0x10;
     D_8011FBA0->count++;
     if (squareType == 1) {
-        func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3A90, 3);
+        playPieceMoveSound((s32) &D_801235B0, (s32) &D_800D3A90, 3);
     } else if (squareType == 2) {
-        func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3A90, 3);
-        func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3A90, 4);
+        playPieceMoveSound((s32) &D_801235B0, (s32) &D_800D3A90, 3);
+        playPieceMoveSound((s32) &D_801235B0, (s32) &D_800D3A90, 4);
     }
     return square;
 }

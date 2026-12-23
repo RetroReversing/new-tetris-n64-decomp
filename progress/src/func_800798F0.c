@@ -8,7 +8,7 @@ M2C_UNK func_800795D8(s32, Rec *, u32, M2C_UNK);
 s8 func_80079650(s32, Board *);
 M2C_UNK insertResourceByPriority(s32, Board *, u32, M2C_UNK);
 M2C_UNK func_8007BC90(s32, s32);
-s32 func_8007BCB4(s32);
+s32 getWonderAssetLoadProgress(s32);
 extern s8 gWonderViewerAssets;
 extern s32 D_8011FCF0;
 extern u32 D_8011FCF4;
@@ -31,7 +31,7 @@ loop_1:
         D_8011FCF4 = func_80046388(D_8011FCFC);
         if (arg2 >= (u32) D_8011FCF4) {
             arg2 -= D_8011FCF4;
-            func_8007BC90(D_8011FCF0, func_8007BCB4(D_8011FCF0) + D_8011FCF4);
+            func_8007BC90(D_8011FCF0, getWonderAssetLoadProgress(D_8011FCF0) + D_8011FCF4);
             sp8F = func_80079650(arg0, arg1);
             if (sp8F == -1) {
                 insertResourceByPriority(arg0, arg1, D_8011FCF4, 0);
@@ -81,7 +81,7 @@ loop_1:
                 goto block_27;
             }
         } else {
-            func_8007BC90(D_8011FCF0, func_8007BCB4(D_8011FCF0) + arg2);
+            func_8007BC90(D_8011FCF0, getWonderAssetLoadProgress(D_8011FCF0) + arg2);
             sp8F = func_80079650(arg0, arg1);
             if (sp8F == -1) {
                 insertResourceByPriority(arg0, arg1, arg2, 0);
@@ -96,5 +96,5 @@ block_27:
             }
         }
     }
-    func_8007BC90(D_8011FCF0, func_8007BCB4(D_8011FCF0) + arg2);
+    func_8007BC90(D_8011FCF0, getWonderAssetLoadProgress(D_8011FCF0) + arg2);
 }

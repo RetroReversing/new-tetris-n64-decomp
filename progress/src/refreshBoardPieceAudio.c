@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 updateBoardNeighborAudioMorph(void *);                      /* extern */
-s32 func_8008A5C8(s32 *, s32 *, s32);   /* extern */
+s32 playPieceMoveSound(s32 *, s32 *, s32);   /* extern */
 s32 func_800A35EC(s32, s32);                /* extern */
 extern s32 D_800D3A90;
 extern s32 D_801235B0;
@@ -26,7 +26,7 @@ void refreshBoardPieceAudio(void *arg0) {
     register void *var_s0;
 
     if ((*(u8 *)((s8 *)arg0 + 1)) != 7) {
-        func_8008A5C8(&D_801235B0, &D_800D3A90, func_800A35EC(5, 7));
+        playPieceMoveSound(&D_801235B0, &D_800D3A90, func_800A35EC(5, 7));
         var_s0 = arg0;
         do {
             updateBoardNeighborAudioMorph(var_s0);

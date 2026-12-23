@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void swapBoardPieceCells(s32, s8, s32, s8);              /* extern */
-s32 func_8006E498(s32, s32);                        /* extern */
+s32 isPieceBoardCellClear(s32, s32);                        /* extern */
 
 void func_8006B3B0(void *arg0) {
     register s32 var_s0;
@@ -26,10 +26,10 @@ void func_8006B3B0(void *arg0) {
 
     for (var_s1 = 0; var_s1 < 0xA; var_s1++) {
         var_s2 = M2C_FIELD(arg0, s8 *, 1);
-        if (func_8006E498(var_s1, var_s2 + 1) != 0) {
+        if (isPieceBoardCellClear(var_s1, var_s2 + 1) != 0) {
             do {
                 var_s2 += 1;
-            } while (func_8006E498(var_s1, var_s2 + 1) != 0);
+            } while (isPieceBoardCellClear(var_s1, var_s2 + 1) != 0);
         }
         if (M2C_FIELD(arg0, s8 *, 1) != var_s2) {
             swapBoardPieceCells(var_s1, M2C_FIELD(arg0, s8 *, 1), var_s1, var_s2);

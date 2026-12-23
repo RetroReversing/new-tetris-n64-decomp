@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK initializePauseMenuSelection(void *);
 M2C_UNK func_80071B2C(void *);
-M2C_UNK func_8008A5C8(M2C_UNK *, M2C_UNK *, M2C_UNK);
+M2C_UNK playPieceMoveSound(M2C_UNK *, M2C_UNK *, M2C_UNK);
 extern M2C_UNK wonderPauseMenuSoundBank;
 extern M2C_UNK D_8011EF54;
 extern M2C_UNK D_801235B0;
@@ -36,7 +36,7 @@ void processStateTransitions(void *actor) {
             func_80071B2C(M2C_FIELD(actor, M2C_UNK **, 0x84));
             M2C_FIELD(actor, M2C_UNK **, 0x84) = M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x84), M2C_UNK **, 0x24);
             initializePauseMenuSelection(M2C_FIELD(actor, M2C_UNK **, 0x84));
-            func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 1);
+            playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 1);
         }
     }
     if (transitionFlags & 0x400) {
@@ -44,7 +44,7 @@ void processStateTransitions(void *actor) {
             func_80071B2C(M2C_FIELD(actor, M2C_UNK **, 0x84));
             M2C_FIELD(actor, M2C_UNK **, 0x84) = M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x84), M2C_UNK **, 0x28);
             initializePauseMenuSelection(M2C_FIELD(actor, M2C_UNK **, 0x84));
-            func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 1);
+            playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 1);
         }
     }
     if (transitionFlags & 0x100) {
@@ -62,7 +62,7 @@ void processStateTransitions(void *actor) {
         }
     }
     if ((transitionFlags & 0x8000) && (M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x84), s32 *, 0x20) != 0)) {
-        func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 4);
+        playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 4);
         M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x84), M2C_UNK (**)(void *), 0x20)(actor);
     }
 }

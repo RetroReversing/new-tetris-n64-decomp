@@ -6,7 +6,7 @@ typedef struct {
     s32 count0; s32 count4; s32 count8; s32 countC;
     s32 unk10; s32 unk14; s32 unk18; s32 unk1C;
 } Bank;
-void func_800AB9B4();
+void relocateAudioPointers();
 
 /**
  * Relocates the wave, instrument, key, and envelope tables in an audio bank by an offset. It also
@@ -38,7 +38,7 @@ void relocateAudioBank(Bank *bank, s32 relocationOffset) {
     }
     instrument = (Inst *)bank->unk10;
     for (entryCount = bank->count0; entryCount != 0; entryCount--, instrument++) {
-        func_800AB9B4(instrument, relocationOffset);
+        relocateAudioPointers(instrument, relocationOffset);
     }
     key = (Key *)bank->unk18;
     for (entryCount = bank->count8; entryCount != 0; entryCount--) {

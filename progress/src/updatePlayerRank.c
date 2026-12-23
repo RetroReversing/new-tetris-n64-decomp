@@ -1,4 +1,4 @@
-u32 func_8007BCB4(s32);
+u32 getWonderAssetLoadProgress(s32);
 extern s8 D_800CF830;
 extern s8 D_800CF834;
 extern s8 gWonderViewerAssets;
@@ -19,7 +19,7 @@ s32 updatePlayerRank(void) {
     if (D_800CF830 == 0x30) {
         return 0;
     }
-    playerScore = func_8007BCB4(D_8011FCF0);
+    playerScore = getWonderAssetLoadProgress(D_8011FCF0);
     rank = -1;
     D_800CF834 = D_800CF830;
     for (; rank < 0x30 && playerScore >= D_800CF868[rank]; rank++) {

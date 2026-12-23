@@ -4,8 +4,8 @@ extern void func_800529A8(void *, s32);
 extern void func_80069668(void *);
 extern void initializeLineEffect(void *, s32, u8);
 extern void func_80072300(u8);
-extern void func_80073030(u32);
-extern void *func_8008A5C8(s32, s32, u8);
+extern void forwardPlayerOverflow(u32);
+extern void *playPieceMoveSound(s32, s32, u8);
 extern s32 func_8006AC2C(s32, s32);
 extern u8 D_800D0540;
 extern s32 D_800D3A90;
@@ -34,10 +34,10 @@ void updatePlayerResults(u8 *gameState) {
     }
     if (F(gameState, u32, 0x3F0) < 4U) {
         if (F(gameState, u32, 0x3F0) >= 2U) {
-            func_80073030(F(gameState, u32, 0x3F0) - 1);
+            forwardPlayerOverflow(F(gameState, u32, 0x3F0) - 1);
         }
     } else {
-        func_80073030(F(gameState, u32, 0x3F0));
+        forwardPlayerOverflow(F(gameState, u32, 0x3F0));
     }
     playerIndex = 0;
     playerFlags = gameState + 3;
@@ -53,7 +53,7 @@ void updatePlayerResults(u8 *gameState) {
             bonusRows = rowCount > 0;
             if ((clearedRows != 0) || (bonusRows != 0)) {
                 D_800D0540 += 1;
-                func_80073030(1U);
+                forwardPlayerOverflow(1U);
             }
             if (bonusRows != 0) {
                 initializeLineEffect((gameState + 0x2C) + (playerIndex * 0x30), playerIndex, 3U);
@@ -69,22 +69,22 @@ void updatePlayerResults(u8 *gameState) {
     if (D_800D0540 != 0) {
         switch (D_800D0540) {
         case 1:
-            func_8008A5C8((s32)&D_801235B0, (s32)&D_800D3A90, 0xFU);
+            playPieceMoveSound((s32)&D_801235B0, (s32)&D_800D3A90, 0xFU);
             break;
         case 2:
-            func_8008A5C8((s32)&D_801235B0, (s32)&D_800D3A90, 0xFU);
-            func_8008A5C8((s32)&D_801235B0, (s32)&D_800D3A90, 0x11U);
+            playPieceMoveSound((s32)&D_801235B0, (s32)&D_800D3A90, 0xFU);
+            playPieceMoveSound((s32)&D_801235B0, (s32)&D_800D3A90, 0x11U);
             break;
         case 3:
-            func_8008A5C8((s32)&D_801235B0, (s32)&D_800D3A90, 0xFU);
-            func_8008A5C8((s32)&D_801235B0, (s32)&D_800D3A90, 0x11U);
-            func_8008A5C8((s32)&D_801235B0, (s32)&D_800D3A90, 0x13U);
+            playPieceMoveSound((s32)&D_801235B0, (s32)&D_800D3A90, 0xFU);
+            playPieceMoveSound((s32)&D_801235B0, (s32)&D_800D3A90, 0x11U);
+            playPieceMoveSound((s32)&D_801235B0, (s32)&D_800D3A90, 0x13U);
             break;
         case 4:
-            func_8008A5C8((s32)&D_801235B0, (s32)&D_800D3A90, 0xFU);
-            func_8008A5C8((s32)&D_801235B0, (s32)&D_800D3A90, 0x11U);
-            func_8008A5C8((s32)&D_801235B0, (s32)&D_800D3A90, 0x12U);
-            func_8008A5C8((s32)&D_801235B0, (s32)&D_800D3A90, 0x13U);
+            playPieceMoveSound((s32)&D_801235B0, (s32)&D_800D3A90, 0xFU);
+            playPieceMoveSound((s32)&D_801235B0, (s32)&D_800D3A90, 0x11U);
+            playPieceMoveSound((s32)&D_801235B0, (s32)&D_800D3A90, 0x12U);
+            playPieceMoveSound((s32)&D_801235B0, (s32)&D_800D3A90, 0x13U);
             break;
         }
         D_800D0540 = 0;

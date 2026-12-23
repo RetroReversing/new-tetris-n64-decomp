@@ -23,7 +23,7 @@ void updateGameplayPlayerRecords(u8 *volatile);
 void func_800515F8(s32 *);
 void func_800518F0(s32 *);
 void updatePauseMenuSelection(s32 *);
-void func_80051BA8(s32 *);
+void updateEachGameplayPlayer(s32 *);
 M2C_UNK func_80060770(void *, f32);
 M2C_UNK func_800763EC(u32);
 extern u8 wonderSceneReady;
@@ -65,7 +65,7 @@ void updateGameplayPlayers(s32 *gameState) {
             return;
         }
         if (M2C_FIELD(gameState, u8 *, 0) == 0) {
-            func_80051BA8(gameState);
+            updateEachGameplayPlayer(gameState);
         }
         updateGameplayPlayerRecords((u8 *)gameState);
     }

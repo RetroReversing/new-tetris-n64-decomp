@@ -1,4 +1,4 @@
-void *func_8008A5C8(s32, s32, u8);
+void *playPieceMoveSound(s32, s32, u8);
 s32 tryMovePiece(void *, s32, s32, s8);
 extern s32 D_800D3A90;
 extern s32 D_801235B0;
@@ -71,7 +71,7 @@ void checkPieceMoveAndTrigger(void *piece, s8 direction)
         *((s16 *) (((char *) piece) + 0xC)) = 0x1000;
         *((u8 *) (((char *) piece) + 0xE)) = 4;
       }
-      func_8008A5C8((s32) (&D_801235B0), (s32) (&D_800D3A90), 0);
+      playPieceMoveSound((s32) (&D_801235B0), (s32) (&D_800D3A90), 0);
       *((u8 *) (((char *) piece) + 2)) &= ~8;
       *((u8 *) (((char *) piece) + 2)) &= ~0x10;
     }

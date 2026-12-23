@@ -1,6 +1,6 @@
 void func_80060CA0(void *);
-void func_8006715C(void *);
-void func_80067254(void *);
+void movePieceLeftWithWallKick(void *);
+void tryMovePieceDown(void *);
 void func_800676AC(void *);
 s32 getGameUpdateDelta(void);
 s32 buildAiPlacementPlan();
@@ -140,13 +140,13 @@ void processGameplayControllerInput(void)
         temp_s0 = ((Rec_func_8004311C_temp_s1 *) temp_s1)->m0 - ((Rec_func_8004311C_D_8011FB70 *) gCurrentFallingPiece)->m11;
         if (((D_800E1F54 != 0) || (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m1 & 0x80)) && (temp_s0 >= 2))
       {
-        func_80067254(gCurrentFallingPiece);
-        func_80067254(gCurrentFallingPiece);
+        tryMovePieceDown(gCurrentFallingPiece);
+        tryMovePieceDown(gCurrentFallingPiece);
         return;
       }
         if (temp_s0 > 0)
       {
-        func_80067254(gCurrentFallingPiece);
+        tryMovePieceDown(gCurrentFallingPiece);
         return;
       }
         ((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m5 = (s8) (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m5 - 1);
@@ -156,13 +156,13 @@ void processGameplayControllerInput(void)
         temp_s0 = ((Rec_func_8004311C_D_8011FB70 *) gCurrentFallingPiece)->m11 - ((Rec_func_8004311C_temp_s1 *) temp_s1)->m0;
         if (((D_800E1F54 != 0) || (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m1 & 0x80)) && (temp_s0 >= 2))
       {
-        func_8006715C(gCurrentFallingPiece);
-        func_8006715C(gCurrentFallingPiece);
+        movePieceLeftWithWallKick(gCurrentFallingPiece);
+        movePieceLeftWithWallKick(gCurrentFallingPiece);
         return;
       }
         if (temp_s0 > 0)
       {
-        func_8006715C(gCurrentFallingPiece);
+        movePieceLeftWithWallKick(gCurrentFallingPiece);
         return;
       }
         ((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m5 = (s8) (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m5 - 1);

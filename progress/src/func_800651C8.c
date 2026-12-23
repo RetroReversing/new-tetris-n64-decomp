@@ -1,7 +1,7 @@
 typedef struct { s16 a, b; } H4;
 
 extern void projectTrailVertex(s32, s32, H4 *);
-extern s32 func_8006E4E8(s16, s16);
+extern s32 hasClearanceForPiecePosition(s16, s16);
 
 s32 func_800651C8(s32 arg0) {
     register s32 var_s0;
@@ -9,7 +9,7 @@ s32 func_800651C8(s32 arg0) {
 
     for (var_s0 = 0; var_s0 < 4; var_s0++) {
         projectTrailVertex(arg0, var_s0, &sp20);
-        if (func_8006E4E8(sp20.a, sp20.b) == 0) {
+        if (hasClearanceForPiecePosition(sp20.a, sp20.b) == 0) {
             return 0;
         }
     }

@@ -1,5 +1,5 @@
 extern u32 nextRandomValue(void);
-extern void setBoardCellPiece(s32, s32, u8);
+extern void setBoardPieceCell(s32, s32, u8);
 extern void swapBoardPieceCells(s32, s32, s32, s32);
 extern void func_80072B58(void *);
 
@@ -21,7 +21,7 @@ void shiftBoardRowsAndRefillTop(void *transition) {
     for (column = 0; column < 0xA; column++) {
         if (*(u8 *)((s8 *)transition + 1) != column) {
             randomValue = nextRandomValue();
-            setBoardCellPiece(column, 0x13, (u8) (randomValue % 7U));
+            setBoardPieceCell(column, 0x13, (u8) (randomValue % 7U));
         }
     }
     *(u8 *)((s8 *)transition + 2) = *(u8 *)((s8 *)transition + 2) + 1;

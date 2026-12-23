@@ -5,8 +5,8 @@ void func_8006CEDC(void);
 void updateWonderHallOfFameTransition(void);
 s32 dispatchHallOfFameMenuState();
 s32 updateHallOfFameFlow();
-s32 func_80046A34();
-s32 func_800471F8();
+s32 updateWonderViewerScene();
+s32 renderWonderViewerScene();
 s32 func_8004AD7C();
 s32 func_80055744();
 s32 updateGameplayScene();
@@ -57,8 +57,8 @@ void dispatchWonderSceneUpdate(void)
       return;
 
     case 8:
-      func_80046A34();
-      func_800471F8();
+      updateWonderViewerScene();
+      renderWonderViewerScene();
       return;
 
     case 11:

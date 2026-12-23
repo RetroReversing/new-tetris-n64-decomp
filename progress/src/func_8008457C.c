@@ -317,7 +317,7 @@ extern s32 D_801209C8;
 extern s32 D_80120A28;
 
 typedef struct { int field_0; int field_4; } __repair_record_arg1;
-void func_80084390(s32 arg0, u8 *arg1) {
+void drawOptionDescription(s32 arg0, u8 *arg1) {
     s32 sp12C;
     u8 sp2C[0x100];
 

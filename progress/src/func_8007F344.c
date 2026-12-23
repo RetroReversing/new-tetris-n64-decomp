@@ -23,7 +23,7 @@ void func_8007EFB0(f32); /* matched callee */
 void func_8007F288(f32); /* matched callee */
 void func_8007F2C0(void); /* matched callee */
 void func_8007F320(void); /* matched callee */
-void * func_8008A5C8(s32, s32, u8); /* matched callee */
+void * playPieceMoveSound(s32, s32, u8); /* matched callee */
 M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK func_80057460(void **, s32, s32, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK clearWonderImageBuffers(M2C_UNK, M2C_UNK);            /* extern */
@@ -61,73 +61,73 @@ void func_8007F344(void) {
     switch (D_800D31DC) {                           /* switch 1 */
     case 1:                                         /* switch 1 */
         if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 4) {
-            func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3B28, 0U);
+            playPieceMoveSound((s32) &D_801235B0, (s32) &D_800D3B28, 0U);
             D_800D31DC = 2;
         }
         break;
     case 2:                                         /* switch 1 */
         if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0x330) {
-            func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3B28, 1U);
+            playPieceMoveSound((s32) &D_801235B0, (s32) &D_800D3B28, 1U);
             D_800D31DC = 3;
         }
         break;
     case 3:                                         /* switch 1 */
         if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0x42B) {
-            func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3B28, 2U);
+            playPieceMoveSound((s32) &D_801235B0, (s32) &D_800D3B28, 2U);
             D_800D31DC = 4;
         }
         break;
     case 4:                                         /* switch 1 */
         if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0x4F8) {
-            func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3B28, 3U);
+            playPieceMoveSound((s32) &D_801235B0, (s32) &D_800D3B28, 3U);
             D_800D31DC = 5;
         }
         break;
     case 5:                                         /* switch 1 */
         if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0x645) {
-            func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3B28, 4U);
+            playPieceMoveSound((s32) &D_801235B0, (s32) &D_800D3B28, 4U);
             D_800D31DC = 6;
         }
         break;
     case 6:                                         /* switch 1 */
         if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0x75D) {
-            func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3B28, 5U);
+            playPieceMoveSound((s32) &D_801235B0, (s32) &D_800D3B28, 5U);
             D_800D31DC = 7;
         }
         break;
     case 7:                                         /* switch 1 */
         if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0x80C) {
-            func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3B28, 6U);
+            playPieceMoveSound((s32) &D_801235B0, (s32) &D_800D3B28, 6U);
             D_800D31DC = 8;
         }
         break;
     case 8:                                         /* switch 1 */
         if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0xAAD) {
-            func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3B28, 7U);
+            playPieceMoveSound((s32) &D_801235B0, (s32) &D_800D3B28, 7U);
             D_800D31DC = 9;
         }
         break;
     case 9:                                         /* switch 1 */
         if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0xAE5) {
-            func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3B28, 8U);
+            playPieceMoveSound((s32) &D_801235B0, (s32) &D_800D3B28, 8U);
             D_800D31DC = 0xA;
         }
         break;
     case 10:                                        /* switch 1 */
         if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0xBAB) {
-            func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3B28, 9U);
+            playPieceMoveSound((s32) &D_801235B0, (s32) &D_800D3B28, 9U);
             D_800D31DC = 0xB;
         }
         break;
     case 11:                                        /* switch 1 */
         if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0xD0C) {
-            func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3B28, 0xAU);
+            playPieceMoveSound((s32) &D_801235B0, (s32) &D_800D3B28, 0xAU);
             D_800D31DC = 0xC;
         }
         break;
     case 12:                                        /* switch 1 */
         if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0xEA6) {
-            func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3B28, 0xBU);
+            playPieceMoveSound((s32) &D_801235B0, (s32) &D_800D3B28, 0xBU);
             D_800D31DC = 0xD;
         }
         break;

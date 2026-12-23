@@ -1,4 +1,4 @@
-void *func_8008A5C8(s32, s32, u8);
+void *playPieceMoveSound(s32, s32, u8);
 void func_8009DDF4(s32);
 s32 func_800A35EC(s32, s32);
 extern s32 wonderPauseMenuSoundBank;
@@ -21,7 +21,7 @@ s32 selectNextMenuEntry(void *menuState, s32 selectedIndex, s32 *resultIndex)
   func_800A35EC(0, 0xFF);
   if (D_800D3D94 != 0)
   {
-    func_8008A5C8((s32) (&D_801235B0), (s32) (&wonderPauseMenuSoundBank), 3U);
+    playPieceMoveSound((s32) (&D_801235B0), (s32) (&wonderPauseMenuSoundBank), 3U);
     return selectedIndex;
   }
   if ((*((s32 *) (((char *) menuState) + 0x114))) == 0)
@@ -56,13 +56,13 @@ s32 selectNextMenuEntry(void *menuState, s32 selectedIndex, s32 *resultIndex)
       {
         if (menuEntries[entryIndex].m24 & 0x200)
         {
-          func_8008A5C8((s32) (&D_801235B0), (s32) (&wonderPauseMenuSoundBank), 1U);
+          playPieceMoveSound((s32) (&D_801235B0), (s32) (&wonderPauseMenuSoundBank), 1U);
           return entryIndex;
         }
       }
       else
       {
-        func_8008A5C8((s32) (&D_801235B0), (s32) (&wonderPauseMenuSoundBank), 1U);
+        playPieceMoveSound((s32) (&D_801235B0), (s32) (&wonderPauseMenuSoundBank), 1U);
         return entryIndex;
       }
       entryIndex -= 1;

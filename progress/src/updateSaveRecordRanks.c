@@ -1,4 +1,4 @@
-s32 func_8007BCB4(void *arg0);
+s32 getWonderAssetLoadProgress(void *arg0);
 extern s8 D_800CF830;
 extern s8 D_800CF834;
 extern s8 gWonderViewerAssets;
@@ -17,7 +17,7 @@ void updateSaveRecordRanks(void) {
     register u8 gradeRank;
     register u32 recordScore;
 
-    recordScore = func_8007BCB4(D_8011FCF0);
+    recordScore = getWonderAssetLoadProgress(D_8011FCF0);
     scoreRank = -1;
     while (scoreRank < 0x30 && recordScore >= D_800CF868[scoreRank]) {
         scoreRank++;

@@ -1,7 +1,7 @@
 s32 func_8004A5A0(s32 *, s32 *, s32);
 s32 selectPlayerGameState(u32);
 s32 func_8005061C(u32);
-s32 func_8005447C(s32);
+s32 renderPlayerScene(s32);
 s32 func_800636C0();
 s32 func_8006CF08(s32 *, s32 *);
 s32 func_80072A84();
@@ -27,7 +27,7 @@ void renderAllPlayers(u8 *arg0)
       func_8006CF08("BEFORE", "PSETGP");
       func_8005061C(var_s0);
       func_8006CF08("BEFORE", "TRENDER");
-      func_8005447C(*(s32 *)(arg0 + 0xE12C + var_s0 * 4));
+      renderPlayerScene(*(s32 *)(arg0 + 0xE12C + var_s0 * 4));
     }
     func_8006CF08("BEFORE", "TAREND");
     func_8006CF08("BEFORE", "TAFTEREND");

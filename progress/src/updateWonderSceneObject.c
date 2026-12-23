@@ -20,7 +20,7 @@ void func_80053684(void *); /* matched callee */
 void func_80053868(void *); /* matched callee */
 void func_80053934(void *); /* matched callee */
 M2C_UNK func_800536BC(void *);                      /* extern */
-M2C_UNK func_80053760(void *);                      /* extern */
+M2C_UNK advanceWonderPieceState(void *);                      /* extern */
 M2C_UNK func_800539E4(void *);                      /* extern */
 M2C_UNK func_80053AB0(void *);                      /* extern */
 M2C_UNK func_80053C14(void *);                      /* extern */
@@ -44,7 +44,7 @@ void updateWonderSceneObject(void *arg0, M2C_UNK arg1) {
             func_800536BC(arg0);
             break;
         case 3:
-            func_80053760(arg0);
+            advanceWonderPieceState(arg0);
             break;
         case 4:
             func_80053868(arg0);

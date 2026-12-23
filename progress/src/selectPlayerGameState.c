@@ -18,13 +18,17 @@ extern u8 *D_8011FC70;
 extern s32 D_8011FC80;
 extern u8 *D_8011FCB0;
 
-void selectPlayerGameState(u8 arg0) {
-    register u8 *base;
-    D_8011EF21 = arg0;
-    base = D_80110A00;
-    D_8011F230 = ((u8 **)(base + 0xE12C))[arg0];
-    D_8011FCB0 = base + 0x80;
-    D_8011FC70 = base + 0xE0E8;
+/**
+ * Selects one player's game-state block and updates the global pointers to that player's board, piece,
+ * and trail data.
+ */
+void selectPlayerGameState(u8 playerIndex) {
+    register u8 *gameStateBase;
+    D_8011EF21 = playerIndex;
+    gameStateBase = D_80110A00;
+    D_8011F230 = ((u8 **)(gameStateBase + 0xE12C))[playerIndex];
+    D_8011FCB0 = gameStateBase + 0x80;
+    D_8011FC70 = gameStateBase + 0xE0E8;
     D_8011FC80 = *(s32 *)(D_8011F230 + 0x674C);
     D_8011F220 = D_8011F230 + 8;
     gTrailGeometry = D_8011F230 + 0x7D0;

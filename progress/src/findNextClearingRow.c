@@ -7,7 +7,7 @@ typedef struct {
     s32 fC;
 } Bounds;
 
-void func_80067C1C(u8 *, void *);
+void expandPieceBounds(u8 *, void *);
 s32 testFourByFourBoardRegion(s32, s32, u8);
 s32 createMultisquare(s32, s32, s32);
 void func_8006A6F0(void *);
@@ -24,7 +24,7 @@ void findNextClearingRow(void *clearState) {
     s32 sp24, sp20;
     u8 sp1F;
 
-    func_80067C1C(gCurrentFallingPiece, &bounds);
+    expandPieceBounds(gCurrentFallingPiece, &bounds);
     sp28 = bounds.f4 - 3;
     sp2A = bounds.f6 - 3;
     sp2C = bounds.f0;

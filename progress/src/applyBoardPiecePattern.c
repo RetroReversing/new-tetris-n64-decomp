@@ -1,6 +1,6 @@
 void connectBoardPieceNodes(void *, void *);
 void refreshBoardPieceAudio(void *);
-void setBoardCellPiece(s32, s32, u8);
+void setBoardPieceCell(s32, s32, u8);
 extern u8 *pieceRotationTables[];
 extern u8 *boardPieceRows;
 /**
@@ -44,7 +44,7 @@ void applyBoardPiecePattern(S_func_8006DF38_arg0 *arg0)
     {
       do
       {
-        setBoardCellPiece(var_s1[0], var_s1[1], arg0->type);
+        setBoardPieceCell(var_s1[0], var_s1[1], arg0->type);
         var_s3 -= 1;
         var_s1 += 2;
       }

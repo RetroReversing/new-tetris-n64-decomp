@@ -18,7 +18,7 @@ typedef struct Task {
 
 extern u8 D_800D6228[];
 extern u8 D_800D7430[];
-extern Task *D_800D7AF0;
+extern Task *activeEffectList;
 
 /**
  * Draws active tasks as colored timeline bars, scaling each bar to its duration and clearing the
@@ -37,7 +37,7 @@ void *drawTaskTimeline(void *displayList) {
     func_800B1BFC(&displayList, 0, D_800D6228, 0x120, 8, 1.0f, 1.0f, 0x10, 0xDC, 0xFF, 0xFF, 0xFF, 0x85);
     rowY = 0xD9;
     earliestStart = -1;
-    for (task = D_800D7AF0; task != NULL; task = task->next) {
+    for (task = activeEffectList; task != NULL; task = task->next) {
         timeIndex = task->index;
         if ((task->times[timeIndex].flags & 1) && task->type == 2) {
             if (task->times[timeIndex].start < earliestStart) {
@@ -45,7 +45,7 @@ void *drawTaskTimeline(void *displayList) {
             }
         }
     }
-    for (task = D_800D7AF0; task != NULL && (rowY & 0xFFFFFFFF); task = task->next) {
+    for (task = activeEffectList; task != NULL && (rowY & 0xFFFFFFFF); task = task->next) {
         timeIndex = task->index;
         if (task->times[timeIndex].flags & 1) {
             switch (task->type) {

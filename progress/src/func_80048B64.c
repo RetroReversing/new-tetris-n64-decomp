@@ -11,7 +11,7 @@ s32 func_80048020();
 s32 func_800480E0();
 s32 func_80048150();
 void *appendWonderHallBackgroundCommands();
-void *func_80048A6C();
+void *appendWonderViewerRenderCommands();
 s32 updateControllerInputState();
 s32 getAudioManagerBufferCount();
 s32 dispatchWonderSceneUpdate();
@@ -91,7 +91,7 @@ void func_80048B64(void) {
     gDisplayListHead += 2;
     (*(s32 *)((s8 *)sp60 + 0)) = 0xDB06000C;
     (*(s32 **)((s8 *)sp60 + 4)) = (void *) ((s32 *)((s8 *)D_80000400 + 0x80000000));
-    gDisplayListHead = func_80048A6C(gDisplayListHead, gEndScrollerPlayerIndex);
+    gDisplayListHead = appendWonderViewerRenderCommands(gDisplayListHead, gEndScrollerPlayerIndex);
     gDisplayListHead = appendWonderHallBackgroundCommands(gDisplayListHead, gEndScrollerPlayerIndex);
     sp5C = gDisplayListHead;
     gDisplayListHead += 2;

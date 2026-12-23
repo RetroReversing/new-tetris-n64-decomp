@@ -5,7 +5,7 @@ void func_8006C5C4(u8 *, s32);
 void func_8006C644(u8 *);
 void func_8006C690(u8 *, s32);
 void func_8006CA90(void *);
-void func_8008A5C8(s32 *, s32 *, s32);
+void playPieceMoveSound(s32 *, s32 *, s32);
 extern s32 D_800D3A90;
 extern s32 D_801235B0;
 
@@ -21,15 +21,15 @@ u8 updateMultiplayerPlayerState(u8 *playerState, s32 turnMode) {
             break;
         case 3:
             func_8006C09C(playerState);
-            func_8008A5C8(&D_801235B0, &D_800D3A90, 8);
-            func_8008A5C8(&D_801235B0, &D_800D3A90, 0x14);
+            playPieceMoveSound(&D_801235B0, &D_800D3A90, 8);
+            playPieceMoveSound(&D_801235B0, &D_800D3A90, 0x14);
             break;
         case 4:
             updateMultiPlayerTurnState(playerState, turnMode);
             break;
         case 5:
-            func_8008A5C8(&D_801235B0, &D_800D3A90, 8);
-            func_8008A5C8(&D_801235B0, &D_800D3A90, 0x15);
+            playPieceMoveSound(&D_801235B0, &D_800D3A90, 8);
+            playPieceMoveSound(&D_801235B0, &D_800D3A90, 0x15);
             initializeKeySpinVelocity(playerState);
             break;
         case 6:

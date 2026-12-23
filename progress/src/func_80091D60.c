@@ -22,7 +22,7 @@ void updateSaveRecordRanks();
 s32 updatePlayerRank();
 void func_80057460();
 void drawMenuText();
-s32 func_80077AA8();
+s32 drawGlyphStrip();
 s32 getMenuTextWidth();
 MenuNode *func_8007868C();
 void func_800798F0();
@@ -43,7 +43,7 @@ void initializeOrRestoreSaveRecord();
 void func_8007C5CC();
 void *allocateScrollerAssetBuffer();
 void releaseMemoryBlock();
-void func_8008A5C8();
+void playPieceMoveSound();
 s32 selectNextMenuEntry();
 s32 updateMenuEntrySelection();
 void resetMenuTextOnSelection();
@@ -449,7 +449,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
                     if (wonderPauseMenuTextBuffer[arg2].pressed & 0x8000) {
                         D_800D3DF8 = 0;
-                        func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 4);
+                        playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 4);
                         name->node = func_8007868C(name->node);
                         name->mode = 0xF6;
                         name->state = 0xF8;
@@ -479,7 +479,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
                     if (wonderPauseMenuTextBuffer[arg2].pressed & 0x8000) {
                         D_800D3DFC = 0;
-                        func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 4);
+                        playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 4);
                         name->mode = 0xF6;
                         name->state = 0xF8;
                         name->color = 0xFF;
@@ -508,7 +508,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
                     if (wonderPauseMenuTextBuffer[arg2].pressed & 0x8000) {
                         D_800D3E00 = 0;
-                        func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 4);
+                        playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 4);
                         name->mode = 0xF6;
                         name->state = 0xF8;
                         name->color = 0xFF;
@@ -580,7 +580,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
                     if (wonderPauseMenuTextBuffer[arg2].pressed & 0x8000) {
                         D_800D3E08 = 0;
-                        func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 3);
+                        playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 3);
                         name->cursor = 0;
                         name->node = func_8007868C(name->node);
                         name->mode = 0xF6;
@@ -620,7 +620,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
                     if (wonderPauseMenuTextBuffer[arg2].pressed & 0x8000) {
                         D_800D3E0C = 0;
-                        func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 3);
+                        playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 3);
                         name->cursor = 0;
                         name->node = func_8007868C(name->node);
                         name->mode = 0xF6;
@@ -660,7 +660,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
                     if (wonderPauseMenuTextBuffer[arg2].pressed & 0x8000) {
                         D_800D3E10 = 0;
-                        func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 3);
+                        playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 3);
                         name->cursor = 0;
                         name->node = func_8007868C(name->node);
                         name->mode = 0xF6;
@@ -700,7 +700,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
                     if (wonderPauseMenuTextBuffer[arg2].pressed & 0x8000) {
                         D_800D3E14 = 0;
-                        func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 3);
+                        playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 3);
                         name->cursor = 0;
                         name->node = func_8007868C(name->node);
                         name->mode = 0xF6;
@@ -784,7 +784,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     }
                     if (wonderPauseMenuTextBuffer[arg2].pressed & 0x4000) {
                         D_800D3E18 = 0;
-                        func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 3);
+                        playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 3);
                         name->cursor = 0;
                         name->node = func_8007868C(name->node);
                         name->mode = 0xF6;
@@ -825,7 +825,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     ty += 0xF;
                     if (wonderPauseMenuTextBuffer[arg2].pressed & 0x8000) {
                         D_800D3E1C = 0;
-                        func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 3);
+                        playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 3);
                         name->cursor = 0;
                         name->node = func_8007868C(name->node);
                         name->mode = 0xF6;
@@ -867,7 +867,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
                     if (wonderPauseMenuTextBuffer[arg2].pressed & 0x8000) {
                         D_800D3E20 = 0;
-                        func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 3);
+                        playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 3);
                         name->cursor = 0;
                         name->node = func_8007868C(name->node);
                         name->mode = 0xF6;
@@ -897,7 +897,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         name->active = 0;
                     }
                     name->color = arg2;
-                    func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 4);
+                    playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 4);
                     if ((name->node->kind & 0xF) == 0xE) {
                         name->node->kind &= ~((1 << name->color) << 4);
                     } else {
@@ -906,7 +906,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                 }
                 if ((wonderPauseMenuTextBuffer[arg2].pressed & 0x4000) && arg2 == 0) {
                     if (D_800D3D94) {
-                        func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 3);
+                        playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 3);
                         return;
                     }
                     if ((&D_800D5D48 == items || &D_800D5850 == items) && name->active) {
@@ -921,7 +921,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         return;
                     }
                     resetMenuTextOnSelection(state);
-                    func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 5);
+                    playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 5);
                     if (name->state == 0xF9) {
                         return;
                     }
@@ -944,14 +944,14 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                 if (arg2 == 0 && name->color != 0) {
                     if (wonderPauseMenuTextBuffer[arg2].pressed & 0x800) {
                         if (D_800D3D94) {
-                            func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 3);
+                            playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 3);
                             return;
                         }
                         D_800D3D00[arg2] = selectNextMenuEntry(state, D_800D3D00[arg2], &D_800D3D10[arg2]);
                     }
                     if (wonderPauseMenuTextBuffer[arg2].pressed & 0x400) {
                         if (D_800D3D94) {
-                            func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 3);
+                            playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 3);
                             return;
                         }
                         if (&D_800D5850 == items) {
@@ -1007,11 +1007,11 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         }
                         if (name->active == 0) {
                             if (D_800D3D94) {
-                                func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 3);
+                                playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 3);
                                 return;
                             }
                             resetMenuTextOnSelection(state);
-                            func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 5);
+                            playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 5);
                             if (&D_800D5D48 == items) {
                                 D_800D5B30 = name->node;
                                 D_800D5B94 = name->node;
@@ -1061,7 +1061,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                             }
                             fwd = fwd->next;
                         } while (name->node != fwd);
-                        func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 1);
+                        playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 1);
                         return;
                     }
                     if ((pad->pressed & 0x200) || (pad->pressed & 0x800)) {
@@ -1098,7 +1098,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                             }
                             back = back->prev;
                         } while (name->node != back);
-                        func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 1);
+                        playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 1);
                         return;
                     }
                     if (pad->pressed & 0x8000) {
@@ -1287,7 +1287,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                     if (done == 0) {
                                         name->color = 0xFF;
                                         name->mode = 0xFA;
-                                        func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 3);
+                                        playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 3);
                                     }
                                     break;
                                 }
@@ -1357,7 +1357,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                     if (done == 0) {
                                         name->color = 0xFF;
                                         name->mode = 0xFA;
-                                        func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 3);
+                                        playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 3);
                                         releaseMemoryBlock(buf);
                                     }
                                     break;
@@ -1385,7 +1385,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                 name->mode = 1;
                                 name->cursor = 0;
                                 if (&D_800D5850 == items) {
-                                    func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 2);
+                                    playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 2);
                                     items[4].flags = 8;
                                     items[5].flags = 8;
                                     items[D_800D3D00[0]].a = 0xA0;
@@ -1396,7 +1396,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                     D_800D3D00[0] = 3;
                                 }
                                 if (&D_800D5D48 == items) {
-                                    func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 2);
+                                    playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 2);
                                     items[7].flags = 8;
                                     items[8].flags = 8;
                                     items[D_800D3D00[0]].a = 0xA0;
@@ -1417,7 +1417,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                         items[D_800D3D00[arg2]].r = 0xA0;
                                         items[D_800D3D00[arg2]].g = 0xA0;
                                         items[D_800D3D00[arg2]].b = 0xA0;
-                                        func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 2);
+                                        playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 2);
                                         D_800D3D10[0] = D_800D3D00[0];
                                         D_800D3D00[0] = 4;
                                     }
@@ -1426,7 +1426,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                         items[D_800D3D00[arg2]].r = 0xA0;
                                         items[D_800D3D00[arg2]].g = 0xA0;
                                         items[D_800D3D00[arg2]].b = 0xA0;
-                                        func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 2);
+                                        playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 2);
                                         D_800D3D10[0] = D_800D3D00[0];
                                         D_800D3D00[0] = 7;
                                     }
@@ -1447,7 +1447,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                         items[D_800D3D00[arg2]].r = 0xA0;
                                         items[D_800D3D00[arg2]].g = 0xA0;
                                         items[D_800D3D00[arg2]].b = 0xA0;
-                                        func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 2);
+                                        playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 2);
                                         D_800D3D10[0] = D_800D3D00[0];
                                         D_800D3D00[0] = 4;
                                     }
@@ -1456,7 +1456,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                         items[D_800D3D00[arg2]].r = 0xA0;
                                         items[D_800D3D00[arg2]].g = 0xA0;
                                         items[D_800D3D00[arg2]].b = 0xA0;
-                                        func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 2);
+                                        playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 2);
                                         D_800D3D10[0] = D_800D3D00[0];
                                         D_800D3D00[0] = 7;
                                     }
@@ -1472,7 +1472,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                         items[D_800D3D00[arg2]].r = 0xA0;
                                         items[D_800D3D00[arg2]].g = 0xA0;
                                         items[D_800D3D00[arg2]].b = 0xA0;
-                                        func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 2);
+                                        playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 2);
                                         D_800D3D10[0] = D_800D3D00[0];
                                         D_800D3D00[0] = 4;
                                     }
@@ -1481,7 +1481,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                         items[D_800D3D00[arg2]].r = 0xA0;
                                         items[D_800D3D00[arg2]].g = 0xA0;
                                         items[D_800D3D00[arg2]].b = 0xA0;
-                                        func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 2);
+                                        playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 2);
                                         D_800D3D10[0] = D_800D3D00[0];
                                         D_800D3D00[0] = 7;
                                     }
@@ -1507,7 +1507,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                     node = name->node;
                     if (pad->pressed & 0x100) {
-                        func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 1);
+                        playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 1);
                         if (name->cursor == 8) {
                             name->cursor = 7;
                         }
@@ -1523,7 +1523,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         node->name[name->cursor] = D_800D3DA0[name->key];
                     }
                     if (pad->pressed & 0x200) {
-                        func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 1);
+                        playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 1);
                         if (name->cursor == 8) {
                             name->cursor = 7;
                         }
@@ -1539,7 +1539,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         node->name[name->cursor] = D_800D3DA0[name->key];
                     }
                     if (pad->pressed & 0x800) {
-                        func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 1);
+                        playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 1);
                         if (name->cursor == 8) {
                             name->cursor = 7;
                         }
@@ -1551,7 +1551,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         node->name[name->cursor] = D_800D3DA0[name->key];
                     }
                     if (pad->pressed & 0x400) {
-                        func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 1);
+                        playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 1);
                         if (name->cursor == 8) {
                             name->cursor = 7;
                         }
@@ -1564,7 +1564,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     }
                     if (wonderPauseMenuTextBuffer[name->color].pressed & 0x1000) {
                         name->key = 44;
-                        func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 4);
+                        playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 4);
                         if (name->cursor < 8) {
                             node->name[name->cursor] = D_800D3DA0[name->key];
                         }
@@ -1572,19 +1572,19 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     if (wonderPauseMenuTextBuffer[name->color].pressed & 0x8000) {
                         if (name->key == 43) {
                             if (name->cursor > 0) {
-                                func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 3);
+                                playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 3);
                                 node->name[name->cursor] = 0;
                                 name->cursor--;
                             }
                         } else if (name->key == 44) {
                             guest = 0;
                             if (name->cursor == 0) {
-                                func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 3);
+                                playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 3);
                                 return;
                             }
                             name->active = 1;
                             node->name[name->cursor] = 0;
-                            func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 2);
+                            playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 2);
                             for (j = 0; j < 8; j++) {
                                 ((u8 *) node->save)[j] = node->name[j];
                             }
@@ -1592,24 +1592,24 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                             if (&D_800D5850 == items) {
                                 if (node->name[0] == 'H' && node->name[1] == 'A' && node->name[2] == 'L' && node->name[3] == 'U' && node->name[4] == 'C' && node->name[5] == 'I') {
                                     if (func_800A35EC(1, 3) == 2) {
-                                        func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 1);
-                                        func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 4);
-                                        func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 2);
+                                        playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 1);
+                                        playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 4);
+                                        playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 2);
                                         D_800D3CF0 = 4;
                                     }
                                     guest = 1;
                                 }
                                 if (node->name[0] == '2' && node->name[1] == 'F' && (node->name[2] ^ 0x10) && node->name[3] == 'S' && node->name[4] == 'T' && node->name[5] == '4' && node->name[6] == 'U') {
-                                    func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 1);
-                                    func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 4);
-                                    func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 2);
+                                    playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 1);
+                                    playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 4);
+                                    playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 2);
                                     D_800CFF60 = D_800E03D0;
                                     guest = 1;
                                 }
                                 if ((node->name[0] ^ 0x3) && node->name[1] == '1' && node->name[2] == 'D' && (node->name[3] ^ 0x1e) && node->name[4] == 'R' && node->name[5] == 'S') {
-                                    func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 1);
-                                    func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 4);
-                                    func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 2);
+                                    playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 1);
+                                    playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 4);
+                                    playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 2);
                                     D_800CF830 = 0;
                                     D_800CF834 = 0;
                                     gWonderViewerAssets = 0;
@@ -1622,9 +1622,9 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                     guest = 1;
                                 }
                                 if (node->name[0] == '1' && node->name[1] == 'N' && node->name[2] == '1' && (node->name[3] ^ 0x4) && node->name[4] == '5' && (node->name[5] ^ 0xf) && node->name[6] == '4' && node->name[7] == 'M') {
-                                    func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 1);
-                                    func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 4);
-                                    func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 2);
+                                    playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 1);
+                                    playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 4);
+                                    playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 2);
                                     D_800CF830 = 0;
                                     D_800CF834 = 0;
                                     gWonderViewerAssets = 0;
@@ -1637,16 +1637,16 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                 }
                                 D_800E1F50 = 0;
                                 if (node->name[0] == 'A' && node->name[1] == 'I' && node->name[2] == '2' && (node->name[3] ^ 0xc) && node->name[4] == 'Z' && (node->name[5] ^ 0x14) && node->name[6] == 'U' && node->name[7] == '?') {
-                                    func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 1);
-                                    func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 4);
-                                    func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 2);
+                                    playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 1);
+                                    playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 4);
+                                    playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 2);
                                     D_800E1F50 = 1;
                                     guest = 1;
                                 }
                             }
                             D_800D3D94 &= ~(1 << name->color);
                             if (D_800D3D94 == 0) {
-                                func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 2);
+                                playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 2);
                                 if (D_800D3D94 == 0) {
                                     if (&D_800D5850 == items) {
                                         items[4].flags = 0x405;
@@ -1684,7 +1684,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                             return;
                         } else if (node->name[0] != ' ') {
                             if (name->cursor < 8) {
-                                func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 4);
+                                playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 4);
                                 name->cursor++;
                             }
                             if (name->cursor == 8) {
@@ -1693,22 +1693,22 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                 return;
                             }
                         } else {
-                            func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 3);
+                            playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 3);
                         }
                         node->name[name->cursor] = D_800D3DA0[name->key];
                     }
                     if (wonderPauseMenuTextBuffer[name->color].pressed & 0x4000) {
                         if (name->cursor > 0) {
-                            func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 3);
+                            playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 3);
                             node->name[name->cursor] = 0;
                             name->cursor--;
                             node->name[name->cursor] = D_800D3DA0[name->key];
                         } else {
                             name->active = 0;
                             D_800D3D94 &= ~(1 << name->color);
-                            func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 5);
+                            playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 5);
                             if (D_800D3D94 == 0) {
-                                func_8008A5C8(&D_801235B0, &wonderPauseMenuSoundBank, 2);
+                                playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 2);
                                 if (&D_800D5850 == items) {
                                     items[4].flags = 0x405;
                                     items[5].flags = 0x405;
@@ -1728,9 +1728,9 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                             continue;
                         }
                         if (name->cursor == j) {
-                            tx = func_80077AA8(&gDisplayListHead, &D_80128F28, tx, ty, node->name[j], (s32) (255.0f * arg3), (s32) (255.0f * arg3), (s32) (255.0f * arg3), (s32) (255.0f * arg3));
+                            tx = drawGlyphStrip(&gDisplayListHead, &D_80128F28, tx, ty, node->name[j], (s32) (255.0f * arg3), (s32) (255.0f * arg3), (s32) (255.0f * arg3), (s32) (255.0f * arg3));
                         } else {
-                            tx = func_80077AA8(&gDisplayListHead, &D_80128F28, tx, ty, node->name[j], 0xFF, 0xFF, 0xFF, 0xFF);
+                            tx = drawGlyphStrip(&gDisplayListHead, &D_80128F28, tx, ty, node->name[j], 0xFF, 0xFF, 0xFF, 0xFF);
                         }
                     }
                 }

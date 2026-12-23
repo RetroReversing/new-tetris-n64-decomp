@@ -269,7 +269,7 @@ s32 appendWonderHallBackgroundCommands(u8 *arg0, s32 arg1)
 extern s32 D_80000400;
 extern s32 D_800CFD50;
 
-s32 func_80048A6C(u8 *arg0, s32 arg1) {
+s32 appendWonderViewerRenderCommands(u8 *arg0, s32 arg1) {
     u8 *sp14;
     u8 *sp10;
     u8 *spC;
@@ -398,7 +398,7 @@ void func_80048B64(void) {
     gDisplayListHead += 2;
     (*(s32 *)((s8 *)sp60 + 0)) = 0xDB06000C;
     (*(s32 **)((s8 *)sp60 + 4)) = (void *) ((s32 *)((s8 *)((char (*)) &D_80000400) + 0x80000000));
-    gDisplayListHead = func_80048A6C(((s32 *) gDisplayListHead), gEndScrollerPlayerIndex);
+    gDisplayListHead = appendWonderViewerRenderCommands(((s32 *) gDisplayListHead), gEndScrollerPlayerIndex);
     gDisplayListHead = appendWonderHallBackgroundCommands(((s32 *) gDisplayListHead), gEndScrollerPlayerIndex);
     sp5C = ((s32 *) gDisplayListHead);
     gDisplayListHead += 2;
@@ -497,7 +497,7 @@ void func_80048B64(void) {
 
 
 
-s32 func_80048A6C(u8 *arg0, s32 arg1);
+s32 appendWonderViewerRenderCommands(u8 *arg0, s32 arg1);
 
 void *updateWonderScene(void *arg0);
 s32 osCreateMesgQueue();
@@ -580,7 +580,7 @@ void func_800492FC(void) {
     M2C_FIELD(sp50, s32 *, 0) = 0xDB06000C;
     M2C_FIELD(sp50, s32 **, 4) = (void *) ((s32 *)((s8 *)((char (*)) &D_80000400) + 0x80000000));
     if (wonderAssetLoadComplete != 0) {
-        gDisplayListHead = (u8 *) func_80048A6C(((u8 *) gDisplayListHead), gEndScrollerPlayerIndex);
+        gDisplayListHead = (u8 *) appendWonderViewerRenderCommands(((u8 *) gDisplayListHead), gEndScrollerPlayerIndex);
     }
     if (gWonderViewerConfig != 0) {
         gDisplayListHead = (u8 *) appendWonderHallBackgroundCommands(((u8 *) gDisplayListHead), gEndScrollerPlayerIndex);
