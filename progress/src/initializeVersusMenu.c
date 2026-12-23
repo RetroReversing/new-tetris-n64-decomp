@@ -35,8 +35,8 @@ extern M2C_UNK wonderPauseMenuSoundBank;
 extern s8 D_800D3CF0;
 extern s32 D_800D3CF4;
 extern s32 D_800D3CF8;
-extern M2C_UNK D_800D3D00;
-extern M2C_UNK D_800D3D10;
+extern M2C_UNK controllerInputState;
+extern M2C_UNK controllerInputPreviousState;
 extern M2C_UNK D_800D3FB0;
 extern M2C_UNK D_800D3FF8;
 extern M2C_UNK D_800D40B0;
@@ -89,14 +89,14 @@ void initializeVersusMenu(u8 preservePlayerSettings) {
     randomFloatInRange(-50.0f, 50.0f);
     *(void **)&D_8012902C = &gWonderViewerMenuText;
     if (preservePlayerSettings == 0) {
-        *(s32 *)((u8 *)&D_800D3D00 + 0x0) = 3;
-        *(s32 *)((u8 *)&D_800D3D00 + 0x4) = 0;
-        *(s32 *)((u8 *)&D_800D3D00 + 0x8) = 0;
-        *(s32 *)((u8 *)&D_800D3D00 + 0xC) = 0;
-        *(s32 *)((u8 *)&D_800D3D10 + 0x0) = 3;
-        *(s32 *)((u8 *)&D_800D3D10 + 0x4) = 0;
-        *(s32 *)((u8 *)&D_800D3D10 + 0x8) = 0;
-        *(s32 *)((u8 *)&D_800D3D10 + 0xC) = 0;
+        *(s32 *)((u8 *)&controllerInputState + 0x0) = 3;
+        *(s32 *)((u8 *)&controllerInputState + 0x4) = 0;
+        *(s32 *)((u8 *)&controllerInputState + 0x8) = 0;
+        *(s32 *)((u8 *)&controllerInputState + 0xC) = 0;
+        *(s32 *)((u8 *)&controllerInputPreviousState + 0x0) = 3;
+        *(s32 *)((u8 *)&controllerInputPreviousState + 0x4) = 0;
+        *(s32 *)((u8 *)&controllerInputPreviousState + 0x8) = 0;
+        *(s32 *)((u8 *)&controllerInputPreviousState + 0xC) = 0;
     }
     D_800D3CF4 = 0;
     wonderViewerMenuHeapBlock = allocateScrollerAssetBuffer(getWonderImageLoadSize((s32)&gWonderImageAsset, 0x99));

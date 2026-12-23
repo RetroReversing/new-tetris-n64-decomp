@@ -62,8 +62,8 @@ extern u8 D_800D2DA3;
 extern MenuNode D_800D2DC8;
 extern s32 wonderPauseMenuSoundBank;
 extern u8 D_800D3CF0;
-extern s32 D_800D3D00[];
-extern s32 D_800D3D10[];
+extern s32 controllerInputState[];
+extern s32 controllerInputPreviousState[];
 extern u8 *D_800D3D48[];
 extern u8 D_800D3D88;
 extern u8 D_800D3D94;
@@ -87,7 +87,7 @@ extern s32 D_800D3E14;
 extern s32 D_800D3E18;
 extern s32 D_800D3E1C;
 extern s32 D_800D3E20;
-extern MenuItem D_800D42B4[];
+extern MenuItem controllerDeviceState[];
 extern MenuItem D_800D5850;
 extern MenuNode *D_800D5B30;
 extern u8 D_800D5B87;
@@ -303,9 +303,9 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     name->cursor = 0;
                     name->node = releaseMenuTextBlocks(name->node);
                     name->mode = 0xF6;
-                    D_800D42B4[8].flags = 8;
-                    D_800D3D10[0] = D_800D3D00[0];
-                    D_800D3D00[0] = 5;
+                    controllerDeviceState[8].flags = 8;
+                    controllerInputPreviousState[0] = controllerInputState[0];
+                    controllerInputState[0] = 5;
                     name->state = 0xF8;
                 }
             } else if (name->mode == 0xF3) {
@@ -419,16 +419,16 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         }
                     }
                     if (wonderPauseMenuTextBuffers[arg2].pressed & 0x4000) {
-                        D_800D3D00[name->color] = 5;
-                        D_800D3D10[name->color] = 7;
+                        controllerInputState[name->color] = 5;
+                        controllerInputPreviousState[name->color] = 7;
                         name->node = releaseMenuTextBlocks(name->node);
                         name->color = 0xFF;
                         name->mode = 0xF6;
                         name->cursor = 0;
                         D_800D3DF4 = 0;
-                        D_800D3D10[0] = D_800D3D00[0];
-                        D_800D3D00[0] = 7;
-                        D_800D42B4[8].flags = 8;
+                        controllerInputPreviousState[0] = controllerInputState[0];
+                        controllerInputState[0] = 7;
+                        controllerDeviceState[8].flags = 8;
                         name->state = 0xF8;
                         D_800D3DF4 = 0;
                     }
@@ -455,9 +455,9 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         name->state = 0xF8;
                         name->color = 0xFF;
                         name->cursor = 0;
-                        D_800D3D10[0] = D_800D3D00[0];
-                        D_800D3D00[0] = 7;
-                        D_800D42B4[8].flags = 8;
+                        controllerInputPreviousState[0] = controllerInputState[0];
+                        controllerInputState[0] = 7;
+                        controllerDeviceState[8].flags = 8;
                         return;
                     }
                 }
@@ -484,9 +484,9 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         name->state = 0xF8;
                         name->color = 0xFF;
                         name->cursor = 0;
-                        D_800D3D10[0] = D_800D3D00[0];
-                        D_800D3D00[0] = 5;
-                        D_800D42B4[8].flags = 8;
+                        controllerInputPreviousState[0] = controllerInputState[0];
+                        controllerInputState[0] = 5;
+                        controllerDeviceState[8].flags = 8;
                         return;
                     }
                 }
@@ -513,9 +513,9 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         name->state = 0xF8;
                         name->color = 0xFF;
                         name->cursor = 0;
-                        D_800D3D10[0] = D_800D3D00[0];
-                        D_800D3D00[0] = 5;
-                        D_800D42B4[8].flags = 8;
+                        controllerInputPreviousState[0] = controllerInputState[0];
+                        controllerInputState[0] = 5;
+                        controllerDeviceState[8].flags = 8;
                         return;
                     }
                 }
@@ -552,9 +552,9 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         name->mode = 0xF6;
                         name->cursor = 0;
                         D_800D3E04 = 0;
-                        D_800D3D10[0] = D_800D3D00[0];
-                        D_800D3D00[0] = 6;
-                        D_800D42B4[8].flags = 8;
+                        controllerInputPreviousState[0] = controllerInputState[0];
+                        controllerInputState[0] = 6;
+                        controllerDeviceState[8].flags = 8;
                         return;
                     }
                 }
@@ -585,19 +585,19 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         name->node = releaseMenuTextBlocks(name->node);
                         name->mode = 0xF6;
                         name->color = 0xFF;
-                        D_800D42B4[8].flags = 8;
-                        D_800D3D10[0] = D_800D3D00[0];
+                        controllerDeviceState[8].flags = 8;
+                        controllerInputPreviousState[0] = controllerInputState[0];
                         if (name->state == 0xFF) {
-                            D_800D3D00[0] = 7;
+                            controllerInputState[0] = 7;
                         }
                         if (name->state == 0xFE) {
-                            D_800D3D00[0] = 5;
+                            controllerInputState[0] = 5;
                         }
                         if (name->state == 0xFB) {
-                            D_800D3D00[0] = 6;
+                            controllerInputState[0] = 6;
                         }
                         if (name->state == 0xFA) {
-                            D_800D3D00[0] = 4;
+                            controllerInputState[0] = 4;
                         }
                         name->state = 0xF8;
                     }
@@ -625,19 +625,19 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         name->node = releaseMenuTextBlocks(name->node);
                         name->mode = 0xF6;
                         name->color = 0xFF;
-                        D_800D42B4[8].flags = 8;
-                        D_800D3D10[0] = D_800D3D00[0];
+                        controllerDeviceState[8].flags = 8;
+                        controllerInputPreviousState[0] = controllerInputState[0];
                         if (name->state == 0xFF) {
-                            D_800D3D00[0] = 7;
+                            controllerInputState[0] = 7;
                         }
                         if (name->state == 0xFE) {
-                            D_800D3D00[0] = 5;
+                            controllerInputState[0] = 5;
                         }
                         if (name->state == 0xFB) {
-                            D_800D3D00[0] = 6;
+                            controllerInputState[0] = 6;
                         }
                         if (name->state == 0xFA) {
-                            D_800D3D00[0] = 4;
+                            controllerInputState[0] = 4;
                         }
                         name->state = 0xF8;
                     }
@@ -665,19 +665,19 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         name->node = releaseMenuTextBlocks(name->node);
                         name->mode = 0xF6;
                         name->color = 0xFF;
-                        D_800D42B4[8].flags = 8;
-                        D_800D3D10[0] = D_800D3D00[0];
+                        controllerDeviceState[8].flags = 8;
+                        controllerInputPreviousState[0] = controllerInputState[0];
                         if (name->state == 0xFF) {
-                            D_800D3D00[0] = 7;
+                            controllerInputState[0] = 7;
                         }
                         if (name->state == 0xFE) {
-                            D_800D3D00[0] = 5;
+                            controllerInputState[0] = 5;
                         }
                         if (name->state == 0xFB) {
-                            D_800D3D00[0] = 6;
+                            controllerInputState[0] = 6;
                         }
                         if (name->state == 0xFA) {
-                            D_800D3D00[0] = 4;
+                            controllerInputState[0] = 4;
                         }
                         name->state = 0xF8;
                     }
@@ -705,19 +705,19 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         name->node = releaseMenuTextBlocks(name->node);
                         name->mode = 0xF6;
                         name->color = 0xFF;
-                        D_800D42B4[8].flags = 8;
-                        D_800D3D10[0] = D_800D3D00[0];
+                        controllerDeviceState[8].flags = 8;
+                        controllerInputPreviousState[0] = controllerInputState[0];
                         if (name->state == 0xFF) {
-                            D_800D3D00[0] = 7;
+                            controllerInputState[0] = 7;
                         }
                         if (name->state == 0xFE) {
-                            D_800D3D00[0] = 5;
+                            controllerInputState[0] = 5;
                         }
                         if (name->state == 0xFB) {
-                            D_800D3D00[0] = 6;
+                            controllerInputState[0] = 6;
                         }
                         if (name->state == 0xFA) {
-                            D_800D3D00[0] = 4;
+                            controllerInputState[0] = 4;
                         }
                         name->state = 0xF8;
                     }
@@ -789,19 +789,19 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         name->node = releaseMenuTextBlocks(name->node);
                         name->mode = 0xF6;
                         name->color = 0xFF;
-                        D_800D42B4[8].flags = 8;
-                        D_800D3D10[0] = D_800D3D00[0];
+                        controllerDeviceState[8].flags = 8;
+                        controllerInputPreviousState[0] = controllerInputState[0];
                         if (name->state == 0xFF) {
-                            D_800D3D00[0] = 7;
+                            controllerInputState[0] = 7;
                         }
                         if (name->state == 0xFE) {
-                            D_800D3D00[0] = 5;
+                            controllerInputState[0] = 5;
                         }
                         if (name->state == 0xFB) {
-                            D_800D3D00[0] = 6;
+                            controllerInputState[0] = 6;
                         }
                         if (name->state == 0xFA) {
-                            D_800D3D00[0] = 4;
+                            controllerInputState[0] = 4;
                         }
                         name->state = 0xF8;
                     }
@@ -830,19 +830,19 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         name->node = releaseMenuTextBlocks(name->node);
                         name->mode = 0xF6;
                         name->color = 0xFF;
-                        D_800D42B4[8].flags = 8;
-                        D_800D3D10[0] = D_800D3D00[0];
+                        controllerDeviceState[8].flags = 8;
+                        controllerInputPreviousState[0] = controllerInputState[0];
                         if (name->state == 0xFF) {
-                            D_800D3D00[0] = 7;
+                            controllerInputState[0] = 7;
                         }
                         if (name->state == 0xFE) {
-                            D_800D3D00[0] = 5;
+                            controllerInputState[0] = 5;
                         }
                         if (name->state == 0xFB) {
-                            D_800D3D00[0] = 6;
+                            controllerInputState[0] = 6;
                         }
                         if (name->state == 0xFA) {
-                            D_800D3D00[0] = 4;
+                            controllerInputState[0] = 4;
                         }
                         name->state = 0xF8;
                     }
@@ -872,19 +872,19 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         name->node = releaseMenuTextBlocks(name->node);
                         name->mode = 0xF6;
                         name->color = 0xFF;
-                        D_800D42B4[8].flags = 8;
-                        D_800D3D10[0] = D_800D3D00[0];
+                        controllerDeviceState[8].flags = 8;
+                        controllerInputPreviousState[0] = controllerInputState[0];
                         if (name->state == 0xFF) {
-                            D_800D3D00[0] = 7;
+                            controllerInputState[0] = 7;
                         }
                         if (name->state == 0xFE) {
-                            D_800D3D00[0] = 5;
+                            controllerInputState[0] = 5;
                         }
                         if (name->state == 0xFB) {
-                            D_800D3D00[0] = 6;
+                            controllerInputState[0] = 6;
                         }
                         if (name->state == 0xFA) {
-                            D_800D3D00[0] = 4;
+                            controllerInputState[0] = 4;
                         }
                         name->state = 0xF8;
                     }
@@ -947,7 +947,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                             playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 3);
                             return;
                         }
-                        D_800D3D00[arg2] = selectNextMenuEntry(state, D_800D3D00[arg2], &D_800D3D10[arg2]);
+                        controllerInputState[arg2] = selectNextMenuEntry(state, controllerInputState[arg2], &controllerInputPreviousState[arg2]);
                     }
                     if (wonderPauseMenuTextBuffers[arg2].pressed & 0x400) {
                         if (D_800D3D94) {
@@ -955,14 +955,14 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                             return;
                         }
                         if (&D_800D5850 == items) {
-                            D_800D3D00[arg2] = updateMenuEntrySelection(state, D_800D3D00[arg2], &D_800D3D10[arg2]);
+                            controllerInputState[arg2] = updateMenuEntrySelection(state, controllerInputState[arg2], &controllerInputPreviousState[arg2]);
                             return;
                         }
-                        if (D_800D3D00[arg2] == 3) {
-                            D_800D3D00[arg2] = 7;
+                        if (controllerInputState[arg2] == 3) {
+                            controllerInputState[arg2] = 7;
                             return;
                         }
-                        D_800D3D00[arg2] = updateMenuEntrySelection(state, D_800D3D00[arg2], &D_800D3D10[arg2]);
+                        controllerInputState[arg2] = updateMenuEntrySelection(state, controllerInputState[arg2], &controllerInputPreviousState[arg2]);
                     }
                 }
             } else if (name->color == arg2 || arg2 == 0) {
@@ -976,19 +976,19 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                             name->node = releaseMenuTextBlocks(name->node);
                             name->mode = 0xF6;
                             name->color = 0xFF;
-                            D_800D42B4[8].flags = 8;
-                            D_800D3D10[0] = D_800D3D00[0];
+                            controllerDeviceState[8].flags = 8;
+                            controllerInputPreviousState[0] = controllerInputState[0];
                             if (name->state == 0xFF) {
-                                D_800D3D00[0] = 7;
+                                controllerInputState[0] = 7;
                             }
                             if (name->state == 0xFE) {
-                                D_800D3D00[0] = 5;
+                                controllerInputState[0] = 5;
                             }
                             if (name->state == 0xFB) {
-                                D_800D3D00[0] = 6;
+                                controllerInputState[0] = 6;
                             }
                             if (name->state == 0xFA) {
-                                D_800D3D00[0] = 4;
+                                controllerInputState[0] = 4;
                             }
                             name->state = 0xF8;
                             return;
@@ -1388,23 +1388,23 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                     playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 2);
                                     items[4].flags = 8;
                                     items[5].flags = 8;
-                                    items[D_800D3D00[0]].a = 0xA0;
-                                    items[D_800D3D00[0]].r = 0xFF;
-                                    items[D_800D3D00[0]].g = 0xFF;
-                                    items[D_800D3D00[0]].b = 0xFF;
-                                    D_800D3D10[0] = D_800D3D00[0];
-                                    D_800D3D00[0] = 3;
+                                    items[controllerInputState[0]].a = 0xA0;
+                                    items[controllerInputState[0]].r = 0xFF;
+                                    items[controllerInputState[0]].g = 0xFF;
+                                    items[controllerInputState[0]].b = 0xFF;
+                                    controllerInputPreviousState[0] = controllerInputState[0];
+                                    controllerInputState[0] = 3;
                                 }
                                 if (&D_800D5D48 == items) {
                                     playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 2);
                                     items[7].flags = 8;
                                     items[8].flags = 8;
-                                    items[D_800D3D00[0]].a = 0xA0;
-                                    items[D_800D3D00[0]].r = 0xFF;
-                                    items[D_800D3D00[0]].g = 0xFF;
-                                    items[D_800D3D00[0]].b = 0xFF;
-                                    D_800D3D10[0] = D_800D3D00[0];
-                                    D_800D3D00[0] = 3;
+                                    items[controllerInputState[0]].a = 0xA0;
+                                    items[controllerInputState[0]].r = 0xFF;
+                                    items[controllerInputState[0]].g = 0xFF;
+                                    items[controllerInputState[0]].b = 0xFF;
+                                    controllerInputPreviousState[0] = controllerInputState[0];
+                                    controllerInputState[0] = 3;
                                 }
                                 D_800D3D94 |= 1 << name->color;
                                 return;
@@ -1413,22 +1413,22 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                 cur->kind = ((1 << arg2) << 4) | cur->kind;
                                 if (D_800D3D94 == 0 && name->color == 0) {
                                     if (&D_800D5850 == items) {
-                                        items[D_800D3D00[arg2]].a = 0xA0;
-                                        items[D_800D3D00[arg2]].r = 0xA0;
-                                        items[D_800D3D00[arg2]].g = 0xA0;
-                                        items[D_800D3D00[arg2]].b = 0xA0;
+                                        items[controllerInputState[arg2]].a = 0xA0;
+                                        items[controllerInputState[arg2]].r = 0xA0;
+                                        items[controllerInputState[arg2]].g = 0xA0;
+                                        items[controllerInputState[arg2]].b = 0xA0;
                                         playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 2);
-                                        D_800D3D10[0] = D_800D3D00[0];
-                                        D_800D3D00[0] = 4;
+                                        controllerInputPreviousState[0] = controllerInputState[0];
+                                        controllerInputState[0] = 4;
                                     }
                                     if (&D_800D5D48 == items) {
-                                        items[D_800D3D00[arg2]].a = 0xA0;
-                                        items[D_800D3D00[arg2]].r = 0xA0;
-                                        items[D_800D3D00[arg2]].g = 0xA0;
-                                        items[D_800D3D00[arg2]].b = 0xA0;
+                                        items[controllerInputState[arg2]].a = 0xA0;
+                                        items[controllerInputState[arg2]].r = 0xA0;
+                                        items[controllerInputState[arg2]].g = 0xA0;
+                                        items[controllerInputState[arg2]].b = 0xA0;
                                         playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 2);
-                                        D_800D3D10[0] = D_800D3D00[0];
-                                        D_800D3D00[0] = 7;
+                                        controllerInputPreviousState[0] = controllerInputState[0];
+                                        controllerInputState[0] = 7;
                                     }
                                 }
                                 name->color = 0xFF;
@@ -1436,29 +1436,29 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                             case 0xD:
                                 name->mode = 0;
                                 name->cursor = 0;
-                                items[D_800D3D00[arg2]].a = 0xA0;
-                                items[D_800D3D00[arg2]].r = 0xA0;
-                                items[D_800D3D00[arg2]].g = 0xA0;
-                                items[D_800D3D00[arg2]].b = 0xA0;
+                                items[controllerInputState[arg2]].a = 0xA0;
+                                items[controllerInputState[arg2]].r = 0xA0;
+                                items[controllerInputState[arg2]].g = 0xA0;
+                                items[controllerInputState[arg2]].b = 0xA0;
                                 cur->kind = ((1 << arg2) << 4) | (cur->kind & 0xF);
                                 if (D_800D3D94 == 0 && name->color == 0) {
                                     if (&D_800D5850 == items) {
-                                        items[D_800D3D00[arg2]].a = 0xA0;
-                                        items[D_800D3D00[arg2]].r = 0xA0;
-                                        items[D_800D3D00[arg2]].g = 0xA0;
-                                        items[D_800D3D00[arg2]].b = 0xA0;
+                                        items[controllerInputState[arg2]].a = 0xA0;
+                                        items[controllerInputState[arg2]].r = 0xA0;
+                                        items[controllerInputState[arg2]].g = 0xA0;
+                                        items[controllerInputState[arg2]].b = 0xA0;
                                         playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 2);
-                                        D_800D3D10[0] = D_800D3D00[0];
-                                        D_800D3D00[0] = 4;
+                                        controllerInputPreviousState[0] = controllerInputState[0];
+                                        controllerInputState[0] = 4;
                                     }
                                     if (&D_800D5D48 == items) {
-                                        items[D_800D3D00[arg2]].a = 0xA0;
-                                        items[D_800D3D00[arg2]].r = 0xA0;
-                                        items[D_800D3D00[arg2]].g = 0xA0;
-                                        items[D_800D3D00[arg2]].b = 0xA0;
+                                        items[controllerInputState[arg2]].a = 0xA0;
+                                        items[controllerInputState[arg2]].r = 0xA0;
+                                        items[controllerInputState[arg2]].g = 0xA0;
+                                        items[controllerInputState[arg2]].b = 0xA0;
                                         playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 2);
-                                        D_800D3D10[0] = D_800D3D00[0];
-                                        D_800D3D00[0] = 7;
+                                        controllerInputPreviousState[0] = controllerInputState[0];
+                                        controllerInputState[0] = 7;
                                     }
                                 }
                                 name->color = 0xFF;
@@ -1468,22 +1468,22 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                 cur->kind = ((1 << arg2) << 4) | (cur->kind & 0xF);
                                 if (D_800D3D94 == 0 && name->color == 0) {
                                     if (&D_800D5850 == items) {
-                                        items[D_800D3D00[arg2]].a = 0xA0;
-                                        items[D_800D3D00[arg2]].r = 0xA0;
-                                        items[D_800D3D00[arg2]].g = 0xA0;
-                                        items[D_800D3D00[arg2]].b = 0xA0;
+                                        items[controllerInputState[arg2]].a = 0xA0;
+                                        items[controllerInputState[arg2]].r = 0xA0;
+                                        items[controllerInputState[arg2]].g = 0xA0;
+                                        items[controllerInputState[arg2]].b = 0xA0;
                                         playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 2);
-                                        D_800D3D10[0] = D_800D3D00[0];
-                                        D_800D3D00[0] = 4;
+                                        controllerInputPreviousState[0] = controllerInputState[0];
+                                        controllerInputState[0] = 4;
                                     }
                                     if (&D_800D5D48 == items) {
-                                        items[D_800D3D00[arg2]].a = 0xA0;
-                                        items[D_800D3D00[arg2]].r = 0xA0;
-                                        items[D_800D3D00[arg2]].g = 0xA0;
-                                        items[D_800D3D00[arg2]].b = 0xA0;
+                                        items[controllerInputState[arg2]].a = 0xA0;
+                                        items[controllerInputState[arg2]].r = 0xA0;
+                                        items[controllerInputState[arg2]].g = 0xA0;
+                                        items[controllerInputState[arg2]].b = 0xA0;
                                         playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 2);
-                                        D_800D3D10[0] = D_800D3D00[0];
-                                        D_800D3D00[0] = 7;
+                                        controllerInputPreviousState[0] = controllerInputState[0];
+                                        controllerInputState[0] = 7;
                                     }
                                 }
                                 name->color = 0xFF;
@@ -1651,25 +1651,25 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                     if (&D_800D5850 == items) {
                                         items[4].flags = 0x405;
                                         items[5].flags = 0x405;
-                                        items[D_800D3D00[arg2]].a = 0xA0;
-                                        items[D_800D3D00[arg2]].r = 0xA0;
-                                        items[D_800D3D00[arg2]].g = 0xA0;
-                                        items[D_800D3D00[arg2]].b = 0xA0;
+                                        items[controllerInputState[arg2]].a = 0xA0;
+                                        items[controllerInputState[arg2]].r = 0xA0;
+                                        items[controllerInputState[arg2]].g = 0xA0;
+                                        items[controllerInputState[arg2]].b = 0xA0;
                                         if (guest == 0 && name->color == 0) {
-                                            D_800D3D10[0] = D_800D3D00[0];
-                                            D_800D3D00[0] = 4;
+                                            controllerInputPreviousState[0] = controllerInputState[0];
+                                            controllerInputState[0] = 4;
                                         }
                                     }
                                     if (&D_800D5D48 == items) {
                                         items[7].flags = 0x405;
                                         items[8].flags = 0x405;
-                                        items[D_800D3D00[arg2]].a = 0xA0;
-                                        items[D_800D3D00[arg2]].r = 0xA0;
-                                        items[D_800D3D00[arg2]].g = 0xA0;
-                                        items[D_800D3D00[arg2]].b = 0xA0;
+                                        items[controllerInputState[arg2]].a = 0xA0;
+                                        items[controllerInputState[arg2]].r = 0xA0;
+                                        items[controllerInputState[arg2]].g = 0xA0;
+                                        items[controllerInputState[arg2]].b = 0xA0;
                                         if (guest == 0 && name->color == 0) {
-                                            D_800D3D10[0] = D_800D3D00[0];
-                                            D_800D3D00[0] = 7;
+                                            controllerInputPreviousState[0] = controllerInputState[0];
+                                            controllerInputState[0] = 7;
                                         }
                                     }
                                 }

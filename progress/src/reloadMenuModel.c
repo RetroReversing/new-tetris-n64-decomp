@@ -14,8 +14,8 @@ extern u8 wonderSceneReady;
 extern s32 D_800D3CF4;
 extern s32 D_800D3CF8;
 extern s32 D_800D3CFC;
-extern s32 D_800D3D00[];
-extern s32 D_800D3D10[];
+extern s32 controllerInputState[];
+extern s32 controllerInputPreviousState[];
 extern s32 D_800D3D90;
 extern s8 D_800D5850[];
 extern s8 D_800D5D48[];
@@ -38,8 +38,8 @@ void reloadMenuModel(void *menuObject) {
         if ((F(P(menuObject), u16, 0x24) & 0x8000) != 0x8000) {
 loop_3:
             if (F(P(menuObject) + (modelIndex * 0x38), u16, 0x5C) & 0x8000) {
-                F(P(menuObject) + (modelIndex * 0x38), s32, 0x40) = D_800D3D00[0];
-                D_800D3D10[0] = D_800D3D00[0];
+                F(P(menuObject) + (modelIndex * 0x38), s32, 0x40) = controllerInputState[0];
+                controllerInputPreviousState[0] = controllerInputState[0];
             } else {
                 modelIndex = modelIndex + 1;
                 if ((F(P(menuObject) + (modelIndex * 0x38), u16, 0x24) & 0x8000) != 0x8000) {
@@ -67,21 +67,21 @@ loop_3:
             D_800D3D90 = 0;
         }
         if (P(menuObject) == D_800D5850) {
-            D_800D3D00[0] = 3;
-            D_800D3D10[0] = D_800D3D00[0];
+            controllerInputState[0] = 3;
+            controllerInputPreviousState[0] = controllerInputState[0];
             return;
         }
         if (P(menuObject) == D_800D5D48) {
-            D_800D3D00[0] = 3;
-            D_800D3D10[0] = D_800D3D00[0];
+            controllerInputState[0] = 3;
+            controllerInputPreviousState[0] = controllerInputState[0];
             return;
         }
         modelIndex = 0;
         if ((F(P(menuObject), u16, 0x24) & 0x8000) != 0x8000) {
 loop_16:
             if (F(P(menuObject) + (modelIndex * 0x38), u16, 0x5C) & 0x8000) {
-                D_800D3D00[0] = F(P(menuObject) + (modelIndex * 0x38), s32, 0x40);
-                D_800D3D10[0] = D_800D3D00[0];
+                controllerInputState[0] = F(P(menuObject) + (modelIndex * 0x38), s32, 0x40);
+                controllerInputPreviousState[0] = controllerInputState[0];
                 return;
             }
             modelIndex = modelIndex + 1;

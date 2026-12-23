@@ -1,5 +1,5 @@
-extern s32 D_800D3D00[], D_800D3D10[];
-extern u16 D_800D42B4[];
+extern s32 controllerInputState[], controllerInputPreviousState[];
+extern u16 controllerDeviceState[];
 extern u8 D_8010DE40[];
 s32 exchangeControllerMessage(u8 *, s32);
 void initializeControllerMessageQueues(u8 *);
@@ -18,10 +18,10 @@ void checkControllerPakState(void *pakState) {
     if (status & 1) {
         status = runControllerIoRequest(D_8010DE40, 0);
         if (((status >> 4) & 0xF) == 0xA || ((status >> 4) & 0xF) == 0xB || ((status >> 4) & 0xF) == 1 || ((status >> 4) & 0xF) == 4) {
-            D_800D3D10[0] = D_800D3D00[0];
+            controllerInputPreviousState[0] = controllerInputState[0];
             *(u8 *)((char *)pakState + 0x60) = 0xFB;
-            *(u16 *)((char *)D_800D42B4 + 0x1E4) = 0x201;
-            D_800D3D00[0] = 8;
+            *(u16 *)((char *)controllerDeviceState + 0x1E4) = 0x201;
+            controllerInputState[0] = 8;
             initializeControllerMessageQueues(D_8010DE40);
             if (exchangeControllerMessage(D_8010DE40, 0) == 0) {
                 *(u8 *)((char *)pakState + 0x5D) = 0xF0;
@@ -34,15 +34,15 @@ void checkControllerPakState(void *pakState) {
             *(u8 *)((char *)pakState + 0x5D) = 0xED;
             return;
         }
-        D_800D3D10[0] = D_800D3D00[0];
+        controllerInputPreviousState[0] = controllerInputState[0];
         *(u8 *)((char *)pakState + 0x60) = 0xFB;
         *(u8 *)((char *)pakState + 0x5D) = 0xFE;
-        *(u16 *)((char *)D_800D42B4 + 0x1E4) = 0x201;
-        D_800D3D00[0] = 8;
+        *(u16 *)((char *)controllerDeviceState + 0x1E4) = 0x201;
+        controllerInputState[0] = 8;
         return;
     }
     *(u8 *)((char *)pakState + 0x60) = 0xFB;
     *(u8 *)((char *)pakState + 0x5D) = 0xF0;
-    *(u16 *)((char *)D_800D42B4 + 0x1E4) = 0x201;
-    D_800D3D00[0] = 8;
+    *(u16 *)((char *)controllerDeviceState + 0x1E4) = 0x201;
+    controllerInputState[0] = 8;
 }

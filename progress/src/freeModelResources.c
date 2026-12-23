@@ -3,7 +3,7 @@
 
 extern void waitForAssetTransfers(void);
 extern void freeHeapBlock(void *);
-extern s8 D_800D42B4[];
+extern s8 controllerDeviceState[];
 extern s8 D_800D5180[];
 extern s8 D_800D5850[];
 extern s8 D_800D5D48[];
@@ -22,7 +22,7 @@ void freeModelResources(void *scene) {
     s8 *modelData;
 
     waitForAssetTransfers();
-    if ((P(scene) == D_800D5850) || (P(scene) == D_800D5D48) || (P(scene) == D_800D42B4) || (P(scene) == D_800D5180)) {
+    if ((P(scene) == D_800D5850) || (P(scene) == D_800D5D48) || (P(scene) == controllerDeviceState) || (P(scene) == D_800D5180)) {
         if (D_80129028 != 0) {
             freeHeapBlock((void *)D_80129028);
             D_80129028 = 0;

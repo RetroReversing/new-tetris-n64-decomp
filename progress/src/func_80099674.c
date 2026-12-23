@@ -37,8 +37,8 @@ extern s32 wonderPauseMenuSoundBank;
 extern u8 D_800D3CF0;
 extern s32 D_800D3CF8;
 extern s32 D_800D3CFC;
-extern s32 D_800D3D00[];
-extern s32 D_800D3D10[];
+extern s32 controllerInputState[];
+extern s32 controllerInputPreviousState[];
 extern s32 D_800D3D20;
 extern u8 D_800D3D24;
 extern s32 D_800D3D2C;
@@ -126,9 +126,9 @@ void func_80099674(MenuState *arg0) {
         }
         if (D_800D3D30) {
             if (func_8003B66C(&D_8010DE40, 1)) {
-                if (D_800D3D00[0] == 4) {
-                    D_800D3D10[0] = D_800D3D00[0];
-                    D_800D3D00[0] = 3;
+                if (controllerInputState[0] == 4) {
+                    controllerInputPreviousState[0] = controllerInputState[0];
+                    controllerInputState[0] = 3;
                 }
                 D_800D3FF8[4].flags = 0x59;
                 D_800D3FF8[4].a = 0x64;
@@ -153,8 +153,8 @@ void func_80099674(MenuState *arg0) {
                     D_800D3D24 = 2;
                     if (D_800D3E34 == 1) {
                         items[0].a = 0xFF;
-                        items[D_800D3D00[0]].a = 0xA0;
-                        items[D_800D3D10[0]].a = 0xA0;
+                        items[controllerInputState[0]].a = 0xA0;
+                        items[controllerInputPreviousState[0]].a = 0xA0;
                         resetMenuTextOnSelection(arg0);
                         D_800D3E2C = 0.0f;
                         D_800D3E34 = 0;
@@ -164,10 +164,10 @@ void func_80099674(MenuState *arg0) {
                     if (D_800D3E34 == 2) {
                         D_800D3E2C = 0.0f;
                         items[0].a = 0xFF;
-                        items[D_800D3D00[0]].a = 0xA0;
-                        items[D_800D3D10[0]].a = 0xA0;
-                        D_800D3CF8 = items[D_800D3D00[0]].back;
-                        D_800D3CFC = (s32) items[D_800D3D00[0]].data;
+                        items[controllerInputState[0]].a = 0xA0;
+                        items[controllerInputPreviousState[0]].a = 0xA0;
+                        D_800D3CF8 = items[controllerInputState[0]].back;
+                        D_800D3CFC = (s32) items[controllerInputState[0]].data;
                         D_800D3E34 = 0;
                         finishDisplayListBatch(&gDisplayListHead);
                         return;
@@ -252,7 +252,7 @@ void func_80099674(MenuState *arg0) {
                     }
                 }
                 for (j = 3; j >= 0; j--) {
-                    if (!func_8003B66C(&D_8010DE40, j) && (j != 3 || !func_8003B66C(&D_8010DE40, 2)) && D_800D3D00[j] == i && arg0->active) {
+                    if (!func_8003B66C(&D_8010DE40, j) && (j != 3 || !func_8003B66C(&D_8010DE40, 2)) && controllerInputState[j] == i && arg0->active) {
                         if (items[i].flags & 0x200) {
                             MenuName *name;
                             MenuName *other;
@@ -284,10 +284,10 @@ void func_80099674(MenuState *arg0) {
                                 items[i].b = 0;
                                 break;
                                 default:
-                                items[D_800D3D10[j]].a = 0xA0;
-                                items[D_800D3D10[j]].g = 0xFF;
-                                items[D_800D3D10[j]].b = 0xFF;
-                                items[D_800D3D10[j]].r = 0xFF;
+                                items[controllerInputPreviousState[j]].a = 0xA0;
+                                items[controllerInputPreviousState[j]].g = 0xFF;
+                                items[controllerInputPreviousState[j]].b = 0xFF;
+                                items[controllerInputPreviousState[j]].r = 0xFF;
                                 items[i].a = 0xFF;
                                 items[i].r = 0xFF;
                                 items[i].g = 0xFF;
@@ -309,10 +309,10 @@ void func_80099674(MenuState *arg0) {
                                 items[i].a = D_800D3E24 * 255.0f;
                             }
                         } else if (j == 0 && !(items[i].flags & 8)) {
-                            items[D_800D3D10[j]].a = 0xA0;
-                            items[D_800D3D10[j]].r = 0xFF;
-                            items[D_800D3D10[j]].g = 0xFF;
-                            items[D_800D3D10[j]].b = 0xFF;
+                            items[controllerInputPreviousState[j]].a = 0xA0;
+                            items[controllerInputPreviousState[j]].r = 0xFF;
+                            items[controllerInputPreviousState[j]].g = 0xFF;
+                            items[controllerInputPreviousState[j]].b = 0xFF;
                             items[i].a = D_800D3E24 * 255.0f;
                             items[i].g = D_800D3E24 * 255.0f;
                             items[i].b = D_800D3E24 * 255.0f;
@@ -337,7 +337,7 @@ void func_80099674(MenuState *arg0) {
                         for (j = 3; j >= 0; j--) {
                             if (!func_8003B66C(&D_8010DE40, j) && (j != 3 || !func_8003B66C(&D_8010DE40, 2)) && j + 3 == i) {
                                 if (name->color == 0xFF) {
-                                    if (D_800D3D00[0] == i) {
+                                    if (controllerInputState[0] == i) {
                                         drawMenuText(&gDisplayListHead, &D_80128F28, name->x + 5, name->y + 8, name->stats, 0xFF, 255.0f * D_800D3E24, 255.0f * D_800D3E24, items[i].a * D_800D3E2C);
                                     } else {
                                         drawMenuText(&gDisplayListHead, &D_80128F28, name->x + 5, name->y + 8, name->stats, 0xFF, 0xFF, 0xFF, items[i].a * D_800D3E2C);
@@ -349,7 +349,7 @@ void func_80099674(MenuState *arg0) {
                             }
                         }
                     } else if (name->color == 0xFF) {
-                        if (D_800D3D00[0] == i) {
+                        if (controllerInputState[0] == i) {
                             drawMenuText(&gDisplayListHead, &D_80128F28, name->x + 5, name->y + 8, name->stats, items[i].r, items[i].g * D_800D3E24, items[i].b * D_800D3E24, items[i].a * D_800D3E2C);
                         } else {
                             drawMenuText(&gDisplayListHead, &D_80128F28, name->x + 5, name->y + 8, name->stats, items[i].r, items[i].g, items[i].b, items[i].a * D_800D3E2C);
@@ -366,7 +366,7 @@ void func_80099674(MenuState *arg0) {
                 }
                 if (&D_800D5D48 == D_801291F4) {
                     if (D_800D3D34 == 1) {
-                        if (D_800D3D00[0] == 9) {
+                        if (controllerInputState[0] == 9) {
                             items[9].r = D_800D3E24 * 150.0f;
                             items[9].g = (1.0 - D_800D3E24) * D_800E03E8;
                             items[9].b = (1.0 - D_800D3E24) * D_800E03F0;
@@ -388,7 +388,7 @@ void func_80099674(MenuState *arg0) {
                 }
                 if (&D_800D5850 == D_801291F4) {
                     if (D_800D3D34 == 1) {
-                        if (D_800D3D00[0] == 6) {
+                        if (controllerInputState[0] == 6) {
                             items[6].r = D_800D3E24 * 150.0f;
                             items[6].g = (1.0 - D_800D3E24) * D_800E03F8;
                             items[6].b = (1.0 - D_800D3E24) * D_800E0400;
@@ -456,15 +456,15 @@ void func_80099674(MenuState *arg0) {
             MenuPad *pad;
             
             pad = &wonderPauseMenuTextBuffers[0].rest;
-            if (items[D_800D3D00[0]].flags & 0x800) {
-                items[D_800D3D00[0]].func(items[D_800D3D00[0]].data, D_800D3E2C);
+            if (items[controllerInputState[0]].flags & 0x800) {
+                items[controllerInputState[0]].func(items[controllerInputState[0]].data, D_800D3E2C);
             }
             if (wonderPauseMenuTextBuffers[0].pressed & 0x1000) {
                 if (&D_800D5850 == D_801291F4 && D_800D3D34 == 1) {
-                    items[D_800D3D00[0]].a = 0xA0;
-                    items[D_800D3D00[0]].r = 0xFF;
-                    items[D_800D3D00[0]].g = 0xFF;
-                    items[D_800D3D00[0]].b = 0xFF;
+                    items[controllerInputState[0]].a = 0xA0;
+                    items[controllerInputState[0]].r = 0xFF;
+                    items[controllerInputState[0]].g = 0xFF;
+                    items[controllerInputState[0]].b = 0xFF;
                     items[6].func(items[6].data, 0.0f);
                     playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 4);
                     finishDisplayListBatch(&gDisplayListHead);
@@ -472,10 +472,10 @@ void func_80099674(MenuState *arg0) {
                     return;
                 }
                 if (&D_800D5D48 == D_801291F4 && D_800D3D34 == 1) {
-                    items[D_800D3D00[0]].a = 0xA0;
-                    items[D_800D3D00[0]].r = 0xFF;
-                    items[D_800D3D00[0]].g = 0xFF;
-                    items[D_800D3D00[0]].b = 0xFF;
+                    items[controllerInputState[0]].a = 0xA0;
+                    items[controllerInputState[0]].r = 0xFF;
+                    items[controllerInputState[0]].g = 0xFF;
+                    items[controllerInputState[0]].b = 0xFF;
                     items[9].func(items[9].data, 0.0f);
                     playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 4);
                     finishDisplayListBatch(&gDisplayListHead);
@@ -486,18 +486,18 @@ void func_80099674(MenuState *arg0) {
                     return;
                 }
             }
-            if (D_800D3E34 == 0 && !(items[D_800D3D00[0]].flags & 0x200) && arg0->active) {
-                if ((items[D_800D3D00[0]].flags & 0x1000) && arg0->active) {
+            if (D_800D3E34 == 0 && !(items[controllerInputState[0]].flags & 0x200) && arg0->active) {
+                if ((items[controllerInputState[0]].flags & 0x1000) && arg0->active) {
                     MenuSlider *slider;
                     
-                    slider = items[D_800D3D00[0]].data;
+                    slider = items[controllerInputState[0]].data;
                     if (pad->pressed & 0x200) {
                         if (slider->cur != 0) {
                             slider->cur--;
-                            if (items[D_800D3D00[0]].func == 0) {
+                            if (items[controllerInputState[0]].func == 0) {
                                 reportGameError("gui func call in menu", "bad mojo");
                             }
-                            items[D_800D3D00[0]].func(items[D_800D3D00[0]].data, 0.0f);
+                            items[controllerInputState[0]].func(items[controllerInputState[0]].data, 0.0f);
                             playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 1);
                         } else {
                             return;
@@ -506,20 +506,20 @@ void func_80099674(MenuState *arg0) {
                     if (pad->pressed & 0x100) {
                         if (slider->cur < slider->count - 1) {
                             slider->cur++;
-                            if (items[D_800D3D00[0]].func == 0) {
+                            if (items[controllerInputState[0]].func == 0) {
                                 reportGameError("gui func call in menu", "bad mojo");
                             }
-                            items[D_800D3D00[0]].func(items[D_800D3D00[0]].data, 0.0f);
+                            items[controllerInputState[0]].func(items[controllerInputState[0]].data, 0.0f);
                             playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 1);
                         } else {
                             return;
                         }
                     }
                 }
-                if ((items[D_800D3D00[0]].flags & 0x400) && arg0->active && ((wonderPauseMenuTextBuffers[0].pressed & 0x200) || (wonderPauseMenuTextBuffers[0].pressed & 0x100))) {
+                if ((items[controllerInputState[0]].flags & 0x400) && arg0->active && ((wonderPauseMenuTextBuffers[0].pressed & 0x200) || (wonderPauseMenuTextBuffers[0].pressed & 0x100))) {
                     MenuPick *pick;
                     
-                    pick = items[D_800D3D00[0]].data;
+                    pick = items[controllerInputState[0]].data;
                     if (wonderPauseMenuTextBuffers[0].pressed & 0x200) {
                         if (pick->cur == 0) {
                             pick->cur = pick->count;
@@ -532,34 +532,34 @@ void func_80099674(MenuState *arg0) {
                             pick->cur = 0;
                         }
                     }
-                    if (items[D_800D3D00[0]].func) {
-                        items[D_800D3D00[0]].func(items[D_800D3D00[0]].data, D_800D3E2C);
+                    if (items[controllerInputState[0]].func) {
+                        items[controllerInputState[0]].func(items[controllerInputState[0]].data, D_800D3E2C);
                     }
                     playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 1);
                 }
-                if ((items[D_800D3D00[0]].flags & 4) && arg0->active && ((wonderPauseMenuTextBuffers[0].pressed & 0x8000) || (wonderPauseMenuTextBuffers[0].pressed & 0x1000))) {
+                if ((items[controllerInputState[0]].flags & 4) && arg0->active && ((wonderPauseMenuTextBuffers[0].pressed & 0x8000) || (wonderPauseMenuTextBuffers[0].pressed & 0x1000))) {
                     if (D_800D3FF8 == D_801291F4) {
                         if (wonderPauseMenuTextBuffers[0].pressed & 0x1000) {
                             finishDisplayListBatch(&gDisplayListHead);
                             return;
                         }
-                        if (items[D_800D3D00[0]].func == 0) {
+                        if (items[controllerInputState[0]].func == 0) {
                             reportGameError("gui func call in menu", "bad mojo");
                         }
-                        items[D_800D3D00[0]].func(items[D_800D3D00[0]].data, 0.0f);
+                        items[controllerInputState[0]].func(items[controllerInputState[0]].data, 0.0f);
                         playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 2);
                         finishDisplayListBatch(&gDisplayListHead);
                         return;
                     }
-                    if (items[D_800D3D00[0]].func == 0) {
+                    if (items[controllerInputState[0]].func == 0) {
                         reportGameError("gui func call in menu", "bad mojo");
                     }
-                    items[D_800D3D00[0]].func(items[D_800D3D00[0]].data, 0.0f);
+                    items[controllerInputState[0]].func(items[controllerInputState[0]].data, 0.0f);
                     playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 2);
                     finishDisplayListBatch(&gDisplayListHead);
                     return;
                 }
-                if ((items[D_800D3D00[0]].flags & 0x10) && arg0->active && (wonderPauseMenuTextBuffers[0].pressed & 0x8000) && D_800D3CF8 == 0) {
+                if ((items[controllerInputState[0]].flags & 0x10) && arg0->active && (wonderPauseMenuTextBuffers[0].pressed & 0x8000) && D_800D3CF8 == 0) {
                     D_800D3E34 = 2;
                     func_8007E9F8(9.0f);
                     playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 4);
@@ -577,24 +577,24 @@ void func_80099674(MenuState *arg0) {
                         D_800D5B25 = 0;
                         D_800D5B20 = 0;
                         D_800D5B21 = 0;
-                        items[D_800D3D00[0]].a = 0xA0;
-                        items[D_800D3D00[0]].r = 0xFF;
-                        items[D_800D3D00[0]].g = 0xFF;
-                        items[D_800D3D00[0]].b = 0xFF;
-                        D_800D3D10[0] = D_800D3D00[0];
-                        D_800D3D00[0] = 3;
+                        items[controllerInputState[0]].a = 0xA0;
+                        items[controllerInputState[0]].r = 0xFF;
+                        items[controllerInputState[0]].g = 0xFF;
+                        items[controllerInputState[0]].b = 0xFF;
+                        controllerInputPreviousState[0] = controllerInputState[0];
+                        controllerInputState[0] = 3;
                         return;
                     }
                     if (&D_800D5850 == items && D_800D5805) {
                         D_800D5805 = 0;
                         D_800D5800 = 0;
                         D_800D5801 = 0;
-                        items[D_800D3D00[0]].a = 0xA0;
-                        items[D_800D3D00[0]].r = 0xFF;
-                        items[D_800D3D00[0]].g = 0xFF;
-                        items[D_800D3D00[0]].b = 0xFF;
-                        D_800D3D10[0] = D_800D3D00[0];
-                        D_800D3D00[0] = 3;
+                        items[controllerInputState[0]].a = 0xA0;
+                        items[controllerInputState[0]].r = 0xFF;
+                        items[controllerInputState[0]].g = 0xFF;
+                        items[controllerInputState[0]].b = 0xFF;
+                        controllerInputPreviousState[0] = controllerInputState[0];
+                        controllerInputState[0] = 3;
                         return;
                     }
                     func_8007E9F8(9.0f);
@@ -608,19 +608,19 @@ void func_80099674(MenuState *arg0) {
                             playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 3);
                             return;
                         }
-                        if (D_800D3D00[0] == 7) {
-                            items[D_800D3D00[0]].a = 0xA0;
-                            items[D_800D3D00[0]].r = 0xFF;
-                            items[D_800D3D00[0]].g = 0xFF;
-                            items[D_800D3D00[0]].b = 0xFF;
-                            D_800D3D00[0] = 3;
+                        if (controllerInputState[0] == 7) {
+                            items[controllerInputState[0]].a = 0xA0;
+                            items[controllerInputState[0]].r = 0xFF;
+                            items[controllerInputState[0]].g = 0xFF;
+                            items[controllerInputState[0]].b = 0xFF;
+                            controllerInputState[0] = 3;
                             return;
                         }
-                        D_800D3D00[0] = selectNextMenuEntry(arg0, D_800D3D00[0], D_800D3D10);
+                        controllerInputState[0] = selectNextMenuEntry(arg0, controllerInputState[0], controllerInputPreviousState);
                         D_800D3D2C = 0;
                         return;
                     }
-                    D_800D3D00[0] = selectNextMenuEntry(arg0, D_800D3D00[0], D_800D3D10);
+                    controllerInputState[0] = selectNextMenuEntry(arg0, controllerInputState[0], controllerInputPreviousState);
                     D_800D3D2C = 0;
                     return;
                 }
@@ -630,31 +630,31 @@ void func_80099674(MenuState *arg0) {
                         return;
                     }
                     if (&D_800D5D48 == items) {
-                        if (D_800D3D00[0] == 3) {
-                            items[D_800D3D00[0]].a = 0xA0;
-                            items[D_800D3D00[0]].r = 0xFF;
-                            items[D_800D3D00[0]].g = 0xFF;
-                            items[D_800D3D00[0]].b = 0xFF;
-                            D_800D3D00[0] = 7;
+                        if (controllerInputState[0] == 3) {
+                            items[controllerInputState[0]].a = 0xA0;
+                            items[controllerInputState[0]].r = 0xFF;
+                            items[controllerInputState[0]].g = 0xFF;
+                            items[controllerInputState[0]].b = 0xFF;
+                            controllerInputState[0] = 7;
                             return;
                         }
-                        D_800D3D00[0] = updateMenuEntrySelection(arg0, D_800D3D00[0], D_800D3D10);
+                        controllerInputState[0] = updateMenuEntrySelection(arg0, controllerInputState[0], controllerInputPreviousState);
                         D_800D3D2C = 0;
                         return;
                     }
-                    D_800D3D00[0] = updateMenuEntrySelection(arg0, D_800D3D00[0], D_800D3D10);
+                    controllerInputState[0] = updateMenuEntrySelection(arg0, controllerInputState[0], controllerInputPreviousState);
                     D_800D3D2C = 0;
                     return;
                 }
             }
             for (n = 0; n < 4; n++) {
-                if ((n != 3 || !func_8003B66C(&D_8010DE40, 2)) && (items[D_800D3D00[n]].flags & 0x200) && arg0->active) {
-                    if (((MenuName *) items[D_800D3D00[n]].data)->state != 0xFD) {
+                if ((n != 3 || !func_8003B66C(&D_8010DE40, 2)) && (items[controllerInputState[n]].flags & 0x200) && arg0->active) {
+                    if (((MenuName *) items[controllerInputState[n]].data)->state != 0xFD) {
                         if (n == 0) {
-                            func_80091D60(items[D_800D3D00[n]].data, arg0, n, D_800D3E24);
+                            func_80091D60(items[controllerInputState[n]].data, arg0, n, D_800D3E24);
                         }
                     } else {
-                        func_80091D60(items[D_800D3D00[n]].data, arg0, n, D_800D3E24);
+                        func_80091D60(items[controllerInputState[n]].data, arg0, n, D_800D3E24);
                     }
                 }
             }

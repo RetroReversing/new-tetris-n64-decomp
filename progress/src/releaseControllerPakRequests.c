@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800A6AC8(s32);                         /* extern */
+M2C_UNK copySparseAnimationValues(s32);                         /* extern */
 
 void releaseControllerPakRequests(void *arg0) {
     s32 var_s0;
@@ -26,7 +26,7 @@ void releaseControllerPakRequests(void *arg0) {
     var_s1 = M2C_FIELD(arg0, s32 *, 0x1C);
     if (var_s0 != 0) {
         do {
-            func_800A6AC8(var_s1);
+            copySparseAnimationValues(var_s1);
             var_s0 -= 1;
             var_s1 += 0x14;
         } while (var_s0 != 0);
