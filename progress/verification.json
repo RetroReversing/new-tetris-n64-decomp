@@ -27406,7 +27406,7 @@
    "unit": "local_source_12884902258",
    "mode": "rom"
   },
-  "func_800659C0": {
+  "initializePieceVisualsIfNeeded": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -27416,10 +27416,10 @@
     "platform": "n64",
     "rom_sha1": "83fff25e82181a6993f28c91b9eeb8430396838b"
    },
-   "symbols_sha256": "5f17e266dd65383bdd9571e95184ce62d631e47cb180780b102d701696718101",
-   "recorded_at": 1797269313.2974982,
-   "attempt_id": 12884950136,
-   "source_sha256": "df6d7286a914e296fe7240f8da4395947bbec7cc8ba633ee2e3a817c9e9bd429",
+   "symbols_sha256": "9b9fc6112ed136c8c80793ed3ca847e5f2ec22b51cfeb70a4d6d0c3f25967e36",
+   "recorded_at": 1798003585.260103,
+   "attempt_id": 12884958137,
+   "source_sha256": "bc99f50468f89e748f70bec2fa32840530df7279c476de6ec82f239c9bb379eb",
    "header_sha256": "3213dd259bd854e8eb284193b287a40631e9c629859488795d49588082380d8b",
    "context_version": 130,
    "compiler": {
@@ -27437,7 +27437,7 @@
    },
    "compiler_identity": {
     "toolchain": "ido-5.3",
-    "registry_sha256": "37a81152e50ee780a690732116de67687192d4b6b15e0dc9a5b58ab372286d9c",
+    "registry_sha256": "2b59e1c633fcfbfeed32867335b3aa65d29ecb9c831d083121b02a84b92db78d",
     "install_sha256": "5ea70e77f87b16375b5cc08c3b0626a0d784a6402fe28fe15af1e7ae2dbb8723",
     "executables": {}
    },
@@ -27457,7 +27457,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -27466,22 +27466,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Volumes/Data/Toolchains/decompnet/ido-5.3/cc",
-     "-c",
-     "-O1",
-     "-mips1",
-     "-G",
-     "0",
-     "-non_shared",
-     "-Xcpluscomm",
-     "-Wab,-r4300_mul",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "local_source_12884902259",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "3213dd259bd854e8eb284193b287a40631e9c629859488795d49588082380d8b"
@@ -103909,7 +103893,7 @@
   "632d572e0c719a3c67674e8bfaedab120b840d7e1792c02cccfdc71756139982": "typedef struct { s16 lo; s16 hi; } Pair8006576C;\ns32 func_800653E4();\ns32 func_8006531C();\nextern char D_800D0008[];\nextern char pieceRotationTables[];\n\n/**\n * Builds the rendered piece for a swap animation from its rotation and size. It also initializes the\n * animation timing fields and marks the animation active.\n */\nvoid initializePieceSwapAnimation(u8 *animation, u8 rotation, Pair8006576C origin, Pair8006576C pieceSize, u16 color, s16 frameCount, s32 interpolationSteps)\n{\n    origin.lo += 0x80;\n    origin.hi += 0x80;\n    func_800653E4(animation + 0x10, *(s32 *)(pieceRotationTables + (rotation * 4)), origin, pieceSize, color, 0xFF);\n    func_8006531C(animation + 0x10, &D_800D0008);\n    *(s16 *)((s8 *)animation + 2) = 0;\n    *(s16 *)((s8 *)animation + 6) = 0xAA0;\n    *(s16 *)((s8 *)animation + 4) = (s16)(((s32)(*(s16 *)((s8 *)animation + 6) - *(s16 *)((s8 *)animation + 2))) / interpolationSteps);\n    *(s16 *)((s8 *)animation + 8) = frameCount;\n    *(s8 *)((s8 *)animation + 0) = 1;\n}\n",
   "94adbc09b51823d8ad5093676c0ed74709906d78445784542eff15e27cdf6595": "/* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 renderPieceAnimation(s8 *);                        /* extern */\ns32 func_80070D00(u16);                         /* extern */\n\ntypedef struct {\n    u8 m0;\n    u8 m1;\n    s16 m2;\n    char pad4[0x4];\n    u16 m8;\n    char padA[0x6];\n    s8 m10;\n} Rec_func_80065894_arg0;\n\n/**\n * Updates an active piece animation's position from its base coordinate and current progress, then\n * selects and renders the frame. In the sentinel mode it updates the stored coordinate using a fixed\n * shift.\n */\nvoid updatePieceAnimationFrame(u8 *arg0) {\n    s8 *sp1C;\n\n    if ((((Rec_func_80065894_arg0 *) arg0)->m0) != 0) {\n        loop_goto_1:\n        {\n sp1C = arg0 + 0x10;\n        }\n        if (!(0))\n        {\n        if ((((Rec_func_80065894_arg0 *) arg0)->m1) == 0xFF) {\n            (((Rec_func_80065894_arg0 *) arg0)->m10) = (s8) ((s16) (((Rec_func_80065894_arg0 *) arg0)->m2) >> 4);\n        } else {\n            *sp1C = (s8) ((s32) ((((Rec_func_80065894_arg0 *) arg0)->m2) * (((Rec_func_80065894_arg0 *) arg0)->m1)) >> 0xC);\n        }\n        func_80070D00((((Rec_func_80065894_arg0 *) arg0)->m8));\n        renderPieceAnimation(sp1C);\n    }\n        else {\n            goto loop_goto_1;\n        }}\n}\n",
   "00d71baf0cfd3afb9d7189755523a78972208f5fd4b83bdc1bbeec9a23f0625e": "/* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/**\n * Advances a piece motion value by its speed times the frame step. When it reaches the target in its\n * direction of travel, stops the motion and clamps the value to the target.\n */\nvoid advancePieceMotion(void *motion, s32 frameStep) {\n    if (M2C_FIELD(motion, u8 *, 0) != 0) {\n        M2C_FIELD(motion, s16 *, 2) += (M2C_FIELD(motion, s16 *, 4) * frameStep);\n        if (M2C_FIELD(motion, s16 *, 4) > 0) {\n            if (M2C_FIELD(motion, s16 *, 2) >= M2C_FIELD(motion, s16 *, 6)) {\n                M2C_FIELD(motion, s16 *, 4) = 0;\n                M2C_FIELD(motion, s16 *, 2) = (s16) M2C_FIELD(motion, s16 *, 6);\n            }\n        } else if (M2C_FIELD(motion, s16 *, 2) <= M2C_FIELD(motion, s16 *, 6)) {\n            M2C_FIELD(motion, s16 *, 4) = 0;\n            M2C_FIELD(motion, s16 *, 2) = (s16) M2C_FIELD(motion, s16 *, 6);\n        }\n    }\n}\n",
-  "df6d7286a914e296fe7240f8da4395947bbec7cc8ba633ee2e3a817c9e9bd429": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_80067DD8(u8);                          /* extern */\n\nvoid func_800659C0(void *arg0, M2C_UNK arg1) {\n    if (M2C_FIELD(arg0, u8 *, 0x1A) == 0) {\n        func_80067DD8(M2C_FIELD(arg0, u8 *, 1));\n        M2C_FIELD(arg0, s8 *, 0) = 0;\n    }\n}",
+  "bc99f50468f89e748f70bec2fa32840530df7279c476de6ec82f239c9bb379eb": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK initializePieceVisuals(u8);                          /* extern */\n\n/**\n * Initializes a piece's visuals when its visual flag is clear, then resets the piece's state byte.\n */\nvoid initializePieceVisualsIfNeeded(void *piece, M2C_UNK unused) {\n    if (M2C_FIELD(piece, u8 *, 0x1A) == 0) {\n        initializePieceVisuals(M2C_FIELD(piece, u8 *, 1));\n        M2C_FIELD(piece, s8 *, 0) = 0;\n    }\n}",
   "1d05d8d8c7a86e369463de8e76dbeeab3ae26d2111cc044e2cbeb005a7efb481": "/**\n * Advances each stored position by its per-frame delta for up to the requested frame count. The count\n * is capped by the remaining motion frames and then subtracted from that field.\n */\nvoid advanceHeldPieceMotion(void *pieceMotion, u32 frameCount) {\n    if (*(u8 *)((s8 *)pieceMotion + 0x1A) != 0) {\n        if (*(u8 *)((s8 *)pieceMotion + 0x1A) < frameCount) {\n            frameCount = *(u8 *)((s8 *)pieceMotion + 0x1A);\n        }\n        *(s16 *)((s8 *)pieceMotion + 0x12) += *(s16 *)((s8 *)pieceMotion + 0x16) * frameCount;\n        *(s16 *)((s8 *)pieceMotion + 0x14) += *(s16 *)((s8 *)pieceMotion + 0x18) * frameCount;\n        *(s16 *)((s8 *)pieceMotion + 0xA) += *(s16 *)((s8 *)pieceMotion + 0xE) * frameCount;\n        *(s16 *)((s8 *)pieceMotion + 0xC) += *(s16 *)((s8 *)pieceMotion + 0x10) * frameCount;\n        *(s16 *)((s8 *)pieceMotion + 6) += *(s16 *)((s8 *)pieceMotion + 8) * frameCount;\n        *(u16 *)((s8 *)pieceMotion + 2) += *(s16 *)((s8 *)pieceMotion + 4) * frameCount;\n        *(u8 *)((s8 *)pieceMotion + 0x1A) -= frameCount;\n    }\n}\n",
   "b07cd618c2c9604afa30ec1dd9932064b5828475600322c77f69cd45abcd30d2": "void func_8006593C(void *, s32);\nvoid func_800655C4(void *, s32);\nvoid updateHeldPieceAudioMorphs(s32, s32);\nvoid func_80065A0C(void *, u32);\nvoid func_800659C0(void *, s32);\nvoid reportGameError(u8 *, void *);\n\n/**\n * Updates the held piece for one frame count. It advances the shared piece animation and, for active\n * hold states, updates its display, audio morphs, and movement.\n */\nvoid updateHeldPiece(u8 *pieceHold, s32 frames) {\n    func_8006593C(pieceHold + 0x538, frames);\n    switch (*pieceHold) {\n        case 0:\n            break;\n        case 1:\n            func_800655C4(pieceHold + 0x518, frames);\n            updateHeldPieceAudioMorphs((s32)(pieceHold + 0x20), frames);\n            func_80065A0C(pieceHold, frames);\n            break;\n        case 2:\n            func_800655C4(pieceHold + 0x518, frames);\n            updateHeldPieceAudioMorphs((s32)(pieceHold + 0x20), frames);\n            func_80065A0C(pieceHold, frames);\n            func_800659C0(pieceHold, frames);\n            break;\n        default:\n            reportGameError(\"PieceHoldPiece_Update\", \"piecehold.c\");\n            break;\n    }\n}\n",
   "40396b5cb01d9e97ce771398534968ebddc81df5bd77ea45ec8dcf5d0c075ac9": "typedef struct \n{\n  char b[4];\n} U4;\nvoid updatePieceAnimationFrame(u8 *);\nvoid func_80070D00(u16);\ns32 renderPieceAnimation(s8 *);\n/**\n * Updates an active piece's animation frame and applies its current transform to a temporary render\n * state. It then renders that state; inactive pieces are skipped.\n */\nvoid updateAnimatedPiece(u8 *piece)\n{\n  register u8 *renderState;\n  if (piece[0] != 0)\n  {\n do { updatePieceAnimationFrame(piece + 0x538); func_80070D00((u16) (*((s16 *) (piece + 6)))); } while (0);\n    renderState = piece + 0x20;\n    *((U4 *) (renderState + 0xA)) = *((U4 *) (0xA + piece));\n    *((U4 *) (renderState + 0xE)) = *((U4 *) (piece + 0x12));\n    *((u16 *) (renderState + 8)) = *((u16 *) (piece + 2));\n    renderPieceAnimation(renderState);\n  }\n}\n",
