@@ -2,6 +2,10 @@
 extern s32 overlayResourceReferences;
 
 struct __rows_D_800D7B00_8 { struct { s32 m0; char p4[0x4]; } e[1]; };
-s32 getOverlayResourceReferenceCount(s32 arg0) {
-    return (((struct __rows_D_800D7B00_8 *)overlayResourceReferences)->e[arg0].m0);
+/**
+ * Returns the reference count stored for an overlay resource index. Resource release and bundle
+ * cleanup routines use it to inspect resource ownership.
+ */
+s32 getOverlayResourceReferenceCount(s32 resourceIndex) {
+    return (((struct __rows_D_800D7B00_8 *)overlayResourceReferences)->e[resourceIndex].m0);
 }

@@ -16,6 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 readControllerSample(void *arg0) {
-    return (s16) (M2C_FIELD(arg0, s32 *, 8) - M2C_FIELD(arg0, s32 *, 0xC));
+/**
+ * Returns the difference between two controller sample counters as a signed 16-bit value. Controller
+ * input update routines use it to interpret the current sample.
+ */
+s16 readControllerSample(void *controllerState) {
+    return (s16) (M2C_FIELD(controllerState, s32 *, 8) - M2C_FIELD(controllerState, s32 *, 0xC));
 }
