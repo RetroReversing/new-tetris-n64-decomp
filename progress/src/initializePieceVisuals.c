@@ -41,7 +41,7 @@ void startPieceIndicatorAnimation(u8 *);
 void copyPieceAnimationBlock(void *, void *);
 void interpolatePieceVisualState(void *, void *, s32);
 void updatePiecePositionDisplay(u8 *, H4, H4, s32);
-void func_800668EC(void *, void *, u8);
+void initializePieceVisualState(void *, void *, u8);
 
 /**
  * Initializes the current piece's timing and sprite state, builds its preview and placement graphics,
@@ -80,7 +80,7 @@ void initializePieceVisuals(u8 pieceType) {
     previewBlock = *(*(Mid **) ((u8 *) piece + 0x24))->unk18;
     interpolatePieceVisualState(&previewBlock, &D_800D0014, 0xC0);
     copyPieceAnimationBlock((u8 *) piece + 0x518, &previewBlock);
-    func_800668EC((u8 *) piece + 0x540, gPieceTypeDataPointers[piece->unk13], piece->unk538);
+    initializePieceVisualState((u8 *) piece + 0x540, gPieceTypeDataPointers[piece->unk13], piece->unk538);
     pieceOrigin.a = piece->unk2E;
     pieceOrigin.b = piece->unk12 << 8;
     pieceDestination.a = piece->unk2A;

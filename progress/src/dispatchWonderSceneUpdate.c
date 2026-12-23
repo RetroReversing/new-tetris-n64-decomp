@@ -1,7 +1,7 @@
 void updateWonderSceneSequence(void);
 void updateWonderSceneFrame(void);
 void updateWonderSceneGameplay(void);
-void func_8006CEDC(void);
+void updateWonderSceneDisplayList(void);
 void updateWonderHallOfFameTransition(void);
 s32 dispatchHallOfFameMenuState();
 s32 updateHallOfFameFlow();
@@ -78,7 +78,7 @@ void dispatchWonderSceneUpdate(void)
       return;
 
     case 13:
-      func_8006CEDC();
+      updateWonderSceneDisplayList();
       return;
 
     case 10:
