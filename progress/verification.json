@@ -27968,7 +27968,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_80066160": {
+  "updateBothHeldPieces": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -27978,10 +27978,10 @@
     "platform": "n64",
     "rom_sha1": "83fff25e82181a6993f28c91b9eeb8430396838b"
    },
-   "symbols_sha256": "5f17e266dd65383bdd9571e95184ce62d631e47cb180780b102d701696718101",
-   "recorded_at": 1797269316.7460322,
-   "attempt_id": 12884950147,
-   "source_sha256": "74ae6192c5f98cb639c6313ef0ac5df09ec74bd9ab4501cec3ea96de983d3618",
+   "symbols_sha256": "3d1c15fcd307e7354ecdd69cc0e94d6a294c4142471e7f1f5d5d269d3067d36a",
+   "recorded_at": 1798004044.037183,
+   "attempt_id": 12884958195,
+   "source_sha256": "a772dd2b533d28d006e5e8ee720f11794b25f0eb54aaa5952a7d9cc1bbdbd7c4",
    "header_sha256": "3213dd259bd854e8eb284193b287a40631e9c629859488795d49588082380d8b",
    "context_version": 110,
    "compiler": {
@@ -27999,7 +27999,7 @@
    },
    "compiler_identity": {
     "toolchain": "ido-5.3",
-    "registry_sha256": "37a81152e50ee780a690732116de67687192d4b6b15e0dc9a5b58ab372286d9c",
+    "registry_sha256": "2b59e1c633fcfbfeed32867335b3aa65d29ecb9c831d083121b02a84b92db78d",
     "install_sha256": "5ea70e77f87b16375b5cc08c3b0626a0d784a6402fe28fe15af1e7ae2dbb8723",
     "executables": {}
    },
@@ -28019,7 +28019,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -28028,22 +28028,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Volumes/Data/Toolchains/decompnet/ido-5.3/cc",
-     "-c",
-     "-O1",
-     "-mips1",
-     "-G",
-     "0",
-     "-non_shared",
-     "-Xcpluscomm",
-     "-Wab,-r4300_mul",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "local_source_12884902270",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "3213dd259bd854e8eb284193b287a40631e9c629859488795d49588082380d8b"
@@ -103006,7 +102990,7 @@
   "06999521f3fc99678a16843ec1ac7e52389859a4cb70bade5722378e6a6bc4aa": "/* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_80065620(s32);                         /* extern */\n\nvoid func_80065FF8(s32 arg0) {\n    func_80065620(arg0 + 0x518);\n}\n",
   "1aa0f0bbddc573ab8e9d2d7dad1af16b5f3c69207454fbeda3a1d6c928026195": "/* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8006567C(s32);                         /* extern */\n\nvoid func_80066020(s32 arg0) {\n    func_8006567C(arg0 + 0x518);\n}\n",
   "e581af9058c4f7cd350c11189f9caa1c69578ec13f7c49b9d15bd35c80eb6605": "typedef struct { s16 f0; s16 f2; } Pair;\n\nvoid func_8007104C(s16 *arg0, s16 arg1, s16 arg2);\nextern char D_800D04C0[];\nextern char D_800D04E0[];\n\n /** Sets a piece pair's spawn position using the mode and orientation tables, or a fixed fallback for modes three and four. */\nvoid setPiecePairSpawnPosition(s16 *position, register s32 mode, s32 level, u8 orientation) {\n    Pair spawnOffset;\n\n    switch (mode) {\n    case 1:\n        spawnOffset = *(Pair *)((orientation * 4) + D_800D04C0);\n        func_8007104C(position, spawnOffset.f0 * 4, spawnOffset.f2 * 4);\n        break;\n    case 2:\n        spawnOffset = *(Pair *)((orientation * 8) + (level * 4) + D_800D04E0);\n        func_8007104C(position, spawnOffset.f0 * 4, spawnOffset.f2 * 4);\n        break;\n    case 3:\n    case 4:\n        position[0] = 0x800;\n        position[1] = -0x240;\n        break;\n    }\n}",
-  "74ae6192c5f98cb639c6313ef0ac5df09ec74bd9ab4501cec3ea96de983d3618": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_80065ADC(s32, s32);                    /* extern */\n\nvoid func_80066160(s32 arg0, s32 arg1) {\n    func_80065ADC(arg0, arg1);\n    func_80065ADC(arg0 + 0xA48, arg1);\n}",
+  "a772dd2b533d28d006e5e8ee720f11794b25f0eb54aaa5952a7d9cc1bbdbd7c4": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK updateHeldPiece(s32, s32);                    /* extern */\n\n/**\n * Updates the held piece for each player by calling updateHeldPiece on both player state blocks.\n */\nvoid updateBothHeldPieces(s32 gameState, s32 pieceType) {\n    updateHeldPiece(gameState, pieceType);\n    updateHeldPiece(gameState + 0xA48, pieceType);\n}",
   "d4e5928047af82dcc07c95df2274c6da15c62933d5356d1f1d836fb2eadeb530": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_80065BD4(s32);                         /* extern */\n\nvoid func_800661A0(s32 arg0) {\n    func_80065BD4(arg0);\n    func_80065BD4(arg0 + 0xA48);\n}",
   "74db0fd16688be79c8e91b15108f3551e1b953e7d0e3ea0cf85a2b7ffc249f13": "typedef struct { s16 lo; s16 hi; } Pair;\ntypedef struct { u8 pad0[0xA]; Pair size; u8 padE[0x10]; u8 scale; } Shape;\ntypedef struct { Shape *shape; u8 frame; } Anim;\ntypedef struct { u8 state; u8 kind; u8 pad2[0x51E]; u8 pad520[0x18]; u8 fade[0x510]; } Panel;\ntypedef struct { u8 pad0[8]; u16 scale; Pair size; Pair pos; } Obj;\ntypedef struct { u8 state; u8 pad1[0x12]; u8 kind; u8 pad14[0xC]; Obj obj; } Src;\ntypedef struct { Panel panel[2]; Pair target; u8 current; u8 active; u8 time; u8 pad1497; Anim anim; } Swap;\n\nextern Shape *D_800D0110[];\nvoid func_8006D090(Anim *, u8);\nPair func_8006D0AC(Anim *);\nPair func_8006D11C(Anim *);\nvoid func_80065E20(Panel *, Pair, Pair, u16, s32, u16);\nvoid func_80065720(u8 *, s32);\nvoid func_80065C74(Panel *, u8, Pair, Pair, u16, s16);\nvoid func_8006576C(u8 *, u8, Pair, Pair, u16, s16, s32);\nvoid func_800664C0(Swap *);\n\n/** Updates both panels during a piece swap, then advances the active panel. */\nvoid updatePieceSwapAnimation(Swap *swapState, Src *incomingPiece) {\n    register Panel *activePanel;\n    register Shape *pieceShape;\n    register Obj *pieceObject;\n    s32 pad;\n\n    if (!swapState->active) {\n        return;\n    }\n    activePanel = &swapState->panel[swapState->current];\n    pieceShape = D_800D0110[activePanel->kind];\n    func_8006D090(&swapState->anim, activePanel->kind);\n    func_80065E20(activePanel, func_8006D0AC(&swapState->anim), func_8006D11C(&swapState->anim), swapState->anim.shape->scale << 14, 0x100, swapState->time);\n    activePanel->state = 2;\n    func_80065720(activePanel->fade, swapState->time);\n    activePanel = &swapState->panel[1 - swapState->current];\n    pieceObject = &incomingPiece->obj;\n    pieceShape = D_800D0110[incomingPiece->kind];\n    func_80065C74(activePanel, incomingPiece->kind, pieceObject->pos, pieceObject->size, pieceObject->scale, 0x100);\n    func_80065E20(activePanel, swapState->target, pieceShape->size, pieceShape->scale << 14, 0xC0, swapState->time);\n    activePanel->state = 1;\n    incomingPiece->state = 0;\n    func_8006576C(activePanel->fade, incomingPiece->kind, swapState->target, pieceShape->size, pieceShape->scale << 14, 0xC0, swapState->time);\n    swapState->current = 1 - swapState->current;\n    func_800664C0(swapState);\n}\n",
   "3d93bc8cc624c2b25fe8318f0e5b0893493e4431d286433d234bb6e33b6c13a2": "void clearPieceCell(void *);\n\n/**\n * Marks a piece cell state as active, then clears the selected cell in the piece's cell array.\n */\nvoid setPieceCellState(u8 *pieceState) {\n    *(s8 *)(pieceState + 0x1495) = 1;\n    clearPieceCell(((u8 (*)[0xA48]) pieceState)[*(u8 *)(pieceState + 0x1494)]);\n}\n",
