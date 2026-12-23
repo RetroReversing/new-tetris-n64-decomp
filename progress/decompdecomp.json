@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798004172.073893,
- "revision": 14468,
+ "saved_at": 1798004202.723762,
+ "revision": 14475,
  "title": "NEW TETRIS",
  "platform": "n64",
  "game": {
@@ -653,7 +653,7 @@
   },
   "210168:2147930744": {
    "vram": 2147930744,
-   "function": "func_8006D278",
+   "function": "resetPlayerGameState",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -4110,21 +4110,6 @@
     "-Xcpluscomm",
     "-Wab,-r4300_mul"
    ]
-  },
-  "191364:2147911940": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O1",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "updateNextPieceAnimation",
-   "vram": 2147911940
   }
  },
  "instructions": "",
@@ -7345,10 +7330,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8006D278": {
+  "resetPlayerGameState": {
    "vram": 2147930744,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8006D2C0": {
    "vram": 2147930816,
@@ -7613,10 +7598,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
   },
-  "func_8006F21C": {
+  "clearPlayerHeapState": {
    "vram": 2147938844,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "initializeSpriteQuadVertices": {
    "vram": 2147938912,
@@ -8286,10 +8271,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80075870": {
+  "clearScrollerImageSettings": {
    "vram": 2147965040,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "copyPartialBoardTile": {
    "vram": 2147965104,
@@ -8328,10 +8313,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80075F5C": {
+  "freeScrollerImageBuffer": {
    "vram": 2147966812,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "resetGridMotionTarget": {
    "vram": 2147966880,
@@ -12040,7 +12025,7 @@
   "initializeScrollerEntryPayload": "local_source_12884902455",
   "nextScrollerEntryId": "local_source_12884902456",
   "func_8006EE10": "local_source_12884902461",
-  "func_8006F21C": "local_source_12884902469",
+  "clearPlayerHeapState": "local_source_12884902469",
   "resetPieceDisplayState": "local_source_12884902479",
   "func_80070C40": "local_source_12884902489",
   "setActiveTrailDimensions": "local_source_12884902490",
@@ -12070,10 +12055,10 @@
   "freeHallOfFamePageBuffers": "local_source_12884902592",
   "func_800756A8": "local_source_12884902594",
   "initializeTextureScaleParameters": "local_source_12884902596",
-  "func_80075870": "local_source_12884902600",
+  "clearScrollerImageSettings": "local_source_12884902600",
   "setControllerButtonState": "local_source_12884902602",
   "loadWonderSceneImage": "local_source_12884902607",
-  "func_80075F5C": "local_source_12884902608",
+  "freeScrollerImageBuffer": "local_source_12884902608",
   "getBoardCellPair": "local_source_12884902613",
   "initializeGridMotionBuffers": "local_source_12884902614",
   "func_800763B4": "local_source_12884902615",
@@ -15525,7 +15510,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006D278",
+   "name": "resetPlayerGameState",
    "vram": 2147930744,
    "size": 60,
    "status": "open"
@@ -15843,7 +15828,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006F21C",
+   "name": "clearPlayerHeapState",
    "vram": 2147938844,
    "size": 60,
    "status": "open"
@@ -16629,7 +16614,7 @@
    "status": "open"
   },
   {
-   "name": "func_80075870",
+   "name": "clearScrollerImageSettings",
    "vram": 2147965040,
    "size": 60,
    "status": "open"
@@ -16677,7 +16662,7 @@
    "status": "open"
   },
   {
-   "name": "func_80075F5C",
+   "name": "freeScrollerImageBuffer",
    "vram": 2147966812,
    "size": 60,
    "status": "open"
@@ -24521,6 +24506,12 @@
    "kind": "func"
   },
   {
+   "name": "resetPlayerGameState",
+   "address": 2147930744,
+   "size": 60,
+   "kind": "func"
+  },
+  {
    "name": "calculatePieceCenterOffset",
    "address": 2147930852,
    "size": 72,
@@ -24800,6 +24791,12 @@
    "name": "initializeScrollerAssetBuffer",
    "address": 2147938712,
    "size": 132,
+   "kind": "func"
+  },
+  {
+   "name": "clearPlayerHeapState",
+   "address": 2147938844,
+   "size": 60,
    "kind": "func"
   },
   {
@@ -25451,6 +25448,12 @@
    "kind": "func"
   },
   {
+   "name": "clearScrollerImageSettings",
+   "address": 2147965040,
+   "size": 60,
+   "kind": "func"
+  },
+  {
    "name": "copyPartialBoardTile",
    "address": 2147965104,
    "size": 468,
@@ -25478,6 +25481,12 @@
    "name": "loadWonderSceneImage",
    "address": 2147966640,
    "size": 172,
+   "kind": "func"
+  },
+  {
+   "name": "freeScrollerImageBuffer",
+   "address": 2147966812,
+   "size": 60,
    "kind": "func"
   },
   {

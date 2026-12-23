@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_800756A8(s32);                         /* extern */
-M2C_UNK func_80075870(void *);                      /* extern */
+M2C_UNK clearScrollerImageSettings(void *);                      /* extern */
 M2C_UNK freeHeapBlock(s32);                         /* extern */
 
 /**
@@ -32,5 +32,5 @@ void freeEndScrollerResources(u8 *scrollerState) {
     freeHeapBlock(M2C_FIELD(scrollerState, s32 *, 0));
     freeHeapBlock(M2C_FIELD(scrollerState, s32 *, 0xC));
     freeHeapBlock(M2C_FIELD(scrollerState, s32 *, 0x10));
-    func_80075870(scrollerState + 0x1C);
+    clearScrollerImageSettings(scrollerState + 0x1C);
 }

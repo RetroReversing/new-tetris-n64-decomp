@@ -16,10 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80075870(void *);                      /* extern */
+M2C_UNK clearScrollerImageSettings(void *);                      /* extern */
 M2C_UNK freeHeapBlock(s32);                         /* extern */
 
-void func_80075F5C(void *arg0) {
-    func_80075870(arg0);
-    freeHeapBlock(M2C_FIELD(arg0, s32 *, 0x64));
+/**
+ * Resets a scroller's image settings and releases its image buffer allocation.
+ */
+void freeScrollerImageBuffer(void *scroller) {
+    clearScrollerImageSettings(scroller);
+    freeHeapBlock(M2C_FIELD(scroller, s32 *, 0x64));
 }

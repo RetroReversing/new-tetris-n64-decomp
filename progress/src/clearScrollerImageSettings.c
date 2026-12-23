@@ -19,7 +19,10 @@ extern f32 m2c_fbits;
 void setScrollerVideoMode(void *, u8); /* matched callee */
 M2C_UNK setSceneImageParameters(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
-void func_80075870(void *arg0) {
-    setScrollerVideoMode(arg0, 0U);
-    setSceneImageParameters(arg0, 0, 0, 0);
+/**
+ * Clears the scroller's video mode and image parameters by setting each to zero.
+ */
+void clearScrollerImageSettings(void *scroller) {
+    setScrollerVideoMode(scroller, 0U);
+    setSceneImageParameters(scroller, 0, 0, 0);
 }

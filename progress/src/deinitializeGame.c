@@ -25,7 +25,7 @@ void func_800763B4(void);
 void func_800773D0(void *);
 void destroyLandfill(void *);
 void func_80075DB4(void *);
-void func_80075F5C(void *);
+void freeScrollerImageBuffer(void *);
 
 /**
  * Prints end of game status, clears each player's pending resource, and releases game systems before
@@ -71,7 +71,7 @@ void deinitializeGame(void) {
     func_800773D0(gameState + 8);
     destroyLandfill(gameState + 0xE0E8);
     func_80075DB4(gameState + 0x80);
-    func_80075F5C(gameState + 0xE080);
+    freeScrollerImageBuffer(gameState + 0xE080);
     numberOfActivePlayers = 0;
     gameState[0] = 3;
     debugPrint(D_800DCD78);

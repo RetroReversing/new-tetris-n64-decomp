@@ -19,13 +19,17 @@ extern f32 m2c_fbits;
 M2C_UNK func_80068FDC();                            /* extern */
 M2C_UNK freePlayerBoardState(s32);                         /* extern */
 M2C_UNK clearAiPieceList();                            /* extern */
-M2C_UNK func_8006F21C();                            /* extern */
+M2C_UNK clearPlayerHeapState();                            /* extern */
 
-void func_8006D278(s32 arg0) {
-int *__repair_home0 = &arg0;
+/**
+ * Resets the selected player's game state by clearing board data, releasing its board allocation, and
+ * clearing AI piece state.
+ */
+void resetPlayerGameState(s32 playerIndex) {
+int *__repair_home0 = &playerIndex;
 
     func_80068FDC();
     freePlayerBoardState((*__repair_home0) + 0x33A8);
-    func_8006F21C();
+    clearPlayerHeapState();
     clearAiPieceList();
 }
