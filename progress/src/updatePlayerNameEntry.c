@@ -29,7 +29,7 @@ void loadWonderViewerBackdropAssets();
 s32 insertWonderObjectOrActivateExisting();
 void updateNameEntry();
 s32 findFirstClearBit();
-void func_8007A62C();
+void clearPlayerNameEntryFlag();
 void func_8007A648();
 u32 countSetBits();
 void initializePieceRenderState();
@@ -365,7 +365,7 @@ void updatePlayerNameEntry(MenuName *name, MenuState *state, s32 arg2, f32 arg3)
                         case 0xD:
                             for (j = 0; j < 0x20; j++) {
                                 if (recordEntryMatchesValues(wonderBackdropState->saves[j], name->node->id, name->node->slot)) {
-                                    func_8007A62C(wonderBackdropState, j);
+                                    clearPlayerNameEntryFlag(wonderBackdropState, j);
                                     bzero(wonderBackdropState->saves[j], 0x78);
                                     name->node = releaseAllocationBlock(name->node);
                                     break;
@@ -1268,7 +1268,7 @@ void updatePlayerNameEntry(MenuName *name, MenuState *state, s32 arg2, f32 arg3)
                                                             status = sendControllerCommandAndWait(&D_8010DE40, &file, name->color);
                                                             if (((status >> 4) & 0xF) == 0) {
                                                                 done = 1;
-                                                                func_8007A62C(wonderBackdropState, j);
+                                                                clearPlayerNameEntryFlag(wonderBackdropState, j);
                                                                 bzero(wonderBackdropState->saves[j], 0x78);
                                                                 updateWonderBackdropDisplay(wonderBackdropState);
                                                                 name->node->save->kind = 0xC;
