@@ -1,6 +1,6 @@
 void printHeapWalkStatistics(void);
 void reportGameError(u8 *, void *);
-void audioDebugPrint(s32 *);
+void debugPrint(s32 *);
 extern void *D_800D3190;
 extern u32 D_800D3198;
 extern char D_800DE040[];
@@ -43,7 +43,7 @@ void *allocateScrollerAssetBuffer(s32 requestedSize) {
             block = *(u8 **)(block + 8);
         } while (block != NULL);
     }
-    audioDebugPrint(&D_800DE040);
+    debugPrint(&D_800DE040);
     printHeapWalkStatistics();
     reportGameError("OUT OF MEMORY", "n64HeapAlloc");
     return NULL;

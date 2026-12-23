@@ -1,4 +1,4 @@
-void connectBoardPieceNodes(void *, void *);
+void relabelConnectedPieceGroup(void *, void *);
 void refreshBoardPieceAudio(void *);
 void setBoardPieceCell(s32, s32, u8);
 extern u8 *gPieceTypeDataPointers[];
@@ -61,7 +61,7 @@ void applyBoardPiecePattern(S_func_8006DF38_arg0 *arg0)
         do
         {
           var_s0 = *((s32 *) ((((u8 *) boardCellStorage) + ((var_s1[0] + (var_s1[1] * 0xA)) * 4)) + ((0, 4))));
-          connectBoardPieceNodes((void *) var_s4, (void *) var_s0);
+          relabelConnectedPieceGroup((void *) var_s4, (void *) var_s0);
           var_s3 -= 1;
           var_s1 += 2;
         }

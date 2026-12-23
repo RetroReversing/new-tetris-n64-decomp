@@ -1,4 +1,4 @@
-s32 func_8006D3C0(void *);
+s32 getPieceMotionTarget(void *);
 s32 calculatePieceMotionStep(s32, s32, s32);
 extern s32 boardCellStorage;
 /**
@@ -24,7 +24,7 @@ void startBoardPieceTurnAnimation(s8 *playerState)
     piece = (void *) (*boardCell);
     if ((*((u8 *) (((s8 *) piece) + 1))) != 7)
     {
-      targetPosition = func_8006D3C0(piece);
+      targetPosition = getPieceMotionTarget(piece);
       calculatePieceMotionStep((*((s32 *) (((s8 *) piece) + 0xC))) + 0x28, targetPosition, 0x10);
     }
     boardCell += 1;

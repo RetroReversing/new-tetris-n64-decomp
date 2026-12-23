@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK alSynAddPlayer(s32, void *);                /* extern */
 M2C_UNK alSynAllocVoice(s32, s32, s16 *);           /* extern */
-M2C_UNK audioDebugPrint(M2C_UNK *);                   /* extern */
+M2C_UNK debugPrint(M2C_UNK *);                   /* extern */
 extern s32 alGlobals;
 extern M2C_UNK D_800DF640;
 extern M2C_UNK func_800878F0;
@@ -75,5 +75,5 @@ void initializeAudioVoicePlayer(void *player, s32 voiceState, s32 voiceParameter
             } while (++index < voiceCount);
         }
     }
-    audioDebugPrint(&D_800DF640);
+    debugPrint(&D_800DF640);
 }

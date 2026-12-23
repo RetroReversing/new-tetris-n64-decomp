@@ -4,7 +4,7 @@ extern void *gPieceTypeDataPointers[];
 extern void func_8004A5A0(void *, void *, s32);
 extern U4 *func_80066AA8(U4 *, u8);
 extern U4 *func_80066B3C(U4 *, u8);
-extern void func_80068158(void *, void *);
+extern void buildPiecePreviewVertexSteps(void *, void *);
 
 /**
  * Configures the next-piece preview's position, size and per-frame movement for the selected animation
@@ -46,5 +46,5 @@ void configureNextPiecePreview(u8 *previewState, void *targetPosition, void *pre
     *(s16 *)((s8 *)previewState + 0x18) = (s16)(((s32)*(u8 *)((s8 *)targetPosition + 9) * 0x10 - (s32)*(u8 *)((s8 *)targetPosition + 8) * 0x10) / 20);
     *(u16 *)((s8 *)previewState + 0x12) = *(u16 *)((s8 *)targetPosition + 0xA);
     *(s16 *)((s8 *)previewState + 0x14) = (s16)(((s32)*(u16 *)((s8 *)targetPosition + 0xC) - (s32)*(u16 *)((s8 *)targetPosition + 0xA)) / 20);
-    func_80068158((s8 *)previewState + 0x518, previewImage);
+    buildPiecePreviewVertexSteps((s8 *)previewState + 0x518, previewImage);
 }

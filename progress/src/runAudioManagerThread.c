@@ -20,7 +20,7 @@ s32 func_8005ED58();
 s32 initializeVideoModeTables();
 s32 submitAudioTask();
 s32 func_80085B9C();
-s32 audioDebugPrint();
+s32 debugPrint();
 s32 osRecvMesg();
 extern u32 D_800D3910;
 extern s32 D_800D391C;
@@ -56,7 +56,7 @@ void runAudioManagerThread(s32 unused) {
                 }
                 break;
             case 4:
-                audioDebugPrint(preNmiAudioMessage);
+                debugPrint(preNmiAudioMessage);
                 initializeVideoModeTables();
                 break;
             case 0xA:

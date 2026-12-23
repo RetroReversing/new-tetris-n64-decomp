@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK finishAudioMorph(void *);                      /* extern */
 M2C_UNK setAudioMorphDebugState(void *, s32);                 /* extern */
-M2C_UNK audioDebugPrint(M2C_UNK *, u32, void *);      /* extern */
+M2C_UNK debugPrint(M2C_UNK *, u32, void *);      /* extern */
 extern M2C_UNK gAudioMorphDebugFormat;
 extern void *D_8011FCB0;
 
@@ -67,7 +67,7 @@ void updateAudioMorph(void *morph) {
             finishAudioMorph(morph);
             (((Rec_func_80070528_arg0 *) morph)->m1) = (u8) ((((Rec_func_80070528_arg0 *) morph)->m1) | 1);
         } else {
-            audioDebugPrint(&gAudioMorphDebugFormat, (((Rec_func_80070528_arg0 *) morph)->m130), morph);
+            debugPrint(&gAudioMorphDebugFormat, (((Rec_func_80070528_arg0 *) morph)->m130), morph);
             setAudioMorphDebugState(morph, (((Rec_func_80070528_D_8011FCB0 *) D_8011FCB0)->mDC3C));
             finishAudioMorph(morph);
             (((Rec_func_80070528_arg0 *) morph)->m1) = (u8) ((((Rec_func_80070528_arg0 *) morph)->m1) | 1);

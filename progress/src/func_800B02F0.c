@@ -17,14 +17,14 @@ extern f32 m2c_fbits;
 
 typedef struct { s32 m0, m4, m8; } Vec3;
 
-f32 func_800B0040(Vec3 *);               /* extern */
+f32 normalizeVector3f(Vec3 *);               /* extern */
 M2C_UNK buildQuaternionRotationMatrix(void *, Vec3 *, f32);      /* extern */
 
 void func_800B02F0(void *arg0, void *arg1) {
     Vec3 sp1C;
 
     sp1C = *(Vec3 *)arg1;
-    buildQuaternionRotationMatrix(arg0, &sp1C, func_800B0040(&sp1C));
+    buildQuaternionRotationMatrix(arg0, &sp1C, normalizeVector3f(&sp1C));
     M2C_FIELD(arg0, f32 *, 0x30) = 0.0f;
     M2C_FIELD(arg0, f32 *, 0x34) = 0.0f;
     M2C_FIELD(arg0, f32 *, 0x38) = 0.0f;

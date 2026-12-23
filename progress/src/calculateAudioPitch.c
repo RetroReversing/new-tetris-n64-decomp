@@ -1,4 +1,4 @@
-void audioDebugPrint();
+void debugPrint();
 extern char audioPitchOutOfRangeFormat[];
 extern char audioNegativePitchWarning[];
 extern f64 audioPitchScaleBase;
@@ -17,12 +17,12 @@ f32 calculateAudioPitch(s16 pitchPeriod) {
     }
     pitch = (f32) ((audioPitchScaleBase / (f64) (f32) (0xDA7A68 / pitchPeriod) * audioPitchScaleMultiplier) / audioPitchScaleDivisor);
     if ((f64) pitch >= 2.0) {
-        audioDebugPrint(&audioPitchOutOfRangeFormat, (f64) pitch);
+        debugPrint(&audioPitchOutOfRangeFormat, (f64) pitch);
         pitch = 1.0f;
     }
     if ((f64) pitch < 0.0) {
         pitch = (f32) ((f64) pitch * -1.0);
-        audioDebugPrint(&audioNegativePitchWarning);
+        debugPrint(&audioNegativePitchWarning);
     }
     return pitch;
 }

@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 
 M2C_UNK releaseHeapBlock(void *);                      /* extern */
 M2C_UNK destroyResourceBundle(s32, void *);                 /* extern */
-M2C_UNK audioDebugPrint(M2C_UNK *, void *);           /* extern */
+M2C_UNK debugPrint(M2C_UNK *, void *);           /* extern */
 extern M2C_UNK D_800E0994;
 
 void func_800A6A2C(void *arg0) {
     if (arg0 == NULL) {
-        audioDebugPrint(&D_800E0994, arg0);
+        debugPrint(&D_800E0994, arg0);
         return;
     }
     destroyResourceBundle(M2C_FIELD(arg0, s32 *, 8), arg0);

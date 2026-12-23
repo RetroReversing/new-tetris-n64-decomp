@@ -2,7 +2,7 @@ s32 func_8006A410(s32, void *);
 s32 func_8006AB84(u8);
 s32 removePieceTrailNode(void *);
 s32 func_8006D998(void *);
-s32 func_8006E64C(s8, s8);
+s32 clearBoardCellIfOccupied(s8, s8);
 extern s32 D_8011FBA0;
 /**
  * Resets a piece’s trail state and removes it from the active trail list. If it owns a trail node, the
@@ -24,6 +24,6 @@ void resetPieceTrail(u8 *pieceTrail)
   removePieceTrailNode(pieceTrail);
   b1 = *((s8 *) (pieceTrail + 9));
   b2 = *((s8 *) (pieceTrail + 0xA));
-  func_8006E64C(b1, b2);
+  clearBoardCellIfOccupied(b1, b2);
 }
 

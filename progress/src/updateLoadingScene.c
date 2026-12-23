@@ -31,7 +31,7 @@ void reloadMenuModel(void *);                 /* extern */
 M2C_UNK func_80099674(M2C_UNK *);                   /* extern */
 M2C_UNK func_8009F338(M2C_UNK *);                   /* extern */
 M2C_UNK updatePlayerSceneRendering(M2C_UNK *);                   /* extern */
-M2C_UNK audioDebugPrint(M2C_UNK *, s32);              /* extern */
+M2C_UNK debugPrint(M2C_UNK *, s32);              /* extern */
 extern s32 D_800CFD50;
 extern s32 D_800D3CF4;
 extern u8 D_800D3D88;
@@ -67,7 +67,7 @@ void updateLoadingScene(void) {
         waitForAssetTransfers();
         freeModelResources(&gWonderViewerMenuText);
         releaseSceneObjectAssets(&gWonderViewerMenuText);
-        audioDebugPrint(&D_800E0364, M2C_FIELD(D_8011FCF0, s32 *, 0x18EC));
+        debugPrint(&D_800E0364, M2C_FIELD(D_8011FCF0, s32 *, 0x18EC));
         loadWonderSceneAssets(M2C_FIELD(D_8011FCF0, s32 *, 0x18EC), &gWonderBackdropState, 1);
         waitForAssetTransfers();
         func_8008F360(&gWonderViewerMenuText, &D_800D4E1C, &D_800D4DD4);

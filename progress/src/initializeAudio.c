@@ -12,7 +12,7 @@ s32 initializeAudioManager(s32 *, s32, s32 *);
 s32 initializeAudioVoicePlayer(s32 *, s32 *, s32 *, s32, s32, s32);
 s32 *loadAudioSequence(s32 *, void *, s32, s32);
 s32 initializeAudioPlayer(s32 *, s32, s32);
-s32 audioDebugPrint();
+s32 debugPrint();
 s32 osWritebackDCacheAll();
 extern s32 D_5B9AB0;
 extern s32 *D_800D3990;
@@ -48,7 +48,7 @@ extern void *D_8012678C;
 extern void *D_80126790;
 extern s32 D_80126794;
 extern s32 *D_80126798;
-extern s32 D_80128AD4;
+extern s32 soundEffectsBankHandle;
 extern u16 D_80128DD8;
 extern s32 D_80128DDC;
 extern s32 D_8034AD00;
@@ -65,9 +65,9 @@ void initializeAudio(void)
   s32 audioMemorySize;
   s32 audioBufferStart;
   D_80128DD8 = 0x4000;
-  audioDebugPrint(&D_800DF130, D_80126778, &D_8034AD00, 0x40000);
+  debugPrint(&D_800DF130, D_80126778, &D_8034AD00, 0x40000);
   alHeapInit(&D_80126778, &D_8034AD00, 0x40000);
-  audioDebugPrint(&D_800DF13C, &D_8034AD00);
+  debugPrint(&D_800DF13C, &D_8034AD00);
   D_80126798 = &D_8034AD00;
   audioConfig.unk0 = 0;
   audioConfig.unk4 = 0x30;
@@ -80,7 +80,7 @@ void initializeAudio(void)
   soundConfig.unk4 = 1;
   soundConfig.unk8 = 0x1400;
   initializeAudioManager((s32 *) &audioConfig, 0xC, (s32 *) &soundConfig);
-  audioDebugPrint(&D_800DF150, ((s32) (&D_8034AD00)) - ((s32) D_80126798));
+  debugPrint(&D_800DF150, ((s32) (&D_8034AD00)) - ((s32) D_80126798));
   D_80126788 = alHeapDBAlloc(0, 0, &D_80126778, 1, 0x10);
   D_8012678C = D_80126788;
   D_80122000 = D_80126788;
@@ -88,7 +88,7 @@ void initializeAudio(void)
   initializeAudioVoicePlayer(&D_80122010, &D_80125858, &D_801264B8, 0x10, 0x7FFF, 0);
   D_80122000 = allocateScrollerAssetBuffer((s32 *) 0xBCF20);
   D_80126790 = allocateScrollerAssetBuffer(getWonderImageLoadSize(&D_5B9AB0, 0));
-  audioDebugPrint(&D_800DF164, &D_800DF1A0, getWonderImageLoadSize(&D_5B9AB0, 0), getWonderImageLoadSize(&D_5B9AB0, 0), D_80126790, func_8007E4A4());
+  debugPrint(&D_800DF164, &D_800DF1A0, getWonderImageLoadSize(&D_5B9AB0, 0), getWonderImageLoadSize(&D_5B9AB0, 0), D_80126790, func_8007E4A4());
   loadWonderImage(&D_5B9AB0, D_80126790, 0);
   D_80126788 = loadAudioSequence(&gWonderBackdropState, D_80126790, D_80126794, 1); D_80121FF0.unk0 = 0; D_80121FF0.unk2 = 0; D_80121FF0.unk4 = 0; D_80128DDC = 5;
   waitForAssetTransfers();
@@ -100,13 +100,13 @@ void initializeAudio(void)
     }
     while (D_80121FF0.unk4 == 0);
   }
-  audioDebugPrint(&D_800DF1AC, &D_800DF1DC, D_80126790, func_8007E4A4());
+  debugPrint(&D_800DF1AC, &D_800DF1DC, D_80126790, func_8007E4A4());
   releaseHeapBlock(D_80126790);
   D_80126788 = D_800D3990;
   audioBufferStart = D_800D3990;
   initializeAudioPlayer(&D_801235B0, 0, 0x10);
-  D_80128AD4 = 0;
+  soundEffectsBankHandle = 0;
   loadSfxBank(&D_800D3B28);
-  audioDebugPrint(&D_800DF1E8, (s32) D_80126788 - audioBufferStart, (s32) D_80126788 - audioBufferStart, audioBufferStart);
+  debugPrint(&D_800DF1E8, (s32) D_80126788 - audioBufferStart, (s32) D_80126788 - audioBufferStart, audioBufferStart);
   osWritebackDCacheAll();
 }

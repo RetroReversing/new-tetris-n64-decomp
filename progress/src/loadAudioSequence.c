@@ -5,7 +5,7 @@ void func_8008756C(u8 *);
 void readAudioStreamHeader(u8 *, void *);
 void decodeAudioCommandParameters(u8 *, void *);
 void initializeAudioBank(s32, u8 *);
-void audioDebugPrint(char *, ...);
+void debugPrint(char *, ...);
 s32 alSynStopVoice(s32, void *);
 void osCreateMesgQueue(void *, void *, s32);
 extern s32 D_800D3B3C;
@@ -45,7 +45,7 @@ s32 loadAudioSequence(u8 *audioManager, u8 *sequenceData, s32 returnValue, u8 lo
     readAudioStreamHeader(sequenceData, audioManager + 0x418);
     sequenceData += 0xE;
     *(s32 *)(audioManager + 0x440) = audioManager[0x41C];
-    audioDebugPrint("Number of Channels: %x \n", audioManager[0x41C]);
+    debugPrint("Number of Channels: %x \n", audioManager[0x41C]);
     *(s32 *)(audioManager + 0x1574) = *(s32 *)(audioManager + 0x1590);
     *(s32 *)(audioManager + 0x444) = *(s32 *)(audioManager + 0x1574);
     *(s32 *)(audioManager + 0x448) = *(s32 *)(audioManager + 0x444);
@@ -57,7 +57,7 @@ s32 loadAudioSequence(u8 *audioManager, u8 *sequenceData, s32 returnValue, u8 lo
     streamData += 4;
     audioBuffer = *(u8 **)(audioManager + 0x444);
     index = *(s32 *)(audioManager + 0x420);
-    audioDebugPrint("Stream Size: $%x %d bytes at: %x\n", index, index, audioBuffer);
+    debugPrint("Stream Size: $%x %d bytes at: %x\n", index, index, audioBuffer);
     while (index--) {
         *(s8 *)audioBuffer++ = *(s8 *)streamData++;
     }

@@ -1,4 +1,4 @@
-s32 dropBoardPieceDown(void *);
+s32 dropFallingPieceColumns(void *);
 /**
  * Moves a falling piece down by the requested amount, wrapping its row and column counters as needed.
  * It clears the piece when its row passes the piece's lower bound, otherwise it drops the board cells
@@ -26,7 +26,7 @@ void updateFallingPieceRow(void *piece, s32 dropAmount)
     }
     do
     {
-      dropBoardPieceDown(piece);
+      dropFallingPieceColumns(piece);
     }
     while (0);
   }

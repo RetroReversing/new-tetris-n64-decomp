@@ -1,0 +1,33 @@
+s32 func_80050800(s32, u8);
+s32 func_80050840(s32, u8);
+extern s32 boardCellStorage;
+/**
+ * Relabels every board cell in a connected piece group with the source piece's color index. It then
+ * swaps the group links so the pieces remain connected in the list.
+ */
+void relabelConnectedPieceGroup(void *sourcePiece, void *pieceGroup)
+{
+  register void *var_s0;
+  register s32 temp_s0;
+  temp_s0 = *((u8 *) (((s8 *) sourcePiece) + 2));
+  if ((*((u8 *) (((s8 *) pieceGroup) + 2))) != ((0, temp_s0)))
+  {
+    do
+    {
+      var_s0 = pieceGroup;
+    }
+    while (0);
+    do
+    {
+      func_80050840(boardCellStorage + 0x1608, *((u8 *) (((s8 *) var_s0) + 2)));
+      *((u8 *) (((s8 *) var_s0) + 2)) = temp_s0;
+      func_80050800(boardCellStorage + 0x1608, temp_s0);
+      var_s0 = *((s32 **) (((s8 *) var_s0) + 4));
+    }
+    while (var_s0 != pieceGroup);
+    var_s0 = *((s32 *) (((s8 *) pieceGroup) + 4));
+    *((s32 *) (((s8 *) pieceGroup) + 4)) = (s32) (*((s32 *) (((s8 *) sourcePiece) + 4)));
+    *((s32 *) (((s8 *) sourcePiece) + 4)) = var_s0;
+  }
+}
+

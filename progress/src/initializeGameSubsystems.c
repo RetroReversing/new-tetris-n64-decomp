@@ -10,7 +10,7 @@ s32 func_8006110C();
 s32 func_8007DFC0();
 s32 initializeAudio();
 s32 func_800A34A8();
-s32 func_800A9E44();
+s32 initializeScrollerAssetEntries();
 s32 osCreateMesgQueue();
 extern s32 D_800CFD50;
 extern s32 D_800CFD54;
@@ -52,7 +52,7 @@ void initializeGameSubsystems(void) {
     D_800CFD6C = 0x12C;
     func_8006110C(0x190, 0x12C);
     func_8007DFC0(D_8012F7D0, D_8034AD00 - (s32) &D_8012F7D0);
-    func_800A9E44(D_A8190, D_ADAE0);
+    initializeScrollerAssetEntries(D_A8190, D_ADAE0);
     func_80053538();
     func_80053500();
     initializeVideoBuffersAndTasks();

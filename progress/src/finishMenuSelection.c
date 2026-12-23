@@ -7,7 +7,7 @@ extern void resetPauseMenuState(u8 *);
 extern M2C_UNK func_800572F8(void *);
 extern M2C_UNK func_800773D0(void *);
 extern M2C_UNK releaseHeapBlock(void *);
-extern M2C_UNK func_80084F80(void);
+extern M2C_UNK unloadSoundEffects(void);
 extern M2C_UNK loadSfxBank(M2C_UNK *);
 extern M2C_UNK initializeMenuScene(M2C_UNK *, M2C_UNK *);
 extern M2C_UNK initializeVersusMenu(M2C_UNK);
@@ -91,7 +91,7 @@ void finishMenuSelection(void) {
         gWonderViewerConfig = 1;
         return;
     }
-    func_80084F80();
+    unloadSoundEffects();
     resetPauseMenuState(&D_80110A00);
     wonderSceneReady = 9;
     gWonderViewerConfig = 1;

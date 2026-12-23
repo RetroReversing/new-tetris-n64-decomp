@@ -12,7 +12,7 @@ typedef struct GameState {
 } GameState;
 
 s32 func_8004A5A0(s32, s32, s32);
-s32 func_8005282C(void *);
+s32 getRecordFlags(void *);
 
 /**
  * Checks the selected game-over rule: a score limit, all active players reaching their limit, or an
@@ -35,7 +35,7 @@ s32 isGameOverConditionMet(GameState *gameState) {
     case 2:
         playerCount = activePlayerCount;
         for (playerIndex = 0; playerIndex < playerCount; playerIndex++) {
-            if ((u32)func_8005282C(D_8011EB2C[playerIndex] + 0x681C) < *(u32 *)(D_8011EB2C[playerIndex] + 0x6834)) {
+            if ((u32)getRecordFlags(D_8011EB2C[playerIndex] + 0x681C) < *(u32 *)(D_8011EB2C[playerIndex] + 0x6834)) {
                 continue;
             }
             return 1;

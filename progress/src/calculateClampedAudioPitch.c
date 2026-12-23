@@ -1,4 +1,4 @@
-void audioDebugPrint();
+void debugPrint();
 extern char D_800DFA04[];
 extern char D_800DFA1C[];
 extern f64 D_800DFB10;
@@ -17,12 +17,12 @@ f32 calculateClampedAudioPitch(u16 sampleRate) {
     }
     pitch = (f32) ((D_800DFB10 / (f64) (f32) (0xDA7A68 / (s32) sampleRate) * D_800DFB18) / D_800DFB20);
     if ((f64) pitch >= 2.0) {
-        audioDebugPrint(&D_800DFA04, (f64) pitch);
+        debugPrint(&D_800DFA04, (f64) pitch);
         pitch = 1.0f;
     }
     if ((f64) pitch < 0.0) {
         pitch = (f32) ((f64) pitch * -1.0);
-        audioDebugPrint(&D_800DFA1C);
+        debugPrint(&D_800DFA1C);
     }
     return pitch;
 }

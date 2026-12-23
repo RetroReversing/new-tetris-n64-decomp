@@ -8,13 +8,13 @@ typedef struct { u8 pad0[3]; u8 square; u8 pad4[5]; s8 x; s8 y; u8 padB; Cube_6A
 typedef struct { s32 f0; Block_6A050 *b[200]; } Board_6A050;
 typedef struct { u16 f0; u16 f2; } Tick_6A050;
 
-void func_8006E64C(s32, s32);
+void clearBoardCellIfOccupied(s32, s32);
 void calculatePieceMotionStep(void *, void *, int);
 void func_80071100(s16 *, s16 *);
 void reportGameError(u8 *, void *);
 void *playPieceMoveSound(s32, s32, u8);
 void initializeMultisquareGlow(void *, P2_6A050, u8);
-void connectBoardPieceNodes(void *, void *);
+void relabelConnectedPieceGroup(void *, void *);
 extern V3i_6A050 D_800CFFE4;
 extern V3i_6A050 D_800CFFF0;
 extern s32 D_800D3A90;
@@ -74,10 +74,10 @@ void *createMultisquare(s32 originX, s32 originY, u8 squareType) {
     firstBlock = *blockPtr;
     for (rowIndex = 4; rowIndex > 0; rowIndex--) {
         for (columnIndex = 4; columnIndex > 0; columnIndex--) {
-            connectBoardPieceNodes(firstBlock, *blockPtr);
+            relabelConnectedPieceGroup(firstBlock, *blockPtr);
             blockX = (*blockPtr)->x;
             blockY = (*blockPtr)->y;
-            func_8006E64C(blockX, blockY);
+            clearBoardCellIfOccupied(blockX, blockY);
             blockPtr++;
         }
         blockPtr += 6;

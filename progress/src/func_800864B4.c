@@ -73,7 +73,7 @@ void releaseHeapBlock();
 s32 func_8007E4A4();
 void func_80087478();
 s32 func_8008C0E0();
-void audioDebugPrint();
+void debugPrint();
 s32 osWritebackDCacheAll();
 
 void func_800864B4(SampleLoader *arg0) {
@@ -102,7 +102,7 @@ void func_800864B4(SampleLoader *arg0) {
         i = arg0->current;
         if (arg0->samples[i].flags & 1) {
             buf = allocateScrollerAssetBuffer(arg0->samples[i].len * 2 + 0x20);
-            audioDebugPrint(D_800DF700, D_800DF73C, arg0->samples[i].len * 2 + 0x20, arg0->samples[i].len * 2 + 0x20, buf, func_8007E4A4());
+            debugPrint(D_800DF700, D_800DF73C, arg0->samples[i].len * 2 + 0x20, arg0->samples[i].len * 2 + 0x20, buf, func_8007E4A4());
             func_80087478(buf, arg0->samples[i].id);
             arg0->bank->tables[i].base = arg0->heap;
             arg0->bank->bases[i] = arg0->bank->tables[i].base;
@@ -160,11 +160,11 @@ void func_800864B4(SampleLoader *arg0) {
                     fade += step;
                 }
             }
-            audioDebugPrint(D_800DF750, D_800DF780, buf, func_8007E4A4());
+            debugPrint(D_800DF750, D_800DF780, buf, func_8007E4A4());
             releaseHeapBlock(buf);
         } else {
             buf8 = allocateScrollerAssetBuffer(arg0->samples[i].len + 0x20);
-            audioDebugPrint(D_800DF794, D_800DF7D0, arg0->samples[i].len + 0x20, arg0->samples[i].len + 0x20, buf8, func_8007E4A4());
+            debugPrint(D_800DF794, D_800DF7D0, arg0->samples[i].len + 0x20, arg0->samples[i].len + 0x20, buf8, func_8007E4A4());
             func_80087478(buf8, arg0->samples[i].id);
             arg0->bank->tables[i].base = arg0->heap;
             arg0->bank->bases[i] = arg0->bank->tables[i].base;
@@ -216,7 +216,7 @@ void func_800864B4(SampleLoader *arg0) {
                     fade8 += step8;
                 }
             }
-            audioDebugPrint(D_800DF7E4, D_800DF814, buf8, func_8007E4A4());
+            debugPrint(D_800DF7E4, D_800DF814, buf8, func_8007E4A4());
             releaseHeapBlock(buf8);
         }
         if (arg0->samples[i].flags & 4) {
@@ -241,7 +241,7 @@ void func_800864B4(SampleLoader *arg0) {
                 arg0->sounds[i].fxmix = 0;
             }
             arg0->ready = 1;
-            audioDebugPrint(D_800DF828, arg0->heap, D_800D3B3C, D_800D3B3C);
+            debugPrint(D_800DF828, arg0->heap, D_800D3B3C, D_800D3B3C);
             osWritebackDCacheAll();
         }
     }

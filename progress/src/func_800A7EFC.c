@@ -166,7 +166,7 @@ extern RState D_80129390;
 extern RGfxLight D_800D6208;
 
 RPacket *func_800A4B98(RPacket *, void *);
-void func_800AFF34(RVec *, RVec *, RVec *);
+void crossProduct3f(RVec *, RVec *, RVec *);
 void guLookAtReflect(RMtx *, RLookAt *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 void guMtxF2L(RMtxF *, RMtx *);
 void guNormalize(f32 *, f32 *, f32 *);
@@ -585,9 +585,9 @@ RPacket *func_800A7EFC(RPacket *gfx, RInstance *inst) {
                     up.x = world->m[1][0];
                     up.y = world->m[1][1];
                     up.z = world->m[1][2];
-                    func_800AFF34(&right, &up, &fwd);
+                    crossProduct3f(&right, &up, &fwd);
                     guNormalize(&right.x, &right.y, &right.z);
-                    func_800AFF34(&fwd, &right, &up);
+                    crossProduct3f(&fwd, &right, &up);
                     D_801295D8->m[0][0] = joint->scale.x * right.x;
                     D_801295D8->m[0][1] = joint->scale.x * right.y;
                     D_801295D8->m[0][2] = joint->scale.x * right.z;

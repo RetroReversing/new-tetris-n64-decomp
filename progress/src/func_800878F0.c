@@ -21,7 +21,7 @@ void decodeRleTileRows(VPlayer *);
 void func_8008756C(VPlayer *);
 void queuePieceVoiceEvent(VSynth *, VVoice *, s16, s32);
 VParam *allocateVoiceEvent(void);
-void audioDebugPrint();
+void debugPrint();
 f32 audioLevelToLinear(f32);
 s32 alSynSetPan(VSynth *, VVoice *, s8);
 s32 alSynSetPitch(VSynth *, VVoice *, f32);
@@ -91,7 +91,7 @@ s32 func_800878F0(VPlayer *arg0) {
     if (p->state == 1) {
         if (p->pos >= p->unk450) {
             if (p->unk158E != 0) {
-                audioDebugPrint(&D_800DF86C, D_80128DDC, p->unk1580);
+                debugPrint(&D_800DF86C, D_80128DDC, p->unk1580);
                 for (i = 0; i < p->count; i++) {
                     v = &p->voices[i];
                     if (v->unk27 != 0) {

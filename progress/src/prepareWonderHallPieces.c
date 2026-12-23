@@ -1,4 +1,4 @@
-s32 connectBoardPieceNodes(s32, s32);
+s32 relabelConnectedPieceGroup(s32, s32);
 s32 resetPieceTrail(void *);
 s32 calculatePieceMotionStep(s32, void *, s32);
 extern s32 D_800D0020;
@@ -17,7 +17,7 @@ void prepareWonderHallPieces(u8 *pieceGroup, s32 unused)
     resetPieceTrail(((struct __rows_arg0_4 *)pieceGroup)->e[0].m0);
     for (pieceIndex = 1; pieceIndex < 0xA; pieceIndex++) {
         resetPieceTrail(((struct __rows_arg0_4 *)pieceGroup)->e[pieceIndex].m0);
-        connectBoardPieceNodes(((struct __rows_arg0_4 *)pieceGroup)->e[pieceIndex].m0, ((struct __rows_arg0_4 *)pieceGroup)->e[0].m0);
+        relabelConnectedPieceGroup(((struct __rows_arg0_4 *)pieceGroup)->e[pieceIndex].m0, ((struct __rows_arg0_4 *)pieceGroup)->e[0].m0);
     }
     for (pieceIndex = 0; pieceIndex < 0xA; pieceIndex++) {
         piece = (void *)((struct __rows_arg0_4 *)pieceGroup)->e[pieceIndex].m0;

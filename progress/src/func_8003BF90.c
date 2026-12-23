@@ -42,7 +42,7 @@ s32 countControllerPakFiles(); s32 getControllerPakFileState(); s32 osPfsRepairI
 s32 osGbpakPower(); s32 readGameBoyPakIdentity(); s32 readGameBoyPakStatus(); s32 osMotorInit(); s32 __osMotorAccess();
 s32 osRecvMesg(); s32 osSendMesg(); s32 osEepromRead(); s32 osEepromWrite(); s32 osContStartReadData();
 s32 osContStartQuery(); void osContGetQuery(); void osContGetReadData(); void appendRecentGameEvent(); void func_8005ED58();
-void audioDebugPrint();
+void debugPrint();
 extern u8 D_800C5590;
 extern u8 D_800C5594;
 extern u8 D_800C5598;
@@ -294,7 +294,7 @@ void func_8003BF90(Ctl *arg0) {
                 if (osRecvMesg(&D_800E1F18->gbQ, &gb, 0) == 0) {
                     switch (gb->type) {
                     case 0:
-audioDebugPrint(D_800DB3BC);
+debugPrint(D_800DB3BC);
 gb->ret = initializeGbPak(&D_800E1F18->siQ, &D_800E1F18->pfs[gb->ch], gb->ch);
 if (gb->ret != 0) {
     gb->ret = ((gb->ret << 4) & 0xF0) | 0xF;

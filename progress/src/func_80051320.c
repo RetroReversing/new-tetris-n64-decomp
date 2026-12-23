@@ -1,4 +1,4 @@
-void func_800509C0(u8 *, u8);
+void recordPlayerTopOutOrder(u8 *, u8);
 void func_80051164(u8 *, s32, s32);
 extern u8 activePlayerCount;
 
@@ -12,6 +12,6 @@ void func_80051320(s32 arg0, u8 arg1) {
         } else {
             func_80051164((u8 *)arg0, arg1, 1);
         }
-        func_800509C0((u8 *)arg0, arg1);
+        recordPlayerTopOutOrder((u8 *)arg0, arg1);
     }
 }

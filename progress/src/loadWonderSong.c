@@ -1,5 +1,5 @@
 void func_8008777C();
-void audioDebugPrint();
+void debugPrint();
 void loadWonderImage();
 s32 getWonderImageLoadSize(s32, s32);
 void *allocateScrollerAssetBuffer(s32);
@@ -21,15 +21,15 @@ void loadWonderSong(s32 songId, void *audioState) {
     s32 assetBuffer;
 
     D_80128DC0 = 0;
-    audioDebugPrint((s32)D_800DF204, songId, D_80128DDC);
+    debugPrint((s32)D_800DF204, songId, D_80128DDC);
     assetBuffer = (s32)allocateScrollerAssetBuffer(getWonderImageLoadSize((s32)D_5B9AB0, songId));
-    audioDebugPrint((s32)D_800DF228, (s32)D_800DF264, getWonderImageLoadSize((s32)D_5B9AB0, songId), getWonderImageLoadSize((s32)D_5B9AB0, songId), assetBuffer, func_8007E4A4());
+    debugPrint((s32)D_800DF228, (s32)D_800DF264, getWonderImageLoadSize((s32)D_5B9AB0, songId), getWonderImageLoadSize((s32)D_5B9AB0, songId), assetBuffer, func_8007E4A4());
     loadWonderImage((s32)D_5B9AB0, assetBuffer, songId);
     loadWonderSongStream((s32)gWonderBackdropState, assetBuffer);
-    audioDebugPrint((s32)D_800DF274, (s32)D_800DF2A4, assetBuffer, func_8007E4A4());
+    debugPrint((s32)D_800DF274, (s32)D_800DF2A4, assetBuffer, func_8007E4A4());
     releaseHeapBlock((void *)assetBuffer);
     if (*(s32 *)((char *)audioState + 0x444) != 0) {
-        audioDebugPrint((s32)D_800DF2B4, (s32)D_800DF2E4, *(s32 *)((char *)audioState + 0x444), func_8007E4A4());
+        debugPrint((s32)D_800DF2B4, (s32)D_800DF2E4, *(s32 *)((char *)audioState + 0x444), func_8007E4A4());
         releaseHeapBlock((void *)*(s32 *)((char *)audioState + 0x444));
         *(s32 *)((char *)audioState + 0x444) = 0;
     }

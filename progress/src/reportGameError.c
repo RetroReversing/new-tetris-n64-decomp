@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK audioDebugPrint(M2C_UNK *, void *, void *, M2C_UNK *); /* extern */
+M2C_UNK debugPrint(M2C_UNK *, void *, void *, M2C_UNK *); /* extern */
 M2C_UNK osWritebackDCacheAll();                     /* extern */
 M2C_UNK sprintf(M2C_UNK *, M2C_UNK *, void *, void *); /* extern */
 s32 strlen(void *);                                 /* extern */
@@ -56,7 +56,7 @@ void reportGameError(u8 *reason, void *routineName) {
   }
   sprintf(&D_801209C8, &D_800DEDB4, reason, routineName);
   D_800D38F0 = 1;
-  audioDebugPrint(&D_800DEDBC, reason, routineName, &D_801209C8);
+  debugPrint(&D_800DEDBC, reason, routineName, &D_801209C8);
   osWritebackDCacheAll();
   *D_800D38F4 = 0;
 }

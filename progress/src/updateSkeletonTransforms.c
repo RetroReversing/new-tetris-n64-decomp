@@ -11,7 +11,7 @@ void func_800A5660(JNode *, JM *);
 void multiplyMatrix4x4(JM *, JM *, JM *);
 void scaleRotationMatrixAxes(JM *, JM *);
 void func_800A57A4(JM *, JM *);
-void func_800A57FC(JNode *, JM *);
+void updateNodeWorldTransforms(JNode *, JM *);
 void invertRigidTransform(JM *, JM *);
 void multiplyAffineTransforms(JM *, JM *, JM *);
 void guMtxF2L(JM *, JL *);
@@ -115,7 +115,7 @@ void updateSkeletonTransforms(JInst *arg0, JM *arg1) {
     }
     for (i = n; i != 0; i--) {
         if (node->flags & 0x100) {
-            func_800A57FC(node, &sp1E0);
+            updateNodeWorldTransforms(node, &sp1E0);
         }
         node++;
     }

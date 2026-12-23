@@ -3,8 +3,8 @@ s32 func_800510A4(u8 *);
 void func_80051164(u8 *, s32, s32);
 s32 isGameOverConditionMet(u8 *);
 void func_80051320(s32, u8);
-void func_800513BC(u8 *);
-void audioDebugPrint(s32 *);
+void resetInactivePlayerRecords(u8 *);
+void debugPrint(s32 *);
 extern char D_800DCAD8[];
 
 /** Updates active player records and enters game over when none remain. */
@@ -24,7 +24,7 @@ void updateGameplayPlayerRecords(u8 *volatile gameState)
     playerIndex++;
   }
   if (activePlayerCount >= 2)
-    func_800513BC(gameState);
+    resetInactivePlayerRecords(gameState);
   if (isGameOverConditionMet(gameState) != 0)
   {
     recordIndex = 0;
@@ -42,7 +42,7 @@ void updateGameplayPlayerRecords(u8 *volatile gameState)
   }
   if (func_800510A4(gameState) == 0)
   {
-    audioDebugPrint(&D_800DCAD8);
+    debugPrint(&D_800DCAD8);
     *(s8 *) (gameState + 0) = 1;
     *(s8 *) (gameState + 1) = 2;
   }

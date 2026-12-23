@@ -39,12 +39,12 @@ typedef struct {
 } VoiceTable;
 
 u8 selectVoiceSampleVariant(void *, s32);
-void audioDebugPrint(u8 *);
+void debugPrint(u8 *);
 extern s32 D_800D3910;
 extern u8 D_800DF908[];
 extern u8 D_800DF97C[];
 extern u8 D_80128AB0[];
-extern VoiceTable *D_80128AD4;
+extern VoiceTable *soundEffectsBankHandle;
 extern u8 D_80128DE0[];
 
 /**
@@ -62,8 +62,8 @@ u8 *loadVoiceSample(VoicePool *voicePool, VoiceTable *voiceTable, u8 voiceId, u8
     s32 byteIndex;
     s32 existingChannel;
 
-    if (D_80128AD4 != voiceTable) {
-        audioDebugPrint(D_800DF908);
+    if (soundEffectsBankHandle != voiceTable) {
+        debugPrint(D_800DF908);
         return D_80128AB0;
     }
     existingChannel = 0xFF;
@@ -89,7 +89,7 @@ u8 *loadVoiceSample(VoicePool *voicePool, VoiceTable *voiceTable, u8 voiceId, u8
         if (channel == 0xFF) {
             channel = selectVoiceSampleVariant(voicePool, 0xF0);
             if (channel == 0xFF) {
-                audioDebugPrint(D_800DF97C);
+                debugPrint(D_800DF97C);
                 return D_80128AB0;
             }
         }

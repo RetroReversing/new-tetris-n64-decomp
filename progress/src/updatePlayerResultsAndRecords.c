@@ -1,7 +1,7 @@
 typedef struct { u8 b[0x78]; } E78; typedef struct { s32 m0; E78 e[32]; } P78;
 typedef struct { u8 m0; s8 m1[4]; u8 m5; u8 pad6[2]; u32 m8[4]; s32 m18[4]; s32 m28[4]; u32 m38; s32 m3C[4]; } Rec55000;
 s32 countQualifiedPlayers();
-s32 func_8005282C();
+s32 getRecordFlags();
 void *func_8007AA5C();
 s32 func_8007AADC();
 void func_8007B420();
@@ -52,7 +52,7 @@ void updatePlayerResultsAndRecords(void)
     for (playerIndex = 0; playerIndex < ((s32) (*((u8 *) (results + 5)))); playerIndex++)
     {
       *((u32 *) ((results + (playerIndex * 4)) + 8)) = (u32) ((*((u32 *) ((*((s32 *) (D_8011EB2C + (playerIndex * 4)))) + 0x6818))) / 60U);
-      *((s32 *) ((results + (playerIndex * 4)) + 0x18)) = func_8005282C((*((s32 *) (D_8011EB2C + (playerIndex * 4)))) + 0x681C);
+      *((s32 *) ((results + (playerIndex * 4)) + 0x18)) = getRecordFlags((*((s32 *) (D_8011EB2C + (playerIndex * 4)))) + 0x681C);
       *((u32 *) (results + 0x38)) += *((u32 *) ((results + (playerIndex * 4)) + 0x18));
       *((s32 *) ((results + (playerIndex * 4)) + 0x28)) = *((s32 *) ((*((s32 *) (D_8011EB2C + (playerIndex * 4)))) + 0x440));
       if (D_8011EEEC == 1)

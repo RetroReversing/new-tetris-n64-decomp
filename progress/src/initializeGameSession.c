@@ -29,12 +29,12 @@ M2C_UNK func_80062788(u8);
 M2C_UNK loadWonderImageForPlayerCount(u8);
 M2C_UNK initializeLandfillScroller(void *);
 M2C_UNK initializeCubeTileMappings(void *);
-M2C_UNK func_80075EB0(void *);
+M2C_UNK loadWonderSceneImage(void *);
 M2C_UNK func_8007635C();
 M2C_UNK loadScrollerImagePaletteMap(void *, M2C_UNK);
 M2C_UNK func_8007C5CC(void *);
 s32 allocateScrollerAssetBuffer(M2C_UNK);
-M2C_UNK audioDebugPrint();
+M2C_UNK debugPrint();
 u64 osGetTime();
 M2C_UNK osWritebackDCacheAll();
 extern s8 D_800CFF50;
@@ -70,11 +70,11 @@ void initializeGameSession(u8 playerCount, s32 handicapValues) {
     gameState = D_80110A00;
     M2C_FIELD(gameState, s8 *, 2) = 1;
     D_800CFF50 = 1;
-    audioDebugPrint(D_800DCC44, playerCount);
+    debugPrint(D_800DCC44, playerCount);
     for (logPlayerIndex = 0; logPlayerIndex < (s32) playerCount; logPlayerIndex++) {
-        audioDebugPrint(D_800DCC68, logPlayerIndex, *(u8 *)(handicapValues + logPlayerIndex));
+        debugPrint(D_800DCC68, logPlayerIndex, *(u8 *)(handicapValues + logPlayerIndex));
     }
-    audioDebugPrint(D_800DCC78);
+    debugPrint(D_800DCC78);
     for (validationPlayerIndex = 0; validationPlayerIndex < (s32) playerCount; validationPlayerIndex++) {
         handicap = *(u8 *)(handicapValues + validationPlayerIndex);
         if ((s32) handicap < 0) {
@@ -106,7 +106,7 @@ void initializeGameSession(u8 playerCount, s32 handicapValues) {
     M2C_FIELD(gameState, s8 *, 3) = 0;
     activePlayerCount = playerCount;
     initializeCubeTileMappings(gameState + 0x80);
-    func_80075EB0(gameState + 0xE080);
+    loadWonderSceneImage(gameState + 0xE080);
     initializeLandfillScroller(gameState + 0xE0E8);
     func_8007635C();
     loadWonderImageForPlayerCount(playerCount);
@@ -137,5 +137,5 @@ void initializeGameSession(u8 playerCount, s32 handicapValues) {
     }
     func_80041260();
     osWritebackDCacheAll();
-    audioDebugPrint(D_800DCCD8);
+    debugPrint(D_800DCCD8);
 }

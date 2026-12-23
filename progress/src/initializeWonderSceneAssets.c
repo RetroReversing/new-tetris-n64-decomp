@@ -22,7 +22,7 @@ s32 loadWonderImage();
 s32 getWonderImageLoadSize();
 s32 loadScrollerImagePaletteMap();
 void *allocateScrollerAssetBuffer();
-s32 func_80084F80();
+s32 unloadSoundEffects();
 s32 loadSfxBank();
 s32 initializeWonderViewerFramebuffer();
 s32 func_8008F360();
@@ -49,7 +49,7 @@ extern s32 D_801291E4;
  */
 void initializeWonderSceneAssets(void) {
     waitForAssetTransfers();
-    func_80084F80();
+    unloadSoundEffects();
     deinitializeGame();
     loadSfxBank(wonderPauseMenuSoundBank);
     D_8011F250 = allocateScrollerAssetBuffer(0x3A988);

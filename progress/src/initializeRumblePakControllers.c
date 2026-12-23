@@ -1,5 +1,5 @@
 s32 initializeControllerPak(void *, void *, u8);
-s32 audioDebugPrint(s32 *, u8, s32);
+s32 debugPrint(s32 *, u8, s32);
 s32 osMotorInit(void *, void *, u8);
 extern s32 rumbleInitDebugFormat;
 
@@ -24,7 +24,7 @@ void initializeRumblePakControllers(u8 *arg0) {
             sp1C = osMotorInit(arg0 + 0x258, arg0 + 0x238C + 0x68 * sp1B, sp1B);
             if (sp1C == 0) {
                 *(u16 *)(arg0 + 0x25AE) = *(u16 *)(arg0 + 0x25AE) | (1 << sp1B);
-                audioDebugPrint(&rumbleInitDebugFormat, sp1B, *(u16 *)(arg0 + 0x25AE) & 0xF);
+                debugPrint(&rumbleInitDebugFormat, sp1B, *(u16 *)(arg0 + 0x25AE) & 0xF);
             }
         }
     }

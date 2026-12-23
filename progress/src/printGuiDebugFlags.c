@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK audioDebugPrint(M2C_UNK *);                   /* extern */
+M2C_UNK debugPrint(M2C_UNK *);                   /* extern */
 extern M2C_UNK guiDebugFlagPrintTerminator;
 
 /**
@@ -25,46 +25,46 @@ extern M2C_UNK guiDebugFlagPrintTerminator;
  */
 void printGuiDebugFlags(u16 flags) {
     if (flags & 1) {
-        audioDebugPrint("GUI_TITLE ");
+        debugPrint("GUI_TITLE ");
     }
     if (flags & 2) {
-        audioDebugPrint("GUI_PIC ");
+        debugPrint("GUI_PIC ");
     }
     if (flags & 4) {
-        audioDebugPrint("GUI_FUNC ");
+        debugPrint("GUI_FUNC ");
     }
     if (flags & 8) {
-        audioDebugPrint("GUI_NULL ");
+        debugPrint("GUI_NULL ");
     }
     if (flags & 0x10) {
-        audioDebugPrint("GUI_MENU ");
+        debugPrint("GUI_MENU ");
     }
     if (flags & 0x20) {
-        audioDebugPrint("GUI_DIS ");
+        debugPrint("GUI_DIS ");
     }
     if (flags & 0x40) {
-        audioDebugPrint("GUI_CENTX ");
+        debugPrint("GUI_CENTX ");
     }
     if (flags & 0x80) {
-        audioDebugPrint("GUI_CENTY ");
+        debugPrint("GUI_CENTY ");
     }
     if (flags & 0x100) {
-        audioDebugPrint("GUI_NUM ");
+        debugPrint("GUI_NUM ");
     }
     if (flags & 0x200) {
-        audioDebugPrint("GUI_TEXTBOX ");
+        debugPrint("GUI_TEXTBOX ");
     }
     if (flags & 0x400) {
-        audioDebugPrint("GUI_TOGGLE ");
+        debugPrint("GUI_TOGGLE ");
     }
     if (flags & 0x800) {
-        audioDebugPrint("GUI_WINDOW ");
+        debugPrint("GUI_WINDOW ");
     }
     if (flags & 0x1000) {
-        audioDebugPrint("GUI_SLIDER ");
+        debugPrint("GUI_SLIDER ");
     }
     if (flags & 0x8000) {
-        audioDebugPrint("GUI_QUIT ");
+        debugPrint("GUI_QUIT ");
     }
-    audioDebugPrint(&guiDebugFlagPrintTerminator);
+    debugPrint(&guiDebugFlagPrintTerminator);
 }

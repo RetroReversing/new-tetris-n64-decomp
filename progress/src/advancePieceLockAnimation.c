@@ -1,5 +1,5 @@
 void refreshPieceSpinVelocity(void *, s8);
-void func_8006B608(void *, s32);
+void updatePieceColumnMotion(void *, s32);
 
 /**
  * Advances the active piece lock animation by the elapsed frames, updates its stage at each six frame
@@ -29,7 +29,7 @@ void advancePieceLockAnimation(void *animationState, s32 elapsedFrames)
         do { } while (0);
         if (((*((s8 *) (((s8 *) animationState) + 2))) - 2) >= ((*((u8 *) (((s8 *) animationState) + 8)))))
         {
-            func_8006B608(animationState, (*((s8 *) (((s8 *) animationState) + 2))) - 2);
+            updatePieceColumnMotion(animationState, (*((s8 *) (((s8 *) animationState) + 2))) - 2);
         }
     }
 }

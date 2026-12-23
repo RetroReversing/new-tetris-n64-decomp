@@ -1,4 +1,4 @@
-s32 func_8003E55C(s32);
+s32 hasValidAiPlacement(s32);
 void getPieceBounds(u8 *, s32, s32, u8 *);
 s16 func_80040930(u8, s8);
 void placePieceOnBoard(u8, u8, u8, s32);
@@ -44,7 +44,7 @@ void buildAiDisplayPlacements(u8 player, u8 board, s8 mode)
       temp_s6[3] = temp_s1;
       temp_s6[4] = temp_s2;
       *((s16 *) temp_s6) = func_80040930(player, mode);
-      if ((player == 0) && (func_8003E55C(gAiPlacementData + 0x2E) == 0))
+      if ((player == 0) && (hasValidAiPlacement(gAiPlacementData + 0x2E) == 0))
       {
         *((s16 *) temp_s6) = (s16) ((*((s16 *) temp_s6)) - 0x32);
       }

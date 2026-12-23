@@ -1,6 +1,6 @@
 void func_8004A5A0(s32 arg0, s32 arg1, s32 arg2);
 void func_80073130(u8 *arg0, u8 arg1);
-void func_800736E0(u8 *arg0, u8 arg1, u8 arg2);
+void updatePlayerIndicatorRows(u8 *arg0, u8 arg1, u8 arg2);
 void initializePlayerIndicatorVertices(void *arg0);
 s32 allocateScrollerAssetBuffer(s32 arg0);
 extern u8 activePlayerCount;
@@ -46,6 +46,6 @@ void initializePlayerIndicators(u8 *arg0)
     break;
   }
   if (temp_s0 == 3) {
-    func_800736E0(arg0, 3, 0);
+    updatePlayerIndicatorRows(arg0, 3, 0);
   }
 }

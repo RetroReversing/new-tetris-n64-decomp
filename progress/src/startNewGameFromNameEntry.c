@@ -16,7 +16,7 @@ extern u8 D_8011EEEC;
 
 s32 initializeAiPlayer(s32, u8, s32);
 s32 appendWonderHallBackgroundCommands(s32, s32);
-s32 func_800785E0(void *);
+s32 releaseUnusedPlayerAllocations(void *);
 s32 updateNameEntry(void *, s32);
 
 /**
@@ -52,7 +52,7 @@ void startNewGameFromNameEntry(void *nameEntryState) {
             D_800CFED4 = 1;
             D_8011EAED = 0;
         }
-        func_800785E0(&D_800D2D80);
+        releaseUnusedPlayerAllocations(&D_800D2D80);
         D_800D3CF0 = 1;
         gDisplayListHead = appendWonderHallBackgroundCommands(gDisplayListHead, 0);
         gDisplayListHead = appendWonderHallBackgroundCommands(gDisplayListHead, 1);

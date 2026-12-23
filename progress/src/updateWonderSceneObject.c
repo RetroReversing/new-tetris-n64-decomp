@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 
 void func_80053684(void *); /* matched callee */
 void handleMultiplayerTurnResult(void *); /* matched callee */
-void func_80053934(void *); /* matched callee */
-M2C_UNK func_800536BC(void *);                      /* extern */
+void updateWonderPieceState(void *); /* matched callee */
+M2C_UNK updateWonderMovementAction(void *);                      /* extern */
 M2C_UNK advanceWonderPieceState(void *);                      /* extern */
 M2C_UNK updateWonderSceneObjectFrameAction(void *);                      /* extern */
 M2C_UNK updateNextPiecesFrameAction(void *);                      /* extern */
@@ -41,7 +41,7 @@ void updateWonderSceneObject(void *arg0, M2C_UNK arg1) {
             func_80053684(arg0);
             break;
         case 2:
-            func_800536BC(arg0);
+            updateWonderMovementAction(arg0);
             break;
         case 3:
             advanceWonderPieceState(arg0);
@@ -50,7 +50,7 @@ void updateWonderSceneObject(void *arg0, M2C_UNK arg1) {
             handleMultiplayerTurnResult(arg0);
             break;
         case 5:
-            func_80053934(arg0);
+            updateWonderPieceState(arg0);
             break;
         case 6:
             updateWonderSceneObjectFrameAction(arg0);

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800532E4(void *, s32, M2C_UNK);        /* extern */
+M2C_UNK startFinishBannerAnimation(void *, s32, M2C_UNK);        /* extern */
 extern u8 wonderSceneReady;
 
 void func_80053B84(u8 *arg0, s32 arg1) {
@@ -24,9 +24,9 @@ void func_80053B84(u8 *arg0, s32 arg1) {
         do { M2C_FIELD(arg0, u8 *, 0xC) = 1U; } while (0);
         do { M2C_FIELD(arg0, s8 *, 0) = 8; } while (0);
         if (wonderSceneReady == 0xC) {
-            func_800532E4(arg0 + 0x10, arg1, 0);
+            startFinishBannerAnimation(arg0 + 0x10, arg1, 0);
             return;
         }
-        func_800532E4(arg0 + 0x10, arg1, 1);
+        startFinishBannerAnimation(arg0 + 0x10, arg1, 1);
     }
 }

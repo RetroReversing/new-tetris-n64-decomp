@@ -1,5 +1,5 @@
 f32 getMatrixCofactor(s32, s32, s32);
-f32 func_800AEC54();
+f32 calculateMatrix3x3Determinant();
 extern f64 D_800E12B8;
 
 /**
@@ -9,7 +9,7 @@ extern f64 D_800E12B8;
 void invertMatrix3x3(s32 arg0, void *arg1) {
     f32 temp_fv0;
 
-    temp_fv0 = func_800AEC54();
+    temp_fv0 = calculateMatrix3x3Determinant();
     if (!(fabs((f64) temp_fv0) < D_800E12B8)) {
         ((f32 *)arg1)[0] = (f32) (getMatrixCofactor(arg0, 0, 0) * (f32) (1.0 / (f64) temp_fv0));
         ((f32 *)arg1)[1] = (f32) (getMatrixCofactor(arg0, 1, 0) * (f32) (1.0 / (f64) temp_fv0));

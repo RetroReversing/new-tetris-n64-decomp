@@ -671,8 +671,8 @@ s32 func_80061124();
 s32 copyVideoModeSettings();
 s32 initializeBackdropScene();
 s32 func_8007DFC0();
-s32 func_800A9E44();
-s32 audioDebugPrint();
+s32 initializeScrollerAssetEntries();
+s32 debugPrint();
 s32 osRecvMesg();
 s32 osViSetMode();
 void setVideoModeParameters(S_Copy80 arg);
@@ -705,15 +705,15 @@ void initializeVideoOutput(void) {
 
     sp5C = 0;
     copyVideoModeSettings();
-    audioDebugPrint(D_800DC060);
+    debugPrint(D_800DC060);
     osViSetMode(D_800D9570 + 0xA0);
-    audioDebugPrint(D_800DC068);
+    debugPrint(D_800DC068);
     D_800CFE20 = 1;
-    audioDebugPrint(D_800DC070);
+    debugPrint(D_800DC070);
     func_8007DFC0(D_8012F7D0, D_80120EB4 - (s32) &D_8012F7D0);
-    func_800A9E44(D_A8190, D_ADAE0);
+    initializeScrollerAssetEntries(D_A8190, D_ADAE0);
     initializeBackdropScene(1);
-    audioDebugPrint(D_800DC078);
+    debugPrint(D_800DC078);
     func_80061124();
     setVideoModeParameters(*(S_Copy80 *)D_800DA6F0);
     D_800CFD50 = 0x190;
@@ -722,11 +722,11 @@ void initializeVideoOutput(void) {
     D_800CFD64 = 0;
     D_800CFD68 = 0x190;
     D_800CFD6C = 0x12C;
-    audioDebugPrint(D_800DC080);
+    debugPrint(D_800DC080);
     func_8006110C(0x190, 0x12C);
     applyPendingVideoMode();
 loop_1:
     osRecvMesg(((char (*)) &D_8010BB08), &sp5C, 1);
-    audioDebugPrint(D_800DC088);
+    debugPrint(D_800DC088);
     goto loop_1;
 }

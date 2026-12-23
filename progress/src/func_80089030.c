@@ -61,7 +61,7 @@ void func_80087478(s32, u16);
 void readAudioStreamHeader(u8 *, void *);
 void decodeAudioCommandParameters(u8 *, void *);
 s32 func_8008C0E0(void *);
-void audioDebugPrint(char *, ...);
+void debugPrint(char *, ...);
 void osWritebackDCacheAll(void);
 extern u16 D_800D3B50;
 extern char D_800DF8D8[];
@@ -100,7 +100,7 @@ s32 func_80089030(SoundState *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     }
     sp3C = ((s32) (arg1 + sp60.samples * 0x10 + sp60.unk8) + 0xF) & ~0xF;
     if (sp60.channels >= 3) {
-        audioDebugPrint(D_800DF8D8);
+        debugPrint(D_800DF8D8);
     }
     for (sp4C = 0; sp4C < sp60.samples; sp4C++) {
         decodeAudioCommandParameters(arg1, &sp50);

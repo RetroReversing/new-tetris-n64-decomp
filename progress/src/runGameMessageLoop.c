@@ -102,7 +102,7 @@ void initializeOrRestoreSaveRecord(s32 arg0);
 void func_8008780C(void *arg0);
 void func_80088C14(void *arg0);
 void func_800AC06C(s32 arg0, s32 arg1);
-void func_800AC0F8(void);
+void initializeSramPiHandle(void);
 extern u8 initializeControllerQueues[];
 extern u8 D_800C5590[];
 extern u32 D_800CFE38;
@@ -127,7 +127,7 @@ void runGameMessageLoop(void *arg0) {
     sp2C = NULL;
     func_800AC06C(0x14, 5);
     initializeGameSubsystems();
-    func_800AC0F8();
+    initializeSramPiHandle();
     initializeOrRestoreSaveRecord(0);
     for (sp28 = 0; sp28 < (u32)&D_800C5590 - (u32)initializeControllerQueues; sp28++) {
         D_800CFE3C += initializeControllerQueues[sp28];

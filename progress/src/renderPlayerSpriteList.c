@@ -2,7 +2,7 @@ void emitSpriteDisplayList(void *, void *);
 void updateAudioMorph(void *);
 void func_80070D00(u16);
 void func_80070D30(u8);
-s32 func_80070EC8(s32);
+s32 loadSpriteTextureTile(s32);
 void func_80070F70(s32);
 void func_8007116C(u8);
 extern void *D_8011FBF0;
@@ -19,7 +19,7 @@ void renderPlayerSpriteList(void)
     playerState = D_8011FBF0;
     func_80070D00(0x100);
     func_80070D30(*(u8 *)((char *)playerState + 6));
-    func_80070EC8(*(s32 *)((char *)playerState + 8));
+    loadSpriteTextureTile(*(s32 *)((char *)playerState + 8));
     func_8007116C(0);
     spritesRemaining = *(u8 *)((char *)playerState + 5);
     sprite = *(u8 **)((char *)playerState + 0);

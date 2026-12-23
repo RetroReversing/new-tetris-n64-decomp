@@ -53,7 +53,7 @@ extern f32 calculateAudioPitch();
 extern u32 func_8008C0E0();
 extern s32 queuePieceVoiceEvent();
 extern Param_8A80C *allocateVoiceEvent();
-extern s32 audioDebugPrint();
+extern s32 debugPrint();
 extern s32 D_800D3940;
 extern s32 D_800D3B40[];
 extern u8 D_800D3B98[];
@@ -203,7 +203,7 @@ s32 func_8008A80C(void *arg0) {
             if (seq->active[D_800D3BA0] != 0 && cur != NULL) {
                 if (seq->tracks[D_800D3BA0].ctl->mode == 3) {
                     seq->tracks[D_800D3BA0].ctl->mode = 0;
-                    audioDebugPrint(D_800DF990);
+                    debugPrint(D_800DF990);
                 }
                 for (i = 0; i < 2; i++) {
                     voice = &seq->voices[i + D_800D3BA0 * 2];
@@ -323,7 +323,7 @@ s32 func_8008A80C(void *arg0) {
                                         D_800D3940 = 0x7735940 / (*seq->tracks[D_800D3BA0].cur * 50);
                                         seq->tracks[D_800D3BA0].cur++;
                                     } else {
-                                        audioDebugPrint(D_800DF9B0);
+                                        debugPrint(D_800DF9B0);
                                         seq->tracks[D_800D3BA0].cur++;
                                     }
                                 }

@@ -3,7 +3,7 @@ typedef struct {
     s16 unk0;
     s32 unk4;
 } Msg;
-M2C_UNK audioDebugPrint(M2C_UNK *);
+M2C_UNK debugPrint(M2C_UNK *);
 M2C_UNK osJamMesg(M2C_UNK *, s16 *, M2C_UNK);
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);
 extern M2C_UNK D_800DF888;
@@ -16,8 +16,8 @@ void func_80088C14(s32 arg0) {
     M2C_UNK sp1C;
     D_80128DC8.unk4 = arg0;
     D_80128DC8.unk0 = 0;
-    audioDebugPrint(&D_800DF888);
+    debugPrint(&D_800DF888);
     osJamMesg(&D_80128D50, &D_80128DC8.unk0, 0);
     osRecvMesg(&D_80128D18, &sp1C, 1);
-    audioDebugPrint(&D_800DF8AC);
+    debugPrint(&D_800DF8AC);
 }

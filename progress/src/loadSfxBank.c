@@ -1,6 +1,6 @@
 typedef s32 M2C_UNK;
 
-extern void audioDebugPrint(char *, ...);
+extern void debugPrint(char *, ...);
 extern s32 func_8007E4A4(void);
 extern u32 func_8007E4F4(void);
 extern s32 getWonderImageLoadSize(s32, s32);
@@ -39,7 +39,7 @@ extern u16 D_80121FF0;
 extern s32 D_801235B0;
 extern s32 D_80123900;
 extern s32 D_80126788;
-extern s32 *D_80128AD4;
+extern s32 *soundEffectsBankHandle;
 
 /**
  * Loads an SFX bank and its samples into audio memory, initializes the bank's sample records, and
@@ -51,50 +51,50 @@ void loadSfxBank(s32 *bankHeader) {
     s32 pad[2];
     void *sampleData;
 
-    if (D_80128AD4 == bankHeader) {
-        audioDebugPrint(D_800DF3D0);
+    if (soundEffectsBankHandle == bankHeader) {
+        debugPrint(D_800DF3D0);
         return;
     }
     resetAudioPlayerVoices(&D_801235B0);
     func_80088C14(&D_801235B0);
-    if (D_80128AD4 != NULL && D_80128AD4[2] != 0) {
-        audioDebugPrint(D_800DF3E8, D_800DF418, D_80128AD4[2], func_8007E4A4());
-        releaseHeapBlock((void *)D_80128AD4[2]);
-        D_80128AD4[2] = 0;
+    if (soundEffectsBankHandle != NULL && soundEffectsBankHandle[2] != 0) {
+        debugPrint(D_800DF3E8, D_800DF418, soundEffectsBankHandle[2], func_8007E4A4());
+        releaseHeapBlock((void *)soundEffectsBankHandle[2]);
+        soundEffectsBankHandle[2] = 0;
     }
-    D_80128AD4 = NULL;
+    soundEffectsBankHandle = NULL;
     D_800D3B50 = *(u16 *)((u8 *)bankHeader + 0xC);
     firstSampleId = *(u16 *)((u8 *)bankHeader + 6);
     initializeAudioPlayer(&D_801235B0, 1, 0x10);
-    audioDebugPrint(D_800DF428, *(s32 *)((u8 *)bankHeader + 0x10), (s32)bankHeader, D_80121FF0);
+    debugPrint(D_800DF428, *(s32 *)((u8 *)bankHeader + 0x10), (s32)bankHeader, D_80121FF0);
     if (*(u32 *)((u8 *)bankHeader + 0x10) > func_8007E4F4()) {
-        audioDebugPrint(D_800DF450);
+        debugPrint(D_800DF450);
         reportGameError(D_800DF470, D_800DF488);
         return;
     }
     *(s32 *)((u8 *)bankHeader + 8) = (s32)allocateScrollerAssetBuffer(*(s32 *)((u8 *)bankHeader + 0x10));
-    audioDebugPrint(D_800DF490, (s32)bankHeader, *(s32 *)((u8 *)bankHeader + 8));
+    debugPrint(D_800DF490, (s32)bankHeader, *(s32 *)((u8 *)bankHeader + 8));
     D_80126788 = *(s32 *)((u8 *)bankHeader + 8);
-    audioDebugPrint(D_800DF4AC, D_800DF4E8, *(s32 *)((u8 *)bankHeader + 0x10), *(s32 *)((u8 *)bankHeader + 0x10), *(s32 *)((u8 *)bankHeader + 8), func_8007E4A4());
+    debugPrint(D_800DF4AC, D_800DF4E8, *(s32 *)((u8 *)bankHeader + 0x10), *(s32 *)((u8 *)bankHeader + 0x10), *(s32 *)((u8 *)bankHeader + 8), func_8007E4A4());
     D_80123900 = D_80126788;
     D_80126788 += *(u16 *)((u8 *)bankHeader + 4) * 0x18;
     
     for (sampleIndex = 0; sampleIndex < (s32)*(u16 *)((u8 *)bankHeader + 4); sampleIndex += 1) {
 
             sampleData = allocateScrollerAssetBuffer(getWonderImageLoadSize((s32)&D_5B9AB0, firstSampleId));
-            audioDebugPrint(D_800DF4F8, D_800DF534, getWonderImageLoadSize((s32)&D_5B9AB0, firstSampleId), getWonderImageLoadSize((s32)&D_5B9AB0, firstSampleId), sampleData, func_8007E4A4());
+            debugPrint(D_800DF4F8, D_800DF534, getWonderImageLoadSize((s32)&D_5B9AB0, firstSampleId), getWonderImageLoadSize((s32)&D_5B9AB0, firstSampleId), sampleData, func_8007E4A4());
             loadWonderImage(&D_5B9AB0, (void *)sampleData, firstSampleId);
             firstSampleId += 1;
             D_80126788 = (s32)func_80089030(&D_801235B0, (void *)sampleData, D_80126788, 3);
-            audioDebugPrint(D_800DF53C, D_800DF56C, sampleData, func_8007E4A4());
+            debugPrint(D_800DF53C, D_800DF56C, sampleData, func_8007E4A4());
             releaseHeapBlock((void *)sampleData);
 }
-    audioDebugPrint(D_800DF574, D_80126788, D_80126788 - *(s32 *)((u8 *)bankHeader + 8));
+    debugPrint(D_800DF574, D_80126788, D_80126788 - *(s32 *)((u8 *)bankHeader + 8));
     if ((u32)D_80126788 >= 0x8038AD01U) {
         reportGameError(D_800DF59C, D_800DF5B4);
     }
-    D_80128AD4 = bankHeader;
+    soundEffectsBankHandle = bankHeader;
     func_80088BA4(&D_801235B0);
     osWritebackDCacheAll();
-    audioDebugPrint(D_800DF5C0);
+    debugPrint(D_800DF5C0);
 }

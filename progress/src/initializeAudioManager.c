@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 void *alHeapDBAlloc(s32, s32, s32, s32, s32);
 void alInit(void *, void *);
 s32 getAudioManagerBufferCount();
-void audioDebugPrint();
+void debugPrint();
 void *func_800B8590(s32);
 void osCreateMesgQueue(void *, void *, s32);
 void osCreateThread(void *, s32, void *, void *, void *, s32);
@@ -79,7 +79,7 @@ if (bufferIndex < 2) goto __repair_rows;
     }
     audioHeap = alHeapDBAlloc(0, 0, ((__repair_record_arg0*)audioConfig)->field_14, 1, 0xFFFF);
     audioHeapEnd = audioHeap;
-    audioDebugPrint(D_800DF5D0, audioHeap + 0x1FFFE);
+    debugPrint(D_800DF5D0, audioHeap + 0x1FFFE);
     osCreateMesgQueue(audioManagerState + 0x200, audioManagerState + 0x218, 8);
     osCreateMesgQueue(audioManagerState + 0x1C8, audioManagerState + 0x1E0, 8);
     osCreateMesgQueue(audioRequestQueue, audioRequestQueueStorage, 1);

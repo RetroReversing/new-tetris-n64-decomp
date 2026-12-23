@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void audioDebugPrint();
+void debugPrint();
 extern char D_800DDE14[];
 extern char D_800DDE20[];
 extern char D_800DDE30[];
@@ -24,10 +24,10 @@ extern char D_800DDE48[];
 extern char D_800DDE54[];
 
 void func_8007B38C(void *arg0) {
-    audioDebugPrint(D_800DDE14, arg0);
-    audioDebugPrint(D_800DDE20, *(u8 *)((s8 *)arg0 + 9), *(u8 *)((s8 *)arg0 + 0xA));
-    audioDebugPrint(D_800DDE30, *(u8 *)((s8 *)arg0 + 0xB));
-    audioDebugPrint(D_800DDE3C, *(s32 *)((s8 *)arg0 + 0xC));
-    audioDebugPrint(D_800DDE48, *(s32 *)((s8 *)arg0 + 0x10));
-    audioDebugPrint(D_800DDE54, *(s32 *)((s8 *)arg0 + 0x14));
+    debugPrint(D_800DDE14, arg0);
+    debugPrint(D_800DDE20, *(u8 *)((s8 *)arg0 + 9), *(u8 *)((s8 *)arg0 + 0xA));
+    debugPrint(D_800DDE30, *(u8 *)((s8 *)arg0 + 0xB));
+    debugPrint(D_800DDE3C, *(s32 *)((s8 *)arg0 + 0xC));
+    debugPrint(D_800DDE48, *(s32 *)((s8 *)arg0 + 0x10));
+    debugPrint(D_800DDE54, *(s32 *)((s8 *)arg0 + 0x14));
 }

@@ -11,7 +11,7 @@ extern char D_800DCD74[];
 extern char D_800DCD78[];
 
 void func_8004A5A0(s32, s32, s32);
-void audioDebugPrint();
+void debugPrint();
 s32 isPlayerRecordEligible();
 void drawHallOfFamePageEntries(s32);
 void func_80042B3C(void);
@@ -41,21 +41,21 @@ void deinitializeGame(void) {
         func_8004A5A0((s32)D_800DCCEC, (s32)D_800DCCF4, 0x48D);
     }
     gameState[2] = 0;
-    audioDebugPrint(D_800DCCFC);
+    debugPrint(D_800DCCFC);
     for (playerIndex = 0; playerIndex < gameState[5]; playerIndex++) {
         if (isPlayerRecordEligible(gameState, playerIndex) != 0) {
-            audioDebugPrint(D_800DCD20, playerIndex);
+            debugPrint(D_800DCD20, playerIndex);
         } else {
-            audioDebugPrint(D_800DCD38, playerIndex);
+            debugPrint(D_800DCD38, playerIndex);
         }
     }
-    audioDebugPrint(D_800DCD50);
+    debugPrint(D_800DCD50);
     for (winnerIndex = 0; winnerIndex < gameState[5]; winnerIndex++) {
         if (isPlayerRecordEligible(gameState, winnerIndex) != 0) {
-            audioDebugPrint(D_800DCD68, winnerIndex);
+            debugPrint(D_800DCD68, winnerIndex);
         }
     }
-    audioDebugPrint(D_800DCD74);
+    debugPrint(D_800DCD74);
     drawHallOfFamePageEntries(0);
     func_80042B3C();
     func_8004129C();
@@ -74,5 +74,5 @@ void deinitializeGame(void) {
     func_80075F5C(gameState + 0xE080);
     activePlayerCount = 0;
     gameState[0] = 3;
-    audioDebugPrint(D_800DCD78);
+    debugPrint(D_800DCD78);
 }

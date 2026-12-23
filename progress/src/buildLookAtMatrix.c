@@ -1,6 +1,6 @@
 typedef struct { f32 x, y, z; } Vec3f;
 typedef struct { u8 pad[0x4C]; f32 m[4][4]; } Frame;
-void func_800AFF34(void *, void *, void *);
+void crossProduct3f(void *, void *, void *);
 f32 audioLevelToLinear(f32);
 void guNormalize(f32 *, f32 *, f32 *);
 extern Vec3f gPreviousLookAtRightVector;
@@ -32,7 +32,7 @@ void buildLookAtMatrix(Frame *matrix, f32 eyeX, f32 eyeY, f32 eyeZ, f32 targetX,
         right.z *= length;
         gPreviousLookAtRightVector = right;
     }
-    func_800AFF34(&up, &forward, &right);
+    crossProduct3f(&up, &forward, &right);
     matrix->m[0][0] = right.x;
     matrix->m[0][1] = right.y;
     matrix->m[0][2] = right.z;

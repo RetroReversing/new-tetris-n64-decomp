@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK audioDebugPrint();           /* extern */
+M2C_UNK debugPrint();           /* extern */
 extern M2C_UNK D_800E0930;
 extern M2C_UNK D_800E0940;
 
@@ -24,10 +24,10 @@ void func_800A6734(void *arg0) {
     void *var_s0;
 
     var_s0 = M2C_FIELD(arg0, M2C_UNK **, 0x1D0);
-    audioDebugPrint(&D_800E0930);
+    debugPrint(&D_800E0930);
     if (var_s0 != NULL) {
         do {
-            audioDebugPrint(&D_800E0940, var_s0);
+            debugPrint(&D_800E0940, var_s0);
             var_s0 = M2C_FIELD(var_s0, M2C_UNK **, 0xC);
         } while (var_s0 != NULL);
     }

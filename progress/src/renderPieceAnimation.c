@@ -2,7 +2,7 @@ void transformTrailVertex(void *, u8, void *);
 void func_8006CF08(u8 *, u8 *);
 void emitSpriteDisplayList(void *, s16 *);
 void func_80070D30(u8);
-void func_80070EC8(void *);
+void loadSpriteTextureTile(void *);
 void func_80070F70(void *);
 void func_8007116C(u8);
 extern void *gTrailGeometry;
@@ -21,7 +21,7 @@ void renderPieceAnimation(u8 *arg0) {
 
     func_80070D30(*arg0);
     func_8006CF08("AFTER", "Minos_SetAlpha");
-    func_80070EC8(gTrailGeometry);
+    loadSpriteTextureTile(gTrailGeometry);
     func_8006CF08("AFTER", "Minos_BeginRender");
     func_8007116C(1);
     func_8006CF08("AFTER", "Minos_SetVtxTransform");

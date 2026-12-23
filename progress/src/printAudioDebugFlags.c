@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK audioDebugPrint();         /* extern */
+M2C_UNK debugPrint();         /* extern */
 extern M2C_UNK D_800DF0A8;
 extern M2C_UNK D_800DF0C0;
 
@@ -34,20 +34,20 @@ void printAudioDebugFlags(s32 enabledFlags, s32 debugValue, u8 *flagNames) {
     s32 isFirstMatch;
 
     isFirstMatch = 1;
-    audioDebugPrint(&D_800DF0A8, debugValue, enabledFlags);
-    audioDebugPrint("<");
+    debugPrint(&D_800DF0A8, debugValue, enabledFlags);
+    debugPrint("<");
     if ((((Rec_func_80084490_arg2 *) flagNames)->m0) != 0) {
         do {
             if (((((Rec_func_80084490_arg2 *) flagNames)->m0) & enabledFlags) == (((Rec_func_80084490_arg2 *) flagNames)->m4)) {
                 if (isFirstMatch != 0) {
                     isFirstMatch = 0;
                 } else {
-                    audioDebugPrint(",");
+                    debugPrint(",");
                 }
-                audioDebugPrint("%s", (((Rec_func_80084490_arg2 *) flagNames)->m8));
+                debugPrint("%s", (((Rec_func_80084490_arg2 *) flagNames)->m8));
             }
             flagNames += 0xC;
         } while ((((Rec_func_80084490_arg2 *) flagNames)->m0) != 0);
     }
-    audioDebugPrint(&D_800DF0C0);
+    debugPrint(&D_800DF0C0);
 }

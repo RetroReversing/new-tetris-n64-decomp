@@ -1,5 +1,5 @@
 void initializeFallingPieceState(void *);
-void func_8006E64C(s32, s32);
+void clearBoardCellIfOccupied(s32, s32);
 void swapBoardPieceCells(s32, s32, s32, s32);
 void reportGameError(u8 *, void *);
 extern s32 boardCellStorage;
@@ -22,10 +22,10 @@ void removeBoardLine(s32 arg0) {
         var_s2++;
     }
     for (var_s0 = 0; var_s0 < 0xA; var_s0++) {
-        func_8006E64C(var_s0, arg0 - 1);
+        clearBoardCellIfOccupied(var_s0, arg0 - 1);
     }
     for (var_s0 = 0; var_s0 < 0xA; var_s0++) {
-        func_8006E64C(var_s0, arg0 + 1);
+        clearBoardCellIfOccupied(var_s0, arg0 + 1);
     }
     for (var_s1 = arg0; var_s1 > 0; var_s1--) {
         for (var_s0 = 0; var_s0 < 0xA; var_s0++) {

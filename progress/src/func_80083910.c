@@ -75,7 +75,7 @@ extern f32 D_800DF0D0, D_800DF0E0, D_800DF0F0, D_800DF100, D_800DF110, D_800DF12
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 s32 strlen();
 s32 sprintf();
-void audioDebugPrint();
+void debugPrint();
 void osWritebackDCacheAll();
 extern s32 D_800D38F0;
 extern s32 *D_800D38F4;
@@ -110,7 +110,7 @@ void reportGameError(u8 *arg0, void *arg1) {
   }
   sprintf(D_801209C8, D_800DEDB4, arg0, arg1);
   D_800D38F0 = 1;
-  audioDebugPrint(D_800DEDBC, arg0, arg1, D_801209C8);
+  debugPrint(D_800DEDBC, arg0, arg1, D_801209C8);
   osWritebackDCacheAll();
   *D_800D38F4 = 0;
 }
@@ -192,7 +192,7 @@ void func_80083910(OSThread *t) {
     osCreateMesgQueue(&mq, &msg, 1);
     osSetEventMesg(5, &mq, (OSMesg) 1);
     printHeapWalkStatistics();
-    audioDebugPrint("My God, That Musta Hurt!\n");
+    debugPrint("My God, That Musta Hurt!\n");
     osCreateMesgQueue(&D_801209B0, D_80120A20, 8);
     osSpTaskYield();
     osStopThread((OSThread *) (audioManagerThreadStack + 0xB0));
@@ -210,21 +210,21 @@ void func_80083910(OSThread *t) {
     osViSwapBuffer(D_801209A0);
     osViSetEvent(&D_801209B0, (OSMesg) 0x29A, 1);
     osWritebackDCacheAll();
-    audioDebugPrint("\nFault in thread %d:\n\n", t->id);
-    audioDebugPrint("epc\t\t0x%08x\n", ctx->pc);
+    debugPrint("\nFault in thread %d:\n\n", t->id);
+    debugPrint("epc\t\t0x%08x\n", ctx->pc);
     printAudioDebugFlags(ctx->cause, "cause", D_800D3340);
     printAudioDebugFlags(ctx->sr, "sr", D_800D3490);
-    audioDebugPrint("badvaddr\t0x%08x\n\n", ctx->badvaddr);
-    audioDebugPrint("at 0x%016llx v0 0x%016llx v1 0x%016llx\n", ctx->at, ctx->v0, ctx->v1);
-    audioDebugPrint("a0 0x%016llx a1 0x%016llx a2 0x%016llx\n", ctx->a0, ctx->a1, ctx->a2);
-    audioDebugPrint("a3 0x%016llx t0 0x%016llx t1 0x%016llx\n", ctx->a3, ctx->t0, ctx->t1);
-    audioDebugPrint("t2 0x%016llx t3 0x%016llx t4 0x%016llx\n", ctx->t2, ctx->t3, ctx->t4);
-    audioDebugPrint("t5 0x%016llx t6 0x%016llx t7 0x%016llx\n", ctx->t5, ctx->t6, ctx->t7);
-    audioDebugPrint("s0 0x%016llx s1 0x%016llx s2 0x%016llx\n", ctx->s0, ctx->s1, ctx->s2);
-    audioDebugPrint("s3 0x%016llx s4 0x%016llx s5 0x%016llx\n", ctx->s3, ctx->s4, ctx->s5);
-    audioDebugPrint("s6 0x%016llx s7 0x%016llx t8 0x%016llx\n", ctx->s6, ctx->s7, ctx->t8);
-    audioDebugPrint("t9 0x%016llx gp 0x%016llx sp 0x%016llx\n", ctx->t9, ctx->gp, ctx->sp);
-    audioDebugPrint("s8 0x%016llx ra 0x%016llx\n\n", ctx->s8, ctx->ra);
+    debugPrint("badvaddr\t0x%08x\n\n", ctx->badvaddr);
+    debugPrint("at 0x%016llx v0 0x%016llx v1 0x%016llx\n", ctx->at, ctx->v0, ctx->v1);
+    debugPrint("a0 0x%016llx a1 0x%016llx a2 0x%016llx\n", ctx->a0, ctx->a1, ctx->a2);
+    debugPrint("a3 0x%016llx t0 0x%016llx t1 0x%016llx\n", ctx->a3, ctx->t0, ctx->t1);
+    debugPrint("t2 0x%016llx t3 0x%016llx t4 0x%016llx\n", ctx->t2, ctx->t3, ctx->t4);
+    debugPrint("t5 0x%016llx t6 0x%016llx t7 0x%016llx\n", ctx->t5, ctx->t6, ctx->t7);
+    debugPrint("s0 0x%016llx s1 0x%016llx s2 0x%016llx\n", ctx->s0, ctx->s1, ctx->s2);
+    debugPrint("s3 0x%016llx s4 0x%016llx s5 0x%016llx\n", ctx->s3, ctx->s4, ctx->s5);
+    debugPrint("s6 0x%016llx s7 0x%016llx t8 0x%016llx\n", ctx->s6, ctx->s7, ctx->t8);
+    debugPrint("t9 0x%016llx gp 0x%016llx sp 0x%016llx\n", ctx->t9, ctx->gp, ctx->sp);
+    debugPrint("s8 0x%016llx ra 0x%016llx\n\n", ctx->s8, ctx->ra);
     printAudioDebugFlags(ctx->fpcsr, "fpcsr", D_800D3604);
     sp60 = D_80120A28;
     sp5C = 1;

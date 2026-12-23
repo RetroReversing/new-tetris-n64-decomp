@@ -1,5 +1,5 @@
 void refreshPieceSpinVelocity(void *, s8);
-void func_8006B608(void *, s32);
+void updatePieceColumnMotion(void *, s32);
 
 /**
  * Advances the falling piece animation by the requested distance, wrapping its row offset and
@@ -29,7 +29,7 @@ void advancePieceFallAnimation(void *animation, s32 fallDistance)
         do { } while (0);
         if ((*((u8 *) (((s8 *) animation) + 7))) >= ((*((s8 *) (((s8 *) animation) + 1))) + 2))
         {
-            func_8006B608(animation, (*((s8 *) (((s8 *) animation) + 1))) + 2);
+            updatePieceColumnMotion(animation, (*((s8 *) (((s8 *) animation) + 1))) + 2);
         }
     }
 }

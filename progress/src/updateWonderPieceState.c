@@ -1,0 +1,41 @@
+s32 func_80069FB8();
+s32 func_80072FC4();
+extern void *D_8011FB90;
+extern s8 *D_8011FBA0;
+/**
+ * Updates a piece's state for the current Wonder scene mode. It selects the appropriate state and
+ * clears or transitions piece data when the mode changes.
+ */
+void updateWonderPieceState(void *piece)
+{
+  func_80069FB8();
+  switch (*((u8 *) (((s8 *) D_8011FB90) + 1)))
+  {
+    case 1:
+      if ((*((u8 *) (((s8 *) piece) + 0xC))) != 0)
+    {
+      *((s8 *) (((s8 *) piece) + 0)) = 8;
+    }
+    else
+    {
+      if (1)
+      {
+      }
+      *((s8 *) (((s8 *) piece) + 0)) = 6;
+      *((s8 *) (((s8 *) piece) + 2)) = 0;
+      func_80072FC4();
+    }
+      break;
+
+    case 2:
+      *((s8 *) (((s8 *) piece) + 0)) = 3;
+      *D_8011FBA0 = 3;
+      return;
+
+
+
+  }
+
+  return;
+}
+

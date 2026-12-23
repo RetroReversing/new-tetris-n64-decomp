@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 
 M2C_UNK *loadVoiceSample(s32, s32, u8, M2C_UNK);      /* extern */
 extern M2C_UNK D_80128AB0;
-extern s32 D_80128AD4;
+extern s32 soundEffectsBankHandle;
 
 M2C_UNK *playPieceMoveSound(s32 arg0, s32 arg1, u8 arg2) {
-    if (D_80128AD4 != 0) {
+    if (soundEffectsBankHandle != 0) {
         return loadVoiceSample(arg0, arg1, arg2, 0);
     }
     return &D_80128AB0;

@@ -1,5 +1,5 @@
 void func_80060A1C(void *arg0);
-s32 func_80060A28(void *arg0, s32 arg1);
+s32 advanceControllerRepeatState(void *arg0, s32 arg1);
 
 /**
  * Updates the state for each of 32 controllers. Active controllers advance by the frame delta and set
@@ -18,7 +18,7 @@ void updateControllerStates(void *arg0, s32 arg1, s32 arg2) {
     if (controllerIndex < 0x20U) {
         do {
             if (arg1 & controllerMask) {
-                if (func_80060A28(controllerState, arg2) != 0) {
+                if (advanceControllerRepeatState(controllerState, arg2) != 0) {
                     *(s32 *)((s8 *)arg0 + 0x84) |= controllerMask;
                 }
             } else {

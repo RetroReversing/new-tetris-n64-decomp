@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 typedef struct { s16 m0; s16 m2; s32 m4; } Dc0;
 Dc0 D_80128DC0;
 
-M2C_UNK audioDebugPrint(M2C_UNK *);                   /* extern */
+M2C_UNK debugPrint(M2C_UNK *);                   /* extern */
 M2C_UNK osJamMesg(M2C_UNK *, s16 *, M2C_UNK);       /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
 extern M2C_UNK D_800DF850;
@@ -33,6 +33,6 @@ void func_80087784(void *arg0) {
         D_80128DC0.m4 = (s32) arg0;
         osJamMesg(&D_80128CE0, &D_80128DC0, 0);
         osRecvMesg(&D_80128D18, &sp1C, 1);
-        audioDebugPrint(&D_800DF850);
+        debugPrint(&D_800DF850);
     }
 }

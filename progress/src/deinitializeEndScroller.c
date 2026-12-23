@@ -3,7 +3,7 @@ s32 func_800773D0(void *);
 s32 releaseHeapBlock(s32);
 s32 func_8007FFB0(s32);
 s32 freeEndScrollerResources(void *);
-s32 audioDebugPrint(s32 *);
+s32 debugPrint(s32 *);
 extern s32 D_800DE994;
 /**
  * Releases the end scroller's allocated line storage and graphics state, then clears its active flag.
@@ -28,6 +28,6 @@ void deinitializeEndScroller(u8 *scroller)
   func_800773D0(scroller + 4);
   freeEndScrollerResources(scroller + 0x104);
   *scroller = 0;
-  audioDebugPrint(&D_800DE994);
+  debugPrint(&D_800DE994);
 }
 

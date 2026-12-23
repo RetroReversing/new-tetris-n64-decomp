@@ -1,7 +1,7 @@
 void func_80072610(u8);
 void func_80072CC8(s32, u8, u8);
 void func_80072E2C(char *, int);
-void func_800736E0(u8 *, u8, u8);
+void updatePlayerIndicatorRows(u8 *, u8, u8);
 extern s32 *D_8011FC70;
 /**
  * Clears the selected menu text item, refreshes every row and indicator, then updates the active
@@ -23,7 +23,7 @@ void resetMenuTextSelection(u8 *menu, u8 selection)
       var_s0++;
     } while (var_s0 < menu[4]);
   }
-  func_800736E0(menu + 8, selection, 0);
+  updatePlayerIndicatorRows(menu + 8, selection, 0);
   switch (menu[5])
   {
   case 1:

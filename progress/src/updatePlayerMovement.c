@@ -5,8 +5,8 @@ extern void updatePieceDisplayAndEffects(u8 *, s32);
 extern s32 func_80067020(void *);
 extern void func_8006705C(void *);
 extern s32 movePieceUpWithWallKick(void *);
-extern void func_80067604(void);
-extern void func_80067708(void *);
+extern void checkFallingPieceLanding(void);
+extern void processPieceMovementButtons(void *);
 /**
  * Advances a player’s movement and eases its position and orientation toward target values for each
  * requested frame, then updates movement effects and returns the player's status byte.
@@ -30,7 +30,7 @@ u8 updatePlayerMovement(u8 *player, volatile int frameCount)
       dummy_label_408170: ;
       *((u8 *) (((s8 *) player) + 1)) = 0U;
       *((u8 *) (((s8 *) player) + 3)) = (u8) ((*((s16 *) (((s8 *) positionState) + 0x10))) >= (((*((s8 *) (((s8 *) player) + 0x12))) << 8) - (*((s16 *) (((s8 *) player) + 6)))));
-      func_80067708(player);
+      processPieceMovementButtons(player);
       targetX = ((*((s8 *) (((s8 *) player) + 0xF))) << 8) + 0x80;
       targetY = ((*((s8 *) (((s8 *) player) + 0x10))) << 8) + 0x80;
       if ((*((s16 *) (((s8 *) positionState) + 0xA))) < targetX)
@@ -122,7 +122,7 @@ u8 updatePlayerMovement(u8 *player, volatile int frameCount)
       {
         if ((*((u8 *) (((s8 *) player) + 4))) == 0)
         {
-          func_80067604();
+          checkFallingPieceLanding();
         }
         else
         {

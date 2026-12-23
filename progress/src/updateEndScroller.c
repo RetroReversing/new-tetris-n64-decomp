@@ -1,7 +1,7 @@
 extern char D_800DE9B4[];
 extern char D_800DE9CC[];
 void func_8004A5A0(s32, s32, s32);
-s32 func_8007FDB0(void *, s32);
+s32 advanceScrollerEntry(void *, s32);
 void func_8007FFB8(u8 *);
 s32 func_8008080C(void *, s32);
 
@@ -30,7 +30,7 @@ loop_5:
         entry = *(s32 *)(scroller + 0xF8) + (entryIndex * 0x1C);
         if (*(u32 *)(scroller + 0x100) >= entryIndex) {
             do {
-                entryResult = func_8007FDB0((void *)entry, 1);
+                entryResult = advanceScrollerEntry((void *)entry, 1);
                 switch (entryResult) {
                 case 1:
                     *(u32 *)(scroller + 0xFC) = *(u32 *)(scroller + 0xFC) + 1;

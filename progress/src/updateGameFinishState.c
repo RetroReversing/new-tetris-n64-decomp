@@ -8,7 +8,7 @@ extern void func_80052AA0(void *, u32);
 extern void func_80052DA0(u8 *, u32);
 extern void func_80052F3C(u8 *, u32);
 extern void func_80052FC8(u8 *, u32);
-extern void func_80060770(void *, f32);
+extern void advanceClampedValue(void *, f32);
 extern void func_8006F064(void *, s32);
 
 /**
@@ -22,7 +22,7 @@ u8 updateGameFinishState(u8 *finishState, u32 frameCount) {
         return 2;
     }
     finishState[1] = 0;
-    func_80060770(finishState + 0xC, (f32)frameCount);
+    advanceClampedValue(finishState + 0xC, (f32)frameCount);
     elapsedFrames = (u32)*(f32 *)(finishState + 0xC);
     elapsedFrames = (u8)elapsedFrames;
     gCurrentFallingPiece[0x14] = elapsedFrames;

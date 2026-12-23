@@ -1,5 +1,5 @@
-void func_800735D8(void *);
-void func_8007434C(void *);
+void renderPieceStatusIcons(void *);
+void renderHotPotatoMode(void *);
 void reportGameError(u8 *, void *);
 extern u8 *D_8011FC70;
 
@@ -8,14 +8,14 @@ void func_80072A84(void) {
 
     switch (p[5]) {
         case 0:
-            func_800735D8(p + 8);
+            renderPieceStatusIcons(p + 8);
             break;
         case 1:
-            func_8007434C(p + 0x30);
-            func_800735D8(p + 8);
+            renderHotPotatoMode(p + 0x30);
+            renderPieceStatusIcons(p + 8);
             return;
         case 2:
-            func_800735D8(p + 8);
+            renderPieceStatusIcons(p + 8);
             return;
         default:
             reportGameError("Invalid landfill type for Landfill", "Landfill_Render(), landfill.c");

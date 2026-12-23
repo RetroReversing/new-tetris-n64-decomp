@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 audioDebugPrint(s32 *);                   /* extern */
+s32 debugPrint(s32 *);                   /* extern */
 extern s32 D_800D3910;
 extern s32 D_800DF630;
 extern s32 audioHeap;
@@ -26,7 +26,7 @@ void func_80085D04(void) {
 
     D_800D3910 = (D_800D3910 + 1);
     if (D_800D3910 == 0) {
-        audioDebugPrint(&D_800DF630);
+        debugPrint(&D_800DF630);
     }
     audioHeap = audioHeapEnd;
 }

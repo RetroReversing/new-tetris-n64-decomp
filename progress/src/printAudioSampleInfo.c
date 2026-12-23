@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK audioDebugPrint();         /* extern */
+M2C_UNK debugPrint();         /* extern */
 extern M2C_UNK D_800DFA30;
 extern M2C_UNK D_800DFA8C;
 extern M2C_UNK D_800DFA90;
@@ -27,30 +27,30 @@ extern M2C_UNK D_800DFAE0;
  * Prints an audio sample's bit depth, signedness, loop flags, and frame sizes for debugging.
  */
 void printAudioSampleInfo(void *sample) {
-    audioDebugPrint(&D_800DFA30, M2C_FIELD(sample, u16 *, 0xC));
+    debugPrint(&D_800DFA30, M2C_FIELD(sample, u16 *, 0xC));
     if (M2C_FIELD(sample, u16 *, 0xC) & 1) {
-        audioDebugPrint("16-BIT ");
+        debugPrint("16-BIT ");
     } else {
-        audioDebugPrint("8-BIT ");
+        debugPrint("8-BIT ");
     }
     if (M2C_FIELD(sample, u16 *, 0xC) & 2) {
-        audioDebugPrint("SIGNED ");
+        debugPrint("SIGNED ");
     } else {
-        audioDebugPrint("UNSIGNED ");
+        debugPrint("UNSIGNED ");
     }
     if (M2C_FIELD(sample, u16 *, 0xC) & 4) {
-        audioDebugPrint("LOOP ");
+        debugPrint("LOOP ");
     } else {
-        audioDebugPrint("NO-LOOP ");
+        debugPrint("NO-LOOP ");
     }
     if (M2C_FIELD(sample, u16 *, 0xC) & 8) {
-        audioDebugPrint("BIDI-LOOP ");
+        debugPrint("BIDI-LOOP ");
     } else {
-        audioDebugPrint("NO_BIDI ");
+        debugPrint("NO_BIDI ");
     }
-    audioDebugPrint(&D_800DFA8C);
-    audioDebugPrint(&D_800DFA90, M2C_FIELD(sample, s32 *, 4) * 2, M2C_FIELD(sample, s32 *, 4));
-    audioDebugPrint(&D_800DFAAC, M2C_FIELD(sample, s32 *, 8) * 2, M2C_FIELD(sample, s32 *, 8));
-    audioDebugPrint(&D_800DFAC8, M2C_FIELD(sample, s32 *, 0) * 2, M2C_FIELD(sample, s32 *, 0));
-    audioDebugPrint(&D_800DFAE0, M2C_FIELD(sample, u16 *, 0xE));
+    debugPrint(&D_800DFA8C);
+    debugPrint(&D_800DFA90, M2C_FIELD(sample, s32 *, 4) * 2, M2C_FIELD(sample, s32 *, 4));
+    debugPrint(&D_800DFAAC, M2C_FIELD(sample, s32 *, 8) * 2, M2C_FIELD(sample, s32 *, 8));
+    debugPrint(&D_800DFAC8, M2C_FIELD(sample, s32 *, 0) * 2, M2C_FIELD(sample, s32 *, 0));
+    debugPrint(&D_800DFAE0, M2C_FIELD(sample, u16 *, 0xE));
 }

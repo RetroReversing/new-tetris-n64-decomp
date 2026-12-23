@@ -6,7 +6,7 @@ s32 countScrollerTextLines(u8 *arg0);
 s32 allocateScrollerAssetBuffer(s32 arg0);
 void initializeScrollerTextLine(s32 arg0, u8 *arg1, u8 *arg2);
 u8 *findNextLineBreak(u8 *arg0, u8 arg1);
-void audioDebugPrint();
+void debugPrint();
 
 extern u8 gScrollerLinePoolIndices[];
 extern char gScrollerLineCountLogFormat[];
@@ -28,8 +28,8 @@ void initializeEndScrollerText(u8 *arg0, u8 *arg1)
   loadScrollerImagePaletteMap(arg0 + 0x7C, 8);
   *(s32 *)(arg0 + 0xF4) = countScrollerTextLines(arg1);
   *(s32 *)(arg0 + 0xF8) = allocateScrollerAssetBuffer(*(s32 *)(arg0 + 0xF4) * 0x1C);
-  audioDebugPrint(gScrollerLineCountLogFormat, *(s32 *)(arg0 + 0xF4));
-  audioDebugPrint(gScrollerLinePoolLogFormat, *(s32 *)(arg0 + 0xF8));
+  debugPrint(gScrollerLineCountLogFormat, *(s32 *)(arg0 + 0xF4));
+  debugPrint(gScrollerLinePoolLogFormat, *(s32 *)(arg0 + 0xF8));
   var_s1 = *(s32 *)(arg0 + 0xF8);
   sp2C = 0;
   var_s0 = arg1;
@@ -45,5 +45,5 @@ void initializeEndScrollerText(u8 *arg0, u8 *arg1)
   *(s32 *)(arg0 + 0x100) = 0;
   *(s8 *)(arg0 + 0) = 1;
   *(s8 *)(arg0 + 1) = 0;
-  audioDebugPrint(gEndScrollerInitCompleteMessage);
+  debugPrint(gEndScrollerInitCompleteMessage);
 }
