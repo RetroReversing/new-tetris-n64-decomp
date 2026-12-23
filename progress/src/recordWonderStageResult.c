@@ -36,7 +36,7 @@ void updateWonderBackdropDisplay(Board *arg0);
 extern u8 D_8011EEEC;
 extern Board *wonderBackdropState;
 
-void func_8007875C(Player *arg0, Result *arg1, u8 arg2) {
+void recordWonderStageResult(Player *arg0, Result *arg1, u8 arg2) {
     u8 sp3F;
     u8 sp3E;
     s32 sp38;

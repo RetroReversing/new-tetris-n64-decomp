@@ -7,7 +7,7 @@ s32 recordEntryMatchesValues();
 void func_8007B420();
 void updateWonderBackdropDisplay();
 s8 isPlayerRecordEligible();
-s32 func_8007875C();
+s32 recordWonderStageResult();
 void writeSaveRecord();
 extern s8 gWonderViewerConfig;
 extern s16 pieceRenderDataInitialized;
@@ -91,7 +91,7 @@ void updatePlayerResultsAndRecords(void)
         if ((*((s32 *) (((char *) profile) + 0xC))) != 0)
         {
           *((s32 *) ((results + (playerIndex * 4)) + 0x3C)) = *((s32 *) (((char *) profile) + 0xC));
-          func_8007875C(*((s32 *) (((char *) profile) + 0xC)), results, playerIndex);
+          recordWonderStageResult(*((s32 *) (((char *) profile) + 0xC)), results, playerIndex);
           func_8007B420(*((s32 *) (((char *) profile) + 0xC)));
           switch ((*((u8 *) (((char *) profile) + 0xB))) & 0xF)
           {
