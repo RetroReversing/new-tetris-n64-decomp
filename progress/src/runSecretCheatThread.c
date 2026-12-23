@@ -170,7 +170,7 @@ s32 drawMultilineText(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, u8 arg5, 
 }
 
 
-void func_80083910(OSThread *t) {
+void runFatalErrorScreen(OSThread *t) {
     s32 i;
     s32 pad88[2];
     OSMesg msg;
@@ -428,7 +428,7 @@ loop_3:
     }
     D_80120A2C = func_800B84E0();
     if (D_80120A2C != 0) {
-        func_80083910(D_80120A2C);
+        runFatalErrorScreen(D_80120A2C);
 loop_6:
         goto loop_6;
     }

@@ -99,7 +99,7 @@ void initializeLogoFadeIn(f32);
 extern f64 fabs(f64);
 #pragma intrinsic (fabs)
 
-void func_800B1BFC(void **, s32, void *, u16, u16, f32, f32, u16, u16, u8, u8, u8, u8);
+void drawTexturedSprite(void **, s32, void *, u16, u16, f32, f32, u16, u16, u8, u8, u8, u8);
 
 typedef struct S_func_800AA678_entry {
     /* 0x00 */ s32 type;

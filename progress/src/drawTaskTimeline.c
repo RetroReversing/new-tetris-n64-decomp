@@ -34,7 +34,7 @@ void *drawTaskTimeline(void *displayList) {
     s32 timeIndex;
     s32 pad[2];
 
-    func_800B1BFC(&displayList, 0, D_800D6228, 0x120, 8, 1.0f, 1.0f, 0x10, 0xDC, 0xFF, 0xFF, 0xFF, 0x85);
+    drawTexturedSprite(&displayList, 0, D_800D6228, 0x120, 8, 1.0f, 1.0f, 0x10, 0xDC, 0xFF, 0xFF, 0xFF, 0x85);
     rowY = 0xD9;
     earliestStart = -1;
     for (task = activeEffectList; task != NULL; task = task->next) {
@@ -71,7 +71,7 @@ void *drawTaskTimeline(void *displayList) {
             } else if (barWidth < 1.0f) {
                 barWidth = 1.0f;
             }
-            func_800B1BFC(&displayList, 0, D_800D7430, 0x120, 3, barWidth / 288.0f, 1.0f, barX, rowY, task->r, task->g, task->b, 0x85);
+            drawTexturedSprite(&displayList, 0, D_800D7430, 0x120, 3, barWidth / 288.0f, 1.0f, barX, rowY, task->r, task->g, task->b, 0x85);
             rowY -= 3;
             task->times[timeIndex].flags = 0;
             advanceTimelineSourceSlot(task);
