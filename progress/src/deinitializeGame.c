@@ -15,7 +15,7 @@ void debugPrint();
 s32 isPlayerRecordEligible();
 void drawHallOfFamePageEntries(s32);
 void deinitializeAiPlacementData(void);
-void func_8004129C(void);
+void freeBoardCells(void);
 void selectPlayerGameState(s32);
 void deinitializeGameSystems(s32);
 void freeHeapBlock(s32);
@@ -58,7 +58,7 @@ void deinitializeGame(void) {
     debugPrint(D_800DCD74);
     drawHallOfFamePageEntries(0);
     deinitializeAiPlacementData();
-    func_8004129C();
+    freeBoardCells();
     for (cleanupIndex = 0; cleanupIndex < gameState[5]; cleanupIndex++) {
         selectPlayerGameState(cleanupIndex);
         deinitializeGameSystems(*(s32 *)((gameState + 0xE12C) + (cleanupIndex * 4)));

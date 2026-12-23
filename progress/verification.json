@@ -4290,7 +4290,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_8004129C": {
+  "freeBoardCells": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -92344,18 +92344,17 @@
     "platform": "n64",
     "rom_sha1": "83fff25e82181a6993f28c91b9eeb8430396838b"
    },
-   "symbols_sha256": "5f17e266dd65383bdd9571e95184ce62d631e47cb180780b102d701696718101",
-   "recorded_at": 1797269427.55317,
-   "attempt_id": 12884950893,
-   "source_sha256": "bfdfab5b955721d8362c6b5db3c5eb91f9f34b407618cd31d2c7dc25db87fdb0",
+   "symbols_sha256": "5d368d1341dd0336bf6ec7f092d57b4e63285909e018daa1c0f010fda04f4881",
+   "recorded_at": 1798003890.163937,
+   "attempt_id": 12884958173,
+   "source_sha256": "aa53175b1c95f847e1f12a86406b894b3cc19a4917ea1b124bd110f113d84a03",
    "header_sha256": "3213dd259bd854e8eb284193b287a40631e9c629859488795d49588082380d8b",
    "context_version": 104,
    "compiler": {
     "toolchain": "ido-5.3",
     "flags": [
      "-O2",
-     "-mips3",
-     "-32",
+     "-mips2",
      "-G",
      "0",
      "-non_shared",
@@ -92366,7 +92365,7 @@
    },
    "compiler_identity": {
     "toolchain": "ido-5.3",
-    "registry_sha256": "37a81152e50ee780a690732116de67687192d4b6b15e0dc9a5b58ab372286d9c",
+    "registry_sha256": "2b59e1c633fcfbfeed32867335b3aa65d29ecb9c831d083121b02a84b92db78d",
     "install_sha256": "5ea70e77f87b16375b5cc08c3b0626a0d784a6402fe28fe15af1e7ae2dbb8723",
     "executables": {}
    },
@@ -92377,8 +92376,7 @@
      "toolchain": "ido-5.3",
      "flags": [
       "-O2",
-      "-mips3",
-      "-32",
+      "-mips2",
       "-G",
       "0",
       "-non_shared",
@@ -92387,7 +92385,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -92396,23 +92394,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Volumes/Data/Toolchains/decompnet/ido-5.3/cc",
-     "-c",
-     "-O2",
-     "-mips3",
-     "-32",
-     "-G",
-     "0",
-     "-non_shared",
-     "-Xcpluscomm",
-     "-Wab,-r4300_mul",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "local_source_12884903137",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "3213dd259bd854e8eb284193b287a40631e9c629859488795d49588082380d8b"
@@ -104196,7 +104177,7 @@
   "516a66881649afdad8192951833fbce38ed0084cdb2afc02e23fab58ecfc28ce": "typedef struct { f32 m[4][4]; } GMtx;\ntypedef struct { s16 vscale[4]; s16 vtrans[4]; } GVp;\ntypedef struct { u8 pad[0x20]; } GLight;\ntypedef struct { u8 pad[0x188]; } GGeom;\ntypedef struct { s16 type; u8 kind; u8 state; s32 unk4; s32 unk8; GGeom *geom; f32 f[12]; } GNode;\ntypedef struct { s32 id; s32 unk4; f32 unk8; f32 unkC; f32 unk10; f32 unk14; GLight *light; } GItem;\ntypedef struct { s32 id; s32 unk4; u8 pad8[8]; f32 unk10; f32 unk14; f32 unk18; f32 unk1C; f32 unk20; f32 unk24; GVp *vp; void *mtx; } GCam;\ntypedef struct { s32 id; s32 unk4; void *mem; u8 padC[4]; s32 unk10; s32 unk14; s32 unk18; s32 unk1C; u8 pad20[4]; s32 unk24; GNode *nodes; s32 unk2C; u8 pad30[4]; GCam *cam; GItem **items; u8 pad3C[12]; s32 unk48; } GWorld;\ntypedef struct { s32 id; u8 unk4; u8 unk5; s16 unk6; GWorld *world; GMtx m0; GMtx m1; u8 pad8C[0x144]; s32 unk1D0; u8 unk1D4; u8 unk1D5; u8 unk1D6; u8 unk1D7; s32 unk1D8; s32 unk1DC; u8 pad1E0[8]; } GScene;\nvoid *func_8007E03C(s32);\nvoid guMtxIdentF(void *);\nextern f32 D_800E1170;\n\n/**\n * Allocates a scene and its default world, camera, viewport, nodes, items, geometry, lights, and\n * identity matrices.\n */\nvoid *createDefaultScene(void) {\n    s32 size;\n    s32 i;\n    s32 j;\n    void *mem;\n    GScene *scene;\n    GWorld *world;\n    GNode *node;\n    GCam *cam;\n    GItem *item;\n    GItem **items;\n    GVp *vp;\n    GMtx *mtx;\n    GLight *light;\n    GGeom *geom;\n    u8 *p;\n\n    size = 0;\n    size += 2 * sizeof(GMtx);\n    size += 8 * sizeof(GLight);\n    size += 2 * sizeof(GVp);\n    size += sizeof(GScene);\n    size += sizeof(GWorld);\n    size += 9 * sizeof(GNode);\n    size += sizeof(GCam);\n    size += 8 * sizeof(GItem);\n    size += 8 * sizeof(GItem *);\n    size += 9 * sizeof(GGeom);\n    p = func_8007E03C(size);\n    if (p == NULL) {\n        return NULL;\n    }\n    mem = p;\n    mtx = (GMtx *) p;\n    p += 2 * sizeof(GMtx);\n    light = (GLight *) p;\n    p += 8 * sizeof(GLight);\n    vp = (GVp *) p;\n    p += 2 * sizeof(GVp);\n    scene = (GScene *) p;\n    p += sizeof(GScene);\n    world = (GWorld *) p;\n    p += sizeof(GWorld);\n    node = (GNode *) p;\n    p += 9 * sizeof(GNode);\n    cam = (GCam *) p;\n    p += sizeof(GCam);\n    item = (GItem *) p;\n    p += 8 * sizeof(GItem);\n    items = (GItem **) p;\n    p += 8 * sizeof(GItem *);\n    geom = (GGeom *) p;\n    p += 9 * sizeof(GGeom);\n\n    scene->id = 0x818;\n    scene->unk4 = 0;\n    scene->unk5 = 0;\n    scene->unk6 = 1;\n    scene->world = world;\n    guMtxIdentF(&scene->m0);\n    guMtxIdentF(&scene->m1);\n    scene->unk1D4 = 0;\n    scene->unk1D5 = 0;\n    scene->unk1D6 = 0;\n    scene->unk1D7 = 1;\n    scene->unk1D8 = 800;\n    scene->unk1DC = 1000;\n    scene->unk1D0 = 0;\n\n    world->id = -1;\n    world->unk4 = 0;\n    world->mem = mem;\n    world->unk10 = 2;\n    world->unk14 = 1;\n    world->unk1C = 0;\n    world->unk18 = 0;\n    world->unk24 = 0;\n    world->nodes = node;\n    world->unk2C = 0;\n    world->cam = cam;\n    world->items = items;\n    world->unk48 = 0;\n\n    node->type = 0x100;\n    node->kind = 1;\n    node->state = 0;\n    node->unk8 = 0;\n    node->unk4 = 0;\n    node->geom = geom;\n    for (i = 0; i < 6; i++) { node->f[i] = 0.0f; }\n    for (; i < 9; i++) { node->f[i] = 1.0f; }\n    node++;\n    geom++;\n\n    cam->id = -1;\n    cam->unk4 = 0;\n    cam->unk10 = 0.0f;\n    cam->unk14 = 45.0f;\n    cam->unk18 = 1.0f;\n    cam->unk1C = 4096.0f;\n    cam->unk20 = 1.0f;\n    cam->unk24 = D_800E1170;\n    cam->vp = vp;\n    cam->mtx = mtx;\n    for (i = 0; i < 2; i++) {\n        cam->vp[i].vscale[0] = 800;\n        cam->vp[i].vscale[1] = 600;\n        cam->vp[i].vscale[2] = 0x3FF;\n        cam->vp[i].vscale[3] = 0;\n        cam->vp[i].vtrans[0] = 800;\n        cam->vp[i].vtrans[1] = 600;\n        cam->vp[i].vtrans[2] = 0;\n        cam->vp[i].vtrans[3] = 0;\n    }\n    for (i = 8; i != 0; i--, node++, item++, items++, geom++, light++) {\n        *items = item;\n        item->id = -1;\n        item->unk4 = 0;\n        item->unk8 = 0.75f;\n        item->unkC = 0.75f;\n        item->unk10 = 0.75f;\n        item->unk14 = 0.75f;\n        item->light = light;\n        node->type = 0x100;\n        node->kind = 3;\n        node->state = 0;\n        node->geom = geom;\n        node->unk8 = 0;\n        node->unk4 = 0;\n        for (j = 0; j < 9; j++) { node->f[j] = 0.0f; }\n    }\n    return scene;\n}\n",
   "9bb207a6fc9a663af704cc8b4668cc1c1c15334268e80e4677607cde44e33177": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8007E328(s32);                         /* extern */\n\nvoid func_800ACCDC(void *arg0) {\n    if (M2C_FIELD(arg0, s32 *, 0) & 0x800) {\n        func_8007E328(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 8), s32 *, 8));\n    }\n}\n",
   "6841b47c5e8e2edbf6db13d12fc4616c34108df366eec454397a42fa787635d5": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_800ACD10(void *arg0, s32 arg1) {\n    \n    if (M2C_FIELD(arg0, s32 *, 0) & 0x800) {\n        if (arg1 >= 9) {\n            arg1 = 8;\n        }\n        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 8), s32 *, 0x10) = (s32) (arg1 + 1);\n        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 8), s32 *, 0x14) = arg1;\n    }\n}",
-  "bfdfab5b955721d8362c6b5db3c5eb91f9f34b407618cd31d2c7dc25db87fdb0": "void func_800ACD4C(void *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4)\n{\n    register void *temp_v0;\n    if ((*(s32 *)arg0) & 0x800) {\n        arg1 = (arg1 & 7) + 1;\n        temp_v0 = (void *)(*(s32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 8)) + 0x28) + (arg1 << 6));\n        *(f32 *)((s8 *)temp_v0 + 0x10) = arg2;\n        *(f32 *)((s8 *)temp_v0 + 0x14) = arg3;\n        *(f32 *)((s8 *)temp_v0 + 0x18) = arg4;\n    }\n}\n",
+  "aa53175b1c95f847e1f12a86406b894b3cc19a4917ea1b124bd110f113d84a03": "/**\n * When the animation flag is enabled, selects one of eight animation frames and stores its three\n * position values.\n */\nvoid updatePlayerAnimationPosition(void *animation, s32 frameIndex, f32 x, f32 y, f32 z)\n{\n    register void *frame;\n    if ((*(s32 *)animation) & 0x800) {\n        frameIndex = (frameIndex & 7) + 1;\n        frame = (void *)(*(s32 *)((s8 *)(*(s32 **)((s8 *)animation + 8)) + 0x28) + (frameIndex << 6));\n        *(f32 *)((s8 *)frame + 0x10) = x;\n        *(f32 *)((s8 *)frame + 0x14) = y;\n        *(f32 *)((s8 *)frame + 0x18) = z;\n    }\n}\n",
   "3124c8d7aab0f81090c9a423339471f45e4228683a17720e6cbc861b295e6a79": "/**\n * When transform updates are enabled, selects one of eight transform records and writes its\n * translation and scale values.\n */\nvoid updatePieceTransform(void *object, s32 transformIndex, f32 translateX, f32 translateY, f32 translateZ, f32 scale)\n{\n    register void *temp_v0;\n    if ((*(s32 *)object) & 0x800) {\n        transformIndex = transformIndex & 7;\n        temp_v0 = *(void **)((s8 *)(*(s32 *)((s8 *)(*(s32 **)((s8 *)object + 8)) + 0x38)) + (transformIndex << 2));\n        *(f32 *)((s8 *)temp_v0 + 0xC) = translateX;\n        *(f32 *)((s8 *)temp_v0 + 0x10) = translateY;\n        *(f32 *)((s8 *)temp_v0 + 0x14) = translateZ;\n        *(f32 *)((s8 *)temp_v0 + 8) = scale;\n    }\n}",
   "0391504dfc3bc6b33fe9ffa8a80e99decb38be1ed4722369ab5f087df984cede": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/**\n * When the render state enables this quad path, computes its four signed 16-bit bounds from the\n * supplied offsets. The doubled sums and differences define the quad extents used by the renderer.\n */\nvoid updatePerspectiveQuadBounds(void *renderState, f32 leftOffset, f32 topOffset, f32 rightOffset, f32 bottomOffset) {\n    void *quadBounds;\n\n    if (M2C_FIELD(renderState, s32 *, 0) & 0x800) {\n        quadBounds = M2C_FIELD(M2C_FIELD(M2C_FIELD(renderState, M2C_UNK **, 8), M2C_UNK **, 0x34), M2C_UNK **, 0x28);\n        M2C_FIELD(quadBounds, s16 *, 0) = (s16) (s32) (2.0 * (f64) (rightOffset - leftOffset));\n        M2C_FIELD(quadBounds, s16 *, 2) = (s16) (s32) (2.0 * (f64) (bottomOffset - topOffset));\n        M2C_FIELD(quadBounds, s16 *, 8) = (s16) (s32) (2.0 * (f64) (rightOffset + leftOffset));\n        M2C_FIELD(quadBounds, s16 *, 0xA) = (s16) (s32) (2.0 * (f64) (bottomOffset + topOffset));\n    }\n}",
   "35472033188839864a584ab45e4992650852059fe13fdc715a6c8092655dfb81": "typedef struct { s16 ob[3]; u16 flag; s16 tc[2]; u8 cn[4]; } SVtx;\ntypedef struct { f32 alpha; u8 pad4[0x18]; s32 image; u8 *mtxA; u8 *mtxB; } SPart;\ntypedef struct { u8 pad0[0xA]; s16 width; s16 height; } SImage;\ntypedef struct {\n    u8 mtx[0x80];\n    SVtx v[4];\n    s32 count;\n    SPart *parts;\n    s32 c8;\n    SPart *partsCur;\n    SImage *image;\n    s32 d4;\n    f32 d8, dc, e0;\n    s32 e4;\n    f32 e8, ec, f0;\n    s32 f4;\n    f32 f8, fc, f100;\n    f32 f104, f108, f10c, f110, f114;\n    s32 f118;\n    s32 f11c;\n} SObj;\nvoid *func_8007E03C(s32);\nvoid *func_800B303C(void);\nextern f32 defaultSceneObjectAlpha;\n\n/**\n * Allocates and initializes a scene object with its image, four textured vertices, and two\n * transformation matrices per part. Returns the initialized object, or NULL if allocation fails.\n */\nvoid *createSceneObject(s32 partCount, void *imageArg) {\n    s32 partIndex;\n    SPart *scenePart;\n    u8 *matrixStorage;\n    s32 imageWidth;\n    SObj *sceneObject;\n    s32 imageHeight;\n\n    sceneObject = func_8007E03C(((partCount * sizeof(SPart) + sizeof(SObj) + 0xF) & ~0xF) + (partCount << 7));\n    if (sceneObject == NULL) {\n        return NULL;\n    }\n    sceneObject->count = partCount;\n    sceneObject->parts = (SPart *) (sceneObject + 1);\n    sceneObject->c8 = 0;\n    sceneObject->partsCur = (SPart *) (sceneObject + 1);\n    sceneObject->f11c = 0;\n    if (imageArg == NULL) {\n        sceneObject->image = func_800B303C();\n    } else {\n        sceneObject->image = imageArg;\n    }\n    sceneObject->d4 = 0x3C;\n    sceneObject->d8 = 0.0f;\n    sceneObject->dc = 1.0f;\n    sceneObject->e0 = 0.0f;\n    sceneObject->e8 = 0.0f;\n    sceneObject->ec = 1.0f;\n    sceneObject->f0 = 0.0f;\n    sceneObject->f104 = 0.5f;\n    sceneObject->f108 = 0.5f;\n    sceneObject->f10c = 16.0f;\n    sceneObject->f110 = 16.0f;\n    sceneObject->f114 = defaultSceneObjectAlpha;\n    sceneObject->f118 = 0;\n    sceneObject->f8 = 0.0f;\n    sceneObject->fc = 0.0f;\n    sceneObject->f100 = 0.0f;\n    matrixStorage = ((partCount * sizeof(SPart) + sizeof(SObj) + 0xF) & ~0xF) + (u8 *) sceneObject;\n    imageWidth = sceneObject->image->width;\n    imageHeight = sceneObject->image->height;\n    scenePart = sceneObject->parts;\n    sceneObject->v[0].ob[0] = -0x100;\n    sceneObject->v[0].ob[1] = 0x100;\n    sceneObject->v[0].ob[2] = 0;\n    sceneObject->v[0].flag = 0;\n    sceneObject->v[0].tc[0] = 0;\n    sceneObject->v[0].tc[1] = 0;\n    sceneObject->v[1].ob[0] = 0x100;\n    sceneObject->v[1].ob[1] = 0x100;\n    sceneObject->v[1].ob[2] = 0;\n    sceneObject->v[1].flag = 0;\n    sceneObject->v[1].tc[0] = imageWidth << 6;\n    sceneObject->v[1].tc[1] = 0;\n    sceneObject->v[2].ob[0] = 0x100;\n    sceneObject->v[2].ob[1] = -0x100;\n    sceneObject->v[2].ob[2] = 0;\n    sceneObject->v[2].flag = 0;\n    sceneObject->v[2].tc[0] = imageWidth << 6;\n    sceneObject->v[2].tc[1] = imageHeight << 6;\n    sceneObject->v[3].ob[0] = -0x100;\n    sceneObject->v[3].ob[1] = -0x100;\n    sceneObject->v[3].ob[2] = 0;\n    sceneObject->v[3].flag = 0;\n    sceneObject->v[3].tc[0] = 0;\n    sceneObject->v[3].tc[1] = imageHeight << 6;\n    for (partIndex = sceneObject->count; partIndex != 0; partIndex--, scenePart++) {\n        scenePart->mtxA = matrixStorage;\n        scenePart->image = -1;\n        scenePart->alpha = 1.0f;\n        matrixStorage += 0x40;\n    }\n    for (partIndex = sceneObject->count, scenePart = sceneObject->parts; partIndex != 0; partIndex--, scenePart++) {\n        scenePart->mtxB = matrixStorage;\n        matrixStorage += 0x40;\n    }\n    return sceneObject;\n}\n",
