@@ -28,7 +28,7 @@ extern s32 __osIdCheckSum(IdBlock *, u16 *, u16 *);
 extern s32 __osPfsGetStatus(s32, s32);
 extern s32 __osPfsSelectBank(Pfs *, s32);
 extern void bcopy(void *, void *, s32);
-extern void func_800BB760(void);
+extern void waitForControllerCommand(void);
 extern void func_800BB7A4(void);
 extern s32 repairControllerPakId(Pfs *, IdBlock *, IdBlock *);
 extern s32 osPfsChecker(Pfs *);
@@ -42,7 +42,7 @@ s32 initializeControllerPak(s32 messageQueue, Pfs *pak, s32 channel) {
     s32 k;
     IdBlock repairedIdBlock;
 
-    func_800BB760();
+    waitForControllerCommand();
     result = __osPfsGetStatus(messageQueue, channel);
     func_800BB7A4();
     if (result != 0) return result;

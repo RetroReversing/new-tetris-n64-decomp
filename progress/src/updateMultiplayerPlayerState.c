@@ -6,7 +6,7 @@ void initializeMultiplayerPlayerState(u8 *);
 void updateMultiplayerFallingPieceRow(u8 *, s32);
 void updateMultiplayerEnclosureState(void *);
 void playPieceMoveSound(s32 *, s32 *, s32);
-extern s32 pieceMoveAudioParameters;
+extern s32 pieceMoveSfxBankParameters;
 extern s32 pieceAudioState;
 
 /**
@@ -21,15 +21,15 @@ u8 updateMultiplayerPlayerState(u8 *playerState, s32 turnMode) {
             break;
         case 3:
             initializeLineClearAnimations(playerState);
-            playPieceMoveSound(&pieceAudioState, &pieceMoveAudioParameters, 8);
-            playPieceMoveSound(&pieceAudioState, &pieceMoveAudioParameters, 0x14);
+            playPieceMoveSound(&pieceAudioState, &pieceMoveSfxBankParameters, 8);
+            playPieceMoveSound(&pieceAudioState, &pieceMoveSfxBankParameters, 0x14);
             break;
         case 4:
             updateMultiPlayerTurnState(playerState, turnMode);
             break;
         case 5:
-            playPieceMoveSound(&pieceAudioState, &pieceMoveAudioParameters, 8);
-            playPieceMoveSound(&pieceAudioState, &pieceMoveAudioParameters, 0x15);
+            playPieceMoveSound(&pieceAudioState, &pieceMoveSfxBankParameters, 8);
+            playPieceMoveSound(&pieceAudioState, &pieceMoveSfxBankParameters, 0x15);
             initializeKeySpinVelocity(playerState);
             break;
         case 6:

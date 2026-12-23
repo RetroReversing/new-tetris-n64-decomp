@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern s32 D_800DB230;
+extern s32 controllerCommandQueueInitialized;
 extern M2C_UNK controllerCommandMessageBuffer;
 extern M2C_UNK controllerCommandMessageQueue;
 
@@ -27,7 +27,7 @@ extern M2C_UNK controllerCommandMessageQueue;
  * message to make the queue ready.
  */
 void initializeControllerCommandQueue(void) {
-    D_800DB230 = 1;
+    controllerCommandQueueInitialized = 1;
     osCreateMesgQueue(&controllerCommandMessageQueue, &controllerCommandMessageBuffer, 1);
     osSendMesg(&controllerCommandMessageQueue, 0, 0);
 }

@@ -22,7 +22,7 @@ extern s8 wonderAssetLoadComplete;
 extern s16 D_800CFED4;
 extern u8 wonderSceneReady;
 extern char D_800D2D80[];
-extern s32 pieceMoveAudioParameters[];
+extern s32 pieceMoveSfxBankParameters[];
 extern u8 D_800D3CF0;
 extern s32 D_800D3D20;
 extern u8 D_800D3D34;
@@ -69,7 +69,7 @@ void updateGameFlowAndControllers(void)
       STOREB(chooseRandomPieceVariant(0, gWonderViewerAssets));
     }
     func_80061B18(BYTE(base + 0x7FFF, 0x64F9));
-    loadSfxBank(pieceMoveAudioParameters);
+    loadSfxBank(pieceMoveSfxBankParameters);
     initializeGameSession(D_800CFED4, D_800D3D98);
     if (D_800D3D20 != 0)
     {
@@ -98,7 +98,7 @@ void updateGameFlowAndControllers(void)
         STOREB(chooseRandomPieceVariant(0, gWonderViewerAssets));
       }
       func_80061B18(BYTE(base + 0x7FFF, 0x64F9));
-      loadSfxBank(pieceMoveAudioParameters);
+      loadSfxBank(pieceMoveSfxBankParameters);
       updateNameEntry(D_800D2D80, 0);
       initializeAiPlayer(1, 0, 6);
       D_800CFED4 = 1;

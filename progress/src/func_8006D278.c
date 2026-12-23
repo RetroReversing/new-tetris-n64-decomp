@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80068FDC();                            /* extern */
-M2C_UNK func_8006E86C(s32);                         /* extern */
+M2C_UNK freePlayerBoardState(s32);                         /* extern */
 M2C_UNK clearAiPieceList();                            /* extern */
 M2C_UNK func_8006F21C();                            /* extern */
 
@@ -25,7 +25,7 @@ void func_8006D278(s32 arg0) {
 int *__repair_home0 = &arg0;
 
     func_80068FDC();
-    func_8006E86C((*__repair_home0) + 0x33A8);
+    freePlayerBoardState((*__repair_home0) + 0x33A8);
     func_8006F21C();
     clearAiPieceList();
 }

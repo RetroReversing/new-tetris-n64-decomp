@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK playPieceMoveSound(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-extern M2C_UNK pieceMoveAudioParameters;
+extern M2C_UNK pieceMoveSfxBankParameters;
 extern M2C_UNK pieceAudioState;
 
 /**
@@ -28,7 +28,7 @@ void updatePieceMoveSoundTimer(void *audioState, M2C_UNK unused) {
     M2C_FIELD(audioState, u8 *, 4) = (u8) (M2C_FIELD(audioState, u8 *, 4) - 1);
     if (M2C_FIELD(audioState, u8 *, 4) == 0) {
         M2C_FIELD(audioState, s8 *, 0) = 7;
-        playPieceMoveSound(&pieceAudioState, &pieceMoveAudioParameters, 0x10);
+        playPieceMoveSound(&pieceAudioState, &pieceMoveSfxBankParameters, 0x10);
     }
     M2C_FIELD(audioState, s8 *, 3) = 1;
     M2C_FIELD(audioState, s8 *, 2) = 0;

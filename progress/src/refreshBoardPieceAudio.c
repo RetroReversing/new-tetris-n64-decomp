@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 updateBoardNeighborAudioMorph(void *);                      /* extern */
 s32 playPieceMoveSound(s32 *, s32 *, s32);   /* extern */
 s32 chooseRandomPieceVariant(s32, s32);                /* extern */
-extern s32 pieceMoveAudioParameters;
+extern s32 pieceMoveSfxBankParameters;
 extern s32 pieceAudioState;
 
 /**
@@ -30,7 +30,7 @@ void refreshBoardPieceAudio(void *boardPiece) {
     register void *currentPiece;
 
     if ((*(u8 *)((s8 *)boardPiece + 1)) != 7) {
-        playPieceMoveSound(&pieceAudioState, &pieceMoveAudioParameters, chooseRandomPieceVariant(5, 7));
+        playPieceMoveSound(&pieceAudioState, &pieceMoveSfxBankParameters, chooseRandomPieceVariant(5, 7));
         currentPiece = boardPiece;
         do {
             updateBoardNeighborAudioMorph(currentPiece);

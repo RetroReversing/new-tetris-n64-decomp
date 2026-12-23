@@ -3,7 +3,7 @@ void checkFallingPieceCells(void);
 void applyFallingPiecePattern(void);
 extern u8 *gCurrentFallingPiece;
 extern s32 pieceAudioState;
-extern s32 pieceMoveAudioParameters;
+extern s32 pieceMoveSfxBankParameters;
 
 /**
  * Updates the falling piece state and scans its four cells; if any cell is marked, it records the
@@ -14,7 +14,7 @@ void checkFallingPieceLanding(void) {
     register s32 cellIndex;
 
     pieceState = gCurrentFallingPiece;
-    playPieceMoveSound((s32)&pieceAudioState, (s32)&pieceMoveAudioParameters, 2);
+    playPieceMoveSound((s32)&pieceAudioState, (s32)&pieceMoveSfxBankParameters, 2);
     checkFallingPieceCells();
     applyFallingPiecePattern();
     cellIndex = 0;

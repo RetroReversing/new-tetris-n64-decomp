@@ -19,11 +19,15 @@ extern f32 m2c_fbits;
 M2C_UNK freePauseMenuContinueResources(void *);                      /* extern */
 M2C_UNK unloadSoundEffects();                            /* extern */
 M2C_UNK loadSfxBank(M2C_UNK *);                   /* extern */
-extern M2C_UNK pieceMoveAudioParameters;
+extern M2C_UNK pieceMoveSfxBankParameters;
 
-void selectPauseMenuContinue(void *arg0) {
+/**
+ * Stops the current sound effects, releases pause menu resources, and reloads the piece movement sound
+ * bank before selecting Continue.
+ */
+void selectPauseMenuContinue(void *pauseMenu) {
     unloadSoundEffects();
-    freePauseMenuContinueResources(arg0);
-    loadSfxBank(&pieceMoveAudioParameters);
-    M2C_FIELD(arg0, s8 *, 1) = 1;
+    freePauseMenuContinueResources(pauseMenu);
+    loadSfxBank(&pieceMoveSfxBankParameters);
+    M2C_FIELD(pauseMenu, s8 *, 1) = 1;
 }
