@@ -16,6 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void clearGameFinishTransitionFlag(void *arg0, M2C_UNK arg1) {
-    M2C_FIELD(arg0, s8 *, 1) = 0;
+/**
+ * Clears the game-finish transition flag stored at byte offset 1.
+ */
+void clearGameFinishTransitionFlag(void *finishState, M2C_UNK frameCount) {
+    M2C_FIELD(finishState, s8 *, 1) = 0;
 }
