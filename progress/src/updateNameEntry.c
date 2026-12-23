@@ -1,7 +1,7 @@
 #define F(expr, type, off) (*(type *)((s8 *)(expr) + (off)))
 
 extern s32 findFirstClearBit(void *);
-extern void func_8007A648(void *, s32);
+extern void setNameCharacterFlag(void *, s32);
 extern void updateWonderBackdropDisplay(void *);
 extern void *allocateScrollerAssetBuffer(s32);
 extern void freeHeapBlock(void *);
@@ -66,7 +66,7 @@ void updateNameEntry(void *entry, u8 playerIndex) {
         F(F(entry, s32 *, 0xC), u8, 0xA) = F(entry, u8, 0xA);
         copyNameEntryData(playerIndex, entry);
         writeSaveRecord((playerIndex * 0xD8) + 0xE13C + gWonderImageBuffer, wonderBackdropState + 4, findFirstClearBit(wonderBackdropState) * 0x78);
-        func_8007A648(wonderBackdropState, findFirstClearBit(wonderBackdropState));
+        setNameCharacterFlag(wonderBackdropState, findFirstClearBit(wonderBackdropState));
         updateWonderBackdropDisplay(wonderBackdropState);
         break;
     case 0xC:

@@ -30,7 +30,7 @@ s32 insertWonderObjectOrActivateExisting();
 void updateNameEntry();
 s32 findFirstClearBit();
 void clearPlayerNameEntryFlag();
-void func_8007A648();
+void setNameCharacterFlag();
 u32 countSetBits();
 void initializePieceRenderState();
 MenuNode *createWonderSceneObject();
@@ -1343,7 +1343,7 @@ void updatePlayerNameEntry(MenuName *name, MenuState *state, s32 arg2, f32 arg3)
                                                 }
                                                 name->node->kind = (name->node->kind & 0xF0) | 0xD;
                                                 writeSaveRecord(name->node->save, wonderBackdropState->saves, findFirstClearBit(wonderBackdropState) * 0x78);
-                                                func_8007A648(wonderBackdropState, findFirstClearBit(wonderBackdropState));
+                                                setNameCharacterFlag(wonderBackdropState, findFirstClearBit(wonderBackdropState));
                                                 updateWonderBackdropDisplay(wonderBackdropState);
                                                 done = 1;
                                             } else if (((status >> 4) & 0xF) == 5) {

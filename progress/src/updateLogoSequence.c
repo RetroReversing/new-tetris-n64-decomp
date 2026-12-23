@@ -4,7 +4,7 @@ void startLogoFadeIn(f32);
 void startLogoFadeOut(f32);
 s32 waitForAssetTransfers();
 s32 drawTiledTextureImage(void **, s32, s32, s32, s32, s32, s32, s32, s32);
-s32 func_800722E0();
+s32 updateLogoSequenceNoop();
 s32 loadWonderImage(s32 *, s32, s32);
 s32 getWonderImageLoadSize(s32 *, s32);
 s32 allocateScrollerAssetBuffer(s32);
@@ -94,5 +94,5 @@ void updateLogoSequence(void)
 
   }
 
-  func_800722E0();
+  updateLogoSequenceNoop();
 }
