@@ -1,6 +1,6 @@
 typedef struct { s16 a, b; } H4;
 typedef struct { char b[4]; } U4;
-extern void func_80054ED0(H4 *, void *);
+extern void getPieceMotionVector(H4 *, void *);
 extern void *gPieceTypeDataPointers[];
 extern s16 D_800D0520;
 extern s16 D_800D0522;
@@ -15,9 +15,9 @@ U4 *getPieceSpawnOffset(U4 *spawnOffset, u8 pieceType) {
     H4 sp24;
 
     pieceTypeData = gPieceTypeDataPointers[pieceType];
-    func_80054ED0(&sp24, pieceTypeData);
+    getPieceMotionVector(&sp24, pieceTypeData);
     sp28.a = sp24.a + D_800D0520;
-    func_80054ED0(&sp24, pieceTypeData);
+    getPieceMotionVector(&sp24, pieceTypeData);
     sp28.b = sp24.b + D_800D0522;
     *(H4 *)spawnOffset = sp28;
     return spawnOffset;
