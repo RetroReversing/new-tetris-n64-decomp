@@ -1,4 +1,3 @@
-/* identical to func_800AA8DC (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,13 +19,17 @@ extern f32 m2c_fbits;
 M2C_UNK freeHeapBlock(void);                         /* extern */
 M2C_UNK releaseOverlayResourceReference(s32);                    /* extern */
 
-void func_800AA638(s32 *arg0) {
-    s32 temp_a1;
+/**
+ * Releases one resource bundle entry with the appropriate cleanup routine. The -1 sentinel identifies
+ * heap blocks; other values identify overlay resources.
+ */
+void releaseResourceBundleEntry(s32 *resourceHandle) {
+    s32 resourceId;
 
-    temp_a1 = *arg0;
-    if (temp_a1 == -1) {
+    resourceId = *resourceHandle;
+    if (resourceId == -1) {
         freeHeapBlock();
         return;
     }
-    releaseOverlayResourceReference(temp_a1);
+    releaseOverlayResourceReference(resourceId);
 }

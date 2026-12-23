@@ -1,3 +1,4 @@
+/* identical to releaseResourceBundleEntry (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,13 +20,17 @@ extern f32 m2c_fbits;
 M2C_UNK freeHeapBlock(void);                         /* extern */
 M2C_UNK releaseOverlayResourceReference(s32);                    /* extern */
 
-void func_800AA8DC(s32 *arg0) {
-    s32 temp_a1;
+/**
+ * Releases a resource handle by freeing the heap block when the handle is -1, or dropping its overlay
+ * resource reference otherwise. Called while destroying a resource bundle.
+ */
+void releaseResourceHandle(s32 *resourceHandle) {
+    s32 handle;
 
-    temp_a1 = *arg0;
-    if (temp_a1 == -1) {
+    handle = *resourceHandle;
+    if (handle == -1) {
         freeHeapBlock();
         return;
     }
-    releaseOverlayResourceReference(temp_a1);
+    releaseOverlayResourceReference(handle);
 }
