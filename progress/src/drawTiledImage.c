@@ -8,6 +8,11 @@ extern u8 D_800D0170;
 extern u8 D_800D0174;
 #define PKT(a, b) { Packet *g = (*gfx)++; g->w0 = (a); g->w1 = (b); }
 
+/**
+ * Writes display-list commands to draw an image across a destination rectangle, splitting tall images
+ * into texture-memory-sized row batches. It configures the image format, palette, tint, and texture
+ * scaling for each batch.
+ */
 void drawTiledImage(Packet **gfx, Image *image, void *palette, s32 left0, s32 top0, s32 right0, s32 bottom0, s32 x, s32 y, s32 red, s32 green, s32 blue, s32 alpha, s32 dsdx, s32 dtdy) {
     s32 rows;
     s32 left;
