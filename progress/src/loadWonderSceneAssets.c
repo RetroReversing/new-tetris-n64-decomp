@@ -2,7 +2,7 @@ s32 waitForAssetTransfers();
 s32 loadWonderImage();
 s32 loadSampleBankAsset();
 s32 loadAudioSequence();
-s32 func_8008777C();
+s32 finishGameMessage();
 s32 sendGameMessageAndWait();
 extern char D_5B9AB0[];
 extern u8 wonderSceneReady;
@@ -38,6 +38,6 @@ void loadWonderSceneAssets(s32 sceneIndex, void *sceneState, u8 loadMode) {
                 loadSampleBankAsset(sceneState);
             } while (*(u8 *)((s8 *)sceneState + 0x1584) == 0);
         }
-        func_8008777C(sceneState);
+        finishGameMessage(sceneState);
     }
 }
