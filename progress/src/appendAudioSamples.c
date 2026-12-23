@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8008ED84(u8 *); /* matched callee */
+void relinkAudioListItems(u8 *); /* matched callee */
 s32 scaleAudioSampleCount(void *, s32); /* matched callee */
 s32 findNearestAudioSampleNode(void *, void **); /* matched callee */
 extern s32 *alGlobals;
@@ -90,6 +90,6 @@ s32 *appendAudioSamples(s32 *displayList, s32 *commandCount, s32 sampleBuffer, s
         } while (sampleCount > 0);
     }
     *commandCount = (s32) ((s8 *)commandCursor - (s8 *)displayList) >> 3;
-    func_8008ED84(audioGlobals);
+    relinkAudioListItems(audioGlobals);
     return commandCursor;
 }

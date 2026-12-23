@@ -2,6 +2,8 @@
  * add a prototype or struct the moment you work one out, so the next function benefits. */
 
 typedef signed char s8;
+
+typedef struct AudioListItem AudioListItem;
 typedef unsigned char u8;
 typedef signed short s16;
 typedef unsigned short u16;
