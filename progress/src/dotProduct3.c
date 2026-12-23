@@ -10,6 +10,7 @@ typedef struct {
     f32 m8;
 } Rec_func_800AFF04_arg1;
 
-f32 dotProduct3(void *arg0, void *arg1) {
-    return ((((Rec_func_800AFF04_arg0 *) arg0)->m0) * (((Rec_func_800AFF04_arg1 *) arg1)->m0)) + ((((Rec_func_800AFF04_arg0 *) arg0)->m4) * (((Rec_func_800AFF04_arg1 *) arg1)->m4)) + ((((Rec_func_800AFF04_arg0 *) arg0)->m8) * (((Rec_func_800AFF04_arg1 *) arg1)->m8));
+/** Returns the dot product of two 3D vectors. Used by normalization, reflection, and projection helpers. */
+f32 dotProduct3(void *leftVector, void *rightVector) {
+    return ((((Rec_func_800AFF04_arg0 *) leftVector)->m0) * (((Rec_func_800AFF04_arg1 *) rightVector)->m0)) + ((((Rec_func_800AFF04_arg0 *) leftVector)->m4) * (((Rec_func_800AFF04_arg1 *) rightVector)->m4)) + ((((Rec_func_800AFF04_arg0 *) leftVector)->m8) * (((Rec_func_800AFF04_arg1 *) rightVector)->m8));
 }

@@ -18,6 +18,10 @@ extern f32 m2c_fbits;
 
 M2C_UNK freeHeapBlock(s32);                         /* extern */
 
-void func_80057114(s32 *arg0) {
-    freeHeapBlock(*arg0);
+/**
+ * Frees the heap allocation referenced by a pointer slot. It passes the stored address to the heap
+ * block coalescer.
+ */
+void freeHeapBlockAtPointer(s32 *allocationPointer) {
+    freeHeapBlock(*allocationPointer);
 }
