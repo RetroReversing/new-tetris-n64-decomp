@@ -8,7 +8,7 @@ typedef struct { u8 pad0[0x114]; s32 active; u8 pad118[0xC]; MenuItem *items; } 
 typedef struct { u8 pad0[0x84]; s32 pressed; } MenuPad;
 typedef struct { u8 pad0[0x24]; s32 pressed; MenuPad rest; } MenuPads;
 s32 initializeControllerMessageQueues(void *);
-s32 func_8003B66C(void *, s32);
+s32 getWonderViewerInputByte(void *, s32);
 s32 waitForAssetTransfers(void);
 s32 drawTiledTextureImage(void *, void *, s32, s32, s32, s32, s32, s32, s32);
 s32 beginDisplayListBatch(void *);
@@ -121,7 +121,7 @@ void updateWonderViewerMenu(MenuState *arg0) {
     if (D_800D3E40-- == 0) {
         initializeControllerMessageQueues(&D_8010DE40);
         D_800D3E40 = 8;
-        if (func_8003B66C(&D_8010DE40, 0)) {
+        if (getWonderViewerInputByte(&D_8010DE40, 0)) {
             waitForAssetTransfers();
             unloadWonderViewerMenuAssets();
             wonderSceneReady = 0;
@@ -129,7 +129,7 @@ void updateWonderViewerMenu(MenuState *arg0) {
             return;
         }
         if (D_800D3D30) {
-            if (func_8003B66C(&D_8010DE40, 1)) {
+            if (getWonderViewerInputByte(&D_8010DE40, 1)) {
                 if (controllerInputState[0] == 4) {
                     controllerInputPreviousState[0] = controllerInputState[0];
                     controllerInputState[0] = 3;
@@ -256,7 +256,7 @@ void updateWonderViewerMenu(MenuState *arg0) {
                     }
                 }
                 for (j = 3; j >= 0; j--) {
-                    if (!func_8003B66C(&D_8010DE40, j) && (j != 3 || !func_8003B66C(&D_8010DE40, 2)) && controllerInputState[j] == i && arg0->active) {
+                    if (!getWonderViewerInputByte(&D_8010DE40, j) && (j != 3 || !getWonderViewerInputByte(&D_8010DE40, 2)) && controllerInputState[j] == i && arg0->active) {
                         if (items[i].flags & 0x200) {
                             MenuName *name;
                             MenuName *other;
@@ -339,7 +339,7 @@ void updateWonderViewerMenu(MenuState *arg0) {
                     }
                     if (&D_800D5D48 == items) {
                         for (j = 3; j >= 0; j--) {
-                            if (!func_8003B66C(&D_8010DE40, j) && (j != 3 || !func_8003B66C(&D_8010DE40, 2)) && j + 3 == i) {
+                            if (!getWonderViewerInputByte(&D_8010DE40, j) && (j != 3 || !getWonderViewerInputByte(&D_8010DE40, 2)) && j + 3 == i) {
                                 if (name->color == 0xFF) {
                                     if (controllerInputState[0] == i) {
                                         drawMenuText(&gDisplayListHead, &D_80128F28, name->x + 5, name->y + 8, name->stats, 0xFF, 255.0f * D_800D3E24, 255.0f * D_800D3E24, items[i].a * D_800D3E2C);
@@ -652,7 +652,7 @@ void updateWonderViewerMenu(MenuState *arg0) {
                 }
             }
             for (n = 0; n < 4; n++) {
-                if ((n != 3 || !func_8003B66C(&D_8010DE40, 2)) && (items[controllerInputState[n]].flags & 0x200) && arg0->active) {
+                if ((n != 3 || !getWonderViewerInputByte(&D_8010DE40, 2)) && (items[controllerInputState[n]].flags & 0x200) && arg0->active) {
                     if (((MenuName *) items[controllerInputState[n]].data)->state != 0xFD) {
                         if (n == 0) {
                             updatePlayerNameEntry(items[controllerInputState[n]].data, arg0, n, D_800D3E24);
