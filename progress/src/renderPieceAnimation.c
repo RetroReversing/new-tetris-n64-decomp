@@ -1,7 +1,7 @@
 void transformTrailVertex(void *, u8, void *);
 void func_8006CF08(u8 *, u8 *);
 void emitSpriteDisplayList(void *, s16 *);
-void func_80070D30(u8);
+void setTrailSystemMode(u8);
 void loadSpriteTextureTile(void *);
 void resetDisplayListState(void *);
 void setTrailRenderMode(u8);
@@ -19,7 +19,7 @@ void renderPieceAnimation(u8 *arg0) {
     register s32 var_s1;
     register u8 *temp_s2;
 
-    func_80070D30(*arg0);
+    setTrailSystemMode(*arg0);
     func_8006CF08("AFTER", "Minos_SetAlpha");
     loadSpriteTextureTile(gCurrentTrail);
     func_8006CF08("AFTER", "Minos_BeginRender");

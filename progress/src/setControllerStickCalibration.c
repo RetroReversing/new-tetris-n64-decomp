@@ -16,8 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void resetGameStateFields(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0) = 0;
+/**
+ * Stores two float calibration values in the controller state at offsets 0xDC and 0xEC.
+ */
+void setControllerStickCalibration(void *controller, f32 minimum, f32 maximum) {
+    M2C_FIELD(controller, f32 *, 0xDC) = minimum;
+    M2C_FIELD(controller, f32 *, 0xEC) = maximum;
 }

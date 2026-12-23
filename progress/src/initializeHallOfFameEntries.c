@@ -20,9 +20,9 @@ s32 getHallOfFamePage(s8);
 void initializeOptionalDisplayTransforms(s32 **, u8);
 void clearHallOfFameTransition(void *);
 s32 chooseRandomPieceVariant(s32, s32);
-void func_800A4620(s32 *);
-void func_800A4644(s32 *);
-void func_800A4654(s32 *);
+void enableHallOfFameDisplayFlag(s32 *);
+void setHallOfFameEntryFlag(s32 *);
+void clearHallOfFameEntryFlag(s32 *);
 extern s32 D_800CF4D8[];
 extern s32 D_800CF70C[];
 extern u8 D_800E1F70;
@@ -42,27 +42,27 @@ void initializeHallOfFameEntries(void *menuState) {
             initializeOptionalDisplayTransforms(M2C_FIELD(menuState, s32 **, 8)[D_800E1F70], 1);
             if (getHallOfFamePage(M2C_FIELD(menuState, s8 *, 1)) >= 3) {
                 if (D_800E1F70 != 1) {
-                    func_800A4620(*(s32 *) M2C_FIELD(menuState, s32 **, 8)[D_800E1F70]);
+                    enableHallOfFameDisplayFlag(*(s32 *) M2C_FIELD(menuState, s32 **, 8)[D_800E1F70]);
                 }
                 if (D_800E1F70 == 2) {
-                    func_800A4654(*(s32 *) M2C_FIELD(menuState, s32 **, 8)[D_800E1F70]);
+                    clearHallOfFameEntryFlag(*(s32 *) M2C_FIELD(menuState, s32 **, 8)[D_800E1F70]);
                 } else {
-                    func_800A4644(*(s32 *) M2C_FIELD(menuState, s32 **, 8)[D_800E1F70]);
+                    setHallOfFameEntryFlag(*(s32 *) M2C_FIELD(menuState, s32 **, 8)[D_800E1F70]);
                 }
                 if (D_800E1F70 == 3) {
                     M2C_FIELD(M2C_FIELD(menuState, s32 **, 8)[D_800E1F70], u8 *, 0x20) |= 4;
                 }
             } else {
                 if (D_800E1F70 != 0) {
-                    func_800A4620(*(s32 *) M2C_FIELD(menuState, s32 **, 8)[D_800E1F70]);
+                    enableHallOfFameDisplayFlag(*(s32 *) M2C_FIELD(menuState, s32 **, 8)[D_800E1F70]);
                 }
                 if (D_800E1F70 == 2) {
                     M2C_FIELD(M2C_FIELD(menuState, s32 **, 8)[D_800E1F70], u8 *, 0x20) |= 4;
                 }
                 if (D_800E1F70 == 1) {
-                    func_800A4654(*(s32 *) M2C_FIELD(menuState, s32 **, 8)[D_800E1F70]);
+                    clearHallOfFameEntryFlag(*(s32 *) M2C_FIELD(menuState, s32 **, 8)[D_800E1F70]);
                 } else {
-                    func_800A4644(*(s32 *) M2C_FIELD(menuState, s32 **, 8)[D_800E1F70]);
+                    setHallOfFameEntryFlag(*(s32 *) M2C_FIELD(menuState, s32 **, 8)[D_800E1F70]);
                 }
             }
             if (((getHallOfFamePage(M2C_FIELD(menuState, s8 *, 1)) >= 3) && ((s32) D_800E1F70 >= 4)) || ((getHallOfFamePage(M2C_FIELD(menuState, s8 *, 1)) < 3) && ((s32) D_800E1F70 >= 3))) {

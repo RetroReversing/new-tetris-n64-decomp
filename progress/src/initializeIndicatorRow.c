@@ -1,4 +1,4 @@
-void func_80073178(void *, u8, u8);
+void setLandfillCellValue(void *, u8, u8);
 
 /**
  * Writes the supplied value into each of four row entries and stores it at the start of the row.
@@ -9,7 +9,7 @@ void initializeIndicatorRow(u8 *row, u8 value) {
     column = 0;
     if (0 < 4) {
         while (column < 4) {
-            func_80073178(row, column, value);
+            setLandfillCellValue(row, column, value);
             column += 1;
         }
     }

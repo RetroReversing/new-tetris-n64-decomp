@@ -1,4 +1,4 @@
-void func_80052D5C(void *arg0);
+void initializeBoardRowPieceEffect(void *arg0);
 void resetPieceTrail(void *arg0);
 void calculatePieceMotionStep(void *arg0, void *arg1, s32 arg2);
 void updateBoardRowPieceHeight(void *arg0, u8 arg1, s32 arg2);
@@ -39,7 +39,7 @@ void updateBoardRowPieceEffects(void *rowEffect) {
         }
     }
     if (*(s32 *)((s8 *)rowEffect + 4) < -4) {
-        func_80052D5C(rowEffect);
+        initializeBoardRowPieceEffect(rowEffect);
     } else {
         *(s32 *)((s8 *)rowEffect + 4) = *(s32 *)((s8 *)rowEffect + 4) - 1;
     }

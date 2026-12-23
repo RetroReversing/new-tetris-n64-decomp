@@ -1,7 +1,7 @@
 extern u8 gWonderImageBuffer[];
 extern u8 *D_8011EF10;
 extern u8 D_8011EF21;
-extern u8 *D_8011F220;
+extern u8 *gameSessionStatus;
 extern u8 *D_8011F230;
 extern u8 *gPieceTransformMatrix;
 extern u8 *gCurrentFallingPiece;
@@ -30,7 +30,7 @@ void selectPlayerGameState(u8 playerIndex) {
     D_8011FCB0 = gameStateBase + 0x80;
     playerLandfillRenderStates = gameStateBase + 0xE0E8;
     D_8011FC80 = *(s32 *)(D_8011F230 + 0x674C);
-    D_8011F220 = D_8011F230 + 8;
+    gameSessionStatus = D_8011F230 + 8;
     gCurrentTrail = D_8011F230 + 0x7D0;
     g_gameState = D_8011F230 + 0x54;
     gWonderPieceState = D_8011F230 + 0x44C;

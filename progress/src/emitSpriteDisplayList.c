@@ -9,7 +9,7 @@ M2C_UNK emitTexturedQuadDisplayList(void *, void *);
 extern u8 *gDisplayListHead;
 extern M2C_UNK D_8011FC18;
 extern M2C_UNK (*D_8011FC4C)(s32);
-extern u8 D_8011FC52;
+extern u8 trailSystemMode;
 extern u8 gPreviousTextureTileIndex;
 
 typedef struct { unsigned char pad_0[1]; unsigned char field_1; unsigned char pad_2[2]; short field_4; short field_6; short field_8; short field_A; short field_C; short field_E; unsigned char pad_10[12]; unsigned char field_1C; unsigned char pad_1D[4]; unsigned char field_21; } __repair_record_arg0;
@@ -32,11 +32,11 @@ void emitSpriteDisplayList(u8 *sprite, s16 *displayMode) {
 
     spriteOpacity = ((__repair_record_arg0*)sprite)->field_21;
     if (((__repair_record_arg0*)sprite)->field_1C == 0xFF) {
-        combinedOpacity = D_8011FC52;
-    } else if (D_8011FC52 == 0xFF) {
+        combinedOpacity = trailSystemMode;
+    } else if (trailSystemMode == 0xFF) {
         combinedOpacity = ((__repair_record_arg0*)sprite)->field_1C;
     } else {
-        combinedOpacity = (u32)(((__repair_record_arg0*)sprite)->field_1C * D_8011FC52) >> 8;
+        combinedOpacity = (u32)(((__repair_record_arg0*)sprite)->field_1C * trailSystemMode) >> 8;
     }
     if (combinedOpacity != 0) {
         D_8011FC4C((s32)displayMode);

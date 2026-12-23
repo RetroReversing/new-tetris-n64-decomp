@@ -16,6 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 getRecordFlags(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8) | M2C_FIELD(arg0, s32 *, 4);
+/**
+ * Combines the two record flag fields at offsets 4 and 8 with a bitwise OR. Callers use the result
+ * when checking player record eligibility and drawing record indicators.
+ */
+s32 getRecordFlags(void *record) {
+    return M2C_FIELD(record, s32 *, 8) | M2C_FIELD(record, s32 *, 4);
 }

@@ -667,7 +667,7 @@ typedef struct {
 
 s32 applyPendingVideoMode();
 s32 setVideoModeConfigActive();
-s32 func_80061124();
+s32 selectHighResolutionVideoMode();
 s32 copyVideoModeSettings();
 s32 initializeBackdropScene();
 s32 configureVideoHeapBounds();
@@ -714,7 +714,7 @@ void initializeVideoOutput(void) {
     initializeScrollerAssetEntries(D_A8190, D_ADAE0);
     initializeBackdropScene(1);
     debugPrint(D_800DC078);
-    func_80061124();
+    selectHighResolutionVideoMode();
     setVideoModeParameters(*(S_Copy80 *)D_800DA6F0);
     D_800CFD50 = 0x190;
     D_800CFD54 = 0x12C;

@@ -4,7 +4,7 @@ typedef struct
 } U4;
 extern u32 reportAssertionFailure(s32 *, s32 *, s32);
 extern void *initializeFallingPieceVerticalExtent(void *);
-extern void *func_80053670(s32);
+extern void *setGameSessionStatus(s32);
 extern void *initializeGameSessionSettings(void *, void *, void *, void *);
 extern void *applyGarbageInsertMode(void *, void *);
 extern void *scaleSessionPosition(void *, void *);
@@ -88,5 +88,5 @@ void setupGameSession(u8 *gameSession, void *gameSettings)
     break;
   }
   *((s32 *) (((s8 *) gameSession) + 0x6818)) = 0;
-  func_80053670(1);
+  setGameSessionStatus(1);
 }

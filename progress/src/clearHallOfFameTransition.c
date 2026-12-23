@@ -16,6 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void clearHallOfFameTransition(void *arg0) {
-    M2C_FIELD(arg0, u8 *, 0x20) = (u8) (M2C_FIELD(arg0, u8 *, 0x20) & ~1);
+/**
+ * Clears the transition flag in the hall of fame screen state.
+ */
+void clearHallOfFameTransition(void *hallOfFameState) {
+    M2C_FIELD(hallOfFameState, u8 *, 0x20) = (u8) (M2C_FIELD(hallOfFameState, u8 *, 0x20) & ~1);
 }

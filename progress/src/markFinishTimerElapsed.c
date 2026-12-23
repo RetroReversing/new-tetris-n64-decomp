@@ -16,7 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void markFinishTimerElapsed(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0) = 4;
-    M2C_FIELD(arg0, s8 *, 1) = 1;
+/**
+ * Marks a finish timer as elapsed by setting its state and elapsed flag.
+ */
+void markFinishTimerElapsed(void *finishTimer) {
+    M2C_FIELD(finishTimer, s8 *, 0) = 4;
+    M2C_FIELD(finishTimer, s8 *, 1) = 1;
 }

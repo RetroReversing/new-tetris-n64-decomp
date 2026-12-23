@@ -1,7 +1,7 @@
 extern u8 *gMultisquareTrailVertices;
 s32 renderScaledPieceAnimation(void *, u8);
 void setTrailPieceCount(u16);
-void func_80070D30(u8);
+void setTrailSystemMode(u8);
 
 /**
  * Draws the four next piece trail meshes using each preview's shared color, then restores the render
@@ -18,5 +18,5 @@ void renderNextPieceTrails(void) {
         }
     }
     setTrailPieceCount(0x100);
-    func_80070D30(0xFF);
+    setTrailSystemMode(0xFF);
 }

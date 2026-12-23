@@ -23,7 +23,7 @@ extern s16 pieceRenderDataInitialized;
 extern u8 wonderSceneReady;
 extern char D_800D2D80[];
 extern s32 pieceMoveSfxBankParameters[];
-extern u8 D_800D3CF0;
+extern u8 eepromOperationState;
 extern s32 D_800D3D20;
 extern u8 D_800D3D34;
 extern u8 D_800D3D94;
@@ -36,7 +36,7 @@ extern char D_800DFC4C[];
 extern u8 D_801109F0;
 extern char gWonderImageBuffer[];
 extern u8 D_8011EAED;
-extern u8 D_8011EEEC;
+extern u8 gControllerStatusByte;
 extern char aiPlacementTextBuffers[];
 extern s32 D_8011EF54[][46];
 extern void *D_801291F4;
@@ -55,7 +55,7 @@ void updateGameFlowAndControllers(void)
   void *sp34;
   
   register s8 *base = gWonderImageBuffer;
-  if (D_800D3CF0 == 1)
+  if (eepromOperationState == 1)
   {
     waitForAssetTransfers();
     unloadWonderViewerMenuAssets();
@@ -75,11 +75,11 @@ void updateGameFlowAndControllers(void)
     {
       D_800D3D20 = 0;
     }
-    D_800D3CF0 = 0;
+    eepromOperationState = 0;
     waitForAssetTransfers();
     return;
   }
-  if (D_800D3CF0 == 3)
+  if (eepromOperationState == 3)
   {
     waitForAssetTransfers();
     unloadWonderViewerMenuAssets();
@@ -88,7 +88,7 @@ void updateGameFlowAndControllers(void)
       s32 sp30;
       wonderSceneReady = 0xC;
       D_8011EAED = 0;
-      D_8011EEEC = 0;
+      gControllerStatusByte = 0;
       if (gWonderViewerAssets >= 7)
       {
         STOREB(chooseRandomPieceVariant(0, 7));
@@ -103,7 +103,7 @@ void updateGameFlowAndControllers(void)
       initializeAiPlayer(1, 0, 6);
       pieceRenderDataInitialized = 1;
       initializeGameSession(1, D_800D3D98);
-      D_800D3CF0 = 0;
+      eepromOperationState = 0;
       return;
     }
     wonderSceneReady = 3;
@@ -111,7 +111,7 @@ void updateGameFlowAndControllers(void)
     wonderAssetLoadComplete = 1;
     return;
   }
-  if (D_800D3CF0 == 2)
+  if (eepromOperationState == 2)
   {
     if (D_800D3D9C == 5)
     {
@@ -124,26 +124,26 @@ void updateGameFlowAndControllers(void)
       initializeHallOfFameAnimation(D_800CF830);
       D_801109F0 = 4;
       wonderSceneReady = 7;
-      D_800D3CF0 = 0;
+      eepromOperationState = 0;
     }
   }
   else
   {
-    if (D_800D3CF0 == 4)
+    if (eepromOperationState == 4)
     {
       waitForAssetTransfers();
       unloadWonderViewerMenuAssets();
       wonderSceneReady = 0xD;
       initializeBackdropScene(1);
-      D_800D3CF0 = 0;
+      eepromOperationState = 0;
       return;
     }
-    if (D_800D3CF0 == 5)
+    if (eepromOperationState == 5)
     {
       waitForAssetTransfers();
       unloadWonderViewerMenuAssets();
       wonderSceneReady = 0x10;
-      D_800D3CF0 = 0;
+      eepromOperationState = 0;
       return;
     }
     if (((void *) D_800D5D48) == D_801291F4)

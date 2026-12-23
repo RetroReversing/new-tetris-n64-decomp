@@ -16,8 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void resetPieceAnimationRecord(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 4) = 0;
-    M2C_FIELD(arg0, s8 *, 5) = 0;
-    M2C_FIELD(arg0, s32 *, 0) = 0;
+/**
+ * Clears the record's two byte-sized state fields and its 32-bit value. The piece animation reset
+ * routine uses this to return one record to its initial state.
+ */
+void resetPieceAnimationRecord(void *animationRecord) {
+    M2C_FIELD(animationRecord, s8 *, 4) = 0;
+    M2C_FIELD(animationRecord, s8 *, 5) = 0;
+    M2C_FIELD(animationRecord, s32 *, 0) = 0;
 }

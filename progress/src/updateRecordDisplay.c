@@ -49,7 +49,7 @@ s32 getMenuTextWidth(s32 *, void *); /* matched callee */
 u8 getWonderRankFromRate(void *); /* matched callee */
 void * findPlayerRecordEntry(void *, void *); /* matched callee */
 s32 recordEntryMatchesValues(void *, u8, u8); /* matched callee */
-void func_8007B420(void *); /* matched callee */
+void preserveRecordArgumentHome(void *); /* matched callee */
 void * allocateScrollerAssetBuffer(s32); /* matched callee */
 void freeHeapBlock(void *); /* matched callee */
 M2C_UNK bzero(void *, M2C_UNK);                     /* extern */
@@ -73,7 +73,7 @@ extern s32 D_800D0150;
 extern u8 D_800D0154;
 extern u8 D_800D0158;
 extern M2C_UNK D_800D2D98;
-extern s8 D_800D3CF0;
+extern s8 eepromOperationState;
 extern M2C_UNK D_800D5808;
 extern M2C_UNK D_800D5850;
 extern M2C_UNK D_800D5CE8;
@@ -179,7 +179,7 @@ void updateRecordDisplay(void) {
                     D_801109F0 = 5;
                 }
                 waitForAssetTransfers();
-                D_800D3CF0 = 0;
+                eepromOperationState = 0;
                 wonderSceneReady = 7;
                 initializeHallOfFameAnimation(D_800CF830);
                 return;
@@ -239,7 +239,7 @@ void updateRecordDisplay(void) {
                         err = submitNameEntryCommand(&D_8010DE40, file, 0x20, 0, mem, D_800D0154);
                         if (recordEntryMatchesValues(mem, g->pak[D_800D0154]->x9, g->pak[D_800D0154]->xA)) {
                             bzero(mem, 0x80);
-                            func_8007B420(g->pak[D_800D0154]);
+                            preserveRecordArgumentHome(g->pak[D_800D0154]);
                             writeSaveRecord(g->pak[D_800D0154], mem, 0);
                             err = sendMessageAndWait(&D_8010DE40, file, 0x80, 0, mem, D_800D0154);
                             if ((err >> 4) & 0xF) {

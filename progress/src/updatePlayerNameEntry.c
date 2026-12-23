@@ -37,7 +37,7 @@ MenuNode *createWonderSceneObject();
 s32 recordEntryMatchesValues();
 MenuNode *releaseAllocationBlock();
 void writeSaveRecord();
-void func_8007B420();
+void preserveRecordArgumentHome();
 void generatePlayerProfile();
 void initializeOrRestoreSaveRecord();
 void updateWonderBackdropDisplay();
@@ -61,7 +61,7 @@ extern u8 D_800D2D8B;
 extern u8 D_800D2DA3;
 extern MenuNode D_800D2DC8;
 extern s32 wonderPauseMenuSoundBank;
-extern u8 D_800D3CF0;
+extern u8 eepromOperationState;
 extern s32 controllerInputState[];
 extern s32 controllerInputPreviousState[];
 extern u8 *D_800D3D48[];
@@ -137,7 +137,7 @@ void updatePlayerNameEntry(MenuName *name, MenuState *state, s32 arg2, f32 arg3)
                                 freeHeapBlock(entry);
                                 freeHeapBlock(save);
                             } else {
-                                func_8007B420(save);
+                                preserveRecordArgumentHome(save);
                             }
                         }
                     }
@@ -1191,7 +1191,7 @@ void updatePlayerNameEntry(MenuName *name, MenuState *state, s32 arg2, f32 arg3)
                                             }
                                             number = status;
                                             bzero(buf, 0x80);
-                                            func_8007B420(name->node->save);
+                                            preserveRecordArgumentHome(name->node->save);
                                             writeSaveRecord(name->node->save, buf, 0);
                                             status = sendMessageAndWait(&D_8010DE40, number, 0x80, 0, buf, name->color);
                                             if ((status >> 4) & 0xF) {
@@ -1599,7 +1599,7 @@ void updatePlayerNameEntry(MenuName *name, MenuState *state, s32 arg2, f32 arg3)
                                         playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 1);
                                         playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 4);
                                         playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 2);
-                                        D_800D3CF0 = 4;
+                                        eepromOperationState = 4;
                                     }
                                     guest = 1;
                                 }

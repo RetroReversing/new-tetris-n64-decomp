@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80073178(s32, u8, u8);                 /* extern */
+M2C_UNK setLandfillCellValue(s32, u8, u8);                 /* extern */
 
 /**
  * Writes a cell type and flags into one column of the player landfill render row selected by the row
  * pointer.
  */
 void setLandfillRenderCell(s32 *renderRows, u8 column, u8 cellType, u8 cellFlags) {
-    func_80073178(*renderRows + (column * 0xC), cellType, cellFlags);
+    setLandfillCellValue(*renderRows + (column * 0xC), cellType, cellFlags);
 }

@@ -14,9 +14,9 @@ s32 getHallOfFamePage(s8);
 void configureHallOfFamePageLayout(s8, s32);
 void initializeOptionalDisplayTransforms(void *, s32);
 void clearHallOfFameTransition(void *);
-void func_800A4620(s32 *);
-void func_800A4644(s32 *);
-void func_800A4654(s32);
+void enableHallOfFameDisplayFlag(s32 *);
+void setHallOfFameEntryFlag(s32 *);
+void clearHallOfFameEntryFlag(s32);
 
 /**
  * Initializes the Hall of Fame screen for the selected page, setting up each page object and clearing
@@ -35,12 +35,12 @@ void initializeHallOfFameScreen(S_func_80043C7C_arg0 *screen) {
     while (screen->unk_08[objectIndex] != 0) {
         initializeOptionalDisplayTransforms(screen->unk_08[objectIndex], 1);
         if (objectIndex != 0) {
-            func_800A4620(*(s32 **)screen->unk_08[objectIndex]);
+            enableHallOfFameDisplayFlag(*(s32 **)screen->unk_08[objectIndex]);
         }
         if (objectIndex == 1) {
-            func_800A4654(*(s32 *)screen->unk_08[objectIndex]);
+            clearHallOfFameEntryFlag(*(s32 *)screen->unk_08[objectIndex]);
         } else {
-            func_800A4644(*(s32 **)screen->unk_08[objectIndex]);
+            setHallOfFameEntryFlag(*(s32 **)screen->unk_08[objectIndex]);
         }
         if (objectIndex == 2) {
             ((u8 *)screen->unk_08[objectIndex])[0x20] |= 4;

@@ -4,7 +4,7 @@ extern u8 D_800D2D8B;
 extern u8 D_800D2DA3;
 extern s16 pieceRenderDataInitialized;
 extern s16 D_800D2E1C;
-extern s8 D_800D3CF0;
+extern s8 eepromOperationState;
 extern u8 D_800D5688;
 extern u8 D_800D57A0;
 extern s32 gDisplayListHead;
@@ -12,7 +12,7 @@ extern u8 gWonderImageBuffer[];
 extern s8 D_8011EAED;
 extern u8 D_8011EB45[];
 extern u8 D_8011EB46[];
-extern u8 D_8011EEEC;
+extern u8 gControllerStatusByte;
 
 s32 initializeAiPlayer(s32, u8, s32);
 s32 appendWonderHallBackgroundCommands(s32, s32);
@@ -53,14 +53,14 @@ void startNewGameFromNameEntry(void *nameEntryState) {
             D_8011EAED = 0;
         }
         releaseUnusedPlayerAllocations(&D_800D2D80);
-        D_800D3CF0 = 1;
+        eepromOperationState = 1;
         gDisplayListHead = appendWonderHallBackgroundCommands(gDisplayListHead, 0);
         gDisplayListHead = appendWonderHallBackgroundCommands(gDisplayListHead, 1);
         ((u8 *)nameEntryState)[0x5D] = 0xFE;
         *((u32 **)((u8 *)nameEntryState + 8)) = (u32 *)&D_800D2D80;
         D_800D2DA3 = 0xF;
         D_800D2D8B = 0xE;
-        D_8011EEEC = D_800D5688;
+        gControllerStatusByte = D_800D5688;
         ((u8 *)nameEntryState)[0x61] = 0;
     }
 }

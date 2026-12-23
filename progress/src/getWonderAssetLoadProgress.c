@@ -16,6 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 getWonderAssetLoadProgress(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 3848) | M2C_FIELD(arg0, s32 *, 3844);
+/**
+ * Combines two asset loader progress flags into the status value used by save records, ranks, and the
+ * Wonder viewer.
+ */
+s32 getWonderAssetLoadProgress(void *assetLoader) {
+    return M2C_FIELD(assetLoader, s32 *, 3848) | M2C_FIELD(assetLoader, s32 *, 3844);
 }

@@ -20,7 +20,7 @@ M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK initializeVersusMenu(M2C_UNK);                     /* extern */
 M2C_UNK freeVersusWonderSceneAllocation(s32);                         /* extern */
 extern s8 wonderSceneReady;
-extern s8 D_800D3CF0;
+extern s8 eepromOperationState;
 extern s32 D_8011FEA8;
 
 /**
@@ -30,7 +30,7 @@ extern s32 D_8011FEA8;
 void initializeVersusWonderScene(void) {
     waitForAssetTransfers();
     freeVersusWonderSceneAllocation(D_8011FEA8);
-    D_800D3CF0 = 0;
+    eepromOperationState = 0;
     initializeVersusMenu(0);
     wonderSceneReady = 4;
 }

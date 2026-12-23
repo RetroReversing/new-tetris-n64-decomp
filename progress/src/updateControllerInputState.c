@@ -6,7 +6,7 @@ s32 submitControllerPakCommand(s32 *, s32);
 s32 initializeControllerTask(s32 *, s32, s32);
 s32 sendControllerRequestAndWait(s32 *, s32);
 s32 setWonderVideoBuffer(s32);
-s32 func_80061124();
+s32 selectHighResolutionVideoMode();
 s32 clearWonderImageBuffers(s32, s32);
 s32 loadWonderSceneAssets(s32, s32 *, s32);
 s32 waitForGraphicsTaskCompletion(s32 *);
@@ -56,7 +56,7 @@ void updateControllerInputState(void)
   {
     if (!(D_801101A0 & 1))
     {
-      func_80061124();
+      selectHighResolutionVideoMode();
       setWonderVideoBuffer(1);
       loadWonderSceneAssets(8, &gWonderBackdropState, 1);
       waitForGraphicsTaskCompletion(&gWonderBackdropState);
