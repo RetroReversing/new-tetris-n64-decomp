@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798002825.571542,
- "revision": 14224,
+ "saved_at": 1798002842.496521,
+ "revision": 14228,
  "title": "NEW TETRIS",
  "platform": "n64",
  "game": {
@@ -2680,8 +2680,7 @@
     "-non_shared",
     "-Xcpluscomm",
     "-Wab,-r4300_mul"
-   ],
-   "timeout": 20
+   ]
   },
   "487816:2148208392": {
    "vram": 2148208392,
@@ -5061,10 +5060,10 @@
    "matched_by": "permuter",
    "readable": true
   },
-  "func_8004370C": {
+  "markAiPlacementForTrail": {
    "vram": 2147759884,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "updateWonderMenuSelection": {
    "vram": 2147759980,
@@ -5221,17 +5220,15 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
   },
-  "func_80046798": {
+  "releaseHallOfFamePageHandle": {
    "vram": 2147772312,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80046798.c"
+   "readable": true
   },
   "func_800467F8": {
    "vram": 2147772408,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800467F8.c"
+   "readable": false
   },
   "initializePlayerStatusPanel": {
    "vram": 2147772480,
@@ -5815,8 +5812,7 @@
   "func_800535A0": {
    "vram": 2147825056,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800535A0.c"
+   "readable": false
   },
   "resetPauseMenuControllerState": {
    "vram": 2147825080,
@@ -6635,11 +6631,10 @@
    "matched_by": "manual-3d2e0428f8694f5e",
    "readable": true
   },
-  "func_80066464": {
+  "setPieceCellState": {
    "vram": 2147902564,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false,
-   "build": "src/main/func_80066464.c"
+   "readable": false
   },
   "func_800664C0": {
    "vram": 2147902656,
@@ -6881,11 +6876,10 @@
    "readable": false,
    "build": "src/main/func_800688E0.c"
   },
-  "func_80068904": {
+  "updateNextPieceAnimation": {
    "vram": 2147911940,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80068904.c"
+   "readable": false
   },
   "renderNextPieceTrails": {
    "vram": 2147912000,
@@ -12054,14 +12048,14 @@
   "func_80041DD0": "local_source_12884901959",
   "func_800427B8": "local_source_12884901970",
   "func_80042B3C": "local_source_12884901972",
-  "func_8004370C": "local_source_12884901975",
+  "markAiPlacementForTrail": "local_source_12884901975",
   "func_80044424": "local_source_12884901984",
   "func_80044464": "local_source_12884901985",
   "func_800445DC": "local_source_12884901987",
   "initializeScrollerDisplay": "local_source_12884901988",
   "advanceMenuFadeAmount": "local_source_12884901989",
   "getHallOfFamePage": "local_source_12884902000",
-  "func_80046798": "local_source_12884902006",
+  "releaseHallOfFamePageHandle": "local_source_12884902006",
   "func_800467F8": "local_source_12884902007",
   "resizeScrollerPlayerBuffers": "local_source_12884902024",
   "resizeScrollerDisplayBuffers": "local_source_12884902025",
@@ -12157,7 +12151,7 @@
   "renderActivePlayerPiece": "local_source_12884902306",
   "initializeFallingPieceDisplayState": "local_source_12884902309",
   "updateWonderObjectMotion": "local_source_12884902315",
-  "func_80068904": "local_source_12884902319",
+  "updateNextPieceAnimation": "local_source_12884902319",
   "resetWonderHallEffectPieces": "local_source_12884902328",
   "updatePieceMoveSoundTimer": "local_source_12884902331",
   "func_80069E2C": "local_source_12884902344",
@@ -13030,7 +13024,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004370C",
+   "name": "markAiPlacementForTrail",
    "vram": 2147759884,
    "size": 96,
    "status": "open"
@@ -13216,7 +13210,7 @@
    "status": "open"
   },
   {
-   "name": "func_80046798",
+   "name": "releaseHallOfFamePageHandle",
    "vram": 2147772312,
    "size": 96,
    "status": "open"
@@ -14818,7 +14812,7 @@
    "status": "open"
   },
   {
-   "name": "func_80066464",
+   "name": "setPieceCellState",
    "vram": 2147902564,
    "size": 92,
    "status": "open"
@@ -15094,7 +15088,7 @@
    "status": "open"
   },
   {
-   "name": "func_80068904",
+   "name": "updateNextPieceAnimation",
    "vram": 2147911940,
    "size": 60,
    "status": "open"
@@ -22470,6 +22464,12 @@
    "kind": "func"
   },
   {
+   "name": "markAiPlacementForTrail",
+   "address": 2147759884,
+   "size": 96,
+   "kind": "func"
+  },
+  {
    "name": "updateWonderMenuSelection",
    "address": 2147759980,
    "size": 152,
@@ -22617,6 +22617,12 @@
    "name": "setupHallOfFameEntry",
    "address": 2147771920,
    "size": 392,
+   "kind": "func"
+  },
+  {
+   "name": "releaseHallOfFamePageHandle",
+   "address": 2147772312,
+   "size": 96,
    "kind": "func"
   },
   {
@@ -23718,6 +23724,12 @@
    "kind": "func"
   },
   {
+   "name": "setPieceCellState",
+   "address": 2147902564,
+   "size": 92,
+   "kind": "func"
+  },
+  {
    "name": "initializeGamePiecePair",
    "address": 2147902744,
    "size": 400,
@@ -23895,6 +23907,12 @@
    "name": "updateWonderTrailPieces",
    "address": 2147911740,
    "size": 164,
+   "kind": "func"
+  },
+  {
+   "name": "updateNextPieceAnimation",
+   "address": 2147911940,
+   "size": 60,
    "kind": "func"
   },
   {
@@ -29088,6 +29106,12 @@
    "kind": "bss"
   },
   {
+   "name": "gAiPlacementTargetText",
+   "address": 2148659728,
+   "size": 16,
+   "kind": "bss"
+  },
+  {
    "name": "randomGeneratorState",
    "address": 2148661872,
    "size": 16,
@@ -34049,7 +34073,7 @@
   },
   {
    "address": 2148658992,
-   "type": "char[]",
+   "type": "s8[]",
    "source": "match"
   },
   {

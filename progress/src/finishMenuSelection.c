@@ -1,7 +1,7 @@
 typedef s32 M2C_UNK;
 extern void initializeHallOfFameAnimation(s8);
 extern s32 func_8004624C(s8);
-extern M2C_UNK func_80046798(void *);
+extern M2C_UNK releaseHallOfFamePageHandle(void *);
 extern void waitForAssetTransfers(void);
 extern void resetPauseMenuState(u8 *);
 extern M2C_UNK func_800572F8(void *);
@@ -37,7 +37,7 @@ void finishMenuSelection(void) {
     register u8 menuMode;
 
     menuState = gWonderViewerState;
-    func_80046798(menuState);
+    releaseHallOfFamePageHandle(menuState);
     func_800773D0(menuState + 0xE8);
     func_800773D0(menuState + 0x160);
     func_800572F8(menuState + 0xD4);

@@ -50,7 +50,7 @@ extern char D_800DCCD0[];
 extern char D_800DCCD8[];
 extern u8 D_80110A00[];
 extern u8 numberOfActivePlayers;
-extern u8 *D_8011F210;
+extern u8 *gAiPlacementTargetText;
 extern s32 *D_8011FCF0;
 
 struct __rows_base_4 { char pad[0xe12c]; struct { s32 m0; } e[1]; };
@@ -126,12 +126,12 @@ void initializeGameSession(u8 playerCount, s32 handicapValues) {
         (((struct __rows_base_4 *)gameState)->e[setupPlayerIndex].m0) = allocateScrollerAssetBuffer(0x6848);
         selectPlayerGameState(setupPlayerIndex);
         func_8005061C(setupPlayerIndex);
-        commandBuffer = (s32) (D_8011F210 + 0x28);
+        commandBuffer = (s32) (gAiPlacementTargetText + 0x28);
         func_80060AD4(commandBuffer);
         initializeSelectedPieceStates(commandBuffer, 0xF00, 8, 4);
         initializeSelectedPieceStates(commandBuffer, 0xC000, 0x10, 0x10);
-        M2C_FIELD(D_8011F210, s32 *, 0x24) = 0;
-        M2C_FIELD(D_8011F210, s32 *, 0x20) = (s32) M2C_FIELD(D_8011F210, s32 *, 0x24);
+        M2C_FIELD(gAiPlacementTargetText, s32 *, 0x24) = 0;
+        M2C_FIELD(gAiPlacementTargetText, s32 *, 0x20) = (s32) M2C_FIELD(gAiPlacementTargetText, s32 *, 0x24);
         params.sp5D = *(u8 *)(handicapValues + setupPlayerIndex);
         setupGameSession((((struct __rows_base_4 *)gameState)->e[setupPlayerIndex].m0), &params.sp54);
     }

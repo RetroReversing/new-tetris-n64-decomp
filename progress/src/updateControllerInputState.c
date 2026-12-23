@@ -25,7 +25,7 @@ extern u16 D_801103EE;
 extern s32 D_80110584;
 extern s32 D_80110588;
 extern s32 D_8011EF54;
-extern u8 *D_8011F210;
+extern u8 *gAiPlacementTargetText;
 extern s32 gWonderBackdropState;
 /**
  * Updates controller input state and handles button events, including transitions into and out of
@@ -41,17 +41,17 @@ void updateControllerInputState(void)
     D_800CFE54 = 0;
     return;
   }
-  if (readControllerSample(D_8011F210 + 4) != 0)
+  if (readControllerSample(gAiPlacementTargetText + 4) != 0)
   {
     do
     {
-      updateControllerInput(D_8011F210 + 4);
+      updateControllerInput(gAiPlacementTargetText + 4);
     }
-    while (readControllerSample(D_8011F210 + 4) != 0);
+    while (readControllerSample(gAiPlacementTargetText + 4) != 0);
   }
-  *((s32 **) (((char *) D_8011F210) + 0x1C)) = (s32 *) (*((s32 **) (((char *) D_8011F210) + 0x18)));
-  *((s32 *) (((char *) D_8011F210) + 0x24)) = (s32) ((*(*((s32 **) (((char *) D_8011F210) + 0x1C)))) & ((*((s32 *) (((char *) D_8011F210) + 0x20))) ^ (-1)));
-  *((s32 *) (((char *) D_8011F210) + 0x20)) = (s32) (*(*((s32 **) (((char *) D_8011F210) + 0x1C))));
+  *((s32 **) (((char *) gAiPlacementTargetText) + 0x1C)) = (s32 *) (*((s32 **) (((char *) gAiPlacementTargetText) + 0x18)));
+  *((s32 *) (((char *) gAiPlacementTargetText) + 0x24)) = (s32) ((*(*((s32 **) (((char *) gAiPlacementTargetText) + 0x1C)))) & ((*((s32 *) (((char *) gAiPlacementTargetText) + 0x20))) ^ (-1)));
+  *((s32 *) (((char *) gAiPlacementTargetText) + 0x20)) = (s32) (*(*((s32 **) (((char *) gAiPlacementTargetText) + 0x1C))));
   if (D_800CFE54 != 0)
   {
     if (!(D_801101A0 & 1))
@@ -66,9 +66,9 @@ void updateControllerInputState(void)
       setWonderVideoBuffer(0);
       return;
     }
-    if (D_800CFE5C & (1 << ((Rec_D_8011F210 *) D_8011F210)->m0))
+    if (D_800CFE5C & (1 << ((Rec_D_8011F210 *) gAiPlacementTargetText)->m0))
     {
-      D_80110584 = ((Rec_D_8011F210 *) D_8011F210)->m0;
+      D_80110584 = ((Rec_D_8011F210 *) gAiPlacementTargetText)->m0;
       D_80110588 = func_8003B654(&D_8010DE40, D_80110584);
       D_800CFE5C = D_800CFE5C & (~(1 << D_80110584));
       if (!((long) ((u8)D_800CFE5C)))
@@ -123,7 +123,7 @@ void updateControllerInputState(void)
           if (!((*((s32 *) (((s8 *) (&D_8011EF54)) + (D_80110584 * 0xB8)))) & 0x4000))
         {
           D_800CFE58 = 1;
-          D_80110584 = (s32) (*((s16 *) (((char *) D_8011F210) + 0)));
+          D_80110584 = (s32) (*((s16 *) (((char *) gAiPlacementTargetText) + 0)));
           if (gVideoModeSelection == 0)
           {
             wonderSceneReady = 0xF;

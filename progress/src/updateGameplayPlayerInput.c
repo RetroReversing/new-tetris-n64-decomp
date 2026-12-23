@@ -23,7 +23,7 @@ M2C_UNK playPieceMoveSound(M2C_UNK *, M2C_UNK *, M2C_UNK);
 extern M2C_UNK pieceMoveAudioParameters;
 extern u8 numberOfActivePlayers;
 extern u8 D_8011EF21;
-extern u8 *D_8011F210;
+extern u8 *gAiPlacementTargetText;
 extern u8 *D_8011F230;
 extern void *playerLandfillRenderStates;
 extern M2C_UNK pieceAudioState;
@@ -40,7 +40,7 @@ void updateGameplayPlayerInput(void) {
         M2C_FIELD(playerInput, u8 *, 4) = (u8) (M2C_FIELD(playerInput, u8 *, 4) - 1);
         return;
     }
-    controllerInput = D_8011F210 + 0x28;
+    controllerInput = gAiPlacementTargetText + 0x28;
     playerRuntime = playerInput + 0x830;
     playerIndex = D_8011EF21;
     if (M2C_FIELD(playerRuntime, u8 *, 0) == 1) {

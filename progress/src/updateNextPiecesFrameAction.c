@@ -1,7 +1,7 @@
-s32 func_8004370C();
-s32 func_80066464(s32);
+s32 markAiPlacementForTrail();
+s32 setPieceCellState(s32);
 s32 initializePieceVisuals(s32);
-s32 func_80068904();
+s32 updateNextPieceAnimation();
 s32 getQueuedPieceAndAdvancePreview();
 s32 reportGameError();
 extern s32 gFrameDelta;
@@ -19,7 +19,7 @@ void updateNextPiecesFrameAction(void *nextPieceState)
   {
     do
     {
-      func_80068904();
+      updateNextPieceAnimation();
       framesRemaining -= 1;
     }
     while (framesRemaining > 0);
@@ -34,8 +34,8 @@ void updateNextPiecesFrameAction(void *nextPieceState)
       *((s8 *) (((char *) nextPieceState) + 2)) = 0;
       trailState = getQueuedPieceAndAdvancePreview();
       initializePieceVisuals(trailState);
-      func_80066464(*((s32 *) (((char *) nextPieceState) + 4)));
-      func_8004370C();
+      setPieceCellState(*((s32 *) (((char *) nextPieceState) + 4)));
+      markAiPlacementForTrail();
       return;
     }
     reportGameError("Invalid return value", "NextPieces:Update, frameact.c");
