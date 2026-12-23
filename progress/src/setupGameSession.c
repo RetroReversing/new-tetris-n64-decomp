@@ -7,7 +7,7 @@ extern void *initializeFallingPieceVerticalExtent(void *);
 extern void *func_80053670(s32);
 extern void *initializeGameSessionSettings(void *, void *, void *, void *);
 extern void *applyGarbageInsertMode(void *, void *);
-extern void *func_8005FE68(void *, void *);
+extern void *scaleSessionPosition(void *, void *);
 extern void *initializePlayfieldGraphics(u8);
 extern void *initializeGamePiecePair(void *, s32 *, s32, s32, s32);
 extern void *initializeGameStateBuffers(void);
@@ -50,7 +50,7 @@ void setupGameSession(u8 *gameSession, void *gameSettings)
   initializeGameStateBuffers();
   applyGarbageInsertMode(gameSession, gameSettings);
   initializeFallingPieceVerticalExtent(gameSession + 0x6808);
-  func_8005FE68(&tileSize, gameSession + 0x6750);
+  scaleSessionPosition(&tileSize, gameSession + 0x6750);
   func_8006D2C0(gameSession + 0x6838, tileSize, ((s32) (*((u16 *) (((s8 *) gActiveTrail) + 2)))) >> 8);
   initializeGameSessionSettings(gameSession + 8, gameSession + 0x51F0, gameSession + 0x6840, gameSession + 0x6838);
   *((s32 *) (((s8 *) gameSession) + 0x674C)) = allocateLandfillRenderState();
