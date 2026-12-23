@@ -1,4 +1,8 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-void initializeScrollerAnimation(s32 arg0) {
+/**
+ * Initializes the animation state at the supplied address. The current routine is an empty stub that
+ * returns immediately.
+ */
+void initializeScrollerAnimation(s32 animationState) {
 
 }

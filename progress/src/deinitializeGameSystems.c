@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80052A90(s32); /* matched callee */
+void resetGameStateTail(s32); /* matched callee */
 void resetScrollerEntryHeader(s8 *); /* matched callee */
 void func_80053F48(s32); /* matched callee */
 void resetPieceAnimationState(s32); /* matched callee */
@@ -37,5 +37,5 @@ void deinitializeGameSystems(u8 *gameState) {
     func_80072E24(M2C_FIELD(gameState, M2C_UNK **, 0x674C));
     func_8006ADE4();
     func_80071470((s32) (gameState + 0x6690));
-    func_80052A90((s32) (gameState + 0x6808));
+    resetGameStateTail((s32) (gameState + 0x6808));
 }
