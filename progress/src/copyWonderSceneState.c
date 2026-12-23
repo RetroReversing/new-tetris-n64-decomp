@@ -17,6 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 typedef struct { s32 w[3]; } __repair_words3;
-void copyWonderSceneState(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, __repair_words3 *, 0x134) = *(__repair_words3 *) ((s8 *) arg1 + 0x0);
+/**
+ * Copies a three-word state block from the source into the wonder scene. Called by updateWonderScene.
+ */
+void copyWonderSceneState(void *scene, void *stateSource) {
+    M2C_FIELD(scene, __repair_words3 *, 0x134) = *(__repair_words3 *) ((s8 *) stateSource + 0x0);
 }
