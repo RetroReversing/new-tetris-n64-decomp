@@ -1,0 +1,43 @@
+void func_8008777C();
+void audioDebugPrint();
+void loadWonderImage();
+s32 getWonderImageLoadSize(s32, s32);
+void *allocateAssetBuffer(s32);
+void func_8007E328(void *);
+s32 func_8007E4A4(void);
+void func_80085F8C();
+void func_80087784();
+extern char D_5B9AB0[];
+extern char D_800DF204[], D_800DF228[], D_800DF264[], D_800DF274[], D_800DF2A4[], D_800DF2B4[], D_800DF2E4[];
+extern char gWonderBackdropState[];
+extern s16 D_80128DC0;
+extern s32 D_80128DDC;
+
+/**
+ * Loads the selected song into the Wonder audio state, releases the temporary buffer, and replaces the
+ * previous song buffer when one exists.
+ */
+void loadWonderSong(s32 songId, void *audioState) {
+    s32 assetBuffer;
+
+    D_80128DC0 = 0;
+    audioDebugPrint((s32)D_800DF204, songId, D_80128DDC);
+    assetBuffer = (s32)allocateAssetBuffer(getWonderImageLoadSize((s32)D_5B9AB0, songId));
+    audioDebugPrint((s32)D_800DF228, (s32)D_800DF264, getWonderImageLoadSize((s32)D_5B9AB0, songId), getWonderImageLoadSize((s32)D_5B9AB0, songId), assetBuffer, func_8007E4A4());
+    loadWonderImage((s32)D_5B9AB0, assetBuffer, songId);
+    func_80085F8C((s32)gWonderBackdropState, assetBuffer);
+    audioDebugPrint((s32)D_800DF274, (s32)D_800DF2A4, assetBuffer, func_8007E4A4());
+    func_8007E328((void *)assetBuffer);
+    if (*(s32 *)((char *)audioState + 0x444) != 0) {
+        audioDebugPrint((s32)D_800DF2B4, (s32)D_800DF2E4, *(s32 *)((char *)audioState + 0x444), func_8007E4A4());
+        func_8007E328((void *)*(s32 *)((char *)audioState + 0x444));
+        *(s32 *)((char *)audioState + 0x444) = 0;
+    }
+    *(s32 *)((char *)audioState + 0x444) = *(s32 *)((char *)audioState + 0x44C);
+    *(s16 *)((char *)audioState + 0x1580) = (s16)songId;
+    *(s16 *)((char *)audioState + 0x1582) = (s16)songId;
+    *(u8 *)((char *)audioState + 0x1584) = 1;
+    func_8008777C(audioState);
+    func_80087784(audioState);
+}
+

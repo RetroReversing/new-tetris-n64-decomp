@@ -41,7 +41,7 @@ s32 func_8003B8F4(u8 *, void *, u8); /* matched callee */
 void func_80045BDC(s8); /* matched callee */
 s32 func_80045FDC(void); /* matched callee */
 void waitForAssetTransfers(void); /* matched callee */
-void func_80055524(void); /* matched callee */
+void initializeWonderSceneAssets(void); /* matched callee */
 void func_80055704(void); /* matched callee */
 void beginDisplayListBatch(Gfx **); /* matched callee */
 void finishDisplayListBatch(Gfx **); /* matched callee */
@@ -142,7 +142,7 @@ void func_80055744(void) {
     }
     if (D_800D0140 != 0 && D_800D0144 == 0) {
         waitForAssetTransfers();
-        func_80055524();
+        initializeWonderSceneAssets();
         D_800D0140 = 0;
         D_800D0150 = 0;
         D_800D0154 = 0;

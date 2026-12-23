@@ -11,7 +11,7 @@ extern void *D_800CF7D0[];
 
 void waitForAssetTransfers(void);
 s32 getHallOfFamePage(s8);
-void func_800476F0(s8, s32);
+void configureHallOfFamePageLayout(s8, s32);
 void func_80076EC0(void *, s32);
 void clearHallOfFameTransition(void *);
 void func_800A4620(s32 *);
@@ -50,5 +50,5 @@ void initializeHallOfFameScreen(S_func_80043C7C_arg0 *screen) {
         objectIndex = (objectIndex + 1) & 0xFF;
     }
     page = (s8)getHallOfFamePage(screen->unk_01);
-    func_800476F0(page, 1);
+    configureHallOfFamePageLayout(page, 1);
 }

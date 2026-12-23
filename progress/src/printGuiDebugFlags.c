@@ -17,50 +17,54 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK audioDebugPrint(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_800E0360;
+extern M2C_UNK guiDebugFlagPrintTerminator;
 
-void func_8009D400(u16 arg0) {
-    if (arg0 & 1) {
+/**
+ * Prints the text label for each enabled GUI debug flag, then prints the shared trailing format
+ * string.
+ */
+void printGuiDebugFlags(u16 flags) {
+    if (flags & 1) {
         audioDebugPrint("GUI_TITLE ");
     }
-    if (arg0 & 2) {
+    if (flags & 2) {
         audioDebugPrint("GUI_PIC ");
     }
-    if (arg0 & 4) {
+    if (flags & 4) {
         audioDebugPrint("GUI_FUNC ");
     }
-    if (arg0 & 8) {
+    if (flags & 8) {
         audioDebugPrint("GUI_NULL ");
     }
-    if (arg0 & 0x10) {
+    if (flags & 0x10) {
         audioDebugPrint("GUI_MENU ");
     }
-    if (arg0 & 0x20) {
+    if (flags & 0x20) {
         audioDebugPrint("GUI_DIS ");
     }
-    if (arg0 & 0x40) {
+    if (flags & 0x40) {
         audioDebugPrint("GUI_CENTX ");
     }
-    if (arg0 & 0x80) {
+    if (flags & 0x80) {
         audioDebugPrint("GUI_CENTY ");
     }
-    if (arg0 & 0x100) {
+    if (flags & 0x100) {
         audioDebugPrint("GUI_NUM ");
     }
-    if (arg0 & 0x200) {
+    if (flags & 0x200) {
         audioDebugPrint("GUI_TEXTBOX ");
     }
-    if (arg0 & 0x400) {
+    if (flags & 0x400) {
         audioDebugPrint("GUI_TOGGLE ");
     }
-    if (arg0 & 0x800) {
+    if (flags & 0x800) {
         audioDebugPrint("GUI_WINDOW ");
     }
-    if (arg0 & 0x1000) {
+    if (flags & 0x1000) {
         audioDebugPrint("GUI_SLIDER ");
     }
-    if (arg0 & 0x8000) {
+    if (flags & 0x8000) {
         audioDebugPrint("GUI_QUIT ");
     }
-    audioDebugPrint(&D_800E0360);
+    audioDebugPrint(&guiDebugFlagPrintTerminator);
 }

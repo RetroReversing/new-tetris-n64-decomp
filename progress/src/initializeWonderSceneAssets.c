@@ -43,7 +43,11 @@ extern char D_80128FA0[];
 extern char D_801290D0[];
 extern s32 D_801291E4;
 
-void func_80055524(void) {
+/**
+ * Waits for pending transfers, resets the game state, then allocates and loads Wonder scene resources,
+ * textures, and palette maps.
+ */
+void initializeWonderSceneAssets(void) {
     waitForAssetTransfers();
     func_80084F80();
     deinitializeGame();

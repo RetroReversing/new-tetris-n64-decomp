@@ -1,5 +1,5 @@
 void bzero(void *, u16);
-void func_800749A0(s32, u8, u8);
+void initializeWonderParticle(s32, u8, u8);
 void func_80075218(void *, s16, s16);
 s32 allocateAssetBuffer(u16);
 
@@ -48,7 +48,7 @@ s32 func_8007523C(Dst *arg0, Src *arg1) {
     var_s1 = arg0->f08;
     if (var_s0 > 0) {
         do {
-            func_800749A0(var_s1, arg0->f14, arg0->f15);
+            initializeWonderParticle(var_s1, arg0->f14, arg0->f15);
             var_s0 -= 1;
             var_s1 += 0x14;
         } while (var_s0 > 0);

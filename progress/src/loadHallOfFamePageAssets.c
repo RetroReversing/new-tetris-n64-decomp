@@ -25,7 +25,7 @@ void func_80076EC0(void *, s32);
 void func_800A4654(s32);
 void func_800A678C(void *, void *);
 void *func_800A6A74(s32);
-void func_800476F0(s8, s32);
+void configureHallOfFamePageLayout(s8, s32);
 
 /** Loads each asset for the selected Hall of Fame page and applies page-specific display resources. */
 void loadHallOfFamePageAssets(S_func_80043ED8_arg0 *pageState) {
@@ -56,5 +56,5 @@ void loadHallOfFamePageAssets(S_func_80043ED8_arg0 *pageState) {
         assetIndex = (assetIndex + 1) & 0xFF;
     }
     finalPage = (s8)getHallOfFamePage(pageState->pageIndex);
-    func_800476F0(finalPage, 2);
+    configureHallOfFamePageLayout(finalPage, 2);
 }

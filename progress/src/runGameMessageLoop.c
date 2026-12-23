@@ -13,7 +13,7 @@ extern s32 gVideoModeSelection;
 extern ViMode D_800DA6F0;
 extern ViMode D_800DA790;
 extern ViMode D_800DA7E0;
-void func_8004A0A0(void *arg0);
+void runGameMessageLoop(void *arg0);
 void osCreateThread(void *t, s32 id, void (*entry)(void *), void *arg, void *sp, s32 pri);
 void osStartThread(void *t);
 void osSetThreadPri(void *t, s32 pri);
@@ -88,7 +88,7 @@ void initializeGameThreads(void *arg0) {
         func_8005EC10(audioManagerThreadStack, &D_8010BE28 + 1, 0xD, 0x10, 1);
     }
     func_80084630(0, D_8038AD00, 0, 0);
-    osCreateThread(D_801031C0, 6, func_8004A0A0, arg0, &D_801056D0 + 1, 0xA);
+    osCreateThread(D_801031C0, 6, runGameMessageLoop, arg0, &D_801056D0 + 1, 0xA);
     osStartThread(D_801031C0);
     osSetThreadPri(0, 0);
     while (1) {
@@ -115,7 +115,11 @@ extern u8 gWonderBackdropState[];
 extern u8 D_80122010[];
 extern u8 D_801235B0[];
 
-void func_8004A0A0(void *arg0) {
+/**
+ * Initializes game subsystems and save data, then waits for messages that start a game, advance or end
+ * the end scroller, or refresh backdrop state.
+ */
+void runGameMessageLoop(void *arg0) {
     s16 *sp2C;
     u32 sp28;
     u32 temp_t4;

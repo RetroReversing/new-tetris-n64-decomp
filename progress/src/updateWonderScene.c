@@ -8,7 +8,7 @@ s32 func_8007D510(void *, f32, s32, f32, f32, f32);
 s32 func_800A4304(s32, f32, f32, s32, f32, f32, f32);
 s32 func_800AD970(s32, void *, s32);
 s32 drawBackdropTiles(void *, s32, void *, s32, s32, s32, s32);
-s32 func_800B11C4(f32 *, s32 *);
+s32 convertHslToRgb(f32 *, s32 *);
 f32 func_800B7B40(f32);
 f32 sineApproximation(f32);
 extern u8 D_800CFEE8;
@@ -68,7 +68,7 @@ s32 updateWonderScene(s32 arg0) {
     sp44 = (f32) ((f64) sineApproximation(D_800D316C) * 5.0);
     sp48 = (f32) ((f64) sineApproximation(D_800D3174) * 6.0);
     sp4C = (f32) ((f64) func_800B7B40(D_800D316C) * 5.0);
-    func_800B11C4(&D_800D3130, &D_801200B0);
+    convertHslToRgb(&D_800D3130, &D_801200B0);
     D_800D3130 = (f32) ((f64) D_800D3130 + D_800DE000);
     if ((f64) D_800D3130 > 1.0) {
         D_800D3130 = (f32) ((f64) D_800D3130 - 1.0);

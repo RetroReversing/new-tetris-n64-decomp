@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800A4CF0();                            /* extern */
+s32 buildRotationScaleMatrix();                            /* extern */
 s32 buildSrtPivotMatrix();                            /* extern */
-s32 func_800A5114();                            /* extern */
+s32 buildEulerRotationTranslationMatrix();                            /* extern */
 s32 func_800A52E4();                            /* extern */
 s32 buildRotatedLookAtMatrix();                            /* extern */
 
@@ -26,13 +26,13 @@ void func_800A5660(void *arg0) {
 
     switch (((*(u8 *)((s8 *)arg0 + 2)))) {
     case 0:
-        func_800A4CF0();
+        buildRotationScaleMatrix();
         return;
     case 1:
         buildSrtPivotMatrix();
         return;
     case 2:
-        func_800A5114();
+        buildEulerRotationTranslationMatrix();
         return;
     case 3:
         func_800A52E4();

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800758B0(M2C_UNK, M2C_UNK, s32);       /* extern */
+M2C_UNK copyPartialBoardTile(M2C_UNK, M2C_UNK, s32);       /* extern */
 extern M2C_UNK D_8011FCB8;
 
 /**
@@ -65,8 +65,8 @@ void setControllerButtonState(u8 buttonBits, s32 stateOffset) {
     } else {
         M2C_FIELD(&D_8011FCB8, s8 *, 8) = 0;
     }
-    func_800758B0(0, 0, stateOffset);
-    func_800758B0(1, 0, stateOffset + 8);
-    func_800758B0(0, 1, stateOffset + 0x40);
-    func_800758B0(1, 1, stateOffset + 0x48);
+    copyPartialBoardTile(0, 0, stateOffset);
+    copyPartialBoardTile(1, 0, stateOffset + 8);
+    copyPartialBoardTile(0, 1, stateOffset + 0x40);
+    copyPartialBoardTile(1, 1, stateOffset + 0x48);
 }
