@@ -10,7 +10,7 @@ typedef s32 M2C_UNK32;
 s32 func_80048020();
 s32 func_800480E0();
 s32 func_80048150();
-void *func_80048934();
+void *appendWonderHallBackgroundCommands();
 void *func_80048A6C();
 s32 updateControllerInputState();
 s32 getAudioManagerBufferCount();
@@ -92,7 +92,7 @@ void func_80048B64(void) {
     (*(s32 *)((s8 *)sp60 + 0)) = 0xDB06000C;
     (*(s32 **)((s8 *)sp60 + 4)) = (void *) ((s32 *)((s8 *)D_80000400 + 0x80000000));
     gDisplayListHead = func_80048A6C(gDisplayListHead, gEndScrollerPlayerIndex);
-    gDisplayListHead = func_80048934(gDisplayListHead, gEndScrollerPlayerIndex);
+    gDisplayListHead = appendWonderHallBackgroundCommands(gDisplayListHead, gEndScrollerPlayerIndex);
     sp5C = gDisplayListHead;
     gDisplayListHead += 2;
     (*(s32 *)((s8 *)sp5C + 0)) = 0xE7000000;

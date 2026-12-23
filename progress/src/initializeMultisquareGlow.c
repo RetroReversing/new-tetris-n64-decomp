@@ -15,8 +15,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80083560(u8 *, void *);
-extern void *screenDimensions;
+void reportGameError(u8 *, void *);
+extern void *wonderImageBuffer;
 
 typedef struct MultisquarePosition {
     s16 x;
@@ -36,27 +36,27 @@ void initializeMultisquareGlow(void *effect, MultisquarePosition worldPosition, 
     switch (unitSize) {
     case 0xB:
         M2C_FIELD(effect, s8 *, 1) = 0;
-        screenWidth = M2C_FIELD(screenDimensions, u16 *, 0);
-        screenHeight = M2C_FIELD(screenDimensions, u16 *, 2);
+        screenWidth = M2C_FIELD(wonderImageBuffer, u16 *, 0);
+        screenHeight = M2C_FIELD(wonderImageBuffer, u16 *, 2);
         M2C_FIELD(effect, s16 *, 8) = (s16) ((worldPosition.x >> 2) - ((s32) (screenWidth - 0x2C) >> 1));
         M2C_FIELD(effect, s16 *, 0xA) = (s16) ((worldPosition.y >> 2) - ((s32) (screenWidth - 0x2C) >> 1));
         break;
     case 0xA:
         M2C_FIELD(effect, s8 *, 1) = 1;
-        screenWidth = M2C_FIELD(screenDimensions, u16 *, 0);
-        screenHeight = M2C_FIELD(screenDimensions, u16 *, 2);
+        screenWidth = M2C_FIELD(wonderImageBuffer, u16 *, 0);
+        screenHeight = M2C_FIELD(wonderImageBuffer, u16 *, 2);
         M2C_FIELD(effect, s16 *, 8) = (s16) ((worldPosition.x >> 2) - ((s32) (screenWidth - 0x28) >> 1));
         M2C_FIELD(effect, s16 *, 0xA) = (s16) ((worldPosition.y >> 2) - ((s32) (screenWidth - 0x28) >> 1));
         break;
     case 8:
         M2C_FIELD(effect, s8 *, 1) = 2;
-        screenWidth = M2C_FIELD(screenDimensions, u16 *, 0);
-        screenHeight = M2C_FIELD(screenDimensions, u16 *, 2);
+        screenWidth = M2C_FIELD(wonderImageBuffer, u16 *, 0);
+        screenHeight = M2C_FIELD(wonderImageBuffer, u16 *, 2);
         M2C_FIELD(effect, s16 *, 8) = (s16) ((worldPosition.x >> 2) - ((s32) (screenWidth - 0x20) >> 1));
         M2C_FIELD(effect, s16 *, 0xA) = (s16) ((worldPosition.y >> 2) - ((s32) (screenWidth - 0x20) >> 1));
         break;
     default:
-        func_80083560("Invalid unitSize, multsiquareglow.c", "MultisquareGlow:Init");
+        reportGameError("Invalid unitSize, multsiquareglow.c", "MultisquareGlow:Init");
         break;
     }
 }

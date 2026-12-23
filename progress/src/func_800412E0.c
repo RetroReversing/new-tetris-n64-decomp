@@ -1,5 +1,5 @@
 extern u8 *boardCells;
-extern u8 *D_8011FBD0;
+extern u8 *boardPieceRows;
 
 s32 func_80041170(u8 *, s32);
 void func_800508EC(void *, void *);
@@ -21,7 +21,7 @@ s32 func_800412E0(u8 *arg0) {
         if (var_s0 == 0) {
             *arg0 = 20;
         }
-        func_800508EC(boardCells + 0x258, D_8011FBD0 + 0x1608);
+        func_800508EC(boardCells + 0x258, boardPieceRows + 0x1608);
     }
     return var_s0;
 }

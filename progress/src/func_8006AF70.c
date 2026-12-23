@@ -3,7 +3,7 @@ void beginDisplayListBatch(void **);
 void finishDisplayListBatch(void **);
 s32 sins(u16);
 extern u32 gDisplayListHead;
-extern s32 screenDimensions;
+extern s32 wonderImageBuffer;
 
 void func_8006AF70(void *arg0) {
     register s32 var_s0;
@@ -15,6 +15,6 @@ void func_8006AF70(void *arg0) {
         var_s0 = (s32)((u32)*(u8 *)((s8 *)arg0 + 0xC) * var_s0) >> 8;
     }
     beginDisplayListBatch(&gDisplayListHead);
-    func_80057460(&gDisplayListHead, screenDimensions, 0, *(s16 *)((s8 *)arg0 + 8), (s32)*(s16 *)((s8 *)arg0 + 0xA), 0xFF, 0xFF, 0xFF, var_s0);
+    func_80057460(&gDisplayListHead, wonderImageBuffer, 0, *(s16 *)((s8 *)arg0 + 8), (s32)*(s16 *)((s8 *)arg0 + 0xA), 0xFF, 0xFF, 0xFF, var_s0);
     finishDisplayListBatch(&gDisplayListHead);
 }

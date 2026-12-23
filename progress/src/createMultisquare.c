@@ -11,7 +11,7 @@ typedef struct { u16 f0; u16 f2; } Tick_6A050;
 void func_8006E64C(s32, s32);
 void calculatePieceMotionStep(void *, void *, int);
 void func_80071100(s16 *, s16 *);
-void func_80083560(u8 *, void *);
+void reportGameError(u8 *, void *);
 void *func_8008A5C8(s32, s32, u8);
 void initializeMultisquareGlow(void *, P2_6A050, u8);
 void connectBoardPieceNodes(void *, void *);
@@ -19,8 +19,8 @@ extern V3i_6A050 D_800CFFE4;
 extern V3i_6A050 D_800CFFF0;
 extern s32 D_800D3A90;
 extern Squares_6A050 *D_8011FBA0;
-extern Board_6A050 *D_8011FBD0;
-extern Tick_6A050 *gTrailGeometryState;
+extern Board_6A050 *boardPieceRows;
+extern Tick_6A050 *gTrailGeometry;
 extern s32 D_801235B0;
 
 /** Allocates a multisquare, assigns its four-by-four board blocks, and initializes its visual state.
@@ -46,7 +46,7 @@ void *createMultisquare(s32 originX, s32 originY, u8 squareType) {
     for (squareIndex = 0; square->kind != 0 && squareIndex < 0x2C; square++, squareIndex++) {
     }
     if (squareIndex == 0x2C) {
-        func_80083560("Multisquares:", "Out of multisquares");
+        reportGameError("Multisquares:", "Out of multisquares");
     }
     square->kind = squareType;
     switch (squareType) {
@@ -60,17 +60,17 @@ void *createMultisquare(s32 originX, s32 originY, u8 squareType) {
     worldOrigin.x = (originX << 8) - 0x80; worldOrigin.y = (originY << 8) - 0x80;
     worldOrigin.z = 0;
     func_80071100((s16 *) &screenOrigin, (s16 *) &worldOrigin);
-    initializeMultisquareGlow(square->anim, screenOrigin, gTrailGeometryState->f2 >> 8);
+    initializeMultisquareGlow(square->anim, screenOrigin, gTrailGeometry->f2 >> 8);
     squareId = square->id;
     for (row = originY; row < originY + 4; row++) {
         for (column = originX; column < originX + 4; column++) {
-            block = D_8011FBD0->b[column + row * 10];
+            block = boardPieceRows->b[column + row * 10];
             block->square = squareId;
             block->cube->f4A = (0xFF - block->cube->f48) / 16;
             calculatePieceMotionStep(block->cube->f28, &cubeColors, 0x10);
         }
     }
-    blockPtr = &D_8011FBD0->b[originX + originY * 10];
+    blockPtr = &boardPieceRows->b[originX + originY * 10];
     firstBlock = *blockPtr;
     for (rowIndex = 4; rowIndex > 0; rowIndex--) {
         for (columnIndex = 4; columnIndex > 0; columnIndex--) {

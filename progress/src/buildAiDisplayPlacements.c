@@ -1,5 +1,5 @@
 s32 func_8003E55C(s32);
-void func_80040784(u8 *, s32, s32, u8 *);
+void getPieceBounds(u8 *, s32, s32, u8 *);
 s16 func_80040930(u8, s8);
 void placePieceOnBoard(u8, u8, u8, s32);
 void func_80041E88(void);
@@ -48,7 +48,7 @@ void buildAiDisplayPlacements(u8 player, u8 board, s8 mode)
       {
         *((s16 *) temp_s6) = (s16) ((*((s16 *) temp_s6)) - 0x32);
       }
-      func_80040784(temp_s6 + 5, 0, 0, temp_s6 + 6);
+      getPieceBounds(temp_s6 + 5, 0, 0, temp_s6 + 6);
       var_s4++;
       placePieceOnBoard(temp_s0, temp_s1, temp_s2, 7);
       var_s3++;

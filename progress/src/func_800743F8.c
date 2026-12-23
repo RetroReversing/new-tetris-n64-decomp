@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u32 func_80060814();                                /* extern */
+u32 nextRandomValue();                                /* extern */
 extern u8 activePlayerCount;
 
 void func_800743F8(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0) = (s8) (func_80060814() % (u8) activePlayerCount);
+    M2C_FIELD(arg0, s8 *, 0) = (s8) (nextRandomValue() % (u8) activePlayerCount);
     M2C_FIELD(arg0, s8 *, 1) = 0;
     M2C_FIELD(arg0, s16 *, 2) = 0xFF;
     M2C_FIELD(arg0, s16 *, 4) = 0;

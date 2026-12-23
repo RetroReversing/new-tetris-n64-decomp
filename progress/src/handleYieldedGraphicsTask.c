@@ -1,5 +1,5 @@
-s32 func_8005F3F0(void *, void *);
-s32 func_8005F598(void *, s32, s32);
+s32 completeGraphicsTask(void *, void *);
+s32 submitRspTaskAndDisplayList(void *, s32, s32);
 s32 processPendingInputQueue(void *, s32 *, s32 *, s32);
 s64 osGetTime(void);
 s32 osSpTaskYielded(void *);
@@ -48,10 +48,10 @@ void handleYieldedGraphicsTask(void *scheduler) {
         }
     } else {
         task->m4 &= ~2;
-        func_8005F3F0(scheduler, task);
+        completeGraphicsTask(scheduler, task);
     }
     queueState = ((((Rec_func_8005F118_arg0 *)scheduler)->m274 == NULL) * 2) | ((((Rec_func_8005F118_arg0 *)scheduler)->m278 == 0));
     if (processPendingInputQueue(scheduler, &inputX, &inputY, queueState) != queueState) {
-        func_8005F598(scheduler, inputX, inputY);
+        submitRspTaskAndDisplayList(scheduler, inputX, inputY);
     }
 }

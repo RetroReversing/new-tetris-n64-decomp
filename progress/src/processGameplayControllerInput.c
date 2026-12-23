@@ -13,7 +13,7 @@ extern u8 **D_8011EB2C;
 extern s32 wonderPauseMenuTextBuffer;
 extern s32 D_8011F210;
 extern s32 D_8011F230;
-extern void *D_8011FB70;
+extern void *gCurrentFallingPiece;
 typedef struct 
 {
   u8 m0;
@@ -84,16 +84,16 @@ void processGameplayControllerInput(void)
       return;
     }
     D_800E1F51 = 0;
-    temp_s2 = ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m8;
+    temp_s2 = ((Rec_func_8004311C_D_8011FB70 *) gCurrentFallingPiece)->m8;
     switch (((Rec_func_8004311C_temp_s1 *) temp_s1)->m3)
     {
       case 5:
-        if ((((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m0 == 1) && (((Rec_func_8004311C_temp_s1 *) temp_s1)->m0 == (*((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)).m13))
+        if ((((Rec_func_8004311C_D_8011FB70 *) gCurrentFallingPiece)->m0 == 1) && (((Rec_func_8004311C_temp_s1 *) temp_s1)->m0 == (*((Rec_func_8004311C_D_8011FB70 *) gCurrentFallingPiece)).m13))
       {
-        updatePieceSwapAnimation(D_8011F230 + 0x51F0, D_8011FB70);
+        updatePieceSwapAnimation(D_8011F230 + 0x51F0, gCurrentFallingPiece);
         return;
       }
-        if (((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m0 == 1)
+        if (((Rec_func_8004311C_D_8011FB70 *) gCurrentFallingPiece)->m0 == 1)
       {
         ((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m5 = (s8) (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m5 - 1);
         return;
@@ -103,33 +103,33 @@ void processGameplayControllerInput(void)
       case 6:
         if ((D_800E1F54 != 0) || (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m1 & 0x10))
       {
-        func_800676AC(D_8011FB70);
+        func_800676AC(gCurrentFallingPiece);
         return;
       }
-        if ((temp_s2 < 0x3C) && (((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m12 < ((Rec_func_8004311C_temp_s1 *) temp_s1)->m1))
+        if ((temp_s2 < 0x3C) && (((Rec_func_8004311C_D_8011FB70 *) gCurrentFallingPiece)->m12 < ((Rec_func_8004311C_temp_s1 *) temp_s1)->m1))
       {
         if (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m1 & 0x20)
         {
-          ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m6 = 0x100;
+          ((Rec_func_8004311C_D_8011FB70 *) gCurrentFallingPiece)->m6 = 0x100;
           return;
         }
         if (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m1 & 0x40)
         {
-          ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m8 = 0x40;
-          ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m6 = (s16) ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m8;
+          ((Rec_func_8004311C_D_8011FB70 *) gCurrentFallingPiece)->m8 = 0x40;
+          ((Rec_func_8004311C_D_8011FB70 *) gCurrentFallingPiece)->m6 = (s16) ((Rec_func_8004311C_D_8011FB70 *) gCurrentFallingPiece)->m8;
           return;
         }
       }
         break;
 
       case 0:
-        if (((temp_s2 < 0x3C) && ((D_800E1F54 != 0) || (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m1 & 0x40))) && ((((Rec_func_8004311C_temp_s1 *) temp_s1)->m1 - 1) >= ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m12))
+        if (((temp_s2 < 0x3C) && ((D_800E1F54 != 0) || (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m1 & 0x40))) && ((((Rec_func_8004311C_temp_s1 *) temp_s1)->m1 - 1) >= ((Rec_func_8004311C_D_8011FB70 *) gCurrentFallingPiece)->m12))
       {
-        ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m8 = 0x40;
-        ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m6 = (s16) ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m8;
+        ((Rec_func_8004311C_D_8011FB70 *) gCurrentFallingPiece)->m8 = 0x40;
+        ((Rec_func_8004311C_D_8011FB70 *) gCurrentFallingPiece)->m6 = (s16) ((Rec_func_8004311C_D_8011FB70 *) gCurrentFallingPiece)->m8;
         return;
       }
-        if (((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m12 >= ((Rec_func_8004311C_temp_s1 *) temp_s1)->m1)
+        if (((Rec_func_8004311C_D_8011FB70 *) gCurrentFallingPiece)->m12 >= ((Rec_func_8004311C_temp_s1 *) temp_s1)->m1)
       {
         ((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m5 = (s8) (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m5 - 1);
         return;
@@ -137,50 +137,50 @@ void processGameplayControllerInput(void)
         break;
 
       case 1:
-        temp_s0 = ((Rec_func_8004311C_temp_s1 *) temp_s1)->m0 - ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m11;
+        temp_s0 = ((Rec_func_8004311C_temp_s1 *) temp_s1)->m0 - ((Rec_func_8004311C_D_8011FB70 *) gCurrentFallingPiece)->m11;
         if (((D_800E1F54 != 0) || (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m1 & 0x80)) && (temp_s0 >= 2))
       {
-        func_80067254(D_8011FB70);
-        func_80067254(D_8011FB70);
+        func_80067254(gCurrentFallingPiece);
+        func_80067254(gCurrentFallingPiece);
         return;
       }
         if (temp_s0 > 0)
       {
-        func_80067254(D_8011FB70);
+        func_80067254(gCurrentFallingPiece);
         return;
       }
         ((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m5 = (s8) (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m5 - 1);
         return;
 
       case 2:
-        temp_s0 = ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m11 - ((Rec_func_8004311C_temp_s1 *) temp_s1)->m0;
+        temp_s0 = ((Rec_func_8004311C_D_8011FB70 *) gCurrentFallingPiece)->m11 - ((Rec_func_8004311C_temp_s1 *) temp_s1)->m0;
         if (((D_800E1F54 != 0) || (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m1 & 0x80)) && (temp_s0 >= 2))
       {
-        func_8006715C(D_8011FB70);
-        func_8006715C(D_8011FB70);
+        func_8006715C(gCurrentFallingPiece);
+        func_8006715C(gCurrentFallingPiece);
         return;
       }
         if (temp_s0 > 0)
       {
-        func_8006715C(D_8011FB70);
+        func_8006715C(gCurrentFallingPiece);
         return;
       }
         ((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m5 = (s8) (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m5 - 1);
         return;
 
       case 3:
-        if (((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->mA != ((Rec_func_8004311C_temp_s1 *) temp_s1)->m2)
+        if (((Rec_func_8004311C_D_8011FB70 *) gCurrentFallingPiece)->mA != ((Rec_func_8004311C_temp_s1 *) temp_s1)->m2)
       {
-        checkPieceMoveAndTrigger(D_8011FB70, 1);
+        checkPieceMoveAndTrigger(gCurrentFallingPiece, 1);
         return;
       }
         ((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m5 = (s8) (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m5 - 1);
         return;
 
       case 4:
-        if (((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->mA != ((Rec_func_8004311C_temp_s1 *) temp_s1)->m2)
+        if (((Rec_func_8004311C_D_8011FB70 *) gCurrentFallingPiece)->mA != ((Rec_func_8004311C_temp_s1 *) temp_s1)->m2)
       {
-        checkPieceMoveAndTrigger(D_8011FB70, -1);
+        checkPieceMoveAndTrigger(gCurrentFallingPiece, -1);
         return;
       }
         ((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m5 = (s8) (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m5 - 1);

@@ -4,7 +4,7 @@ typedef struct {
 } S_800D05E0;
 
 extern S_800D05E0 D_800D05E0[];
-extern u8 D_800D05F0[];
+extern u8 playerIndicatorVertexColors[];
 extern u8 D_800D05F1[];
 extern u8 D_800D05F2[];
 extern u8 D_800D05FC[];
@@ -46,6 +46,6 @@ void drawStatusIcons(u8 *playerState) {
         func_80057460(&gDisplayListHead, gStatusIconImage, 0,
             D_800D05E0[activeIconType].unk0 + iconX,
             D_800D05E0[activeIconType].unk2 + iconY,
-            D_800D05F0[activeIconType * 3], D_800D05F1[activeIconType * 3], D_800D05F2[activeIconType * 3], 0xFF);
+            playerIndicatorVertexColors[activeIconType * 3], D_800D05F1[activeIconType * 3], D_800D05F2[activeIconType * 3], 0xFF);
     }
 }

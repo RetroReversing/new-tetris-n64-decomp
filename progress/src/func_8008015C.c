@@ -1,6 +1,6 @@
 s32 func_8004A5A0(s32 *, s32 *, s32);
 s32 func_800773D0(void *);
-s32 func_8007E328(s32);
+s32 releaseMemoryBlock(s32);
 s32 func_8007FFB0(s32);
 s32 func_8008074C(void *);
 s32 audioDebugPrint(s32 *);
@@ -19,7 +19,7 @@ void func_8008015C(u8 *arg0)
     func_8007FFB0(var_s1);
     var_s1 += 0x1C;
   }
-  func_8007E328(*((s32 *) (((s8 *) arg0) + 0xF8)));
+  releaseMemoryBlock(*((s32 *) (((s8 *) arg0) + 0xF8)));
   func_800773D0(arg0 + 0x7C);
   func_800773D0(arg0 + 4);
   func_8008074C(arg0 + 0x104);

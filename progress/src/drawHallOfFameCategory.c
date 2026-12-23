@@ -1,6 +1,6 @@
 s32 sprintf();
 s32 getMenuTextWidth(s32 *, u8 *);
-void func_80077EE0(s32, u8 *, s32, s32, u8 *, s32, s32, s32, s32, s32, s32);
+void drawHallOfFameTextRows(s32, u8 *, s32, s32, u8 *, s32, s32, s32, s32, s32, s32);
 s32 func_80079F74(s32, u8);
 
 extern u32 D_800DB690;
@@ -74,7 +74,7 @@ void drawHallOfFameCategory(s32 *textContext, u8 category, u16 yPosition, u16 te
         sprintf(&sp48, &D_800DB6F4);
     }
     scoreX = (0x14A - getMenuTextWidth(textContext, &sp48)) & 0xFFFF;
-    func_80077EE0((s32)&gDisplayListHead, (u8 *)textContext, 0x39, yPosition, &sp70, 0xFF, 0xFF, 0xFF, 0xFF, textColor, shadowColor);
-    func_80077EE0((s32)&gDisplayListHead, (u8 *)textContext, 0x55, yPosition, &sp5C, 0xFF, 0xFF, 0xFF, 0xFF, textColor, shadowColor);
-    func_80077EE0((s32)&gDisplayListHead, (u8 *)textContext, scoreX, yPosition, &sp48, 0xFF, 0xFF, 0xFF, 0xFF, textColor, shadowColor);
+    drawHallOfFameTextRows((s32)&gDisplayListHead, (u8 *)textContext, 0x39, yPosition, &sp70, 0xFF, 0xFF, 0xFF, 0xFF, textColor, shadowColor);
+    drawHallOfFameTextRows((s32)&gDisplayListHead, (u8 *)textContext, 0x55, yPosition, &sp5C, 0xFF, 0xFF, 0xFF, 0xFF, textColor, shadowColor);
+    drawHallOfFameTextRows((s32)&gDisplayListHead, (u8 *)textContext, scoreX, yPosition, &sp48, 0xFF, 0xFF, 0xFF, 0xFF, textColor, shadowColor);
 }

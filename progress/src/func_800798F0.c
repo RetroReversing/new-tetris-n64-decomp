@@ -9,7 +9,7 @@ s8 func_80079650(s32, Board *);
 M2C_UNK insertResourceByPriority(s32, Board *, u32, M2C_UNK);
 M2C_UNK func_8007BC90(s32, s32);
 s32 func_8007BCB4(s32);
-extern s8 D_800CF838;
+extern s8 gWonderViewerAssets;
 extern s32 D_8011FCF0;
 extern u32 D_8011FCF4;
 extern s32 D_8011FCF8;
@@ -24,9 +24,9 @@ void func_800798F0(s32 arg0, Board *arg1, u32 arg2) {
     s8 sp78[20];
     s32 sp28[20];
 
-    D_8011FCFC = (s32) D_800CF838;
+    D_8011FCFC = (s32) gWonderViewerAssets;
     D_8011FCF8 = 1;
-    if (D_800CF838 < 7) {
+    if (gWonderViewerAssets < 7) {
 loop_1:
         D_8011FCF4 = func_80046388(D_8011FCFC);
         if (arg2 >= (u32) D_8011FCF4) {

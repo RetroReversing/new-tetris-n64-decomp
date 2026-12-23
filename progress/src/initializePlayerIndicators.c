@@ -1,7 +1,7 @@
 void func_8004A5A0(s32 arg0, s32 arg1, s32 arg2);
 void func_80073130(u8 *arg0, u8 arg1);
 void func_800736E0(u8 *arg0, u8 arg1, u8 arg2);
-void func_800737FC(void *arg0);
+void initializePlayerIndicatorVertices(void *arg0);
 s32 allocateScrollerAssetBuffer(s32 arg0);
 extern u8 activePlayerCount;
 extern char D_800DDAA0[];
@@ -39,7 +39,7 @@ void initializePlayerIndicators(u8 *arg0)
     func_8004A5A0((s32)D_800DDAA0, (s32)D_800DDAB8, 0x18F);
     break;
   case 4:
-    func_800737FC(arg0);
+    initializePlayerIndicatorVertices(arg0);
     break;
   default:
     func_8004A5A0((s32)D_800DDAC4, (s32)D_800DDADC, 0x197);

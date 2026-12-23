@@ -1,5 +1,5 @@
 void printHeapWalkStatistics(void);
-void func_80083560(u8 *, void *);
+void reportGameError(u8 *, void *);
 void audioDebugPrint(s32 *);
 extern void *D_800D3190;
 extern u32 D_800D3198;
@@ -45,6 +45,6 @@ void *allocateScrollerAssetBuffer(s32 requestedSize) {
     }
     audioDebugPrint(&D_800DE040);
     printHeapWalkStatistics();
-    func_80083560("OUT OF MEMORY", "n64HeapAlloc");
+    reportGameError("OUT OF MEMORY", "n64HeapAlloc");
     return NULL;
 }

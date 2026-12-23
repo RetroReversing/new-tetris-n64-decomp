@@ -84,7 +84,7 @@ extern char D_800DEDBC[];
 extern s32 D_801209C8;
 extern char glyphBitmapRows[];
 
-void func_80083560(u8 *arg0, void *arg1) {
+void reportGameError(u8 *arg0, void *arg1) {
   s32 sp1C;
   u8 *temp_t1;
   if (strlen(arg0) >= 0x29)
@@ -143,7 +143,7 @@ void drawGlyphBitmap(u8 arg0, s32 arg1, s32 arg2, u16 *arg3, u8 arg4, u8 arg5, u
 
 
 
-s32 func_800837FC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, u8 arg5, u8 arg6) {
+s32 drawMultilineText(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, u8 arg5, u8 arg6) {
     u8 sp2F;
     u8 sp2E;
     u8 sp2D;
@@ -262,21 +262,21 @@ void func_80083910(OSThread *t) {
             D_800D390C *= -1.0f;
         }
         sprintf(buf, "You have found the Secret Cheat.");
-        D_80120A28 = func_800837FC((s32) buf, 30, 20, (s32) D_801209A0, 0, 0, 0);
+        D_80120A28 = drawMultilineText((s32) buf, 30, 20, (s32) D_801209A0, 0, 0, 0);
         sprintf(buf, "Enter:");
-        D_80120A28 = func_800837FC((s32) buf, 30, 30, (s32) D_801209A0, 0, 0, 0);
+        D_80120A28 = drawMultilineText((s32) buf, 30, 30, (s32) D_801209A0, 0, 0, 0);
         sprintf(buf, "2FAST4U");
-        D_80120A28 = func_800837FC((s32) buf, 80, 30, (s32) D_801209A0, (u32) (255.0f * D_800D38F8), (u32) (255.0f * D_800D3900), (u32) (255.0f * D_800D3908));
+        D_80120A28 = drawMultilineText((s32) buf, 80, 30, (s32) D_801209A0, (u32) (255.0f * D_800D38F8), (u32) (255.0f * D_800D3900), (u32) (255.0f * D_800D3908));
         sprintf(buf, "in the Single Player Name entry");
-        D_80120A28 = func_800837FC((s32) buf, 30, 40, (s32) D_801209A0, 0, 0, 0);
+        D_80120A28 = drawMultilineText((s32) buf, 30, 40, (s32) D_801209A0, 0, 0, 0);
         sprintf(buf, "Screen for Intense game play.");
-        D_80120A28 = func_800837FC((s32) buf, 30, 50, (s32) D_801209A0, 0, 0, 0);
+        D_80120A28 = drawMultilineText((s32) buf, 30, 50, (s32) D_801209A0, 0, 0, 0);
         sprintf(buf, "please power off the control");
-        D_80120A28 = func_800837FC((s32) buf, 30, 80, (s32) D_801209A0, 0, 0, 0);
+        D_80120A28 = drawMultilineText((s32) buf, 30, 80, (s32) D_801209A0, 0, 0, 0);
         sprintf(buf, "deck and then power on the");
-        D_80120A28 = func_800837FC((s32) buf, 30, 90, (s32) D_801209A0, 0, 0, 0);
+        D_80120A28 = drawMultilineText((s32) buf, 30, 90, (s32) D_801209A0, 0, 0, 0);
         sprintf(buf, "control deck to continue.");
-        D_80120A28 = func_800837FC((s32) buf, 30, 100, (s32) D_801209A0, 0, 0, 0);
+        D_80120A28 = drawMultilineText((s32) buf, 30, 100, (s32) D_801209A0, 0, 0, 0);
         sp58 = sp5C;
         sp5C = 0;
         osSetTime(0);
@@ -332,7 +332,7 @@ void func_80084390(s32 arg0, u8 *arg1) {
             arg1 += 0xC;
         } while ((((__repair_record_arg1*)arg1)->field_0) != 0);
     }
-    D_80120A28 = func_800837FC(sp2C, (u32) ((u32) D_80120A28) >> 0x10, (((u32) D_80120A28) & 0xFF) + 2, ((s32) D_801209A0), 0xC8, 0, 0);
+    D_80120A28 = drawMultilineText(sp2C, (u32) ((u32) D_80120A28) >> 0x10, (((u32) D_80120A28) & 0xFF) + 2, ((s32) D_801209A0), 0xC8, 0, 0);
 }
 
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */

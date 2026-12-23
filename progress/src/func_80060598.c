@@ -3,7 +3,7 @@ s32 drawMultisquareTrail(u8);                          /* extern */
 s32 drawPieceTrailPreview(u8);                          /* extern */
 s32 setupMultisquareTrail(u8);                          /* extern */
 s32 prepareWonderPlayerTrail(u8);                          /* extern */
-s32 func_80083560(s32 *, s32 *);        /* extern */
+s32 reportGameError(s32 *, s32 *);        /* extern */
 extern u8 activePlayerCount;
 
 void func_80060598(u8 arg0) {
@@ -22,7 +22,7 @@ void func_80060598(u8 arg0) {
             prepareWonderPlayerTrail(arg0);
             break;
         default:
-            func_80083560("Playfield:Init invalid playercount", "pfgfx.c");
+            reportGameError("Playfield:Init invalid playercount", "pfgfx.c");
             break;
     }
 }

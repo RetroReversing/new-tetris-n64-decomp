@@ -14,7 +14,7 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 extern u32 m2c_bits;
 extern f32 m2c_fbits;
-s32 func_800653E4();
+s32 initializePieceDisplayData();
 s32 func_800680A0();
 extern char pieceRotationTables[];
 extern s32 D_800D0534;
@@ -31,6 +31,6 @@ void func_8006832C(u8 *arg0, u8 arg1)
   sp28 = D_800D0534;
   *((u8 *) (((s8 *) arg0) + 0)) = arg1;
   *((u8 *) (((s8 *) arg0) + 1)) = (u8) (*((u8 *) (((s8 *) temp_s0) + 0x1E)));
-  func_800653E4(arg0 + 0x20, temp_s0, *(FourB8006832C *)&sp28, *(FourB8006832C *)&sp28, (*((u8 *) (((s8 *) temp_s0) + 0x1E))) << 0xE, 0);
+  initializePieceDisplayData(arg0 + 0x20, temp_s0, *(FourB8006832C *)&sp28, *(FourB8006832C *)&sp28, (*((u8 *) (((s8 *) temp_s0) + 0x1E))) << 0xE, 0);
   func_800680A0(arg0 + 0x518, arg1);
 }

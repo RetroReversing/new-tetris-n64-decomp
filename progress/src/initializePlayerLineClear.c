@@ -1,7 +1,7 @@
 void calculatePieceMotionStep(void *, void *, int);
 extern u8 D_800CFFFC[];
 struct Table { s32 state; void *entries[1]; };
-extern struct Table *D_8011FBD0;
+extern struct Table *boardPieceRows;
 /**
  * Initializes the selected player's line-clear animation using the first and last rows marked for
  * removal. It then erases board data for each affected row.
@@ -49,7 +49,7 @@ void initializePlayerLineClear(S_func_8006BA24_arg0 *animation, s16 clearedRow, 
     animation->unk_0F = animation->unk_04;
     animation->unk_11 = 1;
     animation->unk_13 = 0;
-    boardEntry = &D_8011FBD0->entries[animation->unk_03 + (animation->unk_02 * 0xA)];
+    boardEntry = &boardPieceRows->entries[animation->unk_03 + (animation->unk_02 * 0xA)];
     rowIndex = animation->unk_03;
     if (animation->unk_04 >= rowIndex)
     {

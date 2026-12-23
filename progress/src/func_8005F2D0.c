@@ -1,5 +1,5 @@
-s32 func_8005F3F0(void *, void *);
-s32 func_8005F598(void *, s32, s32);
+s32 completeGraphicsTask(void *, void *);
+s32 submitRspTaskAndDisplayList(void *, s32, s32);
 s32 processPendingInputQueue(void *, s32 *, s32 *, s32);
 typedef struct
 {
@@ -23,10 +23,10 @@ void func_8005F2D0(void *arg0)
   sp24 = ((Rec_func_8005F2D0_arg0 *) arg0)->m278;
   ((Rec_func_8005F2D0_arg0 *) arg0)->m278 = NULL;
   ((Rec_func_8005F2D0_sp24 *) sp24)->m4 = (s32) (((Rec_func_8005F2D0_sp24 *) sp24)->m4 & (~1));
-  func_8005F3F0(arg0, sp24);
+  completeGraphicsTask(arg0, sp24);
   sp18 = ((((Rec_func_8005F2D0_arg0 *) arg0)->m274 == 0) * 2) | (((Rec_func_8005F2D0_arg0 *) arg0)->m278 == NULL);
   if (processPendingInputQueue(arg0, &sp20, &sp1C, sp18) != sp18)
   {
-    func_8005F598(arg0, sp20, sp1C);
+    submitRspTaskAndDisplayList(arg0, sp20, sp1C);
   }
 }

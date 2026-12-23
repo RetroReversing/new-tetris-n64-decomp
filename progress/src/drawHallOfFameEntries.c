@@ -9,7 +9,7 @@ typedef s32 M2C_UNK32;
 
 void drawHallOfFameCategory(void *, s32, s32, s32, s32);
 void drawMenuText(void *, void *, s32, s32, void *, s32, s32, s32, s32);
-void func_80077EE0(s32, u8 *, s32, s32, u8 *, s32, s32, s32, s32, s32, s32);
+void drawHallOfFameTextRows(s32, u8 *, s32, s32, u8 *, s32, s32, s32, s32, s32, s32);
 s32 getGameUpdateDelta(void);
 s32 sprintf(char *, char *, ...);
 extern char **D_800CFD18[];
@@ -48,7 +48,7 @@ void drawHallOfFameEntries(void *entryLayout) {
         drawHallOfFameCategory(entryLayout, entryIndex, rowY, D_800E1F92, rowHeight - 1);
     } else {
         sprintf(&sp54, D_800DB6F8, D_800CFD18[D_800E1F96][entryIndex]);
-        func_80077EE0(&gDisplayListHead, entryLayout, D_800E1F94, rowY, &sp54, 0xFF, 0xFF, 0xFF, 0xFF, D_800E1F92, rowHeight - 1);
+        drawHallOfFameTextRows(&gDisplayListHead, entryLayout, D_800E1F94, rowY, &sp54, 0xFF, 0xFF, 0xFF, 0xFF, D_800E1F92, rowHeight - 1);
     }
     rowY = rowY + (rowHeight - D_800E1F92);
     entryIndex = entryIndex + 1;
@@ -76,7 +76,7 @@ void drawHallOfFameEntries(void *entryLayout) {
         drawHallOfFameCategory(entryLayout, entryIndex, rowY, 0, D_800E1F92);
     } else {
         sprintf(&sp54, D_800DB700, D_800CFD18[D_800E1F96][entryIndex]);
-        func_80077EE0(&gDisplayListHead, entryLayout, D_800E1F94, rowY, &sp54, 0xFF, 0xFF, 0xFF, 0xFF, 0, D_800E1F92);
+        drawHallOfFameTextRows(&gDisplayListHead, entryLayout, D_800E1F94, rowY, &sp54, 0xFF, 0xFF, 0xFF, 0xFF, 0, D_800E1F92);
     }
     frameAdvance = getGameUpdateDelta();
     D_800E1F93 = D_800E1F93 + frameAdvance;

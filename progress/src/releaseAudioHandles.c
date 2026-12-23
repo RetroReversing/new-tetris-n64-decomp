@@ -12,13 +12,13 @@ void releaseAudioHandles(void *audioManager) {
   waitForAssetTransfers();
   if (*(s32 *)((char *)audioManager + 0x444) != 0) {
     audioDebugPrint(&D_800DF2F4, D_800DF324, *(s32 *)((char *)audioManager + 0x444), func_8007E4A4());
-    func_8007E328(*(s32 *)((char *)audioManager + 0x444));
+    releaseMemoryBlock(*(s32 *)((char *)audioManager + 0x444));
     *(s32 *)((char *)audioManager + 0x444) = 0;
   }
   for (sampleIndex = 0; sampleIndex < (s32)*(u8 *)((char *)audioManager + 0x41D); sampleIndex++) {
     if (*(s32 *)((char *)(*(s32 **)((char *)audioManager + 0x438)) + sampleIndex * 0x14) != 0) {
       audioDebugPrint(&D_800DF340, D_800DF370, *(s32 *)((char *)(*(s32 **)((char *)audioManager + 0x438)) + sampleIndex * 0x14), func_8007E4A4());
-      func_8007E328(*(s32 *)((char *)(*(s32 **)((char *)audioManager + 0x438)) + sampleIndex * 0x14));
+      releaseMemoryBlock(*(s32 *)((char *)(*(s32 **)((char *)audioManager + 0x438)) + sampleIndex * 0x14));
       *(s32 *)((char *)(*(s32 **)((char *)audioManager + 0x438)) + sampleIndex * 0x14) = 0;
     }
   }

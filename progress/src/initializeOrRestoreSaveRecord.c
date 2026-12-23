@@ -23,7 +23,7 @@ extern void func_800AC22C(void *, u32, u32);
 extern u64 osGetTime(void);
 extern s32 gVideoModeSelection;
 extern s32 D_8000030C;
-extern s8 D_800CF838;
+extern s8 gWonderViewerAssets;
 extern s8 D_800D4914;
 extern s8 D_800D4CD8;
 extern s8 D_800D4DD0;
@@ -99,5 +99,5 @@ void initializeOrRestoreSaveRecord(u8 mode) {
         D_800D4914 = save->unk18E4 / 2340;
         D_800D4CD8 = save->unk18E8 / 2340;
     }
-    D_8011EEF8 = D_800CF838;
+    D_8011EEF8 = gWonderViewerAssets;
 }

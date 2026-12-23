@@ -25,7 +25,7 @@ extern u8 D_800E1F53;
 extern u8 D_800E1F54;
 extern s8 D_800E1F55;
 extern Game *D_8011F230;
-extern Cur *D_8011FB70;
+extern Cur *gCurrentFallingPiece;
 
 /**
  * Chooses the AI's placement path, optionally compares moves using the next piece, and builds the
@@ -65,7 +65,7 @@ void buildAiPlacementPlan(void) {
         fallbackMode = 0;
     }
     swapPiece = 0;
-    currentPiece = D_8011FB70->shape;
+    currentPiece = gCurrentFallingPiece->shape;
     nextPiece = D_8011F230->p[D_8011F230->who].next;
     useAlternatePiece = 0;
     buildAiPlacementCandidates(0, D_800E1F53);
@@ -133,13 +133,13 @@ void buildAiPlacementPlan(void) {
         }
         placePieceOnBoard(placementStep->x, placementStep->y, placementStep->rot, 7);
     }
-    fallbackMode = D_8011FB70->x;
-    candidateIndex = D_8011FB70->y;
-    candidateScore = D_8011FB70->rot;
+    fallbackMode = gCurrentFallingPiece->x;
+    candidateIndex = gCurrentFallingPiece->y;
+    candidateScore = gCurrentFallingPiece->rot;
     runAiPlacementTurn(plannedPath, D_800E1F53);
-    D_8011FB70->x = fallbackMode;
-    D_8011FB70->y = candidateIndex;
-    D_8011FB70->rot = candidateScore;
+    gCurrentFallingPiece->x = fallbackMode;
+    gCurrentFallingPiece->y = candidateIndex;
+    gCurrentFallingPiece->rot = candidateScore;
     if (swapPiece != 0) {
         initializePieceVisuals(currentPiece);
         plannedPath->n++;

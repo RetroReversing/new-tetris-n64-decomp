@@ -1,7 +1,7 @@
 u32 func_8007BCB4(s32);
 extern s8 D_800CF830;
 extern s8 D_800CF834;
-extern s8 D_800CF838;
+extern s8 gWonderViewerAssets;
 extern s8 D_800CF83C;
 extern u32 D_800CF868[];
 extern u32 D_800CF928[];
@@ -27,13 +27,13 @@ s32 updatePlayerRank(void) {
     D_800CF830 = rank;
     if (D_800CF834 != D_800CF830) {
         grade = 0;
-        D_800CF83C = D_800CF838;
+        D_800CF83C = gWonderViewerAssets;
         for (; grade < 6 && playerScore >= D_800CF928[grade]; grade++) {
         }
         if (grade == 6 && playerScore >= D_800CF928[grade]) {
-            D_800CF838 = 7;
+            gWonderViewerAssets = 7;
         } else {
-            D_800CF838 = grade;
+            gWonderViewerAssets = grade;
         }
         return 1;
     }

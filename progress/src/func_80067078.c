@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80066D8C(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+s32 canPlacePieceAtOffset(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 s32 tryMovePiece(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
 typedef struct {
@@ -31,12 +31,12 @@ s32 func_80067078(void *arg0) {
         return tryMovePiece(arg0, 0, 1, 0);
     }
     if ((((Rec_func_80067078_arg0 *) arg0)->m2E) < ((((Rec_func_80067078_arg0 *) arg0)->m11) << 8)) {
-        if (func_80066D8C(arg0, -1, 1, 0) != 0) {
+        if (canPlacePieceAtOffset(arg0, -1, 1, 0) != 0) {
             return tryMovePiece(arg0, 0, 1, 0);
         }
         goto block_7;
     }
-    if (func_80066D8C(arg0, 1, 1, 0) != 0) {
+    if (canPlacePieceAtOffset(arg0, 1, 1, 0) != 0) {
         return tryMovePiece(arg0, 0, 1, 0);
     }
 block_7:

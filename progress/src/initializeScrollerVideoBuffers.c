@@ -23,7 +23,7 @@ M2C_UNK loadWonderImage(M2C_UNK *, void *, M2C_UNK);  /* extern */
 M2C_UNK blendRgbPixelsToRgba16(void *, M2C_UNK **, void **);    /* extern */
 M2C_UNK func_800757BC(void *, void *, M2C_UNK, M2C_UNK); /* extern */
 void *allocateScrollerAssetBuffer(M2C_UNK);                       /* extern */
-M2C_UNK func_8007E328(void *);                      /* extern */
+M2C_UNK releaseMemoryBlock(void *);                      /* extern */
 extern M2C_UNK gWonderImageAsset;
 
 /**
@@ -73,7 +73,7 @@ void initializeScrollerVideoBuffers(u8 *videoState) {
         derivedPixels += 2;
         sourcePixels += 1;
     }
-    func_8007E328(sourceBuffer);
+    releaseMemoryBlock(sourceBuffer);
     zeroValue = 0;
     colorScale = 0x100;
     colorBuffer = M2C_FIELD(videoState, M2C_UNK **, 4);

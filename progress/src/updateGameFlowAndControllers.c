@@ -16,8 +16,8 @@ void initializeBackdropScene(s32);
 void loadSfxBank(s32 *);
 void updateLoadingScene(void);
 extern s8 D_800CF830;
-extern s8 D_800CF838;
-extern s8 D_800CFD48;
+extern s8 gWonderViewerAssets;
+extern s8 gWonderViewerConfig;
 extern s8 wonderAssetLoadComplete;
 extern s16 D_800CFED4;
 extern u8 wonderSceneReady;
@@ -60,13 +60,13 @@ void updateGameFlowAndControllers(void)
     waitForAssetTransfers();
     func_80090A44();
     wonderSceneReady = 9;
-    if (D_800CF838 >= 7)
+    if (gWonderViewerAssets >= 7)
     {
       STOREB(func_800A35EC(0, 7));
     }
     else
     {
-      STOREB(func_800A35EC(0, D_800CF838));
+      STOREB(func_800A35EC(0, gWonderViewerAssets));
     }
     func_80061B18(BYTE(base + 0x7FFF, 0x64F9));
     loadSfxBank(D_800D3A90);
@@ -89,13 +89,13 @@ void updateGameFlowAndControllers(void)
       wonderSceneReady = 0xC;
       D_8011EAED = 0;
       D_8011EEEC = 0;
-      if (D_800CF838 >= 7)
+      if (gWonderViewerAssets >= 7)
       {
         STOREB(func_800A35EC(0, 7));
       }
       else
       {
-        STOREB(func_800A35EC(0, D_800CF838));
+        STOREB(func_800A35EC(0, gWonderViewerAssets));
       }
       func_80061B18(BYTE(base + 0x7FFF, 0x64F9));
       loadSfxBank(D_800D3A90);
@@ -107,7 +107,7 @@ void updateGameFlowAndControllers(void)
       return;
     }
     wonderSceneReady = 3;
-    D_800CFD48 = 1;
+    gWonderViewerConfig = 1;
     wonderAssetLoadComplete = 1;
     return;
   }

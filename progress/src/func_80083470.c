@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 void func_8008015C(u8 *);
 s32 updateEndScroller(u8 *, s32);
 void func_80080400(u8 *);
-void func_80083320(void);
+void setupWonderViewerScene(void);
 void func_80083450(void);
 s32 initializeMenuScene(s32 *, s32 *);
 void updateLoadingScene(void);
-extern s8 D_800CFD48;
+extern s8 gWonderViewerConfig;
 extern u8 wonderSceneReady;
 extern s32 D_800D3330;
 extern s32 D_800D5378[];
@@ -32,7 +32,7 @@ extern u8 D_80120248[];
 void func_80083470(void) {
     switch (D_800D3330) {
     case 0:
-        func_80083320();
+        setupWonderViewerScene();
         D_800D3330 = 1;
         break;
     case 1:
@@ -48,7 +48,7 @@ void func_80083470(void) {
         func_80083450();
         initializeMenuScene(D_800D53C8, D_800D5378);
         wonderSceneReady = 4;
-        D_800CFD48 = 1;
+        gWonderViewerConfig = 1;
         D_800D3330 = 0;
         break;
     }

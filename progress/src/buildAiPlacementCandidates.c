@@ -1,5 +1,5 @@
 s32 func_8004191C(u8, u8);
-s32 func_8004199C(s8, u8 *, s8, u8);
+s32 findAiPlacementForPiece(s8, u8 *, s8, u8);
 extern u8 *D_800E1F20;
 typedef struct 
 {
@@ -28,7 +28,7 @@ void buildAiPlacementCandidates(u8 arg0, u8 arg1)
       u8 sp2F;
       u8 sp30;
       sp2F = 0x13;
-      if (func_8004199C(var_s0, &sp2F, var_s1, arg1) != 0)
+      if (findAiPlacementForPiece(var_s0, &sp2F, var_s1, arg1) != 0)
       {
         do
         {
@@ -48,7 +48,7 @@ void buildAiPlacementCandidates(u8 arg0, u8 arg1)
           }
           sp2F--;
         }
-        while (func_8004199C(var_s0, &sp2F, var_s1, arg1) != 0);
+        while (findAiPlacementForPiece(var_s0, &sp2F, var_s1, arg1) != 0);
       }
     }
 

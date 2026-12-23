@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK waitForAssetTransfers();                            /* extern */
-s32 allocateScrollerAssetBuffer(s32);                             M2C_UNK func_8007E328();                         /* extern */
+s32 allocateScrollerAssetBuffer(s32);                             M2C_UNK releaseMemoryBlock();                         /* extern */
 extern s32 D_800CFD40;
 extern s32 D_800CFD44;
 extern u16 gEndScrollerPlayerIndex;
@@ -35,10 +35,10 @@ void initializeScrollerAssetBuffers(s32 arg0, s32 arg1) {
     D_800E20C4 = arg0 * 8;
     D_800E20D4 = arg1 * 0x10;
     waitForAssetTransfers();
-    func_8007E328(M2C_FIELD(&D_800E20B8, s32 *, 0));
-    func_8007E328(M2C_FIELD(&D_800E20B8, s32 *, 4));
-    func_8007E328(M2C_FIELD(&D_800E20C8, s32 *, 0));
-    func_8007E328(M2C_FIELD(&D_800E20C8, s32 *, 4));
+    releaseMemoryBlock(M2C_FIELD(&D_800E20B8, s32 *, 0));
+    releaseMemoryBlock(M2C_FIELD(&D_800E20B8, s32 *, 4));
+    releaseMemoryBlock(M2C_FIELD(&D_800E20C8, s32 *, 0));
+    releaseMemoryBlock(M2C_FIELD(&D_800E20C8, s32 *, 4));
     if (D_800E20C4 != 0) {
         M2C_FIELD(&D_800E20B8, s32 *, 0) = allocateScrollerAssetBuffer(D_800E20C4);
         M2C_FIELD(&D_800E20B8, s32 *, 4) = allocateScrollerAssetBuffer(D_800E20C4);
@@ -82,8 +82,8 @@ void func_8004831C(s32 arg0) {
     D_800CFD40 = 0;
     D_800E20C4 = arg0 * 8;
     waitForAssetTransfers();
-    func_8007E328(M2C_FIELD(&D_800E20B8, s32 *, 0));
-    func_8007E328(M2C_FIELD(&D_800E20B8, s32 *, 4));
+    releaseMemoryBlock(M2C_FIELD(&D_800E20B8, s32 *, 0));
+    releaseMemoryBlock(M2C_FIELD(&D_800E20B8, s32 *, 4));
     if (D_800E20C4 == 0) {
         return;
     }
@@ -123,8 +123,8 @@ void func_800483E8(s32 arg0) {
     D_800CFD44 = 0;
     do { D_800E20D4 = arg0 * 0x10; } while (0);
     waitForAssetTransfers();
-    func_8007E328((*(s32 *)((s8 *)((s32 (*)) &D_800E20C8) + 0)));
-    func_8007E328((*(s32 *)((s8 *)((s32 (*)) &D_800E20C8) + 4)));
+    releaseMemoryBlock((*(s32 *)((s8 *)((s32 (*)) &D_800E20C8) + 0)));
+    releaseMemoryBlock((*(s32 *)((s8 *)((s32 (*)) &D_800E20C8) + 4)));
     if (D_800E20D4 != 0) {
 do {
         (*(s32 *)((s8 *)((s32 (*)) &D_800E20C8) + 0)) = allocateScrollerAssetBuffer(D_800E20D4);
@@ -228,7 +228,7 @@ void initializeVideoBuffersAndTasks(void)
 }
 
 extern s16 D_8038AD00;
-s32 func_80048934(u8 *arg0, s32 arg1)
+s32 appendWonderHallBackgroundCommands(u8 *arg0, s32 arg1)
 {
   u8 *sp1C;
   u8 *sp18;
@@ -399,7 +399,7 @@ void func_80048B64(void) {
     (*(s32 *)((s8 *)sp60 + 0)) = 0xDB06000C;
     (*(s32 **)((s8 *)sp60 + 4)) = (void *) ((s32 *)((s8 *)((char (*)) &D_80000400) + 0x80000000));
     gDisplayListHead = func_80048A6C(((s32 *) gDisplayListHead), gEndScrollerPlayerIndex);
-    gDisplayListHead = func_80048934(((s32 *) gDisplayListHead), gEndScrollerPlayerIndex);
+    gDisplayListHead = appendWonderHallBackgroundCommands(((s32 *) gDisplayListHead), gEndScrollerPlayerIndex);
     sp5C = ((s32 *) gDisplayListHead);
     gDisplayListHead += 2;
     (*(s32 *)((s8 *)sp5C + 0)) = 0xE7000000;
@@ -511,7 +511,7 @@ s32 osViSetEvent();
 
 s32 osWritebackDCacheAll();
 extern s32 D_80000400;
-extern u8 D_800CFD48;
+extern u8 gWonderViewerConfig;
 extern u8 wonderAssetLoadComplete;
 extern s32 D_800CFD50;
 extern s32 D_800CFD60;
@@ -582,8 +582,8 @@ void func_800492FC(void) {
     if (wonderAssetLoadComplete != 0) {
         gDisplayListHead = (u8 *) func_80048A6C(((u8 *) gDisplayListHead), gEndScrollerPlayerIndex);
     }
-    if (D_800CFD48 != 0) {
-        gDisplayListHead = (u8 *) func_80048934(((u8 *) gDisplayListHead), gEndScrollerPlayerIndex);
+    if (gWonderViewerConfig != 0) {
+        gDisplayListHead = (u8 *) appendWonderHallBackgroundCommands(((u8 *) gDisplayListHead), gEndScrollerPlayerIndex);
     }
     sp4C = ((u8 *) gDisplayListHead);
     gDisplayListHead += 8;

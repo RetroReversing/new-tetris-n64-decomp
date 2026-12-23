@@ -1,4 +1,4 @@
-void func_800571D4(void *, s32, s32);
+void initializeWonderImageScroller(void *, s32, s32);
 s32 loadScrollerImagePaletteMap(s32, s32);
 /**
  * Initializes the player status panel's image maps, tile entries and layout fields. It also sets
@@ -9,20 +9,20 @@ void initializePlayerStatusPanel(u8 *panel)
   register u8 row;
   loadScrollerImagePaletteMap(panel + 0xE8, 8);
   loadScrollerImagePaletteMap(panel + 0x160, 9);
-  func_800571D4(panel + 0xD4, 0x9A, 0x9B);
+  initializeWonderImageScroller(panel + 0xD4, 0x9A, 0x9B);
   if ((*((u8 *) (((char *) panel) + 2))) != 0)
   {
-    func_800571D4(panel + 0xC, 0x1C, 0x1D);
-    func_800571D4(panel + 0x20, 0x1E, 0x1F);
+    initializeWonderImageScroller(panel + 0xC, 0x1C, 0x1D);
+    initializeWonderImageScroller(panel + 0x20, 0x1E, 0x1F);
   }
-  func_800571D4(panel + 0x34, 0x84, 0x85);
-  func_800571D4(panel + 0x48, 0x86, 0x87);
-  func_800571D4(panel + 0x5C, 0x88, 0x89);
-  func_800571D4(panel + 0x70, 0x8A, 0x8B);
-  func_800571D4(panel + 0x84, 0x8C, 0x8D);
-  func_800571D4(panel + 0x98, 0x8E, 0x8F);
-  func_800571D4(panel + 0xAC, 0x90, 0x91);
-  func_800571D4(panel + 0xC0, 0x92, 0x93);
+  initializeWonderImageScroller(panel + 0x34, 0x84, 0x85);
+  initializeWonderImageScroller(panel + 0x48, 0x86, 0x87);
+  initializeWonderImageScroller(panel + 0x5C, 0x88, 0x89);
+  initializeWonderImageScroller(panel + 0x70, 0x8A, 0x8B);
+  initializeWonderImageScroller(panel + 0x84, 0x8C, 0x8D);
+  initializeWonderImageScroller(panel + 0x98, 0x8E, 0x8F);
+  initializeWonderImageScroller(panel + 0xAC, 0x90, 0x91);
+  initializeWonderImageScroller(panel + 0xC0, 0x92, 0x93);
   *((s16 *) (((char *) panel) + 0xDC)) = 3;
   *((s16 *) (((char *) panel) + 0xDE)) = 0x1C;
   if ((*((u8 *) (((char *) panel) + 2))) != 0)

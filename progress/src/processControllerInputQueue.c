@@ -2,7 +2,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 s32 func_8005F510(void *, s32);
-s32 func_8005F598(void *, s32, s32);
+s32 submitRspTaskAndDisplayList(void *, s32, s32);
 s32 func_8005F6AC(void *);
 s32 processPendingInputQueue(void *, s32 *, s32 *, s32);
 s32 osRecvMesg(void *, s32 *, s32);
@@ -46,7 +46,7 @@ void processControllerInputQueue(u8 *arg0) {
     } else {
         comp = (((((Rec_func_8005EFC0_arg0 *) arg0)->m274) == 0) * 2) | ((((Rec_func_8005EFC0_arg0 *) arg0)->m278) == 0);
         if (processPendingInputQueue(arg0, &sp20, &sp1C, comp) != comp) {
-            func_8005F598(arg0, sp20, sp1C);
+            submitRspTaskAndDisplayList(arg0, sp20, sp1C);
         }
     }
     sp28 = (((Rec_func_8005EFC0_arg0 *) arg0)->m260);

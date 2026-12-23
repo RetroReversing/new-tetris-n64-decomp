@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8007E328(void *);                      /* extern */
-M2C_UNK func_800AB5E0(s32, void *);                 /* extern */
+M2C_UNK releaseMemoryBlock(void *);                      /* extern */
+M2C_UNK destroyResourceBundle(s32, void *);                 /* extern */
 M2C_UNK audioDebugPrint(M2C_UNK *, void *);           /* extern */
 extern M2C_UNK D_800E0994;
 
@@ -26,6 +26,6 @@ void func_800A6A2C(void *arg0) {
         audioDebugPrint(&D_800E0994, arg0);
         return;
     }
-    func_800AB5E0(M2C_FIELD(arg0, s32 *, 8), arg0);
-    func_8007E328(arg0);
+    destroyResourceBundle(M2C_FIELD(arg0, s32 *, 8), arg0);
+    releaseMemoryBlock(arg0);
 }

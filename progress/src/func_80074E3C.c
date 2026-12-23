@@ -1,4 +1,4 @@
-s32 func_80060814(void);
+s32 nextRandomValue(void);
 extern u16 gEndScrollerPlayerIndex;
 
 void func_80074E3C(u8 *arg0) {
@@ -10,6 +10,6 @@ void func_80074E3C(u8 *arg0) {
     var_s0 += 1;
     var_s1 = arg0[0x14] - 2;
     for (; var_s1 > 0; var_s0++, var_s1--) {
-        var_s0[0] = func_80060814() & 0xFF;
+        var_s0[0] = nextRandomValue() & 0xFF;
     }
 }

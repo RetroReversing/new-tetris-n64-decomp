@@ -5,10 +5,10 @@ extern s32 func_8007E4A4(void);
 extern u32 func_8007E4F4(void);
 extern s32 getWonderImageLoadSize(s32, s32);
 extern void *allocateScrollerAssetBuffer(s32);
-extern void func_8007E328(void *);
+extern void releaseMemoryBlock(void *);
 extern void loadWonderImage(s32 *, void *, s32);
 extern void *func_80089030(s32 *, void *, s32, s32);
-extern void func_80083560(char *, char *);
+extern void reportGameError(char *, char *);
 extern void func_80088BA4(s32 *);
 extern void func_80088C14(s32 *);
 extern void initializeAudioPlayer(s32 *, s32, s32);
@@ -59,7 +59,7 @@ void loadSfxBank(s32 *bankHeader) {
     func_80088C14(&D_801235B0);
     if (D_80128AD4 != NULL && D_80128AD4[2] != 0) {
         audioDebugPrint(D_800DF3E8, D_800DF418, D_80128AD4[2], func_8007E4A4());
-        func_8007E328((void *)D_80128AD4[2]);
+        releaseMemoryBlock((void *)D_80128AD4[2]);
         D_80128AD4[2] = 0;
     }
     D_80128AD4 = NULL;
@@ -69,7 +69,7 @@ void loadSfxBank(s32 *bankHeader) {
     audioDebugPrint(D_800DF428, *(s32 *)((u8 *)bankHeader + 0x10), (s32)bankHeader, D_80121FF0);
     if (*(u32 *)((u8 *)bankHeader + 0x10) > func_8007E4F4()) {
         audioDebugPrint(D_800DF450);
-        func_80083560(D_800DF470, D_800DF488);
+        reportGameError(D_800DF470, D_800DF488);
         return;
     }
     *(s32 *)((u8 *)bankHeader + 8) = (s32)allocateScrollerAssetBuffer(*(s32 *)((u8 *)bankHeader + 0x10));
@@ -87,11 +87,11 @@ void loadSfxBank(s32 *bankHeader) {
             firstSampleId += 1;
             D_80126788 = (s32)func_80089030(&D_801235B0, (void *)sampleData, D_80126788, 3);
             audioDebugPrint(D_800DF53C, D_800DF56C, sampleData, func_8007E4A4());
-            func_8007E328((void *)sampleData);
+            releaseMemoryBlock((void *)sampleData);
 }
     audioDebugPrint(D_800DF574, D_80126788, D_80126788 - *(s32 *)((u8 *)bankHeader + 8));
     if ((u32)D_80126788 >= 0x8038AD01U) {
-        func_80083560(D_800DF59C, D_800DF5B4);
+        reportGameError(D_800DF59C, D_800DF5B4);
     }
     D_80128AD4 = bankHeader;
     func_80088BA4(&D_801235B0);

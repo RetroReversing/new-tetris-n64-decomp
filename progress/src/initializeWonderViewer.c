@@ -2,7 +2,7 @@ void waitForAssetTransfers(void);
 s32 loadWonderImage(s32 *, void *, s32);
 s32 getWonderImageLoadSize(s32, s32);
 void *allocateScrollerAssetBuffer(s32);
-void func_80083560(u8 *, void *);
+void reportGameError(u8 *, void *);
 void initializeWonderViewerFramebuffer(void *, s32, s32, s32, s32);
 s32 initializeWonderViewerMenuText(s32 *);
 void clearWonderViewerBuffer(void *, s32, s32);
@@ -25,7 +25,7 @@ void initializeWonderViewer(s8 viewer, u8 text, u8 arg2)
   temp_s0 = gWonderViewerState;
   if (temp_s0 == NULL)
   {
-    func_80083560("Not enough memory", "for WonderViewer");
+    reportGameError("Not enough memory", "for WonderViewer");
   }
   temp_s0[1] = arg2;
   *(s8 *)(temp_s0 + 3) = viewer;

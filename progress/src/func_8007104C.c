@@ -12,10 +12,10 @@ typedef struct {
     s16 off14;
 } UnkStruct7104;
 
-extern UnkStruct7104 *gTrailGeometryState;
+extern UnkStruct7104 *gTrailGeometry;
 
 void func_8007104C(s16 *arg0, s16 arg1, s16 arg2) {
-    register UnkStruct7104 *p = gTrailGeometryState;
+    register UnkStruct7104 *p = gTrailGeometry;
     arg1 = arg1 - p->off12;
     arg2 = arg2 - p->off14;
     arg1 = (arg1 * p->scale) >> 10;

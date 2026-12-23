@@ -69,7 +69,7 @@ extern char D_800DF7E4[];
 extern char D_800DF814[];
 extern char D_800DF828[];
 void *allocateScrollerAssetBuffer();
-void func_8007E328();
+void releaseMemoryBlock();
 s32 func_8007E4A4();
 void func_80087478();
 s32 func_8008C0E0();
@@ -161,7 +161,7 @@ void func_800864B4(SampleLoader *arg0) {
                 }
             }
             audioDebugPrint(D_800DF750, D_800DF780, buf, func_8007E4A4());
-            func_8007E328(buf);
+            releaseMemoryBlock(buf);
         } else {
             buf8 = allocateScrollerAssetBuffer(arg0->samples[i].len + 0x20);
             audioDebugPrint(D_800DF794, D_800DF7D0, arg0->samples[i].len + 0x20, arg0->samples[i].len + 0x20, buf8, func_8007E4A4());
@@ -217,7 +217,7 @@ void func_800864B4(SampleLoader *arg0) {
                 }
             }
             audioDebugPrint(D_800DF7E4, D_800DF814, buf8, func_8007E4A4());
-            func_8007E328(buf8);
+            releaseMemoryBlock(buf8);
         }
         if (arg0->samples[i].flags & 4) {
             arg0->bank->tables[i].loop = &arg0->bank->loops[i];

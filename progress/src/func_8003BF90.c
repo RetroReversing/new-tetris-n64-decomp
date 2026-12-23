@@ -38,7 +38,7 @@ typedef struct {
 } Ctl;
 s32 osGbpakReadWrite();
 s32 initializeControllerPak(); s32 transferPfsFileData(); s32 osPfsAllocateFile(); s32 findControllerPakFile(); s32 osPfsDeleteFile();
-s32 func_800B5300(); s32 getControllerPakFileState(); s32 osPfsRepairId(); s32 osPfsFreeBlocks(); s32 initializeGbPak();
+s32 countControllerPakFiles(); s32 getControllerPakFileState(); s32 osPfsRepairId(); s32 osPfsFreeBlocks(); s32 initializeGbPak();
 s32 osGbpakPower(); s32 readGameBoyPakIdentity(); s32 readGameBoyPakStatus(); s32 osMotorInit(); s32 __osMotorAccess();
 s32 osRecvMesg(); s32 osSendMesg(); s32 osEepromRead(); s32 osEepromWrite(); s32 osContStartReadData();
 s32 osContStartQuery(); void osContGetQuery(); void osContGetReadData(); void func_800A3300(); void func_8005ED58();
@@ -256,7 +256,7 @@ void func_8003BF90(Ctl *arg0) {
             break;
 
         case 6:
-            pak->ret = func_800B5300(&D_800E1F18->pfs[pak->ch], &sp60, &sp64);
+            pak->ret = countControllerPakFiles(&D_800E1F18->pfs[pak->ch], &sp60, &sp64);
             if (pak->ret == 0) {
                 pak->ret = ((sp60 << 16) & 0xFF00) | (sp64 & 0xFF);
             } else {

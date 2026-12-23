@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 
 s32 func_8007B964(void *, M2C_UNK);
 void *allocateScrollerAssetBuffer(M2C_UNK);
-M2C_UNK func_8007E328(void *);
+M2C_UNK releaseMemoryBlock(void *);
 
 /**
  * Generates a randomized player profile from the supplied seed and stream, filling its name,
@@ -85,5 +85,5 @@ void generatePlayerProfile(u8 *profile, s32 seed, s32 stream) {
     M2C_FIELD(profile, s8 *, 0xD0) = (s8) (func_8007B964(randomState, 1) & 1);
     M2C_FIELD(profile, s16 *, 0xD2) = (s16) (func_8007B964(randomState, 0x10) & 0xFFFF);
     M2C_FIELD(profile, s8 *, 0xD0) = 0;
-    func_8007E328(randomState);
+    releaseMemoryBlock(randomState);
 }

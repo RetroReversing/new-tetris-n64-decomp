@@ -19,11 +19,11 @@ s32 loadWonderImage();
 s32 getWonderImageLoadSize();
 s32 loadScrollerImagePaletteMap();
 s32 loadWonderImageRowMap();
-s32 func_80077818();
+s32 drawHallOfFameDigits();
 s32 drawMenuText();
 s32 getMenuTextWidth();
 void *allocateScrollerAssetBuffer();
-s32 func_8007E328();
+s32 releaseMemoryBlock();
 s32 osWritebackDCacheAll();
 s32 sprintf();
 extern char gWonderImageAsset[];
@@ -282,13 +282,13 @@ void func_8004AD7C(void) {
                 if (D_801109CC == D_800CFEA4) {
                     drawMenuText(&gDisplayListHead, &D_80110590, D_801109D8 - 0x19, D_801109DC, sp5C, (s32) (255.0f * D_800CFEC0), (s32) (255.0f * D_800CFEC8), (s32) (255.0f * D_800CFEB8), (s32) (255.0f * D_800CFEB8));
                     drawMenuText(&gDisplayListHead, &D_80110590, D_801109D8 + 0xF0, D_801109DC, sp54, (s32) (255.0f * D_800CFEC0), (s32) (255.0f * D_800CFEC8), (s32) (255.0f * D_800CFEB8), (s32) (255.0f * D_800CFEB8));
-                    func_80077818(&gDisplayListHead, &D_801106F8, D_801109D8, D_801109DC, sp68, (s32) (255.0f * D_800CFEC0), (s32) (255.0f * D_800CFEC8), (s32) (255.0f * D_800CFEB8), (s32) (255.0f * D_800CFEB8));
-                    func_80077818(&gDisplayListHead, &D_801106F8, D_801109D8 + 0xB4, D_801109DC, sp60, (s32) (255.0f * D_800CFEC0), (s32) (255.0f * D_800CFEC8), (s32) (255.0f * D_800CFEB8), (s32) (255.0f * D_800CFEB8));
+                    drawHallOfFameDigits(&gDisplayListHead, &D_801106F8, D_801109D8, D_801109DC, sp68, (s32) (255.0f * D_800CFEC0), (s32) (255.0f * D_800CFEC8), (s32) (255.0f * D_800CFEB8), (s32) (255.0f * D_800CFEB8));
+                    drawHallOfFameDigits(&gDisplayListHead, &D_801106F8, D_801109D8 + 0xB4, D_801109DC, sp60, (s32) (255.0f * D_800CFEC0), (s32) (255.0f * D_800CFEC8), (s32) (255.0f * D_800CFEB8), (s32) (255.0f * D_800CFEB8));
                 } else {
                     drawMenuText(&gDisplayListHead, &D_80110590, D_801109D8 - 0x1E, D_801109DC, sp5C, 0xFF, 0xFF, 0xFF, 0xFF);
                     drawMenuText(&gDisplayListHead, &D_80110590, D_801109D8 + 0xF0, D_801109DC, sp54, 0xFF, 0xFF, 0xFF, 0xFF);
-                    func_80077818(&gDisplayListHead, &D_801106F8, D_801109D8, D_801109DC, sp68, 0xFF, 0xFF, 0xFF, 0xFF);
-                    func_80077818(&gDisplayListHead, &D_801106F8, D_801109D8 + 0xB4, D_801109DC, sp60, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawHallOfFameDigits(&gDisplayListHead, &D_801106F8, D_801109D8, D_801109DC, sp68, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawHallOfFameDigits(&gDisplayListHead, &D_801106F8, D_801109D8 + 0xB4, D_801109DC, sp60, 0xFF, 0xFF, 0xFF, 0xFF);
                 }
                 D_801109DC += 0xD;
             }
@@ -402,7 +402,7 @@ void func_8004AD7C(void) {
         func_800773D0(&D_80110680);
         func_800773D0(&D_80110608);
         func_800773D0(&D_80110590);
-        func_8007E328(D_801109C0);
+        releaseMemoryBlock(D_801109C0);
         D_800CFE50 = 0;
         D_800CFEB4 = 1;
         return;
@@ -498,7 +498,7 @@ void func_8004AD7C(void) {
             func_800773D0(&D_80110680);
             func_800773D0(&D_80110608);
             func_800773D0(&D_80110590);
-            func_8007E328(D_801109C0);
+            releaseMemoryBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFEB4 = 1;
             return;
@@ -525,7 +525,7 @@ void func_8004AD7C(void) {
             func_800773D0(&D_80110680);
             func_800773D0(&D_80110608);
             func_800773D0(&D_80110590);
-            func_8007E328(D_801109C0);
+            releaseMemoryBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFE24 = 1;
             D_800CFEB4 = 1;
@@ -578,7 +578,7 @@ void func_8004AD7C(void) {
             func_800773D0(&D_80110680);
             func_800773D0(&D_80110608);
             func_800773D0(&D_80110590);
-            func_8007E328(D_801109C0);
+            releaseMemoryBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFEB4 = 1;
             return;
@@ -632,7 +632,7 @@ void func_8004AD7C(void) {
             func_800773D0(&D_80110680);
             func_800773D0(&D_80110608);
             func_800773D0(&D_80110590);
-            func_8007E328(D_801109C0);
+            releaseMemoryBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFEB4 = 1;
             return;
@@ -688,7 +688,7 @@ void func_8004AD7C(void) {
             func_800773D0(&D_80110680);
             func_800773D0(&D_80110608);
             func_800773D0(&D_80110590);
-            func_8007E328(D_801109C0);
+            releaseMemoryBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFEB4 = 1;
             return;
@@ -742,7 +742,7 @@ void func_8004AD7C(void) {
             func_800773D0(&D_80110680);
             func_800773D0(&D_80110608);
             func_800773D0(&D_80110590);
-            func_8007E328(D_801109C0);
+            releaseMemoryBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFEB4 = 1;
             return;
@@ -796,7 +796,7 @@ void func_8004AD7C(void) {
             func_800773D0(&D_80110680);
             func_800773D0(&D_80110608);
             func_800773D0(&D_80110590);
-            func_8007E328(D_801109C0);
+            releaseMemoryBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFEB4 = 1;
             return;
@@ -875,7 +875,7 @@ void func_8004AD7C(void) {
                 func_800773D0(&D_80110680);
                 func_800773D0(&D_80110608);
                 func_800773D0(&D_80110590);
-                func_8007E328(D_801109C0);
+                releaseMemoryBlock(D_801109C0);
                 D_800CFE50 = 0;
                 D_800CFEB4 = 1;
                 D_800CFEB0 = 0;

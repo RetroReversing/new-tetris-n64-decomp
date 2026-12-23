@@ -8,11 +8,11 @@ s32 func_800722E0();
 s32 loadWonderImage(s32 *, s32, s32);
 s32 getWonderImageLoadSize(s32 *, s32);
 s32 allocateScrollerAssetBuffer(s32);
-s32 func_8007E328(s32);
+s32 releaseMemoryBlock(s32);
 s32 updateLogoFade();
 s32 updateLogoFadeOut();
 extern s32 gWonderImageAsset;
-extern s8 D_800CFD48;
+extern s8 gWonderViewerConfig;
 extern s8 wonderSceneReady;
 extern s32 D_800D32C0;
 extern s32 D_800D32C4;
@@ -72,8 +72,8 @@ void updateLogoSequence(void)
       if (updateLogoFade() == 1)
       {
         waitForAssetTransfers();
-        func_8007E328(D_80120214);
-        func_8007E328(D_80120210);
+        releaseMemoryBlock(D_80120214);
+        releaseMemoryBlock(D_80120210);
         D_800D32CC = D_800D32CC + 1;
         if (D_800D32CC == 1)
         {
@@ -88,7 +88,7 @@ void updateLogoSequence(void)
       break;
 
     case 4:
-      D_800CFD48 = 1;
+      gWonderViewerConfig = 1;
       wonderSceneReady = 3;
       break;
 

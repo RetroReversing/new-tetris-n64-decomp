@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8007E328(s32);                         /* extern */
+M2C_UNK releaseMemoryBlock(s32);                         /* extern */
 extern s32 gStatusIconImage;
 
 void func_80073BA4(void) {
-    func_8007E328(gStatusIconImage);
+    releaseMemoryBlock(gStatusIconImage);
 }

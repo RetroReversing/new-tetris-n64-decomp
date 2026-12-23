@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_8003E004();                            /* extern */
 M2C_UNK func_80041E24();                            /* extern */
-M2C_UNK func_8007E328(s32);                         /* extern */
+M2C_UNK releaseMemoryBlock(s32);                         /* extern */
 extern s32 gAiPlacementData;
 
 void func_80042B3C(void) {
     if (gAiPlacementData != 0) {
         func_8003E004();
         func_80041E24();
-        func_8007E328(gAiPlacementData);
+        releaseMemoryBlock(gAiPlacementData);
         gAiPlacementData = 0;
     }
 }

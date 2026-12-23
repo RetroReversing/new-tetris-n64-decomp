@@ -1,4 +1,4 @@
-void func_80083560(u8 *, void *);
+void reportGameError(u8 *, void *);
 s32 sprintf(s32 *, s32 *, u32);
 extern u16 gEndScrollerPlayerIndex;
 extern s32 D_800E20C8;
@@ -11,7 +11,7 @@ void func_80048150(void)
   if (((u32) D_800E20D0) > ((u32) ((*((&D_800E20C8) + gEndScrollerPlayerIndex)) + D_800E20D4)))
   {
     sprintf(&sp18, "vlistEntries %d", ((u32) D_800E20D4) >> 4);
-    func_80083560("vlist assert", &sp18);
+    reportGameError("vlist assert", &sp18);
   }
 }
 

@@ -3,19 +3,19 @@ void func_8006CD98(void);
 void func_8006CE30(void);
 void func_8006CEDC(void);
 void updateWonderHallOfFameTransition(void);
-s32 func_800444A4();
+s32 dispatchHallOfFameMenuState();
 s32 updateHallOfFameFlow();
 s32 func_80046A34();
 s32 func_800471F8();
 s32 func_8004AD7C();
 s32 func_80055744();
-s32 func_8006CC80();
+s32 updateGameplayScene();
 s32 func_8007F344();
 s32 updateLogoSequence();
 s32 func_80083470();
 s32 initializeVersusMenu(s32);
 s32 updateGameFlowAndControllers();
-extern s8 D_800CFD48;
+extern s8 gWonderViewerConfig;
 extern u8 wonderSceneReady;
 extern s32 D_800D0554;
 /**
@@ -52,7 +52,7 @@ void dispatchWonderSceneUpdate(void)
       return;
 
     case 7:
-      func_800444A4();
+      dispatchHallOfFameMenuState();
       updateHallOfFameFlow();
       return;
 
@@ -62,7 +62,7 @@ void dispatchWonderSceneUpdate(void)
       return;
 
     case 11:
-      func_8006CC80();
+      updateGameplayScene();
       return;
 
     case 9:
@@ -92,7 +92,7 @@ void dispatchWonderSceneUpdate(void)
       D_800D0554 = 0x1E;
       wonderSceneReady = 4;
       initializeVersusMenu(0);
-      D_800CFD48 = 1;
+      gWonderViewerConfig = 1;
     }
 
     default:

@@ -4,7 +4,7 @@ typedef struct { u8 type; u8 unk1; u8 buttons; s8 row; u8 pad4[8]; Sprite icon[2
 extern s32 getHallOfFamePage();
 extern s32 func_8004624C();
 extern s32 func_80046388();
-extern s32 func_80057338();
+extern s32 drawImageWithTint();
 extern s32 func_80057460();
 extern s32 beginDisplayListBatch();
 extern s32 finishDisplayListBatch();
@@ -12,7 +12,7 @@ extern s32 drawMenuText();
 extern s32 getMenuTextWidth();
 extern s32 sprintf();
 extern s8 D_800CF830;
-extern s8 D_800CF838;
+extern s8 gWonderViewerAssets;
 extern char *D_800CF844[];
 extern Panel *gWonderViewerState;
 extern s32 gWonderViewerImageMode3;
@@ -39,8 +39,8 @@ void drawLevelSelectPanel(void) {
     if (panel != NULL) {
         beginDisplayListBatch(gDisplayListHead);
         func_80057460(gDisplayListHead, gWonderViewerImageMode3, gWonderViewerImageMode4, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
-        func_80057338(&panel->back);
-        if ((panel->row != D_800CF838) || (getHallOfFamePage(D_800CF830) != panel->row)) {
+        drawImageWithTint(&panel->back);
+        if ((panel->row != gWonderViewerAssets) || (getHallOfFamePage(D_800CF830) != panel->row)) {
             level = func_8004624C(panel->row);
         } else {
             level = D_800CF830;
@@ -57,14 +57,14 @@ void drawLevelSelectPanel(void) {
             count = 0;
             index = 7;
         }
-        func_80057338(&panel->count[index]);
+        drawImageWithTint(&panel->count[index]);
         sprintf(text, "%d", count);
         x = 0x46 - getMenuTextWidth(&panel->font[0], text) / 2;
         y = 0xB4;
         drawMenuText(gDisplayListHead, &panel->font[0], x, y, text, 0xFF, 0xFF, 0xFF, 0xFF);
         if (panel->buttons != 0) {
-            func_80057338(&panel->icon[0]);
-            func_80057338(&panel->icon[1]);
+            drawImageWithTint(&panel->icon[0]);
+            drawImageWithTint(&panel->icon[1]);
         }
         sprintf(text, "%s", D_800CF844[panel->row]);
         x = 0xC8 - getMenuTextWidth(&panel->font[0], text) / 2;

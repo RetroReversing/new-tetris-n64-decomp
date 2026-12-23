@@ -2,7 +2,7 @@ extern u8 D_800C5DD0[];
 extern u8 D_800C5DD4[];
 extern s8 D_800C5DDC[];
 extern s32 *boardCells;
-void func_80040784(u8 *, u8 *, u8 *, u8 *);
+void getPieceBounds(u8 *, u8 *, u8 *, u8 *);
 
 #define CELL(c, r) (*(u8 *)((u8 *)boardCells + (((c) + (r) * 0xA) * 3)))
 
@@ -20,7 +20,7 @@ s16 func_80040930(u8 arg0, s8 arg1) {
     u8 sp[4];
 
     var_s5 = 0;
-    func_80040784(&sp37, &sp36, &sp35, &sp34);
+    getPieceBounds(&sp37, &sp36, &sp35, &sp34);
     if ((s32) sp34 >= 4) {
         sp35 = sp34 - 3;
     } else {

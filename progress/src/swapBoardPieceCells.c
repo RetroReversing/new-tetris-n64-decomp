@@ -1,6 +1,6 @@
 void func_8006E8F8(s32, s32, s32);
-void func_80083560(u8 *, void *);
-extern s32 D_8011FBD0;
+void reportGameError(u8 *, void *);
+extern s32 boardPieceRows;
 
 /**
  * Swaps the piece references at two board coordinates and updates each moved piece's position. It
@@ -13,20 +13,20 @@ void swapBoardPieceCells(s32 sourceX, s32 sourceY, s32 destinationX, s32 destina
     register s32 pieceAddress;
 
     if ((sourceX < 0) || (sourceX >= 0xA) || (sourceY < 0) || (sourceY >= 0x14)) {
-        func_80083560("BoardPieces:SwapCubes", "Invalid source");
+        reportGameError("BoardPieces:SwapCubes", "Invalid source");
     }
     if ((destinationX < 0) || (destinationX >= 0xA) || (destinationY < 0) || (destinationY >= 0x14)) {
-        func_80083560("BoardPieces:SwapCubes", "Invalid dest");
+        reportGameError("BoardPieces:SwapCubes", "Invalid dest");
     }
-    sourceCell = (s32 *)D_8011FBD0 + (sourceX + (sourceY * 0xA));
-    destinationCell = (s32 *)D_8011FBD0 + (destinationX + (destinationY * 0xA));
+    sourceCell = (s32 *)boardPieceRows + (sourceX + (sourceY * 0xA));
+    destinationCell = (s32 *)boardPieceRows + (destinationX + (destinationY * 0xA));
     savedPiece = sourceCell[1];
     sourceCell[1] = destinationCell[1];
     destinationCell[1] = savedPiece;
-    pieceAddress = ((s32 *)D_8011FBD0 + (sourceX + (sourceY * 0xA)))[1];
+    pieceAddress = ((s32 *)boardPieceRows + (sourceX + (sourceY * 0xA)))[1];
     sourceCell++;
     destinationCell++;
     func_8006E8F8(pieceAddress + 8, sourceX, sourceY);
-    pieceAddress = ((s32 *)D_8011FBD0 + (destinationX + (destinationY * 0xA)))[1];
+    pieceAddress = ((s32 *)boardPieceRows + (destinationX + (destinationY * 0xA)))[1];
     func_8006E8F8(pieceAddress + 8, destinationX, destinationY);
 }

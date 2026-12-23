@@ -2,27 +2,31 @@ extern s32 D_800DA748;
 extern s32 D_A4500010;
 extern s32 D_A4500014;
 
-s32 configureAudioRate(s32 arg0) {
-    s32 *p10 = (s32 *)0xA4500010;
-    s32 *p14 = (s32 *)0xA4500014;
-    f32 var_ft3;
-    s32 temp_ft2;
-    u8 var_a0;
-    u32 temp_lo;
-    f32 q;
+/**
+ * Calculates the audio clock divider for the requested rate, programs the audio hardware registers,
+ * and returns the resulting rate. It is called during audio manager setup.
+ */
+s32 configureAudioRate(s32 requestedRate) {
+    s32 *dacRateRegister = (s32 *)0xA4500010;
+    s32 *dacDividerRegister = (s32 *)0xA4500014;
+    f32 requestedRateFloat;
+    s32 roundedClockDivider;
+    u8 dacDivider;
+    u32 dividerEstimate;
+    f32 clockDividerFloat;
 
-    var_ft3 = (f32) (u32) arg0;
-    q = ((f32) D_800DA748 / var_ft3) + 0.5f;
-    temp_ft2 = (u32) q;
-    if ((u32) temp_ft2 < 0x84U) {
+    requestedRateFloat = (f32) (u32) requestedRate;
+    clockDividerFloat = ((f32) D_800DA748 / requestedRateFloat) + 0.5f;
+    roundedClockDivider = (u32) clockDividerFloat;
+    if ((u32) roundedClockDivider < 0x84U) {
         return -1;
     }
-    temp_lo = (u32) temp_ft2 / 66U;
-    var_a0 = temp_lo;
-    if (var_a0 >= 0x11) {
-        var_a0 = 0x10;
+    dividerEstimate = (u32) roundedClockDivider / 66U;
+    dacDivider = dividerEstimate;
+    if (dacDivider >= 0x11) {
+        dacDivider = 0x10;
     }
-    *p10 = temp_ft2 - 1;
-    *p14 = var_a0 - 1;
-    return D_800DA748 / temp_ft2;
+    *dacRateRegister = roundedClockDivider - 1;
+    *dacDividerRegister = dacDivider - 1;
+    return D_800DA748 / roundedClockDivider;
 }

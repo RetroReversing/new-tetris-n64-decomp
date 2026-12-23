@@ -1,7 +1,7 @@
 extern s32 func_80067D1C(s32);
 extern s32 func_80067BC0(s32);
 extern void func_8006B938(void *, s32, s32, s32, s32);
-extern void func_80083560(u8 *, void *);
+extern void reportGameError(u8 *, void *);
 extern s32 func_8006DCD0(void);
 extern s32 func_8006DD1C(void);
 
@@ -42,7 +42,7 @@ void initializeKeySpinVelocity(u8 *keySpin) {
         if (keySpin[0x31] != 0) { rightPulseEnabled = 1; rightPulsePlayer = playerIndex + 2; }
         break;
     default:
-        func_80083560("KeySpin:InitVPulse", "keyspin.c");
+        reportGameError("KeySpin:InitVPulse", "keyspin.c");
         break;
     }
     func_8006B938(keySpin + 0x59, leftPulseEnabled, leftPulsePlayer, rightPulseEnabled, rightPulsePlayer);

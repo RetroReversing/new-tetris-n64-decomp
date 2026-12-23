@@ -6,7 +6,7 @@ typedef s32 M2C_UNK;
 
 s32 getHallOfFamePage(s8);
 extern s8 D_800CF830;
-extern s8 D_800CF838;
+extern s8 gWonderViewerAssets;
 extern u8 D_800CF840;
 extern M2C_UNK D_8011EF54;
 
@@ -19,7 +19,7 @@ void updateHallOfFamePlayerState(void *playerRecord) {
     register s32 inputFlags;
 
     inputFlags = *((M2C_UNK *)((s8 *)&D_8011EF54 + (((__repair_record_arg0*)playerRecord)->field_1 * 0xB8)));
-    if ((((__repair_record_arg0*)playerRecord)->field_2 != 0) && (inputFlags & 0x8000) && ((((__repair_record_arg0*)playerRecord)->field_3 >= 7) || (((__repair_record_arg0*)playerRecord)->field_3 < D_800CF838) || ((((__repair_record_arg0*)playerRecord)->field_3 == D_800CF838) && (D_800CF830 != -1) && (getHallOfFamePage(D_800CF830) == ((__repair_record_arg0*)playerRecord)->field_3)))) {
+    if ((((__repair_record_arg0*)playerRecord)->field_2 != 0) && (inputFlags & 0x8000) && ((((__repair_record_arg0*)playerRecord)->field_3 >= 7) || (((__repair_record_arg0*)playerRecord)->field_3 < gWonderViewerAssets) || ((((__repair_record_arg0*)playerRecord)->field_3 == gWonderViewerAssets) && (D_800CF830 != -1) && (getHallOfFamePage(D_800CF830) == ((__repair_record_arg0*)playerRecord)->field_3)))) {
         ((__repair_record_arg0*)playerRecord)->field_0 = 6;
         return;
     }

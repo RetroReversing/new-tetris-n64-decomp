@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK waitForAssetTransfers();                            /* extern */
 s32 allocateScrollerAssetBuffer(s32);                             /* extern */
-M2C_UNK func_8007E328(s32);                         /* extern */
+M2C_UNK releaseMemoryBlock(s32);                         /* extern */
 extern s32 D_800CFD40;
 extern u16 gEndScrollerPlayerIndex;
 extern M2C_UNK D_800E20B8;
@@ -29,8 +29,8 @@ void func_8004831C(s32 arg0) {
     D_800CFD40 = 0;
     D_800E20C4 = arg0 * 8;
     waitForAssetTransfers();
-    func_8007E328(M2C_FIELD(&D_800E20B8, s32 *, 0));
-    func_8007E328(M2C_FIELD(&D_800E20B8, s32 *, 4));
+    releaseMemoryBlock(M2C_FIELD(&D_800E20B8, s32 *, 0));
+    releaseMemoryBlock(M2C_FIELD(&D_800E20B8, s32 *, 4));
     if (D_800E20C4 != 0) {
         M2C_FIELD(&D_800E20B8, s32 *, 0) = allocateScrollerAssetBuffer(D_800E20C4);
         M2C_FIELD(&D_800E20B8, s32 *, 4) = allocateScrollerAssetBuffer(D_800E20C4);

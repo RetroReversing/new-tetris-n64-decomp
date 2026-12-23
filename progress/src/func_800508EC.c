@@ -1,5 +1,5 @@
 void *allocateScrollerAssetBuffer(s32);
-void func_8007E328(void *);
+void releaseMemoryBlock(void *);
 
 typedef struct {
     u8 *ptr;
@@ -18,7 +18,7 @@ void func_800508EC(A *arg0, B *arg1) {
     register s32 var_s2;
 
     if (arg0->size != arg1->size) {
-        func_8007E328(arg0->ptr);
+        releaseMemoryBlock(arg0->ptr);
         arg0->size = arg1->size;
         arg0->unk8 = 0;
         arg0->ptr = allocateScrollerAssetBuffer(arg0->size);

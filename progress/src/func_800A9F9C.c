@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 allocateScrollerAssetBuffer(s32);                             /* extern */
-M2C_UNK func_8007E328(s32);                         /* extern */
+M2C_UNK releaseMemoryBlock(s32);                         /* extern */
 M2C_UNK func_80080EC8(s32, s32 *, s32, s32);        /* extern */
 M2C_UNK readAssetData(s32, s32, s32);               /* extern */
 
@@ -40,7 +40,7 @@ int *__repair_home0 = &arg0;
             readAssetData((*__repair_home0), temp_v0, (*__repair_home1));
             sp20 = arg3;
             func_80080EC8(arg2, &sp20, sp24, (*__repair_home1));
-            func_8007E328(sp24);
+            releaseMemoryBlock(sp24);
             return;
     }
     return;

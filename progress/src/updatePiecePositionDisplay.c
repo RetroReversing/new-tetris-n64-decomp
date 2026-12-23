@@ -1,19 +1,23 @@
 typedef struct { s16 lo; u16 hi; } Pair800667DC;
-s32 func_800653E4();
-s32 func_8006553C();
-s32 func_8006677C();
+s32 initializePieceDisplayData();
+s32 copyPieceDisplayData();
+s32 findPieceSpawnHeight();
 
-void updatePiecePositionDisplay(u8 *arg0, Pair800667DC arg1, Pair800667DC arg2, Pair800667DC arg3) {
-    *(s8 *)((s8 *)arg0 + 0x52A) = 0;
-    if ((*(u16 *)((s8 *)arg0 + 0x528) != arg3.hi) ||
-        (*(s16 *)((s8 *)arg0 + 0x524) != arg2.lo) ||
-        (*(s16 *)((s8 *)arg0 + 0x526) != arg1.lo)) {
-        *(s8 *)((s8 *)arg0 + 0x52A) = 1;
-        *(u16 *)((s8 *)arg0 + 0x528) = arg3.hi;
-        *(s16 *)((s8 *)arg0 + 0x524) = arg2.lo;
-        *(s16 *)((s8 *)arg0 + 0x526) = arg1.lo;
-        func_800653E4(arg0 + 8, *(s32 *)((s8 *)arg0 + 0x520), arg1, arg2, arg3.hi, 0xFF);
-        func_8006553C(arg0 + 0x500, arg0 + 8);
-        func_8006677C(arg0);
+/**
+ * Checks whether the piece's displayed position or type changed. If so, it refreshes the render data
+ * and moves the piece to a valid spawn height.
+ */
+void updatePiecePositionDisplay(u8 *pieceState, Pair800667DC pieceX, Pair800667DC pieceY, Pair800667DC pieceType) {
+    *(s8 *)((s8 *)pieceState + 0x52A) = 0;
+    if ((*(u16 *)((s8 *)pieceState + 0x528) != pieceType.hi) ||
+        (*(s16 *)((s8 *)pieceState + 0x524) != pieceY.lo) ||
+        (*(s16 *)((s8 *)pieceState + 0x526) != pieceX.lo)) {
+        *(s8 *)((s8 *)pieceState + 0x52A) = 1;
+        *(u16 *)((s8 *)pieceState + 0x528) = pieceType.hi;
+        *(s16 *)((s8 *)pieceState + 0x524) = pieceY.lo;
+        *(s16 *)((s8 *)pieceState + 0x526) = pieceX.lo;
+        initializePieceDisplayData(pieceState + 8, *(s32 *)((s8 *)pieceState + 0x520), pieceX, pieceY, pieceType.hi, 0xFF);
+        copyPieceDisplayData(pieceState + 0x500, pieceState + 8);
+        findPieceSpawnHeight(pieceState);
     }
 }

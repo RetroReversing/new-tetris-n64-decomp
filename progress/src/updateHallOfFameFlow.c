@@ -30,7 +30,7 @@ s32 updateLogoFadeOut();
 s32 updateFadeEffect();
 s32 updateFadeOutEffect();
 extern u8 *gHallOfFameMenuState;
-extern s8 D_800CF838;
+extern s8 gWonderViewerAssets;
 extern s8 D_800CF83C;
 extern char D_800CFB60[];
 extern u16 D_800E1F6C;
@@ -115,7 +115,7 @@ void updateHallOfFameFlow(void) {
                 drawHallOfFameMenu();
                 return;
             }
-            if ((D_800CF83C == D_800CF838) && (func_8004619C(M2C_FIELD(menuState, s8 *, 1)) != 0)) {
+            if ((D_800CF83C == gWonderViewerAssets) && (func_8004619C(M2C_FIELD(menuState, s8 *, 1)) != 0)) {
                 updateHallOfFameMenu();
                 return;
             }

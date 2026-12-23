@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_8003F7AC(s8 *, s32, u8, u8);
-void func_800406B0(u8, s8 *, s8 *);
+void getRotationDistancesToFallingPiece(u8, s8 *, s8 *);
 s32 func_800408B0(u8, u8, u8);
 s32 func_8004172C(s8, s8, s8);
-s32 func_80041810(u8, u8, u8);
+s32 hasValidPiecePlacementAt(u8, u8, u8);
 extern s32 pieceRotationTables[];
-extern u8 *D_8011FB70;
+extern u8 *gCurrentFallingPiece;
 
 struct __record_0_4 { struct { char b[0x4]; } a[1]; };
 /**
@@ -43,18 +43,18 @@ s32 runAiPlacementTurn(s8 *actionHistory, u8 playerIndex) {
     pieceType = M2C_FIELD(actionEntry, u8 *, 1);
     pieceRotation = M2C_FIELD(actionEntry, u8 *, 2);
     pieceX = M2C_FIELD(actionEntry, u8 *, 3);
-    M2C_FIELD(D_8011FB70, u8 *, 0x11) = pieceType;
-    M2C_FIELD(D_8011FB70, u8 *, 0x12) = pieceRotation;
-    M2C_FIELD(D_8011FB70, u8 *, 0xA) = pieceX;
+    M2C_FIELD(gCurrentFallingPiece, u8 *, 0x11) = pieceType;
+    M2C_FIELD(gCurrentFallingPiece, u8 *, 0x12) = pieceRotation;
+    M2C_FIELD(gCurrentFallingPiece, u8 *, 0xA) = pieceX;
     actionEntry = actionEntry + 1;
-    if (func_80041810(pieceType, pieceRotation, pieceX) == 0) {
+    if (hasValidPiecePlacementAt(pieceType, pieceRotation, pieceX) == 0) {
         return 0;
     }
-    pieceY = *(u8 *)((s8 *) pieceRotationTables[M2C_FIELD(D_8011FB70, u8 *, 0x13)] + 0x1E);
+    pieceY = *(u8 *)((s8 *) pieceRotationTables[M2C_FIELD(gCurrentFallingPiece, u8 *, 0x13)] + 0x1E);
     do {
         inputResult = func_8004172C(0, -1, 0);
     } while (inputResult != 0);
-    if (func_800408B0(M2C_FIELD(D_8011FB70, s8 *, 0x12), pieceX, M2C_FIELD(D_8011FB70, u8 *, 0x13)) == 0) {
+    if (func_800408B0(M2C_FIELD(gCurrentFallingPiece, s8 *, 0x12), pieceX, M2C_FIELD(gCurrentFallingPiece, u8 *, 0x13)) == 0) {
         if (func_8003F7AC(actionHistory, 0, pieceY, playerIndex) != 0) {
             return 1;
         }
@@ -65,59 +65,59 @@ s32 runAiPlacementTurn(s8 *actionHistory, u8 playerIndex) {
     actionEntry = (s8 *)&((struct __record_0_4 *)(actionHistory))->a[*actionHistory];
     M2C_FIELD(actionEntry, u8 *, 1) = pieceType;
     actionEntry = actionEntry + 1;
-    M2C_FIELD(actionEntry, s8 *, 1) = M2C_FIELD(D_8011FB70, s8 *, 0x12);
+    M2C_FIELD(actionEntry, s8 *, 1) = M2C_FIELD(gCurrentFallingPiece, s8 *, 0x12);
     M2C_FIELD(actionEntry, u8 *, 2) = pieceX;
-    if (M2C_FIELD(D_8011FB70, s8 *, 0x11) < 5) {
+    if (M2C_FIELD(gCurrentFallingPiece, s8 *, 0x11) < 5) {
         M2C_FIELD(actionEntry, s8 *, 3) = 2;
         do {
             inputResult = func_8004172C(1, 0, 0);
             if (inputResult != 0) {
-                if (M2C_FIELD(D_8011FB70, s8 *, 0x11) < 5) {
+                if (M2C_FIELD(gCurrentFallingPiece, s8 *, 0x11) < 5) {
                     continue;
                 }
             }
             break;
         } while (1);
-        if (M2C_FIELD(D_8011FB70, s8 *, 0x11) != 5) {
+        if (M2C_FIELD(gCurrentFallingPiece, s8 *, 0x11) != 5) {
             return 0;
         }
     } else {
-        if (M2C_FIELD(D_8011FB70, s8 *, 0x11) >= 6) {
+        if (M2C_FIELD(gCurrentFallingPiece, s8 *, 0x11) >= 6) {
             M2C_FIELD(actionEntry, s8 *, 3) = 1;
             do {
                 inputResult = func_8004172C(-1, 0, 0);
                 if (inputResult != 0) {
-                    if (M2C_FIELD(D_8011FB70, s8 *, 0x11) >= 6) {
+                    if (M2C_FIELD(gCurrentFallingPiece, s8 *, 0x11) >= 6) {
                         continue;
                     }
                 }
                 break;
             } while (1);
-            if (M2C_FIELD(D_8011FB70, s8 *, 0x11) != 5) {
+            if (M2C_FIELD(gCurrentFallingPiece, s8 *, 0x11) != 5) {
                 return 0;
             }
         }
     }
-    func_800406B0(pieceY, (s8 *) &targetX, (s8 *) &targetY);
+    getRotationDistancesToFallingPiece(pieceY, (s8 *) &targetX, (s8 *) &targetY);
     if ((targetX != 0) || (targetY != 0)) {
         *actionHistory += 1;
         actionEntry = (s8 *)&((struct __record_0_4 *)(actionHistory))->a[*actionHistory];
-        M2C_FIELD(actionEntry, s8 *, 1) = M2C_FIELD(D_8011FB70, s8 *, 0x11);
+        M2C_FIELD(actionEntry, s8 *, 1) = M2C_FIELD(gCurrentFallingPiece, s8 *, 0x11);
         actionEntry = actionEntry + 1;
-        M2C_FIELD(actionEntry, s8 *, 1) = M2C_FIELD(D_8011FB70, s8 *, 0x12);
+        M2C_FIELD(actionEntry, s8 *, 1) = M2C_FIELD(gCurrentFallingPiece, s8 *, 0x12);
         M2C_FIELD(actionEntry, u8 *, 2) = pieceX;
         if ((s32) targetX <= (s32) targetY) {
             M2C_FIELD(actionEntry, s8 *, 3) = 3;
             do {
                 inputResult = func_8004172C(0, 0, 1);
                 if (inputResult != 0) {
-                    if (M2C_FIELD(D_8011FB70, u8 *, 0xA) != pieceY) {
+                    if (M2C_FIELD(gCurrentFallingPiece, u8 *, 0xA) != pieceY) {
                         continue;
                     }
                 }
                 break;
             } while (1);
-            if (M2C_FIELD(D_8011FB70, u8 *, 0xA) != pieceY) {
+            if (M2C_FIELD(gCurrentFallingPiece, u8 *, 0xA) != pieceY) {
                 return 0;
             }
         } else {
@@ -125,13 +125,13 @@ s32 runAiPlacementTurn(s8 *actionHistory, u8 playerIndex) {
             do {
                 inputResult = func_8004172C(0, 0, -1);
                 if (inputResult != 0) {
-                    if (M2C_FIELD(D_8011FB70, u8 *, 0xA) != pieceY) {
+                    if (M2C_FIELD(gCurrentFallingPiece, u8 *, 0xA) != pieceY) {
                         continue;
                     }
                 }
                 break;
             } while (1);
-            if (M2C_FIELD(D_8011FB70, u8 *, 0xA) != pieceY) {
+            if (M2C_FIELD(gCurrentFallingPiece, u8 *, 0xA) != pieceY) {
                 return 0;
             }
         }

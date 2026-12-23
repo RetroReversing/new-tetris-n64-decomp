@@ -1,6 +1,6 @@
 s32 func_8006D3C0(void *);
 s32 calculatePieceMotionStep(s32, s32, s32);
-extern s32 D_8011FBD0;
+extern s32 boardPieceRows;
 void func_8006BE9C(s8 *arg0)
 {
   register s32 *var_s0;
@@ -14,7 +14,7 @@ void func_8006BE9C(s8 *arg0)
   arg0[0x12] = 0;
   arg0[0x11] = 0;
   arg0[0x13] = 0;
-  var_s0 = (s32 *) ((((s8 *) D_8011FBD0) + ((arg0[2] * 0xA) * 4)) + ((0, 4)));
+  var_s0 = (s32 *) ((((s8 *) boardPieceRows) + ((arg0[2] * 0xA) * 4)) + ((0, 4)));
   for (; var_s3 < 0xA; var_s3++)
   {
     temp_s1 = (void *) (*var_s0);

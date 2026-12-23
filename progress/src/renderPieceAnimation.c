@@ -1,11 +1,11 @@
-void func_80064CE0(void *, u8, void *);
+void transformTrailVertex(void *, u8, void *);
 void func_8006CF08(u8 *, u8 *);
 void emitSpriteDisplayList(void *, s16 *);
 void func_80070D30(u8);
 void func_80070EC8(void *);
 void func_80070F70(void *);
 void func_8007116C(u8);
-extern void *gTrailGeometryState;
+extern void *gTrailGeometry;
 
 typedef struct { s16 lo; s16 hi; } UnkPair;
 
@@ -21,7 +21,7 @@ void renderPieceAnimation(u8 *arg0) {
 
     func_80070D30(*arg0);
     func_8006CF08("AFTER", "Minos_SetAlpha");
-    func_80070EC8(gTrailGeometryState);
+    func_80070EC8(gTrailGeometry);
     func_8006CF08("AFTER", "Minos_BeginRender");
     func_8007116C(1);
     func_8006CF08("AFTER", "Minos_SetVtxTransform");
@@ -38,7 +38,7 @@ void renderPieceAnimation(u8 *arg0) {
 
     if (var_s1 < 4) {
         do {
-            func_80064CE0(arg0, var_s1, &a);
+            transformTrailVertex(arg0, var_s1, &a);
             c.lo = 0;
             b.lo = a.lo;
             b.hi = a.hi;
@@ -52,6 +52,6 @@ void renderPieceAnimation(u8 *arg0) {
     }
 
     *(u16 *)(arg0 + 8) = temp_s0;
-    func_80070F70(gTrailGeometryState);
+    func_80070F70(gTrailGeometry);
     func_8006CF08("AFTER", "Minos_EndRender");
 }

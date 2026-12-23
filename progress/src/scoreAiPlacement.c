@@ -1,10 +1,10 @@
 s32 func_8003E68C();
 u8 countConnectedBoardCells();
 s32 countMatchingPiecePatterns();
-s32 func_80040784();
+s32 getPieceBounds();
 s32 placePieceOnBoard();
 s32 validatePiecePlacement();
-s32 func_80083560();
+s32 reportGameError();
 extern u8 D_800C55A0[];
 typedef struct { u8 b[3]; } AiTri;
 typedef struct { u8 count[2]; AiTri list[2][400]; } AiList;
@@ -47,7 +47,7 @@ s32 scoreAiPlacement(AiPiece *arg0, u8 arg1, u8 *arg2, u8 arg3, u8 arg4)
   {
     if (var_s0 >= 0xC8)
     {
-      func_80083560("NOT ENOUGH AI SCORES", "AISQUARELIST.C");
+      reportGameError("NOT ENOUGH AI SCORES", "AISQUARELIST.C");
       *arg2 = var_s0 = 0xC8;
       return 0;
     }
@@ -68,7 +68,7 @@ s32 scoreAiPlacement(AiPiece *arg0, u8 arg1, u8 *arg2, u8 arg3, u8 arg4)
           *(temp_s5 + 3) = sp5A;
           *(temp_s5 + 4) = sp59;
           *((s16 *) (temp_s5 + 0)) = 0x7FFF;
-          func_80040784(temp_s5 + 5, 0, 0, temp_s5 + 6);
+          getPieceBounds(temp_s5 + 5, 0, 0, temp_s5 + 6);
           placePieceOnBoard(sp5B, sp5A, sp59, 7);
           var_s0++;
           *arg2 = var_s0;
@@ -135,7 +135,7 @@ s32 scoreAiPlacement(AiPiece *arg0, u8 arg1, u8 *arg2, u8 arg3, u8 arg4)
           *(temp_s5 + 3) = sp5A;
           *(temp_s5 + 4) = sp59;
           *((s16 *) (temp_s5 + 0)) = sp52;
-          func_80040784(temp_s5 + 5, 0, 0, temp_s5 + 6);
+          getPieceBounds(temp_s5 + 5, 0, 0, temp_s5 + 6);
           var_s0++;
         }
         placePieceOnBoard(sp5B, sp5A, sp59, 7);

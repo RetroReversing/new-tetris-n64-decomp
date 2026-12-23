@@ -49,7 +49,7 @@ extern s32 alSynSetPan();
 extern s32 alSynSetPitch(void *, void *, f32);
 extern s32 alSynStartVoiceParams(void *, void *, void *, f32, s16, s32, s32, s32);
 extern s32 func_8008A61C();
-extern f32 func_8008BCD8();
+extern f32 calculateAudioPitch();
 extern u32 func_8008C0E0();
 extern s32 func_8008E5A0();
 extern Param_8A80C *func_8008ED04();
@@ -228,7 +228,7 @@ s32 func_8008A80C(void *arg0) {
                                 shift = value >> 14;
                                 value &= 0x3FFF;
                                 value = D_800D3B40[shift] + (value << shift);
-                                voice->pitch = func_8008BCD8(value);
+                                voice->pitch = calculateAudioPitch(value);
                             }
                             if (flags & 0x20) {
                                 vol = *seq->tracks[D_800D3BA0].cur++;

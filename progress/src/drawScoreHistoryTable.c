@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-u8 func_80078424();
+u8 getWonderRankFromScoreRate();
 s32 drawFormattedTimeRightAligned();
 s32 drawMenuText();
 extern s32 sprintf(char *, char *, ...);
@@ -58,7 +58,7 @@ void drawScoreHistoryTable(s32 *arg0, f32 arg1) {
                 sprintf(sp48, "%s", sp44);
                 drawMenuText(gDisplayListHead, &D_80128FA0, sp40, sp42, sp48, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
                 sp40 += 0x5A;
-                sprintf(sp48, "%d", func_80078424(sp44->unk14, sp44->unk16) + 1);
+                sprintf(sp48, "%d", getWonderRankFromScoreRate(sp44->unk14, sp44->unk16) + 1);
                 drawMenuText(gDisplayListHead, &D_80128FA0, sp40, sp42, sp48, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
                 sp40 += 0x46;
                 sprintf(sp48, "%d", sp44->unkC);
@@ -78,7 +78,7 @@ void drawScoreHistoryTable(s32 *arg0, f32 arg1) {
                 sprintf(sp48, "%s", ARR);
                 drawMenuText(gDisplayListHead, &D_80128FA0, sp40, sp42, sp48, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
                 sp40 += 0x5A;
-                sprintf(sp48, "%d", func_80078424(*(s32 *)(ARR + sp3C * 4 + 0x70), *(s32 *)(ARR + sp3C * 4 + 0x48) + *(s32 *)(ARR + sp3C * 4 + 0x5C)) + 1);
+                sprintf(sp48, "%d", getWonderRankFromScoreRate(*(s32 *)(ARR + sp3C * 4 + 0x70), *(s32 *)(ARR + sp3C * 4 + 0x48) + *(s32 *)(ARR + sp3C * 4 + 0x5C)) + 1);
                 drawMenuText(gDisplayListHead, &D_80128FA0, sp40, sp42, sp48, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
                 sp40 += 0x46;
                 sprintf(sp48, "%d", *(s32 *)(ARR + sp3C * 4 + 0x48) + *(s32 *)(ARR + sp3C * 4 + 0x5C));

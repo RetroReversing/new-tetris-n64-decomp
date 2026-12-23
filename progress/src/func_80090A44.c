@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 waitForAssetTransfers();                            /* extern */
-s32 func_8007E328(s32);                         /* extern */
+s32 releaseMemoryBlock(s32);                         /* extern */
 s32 freeModelResources(s32 *);                   /* extern */
 s32 func_8009098C(s32 *);                   /* extern */
 extern s32 D_800D3CF8;
@@ -34,7 +34,7 @@ void func_80090A44(void) {
         sp1C += 1;
     } if (sp1C < 3) { goto loop_0; }
     if (D_8012901C != 0) {
-        func_8007E328(D_8012901C);
+        releaseMemoryBlock(D_8012901C);
         D_8012901C = 0;
     }
     freeModelResources(&gWonderViewerMenuText);

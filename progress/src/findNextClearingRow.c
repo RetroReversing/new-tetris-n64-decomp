@@ -11,7 +11,7 @@ void func_80067C1C(u8 *, void *);
 s32 testFourByFourBoardRegion(s32, s32, u8);
 s32 createMultisquare(s32, s32, s32);
 void func_8006A6F0(void *);
-extern u8 *D_8011FB70;
+extern u8 *gCurrentFallingPiece;
 
 /**
  * Searches the piece's board bounds for rows ready to clear, prioritizing status 2 before status 1.
@@ -24,7 +24,7 @@ void findNextClearingRow(void *clearState) {
     s32 sp24, sp20;
     u8 sp1F;
 
-    func_80067C1C(D_8011FB70, &bounds);
+    func_80067C1C(gCurrentFallingPiece, &bounds);
     sp28 = bounds.f4 - 3;
     sp2A = bounds.f6 - 3;
     sp2C = bounds.f0;
@@ -43,7 +43,7 @@ void findNextClearingRow(void *clearState) {
     }
     for (sp20 = sp2A; sp20 <= sp2E; sp20++) {
         for (sp24 = sp28; sp24 <= sp2C; sp24++) {
-            sp1F = testFourByFourBoardRegion(sp24, sp20, D_8011FB70[0x13]);
+            sp1F = testFourByFourBoardRegion(sp24, sp20, gCurrentFallingPiece[0x13]);
             if (sp1F == 2) {
                 break;
             }
@@ -59,7 +59,7 @@ void findNextClearingRow(void *clearState) {
     }
     for (sp20 = sp2A; sp20 <= sp2E; sp20++) {
         for (sp24 = sp28; sp24 <= sp2C; sp24++) {
-            sp1F = testFourByFourBoardRegion(sp24, sp20, D_8011FB70[0x13]);
+            sp1F = testFourByFourBoardRegion(sp24, sp20, gCurrentFallingPiece[0x13]);
             if (sp1F == 1) {
                 break;
             }

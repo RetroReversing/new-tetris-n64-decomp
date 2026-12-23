@@ -7,7 +7,7 @@ extern void func_80050800(void *, s32);
 extern void func_80050840(void *, s32);
 extern Shape D_800C5CF0[][4];
 extern Board *boardCells;
-extern Cur *D_8011FB70;
+extern Cur *gCurrentFallingPiece;
 /**
  * Checks whether the selected piece fits at the board position, updates its cell IDs, then writes the
  * four piece cells.
@@ -20,11 +20,11 @@ s32 placePieceOnBoard(u8 boardX, u8 boardY, u8 rotation, u8 cellKind)
   register s8 y;
   register Cell *c;
   register u8 id;
-  if (D_8011FB70->shape >= 7)
+  if (gCurrentFallingPiece->shape >= 7)
   {
     return 0;
   }
-  s0 = &D_800C5CF0[D_8011FB70->shape][rotation];
+  s0 = &D_800C5CF0[gCurrentFallingPiece->shape][rotation];
   for (i = 0; i < 4; i++)
   {
     x = s0->x[i] + boardX;
@@ -59,7 +59,7 @@ s32 placePieceOnBoard(u8 boardX, u8 boardY, u8 rotation, u8 cellKind)
     c->kind = cellKind;
     if (cellKind == 8)
     {
-      c->b = D_8011FB70->shape;
+      c->b = gCurrentFallingPiece->shape;
     }
     else
     {

@@ -4,16 +4,16 @@ extern u8 D_8011EF21;
 extern u8 *D_8011F220;
 extern u8 *D_8011F230;
 extern u8 *D_8011F260;
-extern u8 *D_8011FB70;
+extern u8 *gCurrentFallingPiece;
 extern u8 *gMultisquareTrailVertices;
 extern u8 *D_8011FB90;
 extern u8 *D_8011FBA0;
 extern u8 *D_8011FBC0;
-extern u8 *D_8011FBD0;
+extern u8 *boardPieceRows;
 extern u8 *D_8011FBE0;
 extern u8 *D_8011FBF0;
 extern s32 *D_8011FC00;
-extern u8 *gTrailGeometryState;
+extern u8 *gTrailGeometry;
 extern u8 *D_8011FC70;
 extern s32 D_8011FC80;
 extern u8 *D_8011FCB0;
@@ -27,7 +27,7 @@ void selectPlayerGameState(u8 arg0) {
     D_8011FC70 = base + 0xE0E8;
     D_8011FC80 = *(s32 *)(D_8011F230 + 0x674C);
     D_8011F220 = D_8011F230 + 8;
-    gTrailGeometryState = D_8011F230 + 0x7D0;
+    gTrailGeometry = D_8011F230 + 0x7D0;
     D_8011FB90 = D_8011F230 + 0x54;
     D_8011FBA0 = D_8011F230 + 0x44C;
     D_8011FBC0 = D_8011F230 + 0x768;
@@ -36,7 +36,7 @@ void selectPlayerGameState(u8 arg0) {
     D_8011FBF0 = D_8011F230 + 0x3BC0;
     D_8011FC00 = D_8011F230 + 0x3BCC;
     D_8011FBE0 = D_8011F230 + 0x3BD4;
-    D_8011FBD0 = D_8011F230 + 0x3BD8;
-    D_8011FB70 = D_8011F230 + 0x830;
+    boardPieceRows = D_8011F230 + 0x3BD8;
+    gCurrentFallingPiece = D_8011F230 + 0x830;
     gMultisquareTrailVertices = D_8011F230 + 0x12A0;
 }

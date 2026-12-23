@@ -1,7 +1,7 @@
 s32 isPlayerRecordEligible(s32, s32);
 s32 func_800510A4(u8 *);
 void func_80051164(u8 *, s32, s32);
-s32 func_800511EC(u8 *);
+s32 isGameOverConditionMet(u8 *);
 void func_80051320(s32, u8);
 void func_800513BC(u8 *);
 void audioDebugPrint(s32 *);
@@ -25,7 +25,7 @@ void updateGameplayPlayerRecords(u8 *volatile gameState)
   }
   if (activePlayerCount >= 2)
     func_800513BC(gameState);
-  if (func_800511EC(gameState) != 0)
+  if (isGameOverConditionMet(gameState) != 0)
   {
     recordIndex = 0;
     while (recordIndex < (s32) *(gameState + 5))

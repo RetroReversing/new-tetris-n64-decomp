@@ -9,7 +9,7 @@ void func_8007C5CC();
 s8 isPlayerRecordEligible();
 s32 func_8007875C();
 void writeSaveRecord();
-extern s8 D_800CFD48;
+extern s8 gWonderViewerConfig;
 extern s16 D_800CFED4;
 extern u8 wonderSceneReady;
 extern s32 D_800D0140;
@@ -129,7 +129,7 @@ void updatePlayerResultsAndRecords(void)
     D_800D0144 = 1;
   }
   wonderSceneReady = 0xA;
-  D_800CFD48 = 1;
+  gWonderViewerConfig = 1;
   D_800D0140 = 1;
 }
 

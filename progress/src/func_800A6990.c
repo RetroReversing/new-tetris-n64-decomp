@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void *allocateScrollerAssetBuffer(M2C_UNK);                       /* extern */
-M2C_UNK func_8007E328(void *);                      /* extern */
+M2C_UNK releaseMemoryBlock(void *);                      /* extern */
 M2C_UNK func_800A9D50();                            /* extern */
 M2C_UNK func_800A9D60();                            /* extern */
 s32 loadAssetByIndex(s32);                             /* extern */
@@ -34,7 +34,7 @@ void *func_800A6990(s32 arg0) {
     M2C_FIELD(temp_v0, s32 *, 8) = loadAssetByIndex(arg0);
     func_800A9D60();
     if (M2C_FIELD(temp_v0, s32 *, 8) == 0) {
-        func_8007E328(temp_v0);
+        releaseMemoryBlock(temp_v0);
         return NULL;
     }
     M2C_FIELD(temp_v0, s32 *, 0) = 0;

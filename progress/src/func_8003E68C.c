@@ -2,13 +2,13 @@ typedef struct { u8 x, y, z; } AiPos;
 typedef struct { u8 pad[0x78]; u8 bits; u8 rest[0xA28 - 0x79]; } AiPlayer;
 extern u8 D_800C55B0[];
 typedef struct { AiPos e[200]; } AiBoard; extern AiBoard *boardCells;
-extern u8 *D_8011FB70;
+extern u8 *gCurrentFallingPiece;
 extern AiPlayer *gMultisquareTrailVertices;
 u8 countConnectedBoardCells();
 s32 countMatchingPiecePatterns();
 s32 placePieceOnBoard();
 s32 func_8004191C();
-s32 func_8004199C();
+s32 findAiPlacementForPiece();
 s32 validatePiecePlacement();
 s32 initializePieceVisuals();
 s32 func_8003E68C(AiPos *arg0, u8 arg1, u8 arg2, u8 arg3, s16 *arg4, u8 arg5)
@@ -34,7 +34,7 @@ s32 func_8003E68C(AiPos *arg0, u8 arg1, u8 arg2, u8 arg3, s16 *arg4, u8 arg5)
   {
     sp58[i] = 1 << gMultisquareTrailVertices[i].bits;
   }
-  saved = D_8011FB70[0x13];
+  saved = gCurrentFallingPiece[0x13];
   for (shape = 0; shape < 7; shape++)
   {
     for (i = 0; i < 5; i++)
@@ -62,7 +62,7 @@ s32 func_8003E68C(AiPos *arg0, u8 arg1, u8 arg2, u8 arg3, s16 *arg4, u8 arg5)
         for (rot = 0; rot < 4; rot++)
         {
           sp57 = arg0->y + 3;
-          while ((func_8004199C(x, &sp57, rot, arg5) != 0) && (sp57 >= arg0->y))
+          while ((findAiPlacementForPiece(x, &sp57, rot, arg5) != 0) && (sp57 >= arg0->y))
           {
             placePieceOnBoard(x, sp57, rot, 8);
             if ((validatePiecePlacement(arg0->x, arg0->y, &sp56, &sp55, &sp54) != 0) && (sp56 == arg1) && (arg2 != sp55) && (arg3 != sp54))

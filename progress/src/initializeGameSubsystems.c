@@ -1,5 +1,5 @@
-s32 func_8003ADD0();
-s32 func_8003B29C();
+s32 initializeControllerQueues();
+s32 initializeRumblePakControllers();
 s32 func_8003DB60();
 s32 initializeVideoBuffersAndTasks();
 s32 func_80053500();
@@ -64,8 +64,8 @@ void initializeGameSubsystems(void) {
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
         D_8010DE30[playerIndex] = (s32)((playerIndex * 0xB8) + 4 + wonderPauseMenuTextBuffer);
     }
-    func_8003ADD0(D_8010DE40, audioManagerThreadStack, D_8010DE30, 4);
-    func_8003B29C(D_8010DE40);
+    initializeControllerQueues(D_8010DE40, audioManagerThreadStack, D_8010DE30, 4);
+    initializeRumblePakControllers(D_8010DE40);
     func_8003DB60(D_8010DE40, 5, 0xB);
     initializeAudio();
 }

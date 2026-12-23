@@ -1,4 +1,4 @@
-extern u8 *D_8011FB70;
+extern u8 *gCurrentFallingPiece;
 extern u8 *gMultisquareTrailVertices;
 extern u8 *D_8011F230;
 extern void *D_8011FC00;
@@ -25,7 +25,7 @@ u8 updateGameFinishState(u8 *finishState, u32 frameCount) {
     func_80060770(finishState + 0xC, (f32)frameCount);
     elapsedFrames = (u32)*(f32 *)(finishState + 0xC);
     elapsedFrames = (u8)elapsedFrames;
-    D_8011FB70[0x14] = elapsedFrames;
+    gCurrentFallingPiece[0x14] = elapsedFrames;
     gMultisquareTrailVertices[0x291A] = elapsedFrames;
     D_8011F230[0x5210] = elapsedFrames;
     D_8011F230[0x5729] = elapsedFrames;

@@ -1,12 +1,12 @@
-s32 func_80073C60(void *);
+s32 shuffleActivePlayers(void *);
 s32 drawCharacterPortrait(void *);
 s32 drawWonderSceneOverlay(void *);
-s32 func_80083560();
+s32 reportGameError();
 extern u8 activePlayerCount;
 
 void func_8007434C(void *arg0) {
     if (*((u8 *)arg0 + 1) != 0) {
-        func_80073C60(arg0);
+        shuffleActivePlayers(arg0);
     }
     switch (activePlayerCount) {
     case 1:
@@ -19,7 +19,7 @@ void func_8007434C(void *arg0) {
         drawWonderSceneOverlay(arg0);
         break;
     default:
-        func_80083560("Invalid player count for HotPotato", "HotPotato_Render(), hotpotato.c");
+        reportGameError("Invalid player count for HotPotato", "HotPotato_Render(), hotpotato.c");
         break;
     }
 }

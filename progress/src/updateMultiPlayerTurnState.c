@@ -1,4 +1,4 @@
-void func_8006BF90(S_func_8006BC8C_arg0 *, s32);
+void updatePlayerTurnAnimation(S_func_8006BC8C_arg0 *, s32);
 
 /**
  * Updates each player’s turn state, then checks whether all players are ready and whether any have
@@ -11,7 +11,7 @@ void updateMultiPlayerTurnState(u8 *gameState, s32 delta) {
 
     playerIndex = 0;
     while (playerIndex < *(u8 *)(gameState + 0x58)) {
-        func_8006BF90((S_func_8006BC8C_arg0 *)((gameState + 8) + (playerIndex * 0x14)), delta);
+        updatePlayerTurnAnimation((S_func_8006BC8C_arg0 *)((gameState + 8) + (playerIndex * 0x14)), delta);
         playerIndex += 1;
     }
     playerIndex = 0;

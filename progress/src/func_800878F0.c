@@ -27,8 +27,8 @@ s32 alSynSetPan(VSynth *, VVoice *, s8);
 s32 alSynSetPitch(VSynth *, VVoice *, f32);
 s32 alSynStartVoiceParams(VSynth *, VVoice *, VTable *, f32, s16, s8, u8, s32);
 s32 alSynStopVoice(VSynth *, VVoice *);
-f32 func_8008BE18(u32);
-s32 func_8008EFA0(s32, u8 *);
+f32 calculateClampedAudioPitch(u32);
+s32 initializeAudioBank(s32, u8 *);
 s32 osRecvMesg(s32 *, VMsg **, s32);
 s32 osSendMesg(s32 *, s32, s32);
 s32 osWritebackDCacheAll();
@@ -75,7 +75,7 @@ s32 func_800878F0(VPlayer *arg0) {
             break;
         case 4:
             q->wait = 0;
-            func_8008EFA0(q->unk444, q->unk458);
+            initializeAudioBank(q->unk444, q->unk458);
             func_8008756C(q);
             msg->type = 0;
             osSendMesg(&D_80128D18, 0, 0);
@@ -101,7 +101,7 @@ s32 func_800878F0(VPlayer *arg0) {
                     v->unk14 = 0;
                 }
                 p->unk444 = p->unk448;
-                func_8008EFA0(p->unk444, p->unk458);
+                initializeAudioBank(p->unk444, p->unk458);
                 func_8008756C(p);
                 return p->rate;
             }
@@ -157,7 +157,7 @@ s32 func_800878F0(VPlayer *arg0) {
                 oct = pitch >> 14;
                 pitch &= 0x3FFF;
                 pitch = D_800D3B40[oct] + (pitch << oct);
-                v->pitch = func_8008BE18(pitch);
+                v->pitch = calculateClampedAudioPitch(pitch);
             }
             if (cmd & 0x20) {
                 v->unk28 = p->buf[(u8) (p->rd & 0xFF)];

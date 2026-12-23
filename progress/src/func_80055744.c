@@ -46,12 +46,12 @@ void func_80055704(void); /* matched callee */
 void beginDisplayListBatch(Gfx **); /* matched callee */
 void finishDisplayListBatch(Gfx **); /* matched callee */
 s32 getMenuTextWidth(s32 *, void *); /* matched callee */
-u8 func_80078300(void *); /* matched callee */
+u8 getWonderRankFromRate(void *); /* matched callee */
 void * func_8007AA5C(void *, void *); /* matched callee */
 s32 func_8007AADC(void *, u8, u8); /* matched callee */
 void func_8007B420(void *); /* matched callee */
 void * allocateScrollerAssetBuffer(s32); /* matched callee */
-void func_8007E328(void *); /* matched callee */
+void releaseMemoryBlock(void *); /* matched callee */
 M2C_UNK bzero(void *, M2C_UNK);                     /* extern */
 M2C_UNK deinitializeGame();                            /* extern */
 M2C_UNK func_80057460(Gfx **, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
@@ -62,8 +62,8 @@ M2C_UNK initializeMenuScene(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK updateLoadingScene();                            /* extern */
 M2C_UNK sprintf(); /* extern */
 extern s8 D_800CF830;
-extern s8 D_800CF838;
-extern s8 D_800CFD48;
+extern s8 gWonderViewerAssets;
+extern s8 gWonderViewerConfig;
 extern s8 wonderSceneReady;
 extern s32 D_800D0140;
 extern s32 D_800D0144;
@@ -135,7 +135,7 @@ void func_80055744(void) {
             initializeMenuScene(&D_800D5850, &D_800D5808);
         }
         wonderSceneReady = 4;
-        D_800CFD48 = 1;
+        gWonderViewerConfig = 1;
         D_800D0140 = 0;
         D_800D0154 = 0;
         return;
@@ -168,7 +168,7 @@ void func_80055744(void) {
             D_800D0158 = 2;
             func_80055704();
             if (g->mode != 0 && updatePlayerRank() != 0) {
-                D_8011EEF8 = D_800CF838;
+                D_8011EEF8 = gWonderViewerAssets;
                 if (g->count >= 2 && players[1].cpu == 0) {
                     D_801109F0 = 6;
                 } else {
@@ -186,7 +186,7 @@ void func_80055744(void) {
                 initializeMenuScene(&D_800D5850, &D_800D5808);
             }
             wonderSceneReady = 4;
-            D_800CFD48 = 1;
+            gWonderViewerConfig = 1;
             return;
         }
         beginDisplayListBatch(&gDisplayListHead);
@@ -240,7 +240,7 @@ void func_80055744(void) {
                             err = func_8003B7A8(&D_8010DE40, file, 0x80, 0, mem, D_800D0154);
                             if ((err >> 4) & 0xF) {
                                 D_800D0148 = 2;
-                                func_8007E328(mem);
+                                releaseMemoryBlock(mem);
                                 return;
                             }
                             full = 0;
@@ -252,10 +252,10 @@ void func_80055744(void) {
                 }
                 if (full) {
                     D_800D0148 = 3;
-                    func_8007E328(mem);
+                    releaseMemoryBlock(mem);
                     return;
                 }
-                func_8007E328(mem);
+                releaseMemoryBlock(mem);
                 D_8011F254 = ~(1 << D_800D0154) & D_8011F254;
                 break;
             case 1:
@@ -351,12 +351,12 @@ void func_80055744(void) {
             if (D_800D0150 > 0x5A) {
                 entry = func_8007AA5C(&D_800D2D98, p);
                 if (entry != NULL) {
-                    n = func_80078300(entry->c) + 1;
+                    n = getWonderRankFromRate(entry->c) + 1;
                 } else {
-                    n = func_80078300(p) + 1;
+                    n = getWonderRankFromRate(p) + 1;
                 }
             } else {
-                n = func_80078300(p) + 1;
+                n = getWonderRankFromRate(p) + 1;
             }
             SYNC(gDisplayListHead++);
             sprintf(buf, &D_800DD210, n);
@@ -385,7 +385,7 @@ void func_80055744(void) {
                 p = &players[i];
                 entry = func_8007AA5C(&D_800D2D98, p);
                 if (entry != NULL) {
-                    if (func_80078300(entry->c) != func_80078300(p)) {
+                    if (getWonderRankFromRate(entry->c) != getWonderRankFromRate(p)) {
                     }
                 }
             }

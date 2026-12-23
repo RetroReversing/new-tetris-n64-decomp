@@ -6,15 +6,15 @@ extern void waitForAssetTransfers(void);
 extern void resetPauseMenuState(u8 *);
 extern M2C_UNK func_800572F8(void *);
 extern M2C_UNK func_800773D0(void *);
-extern M2C_UNK func_8007E328(void *);
+extern M2C_UNK releaseMemoryBlock(void *);
 extern M2C_UNK func_80084F80(void);
 extern M2C_UNK loadSfxBank(M2C_UNK *);
 extern M2C_UNK initializeMenuScene(M2C_UNK *, M2C_UNK *);
 extern M2C_UNK initializeVersusMenu(M2C_UNK);
 extern s8 D_800CF830;
-extern s8 D_800CF838;
+extern s8 gWonderViewerAssets;
 extern void *gWonderViewerState;
-extern s8 D_800CFD48;
+extern s8 gWonderViewerConfig;
 extern s8 wonderSceneReady;
 extern M2C_UNK D_800D3A90;
 extern s8 D_800D3CF0;
@@ -48,22 +48,22 @@ void finishMenuSelection(void) {
     for (selectedMenuIndex = 0; selectedMenuIndex < 8; selectedMenuIndex++) {
         func_800572F8(menuState + 0x34 + (selectedMenuIndex * 0x14));
     }
-    func_8007E328(gWonderViewerImageMode3);
-    func_8007E328(gWonderViewerImageMode4);
+    releaseMemoryBlock(gWonderViewerImageMode3);
+    releaseMemoryBlock(gWonderViewerImageMode4);
     selectedMenuIndex = *(u8 *)((s8 *)menuState + 3);
     menuMode = *(u8 *)((s8 *)menuState + 0);
-    func_8007E328(gWonderViewerState);
+    releaseMemoryBlock(gWonderViewerState);
     gWonderViewerState = NULL;
     waitForAssetTransfers();
     D_800D3CF0 = 0;
     if (menuMode == 6) {
-        if ((s32)selectedMenuIndex < D_800CF838) {
+        if ((s32)selectedMenuIndex < gWonderViewerAssets) {
             {
                 register s8 var_s3;
                 var_s3 = (s8)func_8004624C((s8)selectedMenuIndex);
                 func_80045BDC(var_s3);
             }
-        } else if (selectedMenuIndex == D_800CF838) {
+        } else if (selectedMenuIndex == gWonderViewerAssets) {
             if (selectedMenuIndex == 7) {
                 func_80045BDC(0x31);
             } else {
@@ -76,24 +76,24 @@ void finishMenuSelection(void) {
     if (D_801109F0 == 5) {
         initializeMenuScene(&D_800D5850, &D_800D5808);
         wonderSceneReady = 4;
-        D_800CFD48 = 1;
+        gWonderViewerConfig = 1;
         return;
     }
     if (D_801109F0 == 6) {
         initializeMenuScene(&D_800D5D48, &D_800D5CE8);
         wonderSceneReady = 4;
-        D_800CFD48 = 1;
+        gWonderViewerConfig = 1;
         return;
     }
     if (D_801109F0 == 4) {
         initializeVersusMenu(1);
         wonderSceneReady = 4;
-        D_800CFD48 = 1;
+        gWonderViewerConfig = 1;
         return;
     }
     func_80084F80();
     resetPauseMenuState(&D_80110A00);
     wonderSceneReady = 9;
-    D_800CFD48 = 1;
+    gWonderViewerConfig = 1;
     loadSfxBank(&D_800D3A90);
 }

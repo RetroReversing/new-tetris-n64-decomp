@@ -1,7 +1,7 @@
 s32 func_8007BCB4(void *arg0);
 extern s8 D_800CF830;
 extern s8 D_800CF834;
-extern s8 D_800CF838;
+extern s8 gWonderViewerAssets;
 extern s8 D_800CF83C;
 extern u8 D_800CF840;
 extern u32 D_800CF868[];
@@ -29,10 +29,10 @@ void updateSaveRecordRanks(void) {
         gradeRank++;
     }
     if (gradeRank == 6 && recordScore >= D_800CF928[gradeRank]) {
-        D_800CF838 = 7;
+        gWonderViewerAssets = 7;
     } else {
-        D_800CF838 = gradeRank;
+        gWonderViewerAssets = gradeRank;
     }
-    D_800CF83C = D_800CF838;
-    D_800CF840 = D_800CF838 == 7;
+    D_800CF83C = gWonderViewerAssets;
+    D_800CF840 = gWonderViewerAssets == 7;
 }

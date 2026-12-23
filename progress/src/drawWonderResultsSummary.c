@@ -1,5 +1,5 @@
 s32 drawMenuText(s32 *, s32 *, u16, u16, s32 *, s32, s32, s32, s32);
-u8 func_80078300(void *);
+u8 getWonderRankFromRate(void *);
 s32 func_8007BCB4(void *);
 s32 sprintf(s32 *, s32 *, s32);
 extern s32 gDisplayListHead;
@@ -39,7 +39,7 @@ void drawWonderResultsSummary(void *menuState, f32 opacity)
   {
     drawMenuText(&gDisplayListHead, &D_80128FA0, x, y, *((s32 **) (((char *) ((Rec_func_800A1C98_arg0 *) menuState)->m8) + 0xC)), 0xFF, 0xFF, 0xFF, (s32) (255.0f * opacity));
     x += 0x50;
-    sprintf(&lineText, "%d", func_80078300(*((s32 *) (((char *) ((Rec_func_800A1C98_arg0 *) menuState)->m8) + 0xC))) + 1);
+    sprintf(&lineText, "%d", getWonderRankFromRate(*((s32 *) (((char *) ((Rec_func_800A1C98_arg0 *) menuState)->m8) + 0xC))) + 1);
     drawMenuText(&gDisplayListHead, &D_80128FA0, x, y, &lineText, 0xFF, 0xFF, 0xFF, (s32) (255.0f * opacity));
     y += 0x13;
     x = 0x38;

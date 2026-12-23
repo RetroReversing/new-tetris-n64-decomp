@@ -1,6 +1,6 @@
 s32 func_80050800(s32, u8);
 s32 func_80050840(s32, u8);
-extern s32 D_8011FBD0;
+extern s32 boardPieceRows;
 void connectBoardPieceNodes(void *arg0, void *arg1)
 {
   register void *var_s0;
@@ -15,9 +15,9 @@ void connectBoardPieceNodes(void *arg0, void *arg1)
     while (0);
     do
     {
-      func_80050840(D_8011FBD0 + 0x1608, *((u8 *) (((s8 *) var_s0) + 2)));
+      func_80050840(boardPieceRows + 0x1608, *((u8 *) (((s8 *) var_s0) + 2)));
       *((u8 *) (((s8 *) var_s0) + 2)) = temp_s0;
-      func_80050800(D_8011FBD0 + 0x1608, temp_s0);
+      func_80050800(boardPieceRows + 0x1608, temp_s0);
       var_s0 = *((s32 **) (((s8 *) var_s0) + 4));
     }
     while (var_s0 != arg1);

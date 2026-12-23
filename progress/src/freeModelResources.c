@@ -2,7 +2,7 @@
 #define P(a) F(a, s8 *, 0x124)
 
 extern void waitForAssetTransfers(void);
-extern void func_8007E328(void *);
+extern void releaseMemoryBlock(void *);
 extern s8 D_800D42B4[];
 extern s8 D_800D5180[];
 extern s8 D_800D5850[];
@@ -24,15 +24,15 @@ void freeModelResources(void *scene) {
     waitForAssetTransfers();
     if ((P(scene) == D_800D5850) || (P(scene) == D_800D5D48) || (P(scene) == D_800D42B4) || (P(scene) == D_800D5180)) {
         if (D_80129028 != 0) {
-            func_8007E328((void *)D_80129028);
+            releaseMemoryBlock((void *)D_80129028);
             D_80129028 = 0;
         }
         if (D_80129020 != 0) {
-            func_8007E328((void *)D_80129020);
+            releaseMemoryBlock((void *)D_80129020);
             D_80129020 = 0;
         }
         if (D_80129024 != 0) {
-            func_8007E328((void *)D_80129024);
+            releaseMemoryBlock((void *)D_80129024);
             D_80129024 = 0;
         }
     }
@@ -40,8 +40,8 @@ void freeModelResources(void *scene) {
         if (F(P(scene) + (objectIndex * 0x38), u16, 0x24) & 0x1000) {
             objectData = F(P(scene) + (objectIndex * 0x38), s8 *, 0x30);
             if (*F(objectData, s32 *, 0x3AC) != 0) {
-                func_8007E328((void *)F(objectData, s32, 4));
-                func_8007E328((void *)F(objectData, s32, 0x28));
+                releaseMemoryBlock((void *)F(objectData, s32, 4));
+                releaseMemoryBlock((void *)F(objectData, s32, 0x28));
             }
         }
         if (F(P(scene) + (objectIndex * 0x38), u16, 0x24) & 0x400) {
@@ -49,11 +49,11 @@ void freeModelResources(void *scene) {
             for (animationIndex = 0; animationIndex < *animationData; animationIndex++) {
                 if (F(F(animationData, s32 *, 8) + (animationIndex * 2), s32, 0) != 0) {
                     if (F(F(animationData, u8 *, 4) + (animationIndex * 0x24), s32, 0) != 0) {
-                        func_8007E328((void *)F(F(animationData, u8 *, 4) + (animationIndex * 0x24), s32, 0));
+                        releaseMemoryBlock((void *)F(F(animationData, u8 *, 4) + (animationIndex * 0x24), s32, 0));
                         F(F(animationData, u8 *, 4) + (animationIndex * 0x24), s32, 0) = 0;
                     }
                     if (F(F(animationData, u8 *, 4) + (animationIndex * 0x24), s32, 4) != 0) {
-                        func_8007E328((void *)F(F(animationData, u8 *, 4) + (animationIndex * 0x24), s32, 4));
+                        releaseMemoryBlock((void *)F(F(animationData, u8 *, 4) + (animationIndex * 0x24), s32, 4));
                         F(F(animationData, u8 *, 4) + (animationIndex * 0x24), s32, 4) = 0;
                     }
                 }
@@ -61,15 +61,15 @@ void freeModelResources(void *scene) {
         }
         if (F(P(scene) + (objectIndex * 0x38), u16, 0x24) & 0x200) {
             modelData = F(P(scene) + (objectIndex * 0x38), s8 *, 0x30);
-            func_8007E328((void *)F(modelData, s32, 0x14));
+            releaseMemoryBlock((void *)F(modelData, s32, 0x14));
         }
         if (F(P(scene) + (objectIndex * 0x38), u16, 0x24) & 2) {
             if (F(P(scene) + (objectIndex * 0x38), s32, 0) != 0) {
-                func_8007E328((void *)F(P(scene) + (objectIndex * 0x38), s32, 0));
+                releaseMemoryBlock((void *)F(P(scene) + (objectIndex * 0x38), s32, 0));
                 F(P(scene) + (objectIndex * 0x38), s32, 0) = 0;
             }
             if (F(P(scene) + (objectIndex * 0x38), s32, 4) != 0) {
-                func_8007E328((void *)F(P(scene) + (objectIndex * 0x38), s32, 4));
+                releaseMemoryBlock((void *)F(P(scene) + (objectIndex * 0x38), s32, 4));
                 F(P(scene) + (objectIndex * 0x38), s32, 4) = 0;
             }
         }

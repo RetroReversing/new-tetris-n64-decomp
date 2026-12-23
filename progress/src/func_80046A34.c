@@ -23,7 +23,7 @@ M2C_UNK setupHallOfFameEntry(u8 *);                        /* extern */
 M2C_UNK initializePlayerStatusPanel(u8 *);                        /* extern */
 M2C_UNK finishMenuSelection();                            /* extern */
 M2C_UNK waitForAssetTransfers();                            /* extern */
-M2C_UNK func_8007E328(s32);                         /* extern */
+M2C_UNK releaseMemoryBlock(s32);                         /* extern */
 extern u8 *gWonderViewerState;
 extern M2C_UNK gWonderViewerMenuText;
 extern s32 gWonderViewerRenderBuffer;
@@ -41,7 +41,7 @@ void func_80046A34(void) {
             return;
         case 1:
             if (D_801291E4 != 0) {
-                func_8007E328(gWonderViewerRenderBuffer);
+                releaseMemoryBlock(gWonderViewerRenderBuffer);
                 func_8009F338(&gWonderViewerMenuText);
                 *temp_s0 = 2;
                 waitForAssetTransfers();

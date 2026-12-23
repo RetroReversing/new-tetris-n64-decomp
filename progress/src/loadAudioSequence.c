@@ -4,7 +4,7 @@ typedef struct { s16 a; s16 b; u8 c; } VCfg;
 void func_8008756C(u8 *);
 void func_8008BF58(u8 *, void *);
 void func_8008C014(u8 *, void *);
-void func_8008EFA0(s32, u8 *);
+void initializeAudioBank(s32, u8 *);
 void audioDebugPrint(char *, ...);
 s32 alSynStopVoice(s32, void *);
 void osCreateMesgQueue(void *, void *, s32);
@@ -61,7 +61,7 @@ s32 loadAudioSequence(u8 *audioManager, u8 *sequenceData, s32 returnValue, u8 lo
     while (index--) {
         *(s8 *)audioBuffer++ = *(s8 *)streamData++;
     }
-    func_8008EFA0(*(s32 *)(audioManager + 0x444), audioManager + 0x458);
+    initializeAudioBank(*(s32 *)(audioManager + 0x444), audioManager + 0x458);
     func_8008756C(audioManager);
     for (index = 0; index < audioManager[0x41D]; index++) {
         func_8008C014(sequenceData, &((Bank *)audioManager)->e[index]);

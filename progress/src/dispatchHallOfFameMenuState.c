@@ -1,0 +1,58 @@
+void func_80044424(void *); /* matched callee */
+void func_80044464(void *); /* matched callee */
+void func_80043810(u8 *);
+void func_80044218(void *);
+void refreshHallOfFameMenu(void *);
+void exitHallOfFameMenu(void);
+extern void *gHallOfFameMenuState;
+extern u8 D_800CF840;
+
+/**
+ * Dispatches the current hall-of-fame menu state to its update, transition, or exit handler. Some
+ * states advance the frame counter before switching to the next state.
+ */
+void dispatchHallOfFameMenuState(void) {
+    u8 temp_t6;
+    register void *menuState;
+
+    menuState = gHallOfFameMenuState;
+    if (menuState != NULL) {
+        switch (*(u8 *)menuState) {
+        case 0:
+        case 10:
+            func_80043810(menuState);
+            return;
+        case 1:
+            if (*(s8 *)((u8 *)menuState + 1) < 0x31) {
+                refreshHallOfFameMenu(menuState);
+                return;
+            }
+            func_80044464(menuState);
+            return;
+        case 9:
+            func_80044218(menuState);
+            refreshHallOfFameMenu(menuState);
+            return;
+        case 5:
+            func_80044218(menuState);
+            func_80044424(menuState);
+            return;
+        case 13:
+            if (D_800CF840 == 0) {
+                *(s8 *)((u8 *)menuState + 1) = (s8) (*(s8 *)((u8 *)menuState + 1) + 1);
+                D_800CF840 = 1;
+                func_80044218(menuState);
+                func_80044464(menuState);
+                *(u8 *)menuState = 0xC;
+                return;
+            }
+            func_80044218(menuState);
+            func_80044464(menuState);
+            return;
+        case 14:
+        case 15:
+            exitHallOfFameMenu();
+            break;
+        }
+    }
+}
