@@ -1,5 +1,5 @@
 u64 osGetTime(void);
-extern u32 D_80129340;
+extern u32 randomSeeds;
 extern f32 randomUnitFloatValue;
 
 /**
@@ -9,10 +9,10 @@ extern f32 randomUnitFloatValue;
 void initializeTimingSamples(void) {
     u8 sampleIndex;
 
-    D_80129340 = (u32)osGetTime();
-    randomUnitFloatValue = (f32)(D_80129340 / 100001U);
+    randomSeeds = (u32)osGetTime();
+    randomUnitFloatValue = (f32)(randomSeeds / 100001U);
     for (sampleIndex = 1; sampleIndex < 5; sampleIndex++) {
-        (&D_80129340)[sampleIndex] = D_80129340;
+        (&randomSeeds)[sampleIndex] = randomSeeds;
         (&randomUnitFloatValue)[sampleIndex] = randomUnitFloatValue;
     }
 }
