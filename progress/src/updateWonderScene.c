@@ -1,7 +1,7 @@
 typedef struct { s32 w[3]; } S_words3;
 
 s32 updateModelAnimation(s32, s32);
-void func_800AE6E4(void *, void *);
+void copyWonderSceneState(void *, void *);
 void func_800AE700(void *, f32);
 s32 buildWonderSceneTexture();
 s32 buildWonderRippleVertices(void *, f32, s32, f32, f32, f32);
@@ -55,7 +55,7 @@ s32 updateWonderScene(s32 arg0) {
 
     if (D_800D3040 != 0) {
         sp38 = D_800D3150;
-        func_800AE6E4(D_8011FEAC, &sp38);
+        copyWonderSceneState(D_8011FEAC, &sp38);
         func_800AE700(D_8011FEAC, D_800D3180);
         arg0 = drawBackdropTiles(D_8011FEAC, arg0, (u8 *)&D_8038AD00 + ((gEndScrollerPlayerIndex ^ 1) * 0x3A980), 0xFA, 0xFA, 0xFA, 0xC0);
     }

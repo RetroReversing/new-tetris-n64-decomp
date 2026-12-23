@@ -3,14 +3,14 @@ typedef struct { s16 w, pad2, s, t, pad8, padA, h, padE; } Glyph;
 s32 findStringCharacterIndex(u8 *str, u8 ch);
 extern Glyph D_800D8BEC[];
 extern u8 D_800D8B98[];
-extern s32 D_800D90F8, D_800D90FC, D_800D9100;
+extern s32 lineEffectParameterA, lineEffectParameterB, lineEffectParameterC;
 extern s32 scoreDigitRangeStart, previousScoreDigitRangeStart, previousScoreDigitRangeEnd;
 
 /** Emits display-list commands for supported glyphs in a string and advances the text cursor, wrapping at the glyph atlas boundary. */
 void *renderFontGlyphString(Packet *displayList, u8 *text) {
     s32 glyphIndex;
 
-    { Packet *g = displayList++; g->w0 = 0xFA000000; g->w1 = ((D_800D90F8 & 0xFF) << 24) | ((D_800D90FC & 0xFF) << 16) | ((D_800D9100 & 0xFF) << 8) | 0xFF; }
+    { Packet *g = displayList++; g->w0 = 0xFA000000; g->w1 = ((lineEffectParameterA & 0xFF) << 24) | ((lineEffectParameterB & 0xFF) << 16) | ((lineEffectParameterC & 0xFF) << 8) | 0xFF; }
     { Packet *g = displayList++; g->w0 = 0xD7000002; g->w1 = 0x80008000; }
     while (*text != 0) {
         glyphIndex = findStringCharacterIndex(D_800D8B98, *text);
