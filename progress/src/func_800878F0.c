@@ -17,7 +17,7 @@ typedef struct VPlayer {
 } VPlayer;
 typedef struct VMsg { s16 type; VPlayer *player; } VMsg;
 
-void func_800874AC(VPlayer *);
+void decodeRleTileRows(VPlayer *);
 void func_8008756C(VPlayer *);
 void queuePieceVoiceEvent(VSynth *, VVoice *, s16, s32);
 VParam *allocateVoiceEvent(void);
@@ -108,7 +108,7 @@ s32 func_800878F0(VPlayer *arg0) {
             p->state = 0;
             return p->rate;
         }
-        func_800874AC(p);
+        decodeRleTileRows(p);
         if (p->unk1587 != 0) {
             for (i = 0; i < p->count; i++) {
                 v = &p->voices[i];

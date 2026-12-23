@@ -147,3 +147,4 @@ typedef struct S_func_8006BA24_arg0 {
 
 extern s32 *D_800E1F40;
 
+typedef struct { u8 txBytes; u8 rxBytes; u8 command; u8 pollType; u16 buttons; s8 stickX; s8 stickY; } ControllerReadCommand;

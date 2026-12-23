@@ -7,7 +7,7 @@ extern void *allocateScrollerAssetBuffer(s32);
 extern void initializeWonderViewerFramebuffer(void *, s32, s32, s32, s32);
 extern void func_8008F360(void *, s32, s32);
 extern void freeModelResources(void *);
-extern void func_8009098C(void *);
+extern void releaseSceneObjectAssets(void *);
 extern void initializeWonderViewerMenuText(void *);
 extern void clearWonderViewerBuffer(s32, s32, s32);
 extern u8 wonderSceneReady;
@@ -49,7 +49,7 @@ loop_3:
         }
         waitForAssetTransfers();
         freeModelResources(&gWonderViewerMenuText);
-        func_8009098C(&gWonderViewerMenuText);
+        releaseSceneObjectAssets(&gWonderViewerMenuText);
         func_8008F360(&gWonderViewerMenuText, D_800D3CF8, D_800D3CFC);
         gWonderViewerRenderBuffer = (s32)allocateScrollerAssetBuffer(0x3A988);
         clearWonderViewerBuffer(gWonderViewerRenderBuffer, 0x1D4C4, 0);

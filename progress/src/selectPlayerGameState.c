@@ -9,7 +9,7 @@ extern u8 *gMultisquareTrailVertices;
 extern u8 *D_8011FB90;
 extern u8 *D_8011FBA0;
 extern u8 *D_8011FBC0;
-extern u8 *boardPieceRows;
+extern u8 *boardCellStorage;
 extern u8 *D_8011FBE0;
 extern u8 *D_8011FBF0;
 extern s32 *D_8011FC00;
@@ -40,7 +40,7 @@ void selectPlayerGameState(u8 playerIndex) {
     D_8011FBF0 = D_8011F230 + 0x3BC0;
     D_8011FC00 = D_8011F230 + 0x3BCC;
     D_8011FBE0 = D_8011F230 + 0x3BD4;
-    boardPieceRows = D_8011F230 + 0x3BD8;
+    boardCellStorage = D_8011F230 + 0x3BD8;
     gCurrentFallingPiece = D_8011F230 + 0x830;
     gMultisquareTrailVertices = D_8011F230 + 0x12A0;
 }

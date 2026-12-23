@@ -23,7 +23,7 @@ void cacheSelectedVideoMode(void);
 void setVideoModeParameters(ViMode mode);
 void clearWonderImageBuffers(s32 arg0, s32 arg1);
 void initializeControllerInputThread(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
-void func_80084630(s32 arg0, void *arg1, s32 arg2, s32 arg3);
+void initializeSecretCheatThread(s32 arg0, void *arg1, s32 arg2, s32 arg3);
 
 extern s8 D_800CFE34;
 extern u8 D_80110558[];
@@ -91,7 +91,7 @@ void initializeGameThreads(void *arg0) {
     if (gVideoModeSelection == 0) {
         initializeControllerInputThread(audioManagerThreadStack, &D_8010BE28 + 1, 0xD, 0x10, 1);
     }
-    func_80084630(0, D_8038AD00, 0, 0);
+    initializeSecretCheatThread(0, D_8038AD00, 0, 0);
     osCreateThread(D_801031C0, 6, runGameMessageLoop, arg0, &D_801056D0 + 1, 0xA);
     osStartThread(D_801031C0);
     osSetThreadPri(0, 0);

@@ -12,7 +12,7 @@ void finishDisplayListBatch();
 void func_800773D0();
 s32 bzero();
 s32 waitForAssetTransfers();
-s32 func_8004ABE8();
+s32 moveToPreviousControllerPakNote();
 s32 moveToNextControllerPakNote();
 s32 func_80057460();
 s32 loadWonderImage();
@@ -310,7 +310,7 @@ void func_8004AD7C(void) {
             moveToNextControllerPakNote();
         }
         if (D_8011EF10[D_80110584].held & 0x800) {
-            func_8004ABE8();
+            moveToPreviousControllerPakNote();
         }
         if (((D_8011EF10[D_80110584].held) & 0x8000) && !((D_8011EF10[D_80110584].held) & 0x1000)) {
             D_800CFEA8 = 1;

@@ -9,7 +9,7 @@ typedef struct { s32 flags; u8 frame; u8 pad5[3]; JModel *model; JM mC; JM m4C; 
 
 void func_800A5660(JNode *, JM *);
 void multiplyMatrix4x4(JM *, JM *, JM *);
-void func_800A56E4(JM *, JM *);
+void scaleRotationMatrixAxes(JM *, JM *);
 void func_800A57A4(JM *, JM *);
 void func_800A57FC(JNode *, JM *);
 void invertRigidTransform(JM *, JM *);
@@ -64,7 +64,7 @@ void updateSkeletonTransforms(JInst *arg0, JM *arg1) {
                     multiplyAffineTransforms(&spE0, &sp1E0, &sp160);
                 }
             }
-            func_800A56E4(&spE0, &node->data->prev);
+            scaleRotationMatrixAxes(&spE0, &node->data->prev);
             tmp = node->data->prev;
             node->data->cur = tmp;
             arg0->m4C = tmp;
@@ -106,7 +106,7 @@ void updateSkeletonTransforms(JInst *arg0, JM *arg1) {
                 func_800A5660(node, &sp160);
                 multiplyAffineTransforms(&sp120, &sp1E0, &sp160);
             }
-            func_800A56E4(&sp120, &node->data->cur);
+            scaleRotationMatrixAxes(&sp120, &node->data->cur);
             node->data->prev = node->data->cur;
             node->flags |= 2;
             node++;

@@ -1,4 +1,4 @@
-s32 func_80066C10(s32, s32);
+s32 transformPieceCellToBoardPosition(s32, s32);
 extern s32 gCurrentFallingPiece;
 
 void func_800675A8(void) {
@@ -8,7 +8,7 @@ void func_800675A8(void) {
     var_s1 = 0;
     if (0 < 4) {
         for (; var_s1 < 4; var_s1++) {
-            func_80066C10(var_s1, 0x15 + temp_s0 + var_s1 * 2);
+            transformPieceCellToBoardPosition(var_s1, 0x15 + temp_s0 + var_s1 * 2);
         }
     }
 }

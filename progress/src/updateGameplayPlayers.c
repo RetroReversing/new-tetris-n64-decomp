@@ -21,7 +21,7 @@ void resetAllPlayerVisualStates(u8 *, u32);
 s32 func_80051104(s32);
 void updateGameplayPlayerRecords(u8 *volatile);
 void func_800515F8(s32 *);
-void func_800518F0(s32 *);
+void updatePlayerControllerRepeats(s32 *);
 void updatePauseMenuSelection(s32 *);
 void updateEachGameplayPlayer(s32 *);
 M2C_UNK func_80060770(void *, f32);
@@ -53,7 +53,7 @@ void updateGameplayPlayers(s32 *gameState) {
             M2C_FIELD(gameState, s32 *, 0xE4E8) = (s32) (M2C_FIELD(gameState, s32 *, 0xE4E8) + gFrameDelta);
         }
         func_800763EC(gFrameDelta);
-        func_800518F0(gameState);
+        updatePlayerControllerRepeats(gameState);
         if (M2C_FIELD(gameState, u8 *, 0) == 0) {
             processGameplayControllerInput();
         }

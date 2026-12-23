@@ -2,7 +2,7 @@ typedef struct { s16 lo; s16 hi; } Pair8006576C;
 s32 initializePieceDisplayState();
 s32 func_8006531C();
 extern char D_800D0008[];
-extern char pieceRotationTables[];
+extern char gPieceTypeDataPointers[];
 
 /**
  * Builds the rendered piece for a swap animation from its rotation and size. It also initializes the
@@ -12,7 +12,7 @@ void initializePieceSwapAnimation(u8 *animation, u8 rotation, Pair8006576C origi
 {
     origin.lo += 0x80;
     origin.hi += 0x80;
-    initializePieceDisplayState(animation + 0x10, *(s32 *)(pieceRotationTables + (rotation * 4)), origin, pieceSize, color, 0xFF);
+    initializePieceDisplayState(animation + 0x10, *(s32 *)(gPieceTypeDataPointers + (rotation * 4)), origin, pieceSize, color, 0xFF);
     func_8006531C(animation + 0x10, &D_800D0008);
     *(s16 *)((s8 *)animation + 2) = 0;
     *(s16 *)((s8 *)animation + 6) = 0xAA0;

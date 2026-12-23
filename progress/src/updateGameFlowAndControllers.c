@@ -5,7 +5,7 @@ void func_80090A44(void);
 s32 func_800A35EC(s32, s32);
 s32 getGameUpdateDelta(void);
 void initializeAiPlayer(s32, s32, s32);
-void func_80045BDC(s8);
+void initializeHallOfFameAnimation(s8);
 void waitForAssetTransfers(void);
 void initializeGameSession(s32, void *);
 void updateControllerStates(void *, s32, s32);
@@ -121,7 +121,7 @@ void updateGameFlowAndControllers(void)
     if ((D_800D3D9C--) == 0)
     {
       D_800D3D9C = 0xA;
-      func_80045BDC(D_800CF830);
+      initializeHallOfFameAnimation(D_800CF830);
       D_801109F0 = 4;
       wonderSceneReady = 7;
       D_800D3CF0 = 0;

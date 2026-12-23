@@ -16,15 +16,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800781A8(void *, s32, s32);                /* extern */
-s32 func_80080AB8(s32, M2C_UNK);                    /* extern */
+s32 getTextWidth(void *, s32, s32);                /* extern */
+s32 countUntilByte(s32, M2C_UNK);                    /* extern */
 
-void initializeScrollerTextLine(void *arg0, s32 arg1, void *arg2) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = arg2;
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = func_80080AB8(arg1, 0xA);
-    M2C_FIELD(arg0, s32 *, 0xC) = func_800781A8(arg2, arg1, M2C_FIELD(arg0, s32 *, 8));
-    M2C_FIELD(arg0, s32 *, 0x10) = (s32) (M2C_FIELD(arg2, s16 *, 0x76) + 2);
-    M2C_FIELD(arg0, s32 *, 0x14) = (s32) ((s32) (0x190 - M2C_FIELD(arg0, s32 *, 0xC)) >> 1);
-    M2C_FIELD(arg0, s32 *, 0x18) = 0x12C;
+/**
+ * Initializes one end-scroller text-line record with its glyph source, length, measured width, and
+ * centered display position.
+ */
+void initializeScrollerTextLine(void *lineRecord, s32 lineLength, void *glyphTable) {
+    M2C_FIELD(lineRecord, M2C_UNK **, 0) = glyphTable;
+    M2C_FIELD(lineRecord, s32 *, 4) = lineLength;
+    M2C_FIELD(lineRecord, s32 *, 8) = countUntilByte(lineLength, 0xA);
+    M2C_FIELD(lineRecord, s32 *, 0xC) = getTextWidth(glyphTable, lineLength, M2C_FIELD(lineRecord, s32 *, 8));
+    M2C_FIELD(lineRecord, s32 *, 0x10) = (s32) (M2C_FIELD(glyphTable, s16 *, 0x76) + 2);
+    M2C_FIELD(lineRecord, s32 *, 0x14) = (s32) ((s32) (0x190 - M2C_FIELD(lineRecord, s32 *, 0xC)) >> 1);
+    M2C_FIELD(lineRecord, s32 *, 0x18) = 0x12C;
 }

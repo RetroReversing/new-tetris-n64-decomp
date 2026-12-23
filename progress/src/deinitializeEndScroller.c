@@ -2,7 +2,7 @@ s32 func_8004A5A0(s32 *, s32 *, s32);
 s32 func_800773D0(void *);
 s32 releaseHeapBlock(s32);
 s32 func_8007FFB0(s32);
-s32 func_8008074C(void *);
+s32 freeEndScrollerResources(void *);
 s32 audioDebugPrint(s32 *);
 extern s32 D_800DE994;
 /**
@@ -26,7 +26,7 @@ void deinitializeEndScroller(u8 *scroller)
   releaseHeapBlock(*((s32 *) (((s8 *) scroller) + 0xF8)));
   func_800773D0(scroller + 0x7C);
   func_800773D0(scroller + 4);
-  func_8008074C(scroller + 0x104);
+  freeEndScrollerResources(scroller + 0x104);
   *scroller = 0;
   audioDebugPrint(&D_800DE994);
 }

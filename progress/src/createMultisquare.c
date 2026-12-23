@@ -19,7 +19,7 @@ extern V3i_6A050 D_800CFFE4;
 extern V3i_6A050 D_800CFFF0;
 extern s32 D_800D3A90;
 extern Squares_6A050 *D_8011FBA0;
-extern Board_6A050 *boardPieceRows;
+extern Board_6A050 *boardCellStorage;
 extern Tick_6A050 *gTrailGeometry;
 extern s32 D_801235B0;
 
@@ -64,13 +64,13 @@ void *createMultisquare(s32 originX, s32 originY, u8 squareType) {
     squareId = square->id;
     for (row = originY; row < originY + 4; row++) {
         for (column = originX; column < originX + 4; column++) {
-            block = boardPieceRows->b[column + row * 10];
+            block = boardCellStorage->b[column + row * 10];
             block->square = squareId;
             block->cube->f4A = (0xFF - block->cube->f48) / 16;
             calculatePieceMotionStep(block->cube->f28, &cubeColors, 0x10);
         }
     }
-    blockPtr = &boardPieceRows->b[originX + originY * 10];
+    blockPtr = &boardCellStorage->b[originX + originY * 10];
     firstBlock = *blockPtr;
     for (rowIndex = 4; rowIndex > 0; rowIndex--) {
         for (columnIndex = 4; columnIndex > 0; columnIndex--) {

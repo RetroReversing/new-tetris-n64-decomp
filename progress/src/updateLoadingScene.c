@@ -26,7 +26,7 @@ void loadWonderSceneAssets(s32, void *, u8);     /* extern */
 M2C_UNK func_80087784(M2C_UNK *);                   /* extern */
 M2C_UNK func_8008F360(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK freeModelResources(M2C_UNK *);                   /* extern */
-M2C_UNK func_8009098C(M2C_UNK *);                   /* extern */
+M2C_UNK releaseSceneObjectAssets(M2C_UNK *);                   /* extern */
 void reloadMenuModel(void *);                 /* extern */
 M2C_UNK func_80099674(M2C_UNK *);                   /* extern */
 M2C_UNK func_8009F338(M2C_UNK *);                   /* extern */
@@ -66,7 +66,7 @@ void updateLoadingScene(void) {
     if (D_800D3D88 != 0) {
         waitForAssetTransfers();
         freeModelResources(&gWonderViewerMenuText);
-        func_8009098C(&gWonderViewerMenuText);
+        releaseSceneObjectAssets(&gWonderViewerMenuText);
         audioDebugPrint(&D_800E0364, M2C_FIELD(D_8011FCF0, s32 *, 0x18EC));
         loadWonderSceneAssets(M2C_FIELD(D_8011FCF0, s32 *, 0x18EC), &gWonderBackdropState, 1);
         waitForAssetTransfers();

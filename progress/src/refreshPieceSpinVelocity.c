@@ -1,7 +1,7 @@
 s32 resetPieceTrail(void *);
 s32 calculatePieceMotionStep(s32, void *, s32);
 extern u8 D_800CFFFC[];
-extern s32 boardPieceRows;
+extern s32 boardCellStorage;
 
 /**
  * Refreshes spin velocity for the ten pieces in a board row. For each piece not in state 7, it resets
@@ -13,7 +13,7 @@ void refreshPieceSpinVelocity(s32 pieceIndex, s32 boardRow) {
     register s32 pieceCount;
 
     pieceCount = 0xA;
-    pieceEntry = (s32 *)((s8 *)boardPieceRows + (boardRow * 0xA) * 4 + 4);
+    pieceEntry = (s32 *)((s8 *)boardCellStorage + (boardRow * 0xA) * 4 + 4);
     for (; pieceCount > 0; pieceCount--) {
         piece = (void *)*pieceEntry;
         if (*(u8 *)((s8 *)piece + 1) != 7) {

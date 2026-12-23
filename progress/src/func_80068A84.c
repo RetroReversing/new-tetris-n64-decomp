@@ -1,7 +1,7 @@
 extern u8 *gMultisquareTrailVertices;
 s32 func_80071394(s32);
-extern void func_8006832C(void *, s32);
-extern void func_800689C4(void *);
+extern void initializePieceDisplayStateForType(void *, s32);
+extern void updateNextPiecePreviews(void *);
 
 void func_80068A84(void) {
     register u8 *base;
@@ -9,7 +9,7 @@ void func_80068A84(void) {
 
     base = gMultisquareTrailVertices;
     temp_s1 = func_80071394(*(s32 *)(base + 0x291C));
-    func_8006832C(((u8 (*)[0xA28])base)[*(u8 *)(base + 0x2918)] + 0x78, temp_s1);
+    initializePieceDisplayStateForType(((u8 (*)[0xA28])base)[*(u8 *)(base + 0x2918)] + 0x78, temp_s1);
     *(u8 *)(base + 0x2918) = (*(u8 *)(base + 0x2918) + 1) % 4;
-    func_800689C4(base);
+    updateNextPiecePreviews(base);
 }

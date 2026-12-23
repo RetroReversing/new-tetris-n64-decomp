@@ -12,7 +12,7 @@ typedef struct S_src80041170 {
 } S_src80041170;
 
 s32 func_8006AB84(u32);
-extern u8 *boardPieceRows;
+extern u8 *boardCellStorage;
 
 /**
  * Looks up a board row and copies its piece type and color into the output record. It returns zero for
@@ -22,10 +22,10 @@ s32 getBoardPieceRowInfo(S_out80041170 *rowInfo, u8 rowIndex) {
     register s32 hasPiece;
     register S_src80041170 *rowPiece;
 
-    if ((rowInfo == NULL) || (boardPieceRows == NULL)) {
+    if ((rowInfo == NULL) || (boardCellStorage == NULL)) {
         return 0;
     }
-    rowPiece = *(S_src80041170 **)((u8 *)boardPieceRows + (rowIndex << 2) + 4);
+    rowPiece = *(S_src80041170 **)((u8 *)boardCellStorage + (rowIndex << 2) + 4);
     if (rowPiece->unk_1 == 7) {
         hasPiece = 0;
         rowInfo->unk_0 = 7;

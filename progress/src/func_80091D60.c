@@ -10,8 +10,8 @@ typedef struct { s32 size; s32 game; s16 company; u8 ext[4]; u8 name[0x10]; } Me
 s32 func_8003B5D0();
 s32 func_8003B654();
 s32 func_8003B684();
-s32 func_8003B6E8();
-s32 func_8003B7A8();
+s32 submitNameEntryCommand();
+s32 sendMessageAndWait();
 s32 func_8003B868();
 s32 func_8003B8F4();
 s32 func_8003B980();
@@ -208,7 +208,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     if (((status >> 4) & 0xF) == 0) {
                         buf = allocateScrollerAssetBuffer(0x80);
                         bzero(buf, 0x80);
-                        status = func_8003B6E8(&D_8010DE40, number, 0x80, 0, buf, name->color);
+                        status = submitNameEntryCommand(&D_8010DE40, number, 0x80, 0, buf, name->color);
                         if (((status >> 4) & 0xF) || (buf[6] == 0 && buf[7] == 0)) {
                             status = func_8003B980(&D_8010DE40, &file, name->color);
                             releaseHeapBlock(found);
@@ -399,7 +399,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                     status = func_8003B8F4(&D_8010DE40, &file, name->color);
                                     if (((status >> 4) & 0xF) == 0) {
                                         number = status;
-                                        status = func_8003B6E8(&D_8010DE40, number, 0x20, 0, buf, name->color);
+                                        status = submitNameEntryCommand(&D_8010DE40, number, 0x20, 0, buf, name->color);
                                         if (func_8007AADC(buf, name->node->save->id, name->node->save->slot)) {
                                             status = func_8003B980(&D_8010DE40, &file, name->color);
                                             if ((status >> 4) & 0xF) {
@@ -1166,7 +1166,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                     status = func_8003B8F4(&D_8010DE40, &file, name->color);
                                     if (((status >> 4) & 0xF) == 0) {
                                         number = status;
-                                        status = func_8003B6E8(&D_8010DE40, number, 0x20, 0, buf, name->color);
+                                        status = submitNameEntryCommand(&D_8010DE40, number, 0x20, 0, buf, name->color);
                                         if ((status >> 4) & 0xF) {
                                             name->mode = 0xFA;
                                             releaseHeapBlock(buf);
@@ -1189,7 +1189,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                             bzero(buf, 0x80);
                                             func_8007B420(name->node->save);
                                             writeSaveRecord(name->node->save, buf, 0);
-                                            status = func_8003B7A8(&D_8010DE40, number, 0x80, 0, buf, name->color);
+                                            status = sendMessageAndWait(&D_8010DE40, number, 0x80, 0, buf, name->color);
                                             if ((status >> 4) & 0xF) {
                                                 name->mode = 0xFA;
                                                 releaseHeapBlock(buf);
@@ -1255,7 +1255,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                                 if (((status >> 4) & 0xF) == 0) {
                                                     for (j = 0; j < 0x20; j++) {
                                                         if (func_8007AADC(D_8011FCF0->saves[j], name->node->id, name->node->slot)) {
-                                                            status = func_8003B7A8(&D_8010DE40, status, 0x80, 0, D_8011FCF0->saves[j], name->color);
+                                                            status = sendMessageAndWait(&D_8010DE40, status, 0x80, 0, D_8011FCF0->saves[j], name->color);
                                                             if ((status >> 4) & 0xF) {
                                                                 func_8003B980(&D_8010DE40, &file, name->color);
                                                                 name->mode = 0xFA;
@@ -1324,7 +1324,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                         status = func_8003B8F4(&D_8010DE40, &file, name->color);
                                         if (((status >> 4) & 0xF) == 0) {
                                             number = status;
-                                            status = func_8003B6E8(&D_8010DE40, number, 0x20, 0, buf, name->color);
+                                            status = submitNameEntryCommand(&D_8010DE40, number, 0x20, 0, buf, name->color);
                                             if ((status >> 4) & 0xF) {
                                                 name->mode = 0xFA;
                                                 releaseHeapBlock(buf);

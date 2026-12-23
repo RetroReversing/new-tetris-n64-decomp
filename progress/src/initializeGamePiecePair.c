@@ -7,7 +7,7 @@ s32 generateNextPieceSeed(u32);
 void initializePieceAnimation(u8 *, u8, Pair, Pair, u16, s16);
 void initializePieceSwapAnimation(u8 *, u8, Pair, Pair, u16, s16, s32);
 void func_80066464(s8 *);
-extern char pieceRotationTables[];
+extern char gPieceTypeDataPointers[];
 extern u8 activePlayerCount;
 extern u8 D_8011EF21;
 
@@ -27,7 +27,7 @@ void initializeGamePiecePair(s8 *gameState, u32 *randomSeed, u8 playerId, u8 opp
     func_80065FF0(gameState + 0xA48);
     *randomSeed = generateNextPieceSeed(*randomSeed);
     pieceIndex = *randomSeed % 7;
-    pieceDefinition = *(void **)(pieceRotationTables + (pieceIndex * 4));
+    pieceDefinition = *(void **)(gPieceTypeDataPointers + (pieceIndex * 4));
     initializePieceAnimation(gameState, pieceIndex, *(Pair *)(gameState + 0x1490), *(Pair *)((u8 *)pieceDefinition + 0xA), *(u8 *)((u8 *)pieceDefinition + 0x1E) << 0xE, 0xC0);
     initializePieceSwapAnimation(gameState + 0x538, pieceIndex, *(Pair *)(gameState + 0x1490), *(Pair *)((u8 *)pieceDefinition + 0xA), *(u8 *)((u8 *)pieceDefinition + 0x1E) << 0xE, 0xC0, *(u8 *)(gameState + 0x1496));
     func_80066464(gameState);

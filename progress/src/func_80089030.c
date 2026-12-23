@@ -58,7 +58,7 @@ typedef struct {
 } SoundState;
 
 void func_80087478(s32, u16);
-void func_8008BF58(u8 *, void *);
+void readAudioStreamHeader(u8 *, void *);
 void decodeAudioCommandParameters(u8 *, void *);
 s32 func_8008C0E0(void *);
 void audioDebugPrint(char *, ...);
@@ -82,7 +82,7 @@ s32 func_80089030(SoundState *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     s32 sp28;
 
     sp2E = arg0->bankCount;
-    func_8008BF58(arg1, &sp60);
+    readAudioStreamHeader(arg1, &sp60);
     arg1 += 0xE;
     arg0->banks[sp2E] = (SoundBank *) arg2;
     arg2 += 0x18;

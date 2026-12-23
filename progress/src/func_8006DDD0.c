@@ -1,4 +1,4 @@
-extern u8 *boardPieceRows;
+extern u8 *boardCellStorage;
 
 s32 func_8006DDD0(s32 arg0) {
     register u8 **var_a1;
@@ -7,7 +7,7 @@ s32 func_8006DDD0(s32 arg0) {
     if (arg0 <= 0) {
         return 0;
     }
-    var_a1 = (u8 **)(0 + boardPieceRows + arg0 * 0xA * 4);
+    var_a1 = (u8 **)(0 + boardCellStorage + arg0 * 0xA * 4);
     var_a2 = arg0 * 0xA;
     do {
         if ((*var_a1)[1] != 7) {

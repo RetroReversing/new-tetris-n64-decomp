@@ -155,3 +155,17 @@ typedef struct AudioManagerConfig {
 } AudioManagerConfig;
 
 typedef struct { s16 x; s16 y; } PieceScreenPosition;
+
+typedef struct TrailGeometry {
+    s16 unk_00;
+    s16 unk_02;
+    u16 scale;
+    s16 unk_06;
+    s16 unk_08;
+    s16 unk_0A;
+    s16 unk_0C;
+    s16 outputXOffset;
+    s16 outputYOffset;
+    s16 inputXOrigin;
+    s16 inputYOrigin;
+} TrailGeometry;

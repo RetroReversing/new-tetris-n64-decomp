@@ -1,5 +1,5 @@
 extern u8 *boardCells;
-extern u8 *boardPieceRows;
+extern u8 *boardCellStorage;
 
 s32 getBoardPieceRowInfo(u8 *, s32);
 void copyScrollerAssetData(void *, void *);
@@ -25,7 +25,7 @@ s32 countValidBoardRows(u8 *firstOccupiedRow) {
         if (validRowCount == 0) {
             *firstOccupiedRow = 20;
         }
-        copyScrollerAssetData(boardCells + 0x258, boardPieceRows + 0x1608);
+        copyScrollerAssetData(boardCells + 0x258, boardCellStorage + 0x1608);
     }
     return validRowCount;
 }

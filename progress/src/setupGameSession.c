@@ -8,7 +8,7 @@ extern void *func_80053670(s32);
 extern void *func_80053DF8(void *, void *, void *, void *);
 extern void *func_80054760(void *, void *);
 extern void *func_8005FE68(void *, void *);
-extern void *func_80060598(u8);
+extern void *initializePlayfieldGraphics(u8);
 extern void *initializeGamePiecePair(void *, s32 *, s32, s32, s32);
 extern void *func_80069F68(void);
 extern void *func_8006ADA4(void);
@@ -43,7 +43,7 @@ void setupGameSession(u8 *gameSession, void *gameSettings)
   *((u8 *) (gameSession + 4)) = 1;
   func_800713F0(gameSession + 0x6690, &randomSeed);
   initializeTrailSystem(gameSession + 0x7D0, *((s32 *) (((s8 *) gameSettings) + 4)));
-  func_80060598(*((u8 *) (((s8 *) gameSettings) + 8)));
+  initializePlayfieldGraphics(*((u8 *) (((s8 *) gameSettings) + 8)));
   func_8006D200(gameSession + 0x830, gameSession + 0x6690, gameSession + 0x7D0);
   initializeGamePiecePair(gameSession + 0x51F0, &randomSeed, 0xA, 0x14, *((u8 *) (((s8 *) gameSettings) + 8)));
   func_8006ADA4();

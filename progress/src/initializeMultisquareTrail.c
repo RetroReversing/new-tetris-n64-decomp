@@ -1,7 +1,7 @@
 extern u8 *gMultisquareTrailVertices;
 s32 func_80071394(s32);
-extern void func_8006832C(void *, s32);
-extern void func_800689C4(void *);
+extern void initializePieceDisplayStateForType(void *, s32);
+extern void updateNextPiecePreviews(void *);
 
 /**
  * Builds four display records for a multisquare trail. It initializes each segment using the trail ID,
@@ -19,10 +19,10 @@ void initializeMultisquareTrail(s32 trailId) {
     if (0 < 4) {
         for (; segmentIndex < 4; segmentIndex++) {
             segmentDisplayState = func_80071394(*(s32 *)(trailVertices + 0x291C));
-            func_8006832C(((u8 (*)[0xA28])trailVertices)[*(u8 *)(trailVertices + 0x2918)] + 0x78, segmentDisplayState);
+            initializePieceDisplayStateForType(((u8 (*)[0xA28])trailVertices)[*(u8 *)(trailVertices + 0x2918)] + 0x78, segmentDisplayState);
             *(u8 *)(trailVertices + 0x2918) = (*(u8 *)(trailVertices + 0x2918) + 1) % 4;
         }
     }
-    func_800689C4(trailVertices);
+    updateNextPiecePreviews(trailVertices);
     *(u8 *)(trailVertices + 0x291A) = 0xFF;
 }

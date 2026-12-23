@@ -21,7 +21,7 @@ void getRotationDistancesToFallingPiece(u8, s8 *, s8 *);
 s32 func_800408B0(u8, u8, u8);
 s32 tryMoveOrRotateFallingPiece(s8, s8, s8);
 s32 hasValidPiecePlacementAt(u8, u8, u8);
-extern s32 pieceRotationTables[];
+extern s32 gPieceTypeDataPointers[];
 extern u8 *gCurrentFallingPiece;
 
 struct __record_0_4 { struct { char b[0x4]; } a[1]; };
@@ -50,7 +50,7 @@ s32 runAiPlacementTurn(s8 *actionHistory, u8 playerIndex) {
     if (hasValidPiecePlacementAt(pieceType, pieceRotation, pieceX) == 0) {
         return 0;
     }
-    pieceY = *(u8 *)((s8 *) pieceRotationTables[M2C_FIELD(gCurrentFallingPiece, u8 *, 0x13)] + 0x1E);
+    pieceY = *(u8 *)((s8 *) gPieceTypeDataPointers[M2C_FIELD(gCurrentFallingPiece, u8 *, 0x13)] + 0x1E);
     do {
         inputResult = tryMoveOrRotateFallingPiece(0, -1, 0);
     } while (inputResult != 0);

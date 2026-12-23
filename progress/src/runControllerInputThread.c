@@ -16,7 +16,7 @@ typedef struct Arg {
 
 void processControllerInputQueue(void *);
 void handleYieldedGraphicsTask(void *);
-void func_8005F2D0(void *);
+void finishGraphicsTaskAndSubmitNext(void *);
 void initializeVideoModeTables(void);
 s32 osRecvMesg(void *, s32 *, s32);
 s32 osSendMesg(s32, void *, s32);
@@ -43,7 +43,7 @@ loop:
         handleYieldedGraphicsTask(p);
         goto loop;
     case 0x29C:
-        func_8005F2D0(p);
+        finishGraphicsTaskAndSubmitNext(p);
         goto loop;
     case 0x29D:
         initializeVideoModeTables();

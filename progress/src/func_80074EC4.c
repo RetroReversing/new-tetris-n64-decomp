@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 
 M2C_UNK updateWonderParticles(s32, u16, u8, u8);            /* extern */
 M2C_UNK rasterizeCircularParticles(s32, u16, u8, u8, s32);       /* extern */
-M2C_UNK func_80074D7C(void *);                      /* extern */
+M2C_UNK updateEndScrollerRows(void *);                      /* extern */
 extern u16 gEndScrollerPlayerIndex;
 
 struct __rows_arg0_4 { char pad[0xc]; struct { s32 m0; } e[1]; };
 void func_80074EC4(u8 *arg0) {
-    func_80074D7C(arg0);
+    updateEndScrollerRows(arg0);
     updateWonderParticles(M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg0, u16 *, 4), M2C_FIELD(arg0, u8 *, 0x14), M2C_FIELD(arg0, u8 *, 0x15));
     rasterizeCircularParticles(M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg0, u16 *, 4), M2C_FIELD(arg0, u8 *, 0x14), M2C_FIELD(arg0, u8 *, 0x15), (((struct __rows_arg0_4 *)arg0)->e[gEndScrollerPlayerIndex].m0));
 }

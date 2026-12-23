@@ -2,7 +2,7 @@ typedef struct { u8 a, b, c, d; } Be32;
 typedef struct { u8 pad[0x18]; struct { s32 w[4]; } e[1]; } Bank;
 typedef struct { s16 a; s16 b; u8 c; } VCfg;
 void func_8008756C(u8 *);
-void func_8008BF58(u8 *, void *);
+void readAudioStreamHeader(u8 *, void *);
 void decodeAudioCommandParameters(u8 *, void *);
 void initializeAudioBank(s32, u8 *);
 void audioDebugPrint(char *, ...);
@@ -42,7 +42,7 @@ s32 loadAudioSequence(u8 *audioManager, u8 *sequenceData, s32 returnValue, u8 lo
         osCreateMesgQueue(D_80128D50, D_80128CF8, 8);
         osCreateMesgQueue(D_80128D88, D_80128D30, 8);
     }
-    func_8008BF58(sequenceData, audioManager + 0x418);
+    readAudioStreamHeader(sequenceData, audioManager + 0x418);
     sequenceData += 0xE;
     *(s32 *)(audioManager + 0x440) = audioManager[0x41C];
     audioDebugPrint("Number of Channels: %x \n", audioManager[0x41C]);

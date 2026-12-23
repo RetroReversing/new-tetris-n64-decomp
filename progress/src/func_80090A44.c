@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 waitForAssetTransfers();                            /* extern */
 s32 releaseHeapBlock(s32);                         /* extern */
 s32 freeModelResources(s32 *);                   /* extern */
-s32 func_8009098C(s32 *);                   /* extern */
+s32 releaseSceneObjectAssets(s32 *);                   /* extern */
 extern s32 D_800D3CF8;
 extern s32 D_8012901C;
 extern s32 gWonderViewerMenuText;
@@ -38,6 +38,6 @@ void func_80090A44(void) {
         D_8012901C = 0;
     }
     freeModelResources(&gWonderViewerMenuText);
-    func_8009098C(&gWonderViewerMenuText);
+    releaseSceneObjectAssets(&gWonderViewerMenuText);
     D_800D3CF8 = 0;
 }

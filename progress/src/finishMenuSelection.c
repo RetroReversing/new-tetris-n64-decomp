@@ -1,5 +1,5 @@
 typedef s32 M2C_UNK;
-extern void func_80045BDC(s8);
+extern void initializeHallOfFameAnimation(s8);
 extern s32 func_8004624C(s8);
 extern M2C_UNK func_80046798(void *);
 extern void waitForAssetTransfers(void);
@@ -61,13 +61,13 @@ void finishMenuSelection(void) {
             {
                 register s8 var_s3;
                 var_s3 = (s8)func_8004624C((s8)selectedMenuIndex);
-                func_80045BDC(var_s3);
+                initializeHallOfFameAnimation(var_s3);
             }
         } else if (selectedMenuIndex == gWonderViewerAssets) {
             if (selectedMenuIndex == 7) {
-                func_80045BDC(0x31);
+                initializeHallOfFameAnimation(0x31);
             } else {
-                func_80045BDC(D_800CF830);
+                initializeHallOfFameAnimation(D_800CF830);
             }
         }
         wonderSceneReady = 7;

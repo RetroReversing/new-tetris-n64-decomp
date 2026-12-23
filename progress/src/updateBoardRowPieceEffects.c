@@ -3,7 +3,7 @@ void resetPieceTrail(void *arg0);
 void calculatePieceMotionStep(void *arg0, void *arg1, s32 arg2);
 void func_800709EC(void *arg0, u8 arg1, s32 arg2);
 extern s8 D_800CFF70[];
-extern s32 boardPieceRows;
+extern s32 boardCellStorage;
 
 /** Updates piece effects in the current and next board rows, then advances the row effect counter. */
 void updateBoardRowPieceEffects(void *rowEffect) {
@@ -16,7 +16,7 @@ void updateBoardRowPieceEffects(void *rowEffect) {
     rowIndex = *(s32 *)((s8 *)rowEffect + 4);
     if (rowIndex >= 0) {
         remainingSlots = 0xA;
-        pieceSlot = (void **)((s8 *)boardPieceRows + rowIndex * 0xA * 4 + 4);
+        pieceSlot = (void **)((s8 *)boardCellStorage + rowIndex * 0xA * 4 + 4);
         while (remainingSlots > 0) {
             if (*(u8 *)((s8 *)*pieceSlot + 1) != 7) {
                 calculatePieceMotionStep((void *)(*(s32 *)((s8 *)*pieceSlot + 0xC) + 0x28), &D_800CFF70, 0x10);
@@ -28,7 +28,7 @@ void updateBoardRowPieceEffects(void *rowEffect) {
     rowIndex = *(s32 *)((s8 *)rowEffect + 4) + 5;
     if (rowIndex >= 0 && rowIndex < 0x14) {
         nextRowRemainingSlots = 0xA;
-        nextRowPieceSlot = (void **)((s8 *)boardPieceRows + rowIndex * 0xA * 4 + 4);
+        nextRowPieceSlot = (void **)((s8 *)boardCellStorage + rowIndex * 0xA * 4 + 4);
         while (nextRowRemainingSlots > 0) {
             if (*(u8 *)((s8 *)*nextRowPieceSlot + 1) != 7) {
                 func_800709EC((void *)(*(s32 *)((s8 *)*nextRowPieceSlot + 0xC) + 0x28), 0, 0x10);

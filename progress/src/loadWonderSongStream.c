@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 s8 *allocateScrollerAssetBuffer(s8 *);
 s32 func_8007E4A4();
 M2C_UNK func_8008756C(void *);
-M2C_UNK func_8008BF58(s32, s32);
+M2C_UNK readAudioStreamHeader(s32, s32);
 M2C_UNK initializeAudioBank(s8 *, void *);
 M2C_UNK audioDebugPrint();
 extern M2C_UNK D_800DF650;
@@ -33,7 +33,7 @@ void loadWonderSongStream(u8 *song, s32 streamIndex) {
     s8 *destination;
     s8 *streamSize;
 
-    func_8008BF58(streamIndex, song + 0x418);
+    readAudioStreamHeader(streamIndex, song + 0x418);
     streamIndex += 0xE;
     M2C_FIELD(song, s32 *, 0x440) = (s32) M2C_FIELD(song, u8 *, 0x41C);
     M2C_FIELD(song, s8 **, 0x44C) = allocateScrollerAssetBuffer(M2C_FIELD(song, s8 **, 0x420));

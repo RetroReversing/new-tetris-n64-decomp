@@ -1,8 +1,8 @@
-extern s32 boardPieceRows;
+extern s32 boardCellStorage;
 s32 getBoardCell(s32 arg0, s32 arg1)
 {
   register s32 temp2;
-  temp2 = boardPieceRows;
+  temp2 = boardCellStorage;
   if (((arg0 < 0) || (arg0 >= 0xA)) || (arg1 >= 0x14))
   {
     return temp2 + 0x334;
@@ -12,5 +12,5 @@ s32 getBoardCell(s32 arg0, s32 arg1)
     return temp2 + 0x324;
   }
   ;
-  return *((s32 *) (((s8 *) (boardPieceRows + ((((unsigned long) arg0) + (arg1 * 0xA)) * 4))) + 4));
+  return *((s32 *) (((s8 *) (boardCellStorage + ((((unsigned long) arg0) + (arg1 * 0xA)) * 4))) + 4));
 }

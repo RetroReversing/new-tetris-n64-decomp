@@ -7,7 +7,7 @@ typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #endif
 
-s32 func_80048020();
+s32 updateEndScrollerDisplayListHighWaterMarks();
 s32 func_800480E0();
 s32 func_80048150();
 void *appendWonderHallBackgroundCommands();
@@ -163,7 +163,7 @@ void func_80048B64(void) {
     gDisplayListHead += 2;
     (*(s32 *)((s8 *)sp24 + 0)) = 0xDF000000;
     (*(s32 *)((s8 *)sp24 + 4)) = 0;
-    func_80048020();
+    updateEndScrollerDisplayListHighWaterMarks();
     func_800480E0();
     func_80048150();
     (*(s32 *)((s8 *)sp6C + 0x44)) = (s32) ((s32) gDisplayListHead - *((s32 *)((s8 *)D_800E20B8 + (gEndScrollerPlayerIndex * 4))));

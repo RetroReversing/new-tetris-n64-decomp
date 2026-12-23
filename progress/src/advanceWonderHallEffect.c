@@ -1,4 +1,4 @@
-s32 func_8006D674(s32);                         /* extern */
+s32 initializeFallingPieceState(s32);                         /* extern */
 s32 playPieceMoveSound(s32 *, s32 *, s32);   /* extern */
 s32 func_800A35EC(s32, s32);                /* extern */
 extern s32 D_800D3A90;
@@ -15,8 +15,8 @@ struct __rows_arg0_1C { char pad[0x1C]; struct { s32 m0; } e[1]; };
 void advanceWonderHallEffect(u8 *effect, s32 frames) {
   if ((s32) ((*(u8 *)((s8 *)effect + 5))) < 5)
   {
-    func_8006D674(((struct __rows_arg0_18 *)effect)->e[-(s32)(*(u8 *)((s8 *)effect + 5))].m0);
-    func_8006D674(((struct __rows_arg0_1C *)effect)->e[(*(u8 *)((s8 *)effect + 5))].m0);
+    initializeFallingPieceState(((struct __rows_arg0_18 *)effect)->e[-(s32)(*(u8 *)((s8 *)effect + 5))].m0);
+    initializeFallingPieceState(((struct __rows_arg0_1C *)effect)->e[(*(u8 *)((s8 *)effect + 5))].m0);
     playPieceMoveSound(&D_801235B0, &D_800D3A90, func_800A35EC(9, 0xC));
     (*(u8 *)((s8 *)effect + 5)) = (u8) ((*(u8 *)((s8 *)effect + 5)) + 1);
     (*(s8 *)((s8 *)effect + 3)) = 1;

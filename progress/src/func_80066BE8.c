@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u16 pieceRotationTables;
+extern u16 gPieceTypeDataPointers;
 
 u8 func_80066BE8(u8 arg0) {
     void *temp_t7;
 
-    temp_t7 = *((s32 *)((s8 *)&pieceRotationTables + ((arg0) * 4)));
+    temp_t7 = *((s32 *)((s8 *)&gPieceTypeDataPointers + ((arg0) * 4)));
     return (*(u8 *)((s8 *)temp_t7 + 0x1E));
 }

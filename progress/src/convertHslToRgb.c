@@ -1,4 +1,4 @@
-f32 func_800B110C(f32);
+f32 sampleHslHueCurve(f32);
 
 typedef struct {
     f32 h;
@@ -30,9 +30,9 @@ void convertHslToRgb(Hsl *hsl, Rgb *rgba) {
     while (hue < 0.0) {
         hue += 3.0;
     }
-    redFactor = func_800B110C(hue) + func_800B110C(hue - 3.0);
-    greenFactor = func_800B110C(hue - 1.0);
-    blueFactor = func_800B110C(hue - 2.0);
+    redFactor = sampleHslHueCurve(hue) + sampleHslHueCurve(hue - 3.0);
+    greenFactor = sampleHslHueCurve(hue - 1.0);
+    blueFactor = sampleHslHueCurve(hue - 2.0);
     hue = hsl->s;
     if (hue <= 0.5) {
         hue = hue * (2.0 * hsl->l);

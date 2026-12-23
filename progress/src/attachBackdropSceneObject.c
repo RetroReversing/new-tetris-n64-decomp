@@ -2,21 +2,25 @@ extern f32 D_800DDFC8;
 extern f64 D_800DDFD0;
 extern f64 D_800DDFD8;
 
-void attachBackdropSceneObject(void *arg0) {
-    s32 spC;
-    f32 sp8;
-    u8 *sp4;
-    *(s32 *)((s8 *)arg0 + 0x118) = 1;
-    sp4 = *(u8 **)((s8 *)arg0 + 0xC4);
-    sp8 = D_800DDFC8;
-    spC = 0;
-    if (*(s32 *)((s8 *)arg0 + 0xC0) > 0) {
+/**
+ * Initializes the backdrop rows attached to a scene object. It assigns each row an index and advances
+ * its position by the configured spacing and scale.
+ */
+void attachBackdropSceneObject(void *sceneObject) {
+    s32 rowIndex;
+    f32 rowPosition;
+    u8 *rowData;
+    *(s32 *)((s8 *)sceneObject + 0x118) = 1;
+    rowData = *(u8 **)((s8 *)sceneObject + 0xC4);
+    rowPosition = D_800DDFC8;
+    rowIndex = 0;
+    if (*(s32 *)((s8 *)sceneObject + 0xC0) > 0) {
         __repair_rows: {
-            *(s32 *)((s8 *)sp4 + 0x1C) = spC;
-            *(f32 *)sp4 = (f32)((f64)sp8 + D_800DDFD0);
-            spC++, sp4 += 0x28;
-            sp8 = (f32)((f64)sp8 * D_800DDFD8);
+            *(s32 *)((s8 *)rowData + 0x1C) = rowIndex;
+            *(f32 *)rowData = (f32)((f64)rowPosition + D_800DDFD0);
+            rowIndex++, rowData += 0x28;
+            rowPosition = (f32)((f64)rowPosition * D_800DDFD8);
         }
-if (spC < *(s32 *)((s8 *)arg0 + 0xC0)) goto __repair_rows;
+if (rowIndex < *(s32 *)((s8 *)sceneObject + 0xC0)) goto __repair_rows;
     }
 }

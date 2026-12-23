@@ -35,10 +35,10 @@ typedef struct { s32 pad[3]; void *c; } Entry;
 #define Gfx Packet
 
 s32 func_8003B684(u8 *, s32); /* matched callee */
-s32 func_8003B6E8(u8 *, s32, s32, s32, void *, u8); /* matched callee */
-s32 func_8003B7A8(u8 *, s32, s32, s32, void *, u8); /* matched callee */
+s32 submitNameEntryCommand(u8 *, s32, s32, s32, void *, u8); /* matched callee */
+s32 sendMessageAndWait(u8 *, s32, s32, s32, void *, u8); /* matched callee */
 s32 func_8003B8F4(u8 *, void *, u8); /* matched callee */
-void func_80045BDC(s8); /* matched callee */
+void initializeHallOfFameAnimation(s8); /* matched callee */
 s32 updatePlayerRank(void); /* matched callee */
 void waitForAssetTransfers(void); /* matched callee */
 void initializeWonderSceneAssets(void); /* matched callee */
@@ -177,7 +177,7 @@ void func_80055744(void) {
                 waitForAssetTransfers();
                 D_800D3CF0 = 0;
                 wonderSceneReady = 7;
-                func_80045BDC(D_800CF830);
+                initializeHallOfFameAnimation(D_800CF830);
                 return;
             }
             if (g->count >= 2 && players[1].cpu == 0) {
@@ -232,12 +232,12 @@ void func_80055744(void) {
                     err = func_8003B8F4(&D_8010DE40, &note, D_800D0154);
                     if (((err >> 4) & 0xF) == 0) {
                         file = err;
-                        err = func_8003B6E8(&D_8010DE40, file, 0x20, 0, mem, D_800D0154);
+                        err = submitNameEntryCommand(&D_8010DE40, file, 0x20, 0, mem, D_800D0154);
                         if (func_8007AADC(mem, g->pak[D_800D0154]->x9, g->pak[D_800D0154]->xA)) {
                             bzero(mem, 0x80);
                             func_8007B420(g->pak[D_800D0154]);
                             writeSaveRecord(g->pak[D_800D0154], mem, 0);
-                            err = func_8003B7A8(&D_8010DE40, file, 0x80, 0, mem, D_800D0154);
+                            err = sendMessageAndWait(&D_8010DE40, file, 0x80, 0, mem, D_800D0154);
                             if ((err >> 4) & 0xF) {
                                 D_800D0148 = 2;
                                 releaseHeapBlock(mem);

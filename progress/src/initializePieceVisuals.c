@@ -26,7 +26,7 @@ typedef struct {
 } Obj;
 
 extern Obj *gCurrentFallingPiece;
-extern void *pieceRotationTables[];
+extern void *gPieceTypeDataPointers[];
 extern Rec54DA0 D_800D0014;
 
 s32 hasValidPiecePlacementNearRow(u8, s8, u8);
@@ -75,12 +75,12 @@ void initializePieceVisuals(u8 pieceType) {
     piece->unk6 = piece->unk8;
     piece->unk0 = 1;
     piece->unk1 = 0;
-    initializePieceDisplayState((u8 *) piece + 0x20, pieceRotationTables[pieceType], func_80066AA8(pieceType), func_80066B3C(pieceType), func_80066BB4(pieceType), 0xFF);
+    initializePieceDisplayState((u8 *) piece + 0x20, gPieceTypeDataPointers[pieceType], func_80066AA8(pieceType), func_80066B3C(pieceType), func_80066BB4(pieceType), 0xFF);
     copyPieceDisplayData((u8 *) piece + 0x518, (u8 *) piece + 0x20);
     previewBlock = *(*(Mid **) ((u8 *) piece + 0x24))->unk18;
     interpolatePieceVisualState(&previewBlock, &D_800D0014, 0xC0);
     func_800656CC((u8 *) piece + 0x518, &previewBlock);
-    func_800668EC((u8 *) piece + 0x540, pieceRotationTables[piece->unk13], piece->unk538);
+    func_800668EC((u8 *) piece + 0x540, gPieceTypeDataPointers[piece->unk13], piece->unk538);
     pieceOrigin.a = piece->unk2E;
     pieceOrigin.b = piece->unk12 << 8;
     pieceDestination.a = piece->unk2A;

@@ -1,6 +1,6 @@
 typedef struct { u8 b[4]; } U4;
 typedef struct { s16 a, b; } H4;
-extern void *pieceRotationTables[];
+extern void *gPieceTypeDataPointers[];
 extern void func_8004A5A0(void *, void *, s32);
 extern U4 *func_80066AA8(U4 *, u8);
 extern U4 *func_80066B3C(U4 *, u8);
@@ -15,7 +15,7 @@ void configureNextPiecePreview(u8 *previewState, void *targetPosition, void *pre
     H4 sp28;
     H4 sp24;
 
-    pieceData = pieceRotationTables[*(u8 *)((s8 *)previewState + 0)];
+    pieceData = gPieceTypeDataPointers[*(u8 *)((s8 *)previewState + 0)];
 
     switch (animationMode) {
     case 0:

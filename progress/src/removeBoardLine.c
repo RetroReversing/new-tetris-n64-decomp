@@ -1,8 +1,8 @@
-void func_8006D674(void *);
+void initializeFallingPieceState(void *);
 void func_8006E64C(s32, s32);
 void swapBoardPieceCells(s32, s32, s32, s32);
 void reportGameError(u8 *, void *);
-extern s32 boardPieceRows;
+extern s32 boardCellStorage;
 
 /**
  * Validates a board row, releases its ten piece objects, updates adjacent rows, and shifts rows above
@@ -16,9 +16,9 @@ void removeBoardLine(s32 arg0) {
     if ((arg0 < 0) || (arg0 >= 0x14)) {
         reportGameError("BoardPieces:RemoveLine", "Invalid dropy");
     }
-    var_s2 = (s32 *)(4 + boardPieceRows + (arg0 * 0xA * 4));
+    var_s2 = (s32 *)(4 + boardCellStorage + (arg0 * 0xA * 4));
     for (var_s0 = 0xA; var_s0 > 0; var_s0--) {
-        func_8006D674((void *)*var_s2);
+        initializeFallingPieceState((void *)*var_s2);
         var_s2++;
     }
     for (var_s0 = 0; var_s0 < 0xA; var_s0++) {

@@ -19,6 +19,10 @@ extern s32 *D_800D5BF8;
 extern s8 D_800D5C4C;
 extern s8 D_800D5C51;
 extern s8 D_800D5C52;
+/**
+ * Resets the name entry screen's cursor positions and input state, and points each player name buffer
+ * back to the default name.
+ */
 void resetNameEntryInputState(void) {
   D_800D5B20.b = 0xFE;
   D_800D5B20.a = 0xFF;

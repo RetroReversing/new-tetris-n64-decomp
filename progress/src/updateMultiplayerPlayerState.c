@@ -1,4 +1,4 @@
-void func_8006C09C(u8 *);
+void initializeLineClearAnimations(u8 *);
 void updateMultiPlayerTurnState(u8 *, s32);
 void initializeKeySpinVelocity(u8 *);
 void func_8006C5C4(u8 *, s32);
@@ -20,7 +20,7 @@ u8 updateMultiplayerPlayerState(u8 *playerState, s32 turnMode) {
             func_8006CA90(playerState);
             break;
         case 3:
-            func_8006C09C(playerState);
+            initializeLineClearAnimations(playerState);
             playPieceMoveSound(&D_801235B0, &D_800D3A90, 8);
             playPieceMoveSound(&D_801235B0, &D_800D3A90, 0x14);
             break;

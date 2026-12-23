@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 pieceRotationTables;
+extern s32 gPieceTypeDataPointers;
 
 void func_8006D090(s32 *arg0, u8 arg1) {
-    *arg0 = *((s32 *)((s8 *)&pieceRotationTables + ((arg1) * 4)));
+    *arg0 = *((s32 *)((s8 *)&gPieceTypeDataPointers + ((arg1) * 4)));
 }

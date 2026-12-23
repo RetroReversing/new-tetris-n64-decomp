@@ -1,6 +1,6 @@
 #define F(expr, type, off) (*(type *)((s8 *)(expr) + (off)))
 
-extern void func_8007B8A8(void *, s32, s32);
+extern void writeBitstreamValue(void *, s32, s32);
 extern void func_8007BA38(void *);
 extern s32 func_8007BD48(u8 *, u32);
 extern void *allocateScrollerAssetBuffer(s32);
@@ -31,54 +31,54 @@ void writeSaveRecord(u8 *record, s32 recordIndex, s32 recordSize) {
         } else {
             encodedCharacter = record[fieldIndex];
         }
-        func_8007B8A8(saveBuffer, encodedCharacter & 0xFF, 6);
+        writeBitstreamValue(saveBuffer, encodedCharacter & 0xFF, 6);
     } while (++fieldIndex < 8);
-    func_8007B8A8(saveBuffer, F(record, u8, 9), 8);
-    func_8007B8A8(saveBuffer, F(record, u8, 0xA), 8);
-    func_8007B8A8(saveBuffer, F(record, u8, 0xB), 5);
+    writeBitstreamValue(saveBuffer, F(record, u8, 9), 8);
+    writeBitstreamValue(saveBuffer, F(record, u8, 0xA), 8);
+    writeBitstreamValue(saveBuffer, F(record, u8, 0xB), 5);
     fieldIndex = 0;
     do {
-        func_8007B8A8(saveBuffer, ((s32 *)record)[3 + fieldIndex], 0x11);
+        writeBitstreamValue(saveBuffer, ((s32 *)record)[3 + fieldIndex], 0x11);
     } while (++fieldIndex < 5);
     fieldIndex = 0;
     do {
-        func_8007B8A8(saveBuffer, ((s32 *)record)[8 + fieldIndex], 0x11);
+        writeBitstreamValue(saveBuffer, ((s32 *)record)[8 + fieldIndex], 0x11);
     } while (++fieldIndex < 5);
     fieldIndex = 0;
     do {
-        func_8007B8A8(saveBuffer, ((s32 *)record)[13 + fieldIndex], 0x11);
+        writeBitstreamValue(saveBuffer, ((s32 *)record)[13 + fieldIndex], 0x11);
     } while (++fieldIndex < 5);
     fieldIndex = 0;
     do {
-        func_8007B8A8(saveBuffer, ((s32 *)record)[18 + fieldIndex], 0x11);
+        writeBitstreamValue(saveBuffer, ((s32 *)record)[18 + fieldIndex], 0x11);
     } while (++fieldIndex < 5);
     fieldIndex = 0;
     do {
-        func_8007B8A8(saveBuffer, ((s32 *)record)[23 + fieldIndex], 0x11);
+        writeBitstreamValue(saveBuffer, ((s32 *)record)[23 + fieldIndex], 0x11);
     } while (++fieldIndex < 5);
     fieldIndex = 0;
     do {
-        func_8007B8A8(saveBuffer, ((s32 *)record)[28 + fieldIndex], 0x11);
+        writeBitstreamValue(saveBuffer, ((s32 *)record)[28 + fieldIndex], 0x11);
     } while (++fieldIndex < 5);
     fieldIndex = 0;
     do {
-        func_8007B8A8(saveBuffer, ((s32 *)record)[33 + fieldIndex], 0x11);
+        writeBitstreamValue(saveBuffer, ((s32 *)record)[33 + fieldIndex], 0x11);
     } while (++fieldIndex < 5);
     fieldIndex = 0;
     do {
-        func_8007B8A8(saveBuffer, ((s32 *)record)[38 + fieldIndex], 0x11);
+        writeBitstreamValue(saveBuffer, ((s32 *)record)[38 + fieldIndex], 0x11);
     } while (++fieldIndex < 5);
     fieldIndex = 0;
     do {
-        func_8007B8A8(saveBuffer, ((s32 *)record)[43 + fieldIndex], 0x11);
+        writeBitstreamValue(saveBuffer, ((s32 *)record)[43 + fieldIndex], 0x11);
     } while (++fieldIndex < 5);
-    func_8007B8A8(saveBuffer, F(record, u16, 0xC0), 0xA);
-    func_8007B8A8(saveBuffer, F(record, u16, 0xC2), 0xE);
-    func_8007B8A8(saveBuffer, F(record, s32, 0xC4), 0x14);
-    func_8007B8A8(saveBuffer, F(record, s32, 0xC8), 0x1E);
-    func_8007B8A8(saveBuffer, F(record, s32, 0xCC), 0x1E);
-    func_8007B8A8(saveBuffer, F(record, u8, 0xD0), 1);
-    func_8007B8A8(saveBuffer, F(record, u16, 0xD2), 0x10);
+    writeBitstreamValue(saveBuffer, F(record, u16, 0xC0), 0xA);
+    writeBitstreamValue(saveBuffer, F(record, u16, 0xC2), 0xE);
+    writeBitstreamValue(saveBuffer, F(record, s32, 0xC4), 0x14);
+    writeBitstreamValue(saveBuffer, F(record, s32, 0xC8), 0x1E);
+    writeBitstreamValue(saveBuffer, F(record, s32, 0xCC), 0x1E);
+    writeBitstreamValue(saveBuffer, F(record, u8, 0xD0), 1);
+    writeBitstreamValue(saveBuffer, F(record, u16, 0xD2), 0x10);
     func_8007BA38(saveBuffer);
     releaseHeapBlock(saveBuffer);
 }

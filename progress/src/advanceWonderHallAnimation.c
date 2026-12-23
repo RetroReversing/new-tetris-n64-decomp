@@ -1,5 +1,5 @@
-s32 func_8006D674(s32);
-s32 func_8006E288(s32);
+s32 initializeFallingPieceState(s32);
+s32 clearPieceNeighborsAndDrop(s32);
 s32 playPieceMoveSound(s32 *, s32 *, s32);
 s32 func_800A35EC(s32, s32);
 extern s32 D_800D3A90;
@@ -20,10 +20,10 @@ void advanceWonderHallAnimation(u8 *animation, s32 unused)
   {
     playPieceMoveSound(&D_801235B0, &D_800D3A90, func_800A35EC(9, 0xC));
     playPieceMoveSound(&D_801235B0, &D_800D3A90, 8);
-    func_8006D674(((s32 *) ((s8 *) animation + 0x18))[-((s32) (*((u8 *) (((s8 *) animation) + 5))))]);
-    func_8006D674(((s32 *) ((s8 *) animation + 0x1C))[*((u8 *) (((s8 *) animation) + 5))]);
-    func_8006E288(((s32 *) ((s8 *) animation + 0x18))[-((s32) (*((u8 *) (((s8 *) animation) + 5))))]);
-    func_8006E288(((s32 *) ((s8 *) animation + 0x1C))[*((u8 *) (((s8 *) animation) + 5))]);
+    initializeFallingPieceState(((s32 *) ((s8 *) animation + 0x18))[-((s32) (*((u8 *) (((s8 *) animation) + 5))))]);
+    initializeFallingPieceState(((s32 *) ((s8 *) animation + 0x1C))[*((u8 *) (((s8 *) animation) + 5))]);
+    clearPieceNeighborsAndDrop(((s32 *) ((s8 *) animation + 0x18))[-((s32) (*((u8 *) (((s8 *) animation) + 5))))]);
+    clearPieceNeighborsAndDrop(((s32 *) ((s8 *) animation + 0x1C))[*((u8 *) (((s8 *) animation) + 5))]);
     *((u8 *) (((s8 *) animation) + 5)) = (u8) ((*((u8 *) (((s8 *) animation) + 5))) + 1);
     *((s8 *) (((s8 *) animation) + 3)) = 1;
     *((s8 *) (((s8 *) animation) + 2)) = 0;

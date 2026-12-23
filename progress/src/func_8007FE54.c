@@ -1,4 +1,4 @@
-s32 func_80078244(s32, s32, s32, s32 *, s32, s32, s32, s32, s32, s32);
+s32 drawTextString(s32, s32, s32, s32 *, s32, s32, s32, s32, s32, s32);
 extern s32 gDisplayListHead;
 
 typedef struct {
@@ -14,5 +14,5 @@ typedef struct {
 void func_8007FE54(Rec_func_8007FE54_arg0 *arg0) {
     if (arg0->m18 >= 0x12C) return;
     if ((arg0->m18 + arg0->m10) < 0) return;
-    func_80078244(arg0->m0, arg0->m4, arg0->m8, &gDisplayListHead, arg0->m14, arg0->m18, 0xFF, 0xFF, 0xFF, 0xFF);
+    drawTextString(arg0->m0, arg0->m4, arg0->m8, &gDisplayListHead, arg0->m14, arg0->m18, 0xFF, 0xFF, 0xFF, 0xFF);
 }
