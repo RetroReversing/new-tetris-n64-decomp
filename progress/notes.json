@@ -1917,6 +1917,14 @@
   "score_after": 865
  },
  {
+  "function": "appendAnimationListEntry",
+  "text": "Profile probe: this saved C scores 400 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), 3827 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795733741.348982,
+  "score_before": 3827,
+  "score_after": 400
+ },
+ {
   "function": "markAiPlacementForTrail",
   "text": "Profile probe: this saved C scores 930 under ido-5.3 -g -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1060 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -3552,7 +3560,7 @@
   "score_after": 220
  },
  {
-  "function": "func_80053280",
+  "function": "drawPieceSpriteIfVisible",
   "text": "Profile probe: this saved C scores 330 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (269 functions of this project were built with it), 430 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795797145.435911,
@@ -10608,7 +10616,7 @@
   "score_after": 153489
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "Huge OS-message/controller/GB-pak/eeprom manager. Best score 32660, never near a match. Root structural problem: m2c invented ~70 locals and a u8 sp[32], giving frame -0x130; target frame is -0xa8 (0xa8-byte frame). Work objective repeatedly says resolve a linker diagnostic / call-argument producer before instruction tuning. Prototypes are empty-paren K&R style; argument types for os* and func_800B* calls likely wrong. Do not repeat local-repair or flag sweeps (169+ proposals, no gain).\nm2c draft with a separate local for every M2C_FIELD access and u8 sp[32]; a u8 sp[256] variant and 79 other attempts\nscore stayed 32660; stack frame compiled -0x130 vs target -0xa8, so the invented local set is too large (0x88 bytes)",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795995565.500768,
@@ -16609,7 +16617,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:52c89d7db68daac393092a3056d873848ea9042107f81c1c02885e7568399996"
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: 7120-byte OS message/controller/GB-pak/eeprom manager with best score 21679. The current m2c-derived candidate has undefined symbols (D_800E1F14 declared as char[] only in the header; the draft also uses sp88 as both a pointer and an offset base) and an invented 256-byte u8 sp[] array that makes the frame far larger than the target's. Next step: first fix the frame: derive the real locals and frame size (0xa8) from get_assembly before tuning control flow, and split the function into per-case helpers for the switch arms.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797302411.326338,
@@ -18179,7 +18187,7 @@
   "score_after": 20560
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: 7120-byte OS message/controller/GB-pak/eeprom manager, best saved score 21679. I did not compile the candidate. The draft's frame is wrong (invented u8 sp[256] and ~70 locals; target frame is 0xa8), and it uses sp88 as both a pointer and an offset base. Next step: hand-write the C with the real frame size first, then fix the register and stack diffs. This needs more effort than one low-effort pass.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797330572.2765608,
@@ -19955,7 +19963,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:39ffdf9b81fbfb0e0695a8f56ea8a93d0bdf51befb44dd46534f92a7e09d9d74"
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "Compiled a 29-instruction skeleton (entry frame, NULL-init stores, func_8005ED58 call, first osRecvMesg) at revision 36c5182e4b4dc479b547: score 175287, a stub, not a real attempt. Target frame is 0xa8 (addiu $sp,-0xa8; sw $a0,0xa8($sp)); locals at 0x9C..0x88, spA2 at 0xA2, sp87 at 0x87. The draft's invented u8 sp[256] and 0x38 frame are wrong. Saved best 21679 (different source) is still better. Next step: rebuild the full control flow from the target assembly, starting with the outer loop_1 dispatch, using frame 0xa8; declare D_800E1F14 as u8[] in the header and stop using sp88 as both pointer and offset base.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797384182.860269,
@@ -20669,7 +20677,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8639820f4cc89ca45ed6dc362fdb1ffbbbd0578ad28f857d45f94ec2c4a38221"
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: 7120 bytes, draft is far off (invented u8 sp[256], ~70 locals, undefined D_800E1F14 type errors). Target frame 0xa8. Needs a hand-written skeleton of the message-loop switch structure before any scoring; too large for a single low-effort pass.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797386882.208534,
@@ -21073,7 +21081,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:42f2d2d942013ca2955efdca6533880b9b34e2dcedef2802c2372d84ae97cf82"
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a score this session. Why it cannot get closer in one low-effort pass: 7120-byte message-loop function. The saved draft has invented locals (u8 sp[256], ~70 variables), undefined D_800E1F14 type errors, and a broken switch structure. Target frame is 0xa8 with spA2 at 0xA2 and sp87 at 0x87. Next step: write a hand skeleton of the top-level osRecvMesg loop and the first switch (switch 1 on the message type, with its case 0-9 body) as separate functions, and match the frame before adding the rest.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797387807.193531,
@@ -21308,7 +21316,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "Compiled once (no-op patch on revision 42d155457846fd7db8b3): score 19970, 88.7% match, target 1780 insns vs 1820. Measured top mismatch is the frame: target addiu $sp,-0xa8, candidate -0x1e0, from the invented `u8 sp[256]` plus ~70 locals; every sp-slot offset follows from that. Also undefined/incompatible D_800E1F14 and sp8C+0x18 pointer types, and the jtbl_800DB3CC/jtbl_800DB3F4 data differs. Not attempted further. Next step: delete sp[256] and the unused locals, rebuild the frame to 0xa8 with spA2 at 0xA2 and sp87 at 0x87, then recheck.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797388129.92308,
@@ -26044,7 +26052,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d4d63c6f7ca3562eab8a8edb03615777914c5635e0c51a0936a60444bd862873"
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a score this session. Why it cannot get closer in one low-effort pass: 7120-byte message-loop function. The saved draft has invented locals (u8 sp[256], ~70 variables), undefined D_800E1F14 type errors, and a broken switch structure, so it has no compiling baseline to measure against. Target frame is 0xa8 (ours 0x1e0, from the invented sp[256]). Next step: write a hand skeleton from the target assembly: first the frame size and the jump-table switch for the message-type dispatch, then one switch arm at a time, compiling after each arm.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797419510.9036,
@@ -26252,7 +26260,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:2c4cd2355921444ddc0a0aa58e7eda24c82e1991eaece19953799c48c45debd3"
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a score this session. The saved draft (score 19970) is a 7120-byte message loop with about 70 invented locals (u8 sp[256]), so the frame is 0x1e0 against the target's 0xa8. It also has undefined D_800E1F14 and broken goto/switch structure, so it does not compile cleanly. Next step: rebuild from scratch as a switch on the message type. Declare only the stack locals the target uses (frame 0xa8), and keep the jump-table data in jtbl_800DB3CC and jtbl_800DB3F4 as the target has it.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797420103.580263,
@@ -26440,7 +26448,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:425acc11b2a1a793575eae4b8850bdb18e685fd5c04da3ee53cb9ed621bbe6c8"
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "Session haiku-5-5-3 (2026-12-16): why it can't get closer this pass: the saved draft (score 19970, 88.7%) is not a usable base. It has about 70 invented locals and a u8 sp[256] array, so the frame is 0x1e0 against the target's 0xa8. It has undefined D_800E1F14 errors, broken goto/switch structure, and a jump table mismatch (jtbl_800DB3CC and jtbl_800DB3F4 contents differ from ROM). Next step: rewrite from scratch with only the real locals (about 12 temporaries), a switch on the message type for each of the two osRecvMesg queues, and get the frame to 0xa8 before tuning any register or order difference.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797420622.468751,
@@ -29389,7 +29397,7 @@
   "score_after": 15221
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this pass: 7120 bytes (~1780 instructions) with a 0xa8 target frame. The saved m2c draft has about 70 invented locals, a u8 sp[256] array, undefined D_800E1F14 (needs an extern char[] declaration), and broken goto/switch structure. Needs a hand-written skeleton of the message-loop switches (switch 1 at 0x1F8 mailbox, switch 2 at 0x228, outer dispatch on 0x1B0 mailbox) before any scoring. Next step: write the outer loop and one switch arm, then compile_and_diff just that arm via a smaller helper split.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797589993.840456,
@@ -29397,7 +29405,7 @@
   "score_after": 19970
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: 7120 bytes (~1780 instructions), target frame 0xa8. The saved m2c draft is structurally unusable: about 70 invented locals, a u8 sp[256] array, undefined D_800E1F14 (needs `extern char D_800E1F14[]`), and broken goto/switch nesting in the message-loop switches. Next step: hand-write a skeleton of the three message-loop switches (mailbox 0x1F8, 0x1C8, 0x228) with the correct callee signatures, then compile_and_diff before any register work.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797590002.576148,
@@ -29431,7 +29439,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "Not attempted in depth: 7120 bytes (~1780 instructions), target frame 0xa8. The m2c draft has about 70 invented locals, a u8 sp[256] array, and broken goto/switch nesting in the message-loop switches. Compiled a 20-insn stub skeleton (score 176199, saved best 19095 is from the draft). Next step: write a skeleton of the top-level osRecvMesg switches (mailbox 0x1F8 switch 1, 0x228 switch 2, 0x1C8 case 1/2) and compile each arm separately before assembling the whole function.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797590934.383719,
@@ -29440,7 +29448,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7823f34b2553a6361718ea33432aa8971f7c11ad1879ee2db376de87aabdb2bb"
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "Not attempted in depth: 7120 bytes (~1780 insns), frame 0xa8. A 3-line stub compiled as the current candidate (score 176694, worse than saved best 19095), so start from saved_best. The m2c draft has about 70 invented locals, a u8 sp[256] array, undefined D_800E1F14 (needs `extern char D_800E1F14[]`), and goto/switch nesting broken across the message-loop switches. Next step: split_function into the osRecvMesg dispatch loop plus the switch arms (switch 1 at mailbox 0x1F8 with 10 cases, switch 2 at 0x228 with 5 cases), then match each arm separately.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797590993.409873,
@@ -29491,7 +29499,7 @@
   "score_after": 9335
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "Not attempted in depth: 7120 bytes (~1780 insns), frame 0xa8. The m2c draft is unusable as-is (about 70 invented locals, broken goto/switch nesting in the message-loop switches). Saved best 19095 is still the best; a 3-line stub measures 177468 (stub only, not a real attempt). Next step: split_function into the top-level osRecvMesg message-loop switches (mailbox 0x1F8 switch 1, 0x228 switch 2, 0x1C8 cases 1/2) and match each piece separately.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797591870.576195,
@@ -31369,7 +31377,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "Not matched. Target is 1780 insns, frame 0xa8. Saved best 18681 (rev 036d2530babc) is still the best; the m2c draft has ~70 invented locals and broken goto/switch nesting. A stub measures 177870 (not an attempt). Tried nothing beyond one stub compile. Next step: split into the three message-loop switches (mailbox 0x1F8 switch 1, 0x228 switch 2, 0x1C8 switch) and match each as its own function before assembling the top-level loop. Needs D_800E1F14 declared as extern char[].",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797653029.046058,
@@ -31387,7 +31395,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth: 7120 bytes (1780 insns), frame 0xa8. The m2c draft is unusable as-is (about 70 invented locals, broken goto/switch nesting). Its message-loop structure has three switches: mailbox 0x1F8 (switch 1, cases 0-9 calling pfs/motor helpers), mailbox 0x228 (switch 2, cases 0-4 with gbpak read/write loops), and mailbox 0x1C8 (eeprom read/write loops). Next step: split_function into those three switches and match each as its own function before assembling the whole.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797653053.467522,
@@ -31412,7 +31420,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "Not attempted in depth; released after one measuring compile of a stub (score 177870, which is not an attempt). 7120 bytes (1780 insns), frame 0xa8. The m2c draft is unusable as-is: about 70 invented locals, goto/switch nesting broken, and undefined D_800E1F14 used as a byte array. Next step: split out the three message-loop switches (mailbox 0x1F8 switch 1 cases 0-9, mailbox 0x228 switch 2 cases 0-4 with gbpak read/write loops, mailbox 0x1C8 switch with eeprom loops) and match each as its own helper with a real prototype before attempting the outer loop. Saved best 18584 is still the best.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797653952.545887,
@@ -31447,7 +31455,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ee787271b02c0897690fad1d1cd6df0832492ea2dfa72f1b2092244ba9bc733b"
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "Not attempted in depth (claude-haiku-5-5-4, low effort). Measured: the saved candidate is a stub (score 177870, 2 of 1780 insns). Start from get_candidate(base=\"saved_best\") (score 18584), not the stub. 7120 bytes, frame 0xa8. The m2c draft does not compile: undefined D_800E1F14 used as an array, about 70 invented locals, broken goto/switch nesting. Structure: the outer loop calls osRecvMesg on mailbox 0x1B0, handles message type 1, then runs three mailbox switches: 0x1F8 (switch 1, cases 0-9 calling pfs/motor helpers), 0x228 (switch 2, cases 0-4 with gbpak read/write loops), and 0x1C8 (eeprom read/write loops over D_800E1F10/8 entries). Next step: write the switch 1 cases 0-2 wrappers around func_800B3620 and func_800B46E4 as a separate function and compile that alone before rebuilding the outer loop.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797654085.264059,
@@ -31464,7 +31472,7 @@
   "score_after": 9416
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-3: claimed and released without a compile; the saved best (19970) is unchanged. The function is 1780 insns with a frame of 0xa8, and it is a pak/controller message loop with three switches (mailbox 0x1F8 switch 1 cases 0-9, mailbox 0x228 switch 2 cases 0-4, plus a motor-state block). The m2c draft is unusable (about 70 invented locals, broken goto/switch nesting, and an undefined D_800E1F14 array). Next step: rebuild from the saved best (saved_best, score 18584) and split the three switches into separate helper-sized pieces with their own frames, rather than fixing the whole draft.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797654890.185965,
@@ -35529,7 +35537,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:39ffdf9b81fbfb0e0695a8f56ea8a93d0bdf51befb44dd46534f92a7e09d9d74"
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "Session haiku-5-5-3 (2026-12-19): compiled once. Shrinking `u8 sp[256]` to `u8 sp[32]` (revision 99a3fb9fec4e) keeps score 18584 but the frame is still 0x100 vs target 0xa8, so the buffer is not the main frame cost. The draft declares ~60 separate s32/pointer locals (sp9C..spC etc.), each getting its own stack slot; the target has about 0xa8 bytes, so most of those temporaries must be register-allocated or shared. Also: the jump table jtbl_800DB3F4 data differs from the ROM (0x800DB3F7-0x800DB408), so the switch targets must be restructured too. The m2c draft is not usable as-is. Next step: rewrite the function from the target's control flow with few locals (one pointer temp per switch arm) and recheck the frame size before any statement work.\nshrink u8 sp[256] to u8 sp[32]\nscore unchanged 18584; frame 0x100 vs target 0xa8; jump table data also differs",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797709064.714487,
@@ -35844,7 +35852,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:39ffdf9b81fbfb0e0695a8f56ea8a93d0bdf51befb44dd46534f92a7e09d9d74"
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "claude-haiku-5-5-3 (2026-12-19): compiled once. Fixing the undefined `sp` in the GBPAK loop (((s8 *)sp)[0x38 + sp5C] = 1) makes it compile, still score 18584 (89.5%). Target frame is 0xa8, candidate 0x1e0 (frame is the blocker: stack offsets differ on every row, so most of the 1114 differing rows follow from it). Data mismatch also: jtbl_800DB3F4 entries differ from ROM by 0x1c of the case targets, so the switch 1 jump table is not yet reproduced. Next step: shrink the frame by moving the per-case temporaries (sp5C/sp58/sp60/sp64 and the 0x20-byte GBPAK buffer) into registers or a single union, then re-measure frame size before touching the switch arms.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797710136.832188,
@@ -36066,7 +36074,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b6ad757e3aa4e56e111ed685db21061fce0a72afc31581518b29b21f3ccd2de3"
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "Session haiku-5-5-3 (5th pass): not matched; saved best 18584 kept. Can't get closer this session: the function is 1780 insns and the only compiles were a stub (177532) and the saved draft that needs a rebuild from the dispatch switches (osRecvMesg on 0x1B0, switch on msg[8], switch on 0x228, GBPAK loops) with the target frame 0xa8 instead of the draft's 0x1e0. Next step: rebuild the outer loop from the switches with only the spilled locals, and fix the frame size before anything else.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797712289.718219,
@@ -36941,7 +36949,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. 7120 bytes (1780 insns), frame 0xa8. The m2c draft is unusable as-is: about 70 invented locals, broken goto/switch nesting, and undefined D_800E1F14 / unset_a1..a3 placeholders. The message loop has three independent switches on mailboxes 0x1F8 (cases 0-9), 0x228 (cases 0-4, GBPAK read/write loops), and 0x1C8 (cases 1-2, EEPROM read/write loops). Matching the whole function in one C body is not realistic at this size.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797739077.85235,
@@ -37002,7 +37010,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b6ad757e3aa4e56e111ed685db21061fce0a72afc31581518b29b21f3ccd2de3"
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "Release reason: cannot get closer with local repairs. Measured at 17670 (90.0%, rev 6845e8115b40e68c0895). Blockers: (1) frame is 0x1e0 vs target 0xa8 because the draft's `u8 sp[256]` buffer and about 70 invented locals are wrong; keep only the locals the target uses (sp9C..sp88, sp87, sp7C, sp68, sp5C, sp38[8], sp37). (2) jtbl_800DB3CC / jtbl_800DB3F4 data differs from the ROM, so the switch case layout (switch 1 on 0x1F8, switch 2 on 0x228) must be checked against table entries. Next step: shrink locals to frame 0xa8, then check both switch tables before editing case bodies.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797740001.103472,
@@ -37078,7 +37086,7 @@
   "score_after": 18313
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "Not matched. One compile this session of a stub skeleton (score 175887, 32 of 1780 insns), so it gives no new evidence on the body. The m2c draft does not compile (undefined D_800E1F14, unset_a1..a3 placeholders, goto labels crossing switch/loop bodies) and declares about 70 locals against a target frame of 0xa8. Saved best 17670 (rev 6845e8115b40e68c0895) is still the starting point. Next step: rebuild a clean C body with only the locals the target uses (sp9C..sp88, sp87, sp7C, sp68, sp5C, sp38[8], sp37), split the three mailbox switches into separate blocks, and check the jtbl_800DB3CC / jtbl_800DB3F4 data before judging switch arms.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797740975.496546,
@@ -37122,7 +37130,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f7552cd2ab9d3af1e205d34583f1a8c81507b812dbc0bf250e57422877ec17c3"
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; the claim was taken only to hand it back. The saved best (17670, rev 6845e8115b40e68c0895) is the starting point. The m2c draft does not compile: undefined D_800E1F14, unset_a1..a3 placeholders, goto labels crossing switch/loop bodies. It declares about 70 locals against a target frame of 0xa8 (the draft's frame is 0x1e0). Next step: rebuild from the assembly in parts, starting with the osRecvMesg dispatch on the 0x1F8 and 0x228 queues, and keep only the locals the target actually uses (sp9C..sp88, sp87, sp7C, sp68, sp5C, sp38[8], sp37).",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797741955.22979,
@@ -39461,7 +39469,7 @@
   "score_after": 1075
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released to hand back. The saved draft (rev 9888d0b48226952253ee) does not compile: undefined D_800E1F14 uses, unset_a1..a3 placeholders, goto labels crossing switch/loop bodies, and it declares about 70 locals against a target frame of 0xa8. Saved best 17670 (rev 6845e8115b40e68c0895) is the better starting point. Next step: rebuild from that best candidate, first making it compile with the D_800E1F14 extern and the goto labels inside their blocks, then compile_and_diff the prologue and the first osRecvMesg block before touching the switch bodies.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797772641.225926,
@@ -41033,7 +41041,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:52c89d7db68daac393092a3056d873848ea9042107f81c1c02885e7568399996"
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "Compiled the current candidate (rev 9888d0b48226952253ee) with a no-op patch: score 17670, 90% match, 1804 vs 1780 insns. The draft compiles now, with warnings only (illegal pointer/integer combinations at lines 150, 201 and 463). Main gap: frame is 0x1e0 vs target 0xa8, so every stack slot is offset by 0x138. About 70 locals are declared, but the target keeps far fewer on the stack. Also, the jump table jtbl_800DB3CC/3F4 contents differ from ROM (data reference). Next step: cut the locals down to what the target frame holds (0xa8), fixing the stack layout first, then the 'illegal combination' casts. Revision 6845e8115b40e68c0895 also scores 17670 and is equivalent.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797779057.721076,
@@ -41162,7 +41170,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:52c89d7db68daac393092a3056d873848ea9042107f81c1c02885e7568399996"
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "Not matched; released after one compile (no-op patch, score 17670, 90%). The draft at rev 9888d0b48226952253ee has undefined/placeholder symbols (unset_a1..a3, D_800E1F14 used as a pointer), goto labels crossing switch and loop bodies, and about 70 locals against a target frame of 0xa8 (ours 0x1e0). The jump table jtbl_800DB3CC/jtbl_800DB3F4 contents also differ from the ROM, which means the switch case layout is wrong. Next step: rewrite from scratch as clean C with only the locals the target keeps on the stack (loop counters, the 8-word gbpak buffer, motor state), and fix the two switch tables before matching arm by arm with compile_and_diff.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797781019.842654,
@@ -42862,7 +42870,7 @@
   "score_after": 133719
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: 7120-byte function (~1780 insns) with a machine draft that has undefined symbols (D_800E1F14 used as array, unset_a1..a3), goto labels crossing switch and loop bodies, and about 70 locals against a target frame of 0xa8. Too large to converge in one pass. Suggested first step: split into per-switch helper functions (switch 1 cases 0-9, switch 2 cases 0-4, the message-queue loop) and match each with its own prototype, then reassemble. Check the jump tables jtbl_800DB3CC/jtbl_800DB3F4 against the ROM before writing case labels.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797881714.657574,
@@ -44760,7 +44768,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:52c89d7db68daac393092a3056d873848ea9042107f81c1c02885e7568399996"
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "Compiled once: no-op patch, score 17670 (90%). Target frame 0xa8, ours 0x1e0 (~70 locals; the draft's stack vars are too many). Jump-table mismatch: jtbl_800DB3CC and jtbl_800DB3F4 entries differ from ROM, so switch case targets are wrong, not only registers. Not attempted: no per-switch split yet. Next step: split into per-switch helpers (switch on sp8C+8 with 10 cases; switch on sp88 with 5 cases) and match each alone to confirm case addresses, then reassemble main loop with fewer locals.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797893747.28238,
@@ -47790,7 +47798,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:52c89d7db68daac393092a3056d873848ea9042107f81c1c02885e7568399996"
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: 7120-byte function (~1780 insns) with a machine draft that does not compile (undefined D_800E1F14 used as an array, unset_a1..a3, gotos crossing switch and loop bodies, ~70 locals vs target frame 0xa8). Jump tables jtbl_800DB3CC and jtbl_800DB3F4 differ from ROM, so case targets need fixing too. Next step: split into per-switch helpers (switch on sp8C+8 with 10 cases; switch on sp88 with 5 cases), and match each helper before rebuilding the top-level loop.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797910259.972005,
@@ -48030,7 +48038,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:52c89d7db68daac393092a3056d873848ea9042107f81c1c02885e7568399996"
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: 7120-byte function (~1780 insns) with a draft that needs a full rewrite (~70 locals vs target frame 0xa8, gotos across switch and loop bodies, jump tables jtbl_800DB3CC and jtbl_800DB3F4 differ from ROM). Too large to match in one session. Next step: split into per-switch helpers (switch on sp8C+8 with 10 cases; switch on sp88 with 5 cases) and match each helper separately.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797911299.998616,
@@ -48195,7 +48203,7 @@
   "score_after": 400
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "Not attempted: 7120 bytes (~1780 insns) with a non-compiling machine draft (undefined D_800E1F14 used as array, unset_a1..a3, gotos crossing switch and loop bodies, ~70 locals vs target frame 0xa8). Too large for one pass. Next step: split into per-switch helpers and match switch 2 case 3 first.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797912787.1823108,
@@ -48882,7 +48890,7 @@
   "score_after": 0
  },
  {
-  "function": "func_8003BF90",
+  "function": "runControllerManagerThread",
   "text": "Matched (0). Typed state and message records, one local per spXX slot; relies on unused words declared at 0x80, 0x70 and 0x6C for the frame. Last edit: D_800C5598 > length instead of length < D_800C5598. Library path from the old best: decomp-repair #4621.",
   "by": "manual-ef50d58f848c4991",
   "created_at": 1797970587.558219,
@@ -48963,13 +48971,5 @@
   "score_before": 520,
   "score_after": 520,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:96d0b349dfc4208070b7f849e24d91a86fd4baa3616d3b89f831ae4ace1ddb1c:86c33676306eae263c7b46b20e4720ecce3115e77c82f5c709dd29c79725d880"
- },
- {
-  "function": "appendAnimationListEntry",
-  "text": "Profile probe: this saved C scores 400 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), 3827 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795733741.348982,
-  "score_before": 3827,
-  "score_after": 400
  }
 ]

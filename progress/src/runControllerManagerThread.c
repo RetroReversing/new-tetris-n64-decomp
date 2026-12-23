@@ -51,7 +51,7 @@ extern s32 eepromBufferSize;
 extern u8 D_800E1F14[];
 extern Ctl *D_800E1F18;
 
-void func_8003BF90(Ctl *arg0) {
+void runControllerManagerThread(Ctl *arg0) {
     Pad6 *pad;
     s16 exit;
     s16 *msg;

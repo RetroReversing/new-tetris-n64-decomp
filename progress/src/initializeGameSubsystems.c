@@ -1,6 +1,6 @@
 s32 initializeControllerQueues();
 s32 initializeRumblePakControllers();
-s32 func_8003DB60();
+s32 startControllerManagerThread();
 s32 initializeVideoBuffersAndTasks();
 s32 func_80053500();
 s32 clearWonderPauseMenuBuffers();
@@ -66,6 +66,6 @@ void initializeGameSubsystems(void) {
     }
     initializeControllerQueues(D_8010DE40, audioManagerThreadStack, D_8010DE30, 4);
     initializeRumblePakControllers(D_8010DE40);
-    func_8003DB60(D_8010DE40, 5, 0xB);
+    startControllerManagerThread(D_8010DE40, 5, 0xB);
     initializeAudio();
 }
