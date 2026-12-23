@@ -95,7 +95,7 @@ typedef struct S_func_80057080_bytes {
     /* 0x03 */ u8 unk_3;
 } S_func_80057080_bytes;
 
-void func_8007EFB0(f32);
+void initializeLogoFadeIn(f32);
 extern f64 fabs(f64);
 #pragma intrinsic (fabs)
 

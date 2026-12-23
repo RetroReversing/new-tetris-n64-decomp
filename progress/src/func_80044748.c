@@ -12,7 +12,7 @@ void updateHallOfFameTextState();
 void startHallOfFameTransition();
 void clearHallOfFameTransition();
 s32 getMenuTextWidth();
-void func_8007EFB0(f32);
+void initializeLogoFadeIn(f32);
 s32 getGameUpdateDelta();
 void func_800A4620();
 void func_800A4630();
@@ -89,7 +89,7 @@ void func_80044748(void) {
                         if (getHallOfFamePage(M2C_FIELD(temp_s0, s8 *, 1)) >= 3) {
                             M2C_FIELD(temp_s0, u8 *, 0) = 2U;
                         } else {
-                            func_8007EFB0(10.0f);
+                            initializeLogoFadeIn(10.0f);
                             M2C_FIELD(temp_s0, u8 *, 0) = 3U;
                         }
                     }

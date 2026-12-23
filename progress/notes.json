@@ -2998,6 +2998,15 @@
   "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:a99f0bf4a1b573b065e5bdcb02bf46e21e29bd36af686235df9db141e1a98a2a"
  },
  {
+  "function": "loadWonderImageFromAsset",
+  "text": "Best score 200. Source is a one-line wrapper: `func_800746C0(&D_7C1960, arg0, arg1);` with signature `(s32 arg0, u16 arg1)` and callee prototype `(void *, s32, u16)`. The remaining 8 diff rows are pure scheduling/register order: target prologue stores a0(0x18), a1(0x1c), ra(0x14); ours stores a0, ra, a1. Target computes `lui $a0,%hi(D_7C1960)` late and puts `addiu $a0,%lo(...)` in the jal delay slot, with `lhu $a2,0x1e($sp)` and `lw $a1,0x18($sp)` before the lui; ours hoists lui/addiu early and puts `lw $a1` in the delay slot. Tried and worse/equal: local pointer for the address (694), s32 arg1 (350), callee third arg s32 (200), extern u8[] global (200), swapped args (210), explicit (u16)arg1 cast (200), u32 arg0 (200), local copy of arg0 (544), (void*) cast of address (200), u8 arg1 (400), unused f32 parameter (300), register pointer local from try_local_repairs. search_flags: project's -O1 is best (200 vs 420 O2/O3, 470 -g). No compiler experiments ran (tool errored).",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795787877.930219,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:8177361ea8d70059bc611b5a6d30a58a7cc37227b804ddb2d703d376d0254838"
+ },
+ {
   "function": "fillBytes",
   "text": "Best score 100 (from inherited 275). Winning C: `s8 *p = arg0;` initialised BEFORE the `if (arg2 != 0)` guard (this moves `addiu $sp` before the `beqz`, fixing 6 diff rows) with a plain `s32 arg2` (the inherited `volatile short arg2` caused a bogus `lh $a3` and spill). Loop body: decrement, `*p = arg1`, `p += 1`, `if (arg2 == 0) break;`. Remaining diff is ONE missing `nop` after `lw $t7, 4($sp)` before `addiu $t8, $t7, 1`, plus the shifted `bnez` offset (0xfffa vs 0xfff9) that follows from it. Tried and equal/worse: volatile pointer (100), volatile pointee (100), u32/s32-cast increment (100), while-loop form (160), `*p++ = arg1` (300), p=p+1 (300), `p+=1; *(p-1)=arg1;` (810), statement_slide local repair (100), entry_copy/flag variants (errors/505). The nop is not produced by any source spelling tried.",
   "by": "opencode-hy4-flash-free-1",
@@ -48962,14 +48971,5 @@
   "score_before": 520,
   "score_after": 520,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:96d0b349dfc4208070b7f849e24d91a86fd4baa3616d3b89f831ae4ace1ddb1c:86c33676306eae263c7b46b20e4720ecce3115e77c82f5c709dd29c79725d880"
- },
- {
-  "function": "loadWonderImageFromAsset",
-  "text": "Best score 200. Source is a one-line wrapper: `func_800746C0(&D_7C1960, arg0, arg1);` with signature `(s32 arg0, u16 arg1)` and callee prototype `(void *, s32, u16)`. The remaining 8 diff rows are pure scheduling/register order: target prologue stores a0(0x18), a1(0x1c), ra(0x14); ours stores a0, ra, a1. Target computes `lui $a0,%hi(D_7C1960)` late and puts `addiu $a0,%lo(...)` in the jal delay slot, with `lhu $a2,0x1e($sp)` and `lw $a1,0x18($sp)` before the lui; ours hoists lui/addiu early and puts `lw $a1` in the delay slot. Tried and worse/equal: local pointer for the address (694), s32 arg1 (350), callee third arg s32 (200), extern u8[] global (200), swapped args (210), explicit (u16)arg1 cast (200), u32 arg0 (200), local copy of arg0 (544), (void*) cast of address (200), u8 arg1 (400), unused f32 parameter (300), register pointer local from try_local_repairs. search_flags: project's -O1 is best (200 vs 420 O2/O3, 470 -g). No compiler experiments ran (tool errored).",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795787877.930219,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:8177361ea8d70059bc611b5a6d30a58a7cc37227b804ddb2d703d376d0254838"
  }
 ]

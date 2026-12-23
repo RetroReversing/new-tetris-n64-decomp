@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void beginDisplayListBatch(void **); /* matched callee */
 void finishDisplayListBatch(void **); /* matched callee */
 void setWonderVideoBuffer(u8); /* matched callee */
-void func_8007EFB0(f32); /* matched callee */
+void initializeLogoFadeIn(f32); /* matched callee */
 void initializeLogoFadeOut(f32); /* matched callee */
 void initializeWonderBackdropAssets(void); /* matched callee */
 void func_8007F320(void); /* matched callee */
@@ -139,7 +139,7 @@ void func_8007F344(void) {
             D_800D31E0 = 0;
         }
         if ((M2C_FIELD(&wonderPauseMenuTextBuffers, s32 *, 0x24) & 0x8000) || (M2C_FIELD(&wonderPauseMenuTextBuffers, s32 *, 0x24) & 0x1000) || ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= D_800D31D0)) {
-            func_8007EFB0(20.0f);
+            initializeLogoFadeIn(20.0f);
             D_800D31DC = 0xD;
             sendGraphicsStopMessageAndWait(&pieceAudioState);
             D_800D31E0 = 1;
