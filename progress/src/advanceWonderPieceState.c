@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80069EC0();                            /* extern */
+M2C_UNK markWonderPieceCells();                            /* extern */
 u8 updateWonderPieceTransition(void);                             /* extern */
 M2C_UNK func_80072FC4();                            /* extern */
 extern s32 gCurrentFallingPiece;
@@ -44,7 +44,7 @@ void advanceWonderPieceState(void *pieceState) {
         case 2:
             M2C_FIELD(pieceState, s8 *, 0) = 5;
             M2C_FIELD(pieceState, s8 *, 2) = 0;
-            func_80069EC0();
+            markWonderPieceCells();
             *g_gameState = 1;
             break;
         case 3:

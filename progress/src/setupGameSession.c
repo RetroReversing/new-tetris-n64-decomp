@@ -10,7 +10,7 @@ extern void *applyGarbageInsertMode(void *, void *);
 extern void *func_8005FE68(void *, void *);
 extern void *initializePlayfieldGraphics(u8);
 extern void *initializeGamePiecePair(void *, s32 *, s32, s32, s32);
-extern void *func_80069F68(void);
+extern void *initializeGameStateBuffers(void);
 extern void *func_8006ADA4(void);
 extern void *initializeGameSessionScroller(void *, void *, void *);
 extern void func_8006D2C0(u8 *, U4, s16);
@@ -47,7 +47,7 @@ void setupGameSession(u8 *gameSession, void *gameSettings)
   initializeGameSessionScroller(gameSession + 0x830, gameSession + 0x6690, gameSession + 0x7D0);
   initializeGamePiecePair(gameSession + 0x51F0, &randomSeed, 0xA, 0x14, *((u8 *) (((s8 *) gameSettings) + 8)));
   func_8006ADA4();
-  func_80069F68();
+  initializeGameStateBuffers();
   applyGarbageInsertMode(gameSession, gameSettings);
   initializeFallingPieceVerticalExtent(gameSession + 0x6808);
   func_8005FE68(&tileSize, gameSession + 0x6750);

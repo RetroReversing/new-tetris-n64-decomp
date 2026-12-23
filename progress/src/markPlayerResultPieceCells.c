@@ -2,7 +2,7 @@ extern u8 *gWonderPieceState;
 extern u8 *boardColumnCellPointers;
 s32 isWonderPiece(u32);
 void func_8006ABF4(void);
-s32 func_8006ABA4(void);
+s32 countActiveWonderPieceCells(void);
 /**
  * Marks matching piece records for one board row as included in a player's results. It brackets the
  * scan with result setup and finalization helpers.
@@ -32,5 +32,5 @@ void markPlayerResultPieceCells(s32 boardRow, s32 playerIndex)
     pieceCellAddress += 4;
   }
 
-  func_8006ABA4();
+  countActiveWonderPieceCells();
 }

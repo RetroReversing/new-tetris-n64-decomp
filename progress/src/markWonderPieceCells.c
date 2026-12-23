@@ -24,15 +24,19 @@ struct UnkStruct_8011FB90 {
 
 extern struct UnkStruct_8011FB70* gCurrentFallingPiece;
 extern struct UnkStruct_8011FB90* g_gameState;
-void func_80069EC0(void) {
-    register struct UnkStruct_8011FB90* var_a0 = g_gameState;
-    register s8* var_a1;
-    register s32 var_a2;
+/**
+ * Marks the four cells occupied by the current falling piece in the game state grid. It reads each
+ * cell index from the piece's cell data.
+ */
+void markWonderPieceCells(void) {
+    register struct UnkStruct_8011FB90* gameState = g_gameState;
+    register s8* pieceCellData;
+    register s32 cellCount;
 
-    var_a1 = (s8*) &gCurrentFallingPiece->pad[0] + 0x15;
+    pieceCellData = (s8*) &gCurrentFallingPiece->pad[0] + 0x15;
 
-    for (var_a2 = 4; var_a2 > 0; var_a2--, var_a1 += 2) {
-        g_gameState->unk3[var_a1[1]].unk0 = 1;
+    for (cellCount = 4; cellCount > 0; cellCount--, pieceCellData += 2) {
+        g_gameState->unk3[pieceCellData[1]].unk0 = 1;
     }
 }
 
