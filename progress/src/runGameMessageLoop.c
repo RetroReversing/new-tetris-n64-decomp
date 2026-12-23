@@ -95,7 +95,7 @@ void initializeGameThreads(void *arg0) {
     }
 }
 
-void func_80048B64(void);
+void renderEndScrollerFrame(void);
 void initializeGameSubsystems(void);
 void applyPendingVideoMode(void);
 void initializeOrRestoreSaveRecord(s32 arg0);
@@ -138,7 +138,7 @@ void runGameMessageLoop(void *arg0) {
         switch (*sp2C) {
         case 1:
             if ((u32)D_800CFE38 < 2U) {
-                func_80048B64();
+                renderEndScrollerFrame();
                 D_800CFE38 += 1;
                 gEndScrollerPlayerIndex ^= 1;
                 D_800CFE40 = 0;

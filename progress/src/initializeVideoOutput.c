@@ -357,7 +357,7 @@ extern s32 D_801295EC;
 extern s64 D_801295F0;
 extern s16 D_8038AD00;
 
-void func_80048B64(void) {
+void renderEndScrollerFrame(void) {
     void *sp6C;
     void *sp68;
     void *sp64;
@@ -537,7 +537,7 @@ extern char D_800E2128[];
 extern s32 D_800E31C0;
 extern s16 D_8038AD00;
 
-void func_800492FC(void) {
+void runDisplayListTaskLoop(void) {
     u8 *sp5C;
     u8 *sp58;
     u8 *sp54;

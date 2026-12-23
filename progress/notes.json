@@ -10132,7 +10132,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:cf40ed973b3db8b48c5707bb8a34b216eb1c480e94f05d90aa00aeecd69ce44e"
  },
  {
-  "function": "func_80048B64",
+  "function": "renderEndScrollerFrame",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 29; 256 differing rows (1 opcode, 233 register, 9 operand, 6 reordered, 4 inserted, 3 deleted; advisory).\nTarget: lui $at, %hi(D_800E20C0)\nCandidate: lui $t5, %hi(D_800E20C8)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $v1, 0xc($t1)\n  = lhu $t2, %lo(D_800E20B0)($t2)\ni T: lui $at, %hi(D_800E20C0) | C: lui $t5, %hi(D_800E20C8)\n  = sll $t3, $t2, 2\n  = addu $t4, $t4, $t3\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nTried reordering `sp68 = D_800E20C0` to after the D_800E20C8 load (saved_best rev 080ccf143201e0937bdf): score 2815, same as an earlier compile #15, not an improvement over 2745. The `sp68 = *((u8 **)&D_800E20C0);` form compiles to `lui $t6,%hi(D_800E20C0); addiu $t6,$t6,%lo(D_800E20C0); lw $t7,($t6)` whereas target wants `lui $t6,%hi(D_800E20C0); lw $t6,%lo(D_800E20C0)($t6)` after the D_800E20C8 load. Try a plain typed `sp68 = D_800E20C0;` with `extern u8 *D_800E20C0;` instead of the cast.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795985271.571866,
@@ -10141,7 +10141,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ecd1a65b60e6f1a20697be85a4c17e4a80a57b3d719d02ed36fc57cd51a09c23:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "Best source (score 120, rev 056df3104c69ef628e13) uses: direct s64 osGetTime stores, `sp58 = *(s32*)(D_800E20B8 + D_800E20B0*4); D_800E20C0 = sp58; D_800E20D0 = *(s32*)(D_800E20C8 + ...); D_800E20C0 = sp58 + 8;`, plain `spNN = D_800E20C0; D_800E20C0 += 8;` for every later entry, `osDpSetNextBuffer(D_800E31C0, *(u64 *)((s8*)D_800E31C0 + 8))` (unprototyped `s32 osDpSetNextBuffer();` works; the u64 second arg produces target's a2/a3 loads), and final zero stores in order `offset 4 (s32), offset 0 (s32), s64 at 0x60` (order matters: other orders scored 670-1005). Only 3 instruction rows remain: swapped `lui`s for D_800CFD60 vs D_800E20C0 near the sp44 block, and one extra trailing nop.\n\nScore 120, only 3 instruction rows left: swapped `lui`s for D_800CFD60/D_800E20C0 near sp44 and one missing trailing nop. Winning structural choices in add_note. Expression/cast tweaks, sp44 reordering, flag changes, loop-tail tweaks all tried and regressed or did nothing.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795985894.8473458,
@@ -16391,7 +16391,7 @@
   "score_after": 2383
  },
  {
-  "function": "func_80048B64",
+  "function": "renderEndScrollerFrame",
   "text": "Large display-list builder (1944 bytes, 486 insns). Saved best 1597 (96.7%). Reordering the global loads and the sp68 variant both made it worse; I'm releasing because the remaining local edits did not get closer in 3 trials. Untested: a single local temporary for the D_800E20C0 base.\nSwapped the two global-load statements; replaced sp68 = *((u8**)&D_800E20C0) with sp68 = D_800E20C0.\nSwap: 1597 -> 1742 (worse). sp68 as value: 3890 (much worse). Both discarded; saved best 1597 kept.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797301939.09923,
@@ -16400,7 +16400,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "Best 120 (99.7%, rev 056df3104c69ef628e13); the saved best is the one to keep. Remaining diff: target emits `lui $t8,%hi(D_800CFD60)` before `lui $t7,%hi(D_800E20C0)` at the `sp44 = D_800E20C0` / D_800CFD60 store pair (ours is reversed), and the target has one extra `nop` at the tail (501 vs 500 insns). Tried: hoisting `fa_60 = (f32)D_800CFD60*4.0f` before `sp44 = D_800E20C0` (needs a declaration at the top) gave 2015, because the extra local shifts every stack slot by 4 (0x5c vs 0x58). Try_local_repairs(target_constant) had no untried repairs. Next step: keep the 120 revision and test the lui order by moving `sp44 = D_800E20C0; D_800E20C0 += 8;` after the first M2C_FIELD store in that block, without adding a local. The tail nop may come from a trailing empty statement or the goto loop_1 layout.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797301942.131139,
@@ -17934,7 +17934,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:90ca756378490df7b595761b711ba7b01c6f04e8cd203d669d4ff9d069253257"
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "Not matched. Saved best rev 056df3104c69ef628e13 (score 120) remains the best: one 'lui' order difference (target emits lui %hi(D_800CFD60) before lui %hi(D_800E20C0) at the sp44 stores) and a trailing nop (501 vs 500 insns). Tried this session, all worse: (a) try_local_repairs on the best: no gain (declaration/order/arity variants 2-6 scored 131-2861); (b) hoisting `fa_60 = (f32)D_800CFD60*4.0f` into a new f32 local before the sp44 store (rev 3b716511c9a1123471e3, score 2015): the extra local shifts all stack slots by 4; (c) swapping the two sp44 M2C_FIELD stores (rev 0dad66a6edc57c23ad6e, score 6975): reorders the float loads and breaks the lui sequence. Next step: keep the 120 candidate, do not add locals (frame must stay unchanged), and try a constant-cast spelling for the D_800E20C0 read only, per the IDO lui-hoisting proposal (#12884902352), e.g. `u8 **pc = (u8 **)&D_800E20C0` style, without changing statement order.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797328654.348564,
@@ -17988,7 +17988,7 @@
   "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:121ede8e792dc3d01847159ca7dad2ff71c23347a1fdd8c477349471836b340a"
  },
  {
-  "function": "func_80048B64",
+  "function": "renderEndScrollerFrame",
   "text": "Stopping: saved best 1597 (96.7%) is kept; no match. Two compiles this session: the baseline (1597) and a swap of the two global-store statements (1742, worse). The next hypothesis is a type change (`extern s32 D_800E20C0` with u8 casts), which needs a broader rewrite of every D_800E20C0 use; I have not tried it. Next step: try that type change on the saved best (get_candidate base=saved_best), not another statement reorder.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797329243.192162,
@@ -19720,7 +19720,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:517e5cdc3611602df5b5a213ceba0268291d55dd4f531180fd68964710a05534"
  },
  {
-  "function": "func_80048B64",
+  "function": "renderEndScrollerFrame",
   "text": "Compiled the saved best once this session: 1597 (96.7%), unchanged, no improvement. Diff is mostly the global D_800E20C0 cursor: target loads D_800E20C8 and D_800E20C0 bases in a different order (target `lui $at,%hi(D_800E20C0)` at row 29, yours `lui $t5,%hi(D_800E20C8)`), and the target keeps `sp68`-style cursor in a stack slot (0x68($sp)) where the candidate reloads via `addiu $t6,%lo(D_800E20C0)`. Untested: the type change (extern s32 D_800E20C0 with u8 casts), and a single local `u8 *dl` cursor written back before osSendMesg. Next step: try the local cursor on the saved best.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797341862.789964,
@@ -19738,7 +19738,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:cd718c6e1017987dbce8f5bacdb1d7bffc1422d92fbd108b943587bf41d3fa70"
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "Still 120 (99.7%) on the saved C. This session I replaced the trailing `goto loop_1;` with a `for (;;)` wrapper (rev b3bb59d7936aff2a880c). That removed the target's trailing-nop mismatch but left the score at 120. Remaining diff: target emits `lui $t8,%hi(D_800CFD60)` before `lui $t7,%hi(D_800E20C0)` at the `sp44 = D_800E20C0;` / D_800CFD60 store pair, and the order is reversed in ours. Untested: move the float computation of word 0 into a statement before `sp44 = D_800E20C0;` without a new local (only the hoisted-local variant was tried before, and it was worse). Next step: try reordering the two M2C_FIELD stores of sp44 or the `D_800E20C0 += 8` relative to the D_800CFD60 read.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797341881.318354,
@@ -24651,7 +24651,7 @@
   "score_after": 14272
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this session; the saved best (rev 056df3104c69ef628e13, score 120) is unchanged. Remaining diff: the target loads %hi(D_800CFD60) before %hi(D_800E20C0) at the sp44 store pair, and ours is reversed; there is also a trailing nop (501 vs 500 instructions). Previous sessions tried 14 explicit patches and 9 local repairs, best 120; hoisting the D_800CFD60 float product was worse.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797417396.539017,
@@ -24676,7 +24676,7 @@
   "score_after": 13772
  },
  {
-  "function": "func_80048B64",
+  "function": "renderEndScrollerFrame",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best (rev ee07082b742733f5a9a3) scores 1597 (96.7%), rechecked from the saved candidate with no new compile this session. I did not compile anything new, so the type-change hypothesis below is untested. Diff is mostly the global D_800E20C0 cursor: the target loads the D_800E20C8 and D_800E20C0 bases in a different order, and keeps the sp68 cursor in a stack slot where the candidate reloads via addiu %lo(D_800E20C0). Next step: retype D_800E20C0 as a proper pointer global, and rewrite its uses to match the target load order, starting from saved_best. Do not spend more compiles on the store-statement swap, which scored 1742 (worse).",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797417421.003693,
@@ -25394,7 +25394,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d92bfe2d5b0beb6e513ad7592a2f2f9230633a1b9156231a9271400a231b9a30"
  },
  {
-  "function": "func_80048B64",
+  "function": "renderEndScrollerFrame",
   "text": "Session haiku-5-5-4 (low effort): recompiled saved best (rev 45ee7609031a4399d821, same source as ee07082b742733f5a9a3): 1597, unchanged. try_local_repairs (3 variants): if/else reorder 5167 (worse), address-expression swap in sp64 init 1597 (equal), sp2C->sp30 init 1598 (worse). Remaining diff: target emits `lui $at,%hi(D_800E20C0)` and stores the cursor address to 0x68($sp) before the D_800E20C8 load; ours loads D_800E20C8 first and reloads D_800E20C0 via addiu each time. Next step: try a local `u8 **cur = &D_800E20C0` for the sp68 init and the first stores, so the address LUI and stack slot order match the target.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797418491.699389,
@@ -25403,7 +25403,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "Not matched. Saved best stays 120 (rev 056df3104c69ef628e13). Tried the handoff's untested step: `v60 = D_800CFD60;` read into a local before `sp44 = D_800E20C0;`. Scored 1015, worse. The load order of the first two lui's now matches the target, but register allocation shifts across the sp44/sp48 block, and the sp44 stack store moves. Why I am releasing now: the 120 baseline has had 23 prior trials with the same residual (lui order plus one trailing nop), and this session's one structural change regressed it. Next step: start from saved_best and try only the sp44 local's lifetime (e.g. a `u8 *t = D_800E20C0;` block scoped to sp44), not the v60 read.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797418504.488752,
@@ -26008,7 +26008,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:aa5b65ac72709325156bac255b2bc488432f68cde8aa603968359bb86158f541"
  },
  {
-  "function": "func_80048B64",
+  "function": "renderEndScrollerFrame",
   "text": "Not matched. Saved best stays 1597 (rev ee07082b742733f5a9a3, recheck 1597). Two trials, both worse: (1) `sp68 = *((u8 **)&D_800E20C0);` -> `sp68 = D_800E20C0;` (rev b495a8cf0b84dc230879): 3890. (2) Removing that early sp68 copy entirely (rev 5ebc856bad6a0465953a, 3225) leaves sp68 unassigned, so it is not a valid candidate. The target reloads D_800E20C0 from memory after the D_800E20D0 store (`lw $t6,%lo(D_800E20C0)`), then stores that cursor to 0x68($sp) and sp68. Next step: keep the saved source, put `sp68 = D_800E20C0;` after the `D_800E20D0 = ...` line (not before), and compile once to see whether the order of the 0x68($sp) store and the D_800E20C8 load moves toward the target.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797419453.557086,
@@ -26043,7 +26043,7 @@
   "score_after": 36623
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "Not matched. Saved best (rev 056df3104c69ef628e13) is score 120, 3 differing rows: the lui pair at the sp44 store is reversed (target: lui %hi(D_800CFD60) before lui %hi(D_800E20C0)). This session's tries, all worse than 120: address_temporary repair 949, float_store_temp_chain repair 1046, and `sp44 = *(u8 **)0x800E20C0;` (integer-constant address cast) 1965, which also reshuffles the whole sp44 block. Earlier: reading D_800CFD60 into a local before the sp44 store, 1015. Untested: reordering the sp44 statements as a unit, or moving the D_800CFD60 float reads before the D_800E20C0 load. Next step: restore saved_best and try moving the `sp44 = D_800E20C0;` assignment below the two M2C_FIELD(sp44,...) stores, keeping the rest of the saved C.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797419503.365891,
@@ -26747,7 +26747,7 @@
   "score_after": 247
  },
  {
-  "function": "func_80048B64",
+  "function": "renderEndScrollerFrame",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: released unworked to keep the handoff clean. Saved best 1597 (rev ee07082b742733f5a9a3). Prior trials: sp68 plain-copy variant 3890; removing the early sp68 copy leaves it unassigned. Target reloads D_800E20C0 from memory after the D_800E20D0 store. Next step: keep the cursor as a reloaded global load for sp68 instead of copying the pointer value.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797439266.422944,
@@ -26816,7 +26816,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
  },
  {
-  "function": "func_80048B64",
+  "function": "renderEndScrollerFrame",
   "text": "Releasing now: cannot get closer this session. My one compile was invalid (I omitted the M2C_DEFINES preamble, so only macro syntax errors came back). The saved best 1597 (rev ee07082b742733f5a9a3) is unchanged. Earlier agents made about 9 explicit and 6 local-repair trials, and none beat 1597. Next step: compile the saved best with the full preamble from get_candidate, then read the first mismatch around the D_800E20C0 reload after the D_800E20D0 store.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797441136.185943,
@@ -27263,7 +27263,7 @@
   "score_after": 85161
  },
  {
-  "function": "func_80048B64",
+  "function": "renderEndScrollerFrame",
   "text": "No match this session (claude-haiku-5-5-4). Saved best 1597 (rev ee07082b742733f5a9a3) is the candidate to inherit. Tried: 6 local-repair variants (best 1597, no gain); constant-address cast of the D_800E20C0 init (4290); moving the sp68 load before the D_800E20D0 store (3166). Both explicit edits were worse than saved. Target hoists `lui $at,%hi(D_800E20C0)` ahead of the D_800E20C8 load and keeps `addu $tX,$tX,$t3` for the D_800E20C8 address; the candidate folds that into `addiu ... %lo(D_800E20C0)`. Next step: write a separate `u8 **pc0 = &D_800E20C0;` local at function top and use `*pc0` for the init stores, then check the first 30 target instructions.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797550215.458124,
@@ -27422,7 +27422,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:c05dadf1e3e6f2b92aed504badd5e48896bf69c45378614e5e526fc8142083f6"
  },
  {
-  "function": "func_80048B64",
+  "function": "renderEndScrollerFrame",
   "text": "No improvement; releasing at the saved best 1597 (revision 45ee7609031a4399d821, 486 insns both sides, 96.7%). The first real mismatch is in the init block around D_800E20C0/D_800E20C8/D_800E20D0: the target loads `lui $at,%hi(D_800E20C0)` before the D_800E20C8 load, and the candidate computes the D_800E20C8 address first. Source-order rewrites of these statements were tried by earlier agents (4290, 3166) and by me; a constant-address cast experiment (`*(s32 *)0x800E20C0 = *(s32 *)0x800E20C0;` on line 80) made it much worse (4055) because it added a store. Next step: test the cast form only on the first D_800E20C0 read at line 79 (`*(s32 *)0x800E20B8 + ...`), not as an extra statement, and compare against the saved diff before anything else.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797550767.149629,
@@ -27519,7 +27519,7 @@
   "score_after": 2220
  },
  {
-  "function": "func_80048B64",
+  "function": "renderEndScrollerFrame",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile this pass (claude-haiku-5-5-4). Saved candidate sits at 96.7% (score 1597, 486 insns both sides). The first mismatch is the lui placement around D_800E20C0/D_800E20C8/D_800E20D0: the target hoists `lui $at,%hi(D_800E20C0)` ahead of the D_800E20C8 load. Already tried by earlier agents: constant-address cast of the D_800E20C0 init (4290, worse), moving the sp68 load before the D_800E20D0 store (3166, worse), 6 local-repair variants (no gain). Next step: apply the proposal for constant-cast addresses (#12884902352) only to the D_800E20C8 load, not the D_800E20C0 init, then check whether the hoisted lui moves.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797550978.619466,
@@ -27802,7 +27802,7 @@
   "score_after": 100
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "Placement blocker for the last 100 points (opus-tetris-17, measured). The missing tail nop is IDO padding the dead epilogue after the outer infinite loop to a 32-byte boundary of the object .text (docs/learnings/finding/ido-infinite-loop-epilogue-alignment.md; confirmed for ido-5.3 -O1 on func_8008457C: with a 236-byte predecessor the epilogue landed on 0x1A0). Target epilogue at 0x80049AC0 (32-aligned); standalone ours is at 0x7C0, already aligned, so no nop. It needs 28 mod 32 bytes of preceding real code: the predecessor func_80048B64 is open, and no run of <=3 contiguous predecessors gives 28 mod 32 (1944, 2192, 2504 bytes), so predecessor_context cannot fix it today. Only the lui order (20 points) is C work. Score 100 is the floor until the placement is reproducible.",
   "by": "manual-faceb1d872814a3e",
   "created_at": 1797557230.206329,
@@ -27810,7 +27810,7 @@
   "score_after": 120
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "[Released without compiling it once; notes not checked by a compile.] Placement blocker: the tail nop is IDO 32-byte epilogue alignment after the infinite loop; the predecessor func_80048B64 is open and no <=3-predecessor run gives 28 mod 32 bytes. Only the 20-point lui order is C work.",
   "by": "manual-faceb1d872814a3e",
   "created_at": 1797557240.815324,
@@ -27826,7 +27826,7 @@
   "score_after": 211114
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "opus-tetris-18: 120 -> 100 by writing the scissor packet (sp44 = D_800E20C0; D_800E20C0 += 8; first store) on one source line (it was a gbi macro: as1 reorders statements on one line, putting lui D_800CFD60 before lui D_800E20C0) plus while (1). The last row (one missing nop before the dead epilogue) is a PLACEMENT blocker, not C: IDO pads the unreachable epilogue after an infinite loop to a 32-byte boundary of the .text section (docs/learnings/finding/ido-infinite-loop-epilogue-alignment.md). The target epilogue is at 0x80049AC0; the file most likely starts at 0x80048020 (32-aligned, the display-list module). Standalone the function sits at offset 0, so it gets one nop fewer. predecessor_context needs matched contiguous predecessors from a 32-aligned base within 4 functions: func_80048B64 (open, 1597) is the immediate predecessor and the aligned base 0x80048020 is 10 functions back. No C spelling fixes it.",
   "by": "manual-90eeb912b2b44f2a",
   "created_at": 1797558420.357704,
@@ -27835,7 +27835,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d4d63c6f7ca3562eab8a8edb03615777914c5635e0c51a0936a60444bd862873"
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "120 -> 100 (scissor gbi packet on one line + while(1)). Remaining row is one nop before the dead epilogue: IDO aligns the unreachable epilogue after an infinite loop to 32 bytes of its .text, so it depends on the function offset in its file (starts ~0x80048020), not on C. Needs matched predecessors as compiler context (placement); its predecessor func_80048B64 is open at 1597.",
   "by": "manual-90eeb912b2b44f2a",
   "created_at": 1797558445.368,
@@ -27844,7 +27844,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d4d63c6f7ca3562eab8a8edb03615777914c5635e0c51a0936a60444bd862873"
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "Re-verified this session: candidate e77d093a28b63f049947 scores 100 (501 target vs 500 insns). Only remaining row is one `nop` before the dead epilogue (`lw $ra,0x14($sp)`) after the infinite loop. Earlier handoff attributes this to IDO padding the unreachable epilogue to 32-byte alignment, so it depends on placement, not C. The `while (1)` and scissor-packet-on-one-line changes are already in. Next step: decide whether predecessor func_80048B64 (open) needs to match first so this function's start offset changes, or accept 100 as a placement blocker.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797558477.89311,
@@ -27853,7 +27853,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d4d63c6f7ca3562eab8a8edb03615777914c5635e0c51a0936a60444bd862873"
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at candidate e77d093a28b63f049947 (score 100). I did not re-run compiles; I'm releasing on the prior agents' evidence: the only remaining row is one `nop` before the dead epilogue after the `while (1)` loop. That looks like IDO 32-byte alignment of the unreachable epilogue, which depends on the function's placement in the file, not on the C. Prior attempts: 14 explicit patches and 11 local repairs, best 120 before the scissor/while(1) change. Next step: only worth retrying once the predecessor func_80048B64 is matched, since placement is what changes the alignment.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797558500.667008,
@@ -27861,7 +27861,7 @@
   "score_after": 100
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "Re-verified this session: candidate e77d093a28b63f049947 scores 100 (501 target vs 500 insns). Only mismatch is one `nop` at target row 496, before the dead epilogue `lw $ra,0x14($sp)`, after the `while(1)` loop. Attributed to IDO 32-byte alignment padding of the unreachable epilogue, which depends on function placement (start ~0x800492FC area), not on C. Tried 14 patches and 11 local repairs earlier (best 120 -> 100); this session's single recheck gave no change. Next step: only pursue if the predecessor func_80048B64 is matched first, so placement context can shift the epilogue alignment.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797559402.606685,
@@ -28111,7 +28111,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a3509512d5f6b085039bb5d99156f30e680d7f8a00c238239360808958ee64cf"
  },
  {
-  "function": "func_80048B64",
+  "function": "renderEndScrollerFrame",
   "text": "Candidate rev fa2c532e8c6b3781eba2 scores 1572 (96.7%). First mismatch is the frame size: target addiu $sp,-0x70, candidate -0x78. Target also places the sp68 load and the D_800E20C0 store differently. Untested idea: the `s32 *temp;` local adds a stack slot; the patch that drops it (inline `(*(s32 *)((s8 *)sp64 + 0)) = 0xDB060008;`) was attempted once but compile_patch returned 'Progress changed while this attempt compiled' and was not judged. Next step: retry that exact patch on rev fa2c532e8c6b3781eba2 and check whether the frame drops to 0x70.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797569316.902498,
@@ -28120,7 +28120,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
  },
  {
-  "function": "func_80048B64",
+  "function": "renderEndScrollerFrame",
   "text": "claude-haiku-5-5-4: no match this session. Saved best 1572 (rev fa2c532e8c6b3781eba2) is the candidate to inherit. Frame is the first diff (-0x70 target vs -0x78 saved). Reusing one pointer local shrinks the frame and worsens the score. Untested: an exact local-by-local mapping of target spill slots from get_assembly.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797569401.1384692,
@@ -28154,7 +28154,7 @@
   "score_after": 1135
  },
  {
-  "function": "func_80048B64",
+  "function": "renderEndScrollerFrame",
   "text": "claude-haiku-5-5-3: no improvement over saved best 1572 (rev fa2c532e8c6b3781eba2). Tried dropping the unused sp2C and the `temp` local, writing the 0xDB060008 store directly through sp64 (rev cb46b19f6aa62a37e287): scored 1752, worse. The target keeps spill slots 0x64/0x68 for pointers live across func_80048A6C/func_80048934 and reloads D_800E20C0 per store, so the local count alone does not fix the frame. Frame -0x70 vs -0x78 remains the first diff. Next step: start from saved best 1572 and map each target spill slot (0x60..0x6c) to a specific local by its lifetime from get_assembly, rather than trimming locals blindly.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797570266.793774,
@@ -32896,7 +32896,7 @@
   "score_after": 27574
  },
  {
-  "function": "func_80048B64",
+  "function": "renderEndScrollerFrame",
   "text": "claude-haiku-5-5-3: no improvement this session; saved best 1572 (rev fa2c532e8c6b3781eba2) restored, no outstanding edits. Why I stopped: the first diff is the stack frame (target -0x70 with spills at 0x60/0x64/0x68/0x6c; candidate -0x78), and every local-count change I tried (dropping sp2C/temp, reordering declarations) either worsened the score or failed to compile. The declaration-reorder patch I sent had a bad anchor (duplicate sp24) and was not measured. Next step: write the local declaration block in the exact order the target spills them (sp6C at 0x6c first, then sp68/sp64 at 0x68/0x64), compile once with compile_and_diff, and only then touch expressions.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797701028.015048,
@@ -32905,7 +32905,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "claude-haiku-5-5-3: measured saved best rev e77d093a28b63f049947 at score 100 (501 target vs 500 insns). The only diff is one target `nop` after `sw $t5, %lo(D_800CFED8)($at)` and before the dead epilogue `lw $ra,0x14($sp)`, which I did not change. Likely placement (32-byte alignment of the unreachable epilogue after the infinite loop), so it is not reachable by statement edits. I did not try the source variants. Next step: when func_80048B64 (open at 1572) is matched or its size is fixed, recompile this function; if the nop remains, try a `do {} while (1)` loop or an explicit `return` after the loop.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797701067.008378,
@@ -35357,7 +35357,7 @@
   "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:121ede8e792dc3d01847159ca7dad2ff71c23347a1fdd8c477349471836b340a"
  },
  {
-  "function": "func_80048B64",
+  "function": "renderEndScrollerFrame",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this session. Saved best 1572 (rev fa2c532e8c6b3781eba2). Frame differs: target -0x70 with spills at 0x60-0x6c, candidate -0x78. Target keeps spill slots 0x64/0x68 for pointers live across func_80048A6C and func_80048934, and reloads D_800E20C0 per store. Dropping locals or reordering declarations did not help. Next step: rebuild the frame from the spill set in get_assembly before tuning locals.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797708534.374127,
@@ -35365,7 +35365,7 @@
   "score_after": 1572
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "Re-checked at score 100 (501 vs 500 insns). The only residual is one `nop` before the dead epilogue after the `while (1)` loop. IDO pads the unreachable epilogue to a 32-byte boundary, so the nop depends on the function's offset in .text (starts ~0x80048020), not on the C. try_local_repairs on e77d093a28b63f049947: six variants (temp hoisting, statement swap, declaration order, gbi macro, float-literal index, field view) all scored worse (111 to 3689) or failed to compile; baseline retained. Next step: retry after predecessor func_80048B64 is matched, to fix placement.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797708567.6352818,
@@ -35677,7 +35677,7 @@
   "score_after": 27574
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "Re-verified at 100 (one trailing nop before the dead epilogue). try_local_repairs this session: 6 families tried. Variants: address temp (3291), statement swap (2755), declaration order (105), gbi cursor (3480), float literal and typed-record variants (compile error or worse). None beat 100. Consistent with the earlier handoff: the trailing nop is IDO's 32-byte alignment of the unreachable epilogue after while(1), which depends on the function's placement, so it needs predecessor context (func_80048B64 open at 1597), not C changes.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797709532.947647,
@@ -35701,7 +35701,7 @@
   "score_after": 1689
  },
  {
-  "function": "func_80048B64",
+  "function": "renderEndScrollerFrame",
   "text": "Not matched. Best 1572 (rev fa2c532e8c6b3781eba2), re-measured unchanged. First mismatch is the frame: target -0x70 vs candidate -0x78, plus an extra spill (sw $t9,0x74). Local repairs (branch orientation, sp6C multiply/split) all scored worse or failed to compile. Do not repeat the local-declaration reorders; they were already tried by earlier agents. Next step: identify which of the 20 sp locals is spilled to 0x74 and remove or merge it.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797709606.899888,
@@ -39287,7 +39287,7 @@
   "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:121ede8e792dc3d01847159ca7dad2ff71c23347a1fdd8c477349471836b340a"
  },
  {
-  "function": "func_80048B64",
+  "function": "renderEndScrollerFrame",
   "text": "Not matched. Re-measured this session: 1572 (96.7%), unchanged; the candidate matches the target's instruction stream except the frame. Target frame 0x70 (sw $ra at 0x1c); candidate 0x78 with an extra spill (sw $t9,0x74). Target reloads D_800E20C0 through lui/addiu at each store; candidate uses one address for the store base. Earlier agents already tried local reorders and local repairs (best 1597) and explicit patches (best 2745). Next step: remove one of the 20 sp* locals so the frame drops to 0x70, then check the 0x74 spill; the target keeps pointer spills at 0x60-0x6c.\nCompiled the saved C once (unchanged). Score 1572, frame 0x78 vs 0x70.\nNo change; same mismatch as before.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797771754.710517,
@@ -39323,7 +39323,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:cbad586c63af105a6981e6a88dcc5dbad98e0ab1b5e47151ab08ec74d802c07e"
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "Re-verified at score 100 (saved candidate e77d093a28b63f049947). The only remaining row is one `nop` in the target after `sw $t5,%lo(D_800CFED8)` and before the epilogue `lw $ra,0x14($sp)`. The candidate lacks it. This looks like IDO padding for the unreachable epilogue after the infinite loop, so it depends on placement, not on a statement. Tried this session: a `while (1)` to `for (;;)` change (same score 100, no effect). Earlier local repairs (23 trials, best 100) and explicit patches (14 trials, best 120) also did not beat 100.\nfor(;;) loop shape instead of while(1), on top of the saved candidate\nUnchanged score 100; the trailing nop is still missing",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797771865.003808,
@@ -40544,7 +40544,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3098db1c69155fbf633440ba96c11830a82ad644572dfe55b27c746df0eb6f72"
  },
  {
-  "function": "func_80048B64",
+  "function": "renderEndScrollerFrame",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released without a compile. Saved best 1572 (96.7%). Per earlier notes, the frame is the first mismatch: target -0x70 vs candidate -0x78, with an extra spill (sw $t9,0x74). The target reloads D_800E20C0 via lui/addiu at each store, while the candidate keeps one base. Local reorders and repairs were already tried and did not help. Next step: find which of the 20 sp locals causes the extra spill; try removing the unused `temp` local and merging sp28/sp24 before anything else.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797777279.689444,
@@ -40560,7 +40560,7 @@
   "score_after": 1689
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "Still 100 (one target-only nop before the dead epilogue). Tried this session: appending `return;` after the outer while(1) (same 100, same diff). Earlier: while/for loop keyword swap, local repairs, declaration order. Next step: the nop is the delay slot of the loop-back jump; try moving the final `D_800CFED8 += 1` or the `D_800E20B0 ^= 1` to a different position in the loop body so the scheduler fills that delay slot differently, rather than touching the epilogue.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797777316.663041,
@@ -40864,7 +40864,7 @@
   "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:121ede8e792dc3d01847159ca7dad2ff71c23347a1fdd8c477349471836b340a"
  },
  {
-  "function": "func_80048B64",
+  "function": "renderEndScrollerFrame",
   "text": "Not matched (claude-haiku-5-5-3). Saved best 1572 (96.7%) rechecked and kept. Two compiles this session did not improve it: six try_local_repairs variants (none better), and a rewrite dropping the sp64..sp24 temporaries (28735, worse). The target keeps the command pointer in stack slot 0x6c (sw $t9,0x6c($sp) x14, lw $t0,0x6c($sp) x30), which the rewrite did not reproduce. Remaining diff: frame 0x70 vs 0x78 with an extra spill (sw $t9,0x74). Next step: start from the saved C (not the rewrite), make the command-pointer local a stack-resident variable so the frame drops to 0x70, then check the spill order against the target's 0x6c/0x68/0x64 stores.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797778291.172659,
@@ -40873,7 +40873,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "Not matched (claude-haiku-5-5-3). Saved best 100 kept (rechecked). The one remaining row is a target-only nop after `sw $t5,%lo(D_800CFED8)` and before the epilogue `lw $ra,0x14($sp)`. Local repairs this session did not improve it (statement swap 1460, sp58 declaration move 111, Gfx typedefs 3689, M2C_FIELD typeof wrapper and command post-increment 26930; float-literal index variants do not compile). Why I stopped here: this is a placement question of the loop-back delay slot, and each variant tried changed far more than that one row. Next step: change only the end of the while(1) body (move `D_800E20B0 ^= 1;` to just before the final `osRecvMesg`, or make the last statement a standalone store), and check whether the nop moves into the delay slot position the target shows.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797778332.987022,
@@ -41527,7 +41527,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:42f2d2d942013ca2955efdca6533880b9b34e2dcedef2802c2372d84ae97cf82"
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: known placement blocker (last 100 is one nop that depends on where the file starts, not on C; see existing notes). Released untouched by coordinator instruction.",
   "by": "manual-4efcd61b3cc34782",
   "created_at": 1797789510.835265,
@@ -41562,7 +41562,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7b093afd34affb2eea8503785c288ac82cc2fce65ab0480057e1537b79ef941e"
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "[Released without compiling it once; notes not checked by a compile.] Known placement blocker (coordinator's list): the last 100 points are one nop that depends on where the file starts, not on C; existing notes cover it. Released untouched by opus-tetris-22.",
   "by": "manual-dd19752621fc4819",
   "created_at": 1797805563.808118,
@@ -41578,7 +41578,7 @@
   "score_after": 100
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released untouched: known placement blocker (last 100 points are one nop that depends on the file start; predecessor func_80048B64 still open). Coordinator told matchers to skip it.",
   "by": "manual-dcc10c08926e4fdb",
   "created_at": 1797810280.012395,
@@ -41586,7 +41586,7 @@
   "score_after": 100
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "[Released without compiling it once; notes not checked by a compile.] Known placement blocker: the last 100 points are one missing nop before the dead epilogue after the infinite loop; its 32-aligned file start is ten functions back and predecessor func_80048B64 is still open. Released untouched; match func_80048B64 first, then use predecessor context.",
   "by": "manual-fd53bfd2bef549de",
   "created_at": 1797819716.344083,
@@ -41621,7 +41621,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:02ec7a99b7031021ad039b86f9b697443027cd4084f9197e825d1947e6768b8f"
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released untouched (opus-tetris-27): known placement blocker, last 100 is one missing nop before the dead epilogue that depends on file start; aligned start is ten functions back and predecessor func_80048B64 is still open.",
   "by": "manual-203542d36a0540e4",
   "created_at": 1797822509.815056,
@@ -41629,7 +41629,7 @@
   "score_after": 100
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released untouched by opus-tetris-28: known placement blocker. The last 100 points are one missing nop before the dead epilogue that depends on where the file starts; the 32-byte aligned start is ten functions back and predecessor func_80048B64 is still open, so predecessor context cannot be assembled yet. Match func_80048B64 first.",
   "by": "manual-d549874fecd546e9",
   "created_at": 1797824169.600957,
@@ -41637,7 +41637,7 @@
   "score_after": 100
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "Compiled this session: candidate e77d093a28b63f049947 scores 100. The only difference is one `nop` at target row 496, right after `sw $t5,%lo(D_800CFED8)($at)` and before the dead-epilogue `lw $ra,0x14($sp)`. This is the known placement blocker: the nop depends on where the aligned file start falls, which is set by predecessor func_80048B64. Not fixable from the function body. Next step: match func_80048B64 first, then retry this function's placement.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797824317.73635,
@@ -41646,7 +41646,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d4d63c6f7ca3562eab8a8edb03615777914c5635e0c51a0936a60444bd862873"
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "[Released without compiling it once; notes not checked by a compile.] Candidate e77d093a28b63f049947 scores 100: one missing nop at target row 496 before the dead epilogue. Placement depends on predecessor func_80048B64 (still open). Not fixable from this body. Released to work on the predecessor first.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797825238.840021,
@@ -41654,7 +41654,7 @@
   "score_after": 100
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "Candidate e77d093a28b63f049947 re-verified at score 100 this session: only difference is one missing `nop` at target row 496 (after `sw $t5,%lo(D_800CFED8)($at)`, before dead-epilogue `lw $ra,0x14($sp)`). Placement depends on predecessor func_80048B64 (open, 486 insns). Not fixable from this body. Next step: match func_80048B64, then re-check this function.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797826203.791714,
@@ -41699,7 +41699,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released untouched by coordinator instruction: known file-placement blocker (score 100, missing nop before the dead epilogue); needs its open predecessor func_80048B64 matched first as compiler context (predecessor_context lane).",
   "by": "manual-b398ba4428eb41fe",
   "created_at": 1797841341.40271,
@@ -41707,7 +41707,7 @@
   "score_after": 100
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released untouched: known file-placement blocker (open at 100; needs its open predecessor func_80048B64 matched first as compiler context). Coordinator instruction.",
   "by": "manual-dfcda3d8e19f4571",
   "created_at": 1797845695.802546,
@@ -41715,7 +41715,7 @@
   "score_after": 100
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "Score 100 (501 vs 500 insns). Only mismatch: target has an extra `nop` after `sw $t5,%lo(D_800CFED8)($at)` before `lw $ra,0x14($sp)` (dead epilogue padding). Known file-placement blocker; C otherwise instruction-identical. Needs func_80048B64 matched first as predecessor context (candidate is paused, so release without needs). Note: the claim source must include the extern block, or the compile fails.\nNext step: match func_80048B64 first, then retry this function with it as predecessor context.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797845806.320214,
@@ -41733,7 +41733,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "Saved_best (e77d093a28b63f049947) is the baseline at score 100; my c684d9f5 edit failed only because I dropped the M2C_FIELD macro (not a real finding). Only diff is an extra `nop` after `sw $t5,%lo(D_800CFED8)` before the epilogue, likely file-placement padding. Next step: match func_80048B64 first, then retry this with it as predecessor context.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797846754.906217,
@@ -41750,7 +41750,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "[Released without compiling it once; notes not checked by a compile.] Still score 100 (501 vs 500 insns); only diff is an extra `nop` after `sw $t5,%lo(D_800CFED8)` before the epilogue. Prior notes: 43 trials, no improvement. Next step: match func_80048B64 first (predecessor context), then retry.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797847665.541322,
@@ -42702,7 +42702,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:517e5cdc3611602df5b5a213ceba0268291d55dd4f531180fd68964710a05534"
  },
  {
-  "function": "func_80048B64",
+  "function": "renderEndScrollerFrame",
   "text": "Not matched (96.7% best, saved 1572, rechecked). Remaining diff: frame 0x70 in target vs 0x78 in candidate. Tried this session: try_local_repairs compare (3 variants: 5295 / 1572 / 1572, none better); removing the unused-looking `s32 sp2C` local and its `sp2C = 0` line gave 1793 (worse: target's D_800E20C0 lui/addiu reloads and the 0x64/0x68 slot assignment shift, `lw $t5,%lo(D_800E20C8)` order changes). Next step: start from saved_best (1572), not the 1793 candidate. Keep sp2C; instead try reducing one pointer local (sp34 or sp24) to shave 8 bytes of frame, then fix the D_800E20C0 reload-per-store pattern (target does lui/addiu of D_800E20C0 for each store) before touching registers.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797881328.044354,
@@ -44596,7 +44596,7 @@
   "score_after": 13488
  },
  {
-  "function": "func_80048B64",
+  "function": "renderEndScrollerFrame",
   "text": "Not matched this session. Saved best is 1572 (historical; frame 0x70 in target vs 0x78 in candidate). I did not run a fresh compile of the saved best. My one full-source compile_and_diff omitted the header externs and failed to build, so it measured nothing. Earlier local repairs (24 trials, best 1572), removing sp2C (1793), and dropping the sp64..sp24 temps (28735) all failed. Next step: resend the saved best verbatim, then try adding one used stack-resident s32 local to move the frame to 0x78 and match the command-pointer slot 0x6c.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797893364.548763,
@@ -44604,7 +44604,7 @@
   "score_after": 1572
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "[Released without compiling it once; notes not checked by a compile.] Still score 100 (501 vs 500 insns). The only diff is an extra nop after sw $t5,%lo(D_800CFED8) before the epilogue lw $ra. The previous agent's notes say this is a file-placement/padding issue, not fixable in C. Blocked on func_80048B64 being matched first. I did not run a fresh compile this session. Next step: after func_80048B64 matches, retry this with it as predecessor context, or report the extent (possible padding after the function) via report_boundary.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797893370.214003,
@@ -44957,7 +44957,7 @@
   "score_after": 13488
  },
  {
-  "function": "func_80048B64",
+  "function": "renderEndScrollerFrame",
   "text": "Not matched (best 1572, 96.7%; frame 0x70 target vs 0x78 candidate). This session: 2 compiles of the saved candidate, both 1572. try_local_repairs (stack_padding, spill_normalization) had no untried repairs. My second compile was a mistake: I meant to merge sp28/sp24 into sp34 but resubmitted identical source, so it tested nothing. Prior notes: removing sp2C gives 1793; dropping the sp64..sp24 temps gives 28735. Next step: actually reuse one `void *` local for sp34/sp28/sp24 (same statement order), compile, and check whether the frame drops to 0x70.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797894743.66768,
@@ -44974,7 +44974,7 @@
   "score_after": 1668
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "Recompiled this session: score 100 (501 vs 500 insns), same as saved best. The only diff is one extra `nop` after `sw $t5,%lo(D_800CFED8)($at)` before the epilogue `lw $ra,0x14($sp)`. That nop looks like file-placement/padding, not reachable from C. Blocked on func_80048B64 matching first. Next step: after func_80048B64 matches, retry with it as predecessor context.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797894777.873966,
@@ -46248,7 +46248,7 @@
   "score_after": 11791
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released untouched: the last row is file placement (one nop before a dead epilogue), which needs the open predecessor func_80048B64 matched first as compiler context. Not a source problem.",
   "by": "manual-38e72430818d47fd",
   "created_at": 1797897979.597131,
@@ -46687,7 +46687,7 @@
   "score_after": 2214
  },
  {
-  "function": "func_800492FC",
+  "function": "runDisplayListTaskLoop",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released untouched (no compile). The remaining rows are the known placement blocker; its predecessor func_80048B64 now reads matched (saved score 0), so a unit with that predecessor in front (predecessor_context) can be judged next.",
   "by": "manual-d419b478458749a1",
   "created_at": 1797898917.3576,

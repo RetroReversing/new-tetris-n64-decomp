@@ -50,7 +50,11 @@ extern s32 D_801295EC;
 extern s64 D_801295F0;
 extern char D_8038AD00[];
 
-void func_80048B64(void) {
+/**
+ * Builds the selected player's end-scroller display list, updates controller and Wonder scene state,
+ * and queues the completed frame for audio-manager processing.
+ */
+void renderEndScrollerFrame(void) {
     void *sp6C;
     void *sp68;
     void *sp64;
