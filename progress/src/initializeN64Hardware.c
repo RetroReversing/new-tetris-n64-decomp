@@ -3,7 +3,7 @@ typedef struct { u32 inst1, inst2, inst3, inst4; } ExcVec;
 u32 __osGetSR(void);
 void __osSetSR(u32);
 u32 __osSetFpcCsr(u32);
-s32 func_800BF2D0(u32, u32 *);
+s32 readPhysicalAddressWord(u32, u32 *);
 s32 func_800BF320(u32, u32);
 s32 osPiRawReadIo(u32, u32 *);
 void osWritebackDCache(void *, s32);
@@ -32,7 +32,7 @@ void initializeN64Hardware(void) {
     D_8012CF50 = 1;
     __osSetSR(__osGetSR() | 0x20000000);
     __osSetFpcCsr(0x01000800);
-    while (func_800BF2D0(0x1FC007FC, &ramEnd)) {
+    while (readPhysicalAddressWord(0x1FC007FC, &ramEnd)) {
     }
     while (func_800BF320(0x1FC007FC, ramEnd | 8)) {
     }

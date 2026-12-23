@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798003499.495879,
- "revision": 14344,
+ "saved_at": 1798003516.462141,
+ "revision": 14348,
  "title": "NEW TETRIS",
  "platform": "n64",
  "game": {
@@ -1896,8 +1896,7 @@
     "-non_shared",
     "-Xcpluscomm",
     "-Wab,-r4300_mul"
-   ],
-   "timeout": 20
+   ]
   },
   "432080:2148152656": {
    "vram": 2148152656,
@@ -11333,7 +11332,7 @@
   "normalizeVectorDifference": {
    "vram": 2148204528,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "normalizeVector3f": {
    "vram": 2148204608,
@@ -11781,23 +11780,20 @@
    "matched_by": "claude-haiku-5-5-3",
    "readable": true
   },
-  "func_800BB710": {
+  "initializeControllerCommandQueue": {
    "vram": 2148251408,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800BB710.c"
+   "readable": true
   },
   "func_800BB760": {
    "vram": 2148251488,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800BB760.c"
+   "readable": false
   },
   "func_800BB7A4": {
    "vram": 2148251556,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800BB7A4.c"
+   "readable": false
   },
   "repairControllerPakId": {
    "vram": 2148255520,
@@ -11821,11 +11817,10 @@
    "readable": false,
    "build": "src/main/func_800BF160.c"
   },
-  "func_800BF2D0": {
+  "readPhysicalAddressWord": {
    "vram": 2148266704,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_800BF2D0.c"
+   "readable": false
   },
   "func_800BF320": {
    "vram": 2148266784,
@@ -11836,8 +11831,7 @@
   "func_800BF500": {
    "vram": 2148267264,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800BF500.c"
+   "readable": false
   },
   "func_800BF550": {
    "vram": 2148267344,
@@ -21364,7 +21358,7 @@
    "status": "open"
   },
   {
-   "name": "func_800BB710",
+   "name": "initializeControllerCommandQueue",
    "vram": 2148251408,
    "size": 80,
    "status": "open"
@@ -21622,7 +21616,7 @@
    "status": "asm"
   },
   {
-   "name": "func_800BF2D0",
+   "name": "readPhysicalAddressWord",
    "vram": 2148266704,
    "size": 80,
    "status": "open"
@@ -28458,6 +28452,12 @@
    "kind": "func"
   },
   {
+   "name": "initializeControllerCommandQueue",
+   "address": 2148251408,
+   "size": 80,
+   "kind": "func"
+  },
+  {
    "name": "__osEnqueueThread",
    "address": 2148253420,
    "size": 72,
@@ -28659,6 +28659,12 @@
    "name": "__osSetFpcCsr",
    "address": 2148266688,
    "size": 16,
+   "kind": "func"
+  },
+  {
+   "name": "readPhysicalAddressWord",
+   "address": 2148266704,
+   "size": 80,
    "kind": "func"
   },
   {
@@ -29814,6 +29820,18 @@
    "kind": "bss"
   },
   {
+   "name": "controllerCommandMessageBuffer",
+   "address": 2148725856,
+   "size": 8,
+   "kind": "bss"
+  },
+  {
+   "name": "controllerCommandMessageQueue",
+   "address": 2148725864,
+   "size": 24,
+   "kind": "bss"
+  },
+  {
    "name": "__osCurrentTime",
    "address": 2148726176,
    "size": 4,
@@ -29823,6 +29841,12 @@
    "name": "__osBaseCounter",
    "address": 2148726184,
    "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "piAccessMessageBuffer",
+   "address": 2148726208,
+   "size": 8,
    "kind": "bss"
   },
   {
