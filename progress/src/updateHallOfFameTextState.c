@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 
 extern s32 getGameUpdateDelta(void);
 extern void func_800A3B00(void *, f32, f32, f32);
-extern void func_800A3BF8(s32, f32, f32, f32);
+extern void buildObjectRotationMatrix(s32, f32, f32, f32);
 extern void func_800A4698(void *);
 extern void func_800A46C0(char *, int);
 extern s32 updateModelAnimation(s32, s32);
@@ -59,7 +59,7 @@ void updateHallOfFameTextState(void *textObject) {
         func_800A46C0(M2C_FIELD(textObject, s8 **, 0), characterAdvance);
     }
     if (M2C_FIELD(textObject, u8 *, 0x20) & 0x10) {
-        func_800A3BF8((s32) M2C_FIELD(textObject, s8 **, 0), M2C_FIELD(textObject, f32 *, 0x14), M2C_FIELD(textObject, f32 *, 0x18), M2C_FIELD(textObject, f32 *, 0x1C));
+        buildObjectRotationMatrix((s32) M2C_FIELD(textObject, s8 **, 0), M2C_FIELD(textObject, f32 *, 0x14), M2C_FIELD(textObject, f32 *, 0x18), M2C_FIELD(textObject, f32 *, 0x1C));
     }
     if (M2C_FIELD(textObject, u8 *, 0x20) & 8) {
         func_800A3B00(M2C_FIELD(textObject, s8 **, 0), M2C_FIELD(textObject, f32 *, 8), M2C_FIELD(textObject, f32 *, 0xC), M2C_FIELD(textObject, f32 *, 0x10));

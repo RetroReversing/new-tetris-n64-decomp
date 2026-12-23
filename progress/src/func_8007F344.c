@@ -20,7 +20,7 @@ void beginDisplayListBatch(void **); /* matched callee */
 void finishDisplayListBatch(void **); /* matched callee */
 void setWonderVideoBuffer(u8); /* matched callee */
 void func_8007EFB0(f32); /* matched callee */
-void func_8007F288(f32); /* matched callee */
+void initializeLogoFadeOut(f32); /* matched callee */
 void initializeWonderBackdropAssets(void); /* matched callee */
 void func_8007F320(void); /* matched callee */
 void * playPieceMoveSound(s32, s32, u8); /* matched callee */
@@ -171,7 +171,7 @@ block_41:
         loadWonderImage(&gWonderImageAsset, D_80120204, 1);
         D_800D31E0 = 1;
         D_800D31D8 = 3;
-        func_8007F288(20.0f);
+        initializeLogoFadeOut(20.0f);
         updateFadeOutEffect();
         return;
     }
