@@ -15,7 +15,12 @@ extern u32 D_8011FCF4;
 extern s32 D_8011FCF8;
 extern s32 D_8011FCFC;
 
-void loadWonderViewerAssets(s32 arg0, Board *arg1, u32 arg2) {
+/**
+ * Loads Wonder Viewer backdrop data as the available asset budget permits. It updates loading
+ * progress, reuses matching pieces when possible, and organizes current pieces into the next backdrop
+ * record.
+ */
+void loadWonderViewerBackdropAssets(s32 arg0, Board *arg1, u32 arg2) {
     s32 sp9C;
     s32 sp98;
     u32 sp94;

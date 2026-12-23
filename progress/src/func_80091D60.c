@@ -25,7 +25,7 @@ void drawMenuText();
 s32 drawGlyphStrip();
 s32 getMenuTextWidth();
 MenuNode *releaseMenuTextBlocks();
-void loadWonderViewerAssets();
+void loadWonderViewerBackdropAssets();
 s32 insertWonderObjectOrActivateExisting();
 void updateNameEntry();
 s32 findFirstClearBit();
@@ -1159,7 +1159,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                     return;
                                 }
                                 D_800D3DD0 = name->node->save->lines;
-                                loadWonderViewerAssets(name->node->save, wonderBackdropState, name->node->save->lines);
+                                loadWonderViewerBackdropAssets(name->node->save, wonderBackdropState, name->node->save->lines);
                                 name->node->save->lines = 0;
                                 for (m = 0; m < 0x10; m++) {
                                     file.ext[0] = base + m;
