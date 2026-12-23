@@ -30,7 +30,7 @@ M2C_UNK loadWonderImageForPlayerCount(u8);
 M2C_UNK initializeLandfillScroller(void *);
 M2C_UNK initializeCubeTileMappings(void *);
 M2C_UNK loadWonderSceneImage(void *);
-M2C_UNK func_8007635C();
+M2C_UNK initializeGridMotionBuffers();
 M2C_UNK loadScrollerImagePaletteMap(void *, M2C_UNK);
 M2C_UNK updateWonderBackdropDisplay(void *);
 s32 allocateScrollerAssetBuffer(M2C_UNK);
@@ -108,7 +108,7 @@ void initializeGameSession(u8 playerCount, s32 handicapValues) {
     initializeCubeTileMappings(gameState + 0x80);
     loadWonderSceneImage(gameState + 0xE080);
     initializeLandfillScroller(gameState + 0xE0E8);
-    func_8007635C();
+    initializeGridMotionBuffers();
     loadWonderImageForPlayerCount(playerCount);
     loadFinishBannerTextures(playerCount);
     loadScrollerImagePaletteMap(gameState + 8, 9);
