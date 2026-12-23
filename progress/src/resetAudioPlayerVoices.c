@@ -22,5 +22,5 @@ void resetAudioPlayerVoices(u8 *audioPlayer) {
         *(u32 *)(audioPlayer + voiceIndex * 4 + 0x60) = 0;
         D_80128DE0[voiceIndex] = 0xFF;
     }
-    func_80088BA4(audioPlayer);
+    queueAudioTaskAndWait(audioPlayer);
 }

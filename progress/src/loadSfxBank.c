@@ -9,7 +9,7 @@ extern void releaseHeapBlock(void *);
 extern void loadWonderImage(s32 *, void *, s32);
 extern void *func_80089030(s32 *, void *, s32, s32);
 extern void reportGameError(char *, char *);
-extern void func_80088BA4(s32 *);
+extern void queueAudioTaskAndWait(s32 *);
 extern void func_80088C14(s32 *);
 extern void initializeAudioPlayer(s32 *, s32, s32);
 extern void resetAudioPlayerVoices(s32 *);
@@ -94,7 +94,7 @@ void loadSfxBank(s32 *bankHeader) {
         reportGameError(D_800DF59C, D_800DF5B4);
     }
     soundEffectsBankHandle = bankHeader;
-    func_80088BA4(&pieceAudioState);
+    queueAudioTaskAndWait(&pieceAudioState);
     osWritebackDCacheAll();
     debugPrint(D_800DF5C0);
 }
