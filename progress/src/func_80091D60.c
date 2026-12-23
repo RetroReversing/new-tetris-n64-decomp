@@ -28,7 +28,7 @@ MenuNode *releaseMenuTextBlocks();
 void func_800798F0();
 s32 insertWonderObjectOrActivateExisting();
 void updateNameEntry();
-s32 func_8007A5D4();
+s32 findFirstClearBit();
 void func_8007A62C();
 void func_8007A648();
 u32 countSetBits();
@@ -1338,8 +1338,8 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                                     return;
                                                 }
                                                 name->node->kind = (name->node->kind & 0xF0) | 0xD;
-                                                writeSaveRecord(name->node->save, D_8011FCF0->saves, func_8007A5D4(D_8011FCF0) * 0x78);
-                                                func_8007A648(D_8011FCF0, func_8007A5D4(D_8011FCF0));
+                                                writeSaveRecord(name->node->save, D_8011FCF0->saves, findFirstClearBit(D_8011FCF0) * 0x78);
+                                                func_8007A648(D_8011FCF0, findFirstClearBit(D_8011FCF0));
                                                 updateWonderBackdropDisplay(D_8011FCF0);
                                                 done = 1;
                                             } else if (((status >> 4) & 0xF) == 5) {
