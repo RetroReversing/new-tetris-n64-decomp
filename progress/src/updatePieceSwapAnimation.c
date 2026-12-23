@@ -7,7 +7,7 @@ typedef struct { u8 state; u8 pad1[0x12]; u8 kind; u8 pad14[0xC]; Obj obj; } Src
 typedef struct { Panel panel[2]; Pair target; u8 current; u8 active; u8 time; u8 pad1497; Anim anim; } Swap;
 
 extern Shape *gPieceTypeDataPointers[];
-void func_8006D090(Anim *, u8);
+void getPieceTypeDataPointer(Anim *, u8);
 Pair getSwappedPieceMotionTarget(Anim *);
 Pair getPieceSwapDisplayPositions(Anim *);
 void setPiecePanelAnimationDeltas(Panel *, Pair, Pair, u16, s32, u16);
@@ -28,7 +28,7 @@ void updatePieceSwapAnimation(Swap *swapState, Src *incomingPiece) {
     }
     activePanel = &swapState->panel[swapState->current];
     pieceShape = gPieceTypeDataPointers[activePanel->kind];
-    func_8006D090(&swapState->anim, activePanel->kind);
+    getPieceTypeDataPointer(&swapState->anim, activePanel->kind);
     setPiecePanelAnimationDeltas(activePanel, getSwappedPieceMotionTarget(&swapState->anim), getPieceSwapDisplayPositions(&swapState->anim), swapState->anim.shape->scale << 14, 0x100, swapState->time);
     activePanel->state = 2;
     setSwapAnimationVelocity(activePanel->fade, swapState->time);

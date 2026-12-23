@@ -16,9 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void clearLineEffectCounters(void *arg0, M2C_UNK arg1) {
-    M2C_FIELD(arg0, s8 *, 0) = 5;
-    M2C_FIELD(arg0, s8 *, 2) = 0;
-    M2C_FIELD(arg0, s8 *, 3) = 0;
-    M2C_FIELD(arg0, s8 *, 4) = 0;
+/** Resets the line effect state and clears its three per-effect counters before the effect starts. */
+void clearLineEffectCounters(void *lineEffect, M2C_UNK arg1) {
+    M2C_FIELD(lineEffect, s8 *, 0) = 5;
+    M2C_FIELD(lineEffect, s8 *, 2) = 0;
+    M2C_FIELD(lineEffect, s8 *, 3) = 0;
+    M2C_FIELD(lineEffect, s8 *, 4) = 0;
 }

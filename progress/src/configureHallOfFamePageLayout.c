@@ -1,4 +1,4 @@
-s32 func_80079F74(s32, u8);
+s32 getHallOfFameEntryOffset(s32, u8);
 extern u8 D_800CFB60[];
 extern u8 D_800E1F90;
 extern s8 D_800E1F91;
@@ -34,7 +34,7 @@ void configureHallOfFamePageLayout(u8 pageIndex, u8 pageMode)
   {
     D_800E1F95 = 0x32;
     D_800E1F97 = 0xF;
-    records = func_80079F74(wonderBackdropState, D_800E1F96);
+    records = getHallOfFameEntryOffset(wonderBackdropState, D_800E1F96);
     recordIndex = 0;
     if (recordIndex < 10)
     {
