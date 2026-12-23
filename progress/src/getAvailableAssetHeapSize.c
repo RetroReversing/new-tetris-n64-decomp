@@ -18,19 +18,24 @@ extern f32 m2c_fbits;
 
 extern void *assetHeapFreeList;
 
+/**
+ * Scans the asset heap free list and returns the size of its largest free block after subtracting the
+ * allocator header. Sound bank loading uses this limit to reject banks that cannot fit in available
+ * heap space.
+ */
 s32 getAvailableAssetHeapSize(void) {
-    register u32 var_a0;
-    register void *var_a1;
+    register u32 largestFreeBlockSize;
+    register void *freeBlock;
 
-    var_a1 = assetHeapFreeList;
-    var_a0 = 0;
-    if (var_a1 != NULL) {
+    freeBlock = assetHeapFreeList;
+    largestFreeBlockSize = 0;
+    if (freeBlock != NULL) {
         do {
-            if ((M2C_FIELD(var_a1, s32 *, 0) == 0) && (var_a0 < (u32) M2C_FIELD(var_a1, u32 *, 4))) {
-                var_a0 = M2C_FIELD(var_a1, u32 *, 4);
+            if ((M2C_FIELD(freeBlock, s32 *, 0) == 0) && (largestFreeBlockSize < (u32) M2C_FIELD(freeBlock, u32 *, 4))) {
+                largestFreeBlockSize = M2C_FIELD(freeBlock, u32 *, 4);
             }
-            var_a1 = M2C_FIELD(var_a1, M2C_UNK **, 8);
-        } while (var_a1 != NULL);
+            freeBlock = M2C_FIELD(freeBlock, M2C_UNK **, 8);
+        } while (freeBlock != NULL);
     }
-    return var_a0 - 0x10;
+    return largestFreeBlockSize - 0x10;
 }
