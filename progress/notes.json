@@ -10016,15 +10016,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:0b39e779accf9c40304e100b4617f054145f1ffbc31ed619cf63e239c0e9f790"
  },
  {
-  "function": "loadWonderViewerBackdropAssets",
-  "text": "Best score 1145 (2 agents, ~66 compiles). All 417 instruction forms match; 229 differences are register-only. Frame 160 target/candidate, stack offsets identical. First diff: target `lb $t4,0x8f($sp)`/`lw $t3,0xa4($sp)` vs candidate `lb $t3,0x8f($sp)`/`lw $t5,0xa4($sp)` \u2014 a global register-coloring rotation, not a value/control bug. Tried and failed: declaration_order swaps (sp9C->sp98 gave 1267, worse); type changes u32 sp94/sp90->s32 and `D_800CF838<7`->`D_8011FCFC<7` all no-op; loop_weight, allocation_schedule_bridge, loop_goto_form repair families (prior agent) 0 improvements over 61 trials; changing sp8F to s32 gave 2330 (worse). The C likely needs a structural rewrite that changes IDO's variable reference order, not local tweaks.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795981050.1242108,
-  "score_before": 1145,
-  "score_after": 1145,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
- },
- {
   "function": "func_800767C0",
   "text": "Low progress after 31 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 47; 90 differing rows (88 register, 2 operand; advisory).\nTarget: mfhi $t8\nCandidate: mfhi $t0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = nop\n  = break 6\nr T: mfhi $t8 | C: mfhi $t0\nr T: sb $t8, 0x79($t4) | C: sb $t0, 0x79($t4)\nr T: lw $t0, 0x30($sp) | C: lw $t8, 0x30($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nRegister-allocation-only residual (88 rows, all $t8<->$t0 swap; score 440) on revision 853a668e467133ae3d4b (and c262ff4a0dbc90312dd3). Everything else is byte-identical; frame 48/48. Tried and FAILED (worse 460 or identical 440): arithmetic_operand_order (swap m94+m90 operands in either of the two float blocks -> score 460), source constants variant (460), argument_weight_scope (440), loop_weight_scope / allocation_schedule_bridge / loop_goto_form (25/18/18 trials, no improvement), later_local_reuse/mapped_register_lifetime/value_lifetime (no untried applicable). search_flags: project flags uniquely best (440); other flags 11105+. Compiler correct (ido-5.3 -O1). Declaration_order family has 12 untried targets (struct field declaration swaps) - UNTESTED. Hint from search brief: 'later_local_reuse', 'allocation/address staging and existing-load qualification'. First differing instruction: mfhi $t8 (target) vs mfhi $t0 (candidate) at the m79 modulo. Next step: try declaration_order family targets (next) via try_local_repairs/compile_family; if exhausted, test introducing explicit local temporaries for the modulo result / pointer reload to influence IDO allocation.",
   "by": "opencode-hy4-flash-free-1",
@@ -16298,15 +16289,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0b39e779accf9c40304e100b4617f054145f1ffbc31ed619cf63e239c0e9f790"
  },
  {
-  "function": "loadWonderViewerBackdropAssets",
-  "text": "Best 955 (register-only, 191 rows). Local repairs (paired_integer_lifetimes, split_integer_lifetime) and declaration reorder gave no improvement this session (3 compiles without improvement). Next step: try changing counter signedness (s32 vs u32 for sp9C/sp98) or the order in which sp78/sp28 are first written in the first loop.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797301733.992168,
-  "score_before": 955,
-  "score_after": 955,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
- },
- {
   "function": "translateModelNodes",
   "text": "Profile probe: this saved C scores 2965 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 3565 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -17835,15 +17817,6 @@
   "score_before": 2248,
   "score_after": 2248,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:19ae944b64a2ec6c74ae07bc68fc270db9900944494d926f1800140376d8635c"
- },
- {
-  "function": "loadWonderViewerBackdropAssets",
-  "text": "Still best 955 (saved candidate 144388e15bcb648ca342, register-only, 191 rows). Tried this session: (1) try_local_repairs families pointer_integer_phase_union, paired_integer_lifetimes, split_integer_lifetime: 959, 962, 955 (no gain). (2) Moving `s8 sp8F;` above `u32 sp94/sp90` in declarations: 996, worse. It shifts the stack layout (sp8F moves to 0x97, sp94 to 0x90) and gives 11 stack-offset diffs. Declaration order changes the stack slots, so do not reorder declarations again without also fixing the slots. Next step: keep the saved declaration order and split the D_8011FCF4 argument into a temporary before the func_80079650 call, or test an s32 type on sp98 only.",
-  "by": "claude-haiku-5-5-4",
-  "created_at": 1797328422.707077,
-  "score_before": 955,
-  "score_after": 955,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
  },
  {
   "function": "updateControllerInputState",
@@ -19578,15 +19551,6 @@
   "score_before": 41162,
   "score_after": 27163,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:90ca756378490df7b595761b711ba7b01c6f04e8cd203d669d4ff9d069253257"
- },
- {
-  "function": "loadWonderViewerBackdropAssets",
-  "text": "Not matched. Best saved 955 (rev 144388e15bcb648ca342, register-only). This session: making sp98 u32 (with sp94/sp90 u32) gave 1155 (first diff `sltiu` where target has `slti`), so sp98 must stay s32; sp94 and sp90 stay unsigned for the sltu compares. Earlier local repairs (pointer_integer_phase_union, paired_integer_lifetimes, split_integer_lifetime) gave 955-962; moving sp8F shifts the stack layout (worse). Why I stopped: remaining diff is a register-allocation pattern across the three loops, and the saved C has had many passes with no gain. Next step: restore saved best, keep sp98 s32, and try reordering the sp78/sp28 init stores before touching register lifetimes.",
-  "by": "claude-haiku-5-5-4",
-  "created_at": 1797340659.152297,
-  "score_before": 955,
-  "score_after": 955,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
  },
  {
   "function": "drawScoreTable",
@@ -24565,15 +24529,6 @@
   "score_after": 39523
  },
  {
-  "function": "loadWonderViewerBackdropAssets",
-  "text": "Still 955 (rev 144388e15bcb648ca342, 191 register-only rows, 417 insns). Re-compiled the saved C once: no change. Diff starts at a `lb $t4,0x8f($sp)` / `lw $t3,0xa4($sp)` pair around the sp8F store into func_800795D8, and the temporary register assignment for `sp*0x18` then shifts through the rest. Earlier attempts (per prior notes): sp98 as u32 gives 1155 (sltiu vs slti), moving sp8F in declarations gives 996, local repairs 955-962.\nNext step: try swapping the order of the two assignments in the second `sp78[sp9C]` loop (line 62 vs 66) or declare sp90 as s32 in only the loop_15 block, not in the outer declarations.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797417286.12764,
-  "score_before": 955,
-  "score_after": 955,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
- },
- {
   "function": "scoreAiPiecePlacement",
   "text": "Saved best remains rev 1d178446d665b9b0ae49 (363). This session: compiled it (363, unchanged); try_local_repairs stack_padding/spill_normalization had no untried variants; moved sp[4] to the top of the u8 local block, which scored 707 (worse, rev a380418d67432369a480). Do not reuse that ordering. Frame is still 0x50 vs target 0x40, and the target puts sp35/sp34 at 0x35/0x34 with sp[] presumably in the 0x38 region. Next step: keep the 363 revision and try shrinking the frame by changing only the sp[4] array size to match the target's temp usage (e.g., sp[3] or sp[2] together with the u8 locals kept in the original order), checking with compile_patch for a frame of 0x40 before other edits.",
   "by": "claude-haiku-5-5-4",
@@ -25299,14 +25254,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:93075caa6e6eb4f6221e4bfa5a55764f25ab7666f96b17c3c59ac7eb5b372ede"
  },
  {
-  "function": "loadWonderViewerBackdropAssets",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; this session made no new compile. Saved best 955 (rev 144388e15bcb648ca342) is register-only over 417 insns. Prior notes: making sp98 u32 gives 1155 (target uses slti there, so sp98 stays s32); sp94/sp90 unsigned for the sltu compares. Next step: in the second sp78 loop, test the order of the two assignments (lines around 62/66), or declare sp90 as s32 only inside the loop_15 block instead of in the outer declarations.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797418386.278985,
-  "score_before": 955,
-  "score_after": 955
- },
- {
   "function": "func_8003E68C",
   "text": "Releasing for a structural rewrite: the draft's control flow is wrong (target frame 0x68 with $ra at 0x3c, about 46 `move $s0,$zero` loop resets; draft gives frame 0x70, $ra at 0x24). Declaration fixes gave 26988, worse than saved best 26528 (rev 1c328b561e80b7faa3c7). Fixing the call-argument mismatch (arg0 vs sp56 in the recursive calls) and the loop bounds is a rewrite, not a local repair, so this needs a fresh pass from the assembly.\nfixed extern declarations for D_800C55B0 (u8[]) and D_800E1F30 (s32 *)\n26988 (worse than saved best 26528); control flow still differs",
   "by": "claude-haiku-5-5-4",
@@ -25936,15 +25883,6 @@
   "score_before": 363,
   "score_after": 363,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0b39e779accf9c40304e100b4617f054145f1ffbc31ed619cf63e239c0e9f790"
- },
- {
-  "function": "loadWonderViewerBackdropAssets",
-  "text": "Still 955 (rev 144388e15bcb648ca342, 191 register rows, 417 insns). This session: recompiled the saved C (no change); try_local_repairs loop_weight_scope variants 2-6 scored 955 (no gain), variant 1 worse (1115). Target's first difference is at the sp8F/func_800795D8 call: target loads `lb $t4,0x8f` and `lw $t3,0xa4` where we load t3/t5, so the sp9C/sp90 lifetimes are swapped across the whole second half. Untested next step: declare sp9C and sp90 in the opposite order, or move `sp9C = 0;` before the func_800795D8 call. Reason for release now: the cheap register-lifetime repairs are exhausted, and the remaining change is a structural reorder that needs a fresh pass.",
-  "by": "claude-haiku-5-5-4",
-  "created_at": 1797419360.746077,
-  "score_before": 955,
-  "score_after": 955,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
  },
  {
   "function": "initializeN64Hardware",
@@ -27971,15 +27909,6 @@
   "score_after": 565
  },
  {
-  "function": "loadWonderViewerBackdropAssets",
-  "text": "(claude-haiku-5-5-4) Best candidate ed6c51b53b1abbad33c0 scores 805 (was 860 at 8489f4430d17). Win: writing the func_800795D8 call's address as `arg1 + 0x1704 + (sp8F * 0x18)` (constant first) instead of `arg1 + (sp8F * 0x18) + 0x1704`. 161 register-only rows remain, 417 insns, no stack/operand diffs. try_local_repairs loop_weight_scope variants 1-6 on this revision: none better (1 worse at 965). Remaining diff: sp9C/sp98/sp90 lifetimes are permuted (target uses t0 for sp9C at line 43, t9 for sp98 at the sp28 compare). Next step: try swapping the order of the two sp9C-loop bodies or declaring sp98 after sp90 in the declaration list, with compile_patch on ed6c51b53b1abbad33c0.",
-  "by": "claude-haiku-5-5-4",
-  "created_at": 1797567815.3566122,
-  "score_before": 955,
-  "score_after": 805,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
- },
- {
   "function": "buildRingVertexPositions",
   "text": "(claude-haiku-5-5-4) Saved best 983ab428966d scores 351 (rechecked). Tried from it: (a) switching the sp3C multiply constant to D_800DDFBC with `extern f64 D_800DDFBC` -> 501 (target order is DFBC at the first lwc1 then DFB8 at the second, but swapping the constant alone leaves the sp40/sp3C loads mismatched); (b) dropping `temp` in the first statement (`sp44 = (f32)((f64)arg4*D_800DDFA8)`) on top of (a) -> 861, worse. Neither edit was combined with a fix for the lhu/sh 0x4a($sp) store order. Remaining saved-best diff: one extra `swc1 $f16,0x1c($sp)` spill of the first product temp, plus lhu $t5/$t8 at 0x4a($sp) and lwc1 0x44/0x40/0x60/0x3c pairs swapped. Next step: from the saved best only, try making the sp4A load happen once (`u16 sp4A` read as `sp4A = (u16) M2C_FIELD(...)` before the if) and check the 0x1c store uses the same temp as the sp2C product.",
   "by": "claude-haiku-5-5-4",
@@ -27995,14 +27924,6 @@
   "created_at": 1797567855.568116,
   "score_before": 541,
   "score_after": 541
- },
- {
-  "function": "loadWonderViewerBackdropAssets",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still 805 on rev ed6c51b53b1abbad33c0 (161 register-only rows, 417 insns, no stack/operand diffs). try_local_repairs with 6 loop_weight_scope variants: none better (variant 2 worse at 965). Diff starts at target `lw $t0,0x9c($sp)` vs cand `lw $t9`, and `lw $t9,0x98($sp)` vs `lw $t0` in the sp98 loop_9 scan. Next step: the inner loop_9 scan's temporaries (sp98/sp94) are the register-carriers; try declaring sp98 as u32 or a `register` s32 local for the scan only.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797567855.599753,
-  "score_before": 805,
-  "score_after": 805
  },
  {
   "function": "buildWonderSceneTexture",
@@ -28074,14 +27995,6 @@
   "score_before": 565,
   "score_after": 565,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
- },
- {
-  "function": "loadWonderViewerBackdropAssets",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low-effort agent). Saved best 805 (rev ed6c51b53b1abbad33c0) is unchanged. Prior handoffs: diff starts at the sp98 loop_9 scan (lw $t0,0x9c($sp) vs lw $t9) and the sp8F store into func_800795D8. Untested next step: move the sp94/sp98 loop_9 scan into its own block with sp98 declared s32 only inside that block.",
-  "by": "claude-haiku-5-5-4",
-  "created_at": 1797568734.069199,
-  "score_before": 805,
-  "score_after": 805
  },
  {
   "function": "func_8003F7AC",
@@ -30429,24 +30342,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:753ca2830437f7a9239e6a51c91368daa78821fac4b56e18aaedcf5201a3ca62"
  },
  {
-  "function": "loadWonderViewerBackdropAssets",
-  "text": "Score 765 (saved best, same source). Only register-allocation differences remain (153 rows, 417 insns). Earlier agent notes: diff starts at the sp98 loop_9 scan and the sp8F store into func_800795D8. Released by low-effort session after the no-improvement budget; the no-op patch was wasted and no new candidate was tested. Next experiment as in next_experiment.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797630685.612722,
-  "score_before": 805,
-  "score_after": 765,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
- },
- {
-  "function": "loadWonderViewerBackdropAssets",
-  "text": "Re-compiled saved C (765). try_local_repairs compare: loop_weight_scope wraps (variant 1 worse at 925; 2 and 3 unchanged at 765). Block-scoped register temp sp90b in the loop_15 do-block (compile_patch) scored 1202: it adds a stack/frame change (sw $ra, extra sp90b init in s0) so that approach is worse.\nNo improvement over saved best 765 (153 register-only rows, 417 insns). Block-scoped sp90 locals do not help; introducing a new local changes the frame.",
-  "by": "claude-haiku-5-5-4",
-  "created_at": 1797630726.025544,
-  "score_before": 765,
-  "score_after": 765,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
- },
- {
   "function": "updateControllerInputState",
   "text": "Best now 945 (revision 189e669e0bb9f1347962): changed the s32 store at +0x20 to (s32)(*(*(s32**)(...+0x1C))) (dropped the (u16) cast) since the target uses a full lw. Remaining diff: register cascade (t2/t4/t7/t5) and the lui $at,%hi(D_800CFE54); sw $zero placement after the D_800CFE5C byte store. Tried and worse: if/else split of the D_800CFE54 = 5/0 store (1090); earlier hoist of zero store (1780) and if/else (1725) predate the u16 fix. try_local_repairs on 189e669e0bb9f1347962 (declaration hoist, volatile D_8011F210, goto shared tail, else_into_default, loop backedge): best 945 equal, all others worse (947 to 5948).",
   "by": "claude-haiku-5-5-3",
@@ -30463,15 +30358,6 @@
   "score_before": 945,
   "score_after": 945,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:9af535eed6d1e95416dd630f522826e8acf0290af85f96cbc4a8aa88c2ec9801"
- },
- {
-  "function": "loadWonderViewerBackdropAssets",
-  "text": "Stalled at 765 (153 register-only rows, 417 insns, same instruction count). This session: recompiled saved C (no change); tried swapping the operand order in the loop_15 source-side address `(arg1 + sp78[sp9C]*0x18 + sp90)` to `(sp90 + arg1 + ...)`: worse (1645, shifted the sp9C/sp90 reloads and introduced a 'lw $t0,0x90($sp)' reorder). Discarded. Prior agents: loop_weight_scope variants, block-scoped sp90 locals (adds a frame change, 1202), declaration reorders: no gain.\nNext step: try hoisting `arg1 + D_8011FCFC*0xF0` into one local computed before the sp78 loads in the loop_15 body, so sp9C's first reload lands on the address add (target: lw $t4,0x9c($sp) then addu $t3,$sp,$t4 before the lui of D_8011FCFC).",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797631643.403234,
-  "score_before": 765,
-  "score_after": 765,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
  },
  {
   "function": "updateControllerInputState",
@@ -35253,15 +35139,6 @@
   "score_after": 26528
  },
  {
-  "function": "loadWonderViewerBackdropAssets",
-  "text": "Released by haiku-5-5-3 after bounded attempts. Saved best C (rev ee45ea1ccfde34f2210d) remains 765 (153 register-only rows, 417 insns, same count). Tried: recompile (no change); try_local_repairs loop_weight_scope x6 (925 once, rest 765, none better). Tried hoisting `base = arg1 + D_8011FCFC*0xF0` into a local before loop_15: WORSE (9490). The target reloads D_8011FCFC (lui/lw) inside the loop body per field, so do not hoist that address. Next step: keep the saved best; try a `(s32)D_8011FCFC` or `arg1 + D_8011FCFC*0xF0` ordering change only inside the loop_15 store expression (not as a hoisted local), and examine the sp9C reload position (target `lw $t4,0x9c($sp)` before `addu $t3,$sp,$t4`).",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797708285.410798,
-  "score_before": 765,
-  "score_after": 765,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
- },
- {
   "function": "drawScoreTable",
   "text": "Released by haiku-5-5-3. Saved best stays rev dcf172db1fb7e813bf63 (historical 214/267; the saved source keeps the `__repair_operand` temp and the `char sp48[0x48]` / `u8 *sp44` declarations). My one compile this session used a cleaned-up rewrite without those repair lines, scoring 597 (stack offsets off by 4: sp42/sp40 land at 0x46/0x44, sp48 at 0x4c). Do not use the cleaned rewrite as a base. Next step: start from the saved best, keep its declaration order, and change only the sp3C loop counter's position relative to sp40/sp42 to recover the 0x40/0x42 u16 slots.",
   "by": "claude-haiku-5-5-3",
@@ -35590,15 +35467,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:9af535eed6d1e95416dd630f522826e8acf0290af85f96cbc4a8aa88c2ec9801"
  },
  {
-  "function": "loadWonderViewerBackdropAssets",
-  "text": "Tried the handoff's hoist idea as a patch: adding an unused `u8 *dst;` local to the declarations. Result: score 2736 (93.4%), worse than saved best 765. The extra local shifts every stack slot by 4 (sp8F 0x8b vs 0x8f, sp94 0x90 vs 0x94), so the remaining diff is stack layout, not the loop body. Saved best 765 is unchanged. Next step: do not add locals to the declaration block. Keep the saved best's declarations and only change the loop_15 statements, and check the frame size against the target first.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797709227.056713,
-  "score_before": 765,
-  "score_after": 765,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
- },
- {
   "function": "drawScoreTable",
   "text": "Re-judged the saved best (214). Two reorderings of the locals: sp3C before sp48 (scores 597, sp42/sp40 shift to 0x92/0x90) and char sp48 first (scores 597, sp48 at 0x50, sp3C at 0x4c). Both are worse and shift the short/array slots together.\nNo improvement over the saved 214. The residual is the frame layout: target has sp3C at 0x3c, sp40/sp42 at 0x40/0x42, sp44 at 0x44, sp48 at 0x48; reorderings move the whole block.",
   "by": "claude-haiku-5-5-3",
@@ -35859,15 +35727,6 @@
   "score_before": 18584,
   "score_after": 18584,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7823f34b2553a6361718ea33432aa8971f7c11ad1879ee2db376de87aabdb2bb"
- },
- {
-  "function": "loadWonderViewerBackdropAssets",
-  "text": "Tried the handoff's hoist (base = arg1 + D_8011FCFC*0xF0 computed before loop_15): scored 9490, much worse than saved 765. The target recomputes the D_8011FCFC address per store (lui/lw of D_8011FCFC inside each statement) and reloads sp9C/sp90 from the stack, so hoisting the base is wrong. Next step: keep the saved 765 C and try reordering the statements within the sp9C loop_15 body rather than hoisting a shared base.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797710166.091636,
-  "score_before": 765,
-  "score_after": 765,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
  },
  {
   "function": "drawScoreTable",
@@ -36190,15 +36049,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:130bc6826010bdca9b637880881eec2f193a95e0c52d59366afd590a751d5d78"
  },
  {
-  "function": "loadWonderViewerBackdropAssets",
-  "text": "Best 750 (98.2%, revision 05694bd2657f9086f959), 150 register-only rows, 417 insns, stack matches. Diff starts at the first loop_15 body: target does `lw $t4,0x9c($sp); addu $t3,$sp,$t4` where candidate does `lw $t0,...; addu $t4,$sp,$t0`. Tried: compile of the current C (750, the saved best); try_local_repairs families scratch_role_reuse, parameter_carriers, dead_copy_source (no applicable untried repairs). Next step: hoist `arg1 + D_8011FCFC*0xF0` into a register-local computed before the sp78 loads in the loop_15 body, so the sp9C reload lands on the address add; or permute the declaration order of sp90/sp9C.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797715632.956592,
-  "score_before": 765,
-  "score_after": 750,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
- },
- {
   "function": "drawRotatingTileStrip",
   "text": "claude-haiku-5-5-3: Not matched. Best 119 (revision 9b59972a8e742c7f5cdc, original claim source with sp90/94/98 copies). Only stack-frame diff left: target frame 0xe0, candidate 0xe8; Mtx spA0 at 0xa0 (candidate 0xa8), sp60 at 0x60 (candidate 0x68); target's pointer temps at 0x40/0x3c..., candidate at 0x18..0x1c. Tried: dropping the sp90/94/98 copies (771, worse: they generate the 0x48/0x54 swc1/lwc1 rows); merging sp1C/sp20 (122, no help); hoisting block-scoped sp40 (no change). Stopping here because the remaining change is a frame-layout guess that the pointer-temp and float-copy edits did not move. Next step: find which 8-byte local group is surplus in the frame (e.g. wrap the pointer temps in a block inside the do-loop) while keeping the sp90 copies.",
   "by": "claude-haiku-5-5-3",
@@ -36206,23 +36056,6 @@
   "score_before": 119,
   "score_after": 119,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:130bc6826010bdca9b637880881eec2f193a95e0c52d59366afd590a751d5d78"
- },
- {
-  "function": "loadWonderViewerBackdropAssets",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-3: Released unworked to keep the session bounded. I did not compile this function; the handoff above (765 best, 50 local-repair trials) stands. Next step as already recorded: hoist `arg1 + D_8011FCFC*0xF0` into one local computed before the sp78 loads in the loop_15 body.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797716585.844257,
-  "score_before": 750,
-  "score_after": 750
- },
- {
-  "function": "loadWonderViewerBackdropAssets",
-  "text": "claude-haiku-5-5-3: Tried hoisting `arg1 + D_8011FCFC*0xF0` into a `register s32 dst` local at the top of the sp9C do-block in the loop_15 section. Result: 8682 (worse than saved 750). The hoist introduced an extra lui/lw of D_8011FCFC at the block head and reshuffled the register choices, so the hoist itself is the wrong shape. Saved best 750 stays the starting point. Diff is mostly register and order in the sp78/sp9C copy loops plus a stack-offset mismatch (target sw $ra at 0x1c and sw $s0 at 0x18). Next step: restore saved best and try a different shape, not the dst hoist: e.g. compute the D_8011FCFC*0xF0 term from a fresh `D_8011FCFC` read per store (as in the saved C) and vary only the declaration order of sp94/sp98/sp90.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797717556.071655,
-  "score_before": 750,
-  "score_after": 750,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
  },
  {
   "function": "transferPiDma",
@@ -39234,15 +39067,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:90ca756378490df7b595761b711ba7b01c6f04e8cd203d669d4ff9d069253257"
  },
  {
-  "function": "loadWonderViewerBackdropAssets",
-  "text": "Saved best 750 (98.2%) rechecked; 150 register rows remain, plus a missing `sw $t4,0x24($sp)` spill in the new candidate. Tried this session: (1) `register u8 tmp` for the source load before the destination store: 2022, adds frame changes. Avoid `register` locals in loop_15. (2) plain `s32 idx = sp78[sp9C];` in a block before the store: 850, still 100 worse, adds a spill. Next step: keep the saved 750 source and try reordering the two `sp78[sp9C]` loads in the loop_15 body (move the `sp78[sp9C]` read for the 0x1704 store after the 0x170E store) with no new locals.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797771591.419129,
-  "score_before": 750,
-  "score_after": 750,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
- },
- {
   "function": "drawScoreTable",
   "text": "My clean rewrite compiled to a stub (score 20235; it dropped the second `if (ARR != NULL)` loop body), so it is not a usable candidate. Saved best 214 stays. The target's frame puts sp48 at 0x48, sp40/sp42 at 0x40/0x42 and sp3C at 0x3c; my rewrite has sp48 at 0x4c and sp3C at 0x94, which means the locals are declared in a different order than the target. Next step: rebuild the full function (both branches) from the target assembly, keeping the declaration order sp3C, sp48, sp44, sp42, sp40, temp, and then compare the stack offsets before any register work.",
   "by": "claude-haiku-5-5-3",
@@ -40509,15 +40333,6 @@
   "score_after": 267
  },
  {
-  "function": "loadWonderViewerBackdropAssets",
-  "text": "Stalled at saved_best 750 (rev 05694bd2657f9086f959; 150 register rows, same 417 insns). Tried this session: (1) hoisting arg1+D_8011FCFC*0xF0 into a local sp84 before the first loop_15 store: with a declaration it shifted the stack layout (sp8F 0x8f->0x8b) and scored 4464. (2) Swapping declaration order of sp9C/sp98 moved the spill slots (0x9c<->0x98) and scored 820. try_local_repairs (scratch_role_reuse, parameter_carriers, dead_copy_source) had no applicable repairs. Next step: keep sp9C at 0x9c and sp98 at 0x98 as in the saved best, and instead change only the loop_15 index temp: compute `sp78[sp9C]` into a register-declared s32 inside the first loop_15 statement, to make the target's first `lw $t4,0x9c($sp)` precede the `lui D_8011FCFC`.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797777205.90921,
-  "score_before": 750,
-  "score_after": 750,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
- },
- {
   "function": "appendWonderSceneDisplayList",
   "text": "Not matched. Measured the saved stub (192 of 413 instructions, score 26838). The 0x128 frame and $f20-$f30 saves are not reproduced, and the stub has no control flow for the vertex loop. The M2C_MEMCPY_ALIGNED call is unresolved at link time; it needs a real name or address from the target relocation before any judgment is meaningful. Next step: resolve that address, then write the full control flow from get_assembly (the do/while over the 0x28-byte vertex records, the sp11C flag, and the 13 repeated colour/vertex emission blocks) before tuning registers.",
   "by": "claude-haiku-5-5-3",
@@ -40820,14 +40635,6 @@
   "created_at": 1797778102.927614,
   "score_before": 267,
   "score_after": 267
- },
- {
-  "function": "loadWonderViewerBackdropAssets",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (claude-haiku-5-5-3). Did not compile a new candidate this session; the saved best stays at 765 (revision 05694bd2657f9086f959). The residual is 153 register-only rows over 417 insns, in the loop_15 address chain (D_8011FCFC*0xF0 + arg1 + sp9C*0x18). Next step: hoist `arg1 + D_8011FCFC*0xF0` into one local computed before the sp78 loads in the loop_15 body, so the sp9C reload lands on the address add, as the previous handoff suggested. Not yet tested.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797778115.865014,
-  "score_before": 750,
-  "score_after": 750
  },
  {
   "function": "func_800864B4",
@@ -42664,15 +42471,6 @@
   "score_before": 363,
   "score_after": 363,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0b39e779accf9c40304e100b4617f054145f1ffbc31ed619cf63e239c0e9f790"
- },
- {
-  "function": "loadWonderViewerBackdropAssets",
-  "text": "Not matched. Saved best stays at 750 (earlier rev, see history). This session I tried hoisting `s32 base = arg1 + D_8011FCFC * 0xF0;` into the loop_15 do-block: 1915, worse. IDO recomputes the D_8011FCFC base per store, so a shared base local adds an extra lui/lw sequence and shifts the register rows. Next step: do not hoist; instead keep the per-statement address expressions and try permuting the order of the two stores at lines 68-71 against the target's sp9C reload order, starting from the saved best.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797881247.030794,
-  "score_before": 750,
-  "score_after": 750,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
  },
  {
   "function": "func_8003E68C",
@@ -44562,14 +44360,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0b39e779accf9c40304e100b4617f054145f1ffbc31ed619cf63e239c0e9f790"
  },
  {
-  "function": "loadWonderViewerBackdropAssets",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this session. Saved best rev 144388e15bcb648ca342 (score 765 per the earlier handoff, 153 register-only rows, 417 insns). Next step, untested: hoist `arg1 + D_8011FCFC*0xF0` into one local computed before the sp78 loads in the loop_15 body, so the first reload of sp9C lands on the address add. Second untested option: swap the two assignments in the second sp78[sp9C] loop, or declare sp90 as s32 only inside the loop_15 block.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797893294.347716,
-  "score_before": 750,
-  "score_after": 750
- },
- {
   "function": "func_8003E68C",
   "text": "Not matched. Recursive 7x5 board search; target is 429 insns, frame 0x68, $ra at 0x3c($sp), s0..s6 saved at 0x20..0x38, args a0..a3 spilled to 0x68..0x74. Saved m2c goto-web draft (26528) has the wrong frame and loop shape. A small prefix stub (arg2 check + 4-iteration sp+0x58 loop) scored 41107, so the prefix alone is far from the frame. Next step: rewrite as structured loops with locals declared so the frame reaches 0x68, starting from the saved draft's D_800C55B0/D_800E1F30 declarations, then tune registers.",
   "by": "claude-haiku-5-5-3",
@@ -44921,15 +44711,6 @@
   "score_before": 363,
   "score_after": 363,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0b39e779accf9c40304e100b4617f054145f1ffbc31ed619cf63e239c0e9f790"
- },
- {
-  "function": "loadWonderViewerBackdropAssets",
-  "text": "Not matched. Saved best remains rev 05694bd2657f9086f959 (score 750; the 765/955 entries are older). This session I tried the handoff's hoist: `s32 base = arg1 + D_8011FCFC * 0xF0;` declared inside the first sp90 loop block (rev f7652f9f194e34217d62) -> 3365, worse. The extra lui/lw of D_8011FCFC and the sll/subu chain are emitted before the loop, not inside it, so the hoist changes the scheduling in the wrong place. Diff rows are mostly register-only after that.\nNext step: keep the saved C and do not hoist the `D_8011FCFC * 0xF0` term; instead compare the lui/lw D_8011FCFC position against target rows [127]-[138] with last_diff(start=120) before editing.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797894659.046887,
-  "score_before": 750,
-  "score_after": 750,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
  },
  {
   "function": "func_8003E68C",
@@ -48988,5 +48769,224 @@
   "created_at": 1798005768.216383,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "loadWonderViewerBackdropAssets",
+  "text": "Best score 1145 (2 agents, ~66 compiles). All 417 instruction forms match; 229 differences are register-only. Frame 160 target/candidate, stack offsets identical. First diff: target `lb $t4,0x8f($sp)`/`lw $t3,0xa4($sp)` vs candidate `lb $t3,0x8f($sp)`/`lw $t5,0xa4($sp)` \u2014 a global register-coloring rotation, not a value/control bug. Tried and failed: declaration_order swaps (sp9C->sp98 gave 1267, worse); type changes u32 sp94/sp90->s32 and `D_800CF838<7`->`D_8011FCFC<7` all no-op; loop_weight, allocation_schedule_bridge, loop_goto_form repair families (prior agent) 0 improvements over 61 trials; changing sp8F to s32 gave 2330 (worse). The C likely needs a structural rewrite that changes IDO's variable reference order, not local tweaks.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795981050.1242108,
+  "score_before": 1145,
+  "score_after": 1145,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
+ },
+ {
+  "function": "loadWonderViewerBackdropAssets",
+  "text": "Best 955 (register-only, 191 rows). Local repairs (paired_integer_lifetimes, split_integer_lifetime) and declaration reorder gave no improvement this session (3 compiles without improvement). Next step: try changing counter signedness (s32 vs u32 for sp9C/sp98) or the order in which sp78/sp28 are first written in the first loop.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797301733.992168,
+  "score_before": 955,
+  "score_after": 955,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
+ },
+ {
+  "function": "loadWonderViewerBackdropAssets",
+  "text": "Still best 955 (saved candidate 144388e15bcb648ca342, register-only, 191 rows). Tried this session: (1) try_local_repairs families pointer_integer_phase_union, paired_integer_lifetimes, split_integer_lifetime: 959, 962, 955 (no gain). (2) Moving `s8 sp8F;` above `u32 sp94/sp90` in declarations: 996, worse. It shifts the stack layout (sp8F moves to 0x97, sp94 to 0x90) and gives 11 stack-offset diffs. Declaration order changes the stack slots, so do not reorder declarations again without also fixing the slots. Next step: keep the saved declaration order and split the D_8011FCF4 argument into a temporary before the func_80079650 call, or test an s32 type on sp98 only.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797328422.707077,
+  "score_before": 955,
+  "score_after": 955,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
+ },
+ {
+  "function": "loadWonderViewerBackdropAssets",
+  "text": "Not matched. Best saved 955 (rev 144388e15bcb648ca342, register-only). This session: making sp98 u32 (with sp94/sp90 u32) gave 1155 (first diff `sltiu` where target has `slti`), so sp98 must stay s32; sp94 and sp90 stay unsigned for the sltu compares. Earlier local repairs (pointer_integer_phase_union, paired_integer_lifetimes, split_integer_lifetime) gave 955-962; moving sp8F shifts the stack layout (worse). Why I stopped: remaining diff is a register-allocation pattern across the three loops, and the saved C has had many passes with no gain. Next step: restore saved best, keep sp98 s32, and try reordering the sp78/sp28 init stores before touching register lifetimes.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797340659.152297,
+  "score_before": 955,
+  "score_after": 955,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
+ },
+ {
+  "function": "loadWonderViewerBackdropAssets",
+  "text": "Still 955 (rev 144388e15bcb648ca342, 191 register-only rows, 417 insns). Re-compiled the saved C once: no change. Diff starts at a `lb $t4,0x8f($sp)` / `lw $t3,0xa4($sp)` pair around the sp8F store into func_800795D8, and the temporary register assignment for `sp*0x18` then shifts through the rest. Earlier attempts (per prior notes): sp98 as u32 gives 1155 (sltiu vs slti), moving sp8F in declarations gives 996, local repairs 955-962.\nNext step: try swapping the order of the two assignments in the second `sp78[sp9C]` loop (line 62 vs 66) or declare sp90 as s32 in only the loop_15 block, not in the outer declarations.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797417286.12764,
+  "score_before": 955,
+  "score_after": 955,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
+ },
+ {
+  "function": "loadWonderViewerBackdropAssets",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; this session made no new compile. Saved best 955 (rev 144388e15bcb648ca342) is register-only over 417 insns. Prior notes: making sp98 u32 gives 1155 (target uses slti there, so sp98 stays s32); sp94/sp90 unsigned for the sltu compares. Next step: in the second sp78 loop, test the order of the two assignments (lines around 62/66), or declare sp90 as s32 only inside the loop_15 block instead of in the outer declarations.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797418386.278985,
+  "score_before": 955,
+  "score_after": 955
+ },
+ {
+  "function": "loadWonderViewerBackdropAssets",
+  "text": "Still 955 (rev 144388e15bcb648ca342, 191 register rows, 417 insns). This session: recompiled the saved C (no change); try_local_repairs loop_weight_scope variants 2-6 scored 955 (no gain), variant 1 worse (1115). Target's first difference is at the sp8F/func_800795D8 call: target loads `lb $t4,0x8f` and `lw $t3,0xa4` where we load t3/t5, so the sp9C/sp90 lifetimes are swapped across the whole second half. Untested next step: declare sp9C and sp90 in the opposite order, or move `sp9C = 0;` before the func_800795D8 call. Reason for release now: the cheap register-lifetime repairs are exhausted, and the remaining change is a structural reorder that needs a fresh pass.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797419360.746077,
+  "score_before": 955,
+  "score_after": 955,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
+ },
+ {
+  "function": "loadWonderViewerBackdropAssets",
+  "text": "(claude-haiku-5-5-4) Best candidate ed6c51b53b1abbad33c0 scores 805 (was 860 at 8489f4430d17). Win: writing the func_800795D8 call's address as `arg1 + 0x1704 + (sp8F * 0x18)` (constant first) instead of `arg1 + (sp8F * 0x18) + 0x1704`. 161 register-only rows remain, 417 insns, no stack/operand diffs. try_local_repairs loop_weight_scope variants 1-6 on this revision: none better (1 worse at 965). Remaining diff: sp9C/sp98/sp90 lifetimes are permuted (target uses t0 for sp9C at line 43, t9 for sp98 at the sp28 compare). Next step: try swapping the order of the two sp9C-loop bodies or declaring sp98 after sp90 in the declaration list, with compile_patch on ed6c51b53b1abbad33c0.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797567815.3566122,
+  "score_before": 955,
+  "score_after": 805,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
+ },
+ {
+  "function": "loadWonderViewerBackdropAssets",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still 805 on rev ed6c51b53b1abbad33c0 (161 register-only rows, 417 insns, no stack/operand diffs). try_local_repairs with 6 loop_weight_scope variants: none better (variant 2 worse at 965). Diff starts at target `lw $t0,0x9c($sp)` vs cand `lw $t9`, and `lw $t9,0x98($sp)` vs `lw $t0` in the sp98 loop_9 scan. Next step: the inner loop_9 scan's temporaries (sp98/sp94) are the register-carriers; try declaring sp98 as u32 or a `register` s32 local for the scan only.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797567855.599753,
+  "score_before": 805,
+  "score_after": 805
+ },
+ {
+  "function": "loadWonderViewerBackdropAssets",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low-effort agent). Saved best 805 (rev ed6c51b53b1abbad33c0) is unchanged. Prior handoffs: diff starts at the sp98 loop_9 scan (lw $t0,0x9c($sp) vs lw $t9) and the sp8F store into func_800795D8. Untested next step: move the sp94/sp98 loop_9 scan into its own block with sp98 declared s32 only inside that block.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797568734.069199,
+  "score_before": 805,
+  "score_after": 805
+ },
+ {
+  "function": "loadWonderViewerBackdropAssets",
+  "text": "Score 765 (saved best, same source). Only register-allocation differences remain (153 rows, 417 insns). Earlier agent notes: diff starts at the sp98 loop_9 scan and the sp8F store into func_800795D8. Released by low-effort session after the no-improvement budget; the no-op patch was wasted and no new candidate was tested. Next experiment as in next_experiment.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797630685.612722,
+  "score_before": 805,
+  "score_after": 765,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
+ },
+ {
+  "function": "loadWonderViewerBackdropAssets",
+  "text": "Re-compiled saved C (765). try_local_repairs compare: loop_weight_scope wraps (variant 1 worse at 925; 2 and 3 unchanged at 765). Block-scoped register temp sp90b in the loop_15 do-block (compile_patch) scored 1202: it adds a stack/frame change (sw $ra, extra sp90b init in s0) so that approach is worse.\nNo improvement over saved best 765 (153 register-only rows, 417 insns). Block-scoped sp90 locals do not help; introducing a new local changes the frame.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797630726.025544,
+  "score_before": 765,
+  "score_after": 765,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
+ },
+ {
+  "function": "loadWonderViewerBackdropAssets",
+  "text": "Stalled at 765 (153 register-only rows, 417 insns, same instruction count). This session: recompiled saved C (no change); tried swapping the operand order in the loop_15 source-side address `(arg1 + sp78[sp9C]*0x18 + sp90)` to `(sp90 + arg1 + ...)`: worse (1645, shifted the sp9C/sp90 reloads and introduced a 'lw $t0,0x90($sp)' reorder). Discarded. Prior agents: loop_weight_scope variants, block-scoped sp90 locals (adds a frame change, 1202), declaration reorders: no gain.\nNext step: try hoisting `arg1 + D_8011FCFC*0xF0` into one local computed before the sp78 loads in the loop_15 body, so sp9C's first reload lands on the address add (target: lw $t4,0x9c($sp) then addu $t3,$sp,$t4 before the lui of D_8011FCFC).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797631643.403234,
+  "score_before": 765,
+  "score_after": 765,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
+ },
+ {
+  "function": "loadWonderViewerBackdropAssets",
+  "text": "Released by haiku-5-5-3 after bounded attempts. Saved best C (rev ee45ea1ccfde34f2210d) remains 765 (153 register-only rows, 417 insns, same count). Tried: recompile (no change); try_local_repairs loop_weight_scope x6 (925 once, rest 765, none better). Tried hoisting `base = arg1 + D_8011FCFC*0xF0` into a local before loop_15: WORSE (9490). The target reloads D_8011FCFC (lui/lw) inside the loop body per field, so do not hoist that address. Next step: keep the saved best; try a `(s32)D_8011FCFC` or `arg1 + D_8011FCFC*0xF0` ordering change only inside the loop_15 store expression (not as a hoisted local), and examine the sp9C reload position (target `lw $t4,0x9c($sp)` before `addu $t3,$sp,$t4`).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797708285.410798,
+  "score_before": 765,
+  "score_after": 765,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
+ },
+ {
+  "function": "loadWonderViewerBackdropAssets",
+  "text": "Tried the handoff's hoist idea as a patch: adding an unused `u8 *dst;` local to the declarations. Result: score 2736 (93.4%), worse than saved best 765. The extra local shifts every stack slot by 4 (sp8F 0x8b vs 0x8f, sp94 0x90 vs 0x94), so the remaining diff is stack layout, not the loop body. Saved best 765 is unchanged. Next step: do not add locals to the declaration block. Keep the saved best's declarations and only change the loop_15 statements, and check the frame size against the target first.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797709227.056713,
+  "score_before": 765,
+  "score_after": 765,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
+ },
+ {
+  "function": "loadWonderViewerBackdropAssets",
+  "text": "Tried the handoff's hoist (base = arg1 + D_8011FCFC*0xF0 computed before loop_15): scored 9490, much worse than saved 765. The target recomputes the D_8011FCFC address per store (lui/lw of D_8011FCFC inside each statement) and reloads sp9C/sp90 from the stack, so hoisting the base is wrong. Next step: keep the saved 765 C and try reordering the statements within the sp9C loop_15 body rather than hoisting a shared base.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797710166.091636,
+  "score_before": 765,
+  "score_after": 765,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
+ },
+ {
+  "function": "loadWonderViewerBackdropAssets",
+  "text": "Best 750 (98.2%, revision 05694bd2657f9086f959), 150 register-only rows, 417 insns, stack matches. Diff starts at the first loop_15 body: target does `lw $t4,0x9c($sp); addu $t3,$sp,$t4` where candidate does `lw $t0,...; addu $t4,$sp,$t0`. Tried: compile of the current C (750, the saved best); try_local_repairs families scratch_role_reuse, parameter_carriers, dead_copy_source (no applicable untried repairs). Next step: hoist `arg1 + D_8011FCFC*0xF0` into a register-local computed before the sp78 loads in the loop_15 body, so the sp9C reload lands on the address add; or permute the declaration order of sp90/sp9C.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797715632.956592,
+  "score_before": 765,
+  "score_after": 750,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
+ },
+ {
+  "function": "loadWonderViewerBackdropAssets",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-3: Released unworked to keep the session bounded. I did not compile this function; the handoff above (765 best, 50 local-repair trials) stands. Next step as already recorded: hoist `arg1 + D_8011FCFC*0xF0` into one local computed before the sp78 loads in the loop_15 body.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797716585.844257,
+  "score_before": 750,
+  "score_after": 750
+ },
+ {
+  "function": "loadWonderViewerBackdropAssets",
+  "text": "claude-haiku-5-5-3: Tried hoisting `arg1 + D_8011FCFC*0xF0` into a `register s32 dst` local at the top of the sp9C do-block in the loop_15 section. Result: 8682 (worse than saved 750). The hoist introduced an extra lui/lw of D_8011FCFC at the block head and reshuffled the register choices, so the hoist itself is the wrong shape. Saved best 750 stays the starting point. Diff is mostly register and order in the sp78/sp9C copy loops plus a stack-offset mismatch (target sw $ra at 0x1c and sw $s0 at 0x18). Next step: restore saved best and try a different shape, not the dst hoist: e.g. compute the D_8011FCFC*0xF0 term from a fresh `D_8011FCFC` read per store (as in the saved C) and vary only the declaration order of sp94/sp98/sp90.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797717556.071655,
+  "score_before": 750,
+  "score_after": 750,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
+ },
+ {
+  "function": "loadWonderViewerBackdropAssets",
+  "text": "Saved best 750 (98.2%) rechecked; 150 register rows remain, plus a missing `sw $t4,0x24($sp)` spill in the new candidate. Tried this session: (1) `register u8 tmp` for the source load before the destination store: 2022, adds frame changes. Avoid `register` locals in loop_15. (2) plain `s32 idx = sp78[sp9C];` in a block before the store: 850, still 100 worse, adds a spill. Next step: keep the saved 750 source and try reordering the two `sp78[sp9C]` loads in the loop_15 body (move the `sp78[sp9C]` read for the 0x1704 store after the 0x170E store) with no new locals.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797771591.419129,
+  "score_before": 750,
+  "score_after": 750,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
+ },
+ {
+  "function": "loadWonderViewerBackdropAssets",
+  "text": "Stalled at saved_best 750 (rev 05694bd2657f9086f959; 150 register rows, same 417 insns). Tried this session: (1) hoisting arg1+D_8011FCFC*0xF0 into a local sp84 before the first loop_15 store: with a declaration it shifted the stack layout (sp8F 0x8f->0x8b) and scored 4464. (2) Swapping declaration order of sp9C/sp98 moved the spill slots (0x9c<->0x98) and scored 820. try_local_repairs (scratch_role_reuse, parameter_carriers, dead_copy_source) had no applicable repairs. Next step: keep sp9C at 0x9c and sp98 at 0x98 as in the saved best, and instead change only the loop_15 index temp: compute `sp78[sp9C]` into a register-declared s32 inside the first loop_15 statement, to make the target's first `lw $t4,0x9c($sp)` precede the `lui D_8011FCFC`.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797777205.90921,
+  "score_before": 750,
+  "score_after": 750,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
+ },
+ {
+  "function": "loadWonderViewerBackdropAssets",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (claude-haiku-5-5-3). Did not compile a new candidate this session; the saved best stays at 765 (revision 05694bd2657f9086f959). The residual is 153 register-only rows over 417 insns, in the loop_15 address chain (D_8011FCFC*0xF0 + arg1 + sp9C*0x18). Next step: hoist `arg1 + D_8011FCFC*0xF0` into one local computed before the sp78 loads in the loop_15 body, so the sp9C reload lands on the address add, as the previous handoff suggested. Not yet tested.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797778115.865014,
+  "score_before": 750,
+  "score_after": 750
+ },
+ {
+  "function": "loadWonderViewerBackdropAssets",
+  "text": "Not matched. Saved best stays at 750 (earlier rev, see history). This session I tried hoisting `s32 base = arg1 + D_8011FCFC * 0xF0;` into the loop_15 do-block: 1915, worse. IDO recomputes the D_8011FCFC base per store, so a shared base local adds an extra lui/lw sequence and shifts the register rows. Next step: do not hoist; instead keep the per-statement address expressions and try permuting the order of the two stores at lines 68-71 against the target's sp9C reload order, starting from the saved best.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797881247.030794,
+  "score_before": 750,
+  "score_after": 750,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
+ },
+ {
+  "function": "loadWonderViewerBackdropAssets",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this session. Saved best rev 144388e15bcb648ca342 (score 765 per the earlier handoff, 153 register-only rows, 417 insns). Next step, untested: hoist `arg1 + D_8011FCFC*0xF0` into one local computed before the sp78 loads in the loop_15 body, so the first reload of sp9C lands on the address add. Second untested option: swap the two assignments in the second sp78[sp9C] loop, or declare sp90 as s32 only inside the loop_15 block.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797893294.347716,
+  "score_before": 750,
+  "score_after": 750
+ },
+ {
+  "function": "loadWonderViewerBackdropAssets",
+  "text": "Not matched. Saved best remains rev 05694bd2657f9086f959 (score 750; the 765/955 entries are older). This session I tried the handoff's hoist: `s32 base = arg1 + D_8011FCFC * 0xF0;` declared inside the first sp90 loop block (rev f7652f9f194e34217d62) -> 3365, worse. The extra lui/lw of D_8011FCFC and the sll/subu chain are emitted before the loop, not inside it, so the hoist changes the scheduling in the wrong place. Diff rows are mostly register-only after that.\nNext step: keep the saved C and do not hoist the `D_8011FCFC * 0xF0` term; instead compare the lui/lw D_8011FCFC position against target rows [127]-[138] with last_diff(start=120) before editing.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797894659.046887,
+  "score_before": 750,
+  "score_after": 750,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
  }
 ]
