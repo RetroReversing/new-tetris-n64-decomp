@@ -1,7 +1,7 @@
 s32 decrementTrailTimer(s32, void *);
 s32 isWonderPiece(u8);
 s32 removePieceTrailNode(void *);
-s32 func_8006D998(void *);
+s32 markPieceTrailRing(void *);
 s32 clearBoardCellIfOccupied(s8, s8);
 extern s32 gWonderPieceState;
 /**
@@ -20,7 +20,7 @@ void resetPieceTrail(u8 *pieceTrail)
     decrementTrailTimer(addr, pieceTrail + 8);
     pieceTrail[3] = 0xFF;
   }
-  func_8006D998(pieceTrail);
+  markPieceTrailRing(pieceTrail);
   removePieceTrailNode(pieceTrail);
   b1 = *((s8 *) (pieceTrail + 9));
   b2 = *((s8 *) (pieceTrail + 0xA));
