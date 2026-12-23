@@ -3456,22 +3456,6 @@
   "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:9d1381979d6e72bda9dca4d78b485bd5db7b0d3757bc5a7e01ef7fab154c07d6"
  },
  {
-  "function": "waitForAssetTransfers",
-  "text": "Compiler detection: func_8004A34C's saved C scores 10 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, 130 under its own settings. Evidence: 7 of 8 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
-  "by": "restored",
-  "created_at": 1795795957.8011441,
-  "score_before": 130,
-  "score_after": 10
- },
- {
-  "function": "waitForAssetTransfers",
-  "text": "Profile probe: this saved C scores 10 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (7 of its 8 nearest matched neighbours were built with it), 130 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795795958.9539719,
-  "score_before": 130,
-  "score_after": 10
- },
- {
   "function": "seedVersusMenuRandomValue",
   "text": "Under ido-5.3 -O2, C that is instruction-identical except 6 register rows has been found (score 30): `u64 osGetTime(void); extern volatile u32 D_80129340; extern f32 D_80129358; void func_800A3550(void){u32 t=(u32)osGetTime(); D_80129340=t; D_80129358=(f32)(t/100001U);}`. `volatile` on D_80129340 is essential: without it IDO emits direct `lui $at + sw %lo($at)` (score 525). Target uses `lui $a0, %hi(D_80129340); addiu $a0,$a0,%lo; sw $v1,($a0)` and quotient in $t8; ours uses $t6 for the address and $t7 for the quotient. -O1 always spills $v1 and grows the frame to 0x20, so target is -O2. osGetTime returns u64; on big-endian O32 $v1 is the LOW word, so `(u32)osGetTime()` is $v1. Never use `extern u8` for D_80129340.",
   "by": "opencode-hy4-flash-free-1",
@@ -48971,5 +48955,21 @@
   "score_before": 520,
   "score_after": 520,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:96d0b349dfc4208070b7f849e24d91a86fd4baa3616d3b89f831ae4ace1ddb1c:86c33676306eae263c7b46b20e4720ecce3115e77c82f5c709dd29c79725d880"
+ },
+ {
+  "function": "waitForAssetTransfers",
+  "text": "Compiler detection: func_8004A34C's saved C scores 10 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, 130 under its own settings. Evidence: 7 of 8 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "restored",
+  "created_at": 1795795957.8011441,
+  "score_before": 130,
+  "score_after": 10
+ },
+ {
+  "function": "waitForAssetTransfers",
+  "text": "Profile probe: this saved C scores 10 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (7 of its 8 nearest matched neighbours were built with it), 130 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795795958.9539719,
+  "score_before": 130,
+  "score_after": 10
  }
 ]
