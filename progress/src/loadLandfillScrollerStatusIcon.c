@@ -21,7 +21,7 @@ M2C_UNK loadWonderImage(M2C_UNK *, s32, M2C_UNK);     /* extern */
 s32 getWonderImageLoadSize(M2C_UNK *, M2C_UNK);              /* extern */
 s32 allocateScrollerAssetBuffer(s32);                             /* extern */
 extern M2C_UNK gWonderImageAsset;
-extern s32 gStatusIconImage;
+extern s32 gStatusIconImageBuffer;
 
 /**
  * Waits for pending asset transfers, allocates a buffer sized for the status icon image, and loads
@@ -29,6 +29,6 @@ extern s32 gStatusIconImage;
  */
 void loadLandfillScrollerStatusIcon(void) {
     waitForAssetTransfers();
-    gStatusIconImage = allocateScrollerAssetBuffer(getWonderImageLoadSize(&gWonderImageAsset, 0x50));
-    loadWonderImage(&gWonderImageAsset, gStatusIconImage, 0x50);
+    gStatusIconImageBuffer = allocateScrollerAssetBuffer(getWonderImageLoadSize(&gWonderImageAsset, 0x50));
+    loadWonderImage(&gWonderImageAsset, gStatusIconImageBuffer, 0x50);
 }

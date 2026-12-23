@@ -16,8 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK freeHeapBlock(s32);                         /* extern */
+M2C_UNK allocateScrollerAssetBuffer(s32);                         /* extern */
 
-void func_80080F30(s32 arg0) {
-    freeHeapBlock(arg0);
+/**
+ * Requests the scroller asset buffer for the given asset index.
+ */
+void prepareScrollerAssetBuffer(s32 assetIndex) {
+    allocateScrollerAssetBuffer(assetIndex);
 }

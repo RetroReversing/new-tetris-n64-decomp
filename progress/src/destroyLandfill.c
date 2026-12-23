@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 reportAssertionFailure(s32 *, s32 *, s32); /* extern */
 s32 destroyLandfillEntries(void *);                      /* extern */
-s32 func_80073BA4();                            /* extern */
+s32 freeStatusIconImage();                            /* extern */
 s32 func_800744C0(void *);                      /* extern */
 s32 freeHeapBlock(s32);                         /* extern */
 
@@ -30,16 +30,16 @@ void destroyLandfill(u8 *landfill) {
     switch (((*(u8 *)((s8 *)landfill + 5)))) {
         case 0:
             destroyLandfillEntries(landfill + 8);
-            func_80073BA4();
+            freeStatusIconImage();
             break;
         case 1:
             destroyLandfillEntries(landfill + 8);
-            func_80073BA4();
+            freeStatusIconImage();
             func_800744C0(landfill + 0x30);
             break;
         case 2:
             destroyLandfillEntries(landfill + 8);
-            func_80073BA4();
+            freeStatusIconImage();
             break;
         default:
             reportAssertionFailure("Invalid Landfill type", "landfill.c", 0x133);

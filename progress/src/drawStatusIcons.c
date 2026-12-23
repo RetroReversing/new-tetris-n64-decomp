@@ -9,7 +9,7 @@ extern u8 D_800D05F1[];
 extern u8 D_800D05F2[];
 extern u8 D_800D05FC[];
 extern u8 *gDisplayListHead;
-extern s32 gStatusIconImage;
+extern s32 gStatusIconImageBuffer;
 extern void func_80057460(void **, s32, s32, s32, s32, s32, s32, s32, s32);
 
 /**
@@ -31,7 +31,7 @@ void drawStatusIcons(u8 *playerState) {
             gDisplayListHead += 8;
             *(s32 *)displayListCommand = 0xE7000000;
             *(s32 *)(displayListCommand + 4) = 0;
-            func_80057460(&gDisplayListHead, gStatusIconImage, 0,
+            func_80057460(&gDisplayListHead, gStatusIconImageBuffer, 0,
                 D_800D05E0[playerIndex].unk0 + iconX,
                 D_800D05E0[playerIndex].unk2 + iconY,
                 D_800D05FC[0], D_800D05FC[1], D_800D05FC[2], 0xFF);
@@ -43,7 +43,7 @@ void drawStatusIcons(u8 *playerState) {
         gDisplayListHead += 8;
         *(s32 *)activeDisplayListCommand = 0xE7000000;
         *(s32 *)(activeDisplayListCommand + 4) = 0;
-        func_80057460(&gDisplayListHead, gStatusIconImage, 0,
+        func_80057460(&gDisplayListHead, gStatusIconImageBuffer, 0,
             D_800D05E0[activeIconType].unk0 + iconX,
             D_800D05E0[activeIconType].unk2 + iconY,
             playerIndicatorVertexColors[activeIconType * 3], D_800D05F1[activeIconType * 3], D_800D05F2[activeIconType * 3], 0xFF);

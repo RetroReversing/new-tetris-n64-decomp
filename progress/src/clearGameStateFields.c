@@ -16,9 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK freeHeapBlock(s32);                         /* extern */
-extern s32 gStatusIconImage;
+M2C_UNK resetGameStateFields(s32);                         /* extern */
 
-void func_80073BA4(void) {
-    freeHeapBlock(gStatusIconImage);
+/**
+ * Passes the game-state record to resetGameStateFields, which clears three fields used by the game.
+ * This wrapper preserves the caller-facing entry point.
+ */
+void clearGameStateFields(s32 gameState) {
+    resetGameStateFields(gameState);
 }
