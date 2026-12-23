@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8006A708(void *);
+void advanceWonderPieceCountdown(void *);
 void func_8006A9BC(void *);
 M2C_UNK findNextClearingRow(u8 *);
 M2C_UNK createBoardMultisquares(u8 *);
@@ -29,7 +29,7 @@ u8 updateWonderPieceTransition(void) {
     register u8 *wonderState = gWonderPieceState;
     switch (wonderState[0]) {
         case 1: findNextClearingRow(wonderState); break;
-        case 2: func_8006A708(wonderState); break;
+        case 2: advanceWonderPieceCountdown(wonderState); break;
         case 3: createBoardMultisquares(wonderState); break;
         case 4: func_8006A9BC(wonderState); break;
     }
