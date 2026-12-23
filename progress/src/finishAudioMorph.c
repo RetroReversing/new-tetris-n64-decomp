@@ -1,10 +1,14 @@
-s32 func_800A2F50(s32, void *);
-void finishAudioMorph(u8 *arg0)
+s32 compareAudioMorphText(s32, void *);
+/**
+ * Compares the audio morph's source and destination text, then clears its active handle when the morph
+ * is complete.
+ */
+void finishAudioMorph(u8 *audioState)
 {
-  register s32 result;
-  result = func_800A2F50(*((s32 *) (((s8 *) arg0) + 0x130)), arg0 + 0x24);
-  if (result == 0)
+  register s32 comparisonResult;
+  comparisonResult = compareAudioMorphText(*((s32 *) (((s8 *) audioState) + 0x130)), audioState + 0x24);
+  if (comparisonResult == 0)
   {
-    *((s32 *) (((s8 *) arg0) + 0x130)) = 0;
+    *((s32 *) (((s8 *) audioState) + 0x130)) = 0;
   }
 }
