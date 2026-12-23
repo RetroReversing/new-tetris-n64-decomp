@@ -1,6 +1,6 @@
 typedef s32 M2C_UNK;
 extern void initializeHallOfFameAnimation(s8);
-extern s32 func_8004624C(s8);
+extern s32 getLastHallOfFameEntry(s8);
 extern M2C_UNK releaseHallOfFamePageHandle(void *);
 extern void waitForAssetTransfers(void);
 extern void resetPauseMenuState(u8 *);
@@ -60,7 +60,7 @@ void finishMenuSelection(void) {
         if ((s32)selectedMenuIndex < gWonderViewerAssets) {
             {
                 register s8 var_s3;
-                var_s3 = (s8)func_8004624C((s8)selectedMenuIndex);
+                var_s3 = (s8)getLastHallOfFameEntry((s8)selectedMenuIndex);
                 initializeHallOfFameAnimation(var_s3);
             }
         } else if (selectedMenuIndex == gWonderViewerAssets) {

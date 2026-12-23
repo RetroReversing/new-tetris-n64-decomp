@@ -19,6 +19,10 @@ extern f32 m2c_fbits;
 M2C_UNK freeHeapBlock(s32);                         /* extern */
 extern s32 aiScrollerAssetBuffer;
 
+/**
+ * Frees the AI scroller's asset buffer when one is allocated, then clears the stored pointer. This
+ * cleanup is called during AI placement data deinitialization.
+ */
 void freeAiScrollerAssetBuffer(void) {
     if (aiScrollerAssetBuffer != 0) {
         freeHeapBlock(aiScrollerAssetBuffer);

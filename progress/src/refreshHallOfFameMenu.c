@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8004624C(s8); /* matched callee */
+s32 getLastHallOfFameEntry(s8); /* matched callee */
 void startLogoFadeOut(f32); /* matched callee */
 M2C_UNK initializeHallOfFameEntries(void *);                      /* extern */
 M2C_UNK loadHallOfFamePageAssets(void *);                      /* extern */
@@ -39,7 +39,7 @@ void refreshHallOfFameMenu(void *menuState) {
         initializeHallOfFameEntries(menuState);
         D_800CF834 = D_800CF830;
     } else if (D_800CF83C != gWonderViewerAssets) {
-        M2C_FIELD(menuState, s8 *, 1) = func_8004624C(gWonderViewerAssets - 1);
+        M2C_FIELD(menuState, s8 *, 1) = getLastHallOfFameEntry(gWonderViewerAssets - 1);
         loadHallOfFamePageAssets(menuState);
         D_800CF83C = gWonderViewerAssets;
         startLogoFadeOut(90.0f);

@@ -1,4 +1,4 @@
-s32 func_8006073C(void *, s8, s8);
+s32 setPieceBoundsFromExtents(void *, s8, s8);
 
 struct __rows_arg0_2 { char pad[0x14]; struct { char p0[0x1]; s8 m1; } e[1]; };
 struct __rows_arg0_3 { char pad[0x16]; struct { s8 m2; char p1[0x1]; } e[1]; };
@@ -11,7 +11,7 @@ void expandPieceBounds(u8 *pieceOffsets, void *bounds) {
     register s32 columnOffset;
     register s8 rowOffset;
 
-    func_8006073C(bounds, *(s8 *)(pieceOffsets + 0x15), *(s8 *)(pieceOffsets + 0x16));
+    setPieceBoundsFromExtents(bounds, *(s8 *)(pieceOffsets + 0x15), *(s8 *)(pieceOffsets + 0x16));
     for (blockIndex = 1; blockIndex < 4; blockIndex++) {
         columnOffset = (((struct __rows_arg0_2 *)pieceOffsets)->e[blockIndex].m1);
         rowOffset = ((struct __rows_arg0_3 *)pieceOffsets)->e[blockIndex].m2;
