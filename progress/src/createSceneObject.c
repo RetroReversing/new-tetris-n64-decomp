@@ -20,7 +20,7 @@ typedef struct {
     s32 f11c;
 } SObj;
 void *allocateScrollerAssetBuffer(s32);
-void *func_800B303C(void);
+void *getRadialAlphaTexture(void);
 extern f32 defaultSceneObjectAlpha;
 
 /**
@@ -45,7 +45,7 @@ void *createSceneObject(s32 partCount, void *imageArg) {
     sceneObject->partsCur = (SPart *) (sceneObject + 1);
     sceneObject->f11c = 0;
     if (imageArg == NULL) {
-        sceneObject->image = func_800B303C();
+        sceneObject->image = getRadialAlphaTexture();
     } else {
         sceneObject->image = imageArg;
     }

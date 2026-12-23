@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798004239.800915,
- "revision": 14483,
+ "saved_at": 1798004257.635304,
+ "revision": 14488,
  "title": "NEW TETRIS",
  "platform": "n64",
  "game": {
@@ -639,7 +639,7 @@
   },
   "496316:2148216892": {
    "vram": 2148216892,
-   "function": "func_800B303C",
+   "function": "getRadialAlphaTexture",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -3104,7 +3104,7 @@
   },
   "472444:2148193020": {
    "vram": 2148193020,
-   "function": "func_800AD2FC",
+   "function": "appendWonderSceneDisplayList",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -3161,7 +3161,7 @@
   },
   "474096:2148194672": {
    "vram": 2148194672,
-   "function": "func_800AD970",
+   "function": "appendWonderSceneMatrixCommand",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -4110,21 +4110,6 @@
     "-Xcpluscomm",
     "-Wab,-r4300_mul"
    ]
-  },
-  "247452:2147968028": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O1",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "setSpriteQuadVertexOffsets",
-   "vram": 2147968028
   }
  },
  "instructions": "",
@@ -10634,7 +10619,7 @@
   "updateModelAnimation": {
    "vram": 2148168268,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_800A7288": {
    "vram": 2148168328,
@@ -11034,7 +11019,7 @@
   "setMenuSelectionCount": {
    "vram": 2148191504,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "updatePlayerAnimationPosition": {
    "vram": 2148191564,
@@ -11071,17 +11056,15 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
   },
-  "func_800AD2FC": {
+  "appendWonderSceneDisplayList": {
    "vram": 2148193020,
    "matched_by": "manual-e32f8428a3e141ca",
-   "readable": false,
-   "build": "src/main/func_800AD2FC.c"
+   "readable": false
   },
-  "func_800AD970": {
+  "appendWonderSceneMatrixCommand": {
    "vram": 2148194672,
    "matched_by": "manual-fd53bfd2bef549de",
-   "readable": false,
-   "build": "src/main/func_800AD970.c"
+   "readable": true
   },
   "emitMatrixTransform": {
    "vram": 2148194732,
@@ -11426,11 +11409,10 @@
    "matched_by": "manual-783924c2493d40e0",
    "readable": true
   },
-  "func_800B303C": {
+  "getRadialAlphaTexture": {
    "vram": 2148216892,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800B303C.c"
+   "readable": true
   },
   "osCreateMesgQueue": {
    "vram": 2148216960,
@@ -12260,8 +12242,8 @@
   "createSceneObject": "local_source_12884903140",
   "appendAnimationKeyframe": "local_source_12884903142",
   "updateParticleEmitter": "local_source_12884903143",
-  "func_800AD2FC": "local_source_12884903144",
-  "func_800AD970": "local_source_12884903145",
+  "appendWonderSceneDisplayList": "local_source_12884903144",
+  "appendWonderSceneMatrixCommand": "local_source_12884903145",
   "drawFullscreenTiledImage": "local_source_12884903155",
   "drawBackdropTiles": "local_source_12884903157",
   "buildBackdropViewMatrix": "local_source_12884903161",
@@ -19881,13 +19863,13 @@
    "status": "open"
   },
   {
-   "name": "func_800AD2FC",
+   "name": "appendWonderSceneDisplayList",
    "vram": 2148193020,
    "size": 1652,
    "status": "open"
   },
   {
-   "name": "func_800AD970",
+   "name": "appendWonderSceneMatrixCommand",
    "vram": 2148194672,
    "size": 60,
    "status": "open"
@@ -20289,7 +20271,7 @@
    "status": "open"
   },
   {
-   "name": "func_800B303C",
+   "name": "getRadialAlphaTexture",
    "vram": 2148216892,
    "size": 60,
    "status": "open"
@@ -27683,6 +27665,18 @@
    "kind": "func"
   },
   {
+   "name": "appendWonderSceneDisplayList",
+   "address": 2148193020,
+   "size": 1652,
+   "kind": "func"
+  },
+  {
+   "name": "appendWonderSceneMatrixCommand",
+   "address": 2148194672,
+   "size": 60,
+   "kind": "func"
+  },
+  {
    "name": "emitMatrixTransform",
    "address": 2148194732,
    "size": 136,
@@ -27998,6 +27992,12 @@
    "name": "buildRadialAlphaTexture",
    "address": 2148216160,
    "size": 732,
+   "kind": "func"
+  },
+  {
+   "name": "getRadialAlphaTexture",
+   "address": 2148216892,
+   "size": 60,
    "kind": "func"
   },
   {
@@ -29663,6 +29663,12 @@
    "kind": "data"
   },
   {
+   "name": "wonderSceneMatrix",
+   "address": 2148372752,
+   "size": 128,
+   "kind": "data"
+  },
+  {
    "name": "spriteMode",
    "address": 2148372880,
    "size": 4,
@@ -29672,6 +29678,18 @@
    "name": "spriteModeState",
    "address": 2148372884,
    "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "radialAlphaTexture",
+   "address": 2148372896,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "radialAlphaTextureNeedsBuild",
+   "address": 2148372992,
+   "size": 8,
    "kind": "data"
   },
   {

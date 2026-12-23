@@ -6,7 +6,7 @@ void func_800AE700(void *, f32);
 s32 buildWonderSceneTexture();
 s32 buildWonderRippleVertices(void *, f32, s32, f32, f32, f32);
 s32 buildVerticalLookAtMatrix(s32, f32, f32, s32, f32, f32, f32);
-s32 func_800AD970(s32, void *, s32);
+s32 appendWonderSceneMatrixCommand(s32, void *, s32);
 s32 drawBackdropTiles(void *, s32, void *, s32, s32, s32, s32);
 s32 convertHslToRgb(f32 *, s32 *);
 f32 cosineApproximation(f32);
@@ -75,7 +75,7 @@ s32 updateWonderScene(s32 arg0) {
     }
     *(f32 *)((s8 *)D_8011FEA8 + 0xD8) = (f32) D_800D3178;
     *(f32 *)((s8 *)D_8011FEA8 + 0xE8) = (f32) ((f64) D_800D3178 + 1.5);
-    arg0 = func_800AD970(arg0, D_8011FEA8, D_8011FE9C);
+    arg0 = appendWonderSceneMatrixCommand(arg0, D_8011FEA8, D_8011FE9C);
     D_800D315C = D_800D315C + D_800D3160;
     if ((D_800D315C >= 1.0f) || (D_800D315C < -1.0f)) {
         D_800D315C -= D_800D3160;

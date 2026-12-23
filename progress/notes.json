@@ -1517,7 +1517,7 @@
   "score_after": 725
  },
  {
-  "function": "func_800AD970",
+  "function": "appendWonderSceneMatrixCommand",
   "text": "Profile probe: this saved C scores 170 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 790 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795731424.198911,
@@ -3092,7 +3092,7 @@
   "score_after": 45
  },
  {
-  "function": "func_800AD970",
+  "function": "appendWonderSceneMatrixCommand",
   "text": "Best 790 at -O1/-mips2. -O2/-O3 reaches 170: no arg spill but stores via $a0 and no `or $v0,$a0`. Caller func_8007DA00 reads $v0 after the call.\n-mips1, -O2/-O3, struct/void*/u32 args, register, 64-bit store, identity helper, return variants\n-O2 return callee result = 170; target still has extra `or $v0,$a0`, store via v0, ori after addiu",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795789453.4306052,
@@ -3174,7 +3174,7 @@
   "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:fed9fb6af69124e1880da8cbebd213cd480c6c02a83c299694b049247207779b"
  },
  {
-  "function": "func_800AD970",
+  "function": "appendWonderSceneMatrixCommand",
   "text": "Profile probe: this saved C scores 170 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 790 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795791474.0330172,
@@ -10106,7 +10106,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:6c3afd44aa680efaf55bc5e867a4054562482a7e2fb00cd4bb7f33e0ed127291"
  },
  {
-  "function": "func_800AD2FC",
+  "function": "appendWonderSceneDisplayList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Use (u8)(u32)(color * D_800E1188), NOT (s32): that reproduces cfc1/ctc1/2^31 fix-up. Best profile ido-5.3 -O2 -mips2 -32 (42617 -> 18843). s32 casts scored worse (32500+). Target commands at var_s0+0..0x34: DA380000/matrix, E7000000/0, FA000000/RGBA, 1004008/&arg1->80, 05000204/0, 05040600/0, D8380002/0x40. Need exact then suggest().",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795983661.954727,
@@ -10158,7 +10158,7 @@
   "score_after": 200
  },
  {
-  "function": "func_800AD970",
+  "function": "appendWonderSceneMatrixCommand",
   "text": "Profile probe: this saved C scores 170 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 790 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1795986031.6558578,
@@ -10898,7 +10898,7 @@
   "score_after": 380
  },
  {
-  "function": "func_800AD970",
+  "function": "appendWonderSceneMatrixCommand",
   "text": "[Released without compiling it once; notes not checked by a compile.] Inherited from earlier agents; no new compile this session. Best 790 at -O1/-mips2; closer attempt 150-170 under ido-5.3 -O2 -mips2. Target `move $v0,$a0`, `sw $t7,4($v0)`, `ori $t6,$t6,3` after addiu; candidate spills arg0 to 0x18($sp) and stores via a reload. Caller func_8007DA00 reads $v0. Next step: start from get_function(section='brief') closer C, keep arg0 in $v0 across the call to func_800AD2FC and use -O2 -mips2; exact result can be saved with suggest().",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1796003608.199441,
@@ -11018,7 +11018,7 @@
   "score_after": 0
  },
  {
-  "function": "func_800AD970",
+  "function": "appendWonderSceneMatrixCommand",
   "text": "[Released without compiling it once; notes not checked by a compile.] Verifed this session: target is 15 insns; best source is the machine-draft body (constant at field 0, D_800D9110 at field 4, call arg0+8) scoring 790 at project -O1 -mips1 and 170 under ido-5.3 -O2 -mips1/-mips2/-mips3(-32). The only remaining diff at 170: target has `or $v0,$a0,$zero` after `sw $ra`, `ori $t6,$t6,3` after the global `addiu $t7,...`, and stores via `$v0` instead of `$a0`. Tried dozens of source shapes with no change: local pointer, void*/s32/u32 param, pointer<->int casts, struct assignment of an 8-byte initializer, returning arg0 (spills v0 to 0x18($sp) => 620), precomputed call argument, swapped field order (150, registers swapped), and flag matrices (-O1/-O2/-O3, mips1/2/3, -32, -g). Caller func_8007DA00 reads $v0 but this is the return of the nested func_800AD2FC (its tail is `or $v0,$s0,$zero`), so func_800AD970 itself is void.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1796006969.06929,
@@ -11097,7 +11097,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:9f39886b1c2e2291dfaceca90d89415d44abd13e087b3614b9bc4230ac53df24"
  },
  {
-  "function": "func_800AD970",
+  "function": "appendWonderSceneMatrixCommand",
   "text": "Own profile -O1 -mips1 best 790. Neighbours (9/12) built with ido-5.3 -O2 -mips2; under that profile best 170 with source: `*(s32*)(arg0+0)=0xDA380003; *(s32*)(arg0+4)=&D_800D9110; func_800AD2FC(arg0+8);` (field0 store FIRST gets $t6=constant as in target). Only remaining diff at 170: target has `or $v0,$a0,$zero` after `sw $ra` and uses $v0 as store base; also `ori $t6,$t6,3` scheduled after `addiu $t7`. Any explicit `return arg0` (s32/u8*/void*/struct*) at O2 gives 620 with `sw $a1,0x18($sp)` + `lw $v0,0x18($sp)` spill. Caller func_8007DA00 reads $v0. Need C that makes IDO allocate a copy of arg0 to $v0 at entry.\n\n[Released without compiling it once; notes not checked by a compile.] Own profile -O1 gives 790; neighbours built -O2 -mips2 which gives 170. Remaining diff: `or $v0,$a0,$zero` at entry and store base $v0, plus ori scheduling. Caller reads $v0.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1796010215.839206,
@@ -12227,7 +12227,7 @@
   "score_after": 200
  },
  {
-  "function": "func_800AD970",
+  "function": "appendWonderSceneMatrixCommand",
   "text": "Profile probe: this saved C scores 170 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 790 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1796075119.5397272,
@@ -13299,7 +13299,7 @@
   "score_after": 11415
  },
  {
-  "function": "func_800AD2FC",
+  "function": "appendWonderSceneDisplayList",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 31163 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), the saved C scores 40277 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796493876.6282408,
@@ -13483,7 +13483,7 @@
   "score_after": 3550
  },
  {
-  "function": "func_800AD970",
+  "function": "appendWonderSceneMatrixCommand",
   "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 170 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul against 790 under its own settings, so func_800AD970 now builds with it (this function only; score 170). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
   "created_at": 1796605224.432401,
@@ -13819,7 +13819,7 @@
   "score_after": 11415
  },
  {
-  "function": "func_800AD2FC",
+  "function": "appendWonderSceneDisplayList",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 31163 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), the saved C scores 40277 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796605946.75022,
@@ -14083,7 +14083,7 @@
   "score_after": 6470
  },
  {
-  "function": "func_800AD970",
+  "function": "appendWonderSceneMatrixCommand",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 170 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 790 under its own settings (the saved C: 170); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797203995.793783,
@@ -14299,7 +14299,7 @@
   "score_after": 6470
  },
  {
-  "function": "func_800AD970",
+  "function": "appendWonderSceneMatrixCommand",
   "text": "Profile probe: this saved C scores 110 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 170 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797251033.334931,
@@ -14709,7 +14709,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:2891b8542af3932baa8e2556c913428b18691bd5409b2301634acfc0081e71b6"
  },
  {
-  "function": "func_800AD970",
+  "function": "appendWonderSceneMatrixCommand",
   "text": "Under ido-5.3 -O2 -mips1 the straightforward C scores 170 with the only real diff being `or $v0,$a0,$zero` before the stores (target keeps arg0 in $v0 for the two sw, and the stores use $v0 not $a0). Local `register u8 *v = arg0` and `s32 *p` variants gave the same 170. Under the claim profile the same C is 790 (frame/ra mismatch: our candidate spills arg0). Next step: find a source where arg0 is copied into a $v0 temporary that is used only for the two stores and then the call uses arg0+8, e.g. an intermediate `u8 *base = arg0` declared after the first store.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797299068.099056,
@@ -16121,7 +16121,7 @@
   "score_after": 11116
  },
  {
-  "function": "func_800AD2FC",
+  "function": "appendWonderSceneDisplayList",
   "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 31344 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul against 39407 under its own settings, so func_800AD2FC now builds with it (this function only; score 31344). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "permuter",
   "created_at": 1797301308.3689358,
@@ -16350,7 +16350,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:72bcb4ad8bcbeb2b364ef934e2385e80feb4a01a65688ba568bc706a88691a85"
  },
  {
-  "function": "func_800AD2FC",
+  "function": "appendWonderSceneDisplayList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. Handoff: the saved C scores 31344 under its own profile and 18843 under ido-5.3 -O2 -mips2 -32 (per the claim's profile probe), so start by trying try_compiler with that profile before editing. The function is float-heavy (f32 matrix rows, guMtxF2L, func_800B11C4); the draft's display-list packing is likely right but its struct layout and f32 temporaries need checking.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797301863.045154,
@@ -16685,7 +16685,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d34b424452403e3b04660cf0232fafa648d71fff2d19024e5fa85b9beaf1fd0b"
  },
  {
-  "function": "func_800AD970",
+  "function": "appendWonderSceneMatrixCommand",
   "text": "Best saved 170 (own profile, m2c-style with M2C_FIELD stores) is still best. Tried this session under ido-5.3 -O1: plain C with arg0 cast (790), register-declared v=arg0 (748: frame 0x28, s0 spill), returning arg0 (1050). Target keeps arg0 in $v0 across the stores, saves $ra at 0x14 in a 0x18 frame, and does move $v0,$a0 before the stores; no source spelling tried produced that. Next step: try the -O2 profile (try_compiler, noted 110) since neighbours use -O2, and aim for the v0 arg0 copy.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797326616.736424,
@@ -17979,7 +17979,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
  },
  {
-  "function": "func_800AD2FC",
+  "function": "appendWonderSceneDisplayList",
   "text": "Compiled once this session under the function's own profile: my -O2 source scores 33809 there (saved best 27574 under own profile, 18843 under ido-5.3 -O2 -mips2). Mismatch: target frame is 0x128 vs mine 0x118, and the target's `*arg2 & 0x100` arms are laid out differently. Also the source uses M2C_MEMCPY_ALIGNED, which is not a known symbol and makes the link warn; replace it with an explicit copy of the 0x40 bytes at arg2+0x4C, or rename the address first. Next step: restore the saved best (get_candidate base=saved_best), fix the M2C_MEMCPY_ALIGNED symbol, then rewrite the top `*arg2 & 0x100` section to match the target frame before tuning registers.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797328946.583237,
@@ -19703,7 +19703,7 @@
   "score_after": 40540
  },
  {
-  "function": "func_800AD2FC",
+  "function": "appendWonderSceneDisplayList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; no compile run. Handoff facts: the saved C is a float-heavy display-list builder (f32 matrix rows spA8..spD0, guMtxF2L, func_800B11C4). The saved best scores 31344 under the function's own profile and 18843 under ido-5.3 -O2 -mips2 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Next step: try_compiler with that -O2 -mips2 -32 profile on the saved C first, then fix the frame size (target 0x128, saved C 0x118) before the arm layout of the `*arg2 & 0x100` branch. Replace M2C_MEMCPY_ALIGNED with an explicit copy to remove the link warning.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797341802.464297,
@@ -19860,7 +19860,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6e608c6030d5cc9c21573f5d8526118015569368a051f3fd7e069cd39a4181a8"
  },
  {
-  "function": "func_800AD2FC",
+  "function": "appendWonderSceneDisplayList",
   "text": "Not matched. Compiled this session: under the function's own profile the source I wrote scores 34101 (17.4%); the saved best is 33809. Under ido-5.3 -O2 -mips2 -32 (try_compiler) it scores 19116 (53.7%), no better than the saved 18843 for that profile. Mismatches: target frame 0x128 vs ours 0x118, target saves $ra/$fp at 0x6c/0x68 and spills arg2 at 0x130; target has a `move $s0,$a0; move $s1,$a1; move $s2,$a2` entry and the cfc1/ctc1 FCSR-save conversion sequences for the f32-to-u8 colour stores (the (u8)(u32)(...) idiom, see the suggestion #12884902346). The matrix-copy (M2C_MEMCPY_ALIGNED from arg2+0x4C into spA8) was dropped and must be restored as an explicit 16-word copy. Next step: restore that copy, then match the entry moves and frame size before the float arms.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797383957.053261,
@@ -20004,7 +20004,7 @@
   "score_after": 211114
  },
  {
-  "function": "func_800AD2FC",
+  "function": "appendWonderSceneDisplayList",
   "text": "One compile this session of the current candidate (rev cb4df2daac599985e13e, score 33809, 18.1%). Not matched. First diff: target frame is 0x128 (413 insns), ours 0x118 (255 insns). The candidate uses an unknown macro M2C_MEMCPY_ALIGNED(&spA8, arg2+0x4C, 0x40), which the linker rejects; the matrix copy must be spelled as real code (likely an inline 16-float copy, or a struct copy) before any scheduling work is meaningful. Also arg2 is declared s32* but used as a float/matrix base; the m2c `M2C_FIELD((var_s2 + sp11C*4), ...)` expressions and `var_s2` typed as M2C_UNK** need proper struct types. Next step: replace M2C_MEMCPY_ALIGNED with an explicit 16-element f32 copy from a typed matrix pointer, fix var_s2/arg1 types via guess_struct, then re-check the frame size. The ido-5.3 -O2 -mips2 variant scored 18843 in an earlier session; it is worth using try_compiler on the fixed source.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797384360.117004,
@@ -20169,7 +20169,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:143465d6734d4fe10a33dd0778129b1b08a00a759bfb50e7bc4c0730148e0afa"
  },
  {
-  "function": "func_800AD2FC",
+  "function": "appendWonderSceneDisplayList",
   "text": "No match. Compiled this session. Under the function's own profile my source scores 31793 (23%), worse than the saved 28635; the try_compiler run under ido-5.3 -O2 -mips2 -32 scores 15909 (61.5%). Mismatches: target frame 0x128 vs ours 0xf8 (48 bytes short); target saves $ra/$fp at 0x6c/0x68 and six FPRs f20-f30; ours saves f20-f28. Target spills arg2 at 0x130, ours at 0x100. Target keeps arg0 in $s0 and arg1 in $s1. The source also has M2C_MEMCPY_ALIGNED, which is not a known symbol and needs replacing with a plain 3-element struct copy or explicit per-element loads; that is one cause of the extra instructions. Next step: restore saved_best, replace M2C_MEMCPY_ALIGNED with explicit loads from arg2+0x4C, and check the frame size before touching register choice.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797385380.27901,
@@ -20490,7 +20490,7 @@
   "score_after": 26528
  },
  {
-  "function": "func_800AD2FC",
+  "function": "appendWonderSceneDisplayList",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile run this session; released to keep the handoff honest. Known state from prior notes: best under own profile ~33809 (17%); ido-5.3 -O2 -mips2 -32 via try_compiler ~15909 (61%). Mismatch: target frame 0x128 vs ours 0x118; target saves $ra/$fp at 0x6c/0x68 and six FPRs f20-f30; target spills arg2 at 0x130 and keeps arg0 in $s0. Next step: recheck the frame layout (add the missing 0x10 bytes of locals) before editing the body.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797386436.042652,
@@ -20906,7 +20906,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
  },
  {
-  "function": "func_800AD2FC",
+  "function": "appendWonderSceneDisplayList",
   "text": "[Released without compiling it once; notes not checked by a compile.] No match this session. Tried the 15909-scoring ido-5.3 -O2 -mips2 -32 source once via try_compiler; still 61.5%, no change. Remaining mismatch looks structural, not register-only: target frame 0x128 vs ours 0xf8, six FPRs saved (f20-f30) vs our f20-f28, target spills arg2 at 0x130 vs ours 0x100, and target has many `move $s0,$a0` and `addiu $s0,$v0,8` where ours keeps one temp_v0 path. Our top block also lacks the target's separate `lw` of *arg2 followed by andi 0x100 and the two D_800D92xx arms. Next step: rewrite the header so `s32 flags = *arg2;` is read first and both D_800D92xx stores use the separate lui/addiu pairs, then re-judge the frame size before touching the loop body.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797387479.188144,
@@ -22023,7 +22023,7 @@
   "score_after": 1865
  },
  {
-  "function": "func_800AD970",
+  "function": "appendWonderSceneMatrixCommand",
   "text": "ido-5.3 -O2 -mips1 with void*/s32* base pointer forms (score 170); swapped store order (150); pointer +2 for the call argument (170). Own-profile O1 compile of the pointer-copy form gave 1182 with a stack frame.\nRemaining diffs under O2: target copies arg0 into $v0 (move $v0,$a0) and uses it as the store base; candidate has no copy and places ori earlier.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797413560.4548259,
@@ -22705,7 +22705,7 @@
   "score_after": 3906
  },
  {
-  "function": "func_800AD970",
+  "function": "appendWonderSceneMatrixCommand",
   "text": "Not matched; saved best 170 (own profile) remains. Re-compiled the m2c-style M2C_FIELD source: 790 (arg0 spilled to 0x18($sp)). Under -O2 -mips1, the plain pointer forms reach 170 with one missing 'move $v0,$a0' before the stores and register/order rows; returning arg0 after the jal gives 780. Target: frame 0x18, sw $ra at 0x14, arg0 held in $v0 across the stores. Next step: find a source spelling that keeps arg0 live in $v0 without a stack spill (try a plain `u8 *v = arg0` local used for all stores at -O2 -mips1).",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797414517.75976,
@@ -23407,7 +23407,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50c7e2a1edf8b8bfe07c4c4d434d81bec57433996354630a3e6a605f25115596"
  },
  {
-  "function": "func_800AD970",
+  "function": "appendWonderSceneMatrixCommand",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 the clean C (arg0[0]=0xDA380003; arg0[1]=&D_800D9110; func_800AD2FC(arg0+2)) scores 170 with the same residual: target does `or $v0,$a0,$zero` first and stores via $v0, and ori $t6 comes after addiu $t7. Tried s32*, u8*, local-pointer copies: none produce the move. Next step: try a u32 cast on the stored constant or a void* local, or check -O1 with a copy of arg0 into a second local that is also passed to the call.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797415450.416203,
@@ -24635,7 +24635,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:aa5b65ac72709325156bac255b2bc488432f68cde8aa603968359bb86158f541"
  },
  {
-  "function": "func_800AD2FC",
+  "function": "appendWonderSceneDisplayList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this session. Reviewed the inherited notes and the m2c draft: this is a display-list builder (0xDE/0xDA/0xE7/0xFA/0xD8 words written into a list pointer returned to the caller) with a per-entry loop over a 0x28-byte record array, a func_800A4B98 call, a guMtxF2L call, and a float blend of two matrices and colour values. The best saved C (27574) is structurally off: frame 0x128 vs 0xF8, six FPRs (f20-f30) saved, arg2 spilled at 0x130. Next step: rebuild the frame first by declaring the 3x3 float temporaries and the 4x4 matrix as one local array of the target size, then check the saved-register set before touching the blend arithmetic.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797417372.288921,
@@ -25368,7 +25368,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:543e393ccf700fc75d01ef14bf25a3edc4bbc87f7e45f9b2c26eae44aabc3fda"
  },
  {
-  "function": "func_800AD2FC",
+  "function": "appendWonderSceneDisplayList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this session. Display-list builder: writes 0xDE/0xDA/0xE7/0xFA/0xD8 words, loops over 0x28-byte records, calls func_800A4B98, guMtxF2L and func_800B11C4, blends two matrices and colour by a float weight. Inherited ido-5.3 -O2 -mips2 -32 source scored 15909 under try_compiler (61.5%), but the remaining diff is structural: target frame 0x128 vs ours 0xf8, six FPRs saved (f20-f30), target spills arg2 at 0x130. Next step: rebuild the frame layout and the spilled-arg handling from the assembly before tuning registers.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797418443.42586,
@@ -25991,7 +25991,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eb7e726528cced1e56be9ef087a00f3e8ba5b0e80668c1fe7090426fcd860878"
  },
  {
-  "function": "func_800AD2FC",
+  "function": "appendWonderSceneDisplayList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: the inherited candidate is a raw m2c draft with unresolved float/int temporaries (spE8 vs alpha, packed-colour shifts) and a per-entry loop that writes 0x38-byte display-list records. Prior best under its own profile is 28635; under ido-5.3 -O2 -mips2 -32 the inherited source scored 15909. Next step: rewrite the record-writing block by hand from the assembly in the -O2 profile (start with the 0xDA380000 / 0xE7000000 / 0xFA000000 store order), then check the float colour blend (r8/g8/b8/a8 as u8 casts of spE8[i] * D_800E1188).",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797419419.445268,
@@ -26649,7 +26649,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a99f0bf4a1b573b065e5bdcb02bf46e21e29bd36af686235df9db141e1a98a2a"
  },
  {
-  "function": "func_800AD970",
+  "function": "appendWonderSceneMatrixCommand",
   "text": "Observed target: save RA; keep arg0 in $v0; write constant 0xDA380003 at +0 and D_800D9110 pointer at +4; call func_800AD2FC(arg0+8). Rechecking original -O1 draft scored 170, one adjacent -O2 profile experiment unexpectedly scored 170 under normal judge (historical reported 110 was different context). Fresh unmodified draft under O2 generated argument spill and score 790; do not trust profile handoff without explicit trial. Exact current best remains straightforward m2c stores. Next step: test compiler profile with the candidate via try_compiler O2 and compare full asm; likely type/signature tweaks to stop repeated arg0 reload.",
   "by": "api-route-llm-3",
   "created_at": 1797436167.8316119,
@@ -27605,7 +27605,7 @@
   "score_after": 103167
  },
  {
-  "function": "func_800AD2FC",
+  "function": "appendWonderSceneDisplayList",
   "text": "Not matched. One compile this session (revision 5811882243fd327af4c0, score 31793 under the function's own profile; saved best 27945). Target frame is 0x128 with 413 insns vs 278 in candidate, so the structure is missing: the target has 13 `move $s0,$a0`, 12 `cfc1/ctc1` FCSR pairs, and 11 `mfc1 $a3,$f8`, which points to a float-to-u32 colour conversion (as in the handoff) under a different compiler profile. Unresolved: M2C_MEMCPY_ALIGNED needs its address resolved (resolve_addresses) before testing, and the m2c draft's callee arg types (func_800A4B98 returns void* in one draft, s32 in another) are inconsistent. Next step: resolve M2C_MEMCPY_ALIGNED, then try_compiler with ido-5.3 -O2 -mips2 -32 using the cast form `(u32)(float_expr)` for the colour bytes (see proposal #12884902346), before any local repairs.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797552170.896307,
@@ -27650,7 +27650,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:cbad586c63af105a6981e6a88dcc5dbad98e0ab1b5e47151ab08ec74d802c07e"
  },
  {
-  "function": "func_800AD2FC",
+  "function": "appendWonderSceneDisplayList",
   "text": "Not matched. Why it can't get closer by local tuning: the candidate is a 201-instruction stub against a 413-instruction target, so stack and register repairs cannot be judged until the missing colour block is written. Last compile: revision c4b0a13637b2f644d54e, score 28410, saved best 27945. Next step (untested): under ido-5.3 -O2 -mips2 -32 (the 15909 profile), write the colour conversion with (u8)(u32)(f * D_800E1188) for spE8 and alpha, pack with shifts, then the per-entry display-list stores; fix frame size 0x128 and the stack offsets last.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797553231.503868,
@@ -27677,7 +27677,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f7552cd2ab9d3af1e205d34583f1a8c81507b812dbc0bf250e57422877ec17c3"
  },
  {
-  "function": "func_800AD2FC",
+  "function": "appendWonderSceneDisplayList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under the -O2 -mips2 profile (score 15909, 61.5%) the diff is structural, not register-level: target frame 0x128 saves $f20-$f30 (six double spills) and has 13 `move $s0,$a0` and 8 `addiu $s0,$v0,8`, so the target appears to duplicate the vertex/colour emission block (likely one copy per `*arg2 & 0x100` texture branch). The candidate has a single emission block and frame 0xf8. Next step (untested): split the loop body into two emission copies keyed on `*arg2 & 0x100`, each with its own colour build, then tune registers. Under the function's own profile the best is 27945; do not spend more compiles on local register repairs.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797554157.915284,
@@ -32172,7 +32172,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:53ff2d9454f6f21fef0166eb67f023c96f7e2cb50b70501afcbcf6c531412c76"
  },
  {
-  "function": "func_800AD970",
+  "function": "appendWonderSceneMatrixCommand",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 the stores/jal/delay-slot addiu match, score 170. Only missing: target copies $a0 to $v0 before the lui block (`move $v0,$a0`) and stores through $v0. Tried: local `s32 *p = arg0`, `*p++` form, register-qualified p/q, and returning the callee's result (s32 return). The copy is always optimised away. Next step: find a source shape that keeps arg0 live in a register-held copy until the stores (e.g. store through a struct pointer field, or make the first arg a struct with a single word-sized member).",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797698161.206635,
@@ -32888,7 +32888,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:90ca756378490df7b595761b711ba7b01c6f04e8cd203d669d4ff9d069253257"
  },
  {
-  "function": "func_800AD2FC",
+  "function": "appendWonderSceneDisplayList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; no compile was run on this claim. The inherited draft is a stub (about 201 of 413 target instructions, per the previous handoff). Its frame and spill set differ (target frame 0x128 with $f20-$f30 saves), so the body needs the colour emission block rebuilt before register or stack tuning means anything. Next step: under ido-5.3 -O2 -mips2 -32 (the 15909 profile), write the colour block from get_assembly as a fresh C body, then compile it with try_compiler.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797700978.1083982,
@@ -32973,7 +32973,7 @@
   "score_after": 200
  },
  {
-  "function": "func_800AD970",
+  "function": "appendWonderSceneMatrixCommand",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (claimed in a batch and not reached). No compile was run.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797701222.80073,
@@ -33288,7 +33288,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:53ff2d9454f6f21fef0166eb67f023c96f7e2cb50b70501afcbcf6c531412c76"
  },
  {
-  "function": "func_800AD970",
+  "function": "appendWonderSceneMatrixCommand",
   "text": "Target: addiu sp,-0x18; sw ra,0x14(sp); move v0,a0; two stores through v0 (lui/ori 0xDA380003, lui/addiu &D_800D9110); jal func_800AD2FC with a0=a0+8 (no spill); return value is callee's (no move after jal). Candidates that stored through a local s32* spilled arg0 and got a 0x20/0x28 frame (scores 790-1182; saved best 170 is from another agent). Tried: register local (843, s0 used), plain local (1182), return-callee form (1182). Next step: avoid reading arg0 after the stores, e.g. write the stores via a local and pass `(s32 *)arg0 + 2` as the call argument computed directly, or use the m2c draft with u8 *arg0 and `func_800AD2FC(arg0 + 8)`.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797702213.665186,
@@ -35348,7 +35348,7 @@
   "score_after": 13703
  },
  {
-  "function": "func_800AD2FC",
+  "function": "appendWonderSceneDisplayList",
   "text": "Not matched. Best under own profile: 27945 (saved). Current candidate 30938 (25%). Target 413 insns, candidate 278. Target frame 0x128 with $f20-$f30 saves; candidate frame 0xf8. Target repeats the colour-emission block (13x move $s0,$a0; 8x addiu $s0,$v0,8; 12x cfc1/ctc1 float-to-int). Candidate has one copy and no FCSR conversion. Next step: use the (u32) cast idiom for colour conversion, duplicate the emission block, and replace M2C_MEMCPY_ALIGNED with a plain copy of the 0x40-byte matrix.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797708527.658403,
@@ -35669,7 +35669,7 @@
   "score_after": 85577
  },
  {
-  "function": "func_800AD2FC",
+  "function": "appendWonderSceneDisplayList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Measured this session: closer -O2 -mips2 C (score 15054, 63.5%) still not a match. Target frame 0x128 with $f20-$f30 saves; candidate frame 0xf8 with $f20-$f28 only. Target repeats the colour/vertex emission block about 13 times (13x move $s0,$a0; 8x addiu $s0,$v0,8; 7x sw $t4,($v0)); candidate has one copy. Likely the source is macro-expanded display-list code with several emission paths. Needs a rewrite of the emission body, not register tuning. Next step: rebuild the emission as explicit per-branch blocks (guard on flag 0x100 and on the loop count) before touching register declarations.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797709511.500771,
@@ -37428,7 +37428,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:145d764d7e070b2d71bc987f165bef6049801e0cd074e8c23f5882095e02f1d3"
  },
  {
-  "function": "func_800AD970",
+  "function": "appendWonderSceneMatrixCommand",
   "text": "Session (haiku-5-5-3): -O1 saved best 170. Tried -O2 (try_compiler): plain arg0 version 170, and a `u8 *p = arg0` copy version 170. Both lack the target's `move $v0,$a0` (the pointer copy into v0 used for the two stores). A `register u8 *v` local at -O1 spills to a 0x28 frame (843). Next step: find a C form that keeps arg0 in v0 with a 0x18 frame (only ra saved); perhaps a return-pointer shape or an extra call-site copy.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797759643.554017,
@@ -37698,7 +37698,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:53ff2d9454f6f21fef0166eb67f023c96f7e2cb50b70501afcbcf6c531412c76"
  },
  {
-  "function": "func_800AD970",
+  "function": "appendWonderSceneMatrixCommand",
   "text": "[Released without compiling it once; notes not checked by a compile.] Target: move $v0,$a0; lui/ori 0xDA380003; lui/addiu D_800D9110; sw via $v0; jal func_800AD2FC with delay slot addiu $a0,$a0,8; returns via lw ra/jr. Tried at ido-5.3 -O2 -mips1 (try_compiler): pointer local p=(s32*)arg0 with stores through p, and void/s32-return variants: all 170 (88.7%), missing only the move $v0,$a0 and the stores use $a0 instead of $v0. Using `register` on p did not change it. Next step: find a source that keeps arg0 in v0 as the store base while the call uses arg0+8 (possibly a separate u8 *base copy, or the callee returns s32 and the function returns its result).",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797761840.772564,
@@ -37768,7 +37768,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ca3e0f15e0e9a52748158cdb47e952528a38a409e7db5e172b91fd85f6d60683"
  },
  {
-  "function": "func_800AD970",
+  "function": "appendWonderSceneMatrixCommand",
   "text": "Tried the second pointer local p = (s32*)arg0 under own -O1 profile: 1182 (worse than 170). Also return-pointer at -O2 -mips1: 780. Neither produces the target's move $v0,$a0 with a 0x18 frame. The -O2 -mips1 plain pointer form (110) remains the best profile. Next step: under -O2 -mips1, keep the plain arg0 form and try an arg0 copy used only as the store base (u8 *v = arg0 declared after the call pointer), checking the stack frame first.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797762867.735373,
@@ -39278,7 +39278,7 @@
   "score_after": 13488
  },
  {
-  "function": "func_800AD2FC",
+  "function": "appendWonderSceneDisplayList",
   "text": "Not matched. This session: one compile, 26838 (35%), but that source was my own stripped stub (I dropped the per-vertex emission block), so the score reflects that stub, not the saved candidate (current saved candidate 30938). Target 413 insns, frame 0x128 with $f20-$f30 saves; the stub emits 192. Linker reports M2C_MEMCPY_ALIGNED is not a known symbol: resolve its address (use target relocation evidence) before tuning. Blocker: the emission block (about 13 repeats of move $s0,$a0 / addiu $s0,$v0,8 / cfc1-ctc1 float-to-int conversions) must be rebuilt in full before register or stack tuning is meaningful.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797771733.910749,
@@ -40518,7 +40518,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
  },
  {
-  "function": "func_800AD2FC",
+  "function": "appendWonderSceneDisplayList",
   "text": "Not matched. Measured the saved stub (192 of 413 instructions, score 26838). The 0x128 frame and $f20-$f30 saves are not reproduced, and the stub has no control flow for the vertex loop. The M2C_MEMCPY_ALIGNED call is unresolved at link time; it needs a real name or address from the target relocation before any judgment is meaningful. Next step: resolve that address, then write the full control flow from get_assembly (the do/while over the 0x28-byte vertex records, the sp11C flag, and the 13 repeated colour/vertex emission blocks) before tuning registers.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797777223.049564,
@@ -40838,7 +40838,7 @@
   "score_after": 14773
  },
  {
-  "function": "func_800AD2FC",
+  "function": "appendWonderSceneDisplayList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (claude-haiku-5-5-3). No compile this session. Both saved candidates are incomplete: the best (score 26838) is a 192-of-413 stub, and the m2c draft calls M2C_MEMCPY_ALIGNED, which does not resolve at link time. The target frame is 0x128 with $f20-$f30 saves. Next step: resolve the M2C_MEMCPY_ALIGNED callee from the target relocation (a real name or address), then write the full vertex loop, including the per-vertex emission block that the stub dropped.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797778137.445746,
@@ -40855,7 +40855,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:517e5cdc3611602df5b5a213ceba0268291d55dd4f531180fd68964710a05534"
  },
  {
-  "function": "func_800AD2FC",
+  "function": "appendWonderSceneDisplayList",
   "text": "Not matched (claude-haiku-5-5-3). Compiled a stub of the control flow this session (score 34330, worse than saved best 26838; 110 of 413 target insns). The target's vertex/matrix body is missing: 16x `mul.s` with $f26, 12x swc1/lwc1 at 0xd8/0xa8($sp), 12x cfc1 $t2,$31 (FCSR saves, so the u8 conversions are IDO's long sequence), and a 0x128 frame with $ra at 0x6c and $f20-$f30 saves. The stub's frame (0x80) and spill slots are wrong. The M2C_MEMCPY_ALIGNED call (arg2+0x4C -> spA8, 0x40) is still unresolved; the closer 15054 attempt under -O2 -mips2 is not verified here. Next step: write the full loop body from the target assembly in one pass (vertex loop with 3x3 mul.s blocks, then guMtxF2L into s32 *(var_s2+sp11C*4+0x20)), and get the 0x128 frame right before any register tuning.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797778237.003069,
@@ -42684,7 +42684,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:90ca756378490df7b595761b711ba7b01c6f04e8cd203d669d4ff9d069253257"
  },
  {
-  "function": "func_800AD2FC",
+  "function": "appendWonderSceneDisplayList",
   "text": "Not matched. Target is a 0x128-byte frame with $f20-$f30 and $s0-$s7/$fp saves; the vertex/matrix body (16x mul.s, FCSR-save u8 conversions) is missing in every saved candidate. The m2c draft calls M2C_MEMCPY_ALIGNED, which doesn't resolve at link time, so the draft must be rewritten rather than patched. Stubs compiled this session scored 40997 (worse; not kept). Next step: write the full matrix body with explicit f32 temporaries first, then compile once and fix the frame size before registers.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797881279.562028,
@@ -44579,7 +44579,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:90ca756378490df7b595761b711ba7b01c6f04e8cd203d669d4ff9d069253257"
  },
  {
-  "function": "func_800AD2FC",
+  "function": "appendWonderSceneDisplayList",
   "text": "Not matched; releasing because the 413-insn target needs the full matrix body (16 mul.s with $f26, 12 swc1/lwc1 at 0xd8/0xa8($sp), 12 cfc1 $t2,$31 FCSR saves for u8 conversions, and a 0x128 frame with $fp/$s0-$s7 and $f20-$f30 saves). A control-flow stub scored 40800, and the saved 26838 draft uses M2C_MEMCPY_ALIGNED, which doesn't link. Next step: write the full matrix body as explicit statements with a 0x128 frame, starting from the saved draft's loop and record writes, then tune registers.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797893327.174751,
@@ -44940,7 +44940,7 @@
   "score_after": 26528
  },
  {
-  "function": "func_800AD2FC",
+  "function": "appendWonderSceneDisplayList",
   "text": "Not matched. Stripped record-walk rewrite (rev 6287d3c19c3c0a204823) scored 44397, worse than saved best 26838, so not kept. The stub cannot get closer: its frame is 0x20 vs target 0x128, and it saves only $s0/$ra where the target saves $ra,$fp,$s0-$s7,$f20-$f30. Next step: start from saved_best (26838), not this revision. Write the full per-vertex matrix body explicitly: 16x mul.s using $f26, 12 swc1/lwc1 at 0xd8/0xa8($sp), 12 cfc1 $t2,$31 FCSR saves for (u8)(u32)(float) conversions. Replace M2C_MEMCPY_ALIGNED with explicit float copies.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797894691.245473,
@@ -47466,7 +47466,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:90ca756378490df7b595761b711ba7b01c6f04e8cd203d669d4ff9d069253257"
  },
  {
-  "function": "func_800AD2FC",
+  "function": "appendWonderSceneDisplayList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; I released it to avoid holding the claim. Saved best a1019c6907431fb9b93d (26838). The draft uses M2C_MEMCPY_ALIGNED, which doesn't link, so replace it with explicit element copies before compiling. Target is 413 insns with a 0x128 frame and saves $fp, $s0-$s7 and $f20-$f30. Per-vertex matrix body: 16 mul.s using $f26, 12 swc1/lwc1 at 0xd8/0xa8($sp), 12 cfc1 $t2,$31 FCSR saves for u8 conversions. Also: an ido-5.3 -O2 profile scored 14464 in an earlier run (see prior notes); test it with try_compiler before tuning the default profile.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797901227.0979662,
@@ -47632,7 +47632,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:90ca756378490df7b595761b711ba7b01c6f04e8cd203d669d4ff9d069253257"
  },
  {
-  "function": "func_800AD2FC",
+  "function": "appendWonderSceneDisplayList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match; not compiled this session. The saved draft still calls M2C_MEMCPY_ALIGNED, which does not link, so it cannot compile as-is. The target has a 0x128 frame and saves $ra, $fp, $s0-$s7 and $f20-$f30, and the body is a per-vertex 16x mul.s matrix loop. The draft's spA8..spC8 arrays and the explicit mul.s structure need to be written out before any register work. Next step: replace M2C_MEMCPY_ALIGNED with explicit element copies, then compile once to get a real score. Separately, the ido-5.3 -O2 profile recorded score 14464 is worth a try_compiler check.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797909884.123366,
@@ -47876,7 +47876,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:90ca756378490df7b595761b711ba7b01c6f04e8cd203d669d4ff9d069253257"
  },
  {
-  "function": "func_800AD2FC",
+  "function": "appendWonderSceneDisplayList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not compiled this session. Saved best a1019c6907431fb9b93d (score 26838, same source) has frame 0xe8 against the target's 0x128, so the local arrays are too small. The target saves $ra, $fp, $s0-$s7 and $f20-$f30, and its body is a per-vertex 16-mul.s matrix loop. The draft's spA8..spF8 arrays and the MEMCPY are not sized to the target's frame. Next step: size the locals to reach frame 0x128 (a 4x4 f32 matrix copy needs 0x40 bytes, plus the spD8/spF8 arrays), then compare the save list.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797910877.71896,

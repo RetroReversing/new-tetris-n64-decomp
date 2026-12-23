@@ -20,8 +20,12 @@ M2C_UNK updateModelTransforms(s32);                         /* extern */
 M2C_UNK updateAnimationGroups(s32);                         /* extern */
 M2C_UNK updateModelAnimationState(s32, s32);                    /* extern */
 
-void updateModelAnimation(s32 arg0, s32 arg1) {
-    updateAnimationGroups(arg1);
-    updateModelTransforms(arg1);
-    updateModelAnimationState(arg0, arg1);
+/**
+ * Updates the model's animation groups and transforms, then advances its animation state. The flags
+ * and model pointer are passed through to the final state update.
+ */
+void updateModelAnimation(s32 animationFlags, s32 model) {
+    updateAnimationGroups(model);
+    updateModelTransforms(model);
+    updateModelAnimationState(animationFlags, model);
 }

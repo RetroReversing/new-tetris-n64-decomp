@@ -16,6 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+/**
+ * When enabled in the menu state, clamps a selection index and stores its index and count in nested
+ * state.
+ */
 void setMenuSelectionCount(void *arg0, s32 arg1) {
     
     if (M2C_FIELD(arg0, s32 *, 0) & 0x800) {
