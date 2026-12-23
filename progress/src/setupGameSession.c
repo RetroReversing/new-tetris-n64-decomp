@@ -17,7 +17,7 @@ extern void func_8006D2C0(u8 *, U4, s16);
 extern void *initializeTrailSystem(void *, s32);
 extern void *func_800713F0(void *, s32 *);
 extern void *func_800723A0(u8, u8, s32);
-extern void *func_8007240C(u8, s32);
+extern void *updateLandfillPieceRenderState(u8, s32);
 extern s32 func_8007283C(void);
 extern void *initializePlayerPieceState(s32, s32 *);
 extern void *func_80072E2C(s32, s32);
@@ -65,23 +65,23 @@ void setupGameSession(u8 *gameSession, void *gameSettings)
     func_80072E2C(D_8011FC80, 1);
     playerIndex = D_8011EF21;
     func_800723A0(playerIndex, playerIndex, 0);
-    func_8007240C(playerIndex, ((s32) (playerIndex + 1)) % ((s32) numberOfActivePlayers));
+    updateLandfillPieceRenderState(playerIndex, ((s32) (playerIndex + 1)) % ((s32) numberOfActivePlayers));
     if (numberOfActivePlayers == 2)
     {
       if (D_8011EF21 == 0)
       {
-        func_8007240C(0U, 1);
+        updateLandfillPieceRenderState(0U, 1);
       }
       else
       {
-        func_8007240C(1U, 0);
+        updateLandfillPieceRenderState(1U, 0);
       }
     }
     break;
   case 1:
     func_80072E2C(D_8011FC80, 1);
     opponentCount = *((u8 *) (((s8 *) playerLandfillRenderStates) + 0x30));
-    func_8007240C(D_8011EF21, opponentCount);
+    updateLandfillPieceRenderState(D_8011EF21, opponentCount);
     break;
   default:
     func_8004A5A0("bad type", "tetris.c", 0x1F8);

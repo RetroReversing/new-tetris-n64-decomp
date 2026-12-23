@@ -1,10 +1,10 @@
 void *playPieceMoveSound(s32, s32, u8);
 void func_8009DDF4(s32);
-s32 func_800A35EC(s32, s32);
+s32 chooseRandomPieceVariant(s32, s32);
 extern s32 wonderPauseMenuSoundBank;
 extern s32 D_800D3D20;
 extern u8 D_800D3D94;
-extern s32 D_801235B0;
+extern s32 pieceAudioState;
 struct R { char p0[0x10]; s32 m10; s32 m14; s32 m18; s32 m1c; char p20[4]; u16 m24; char p26[0x12]; };
 /**
  * Walks backward through menu entries to find the next selectable item, updating entry colors and
@@ -18,10 +18,10 @@ s32 selectNextMenuEntry(void *menuState, s32 selectedIndex, s32 *resultIndex)
   s32 lastEntryIndex;
   register struct R *menuEntries;
   menuEntries = *((s32 **) (((char *) menuState) + 0x124));
-  func_800A35EC(0, 0xFF);
+  chooseRandomPieceVariant(0, 0xFF);
   if (D_800D3D94 != 0)
   {
-    playPieceMoveSound((s32) (&D_801235B0), (s32) (&wonderPauseMenuSoundBank), 3U);
+    playPieceMoveSound((s32) (&pieceAudioState), (s32) (&wonderPauseMenuSoundBank), 3U);
     return selectedIndex;
   }
   if ((*((s32 *) (((char *) menuState) + 0x114))) == 0)
@@ -56,13 +56,13 @@ s32 selectNextMenuEntry(void *menuState, s32 selectedIndex, s32 *resultIndex)
       {
         if (menuEntries[entryIndex].m24 & 0x200)
         {
-          playPieceMoveSound((s32) (&D_801235B0), (s32) (&wonderPauseMenuSoundBank), 1U);
+          playPieceMoveSound((s32) (&pieceAudioState), (s32) (&wonderPauseMenuSoundBank), 1U);
           return entryIndex;
         }
       }
       else
       {
-        playPieceMoveSound((s32) (&D_801235B0), (s32) (&wonderPauseMenuSoundBank), 1U);
+        playPieceMoveSound((s32) (&pieceAudioState), (s32) (&wonderPauseMenuSoundBank), 1U);
         return entryIndex;
       }
       entryIndex -= 1;

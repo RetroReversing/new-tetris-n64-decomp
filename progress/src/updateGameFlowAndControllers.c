@@ -2,7 +2,7 @@
 #define PTR(p, o) (*(s32 **)((s8 *)(p) + (o)))
 #define STOREB(v) (*(s8 *)((s8 *)(base + 0x7FFF) + 0x64F9) = (s8)(v))
 void func_80090A44(void);
-s32 func_800A35EC(s32, s32);
+s32 chooseRandomPieceVariant(s32, s32);
 s32 getGameUpdateDelta(void);
 void initializeAiPlayer(s32, s32, s32);
 void initializeHallOfFameAnimation(s8);
@@ -22,7 +22,7 @@ extern s8 wonderAssetLoadComplete;
 extern s16 D_800CFED4;
 extern u8 wonderSceneReady;
 extern char D_800D2D80[];
-extern s32 D_800D3A90[];
+extern s32 pieceMoveAudioParameters[];
 extern u8 D_800D3CF0;
 extern s32 D_800D3D20;
 extern u8 D_800D3D34;
@@ -62,14 +62,14 @@ void updateGameFlowAndControllers(void)
     wonderSceneReady = 9;
     if (gWonderViewerAssets >= 7)
     {
-      STOREB(func_800A35EC(0, 7));
+      STOREB(chooseRandomPieceVariant(0, 7));
     }
     else
     {
-      STOREB(func_800A35EC(0, gWonderViewerAssets));
+      STOREB(chooseRandomPieceVariant(0, gWonderViewerAssets));
     }
     func_80061B18(BYTE(base + 0x7FFF, 0x64F9));
-    loadSfxBank(D_800D3A90);
+    loadSfxBank(pieceMoveAudioParameters);
     initializeGameSession(D_800CFED4, D_800D3D98);
     if (D_800D3D20 != 0)
     {
@@ -83,7 +83,7 @@ void updateGameFlowAndControllers(void)
   {
     waitForAssetTransfers();
     func_80090A44();
-    if (func_800A35EC(0, 0xA) < 8)
+    if (chooseRandomPieceVariant(0, 0xA) < 8)
     {
       s32 sp30;
       wonderSceneReady = 0xC;
@@ -91,14 +91,14 @@ void updateGameFlowAndControllers(void)
       D_8011EEEC = 0;
       if (gWonderViewerAssets >= 7)
       {
-        STOREB(func_800A35EC(0, 7));
+        STOREB(chooseRandomPieceVariant(0, 7));
       }
       else
       {
-        STOREB(func_800A35EC(0, gWonderViewerAssets));
+        STOREB(chooseRandomPieceVariant(0, gWonderViewerAssets));
       }
       func_80061B18(BYTE(base + 0x7FFF, 0x64F9));
-      loadSfxBank(D_800D3A90);
+      loadSfxBank(pieceMoveAudioParameters);
       updateNameEntry(D_800D2D80, 0);
       initializeAiPlayer(1, 0, 6);
       D_800CFED4 = 1;

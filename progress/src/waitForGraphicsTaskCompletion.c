@@ -25,14 +25,18 @@ extern M2C_UNK D_800DF850;
 extern M2C_UNK D_80128CE0;
 extern M2C_UNK D_80128D18;
 
-void func_80087784(void *arg0) {
-    M2C_UNK sp1C;
+/**
+ * Queues a graphics task completion message when the task is idle, waits for the signal, and prints
+ * the graphics status message.
+ */
+void waitForGraphicsTaskCompletion(void *graphicsTask) {
+    M2C_UNK messageResult;
 
-    if ((M2C_FIELD(arg0, u8 *, 0x1599) == 0) && (M2C_FIELD(arg0, u8 *, 0x454) != 1)) {
+    if ((M2C_FIELD(graphicsTask, u8 *, 0x1599) == 0) && (M2C_FIELD(graphicsTask, u8 *, 0x454) != 1)) {
         D_80128DC0.m0 = 1;
-        D_80128DC0.m4 = (s32) arg0;
+        D_80128DC0.m4 = (s32) graphicsTask;
         osJamMesg(&D_80128CE0, &D_80128DC0, 0);
-        osRecvMesg(&D_80128D18, &sp1C, 1);
+        osRecvMesg(&D_80128D18, &messageResult, 1);
         debugPrint(&D_800DF850);
     }
 }

@@ -3,13 +3,13 @@ s32 func_8003B5D0(s32 *);
 s32 func_8003B654(s32 *, s32);
 u8 func_8003B684(s32 *, s32);
 s32 func_8003BA0C(s32 *, s32);
-s32 func_8003BBB0(s32 *, s32, s32);
+s32 initializeControllerTask(s32 *, s32, s32);
 s32 func_8003BC3C(s32 *, s32);
 s32 setWonderVideoBuffer(s32);
 s32 func_80061124();
 s32 clearWonderImageBuffers(s32, s32);
 s32 loadWonderSceneAssets(s32, s32 *, s32);
-s32 func_80087784(s32 *);
+s32 waitForGraphicsTaskCompletion(s32 *);
 s32 updateControllerInput(void *);
 s32 func_800A3534(void *);
 extern s32 gVideoModeSelection;
@@ -59,7 +59,7 @@ void updateControllerInputState(void)
       func_80061124();
       setWonderVideoBuffer(1);
       loadWonderSceneAssets(8, &gWonderBackdropState, 1);
-      func_80087784(&gWonderBackdropState);
+      waitForGraphicsTaskCompletion(&gWonderBackdropState);
       wonderSceneReady = 0;
       D_800CFE54 = 0;
       clearWonderImageBuffers(0x190, 0x12C);
@@ -100,7 +100,7 @@ void updateControllerInputState(void)
             D_800CFED4 = 4;
             return;
           }
-          if (((func_8003BA0C(&D_8010DE40, D_80110584) & 0xFF) >= 0x10) || (func_8003BBB0(&D_8010DE40, 0, D_80110584) < 0x100))
+          if (((func_8003BA0C(&D_8010DE40, D_80110584) & 0xFF) >= 0x10) || (initializeControllerTask(&D_8010DE40, 0, D_80110584) < 0x100))
           {
             if ((*((s32 *) (((s8 *) (&D_8011EF54)) + (D_80110584 * 0xB8)))) & 0x1000)
             {

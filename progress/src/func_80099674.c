@@ -77,7 +77,7 @@ extern f64 D_800E0400;
 extern s32 gDisplayListHead;
 extern s32 D_8010DE40;
 extern MenuPads wonderPauseMenuTextBuffer[];
-extern s32 D_801235B0;
+extern s32 pieceAudioState;
 extern s32 D_80128EB0;
 extern s32 D_80128F28;
 extern void *D_8012901C;
@@ -466,7 +466,7 @@ void func_80099674(MenuState *arg0) {
                     items[D_800D3D00[0]].g = 0xFF;
                     items[D_800D3D00[0]].b = 0xFF;
                     items[6].func(items[6].data, 0.0f);
-                    playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 4);
+                    playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 4);
                     finishDisplayListBatch(&gDisplayListHead);
                     D_800D5805 = 0;
                     return;
@@ -477,7 +477,7 @@ void func_80099674(MenuState *arg0) {
                     items[D_800D3D00[0]].g = 0xFF;
                     items[D_800D3D00[0]].b = 0xFF;
                     items[9].func(items[9].data, 0.0f);
-                    playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 4);
+                    playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 4);
                     finishDisplayListBatch(&gDisplayListHead);
                     D_800D5B25 = 0;
                     D_800D5B89 = 0;
@@ -498,7 +498,7 @@ void func_80099674(MenuState *arg0) {
                                 reportGameError("gui func call in menu", "bad mojo");
                             }
                             items[D_800D3D00[0]].func(items[D_800D3D00[0]].data, 0.0f);
-                            playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 1);
+                            playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 1);
                         } else {
                             return;
                         }
@@ -510,7 +510,7 @@ void func_80099674(MenuState *arg0) {
                                 reportGameError("gui func call in menu", "bad mojo");
                             }
                             items[D_800D3D00[0]].func(items[D_800D3D00[0]].data, 0.0f);
-                            playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 1);
+                            playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 1);
                         } else {
                             return;
                         }
@@ -535,7 +535,7 @@ void func_80099674(MenuState *arg0) {
                     if (items[D_800D3D00[0]].func) {
                         items[D_800D3D00[0]].func(items[D_800D3D00[0]].data, D_800D3E2C);
                     }
-                    playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 1);
+                    playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 1);
                 }
                 if ((items[D_800D3D00[0]].flags & 4) && arg0->active && ((wonderPauseMenuTextBuffer[0].pressed & 0x8000) || (wonderPauseMenuTextBuffer[0].pressed & 0x1000))) {
                     if (D_800D3FF8 == D_801291F4) {
@@ -547,7 +547,7 @@ void func_80099674(MenuState *arg0) {
                             reportGameError("gui func call in menu", "bad mojo");
                         }
                         items[D_800D3D00[0]].func(items[D_800D3D00[0]].data, 0.0f);
-                        playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 2);
+                        playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 2);
                         finishDisplayListBatch(&gDisplayListHead);
                         return;
                     }
@@ -555,14 +555,14 @@ void func_80099674(MenuState *arg0) {
                         reportGameError("gui func call in menu", "bad mojo");
                     }
                     items[D_800D3D00[0]].func(items[D_800D3D00[0]].data, 0.0f);
-                    playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 2);
+                    playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 2);
                     finishDisplayListBatch(&gDisplayListHead);
                     return;
                 }
                 if ((items[D_800D3D00[0]].flags & 0x10) && arg0->active && (wonderPauseMenuTextBuffer[0].pressed & 0x8000) && D_800D3CF8 == 0) {
                     D_800D3E34 = 2;
                     func_8007E9F8(9.0f);
-                    playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 4);
+                    playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 4);
                 }
                 if (D_800D3E34 == 0 && (wonderPauseMenuTextBuffer[0].pressed & 0x8000)) {
                     D_800D3E2C = 0.0f;
@@ -599,13 +599,13 @@ void func_80099674(MenuState *arg0) {
                     }
                     func_8007E9F8(9.0f);
                     D_800D3E34 = 1;
-                    playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 5);
+                    playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 5);
                     return;
                 }
                 if (pad->pressed & 0x800) {
                     if (&D_800D5D48 == items) {
                         if (D_800D3D94) {
-                            playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 3);
+                            playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 3);
                             return;
                         }
                         if (D_800D3D00[0] == 7) {
@@ -626,7 +626,7 @@ void func_80099674(MenuState *arg0) {
                 }
                 if (pad->pressed & 0x400) {
                     if (D_800D3D94) {
-                        playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 3);
+                        playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 3);
                         return;
                     }
                     if (&D_800D5D48 == items) {

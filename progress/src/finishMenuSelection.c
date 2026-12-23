@@ -16,7 +16,7 @@ extern s8 gWonderViewerAssets;
 extern void *gWonderViewerState;
 extern s8 gWonderViewerConfig;
 extern s8 wonderSceneReady;
-extern M2C_UNK D_800D3A90;
+extern M2C_UNK pieceMoveAudioParameters;
 extern s8 D_800D3CF0;
 extern M2C_UNK D_800D5808;
 extern M2C_UNK D_800D5850;
@@ -95,5 +95,5 @@ void finishMenuSelection(void) {
     resetPauseMenuState(&D_80110A00);
     wonderSceneReady = 9;
     gWonderViewerConfig = 1;
-    loadSfxBank(&D_800D3A90);
+    loadSfxBank(&pieceMoveAudioParameters);
 }

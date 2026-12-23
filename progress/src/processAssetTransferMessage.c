@@ -25,7 +25,7 @@ extern s32 D_800CFEEC;
 extern M2C_UNK D_8010BB08;
 extern M2C_UNK gWonderBackdropState;
 extern M2C_UNK D_80122010;
-extern M2C_UNK D_801235B0;
+extern M2C_UNK pieceAudioState;
 
 /**
  * Handles one asset transfer message. It updates the transfer counters for completion messages, or
@@ -45,7 +45,7 @@ void processAssetTransferMessage(void) {
         case 4:
             D_800CFE38 += 0xF423F;
             initializeVideoModeTables();
-            func_80088C14(&D_801235B0);
+            func_80088C14(&pieceAudioState);
             func_8008780C(&D_80122010);
             func_8008780C(&gWonderBackdropState);
             return;

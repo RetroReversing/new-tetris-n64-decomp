@@ -38,7 +38,7 @@ typedef struct {
     MtxF4 mtx;
 } Cam;
 
-GfxT *func_800A4B98(GfxT *, u8 *);
+GfxT *appendTextureDisplayListCommands(GfxT *, u8 *);
 void convertHslToRgb(Hsl *, Rgb *);
 void guMtxF2L(MtxF4 *, MtxT *);
 extern GfxT D_800D9208[];
@@ -63,7 +63,7 @@ GfxT *func_800AD2FC(GfxT *gfx, PuffSys *sys, Cam *cam) {
     } else {
         which = 1;
     }
-    gfx = func_800A4B98(gfx, sys->tex);
+    gfx = appendTextureDisplayListCommands(gfx, sys->tex);
     if (cam->flags & 0x100) {
         { GfxT *g = gfx++; g->w0 = 0xDE000000; g->w1 = (u32) D_800D9248; }
     } else {

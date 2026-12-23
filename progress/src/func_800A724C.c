@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800A58A4(s32);                         /* extern */
+M2C_UNK updateModelTransforms(s32);                         /* extern */
 M2C_UNK updateAnimationGroups(s32);                         /* extern */
 M2C_UNK func_800A7EFC(s32, s32);                    /* extern */
 
 void func_800A724C(s32 arg0, s32 arg1) {
     updateAnimationGroups(arg1);
-    func_800A58A4(arg1);
+    updateModelTransforms(arg1);
     func_800A7EFC(arg0, arg1);
 }

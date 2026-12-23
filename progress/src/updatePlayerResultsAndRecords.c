@@ -5,7 +5,7 @@ s32 getRecordFlags();
 void *func_8007AA5C();
 s32 func_8007AADC();
 void func_8007B420();
-void func_8007C5CC();
+void updateWonderBackdropDisplay();
 s8 isPlayerRecordEligible();
 s32 func_8007875C();
 void writeSaveRecord();
@@ -107,7 +107,7 @@ void updatePlayerResultsAndRecords(void)
                 }
               }
 
-              func_8007C5CC(D_8011FCF0);
+              updateWonderBackdropDisplay(D_8011FCF0);
               break;
             case 0xC:
               D_8011F254 = D_8011F254 | (1 << playerIndex);

@@ -7,7 +7,7 @@ typedef struct { s16 score; u8 pad[6]; } Move;
 typedef struct { u8 pad0[0xA]; u8 rot; u8 padB[6]; s8 x; s8 y; u8 shape; } Cur;
 typedef struct { u8 m0; u8 next; u8 pad[0xA46]; } Player;
 typedef struct { u8 pad[0x51F0]; Player p[2]; u8 pad2[4]; u8 who; } Game;
-void func_8003E608(u8 *, u8);
+void advanceAiPlacementRows(u8 *, u8);
 void func_8003F760(Path *, u8, s8, u8, u8);
 void func_80041DA0(Step *, Step *);
 void func_800427B8(u8, Step *);
@@ -128,7 +128,7 @@ void buildAiPlacementPlan(void) {
                 }
             }
             if (fallbackMode == 10) {
-                func_8003E608(gAiPlacementData->lines, candidateIndex);
+                advanceAiPlacementRows(gAiPlacementData->lines, candidateIndex);
             }
         }
         placePieceOnBoard(placementStep->x, placementStep->y, placementStep->rot, 7);

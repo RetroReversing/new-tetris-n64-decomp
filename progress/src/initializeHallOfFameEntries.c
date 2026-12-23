@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 getHallOfFamePage(s8);
 void func_80076EC0(s32 **, u8);
 void clearHallOfFameTransition(void *);
-s32 func_800A35EC(s32, s32);
+s32 chooseRandomPieceVariant(s32, s32);
 void func_800A4620(s32 *);
 void func_800A4644(s32 *);
 void func_800A4654(s32 *);
@@ -66,7 +66,7 @@ void initializeHallOfFameEntries(void *menuState) {
                 }
             }
             if (((getHallOfFamePage(M2C_FIELD(menuState, s8 *, 1)) >= 3) && ((s32) D_800E1F70 >= 4)) || ((getHallOfFamePage(M2C_FIELD(menuState, s8 *, 1)) < 3) && ((s32) D_800E1F70 >= 3))) {
-                rotationOffset = func_800A35EC(0, 3);
+                rotationOffset = chooseRandomPieceVariant(0, 3);
                 M2C_FIELD(M2C_FIELD(menuState, s32 **, 8)[D_800E1F70], f32 *, 0x14) += (f32) (rotationOffset * 0x5A);
             }
             clearHallOfFameTransition(M2C_FIELD(menuState, s32 **, 8)[D_800E1F70]);

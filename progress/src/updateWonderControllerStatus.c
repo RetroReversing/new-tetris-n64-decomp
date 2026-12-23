@@ -1,7 +1,7 @@
 extern s32 D_800D3D00[], D_800D3D10[];
 extern u16 D_800D42B4[];
 extern u8 D_8010DE40[];
-u8 func_8003B3E4(u8 *, s32);
+u8 exchangeControllerMessage(u8 *, s32);
 void func_8003B5D0(u8 *);
 u8 func_8003B654(s32, u8);
 s32 func_8003B684(u8 *, s32);
@@ -18,7 +18,7 @@ void updateWonderControllerStatus(void *wonderState) {
         controllerStatus = func_8003B684(D_8010DE40, 0);
         if (((controllerStatus >> 4) & 0xF) == 0xA || ((controllerStatus >> 4) & 0xF) == 0xB || ((controllerStatus >> 4) & 0xF) == 1 || ((controllerStatus >> 4) & 0xF) == 4) {
             func_8003B5D0(D_8010DE40);
-            controllerStatus = func_8003B3E4(D_8010DE40, 0);
+            controllerStatus = exchangeControllerMessage(D_8010DE40, 0);
             if (controllerStatus == 0) {
                 *(u8 *)((char *)wonderState + 0x5D) = 0xF0;
             } else if (func_8003BC3C(D_8010DE40, 0) == 0) {

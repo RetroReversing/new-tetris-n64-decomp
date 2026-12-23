@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800875EC(u16, void *); /* matched callee */
+void setWonderBackdropFrame(u16, void *); /* matched callee */
 M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK func_80057460(s32 *, void *, void *, s32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK beginDisplayListBatch(s32 *);                       /* extern */
@@ -60,7 +60,7 @@ void updateWonderSceneSequence(void) {
         gWonderOverlayImage = allocateScrollerAssetBuffer(getWonderImageLoadSize(&gWonderImageAsset, 0x4C));
         loadWonderImage(&gWonderImageAsset, gWonderOverlayImage, 0x4C);
         initializeBackdropScene(0);
-        func_800875EC(0x6000U, &gWonderBackdropState);
+        setWonderBackdropFrame(0x6000U, &gWonderBackdropState);
         clearWonderImageBuffers(0x190, 0x12C);
         gWonderScenePhase += 1;
         return;

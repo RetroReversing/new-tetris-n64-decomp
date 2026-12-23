@@ -2,8 +2,8 @@ void *playPieceMoveSound(s32, s32, u8);
 void func_800675A8(void);
 void func_80066CC8(void);
 extern u8 *gCurrentFallingPiece;
-extern s32 D_801235B0;
-extern s32 D_800D3A90;
+extern s32 pieceAudioState;
+extern s32 pieceMoveAudioParameters;
 
 /**
  * Updates the falling piece state and scans its four cells; if any cell is marked, it records the
@@ -14,7 +14,7 @@ void checkFallingPieceLanding(void) {
     register s32 cellIndex;
 
     pieceState = gCurrentFallingPiece;
-    playPieceMoveSound((s32)&D_801235B0, (s32)&D_800D3A90, 2);
+    playPieceMoveSound((s32)&pieceAudioState, (s32)&pieceMoveAudioParameters, 2);
     func_800675A8();
     func_80066CC8();
     cellIndex = 0;

@@ -16,14 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK updateBoardRowPieceEffects(void *);                      /* extern */
+M2C_UNK updateWonderBackdropDisplay(void *);                      /* extern */
+extern u8 D_800D4DD0;
+extern void *D_8011FCF0;
 
-void func_80052F3C(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) - arg1);
-    if (M2C_FIELD(arg0, s32 *, 8) <= 0) {
-        do {
-            M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) + 3);
-            updateBoardRowPieceEffects(arg0);
-        } while (M2C_FIELD(arg0, s32 *, 8) <= 0);
-    }
+void func_800A0A08(void) {
+    M2C_FIELD(D_8011FCF0, s32 *, 0x18F0) = (s32) D_800D4DD0;
+    updateWonderBackdropDisplay(D_8011FCF0);
 }

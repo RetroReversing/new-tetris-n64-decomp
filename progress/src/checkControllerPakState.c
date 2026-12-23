@@ -1,7 +1,7 @@
 extern s32 D_800D3D00[], D_800D3D10[];
 extern u16 D_800D42B4[];
 extern u8 D_8010DE40[];
-s32 func_8003B3E4(u8 *, s32);
+s32 exchangeControllerMessage(u8 *, s32);
 void func_8003B5D0(u8 *);
 u8 func_8003B654(s32, u8);
 s32 func_8003B684(u8 *, s32);
@@ -23,7 +23,7 @@ void checkControllerPakState(void *pakState) {
             *(u16 *)((char *)D_800D42B4 + 0x1E4) = 0x201;
             D_800D3D00[0] = 8;
             func_8003B5D0(D_8010DE40);
-            if (func_8003B3E4(D_8010DE40, 0) == 0) {
+            if (exchangeControllerMessage(D_8010DE40, 0) == 0) {
                 *(u8 *)((char *)pakState + 0x5D) = 0xF0;
                 return;
             }

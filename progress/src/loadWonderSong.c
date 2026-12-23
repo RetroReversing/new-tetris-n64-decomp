@@ -6,7 +6,7 @@ void *allocateScrollerAssetBuffer(s32);
 void releaseHeapBlock(void *);
 s32 func_8007E4A4(void);
 void loadWonderSongStream();
-void func_80087784();
+void waitForGraphicsTaskCompletion();
 extern char D_5B9AB0[];
 extern char D_800DF204[], D_800DF228[], D_800DF264[], D_800DF274[], D_800DF2A4[], D_800DF2B4[], D_800DF2E4[];
 extern char gWonderBackdropState[];
@@ -38,6 +38,6 @@ void loadWonderSong(s32 songId, void *audioState) {
     *(s16 *)((char *)audioState + 0x1582) = (s16)songId;
     *(u8 *)((char *)audioState + 0x1584) = 1;
     func_8008777C(audioState);
-    func_80087784(audioState);
+    waitForGraphicsTaskCompletion(audioState);
 }
 

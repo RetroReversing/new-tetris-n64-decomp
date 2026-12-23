@@ -30,7 +30,7 @@ typedef struct S_80121FF0 { s16 unk0; s16 unk2; u8 unk4; } S_80121FF0;
 S_80121FF0 D_80121FF0;
 extern s32 *D_80122000;
 extern s32 D_80122010;
-extern s32 D_801235B0;
+extern s32 pieceAudioState;
 extern s32 D_80123A18;
 extern s32 D_80124678;
 extern s32 D_80125858;
@@ -104,7 +104,7 @@ void initializeAudio(void)
   releaseHeapBlock(D_80126790);
   D_80126788 = D_800D3990;
   audioBufferStart = D_800D3990;
-  initializeAudioPlayer(&D_801235B0, 0, 0x10);
+  initializeAudioPlayer(&pieceAudioState, 0, 0x10);
   soundEffectsBankHandle = 0;
   loadSfxBank(&D_800D3B28);
   debugPrint(&D_800DF1E8, (s32) D_80126788 - audioBufferStart, (s32) D_80126788 - audioBufferStart, audioBufferStart);

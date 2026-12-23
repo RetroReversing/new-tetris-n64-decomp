@@ -21,7 +21,7 @@ M2C_UNK releaseHeapBlock(s32);                         /* extern */
 s32 func_8007E4A4();                                /* extern */
 M2C_UNK func_80088C14(M2C_UNK *);                   /* extern */
 M2C_UNK resetAudioPlayerVoices(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_801235B0;
+extern M2C_UNK pieceAudioState;
 extern void *soundEffectsBankHandle;
 static M2C_UNK D_800DF38C;                          /* unable to generate initializer: unknown type; const */
 
@@ -31,8 +31,8 @@ static M2C_UNK D_800DF38C;                          /* unable to generate initia
  */
 void unloadSoundEffects(void) {
     if ((soundEffectsBankHandle != NULL) && (M2C_FIELD(soundEffectsBankHandle, s32 *, 8) != 0)) {
-        resetAudioPlayerVoices(&D_801235B0);
-        func_80088C14(&D_801235B0);
+        resetAudioPlayerVoices(&pieceAudioState);
+        func_80088C14(&pieceAudioState);
         debugPrint((s32) &D_800DF38C, (s32) "UNLoadSFX Rel SFX", M2C_FIELD(soundEffectsBankHandle, s32 *, 8), func_8007E4A4());
         releaseHeapBlock(M2C_FIELD(soundEffectsBankHandle, s32 *, 8));
         M2C_FIELD(soundEffectsBankHandle, s32 *, 8) = 0;

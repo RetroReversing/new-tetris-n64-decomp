@@ -1,4 +1,4 @@
-s32 func_8007240C(u8, s32);
+s32 updateLandfillPieceRenderState(u8, s32);
 s32 func_80072494(u8);
 s32 func_800724C0(u8, s32);
 extern void *playerLandfillRenderStates;
@@ -24,6 +24,6 @@ void advanceLandfillRow(u8 playerIndex) {
                 break;
         }
         if (lastRow >= candidateRow)
-            func_8007240C(playerIndex, candidateRow);
+            updateLandfillPieceRenderState(playerIndex, candidateRow);
     }
 }

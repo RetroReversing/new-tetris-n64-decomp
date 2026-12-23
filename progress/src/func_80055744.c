@@ -37,7 +37,7 @@ typedef struct { s32 pad[3]; void *c; } Entry;
 s32 func_8003B684(u8 *, s32); /* matched callee */
 s32 submitNameEntryCommand(u8 *, s32, s32, s32, void *, u8); /* matched callee */
 s32 sendMessageAndWait(u8 *, s32, s32, s32, void *, u8); /* matched callee */
-s32 func_8003B8F4(u8 *, void *, u8); /* matched callee */
+s32 sendControllerCommandAndWait(u8 *, void *, u8); /* matched callee */
 void initializeHallOfFameAnimation(s8); /* matched callee */
 s32 updatePlayerRank(void); /* matched callee */
 void waitForAssetTransfers(void); /* matched callee */
@@ -229,7 +229,7 @@ void func_80055744(void) {
                 full = 0;
                 for (j = 0, k = 0; j < 16; j++) {
                     note.ext[0] = c + j;
-                    err = func_8003B8F4(&D_8010DE40, &note, D_800D0154);
+                    err = sendControllerCommandAndWait(&D_8010DE40, &note, D_800D0154);
                     if (((err >> 4) & 0xF) == 0) {
                         file = err;
                         err = submitNameEntryCommand(&D_8010DE40, file, 0x20, 0, mem, D_800D0154);

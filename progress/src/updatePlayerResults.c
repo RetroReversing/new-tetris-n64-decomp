@@ -8,11 +8,11 @@ extern void forwardPlayerOverflow(u32);
 extern void *playPieceMoveSound(s32, s32, u8);
 extern s32 markPlayerResultPieceCells(s32, s32);
 extern u8 D_800D0540;
-extern s32 D_800D3A90;
+extern s32 pieceMoveAudioParameters;
 extern s32 D_8011EF10;
 extern u8 D_8011EF21;
 extern void *gCurrentFallingPiece;
-extern s32 D_801235B0;
+extern s32 pieceAudioState;
 
 /**
  * Processes each active player's results, updates scoring and clear effects, then resets the game
@@ -69,22 +69,22 @@ void updatePlayerResults(u8 *gameState) {
     if (D_800D0540 != 0) {
         switch (D_800D0540) {
         case 1:
-            playPieceMoveSound((s32)&D_801235B0, (s32)&D_800D3A90, 0xFU);
+            playPieceMoveSound((s32)&pieceAudioState, (s32)&pieceMoveAudioParameters, 0xFU);
             break;
         case 2:
-            playPieceMoveSound((s32)&D_801235B0, (s32)&D_800D3A90, 0xFU);
-            playPieceMoveSound((s32)&D_801235B0, (s32)&D_800D3A90, 0x11U);
+            playPieceMoveSound((s32)&pieceAudioState, (s32)&pieceMoveAudioParameters, 0xFU);
+            playPieceMoveSound((s32)&pieceAudioState, (s32)&pieceMoveAudioParameters, 0x11U);
             break;
         case 3:
-            playPieceMoveSound((s32)&D_801235B0, (s32)&D_800D3A90, 0xFU);
-            playPieceMoveSound((s32)&D_801235B0, (s32)&D_800D3A90, 0x11U);
-            playPieceMoveSound((s32)&D_801235B0, (s32)&D_800D3A90, 0x13U);
+            playPieceMoveSound((s32)&pieceAudioState, (s32)&pieceMoveAudioParameters, 0xFU);
+            playPieceMoveSound((s32)&pieceAudioState, (s32)&pieceMoveAudioParameters, 0x11U);
+            playPieceMoveSound((s32)&pieceAudioState, (s32)&pieceMoveAudioParameters, 0x13U);
             break;
         case 4:
-            playPieceMoveSound((s32)&D_801235B0, (s32)&D_800D3A90, 0xFU);
-            playPieceMoveSound((s32)&D_801235B0, (s32)&D_800D3A90, 0x11U);
-            playPieceMoveSound((s32)&D_801235B0, (s32)&D_800D3A90, 0x12U);
-            playPieceMoveSound((s32)&D_801235B0, (s32)&D_800D3A90, 0x13U);
+            playPieceMoveSound((s32)&pieceAudioState, (s32)&pieceMoveAudioParameters, 0xFU);
+            playPieceMoveSound((s32)&pieceAudioState, (s32)&pieceMoveAudioParameters, 0x11U);
+            playPieceMoveSound((s32)&pieceAudioState, (s32)&pieceMoveAudioParameters, 0x12U);
+            playPieceMoveSound((s32)&pieceAudioState, (s32)&pieceMoveAudioParameters, 0x13U);
             break;
         }
         D_800D0540 = 0;

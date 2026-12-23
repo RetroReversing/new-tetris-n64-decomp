@@ -2,10 +2,10 @@
 
 extern s32 func_8007A5D4(void *);
 extern void func_8007A648(void *, s32);
-extern void func_8007C5CC(void *);
+extern void updateWonderBackdropDisplay(void *);
 extern void *allocateScrollerAssetBuffer(s32);
 extern void releaseHeapBlock(void *);
-extern s32 func_800A35EC(s32, s32);
+extern s32 chooseRandomPieceVariant(s32, s32);
 extern void copyNameEntryData(u8, void *);
 extern void writeSaveRecord(void *, void *, s32);
 extern s32 sprintf(void *, char *, ...);
@@ -32,9 +32,9 @@ void updateNameEntry(void *entry, u8 playerIndex) {
         nameChoice = 0;
         nameBuffer = allocateScrollerAssetBuffer(0x18);
         D_8011FD00 = 0xA;
-        nameChoice = func_800A35EC(0, 0xFF) % ((D_8011EEF8 < 7) ? 7 : 9);
+        nameChoice = chooseRandomPieceVariant(0, 0xFF) % ((D_8011EEF8 < 7) ? 7 : 9);
         while ((1 << nameChoice) & D_800D2E1C) {
-            nameChoice = func_800A35EC(0, 0xFF) % ((D_8011EEF8 < 7) ? 7 : 9);
+            nameChoice = chooseRandomPieceVariant(0, 0xFF) % ((D_8011EEF8 < 7) ? 7 : 9);
             if (D_8011FD00-- == 0) {
                 nameChoice = 0;
                 break;
@@ -67,7 +67,7 @@ void updateNameEntry(void *entry, u8 playerIndex) {
         copyNameEntryData(playerIndex, entry);
         writeSaveRecord((playerIndex * 0xD8) + 0xE13C + D_80110A00, D_8011FCF0 + 4, func_8007A5D4(D_8011FCF0) * 0x78);
         func_8007A648(D_8011FCF0, func_8007A5D4(D_8011FCF0));
-        func_8007C5CC(D_8011FCF0);
+        updateWonderBackdropDisplay(D_8011FCF0);
         break;
     case 0xC:
         copyNameEntryData(playerIndex, entry);

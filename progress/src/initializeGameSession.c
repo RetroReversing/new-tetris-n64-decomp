@@ -32,7 +32,7 @@ M2C_UNK initializeCubeTileMappings(void *);
 M2C_UNK loadWonderSceneImage(void *);
 M2C_UNK func_8007635C();
 M2C_UNK loadScrollerImagePaletteMap(void *, M2C_UNK);
-M2C_UNK func_8007C5CC(void *);
+M2C_UNK updateWonderBackdropDisplay(void *);
 s32 allocateScrollerAssetBuffer(M2C_UNK);
 M2C_UNK debugPrint();
 u64 osGetTime();
@@ -118,7 +118,7 @@ void initializeGameSession(u8 playerCount, s32 handicapValues) {
     M2C_FIELD(gameState, s8 *, 0xE508) = 1;
     params.sp54 = (u32)(((u64) M2C_FIELD(D_8011FCF0, u32 *, 0x18F4) * 0x40) / 3);
     M2C_FIELD(D_8011FCF0, u32 *, 0x18F4) = (u32)((osGetTime() * 0x40) / 3);
-    func_8007C5CC(D_8011FCF0);
+    updateWonderBackdropDisplay(D_8011FCF0);
     params.sp58 = gameState + 0xE080;
     params.sp5C = M2C_FIELD(gameState, u8 *, 0xE4F8);
     params.sp5E = M2C_FIELD(gameState, u8 *, 0xE4EC);

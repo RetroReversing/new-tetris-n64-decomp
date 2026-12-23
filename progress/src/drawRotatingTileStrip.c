@@ -1,5 +1,5 @@
 typedef struct { f32 m[4][4]; } Mtx;
-extern void *func_800A4B98(void *, void *);
+extern void *appendTextureDisplayListCommands(void *, void *);
 extern s32 guMtxF2L(void *, void *);
 extern void multiplyVectorByMatrix(void *, void *, void *);
 extern void func_800B04BC(f32 *, f32, f32, f32);
@@ -21,7 +21,7 @@ void *drawRotatingTileStrip(u8 *displayList) {
     V3 transformedOffset;
     s32 tileIndex;
 
-    displayList = func_800A4B98(displayList, D_800D3044);
+    displayList = appendTextureDisplayListCommands(displayList, D_800D3044);
     D_800D3128 = D_800D3128 + 1;
     D_800D3128 = D_800D3128 & 0xFFF;
     {

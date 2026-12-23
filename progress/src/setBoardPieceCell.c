@@ -1,7 +1,7 @@
 u8 getNextAvailableId(void *);
 void func_80050800(s32 *, s32);
 void clearBoardCellIfOccupied(s32, s32);
-void func_8006E940(void *, s32, s32, s32);
+void initializeBoardPieceCell(void *, s32, s32, s32);
 extern u8 *boardCellStorage;
 extern u8 *gPieceTypeDataPointers[];
 
@@ -18,6 +18,6 @@ void setBoardPieceCell(s32 column, s32 row, u8 pieceType) {
     cell[2] = getNextAvailableId(boardCellStorage + 0x1608);
     func_80050800((s32 *)(boardCellStorage + 0x1608), cell[2]);
     cell[0] &= ~2;
-    func_8006E940(cell + 8, column, row, *(s32 *)((u8 *)gPieceTypeDataPointers[pieceType] + 0x18));
+    initializeBoardPieceCell(cell + 8, column, row, *(s32 *)((u8 *)gPieceTypeDataPointers[pieceType] + 0x18));
     clearBoardCellIfOccupied(column, row);
 }

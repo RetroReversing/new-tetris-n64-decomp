@@ -17,14 +17,14 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK playPieceMoveSound(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-extern M2C_UNK D_800D3A90;
-extern M2C_UNK D_801235B0;
+extern M2C_UNK pieceMoveAudioParameters;
+extern M2C_UNK pieceAudioState;
 
 void func_8006942C(void *arg0, M2C_UNK arg1) {
     M2C_FIELD(arg0, u8 *, 4) = (u8) (M2C_FIELD(arg0, u8 *, 4) - 1);
     if (M2C_FIELD(arg0, u8 *, 4) == 0) {
         M2C_FIELD(arg0, s8 *, 0) = 7;
-        playPieceMoveSound(&D_801235B0, &D_800D3A90, 0x10);
+        playPieceMoveSound(&pieceAudioState, &pieceMoveAudioParameters, 0x10);
     }
     M2C_FIELD(arg0, s8 *, 3) = 1;
     M2C_FIELD(arg0, s8 *, 2) = 0;

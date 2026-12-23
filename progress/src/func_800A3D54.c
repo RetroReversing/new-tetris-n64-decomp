@@ -16,13 +16,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 startPlayerFinishBanner(s32, s32);                    /* extern */
-s32 resetMenuTextSelection(s32, s32);                    /* extern */
+M2C_UNK scaleMatrixAxes(s32, s32, s32, s32);          /* extern */
+M2C_UNK guNormalize(s32, s32, s32, s32);            /* extern */
 
-struct __rows_arg0_4 { char pad[0xe12c]; struct { s32 m0; } e[1]; };
-void func_80051164(u8 *arg0, s32 arg1, s32 arg2) {
-    startPlayerFinishBanner(((((struct __rows_arg0_4 *)arg0)->e[arg1].m0)) + 8, arg2);
-    (*(s8 *)((s8 *)(*(s32 **)((s8 *)(arg0 + (arg1 * 4)) + 0xE12C)) + 2)) = 0;
-    resetMenuTextSelection(arg0 + 0xE0E8, arg1);
-    (*(s8 *)((s8 *)arg0 + 0xE50A)) = (s8) arg1;
+void func_800A3D54(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 temp_a0;
+    s32 sp1C;
+
+    temp_a0 = arg0 + 0xC;
+    sp1C = temp_a0;
+    guNormalize(temp_a0, arg0 + 0x10, arg0 + 0x14, arg0);
+    guNormalize(arg0 + 0x1C, arg0 + 0x20, arg0 + 0x24, arg0);
+    guNormalize(arg0 + 0x2C, arg0 + 0x30, arg0 + 0x34, arg0);
+    scaleMatrixAxes(temp_a0, arg1, arg2, arg3);
 }

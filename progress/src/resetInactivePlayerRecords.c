@@ -1,4 +1,4 @@
-void func_80051164(u8 *, s32, s32);
+void updateFinishedPlayerRecord(u8 *, s32, s32);
 s32 func_80051104(u8 *);
 extern u8 numberOfActivePlayers;
 
@@ -14,7 +14,7 @@ void resetInactivePlayerRecords(u8 *gameState) {
     if ((playerCount != 1) && (func_80051104(gameState) == 1)) {
         for (playerIndex = 0; playerIndex < (s32)playerCount; playerIndex++) {
             if (((u8 *)((s32 *)(gameState + 0xE12C))[playerIndex])[2] != 0) {
-                do { do { func_80051164(gameState, playerIndex, 0); } while (0); } while (0);
+                do { do { updateFinishedPlayerRecord(gameState, playerIndex, 0); } while (0); } while (0);
             }
         }
     }

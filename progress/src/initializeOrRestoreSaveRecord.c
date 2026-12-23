@@ -16,7 +16,7 @@ extern void updateSaveRecordRanks(void);
 extern u32 func_8007BCC4(void *, u32);
 extern void initializePlayerNameEntries(void *);
 extern void *allocateScrollerAssetBuffer(s32);
-extern void func_800875EC(u16, void *);
+extern void setWonderBackdropFrame(u16, void *);
 extern void rebuildAudioVolumeTable(u16);
 extern void func_800AC1A8(void *, u32, u32);
 extern void func_800AC22C(void *, u32, u32);
@@ -61,7 +61,7 @@ void initializeOrRestoreSaveRecord(u8 mode) {
         func_800AC22C(save, 0x08001900, 0x1900);
         func_800AC22C(save, 0x08003200, 0x1900);
         rebuildAudioVolumeTable(save->unk18E8);
-        func_800875EC(save->unk18E4, &gWonderBackdropState);
+        setWonderBackdropFrame(save->unk18E4, &gWonderBackdropState);
         D_800D4914 = save->unk18E4 / 2340;
         D_800D4CD8 = save->unk18E8 / 2340;
     } else {
@@ -86,13 +86,13 @@ void initializeOrRestoreSaveRecord(u8 mode) {
                     func_800AC22C(save, 0x08001900, 0x1900);
                     func_800AC22C(save, 0x08003200, 0x1900);
                     rebuildAudioVolumeTable(save->unk18E8);
-                    func_800875EC(save->unk18E4, &gWonderBackdropState);
+                    setWonderBackdropFrame(save->unk18E4, &gWonderBackdropState);
                     D_800D4914 = save->unk18E4 / 2340;
                     D_800D4CD8 = save->unk18E8 / 2340;
                 }
             }
         }
-        func_800875EC(save->unk18E4, &gWonderBackdropState);
+        setWonderBackdropFrame(save->unk18E4, &gWonderBackdropState);
         rebuildAudioVolumeTable(save->unk18E8);
         D_800D4DD0 = save->unk18F0;
         updateSaveRecordRanks();

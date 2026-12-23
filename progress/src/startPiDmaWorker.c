@@ -27,9 +27,12 @@ extern M2C_UNK D_8012CA48;
 extern M2C_UNK D_8012CA60;
 extern M2C_UNK runPiDmaWorker;
 
-void func_800AC06C(s32 arg0, s32 arg1) {
+/**
+ * Creates the PI DMA worker's message queues and thread, then starts the worker thread.
+ */
+void startPiDmaWorker(s32 threadPriority, s32 threadId) {
     osCreateMesgQueue(&D_8012CA48, &D_8012CA60, 1);
     osCreateMesgQueue(&D_8012CA10, &D_8012CA28, 8);
-    osCreateThread(&D_8012A860, arg0, &runPiDmaWorker, 0, &D_8012AE10, arg1);
+    osCreateThread(&D_8012A860, threadPriority, &runPiDmaWorker, 0, &D_8012AE10, threadId);
     osStartThread(&D_8012A860);
 }

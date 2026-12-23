@@ -19,11 +19,11 @@ extern f32 m2c_fbits;
 M2C_UNK func_80071DEC(void *);                      /* extern */
 M2C_UNK unloadSoundEffects();                            /* extern */
 M2C_UNK loadSfxBank(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_800D3A90;
+extern M2C_UNK pieceMoveAudioParameters;
 
 void selectPauseMenuContinue(void *arg0) {
     unloadSoundEffects();
     func_80071DEC(arg0);
-    loadSfxBank(&D_800D3A90);
+    loadSfxBank(&pieceMoveAudioParameters);
     M2C_FIELD(arg0, s8 *, 1) = 1;
 }

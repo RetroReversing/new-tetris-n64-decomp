@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void * playPieceMoveSound();
 extern char wonderPauseMenuSoundBank[];
-extern char D_801235B0[];
+extern char pieceAudioState[];
 
 typedef struct { unsigned char pad_0[296]; float field_128; unsigned char pad_12C[4]; int field_130; } __repair_record_arg0;
 /**
@@ -59,7 +59,7 @@ void updateAnimatedModelTransform(void *arg0, u8 arg1) {
                 (*(f32 *)((s8 *)temp_s0 + 0x1BC)) = 0.0f;
                 (*(s32 *)((s8 *)temp_s0 + 0x1C4)) = 1;
                 (*(f32 *)((s8 *)temp_s0 + 0x1B8)) = (f32) (((__repair_record_arg0*)arg0)->field_128);
-                playPieceMoveSound((s32) &D_801235B0, (s32) &wonderPauseMenuSoundBank, 0U);
+                playPieceMoveSound((s32) &pieceAudioState, (s32) &wonderPauseMenuSoundBank, 0U);
             }
         }
         (*(f32 *)((s8 *)temp_s0 + 0x1B8)) += (*(f32 *)((s8 *)temp_s0 + 0x1BC));

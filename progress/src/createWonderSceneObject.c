@@ -17,7 +17,7 @@ typedef struct Outer8007A738 {
 } Outer8007A738;
 
 extern void *allocateScrollerAssetBuffer(s32);
-extern u8 func_800A35EC(s32, s32);
+extern u8 chooseRandomPieceVariant(s32, s32);
 extern s32 insertWonderObjectOrActivateExisting(s32, void *);
 extern u64 osGetTime(void);
 
@@ -36,7 +36,7 @@ void *createWonderSceneObject(s32 sceneId, u8 mode) {
     currentTime = osGetTime();
     scaledTime = currentTime * 64;
     object->f09 = (u8)((u32)(scaledTime / 3) >> 4);
-    object->f0A = func_800A35EC(0, 0xFF);
+    object->f0A = chooseRandomPieceVariant(0, 0xFF);
     object->f0B = (s8)(((1 << mode) * 0x10) | 0xB);
 
     object->f00 = 0x41;

@@ -1,7 +1,7 @@
 void *playPieceMoveSound(s32, s32, u8);
 s32 tryMovePiece(void *, s32, s32, s8);
-extern s32 D_800D3A90;
-extern s32 D_801235B0;
+extern s32 pieceMoveAudioParameters;
+extern s32 pieceAudioState;
 /**
  * Tries nearby piece positions in direction specific order; when one is valid, sets movement state and
  * triggers the corresponding game action.
@@ -71,7 +71,7 @@ void checkPieceMoveAndTrigger(void *piece, s8 direction)
         *((s16 *) (((char *) piece) + 0xC)) = 0x1000;
         *((u8 *) (((char *) piece) + 0xE)) = 4;
       }
-      playPieceMoveSound((s32) (&D_801235B0), (s32) (&D_800D3A90), 0);
+      playPieceMoveSound((s32) (&pieceAudioState), (s32) (&pieceMoveAudioParameters), 0);
       *((u8 *) (((char *) piece) + 2)) &= ~8;
       *((u8 *) (((char *) piece) + 2)) &= ~0x10;
     }

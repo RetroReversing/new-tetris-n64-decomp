@@ -36,7 +36,7 @@ extern char D_800DF5C0[];
 extern s32 D_5B9AB0;
 extern u16 D_800D3B50;
 extern u16 D_80121FF0;
-extern s32 D_801235B0;
+extern s32 pieceAudioState;
 extern s32 D_80123900;
 extern s32 D_80126788;
 extern s32 *soundEffectsBankHandle;
@@ -55,8 +55,8 @@ void loadSfxBank(s32 *bankHeader) {
         debugPrint(D_800DF3D0);
         return;
     }
-    resetAudioPlayerVoices(&D_801235B0);
-    func_80088C14(&D_801235B0);
+    resetAudioPlayerVoices(&pieceAudioState);
+    func_80088C14(&pieceAudioState);
     if (soundEffectsBankHandle != NULL && soundEffectsBankHandle[2] != 0) {
         debugPrint(D_800DF3E8, D_800DF418, soundEffectsBankHandle[2], func_8007E4A4());
         releaseHeapBlock((void *)soundEffectsBankHandle[2]);
@@ -65,7 +65,7 @@ void loadSfxBank(s32 *bankHeader) {
     soundEffectsBankHandle = NULL;
     D_800D3B50 = *(u16 *)((u8 *)bankHeader + 0xC);
     firstSampleId = *(u16 *)((u8 *)bankHeader + 6);
-    initializeAudioPlayer(&D_801235B0, 1, 0x10);
+    initializeAudioPlayer(&pieceAudioState, 1, 0x10);
     debugPrint(D_800DF428, *(s32 *)((u8 *)bankHeader + 0x10), (s32)bankHeader, D_80121FF0);
     if (*(u32 *)((u8 *)bankHeader + 0x10) > func_8007E4F4()) {
         debugPrint(D_800DF450);
@@ -85,7 +85,7 @@ void loadSfxBank(s32 *bankHeader) {
             debugPrint(D_800DF4F8, D_800DF534, getWonderImageLoadSize((s32)&D_5B9AB0, firstSampleId), getWonderImageLoadSize((s32)&D_5B9AB0, firstSampleId), sampleData, func_8007E4A4());
             loadWonderImage(&D_5B9AB0, (void *)sampleData, firstSampleId);
             firstSampleId += 1;
-            D_80126788 = (s32)func_80089030(&D_801235B0, (void *)sampleData, D_80126788, 3);
+            D_80126788 = (s32)func_80089030(&pieceAudioState, (void *)sampleData, D_80126788, 3);
             debugPrint(D_800DF53C, D_800DF56C, sampleData, func_8007E4A4());
             releaseHeapBlock((void *)sampleData);
 }
@@ -94,7 +94,7 @@ void loadSfxBank(s32 *bankHeader) {
         reportGameError(D_800DF59C, D_800DF5B4);
     }
     soundEffectsBankHandle = bankHeader;
-    func_80088BA4(&D_801235B0);
+    func_80088BA4(&pieceAudioState);
     osWritebackDCacheAll();
     debugPrint(D_800DF5C0);
 }

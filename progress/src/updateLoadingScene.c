@@ -23,7 +23,7 @@ void finishDisplayListBatch(void **);                     /* extern */
 M2C_UNK loadScrollerImagePaletteMap(M2C_UNK *, M2C_UNK);          /* extern */
 void releaseHeapBlock(void *);                         /* extern */
 void loadWonderSceneAssets(s32, void *, u8);     /* extern */
-M2C_UNK func_80087784(M2C_UNK *);                   /* extern */
+M2C_UNK waitForGraphicsTaskCompletion(M2C_UNK *);                   /* extern */
 M2C_UNK func_8008F360(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK freeModelResources(M2C_UNK *);                   /* extern */
 M2C_UNK releaseSceneObjectAssets(M2C_UNK *);                   /* extern */
@@ -75,7 +75,7 @@ void updateLoadingScene(void) {
         loadScrollerImagePaletteMap(&D_80128F28, 8);
         loadScrollerImagePaletteMap(&D_80128FA0, 9);
         waitForAssetTransfers();
-        func_80087784(&gWonderBackdropState);
+        waitForGraphicsTaskCompletion(&gWonderBackdropState);
         D_800D3D88 = 0;
     }
     if (D_801291E4 == 0) {

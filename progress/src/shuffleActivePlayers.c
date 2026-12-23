@@ -1,6 +1,6 @@
 u32 nextRandomValue();
 u32 func_8007232C();
-void func_8007240C(u8, u8);
+void updateLandfillPieceRenderState(u8, u8);
 void advanceToNextActiveLandfill(u8 *);
 extern u8 numberOfActivePlayers;
 
@@ -30,7 +30,7 @@ void shuffleActivePlayers(u8 *playerIndices) {
         }
     }
     for (playerIndex = 0; playerIndex < numberOfActivePlayers; playerIndex++) {
-        func_8007240C(playerIndex, *playerIndices);
+        updateLandfillPieceRenderState(playerIndex, *playerIndices);
     }
     playerIndices[1] = 0;
 }

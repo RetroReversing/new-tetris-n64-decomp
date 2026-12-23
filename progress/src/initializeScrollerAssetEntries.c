@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 allocateScrollerAssetBuffer(s32, s32 *);                      /* extern */
 M2C_UNK readAssetData(s32, s32 *, M2C_UNK);         /* extern */
 extern s32 D_800D7B00;
-extern s32 D_80129600;
+extern s32 pieceRecordTable;
 extern s32 D_80129604;
 extern s32 D_80129608;
 
@@ -35,9 +35,9 @@ int *__repair_home1 = &arg1;
     s32 var_v0;
     s32 var_v1;
 
-    D_80129600 = arg0;
+    pieceRecordTable = arg0;
     D_80129604 = (*__repair_home1);
-    do { readAssetData(D_80129600, &sp20, 8); } while (0);
+    do { readAssetData(pieceRecordTable, &sp20, 8); } while (0);
     D_80129608 = sp20;
     D_800D7B00 = allocateScrollerAssetBuffer(sp20 * 8, &D_80129608);
     var_v1 = 0;

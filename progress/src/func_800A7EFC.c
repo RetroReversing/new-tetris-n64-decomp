@@ -165,7 +165,7 @@ extern RState D_801293F0;
 extern RState D_80129390;
 extern RGfxLight D_800D6208;
 
-RPacket *func_800A4B98(RPacket *, void *);
+RPacket *appendTextureDisplayListCommands(RPacket *, void *);
 void crossProduct3f(RVec *, RVec *, RVec *);
 void guLookAtReflect(RMtx *, RLookAt *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 void guMtxF2L(RMtxF *, RMtx *);
@@ -557,7 +557,7 @@ RPacket *func_800A7EFC(RPacket *gfx, RInstance *inst) {
                 PKT(0xD7000000, 0)
             } else {
                 D_801293F0.texture = D_801293F0.scene->textures[idx];
-                gfx = func_800A4B98(gfx, D_801293F0.texture);
+                gfx = appendTextureDisplayListCommands(gfx, D_801293F0.texture);
             }
             break;
         case 2:

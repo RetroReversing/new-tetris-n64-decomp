@@ -1,6 +1,6 @@
 /* rewritten from target control flow and matched callee conventions */
 void appendAiPlacementCandidate(u8 *, u8, u8);
-void func_8003E2C8(s8 *, u8);
+void removeAiPlacementCandidate(s8 *, u8);
 s32 findValidAiPlacement(u8 *, u8 *, u8 *);
 s32 scoreAiPlacement(u8 *, u8, u8 *, u8, s32);
 s32 validatePiecePlacement(u8, u8, u8 *, u8 *, u8 *);
@@ -28,7 +28,7 @@ s32 prepareAiPlacementCandidates(u8 playerIndex, u8 difficulty) {
         candidate = (u8 *)(((u8 (*)[3])placementList)[(s8)*(s8 *)((s32)placementList + candidateIndex + 1)]);
         candidate += 7;
         if (validatePiecePlacement(candidate[0], candidate[1], &fallbackX, &fallbackY, &selectedPlacement) == 0) {
-            func_8003E2C8((s8 *)placementList, candidateIndex);
+            removeAiPlacementCandidate((s8 *)placementList, candidateIndex);
         }
         candidateIndex = (candidateIndex + 1) & 0xFF;
     }
@@ -36,7 +36,7 @@ s32 prepareAiPlacementCandidates(u8 playerIndex, u8 difficulty) {
     candidateIndex = 0;
     while (candidateIndex < *placementList) {
         if (scoreAiPlacement(placementList, candidateIndex, &selectedPlacement, playerIndex, difficulty) != 0) {
-            func_8003E2C8((s8 *)placementList, candidateIndex);
+            removeAiPlacementCandidate((s8 *)placementList, candidateIndex);
             break;
         }
         candidateIndex = (candidateIndex + 1) & 0xFF;

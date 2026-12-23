@@ -1,6 +1,6 @@
 s32 resetPieceTrail(void *);
 s32 calculatePieceMotionStep(s32, void *, s32);
-extern u8 D_800CFFFC[];
+extern u8 defaultPieceDisplayBlock[];
 extern s32 boardCellStorage;
 
 /**
@@ -18,7 +18,7 @@ void refreshPieceSpinVelocity(s32 pieceIndex, s32 boardRow) {
         piece = (void *)*pieceEntry;
         if (*(u8 *)((s8 *)piece + 1) != 7) {
             resetPieceTrail(piece);
-            calculatePieceMotionStep(*(s32 *)((s8 *)piece + 0xC) + 0x28, D_800CFFFC, 8);
+            calculatePieceMotionStep(*(s32 *)((s8 *)piece + 0xC) + 0x28, defaultPieceDisplayBlock, 8);
             *(s16 *)((s8 *)(*(s32 **)((s8 *)piece + 0xC)) + 0x4A) =
                 (s16)(-*(s16 *)((s8 *)(*(s32 **)((s8 *)piece + 0xC)) + 0x48) / 8);
         }

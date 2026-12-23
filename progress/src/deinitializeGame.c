@@ -17,7 +17,7 @@ void drawHallOfFamePageEntries(s32);
 void func_80042B3C(void);
 void func_8004129C(void);
 void selectPlayerGameState(s32);
-void func_80054AF4(s32);
+void deinitializeGameSystems(s32);
 void releaseHeapBlock(s32);
 void func_800534A4(void);
 void func_8006B384(void);
@@ -61,7 +61,7 @@ void deinitializeGame(void) {
     func_8004129C();
     for (cleanupIndex = 0; cleanupIndex < gameState[5]; cleanupIndex++) {
         selectPlayerGameState(cleanupIndex);
-        func_80054AF4(*(s32 *)((gameState + 0xE12C) + (cleanupIndex * 4)));
+        deinitializeGameSystems(*(s32 *)((gameState + 0xE12C) + (cleanupIndex * 4)));
         releaseHeapBlock(*(s32 *)((gameState + 0xE12C) + (cleanupIndex * 4)));
         *(s32 *)(gameState + cleanupIndex * 4 + 0xE12C) = 0;
     }

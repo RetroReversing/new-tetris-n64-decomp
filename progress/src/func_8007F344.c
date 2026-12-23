@@ -53,7 +53,7 @@ extern void *gDisplayListHead;
 extern M2C_UNK wonderPauseMenuTextBuffer;
 extern s32 D_80120200;
 extern s32 D_80120204;
-extern M2C_UNK D_801235B0;
+extern M2C_UNK pieceAudioState;
 
 void func_8007F344(void) {
     s32 var_t3;
@@ -61,73 +61,73 @@ void func_8007F344(void) {
     switch (D_800D31DC) {                           /* switch 1 */
     case 1:                                         /* switch 1 */
         if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 4) {
-            playPieceMoveSound((s32) &D_801235B0, (s32) &D_800D3B28, 0U);
+            playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 0U);
             D_800D31DC = 2;
         }
         break;
     case 2:                                         /* switch 1 */
         if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0x330) {
-            playPieceMoveSound((s32) &D_801235B0, (s32) &D_800D3B28, 1U);
+            playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 1U);
             D_800D31DC = 3;
         }
         break;
     case 3:                                         /* switch 1 */
         if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0x42B) {
-            playPieceMoveSound((s32) &D_801235B0, (s32) &D_800D3B28, 2U);
+            playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 2U);
             D_800D31DC = 4;
         }
         break;
     case 4:                                         /* switch 1 */
         if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0x4F8) {
-            playPieceMoveSound((s32) &D_801235B0, (s32) &D_800D3B28, 3U);
+            playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 3U);
             D_800D31DC = 5;
         }
         break;
     case 5:                                         /* switch 1 */
         if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0x645) {
-            playPieceMoveSound((s32) &D_801235B0, (s32) &D_800D3B28, 4U);
+            playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 4U);
             D_800D31DC = 6;
         }
         break;
     case 6:                                         /* switch 1 */
         if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0x75D) {
-            playPieceMoveSound((s32) &D_801235B0, (s32) &D_800D3B28, 5U);
+            playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 5U);
             D_800D31DC = 7;
         }
         break;
     case 7:                                         /* switch 1 */
         if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0x80C) {
-            playPieceMoveSound((s32) &D_801235B0, (s32) &D_800D3B28, 6U);
+            playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 6U);
             D_800D31DC = 8;
         }
         break;
     case 8:                                         /* switch 1 */
         if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0xAAD) {
-            playPieceMoveSound((s32) &D_801235B0, (s32) &D_800D3B28, 7U);
+            playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 7U);
             D_800D31DC = 9;
         }
         break;
     case 9:                                         /* switch 1 */
         if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0xAE5) {
-            playPieceMoveSound((s32) &D_801235B0, (s32) &D_800D3B28, 8U);
+            playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 8U);
             D_800D31DC = 0xA;
         }
         break;
     case 10:                                        /* switch 1 */
         if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0xBAB) {
-            playPieceMoveSound((s32) &D_801235B0, (s32) &D_800D3B28, 9U);
+            playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 9U);
             D_800D31DC = 0xB;
         }
         break;
     case 11:                                        /* switch 1 */
         if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0xD0C) {
-            playPieceMoveSound((s32) &D_801235B0, (s32) &D_800D3B28, 0xAU);
+            playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 0xAU);
             D_800D31DC = 0xC;
         }
         break;
     case 12:                                        /* switch 1 */
         if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0xEA6) {
-            playPieceMoveSound((s32) &D_801235B0, (s32) &D_800D3B28, 0xBU);
+            playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 0xBU);
             D_800D31DC = 0xD;
         }
         break;
@@ -141,7 +141,7 @@ void func_8007F344(void) {
         if ((M2C_FIELD(&wonderPauseMenuTextBuffer, s32 *, 0x24) & 0x8000) || (M2C_FIELD(&wonderPauseMenuTextBuffer, s32 *, 0x24) & 0x1000) || ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= D_800D31D0)) {
             func_8007EFB0(20.0f);
             D_800D31DC = 0xD;
-            func_80088C14(&D_801235B0);
+            func_80088C14(&pieceAudioState);
             D_800D31E0 = 1;
             D_800D31D8 = 1;
         }

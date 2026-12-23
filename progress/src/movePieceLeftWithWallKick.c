@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 
 s32 canPlacePieceAtOffset(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK playPieceMoveSound(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-extern M2C_UNK D_800D3A90;
-extern M2C_UNK D_801235B0;
+extern M2C_UNK pieceMoveAudioParameters;
+extern M2C_UNK pieceAudioState;
 
 /**
  * Moves the player's active piece one column left when the destination is clear, using a fallback kick
@@ -30,14 +30,14 @@ void movePieceLeftWithWallKick(void *player) {
         if (canPlacePieceAtOffset(player, -1, -1, 0) != 0) {
             M2C_FIELD(player, s8 *, 0x11) = (s8) (M2C_FIELD(player, s8 *, 0x11) - 1);
             M2C_FIELD(player, u8 *, 2) = (u8) (M2C_FIELD(player, u8 *, 2) & ~1);
-            playPieceMoveSound(&D_801235B0, &D_800D3A90, 1);
+            playPieceMoveSound(&pieceAudioState, &pieceMoveAudioParameters, 1);
             return;
         }
         if (M2C_FIELD(player, u8 *, 3) != 0) {
             M2C_FIELD(player, s16 *, 0x30) = (s16) (M2C_FIELD(player, s8 *, 0x12) << 8);
             M2C_FIELD(player, s8 *, 0x11) = (s8) (M2C_FIELD(player, s8 *, 0x11) - 1);
             M2C_FIELD(player, u8 *, 2) = (u8) (M2C_FIELD(player, u8 *, 2) & ~1);
-            playPieceMoveSound(&D_801235B0, &D_800D3A90, 1);
+            playPieceMoveSound(&pieceAudioState, &pieceMoveAudioParameters, 1);
         }
     }
 }

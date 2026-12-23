@@ -4,7 +4,7 @@ void func_8003F760(s8 *, u8, s8, u8, u8);
 void func_80041DD0(void);
 void *allocateScrollerAssetBuffer(s32);
 void reportGameError(u8 *, u8 *);
-s32 func_800A35EC(s32, s32);
+s32 chooseRandomPieceVariant(s32, s32);
 
 extern u8 D_800C5DF0[];
 extern u8 D_800C5DF1[];
@@ -53,7 +53,7 @@ void initializeAiPlayer(u8 playerMask, u8 gameMode, u8 aiRank) {
         }
         gAiPlacementData[0] = initialPlayerIndex;
         if (aiRank == 6) {
-            aiRank = func_800A35EC(0, 4);
+            aiRank = chooseRandomPieceVariant(0, 4);
         }
         if ((s32) aiRank >= 5) {
             reportGameError(D_800DB460, D_800DB470);

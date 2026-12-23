@@ -1,4 +1,4 @@
-/* adapted from similar verified C in func_800A9854 (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in advancePlacementIndex (matched), with its names changed by decompdecomp */
 void advanceEffectDestinationSlot(void *arg0) {
     u8 *p = (u8 *)((s8 *)arg0 + 56);
     *p += 1;

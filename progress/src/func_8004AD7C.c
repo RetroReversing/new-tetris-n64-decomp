@@ -2,11 +2,11 @@ typedef struct { u32 size; u32 game; u16 company; u8 ext[4]; u8 name[16]; u8 pad
 typedef struct { u8 pad0[0x44]; s32 held; u8 pad48[0x70]; } PadState;
 void func_8003B5D0();
 u8 func_8003B654();
-s32 func_8003B980();
+s32 initializeAudioTask();
 s32 func_8003BA0C();
 s32 initializePlayerIoQueue();
-s32 func_8003BB24();
-s32 func_8003BBB0();
+s32 sendControllerResetAndWait();
+s32 initializeControllerTask();
 void beginDisplayListBatch();
 void finishDisplayListBatch();
 void func_800773D0();
@@ -131,8 +131,8 @@ void func_8004AD7C(void) {
             D_801109C0 = allocateScrollerAssetBuffer(getWonderImageLoadSize(gWonderImageAsset, 0x9C));
             loadWonderImage(gWonderImageAsset, D_801109C0, 0x9C);
             D_80110580 = func_8003BA0C(&D_8010DE40, D_80110584) & 0xFF;
-            if (((func_8003BA0C(&D_8010DE40, D_80110584) & 0xFF) >= 0x10) || (func_8003BBB0(&D_8010DE40, 0, D_80110584) < 0x100)) {
-                if ((D_80110580 == 0x10) || (func_8003BBB0(&D_8010DE40, 0, D_80110584) < 0x100)) {
+            if (((func_8003BA0C(&D_8010DE40, D_80110584) & 0xFF) >= 0x10) || (initializeControllerTask(&D_8010DE40, 0, D_80110584) < 0x100)) {
+                if ((D_80110580 == 0x10) || (initializeControllerTask(&D_8010DE40, 0, D_80110584) < 0x100)) {
                     D_800CFEB0 = 1;
                     if (D_800CFE58 != 0) {
                         for (D_801109CC = 0, D_801109D0 = 0; D_801109CC < 0x10; D_801109CC++) {
@@ -185,7 +185,7 @@ void func_8004AD7C(void) {
     beginDisplayListBatch(&gDisplayListHead);
     if ((D_800CFEA8 < 5) && (D_800CFEA8 != 3)) {
         drawMenuText(&gDisplayListHead, &D_80110608, 0x1E, 0x10, "GAME!NOTES!!!!!!!!!!!!PAGES", 0xFF, 0xFF, 0, 0xFF);
-        sprintf(sp4C, "%3d", func_8003BBB0(&D_8010DE40, 0, D_80110584) >> 8);
+        sprintf(sp4C, "%3d", initializeControllerTask(&D_8010DE40, 0, D_80110584) >> 8);
         D_801109D8 = 0x1E;
         D_801109DC = 0xFE;
         drawMenuText(&gDisplayListHead, &D_80110590, 0x1E, 0xFE, "FREE PAGES: ", 0xFF, 0xFF, 0, 0xFF);
@@ -342,7 +342,7 @@ void func_8004AD7C(void) {
             D_800CFEA8 = 0;
         }
         if (((D_8011EF10[D_80110584].held) & 0x8000) && !((D_8011EF10[D_80110584].held) & 0x1000)) {
-            D_801109C4 = func_8003B980(&D_8010DE40, &D_80110770[D_801109B0[D_800CFEA4]], D_80110584);
+            D_801109C4 = initializeAudioTask(&D_8010DE40, &D_80110770[D_801109B0[D_800CFEA4]], D_80110584);
             if ((D_801109C4 & 0xF) == 0xF) {
                 D_800CFEAC = 0;
                 D_800CFEA8 = 2;
@@ -378,7 +378,7 @@ void func_8004AD7C(void) {
         }
         break;
     case 3:                                         /* switch 1 */
-        if (((func_8003BA0C(&D_8010DE40, D_80110584) & 0xFF) >= 0x10) || (func_8003BBB0(&D_8010DE40, 0, D_80110584) < 0x100)) {
+        if (((func_8003BA0C(&D_8010DE40, D_80110584) & 0xFF) >= 0x10) || (initializeControllerTask(&D_8010DE40, 0, D_80110584) < 0x100)) {
             D_800CFEB0 = 1;
             if (D_80110580 == 0x10) {
                 D_800CFEA8 = 0xC;
@@ -455,7 +455,7 @@ void func_8004AD7C(void) {
         D_801109D8 = 0x1E;
         drawMenuText(&gDisplayListHead, &D_80110680, 0x1E, D_801109DC, "SAVING TO THE CONTROLLER PAK", 0xFF, 0xFF, 0, 0xFF);
         if (((D_8011EF10[D_80110584].held) & 0x8000) && !((D_8011EF10[D_80110584].held) & 0x1000)) {
-            D_801109C4 = func_8003BB24(&D_8010DE40, 0, D_80110584);
+            D_801109C4 = sendControllerResetAndWait(&D_8010DE40, 0, D_80110584);
             if (!(D_801109C4 & 0xF)) {
                 D_800CFEA8 = 6;
             } else {

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 readAssetData(s32, s32 *, s32, s32);    /* extern */
-extern s32 D_80129600;
+extern s32 pieceRecordTable;
 
 s16 func_800AA038(s32 arg0) {
   s32 D_80129600_stage;
@@ -27,13 +27,13 @@ int __repair_literal;
     s32 sp18[3];
 
     k_8 = 8;
-    D_80129600_stage = D_80129600;
+    D_80129600_stage = pieceRecordTable;
     readAssetData(D_80129600_stage, sp18, k_8, arg0);
 __repair_literal = 0;
 
     if ((arg0 < __repair_literal) || (arg0 >= sp18[0])) {
         return -1;
     }
-    readAssetData((arg0 * 0x10) + D_80129600 + 8, &sp18[2], 0x10, arg0);
+    readAssetData((arg0 * 0x10) + pieceRecordTable + 8, &sp18[2], 0x10, arg0);
     return *(s16 *)&sp18[2];
 }

@@ -7,7 +7,7 @@ extern s32 D_800D7B04;
 extern AssetFn D_800D7B08[];
 extern AssetFn D_800D7B3C[];
 extern s32 D_800D7B70[];
-extern s32 D_80129600;
+extern s32 pieceRecordTable;
 extern s32 D_80129604;
 extern s32 D_80129608;
 void *allocateScrollerAssetBuffer(s32);
@@ -28,7 +28,7 @@ void *loadAssetByIndex(s32 assetIndex) {
     if ((assetIndex < 0) || (assetIndex >= D_80129608)) {
         return NULL;
     }
-    readAssetData(D_80129600 + assetIndex * 16 + 8, (s32) &assetInfo, 0x10);
+    readAssetData(pieceRecordTable + assetIndex * 16 + 8, (s32) &assetInfo, 0x10);
     if (D_800D7B04 != 0) {
         assetData = allocateScrollerAssetBuffer(D_800D7B70[assetInfo.type] + assetInfo.size);
         compressedDataAddress = D_80129604 + assetInfo.offset;

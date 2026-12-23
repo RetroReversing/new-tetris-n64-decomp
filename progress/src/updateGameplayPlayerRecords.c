@@ -1,6 +1,6 @@
 s32 isPlayerRecordEligible(s32, s32);
 s32 func_800510A4(u8 *);
-void func_80051164(u8 *, s32, s32);
+void updateFinishedPlayerRecord(u8 *, s32, s32);
 s32 isGameOverConditionMet(u8 *);
 void recordPlayerTopOutIfFinished(s32, u8);
 void resetInactivePlayerRecords(u8 *);
@@ -33,9 +33,9 @@ void updateGameplayPlayerRecords(u8 *volatile gameState)
       if (((u8 *) *((s32 **) ((char *) gameState + (recordIndex << 2) + 0xE12C)))[2] != 0)
       {
         if (isPlayerRecordEligible((s32) gameState, recordIndex) != 0)
-          func_80051164(gameState, recordIndex, 0);
+          updateFinishedPlayerRecord(gameState, recordIndex, 0);
         else
-          func_80051164(gameState, recordIndex, 1);
+          updateFinishedPlayerRecord(gameState, recordIndex, 1);
       }
       recordIndex++;
     }

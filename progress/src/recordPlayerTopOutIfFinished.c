@@ -1,5 +1,5 @@
 void recordPlayerTopOutOrder(u8 *, u8);
-void func_80051164(u8 *, s32, s32);
+void updateFinishedPlayerRecord(u8 *, s32, s32);
 extern u8 numberOfActivePlayers;
 
 struct __rows_arg0_4 { char pad[0xe12c]; struct { s32 m0; } e[1]; };
@@ -12,9 +12,9 @@ void recordPlayerTopOutIfFinished(s32 gameState, u8 playerIndex) {
     register u8 *playerState = (u8 *)((struct __rows_arg0_4 *)gameState)->e[playerIndex].m0;
     if (playerState[0xB] != 0) {
         if (numberOfActivePlayers == 1) {
-            func_80051164((u8 *)gameState, playerIndex, 2);
+            updateFinishedPlayerRecord((u8 *)gameState, playerIndex, 2);
         } else {
-            func_80051164((u8 *)gameState, playerIndex, 1);
+            updateFinishedPlayerRecord((u8 *)gameState, playerIndex, 1);
         }
         recordPlayerTopOutOrder((u8 *)gameState, playerIndex);
     }

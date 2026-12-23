@@ -16,16 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK renderPieceAnimation(void *);                      /* extern */
-M2C_UNK func_80066730(void *);                      /* extern */
-M2C_UNK func_80070D00(M2C_UNK);                     /* extern */
+s32 func_8007BCC4(void *, M2C_UNK);                 /* extern */
+M2C_UNK func_800AC22C(void *, M2C_UNK, M2C_UNK);    /* extern */
+u64 osGetTime();                                    /* extern */
 
-void func_80067D50(u8 *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0) == 1) {
-        func_80070D00(0x100);
-        M2C_FIELD(arg0, s8 *, 0x548) = (s8) ((s32) (M2C_FIELD(arg0, u8 *, 0x14) * 0x60) >> 8);
-        func_80066730(arg0 + 0x540);
-        M2C_FIELD(arg0, u8 *, 0x20) = (u8) M2C_FIELD(arg0, u8 *, 0x14);
-        renderPieceAnimation(arg0 + 0x20);
-    }
+void updateWonderBackdropDisplay(void *arg0) {
+    M2C_FIELD(arg0, u32 *, 0x18F4) = (u32) osGetTime();
+    M2C_FIELD(arg0, s32 *, 0x18FC) = func_8007BCC4(arg0, 0x18FC);
+    func_800AC22C(arg0, 0x08000000, 0x1900);
+    func_800AC22C(arg0, 0x08001900, 0x1900);
+    func_800AC22C(arg0, 0x08003200, 0x1900);
 }

@@ -17,11 +17,11 @@ void initializeMultisquareGlow(void *, P2_6A050, u8);
 void relabelConnectedPieceGroup(void *, void *);
 extern V3i_6A050 D_800CFFE4;
 extern V3i_6A050 D_800CFFF0;
-extern s32 D_800D3A90;
+extern s32 pieceMoveAudioParameters;
 extern Squares_6A050 *gWonderPieceState;
 extern Board_6A050 *boardCellStorage;
 extern Tick_6A050 *gTrailGeometry;
-extern s32 D_801235B0;
+extern s32 pieceAudioState;
 
 /** Allocates a multisquare, assigns its four-by-four board blocks, and initializes its visual state.
  * Returns the new square record; its type also selects the accompanying sound effect. */
@@ -85,10 +85,10 @@ void *createMultisquare(s32 originX, s32 originY, u8 squareType) {
     square->left = 0x10;
     gWonderPieceState->count++;
     if (squareType == 1) {
-        playPieceMoveSound((s32) &D_801235B0, (s32) &D_800D3A90, 3);
+        playPieceMoveSound((s32) &pieceAudioState, (s32) &pieceMoveAudioParameters, 3);
     } else if (squareType == 2) {
-        playPieceMoveSound((s32) &D_801235B0, (s32) &D_800D3A90, 3);
-        playPieceMoveSound((s32) &D_801235B0, (s32) &D_800D3A90, 4);
+        playPieceMoveSound((s32) &pieceAudioState, (s32) &pieceMoveAudioParameters, 3);
+        playPieceMoveSound((s32) &pieceAudioState, (s32) &pieceMoveAudioParameters, 4);
     }
     return square;
 }

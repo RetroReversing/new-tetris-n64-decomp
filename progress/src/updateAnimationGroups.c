@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_800A6B14(void *, f32); /* matched callee */
-M2C_UNK func_800A6D08(s32);                         /* extern */
+M2C_UNK clearAnimationGroupValues(s32);                         /* extern */
 M2C_UNK advanceAnimationChannels(s32);                         /* extern */
 
 /**
@@ -50,7 +50,7 @@ void updateAnimationGroups(void *animationState) {
                                     updateCount -= 1;
                                 } while (updateCount != 0);
                             }
-                            func_800A6D08(channelData);
+                            clearAnimationGroupValues(channelData);
                             channelCount -= 1;
                             channelData += 0x24;
                         } while (channelCount != 0);

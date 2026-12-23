@@ -101,7 +101,7 @@ void applyPendingVideoMode(void);
 void initializeOrRestoreSaveRecord(s32 arg0);
 void func_8008780C(void *arg0);
 void func_80088C14(void *arg0);
-void func_800AC06C(s32 arg0, s32 arg1);
+void startPiDmaWorker(s32 arg0, s32 arg1);
 void initializeSramPiHandle(void);
 extern u8 initializeControllerQueues[];
 extern u8 D_800C5590[];
@@ -113,7 +113,7 @@ extern u16 gEndScrollerPlayerIndex;
 extern u8 D_8010BB08[];
 extern u8 gWonderBackdropState[];
 extern u8 D_80122010[];
-extern u8 D_801235B0[];
+extern u8 pieceAudioState[];
 
 /**
  * Initializes game subsystems and save data, then waits for messages that start a game, advance or end
@@ -125,7 +125,7 @@ void runGameMessageLoop(void *arg0) {
     u32 temp_t4;
 
     sp2C = NULL;
-    func_800AC06C(0x14, 5);
+    startPiDmaWorker(0x14, 5);
     initializeGameSubsystems();
     initializeSramPiHandle();
     initializeOrRestoreSaveRecord(0);
@@ -150,7 +150,7 @@ void runGameMessageLoop(void *arg0) {
             break;
         case 4:
             initializeVideoModeTables();
-            func_80088C14(&D_801235B0);
+            func_80088C14(&pieceAudioState);
             func_8008780C(&D_80122010);
             func_8008780C(&gWonderBackdropState);
             D_800CFE38 += 0xF423F;
