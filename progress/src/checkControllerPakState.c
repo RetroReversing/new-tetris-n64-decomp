@@ -3,7 +3,7 @@ extern u16 controllerDeviceState[];
 extern u8 D_8010DE40[];
 s32 exchangeControllerMessage(u8 *, s32);
 void initializeControllerMessageQueues(u8 *);
-u8 func_8003B654(s32, u8);
+u8 getControllerInputByte(s32, u8);
 s32 runControllerIoRequest(u8 *, s32);
 s32 sendControllerRequestAndWait(u8 *, s32);
 
@@ -14,7 +14,7 @@ s32 sendControllerRequestAndWait(u8 *, s32);
 void checkControllerPakState(void *pakState) {
     u8 status;
     initializeControllerMessageQueues(D_8010DE40);
-    status = func_8003B654((s32)D_8010DE40, 0);
+    status = getControllerInputByte((s32)D_8010DE40, 0);
     if (status & 1) {
         status = runControllerIoRequest(D_8010DE40, 0);
         if (((status >> 4) & 0xF) == 0xA || ((status >> 4) & 0xF) == 0xB || ((status >> 4) & 0xF) == 1 || ((status >> 4) & 0xF) == 4) {

@@ -3,7 +3,7 @@ extern u16 controllerDeviceState[];
 extern u8 D_8010DE40[];
 u8 exchangeControllerMessage(u8 *, s32);
 void initializeControllerMessageQueues(u8 *);
-u8 func_8003B654(s32, u8);
+u8 getControllerInputByte(s32, u8);
 s32 runControllerIoRequest(u8 *, s32);
 s32 sendControllerRequestAndWait(u8 *, s32);
 
@@ -13,7 +13,7 @@ s32 sendControllerRequestAndWait(u8 *, s32);
 void updateWonderControllerStatus(void *wonderState) {
     u8 controllerStatus;
     initializeControllerMessageQueues(D_8010DE40);
-    controllerStatus = func_8003B654((s32)D_8010DE40, 0);
+    controllerStatus = getControllerInputByte((s32)D_8010DE40, 0);
     if (controllerStatus & 1) {
         controllerStatus = runControllerIoRequest(D_8010DE40, 0);
         if (((controllerStatus >> 4) & 0xF) == 0xA || ((controllerStatus >> 4) & 0xF) == 0xB || ((controllerStatus >> 4) & 0xF) == 1 || ((controllerStatus >> 4) & 0xF) == 4) {

@@ -1,7 +1,7 @@
 typedef struct { u32 size; u32 game; u16 company; u8 ext[4]; u8 name[16]; u8 pad[2]; } NoteState;
 typedef struct { u8 pad0[0x44]; s32 held; u8 pad48[0x70]; } PadState;
 void initializeControllerMessageQueues();
-u8 func_8003B654();
+u8 getControllerInputByte();
 s32 initializeAudioTask();
 s32 submitControllerPakCommand();
 s32 initializePlayerIoQueue();
@@ -118,7 +118,7 @@ void updateControllerPakNotesScreen(void) {
         D_800CFEC4 = 0.03f;
         D_800CFEC8 = 0.7f;
         D_800CFECC = 0.01f;
-        D_801109C4 = func_8003B654((s32) &D_8010DE40, D_80110584);
+        D_801109C4 = getControllerInputByte((s32) &D_8010DE40, D_80110584);
         if (D_801109C4 & 1) {
             if (D_800CFE50 != 0) {
                 loadScrollerImagePaletteMap(&D_80110590, 9);

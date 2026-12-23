@@ -2,7 +2,7 @@
 #define P(a) F(a, s8 *, 0x124)
 
 extern void initializeControllerMessageQueues(void *);
-extern s32 func_8003B654();
+extern s32 getControllerInputByte();
 extern s32 runControllerIoRequest();
 extern void waitForAssetTransfers(void);
 extern void loadWonderImage();
@@ -116,7 +116,7 @@ void initializeSceneAndControllerAssets(void *arg0, void *arg1, s32 arg2) {
     }
     if (arg1 == controllerDeviceState) {
         initializeControllerMessageQueues(D_8010DE40);
-        sp24 = func_8003B654(D_8010DE40, 0);
+        sp24 = getControllerInputByte(D_8010DE40, 0);
         if (sp24 & 1) {
             sp24 = runControllerIoRequest(D_8010DE40, 0);
         } else {

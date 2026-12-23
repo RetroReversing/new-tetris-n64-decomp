@@ -1,6 +1,6 @@
 typedef struct { s16 m0; } Rec_D_8011F210;
 s32 initializeControllerMessageQueues(s32 *);
-s32 func_8003B654(s32 *, s32);
+s32 getControllerInputByte(s32 *, s32);
 u8 runControllerIoRequest(s32 *, s32);
 s32 submitControllerPakCommand(s32 *, s32);
 s32 initializeControllerTask(s32 *, s32, s32);
@@ -69,13 +69,13 @@ void updateControllerInputState(void)
     if (D_800CFE5C & (1 << ((Rec_D_8011F210 *) gCurrentAiPlacementTargetText)->m0))
     {
       D_80110584 = ((Rec_D_8011F210 *) gCurrentAiPlacementTargetText)->m0;
-      D_80110588 = func_8003B654(&D_8010DE40, D_80110584);
+      D_80110588 = getControllerInputByte(&D_8010DE40, D_80110584);
       D_800CFE5C = D_800CFE5C & (~(1 << D_80110584));
       if (!((long) ((u8)D_800CFE5C)))
       {
         D_800CFE54 = 5;
       }
-      if ((!(D_80110588 & 2)) || ((initializeControllerMessageQueues(&D_8010DE40), initializeControllerMessageQueues(&D_8010DE40), initializeControllerMessageQueues(&D_8010DE40), D_80110588 = func_8003B654(&D_8010DE40, D_80110584), 0 == (D_80110588 & 2))))
+      if ((!(D_80110588 & 2)) || ((initializeControllerMessageQueues(&D_8010DE40), initializeControllerMessageQueues(&D_8010DE40), initializeControllerMessageQueues(&D_8010DE40), D_80110588 = getControllerInputByte(&D_8010DE40, D_80110584), 0 == (D_80110588 & 2))))
       {
         if ((D_80110588 & 1) && (!(D_80110588 & 2)))
         {

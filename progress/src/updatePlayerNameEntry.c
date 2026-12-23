@@ -8,7 +8,7 @@ typedef struct { u8 pad0[0x24]; s32 pressed; MenuPad rest; } MenuPads;
 typedef struct { s32 mask; u8 saves[0x20][0x78]; s32 lines; s32 score; u8 padF0C[0x9E0]; u32 last; s32 keep; } MenuPakData;
 typedef struct { s32 size; s32 game; s16 company; u8 ext[4]; u8 name[0x10]; } MenuPakFile;
 s32 initializeControllerMessageQueues();
-s32 func_8003B654();
+s32 getControllerInputByte();
 s32 runControllerIoRequest();
 s32 submitNameEntryCommand();
 s32 sendMessageAndWait();
@@ -144,7 +144,7 @@ void updatePlayerNameEntry(MenuName *name, MenuState *state, s32 arg2, f32 arg3)
                 }
             }
             initializeControllerMessageQueues(&D_8010DE40);
-            name->pak = func_8003B654(&D_8010DE40, name->color);
+            name->pak = getControllerInputByte(&D_8010DE40, name->color);
             D_800D2DA3 = 0xF;
             D_800D2D8B = 0xE;
             name->color = 0;
@@ -187,7 +187,7 @@ void updatePlayerNameEntry(MenuName *name, MenuState *state, s32 arg2, f32 arg3)
             D_800D3DD8 = 1;
         }
         if (name->check == 1 && D_800D3DD8 == 1) {
-            if (func_8003B654(&D_8010DE40, name->color) & 1) {
+            if (getControllerInputByte(&D_8010DE40, name->color) & 1) {
                 s32 status;
                 MenuPakFile file;
                 MenuNode *found;
@@ -237,7 +237,7 @@ void updatePlayerNameEntry(MenuName *name, MenuState *state, s32 arg2, f32 arg3)
             }
             initializeControllerMessageQueues(&D_8010DE40);
             name->check = 0;
-            name->pak = func_8003B654(&D_8010DE40, name->color);
+            name->pak = getControllerInputByte(&D_8010DE40, name->color);
             if (name->state == 0xFC) {
                 name->color = 0xFF;
             }
