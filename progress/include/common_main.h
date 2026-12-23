@@ -169,3 +169,10 @@ typedef struct TrailGeometry {
     s16 inputXOrigin;
     s16 inputYOrigin;
 } TrailGeometry;
+
+typedef struct AudioBigEndianWordBytes {
+    u8 leastSignificantByte;
+    u8 secondByte;
+    u8 thirdByte;
+    u8 mostSignificantByte;
+} AudioBigEndianWordBytes;
