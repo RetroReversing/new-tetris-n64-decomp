@@ -1,5 +1,5 @@
 s32 isPlayerRecordEligible(s32, s32);
-s32 func_800510A4(u8 *);
+s32 countActivePlayerRecords(u8 *);
 void updateFinishedPlayerRecord(u8 *, s32, s32);
 s32 isGameOverConditionMet(u8 *);
 void recordPlayerTopOutIfFinished(s32, u8);
@@ -40,7 +40,7 @@ void updateGameplayPlayerRecords(u8 *volatile gameState)
       recordIndex++;
     }
   }
-  if (func_800510A4(gameState) == 0)
+  if (countActivePlayerRecords(gameState) == 0)
   {
     debugPrint(&D_800DCAD8);
     *(s8 *) (gameState + 0) = 1;
