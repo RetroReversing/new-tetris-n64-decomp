@@ -16,12 +16,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004A5A0(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-extern void *D_8011FB90;
+M2C_UNK reportAssertionFailure(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+extern void *g_gameState;
 
-void setLowestScannableLine(u8 arg0) {
-    if ((s32) arg0 >= 0x14) {
-        func_8004A5A0("lowestScanableLine invalid", "linescan.c", 0x129);
+/**
+ * Sets the first board line to scan for completed rows. Reports an assertion failure when the line is
+ * outside the 20-row board, then stores the value in the game state.
+ */
+void setLowestScannableLine(u8 line) {
+    if ((s32) line >= 0x14) {
+        reportAssertionFailure("lowestScanableLine invalid", "linescan.c", 0x129);
     }
-    M2C_FIELD(D_8011FB90, u8 *, 0x3F4) = arg0;
+    M2C_FIELD(g_gameState, u8 *, 0x3F4) = line;
 }

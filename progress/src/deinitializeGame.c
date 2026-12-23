@@ -10,7 +10,7 @@ extern char D_800DCD68[];
 extern char D_800DCD74[];
 extern char D_800DCD78[];
 
-void func_8004A5A0(s32, s32, s32);
+void reportAssertionFailure(s32, s32, s32);
 void debugPrint();
 s32 isPlayerRecordEligible();
 void drawHallOfFamePageEntries(s32);
@@ -38,7 +38,7 @@ void deinitializeGame(void) {
     register s32 cleanupIndex;
 
     if (gameState[2] == 0) {
-        func_8004A5A0((s32)D_800DCCEC, (s32)D_800DCCF4, 0x48D);
+        reportAssertionFailure((s32)D_800DCCEC, (s32)D_800DCCF4, 0x48D);
     }
     gameState[2] = 0;
     debugPrint(D_800DCCFC);

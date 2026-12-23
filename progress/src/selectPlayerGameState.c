@@ -6,7 +6,7 @@ extern u8 *D_8011F230;
 extern u8 *D_8011F260;
 extern u8 *gCurrentFallingPiece;
 extern u8 *gMultisquareTrailVertices;
-extern u8 *D_8011FB90;
+extern u8 *g_gameState;
 extern u8 *gWonderPieceState;
 extern u8 *D_8011FBC0;
 extern u8 *boardColumnCellPointers;
@@ -32,7 +32,7 @@ void selectPlayerGameState(u8 playerIndex) {
     D_8011FC80 = *(s32 *)(D_8011F230 + 0x674C);
     D_8011F220 = D_8011F230 + 8;
     gActiveTrailGeometry = D_8011F230 + 0x7D0;
-    D_8011FB90 = D_8011F230 + 0x54;
+    g_gameState = D_8011F230 + 0x54;
     gWonderPieceState = D_8011F230 + 0x44C;
     D_8011FBC0 = D_8011F230 + 0x768;
     D_8011F260 = D_8011F230 + 0x6750;

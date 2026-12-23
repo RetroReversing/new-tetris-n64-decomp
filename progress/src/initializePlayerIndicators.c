@@ -1,4 +1,4 @@
-void func_8004A5A0(s32 arg0, s32 arg1, s32 arg2);
+void reportAssertionFailure(s32 arg0, s32 arg1, s32 arg2);
 void func_80073130(u8 *arg0, u8 arg1);
 void updatePlayerIndicatorRows(u8 *arg0, u8 arg1, u8 arg2);
 void initializePlayerIndicatorVertices(void *arg0);
@@ -36,13 +36,13 @@ void initializePlayerIndicators(u8 *arg0)
   case 2:
     break;
   case 3:
-    func_8004A5A0((s32)D_800DDAA0, (s32)D_800DDAB8, 0x18F);
+    reportAssertionFailure((s32)D_800DDAA0, (s32)D_800DDAB8, 0x18F);
     break;
   case 4:
     initializePlayerIndicatorVertices(arg0);
     break;
   default:
-    func_8004A5A0((s32)D_800DDAC4, (s32)D_800DDADC, 0x197);
+    reportAssertionFailure((s32)D_800DDAC4, (s32)D_800DDADC, 0x197);
     break;
   }
   if (temp_s0 == 3) {

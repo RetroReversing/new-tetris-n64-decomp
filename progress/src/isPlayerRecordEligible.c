@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8004A5A0(s32, s32, s32);
+void reportAssertionFailure(s32, s32, s32);
 s32 getPlayerRecordIndexById(void *, u8);
 u32 getHighestPlayerRecordFlags(void *);
 u32 findLowestUnassignedPlayerScore(void *);
@@ -57,7 +57,7 @@ s32 isPlayerRecordEligible(void *arg0, u8 arg1) {
         temp_s4 = getRecordFlags(D_8011EB2C[arg1] + 0x681C);
         return ((temp_s4 >= M2C_FIELD(D_8011EB2C[arg1], u32 *, 0x6834) || temp_s4 >= temp_s3) && M2C_FIELD(D_8011EB2C[arg1], s32 *, 0x6818) == temp_s2) & 0xFF;
     default:
-        func_8004A5A0("invalid GameType", "game.c", 0x124);
+        reportAssertionFailure("invalid GameType", "game.c", 0x124);
         return 0;
     }
 }

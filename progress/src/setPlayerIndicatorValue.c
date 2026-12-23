@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004A5A0(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK reportAssertionFailure(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 
 /**
  * Stores a value in one of four player indicator slots at offset 0x1E. Reports an out-of-bounds error
@@ -24,7 +24,7 @@ M2C_UNK func_8004A5A0(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
  */
 void setPlayerIndicatorValue(s32 player, u8 indicatorIndex, u8 value) {
     if ((s32) indicatorIndex >= 4) {
-        func_8004A5A0("out of bounds", "garbage.c", 0x60);
+        reportAssertionFailure("out of bounds", "garbage.c", 0x60);
     }
     M2C_FIELD((player + indicatorIndex), u8 *, 0x1E) = value;
 }

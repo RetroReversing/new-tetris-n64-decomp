@@ -1,7 +1,7 @@
 void updateWonderMenuSelection(void);
 void func_800688E0(void);
 u8 updateGarbageRowsAnimationState(s32 arg0);
-void func_8004A5A0(s32 arg0, s32 arg1, s32 arg2);
+void reportAssertionFailure(s32 arg0, s32 arg1, s32 arg2);
 extern s32 gFrameDelta;
 
 /** Applies the current frame action to a Wonder scene object, including the required cleanup or sound response. */
@@ -26,7 +26,7 @@ void updateWonderSceneObjectFrameAction(void *sceneObject) {
             *(s8 *)((s8 *)sceneObject + 3) = 1;
             break;
         default:
-            func_8004A5A0("invalid retval", "frameact.c", 0xFD);
+            reportAssertionFailure("invalid retval", "frameact.c", 0xFD);
             break;
     }
 }

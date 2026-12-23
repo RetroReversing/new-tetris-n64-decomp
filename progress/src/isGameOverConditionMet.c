@@ -11,7 +11,7 @@ typedef struct GameState {
     u32 limit2;
 } GameState;
 
-s32 func_8004A5A0(s32, s32, s32);
+s32 reportAssertionFailure(s32, s32, s32);
 s32 getRecordFlags(void *);
 
 /**
@@ -42,6 +42,6 @@ s32 isGameOverConditionMet(GameState *gameState) {
         }
         return 0;
     default:
-        return func_8004A5A0((s32)D_800DCAC0, (s32)D_800DCAD0, 0x195);
+        return reportAssertionFailure((s32)D_800DCAC0, (s32)D_800DCAD0, 0x195);
     }
 }

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8004A5A0(s32 *, s32 *, s32); /* extern */
+s32 reportAssertionFailure(s32 *, s32 *, s32); /* extern */
 s32 initializeLandfillEntries(void *, s32);             /* extern */
 s32 initializePlayerIndicators(void *);                      /* extern */
 s32 loadLandfillScrollerStatusIcon();                            /* extern */
@@ -48,6 +48,6 @@ void initializeLandfillScroller(u8 *landfillState) {
             initializePlayerIndicators(landfillState + 8);
             return;
     }
-    func_8004A5A0("Invalid Landfill type", "landfill.c", 0x114);
+    reportAssertionFailure("Invalid Landfill type", "landfill.c", 0x114);
     return;
 }

@@ -1,4 +1,4 @@
-s32 func_8004A5A0(s32 *, s32 *, s32);
+s32 reportAssertionFailure(s32 *, s32 *, s32);
 s32 func_800773D0(void *);
 s32 releaseHeapBlock(s32);
 s32 func_8007FFB0(s32);
@@ -15,7 +15,7 @@ void deinitializeEndScroller(u8 *scroller)
   register s32 line;
   if (scroller[0] == 0)
   {
-    func_8004A5A0("deinit when not active", "endscroller.c", 0x1A0);
+    reportAssertionFailure("deinit when not active", "endscroller.c", 0x1A0);
   }
   line = *((s32 *) (((s8 *) scroller) + 0xF8));
   for (lineIndex = 0; lineIndex < ((u32) (*((u32 *) (((s8 *) scroller) + 0xF4)))); lineIndex++)

@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8004A5A0(s32 *, s32 *, s32);
+s32 reportAssertionFailure(s32 *, s32 *, s32);
 void beginDisplayListBatch(void **);
 void finishDisplayListBatch(void **);
 s32 drawVisibleScrollerText(s32);
@@ -31,7 +31,7 @@ void renderEndScroller(u8 *scroller) {
     register s32 itemData;
 
     if (scroller[0] == 0) {
-        func_8004A5A0("called when not active", "endscroller.c", 0x1F6);
+        reportAssertionFailure("called when not active", "endscroller.c", 0x1F6);
     }
     if (scroller[1] != 0) {
         return;

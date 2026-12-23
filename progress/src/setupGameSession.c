@@ -2,7 +2,7 @@ typedef struct
 {
   char b[4];
 } U4;
-extern u32 func_8004A5A0(s32 *, s32 *, s32);
+extern u32 reportAssertionFailure(s32 *, s32 *, s32);
 extern void *initializeFallingPieceVerticalExtent(void *);
 extern void *func_80053670(s32);
 extern void *initializeGameSessionSettings(void *, void *, void *, void *);
@@ -84,7 +84,7 @@ void setupGameSession(u8 *gameSession, void *gameSettings)
     updateLandfillPieceRenderState(D_8011EF21, opponentCount);
     break;
   default:
-    func_8004A5A0("bad type", "tetris.c", 0x1F8);
+    reportAssertionFailure("bad type", "tetris.c", 0x1F8);
     break;
   }
   *((s32 *) (((s8 *) gameSession) + 0x6818)) = 0;

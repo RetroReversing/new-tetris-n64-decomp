@@ -1,4 +1,4 @@
-void func_8004A5A0(s32, s32, s32);
+void reportAssertionFailure(s32, s32, s32);
 extern u16 *finishBannerTextureType0;
 extern u16 *finishBannerTextureType1;
 extern u16 *finishBannerTextureType2;
@@ -19,7 +19,7 @@ void initializeFinishBanner(void *banner, s32 bannerType) {
             *(u16 **) banner = finishBannerTextureType2;
             break;
         default:
-            func_8004A5A0((s32) "invalid type", (s32) "gamefinish.c", 0x7F);
+            reportAssertionFailure((s32) "invalid type", (s32) "gamefinish.c", 0x7F);
             break;
     }
     *(s16 *)((s8 *) banner + 4) = *(s16 *)((s8 *) banner + 8) - ((s32) **(u16 **) banner >> 1);

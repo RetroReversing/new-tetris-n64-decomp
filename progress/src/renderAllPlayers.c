@@ -1,4 +1,4 @@
-s32 func_8004A5A0(s32 *, s32 *, s32);
+s32 reportAssertionFailure(s32 *, s32 *, s32);
 s32 selectPlayerGameState(u32);
 s32 func_8005061C(u32);
 s32 renderPlayerScene(s32);
@@ -14,7 +14,7 @@ void renderAllPlayers(u8 *arg0)
 {
   register u32 var_s0;
   if (arg0[2] == 0) {
-    func_8004A5A0("oops", "game.c", 0x352);
+    reportAssertionFailure("oops", "game.c", 0x352);
   }
   if (arg0[0] != 1) {
     func_800636C0();

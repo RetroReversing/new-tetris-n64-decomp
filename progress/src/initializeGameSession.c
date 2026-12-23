@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 u64 __ll_mul(s32, u32, M2C_UNK, M2C_UNK);
 u64 __ull_div(s32, u32, M2C_UNK, M2C_UNK);
 void func_80041260(void);
-void func_8004A5A0(char *, char *, s32);
+void reportAssertionFailure(char *, char *, s32);
 M2C_UNK selectPlayerGameState(s32);
 void func_8005061C(u8);
 void loadFinishBannerTextures(u8);
@@ -78,10 +78,10 @@ void initializeGameSession(u8 playerCount, s32 handicapValues) {
     for (validationPlayerIndex = 0; validationPlayerIndex < (s32) playerCount; validationPlayerIndex++) {
         handicap = *(u8 *)(handicapValues + validationPlayerIndex);
         if ((s32) handicap < 0) {
-            func_8004A5A0(D_800DCC7C, D_800DCC94, 0x3DC);
+            reportAssertionFailure(D_800DCC7C, D_800DCC94, 0x3DC);
         }
         if ((s32) handicap >= 0xA) {
-            func_8004A5A0(D_800DCC9C, D_800DCCB4, 0x3DF);
+            reportAssertionFailure(D_800DCC9C, D_800DCCB4, 0x3DF);
         }
     }
     M2C_FIELD(gameState, u8 *, 5) = playerCount;
@@ -99,7 +99,7 @@ void initializeGameSession(u8 playerCount, s32 handicapValues) {
             M2C_FIELD(gameState, s32 *, 0xE4F4) = 0x96;
             break;
         default:
-            func_8004A5A0(D_800DCCBC, D_800DCCD0, 0x419);
+            reportAssertionFailure(D_800DCCBC, D_800DCCD0, 0x419);
             break;
     }
     M2C_FIELD(gameState, s8 *, 0) = 0;

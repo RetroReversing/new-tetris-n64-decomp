@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK processGameplayControllerInput();
-M2C_UNK func_8004A5A0(M2C_UNK *, M2C_UNK *, M2C_UNK);
+M2C_UNK reportAssertionFailure(M2C_UNK *, M2C_UNK *, M2C_UNK);
 void resetAllPlayerVisualStates(u8 *, u32);
 s32 countPlayersWithActiveRecords(s32);
 void updateGameplayPlayerRecords(u8 *volatile);
@@ -35,7 +35,7 @@ extern u32 gFrameDelta;
  */
 void updateGameplayPlayers(s32 *gameState) {
     if (M2C_FIELD(gameState, u8 *, 2) == 0) {
-        func_8004A5A0("oops", "game.c", 0x30E);
+        reportAssertionFailure("oops", "game.c", 0x30E);
     }
     if (M2C_FIELD(gameState, u8 *, 0) == 1) {
         return;

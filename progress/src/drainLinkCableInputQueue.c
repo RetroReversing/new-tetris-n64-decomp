@@ -1,5 +1,5 @@
 u32 generateNextPieceSeed(u32);
-void func_800711E0(u8 *);
+void initializeLinkCableInputQueue(u8 *);
 
 /**
  * Consumes buffered link-cable input records until the read and write indices match. It replenishes
@@ -27,7 +27,7 @@ void drainLinkCableInputQueue(u8 *arg0) {
             }
             *(u16 *)(arg0 + 0x74) = *(u16 *)(arg0 + 0x74) - 1;
             if (*(u16 *)(arg0 + 0x74) == 0) {
-                func_800711E0(arg0);
+                initializeLinkCableInputQueue(arg0);
             }
             *(s32 *)(arg0 + *(u32 *)(arg0 + 4) * 4 + 8) = temp_s4;
             *(u32 *)(arg0 + 4) = (*(u32 *)(arg0 + 4) + 1) % 25;

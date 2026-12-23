@@ -14,7 +14,7 @@ void setPiecePanelAnimationDeltas(Panel *, Pair, Pair, u16, s32, u16);
 void func_80065720(u8 *, s32);
 void initializePieceAnimation(Panel *, u8, Pair, Pair, u16, s16);
 void initializePieceSwapAnimation(u8 *, u8, Pair, Pair, u16, s16, s32);
-void func_800664C0(Swap *);
+void startCurrentPieceSwapIndicator(Swap *);
 
 /** Updates both panels during a piece swap, then advances the active panel. */
 void updatePieceSwapAnimation(Swap *swapState, Src *incomingPiece) {
@@ -41,5 +41,5 @@ void updatePieceSwapAnimation(Swap *swapState, Src *incomingPiece) {
     incomingPiece->state = 0;
     initializePieceSwapAnimation(activePanel->fade, incomingPiece->kind, swapState->target, pieceShape->size, pieceShape->scale << 14, 0xC0, swapState->time);
     swapState->current = 1 - swapState->current;
-    func_800664C0(swapState);
+    startCurrentPieceSwapIndicator(swapState);
 }

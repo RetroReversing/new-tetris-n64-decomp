@@ -1,6 +1,6 @@
 s32 dispatchWonderPieceState();
 s32 func_80072FC4();
-extern void *D_8011FB90;
+extern void *g_gameState;
 extern s8 *gWonderPieceState;
 /**
  * Updates a piece's state for the current Wonder scene mode. It selects the appropriate state and
@@ -9,7 +9,7 @@ extern s8 *gWonderPieceState;
 void updateWonderPieceState(void *piece)
 {
   dispatchWonderPieceState();
-  switch (*((u8 *) (((s8 *) D_8011FB90) + 1)))
+  switch (*((u8 *) (((s8 *) g_gameState) + 1)))
   {
     case 1:
       if ((*((u8 *) (((s8 *) piece) + 0xC))) != 0)

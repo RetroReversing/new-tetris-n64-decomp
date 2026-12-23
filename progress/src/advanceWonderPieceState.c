@@ -20,7 +20,7 @@ M2C_UNK func_80069EC0();                            /* extern */
 u8 updateWonderPieceTransition(void);                             /* extern */
 M2C_UNK func_80072FC4();                            /* extern */
 extern s32 gCurrentFallingPiece;
-extern s8 *D_8011FB90;
+extern s8 *g_gameState;
 extern s32 D_8011FBC0;
 
 /**
@@ -45,7 +45,7 @@ void advanceWonderPieceState(void *pieceState) {
             M2C_FIELD(pieceState, s8 *, 0) = 5;
             M2C_FIELD(pieceState, s8 *, 2) = 0;
             func_80069EC0();
-            *D_8011FB90 = 1;
+            *g_gameState = 1;
             break;
         case 3:
             if (M2C_FIELD(pieceState, u8 *, 0xC) != 0) {
