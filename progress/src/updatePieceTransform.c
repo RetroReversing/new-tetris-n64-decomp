@@ -1,12 +1,16 @@
-void updatePieceTransform(void *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5)
+/**
+ * When transform updates are enabled, selects one of eight transform records and writes its
+ * translation and scale values.
+ */
+void updatePieceTransform(void *object, s32 transformIndex, f32 translateX, f32 translateY, f32 translateZ, f32 scale)
 {
     register void *temp_v0;
-    if ((*(s32 *)arg0) & 0x800) {
-        arg1 = arg1 & 7;
-        temp_v0 = *(void **)((s8 *)(*(s32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 8)) + 0x38)) + (arg1 << 2));
-        *(f32 *)((s8 *)temp_v0 + 0xC) = arg2;
-        *(f32 *)((s8 *)temp_v0 + 0x10) = arg3;
-        *(f32 *)((s8 *)temp_v0 + 0x14) = arg4;
-        *(f32 *)((s8 *)temp_v0 + 8) = arg5;
+    if ((*(s32 *)object) & 0x800) {
+        transformIndex = transformIndex & 7;
+        temp_v0 = *(void **)((s8 *)(*(s32 *)((s8 *)(*(s32 **)((s8 *)object + 8)) + 0x38)) + (transformIndex << 2));
+        *(f32 *)((s8 *)temp_v0 + 0xC) = translateX;
+        *(f32 *)((s8 *)temp_v0 + 0x10) = translateY;
+        *(f32 *)((s8 *)temp_v0 + 0x14) = translateZ;
+        *(f32 *)((s8 *)temp_v0 + 8) = scale;
     }
 }
