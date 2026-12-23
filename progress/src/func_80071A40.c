@@ -17,19 +17,19 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK drawMenuText(void **, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
-extern u8 *D_800E20C0;
+extern u8 *gDisplayListHead;
 
 void func_80071A40(void *arg0) {
     void *sp34;
     void *sp30;
 
-    sp34 = D_800E20C0;
-    D_800E20C0 += 8;
+    sp34 = gDisplayListHead;
+    gDisplayListHead += 8;
     M2C_FIELD(sp34, s32 *, 0) = 0xE7000000;
     M2C_FIELD(sp34, s32 *, 4) = 0;
-    drawMenuText(&D_800E20C0, M2C_FIELD(arg0, s32 *, 0x1C), M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 0x18), (s32) M2C_FIELD(arg0, u8 *, 8), (s32) M2C_FIELD(arg0, u8 *, 9), (s32) M2C_FIELD(arg0, u8 *, 0xA), (s32) M2C_FIELD(arg0, u8 *, 0xB));
-    sp30 = D_800E20C0;
-    D_800E20C0 += 8;
+    drawMenuText(&gDisplayListHead, M2C_FIELD(arg0, s32 *, 0x1C), M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 0x18), (s32) M2C_FIELD(arg0, u8 *, 8), (s32) M2C_FIELD(arg0, u8 *, 9), (s32) M2C_FIELD(arg0, u8 *, 0xA), (s32) M2C_FIELD(arg0, u8 *, 0xB));
+    sp30 = gDisplayListHead;
+    gDisplayListHead += 8;
     M2C_FIELD(sp30, s32 *, 0) = 0xE7000000;
     M2C_FIELD(sp30, s32 *, 4) = 0;
 }

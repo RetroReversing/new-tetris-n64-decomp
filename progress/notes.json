@@ -8767,7 +8767,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:d26c3618e38ac8276caf35418bde365a9df0585c2c51c84a9f859ff66694599f"
  },
  {
-  "function": "func_800661D4",
+  "function": "updatePieceSwapAnimation",
   "text": "Hard, still open. Best score 7995 (rev 41732c76b9c61801d051, 142 insns vs 164 target). Confirmed: outer `if (field1495 == 0) return;` (early return) is needed \u2014 nested-if form was ~900. Target frame is 0x50 with s0,s1,s2 at 0x28/0x2C/0x30, ra 0x34, sp38/sp3C at 0x38/0x3C read by lwl/lwr, a0/a1 at 0x50/0x54, an unused 16-byte gap at 0x40-0x4F. D_800D0110 is a void*[] table; temp_s1 is assigned twice (first assignment dead). arg1 unaligned word fields at +0x28/+0x2A/+0x2E. Uses register hints on pointer locals; declaration order decides s-register assignment.\n\nKeep early-return outer guard; do not go back to nested if (~900). Target calls func_8006D090 after the first D_800D0110 load. D_800D0110 is void*[] (48 bytes); temp_s1 assigned twice. arg1 word fields: 0x28 u16, 0x2A and 0x2E s32; arg0+0x1490 s32; sp38/sp3C are 4-byte out-params of func_8006D0AC/func_8006D11C read via lwl/lwr.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795922378.590789,
@@ -8776,7 +8776,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:df63449f268722b94d30ddce2a4c8ba1129619268ebc4334cda839ef4da314c3"
  },
  {
-  "function": "func_800685AC",
+  "function": "configureNextPiecePreview",
   "text": "Matched (score 0, 164 insns). Key: H4 locals sp28/sp24 declared directly (NOT U4 with (H4*) casts) so IDO emits `lh $t,0x28($sp)`; cast to U4* only in the func_80066AA8/func_80066B3C call arguments. `switch(arg3)` with cases 0 / 1-3-2 / default gives the exact beq chain and block order. Unaligned 4-byte copies use `*(U4 *)((s8 *)arg0 + off) = *(U4 *)((s8 *)src + off);` with `typedef struct { u8 b[4]; } U4;`. `register void *temp_s0;` is needed to keep the D_800D0110 lookup in $s0. Prototypes: `void func_8004A5A0(void*, void*, s32); U4 *func_80066AA8(U4*, u8); U4 *func_80066B3C(U4*, u8); void func_80068158(void*, void*); extern void *D_800D0110[];`. Matched revision 2585efec645251dc90fe.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795922528.2315269,
@@ -8785,7 +8785,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:429e23bbdd293ad09d65dd3806d0de0d452188657d4fb9341643307f72da9f53"
  },
  {
-  "function": "func_8004745C",
+  "function": "finishMenuSelection",
   "text": "Matched (score 0, 165 insns). Key: `register u8 *temp_s0; register u8 temp_s1; register u8 temp_s2;` \u2014 temp_s1 is reused as BOTH the 0..7 loop counter and the later byte at offset 3 (a separate register s32 counter forces a 5th saved register / 0x40 frame). Plain `temp_s1++` (not `(temp_s1+1)&0xFF`) removes two extra andi/move insns. Sign-extending func_8004624C's result needs a temporary: `register s8 var_s3; var_s3 = (s8)func_8004624C((s8)temp_s1); func_80045BDC(var_s3);` \u2014 register s8 (NOT s32, which adds an 8-byte spill home and 0x38 frame). Loop arg spelling `temp_s0 + 0x34 + (temp_s1 * 0x14)` gives `addu $a0,$s0,$t7` (the `+0x34` before the multiply matters). Matched revision 924ad891cfbe285d6b60.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795922737.734894,
@@ -8794,7 +8794,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:5402dec1165f5a381333fe369d9d84189edebab7e625dacb1311ddafa9ad7809"
  },
  {
-  "function": "func_8007EA2C",
+  "function": "updateLogoFadeOut",
   "text": "Low progress after 26 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 13; 28 differing rows (4 register, 24 stack; advisory).\nTarget: sw $t6, 0x44($sp)\nCandidate: sw $t6, 0x2c($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lw $t6, %lo(D_800E20C0)($t6)\n  = lui $at, %hi(D_800E20C0)\ns T: sw $t6, 0x44($sp) | C: sw $t6, 0x2c($sp)\ns T: lw $t9, 0x44($sp) | C: lw $t9, 0x2c($sp)\n  = addiu $t7, $t6, 8\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest source (score 20) puts the D_801201EC update inside the compared expression: `if (0.0 >= (f64)(D_801201EC = D_801201EC - ((f32)var_s0 * D_801201E8)))`. The earlier `temp_ft0 = ...; D_801201EC = temp_ft0; if (...temp_ft0)` form scored 390 due to an extra stack spill/reload. Only 4 float regalloc rows remain: target mtc1->$f8, cvt->$f10, lwc1(D_801201E8)->$f6, mul->$f12; candidate mtc1->$f6, cvt->$f8, lwc1->$f10, mul->$f12. Swapping multiply operand order had no effect. Declaration-order bridge local repairs scored 44/38 (worse). Do not re-try the spilled temp form.\n\nLow progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 143; 14 differing rows (10 register, 3 inserted, 1 deleted; advisory).\nTarget: mtc1 $s0, $f8\nCandidate: mtc1 $s0, $f6\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $zero, 4($t0)\n  = move $s0, $v0\nr T: mtc1 $s0, $f8 | C: mtc1 $s0, $f6\n  = lui $at, %hi(D_801201E8)\nr T: cvt.s.w $f10, $f8 | C: cvt.s.w $f8, $f6\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBEST (score 20, rev df73b50779a338d7f9e2): `if ((f64)D_801201EC >= 0.0) { ...; register s32 var_s0; var_s0 = func_800A3AF0(); if (0.0 >= (f64)(D_801201EC = D_801201EC - ((f32)var_s0 * D_801201E8))) { return 1; } return 0; } return 1;`. Assignment inside the compared expression is essential: the plain `temp = ...; D = temp; if (cmp(temp))` form scored 390 (extra swc1/lwc1 spill at 0x24($sp) + store scheduled before c.le.d). Only 4 float-regalloc rows remain: target mtc1->f8, cvt.s.w->f10, lwc1(D_801201E8)->f6, mul->f12; ours mtc1->f6, cvt->f8, lwc1->f10, mul->f12. Everything else is byte-identical (167 insns each).\nTRIED, NO CHANGE IN REGS (score 20 or worse): multiply operand swap; comparison `(f64)x <= 0.0` (40); ternary return (362); `!(cond)` (340); initial guard `0.0 <= ...` (105) and `!((f64)x < 0.0)` (420); swap extern decl order; inline call in cast; var_s0 declared in if-block/nested scope; extra `(s32)/(u32)/(f32)` casts on the earlier `(u8)(D_801201EC*255.0f)` conversion; f32 temp staging of the conversion (450, reintroduces spill); declaration-order bridge repairs (38/44); prove_chain over 651 children (none improved); search_flags (project flags best). compiler_experiments/try_compiler/compiler_passes tools error out in this session.\nNEXT STEP: the four rows are a pure float-pseudo allocation choice, insensitive to every source spelling tried. Try a compiler-profile change for this address (other 0x8007E... functions have owner profiles differing from the project default), or find a source form that creates the D_801201E8-load pseudo before the int-conversion pseudo without adding instructions. Do NOT retry the spilled temp form or the listed neutral variants.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795923068.119425,
@@ -8803,7 +8803,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:1bb20b5ad1160c44d9d24bc1e36809cf41ee3ee8f6b5b37e22e59e8f9a5fd526"
  },
  {
-  "function": "func_8007EFE4",
+  "function": "updateFadeOutEffect",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 35; 22 differing rows (4 register, 18 stack; advisory).\nTarget: sw $t6, 0x3c($sp)\nCandidate: sw $t6, 0x28($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lw $t6, %lo(D_800E20C0)($t6)\n  = lui $t8, 0xd9c0\ns T: sw $t6, 0x3c($sp) | C: sw $t6, 0x28($sp)\ns T: lw $t9, 0x3c($sp) | C: lw $t9, 0x28($sp)\n  = addiu $t7, $t6, 8\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore-20 plateau: 4 register-only rows in the final float block (mtc1 $s0, cvt.s.w, lwc1 D_801201F8, mul.s); target loads D_801201F8 into the lower fp reg and multiplies (load, converted) while candidate does (converted, load). Tried 6 independent source-form variants of the final expression against revision fcb9160ba2811e3d5f1c: operand swap, split assignment, product temp in nested block, reversed <= compare, converted-int temp, one-line layout -> 3 gave identical score 20, 3 worse (40/120/450). search_flags: project flags best (20); -g/-O2/-O3 far worse. try_local_repairs allocation_schedule_bridge (declaration-order moves) -> 41/38, worse. Next step: test a `register f32` named temp or a different form of the initial `(f64)D_801201FC >= 0.0` guard to shift fp liveness; if no exact result, treat as an irreducible IDO register-allocation difference and leave set aside.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795923543.9898372,
@@ -8812,7 +8812,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:23652d927dd344952098d9f5f44fec24b2dec8cd7ac57c0f7a5ee70f5d98648f"
  },
  {
-  "function": "func_80071480",
+  "function": "drawFormattedTimeRightAligned",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 14; 20 differing rows (1 opcode, 12 register, 1 operand, 2 inserted, 4 deleted; advisory).\nTarget: \nCandidate: lw $t8, 0x58($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = mflo $t7\n  = sw $t7, 0x58($sp)\n> T:  | C: lw $t8, 0x58($sp)\n> T:  | C: nop\nr T: addu $t8, $t7, $at | C: addu $t9, $t8, $at\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest score 870, revision e47b531f657fe20d8615. Matching C so far: `char sp44[20]`; `arg0 = arg0 / 60U;` then clamps; all division temporaries inlined in sprintf args; `if (0) { var_s0 = 0x4F1A00U - arg0; } else { var_s0 = arg0 + 0xFFB0E600; }` reproduces 169/173 rows. From m2c draft 4416 -> inline temps/20-byte buffer 1275 -> plain u32 var_s0 with unsigned-abs-if 1056 -> `if(0)` form 870. Blocker: target has `b .L54; move $s0,$t8` followed by a 4-instruction dead arm (`lw $t9,0x58($sp); lui/ori $t0,0x4F1A00; subu $s0,$t0,$t9`) that computes -(quotient-0x4F1A00); candidate instead stores the sum to stack 0x40 and lacks the branch/dead arm. Tried and failed (all worse or equal): `if (var_s0 < 0) var_s0 = -var_s0`, signed/unsigned comparisons, `goto` over dead assignment, `do{}while(0)` with break, `switch(0)`, `if(1)`, `if(arg0==arg0)`, `if((s32)arg0>=-1)`, try_local_repairs signedness/sum_shape/temporary_hoist_block. Next step: find the exact idiom that makes IDO emit an unconditional branch with an uneliminated negation arm (likely an `abs` macro on an unsigned expression, e.g. `if (var_s0 >= 0) {} else var_s0 = -var_s0;` with var_s0 u32), then fix the 12 remaining register diffs.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795923989.688538,
@@ -8821,7 +8821,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:50c7e2a1edf8b8bfe07c4c4d434d81bec57433996354630a3e6a605f25115596"
  },
  {
-  "function": "func_8007ED00",
+  "function": "updateFadeEffect",
   "text": "Matched (score 0). Near-identical twin of func_8007E750 but with `sp30[1] = (u8)(D_801201F4*255.0f) | -256;` instead of plain `(u8)(...)`. The `| -256` adds target's `addiu $at,$zero,-0x100; or $t0,$t9,$at` (stores 0xFFFFFF00|byte). Data symbols F4/F0 here vs E4/E0 in twin.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795924096.7544918,
@@ -8830,7 +8830,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:3804b979b4f6bb29a1842b9bb2159d8b10f0d6d1a46434e7305e4a448e4da1bd"
  },
  {
-  "function": "func_80073D70",
+  "function": "drawCharacterPortrait",
   "text": "Low progress after 27 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 53 differing rows (44 stack, 6 reordered, 1 inserted, 2 deleted; advisory).\nTarget: addiu $sp, $sp, -0x50\nCandidate: addiu $sp, $sp, -0x58\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x50 | C: addiu $sp, $sp, -0x58\ns T: sw $a0, 0x50($sp) | C: sw $a0, 0x58($sp)\ns T: lw $t6, 0x50($sp) | C: lw $t6, 0x58($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match: score 553 (revision 14e8da0d6073d2146fc0). Key wins: register u8* base/p (s0/s1), struct-typed arg0, `base += 0x6750;` right after sp48 expression (produces target's delay-slot addiu). Remaining: 13 stack rows (sp48 at 0x44 vs target 0x48; sp4A at 0x46 vs 0x4A \u2014 a 4-byte gap at 0x44), 8 reordered rows (lui $s1 early; sw $s1,0x2c late), 1 deleted instruction. Adding a dummy s32 local increased frame to -0x58 and shifted all slots \u2014 wrong approach. Next: try making base or p non-register so IDO reserves a home slot at 0x44.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795924399.2964811,
@@ -8839,7 +8839,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:3d63a69ff778c2fea2b38205216cb0c0e26b168fae80df73ea50a561a791a41e"
  },
  {
-  "function": "func_80073D70",
+  "function": "drawCharacterPortrait",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 2; 146 differing rows (122 register, 14 operand, 8 reordered, 2 inserted; advisory).\nTarget: lw $t6, 0x50($sp)\nCandidate: lw $t7, 0x50($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $sp, $sp, -0x50\n  = sw $a0, 0x50($sp)\nr T: lw $t6, 0x50($sp) | C: lw $t7, 0x50($sp)\n> T:  | C: addiu $t6, $zero, 0xf3\n  = sw $ra, 0x1c($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest C rev 37826c941cce96ec668c scores 254, only 12 differing instructions: s16 locals sp48/sp4A at stack 0x44/0x46 vs target 0x48/0x4a (8 rows incl. loads) + two sw $s1,0x2c/0x28($sp) reordered. The nine pointer slots (0x40..0x20) and frame (-0x50) already match. FAILED: unused 4-byte locals declared first, between sp48 and sp40, as s16 pair, or as u8[4] all score 411-425, pushing the whole local block up 4 and frame to -0x58. `s32 sp44;` first did place s16s at target offsets but shifted pointers to 0x44..0x24. Removing `register` from base/p: 9778. Swapping sp4A/sp48 declarations: score-neutral 254. Initializing sp4A at declaration: 1190. Project IDO 5.3 -O1 is best of its flags (-O2/-O3 = 21747). Target's local area has a dead 4-byte slot at 0x44-0x47; a real used 4-byte local there (or an untested IDO version) is the leading hypothesis. compiler_experiments/try_compiler errored in this CLI.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795924857.448467,
@@ -8848,7 +8848,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:3d63a69ff778c2fea2b38205216cb0c0e26b168fae80df73ea50a561a791a41e"
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "Low progress after 26 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 94 differing rows (4 opcode, 36 register, 40 stack, 5 operand, 8 inserted, 1 deleted; advisory).\nTarget: addiu $sp, $sp, -0x68\nCandidate: addiu $sp, $sp, -0x78\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x68 | C: addiu $sp, $sp, -0x78\ns T: sw $s0, 0x20($sp) | C: sw $s0, 0x1c($sp)\ns T: sw $a0, 0x68($sp) | C: sw $a0, 0x78($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nLow progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 104 differing rows (5 opcode, 54 register, 26 stack, 3 operand, 6 inserted, 10 deleted; advisory).\nTarget: addiu $sp, $sp, -0x68\nCandidate: addiu $sp, $sp, -0x70\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x68 | C: addiu $sp, $sp, -0x70\ns T: sw $s0, 0x20($sp) | C: sw $s0, 0x1c($sp)\ns T: sw $a0, 0x68($sp) | C: sw $a0, 0x70($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nFrame investigation (ido-5.3 -O1): target frame 0x68, best C (score 1869) frame 0x78. Measured frame contributions on this function: removing unused `s32 sp44; s32 sp48;` lowers frame by 0x8 (0x78\u21920x70) and moves sp54/sp60 down 0x8 but leaves sp3C/sp40 at 0x4C/0x50 (target 0x3C/0x40). Removing `register` from all three temp_t3/t4/t8 lowers frame another 0x10 but destroys the s0-s4 save set (score 5323). With 2 register hints (t3+t4) and no sp44/sp48 the frame is exactly 0x68 and sp54/sp60/sp4C-sp52 land on target offsets, but sp3C/sp40 are at 0x44/0x48 (target 0x3C/0x40) and only 5 regs are saved (score 2915). Need a source shape with 6 saved regs AND sp3C/sp40 at 0x3C/0x40 with frame 0x68; not found yet. Word-copy: target uses lwl/lwr reads + sw writes; `*(U12 *)&sp54 = *(U12 *)F(...)` with U12={s32 a,b,c} gives aligned lw/sw; U12={char[12]} gives swl/swr. Assigning U12 (s32 fields) from Rec54DA0 (s16 fields) is a C type error in this IDO. Inlining the source pointer instead of a `register void *temp_t6` local improved 1955\u21921869 and removed the extra s5. Explicit 3x s32 word copies score 2769 (worse). search_flags confirms project flags are best.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795925241.7384782,
@@ -9087,7 +9087,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:90024ae367f56b75bfd636fef7f53b5077982cd8ff365aa7cfe0e5220762c1ad"
  },
  {
-  "function": "func_800AA14C",
+  "function": "loadAssetByIndex",
   "text": "D_800D7B00 is a global pointer (s32 *), not an array: target loads its value with lui/lw and adds arg0*8. The 16-byte block written by func_800ABFF0 is struct {s16 f0; s16 f2; s32 f4; s32 f8; s32 fC;}; declare as one struct to get ascending field offsets 0x48,0x4A,0x4C,0x50,0x54. Two leading dummy s32 locals are needed to put struct at 0x48 (frame -0x60). Effective closest profile is ido-5.3 -O2/-O3 -mips2 (score 440), NOT the project's -O1 -mips1 (12876). Remaining diff: callback pointer in v0 instead of target v1, offset in v1 instead of target a0, plus one beql delay-slot reorder (target loads arg0 from 0x60($sp), ours stores ptr[4]=0).\n\nHard function, not matched. Key findings: (1) D_800D7B00 is a global pointer `s32 *` (target lui/lw loads its value then adds arg0*8); using &D_800D7B00 as a base costs ~900 points. (2) func_800ABFF0 fills a 16-byte struct {s16,s16,s32,s32,s32}; declaring one struct + two leading dummy s32 locals gives exact frame -0x60, struct at 0x48, and all stack offsets. (3) temp_a0 = D_80129604 + sp54 as a separate local fixes func_800A9F9C argument load order. (4) This code is ido-5.3 -O2/-O3 -mips2, not the project's -O1 -mips1 (identical C: 440 vs 12876). Best -O2 score 440 (97.3%): only 24 register-alloc rows + 5 reordered remain, all around the two callback sites (target callback pointer v1 / offset a0; ours pointer v0 / offset v1) and one beql delay slot (target loads arg0 from 0x60($sp), ours stores ptr[4]=0). Tried and failed to change register allocation: u32 fn, void (*fn)(void*), separate fn1/fn2 locals, function-pointer array declarations, off local in three declaration positions, -O3 (identical to -O2). ido-7.1 far worse; ido-6.0/5.2/4.1 unavailable. Saved global type D_800D7B00=s32*. Flag change cannot be suggested until exact under -O2.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795937363.2478359,
@@ -9096,7 +9096,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:93075caa6e6eb4f6221e4bfa5a55764f25ab7666f96b17c3c59ac7eb5b372ede"
  },
  {
-  "function": "func_8009D948",
+  "function": "updatePieceCenterFromBlocks",
   "text": "Matched solution: `void func_8009D948(void *arg0, u8 arg1)` with declarations in order `s32 spC, sp8; register s32 a2; u8 sp3, sp2, sp1, sp0;`; a2 assigned before the byte loads; index arithmetic written `idx * 8 * 0x10`; first spC/sp8 loads cast the base to `(s8 *)a2`; shifts as separate `v = v >> 3;` statements. See shared IDO 5.3 -O1 codegen knowledge.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795937901.093974,
@@ -9105,7 +9105,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:53130eefa5e5f1fc17d102b2dbe1b7050dae3a44f8786dfc1315b598888ab53a"
  },
  {
-  "function": "func_800ABAB8",
+  "function": "relocateAudioBank",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: calls / arguments; first differing row 0; 374 differing rows (20 opcode, 18 register, 2 stack, 7 branch target, 53 operand, 15 reordered, 207 inserted, 52 deleted; advisory).\nTarget: addiu $sp, $sp, -0x28\nCandidate: addiu $sp, $sp, -0x48\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x28 | C: addiu $sp, $sp, -0x48\n> T:  | C: sw $a0, 0x48($sp)\n> T:  | C: lw $t6, 0x48($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nHard function, 171 target insns; best ~36027 (very far). Key facts learned:\n- Target prologue: addiu sp,-0x28; sw ra,0x1c; sw s1,0x18; sw s0,0x14; lw t6,0x10(a0); move s1,a1; move a2,a0. So s0=var_s0, s1=arg1, a2=arg0 copy (spilled at 0x28 around the one call), v1=n, v0=q.\n- Callee func_800AB9B4 takes (void *, s32) \u2014 NOT 3 args; a2 is saved across its call only because it holds arg0.\n- `register s32 s = 0; register s32 d;` (declared without initializer for d, assigned from arg1) actually gets s0/s1 saved at the right offsets and scored 36027 (slightly better than 36172 for `register s32 s; register s32 d = arg1;`). See get_candidate(base='regional_alternative') / revision e890fc718b99109db294 variant 5.\n- Biggest blocker: my C spills arg0 to stack ~56x (frame 0x48). Target never spills arg0 except around the call. Need a source form that lets IDO keep arg0 in a2 with s0/s1 taken by s,d.\n- Compiler experiments: same C scores 36172 (-O1 mips1), 31012 (-O1 mips2), 19698 (-O2 mips2), 17326/15597 (-O3 mips2 with M2C-style source). None exact. Compiler map says nearby ranges are ido-5.3 -O1 -mips2 (quirk entries), but this function's effective profile is ido-5.3 -O1 -mips1.\n- Struct-typed arg0 and plain-u8* q variants were worse (44k). The q1/q2/q3 temporaries in the 4x-unrolled second loop are needed (matching `lw $t4,0x28($v0)` pattern); the current-candidate version with repeated `q+=0x18` scoring 39093 is worse.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795938653.9977238,
@@ -9114,7 +9114,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:f076ed6037be8f7b9489e15c30b593342d5b1ac2d1e09407265c8d279956b389"
  },
  {
-  "function": "func_800B6B30",
+  "function": "initializeN64Hardware",
   "text": "Best 11429 -> 8457 (51.9%, 180 vs 176 insns, frame -0x38 exact). Remaining diff: regalloc/scheduling in 4 vector-copy groups and func_800BF320 arg order. Rejected: M2C_FIELD dest, field-by-field Hdr4, raw pointer stores, D_80000000 array, u64 shift store, u64 tmp local. -mips2 diagnostic 7152 vs -mips1 8457; -O2 13270; ido-7.1 8657. Target may be -mips2.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795939158.8009431,
@@ -12675,7 +12675,7 @@
   "score_after": 3723
  },
  {
-  "function": "func_800AA14C",
+  "function": "loadAssetByIndex",
   "text": "Profile probe: this saved C scores 440 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (106 functions of this project were built with it), 12876 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1796102652.9903948,
@@ -12683,7 +12683,7 @@
   "score_after": 440
  },
  {
-  "function": "func_800ABAB8",
+  "function": "relocateAudioBank",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 16148 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), the saved C scores 36027 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1796105579.862048,
@@ -12691,7 +12691,7 @@
   "score_after": 16148
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 14247 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 21369 under its own settings (the saved C: 1869); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1796105696.690088,
@@ -12827,7 +12827,7 @@
   "score_after": 940
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 14247 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 21369 under its own settings (the saved C: 1786); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796493012.919071,
@@ -13075,7 +13075,7 @@
   "score_after": 9971
  },
  {
-  "function": "func_800AA14C",
+  "function": "loadAssetByIndex",
   "text": "Profile probe: this saved C scores 2776 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (106 functions of this project were built with it), 11982 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796493224.868181,
@@ -13259,7 +13259,7 @@
   "score_after": 24176
  },
  {
-  "function": "func_800ABAB8",
+  "function": "relocateAudioBank",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 16148 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), the saved C scores 33497 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796493775.2865121,
@@ -13595,7 +13595,7 @@
   "score_after": 9971
  },
  {
-  "function": "func_800AA14C",
+  "function": "loadAssetByIndex",
   "text": "Profile probe: this saved C scores 2776 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (107 functions of this project were built with it), 11982 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796605635.423313,
@@ -13771,7 +13771,7 @@
   "score_after": 27847
  },
  {
-  "function": "func_800ABAB8",
+  "function": "relocateAudioBank",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 16148 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), the saved C scores 33497 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796605914.0838668,
@@ -13891,7 +13891,7 @@
   "score_after": 23221
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 14247 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 21369 under its own settings (the saved C: 1466); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796607972.7426171,
@@ -13987,7 +13987,7 @@
   "score_after": 4992
  },
  {
-  "function": "func_800AA14C",
+  "function": "loadAssetByIndex",
   "text": "Profile probe: this saved C scores 2736 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (111 functions of this project were built with it), 11487 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796608890.861645,
@@ -14307,7 +14307,7 @@
   "score_after": 110
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 14247 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 21369 under its own settings (the saved C: 1460); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797251985.683178,
@@ -14411,7 +14411,7 @@
   "score_after": 4992
  },
  {
-  "function": "func_800AA14C",
+  "function": "loadAssetByIndex",
   "text": "Profile probe: this saved C scores 2386 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (111 functions of this project were built with it), 11417 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797253244.2728992,
@@ -15315,7 +15315,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3b033fa6268b4311c7cc433ef06780ef54cf7f49d7e8d57d43cca2f62821d31e"
  },
  {
-  "function": "func_800661D4",
+  "function": "updatePieceSwapAnimation",
   "text": "Release request: this function cannot get closer in this session. Its best (7575) differs by frame layout: the target uses a 0x50 frame with ra at 0x34 and the U4 locals at 0x38/0x3C, copied with lwl/lwr and swl/swr, while every candidate I can write uses the 0x60 frame from the by-value U4 struct copies. Fixing that needs the struct local types worked out first (not yet known), so further compiles of the same source would be the same 7575 result. Not matched; best candidate kept. Next step: determine the local struct types for sp38/sp3C from the callee's use (func_8006D0AC / func_8006D11C write them), then retry the frame size.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797300023.263529,
@@ -15333,7 +15333,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b1621ab59b6e7f3f02128c8c8acdb3adb504b7c4401439ef7bf4d2a5c2e5113a"
  },
  {
-  "function": "func_8007EA2C",
+  "function": "updateLogoFadeOut",
   "text": "Not matched. Best is 20 (99.8%, saved revision df73b50779a338d7f9e2, own profile). Four register-only differences remain at the float tail: target `mtc1 $s0,$f8; cvt.s.w $f10,$f8; lwc1 $f6,D_801201E8; mul.s $f16,$f6,$f10`; mine puts the cvt pair in $f6/$f8 and the constant in $f10. Tried since last compile, all no better: a separate `f32 fs` local (450), operand order of the product (unchanged 20), dropping `register` on var_s0 (1466, changes the frame to 0x40 and the sp-slot offsets), and six try_local_repairs allocation_schedule_bridge variants (38-44). Next step: the constant-load/cvt ordering is the only lead. Try the product written as `(f32)var_s0 * D_801201E8` with the `D_801201EC` load moved to a separate statement before the call to func_800A3AF0 (cannot be a local without changing the frame), or test compile_variants with those orderings. Do not drop `register`.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797300052.495254,
@@ -15342,7 +15342,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1bb20b5ad1160c44d9d24bc1e36809cf41ee3ee8f6b5b37e22e59e8f9a5fd526"
  },
  {
-  "function": "func_80071480",
+  "function": "drawFormattedTimeRightAligned",
   "text": "Tried an if/else rewrite of the var_s0 computation (no `if (0)` hack): score 1420, worse than saved best 870. Target stores the quotient arg0/60 back to the arg slot 0x58($sp), then picks var_s0 = q + 0xFFB0E600 or 0x4F1A00 - q, and tests var_s0 < 0x34BC0 later with the s0 register. The 870 candidate (with the if(0) placeholder) keeps that structure. Remaining diffs: register allocation of the arg0 reloads and the extra stack spill of var_s0 (sw/lw 0x40($sp)) that my version adds. Next step: start from saved_best (870) and fix only the spill: make var_s0 a plain local with no separate store, so the subu result goes straight to s0 and the join is `move $s0,$t8` rather than a stack round-trip.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797300056.906692,
@@ -15359,7 +15359,7 @@
   "score_after": 285
  },
  {
-  "function": "func_80073D70",
+  "function": "drawCharacterPortrait",
   "text": "Not matched. Best 60 (99.6%) under its own profile, saved revision 096757fddb8279564b0b. Remaining diff is two reordered `addiu $s1,$s1,8` (the `p += 8` increments) in the final sp20 block. The target has one increment before `sw $zero,4(...)` (the sp20+4 store) and one after; mine has both after. Tried: moving the second `p += 8` above `M2C_FIELD(sp20,4)=0` (still 60, only moves the increment); removing one increment (100, one addiu missing). Next step: keep the two increments but split the sp20 block so the first increment lands between the 0xE7000000 store and the sp20+4 store, and check whether the 0x6800 base load (`base`) is still live across it; use try_local_repairs with the reorder families before rewriting the block. Do not change the sp2C/sp28/sp24 blocks, they match.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797300084.143546,
@@ -15368,7 +15368,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3d63a69ff778c2fea2b38205216cb0c0e26b168fae80df73ea50a561a791a41e"
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "Not matched after 3 compiles this claim, and try_local_repairs has no applicable repairs left. Best is the saved 1458 (91.6%), revision 8d36b1e2dee68dc53be7. Removing the unused locals sp48/sp44 gave 1506 (revision e00e4cb19db9920049b4), so the frame layout is the real problem: the target frame is 0x68 with arg0.v at 0x6b and the s16 block at 0x60, while the draft's 0x70 frame is wrong. Next step: rebuild the local struct layout from the target's stack offsets before touching registers.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797300096.149177,
@@ -15476,7 +15476,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:970cb69c7f60b79f186ee4e09435f76d6eee280ce80e21d549de4ee5d0c119b5"
  },
  {
-  "function": "func_800ABAB8",
+  "function": "relocateAudioBank",
   "text": "No match. Default -O1 profile spills arg0/arg1 (0x38/0x3c frame); target keeps d in $s1 with 0x28 frame (ra,s0,s1). Best probe: ido-5.3 -O3 -mips2 with work C, 16148-17416. Next step: search_flags with -O3/-O2 -mips2 before more C edits; if target frame/$s1 still missing, redraft the shape.\nwork C at -O3 -mips2 and -O1 default; d=arg1 variants\n-O1 gives 33k-41k; -O3 gives ~17k; no match",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797300384.3309371,
@@ -15485,7 +15485,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f076ed6037be8f7b9489e15c30b593342d5b1ac2d1e09407265c8d279956b389"
  },
  {
-  "function": "func_800AA14C",
+  "function": "loadAssetByIndex",
   "text": "Releasing with a reason: the best C (score 440 under ido-5.3 -O2 -mips2, 97.3%) is an m2c-style source, and its remaining diffs are register allocation plus one reorder (beql / lw $t9,0x60($sp)). Its own-profile score is 11037, so a compile_and_diff under the function's own settings cannot show it; the -O2 -mips2 profile is the only route. The index-local rewrite under the same profile scored 7144 (worse). Next step: under -O2 -mips2 only, reorder the `*(s32 *)(ptr+4)=0` store relative to the fn calls in the 440 C, then try_compiler for each variant. Exact result there needs suggest(compiler, flags, source) to save.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797300409.174904,
@@ -15494,7 +15494,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:93075caa6e6eb4f6221e4bfa5a55764f25ab7666f96b17c3c59ac7eb5b372ede"
  },
  {
-  "function": "func_800B6B30",
+  "function": "initializeN64Hardware",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best under ido-5.3 -O1 -mips2 is 6431 (63.5%): Hdr4 copies to 0x80000100/0x80000080/0x80000180 and D_80000000 via cast. Local order (sp34 first) gave 6567; copy from &func_800BB7D0 by symbol gave 6582. Remaining diff: target copies the 16-byte source as one interleaved load/store group off one $t0 base with lui %hi(D_80000000) store addresses; ours reloads the base per block. Next step: express the copy as four word assignments through one source pointer local (s32 *src = (s32 *)&func_800BB7D0; dst[0..3] = src[0..3]) and check store order against the target.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797300415.734411,
@@ -15770,7 +15770,7 @@
   "score_after": 365
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 14247 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 21369 under its own settings (the saved C: 1458); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1797300820.0809689,
@@ -15944,7 +15944,7 @@
   "score_after": 32734
  },
  {
-  "function": "func_800AA14C",
+  "function": "loadAssetByIndex",
   "text": "Profile probe: this saved C scores 2025 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (111 functions of this project were built with it), 11037 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1797301002.400645,
@@ -15992,7 +15992,7 @@
   "score_after": 3374
  },
  {
-  "function": "func_800ABAB8",
+  "function": "relocateAudioBank",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 16148 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 44231 under its own settings (the saved C: 16427); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797301064.719276,
@@ -16383,7 +16383,7 @@
   "score_after": 14078
  },
  {
-  "function": "func_800AA14C",
+  "function": "loadAssetByIndex",
   "text": "Profile probe: this saved C scores 2383 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (112 functions of this project were built with it), 11027 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797301908.313525,
@@ -16642,7 +16642,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40e7298f1f9c8850d821dd78700d1f5510f7260504a59985830e42aec31c419c"
  },
  {
-  "function": "func_800ABAB8",
+  "function": "relocateAudioBank",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 16148 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 44231 under its own settings (the saved C: 16247); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797302592.3739352,
@@ -17286,7 +17286,7 @@
   "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f1c159e8d7401a26ad3f5661af7e60fb6cc501abf62ab2003771ea489c2735c3"
  },
  {
-  "function": "func_800661D4",
+  "function": "updatePieceSwapAnimation",
   "text": "No match. My rewrite (pointer-based locals, no by-value U4 copies) scored 15160, worse than saved best 7575; the target's 0x50 frame with swl/swr copies of U4 locals is what the saved C gets closest to. Target needs the by-value U4 struct copies kept, so the frame cannot be shrunk by removing them. Next step: restore saved_best (get_candidate base=saved_best) and fix only the frame size: find which local is 0x10 bytes larger than needed in the 0x60 candidate.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797327641.258359,
@@ -17313,7 +17313,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
  },
  {
-  "function": "func_8007EA2C",
+  "function": "updateLogoFadeOut",
   "text": "Still best 20 (saved revision df73b50779a338d7f9e2): four register-only diffs at the float tail. Tried this session, all no better: try_local_repairs 6 variants (sp3C reorder, operand commute, u32 sp44, sp40 reorder, register var_s0, narrow temp); separate f32 temp `t = (f32)var_s0` before the subtract scored 450 because it spills t to 0x20($sp) (target has no spill). Next step: keep the saved C and change only the FP expression shape, e.g. `D_801201EC = D_801201EC - (f32)var_s0 * D_801201E8` is the current form; try a cast of the constant instead (`(f32)D_801201E8`) to see if the cvt.s.w/lwc1 order flips without a spill.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797327657.931724,
@@ -17331,7 +17331,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b1621ab59b6e7f3f02128c8c8acdb3adb504b7c4401439ef7bf4d2a5c2e5113a"
  },
  {
-  "function": "func_80073D70",
+  "function": "drawCharacterPortrait",
   "text": "Still 60 (saved revision 096757fddb8279564b0b). Residual: target's `addiu $s1,$s1,8` sits before the `sll/or` packing of the sp2C word and the `sw $s1,0x20($sp)` store; the candidate has its increment after the sp30 store. Tried this session: moving the sp20 block's first increment before its store0 (still 60, the diff is unchanged). Next step: move the `p += 8` that follows the sp30 store to sit before the sp2C packing expression (so sp2C = p comes after the increment), which should put the addiu ahead of the `sll $t6,$t8,0xe` row.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797327683.214543,
@@ -17340,7 +17340,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3d63a69ff778c2fea2b38205216cb0c0e26b168fae80df73ea50a561a791a41e"
  },
  {
-  "function": "func_80071480",
+  "function": "drawFormattedTimeRightAligned",
   "text": "Saved best 870 (94.9%) retained. Target contains dead code after an unconditional `b .L54` (lui 0x4F1A00 / subu s0,t0,t9 reloading arg0 from 0x58($sp)); the saved version reproduces it with `if (0)`. Tried this session: if/else rewrite (1420, worse); goto-skip form (1056, worse); try_local_repairs families 1-6 (best equal 870 for a no-op variant, others 975-5385). Remaining diff: target keeps q=arg0/60 in t7 and does not reload arg0 before the addu; candidate adds a spurious `lw $t8,0x58` and `nop` at the addu. Next step: try a different dead-branch encoding (e.g. dead else placed after a return-like goto into a shared tail) or accept 870 as a near-match.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797327712.991771,
@@ -17349,7 +17349,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50c7e2a1edf8b8bfe07c4c4d434d81bec57433996354630a3e6a605f25115596"
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted further this session; a low-effort pass. Saved best 1458 (91.6%) stands; revision 8d36b1e2dee68dc53be7 is the best saved C. Prior notes: frame layout is the main problem (target frame 0x68, arg0.v at 0x6b, s16 block at 0x60; the draft's 0x70 frame is wrong). Draft under -O2 scored 14247, so optimisation level is not the fix. Next step: rebuild the locals block from the target's stack offsets before tuning expressions.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797327721.43335,
@@ -17462,7 +17462,7 @@
   "score_after": 1315
  },
  {
-  "function": "func_800AA14C",
+  "function": "loadAssetByIndex",
   "text": "Releasing now: the remaining gap is a stack-frame/liveness problem (target frame 0x60 keeps arg0 spilled at 0x60($sp); every variant I tried gives 0x58, best 1205 under ido-5.3 -O2 -mips2). Further single-compile tweaks did not move the frame. Restore saved_best (11027) before the next agent continues. Next step: add an 8-byte local that stays live across the calls (so arg0 is spilled to the top slot) and retune the struct offset (target struct at 0x48, sp44 at 0x54).",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797327870.155844,
@@ -17497,7 +17497,7 @@
   "score_after": 14272
  },
  {
-  "function": "func_800ABAB8",
+  "function": "relocateAudioBank",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted with a compile this session. The saved candidate C is a broken stub (its last compile failed with cfe \"Unacceptable operand of '+'\"). The function is a fixup loop: it adds arg1 to pointer/offset fields in arg0 (fields 0x10, 0x14, 0x18, 0x1C) and then walks three arrays (counts at arg0+0, +8, +0xC) with 4-way unrolled loops. Best known score 12713 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Next step: start from the machine draft under ido-7.1 -O2 with the -woff flags, and fix the array-walk loop shape first (a do/while with the count decremented by 4 and the unroll pattern), then the register allocation.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797327921.832792,
@@ -17514,7 +17514,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a93b50744da2d54a9129e2e54ce6eb365ac0e7ab76d5e53fbe4c0fc08dad16a6"
  },
  {
-  "function": "func_800B6B30",
+  "function": "initializeN64Hardware",
   "text": "Stopping: the remaining diff is frame layout, not a local tweak. Best stays 7131 (original candidate, saved_best). Tried: sp34-first local order (7139), an extra s32 sp28[4] array (7285, frame -0x48). Target frame is -0x38 with sp20@0x20, sp24@0x24, sp30@0x30, sp34@0x34; no declaration order I tried reproduces it. The Hdr4 copies to 0x80000100/0x80000080/0x80000180/D_80000000 are also register/order differences. Next step: determine how IDO gets a 0x38 frame with four locals at 0x20..0x34 (possibly a u64 temporary for __ll_mul/__ull_div sized to 8 bytes at 0x20 with sp24 aliasing it), then redo the Hdr4 copies.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797327961.906886,
@@ -18824,7 +18824,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b1621ab59b6e7f3f02128c8c8acdb3adb504b7c4401439ef7bf4d2a5c2e5113a"
  },
  {
-  "function": "func_8007EA2C",
+  "function": "updateLogoFadeOut",
   "text": "Still 20 (99.8%, 4 register diffs). Tried this session: commuting the product to `D_801201E8 * (f32)var_s0` (still 20, same register rows); earlier notes list the other variants. Target wants `mtc1 $s0,$f8; cvt.s.w $f10,$f8; lwc1 $f6,D_801201E8; mul.s $f16,$f6,$f10`. Next step: try a float temp for the constant loaded before the cvt, e.g. `f32 k = D_801201E8;` declared before var_s0 use, so the lwc1 is scheduled ahead of mtc1.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797336071.545213,
@@ -18833,7 +18833,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1bb20b5ad1160c44d9d24bc1e36809cf41ee3ee8f6b5b37e22e59e8f9a5fd526"
  },
  {
-  "function": "func_800661D4",
+  "function": "updatePieceSwapAnimation",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best candidate 7575 (revision 7a3caae9ebae1321e957). Target uses a 0x50 frame with ra at 0x34 and the U4 locals at 0x38/0x3C, copied with lwl/lwr and swl/swr. Every candidate so far uses a 0x60 frame from by-value U4 struct copies. Next step: work out the local struct types before tuning registers.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797336078.369426,
@@ -18841,7 +18841,7 @@
   "score_after": 7575
  },
  {
-  "function": "func_80071480",
+  "function": "drawFormattedTimeRightAligned",
   "text": "Saved best 870 (94.9%) stays. Across sessions ~27 explicit patches and 7 local repair trials failed to beat 870. Remaining diff: target spills the quotient to the arg0 slot 0x58($sp) (mflo $t7; sw $t7,0x58($sp)); candidate spills to 0x3c($sp) and reloads arg0 through different registers (addu $t9 vs $t8). if/else rewrite (1420), goto-skip (1056) and no-if(0) variants were worse.\nq = arg0 / 60U; arg0 = q; with if(0) placeholder kept; plus if/else and goto-skip variants\nscore 870 unchanged; if/else 1420; goto-skip 1056",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797336493.1016178,
@@ -18873,7 +18873,7 @@
   "score_after": 11228
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low-effort pass, released without a compile). Saved best 1458 (91.6%) stands; prior agents' 36 explicit patches (best 1869) and 9 local repairs (best 2063) did not beat it. Candidate C has a register-typed `sp62` read that is never written (uninitialised local) and a `__repair_sbv_arg0` wrapper. The draft does not compile (syntax error near `<< 0xE`). Notes say frame is the main problem: target frame 0x68, arg0.v at 0x6b, s16 block at 0x60, while ours is 0x70. Next step: fix the draft's syntax first, then size the locals to match the 0x68 frame before tuning expressions.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797336598.124097,
@@ -18999,7 +18999,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:94e254bdd5d071c1bde0ccfe64f01052588be5e8f9fd83bb76044ea203c96395"
  },
  {
-  "function": "func_800ABAB8",
+  "function": "relocateAudioBank",
   "text": "Not matched. Under the function's own profile the saved best is 16237 (stub). The simple-loop C at revision 5f55eac2f819 scores 25065 there (frame spills arg0/arg1; target keeps ra/s0/s1 with a 0x28 frame). The same C under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 scores 6267 (63.4%), which is much closer. Remaining diffs there: frame is 0x30 vs target 0x28 with an extra saved $s2; target counts the 4-way unrolled loop down (addiu $v1,-1 / -4, andi/negu remainder) while ours counts up; the first loop's guard is beql (target) vs beqz (ours); the function's register allocation keeps the base in $a2 rather than $s2.\nNext step: under ido-7.1 -O2, restructure the first loop body to count down from n (`s32 k = n; ... k--`) with the remainder handled first, and remove the separate `s0` local by reusing arg0 pointer arithmetic so the frame drops to 0x28 without $s2.\nsame simple-loop C under ido-7.1 -O2 -mips2 via try_compiler\nscore 6267 (63.4%), frame 0x30 with extra $s2 vs target 0x28; loops count up vs target count down",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797337319.913218,
@@ -19008,7 +19008,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f076ed6037be8f7b9489e15c30b593342d5b1ac2d1e09407265c8d279956b389"
  },
  {
-  "function": "func_800B6B30",
+  "function": "initializeN64Hardware",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a compile this session. Prior handoffs say the remaining diff is frame layout (target frame -0x38 with sp20@0x20, sp24@0x24, sp30@0x30, sp34@0x34) and the Hdr4 copy group off one base register, with best ~6286-7131. Next step: test the local-order variants under ido-5.3 -O1 -mips2 first.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797337326.011272,
@@ -19032,7 +19032,7 @@
   "score_after": 18800
  },
  {
-  "function": "func_800AA14C",
+  "function": "loadAssetByIndex",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session. Under ido-5.3 -O2 -mips2 (try_compiler), the saved C scores 440 (97.3%). The remaining diff is register allocation plus one reorder. The target has `lw $t9, 0x60($sp)` as the beql delay slot before `jalr $v0` in the second `fn` callback. Tried: changing the second-branch callback argument from `sp44` (uninitialised) to `*(s32 *)((u8 *)D_800D7B00 + sp30 + 4)`. That scored 2500 (worse), so reject it. Next step: find what value the target loads from 0x60($sp) into $t9 before that jalr. It is likely a spilled local that is live across the callback, so the next agent should introduce a local assigned before the first fn call and read back in the else branch.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797337408.62094,
@@ -19213,7 +19213,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
  },
  {
-  "function": "func_800ABAB8",
+  "function": "relocateAudioBank",
   "text": "Not matched. Three compiles this session under the function's own profile: the handoff C (recorded best 16237 stays best; this session's rerun scored 25065), a version using a `u8 *b = arg0` local (25712), and a version with loop bounds inlined as F(arg0,N) (27200). All three spill arg0 and arg1 to the stack (frame 0x28-0x30). The target keeps arg1 in $s1 and copies arg0 to $a2 at entry (`or $a2,$a0,$zero`), so it has fewer live locals across the calls to func_800AB9B4. Next step: try a single s32 running pointer with no separate counters, so arg0 stays in $a2/$s-regs and only arg1 and one loop pointer are live across the call; also check the func_800AB9B4 prototype, since the target passes arg0 as the third argument.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797338349.483606,
@@ -19230,7 +19230,7 @@
   "score_after": 50
  },
  {
-  "function": "func_800AA14C",
+  "function": "loadAssetByIndex",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, a clean rewrite scores 483 (97.1%). Structure now matches: early NULL return, func_800ABFF0 takes 3 args (base, &sp, 0x10), and the branch order is right. Remaining diff is the stack frame: target frame is 0x60 with UnkInfo sp at 0x48..0x58 and arg0 spilled at 0x60($sp). Mine is 0x58 with sp at 0x44. Adding two s32 dummy locals before sp gave 477 but did not move sp up. Tried and not helpful: the 4-arg func_800ABFF0 prototype (wrong), and an inverted early-return guard from a reformatted one-liner. Next step: find a local layout that places sp at 0x48 with an extra 8 bytes below it, for example a second struct or array local after sp, rather than scalar dummies.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797338435.534991,
@@ -22542,7 +22542,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
  },
  {
-  "function": "func_800661D4",
+  "function": "updatePieceSwapAnimation",
   "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-5-5-4: no compile this claim; saved best 7575 stays. Read the brief only. Target frame is 0x50 (ra at 0x34, U4 locals at 0x38/0x3C); the saved C's by-value U4 copies produce a 0x60 frame. Callee prototypes conflict (func_8006576C/func_80065C74/func_80065E20 caller decls vs matched definitions with Pair/u16 args), so fix the prototypes jointly before tuning registers. Next step: adopt the Pair8006576C/Pair arg types from the matched callees, then retune the U4 locals.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797414265.458368,
@@ -22558,7 +22558,7 @@
   "score_after": 210
  },
  {
-  "function": "func_80071480",
+  "function": "drawFormattedTimeRightAligned",
   "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-5-5-4: no compile this claim; saved best 870 stays. Prior sessions covered ~27 patches and 7 local repairs. Remaining diff: target spills the quotient arg0/60 to 0x58($sp) and reloads arg0 via different registers; candidate spills to 0x3c($sp). Next step: test a variant where the quotient is stored into a named local before the sprintf branch (forces the 0x58 slot).",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797414282.429679,
@@ -22566,7 +22566,7 @@
   "score_after": 870
  },
  {
-  "function": "func_8007EA2C",
+  "function": "updateLogoFadeOut",
   "text": "Session haiku-5-5-3. Saved C (rev df73b50779a338d7f9e2) rechecked at score 20; 4 float-tail register diffs remain (target `mtc1 $s0,$f8; cvt.s.w $f10,$f8; lwc1 $f6,D_801201E8`; ours uses $f6/$f8/$f10 swapped). Tried: try_local_repairs compare (3 variants: sp40/sp3C/sp44+sp40 declaration moves) all worse (38-44). Replacing `register s32 var_s0` with plain `s32 var_s0` scored 1466: the stack frame goes 0x40 vs 0x48 and the ra/s0 saves move, so keep the `register` keyword. Next step: keep the saved C; try declaring the sp44..sp28 pointer locals in the reverse order (sp28 first) to shift the frame by 8 and then re-check the float-tail register order.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797414283.756329,
@@ -22575,7 +22575,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1bb20b5ad1160c44d9d24bc1e36809cf41ee3ee8f6b5b37e22e59e8f9a5fd526"
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-5-5-4: no compile this claim; saved best 1458 stays. Prior agents' 36 explicit patches and 9 local repairs did not beat it. The draft has a syntax error (Pair800667DC used before its typedef, a stray F() chain at line 70) so it cannot be used as-is. Remaining issue per prior notes: frame layout (target frame 0x68, arg0.v at 0x6b, s16 block at 0x60). Next step: fix the sp62 uninitialised read by taking it from the saved C, then retune the frame with sp54[3] and the s16 block as separate locals.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797414288.685418,
@@ -23355,7 +23355,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
  },
  {
-  "function": "func_800661D4",
+  "function": "updatePieceSwapAnimation",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Draft still contains m2c macros and repair artifacts (`__repair_addr`, unused `temp_s0_2`/`temp_s0_3` typing), and callee prototypes conflict with matched definitions (func_8006576C, func_80065C74, func_80065E20). Next step: fix the prototypes first by checking the matched definitions, then rewrite the body cleanly with a 0x50 frame: two U4 locals at 0x38/0x3C, copied with lwl/lwr and swl/swr rather than by-value struct copies.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797415362.986012,
@@ -23363,7 +23363,7 @@
   "score_after": 7575
  },
  {
-  "function": "func_8007EA2C",
+  "function": "updateLogoFadeOut",
   "text": "Saved best (score 20, 4 float-tail register diffs) kept. Tried this session: a float temp `k = D_801201E8;` loaded before the `func_800A3AF0()` call scored 775, worse, because the candidate spills k to 0x20($sp) and reloads it, which the target does not do. Also tried earlier: commuted product, sp40/sp3C/sp44 declaration moves (38-44), plain `s32 var_s0` (1466, frame 0x40 vs target). Next step: keep the saved best and try a loaded `lwc1` of D_801201E8 after the cvt.s.w in the return expression, not via a local, so the constant is not spilled.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797415375.467918,
@@ -23381,7 +23381,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:62e3a686c76cef86144fd2643d6ba50615fe5edaaa47bc022175d68f4c692058"
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (claude-haiku-5-5-4). Saved best 1458 (91.6%) stands; I did not compile this session. The machine draft in the claim has a syntax error (stray F() chain at line 70, Pair800667DC used before its typedef) and reads an uninitialised sp62, so start from the saved best, not the draft. Next step: recover saved_best via get_candidate(base=\"saved_best\") and fix the frame layout (target frame 0x68) with try_local_repairs.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797415406.637574,
@@ -23398,7 +23398,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a99f0bf4a1b573b065e5bdcb02bf46e21e29bd36af686235df9db141e1a98a2a"
  },
  {
-  "function": "func_80071480",
+  "function": "drawFormattedTimeRightAligned",
   "text": "Session haiku-5-5-4: candidate e47b531f657fe20d8615 recompiled at saved 870 (no change). Tried if(arg0 < 0x4F1A00U) instead of if(0): 1840, worse. try_local_repairs on the 870 candidate (families argument_home_slot, signedness, target_string_symbol, join_call_into_arms, zero_guard_local, stack_array_to_scalar_addr): best equal at 870 (only a no-op variant); others 901-5385. Remaining diff: target does `mflo $t7; sw $t7,0x58($sp)` then `addu $t8,$t7,$at` (arg0+0xFFB0E600) with `b .L54; move $s0,$t8`, and the candidate reloads 0x58 and uses addu $t9,$t8. Next step: a structural rewrite of the var_s0 computation (e.g. compute var_s0 before storing arg0 = arg0/60U, or write the if/else with the else arm first) and compile once; do not repeat the if(arg0 < 0x4F1A00U) form.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797415448.322131,
@@ -23970,7 +23970,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
  },
  {
-  "function": "func_800661D4",
+  "function": "updatePieceSwapAnimation",
   "text": "Session haiku-5-5-4 (low effort): candidate f522a90195cc0a33232a scores 16641, worse than saved best 7575. Compiled once. Target frame is 0x50 with ra at 0x34 and s0-s2 saved; target has 8x swl/swr to 4($sp)/7($sp) and lwl/lwr at 0x38/0x3b, which look like by-value copies of the U4 locals. The draft passes them by address and gets a 0x48 frame without those ops, so register tuning cannot close the gap. Next step: pass the U4 values by value (struct return or copy) and check whether the 0x50 frame and swl/swr copies appear before any register tuning.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797416353.73092,
@@ -23979,7 +23979,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:df63449f268722b94d30ddce2a4c8ba1129619268ebc4334cda839ef4da314c3"
  },
  {
-  "function": "func_8007EA2C",
+  "function": "updateLogoFadeOut",
   "text": "Session haiku-5-5-3 (second pass). No match; saved best 20 (rechecked at 20, 4 float-tail register diffs) still stands. Why I am stopping: the remaining diff is only float register allocation in the tail (target: mtc1 $s0,$f8; cvt.s.w $f10,$f8; lwc1 $f6,D_801201E8; mul.s $f16,$f6,$f10; lwc1 $f18,D_801201EC; sub.s $f4,$f18,$f16). Tried: (a) `f32 k=(f32)var_s0;` temp: 450, spills k to 0x20($sp), which the target does not do; (b) try_local_repairs with 6 families on that candidate: best equal 450, none better; (c) block/label variants (goto shared return, guard goto, do{}while): all 850-1850. Next step: start from the saved C (20) and test only a swap of the two float-constant loads (lwc1 D_801201E8 before vs after the cvt) by writing `D_801201EC - (f32)var_s0 * D_801201E8` on one line with no temp; compile once before anything else.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797416374.883265,
@@ -23988,7 +23988,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1bb20b5ad1160c44d9d24bc1e36809cf41ee3ee8f6b5b37e22e59e8f9a5fd526"
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "Session haiku-5-5-4 (low effort): saved best 1458 (91.6%) stands; not matched. Compiled saved best once: target frame is 0x68, ours 0x70. Removing unused sp48/sp44 gave frame 0x68 but scored 1506 (worse), because the target reads the incoming arg byte at 0x6b (last byte of the word at 0x68, consistent with the arg being stored as a word) while ours reads 0x68 via lbu. Tried a separate u8 local copy of arg0.v, which failed to compile (a declaration after statements is a syntax error in this compiler; declare it at the top). Next step: keep the 1458 saved best, and find a way to make the arg spill read at offset 3 (for example a 4-byte struct arg whose .v is the last byte), then re-check the sp60/sp62 stack slots (target 0x60/0x62 vs ours 0x58/0x5e region).",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797416376.185493,
@@ -24005,7 +24005,7 @@
   "score_after": 8451
  },
  {
-  "function": "func_80071480",
+  "function": "drawFormattedTimeRightAligned",
   "text": "Session haiku-5-5-3. No match; saved best 870 (rechecked 870) stays. Two compiles this pass, both no better: (1) quotient in a named local q: 870, same as saved; (2) `if (arg0 < 0x4F1A00U)` guard on the divided value: 1840. In the target the arm that computes `arg0 + 0xFFB0E600` is the fall-through path and the `0x4F1A00 - arg0` arm is entered by a branch, with the quotient kept in $t7 and reloaded from 0x58($sp). Neither guard shape reproduces that layout. The remaining mismatch is the branch/arm layout and the quotient spill slot (0x58 in the target, 0x3c/0x40 in ours), which I could not steer from C without more trials than this session allows. Next step: check the original branch sense (`if (var_s0 < 0x34BC0)` placement relative to the else arm) with get_assembly(focus=\"mismatch\") before changing the guard again.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797416395.124439,
@@ -24096,7 +24096,7 @@
   "score_after": 10775
  },
  {
-  "function": "func_800AA14C",
+  "function": "loadAssetByIndex",
   "text": "Not matched. Cleaned rewrite under the function's own profile: 13101, then 13096 after reordering locals. Saved best is 11027, so start from saved_best, not these. Remaining diff is structural: target frame is 0x60 (ours 0x48), the UnkInfo sp sits at a different offset, and the func_800ABFF0 call (base, &sp, 0x10) has the wrong arguments/order relative to the target (target sets a2=0x10 directly, we pass the address via a1). The bounds check also uses the D_80129608 address first in the target.\nNext step: restore saved_best, then establish the func_800ABFF0 prototype from its callers before tuning anything else; the frame size should follow from that.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797416527.035276,
@@ -24114,7 +24114,7 @@
   "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:83dcbc8e93fbbe8ead2e12bc09a167d820056585edc0eda787a1b3ed60ae8762"
  },
  {
-  "function": "func_800ABAB8",
+  "function": "relocateAudioBank",
   "text": "Not matched. Under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the saved C scores 6066 (64.5%); that is the starting point for that profile. A countdown variant (`for (i = n; i > 0; i--)` in the first element loop) scored 8140 there, so worse. Under the function's own profile the saved best is 16237; the current candidate (plain loops) scores 24965 there, so it is not the right baseline. Register allocation is the main gap under ido-7.1: target keeps the arg0 base in $a2 and the loop pointers in $v0, and computes -(n&3) with negu/andi by 3 (a Duff-style remainder unroll) that our loops do not produce.\nNext step: under ido-7.1, rewrite the first element loop (`F(p,4) += arg1; p += 8`) with an explicit remainder-first form (handle n&3 iterations before the main loop) to reproduce the negu/andi sequence, then fix registers.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797416552.43617,
@@ -24132,7 +24132,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7b093afd34affb2eea8503785c288ac82cc2fce65ab0480057e1537b79ef941e"
  },
  {
-  "function": "func_800B6B30",
+  "function": "initializeN64Hardware",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best under own profile stays 7131. Under try_compiler ido-5.3 -O1 -mips2 two changes help: (a) Hdr4 copies in ascending address order: *(Hdr4*)&D_80000000, then 0x80000080, 0x80000100, 0x80000180 (6286 -> 5951); (b) `u64 sp20; s32 sp34; u32 sp30;` with `sp20 = __ll_mul(...)` and `D_800DA740 = (u32)(__ull_div((s32)sp20, sp30, 0.0f, 4));` (5951 -> 5321, not a match). Remaining diff: stack layout. Target has sp30 at 0x30 and sp34 at 0x34 in a 0x38 frame; ours puts sp34 at 0x2c/0x28 in a 0x30 frame. Tried and worse: extra u64 sp28 slot (6413, 0x40 frame). Still differs: the Hdr4 copy loads should use one base (lui/addiu of func_800BB7D0 into $t0, then lw/sw with D_80000000 as lui base). Next step: keep the 5321 variant and try an extra s32 or u32 slot placed so sp20 sits at 0x20 and sp30/sp34 at 0x30/0x34, e.g. a dummy u32 before sp30 that's never read.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797416585.335815,
@@ -24701,7 +24701,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1ff92de5d97619e630043206538d298ca7c667b793693f15194af15076736788"
  },
  {
-  "function": "func_800AA14C",
+  "function": "loadAssetByIndex",
   "text": "Not matched. Clean rewrite (UnkInfo sp, void(**)(void*) callback casts, early NULL return) scores 14078 at revision c5069a479a5c9962c9c6, worse than saved best 11027. Cannot get closer in this pass: the target frame is 0x60 and ours is 0x40, so the sp/arg layout is wrong and registers follow from it. Next step: restore saved_best, then add stack locals until the frame is 0x60 before touching register choice.\nclean rewrite with UnkInfo sp, void(**)(void*) callback casts, early NULL return\nscore 14078 (worse than saved best 11027); frame 0x40 vs target 0x60",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797417455.5814779,
@@ -24718,7 +24718,7 @@
   "score_after": 1315
  },
  {
-  "function": "func_800ABAB8",
+  "function": "relocateAudioBank",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-7.1 -O2 -mips2 -woff 649,838,712 the recorded F()-macro C reproduces score 6066 (verified this session). Remaining diff is register/loop shape: target counts the first loop (F(arg0,4) iterations, pointer +8) down via `negu $a1,$a1` / `andi` head, with the head-remainder tested before the unrolled body; my version counts up and uses `move $a3,$a0` copies. Also the ido-7.1 target keeps arg0 in $a2 after `move $a2,$a0`. Next step: rewrite the first loop as a count-down remainder-first loop (n = F(arg0,4); head = -(n&3)) and compile under ido-7.1 before touching the other three loops.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797417466.967646,
@@ -24743,7 +24743,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6c971c29b5a6e30cf2401eb72a9acc284c421d007eb6c61a090ada633da338f4"
  },
  {
-  "function": "func_800B6B30",
+  "function": "initializeN64Hardware",
   "text": "Own-profile best 6696 (revision 505f9fdab024d429227f, saved 7131 before). Under ido-5.3 -O1 -mips2 the same source scores 5321, not matched. Frame: target sp30 at 0x30, sp34 at 0x34 (frame 0x38); ours 0x2c/0x28. Extra unused s32 local grew frame to 0x40. Copy group: target uses lui $t0 for src and lui $t9 for D_80000000 dst; ours spills the function pointer to stack. Next step: fix frame layout first (sp30/sp34 to 0x30/0x34), then rewrite the Hdr4 copies to reuse one source pointer.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797417526.480441,
@@ -25290,7 +25290,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0b39e779accf9c40304e100b4617f054145f1ffbc31ed619cf63e239c0e9f790"
  },
  {
-  "function": "func_800AA14C",
+  "function": "loadAssetByIndex",
   "text": "Not matched. Clean rewrite (typed callback arrays D_800D7B08/D_800D7B3C as void(*[])(void*), D_800D7B70 as s32[], D_80129600 as u8[], func_800ABFF0 taking 4 args) scores 12677 at revision b6c34373de4f94387d2a, worse than saved best 11027. Target frame is 0x60 (ours 0x40) with $ra saved at 0x24($sp), so every stack slot and register is shifted. Next step: restore saved_best, then find the extra stack locals giving frame 0x60 before touching registers. The callee func_800ABFF0 prototype (4 args in the current candidate) should be checked against its callers.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797418379.86586,
@@ -25316,7 +25316,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:90ca756378490df7b595761b711ba7b01c6f04e8cd203d669d4ff9d069253257"
  },
  {
-  "function": "func_800ABAB8",
+  "function": "relocateAudioBank",
   "text": "Not matched. Clean F()-macro rewrite (four guarded += on 0x10..0x1C, then three loops over n from +4/+0/+8/+0xC with bases from 0x14/0x10/0x18/0x1C) scores 24965 at revision 4169b525ab2ba4a6ff83, worse than saved best 16237. Target keeps arg0 in a callee-saved reg with move $s1,$a1 and move $a2,$a0 and saves $ra/$s0/$s1 (frame 0x28), while ours spills $a0/$a1 to the stack. Next step: restore saved_best, then express arg0 as a local copy (e.g. `s32 *base = arg0;` used for the first loads) so the compiler keeps it in $a2 before touching the loops.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797418395.33771,
@@ -25359,7 +25359,7 @@
   "score_after": 39115
  },
  {
-  "function": "func_800B6B30",
+  "function": "initializeN64Hardware",
   "text": "Cannot get closer at low effort: the diff is a structural frame-layout and call-argument mismatch (sp30/sp34 slots, Hdr4 copy bases), not a single local repair, and the handoff's frame-layout fix has not been tested. Released as a stall. Next step: fix the frame layout first (sp30 at 0x30, sp34 at 0x34, extra local to reach frame 0x38), then re-check the Hdr4 copy order and base registers.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797418440.823747,
@@ -25947,7 +25947,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
  },
  {
-  "function": "func_800B6B30",
+  "function": "initializeN64Hardware",
   "text": "Stalled, cannot get closer at this effort. Saved best 505f9fdab024d429227f stays at 6696 (own profile). Tried the Hdr4 copy rewritten as four explicit s32 word copies from src[]: scored 9657, worse, because the compiler now loads from a fresh lui/addiu base and reuses $t9 for the source. Remaining diffs are structural: sp30/sp34 stack slots (target 0x30/0x34, ours 0x2c/0x28, frame must grow by 8), and the copy block base registers. Under ido-5.3 -O1 -mips2 the same source scores 5321 (closer, not matched). Next step: fix the stack layout first by making sp30 and sp34 both live across the func_800BF2D0 call (add an unused s32 local ahead of them), then re-check the copy group's base registers.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797419376.842678,
@@ -27322,7 +27322,7 @@
   "score_after": 1980
  },
  {
-  "function": "func_800ABAB8",
+  "function": "relocateAudioBank",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 16148 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 44231 under its own settings (the saved C: 16237); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797385350.8681018,
@@ -27694,7 +27694,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f15516763a6e05b3f26ad29e1f91d1a3d80b606b2408d201f7045067755d13b9"
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (claude-haiku-5-5-4, low effort). Saved best 1458 re-verified via get_candidate (revision 4f487eca1120326dc562). The machine draft in the claim does not compile (syntax error near line 70, Pair800667DC used before typedef) and reads an uninitialised sp62; do not start from it. Main mismatch: target frame is 0x68 with the incoming arg read at 0x6b (word store at 0x68); ours is 0x70. Prior attempts (36 explicit patches, best 1869; 9 local repairs, best 2063) did not beat 1458. Next step: try declaring the arg as a s32 word and taking .v via a byte view of it, so the lbu reads land at 0x6b, while keeping the locals sp54/sp60/sp62 layout so the frame shrinks to 0x68.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797554751.031902,
@@ -27760,7 +27760,7 @@
   "score_after": 6395
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "Not matched (claude-haiku-5-5-3, low effort). Saved best 1458 (91.6%) re-verified. Two stack-layout attempts this session did not improve: the saved best has frame 0x70 vs target 0x68 (arg at 0x70 vs 0x6b); removing unused sp48/sp44 gives frame 0x68 but reads the arg byte at 0x68 instead of 0x6b, scoring 1506. Prior agents also spent 36 patch and 9 local-repair trials without beating 1458. Reason to stop: the frame/arg-slot relation needs a different local type for arg0, and I have not found one that keeps the 0x6b byte read. Next step: try arg0 as s32 local with byte extracts, or pass arg as a u8 parameter to isolate the arg slot from sp60/sp62.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797555647.093763,
@@ -27777,7 +27777,7 @@
   "score_after": 211114
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "Not matched (claude-haiku-5-5, low effort). Saved best 1458 is still the best. Trials this session: `U4 sp60` with `*(s16*)&sp60` reads scored 3068 (compiler reloads through a temp pointer). `s16 sp60; s16 sp62;` with `(U4*)&sp60` casts also scored 3068. The stack-layout fix does not transfer from the saved best; the frame stays 0x70 vs target 0x68. Next step: restore saved best and try a single 4-byte local read in place, then adjust the sp54/sp3C/sp40 layout to reach frame 0x68.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797555955.231633,
@@ -28354,7 +28354,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:143465d6734d4fe10a33dd0778129b1b08a00a759bfb50e7bc4c0730148e0afa"
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "Not matched. Saved best 1458 remains best. Tried a `u8 sp6B = arg0.v;` local to force the arg byte to a stack slot: scored 1833 (worse). Target frame is 0x68 with the arg byte at 0x6b; candidates give frame 0x78 or 0x70. Stack-layout attacks from prior agents have not transferred. Why it can't get closer now: four prior agents plus this one spent the no-improvement budget on the same frame-layout search. Next step: derive the frame from the locals' sizes (sp54[3] is 12 bytes; a 4-byte U4 local at 0x60 plus the arg byte at 0x6b suggests the struct copy occupies 0x54..0x63) before changing more locals.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797576441.102277,
@@ -28387,7 +28387,7 @@
   "score_after": 32734
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "Not matched; cannot get closer from here. Saved best 1458 (rechecked) is the best. Tried this session: (1) recompiling saved draft: 1458, no change. (2) try_local_repairs stack_padding/spill_normalization: no applicable untried repairs. (3) Dropping unused sp48/sp44 declarations: 1506 (worse), frame stays 0x70 and locals move down (sp60 at 0x58 vs target 0x60). Target layout: arg home slot 0x68 (arg byte at 0x6b), sp60 at 0x60, sp62 at 0x62, a 12-byte struct (sp54) at 0x54. Our layout puts the locals 8 bytes lower. Prior agents' stack-layout attacks also failed. Target contains lwl/lwr unaligned pairs at $t6/$t9 (a struct copy from an unaligned local) that the draft does not produce. Next step: work out the true local set from the target's stack offsets (0x54 12-byte block, 0x60 s16 pair, 0x62) before editing any declaration; do not repeat the sp48/sp44 removal.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797576519.220777,
@@ -28421,7 +28421,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8088d43be7b3337cf6e26dcfc8dbe7a63d8401f43f8a200b51a36e946b8441a"
  },
  {
-  "function": "func_800B6B30",
+  "function": "initializeN64Hardware",
   "text": "Not matched. Best C (revision 505f9fdab024d429227f, own-profile score 6696; saved best 5466) and the -mips2 variant (score 5321) both still differ. Mismatches: (1) stack frame: target keeps sp34 at 0x34 and sp30 at 0x30, ours 0x28/0x2c; local declaration order or size needs fixing first. (2) Hdr4 copy block: target loads the function pointer into $t0 and writes the four 0x80000000-based stores off one lui $t9 base with %lo offsets; ours recomputes the bases and spills to stack. Untested: a single s32 pointer-based copy or per-word stores to D_80000000+N with the target frame. Next step: fix the frame layout before touching the copy block.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797577098.903101,
@@ -28430,7 +28430,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:543e393ccf700fc75d01ef14bf25a3edc4bbc87f7e45f9b2c26eae44aabc3fda"
  },
  {
-  "function": "func_800B6B30",
+  "function": "initializeN64Hardware",
   "text": "Stalled at 5450 (69%). Tried: wrapping sp34|8 in (s32) casts in both calls to func_800BF320 -> no change. First diff is call-argument order: target sets a0 (lui/ori 0x1FC007FC) before computing a1 = sp34|8 and moves a1 from t7 in the jal delay slot; ours computes a1 first and puts the a0 ori in the delay slot. Also frame layout (target sp30/sp34 at 0x30/0x34) and the Hdr4 copy block register choice (target lui $t9 for D_80000000 dst, $t0 for src) remain wrong.\nNext step: try a temp for sp34|8 declared inside the if (or u32 sp34) to force the a0 constant to be materialised first; then fix frame layout before register copy block.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797577140.515404,
@@ -28448,7 +28448,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:04cc562d0d7d7e5fb1c5af0e17b85220cb33a957be23175ce9d2b69b4febf0db"
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "Not matched (saved best 1458 remains best). Tried this session: (1) U12 sp54 as byte-array source struct: 1473 (worse; source copy becomes lwl/lwr as target does, but dest stores are sw in target so dest must be s32-aligned). (2) Split U12 into s32 dest + char[12] source: did not compile (struct type mismatch in assignment). Frame still 0x70 vs target 0x68 in all variants. Next step: copy the source through a char[12] temp and then into the s32 sp54 via a second assignment so that the first copy is lwl/lwr and the stores are aligned sw; then retune the frame with the 0x68 target layout.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797577421.31415,
@@ -28466,7 +28466,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:04cc562d0d7d7e5fb1c5af0e17b85220cb33a957be23175ce9d2b69b4febf0db"
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "Saved draft rechecked at 1458 (91.6%). Residual is the frame (target 0x68, ours 0x70) plus one s-register choice. Tried: (a) declaring sp62 as s16 next to sp60 and dropping sp48/sp44: 1506 (worse). The frame became 0x68 but the locals moved 4 bytes (lbu at 0x68 vs target 0x6b, lh at 0x64/0x66 vs target 0x60/0x62), so the byte/half offsets are wrong relative to the target, and that is the real mismatch. Next step: keep the saved 1458 draft; the target's 0x6b byte slot suggests the arg0 byte is homed at 0x6b (the last byte of an 8-byte slot at 0x68), so the local sp60/sp62 pair should sit at 0x60/0x62 with the arg byte at 0x68+3. Try making the byte store read from a struct member of an 8-byte block rather than a separate argument slot.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797577452.93389,
@@ -28483,7 +28483,7 @@
   "score_after": 6886
  },
  {
-  "function": "func_800661D4",
+  "function": "updatePieceSwapAnimation",
   "text": "claude-haiku-5-5-3: tried a u8* rewrite (16550, worse than saved 7570) and an unused-pad variant (no effect; the compiler drops the pad). Target frame is 0x50 with U4 by-value copies via lwl/lwr/swl/swr; the candidate gets 0x48. Restore saved_best (8e0dc4...) before any work. Next step: find a source form that makes the U4 struct copies emit lwl/lwr, e.g. copy the 4-byte struct through a local union or a struct assignment from a char[4] array.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797577955.038116,
@@ -28492,7 +28492,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:df63449f268722b94d30ddce2a4c8ba1129619268ebc4334cda839ef4da314c3"
  },
  {
-  "function": "func_800661D4",
+  "function": "updatePieceSwapAnimation",
   "text": "Not matched. Rewrote the body with explicit pointer arithmetic and typed call sites (score 16641, worse than saved best 7570). Frame is 0x50 in target vs 0x48 in candidate: target spills 8 callee-saved regs and uses U4 struct copies via lwl/lwr/swl/swr, which the candidate does not produce. Saved best (8e0dc4...) is the better starting point. Next step: find a source form for the 4-byte U4 copies (e.g. copy via a local union or memcpy-like 4-byte struct assignment), then fix the frame size.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797577987.28827,
@@ -28501,7 +28501,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:df63449f268722b94d30ddce2a4c8ba1129619268ebc4334cda839ef4da314c3"
  },
  {
-  "function": "func_800B6B30",
+  "function": "initializeN64Hardware",
   "text": "Not matched. Compiles this session: (a) mips2 profile with the lui/addiu-per-block copy scored 5305; (b) struct copy written as four direct `*(Hdr4*)X = *(Hdr4*)&func_800BB7D0` statements scored 6660; (c) local-pointer copy plus sp34|8 variant scored 6680. Best stays the saved 5450. Remaining diff: the target loads 0x1FC007FC into a0 before computing sp34|8 into a1, while ours computes the OR first and moves it. Target also re-derives &func_800BB7D0 with lui/addiu before each of the four blocks and stores to D_80000000 with %lo offsets off a single lui t9.\nlocal-pointer copy block plus sp34|8 argument, under the function's own profile\nscore 6680, worse than saved 5450; arg producer order still wrong (ori before a0 load)",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797578073.9754581,
@@ -28543,7 +28543,7 @@
   "score_after": 10300
  },
  {
-  "function": "func_800661D4",
+  "function": "updatePieceSwapAnimation",
   "text": "claude-haiku-5-5-3 (this session): re-verified saved_best 8e0dc4... compiles at 7570 (53.8%). Remaining differences are frame-level: target frame 0x50 with U4 (char[4]) by-value copies done as lwl/lwr + swl/swr at 0x38/0x3c; candidate frame 0x60 with extra spills (sw $ra/$s3/$s4/$a1) and addiu $a0,$sp,0x58/0x54 instead of 0x38/0x3c. One compile of the saved source this session, no new trials. Next step: try a single 8-byte local struct or union {U4 a; s32 w;} for sp38/sp3C to reduce spill count.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797578880.887398,
@@ -28689,7 +28689,7 @@
   "score_after": 5970
  },
  {
-  "function": "func_800AA14C",
+  "function": "loadAssetByIndex",
   "text": "Profile probe: this saved C scores 2383 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (113 functions of this project were built with it), 11027 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797581361.250622,
@@ -30721,7 +30721,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6bdb177ac1c7fd5be9095899548009f9641126efaf4c984fc85c519abcc11861"
  },
  {
-  "function": "func_800B6B30",
+  "function": "initializeN64Hardware",
   "text": "Four direct Hdr4 copies from &func_800BB7D0 into D_80000000 and 0x80000080/100/180 (score 6660); previous shared-local copy version scored 6680. Two further compiles gave no gain.\nTarget recomputes the source address (lui/addiu func_800BB7D0) per copy and interleaves lw/sw; ours hoists one source address and orders stores differently. The first if-block also differs: target does lw sp34, lui a0, then ori t7,a1,8; ours schedules ori t7 first.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797642480.1211112,
@@ -30730,7 +30730,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:543e393ccf700fc75d01ef14bf25a3edc4bbc87f7e45f9b2c26eae44aabc3fda"
  },
  {
-  "function": "func_800B6B30",
+  "function": "initializeN64Hardware",
   "text": "Saved best 5263 remains the best (revision a1dcabcd721d79e3cfa3). Tried: inlining the u64 sp20 block into one expression (__ll_mul/__ull_div) scored 5525, worse; discarded. Target frame is 0x38 (sp30 at 0x30, sp34 at 0x34); ours is 0x40 because of the extra u64 local and the Hdr4 copy temps. Next step: get the frame to 0x38 first (drop or re-scope the u64 temp so it does not reserve stack), then check the Hdr4 copy order against target lui/lw/sw sequence.\nInline the u64 sp20 block into one __ull_div expression\nScored 5525 (worse than 5263); discarded",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797642515.0264618,
@@ -30739,7 +30739,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:543e393ccf700fc75d01ef14bf25a3edc4bbc87f7e45f9b2c26eae44aabc3fda"
  },
  {
-  "function": "func_800661D4",
+  "function": "updatePieceSwapAnimation",
   "text": "Stopping: no matched form found after 127+ recorded trials across agents. Best saved C is revision 9b830d92c426 (score 7465, rechecked). My rewrite (c114cc0a1b0e, score 7660) is worse and has frame 0x60 vs target 0x50. The target's U4 by-value copies use swl/swr and lwl/lwr at sp+0x38/0x3c, which no tried C spelling reproduces. Next step: test a U4 temp copied from the struct field (*(U4 *)(temp_s2+0xE)) to see if IDO emits lwl/lwr; if the frame stays 0x60, drop the extra U4 local.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797642861.711327,
@@ -30765,7 +30765,7 @@
   "score_after": 10300
  },
  {
-  "function": "func_800661D4",
+  "function": "updatePieceSwapAnimation",
   "text": "Stopping: the U4 temp approach (c1..c4 locals copied from sp38/sp3C and the s2+0xE/+0xA fields) gives frame 0x70 vs target 0x50 and score 10961 vs saved 7465, and the target copies land in the outgoing-arg slots (sp+4/+8/+0xC), which extra locals cannot reproduce. Saved best remains revision 9b830d92c426 (7465). Next step: find a source form that emits the 4-byte struct copies into outgoing-arg slots without adding named locals (e.g. passing a U4 value expression directly to func_80065E20/func_80065C74), keeping frame 0x50.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797642925.847705,
@@ -30859,7 +30859,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6bdb177ac1c7fd5be9095899548009f9641126efaf4c984fc85c519abcc11861"
  },
  {
-  "function": "func_800B6B30",
+  "function": "initializeN64Hardware",
   "text": "Not matched. Best stays 5263 at revision a1dcabcd721d79e3cfa3 (Hdr4 struct copies). Tried: u64 sp20 declared at top or before sp34/sp30 grows frame to 0x48 (target 0x38), no score change. Scalar s32 copy instead of Hdr4 scored 9569 (worse). Next step: find an sp20 form that does not add an 8-byte slot (e.g. compute the __ll_mul/__ull_div result without a named u64 local) to reach frame 0x38, then fix copy order.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797643470.240035,
@@ -30877,7 +30877,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:61c2c9d3c3035482000847af4fa934f61c2e82c7a5a41b493e492753bc6d1712"
  },
  {
-  "function": "func_800B6B30",
+  "function": "initializeN64Hardware",
   "text": "Not matched; saved best stays 5263 (revision a1dcabcd721d79e3cfa3, 70% match). Checked this session: the u64 sp20 is a real stack temp at 0x20/0x24 (target stores __ll_mul result there, reloads for __ull_div), so ra at 0x1c and frame 0x38 with sp30 at 0x30 and sp34 at 0x34 is the target layout. Dropping the local pointer and using (Hdr4 *)&func_800BB7D0 directly scored 6560 (worse): target loads the source word once into $at and stores it to several destinations (CSE across the 4 Hdr4 copies), which the struct-copy form does not reproduce. Next step: write the 4 Hdr4 copies as one load-into-register pattern (e.g. a register s32 temp loaded from the source, then stored to each dest) and check the frame stays 0x38.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797643515.99595,
@@ -30895,7 +30895,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:61c2c9d3c3035482000847af4fa934f61c2e82c7a5a41b493e492753bc6d1712"
  },
  {
-  "function": "func_800661D4",
+  "function": "updatePieceSwapAnimation",
   "text": "claude-haiku-5-5-3: stalled. Saved best 9b830d92c426 (7465) rechecked as the first compile. Frame is 0x60 vs target 0x50, and the target's U4 by-value copies (swl/swr into sp+4/+8/+0xC) are not reproduced. A try removing the __repair_addr local broke the build because its use site remains, so the held revision b6ebe970ea8c is broken; restored to saved_best, not compiled. Next step: try U4 copies spelled as direct struct-field assignments into outgoing-arg locals without extra temporaries, and check whether the 0x10 frame growth comes from the two U4 locals plus __repair_addr.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797643791.136811,
@@ -32499,7 +32499,7 @@
   "score_after": 185
  },
  {
-  "function": "func_80071480",
+  "function": "drawFormattedTimeRightAligned",
   "text": "No match. Saved best 870 stays. Dropping the if(0) arm scores 1165, so the dead-looking `b` over the 0x4F1A00 subtraction arm is needed. The target spills the quotient to 0x58($sp) and reuses that slot for the clamped value. Next step: keep the if(0) structure, then match the sw $t7,0x58 spill position and the sltu register order in the first compare.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797699488.517931,
@@ -32586,7 +32586,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:970cb69c7f60b79f186ee4e09435f76d6eee280ce80e21d549de4ee5d0c119b5"
  },
  {
-  "function": "func_800ABAB8",
+  "function": "relocateAudioBank",
   "text": "Not matched. Saved best 16237 (own profile) stands. Compiling the handoff F() macro C here gives 24965, so my reworked version was worse and is not saved. First mismatch: target saves $ra (0x1c), $s1 (0x18), $s0 (0x14) and keeps arg1 in $s1 across the func_800AB9B4 loop (`move $s1,$a1`); the candidate spills arg0/arg1 to the frame and reloads them each line. Next step: hold arg1 in a register-local `s32 s1` used by the func_800AB9B4 loop and the four guarded `+= arg1` updates, keep the element pointer as its own local, and compile under ido-5.3 -O1 (the own profile) before trying the ido-7.1 -O2 profile.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797699837.22464,
@@ -32595,7 +32595,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f076ed6037be8f7b9489e15c30b593342d5b1ac2d1e09407265c8d279956b389"
  },
  {
-  "function": "func_800AA14C",
+  "function": "loadAssetByIndex",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips2 (the recorded profile) the 3-arg func_800ABFF0 version scores 440 (97.3%), no exact match; under the function's own profile the saved best is 11027. Its first real mismatch is in the callback section: target loads the function pointer with `lh $a0,0x48($sp)` and computes the table address in $a0 (ours uses $v1/$v0), and the target's `beql $v0,$zero` path reloads `lw $t9,0x60($sp)` where ours does `sw $zero,4($s0)`. Target frame is 0x60; the 0x60 reload suggests a stack-passed argument or a second local that the C does not model. Also the caller prototype disagrees (caller uses 4 args for func_800ABFF0, the selected definition has 3). Next step: settle func_800ABFF0's real arity from its callers before tuning register order; then try a version where the `fn` pointer is loaded through a single `sp.f0*4` temp shared by both callback branches.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797699892.578376,
@@ -33849,7 +33849,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f76a77ba6bc48be78fb8e0d1082c7d55549501f48069cd2af88e540902376a88"
  },
  {
-  "function": "func_800661D4",
+  "function": "updatePieceSwapAnimation",
   "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-5-5-3 (third pass): not attempted beyond a rechecked baseline. Saved best 9b830d92 rechecks at 7465; the frame is 0x60 vs target 0x50 (the two U4 by-value copies land in outgoing-arg slots sp+4/+8/+0xC in the target). Two earlier agents stalled on the same issue (U4 temps give frame 0x70 and 10961). Next step: find a source form (e.g. passing the U4 values through a struct-typed local with the sp38/sp3C layout reversed) that places the copies in the outgoing-arg area without adding locals.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797703956.326418,
@@ -33857,7 +33857,7 @@
   "score_after": 7465
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "Session haiku-5-5-3: not matched; saved best 4f487eca (1458) stands. Tried moving sp62 to an s16 beside sp60 (1460, frame still 0x70; target sp60 at 0x60 and arg0 at 0x68, ours sp60 at 0x64). Ours has 4 extra bytes below sp54[3]: probably the unused sp48/sp44 slots or the 0x60 gap. Next step: remove only sp44 (keep sp48) and check whether sp60 lands at 0x60 before touching the s16 locals.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797703973.656193,
@@ -34017,7 +34017,7 @@
   "score_after": 9977
  },
  {
-  "function": "func_80071480",
+  "function": "drawFormattedTimeRightAligned",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed this session (haiku-5-5-3). No new compile yet; the work packet and assembly match prior handoffs. Target has no compare before the addu path: mflo, sw quotient to 0x58($sp), addu s0=q+0xFFB0E600, b over the subtract arm (lw 0x58, lui 0x4F1A00, subu). Previous handoffs already tried if(0) structure (870), named local (870), and the arg0<0x4F1A00 guard (1840). Next step: test a variant where the quotient is a separate u32 local declared after sp44 so its stack slot lands at 0x58, then check whether the sw/lw pair moves.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797704459.884232,
@@ -34155,7 +34155,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f76a77ba6bc48be78fb8e0d1082c7d55549501f48069cd2af88e540902376a88"
  },
  {
-  "function": "func_800661D4",
+  "function": "updatePieceSwapAnimation",
   "text": "Haiku 5.5 pass (this claim): not matched. Rechecked saved best (7465) is still the best. My rewrite (plain locals, no __repair_addr, arg1[0x13] reads, temp_s1 reloaded from D_800D0110) scored 16216 (frame 0x48 vs target 0x50, saved ra/s0-s2 absent). Target's U4 by-value copies use swl/swr into sp+4/+7 across 8 uses, which the plain-struct form does not reproduce. Next step: keep the saved best's U4 declarations and try a single variant where sp38/sp3C are passed by value through a helper that forces a 0x50 frame (e.g. an extra s32 local), before touching the call order.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797704954.963366,
@@ -34164,7 +34164,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:df63449f268722b94d30ddce2a4c8ba1129619268ebc4334cda839ef4da314c3"
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "Haiku 5.5 pass: not matched; best stays 1458 (91.6%). Tried this pass: (a) removing sp44 alone: 1464; (b) removing sp48+sp44 (and sp40 kept): 1506, frame 0x68 but locals shift 8 bytes; (c) changing __repair_sbv_arg0 to struct {char pad[3]; u8 v;} so the arg byte sits at +3 like the target's 0x6b: 1498, which fixes the sp60/sp62 offsets (0x60/0x62 now match the target) but leaves the frame at 0x70. Restoring sp44+sp48 with the pad[3] struct gives 1458 again. Target layout inferred: sp3C=0x3c, sp40=0x40, sp60=0x60, sp62=0x62, arg at 0x68; ours has sp3C at 0x44 with the same locals. Next step: keep the pad[3] struct and sp44+sp48, and find which of sp3C/sp40/sp4C/sp50/sp52/sp54 is one slot too high (the target's sp3C at 0x3c means the s32 array sp54 starts at 0x54, so try moving sp3C/sp40 below the s16 group).",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797704988.446944,
@@ -34214,7 +34214,7 @@
   "score_after": 14272
  },
  {
-  "function": "func_800AA14C",
+  "function": "loadAssetByIndex",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 a clean rewrite with the 3-arg func_800ABFF0(s32,s32,s32) prototype scores 693-696 (95.8%), no match. A 4-arg prototype does not compile. Remaining diff: target frame is 0x60 (ours 0x58), target schedules the lui for D_80129600 after the sll, and the sp struct sits at 0x48 (ours 0x44). An unused s32 dummy local does not change the frame. Next step: add 8 bytes of live locals (keep sp44/sp30 live across the calls) so the frame becomes 0x60, then recheck the sp offsets before changing expression order.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797705123.940763,
@@ -34256,7 +34256,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bbf71b59e5268f8a6953e150652d189623e5af2b82ea9bafe1cd5999290344e8"
  },
  {
-  "function": "func_800B6B30",
+  "function": "initializeN64Hardware",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: claimed and released without a compile. Earlier handoff still applies: best stays 5263 (revision a1dcabcd721d79e3cfa3). Next step: find an sp20 form for the __ll_mul/__ull_div result that does not add an 8-byte slot, to reach frame 0x38.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797705296.142246,
@@ -34264,7 +34264,7 @@
   "score_after": 5263
  },
  {
-  "function": "func_800ABAB8",
+  "function": "relocateAudioBank",
   "text": "Not matched. Why I am releasing now: the target's loops are IDO-unrolled (n&3 remainder loop first, then 4x body), and the plain-loop C scores 24965, worse than the saved best 16237. Getting closer needs a different loop structure, not a register fix. Next step: write the F(p,4) loop as a remainder-first form with a 4x-unrolled main loop and check with compile_patch. Do not start from the ido-7.1 candidate (6066), which was measured under a different compiler.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797705329.221932,
@@ -34291,7 +34291,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0d5c1b4a5c646dcfd6ba2a784082964b48fb2e4ea2e54116a7cd1c94cbef4981"
  },
  {
-  "function": "func_80071480",
+  "function": "drawFormattedTimeRightAligned",
   "text": "Haiku 5.5 session: 2 compiles, no improvement (score 870). Tried a no-op `var_s0 = var_s0;` after the if(0) block: no effect. The remaining diff is structural: target computes the quotient, spills it to 0x58($sp), and in the subtract arm does `b .L54` / `move $s0,$t8` / `lui $t0,0x4f` / `ori` / `subu $s0,$t0,$t9`. The candidate instead reloads 0x58 right after the addu and spills 0x40. The if(0) structure is required (dropping it scores 1165). Next step: keep the quotient in a separate named local whose address is taken or that is live across the subtract arm, so the spill lands at 0x58 and the subtract reads it directly.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797705390.677769,
@@ -34474,7 +34474,7 @@
   "score_after": 7475
  },
  {
-  "function": "func_800661D4",
+  "function": "updatePieceSwapAnimation",
   "text": "[Released without compiling it once; notes not checked by a compile.] (haiku-5-5-5) Claimed and released without a compile; no attempt made this session. Saved best 9b830d92c42682c0001c rechecks at 7465. Prior notes: frame 0x60 vs target 0x50; the two U4 by-value copies land in outgoing-arg slots sp+4/+8/+0xC in the target, and the plain-struct form does not reproduce the swl/swr copies. Next step: start from the saved best, not the machine draft, and first find a U4 declaration that yields the 0x50 frame before touching the expression body.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797705868.653167,
@@ -34500,7 +34500,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a19a74db1df106e93dd3d3aa0374945ae4eda2733154965f5ff5fb49a412aa37"
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "Not matched. Saved best (1458) is the start_from above. Tried this pass: removing sp44 alone gives 1464 (worse; frame still 0x70, target 0x68). Budget exhausted with no improvement. Remaining diff is the stack frame: target frame 0x68 with arg0 at 0x68 and byte load at 0x6b; ours 0x70, so arg0/sp60/sp62 offsets are all off by 8. Next step: fix frame size first (drop sp48 and sp44 together while keeping sp40 and sp3C), then re-check the sp60/sp62 offsets before touching the s16 locals.\n(The best attempt is now C that does what the game does, score 1458: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797705957.7619798,
@@ -34553,7 +34553,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d99dd95145add23f20dfa69b3cb032edead6b217bf6bca0c8fe016dd62afb1d1"
  },
  {
-  "function": "func_800AA14C",
+  "function": "loadAssetByIndex",
   "text": "No match. Under the -O2 -mips2 profile (try_compiler, ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the draft with the 3-arg func_800ABFF0(s32,s32,s32) prototype scores 440 (97.3%), the best seen. Remaining diff is register allocation: target loads sp.f0 into $a0 (lh $a0,0x48($sp)) and builds the table addresses through $v1, ours loads into $v1 and uses $v0 as the base. There is also one reordering: the target reloads the fn pointer (lw $t9,0x60($sp)) before the jalr in the sp30 branch, ours emits sw $zero,4($s0) there. Under the function's own -O1 profile this source scores 12876 (saved best 11027), so do not use it there. Why not closer now: the remaining differences are register choices that follow from how IDO allocates the sp.f0 temp and the address bases, and the one reorder is in the callback tail; I did not find a source edit that moves them without changing the call structure. Next step: at -O2 -mips2, try swapping the two `fn = *(...)` loads in the tail (D_800D7B08 vs D_800D7B3C), then try `temp_a0` as a register-declared local.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797706124.18947,
@@ -34589,7 +34589,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a063f21a5ff83a9085bc04aca3fd3924f9e9658a6ecef82dc3b87d64cc54ad65"
  },
  {
-  "function": "func_800ABAB8",
+  "function": "relocateAudioBank",
   "text": "Not matched; releasing without further compiles. Under the function's own profile the 6066 C scores 24965, worse than saved best 16237. The frame layout is wrong (target 0x28 frame with ra at 0x1c and s1 at 0x18; ours spills a0 at 0x28 and ra at 0x14), and the rest is a loop-structure problem that a single rewrite did not fix. Next step: under ido-7.1 -O2 -mips2 -woff 649,838,712, rewrite the first loop (`F(p,4)+=arg1; p+=8`) to count down from n with the remainder handled first, then recheck the frame before touching registers.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797706268.208268,
@@ -34598,7 +34598,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f076ed6037be8f7b9489e15c30b593342d5b1ac2d1e09407265c8d279956b389"
  },
  {
-  "function": "func_800B6B30",
+  "function": "initializeN64Hardware",
   "text": "Released after 2 compiles this session, neither better than saved 5263 (rev a1dcabcd721d79e3cfa3). Hoisting u64 sp20 to function scope gave 5385 (worse). The frame is still 0x40 vs target 0x38, and the extra 8 bytes come from the u64 sp20 slot. Next step: try a u32 pair (hi/lo) in place of the u64 __ll_mul result to drop the frame to 0x38 without changing the call sequence.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797706301.237881,
@@ -34844,7 +34844,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:c2afcc57f7a493c4709c25306186c80084785d1a72baf27a6c15a4441ebd3df8"
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "Measured this session: saved C scores 1458 (91.6%), unchanged on recompile. Target frame is 0x68 with sw $a0 at 0x68($sp) and sw $s0 at 0x20($sp); the candidate's frame is 0x70 with sw $a0 at 0x70. Prior notes already show dropping sp44 alone gives 1464 and dropping sp48+sp44 gives 1506, so the frame is not a single-local fix. Next step: rebuild the locals from the target's stack-slot offsets (arg0 at 0x68, the 0x54-byte sp54 block, the byte at 0x6b) rather than trimming declarations one at a time.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797706922.499051,
@@ -34955,7 +34955,7 @@
   "score_after": 17923
  },
  {
-  "function": "func_800B6B30",
+  "function": "initializeN64Hardware",
   "text": "Session (haiku-5-5-3): no match. Saved best stays 5263 (rev a1dcabcd721d79e3cfa3). Two more compiles this session did not beat it: u64 sp20 changed to an s32 cast of __ll_mul gave 5455 (worse, rev af944c9f2c6b0f07671c). Earlier: hoisting u64 to function scope gave 5385. The target frame is 0x38 and every variant is 0x40, so the extra 8 bytes are the main structural gap. Next step: find a local layout that drops the frame to 0x38 without changing the call sequence, starting from the saved best.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797707256.616079,
@@ -35127,7 +35127,7 @@
   "score_after": 32520
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "Not matched. Best 1458 (91.6%). Frame is 0x70 vs target 0x68; target copies a 12-byte struct with lwl/lwr at 0x24/0x18 offsets that the candidate does not reproduce. Frame-size and struct-arg variants did not change the score.\nFrame-size and stack-slot edits (dropping sp48/sp44) and __repair_sbv_arg0 struct arg variants\nScore unchanged at 1458; frame still 0x70 vs target 0x68",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797707922.0235362,
@@ -38238,7 +38238,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b1621ab59b6e7f3f02128c8c8acdb3adb504b7c4401439ef7bf4d2a5c2e5113a"
  },
  {
-  "function": "func_800661D4",
+  "function": "updatePieceSwapAnimation",
   "text": "Haiku-5.5-3: two compiles (saved 7465; U4-local variant 7660). No further progress possible at my effort level: the target's 0x50 frame and swl/swr U4 copies need a struct-copy idiom I did not find. Handoff stands: shrink frame to 0x50 first.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797765577.729668,
@@ -38256,7 +38256,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
  },
  {
-  "function": "func_80071480",
+  "function": "drawFormattedTimeRightAligned",
   "text": "Haiku 5.5 session (claude-haiku-5-5-3): 2 more compiles, no improvement over saved best 870. (a) Using a separate u32 q = arg0/60U local with arg0 reassigned from q in the else arm: 1506, worse. The target stores the quotient back into the arg0 slot (sw $t7,0x58($sp)) and keeps it in t7 for the addu, so the param slot is the variable itself. (b) Earlier if(0) structure is still the best form. Next step: start from the saved best 870 and keep arg0 as the single variable (arg0 = arg0/60U; then var_s0 = arg0 + 0xFFB0E600 in the then-arm, 0x4F1A00U - arg0 in the else-arm). Try to get the else arm to reload 0x58 but the then arm not to.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797765982.424726,
@@ -38265,7 +38265,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50c7e2a1edf8b8bfe07c4c4d434d81bec57433996354630a3e6a605f25115596"
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed by claude-haiku-5-5-3 and released without a new compile. The saved C (1458) already has 45 recorded trials with no improvement. Nothing new was learned this session. Next step: start from the saved best and rebuild the locals from the target's stack offsets (arg0 slot at 0x68, sw $s0 at 0x20), as the prior handoff said.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797765998.298885,
@@ -38690,7 +38690,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
  },
  {
-  "function": "func_800661D4",
+  "function": "updatePieceSwapAnimation",
   "text": "Not matched. Saved best 7465 stands. My stub (rev a39be994845257f56a55) scored 15401: it emits 38 of 164 target instructions, dropping the loop/call body. Target frame is 0x50 with the U4 by-value copies (swl/swr) in outgoing-arg slots sp+4/+8/+0xC; the prior note that the plain struct form does not reproduce them still holds. Next step: rebuild the full body from the saved C (not the stub) and fix the frame to 0x50 first, then the swl/swr copies.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797769694.28718,
@@ -38699,7 +38699,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:df63449f268722b94d30ddce2a4c8ba1129619268ebc4334cda839ef4da314c3"
  },
  {
-  "function": "func_80071480",
+  "function": "drawFormattedTimeRightAligned",
   "text": "Haiku session 2, 4 compiles: (a) if(arg0 < 0x4F1A00U) split with two arms: 1840. (b) var_s0 = arg0+0xFFB0E600 then `if (var_s0 >= 0x4F1A00U) var_s0 = 0x4F1A00U - arg0;`: 1350. (c) saved if(0) form re-run: 870, no change.\nBest remains 870 (revision e47b531f657fe20d8615). Neither branch-split variant gets the target's `b .L54` / `move $s0,$t8` shape; the target spills the quotient to 0x58($sp) and the subtract arm reloads it.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797769736.445427,
@@ -38708,7 +38708,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50c7e2a1edf8b8bfe07c4c4d434d81bec57433996354630a3e6a605f25115596"
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "Haiku session 2: saved C compiled (1458). Dropping unused sp48/sp44 gave 1506 (worse). Stopping on effort budget, not on evidence of impossibility.\nBest stays 1458. Target reads arg0.v as lbu at 0x6b($sp) (byte 3 of the stored arg word at 0x68); candidate reads 0x68. Frame 0x68 vs 0x70.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797769759.769802,
@@ -38813,7 +38813,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d99dd95145add23f20dfa69b3cb032edead6b217bf6bca0c8fe016dd62afb1d1"
  },
  {
-  "function": "func_800AA14C",
+  "function": "loadAssetByIndex",
   "text": "Not matched. My clean rewrite (3-arg func_800ABFF0 prototype, UnkInfo at sp+0x48, arrays D_800D7B08/3C/70 indexed by sp.f0) scored 13894 under the function's own profile, worse than the saved best 11027. The target frame is 0x60; the candidate's is 0x40, so the spill of arg0 to 0x60 and the struct/array access shape are both wrong. Also the 4-arg func_800ABFF0 prototype in the saved -O2 score-440 candidate disagrees with the 3-arg matched definition; the 3-arg form looks right (target does move $a3,$a0 and keeps arg0 in its home slot). Next step: start from saved_best and fix the prototype and frame size first (arg0 home slot at 0x60, sp at 0x48), before tuning registers.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797770105.129408,
@@ -38822,7 +38822,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:93075caa6e6eb4f6221e4bfa5a55764f25ab7666f96b17c3c59ac7eb5b372ede"
  },
  {
-  "function": "func_800ABAB8",
+  "function": "relocateAudioBank",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the saved C scores 6066; changing the first element loop to a countdown `for (i = n; i != 0; i--)` gives 4671 (72.7%). That matches the target's andi/negu remainder setup. Still differing: the target's first if-block reads 0x10 through $a0 and the other fields through a copy in $a2 (move $a2,$a0), while ours uses $a3 throughout; the register choice is the main remaining gap. A local `u8 *base = arg0` made no difference (4671 again). Next step: under ido-7.1, first try the countdown loop, then try reading F(arg0,0x10) once into a temp before the first if so the $a0/$a2 split changes; the saved best under the function's own profile (16237) is a stub, so do not start from it.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797770131.674174,
@@ -38846,7 +38846,7 @@
   "score_after": 18745
  },
  {
-  "function": "func_800B6B30",
+  "function": "initializeN64Hardware",
   "text": "No match this session. Saved best stays 5263 (this source). Tried folding the sp20 temp into one expression (5525, worse). The target's second call argument loads 0x1FC007FC into $a0 first; the candidate builds sp34|8 into $a1 and moves it. Target frame is 0x38; candidates are 0x40. Next step: make the sp34|8 argument a separate temp so IDO loads 0x1FC007FC into $a0 first, and test a u32 hi/lo pair in place of the u64 to drop the frame to 0x38.\n(The best attempt is now C that does what the game does, score 5263: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797770207.538497,
@@ -39702,7 +39702,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b1621ab59b6e7f3f02128c8c8acdb3adb504b7c4401439ef7bf4d2a5c2e5113a"
  },
  {
-  "function": "func_800661D4",
+  "function": "updatePieceSwapAnimation",
   "text": "Not matched; saved best 7465 stands. This session I made a mistake: my one compile was a stub I wrote in a hurry (15597, 14 of 164 instructions), not a real attempt. Nothing new was learned about the function. The target frame is 0x50 with `sw $a0,0x50($sp)` / `lw $t6,0x50($sp)` reloads of arg0 on every block, and the swl/swr U4 copies in the outgoing-arg slots, as the earlier handoff says. Next step: start from the saved 7465 C, not from a stub, and first reproduce the 0x50 frame and the arg0 spill-and-reload with a `register` local for arg0 copy, then tune the call arguments.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797774167.343592,
@@ -39711,7 +39711,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:df63449f268722b94d30ddce2a4c8ba1129619268ebc4334cda839ef4da314c3"
  },
  {
-  "function": "func_80071480",
+  "function": "drawFormattedTimeRightAligned",
   "text": "Not matched; saved best 870 (94.9%) stands; the `if (0)` form is still the best. Re-compiled the saved source once with the sprintf literal text unchanged: 870. The target's two arms are laid out as: the arg0+0xFFB0E600 add arm inline (addu $t8,$t7,$at; b .L54; move $s0,$t8), then the 0x4F1A00 - arg0 arm (lui $t0,0x4f; ori; subu $s0,$t0,$t9) after it. So the real source has a runtime condition choosing the two arms, not a constant 0. Next step: find the real condition (a comparison on the quotient before the subtraction) that puts the add arm first, rather than hard-coding if(0). Other differences are register-only (mflo/mfhi and the sprintf args use $t9 vs $t0).",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797774183.205286,
@@ -39720,7 +39720,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50c7e2a1edf8b8bfe07c4c4d434d81bec57433996354630a3e6a605f25115596"
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "Not matched; saved best 1458 stands. Tried this session: the saved C compiled again (1458, unchanged). A variant with a plain `u8 arg0` parameter in place of the struct: 11087 (worse). It drops the struct spill, and the frame is 0x60 instead of 0x68; the target spills arg0 to 0x68 and reads it back as lbu 0x6b (byte 3 of the stored word), and it also saves $s0-$s4 and $ra. Next step: keep the struct parameter form of the saved C; the open problem is the frame (0x68 vs 0x70 in the saved C) and the byte-3 read of arg0, so start by reproducing the 0x68 frame with the saved locals.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797774202.81243,
@@ -39825,7 +39825,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:970cb69c7f60b79f186ee4e09435f76d6eee280ce80e21d549de4ee5d0c119b5"
  },
  {
-  "function": "func_800AA14C",
+  "function": "loadAssetByIndex",
   "text": "Not matched. Two profiles measured. Under the function's own profile, the best C I could get scores 13294 (saved best 11027). Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the same source family scores 690 (95.8%); that is the closest so far. The -O2 gain comes from calling func_800ABFF0 with 4 args: func_800ABFF0(*(s32*)D_80129600 + arg0*0x10 + 8, (s32)&sp, 0x10, arg0), with the 4-arg prototype. Remaining -O2 diff: UnkInfo sp sits at 0x40($sp) in ours but 0x48($sp) in the target, in a 0x60 frame, so every sp.* load is off by 8 and the registers follow from that. Adding a dummy s32 array before or after sp did not move it. Next step: under -O2, keep the 4-arg call and get sp to 0x48 (try declaring sp44/sp30 before sp, or a second struct), then compile under the -O2 profile before touching registers. Confirm the 4th argument is arg0 by checking the callers of func_800ABFF0.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797774660.282483,
@@ -39842,7 +39842,7 @@
   "score_after": 14272
  },
  {
-  "function": "func_800ABAB8",
+  "function": "relocateAudioBank",
   "text": "[Released without compiling it once; notes not checked by a compile.] Still no match. A clean four-loop draft (conditional bumps, then the func_800AB9B4 loop, then the field loops) scores 4671 (72.7%) under both ido-7.1 and ido-5.3 -O2 -mips2; the two profiles give identical output here. Most of the diff is register allocation: the target keeps arg0 in $a2 and reloads field 0x10 after the first conditional. Its first `if` ends in `beql $t6,$zero` with the 0x14 load in the delay slot, which is not reproduced. Remaining structure: a 4x unrolled loop with a `negu/andi` remainder-first prologue for the field-4 loop, and a similar unroll for the 0xC-stride loop. Next step: write the first conditional as a store reusing a temp read of 0x10 (so IDO hoists the 0x14 load into its delay slot), then fix the unrolled remainder loops.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797774779.579841,
@@ -39858,7 +39858,7 @@
   "score_after": 10068
  },
  {
-  "function": "func_800B6B30",
+  "function": "initializeN64Hardware",
   "text": "Session (haiku-5-5-3, second pass): saved best rev a1dcabcd721d79e3cfa3 is still 5263 (70%). Two more variants this pass did not help: (1) try_local_repairs with stack_padding/spill_normalization had no untried applicable repairs; (2) folding the __ll_mul/__ull_div chain into one expression (rev 74cde16bb47547f993a3) scored 5525, worse, and moved the sp34|8 argument into $a1 before loading 0x1FC007FC. The target frame is 0x38 and every candidate is 0x40, so the 8-byte u64 sp20 local is the main structural gap. Next step: try a local layout that drops one 8-byte slot (for example, sp20 as two u32 halves with the same __ll_mul call) while keeping the saved best's statement order, and only then fix the register order around the func_800BF320 call.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797774833.879631,
@@ -40085,7 +40085,7 @@
   "score_after": 14272
  },
  {
-  "function": "func_800AA14C",
+  "function": "loadAssetByIndex",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (claude-haiku-5-5-3). Under ido-5.3 -O2 -mips2 the cleaned draft (the first block of the candidate, with `func_800ABFF0(s32, s32, s32, s32)` called as `func_800ABFF0(*(s32 *)D_80129600 + arg0 * 0x10 + 8, (s32)&sp, 0x10, arg0)`) scores 1590 (90.3%). The frame is 0x60 and matches. What remains is almost all register allocation (102 regalloc rows): target loads D_80129600 into $t8 and uses $t7 for arg0<<4, we use $t7 for the global and $t9 for the shift. Moving `ptr` first in the local declarations made it worse (1843, frame 0x58), so keep the original declaration order (dummy1, temp_a0, sp, sp44, sp30, fn, ptr). Under the function's own profile the saved best is still 11027. Next step: at -O2 -mips2, try writing the pointer load as a separate local (`s32 base = *(s32 *)D_80129600;`) so IDO allocates it before the shift, then compare the register rows.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797775777.002985,
@@ -40093,7 +40093,7 @@
   "score_after": 10029
  },
  {
-  "function": "func_800ABAB8",
+  "function": "relocateAudioBank",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (claude-haiku-5-5-3). Under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the F(p,off) C block (the first block of the candidate, with `s32 n, i; u8 *p; s32 s0;`) scores 4671 (72.7%). Remaining diff: 106 regalloc rows plus loop shape. In the target, the first `if (F(arg0,0x10) != 0)` reloads the field for the add (lw $t7 after the beql); our draft loads it once. The first element loop should be counted down with the remainder (`andi`/`negu`) handled first (target uses $v1 as the count and $a2 as the base, we use $a2/$a3 the other way round). Next step: rewrite the first element loop as `for (i = n; i != 0; i--)` with the base pointer in a fresh local (not p), then permute the locals so the base lands in $a2 as in the target.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797775793.961631,
@@ -40101,7 +40101,7 @@
   "score_after": 15878
  },
  {
-  "function": "func_800B6B30",
+  "function": "initializeN64Hardware",
   "text": "Not matched (claude-haiku-5-5-3). Tried the handoff's next step, a separate `s32 t34 = sp34 | 8;` temp passed to both func_800BF320 calls: 5841 (66.8%), worse than the saved 5263. It adds an 8-byte slot: frame 0x40, target 0x38; the `sp30`/`sp34` slots move to 0x38/0x3C. Keep the saved C (5263) as the base. Next step: remove the extra local and find which slot holds the `u64 sp20` from the `__ll_mul` block (it may account for the 8 bytes), e.g. keep the u64 in a register-only expression, and leave `sp34 | 8` inline so the 0x1FC007FC load goes into $a0 first.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797775813.627027,
@@ -42215,7 +42215,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
  },
  {
-  "function": "func_800661D4",
+  "function": "updatePieceSwapAnimation",
   "text": "Not reachable this session: my only compile failed to build (temp_s1 declared void*, so temp_s1[0x1E] is an incomplete-type subscript), so no score was measured. The saved best (7465) stands. Target frame is 0x50, with arg0 reloaded from its spill slot in every block and U4 by-value copies in the outgoing-arg slots (sp+4/+8/+0xC). Next step: declare temp_s1 as u8 * and use offset subscripts, compile the full body (not a stub), then check the U4 copy shape against the frame.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797880109.534984,
@@ -42223,7 +42223,7 @@
   "score_after": 7465
  },
  {
-  "function": "func_80071480",
+  "function": "drawFormattedTimeRightAligned",
   "text": "Not matched; saved best stays at 870 (revision e47b531f657fe20d8615). This session I tried a quotient-local variant (q = arg0/60, var_s0 = q + 0xFFB0E600, then q clamps): 1331, worse than 870. The target spills the quotient to 0x58($sp) and takes a branch (`b .L54` / `move $s0,$t8`) that the straight-line form does not produce. Earlier attempts: two-arm split 1840, var_s0 clamp form 1350, `if (0)` form 870. Next step: write the `arg0 < 0x4F1A00` test as an explicit if/else that assigns the same result in both arms so the `b`/`move` shape appears; keep the clamp lines from the 870 form unchanged.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797880121.087394,
@@ -42232,7 +42232,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50c7e2a1edf8b8bfe07c4c4d434d81bec57433996354630a3e6a605f25115596"
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "Not matched; saved best stays at 1458 (revision d5b0da46a94aacffb72a source). My one compile was a simplified rewrite with `U4 arg0` as a parameter and the F() offsets, scoring 6124 (worse). It drops the 0x68 frame: the target spills arg0 to 0x68 and reads byte 3 of the stored word as lbu 0x6b($sp), which the by-value parameter does not reproduce. The target also saves $s0-$s4 and does `sw $ra,0x34($sp)`, which needs the saved C's struct-parameter layout. Next step: keep the saved 1458 C (frame 0x68, struct parameter) and work out why the target's `lbu 0x6b` read is not a plain struct field read, before rewriting other statements. Rewrite and simplified-parameter variants both lose; do not repeat them.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797880135.210878,
@@ -42334,7 +42334,7 @@
   "score_after": 14272
  },
  {
-  "function": "func_800AA14C",
+  "function": "loadAssetByIndex",
   "text": "[Released without compiling it once; notes not checked by a compile.] No match. Best under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: score 440 (97.3%), with 4-arg prototype func_800ABFF0(s32,s32,s32,s32) called as func_800ABFF0((arg0*0x10)+D_80129600+8, (s32)&sp, 0x10, arg0). Its remaining diff is register-only (lh of sp.f0 goes to $a0 in the target and $v1 in mine, and the `move $a0,$t0` before each jalr). Tried and worse: passing arg0 as the fn argument in the sp30 branch (2221). That forced arg0 into $s1 and added extra saves. Next step: keep the 440 C as-is and permute the local declarations (UnkInfo sp before temp_a0) to see if the sp.f0 load moves to $a0.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797880419.387721,
@@ -42342,7 +42342,7 @@
   "score_after": 10029
  },
  {
-  "function": "func_800ABAB8",
+  "function": "relocateAudioBank",
   "text": "Not matched. Under the function's own profile (ido-5.3 -O1) the saved best is 16237, a stub; the F-macro C from the handoff scores ~24810. That C has a bug: the first guard was `F(0x10, arg1)` and should be `F(arg0, 0x10)`. The corrected version (revision 5fa8026226dbe608b31c) builds and gives 153 insns vs 171 target. Main diff: the target's frame is 0x28 and saves only ra/s0/s1, with arg1 held in $s1 and the arg0 copy in $a2. Mine spills arg1 and arg0 to the stack (frame 0x2c+). Next step: restructure so arg1 is a live-across-call local in $s1 and arg0 is kept in $s0 (declare a local `s32 a1 = arg1;` and a pointer copy before the first loop), then check the first `beql` shape from `if (F(arg0,0x10) != 0)`.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797880452.895953,
@@ -42351,7 +42351,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f076ed6037be8f7b9489e15c30b593342d5b1ac2d1e09407265c8d279956b389"
  },
  {
-  "function": "func_800B6B30",
+  "function": "initializeN64Hardware",
   "text": "Not matched (claude-haiku-5-5-3, third pass). Saved best rev a1dcabcd721d79e3cfa3 is 5263 (70%). Tried inlining the u64 temp into one `__ull_div((s32)__ll_mul(...), sp30, ...)` expression: 5525, worse, and it moves the `sp34|8` argument into $a1. The first real mismatch is the frame: target is `addiu $sp,-0x38` with ra at 0x1c, sp30 at 0x30, sp34 at 0x34, while our C gets 0x40 (the 8-byte u64 slot). Next step: find a source form that drops the u64 stack slot (for example a helper returning the low word, or keeping the __ll_mul result in registers) so the frame becomes 0x38, then fix the `lui/ori` store order for the Hdr4 copies at lines 49-53.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797880468.588421,
@@ -43668,7 +43668,7 @@
   "score_after": 9335
  },
  {
-  "function": "func_800661D4",
+  "function": "updatePieceSwapAnimation",
   "text": "Not matched. Fixed the draft's compile errors (temp_s1 as u8*, D_800D0110 as u8* array, struct-typed helper prototypes): scored 7545 under the function's own profile, just above saved best 7465. Remaining diff is the frame: target has addiu $sp,-0x50 with arg0 spilled at 0x50($sp) and saved regs ra/s-regs at 0x34-0x3c; mine uses -0x60 with extra sw $a1 and different s-register saves. The U4 locals sp38/sp3C sit at 0x38/0x3c in the target. Next step: shrink the frame to 0x50 by dropping one 4-byte local (try the temp_s0_2/temp_s0_3 pair as a single pointer) and check whether the U4 copies move to the outgoing-arg slots.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797891004.065588,
@@ -43677,7 +43677,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:df63449f268722b94d30ddce2a4c8ba1129619268ebc4334cda839ef4da314c3"
  },
  {
-  "function": "func_80071480",
+  "function": "drawFormattedTimeRightAligned",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this claim, so the saved best 870 stands. The inherited draft has an undefined D_800E20C0 (declared extern s32 but used as address; it should be an extern char array or void*). Untested next step: the target branches on the quotient range before the add/sub arms (b .L54 / move $s0,$t8), so try an explicit `if (arg0 < 0x34BC0U)`-style branch structure with the quotient spilled to a local rather than the `if (0)` hack.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797891009.015248,
@@ -43685,7 +43685,7 @@
   "score_after": 870
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "Not matched; saved best 1458 stands (revision d5b0da46a94aacffb72a). Recompiled saved C: unchanged. try_local_repairs with families stack_padding and spill_normalization offered no untried repairs. Remaining first mismatch: candidate frame is 0x70, target 0x68; arg0 spill at 0x70 vs 0x68; reads of the spill are lbu 0x6b (target) vs 0x70 (candidate), and lh at 0x62 vs 0x6e.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797891035.5459,
@@ -43789,7 +43789,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d99dd95145add23f20dfa69b3cb032edead6b217bf6bca0c8fe016dd62afb1d1"
  },
  {
-  "function": "func_800AA14C",
+  "function": "loadAssetByIndex",
   "text": "No match. Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the clean draft with the 4-arg call func_800ABFF0((arg0*0x10)+D_80129600+8, (s32)&sp, 0x10, arg0) reproduces 440 (97.3%): 24 regalloc, 5 reordered. (1) Register: target loads sp.f0 as `lh $a0,0x48($sp)` and computes the fn-table index in $t0 (move $a0,$t0 before jalr); mine loads into $v1 and jalr $v0. (2) Second callback arm: target reloads 0x60($sp) (`lw $t9`) before the beql; mine emits `sw $zero,4($s0)` there. Tried: reordering locals (declaration order) at -O2 -mips2: worse, 477 (97.1%); a named sp.f0 index temp: unchanged (440). The clean draft under the function's own -O1 profile scores 13817 (15.7%), not useful. Next step: keep the 440 draft and try `s32 idx = arg0 * 8` as the last local so IDO keeps arg0 dead and loads sp.f0 into $a0; then check the reload ordering.\nclean draft with 4-arg func_800ABFF0 call; reordered locals (477, worse); named sp.f0 temp (440, unchanged)\n440 (97.3%): 24 regalloc, 5 reordered; lh target register and reloaded 0x60($sp) in second callback arm differ",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797891332.757775,
@@ -43798,7 +43798,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:93075caa6e6eb4f6221e4bfa5a55764f25ab7666f96b17c3c59ac7eb5b372ede"
  },
  {
-  "function": "func_800ABAB8",
+  "function": "relocateAudioBank",
   "text": "No match. Under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the recorded C reproduces 4266 (75.1%), but its first guard reads `F(0x10, arg1)`: a typo for `F(arg0, 0x10)`. Corrected, the same profile scores 4671 (72.7%): 106 regalloc, 8 operand, 8 missing, 8 extra. Target's first guard is `lw $t6,0x10($a0); beql $t6,$zero` with a reload of 0x10 after the store; mine uses beqz and no reload. Tried: remainder-first split of the element loop: much worse (10713). Under the function's own profile the recorded C scores 24810, worse than saved 16237. Why not compiled again: the split-guard change is a structural guess I have not verified; I'm moving on rather than spending more compiles at 4-in-a-row without improvement. Next step: start from the corrected source, write the first guard as load-then-store (`s32 t = F(arg0,0x10); if (t != 0) F(arg0,0x10) = t + arg1;`), and check the beql/reload shape.\nrecorded C typo (4266); corrected (4671); remainder-first loop (10713); own profile (24810)\n4671 (72.7%): 106 regalloc, 8 operand, 8 missing, 8 extra",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797891364.284838,
@@ -43807,7 +43807,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f076ed6037be8f7b9489e15c30b593342d5b1ac2d1e09407265c8d279956b389"
  },
  {
-  "function": "func_800B6B30",
+  "function": "initializeN64Hardware",
   "text": "No match; saved best (5263, 70.0%) reproduced under the function's own profile. Frame: target `addiu $sp,-0x38`, ra 0x1c, sp30 0x30, sp34 0x34; the u64 used by __ll_mul sits at 0x20 (target loads `lw $a0,0x20($sp)`); ours is 0x40. Tried: hoisting `u64 sp20` to function scope: frame grows to 0x48 (worse; the current candidate revision dea13c6195caac4e0570 is that worse one, so start from the saved best). Remaining diffs: 57 regalloc, 23 reordered, 8 stack, mostly the Hdr4 copy loop (target `lui $t0,%hi(func_800BB7D0)` with stores through $at; ours swaps $t9/$t0) and the sp34-based calls. Why I stopped: the extra 8 bytes are not explained by the u64 alone, and the next guess (dropping the `s8 *__run_func_800BB7D0` local) is untested. Next step: from the saved best, drop the `s8 *` local to see whether the frame goes to 0x38, then recheck the Hdr4 copy order.\nhoist u64 sp20 to function scope (frame 0x48, worse than 0x40)\n5263 (70%): frame 0x40 vs 0x38; 57 regalloc, 23 reordered, 8 stack",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797891391.494209,
@@ -44082,7 +44082,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8e888461af1a96e1783abd9d6f16c829f71c589bff454d1d9dcb768587b2bef1"
  },
  {
-  "function": "func_800661D4",
+  "function": "updatePieceSwapAnimation",
   "text": "Not matched. Saved-best C (revision 9b830d92c42682c0001c) re-measured this session: score 7465 (54.4%). Its first mismatch is the frame: target addiu $sp,-0x50 with $a0/$a1 spilled to caller arg-home slots 0x50/0x54; mine uses -0x60 with extra spills at 0x3c/0x64 and different saved-reg set (s4/s3 instead of s2/s1/s0). The handoff-style rewrite with U4 locals scored 16461, worse. Next step: reduce the frame by removing one of the extra spilled locals (try a single arg0 copy so the spill lands at the arg-home slot and the frame shrinks to 0x50), then check the ra/s0-s2 saves.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797892002.8604941,
@@ -44091,7 +44091,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:df63449f268722b94d30ddce2a4c8ba1129619268ebc4334cda839ef4da314c3"
  },
  {
-  "function": "func_80071480",
+  "function": "drawFormattedTimeRightAligned",
   "text": "Not matched. Fixing the draft's undefined D_800E20C0 (declared as `extern char D_800E20C0[]`) gives a valid compile at 1165 (93.1%), and the `if (1) {arg0+C} else {0x4F1A00-arg0}` form gives 1056 (93.8%). Saved best 870 still stands. Remaining diff is the control flow: target stores q=arg0/60 to 0x58($sp), then falls into `addu $t8,$t7,$at; b L; move $s0,$t8` with no compare before it, and the else arm `lw $t9,0x58; lui 0x4f1a00; subu $s0,$t0,$t9` sits after the branch. My forms emit a conditional or an extra spill at 0x40. Next step: write the two arms as separate statements in the else-order that IDO lays out (else arm 0x4F1A00-arg0 first in source, then the +C arm) without a constant if, and check whether `arg0` must be re-read from its stack slot in the else arm.\nDeclared D_800E20C0 as extern char array; if(1)/else arm split of var_s0\n1056 (93.8%); first diff is the extra sw to 0x40($sp) and missing b/move s0 block",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797892025.6663492,
@@ -44100,7 +44100,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50c7e2a1edf8b8bfe07c4c4d434d81bec57433996354630a3e6a605f25115596"
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and not worked on. Next step (from the prior handoff, untested): drop one s32 padding slot so the frame is 0x68 and the arg0 spill lands at 0x68.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797892031.487813,
@@ -44202,7 +44202,7 @@
   "score_after": 14272
  },
  {
-  "function": "func_800AA14C",
+  "function": "loadAssetByIndex",
   "text": "[Released without compiling it once; notes not checked by a compile.] Session (claude-haiku-5-5-5): under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, the 3-argument call func_800ABFF0((arg0*0x10)+D_80129600+8, (s32)&sp, 0x10) with a `dummy1` s32 local (and no 4th arg) scores 541 (96.7%). The 4-arg form in the saved draft scores 2304 (86%), so keep the 3-arg prototype. Remaining diff is the frame layout: target frame 0x60, struct sp at 0x48 (lh sp.f0 at 0x48, sp.f8 at 0x50, sp.fC at 0x54, a3 spill at 0x60). In the 541 version the struct sits at 0x4c, so every struct load is 4 bytes high, and the register differences follow from that. Removing dummy1 gives 551 with frame 0x58 (wrong). Declaring UnkInfo sp first gives 541 with the struct at 0x50 (wrong direction).\nTried and not helpful: explicit 4-arg call; removing dummy1 alone.\nNext step: keep the 541 draft and find a local that sits 4 bytes below sp in the frame (for example an s32 or a second struct-sized local declared after sp) so sp lands at 0x48 while the frame stays 0x60; then fix the register choices (lh target $a0 vs mine $v1).",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797892331.459563,
@@ -44210,7 +44210,7 @@
   "score_after": 10029
  },
  {
-  "function": "func_800ABAB8",
+  "function": "relocateAudioBank",
   "text": "Not matched. Under the project profile (ido-5.3 -O1 -mips1) my C scores 24810 at revision 5fa8026226dbe608b31c (saved best 16237). search_flags shows no better ido-5.3 flag set. The target is unrolled by 4 with negu/andi remainder-first loops (near .L800ABB34, .L800ABB54, .L800ABCD4), which the -O1 profile does not produce. The earlier ido-7.1 -O2 -mips2 profile reached 4266 but is not exact. Frame is 0x28 with ra at 0x1c, s1 at 0x18, s0 at 0x14, so arg0/arg1 must stay in $a2/$s1 across the calls; my draft spills arg0 to the stack instead. Next step: under ido-7.1 -O2 -mips2, write the four loops as explicit remainder-first loops keyed on n&3, and copy arg0 into a local before the first loop so it is not spilled.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797892358.27606,
@@ -44219,7 +44219,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f076ed6037be8f7b9489e15c30b593342d5b1ac2d1e09407265c8d279956b389"
  },
  {
-  "function": "func_800B6B30",
+  "function": "initializeN64Hardware",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched in this session; I did not run new compiles on it. Saved best 5263 (70%) is still the start. Frame mismatch is the first difference: target uses sp30/sp34 at 0x30/0x34 and the u64 slot at 0x20 in a 0x38 frame, while the draft gets 0x40. Next step: keep only the u32 sp30 and sp34 locals and move the u64 __ll_mul result into a block-scoped local so the frame shrinks to 0x38 before touching the calls.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797892363.204891,
@@ -45892,7 +45892,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
  },
  {
-  "function": "func_800661D4",
+  "function": "updatePieceSwapAnimation",
   "text": "This session: a quick clean rewrite (typed s32/u8 pointer locals, no struct temps, arg1[0x13] reads) scores 15990 (2.5%), far worse than the saved 7465. The target's frame is addiu $sp,-0x50 with arg0 spilled to 0x50($sp), arg1 to 0x54($sp), ra at 0x34, s2/s1/s0 at 0x30/0x2c/0x28, and no 0x3c spill. My version builds -0x48 with saved regs in a different order. Next step: start from the saved 7465 C (rev 9b830d92c42682c0001c) and fix the frame first (the saved-register set and the 0x50 arg-home spills), then the lui $s1 register choice.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797897075.169655,
@@ -45909,7 +45909,7 @@
   "score_after": 3906
  },
  {
-  "function": "func_80071480",
+  "function": "drawFormattedTimeRightAligned",
   "text": "Compiled this session: the inherited draft with `extern char D_800E20C0[]` and an if-on-range branch (arg0 < 0x8CA0 selects the add arm) scores 1230 (92.8%), worse than the saved 870. The target does not compare arg0 before the add arm: it computes the add/sub into $s0 and branches with `b .L54; move $s0,$t8`, and the compare comes after. Earlier variant `if (1) {...} else {...}` scored 1056. Next step: start from the saved 870 C, not these rewrites, and keep the quotient in one local so the `sw $t8,0x58($sp)` store happens before the `lui $at,0xffb0` add arm.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797897097.004624,
@@ -45918,7 +45918,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50c7e2a1edf8b8bfe07c4c4d434d81bec57433996354630a3e6a605f25115596"
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "Not matched; saved best 1458 (revision d5b0da46a94aacffb72a) still stands. Tried this session: (a) dropping unused s32 sp44 from the saved C gives 1464, frame still 0x70 (target 0x68); (b) additionally making sp40/sp3C `U4` locals gives 1506, worse. Frame size is driven by the locals total (sp62, sp60, sp54[3], sp52/50/4E/4C, sp40, sp3C); neither removal alone reaches 0x68. Next step: start from the saved 1458 C, and try reordering the s16 locals (sp52,sp50,sp4E,sp4C) or moving sp62 into an s16 pad so the 0x6b arg0 spill lands at 0x68.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797897124.060413,
@@ -46290,7 +46290,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
  },
  {
-  "function": "func_800661D4",
+  "function": "updatePieceSwapAnimation",
   "text": "Not matched. Saved best 7465 (54.4%, revision 9b830d92c42682c0001c) re-measured this session. Previous agent's clean rewrite with typed locals scored 15990 and the U4-struct version 16461, both worse. Target frame is addiu $sp,-0x50 with a0/a1 spilled to 0x50/0x54 and ra at 0x34; ours is -0x60 with extra spills at 0x3c/0x64 and a different saved-register set (s4/s3 instead of s2/s1/s0). The target also uses swl/swr pairs at 4($sp)/7($sp) for a struct copy of 8 bytes, which our C does not produce. Next step: from saved best, reduce the local set so the frame is 0x50, and write the 8-byte struct copy as a struct assignment so IDO emits swl/swr. The work-packet draft has unresolved type warnings (Incompatible pointer on func_8006D090/func_8006D11C) to fix first. I did not run try_local_repairs this session.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797898056.66424,
@@ -46299,7 +46299,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:df63449f268722b94d30ddce2a4c8ba1129619268ebc4334cda839ef4da314c3"
  },
  {
-  "function": "func_80071480",
+  "function": "drawFormattedTimeRightAligned",
   "text": "Not matched this session. Saved best remains 870 (94.9%). Compiled the inherited candidate with `extern char D_800E20C0[]`; it scores 870 (the draft's `extern s32` form does not compile). Two variants of the branch on var_s0 both scored worse: `if (arg0 < 0x8CA0U) {add} else {sub}` gives 1230, and `var_s0 = add; if (arg0 >= 0x8CA0U) var_s0 = sub;` gives 1250. Remaining diff is the var_s0 computation: the target computes the add arm into $s0 and jumps with `b .L54; move $s0,$t8`, while the sub arm uses lui/ori/subu with arg0 reloaded from 0x58($sp). Ours emits an extra lw/nop after the mflo/sw of arg0. Next step: store arg0/60 to a local and reload it in the sub arm only (no compare before the add arm), or write the else arm as `0x4F1A00U - arg0` with `if (1)`.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797898082.33929,
@@ -46308,7 +46308,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50c7e2a1edf8b8bfe07c4c4d434d81bec57433996354630a3e6a605f25115596"
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "Not matched this session. Re-compiled the saved best (revision d5b0da46a94aacffb72a): 1458 (91.6%), unchanged. Frame is still -0x70 against the target's -0x68, and 71 rows differ (49 register, 13 stack). The stack offsets follow from the frame size, so the frame has to shrink first. Not tried this session: the handoff's suggestion to drop one s32 padding slot, and try_local_repairs(stack_padding/spill_normalization) on this revision. Next step: run try_local_repairs(families=[\"stack_padding\",\"spill_normalization\"]) on d5b0da46a94aacffb72a, then re-check the frame size before touching the register choices.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797898092.858942,
@@ -46401,7 +46401,7 @@
   "score_after": 14272
  },
  {
-  "function": "func_800AA14C",
+  "function": "loadAssetByIndex",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the closer-attempt C (the one in the brief, with sp44 declared uninitialised and passed to fn(sp44)) scores 440 (97.3%), not a match. Verified with try_compiler this session. Remaining real difference: target has `lw $t9, 0x60($sp)` in the beql delay slot before `jalr $v0` in the second-callback branch (the one that calls fn with an argument); mine has `sw $zero, 4($s0)` there. 0x60 is above this 0x60 frame, so the target reads an incoming/uninitialised slot that my source does not reproduce. Everything else is register allocation that follows from that. Next step: find a source expression for the second callback's argument that makes IDO load it from the stack (try replacing ((void (*)(s32))fn)(sp44) with a call whose argument is an uninitialised s32 local declared last), then re-check the register rows.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797898308.385459,
@@ -46433,7 +46433,7 @@
   "score_after": 400
  },
  {
-  "function": "func_800ABAB8",
+  "function": "relocateAudioBank",
   "text": "Not matched (claude-haiku-5-5-3). Target frame is 0x28 with ra@0x1c, s1@0x18, s0@0x14; arg0 is copied to $a2 and arg1 to $s1, with no arg spills. Two register-local rewrites (ido-5.3 -O1, four `[4]..[7]` guarded adds, four loops) scored 20822 and 20562, both with 0x38 frames and extra arg spills. The handoff's `F(0x10, arg1)` first check looks like a typo: the target loads `lw $t6,0x10($a0)` and tests it, so the first if should test arg0 word 4.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797898394.294435,
@@ -46442,7 +46442,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f076ed6037be8f7b9489e15c30b593342d5b1ac2d1e09407265c8d279956b389"
  },
  {
-  "function": "func_800B6B30",
+  "function": "initializeN64Hardware",
   "text": "Not matched (claude-haiku-5-5-3). Saved best 5263 reproduced (70%). try_local_repairs: 6 variants, none better; the `sp34` label-type variants are syntax errors and the switch variant is worse (6048). First difference: frame is 0x40 here vs target 0x38. Target has ra@0x1c, sp30@0x30, sp34@0x34, u64 at 0x20. Next step: shrink the frame by 8 without changing the u64 location, e.g. drop the block-scoped `u64 sp20` in favour of a function-scope u64 only if the outgoing-argument area shrinks too; alternatively check whether `bzero(&D_8000031C, 0x40)` should be a separate call site with different arg layout.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797898406.998926,
@@ -46730,7 +46730,7 @@
   "score_after": 1040
  },
  {
-  "function": "func_800661D4",
+  "function": "updatePieceSwapAnimation",
   "text": "claude-haiku-5-5-3: Tried one variant (drop __repair_addr block, plain temps, U4 sp38/sp3C) scored 7660, worse than saved 7465 (rev 9b830d92c42682c0001c). Target is 164 insns vs 144 for this variant, so the original has about 20 extra instructions (likely reloads or the __repair_addr-style pointer temp). Frame still -0x60 vs target -0x50 with arg0/arg1 spilled at 0x50/0x54 and ra at 0x34. Next step: restore saved best (get_candidate base=saved_best), then keep the __repair_addr block and try making temp_s0_3 and temp_s2 non-register locals to reduce the s-register set to s0/s1/s2.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797899015.85786,
@@ -46739,7 +46739,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:df63449f268722b94d30ddce2a4c8ba1129619268ebc4334cda839ef4da314c3"
  },
  {
-  "function": "func_80071480",
+  "function": "drawFormattedTimeRightAligned",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-3: Did not compile a new variant this claim; released at low effort after reading the inherited notes. Saved best 870 (94.9%) stands. Remaining diff is in the var_s0 add/sub computation and its branch order (target computes add/sub into $s0 then branches with `b .L54; move $s0,$t8` before the compare). Earlier if-on-range variants scored 1056 to 1250, worse. Next step: try writing the branch as `if (arg0 < 0x8CA0U) var_s0 = arg0 + 0xFFB0E600; else var_s0 = ...` with the compare moved after the add, or use compile_variants over the two forms.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797899020.714603,
@@ -46747,7 +46747,7 @@
   "score_after": 870
  },
  {
-  "function": "func_80067DD8",
+  "function": "initializePieceVisuals",
   "text": "Not matched. Saved best 1458 (revision d5b0da46a94aacffb72a) still the best. Tried: removing unused s32 sp48 and sp44 gives frame -0x68 (target size), but locals move down 8 bytes (target sp60 is ours sp58; target arg0 home 0x6b is ours 0x68). Score 1506, worse. Next step: keep the frame at 0x68 from that edit and add 8 bytes of padding above sp60 so sp60 lands at 0x60 and sp62 at 0x62, then check spill order with try_local_repairs(stack_padding).",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797899049.331513,
@@ -46844,7 +46844,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d99dd95145add23f20dfa69b3cb032edead6b217bf6bca0c8fe016dd62afb1d1"
  },
  {
-  "function": "func_800AA14C",
+  "function": "loadAssetByIndex",
   "text": "Session (claude-haiku-5-5-3, low effort): no match. Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (via try_compiler): handoff draft 2383; early `if (arg0 < 0 || arg0 >= D_80129608) return NULL;` 1470; func_800ABFF0 as a 3-arg prototype `(s32,s32,s32)` called `(arg0*0x10 + base + 8, &sp, 0x10)` 1379 (91.6%). The handoff's 4-arg prototype was wrong. Remaining first mismatch: frame (target addiu $sp,-0x60; ours -0x58), so one more 8-byte local is needed, and the target spills arg0 at 0x60. Under the function's own -O1 profile the same source scored 11952, worse than saved best 11027. Next step: under -O2 -mips2 add one more s32 local ahead of `sp` to reach frame 0x60, then fix sp-relative offsets (target sp at 0x48, ours 0x44), then registers. Stopping here for this session because of the low effort budget.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797899332.938782,
@@ -46871,7 +46871,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:72e6e7b904ea2903a2e28bf634e37206528ab436e36cb99a207257f74efc77cc"
  },
  {
-  "function": "func_800ABAB8",
+  "function": "relocateAudioBank",
   "text": "Not matched. The saved handoff C (F-macro version) compiles at 4266 (75.1%) under ido-7.1 -O2 -mips2 -woff 649,838,712, which is the best profile found. Under the function's own profile the same C scores 24815 (saved best 16237), so use the other profile. Remaining diff is almost all register allocation: target keeps the struct pointer in $a2 and loads fields into $t9/$t2/$t5/$t8; ours uses $a3/$v0 and different temps. The target also has `negu` in the remainder-first loop with $v1 as the count. Next step: under ido-7.1 -O2 -mips2, declare the loop pointer `register u8 *p` after the arg0 copy and try a count-down loop with the remainder handled first, then fix registers last.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797899403.266669,
@@ -46880,7 +46880,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f076ed6037be8f7b9489e15c30b593342d5b1ac2d1e09407265c8d279956b389"
  },
  {
-  "function": "func_800B6B30",
+  "function": "initializeN64Hardware",
   "text": "Not matched this session. Saved best (score 5263, 70%) reproduced. Tried hoisting `u64 sp20` from the block to function top level: frame grows to 0x48 (target 0x38), score unchanged at 5263 with a worse diff. Stack layout is the first difference: target frame 0x38 with sp30 at 0x30, sp34 at 0x34, u64 at 0x20, ra at 0x1c; ours uses 0x40 or more. Next step: keep the block-scoped u64 (saved best), drop one local so the frame shrinks by 8, then fix registers last.\n(The best attempt is now C that does what the game does, score 5263: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797899433.7011,
@@ -47172,7 +47172,7 @@
   "score_after": 14272
  },
  {
-  "function": "func_800AA14C",
+  "function": "loadAssetByIndex",
   "text": "Not matched this session (claude-haiku-5-5). Fresh rewrites scored 14642, 14637 and 14632 (padding locals), all worse than saved_best 11027. The saved candidate C is invalid (void-return with a value, bad *(s32*)D_80129600 cast), so do not start from it. Facts from the asm: the target frame is 0x60; UnkInfo sp sits at sp+0x48 (f0 lh 0x48, f2 lh 0x4a, f4 0x4c, f8 0x50, fC 0x54); the arg is spilled at 0x60($sp). Adding scalar dummy locals or an s32 pad[8] changes the frame size (0x50, then 0x70) but does not put sp at 0x48, so locals are allocated in the wrong order. Next step: find a local order that puts UnkInfo sp at the lowest slot, then fix register choices.\nfresh rewrite with UnkInfo sp local and explicit fn-pointer dispatch under the default profile; dummy scalar locals and an s32 pad[8] array\nscores 14642, 14637, 14632; frame size moved with padding but sp did not land at 0x48",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797900298.321106,
@@ -47197,7 +47197,7 @@
   "score_after": 1220
  },
  {
-  "function": "func_800ABAB8",
+  "function": "relocateAudioBank",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 is score 4070: the call loop rewritten as do/while with `if (n != 0)` guard and `void *s0`, other blocks as in the saved 4266 C (F(arg0,off) macro, unrolled loops rewritten as plain for loops). Tried: explicit `register u8 *base` alias (4687, no gain); plain for-loop call loop (4671). Remaining mismatch is mostly regalloc plus frame: target frame is 0x28 (saves ra,s0,s1; call loop spills arg0 copy in $a2 and n in $v1 at 0x24/0x28), mine is 0x30. Target's first if-block copies arg0 into $a2 and loads 0x14 in the beql delay slot, which the C does not reproduce yet. Next step: under ido-7.1 try `void *arg0_2 = arg0;` and use arg0_2 for the 0x14..0x1C reads and the loops, so the copy into $a2 and the frame shrink appear; then fix registers. Under the function's own ido-5.3 -O1 profile the saved best is 16237, so the 7.1 profile is the one to pursue.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797900381.992569,
@@ -47205,7 +47205,7 @@
   "score_after": 15878
  },
  {
-  "function": "func_800B6B30",
+  "function": "initializeN64Hardware",
   "text": "Not matched. Saved best 5263 (70%) is still the best. This session: (1) hoisting `u64 sp20` to function top (with sp30/sp34) scored 5530; (2) rewriting the `func_800BF320(0x1FC007FC, sp34 | 8)` do-while as a `while` loop scored 6555 (worse). The first mismatch is the argument setup for func_800BF320: the target loads `lw a1,0x34(sp)`, then `lui/ori a0=0x1FC007FC`, then `ori t7,a1,8` before the jal. Ours computes `sp34|8` before the lui/ori of a0. Next step: try reordering the two call arguments by binding the constant to a local first (`s32 base = 0x1FC007FC;`) and keep the do-while form. Frame target is 0x38 (ra@0x1c, s0@0x18, u64@0x20, sp30@0x30, sp34@0x34); ours is larger.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797900639.927694,
@@ -48086,7 +48086,7 @@
   "score_after": 205049
  },
  {
-  "function": "func_800B6B30",
+  "function": "initializeN64Hardware",
   "text": "Not matched. Score stays 5263 (70%). Tried swapping sp30/sp34 declaration order: no effect, frame still 0x40 vs target 0x38. Earlier hoisting u64 sp20 gave frame 0x48 and a worse score. Remaining budget was 3 non-improving compiles.\nswapped sp30/sp34 declaration order\nno score change; frame still 0x40",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797912594.5598688,
@@ -48278,7 +48278,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:dfe879920ba139abcde124da17b0e85a94b3524520030580e3b4136933a52536"
  },
  {
-  "function": "func_800B6B30",
+  "function": "initializeN64Hardware",
   "text": "Session check: try_local_repairs compare (3 trials) on a1dcabcd721d79e3cfa3 retained the baseline at 5263 (70%). Two of the three generated variants were syntax errors (generated text was malformed), and variant 2 (do-while to goto) was unchanged at 5263. Target frame is 0x38 and the candidate's is 0x40, with sw ra at 0x1c in the target. Next step: reduce the frame by one 8-byte slot, e.g. make sp20 a u64 declared after sp30/sp34 only inside the block that uses it, then recheck the frame before any register work.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797927716.509341,
@@ -48345,7 +48345,7 @@
   "score_after": 205049
  },
  {
-  "function": "func_800B6B30",
+  "function": "initializeN64Hardware",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unchanged this session, no compile. Saved best a1dcabcd721d79e3cfa3 scores 5263 (70%). Frame is 0x40 vs target 0x38, and sw ra sits at 0x1c in the target. Previous agent's trials: sp30/sp34 reorder (no change), hoisting u64 sp20 (frame 0x48, worse), do-while to goto (no change). Next step: model the u64 __ll_mul result without an extra 8-byte slot, e.g. two s32 locals assigned from the u64 via a union, then check the frame.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797929055.8580549,
@@ -48546,7 +48546,7 @@
   "score_after": 5907
  },
  {
-  "function": "func_800AA14C",
+  "function": "loadAssetByIndex",
   "text": "Profile probe: this saved C scores 440 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), 11027 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
   "created_at": 1797943465.087583,
@@ -48642,7 +48642,7 @@
   "score_after": 665
  },
  {
-  "function": "func_800ABAB8",
+  "function": "relocateAudioBank",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 16148 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), 44231 under its own settings (the saved C: 16237); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
   "created_at": 1797943654.3225238,

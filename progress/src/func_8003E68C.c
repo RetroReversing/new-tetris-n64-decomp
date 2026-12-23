@@ -10,7 +10,7 @@ s32 placePieceOnBoard();
 s32 func_8004191C();
 s32 func_8004199C();
 s32 func_80041B48();
-s32 func_80067DD8();
+s32 initializePieceVisuals();
 s32 func_8003E68C(AiPos *arg0, u8 arg1, u8 arg2, u8 arg3, s16 *arg4, u8 arg5)
 {
   register u8 i;
@@ -56,7 +56,7 @@ s32 func_8003E68C(AiPos *arg0, u8 arg1, u8 arg2, u8 arg3, s16 *arg4, u8 arg5)
     }
     if (i != 0x13)
     {
-      func_80067DD8(shape);
+      initializePieceVisuals(shape);
       for (x = arg0->x; x < arg0->x + 4; x++)
       {
         for (rot = 0; rot < 4; rot++)
@@ -106,7 +106,7 @@ s32 func_8003E68C(AiPos *arg0, u8 arg1, u8 arg2, u8 arg3, s16 *arg4, u8 arg5)
                         }
                       }
                       placePieceOnBoard(x, sp57, rot, 7);
-                      func_80067DD8(saved);
+                      initializePieceVisuals(saved);
                       return 1;
                     }
                   }
@@ -124,7 +124,7 @@ s32 func_8003E68C(AiPos *arg0, u8 arg1, u8 arg2, u8 arg3, s16 *arg4, u8 arg5)
                       }
                     }
                     placePieceOnBoard(x, sp57, rot, 7);
-                    func_80067DD8(saved);
+                    initializePieceVisuals(saved);
                     return 1;
                   }
                 }
@@ -142,6 +142,6 @@ s32 func_8003E68C(AiPos *arg0, u8 arg1, u8 arg2, u8 arg3, s16 *arg4, u8 arg5)
     }
   }
   *arg4 = 0;
-  func_80067DD8(saved);
+  initializePieceVisuals(saved);
   return 0;
 }

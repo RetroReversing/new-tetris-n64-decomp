@@ -98,7 +98,7 @@ extern u8 D_800D5C4F;
 extern MenuItem D_800D5D48;
 extern f32 D_800E03D0;
 extern s8 D_800E1F50;
-extern s32 D_800E20C0;
+extern s32 gDisplayListHead;
 extern s32 D_8010DE40;
 extern s8 D_8011EEF8;
 extern MenuPads D_8011EF30[];
@@ -285,20 +285,20 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                 ty = y;
                 tx = x;
-                func_80057460(&D_800E20C0, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
-                drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "WARNING THERE ARE NOT", 0xFF, 0xFF, 0xFF, 0xFF);
+                func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "WARNING THERE ARE NOT", 0xFF, 0xFF, 0xFF, 0xFF);
                 ty += 0xF;
-                drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "ENOUGH NOTES OR PAGES", 0xFF, 0xFF, 0xFF, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "ENOUGH NOTES OR PAGES", 0xFF, 0xFF, 0xFF, 0xFF);
                 ty += 0xF;
-                drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "REMAINING TO SAVE A NEW", 0xFF, 0xFF, 0xFF, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "REMAINING TO SAVE A NEW", 0xFF, 0xFF, 0xFF, 0xFF);
                 ty += 0xF;
-                drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "NAME TO THE CONTROLLER PAK", 0xFF, 0xFF, 0xFF, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "NAME TO THE CONTROLLER PAK", 0xFF, 0xFF, 0xFF, 0xFF);
                 ty += 0x14;
-                drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
                 tx += getMenuTextWidth(&D_80128F28, "PRESS ");
-                drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
                 tx += getMenuTextWidth(&D_80128F28, "A ");
-                drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
                 if (D_8011EF30[arg2].pressed & 0x8000) {
                     name->cursor = 0;
                     name->node = func_8007868C(name->node);
@@ -314,20 +314,20 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                 ty = y;
                 tx = x;
-                func_80057460(&D_800E20C0, D_80129028, 0, x - 10, y - 9, 0xFF, 0xFF, 0xFF, 0xFF);
-                drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "THERE IS NOT ENOUGH", 0xFF, 0xFF, 0xFF, 0xFF);
+                func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 9, 0xFF, 0xFF, 0xFF, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "THERE IS NOT ENOUGH", 0xFF, 0xFF, 0xFF, 0xFF);
                 ty += 0xF;
-                drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "SPACE REMAINING ON THE", 0xFF, 0xFF, 0xFF, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "SPACE REMAINING ON THE", 0xFF, 0xFF, 0xFF, 0xFF);
                 ty += 0xF;
-                drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "GAME PAK TO SAVE A NEW", 0xFF, 0xFF, 0xFF, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "GAME PAK TO SAVE A NEW", 0xFF, 0xFF, 0xFF, 0xFF);
                 ty += 0xF;
-                drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "NAME: PLEASE DELETE ONE", 0xFF, 0xFF, 0xFF, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "NAME: PLEASE DELETE ONE", 0xFF, 0xFF, 0xFF, 0xFF);
                 ty += 0x14;
-                drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
                 tx += getMenuTextWidth(&D_80128F28, "PRESS ");
-                drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
                 tx += getMenuTextWidth(&D_80128F28, "A ");
-                drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
                 if (D_8011EF30[arg2].pressed & 0x8000) {
                     name->active = 0;
                     name->mode = 0;
@@ -343,18 +343,18 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     ty = y;
                     tx = x;
                     old = name->node;
-                    func_80057460(&D_800E20C0, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
-                    drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "ARE YOU SURE YOU WANT TO", 0xFF, 0xFF, 0xFF, 0xFF);
+                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "ARE YOU SURE YOU WANT TO", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
-                    drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "DELETE THIS PLAYER?", 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "DELETE THIS PLAYER?", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0x19;
-                    drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "A ");
-                    drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, "ACCEPT ", 0xFF, 0xFF, 0, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "ACCEPT ", 0xFF, 0xFF, 0, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "ACCEPT ");
-                    drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, "B ", 0x70, 0xC3, 0x74, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "B ", 0x70, 0xC3, 0x74, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "B ");
-                    drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, "CANCEL ", 0xFF, 0xFF, 0, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "CANCEL ", 0xFF, 0xFF, 0, 0xFF);
                     if (D_8011EF30[arg2].pressed & 0x8000) {
                         D_800D3DF4 = 0;
                         switch (old->kind & 0xF) {
@@ -439,14 +439,14 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                     ty = y + 0xA;
                     tx = x;
-                    func_80057460(&D_800E20C0, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
-                    drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "DELETE SUCCESSFUL", 0xFF, 0xFF, 0xFF, 0xFF);
+                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "DELETE SUCCESSFUL", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0x14;
-                    drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "PRESS ");
-                    drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "A ");
-                    drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
                     if (D_8011EF30[arg2].pressed & 0x8000) {
                         D_800D3DF8 = 0;
                         func_8008A5C8(&D_801235B0, &D_800D3988, 4);
@@ -467,16 +467,16 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                     ty = y + 0xA;
                     tx = x;
-                    func_80057460(&D_800E20C0, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
-                    drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "TRANSFER TO CONTROLLER", 0xFF, 0xFF, 0xFF, 0xFF);
+                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "TRANSFER TO CONTROLLER", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
-                    drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "PAK SUCCESSFUL", 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "PAK SUCCESSFUL", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0x14;
-                    drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "PRESS ");
-                    drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "A ");
-                    drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
                     if (D_8011EF30[arg2].pressed & 0x8000) {
                         D_800D3DFC = 0;
                         func_8008A5C8(&D_801235B0, &D_800D3988, 4);
@@ -496,16 +496,16 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                     ty = y + 0xA;
                     tx = x;
-                    func_80057460(&D_800E20C0, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
-                    drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "TRANSFER TO GAME", 0xFF, 0xFF, 0xFF, 0xFF);
+                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "TRANSFER TO GAME", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
-                    drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "PAK SUCCESSFUL", 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "PAK SUCCESSFUL", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0x14;
-                    drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "PRESS ");
-                    drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "A ");
-                    drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
                     if (D_8011EF30[arg2].pressed & 0x8000) {
                         D_800D3E00 = 0;
                         func_8008A5C8(&D_801235B0, &D_800D3988, 4);
@@ -531,19 +531,19 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         D_80129018 = func_8007E03C(0x14);
                         sprintf(D_80129018, "%d", D_800D3DD0);
                     }
-                    func_80057460(&D_800E20C0, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
-                    drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, "DUMPED ", 0xFF, 0xFF, 0xFF, 0xFF);
+                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "DUMPED ", 0xFF, 0xFF, 0xFF, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "DUMPED ");
-                    drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, D_80129018, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, D_80129018, 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
                     tx = x;
-                    drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, "LINES TO GAME PAK", 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "LINES TO GAME PAK", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0x14;
-                    drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "PRESS ");
-                    drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "A ");
-                    drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
                     if (D_8011EF30[arg2].pressed & 0x8000) {
                         func_8007E328(D_80129018);
                         D_800D3E04 = 0;
@@ -564,20 +564,20 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                     ty = y;
                     tx = x;
-                    func_80057460(&D_800E20C0, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
-                    drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "ERROR ACCESSING", 0xFF, 0xFF, 0xFF, 0xFF);
+                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "ERROR ACCESSING", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
-                    drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "CONTROLLER PAK", 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "CONTROLLER PAK", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
-                    drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "PLEASE REINSERT CONTROLLER", 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "PLEASE REINSERT CONTROLLER", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
-                    drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "PAK AND TRY AGAIN", 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "PAK AND TRY AGAIN", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0x19;
-                    drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "PRESS ");
-                    drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "A ");
-                    drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
                     if (D_8011EF30[arg2].pressed & 0x8000) {
                         D_800D3E08 = 0;
                         func_8008A5C8(&D_801235B0, &D_800D3988, 3);
@@ -608,16 +608,16 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                     ty = y;
                     tx = x;
-                    func_80057460(&D_800E20C0, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
-                    drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "ERROR", 0xFF, 0xFF, 0xFF, 0xFF);
+                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "ERROR", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
-                    drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "CONTROLLER PAK DAMAGED", 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "CONTROLLER PAK DAMAGED", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
-                    drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "PRESS ");
-                    drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "A ");
-                    drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
                     if (D_8011EF30[arg2].pressed & 0x8000) {
                         D_800D3E0C = 0;
                         func_8008A5C8(&D_801235B0, &D_800D3988, 3);
@@ -648,16 +648,16 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                     ty = y;
                     tx = x;
-                    func_80057460(&D_800E20C0, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
-                    drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "ERROR", 0xFF, 0xFF, 0xFF, 0xFF);
+                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "ERROR", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
-                    drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "NEW CONTROLLER PAK INSERTED", 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "NEW CONTROLLER PAK INSERTED", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
-                    drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "PRESS ");
-                    drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "A ");
-                    drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
                     if (D_8011EF30[arg2].pressed & 0x8000) {
                         D_800D3E10 = 0;
                         func_8008A5C8(&D_801235B0, &D_800D3988, 3);
@@ -688,16 +688,16 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                     ty = y;
                     tx = x;
-                    func_80057460(&D_800E20C0, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
-                    drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "ERROR", 0xFF, 0xFF, 0xFF, 0xFF);
+                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "ERROR", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
-                    drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "DEVICE FAILED", 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "DEVICE FAILED", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
-                    drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "PRESS ");
-                    drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "A ");
-                    drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
                     if (D_8011EF30[arg2].pressed & 0x8000) {
                         D_800D3E14 = 0;
                         func_8008A5C8(&D_801235B0, &D_800D3988, 3);
@@ -729,28 +729,28 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                     ty = y - 3;
                     tx = x;
-                    func_80057460(&D_800E20C0, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
-                    drawMenuText(&D_800E20C0, &D_80128FA0, x, ty, "CORRUPTED CONTROLLER PAK. WOULD YOU", 0xFF, 0xFF, 0xFF, 0xFF);
+                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128FA0, x, ty, "CORRUPTED CONTROLLER PAK. WOULD YOU", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
-                    drawMenuText(&D_800E20C0, &D_80128FA0, x, ty, "LIKE TO REPAIR THE CONTROLLER PAK?", 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128FA0, x, ty, "LIKE TO REPAIR THE CONTROLLER PAK?", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
-                    drawMenuText(&D_800E20C0, &D_80128FA0, x, ty, "SAVED DATA MAY BE LOST", 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128FA0, x, ty, "SAVED DATA MAY BE LOST", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
-                    drawMenuText(&D_800E20C0, &D_80128FA0, x, ty, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128FA0, x, ty, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
                     tx += getMenuTextWidth(&D_80128FA0, "PRESS ");
-                    drawMenuText(&D_800E20C0, &D_80128FA0, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
                     tx += getMenuTextWidth(&D_80128FA0, "A ");
-                    drawMenuText(&D_800E20C0, &D_80128FA0, tx, ty, "TO REPAIR ", 0xFF, 0xFF, 0, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, "TO REPAIR ", 0xFF, 0xFF, 0, 0xFF);
                     ty += 0xF;
                     tx = x;
-                    drawMenuText(&D_800E20C0, &D_80128FA0, tx, ty, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
                     tx += getMenuTextWidth(&D_80128FA0, "PRESS ");
-                    drawMenuText(&D_800E20C0, &D_80128FA0, tx, ty, "B ", 0x70, 0xC3, 0x74, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, "B ", 0x70, 0xC3, 0x74, 0xFF);
                     tx += getMenuTextWidth(&D_80128FA0, "B ");
-                    drawMenuText(&D_800E20C0, &D_80128FA0, tx, ty, "TO CONTINUE WITHOUT", 0xFF, 0xFF, 0, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, "TO CONTINUE WITHOUT", 0xFF, 0xFF, 0, 0xFF);
                     ty += 0xF;
                     tx = x;
-                    drawMenuText(&D_800E20C0, &D_80128FA0, tx, ty, "SAVING TO THE CONTROLLER PAK", 0xFF, 0xFF, 0, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, "SAVING TO THE CONTROLLER PAK", 0xFF, 0xFF, 0, 0xFF);
                     if (D_8011EF30[arg2].pressed & 0x8000) {
                         status = 0;
                         func_8003B5D0(&D_8010DE40);
@@ -812,16 +812,16 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                     ty = y;
                     tx = x;
-                    func_80057460(&D_800E20C0, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
-                    drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "CONTROLLER PAK", 0xFF, 0xFF, 0xFF, 0xFF);
+                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "CONTROLLER PAK", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
-                    drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "SUCCESSFULLY REPAIRED", 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "SUCCESSFULLY REPAIRED", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0x19;
-                    drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "PRESS ");
-                    drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "A ");
-                    drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
                     ty += 0xF;
                     if (D_8011EF30[arg2].pressed & 0x8000) {
                         D_800D3E1C = 0;
@@ -853,18 +853,18 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                     ty = y;
                     tx = x;
-                    func_80057460(&D_800E20C0, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
-                    drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "NO CONTROLLER PAK", 0xFF, 0xFF, 0xFF, 0xFF);
+                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "NO CONTROLLER PAK", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
-                    drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "PLEASE INSERT CONTROLLER", 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "PLEASE INSERT CONTROLLER", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
-                    drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "PAK AND TRY AGAIN", 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "PAK AND TRY AGAIN", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0x19;
-                    drawMenuText(&D_800E20C0, &D_80128F28, x, ty, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "PRESS ");
-                    drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "A ");
-                    drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
                     if (D_8011EF30[arg2].pressed & 0x8000) {
                         D_800D3E20 = 0;
                         func_8008A5C8(&D_801235B0, &D_800D3988, 3);
@@ -1728,9 +1728,9 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                             continue;
                         }
                         if (name->cursor == j) {
-                            tx = func_80077AA8(&D_800E20C0, &D_80128F28, tx, ty, node->name[j], (s32) (255.0f * arg3), (s32) (255.0f * arg3), (s32) (255.0f * arg3), (s32) (255.0f * arg3));
+                            tx = func_80077AA8(&gDisplayListHead, &D_80128F28, tx, ty, node->name[j], (s32) (255.0f * arg3), (s32) (255.0f * arg3), (s32) (255.0f * arg3), (s32) (255.0f * arg3));
                         } else {
-                            tx = func_80077AA8(&D_800E20C0, &D_80128F28, tx, ty, node->name[j], 0xFF, 0xFF, 0xFF, 0xFF);
+                            tx = func_80077AA8(&gDisplayListHead, &D_80128F28, tx, ty, node->name[j], 0xFF, 0xFF, 0xFF, 0xFF);
                         }
                     }
                 }

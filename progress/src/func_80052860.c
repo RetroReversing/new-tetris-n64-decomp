@@ -21,14 +21,14 @@ s32 beginDisplayListBatch();
 s32 finishDisplayListBatch();
 s32 drawMenuText();
 s32 sprintf();
-extern char D_800E20C0[];
+extern char gDisplayListHead[];
 extern char D_80110A00[];
 
 void func_80052860(void *arg0) {
     char sp40[0x8];
 
     sprintf(sp40, "%d", func_8005282C(arg0));
-    beginDisplayListBatch(D_800E20C0);
-    drawMenuText(D_800E20C0, D_80110A00 + 8, M2C_FIELD(arg0, s16 *, 0), M2C_FIELD(arg0, s16 *, 2), sp40, 0xFF, 0xFF, 0xFF, 0xFF);
-    finishDisplayListBatch(D_800E20C0);
+    beginDisplayListBatch(gDisplayListHead);
+    drawMenuText(gDisplayListHead, D_80110A00 + 8, M2C_FIELD(arg0, s16 *, 0), M2C_FIELD(arg0, s16 *, 2), sp40, 0xFF, 0xFF, 0xFF, 0xFF);
+    finishDisplayListBatch(gDisplayListHead);
 }

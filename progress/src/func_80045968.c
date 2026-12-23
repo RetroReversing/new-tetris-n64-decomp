@@ -20,15 +20,15 @@ void func_8007ECC8(f32);
 void func_8007EFB0(f32);
 void func_8007F288(f32);
 s32 func_80044748();
-s32 func_80044ED0();
+s32 updateHallOfFameScreen();
 s32 updateHallOfFameMenu();
 s32 drawHallOfFameMenu();
 s32 func_8004619C(s8);
 s8 getHallOfFamePage(s8);
-s32 func_8007E750();
-s32 func_8007EA2C();
-s32 func_8007ED00();
-s32 func_8007EFE4();
+s32 updateLogoFade();
+s32 updateLogoFadeOut();
+s32 updateFadeEffect();
+s32 updateFadeOutEffect();
 extern u8 *gHallOfFameMenuState;
 extern s8 D_800CF838;
 extern s8 D_800CF83C;
@@ -52,15 +52,15 @@ void func_80045968(void) {
             break;
         case 3:
             func_80044748();
-            if (func_8007ED00() != 0) {
+            if (updateFadeEffect() != 0) {
                 func_8007F288(45.0f);
                 M2C_FIELD(temp_s0, u8 *, 0) = 5;
                 return;
             }
             break;
         case 4:
-            func_80044ED0();
-            if (func_8007EFE4() != 0) {
+            updateHallOfFameScreen();
+            if (updateFadeOutEffect() != 0) {
                 M2C_FIELD(temp_s0, u16 *, 2) = 0U;
                 M2C_FIELD(temp_s0, u8 *, 0) = 6;
                 temp_s1 = getHallOfFamePage(M2C_FIELD(temp_s0, s8 *, 1));
@@ -69,7 +69,7 @@ void func_80045968(void) {
             }
             break;
         case 6:
-            func_80044ED0();
+            updateHallOfFameScreen();
             if ((s32) M2C_FIELD(temp_s0, u16 *, 2) >= (s32) D_800E1F6C) {
                 func_8007E9F8(90.0f);
                 M2C_FIELD(temp_s0, u8 *, 0) = 7;
@@ -77,8 +77,8 @@ void func_80045968(void) {
             }
             break;
         case 7:
-            func_80044ED0();
-            if (func_8007E750() != 0) {
+            updateHallOfFameScreen();
+            if (updateLogoFade() != 0) {
                 func_8007ECC8(90.0f);
                 M2C_FIELD(temp_s0, u8 *, 0) = 9;
                 return;
@@ -86,14 +86,14 @@ void func_80045968(void) {
             break;
         case 8:
             updateHallOfFameMenu();
-            if (func_8007EA2C() != 0) {
+            if (updateLogoFadeOut() != 0) {
                 M2C_FIELD(temp_s0, u8 *, 0) = 0;
                 return;
             }
             break;
         case 11:
             updateHallOfFameMenu();
-            if (func_8007E750() != 0) {
+            if (updateLogoFade() != 0) {
                 func_8007ECC8(90.0f);
                 M2C_FIELD(temp_s0, u8 *, 0) = 0xD;
                 return;
@@ -101,7 +101,7 @@ void func_80045968(void) {
             break;
         case 12:
             drawHallOfFameMenu();
-            if (func_8007EA2C() != 0) {
+            if (updateLogoFadeOut() != 0) {
                 M2C_FIELD(temp_s0, u8 *, 0) = 0;
                 return;
             }

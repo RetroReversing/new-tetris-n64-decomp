@@ -5,7 +5,7 @@ void func_80057460(void **, s32, s32, s32, s32, s32, s32, s32, s32);
 void beginDisplayListBatch(void **);
 void finishDisplayListBatch(void **);
 extern u16 D_800E20B0;
-extern u8 *D_800E20C0;
+extern u8 *gDisplayListHead;
 
 void func_8008085C(u8 *arg0) {
     register void *temp_s0;
@@ -46,11 +46,11 @@ void func_8008085C(u8 *arg0) {
     *(s32 *)temp_s0 = *(s32 *)(arg0 + 8);
     ((void (*)(u8 *))(*(u32 *)(arg0 + 0x74)))(arg0 + 0x1C);
 
-    sp48 = D_800E20C0;
-    D_800E20C0 += 8;
+    sp48 = gDisplayListHead;
+    gDisplayListHead += 8;
     *(s32 *)sp48 = 0xED000000;
     *(s32 *)((s8 *)sp48 + 4) = 0x63C4AC;
-    beginDisplayListBatch(&D_800E20C0);
-    func_80057460(&D_800E20C0, *(s32 *)((arg0 + 0x14) + (D_800E20B0 * 4)), 0, 0x67, 0x46, 0xFF, 0xFF, 0xFF, 0xFF);
-    finishDisplayListBatch(&D_800E20C0);
+    beginDisplayListBatch(&gDisplayListHead);
+    func_80057460(&gDisplayListHead, *(s32 *)((arg0 + 0x14) + (D_800E20B0 * 4)), 0, 0x67, 0x46, 0xFF, 0xFF, 0xFF, 0xFF);
+    finishDisplayListBatch(&gDisplayListHead);
 }

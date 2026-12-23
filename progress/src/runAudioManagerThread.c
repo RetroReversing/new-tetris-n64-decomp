@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 
 s32 alClose();
 s32 func_8005ED58();
-s32 func_80061198();
+s32 initializeVideoModeTables();
 s32 func_80085924();
 s32 func_80085B9C();
 s32 audioDebugPrint();
@@ -53,7 +53,7 @@ void runAudioManagerThread(s32 arg0) {
                 break;
             case 4:
                 audioDebugPrint(D_800DF5E4);
-                func_80061198();
+                initializeVideoModeTables();
                 break;
             case 0xA:
                 sp30 = 1;

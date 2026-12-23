@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 u8 func_80078424();
-s32 func_80071480();
+s32 drawFormattedTimeRightAligned();
 s32 drawMenuText();
 extern s32 sprintf(char *, char *, ...);
-extern u8 D_800E20C0[];
+extern u8 gDisplayListHead[];
 extern u8 *D_8011FCF0;
 extern s32 D_80128FA0;
 
@@ -57,15 +57,15 @@ void drawScoreTable(s32 *arg0, f32 arg1) {
             sp44 = &((Big *)D_8011FCF0)->entries[sp3C];
             if ((((Big *)D_8011FCF0)->entries[sp3C].unkC != 0) && (((Big *)D_8011FCF0)->entries[sp3C].unk10 != 0)) {
                 sprintf(sp48, "%s", sp44);
-                drawMenuText(D_800E20C0, &D_80128FA0, sp40, sp42, sp48, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
+                drawMenuText(gDisplayListHead, &D_80128FA0, sp40, sp42, sp48, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
                 sp40 += 0x50;
                 sprintf(sp48, "%d", func_80078424(sp44->unk14, sp44->unk16) + 1);
-                drawMenuText(D_800E20C0, &D_80128FA0, sp40, sp42, sp48, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
+                drawMenuText(gDisplayListHead, &D_80128FA0, sp40, sp42, sp48, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
                 sp40 += 0x46;
                 sprintf(sp48, "%d", sp44->unkC);
-                drawMenuText(D_800E20C0, &D_80128FA0, sp40, sp42, sp48, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
+                drawMenuText(gDisplayListHead, &D_80128FA0, sp40, sp42, sp48, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
                 sp40 += 0x50;
-                func_80071480(sp44->unk10 * 60, &D_80128FA0, sp40 + 0x28, sp42, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
+                drawFormattedTimeRightAligned(sp44->unk10 * 60, &D_80128FA0, sp40 + 0x28, sp42, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
                 sp42 += 0x12;
                 sp40 = 0x38;
             }
@@ -77,15 +77,15 @@ void drawScoreTable(s32 *arg0, f32 arg1) {
             if ((*(s32 *)(ARR + sp3C * 4 + 0xc) + *(s32 *)(ARR + sp3C * 4 + 0x20) != 0) &&
                 (*(s32 *)(ARR + sp3C * 4 + 0x34) != 0)) {
                 sprintf(sp48, "%s", ARR);
-                drawMenuText(D_800E20C0, &D_80128FA0, sp40, sp42, sp48, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
+                drawMenuText(gDisplayListHead, &D_80128FA0, sp40, sp42, sp48, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
                 sp40 += 0x50;
                 sprintf(sp48, "%d", func_80078424(*(s32 *)(ARR + sp3C * 4 + 0x34), *(s32 *)(ARR + sp3C * 4 + 0xc) + *(s32 *)(ARR + sp3C * 4 + 0x20)) + 1);
-                drawMenuText(D_800E20C0, &D_80128FA0, sp40, sp42, sp48, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
+                drawMenuText(gDisplayListHead, &D_80128FA0, sp40, sp42, sp48, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
                 sp40 += 0x46;
                 sprintf(sp48, "%d", *(s32 *)(ARR + sp3C * 4 + 0xc) + *(s32 *)(ARR + sp3C * 4 + 0x20));
-                drawMenuText(D_800E20C0, &D_80128FA0, sp40, sp42, sp48, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
+                drawMenuText(gDisplayListHead, &D_80128FA0, sp40, sp42, sp48, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
                 sp40 += 0x50;
-                func_80071480(*(s32 *)(ARR + sp3C * 4 + 0x34) * 60, &D_80128FA0, sp40 + 0x28, sp42, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
+                drawFormattedTimeRightAligned(*(s32 *)(ARR + sp3C * 4 + 0x34) * 60, &D_80128FA0, sp40 + 0x28, sp42, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
                 sp42 += 0x12;
                 sp40 = 0x38;
             }

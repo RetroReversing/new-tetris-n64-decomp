@@ -20,7 +20,7 @@ void func_800751C0 ( void ) ;
 void func_80075218 ( void * , s32 , s32 ) ;
 s32 getGameUpdateDelta ( void ) ;
 void func_80057460 ( Packet * * , s32 , s32 , s32 , s32 , s32 , s32 , s32 , s32 ) ;
-void func_80071480 ( u32 , u8 * , s32 , s32 , s32 , s32 , s32 , s32 ) ;
+void drawFormattedTimeRightAligned ( u32 , u8 * , s32 , s32 , s32 , s32 , s32 , s32 ) ;
 void func_80074F3C ( u8 * ) ;
 void func_800767C0 ( s32 * ) ;
 void updateHallOfFameTextState ( s32 * ) ;
@@ -90,7 +90,7 @@ extern s32 D_800D292C ;
 extern s32 D_800D29C8 ;
 extern s32 D_800D2A64 ;
 extern s32 D_800D2C38 ;
-extern Packet * D_800E20C0 ;
+extern Packet * gDisplayListHead ;
 extern Game D_80110A00 ;
 extern s32 D_8011FAE0 ;
 extern s32 D_8011FAE4 ;
@@ -143,15 +143,15 @@ D_800D02B0 = 0xA ;
 if ( D_800CFED4 == 1 ) {
 switch ( ( spA4->scene ) ) {
 case 0 : D_800D02CC += D_800D04B4 ;
-beginDisplayListBatch ( & D_800E20C0 ) ;
-func_80057460 ( & D_800E20C0 , D_8011FAE0 , D_8011FAFC , D_8011FAE4 , D_8011FAE8 , D_8011FAEC , D_8011FAF0 , D_8011FAF4 , D_8011FAF8 ) ;
-finishDisplayListBatch ( & D_800E20C0 ) ;
+beginDisplayListBatch ( & gDisplayListHead ) ;
+func_80057460 ( & gDisplayListHead , D_8011FAE0 , D_8011FAFC , D_8011FAE4 , D_8011FAE8 , D_8011FAEC , D_8011FAF0 , D_8011FAF4 , D_8011FAF8 ) ;
+finishDisplayListBatch ( & gDisplayListHead ) ;
 updateHallOfFameTextState ( & D_800D02B8 ) ;
-beginDisplayListBatch ( & D_800E20C0 ) ;
-func_80057460 ( & D_800E20C0 , D_8011FB00 , D_8011FB1C , D_8011FB04 , D_8011FB08 , D_8011FB0C , D_8011FB10 , D_8011FB14 , D_8011FB18 ) ;
-func_80057460 ( & D_800E20C0 , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
-sp9C = D_800E20C0++ ; sp9C->w0 = 0xE7000000 ; sp9C->w1 = 0 ;
-drawMenuText ( & D_800E20C0 , spA4->font , 0x122 , 0xCA , spA4->name[0] , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+beginDisplayListBatch ( & gDisplayListHead ) ;
+func_80057460 ( & gDisplayListHead , D_8011FB00 , D_8011FB1C , D_8011FB04 , D_8011FB08 , D_8011FB0C , D_8011FB10 , D_8011FB14 , D_8011FB18 ) ;
+func_80057460 ( & gDisplayListHead , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
+sp9C = gDisplayListHead++ ; sp9C->w0 = 0xE7000000 ; sp9C->w1 = 0 ;
+drawMenuText ( & gDisplayListHead , spA4->font , 0x122 , 0xCA , spA4->name[0] , 0xFF , 0xFF , 0xFF , 0xFF ) ;
 func_800767C0 ( & D_800D1030 ) ;
 func_800767C0 ( & D_800D10CC ) ;
 func_800767C0 ( & D_800D1168 ) ;
@@ -160,7 +160,7 @@ func_800767C0 ( & D_800D12A0 ) ;
 func_800767C0 ( & D_800D133C ) ;
 func_800767C0 ( & D_800D13D8 ) ;
 func_800767C0 ( & D_800D1474 ) ;
-finishDisplayListBatch ( & D_800E20C0 ) ;
+finishDisplayListBatch ( & gDisplayListHead ) ;
 func_80074EC4 ( & D_8011FB40 ) ;
 func_80075180 ( ) ;
 func_80075218 ( & D_8011FB40 , 0x4A , 0xD0 ) ;
@@ -171,54 +171,54 @@ func_800751C0 ( ) ;
 break ;
 case 1 : D_800D03BC += D_800D04B4 ;
 updateHallOfFameTextState ( & D_800D03A8 ) ;
-beginDisplayListBatch ( & D_800E20C0 ) ;
-func_80057460 ( & D_800E20C0 , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
-drawMenuText ( & D_800E20C0 , spA4->font , 0x125 , 0xC9 , spA4->name[0] , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+beginDisplayListBatch ( & gDisplayListHead ) ;
+func_80057460 ( & gDisplayListHead , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
+drawMenuText ( & gDisplayListHead , spA4->font , 0x125 , 0xC9 , spA4->name[0] , 0xFF , 0xFF , 0xFF , 0xFF ) ;
 func_800767C0 ( & D_800D2890 ) ;
-finishDisplayListBatch ( & D_800E20C0 ) ;
+finishDisplayListBatch ( & gDisplayListHead ) ;
 updateHallOfFameTextState ( & D_800D0468 ) ;
 break ;
-case 2 : beginDisplayListBatch ( & D_800E20C0 ) ;
-func_80057460 ( & D_800E20C0 , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
-drawMenuText ( & D_800E20C0 , spA4->font , 0x125 , 0xCA , spA4->name[0] , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+case 2 : beginDisplayListBatch ( & gDisplayListHead ) ;
+func_80057460 ( & gDisplayListHead , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
+drawMenuText ( & gDisplayListHead , spA4->font , 0x125 , 0xCA , spA4->name[0] , 0xFF , 0xFF , 0xFF , 0xFF ) ;
 func_800767C0 ( & D_800D292C ) ;
 func_800767C0 ( & D_800D29C8 ) ;
 func_800767C0 ( & D_800D2A64 ) ;
-finishDisplayListBatch ( & D_800E20C0 ) ;
+finishDisplayListBatch ( & gDisplayListHead ) ;
 break ;
 case 3 : updateHallOfFameTextState ( & D_800D0318 ) ;
-beginDisplayListBatch ( & D_800E20C0 ) ;
-func_80057460 ( & D_800E20C0 , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
-drawMenuText ( & D_800E20C0 , spA4->font , 0x125 , 0xCA , spA4->name[0] , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+beginDisplayListBatch ( & gDisplayListHead ) ;
+func_80057460 ( & gDisplayListHead , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
+drawMenuText ( & gDisplayListHead , spA4->font , 0x125 , 0xCA , spA4->name[0] , 0xFF , 0xFF , 0xFF , 0xFF ) ;
 func_800767C0 ( & D_800D2008 ) ;
-finishDisplayListBatch ( & D_800E20C0 ) ;
+finishDisplayListBatch ( & gDisplayListHead ) ;
 updateHallOfFameTextState ( & D_800D0408 ) ;
 break ;
 case 4 : updateHallOfFameTextState ( & D_800D0378 ) ;
-beginDisplayListBatch ( & D_800E20C0 ) ;
-func_80057460 ( & D_800E20C0 , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
-drawMenuText ( & D_800E20C0 , spA4->font , 0x125 , 0xCA , spA4->name[0] , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+beginDisplayListBatch ( & gDisplayListHead ) ;
+func_80057460 ( & gDisplayListHead , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
+drawMenuText ( & gDisplayListHead , spA4->font , 0x125 , 0xCA , spA4->name[0] , 0xFF , 0xFF , 0xFF , 0xFF ) ;
 func_800767C0 ( & D_800D2C38 ) ;
-finishDisplayListBatch ( & D_800E20C0 ) ;
+finishDisplayListBatch ( & gDisplayListHead ) ;
 break ;
 case 5 : D_800D02FC -= D_800D04B4 ;
 updateHallOfFameTextState ( & D_800D02E8 ) ;
-beginDisplayListBatch ( & D_800E20C0 ) ;
-func_80057460 ( & D_800E20C0 , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
-drawMenuText ( & D_800E20C0 , spA4->font , 0x125 , 0xCA , spA4->name[0] , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+beginDisplayListBatch ( & gDisplayListHead ) ;
+func_80057460 ( & gDisplayListHead , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
+drawMenuText ( & gDisplayListHead , spA4->font , 0x125 , 0xCA , spA4->name[0] , 0xFF , 0xFF , 0xFF , 0xFF ) ;
 func_800767C0 ( & D_800D181C ) ;
 func_800767C0 ( & D_800D1510 ) ;
 func_800767C0 ( & D_800D15AC ) ;
 func_800767C0 ( & D_800D1648 ) ;
 func_800767C0 ( & D_800D16E4 ) ;
 func_800767C0 ( & D_800D1780 ) ;
-finishDisplayListBatch ( & D_800E20C0 ) ;
+finishDisplayListBatch ( & gDisplayListHead ) ;
 updateHallOfFameTextState ( & D_800D03D8 ) ;
 break ;
 case 6 : updateHallOfFameTextState ( & D_800D0348 ) ;
-beginDisplayListBatch ( & D_800E20C0 ) ;
-func_80057460 ( & D_800E20C0 , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
-drawMenuText ( & D_800E20C0 , spA4->font , 0x125 , 0xCA , spA4->name[0] , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+beginDisplayListBatch ( & gDisplayListHead ) ;
+func_80057460 ( & gDisplayListHead , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
+drawMenuText ( & gDisplayListHead , spA4->font , 0x125 , 0xCA , spA4->name[0] , 0xFF , 0xFF , 0xFF , 0xFF ) ;
 func_800767C0 ( & D_800D20A4 ) ;
 func_800767C0 ( & D_800D2140 ) ;
 func_800767C0 ( & D_800D21DC ) ;
@@ -232,12 +232,12 @@ func_800767C0 ( & D_800D2620 ) ;
 func_800767C0 ( & D_800D26BC ) ;
 func_800767C0 ( & D_800D2758 ) ;
 func_800767C0 ( & D_800D27F4 ) ;
-finishDisplayListBatch ( & D_800E20C0 ) ;
+finishDisplayListBatch ( & gDisplayListHead ) ;
 updateHallOfFameTextState ( & D_800D0438 ) ;
 break ;
-case 7 : beginDisplayListBatch ( & D_800E20C0 ) ;
-func_80057460 ( & D_800E20C0 , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
-drawMenuText ( & D_800E20C0 , spA4->font , 0x125 , 0xCA , spA4->name[0] , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+case 7 : beginDisplayListBatch ( & gDisplayListHead ) ;
+func_80057460 ( & gDisplayListHead , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
+drawMenuText ( & gDisplayListHead , spA4->font , 0x125 , 0xCA , spA4->name[0] , 0xFF , 0xFF , 0xFF , 0xFF ) ;
 func_800767C0 ( & D_800D18B8 ) ;
 func_800767C0 ( & D_800D1954 ) ;
 func_800767C0 ( & D_800D19F0 ) ;
@@ -250,7 +250,7 @@ func_800767C0 ( & D_800D1D98 ) ;
 func_800767C0 ( & D_800D1E34 ) ;
 func_800767C0 ( & D_800D1ED0 ) ;
 func_800767C0 ( & D_800D1F6C ) ;
-finishDisplayListBatch ( & D_800E20C0 ) ;
+finishDisplayListBatch ( & gDisplayListHead ) ;
 break ;
 }
 if ( spA4->mode == 1 ) {
@@ -259,76 +259,76 @@ var_s0 = spA4->limit - spA4->elapsed;
 } else {
 var_s0 = 0;
 }
-beginDisplayListBatch ( & D_800E20C0 ) ;
-func_80071480 ( var_s0 , spA4->font , 0x157 , 0xE6 , 0xFF , 0xFF , 0xFF , 0xFF ) ;
-finishDisplayListBatch ( & D_800E20C0 ) ;
+beginDisplayListBatch ( & gDisplayListHead ) ;
+drawFormattedTimeRightAligned ( var_s0 , spA4->font , 0x157 , 0xE6 , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+finishDisplayListBatch ( & gDisplayListHead ) ;
 }
 if ( spA4->mode == 2 ) {
-beginDisplayListBatch ( & D_800E20C0 ) ;
-func_80071480 ( spA4->elapsed , spA4->font , 0x157 , 0xE6 , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+beginDisplayListBatch ( & gDisplayListHead ) ;
+drawFormattedTimeRightAligned ( spA4->elapsed , spA4->font , 0x157 , 0xE6 , 0xFF , 0xFF , 0xFF , 0xFF ) ;
 sprintf ( sp84 , "%d" , spA4->lines ) ;
-drawMenuText ( & D_800E20C0 , spA4->font , 0x118 , 0x104 , sp84 , 0xFF , 0xFF , 0xFF , 0xFF ) ;
-finishDisplayListBatch ( & D_800E20C0 ) ;
+drawMenuText ( & gDisplayListHead , spA4->font , 0x118 , 0x104 , sp84 , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+finishDisplayListBatch ( & gDisplayListHead ) ;
 }
 }
 if ( D_800CFED4 == 2 ) {
-beginDisplayListBatch ( & D_800E20C0 ) ;
-func_80057460 ( & D_800E20C0 , D_8011FAE0 , D_8011FAFC , D_8011FAE4 , D_8011FAE8 , D_8011FAEC , D_8011FAF0 , D_8011FAF4 , D_8011FAF8 ) ;
-drawMenuText ( & D_800E20C0 , spA4->font , 0xA9 , 0xC8 , spA4->name[0] , 0xFF , 0 , 0 , 0xFF ) ;
-drawMenuText ( & D_800E20C0 , spA4->font , 0xA9 , 0xE7 , spA4->name[1] , 0 , 0xFF , 0 , 0xFF ) ;
+beginDisplayListBatch ( & gDisplayListHead ) ;
+func_80057460 ( & gDisplayListHead , D_8011FAE0 , D_8011FAFC , D_8011FAE4 , D_8011FAE8 , D_8011FAEC , D_8011FAF0 , D_8011FAF4 , D_8011FAF8 ) ;
+drawMenuText ( & gDisplayListHead , spA4->font , 0xA9 , 0xC8 , spA4->name[0] , 0xFF , 0 , 0 , 0xFF ) ;
+drawMenuText ( & gDisplayListHead , spA4->font , 0xA9 , 0xE7 , spA4->name[1] , 0 , 0xFF , 0 , 0xFF ) ;
 if ( spA4->mode == 1 ) {
-func_80057460 ( & D_800E20C0 , D_8011FB00 , D_8011FB1C , D_8011FB04 , D_8011FB08 , D_8011FB0C , D_8011FB10 , D_8011FB14 , D_8011FB18 ) ;
-func_80071480 ( spA4->limit - spA4->elapsed , spA4->font , D_8011FB04 + 0x32 , D_8011FB08 + 0xF , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+func_80057460 ( & gDisplayListHead , D_8011FB00 , D_8011FB1C , D_8011FB04 , D_8011FB08 , D_8011FB0C , D_8011FB10 , D_8011FB14 , D_8011FB18 ) ;
+drawFormattedTimeRightAligned ( spA4->limit - spA4->elapsed , spA4->font , D_8011FB04 + 0x32 , D_8011FB08 + 0xF , 0xFF , 0xFF , 0xFF , 0xFF ) ;
 }
 if ( spA4->mode == 2 ) {
 sprintf ( sp70 , "%d" , spA4->lines ) ;
-drawMenuText ( & D_800E20C0 , spA4->font , 0xBE , 0x117 , sp70 , 0xFF , 0xFF , 0xFF , 0xFF ) ;
-func_80057460 ( & D_800E20C0 , D_8011FB00 , D_8011FB1C , D_8011FB04 , D_8011FB08 , D_8011FB0C , D_8011FB10 , D_8011FB14 , D_8011FB18 ) ;
-func_80071480 ( spA4->elapsed , spA4->font , D_8011FB04 + 0x32 , D_8011FB08 + 0xF , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+drawMenuText ( & gDisplayListHead , spA4->font , 0xBE , 0x117 , sp70 , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+func_80057460 ( & gDisplayListHead , D_8011FB00 , D_8011FB1C , D_8011FB04 , D_8011FB08 , D_8011FB0C , D_8011FB10 , D_8011FB14 , D_8011FB18 ) ;
+drawFormattedTimeRightAligned ( spA4->elapsed , spA4->font , D_8011FB04 + 0x32 , D_8011FB08 + 0xF , 0xFF , 0xFF , 0xFF , 0xFF ) ;
 }
-finishDisplayListBatch ( & D_800E20C0 ) ;
-sp6C = D_800E20C0++ ; sp6C->w0 = 0xE7000000 ; sp6C->w1 = 0 ;
+finishDisplayListBatch ( & gDisplayListHead ) ;
+sp6C = gDisplayListHead++ ; sp6C->w0 = 0xE7000000 ; sp6C->w1 = 0 ;
 }
 if ( D_800CFED4 == 3 ) {
-beginDisplayListBatch ( & D_800E20C0 ) ;
-func_80057460 ( & D_800E20C0 , D_8011FAE0 , D_8011FAFC , D_8011FAE4 , D_8011FAE8 , D_8011FAEC , D_8011FAF0 , D_8011FAF4 , D_8011FAF8 ) ;
-drawMenuText ( & D_800E20C0 , spA4->font , 0x27 , 0xEA , spA4->name[0] , 0xFF , 0 , 0 , 0xFF ) ;
-drawMenuText ( & D_800E20C0 , spA4->font , 0x7B , 0xEA , spA4->name[1] , 0 , 0xFF , 0 , 0xFF ) ;
-drawMenuText ( & D_800E20C0 , spA4->font , 0xCF , 0xEA , spA4->name[2] , 0 , 0 , 0xFF , 0xFF ) ;
+beginDisplayListBatch ( & gDisplayListHead ) ;
+func_80057460 ( & gDisplayListHead , D_8011FAE0 , D_8011FAFC , D_8011FAE4 , D_8011FAE8 , D_8011FAEC , D_8011FAF0 , D_8011FAF4 , D_8011FAF8 ) ;
+drawMenuText ( & gDisplayListHead , spA4->font , 0x27 , 0xEA , spA4->name[0] , 0xFF , 0 , 0 , 0xFF ) ;
+drawMenuText ( & gDisplayListHead , spA4->font , 0x7B , 0xEA , spA4->name[1] , 0 , 0xFF , 0 , 0xFF ) ;
+drawMenuText ( & gDisplayListHead , spA4->font , 0xCF , 0xEA , spA4->name[2] , 0 , 0 , 0xFF , 0xFF ) ;
 if ( spA4->mode == 1 ) {
-func_80071480 ( spA4->limit - spA4->elapsed , spA4->font , 0xD8 , 0x10A , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+drawFormattedTimeRightAligned ( spA4->limit - spA4->elapsed , spA4->font , 0xD8 , 0x10A , 0xFF , 0xFF , 0xFF , 0xFF ) ;
 }
 if ( spA4->mode == 2 ) {
 sprintf ( sp58 , "%d" , spA4->lines ) ;
-drawMenuText ( & D_800E20C0 , spA4->font , 0xBC , 0x109 , sp58 , 0xFF , 0xFF , 0xFF , 0xFF ) ;
-func_80071480 ( spA4->elapsed , spA4->font , 0xD9 , 0x116 , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+drawMenuText ( & gDisplayListHead , spA4->font , 0xBC , 0x109 , sp58 , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+drawFormattedTimeRightAligned ( spA4->elapsed , spA4->font , 0xD9 , 0x116 , 0xFF , 0xFF , 0xFF , 0xFF ) ;
 }
-finishDisplayListBatch ( & D_800E20C0 ) ;
-sp54 = D_800E20C0++ ; sp54->w0 = 0xE7000000 ; sp54->w1 = 0 ;
+finishDisplayListBatch ( & gDisplayListHead ) ;
+sp54 = gDisplayListHead++ ; sp54->w0 = 0xE7000000 ; sp54->w1 = 0 ;
 }
 if ( D_800CFED4 == 4 ) {
-beginDisplayListBatch ( & D_800E20C0 ) ;
-func_80057460 ( & D_800E20C0 , D_8011FAE0 , D_8011FAFC , D_8011FAE4 , D_8011FAE8 , D_8011FAEC , D_8011FAF0 , D_8011FAF4 , D_8011FAF8 ) ;
-drawMenuText ( & D_800E20C0 , spA4->font , 0x27 , 0xEA , spA4->name[0] , 0xFF , 0 , 0 , 0xFF ) ;
-drawMenuText ( & D_800E20C0 , spA4->font , 0x7B , 0xEA , spA4->name[1] , 0 , 0xFF , 0 , 0xFF ) ;
-drawMenuText ( & D_800E20C0 , spA4->font , 0xCF , 0xEA , spA4->name[2] , 0 , 0 , 0xFF , 0xFF ) ;
-drawMenuText ( & D_800E20C0 , spA4->font , 0x124 , 0xEA , spA4->name[3] , 0xFF , 0xFF , 0 , 0xFF ) ;
+beginDisplayListBatch ( & gDisplayListHead ) ;
+func_80057460 ( & gDisplayListHead , D_8011FAE0 , D_8011FAFC , D_8011FAE4 , D_8011FAE8 , D_8011FAEC , D_8011FAF0 , D_8011FAF4 , D_8011FAF8 ) ;
+drawMenuText ( & gDisplayListHead , spA4->font , 0x27 , 0xEA , spA4->name[0] , 0xFF , 0 , 0 , 0xFF ) ;
+drawMenuText ( & gDisplayListHead , spA4->font , 0x7B , 0xEA , spA4->name[1] , 0 , 0xFF , 0 , 0xFF ) ;
+drawMenuText ( & gDisplayListHead , spA4->font , 0xCF , 0xEA , spA4->name[2] , 0 , 0 , 0xFF , 0xFF ) ;
+drawMenuText ( & gDisplayListHead , spA4->font , 0x124 , 0xEA , spA4->name[3] , 0xFF , 0xFF , 0 , 0xFF ) ;
 if ( spA4->mode == 1 ) {
-func_80071480 ( spA4->limit - spA4->elapsed , spA4->font , 0xD8 , 0x10A , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+drawFormattedTimeRightAligned ( spA4->limit - spA4->elapsed , spA4->font , 0xD8 , 0x10A , 0xFF , 0xFF , 0xFF , 0xFF ) ;
 }
 if ( spA4->mode == 2 ) {
 sprintf ( sp40 , "%d" , spA4->lines ) ;
-drawMenuText ( & D_800E20C0 , spA4->font , 0xBC , 0x109 , sp40 , 0xFF , 0xFF , 0xFF , 0xFF ) ;
-func_80071480 ( spA4->elapsed , spA4->font , 0xD9 , 0x116 , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+drawMenuText ( & gDisplayListHead , spA4->font , 0xBC , 0x109 , sp40 , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+drawFormattedTimeRightAligned ( spA4->elapsed , spA4->font , 0xD9 , 0x116 , 0xFF , 0xFF , 0xFF , 0xFF ) ;
 }
-finishDisplayListBatch ( & D_800E20C0 ) ;
-sp3C = D_800E20C0++ ; sp3C->w0 = 0xE7000000 ; sp3C->w1 = 0 ;
+finishDisplayListBatch ( & gDisplayListHead ) ;
+sp3C = gDisplayListHead++ ; sp3C->w0 = 0xE7000000 ; sp3C->w1 = 0 ;
 }
 if ( D_800CFEE8 == 0xC ) {
 if ( D_800D04B8 < 0x14 ) {
-beginDisplayListBatch ( & D_800E20C0 ) ;
-drawMenuText ( & D_800E20C0 , spA4->font , 0x109 , 0x6E , "PRESS START" , 0xFF , 0xFF , 0xFF , 0xFF ) ;
-finishDisplayListBatch ( & D_800E20C0 ) ;
+beginDisplayListBatch ( & gDisplayListHead ) ;
+drawMenuText ( & gDisplayListHead , spA4->font , 0x109 , 0x6E , "PRESS START" , 0xFF , 0xFF , 0xFF , 0xFF ) ;
+finishDisplayListBatch ( & gDisplayListHead ) ;
 }
 D_800D04B8 = ( getGameUpdateDelta ( ) + D_800D04B8 ) % 30 ;
 }

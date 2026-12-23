@@ -7,7 +7,7 @@ extern s32 D_800CFD50;
 extern s32 D_800E1F80;
 extern s32 D_800E1F84;
 extern u16 D_800E20B0;
-extern u8 *D_800E20C0;
+extern u8 *gDisplayListHead;
 extern char D_801290D0[];
 extern s32 D_801291DC;
 extern char D_8038AD00[];
@@ -20,20 +20,20 @@ void func_80047064(void)
   if (temp_s0 != NULL)
   {
     func_800A0228(D_801290D0);
-    beginDisplayListBatch(&D_800E20C0);
-    sp40 = D_800E20C0;
-    D_800E20C0 += 8;
+    beginDisplayListBatch(&gDisplayListHead);
+    sp40 = gDisplayListHead;
+    gDisplayListHead += 8;
     *((s32 *) (((char *) sp40) + 0)) = 0xE7000000;
     *((s32 *) (((char *) sp40) + 4)) = 0;
-    sp3C = D_800E20C0;
-    D_800E20C0 += 8;
+    sp3C = gDisplayListHead;
+    gDisplayListHead += 8;
     *((s32 *) (((char *) sp3C) + 0)) = (s32) (((D_800CFD50 - 1) & 0xFFF) | 0xFF100000);
     *((s32 *) (((char *) sp3C) + 4)) = (s32) (D_801291DC + 0x80000000);
-    func_80057460(&D_800E20C0, D_800E1F80, D_800E1F84, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
-    sp38 = D_800E20C0;
-    D_800E20C0 += 8;
+    func_80057460(&gDisplayListHead, D_800E1F80, D_800E1F84, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
+    sp38 = gDisplayListHead;
+    gDisplayListHead += 8;
     *((s32 *) (((char *) sp38) + 0)) = (s32) (((D_800CFD50 - 1) & 0xFFF) | 0xFF100000);
     *((s32 **) (((char *) sp38) + 4)) = (void *) ((D_800E20B0 * 0x3A980) + 0x80000000 + D_8038AD00);
-    finishDisplayListBatch(&D_800E20C0);
+    finishDisplayListBatch(&gDisplayListHead);
   }
 }

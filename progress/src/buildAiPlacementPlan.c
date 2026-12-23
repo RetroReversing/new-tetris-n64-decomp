@@ -17,7 +17,7 @@ s32 func_80040500(u8, u8);
 void func_80040F9C(u8, u8, s8);
 s32 func_800412E0(u8 *);
 s32 placePieceOnBoard(u8, u8, u8, u8);
-void func_80067DD8(u8);
+void initializePieceVisuals(u8);
 extern Ai *D_800C5E04;
 extern Board *D_800E1F30;
 extern s32 *D_800E1F40;
@@ -69,9 +69,9 @@ void buildAiPlacementPlan(void) {
     nextPiece = D_8011F230->p[D_8011F230->who].next;
     useAlternatePiece = 0;
     func_8003E038(0, D_800E1F53);
-    func_80067DD8(nextPiece);
+    initializePieceVisuals(nextPiece);
     func_8003E038(1, D_800E1F53);
-    func_80067DD8(currentPiece);
+    initializePieceVisuals(currentPiece);
     if ((D_800C5E04->flags & 8) && (forceFallback == 0)) {
         useAlternatePiece = func_80040500(0, D_800E1F53);
         candidateScore = 0;
@@ -80,17 +80,17 @@ void buildAiPlacementPlan(void) {
             candidateScore = ((Move *) *D_800E1F40)[candidateIndex].score;
         }
         if ((candidateScore != 0x7FFF) && (currentPiece != nextPiece)) {
-            func_80067DD8(nextPiece);
+            initializePieceVisuals(nextPiece);
             if (func_80040500(1, D_800E1F53) != 0) {
                 if (candidateScore < ((Move *) *D_800E1F40)[candidateIndex].score) {
                     func_800427B8(candidateIndex, &alternatePlacement);
                     swapPiece = 1;
                     useAlternatePiece = 1;
                 } else {
-                    func_80067DD8(currentPiece);
+                    initializePieceVisuals(currentPiece);
                 }
             } else {
-                func_80067DD8(currentPiece);
+                initializePieceVisuals(currentPiece);
             }
         }
     }
@@ -99,13 +99,13 @@ void buildAiPlacementPlan(void) {
         func_800427B8(fallbackMode, &fallbackPlacement);
         candidateScore = ((Move *) *D_800E1F40)[fallbackMode].score;
         if (currentPiece != nextPiece) {
-            func_80067DD8(nextPiece);
+            initializePieceVisuals(nextPiece);
             func_80040F9C(forceFallback, 1, D_800E1F55);
             if (candidateScore < ((Move *) *D_800E1F40)[fallbackMode].score) {
                 func_800427B8(fallbackMode, &fallbackPlacement);
                 swapPiece = 1;
             } else {
-                func_80067DD8(currentPiece);
+                initializePieceVisuals(currentPiece);
             }
         }
     }
@@ -141,7 +141,7 @@ void buildAiPlacementPlan(void) {
     D_8011FB70->y = candidateIndex;
     D_8011FB70->rot = candidateScore;
     if (swapPiece != 0) {
-        func_80067DD8(currentPiece);
+        initializePieceVisuals(currentPiece);
         plannedPath->n++;
         plannedPath->e[plannedPath->n].op = 5;
         plannedPath->e[plannedPath->n].x = currentPiece;

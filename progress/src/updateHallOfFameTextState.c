@@ -21,7 +21,7 @@ extern void func_800A3BF8(s32, f32, f32, f32);
 extern void func_800A4698(void *);
 extern void func_800A46C0(char *, int);
 extern s32 func_800A724C(s32, s32);
-extern u8 *D_800E20C0;
+extern u8 *gDisplayListHead;
 
 /**
  * Updates a hall of fame text object’s reveal and transform state, then emits the display-list
@@ -64,31 +64,31 @@ void updateHallOfFameTextState(void *textObject) {
     if (M2C_FIELD(textObject, u8 *, 0x20) & 8) {
         func_800A3B00(M2C_FIELD(textObject, s8 **, 0), M2C_FIELD(textObject, f32 *, 8), M2C_FIELD(textObject, f32 *, 0xC), M2C_FIELD(textObject, f32 *, 0x10));
     }
-    sp38 = D_800E20C0;
-    D_800E20C0 += 8;
+    sp38 = gDisplayListHead;
+    gDisplayListHead += 8;
     M2C_FIELD(sp38, s32 *, 0) = 0xE7000000;
     M2C_FIELD(sp38, s32 *, 4) = 0;
-    sp34 = D_800E20C0;
-    D_800E20C0 += 8;
+    sp34 = gDisplayListHead;
+    gDisplayListHead += 8;
     M2C_FIELD(sp34, s32 *, 0) = 0xED000000;
     M2C_FIELD(sp34, s32 *, 4) = 0x63C4AC;
-    sp30 = D_800E20C0;
-    D_800E20C0 += 8;
+    sp30 = gDisplayListHead;
+    gDisplayListHead += 8;
     M2C_FIELD(sp30, s32 *, 0) = 0xDB040004;
     M2C_FIELD(sp30, s32 *, 4) = 1;
-    sp2C = D_800E20C0;
-    D_800E20C0 += 8;
+    sp2C = gDisplayListHead;
+    gDisplayListHead += 8;
     M2C_FIELD(sp2C, s32 *, 0) = 0xDB04000C;
     M2C_FIELD(sp2C, s32 *, 4) = 1;
-    sp28 = D_800E20C0;
-    D_800E20C0 += 8;
+    sp28 = gDisplayListHead;
+    gDisplayListHead += 8;
     M2C_FIELD(sp28, s32 *, 0) = 0xDB040014;
     M2C_FIELD(sp28, s32 *, 4) = 0xFFFF;
-    sp24 = D_800E20C0;
-    D_800E20C0 += 8;
+    sp24 = gDisplayListHead;
+    gDisplayListHead += 8;
     M2C_FIELD(sp24, s32 *, 0) = 0xDB04001C;
     M2C_FIELD(sp24, s32 *, 4) = 0xFFFF;
-    D_800E20C0 = (u8 *) func_800A724C((s32) D_800E20C0, (s32) M2C_FIELD(textObject, s8 **, 0));
+    gDisplayListHead = (u8 *) func_800A724C((s32) gDisplayListHead, (s32) M2C_FIELD(textObject, s8 **, 0));
     if (M2C_FIELD(textObject, s32 *, 0x2C) != 0) {
         if (M2C_FIELD(textObject, u8 *, 0x20) & 4) {
             M2C_FIELD(textObject, u8 *, 0x20) = (u8) (M2C_FIELD(textObject, u8 *, 0x20) & ~1);

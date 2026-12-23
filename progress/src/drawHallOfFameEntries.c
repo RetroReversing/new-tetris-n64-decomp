@@ -25,7 +25,7 @@ extern u8 D_800E1F95;
 extern u8 D_800E1F96;
 extern u8 D_800E1F97;
 extern u8 D_800E1F98;
-extern u8 D_800E20C0[];
+extern u8 gDisplayListHead[];
 
 /**
  * Draws the visible Hall of Fame entries and advances the scrolling position as frames pass.
@@ -48,7 +48,7 @@ void drawHallOfFameEntries(void *entryLayout) {
         drawHallOfFameCategory(entryLayout, entryIndex, rowY, D_800E1F92, rowHeight - 1);
     } else {
         sprintf(&sp54, D_800DB6F8, D_800CFD18[D_800E1F96][entryIndex]);
-        func_80077EE0(&D_800E20C0, entryLayout, D_800E1F94, rowY, &sp54, 0xFF, 0xFF, 0xFF, 0xFF, D_800E1F92, rowHeight - 1);
+        func_80077EE0(&gDisplayListHead, entryLayout, D_800E1F94, rowY, &sp54, 0xFF, 0xFF, 0xFF, 0xFF, D_800E1F92, rowHeight - 1);
     }
     rowY = rowY + (rowHeight - D_800E1F92);
     entryIndex = entryIndex + 1;
@@ -62,7 +62,7 @@ void drawHallOfFameEntries(void *entryLayout) {
                 drawHallOfFameCategory(entryLayout, entryIndex, rowY, 0, rowHeight - 1);
             } else {
                 sprintf(&sp54, D_800DB6FC, D_800CFD18[D_800E1F96][entryIndex]);
-                drawMenuText(&D_800E20C0, entryLayout, D_800E1F94, rowY, &sp54, 0xFF, 0xFF, 0xFF, 0xFF);
+                drawMenuText(&gDisplayListHead, entryLayout, D_800E1F94, rowY, &sp54, 0xFF, 0xFF, 0xFF, 0xFF);
             }
             rowY = rowY + rowHeight;
             entryIndex = entryIndex + 1;
@@ -76,7 +76,7 @@ void drawHallOfFameEntries(void *entryLayout) {
         drawHallOfFameCategory(entryLayout, entryIndex, rowY, 0, D_800E1F92);
     } else {
         sprintf(&sp54, D_800DB700, D_800CFD18[D_800E1F96][entryIndex]);
-        func_80077EE0(&D_800E20C0, entryLayout, D_800E1F94, rowY, &sp54, 0xFF, 0xFF, 0xFF, 0xFF, 0, D_800E1F92);
+        func_80077EE0(&gDisplayListHead, entryLayout, D_800E1F94, rowY, &sp54, 0xFF, 0xFF, 0xFF, 0xFF, 0, D_800E1F92);
     }
     frameAdvance = getGameUpdateDelta();
     D_800E1F93 = D_800E1F93 + frameAdvance;

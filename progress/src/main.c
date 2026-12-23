@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80061134(M2C_UNK, M2C_UNK);
-M2C_UNK func_800B6B30();
+M2C_UNK initializeN64Hardware();
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK);
 M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, s32, void *, s32);
 M2C_UNK osSetEventMesg(M2C_UNK, M2C_UNK *, M2C_UNK);
@@ -28,7 +28,7 @@ extern M2C_UNK D_80110558;
 extern M2C_UNK initializeGameThreads;
 
 void main(s32 arg0) {
-    func_800B6B30();
+    initializeN64Hardware();
     osCreateMesgQueue(&D_80110558, &D_80110458, 0x40);
     osSetEventMesg(0xE, &D_80110558, 0x309);
     func_80061134(0x190, 0x12C);

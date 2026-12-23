@@ -6,7 +6,7 @@ void func_8006F300(s32);
 void func_8006F7F0(s32);
 void func_8006FC8C(u8, u8);
 M2C_UNK emitTexturedQuadDisplayList(void *, void *);
-extern u8 *D_800E20C0;
+extern u8 *gDisplayListHead;
 extern M2C_UNK D_8011FC18;
 extern M2C_UNK (*D_8011FC4C)(s32);
 extern u8 D_8011FC52;
@@ -68,7 +68,7 @@ void emitSpriteDisplayList(u8 *sprite, s16 *displayMode) {
             func_8006FC8C(2U, 1U);
         }
 
-        dl = D_800E20C0;
+        dl = gDisplayListHead;
         sp68 = dl;
         *(s32 *)sp68 = 0xFA000000;
         dl += 8;
@@ -130,6 +130,6 @@ void emitSpriteDisplayList(u8 *sprite, s16 *displayMode) {
             *(s32 *)(sp3C + 4) = 0x20604;
             break;
         }
-        D_800E20C0 = dl;
+        gDisplayListHead = dl;
     }
 }

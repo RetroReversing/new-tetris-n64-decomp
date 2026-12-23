@@ -32,7 +32,7 @@ extern char D_800DB4E0[];
 extern s32 D_800E1F60;
 extern s32 D_800E1F64;
 extern u8 D_800E1F6E;
-extern char D_800E20C0[];
+extern char gDisplayListHead[];
 
 void func_80044748(void) {
     register u8 *temp_s0;
@@ -109,23 +109,23 @@ void func_80044748(void) {
     } else {
         sprintf(&sp58, D_800DB4C0, temp_v0);
     }
-    beginDisplayListBatch(D_800E20C0);
+    beginDisplayListBatch(gDisplayListHead);
     var_s1 = (0xC8 - (getMenuTextWidth(temp_s0 + 0xC, &sp58) / 2)) & 0xFFFF;
-    drawMenuText(D_800E20C0, temp_s0 + 0xC, var_s1, 0xFA, &sp58, 0xFF, 0xFF, 0xFF, (s32) D_800E1F6E);
+    drawMenuText(gDisplayListHead, temp_s0 + 0xC, var_s1, 0xFA, &sp58, 0xFF, 0xFF, 0xFF, (s32) D_800E1F6E);
     if (M2C_FIELD(temp_s0, u8 *, 0) == 0) {
         temp_s7 = ((M2C_FIELD(temp_s0, s16 *, 0xF8) * 4) + (temp_s6 = M2C_FIELD(temp_s0, u16 *, 0x80))) & 0xFFFF;
         var_s1 = 0x82;
         sprintf(&sp58, D_800DB4D0);
-        drawMenuText(D_800E20C0, temp_s0 + 0xC, var_s1, 0x10A, &sp58, 0x7F, 0x7F, 0xFF, 0xFF);
+        drawMenuText(gDisplayListHead, temp_s0 + 0xC, var_s1, 0x10A, &sp58, 0x7F, 0x7F, 0xFF, 0xFF);
         var_s1 = (var_s1 + temp_s6) & 0xFFFF;
         sprintf(&sp58, D_800DB4D4);
-        drawMenuText(D_800E20C0, temp_s0 + 0x84, var_s1, 0x10A, &sp58, 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(gDisplayListHead, temp_s0 + 0x84, var_s1, 0x10A, &sp58, 0xFF, 0xFF, 0xFF, 0xFF);
         var_s1 = (var_s1 + temp_s7) & 0xFFFF;
         sprintf(&sp58, D_800DB4DC);
-        drawMenuText(D_800E20C0, temp_s0 + 0xC, var_s1, 0x10A, &sp58, 0x7F, 0xFF, 0x7F, 0xFF);
+        drawMenuText(gDisplayListHead, temp_s0 + 0xC, var_s1, 0x10A, &sp58, 0x7F, 0xFF, 0x7F, 0xFF);
         var_s1 = (var_s1 + temp_s6) & 0xFFFF;
         sprintf(&sp58, D_800DB4E0);
-        drawMenuText(D_800E20C0, temp_s0 + 0x84, var_s1, 0x10A, &sp58, 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(gDisplayListHead, temp_s0 + 0x84, var_s1, 0x10A, &sp58, 0xFF, 0xFF, 0xFF, 0xFF);
     }
-    finishDisplayListBatch(D_800E20C0);
+    finishDisplayListBatch(gDisplayListHead);
 }

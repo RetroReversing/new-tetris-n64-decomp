@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-M2C_UNK func_800661D4(void *, void *);
+M2C_UNK updatePieceSwapAnimation(void *, void *);
 M2C_UNK func_800676AC(void *);
 M2C_UNK func_80072508(u8);
 M2C_UNK func_8007257C(u8);
@@ -45,7 +45,7 @@ void updateGameplayPlayerInput(void) {
     playerIndex = D_8011EF21;
     if (M2C_FIELD(playerRuntime, u8 *, 0) == 1) {
         if (M2C_FIELD(controllerInput, s32 *, 0x8C) & 0x20) {
-            func_800661D4(playerInput + 0x51F0, playerRuntime);
+            updatePieceSwapAnimation(playerInput + 0x51F0, playerRuntime);
             func_8008A5C8(&D_801235B0, &D_800D3A90, 1);
         }
         if (M2C_FIELD(controllerInput, s32 *, 0x84) & 0x200) {

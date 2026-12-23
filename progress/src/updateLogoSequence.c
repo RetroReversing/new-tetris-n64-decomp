@@ -9,8 +9,8 @@ s32 func_800746C0(s32 *, s32, s32);
 s32 func_80074888(s32 *, s32);
 s32 func_8007E03C(s32);
 s32 func_8007E328(s32);
-s32 func_8007E750();
-s32 func_8007EA2C();
+s32 updateLogoFade();
+s32 updateLogoFadeOut();
 extern s32 D_273A00;
 extern s8 D_800CFD48;
 extern s8 D_800CFEE8;
@@ -18,7 +18,7 @@ extern s32 D_800D32C0;
 extern s32 D_800D32C4;
 extern u32 D_800D32C8;
 extern s32 D_800D32CC;
-extern void *D_800E20C0;
+extern void *gDisplayListHead;
 extern s32 D_8011EF30;
 extern s32 D_80120210;
 extern s32 D_80120214;
@@ -32,9 +32,9 @@ void updateLogoSequence(void)
   s32 unusedTemp;
   if (((D_800D32C8 == 1) || (D_800D32C8 == 2)) || (D_800D32C8 == 3))
   {
-    beginDisplayListBatch(&D_800E20C0);
-    func_80057460(&D_800E20C0, D_80120210, D_80120214, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
-    finishDisplayListBatch(&D_800E20C0);
+    beginDisplayListBatch(&gDisplayListHead);
+    func_80057460(&gDisplayListHead, D_80120210, D_80120214, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
+    finishDisplayListBatch(&gDisplayListHead);
   }
   switch (D_800D32C8)
   {
@@ -52,7 +52,7 @@ void updateLogoSequence(void)
       break;
 
     case 1:
-      if (func_8007EA2C() == 1)
+      if (updateLogoFadeOut() == 1)
       {
         D_800D32C8 = 2;
         D_80120218 = 0x12C;
@@ -69,7 +69,7 @@ void updateLogoSequence(void)
       break;
 
     case 3:
-      if (func_8007E750() == 1)
+      if (updateLogoFade() == 1)
       {
         func_8004A34C();
         func_8007E328(D_80120214);
@@ -78,7 +78,7 @@ void updateLogoSequence(void)
         if (D_800D32CC == 1)
         {
           D_800D32C8 = 4;
-          func_8007E750();
+          updateLogoFade();
         }
         else
         {

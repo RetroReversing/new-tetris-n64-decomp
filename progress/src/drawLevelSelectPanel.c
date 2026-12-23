@@ -17,7 +17,7 @@ extern char *D_800CF844[];
 extern Panel *D_800CFB5C;
 extern s32 D_800E1F80;
 extern s32 D_800E1F84;
-extern char D_800E20C0[];
+extern char gDisplayListHead[];
 
 /**
  * Draws the level selection panel background, level count, selected level label, and button prompts.
@@ -37,8 +37,8 @@ void drawLevelSelectPanel(void) {
     s32 tw;
 
     if (panel != NULL) {
-        beginDisplayListBatch(D_800E20C0);
-        func_80057460(D_800E20C0, D_800E1F80, D_800E1F84, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
+        beginDisplayListBatch(gDisplayListHead);
+        func_80057460(gDisplayListHead, D_800E1F80, D_800E1F84, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
         func_80057338(&panel->back);
         if ((panel->row != D_800CF838) || (getHallOfFamePage(D_800CF830) != panel->row)) {
             level = func_8004624C(panel->row);
@@ -61,24 +61,24 @@ void drawLevelSelectPanel(void) {
         sprintf(text, "%d", count);
         x = 0x46 - getMenuTextWidth(&panel->font[0], text) / 2;
         y = 0xB4;
-        drawMenuText(D_800E20C0, &panel->font[0], x, y, text, 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(gDisplayListHead, &panel->font[0], x, y, text, 0xFF, 0xFF, 0xFF, 0xFF);
         if (panel->buttons != 0) {
             func_80057338(&panel->icon[0]);
             func_80057338(&panel->icon[1]);
         }
         sprintf(text, "%s", D_800CF844[panel->row]);
         x = 0xC8 - getMenuTextWidth(&panel->font[0], text) / 2;
-        drawMenuText(D_800E20C0, &panel->font[0], x, 0x50, text, 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(gDisplayListHead, &panel->font[0], x, 0x50, text, 0xFF, 0xFF, 0xFF, 0xFF);
         w = panel->font[0].width;
         x = 0x82;
         y = 0x10E;
         if (panel->buttons != 0) {
             sprintf(text, "A");
-            drawMenuText(D_800E20C0, &panel->font[0], x, y, text, 0x7F, 0x7F, 0xFF, 0xFF);
+            drawMenuText(gDisplayListHead, &panel->font[0], x, y, text, 0x7F, 0x7F, 0xFF, 0xFF);
             x += w;
             y += 1;
             sprintf(text, "ACCEPT");
-            drawMenuText(D_800E20C0, &panel->font[1], x, y, text, 0xFF, 0xFF, 0xFF, 0xFF);
+            drawMenuText(gDisplayListHead, &panel->font[1], x, y, text, 0xFF, 0xFF, 0xFF, 0xFF);
             tw = getMenuTextWidth(&panel->font[1], text);
             x += w + tw;
             y -= 1;
@@ -88,11 +88,11 @@ void drawLevelSelectPanel(void) {
             x += w * 2 + tw;
         }
         sprintf(text, "B");
-        drawMenuText(D_800E20C0, &panel->font[0], x, y, text, 0x7F, 0xFF, 0x7F, 0xFF);
+        drawMenuText(gDisplayListHead, &panel->font[0], x, y, text, 0x7F, 0xFF, 0x7F, 0xFF);
         x += w;
             y += 1;
         sprintf(text, "BACK");
-        drawMenuText(D_800E20C0, &panel->font[1], x, y, text, 0xFF, 0xFF, 0xFF, 0xFF);
-        finishDisplayListBatch(D_800E20C0);
+        drawMenuText(gDisplayListHead, &panel->font[1], x, y, text, 0xFF, 0xFF, 0xFF, 0xFF);
+        finishDisplayListBatch(gDisplayListHead);
     }
 }

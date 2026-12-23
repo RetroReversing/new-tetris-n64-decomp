@@ -55,7 +55,7 @@ void func_8007E328(void *); /* matched callee */
 M2C_UNK bzero(void *, M2C_UNK);                     /* extern */
 M2C_UNK func_80052570();                            /* extern */
 M2C_UNK func_80057460(Gfx **, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
-M2C_UNK func_80071480(s32, s32 *, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK drawFormattedTimeRightAligned(s32, s32 *, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK drawMenuText(Gfx **, s32 *, s32, s32, void *, s32, s32, s32, s32); /* extern */
 M2C_UNK writeSaveRecord(void *, void *, M2C_UNK);        /* extern */
 M2C_UNK func_8009035C(M2C_UNK *, M2C_UNK *);        /* extern */
@@ -100,7 +100,7 @@ extern u8 D_800DD0A0[], D_800DD0B4[], D_800DD0B8[], D_800DD0DC[];
 extern u8 D_800DD104[], D_800DD10C[], D_800DD114[], D_800DD118[], D_800DD11C[];
 extern u8 D_800DD124[], D_800DD12C[], D_800DD134[], D_800DD138[], D_800DD13C[];
 extern u8 D_800DD144[], D_800DD148[], D_800DD14C[];
-extern Gfx *D_800E20C0;
+extern Gfx *gDisplayListHead;
 extern u8 D_8010DE40;
 extern s8 D_801109F0;
 extern u8 D_80110A00;
@@ -189,9 +189,9 @@ void func_80055744(void) {
             D_800CFD48 = 1;
             return;
         }
-        beginDisplayListBatch(&D_800E20C0);
-        func_80057460(&D_800E20C0, D_801291F4->a[0], D_801291F4->a[1], D_801291F4->a[2], D_801291F4->a[3], D_801291F4->a[4], D_801291F4->a[5], D_801291F4->a[6], D_801291F4->a[7]);
-        finishDisplayListBatch(&D_800E20C0);
+        beginDisplayListBatch(&gDisplayListHead);
+        func_80057460(&gDisplayListHead, D_801291F4->a[0], D_801291F4->a[1], D_801291F4->a[2], D_801291F4->a[3], D_801291F4->a[4], D_801291F4->a[5], D_801291F4->a[6], D_801291F4->a[7]);
+        finishDisplayListBatch(&gDisplayListHead);
         return;
     }
     updateLoadingScene();
@@ -201,7 +201,7 @@ void func_80055744(void) {
         s32 tz = 0x32;
         u32 err;
 
-        beginDisplayListBatch(&D_800E20C0);
+        beginDisplayListBatch(&gDisplayListHead);
         if (D_8011F254 & (1 << D_800D0154)) {
             Note note;
             u8 c = 0x1A;
@@ -261,27 +261,27 @@ void func_80055744(void) {
             case 1:
                 tx = 0x3C;
                 ty = 0x32;
-                func_80057460(&D_800E20C0, D_8011F258, 0, 0x32, 0x28, 0xFF, 0xFF, 0xFF, 0xFF);
+                func_80057460(&gDisplayListHead, D_8011F258, 0, 0x32, 0x28, 0xFF, 0xFF, 0xFF, 0xFF);
                 sprintf(buf, D_800DD0B4, players[D_800D0154].name);
-                drawMenuText(&D_800E20C0, &D_80128FA0, tx, ty, buf, 0xFF, 0xFF, 0xFF, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, buf, 0xFF, 0xFF, 0xFF, 0xFF);
                 ty += 0xF;
-                drawMenuText(&D_800E20C0, &D_80128FA0, tx, ty, D_800DD0B8, 0xFF, 0xFF, 0xFF, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, D_800DD0B8, 0xFF, 0xFF, 0xFF, 0xFF);
                 ty += 0xF;
                 sprintf(buf, D_800DD0DC, D_800D0154 + 1);
-                drawMenuText(&D_800E20C0, &D_80128FA0, tx, ty, buf, 0xFF, 0xFF, 0xFF, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, buf, 0xFF, 0xFF, 0xFF, 0xFF);
                 ty += 0x14;
-                drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, D_800DD104, 0xFF, 0xFF, 0, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, D_800DD104, 0xFF, 0xFF, 0, 0xFF);
                 tx += getMenuTextWidth(&D_80128F28, D_800DD10C);
-                drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, D_800DD114, 0x5A, 0x50, 0xB9, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, D_800DD114, 0x5A, 0x50, 0xB9, 0xFF);
                 tx += getMenuTextWidth(&D_80128F28, D_800DD118);
-                drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, D_800DD11C, 0xFF, 0xFF, 0, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, D_800DD11C, 0xFF, 0xFF, 0, 0xFF);
                 ty += 0x11;
                 tx = 0x3C;
-                drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, D_800DD124, 0xFF, 0xFF, 0, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, D_800DD124, 0xFF, 0xFF, 0, 0xFF);
                 tx += getMenuTextWidth(&D_80128F28, D_800DD12C);
-                drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, D_800DD134, 0x70, 0xC3, 0x74, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, D_800DD134, 0x70, 0xC3, 0x74, 0xFF);
                 tx += getMenuTextWidth(&D_80128F28, D_800DD138);
-                drawMenuText(&D_800E20C0, &D_80128F28, tx, ty, D_800DD13C, 0xFF, 0xFF, 0, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, D_800DD13C, 0xFF, 0xFF, 0, 0xFF);
                 if (D_8011EF54[D_800D0154].held & 0x8000) {
                     D_800D0148 = 0;
                     return;
@@ -295,29 +295,29 @@ void func_80055744(void) {
             case 3:
                 tx = 0x3C;
                 ty = 0x32;
-                func_80057460(&D_800E20C0, D_8011F258, 0, 0x34, 0x29, 0xFF, 0xFF, 0xFF, 0xFF);
+                func_80057460(&gDisplayListHead, D_8011F258, 0, 0x34, 0x29, 0xFF, 0xFF, 0xFF, 0xFF);
                 sprintf(buf, D_800DD148, players[D_800D0154].name);
-                drawMenuText(&D_800E20C0, &D_80128FA0, tx, ty, buf, 0xFF, 0xFF, 0xFF, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, buf, 0xFF, 0xFF, 0xFF, 0xFF);
                 ty += 0xF;
-                drawMenuText(&D_800E20C0, &D_80128FA0, tx, ty, D_800DD14C, 0xFF, 0xFF, 0xFF, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, D_800DD14C, 0xFF, 0xFF, 0xFF, 0xFF);
                 ty += 0xE;
-                drawMenuText(&D_800E20C0, &D_80128FA0, tx, ty, &D_800DD174, 0xFF, 0xFF, 0xFF, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, &D_800DD174, 0xFF, 0xFF, 0xFF, 0xFF);
                 ty += 0xE;
                 sprintf(buf, &D_800DD19C, D_800D0154 + 1);
-                drawMenuText(&D_800E20C0, &D_80128FA0, tx, ty, buf, 0xFF, 0xFF, 0xFF, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, buf, 0xFF, 0xFF, 0xFF, 0xFF);
                 ty += 0x11;
-                drawMenuText(&D_800E20C0, &D_80128FA0, tx, ty, &D_800DD1C4, 0xFF, 0xFF, 0, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, &D_800DD1C4, 0xFF, 0xFF, 0, 0xFF);
                 tx += getMenuTextWidth(&D_80128FA0, &D_800DD1CC);
-                drawMenuText(&D_800E20C0, &D_80128FA0, tx, ty, &D_800DD1D4, 0x5A, 0x50, 0xB9, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, &D_800DD1D4, 0x5A, 0x50, 0xB9, 0xFF);
                 tx += getMenuTextWidth(&D_80128FA0, &D_800DD1D8);
-                drawMenuText(&D_800E20C0, &D_80128FA0, tx, ty, &D_800DD1DC, 0xFF, 0xFF, 0, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, &D_800DD1DC, 0xFF, 0xFF, 0, 0xFF);
                 ty += 0xD;
                 tx = 0x3A;
-                drawMenuText(&D_800E20C0, &D_80128FA0, tx, ty, &D_800DD1EC, 0xFF, 0xFF, 0, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, &D_800DD1EC, 0xFF, 0xFF, 0, 0xFF);
                 tx += getMenuTextWidth(&D_80128FA0, &D_800DD1F4);
-                drawMenuText(&D_800E20C0, &D_80128FA0, tx, ty, &D_800DD1FC, 0x70, 0xC3, 0x74, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, &D_800DD1FC, 0x70, 0xC3, 0x74, 0xFF);
                 tx += getMenuTextWidth(&D_80128FA0, &D_800DD200);
-                drawMenuText(&D_800E20C0, &D_80128FA0, tx, ty, &D_800DD204, 0xFF, 0xFF, 0, 0xFF);
+                drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, &D_800DD204, 0xFF, 0xFF, 0, 0xFF);
                 if (D_8011EF54[D_800D0154].held & 0x8000) {
                     D_800D0148 = 0;
                     return;
@@ -332,11 +332,11 @@ void func_80055744(void) {
         } else {
             D_800D0154++;
         }
-        finishDisplayListBatch(&D_800E20C0);
+        finishDisplayListBatch(&gDisplayListHead);
         return;
     }
-    beginDisplayListBatch(&D_800E20C0);
-    SYNC(D_800E20C0++);
+    beginDisplayListBatch(&gDisplayListHead);
+    SYNC(gDisplayListHead++);
     if (D_800D0144 == 0) {
         Player *p;
         s32 n;
@@ -345,9 +345,9 @@ void func_80055744(void) {
         y = 0x5A;
         for (i = 0; i < g->count; i++, y += 0x19) {
             p = &players[i];
-            SYNC(D_800E20C0++);
-            drawMenuText(&D_800E20C0, &D_80128F28, 0x2E, y + 4, p, 0xFF, 0xFF, 0xFF, 0xFF);
-            SYNC(D_800E20C0++);
+            SYNC(gDisplayListHead++);
+            drawMenuText(&gDisplayListHead, &D_80128F28, 0x2E, y + 4, p, 0xFF, 0xFF, 0xFF, 0xFF);
+            SYNC(gDisplayListHead++);
             if (D_800D0150 > 0x5A) {
                 entry = func_8007AA5C(&D_800D2D98, p);
                 if (entry != NULL) {
@@ -358,24 +358,24 @@ void func_80055744(void) {
             } else {
                 n = func_80078300(p) + 1;
             }
-            SYNC(D_800E20C0++);
+            SYNC(gDisplayListHead++);
             sprintf(buf, &D_800DD210, n);
-            drawMenuText(&D_800E20C0, &D_80128F28, 0xA6 - getMenuTextWidth(&D_80128F28, buf) / 2, y + 4, buf, 0xFF, 0xFF, 0xFF, 0xFF);
+            drawMenuText(&gDisplayListHead, &D_80128F28, 0xA6 - getMenuTextWidth(&D_80128F28, buf) / 2, y + 4, buf, 0xFF, 0xFF, 0xFF, 0xFF);
         }
         if (D_800D0150 > 0x1E) {
             y = 0x5D;
             for (i = 0; i < g->count; i++, y += 0x19) {
                 sprintf(buf, &D_800DD214, g->lines[i]);
-                drawMenuText(&D_800E20C0, &D_80128F28, 0xF0 - getMenuTextWidth(&D_80128F28, buf) / 2, y, buf, 0xFF, 0xFF, 0xFF, 0xFF);
-                func_80071480(g->time[i] * 60, &D_80128F28, 0x14D, y, 0xFF, 0xFF, 0xFF, 0xFF);
-                SYNC(D_800E20C0++);
+                drawMenuText(&gDisplayListHead, &D_80128F28, 0xF0 - getMenuTextWidth(&D_80128F28, buf) / 2, y, buf, 0xFF, 0xFF, 0xFF, 0xFF);
+                drawFormattedTimeRightAligned(g->time[i] * 60, &D_80128F28, 0x14D, y, 0xFF, 0xFF, 0xFF, 0xFF);
+                SYNC(gDisplayListHead++);
             }
         }
         if (D_800D0150 > 0x3C && g->count >= 2) {
             y = 0x5A;
             for (i = 0; i < g->count; i++, y += 0x19) {
                 if (g->won[i] == 1) {
-                    func_80057460(&D_800E20C0, D_8011F240, 0, 0xC, y, 0xFF, 0xFF, 0xFF, 0xFF);
+                    func_80057460(&gDisplayListHead, D_8011F240, 0, 0xC, y, 0xFF, 0xFF, 0xFF, 0xFF);
                 }
             }
         }
@@ -398,7 +398,7 @@ void func_80055744(void) {
                     } else {
                         sprintf(buf, &D_800DD22C, g->rounds);
                     }
-                    drawMenuText(&D_800E20C0, &D_80128F28, 0x3E, 0xC6, buf, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, 0x3E, 0xC6, buf, 0xFF, 0xFF, 0xFF, 0xFF);
                 }
             } else {
                 for (i = 0; i < g->count; i++) {
@@ -409,11 +409,11 @@ void func_80055744(void) {
                         } else {
                             sprintf(buf, &D_800DD254, p, g->rounds);
                         }
-                        drawMenuText(&D_800E20C0, &D_80128F28, 0x3E, 0xC3, buf, 0xFF, 0xFF, 0xFF, 0xFF);
+                        drawMenuText(&gDisplayListHead, &D_80128F28, 0x3E, 0xC3, buf, 0xFF, 0xFF, 0xFF, 0xFF);
                     }
                 }
             }
         }
-        finishDisplayListBatch(&D_800E20C0);
+        finishDisplayListBatch(&gDisplayListHead);
     }
 }

@@ -7,7 +7,7 @@ extern s16 D_800D2E1C;
 extern s8 D_800D3CF0;
 extern u8 D_800D5688;
 extern u8 D_800D57A0;
-extern s32 D_800E20C0;
+extern s32 gDisplayListHead;
 extern u8 D_80110A00[];
 extern s8 D_8011EAED;
 extern u8 D_8011EB45[];
@@ -50,8 +50,8 @@ void func_800A2884(void *arg0) {
         }
         func_800785E0(&D_800D2D80);
         D_800D3CF0 = 1;
-        D_800E20C0 = func_80048934(D_800E20C0, 0);
-        D_800E20C0 = func_80048934(D_800E20C0, 1);
+        gDisplayListHead = func_80048934(gDisplayListHead, 0);
+        gDisplayListHead = func_80048934(gDisplayListHead, 1);
         ((u8 *)arg0)[0x5D] = 0xFE;
         *((u32 **)((u8 *)arg0 + 8)) = (u32 *)&D_800D2D80;
         D_800D2DA3 = 0xF;

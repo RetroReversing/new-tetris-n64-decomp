@@ -32,8 +32,8 @@ s32 func_80074888(M2C_UNK *, M2C_UNK);              /* extern */
 M2C_UNK updateHallOfFameTextState(void **);                     /* extern */
 s32 func_8007E03C(s32);                             /* extern */
 M2C_UNK func_8007E328(s32);                         /* extern */
-s32 func_8007ED00();                                /* extern */
-s32 func_8007EFE4();                                /* extern */
+s32 updateFadeEffect();                                /* extern */
+s32 updateFadeOutEffect();                                /* extern */
 M2C_UNK loadSfxBank(M2C_UNK *);                   /* extern */
 M2C_UNK func_80088C14(M2C_UNK *);                   /* extern */
 M2C_UNK initializeVersusMenu(M2C_UNK);                     /* extern */
@@ -49,7 +49,7 @@ extern s32 D_800D31E0;
 extern s32 D_800D31E4;
 extern M2C_UNK D_800D3988;
 extern M2C_UNK D_800D3B28;
-extern void *D_800E20C0;
+extern void *gDisplayListHead;
 extern M2C_UNK D_8011EF30;
 extern s32 D_80120200;
 extern s32 D_80120204;
@@ -153,7 +153,7 @@ void func_8007F344(void) {
         } else {
             updateHallOfFameTextState(&D_800D31A0);
         }
-        if (func_8007ED00() == 1) {
+        if (updateFadeEffect() == 1) {
             func_8004A34C();
             func_8007F320();
             D_800D31E0 = 1;
@@ -172,14 +172,14 @@ block_41:
         D_800D31E0 = 1;
         D_800D31D8 = 3;
         func_8007F288(20.0f);
-        func_8007EFE4();
+        updateFadeOutEffect();
         return;
     }
     if (D_800D31D8 == 3) {
-        beginDisplayListBatch(&D_800E20C0);
-        func_80057460(&D_800E20C0, D_80120200, D_80120204, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
-        finishDisplayListBatch(&D_800E20C0);
-        if (func_8007EFE4() == 1) {
+        beginDisplayListBatch(&gDisplayListHead);
+        func_80057460(&gDisplayListHead, D_80120200, D_80120204, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
+        finishDisplayListBatch(&gDisplayListHead);
+        if (updateFadeOutEffect() == 1) {
             D_800D31D8 = 4;
             D_800D31E4 = 0;
         }
@@ -197,9 +197,9 @@ block_41:
             D_800D31D8 += 1;
             return;
         }
-        beginDisplayListBatch(&D_800E20C0);
-        func_80057460(&D_800E20C0, D_80120200, D_80120204, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
-        finishDisplayListBatch(&D_800E20C0);
+        beginDisplayListBatch(&gDisplayListHead);
+        func_80057460(&gDisplayListHead, D_80120200, D_80120204, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
+        finishDisplayListBatch(&gDisplayListHead);
         D_800D31E4 += 1;
         goto block_55;
     }

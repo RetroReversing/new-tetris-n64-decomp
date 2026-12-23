@@ -47,7 +47,7 @@ extern f32 D_800CFEC8;
 extern f32 D_800CFECC;
 extern s16 D_800CFED4;
 extern s8 D_800CFEE8;
-extern void *D_800E20C0;
+extern void *gDisplayListHead;
 extern u8 D_8010DE40;
 extern s32 D_80110580;
 extern s32 D_80110584;
@@ -182,20 +182,20 @@ void func_8004AD7C(void) {
         }
     }
 
-    beginDisplayListBatch(&D_800E20C0);
+    beginDisplayListBatch(&gDisplayListHead);
     if ((D_800CFEA8 < 5) && (D_800CFEA8 != 3)) {
-        drawMenuText(&D_800E20C0, &D_80110608, 0x1E, 0x10, "GAME!NOTES!!!!!!!!!!!!PAGES", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110608, 0x1E, 0x10, "GAME!NOTES!!!!!!!!!!!!PAGES", 0xFF, 0xFF, 0, 0xFF);
         sprintf(sp4C, "%3d", func_8003BBB0(&D_8010DE40, 0, D_80110584) >> 8);
         D_801109D8 = 0x1E;
         D_801109DC = 0xFE;
-        drawMenuText(&D_800E20C0, &D_80110590, 0x1E, 0xFE, "FREE PAGES: ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110590, 0x1E, 0xFE, "FREE PAGES: ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110590, "FREE PAGES: ");
-        drawMenuText(&D_800E20C0, &D_80110590, D_801109D8, D_801109DC, sp4C, 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110590, D_801109D8, D_801109DC, sp4C, 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 = 0xC8;
-        drawMenuText(&D_800E20C0, &D_80110590, 0xC8, D_801109DC, "CONTROLLER: ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110590, 0xC8, D_801109DC, "CONTROLLER: ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110590, "CONTROLLER: ");
         sprintf(sp4C, "%1d", D_80110584 + 1);
-        drawMenuText(&D_800E20C0, &D_80110590, D_801109D8, D_801109DC, sp4C, 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110590, D_801109D8, D_801109DC, sp4C, 0xFF, 0xFF, 0, 0xFF);
         D_801109CC = 0;
         D_801109D8 = 0x3C;
         D_801109DC = 0x2A;
@@ -280,15 +280,15 @@ void func_8004AD7C(void) {
                 sprintf(sp5C, "%2d", D_801109D4++);
                 sprintf(sp54, "%3d", D_80110770[D_801109CC].size >> 8);
                 if (D_801109CC == D_800CFEA4) {
-                    drawMenuText(&D_800E20C0, &D_80110590, D_801109D8 - 0x19, D_801109DC, sp5C, (s32) (255.0f * D_800CFEC0), (s32) (255.0f * D_800CFEC8), (s32) (255.0f * D_800CFEB8), (s32) (255.0f * D_800CFEB8));
-                    drawMenuText(&D_800E20C0, &D_80110590, D_801109D8 + 0xF0, D_801109DC, sp54, (s32) (255.0f * D_800CFEC0), (s32) (255.0f * D_800CFEC8), (s32) (255.0f * D_800CFEB8), (s32) (255.0f * D_800CFEB8));
-                    func_80077818(&D_800E20C0, &D_801106F8, D_801109D8, D_801109DC, sp68, (s32) (255.0f * D_800CFEC0), (s32) (255.0f * D_800CFEC8), (s32) (255.0f * D_800CFEB8), (s32) (255.0f * D_800CFEB8));
-                    func_80077818(&D_800E20C0, &D_801106F8, D_801109D8 + 0xB4, D_801109DC, sp60, (s32) (255.0f * D_800CFEC0), (s32) (255.0f * D_800CFEC8), (s32) (255.0f * D_800CFEB8), (s32) (255.0f * D_800CFEB8));
+                    drawMenuText(&gDisplayListHead, &D_80110590, D_801109D8 - 0x19, D_801109DC, sp5C, (s32) (255.0f * D_800CFEC0), (s32) (255.0f * D_800CFEC8), (s32) (255.0f * D_800CFEB8), (s32) (255.0f * D_800CFEB8));
+                    drawMenuText(&gDisplayListHead, &D_80110590, D_801109D8 + 0xF0, D_801109DC, sp54, (s32) (255.0f * D_800CFEC0), (s32) (255.0f * D_800CFEC8), (s32) (255.0f * D_800CFEB8), (s32) (255.0f * D_800CFEB8));
+                    func_80077818(&gDisplayListHead, &D_801106F8, D_801109D8, D_801109DC, sp68, (s32) (255.0f * D_800CFEC0), (s32) (255.0f * D_800CFEC8), (s32) (255.0f * D_800CFEB8), (s32) (255.0f * D_800CFEB8));
+                    func_80077818(&gDisplayListHead, &D_801106F8, D_801109D8 + 0xB4, D_801109DC, sp60, (s32) (255.0f * D_800CFEC0), (s32) (255.0f * D_800CFEC8), (s32) (255.0f * D_800CFEB8), (s32) (255.0f * D_800CFEB8));
                 } else {
-                    drawMenuText(&D_800E20C0, &D_80110590, D_801109D8 - 0x1E, D_801109DC, sp5C, 0xFF, 0xFF, 0xFF, 0xFF);
-                    drawMenuText(&D_800E20C0, &D_80110590, D_801109D8 + 0xF0, D_801109DC, sp54, 0xFF, 0xFF, 0xFF, 0xFF);
-                    func_80077818(&D_800E20C0, &D_801106F8, D_801109D8, D_801109DC, sp68, 0xFF, 0xFF, 0xFF, 0xFF);
-                    func_80077818(&D_800E20C0, &D_801106F8, D_801109D8 + 0xB4, D_801109DC, sp60, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80110590, D_801109D8 - 0x1E, D_801109DC, sp5C, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80110590, D_801109D8 + 0xF0, D_801109DC, sp54, 0xFF, 0xFF, 0xFF, 0xFF);
+                    func_80077818(&gDisplayListHead, &D_801106F8, D_801109D8, D_801109DC, sp68, 0xFF, 0xFF, 0xFF, 0xFF);
+                    func_80077818(&gDisplayListHead, &D_801106F8, D_801109D8 + 0xB4, D_801109DC, sp60, 0xFF, 0xFF, 0xFF, 0xFF);
                 }
                 D_801109DC += 0xD;
             }
@@ -297,15 +297,15 @@ void func_8004AD7C(void) {
     switch (D_800CFEA8) {                           /* switch 1 */
     case 0:                                         /* switch 1 */
         D_801109D8 = 0x1E;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x1E, 0x10C, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x1E, 0x10C, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "PRESS ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, 0x10C, "A ", 0x5A, 0x50, 0xB9, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, 0x10C, "A ", 0x5A, 0x50, 0xB9, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "A ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, 0x10C, "TO DELETE    ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, 0x10C, "TO DELETE    ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "TO DELETE    ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, 0x10C, "B ", 0x70, 0xC3, 0x74, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, 0x10C, "B ", 0x70, 0xC3, 0x74, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "B ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, 0x10C, "TO EXIT ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, 0x10C, "TO EXIT ", 0xFF, 0xFF, 0, 0xFF);
         if (D_8011EF10[D_80110584].held & 0x400) {
             func_8004ACB0();
         }
@@ -321,23 +321,23 @@ void func_8004AD7C(void) {
         break;
     case 1:                                         /* switch 1 */
         D_801109D8 = 0x1E;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x1E, 0x10C, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x1E, 0x10C, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "PRESS ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, 0x10C, "A ", 0x5A, 0x50, 0xB9, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, 0x10C, "A ", 0x5A, 0x50, 0xB9, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "A ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, 0x10C, "TO CONFIRM   ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, 0x10C, "TO CONFIRM   ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "TO CONFIRM   ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, 0x10C, "B ", 0x70, 0xC3, 0x74, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, 0x10C, "B ", 0x70, 0xC3, 0x74, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "B ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, 0x10C, "TO CANCEL ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, 0x10C, "TO CANCEL ", 0xFF, 0xFF, 0, 0xFF);
         D_801109E0 = (D_800CFD50 >> 1) - ((((D_801109C0[0] << 8) | D_801109C0[1]) & 0xFFFF) >> 1);
-        func_80057460(&D_800E20C0, D_801109C0, 0, D_801109E0, 0x46, 0xFF, 0xFF, 0xFF, 0xFF);
+        func_80057460(&gDisplayListHead, D_801109C0, 0, D_801109E0, 0x46, 0xFF, 0xFF, 0xFF, 0xFF);
         D_801109E0 = (D_800CFD50 >> 1) - (getMenuTextWidth(&D_80110680, "WARNING") >> 1);
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109E0, 0x50, "WARNING", 0xFF, 0, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109E0, 0x50, "WARNING", 0xFF, 0, 0, 0xFF);
         D_801109E0 = (D_800CFD50 >> 1) - (getMenuTextWidth(&D_80110680, "YOU ARE ABOUT TO DELETE") >> 1);
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109E0, 0x6E, "YOU ARE ABOUT TO DELETE", 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109E0, 0x6E, "YOU ARE ABOUT TO DELETE", 0xFF, 0xFF, 0xFF, 0xFF);
         D_801109E0 = (D_800CFD50 >> 1) - (getMenuTextWidth(&D_80110680, "THIS FILE PERMANENTLY") >> 1);
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109E0, 0x7D, "THIS FILE PERMANENTLY", 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109E0, 0x7D, "THIS FILE PERMANENTLY", 0xFF, 0xFF, 0xFF, 0xFF);
         if (((D_8011EF10[D_80110584].held) & 0x4000) && !((D_8011EF10[D_80110584].held) & 0x1000)) {
             D_800CFEA8 = 0;
         }
@@ -357,22 +357,22 @@ void func_8004AD7C(void) {
         break;
     case 2:                                         /* switch 1 */
         D_801109D8 = 0x1E;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x1E, 0x10C, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x1E, 0x10C, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "PRESS ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, 0x10C, "A ", 0x5A, 0x50, 0xB9, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, 0x10C, "A ", 0x5A, 0x50, 0xB9, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "A ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, 0x10C, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, 0x10C, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "TO CONTINUE ");
         D_801109E0 = (D_800CFD50 >> 1) - ((((D_801109C0[0] << 8) | D_801109C0[1]) & 0xFFFF) >> 1);
-        func_80057460(&D_800E20C0, D_801109C0, 0, D_801109E0, 0x46, 0xFF, 0xFF, 0xFF, 0xFF);
+        func_80057460(&gDisplayListHead, D_801109C0, 0, D_801109E0, 0x46, 0xFF, 0xFF, 0xFF, 0xFF);
         D_801109E0 = (D_800CFD50 >> 1) - (getMenuTextWidth(&D_80110680, "ERROR") >> 1);
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109E0, 0x50, "ERROR", 0xFF, 0, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109E0, 0x50, "ERROR", 0xFF, 0, 0, 0xFF);
         D_801109E0 = (D_800CFD50 >> 1) - (getMenuTextWidth(&D_80110680, "PLEASE REINSERT THE") >> 1);
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109E0, 0x6E, "PLEASE REINSERT THE", 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109E0, 0x6E, "PLEASE REINSERT THE", 0xFF, 0xFF, 0xFF, 0xFF);
         D_801109E0 = (D_800CFD50 >> 1) - (getMenuTextWidth(&D_80110680, "ORIGINAL CONTROLLER PAK") >> 1);
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109E0, 0x7D, "ORIGINAL CONTROLLER PAK", 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109E0, 0x7D, "ORIGINAL CONTROLLER PAK", 0xFF, 0xFF, 0xFF, 0xFF);
         D_801109E0 = (D_800CFD50 >> 1) - (getMenuTextWidth(&D_80110680, "AND TRY AGAIN") >> 1);
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109E0, 0x8C, "AND TRY AGAIN", 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109E0, 0x8C, "AND TRY AGAIN", 0xFF, 0xFF, 0xFF, 0xFF);
         if (((D_8011EF10[D_80110584].held) & 0x8000) && !((D_8011EF10[D_80110584].held) & 0x1000)) {
             D_800CFEA8 = D_800CFEAC;
         }
@@ -385,7 +385,7 @@ void func_8004AD7C(void) {
             } else {
                 D_800CFEA8 = 0xC;
             }
-            finishDisplayListBatch(&D_800E20C0);
+            finishDisplayListBatch(&gDisplayListHead);
             return;
         }
         if (D_800CFE5C != 0) {
@@ -396,7 +396,7 @@ void func_8004AD7C(void) {
             D_800CFEE8 = 2;
             D_800CFE54 = 5;
         }
-        finishDisplayListBatch(&D_800E20C0);
+        finishDisplayListBatch(&gDisplayListHead);
         func_8004A34C();
         func_800773D0(&D_801106F8);
         func_800773D0(&D_80110680);
@@ -407,53 +407,53 @@ void func_8004AD7C(void) {
         D_800CFEB4 = 1;
         return;
     case 4:                                         /* switch 1 */
-        beginDisplayListBatch(&D_800E20C0);
+        beginDisplayListBatch(&gDisplayListHead);
         D_801109D8 = 0x1E;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x1E, 0x10C, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x1E, 0x10C, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "PRESS ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, 0x10C, "B ", 0x70, 0xC3, 0x74, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, 0x10C, "B ", 0x70, 0xC3, 0x74, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "B ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, 0x10C, "TO EXIT ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, 0x10C, "TO EXIT ", 0xFF, 0xFF, 0, 0xFF);
         if (D_8011EF10[D_80110584].held & 0x4000) {
             D_800CFEA8 = 3;
         }
-        finishDisplayListBatch(&D_800E20C0);
+        finishDisplayListBatch(&gDisplayListHead);
         osWritebackDCacheAll();
         break;
     case 5:                                         /* switch 1 */
         D_801109DC = 0x50;
         D_801109D8 = 0x14;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x1E, 0x50, "ERROR", 0xFF, 0, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x1E, 0x50, "ERROR", 0xFF, 0, 0, 0xFF);
         D_801109DC += 0x1E;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x1E, D_801109DC, "CORRUPTED CONTROLLER PAK", 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x1E, D_801109DC, "CORRUPTED CONTROLLER PAK", 0xFF, 0xFF, 0xFF, 0xFF);
         D_801109DC += 0xF;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x1E, D_801109DC, "IN CONTROLLER:", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x1E, D_801109DC, "IN CONTROLLER:", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "IN CONTROLLER:  ");
         sprintf(sp4C, "%1d", D_80110584 + 1);
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, sp4C, 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, sp4C, 0xFF, 0xFF, 0, 0xFF);
         D_801109DC += 0x14;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x1E, D_801109DC, "WOULD YOU LIKE TO REINITIALIZE", 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x1E, D_801109DC, "WOULD YOU LIKE TO REINITIALIZE", 0xFF, 0xFF, 0xFF, 0xFF);
         D_801109DC += 0xF;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x1E, D_801109DC, "THE CONTROLLER PAK?", 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x1E, D_801109DC, "THE CONTROLLER PAK?", 0xFF, 0xFF, 0xFF, 0xFF);
         D_801109DC += 0xF;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x1E, D_801109DC, "SAVED DATA MAY BE LOST", 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x1E, D_801109DC, "SAVED DATA MAY BE LOST", 0xFF, 0xFF, 0xFF, 0xFF);
         D_801109DC += 0x1E;
         D_801109D8 = 0x1E;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x1E, D_801109DC, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x1E, D_801109DC, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "PRESS ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "A ", 0x5A, 0x50, 0xB9, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "A ", 0x5A, 0x50, 0xB9, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "A ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "TO REPAIR ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "TO REPAIR ", 0xFF, 0xFF, 0, 0xFF);
         D_801109DC += 0xF;
         D_801109D8 = 0x1E;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x1E, D_801109DC, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x1E, D_801109DC, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "PRESS ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "B ", 0x70, 0xC3, 0x74, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "B ", 0x70, 0xC3, 0x74, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "B ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "TO CONTINUE WITHOUT", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "TO CONTINUE WITHOUT", 0xFF, 0xFF, 0, 0xFF);
         D_801109DC += 0xF;
         D_801109D8 = 0x1E;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x1E, D_801109DC, "SAVING TO THE CONTROLLER PAK", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x1E, D_801109DC, "SAVING TO THE CONTROLLER PAK", 0xFF, 0xFF, 0, 0xFF);
         if (((D_8011EF10[D_80110584].held) & 0x8000) && !((D_8011EF10[D_80110584].held) & 0x1000)) {
             D_801109C4 = func_8003BB24(&D_8010DE40, 0, D_80110584);
             if (!(D_801109C4 & 0xF)) {
@@ -492,7 +492,7 @@ void func_8004AD7C(void) {
                 D_800CFEE8 = 2;
                 D_800CFE54 = 5;
             }
-            finishDisplayListBatch(&D_800E20C0);
+            finishDisplayListBatch(&gDisplayListHead);
             func_8004A34C();
             func_800773D0(&D_801106F8);
             func_800773D0(&D_80110680);
@@ -506,10 +506,10 @@ void func_8004AD7C(void) {
         break;
     case 6:                                         /* switch 1 */
         D_801109D8 = 0x1E;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x1E, 0x50, "CONTROLLER PAK SUCCESSFULLY", 0xFF, 0xFF, 0xFF, 0xFF);
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, 0x6E, "REPAIRED ", 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x1E, 0x50, "CONTROLLER PAK SUCCESSFULLY", 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, 0x6E, "REPAIRED ", 0xFF, 0xFF, 0xFF, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "REPAIRED ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, 0x6E, "PRESS START", 0xFF, 0, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, 0x6E, "PRESS START", 0xFF, 0, 0, 0xFF);
         if (D_8011EF10[D_80110584].held & 0x1000) {
             if (D_800CFE5C != 0) {
                 D_800CFE54 = 1;
@@ -519,7 +519,7 @@ void func_8004AD7C(void) {
                 D_800CFEE8 = 2;
                 D_800CFE54 = 5;
             }
-            finishDisplayListBatch(&D_800E20C0);
+            finishDisplayListBatch(&gDisplayListHead);
             func_8004A34C();
             func_800773D0(&D_801106F8);
             func_800773D0(&D_80110680);
@@ -536,32 +536,32 @@ void func_8004AD7C(void) {
     case 7:                                         /* switch 1 */
         D_801109D8 = 0x19;
         D_801109DC = 0x50;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x19, 0x50, "ERROR", 0xFF, 0, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x19, 0x50, "ERROR", 0xFF, 0, 0, 0xFF);
         D_801109DC += 0x14;
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "NO CONTROLLER PAK DETECTED", 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "NO CONTROLLER PAK DETECTED", 0xFF, 0xFF, 0xFF, 0xFF);
         D_801109DC += 0xF;
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "IN CONTROLLER: ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "IN CONTROLLER: ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "IN CONTROLLER: ");
         sprintf(sp4C, "%1d", D_80110584 + 1);
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, sp4C, 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, sp4C, 0xFF, 0xFF, 0, 0xFF);
         D_801109DC += 0x19;
         D_801109D8 = 0x19;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x19, D_801109DC, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x19, D_801109DC, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "PRESS ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "A ", 0x5A, 0x50, 0xB9, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "A ", 0x5A, 0x50, 0xB9, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "A ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "TO TRY AGAIN ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "TO TRY AGAIN ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "TO TRY AGAIN ");
         D_801109DC += 0xF;
         D_801109D8 = 0x19;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x19, D_801109DC, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x19, D_801109DC, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "PRESS ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "B ", 0x70, 0xC3, 0x74, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "B ", 0x70, 0xC3, 0x74, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "B ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "TO CONTINUE WITHOUT", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "TO CONTINUE WITHOUT", 0xFF, 0xFF, 0, 0xFF);
         D_801109DC += 0xF;
         D_801109D8 = 0x19;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x19, D_801109DC, "SAVING TO THE CONTROLLER PAK", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x19, D_801109DC, "SAVING TO THE CONTROLLER PAK", 0xFF, 0xFF, 0, 0xFF);
         if (((D_8011EF10[D_80110584].held) & 0x4000) && !((D_8011EF10[D_80110584].held) & 0x1000)) {
             D_800CFEA8 = 3;
             if (D_800CFE5C != 0) {
@@ -572,7 +572,7 @@ void func_8004AD7C(void) {
                 D_800CFEE8 = 2;
                 D_800CFE54 = 5;
             }
-            finishDisplayListBatch(&D_800E20C0);
+            finishDisplayListBatch(&gDisplayListHead);
             func_8004A34C();
             func_800773D0(&D_801106F8);
             func_800773D0(&D_80110680);
@@ -590,32 +590,32 @@ void func_8004AD7C(void) {
     case 8:                                         /* switch 1 */
         D_801109D8 = 0x19;
         D_801109DC = 0x50;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x19, 0x50, "ERROR", 0xFF, 0, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x19, 0x50, "ERROR", 0xFF, 0, 0, 0xFF);
         D_801109DC += 0x14;
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "NEW CONTROLLER PAK INSERTED", 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "NEW CONTROLLER PAK INSERTED", 0xFF, 0xFF, 0xFF, 0xFF);
         D_801109DC += 0x14;
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "IN CONTROLLER: ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "IN CONTROLLER: ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "IN CONTROLLER: ");
         sprintf(sp4C, "%1d", D_80110584 + 1);
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, sp4C, 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, sp4C, 0xFF, 0xFF, 0, 0xFF);
         D_801109DC += 0x19;
         D_801109D8 = 0x19;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x19, D_801109DC, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x19, D_801109DC, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "PRESS ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "A ", 0x5A, 0x50, 0xB9, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "A ", 0x5A, 0x50, 0xB9, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "A ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "TO TRY AGAIN ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "TO TRY AGAIN ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "TO TRY AGAIN ");
         D_801109DC += 0xF;
         D_801109D8 = 0x19;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x19, D_801109DC, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x19, D_801109DC, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "PRESS ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "B ", 0x70, 0xC3, 0x74, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "B ", 0x70, 0xC3, 0x74, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "B ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "TO CONTINUE WITHOUT", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "TO CONTINUE WITHOUT", 0xFF, 0xFF, 0, 0xFF);
         D_801109DC += 0xF;
         D_801109D8 = 0x19;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x19, D_801109DC, "SAVING TO THE CONTROLLER PAK", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x19, D_801109DC, "SAVING TO THE CONTROLLER PAK", 0xFF, 0xFF, 0, 0xFF);
         if (((D_8011EF10[D_80110584].held) & 0x4000) && !((D_8011EF10[D_80110584].held) & 0x1000)) {
             D_800CFEA8 = 3;
             if (D_800CFE5C != 0) {
@@ -626,7 +626,7 @@ void func_8004AD7C(void) {
                 D_800CFEE8 = 2;
                 D_800CFE54 = 5;
             }
-            finishDisplayListBatch(&D_800E20C0);
+            finishDisplayListBatch(&gDisplayListHead);
             func_8004A34C();
             func_800773D0(&D_801106F8);
             func_800773D0(&D_80110680);
@@ -644,34 +644,34 @@ void func_8004AD7C(void) {
     case 9:                                         /* switch 1 */
         D_801109D8 = 0x19;
         D_801109DC = 0x50;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x19, 0x50, "ERROR", 0xFF, 0, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x19, 0x50, "ERROR", 0xFF, 0, 0, 0xFF);
         D_801109DC += 0x14;
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "CONTROLLER PAK NOT RESPONDING", 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "CONTROLLER PAK NOT RESPONDING", 0xFF, 0xFF, 0xFF, 0xFF);
         D_801109DC += 0x14;
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "PLEASE CHECK ALL CONNECTIONS", 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "PLEASE CHECK ALL CONNECTIONS", 0xFF, 0xFF, 0xFF, 0xFF);
         D_801109DC += 0xF;
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "IN CONTROLLER: ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "IN CONTROLLER: ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "IN CONTROLLER: ");
         sprintf(sp4C, "%1d", D_80110584 + 1);
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, sp4C, 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, sp4C, 0xFF, 0xFF, 0, 0xFF);
         D_801109DC += 0x19;
         D_801109D8 = 0x19;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x19, D_801109DC, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x19, D_801109DC, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "PRESS ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "A ", 0x5A, 0x50, 0xB9, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "A ", 0x5A, 0x50, 0xB9, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "A ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "TO TRY AGAIN ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "TO TRY AGAIN ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "TO TRY AGAIN ");
         D_801109DC += 0xF;
         D_801109D8 = 0x19;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x19, D_801109DC, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x19, D_801109DC, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "PRESS ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "B ", 0x70, 0xC3, 0x74, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "B ", 0x70, 0xC3, 0x74, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "B ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "TO CONTINUE WITHOUT", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "TO CONTINUE WITHOUT", 0xFF, 0xFF, 0, 0xFF);
         D_801109DC += 0xF;
         D_801109D8 = 0x19;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x19, D_801109DC, "SAVING TO THE CONTROLLER PAK", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x19, D_801109DC, "SAVING TO THE CONTROLLER PAK", 0xFF, 0xFF, 0, 0xFF);
         if (((D_8011EF10[D_80110584].held) & 0x4000) && !((D_8011EF10[D_80110584].held) & 0x1000)) {
             D_800CFEA8 = 3;
             if (D_800CFE5C != 0) {
@@ -682,7 +682,7 @@ void func_8004AD7C(void) {
                 D_800CFEE8 = 2;
                 D_800CFE54 = 5;
             }
-            finishDisplayListBatch(&D_800E20C0);
+            finishDisplayListBatch(&gDisplayListHead);
             func_8004A34C();
             func_800773D0(&D_801106F8);
             func_800773D0(&D_80110680);
@@ -700,32 +700,32 @@ void func_8004AD7C(void) {
     case 10:                                        /* switch 1 */
         D_801109D8 = 0x19;
         D_801109DC = 0x50;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x19, 0x50, "ERROR", 0xFF, 0, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x19, 0x50, "ERROR", 0xFF, 0, 0, 0xFF);
         D_801109DC += 0x14;
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "CONTROLLER PAK DAMAGED", 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "CONTROLLER PAK DAMAGED", 0xFF, 0xFF, 0xFF, 0xFF);
         D_801109DC += 0xF;
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "IN CONTROLLER: ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "IN CONTROLLER: ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "IN CONTROLLER: ");
         sprintf(sp4C, "%1d", D_80110584 + 1);
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, sp4C, 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, sp4C, 0xFF, 0xFF, 0, 0xFF);
         D_801109DC += 0x19;
         D_801109D8 = 0x19;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x19, D_801109DC, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x19, D_801109DC, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "PRESS ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "A ", 0x5A, 0x50, 0xB9, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "A ", 0x5A, 0x50, 0xB9, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "A ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "TO TRY AGAIN ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "TO TRY AGAIN ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "TO TRY AGAIN ");
         D_801109DC += 0xF;
         D_801109D8 = 0x19;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x19, D_801109DC, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x19, D_801109DC, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "PRESS ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "B ", 0x70, 0xC3, 0x74, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "B ", 0x70, 0xC3, 0x74, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "B ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "TO CONTINUE WITHOUT", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "TO CONTINUE WITHOUT", 0xFF, 0xFF, 0, 0xFF);
         D_801109DC += 0xF;
         D_801109D8 = 0x19;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x19, D_801109DC, "SAVING TO THE CONTROLLER PAK", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x19, D_801109DC, "SAVING TO THE CONTROLLER PAK", 0xFF, 0xFF, 0, 0xFF);
         if (((D_8011EF10[D_80110584].held) & 0x4000) && !((D_8011EF10[D_80110584].held) & 0x1000)) {
             D_800CFEA8 = 3;
             if (D_800CFE5C != 0) {
@@ -736,7 +736,7 @@ void func_8004AD7C(void) {
                 D_800CFEE8 = 2;
                 D_800CFE54 = 5;
             }
-            finishDisplayListBatch(&D_800E20C0);
+            finishDisplayListBatch(&gDisplayListHead);
             func_8004A34C();
             func_800773D0(&D_801106F8);
             func_800773D0(&D_80110680);
@@ -754,32 +754,32 @@ void func_8004AD7C(void) {
     case 11:                                        /* switch 1 */
         D_801109D8 = 0x19;
         D_801109DC = 0x50;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x19, 0x50, "ERROR", 0xFF, 0, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x19, 0x50, "ERROR", 0xFF, 0, 0, 0xFF);
         D_801109DC += 0x14;
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "THIS IS NOT A CONTROLLER PAK", 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "THIS IS NOT A CONTROLLER PAK", 0xFF, 0xFF, 0xFF, 0xFF);
         D_801109DC += 0xF;
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "IN CONTROLLER: ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "IN CONTROLLER: ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "IN CONTROLLER: ");
         sprintf(sp4C, "%1d", D_80110584 + 1);
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, sp4C, 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, sp4C, 0xFF, 0xFF, 0, 0xFF);
         D_801109DC += 0x19;
         D_801109D8 = 0x19;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x19, D_801109DC, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x19, D_801109DC, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "PRESS ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "A ", 0x5A, 0x50, 0xB9, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "A ", 0x5A, 0x50, 0xB9, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "A ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "TO TRY AGAIN ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "TO TRY AGAIN ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "TO TRY AGAIN ");
         D_801109DC += 0xF;
         D_801109D8 = 0x19;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x19, D_801109DC, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x19, D_801109DC, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "PRESS ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "B ", 0x70, 0xC3, 0x74, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "B ", 0x70, 0xC3, 0x74, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "B ");
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "TO CONTINUE WITHOUT", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "TO CONTINUE WITHOUT", 0xFF, 0xFF, 0, 0xFF);
         D_801109DC += 0xF;
         D_801109D8 = 0x19;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x19, D_801109DC, "SAVING TO THE CONTROLLER PAK", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x19, D_801109DC, "SAVING TO THE CONTROLLER PAK", 0xFF, 0xFF, 0, 0xFF);
         if (((D_8011EF10[D_80110584].held) & 0x4000) && !((D_8011EF10[D_80110584].held) & 0x1000)) {
             D_800CFEA8 = 3;
             if (D_800CFE5C != 0) {
@@ -790,7 +790,7 @@ void func_8004AD7C(void) {
                 D_800CFEE8 = 2;
                 D_800CFE54 = 5;
             }
-            finishDisplayListBatch(&D_800E20C0);
+            finishDisplayListBatch(&gDisplayListHead);
             func_8004A34C();
             func_800773D0(&D_801106F8);
             func_800773D0(&D_80110680);
@@ -808,40 +808,40 @@ void func_8004AD7C(void) {
     case 12:                                        /* switch 1 */
         D_801109DC = 0x50;
         D_801109D8 = 0x1E;
-        drawMenuText(&D_800E20C0, &D_80110680, 0x1E, 0x50, "WARNING", 0xFF, 0, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, 0x1E, 0x50, "WARNING", 0xFF, 0, 0, 0xFF);
         D_801109DC += 0x14;
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "THERE ARE NOT ENOUGH NOTES OR", 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "THERE ARE NOT ENOUGH NOTES OR", 0xFF, 0xFF, 0xFF, 0xFF);
         D_801109DC += 0xF;
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "PAGES REMAINING TO SAVE A NEW", 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "PAGES REMAINING TO SAVE A NEW", 0xFF, 0xFF, 0xFF, 0xFF);
         D_801109DC += 0xF;
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "NAME TO THE CONTROLLER PAK", 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "NAME TO THE CONTROLLER PAK", 0xFF, 0xFF, 0xFF, 0xFF);
         D_801109DC += 0xF;
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, "IN CONTROLLER: ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, "IN CONTROLLER: ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "IN CONTROLLER: ");
         sprintf(sp4C, "%1d", D_80110584 + 1);
-        drawMenuText(&D_800E20C0, &D_80110680, D_801109D8, D_801109DC, sp4C, 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, D_801109DC, sp4C, 0xFF, 0xFF, 0, 0xFF);
         D_801109DC += 0x14;
         D_801109D8 = 0x1E;
-        drawMenuText(&D_800E20C0, &D_80110590, 0x1E, D_801109DC, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110590, 0x1E, D_801109DC, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110590, "PRESS ");
-        drawMenuText(&D_800E20C0, &D_80110590, D_801109D8, D_801109DC, "A ", 0x5A, 0x50, 0xB9, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110590, D_801109D8, D_801109DC, "A ", 0x5A, 0x50, 0xB9, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110590, "A ");
-        drawMenuText(&D_800E20C0, &D_80110590, D_801109D8, D_801109DC, "TO EDIT CONTROLLER PAK DATA", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110590, D_801109D8, D_801109DC, "TO EDIT CONTROLLER PAK DATA", 0xFF, 0xFF, 0, 0xFF);
         D_801109DC += 0xF;
         D_801109D8 = 0x1E;
-        drawMenuText(&D_800E20C0, &D_80110590, 0x1E, D_801109DC, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110590, 0x1E, D_801109DC, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110590, "PRESS ");
-        drawMenuText(&D_800E20C0, &D_80110590, D_801109D8, D_801109DC, "B ", 0x70, 0xC3, 0x74, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110590, D_801109D8, D_801109DC, "B ", 0x70, 0xC3, 0x74, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110590, "B ");
-        drawMenuText(&D_800E20C0, &D_80110590, D_801109D8, D_801109DC, "TO CONTINUE WITHOUT", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110590, D_801109D8, D_801109DC, "TO CONTINUE WITHOUT", 0xFF, 0xFF, 0, 0xFF);
         D_801109DC += 0xF;
         D_801109D8 = 0x1E;
-        drawMenuText(&D_800E20C0, &D_80110590, 0x1E, D_801109DC, "SAVING TO THE CONTROLLER PAK", 0xFF, 0xFF, 0, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110590, 0x1E, D_801109DC, "SAVING TO THE CONTROLLER PAK", 0xFF, 0xFF, 0, 0xFF);
         D_801109DC += 0xF;
         D_801109D8 = 0x1E;
-        drawMenuText(&D_800E20C0, &D_80110590, 0x1E, D_801109DC, "THE GAME REQUIRES 1 NOTE AND 1 PAGE", 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110590, 0x1E, D_801109DC, "THE GAME REQUIRES 1 NOTE AND 1 PAGE", 0xFF, 0xFF, 0xFF, 0xFF);
         D_801109DC += 0xF;
-        drawMenuText(&D_800E20C0, &D_80110590, D_801109D8, D_801109DC, "TO SAVE A NEW NAME TO THE CONTROLLER PAK", 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80110590, D_801109D8, D_801109DC, "TO SAVE A NEW NAME TO THE CONTROLLER PAK", 0xFF, 0xFF, 0xFF, 0xFF);
         D_801109DC += 0xF;
         if ((D_8011EF10[D_80110584].held & 0x8000) && !(D_8011EF10[D_80110584].held & 0x1000)) {
             D_800CFEA4 = 0xFF;
@@ -869,7 +869,7 @@ void func_8004AD7C(void) {
                 } else {
                     D_800CFE54 = 5;
                 }
-                finishDisplayListBatch(&D_800E20C0);
+                finishDisplayListBatch(&gDisplayListHead);
                 func_8004A34C();
                 func_800773D0(&D_801106F8);
                 func_800773D0(&D_80110680);
@@ -890,5 +890,5 @@ void func_8004AD7C(void) {
         D_800CFE50 = 0;
         break;
     }
-    finishDisplayListBatch(&D_800E20C0);
+    finishDisplayListBatch(&gDisplayListHead);
 }

@@ -21,16 +21,20 @@ extern s32 gVideoModeSelection;
 extern s32 D_8000030C;
 extern s32 D_8000031C;
 
-void func_800B6B30(void) {
-    u32 sp34;
-    u32 sp30 = 0;
+/**
+ * Initializes CPU exception vectors, memory mapping, available RAM, and video interface timing before
+ * enabling the N64 hardware subsystems.
+ */
+void initializeN64Hardware(void) {
+    u32 ramEnd;
+    u32 memoryConfig = 0;
 
     D_8012CF50 = 1;
     __osSetSR(__osGetSR() | 0x20000000);
     __osSetFpcCsr(0x01000800);
-    while (func_800BF2D0(0x1FC007FC, &sp34)) {
+    while (func_800BF2D0(0x1FC007FC, &ramEnd)) {
     }
-    while (func_800BF320(0x1FC007FC, sp34 | 8)) {
+    while (func_800BF320(0x1FC007FC, ramEnd | 8)) {
     }
     *(ExcVec *) 0x80000000 = func_800BB7D0;
     *(ExcVec *) 0x80000080 = func_800BB7D0;
@@ -41,10 +45,10 @@ void func_800B6B30(void) {
     func_800B6DF0();
     osUnmapTLBAll();
     osMapTLBRdb();
-    osPiRawReadIo(4, &sp30);
-    sp30 &= ~0xF;
-    if (sp30) {
-        D_800DA740 = sp30;
+    osPiRawReadIo(4, &memoryConfig);
+    memoryConfig &= ~0xF;
+    if (memoryConfig) {
+        D_800DA740 = memoryConfig;
     }
     D_800DA740 = D_800DA740 * 3 / 4;
     if (D_8000030C == 0) {

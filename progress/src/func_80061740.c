@@ -32,7 +32,7 @@ extern M2C_UNK D_273A00;
 extern s32 D_800CFD50;
 extern s32 D_800CFD54;
 extern u32 D_800D02A0;
-extern s32 D_800E20C0;
+extern s32 gDisplayListHead;
 extern void *D_8011FAD0;
 extern void *D_8011FAD4;
 extern s32 D_8011FAD8;
@@ -73,12 +73,12 @@ void func_80061740(void) {
         D_800D02A0 += 1;
         return;
     case 8:
-        D_800E20C0 = updateWonderScene(D_800E20C0);
+        gDisplayListHead = updateWonderScene(gDisplayListHead);
         D_8011FAD8 = ((s32) D_800CFD50 >> 1) - ((s32) (((((Rec_func_80061740_D_8011FAD0 *) D_8011FAD0)->m1) | ((((Rec_func_80061740_D_8011FAD0 *) D_8011FAD0)->m0) << 8)) & 0xFFFF) >> 1);
         D_8011FADC = ((s32) D_800CFD54 >> 1) - ((s32) (((((Rec_func_80061740_D_8011FAD0 *) D_8011FAD0)->m3) | ((((Rec_func_80061740_D_8011FAD0 *) D_8011FAD0)->m2) << 8)) & 0xFFFF) >> 1);
-        beginDisplayListBatch(&D_800E20C0);
-        func_80057460(&D_800E20C0, D_8011FAD0, D_8011FAD4, D_8011FAD8, D_8011FADC, 0xFF, 0xFF, 0xFF, 0xFF);
-        finishDisplayListBatch(&D_800E20C0);
+        beginDisplayListBatch(&gDisplayListHead);
+        func_80057460(&gDisplayListHead, D_8011FAD0, D_8011FAD4, D_8011FAD8, D_8011FADC, 0xFF, 0xFF, 0xFF, 0xFF);
+        finishDisplayListBatch(&gDisplayListHead);
         /* fallthrough */
     default:
         return;

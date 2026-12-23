@@ -4,7 +4,7 @@ void func_80067254(void *);
 void func_800676AC(void *);
 s32 getGameUpdateDelta(void);
 s32 buildAiPlacementPlan();
-s32 func_800661D4(s32, void *);
+s32 updatePieceSwapAnimation(s32, void *);
 s32 func_8006734C(void *, s32);
 extern volatile u8 *D_800C5E04;
 extern u8 D_800E1F51;
@@ -90,7 +90,7 @@ void processGameplayControllerInput(void)
       case 5:
         if ((((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m0 == 1) && (((Rec_func_8004311C_temp_s1 *) temp_s1)->m0 == (*((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)).m13))
       {
-        func_800661D4(D_8011F230 + 0x51F0, D_8011FB70);
+        updatePieceSwapAnimation(D_8011F230 + 0x51F0, D_8011FB70);
         return;
       }
         if (((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m0 == 1)

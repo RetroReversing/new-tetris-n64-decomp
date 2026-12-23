@@ -7,7 +7,7 @@ void finishDisplayListBatch(void **);
 extern u8 *D_800CFB5C;
 extern s32 D_800E1F80;
 extern s32 D_800E1F84;
-extern s32 D_800E20C0;
+extern s32 gDisplayListHead;
 
 void func_800471F8(void) {
     register u8 *temp_s0 = D_800CFB5C;
@@ -22,9 +22,9 @@ void func_800471F8(void) {
             return;
         }
         if ((*temp_s0 == 2) || (*temp_s0 == 3)) {
-            beginDisplayListBatch((void **)&D_800E20C0);
-            func_80057460(&D_800E20C0, D_800E1F80, D_800E1F84, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
-            finishDisplayListBatch((void **)&D_800E20C0);
+            beginDisplayListBatch((void **)&gDisplayListHead);
+            func_80057460(&gDisplayListHead, D_800E1F80, D_800E1F84, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
+            finishDisplayListBatch((void **)&gDisplayListHead);
             return;
         }
         drawLevelSelectPanel();

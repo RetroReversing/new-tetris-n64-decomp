@@ -19,7 +19,7 @@ void osStartThread(void *t);
 void osSetThreadPri(void *t, s32 pri);
 void osCreatePiManager(s32 pri, void *cmdQ, void *cmdBuf, s32 cmdMsgCnt);
 void osCreateViManager(s32 pri);
-void func_800611E0(void);
+void cacheSelectedVideoMode(void);
 void setVideoModeParameters(ViMode mode);
 void func_80061134(s32 arg0, s32 arg1);
 void func_8005EC10(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
@@ -30,9 +30,9 @@ extern u8 D_80110558[];
 extern u8 D_80110458[];
 extern u8 D_80103370[];
 extern Stack D_801076D0;
-void func_80061198(void);
+void initializeVideoModeTables(void);
 s32 func_800B6A90(s32 mask);
-void func_800B6B30(void);
+void initializeN64Hardware(void);
 void osRecvMesg(void *queue, s32 *msg, s32 flag);
 void osCreateMesgQueue(void *queue, void *buf, s32 count);
 void osSetEventMesg(s32 event, void *queue, s32 msg);
@@ -47,14 +47,14 @@ void func_80049C70(void *arg0) {
     osRecvMesg(D_80110558, &sp1C, 1);
     sp18 = func_800B6A90(0x80401);
     D_800CFE34 = 1;
-    func_80061198();
+    initializeVideoModeTables();
     func_800B6A90(sp18);
     while (1) {
     }
 }
 
 void main(void *arg0) {
-    func_800B6B30();
+    initializeN64Hardware();
     osCreateMesgQueue(D_80110558, D_80110458, 0x40);
     osSetEventMesg(0xE, D_80110558, 0x309);
     func_80061134(0x190, 0x12C);
@@ -66,7 +66,7 @@ void initializeGameThreads(void *arg0) {
     osCreateThread(D_80103520, 0x32, func_80049C70, 0, &D_801096D0 + 1, 0x7F);
     osStartThread(D_80103520);
     osCreatePiManager(0x96, D_8010BAD0, D_8010B6D0, 0x100);
-    func_800611E0();
+    cacheSelectedVideoMode();
     if (gVideoModeSelection == 1) {
         setVideoModeParameters(D_800DA6F0);
     }
@@ -145,7 +145,7 @@ void func_8004A0A0(void *arg0) {
             D_800CFE38 -= 1;
             break;
         case 4:
-            func_80061198();
+            initializeVideoModeTables();
             func_80088C14(&D_801235B0);
             func_8008780C(&D_80122010);
             func_8008780C(&D_80120A70);

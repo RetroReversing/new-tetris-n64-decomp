@@ -16,15 +16,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80061198();                            /* extern */
+M2C_UNK initializeVideoModeTables();                            /* extern */
 extern s32 gVideoModeSelection;
 extern s32 D_8000030C;
 extern M2C_UNK D_8000031C;
 extern M2C_UNK D_800D9570;
 
-void func_800611E0(void) {
+/**
+ * Caches the active video mode's register values for later use, initializing the mode tables first
+ * when the video mode has already been set.
+ */
+void cacheSelectedVideoMode(void) {
     if (D_8000030C == 1) {
-        func_80061198();
+        initializeVideoModeTables();
         if (gVideoModeSelection == 2) {
 
         }

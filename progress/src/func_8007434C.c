@@ -1,5 +1,5 @@
 s32 func_80073C60(void *);
-s32 func_80073D70(void *);
+s32 drawCharacterPortrait(void *);
 s32 drawWonderSceneOverlay(void *);
 s32 func_80083560();
 extern u8 D_8011EF20;
@@ -12,7 +12,7 @@ void func_8007434C(void *arg0) {
     case 1:
         break;
     case 2:
-        func_80073D70(arg0);
+        drawCharacterPortrait(arg0);
         break;
     case 3:
     case 4:

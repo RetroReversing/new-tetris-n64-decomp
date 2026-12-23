@@ -27,7 +27,7 @@ s32 getGameUpdateDelta();
 s32 sprintf();
 extern void *gHallOfFameMenuState;
 extern u8 D_800CF840;
-extern char D_800E20C0[];
+extern char gDisplayListHead[];
 
 /**
  * Advances and draws the Hall of Fame menu, updates its page transition and draws the A, mode, B, and
@@ -70,14 +70,14 @@ void updateHallOfFameMenu(void) {
     }
     updateHallOfFameTextState(*M2C_FIELD(menuState, s32 **, 8));
     if ((M2C_FIELD(menuState, u8 *, 0) == 0) || (M2C_FIELD(menuState, u8 *, 0) == 0xA)) {
-        beginDisplayListBatch(D_800E20C0);
+        beginDisplayListBatch(gDisplayListHead);
         if (!(M2C_FIELD(*M2C_FIELD(menuState, s32 **, 8), u8 *, 0x20) & 1) || ((pageOrRow == 0) && ((s32) M2C_FIELD(menuState, u16 *, 2) >= 0xABD)) || ((pageOrRow == 6) && ((s32) M2C_FIELD(menuState, u16 *, 2) >= 0xF9F))) {
             drawHallOfFameEntries(menuState + 0xC);
         }
         secondOptionHeight = ((M2C_FIELD(menuState, s16 *, 0xF8) * 4) + (rowHeight = M2C_FIELD(menuState, u16 *, 0x80))) & 0xFFFF;
         pageOrRow = 0x82;
         sprintf(sp4C, "A");
-        drawMenuText(D_800E20C0, menuState + 0xC, pageOrRow, 0x10A, sp4C, 0x7F, 0x7F, 0xFF, 0xFF);
+        drawMenuText(gDisplayListHead, menuState + 0xC, pageOrRow, 0x10A, sp4C, 0x7F, 0x7F, 0xFF, 0xFF);
         pageOrRow += rowHeight;
         pageOrRow &= 0xFFFF;
         if (M2C_FIELD(menuState, u8 *, 0) == 0xA) {
@@ -85,14 +85,14 @@ void updateHallOfFameMenu(void) {
         } else {
             sprintf(sp4C, "HALL");
         }
-        drawMenuText(D_800E20C0, menuState + 0x84, pageOrRow, 0x10A, sp4C, 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(gDisplayListHead, menuState + 0x84, pageOrRow, 0x10A, sp4C, 0xFF, 0xFF, 0xFF, 0xFF);
         pageOrRow = (pageOrRow + secondOptionHeight) & 0xFFFF;
         sprintf(sp4C, "B");
-        drawMenuText(D_800E20C0, menuState + 0xC, pageOrRow, 0x10A, sp4C, 0x7F, 0xFF, 0x7F, 0xFF);
+        drawMenuText(gDisplayListHead, menuState + 0xC, pageOrRow, 0x10A, sp4C, 0x7F, 0xFF, 0x7F, 0xFF);
         pageOrRow += rowHeight;
         pageOrRow &= 0xFFFF;
         sprintf(sp4C, "EXIT");
-        drawMenuText(D_800E20C0, menuState + 0x84, pageOrRow, 0x10A, sp4C, 0xFF, 0xFF, 0xFF, 0xFF);
-        finishDisplayListBatch(D_800E20C0);
+        drawMenuText(gDisplayListHead, menuState + 0x84, pageOrRow, 0x10A, sp4C, 0xFF, 0xFF, 0xFF, 0xFF);
+        finishDisplayListBatch(gDisplayListHead);
     }
 }

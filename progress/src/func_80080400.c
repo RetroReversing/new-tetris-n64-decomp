@@ -20,7 +20,7 @@ void beginDisplayListBatch(void **);
 void finishDisplayListBatch(void **);
 s32 func_8007FE54(s32);
 s32 func_8008085C(void *);
-extern void *D_800E20C0;
+extern void *gDisplayListHead;
 
 void func_80080400(u8 *arg0) {
     register u32 var_s0;
@@ -35,10 +35,10 @@ void func_80080400(u8 *arg0) {
     func_8008085C(arg0 + 0x104);
     var_s0 = *(u32 *)((s8 *)arg0 + 0xFC);
     var_s1 = *(s32 *)((s8 *)arg0 + 0xF8) + var_s0 * 0x1C;
-    beginDisplayListBatch(&D_800E20C0);
+    beginDisplayListBatch(&gDisplayListHead);
     for (; var_s0 <= *(u32 *)((s8 *)arg0 + 0x100); var_s0++) {
         func_8007FE54(var_s1);
         var_s1 += 0x1C;
     }
-    finishDisplayListBatch(&D_800E20C0);
+    finishDisplayListBatch(&gDisplayListHead);
 }

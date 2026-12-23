@@ -1,0 +1,95 @@
+typedef struct { s16 a, b; } H4;
+typedef struct { char b[4]; } U4;
+typedef struct { U4 a, b, c; } Block;
+typedef struct { s16 m0, m2, m4, m6, m8, mA; } Rec54DA0;
+typedef struct { u8 pad[0x18]; Block *unk18; } Mid;
+
+typedef struct {
+    s8 unk0, unk1, unk2, unk3, unk4, pad5;
+    s16 unk6;
+    s16 unk8;
+    u8 unkA, padB;
+    s16 unkC;
+    s8 unkE, unkF, unk10, unk11, unk12;
+    u8 unk13, unk14;
+    u8 pad15[0x15];
+    s16 unk2A;
+    s16 pad2C;
+    s16 unk2E;
+    u8 pad30[0x508];
+    u8 unk538;
+    u8 pad539[0x17];
+    u16 unk550;
+    u8 pad552[4];
+    s16 unk556;
+    s16 unk558;
+} Obj;
+
+extern Obj *D_8011FB70;
+extern void *D_800D0110[];
+extern Rec54DA0 D_800D0014;
+
+s32 func_8003DDA8(u8, s8, u8);
+u8 func_8003DBC0(s32, s8, s32);
+H4 func_80066AA8(u8);
+H4 func_80066B3C(u8);
+u8 func_80066BE8(u8);
+u16 func_80066BB4(u8);
+void func_800653E4(u8 *, void *, H4, H4, u16, u8);
+void func_8006553C(void *, void *);
+void func_80065620(u8 *);
+void func_800656CC(void *, void *);
+void func_80054DA0(void *, void *, s32);
+void func_800667DC(u8 *, H4, H4, s32);
+void func_800668EC(void *, void *, u8);
+
+/**
+ * Initializes the current piece's timing and sprite state, builds its preview and placement graphics,
+ * then starts an effect when the piece is in a valid grid location.
+ */
+void initializePieceVisuals(u8 pieceType) {
+    register Obj *piece;
+    H4 pieceBounds;
+    Block previewBlock;
+    H4 pieceOrigin;
+    H4 pieceDestination;
+    register u8 gridX;
+    register u8 gridY;
+    register u8 gridZ;
+
+    piece = D_8011FB70;
+    piece->unk13 = pieceType;
+    pieceBounds = func_80066AA8(pieceType);
+    piece->unk11 = pieceBounds.a >> 8;
+    piece->unk12 = pieceBounds.b >> 8;
+    pieceBounds = func_80066B3C(pieceType);
+    piece->unkF = pieceBounds.a >> 8;
+    piece->unk10 = pieceBounds.b >> 8;
+    piece->unk14 = 0xFF;
+    piece->unkA = func_80066BE8(pieceType);
+    piece->unkC = 0;
+    piece->unkE = 0;
+    piece->unk4 = 0x14;
+    piece->unk2 = 0;
+    piece->unk3 = 0;
+    piece->unk6 = piece->unk8;
+    piece->unk0 = 1;
+    piece->unk1 = 0;
+    func_800653E4((u8 *) piece + 0x20, D_800D0110[pieceType], func_80066AA8(pieceType), func_80066B3C(pieceType), func_80066BB4(pieceType), 0xFF);
+    func_8006553C((u8 *) piece + 0x518, (u8 *) piece + 0x20);
+    previewBlock = *(*(Mid **) ((u8 *) piece + 0x24))->unk18;
+    func_80054DA0(&previewBlock, &D_800D0014, 0xC0);
+    func_800656CC((u8 *) piece + 0x518, &previewBlock);
+    func_800668EC((u8 *) piece + 0x540, D_800D0110[piece->unk13], piece->unk538);
+    pieceOrigin.a = piece->unk2E;
+    pieceOrigin.b = piece->unk12 << 8;
+    pieceDestination.a = piece->unk2A;
+    pieceDestination.b = (piece->unk10 << 8) + 0x80;
+    func_800667DC((u8 *) piece + 0x540, pieceOrigin, pieceDestination, piece->unkA << 0xE);
+    gridX = piece->unk556 >> 8;
+    gridY = piece->unk558 >> 8;
+    gridZ = piece->unk550 >> 0xE;
+    if (func_8003DDA8(gridX, gridY, gridZ) || func_8003DBC0(gridX, gridY, gridZ)) {
+        func_80065620((u8 *) piece + 0xA40);
+    }
+}

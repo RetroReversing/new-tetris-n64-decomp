@@ -1,0 +1,68 @@
+typedef struct { s16 type; s16 comp; s32 unk4; s32 size; s32 offset; } AssetInfo;
+typedef struct { s32 count; void *data; } AssetSlot;
+typedef struct { s32 count; s32 unk4; } AssetHead;
+typedef void (*AssetFn)(void *);
+extern AssetSlot *D_800D7B00;
+extern s32 D_800D7B04;
+extern AssetFn D_800D7B08[];
+extern AssetFn D_800D7B3C[];
+extern s32 D_800D7B70[];
+extern s32 D_80129600;
+extern s32 D_80129604;
+extern s32 D_80129608;
+void *func_8007E03C(s32);
+s32 func_800A9F9C(s32, s32, s32, s32, s32);
+void func_800ABFF0(s32, s32, s32);
+
+/**
+ * Loads an asset by index, decompresses it, runs its registered setup callbacks, and returns its data.
+ * When asset caching is enabled, it reuses existing entries and updates their reference counts.
+ */
+void *loadAssetByIndex(s32 assetIndex) {
+    s32 pad[2];
+    AssetInfo assetInfo;
+    u8 *assetData;
+    s32 compressedDataAddress;
+    s32 decompressedDataAddress;
+
+    if ((assetIndex < 0) || (assetIndex >= D_80129608)) {
+        return NULL;
+    }
+    func_800ABFF0(D_80129600 + assetIndex * 16 + 8, (s32) &assetInfo, 0x10);
+    if (D_800D7B04 != 0) {
+        assetData = func_8007E03C(D_800D7B70[assetInfo.type] + assetInfo.size);
+        compressedDataAddress = D_80129604 + assetInfo.offset;
+ func_800A9F9C(compressedDataAddress, assetInfo.unk4, (s32) (assetData + D_800D7B70[assetInfo.type]), assetInfo.size, assetInfo.comp);
+        if (D_800D7B08[assetInfo.type] != NULL) {
+            D_800D7B08[assetInfo.type](assetData);
+        }
+        if (D_800D7B3C[assetInfo.type] != NULL) {
+            D_800D7B3C[assetInfo.type](assetData);
+        }
+        ((AssetHead *) assetData)->count = -1;
+        ((AssetHead *) assetData)->unk4 = 0;
+        D_800D7B00[assetIndex].data = assetData;
+        return assetData;
+    }
+    if (D_800D7B00[assetIndex].count != 0) {
+        D_800D7B00[assetIndex].count++;
+        if (D_800D7B3C[assetInfo.type] != NULL) {
+            D_800D7B3C[assetInfo.type](assetData);
+        }
+        return D_800D7B00[assetIndex].data;
+    }
+    assetData = func_8007E03C(D_800D7B70[assetInfo.type] + assetInfo.size);
+    compressedDataAddress = D_80129604 + assetInfo.offset;
+ func_800A9F9C(compressedDataAddress, assetInfo.unk4, (s32) (assetData + D_800D7B70[assetInfo.type]), assetInfo.size, assetInfo.comp);
+    if (D_800D7B08[assetInfo.type] != NULL) {
+        D_800D7B08[assetInfo.type](assetData);
+    }
+    if (D_800D7B3C[assetInfo.type] != NULL) {
+        D_800D7B3C[assetInfo.type](assetData);
+    }
+    ((AssetHead *) assetData)->count = assetIndex;
+    ((AssetHead *) assetData)->unk4 = 0;
+    D_800D7B00[assetIndex].count = 1;
+    D_800D7B00[assetIndex].data = assetData;
+    return assetData;
+}

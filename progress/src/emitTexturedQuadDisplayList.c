@@ -1,5 +1,5 @@
 extern u8 D_800D0560;
-extern u8 *D_800E20C0;
+extern u8 *gDisplayListHead;
 extern u8 D_8011FC54;
 
 /**
@@ -27,7 +27,7 @@ void emitTexturedQuadDisplayList(s32 firstTextureAddress, s32 secondTextureAddre
     u8 *renderTileB;
     u8 *tileSizeB;
 
-    displayList = D_800E20C0;
+    displayList = gDisplayListHead;
     pipeSync = displayList;
     ((s32 *)pipeSync)[0] = 0xE6000000;
     ((s32 *)pipeSync)[1] = 0;
@@ -101,5 +101,5 @@ void emitTexturedQuadDisplayList(s32 firstTextureAddress, s32 secondTextureAddre
     D_8011FC54 = D_800D0560;
     D_800D0560 ^= 2;
     displayList += 8;
-    D_800E20C0 = displayList;
+    gDisplayListHead = displayList;
 }

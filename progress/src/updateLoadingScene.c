@@ -39,7 +39,7 @@ extern M2C_UNK D_800D4DD4;
 extern M2C_UNK D_800D4E1C;
 extern M2C_UNK D_800E0364;
 extern u16 D_800E20B0;
-extern u8 *D_800E20C0;
+extern u8 *gDisplayListHead;
 extern void *D_8011FCF0;
 extern M2C_UNK D_80120A70;
 extern M2C_UNK D_80128EB0;
@@ -87,24 +87,24 @@ void updateLoadingScene(void) {
         D_801291E4 = 2;
     }
     reloadMenuModel(*(&D_8012902C + D_800D3CF4));
-    beginDisplayListBatch(&D_800E20C0);
+    beginDisplayListBatch(&gDisplayListHead);
     if (D_801291E4 == 0) {
-        displayListCommand = D_800E20C0;
-        D_800E20C0 += 8;
+        displayListCommand = gDisplayListHead;
+        gDisplayListHead += 8;
         M2C_FIELD(displayListCommand, s32 *, 0) = 0xE7000000;
         M2C_FIELD(displayListCommand, s32 *, 4) = 0;
-        framebufferCommand = D_800E20C0;
-        D_800E20C0 = framebufferCommand + 8;
+        framebufferCommand = gDisplayListHead;
+        gDisplayListHead = framebufferCommand + 8;
         M2C_FIELD(framebufferCommand, s32 *, 0) = (s32) (((D_800CFD50 - 1) & 0xFFF) | 0xFF100000);
         M2C_FIELD(framebufferCommand, s32 *, 4) = (s32) (M2C_FIELD(*(&D_8012902C + D_800D3CF4), s32 *, 0x10C) + 0x80000000);
-        func_80057460(&D_800E20C0, M2C_FIELD(modelTransform, s32 *, 0), M2C_FIELD(modelTransform, s32 *, 4), M2C_FIELD(modelTransform, s32 *, 8), M2C_FIELD(modelTransform, s32 *, 0xC), M2C_FIELD(modelTransform, s32 *, 0x10), M2C_FIELD(modelTransform, s32 *, 0x14), M2C_FIELD(modelTransform, s32 *, 0x18), M2C_FIELD(modelTransform, s32 *, 0x1C));
-        depthCommand = D_800E20C0;
-        D_800E20C0 = depthCommand + 8;
+        func_80057460(&gDisplayListHead, M2C_FIELD(modelTransform, s32 *, 0), M2C_FIELD(modelTransform, s32 *, 4), M2C_FIELD(modelTransform, s32 *, 8), M2C_FIELD(modelTransform, s32 *, 0xC), M2C_FIELD(modelTransform, s32 *, 0x10), M2C_FIELD(modelTransform, s32 *, 0x14), M2C_FIELD(modelTransform, s32 *, 0x18), M2C_FIELD(modelTransform, s32 *, 0x1C));
+        depthCommand = gDisplayListHead;
+        gDisplayListHead = depthCommand + 8;
         M2C_FIELD(depthCommand, s32 *, 0) = (s32) (((D_800CFD50 - 1) & 0xFFF) | 0xFF100000);
         M2C_FIELD(depthCommand, M2C_UNK **, 4) = (void *) ((D_800E20B0 * 0x3A980) + 0x80000000 + &D_8038AD00);
     } else {
-        func_80057460(&D_800E20C0, M2C_FIELD(modelTransform, s32 *, 0), M2C_FIELD(modelTransform, s32 *, 4), M2C_FIELD(modelTransform, s32 *, 8), M2C_FIELD(modelTransform, s32 *, 0xC), M2C_FIELD(modelTransform, s32 *, 0x10), M2C_FIELD(modelTransform, s32 *, 0x14), M2C_FIELD(modelTransform, s32 *, 0x18), M2C_FIELD(modelTransform, s32 *, 0x1C));
+        func_80057460(&gDisplayListHead, M2C_FIELD(modelTransform, s32 *, 0), M2C_FIELD(modelTransform, s32 *, 4), M2C_FIELD(modelTransform, s32 *, 8), M2C_FIELD(modelTransform, s32 *, 0xC), M2C_FIELD(modelTransform, s32 *, 0x10), M2C_FIELD(modelTransform, s32 *, 0x14), M2C_FIELD(modelTransform, s32 *, 0x18), M2C_FIELD(modelTransform, s32 *, 0x1C));
     }
-    finishDisplayListBatch(&D_800E20C0);
+    finishDisplayListBatch(&gDisplayListHead);
     func_80099674(&D_801290D0);
 }

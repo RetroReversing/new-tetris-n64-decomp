@@ -17,7 +17,7 @@ typedef struct Arg {
 void func_8005EFC0(void *);
 void func_8005F118(void *);
 void func_8005F2D0(void *);
-void func_80061198(void);
+void initializeVideoModeTables(void);
 s32 osRecvMesg(void *, s32 *, s32);
 s32 osSendMesg(s32, void *, s32);
 
@@ -42,7 +42,7 @@ loop:
         func_8005F2D0(p);
         goto loop;
     case 0x29D:
-        func_80061198();
+        initializeVideoModeTables();
         for (node = p->m260; node != NULL; node = node->next) {
             osSendMesg(node->queue, p->m20, 0);
         }

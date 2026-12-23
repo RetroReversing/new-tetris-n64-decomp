@@ -1,6 +1,6 @@
 s32 func_8004370C();
 s32 func_80066464(s32);
-s32 func_80067DD8(s32);
+s32 initializePieceVisuals(s32);
 s32 func_80068904();
 s32 func_80068B18();
 s32 func_80083560();
@@ -29,7 +29,7 @@ void func_80053AB0(void *arg0)
       *((s8 *) (((char *) arg0) + 1)) = 0;
       *((s8 *) (((char *) arg0) + 2)) = 0;
       var_s1 = func_80068B18();
-      func_80067DD8(var_s1);
+      initializePieceVisuals(var_s1);
       func_80066464(*((s32 *) (((char *) arg0) + 4)));
       func_8004370C();
       return;

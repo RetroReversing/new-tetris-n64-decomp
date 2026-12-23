@@ -1,5 +1,5 @@
 s32 sins(u16);
-extern u8 *D_800E20C0;
+extern u8 *gDisplayListHead;
 extern u8 *D_8011EB2C[];
 
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
@@ -39,7 +39,7 @@ void drawWonderSceneOverlay(void *arg0) {
     texture = D_8011EB2C[((Rec *)arg0)->field_0];
     originX = (s16) M2C_FIELD(texture, s16 *, 0x6800) >> 2;
     texture += 0x6750;
-    displayList = D_800E20C0;
+    displayList = gDisplayListHead;
     originY = 0xE4;
     ((Rec *)arg0)->field_8 = (s16) ((sins(((Rec *)arg0)->field_12) >> 9) + 0xA0);
     ((Rec *)arg0)->field_12 = (u16) (((Rec *)arg0)->field_12 + 0x800);
@@ -83,5 +83,5 @@ void drawWonderSceneOverlay(void *arg0) {
     M2C_FIELD(command10, s32 *, 0) = 0xE7000000;
     displayList += 8;
     M2C_FIELD(command10, s32 *, 4) = 0;
-    D_800E20C0 = displayList;
+    gDisplayListHead = displayList;
 }

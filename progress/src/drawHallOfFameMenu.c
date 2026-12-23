@@ -25,7 +25,7 @@ s32 getMenuTextWidth(s32 *arg0, u8 *arg1);
 s32 getGameUpdateDelta(void);
 extern u8 *gHallOfFameMenuState;
 extern void *gHallOfFamePageNames;
-extern char D_800E20C0[];
+extern char gDisplayListHead[];
 
 /**
  * Advances the Hall of Fame menu transition and draws the page title and A/B menu headings. It updates
@@ -59,24 +59,24 @@ void drawHallOfFameMenu(void) {
         M2C_FIELD(menuState, u8 *, 0) = 0xDU;
     }
     updateHallOfFameTextState(*M2C_FIELD(menuState, M2C_UNK **, 8));
-    beginDisplayListBatch(&D_800E20C0);
+    beginDisplayListBatch(&gDisplayListHead);
     if (M2C_FIELD(menuState, u8 *, 0) == 0) {
         sprintf(&sp48, "%s", *((M2C_UNK *)((s8 *)&gHallOfFamePageNames + (M2C_FIELD(menuState, s8 *, 1) * 4))));
         textY = (0xC8 - (getMenuTextWidth(menuState + 0xC, &sp48) / 2)) & 0xFFFF;
-        drawMenuText(&D_800E20C0, menuState + 0xC, textY, 0xFA, &sp48, 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(&gDisplayListHead, menuState + 0xC, textY, 0xFA, &sp48, 0xFF, 0xFF, 0xFF, 0xFF);
     }
     secondRowOffset = (M2C_FIELD(menuState, s16 *, 0xF8) * 4 + (rowSpacing = M2C_FIELD(menuState, u16 *, 0x80))) & 0xFFFF;
     textY = 0x82;
     sprintf(&sp48, "A");
-    drawMenuText(&D_800E20C0, menuState + 0xC, textY, 0x10A, &sp48, 0x7F, 0x7F, 0xFF, 0xFF);
+    drawMenuText(&gDisplayListHead, menuState + 0xC, textY, 0x10A, &sp48, 0x7F, 0x7F, 0xFF, 0xFF);
     textY = (u16)((s32) textY + (s32) rowSpacing);
     sprintf(&sp48, "HALL");
-    drawMenuText(&D_800E20C0, menuState + 0x84, textY, 0x10A, &sp48, 0xFF, 0xFF, 0xFF, 0xFF);
+    drawMenuText(&gDisplayListHead, menuState + 0x84, textY, 0x10A, &sp48, 0xFF, 0xFF, 0xFF, 0xFF);
     textY = (u16)(textY + secondRowOffset);
     sprintf(&sp48, "B");
-    drawMenuText(&D_800E20C0, menuState + 0xC, textY, 0x10A, &sp48, 0x7F, 0xFF, 0x7F, 0xFF);
+    drawMenuText(&gDisplayListHead, menuState + 0xC, textY, 0x10A, &sp48, 0x7F, 0xFF, 0x7F, 0xFF);
     textY = (u16)((s32) textY + (s32) rowSpacing);
     sprintf(&sp48, "EXIT");
-    drawMenuText(&D_800E20C0, menuState + 0x84, textY, 0x10A, &sp48, 0xFF, 0xFF, 0xFF, 0xFF);
-    finishDisplayListBatch(&D_800E20C0);
+    drawMenuText(&gDisplayListHead, menuState + 0x84, textY, 0x10A, &sp48, 0xFF, 0xFF, 0xFF, 0xFF);
+    finishDisplayListBatch(&gDisplayListHead);
 }

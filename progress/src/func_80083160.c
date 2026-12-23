@@ -21,8 +21,8 @@ void func_80083100(void); /* matched callee */
 void func_8008313C(void); /* matched callee */
 M2C_UNK func_8004A34C();                            /* extern */
 M2C_UNK updateHallOfFameTextState(void **);                     /* extern */
-s32 func_8007E750();                                /* extern */
-s32 func_8007EA2C();                                /* extern */
+s32 updateLogoFade();                                /* extern */
+s32 updateLogoFadeOut();                                /* extern */
 extern s8 D_800CFEE8;
 extern void *D_800D32E0;
 extern s32 D_800D3310;
@@ -39,7 +39,7 @@ void func_80083160(void) {
             D_800D331C = 0;
             func_8007ECC8(100.0f);
             D_800D3324 = 1;
-            func_8007EA2C();
+            updateLogoFadeOut();
             D_800D3320 = 0;
             return;
         }
@@ -51,7 +51,7 @@ void func_80083160(void) {
         }
         updateHallOfFameTextState(&D_800D32E0);
         D_800D3320 += 1;
-        if ((D_800D3324 != 0) && (func_8007EA2C() == 1)) {
+        if ((D_800D3324 != 0) && (updateLogoFadeOut() == 1)) {
             D_800D3324 = 0;
         }
         goto block_10;
@@ -63,7 +63,7 @@ block_10:
         } else {
             updateHallOfFameTextState(&D_800D32E0);
         }
-        if (func_8007E750() == 1) {
+        if (updateLogoFade() == 1) {
             func_8004A34C();
             func_8008313C();
             D_800D331C = 1;

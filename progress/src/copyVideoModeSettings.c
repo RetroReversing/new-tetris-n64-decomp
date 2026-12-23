@@ -24,10 +24,14 @@ extern M2C_UNK D_8011FA80;
 extern s32 D_8011FA88;
 extern s32 D_8011FAA0;
 
-void func_800614A8(void) {
-    s32 sp1C;
+/**
+ * Copies the selected mode's eight video settings from the active mode record into its runtime
+ * configuration. Restores the previous mode table mapping after the copy.
+ */
+void copyVideoModeSettings(void) {
+    s32 previousModeTable;
 
-    sp1C = func_800B6A90(0x80401);
+    previousModeTable = func_800B6A90(0x80401);
     if (gVideoModeSelection == 0) {
         D_8011FA88 = M2C_FIELD(&D_8000031C, s32 *, 0);
         D_8011FAA0 = M2C_FIELD(&D_8000031C, s32 *, 4);
@@ -58,5 +62,5 @@ void func_800614A8(void) {
         M2C_FIELD(&D_800D9570, s32 *, 0x98C) = (s32) M2C_FIELD(&D_8000031C, s32 *, 0x18);
         M2C_FIELD(&D_800D9570, s32 *, 0x9A0) = (s32) M2C_FIELD(&D_8000031C, s32 *, 0x1C);
     }
-    func_800B6A90(sp1C);
+    func_800B6A90(previousModeTable);
 }

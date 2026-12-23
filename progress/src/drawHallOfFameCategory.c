@@ -22,7 +22,7 @@ extern u32 D_800DB6EC;
 extern u32 D_800DB6F0;
 extern u32 D_800DB6F4;
 extern u8 D_800E1F96;
-extern u8 *D_800E20C0;
+extern u8 *gDisplayListHead;
 extern s32 D_8011FCF0;
 
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
@@ -74,7 +74,7 @@ void drawHallOfFameCategory(s32 *textContext, u8 category, u16 yPosition, u16 te
         sprintf(&sp48, &D_800DB6F4);
     }
     scoreX = (0x14A - getMenuTextWidth(textContext, &sp48)) & 0xFFFF;
-    func_80077EE0((s32)&D_800E20C0, (u8 *)textContext, 0x39, yPosition, &sp70, 0xFF, 0xFF, 0xFF, 0xFF, textColor, shadowColor);
-    func_80077EE0((s32)&D_800E20C0, (u8 *)textContext, 0x55, yPosition, &sp5C, 0xFF, 0xFF, 0xFF, 0xFF, textColor, shadowColor);
-    func_80077EE0((s32)&D_800E20C0, (u8 *)textContext, scoreX, yPosition, &sp48, 0xFF, 0xFF, 0xFF, 0xFF, textColor, shadowColor);
+    func_80077EE0((s32)&gDisplayListHead, (u8 *)textContext, 0x39, yPosition, &sp70, 0xFF, 0xFF, 0xFF, 0xFF, textColor, shadowColor);
+    func_80077EE0((s32)&gDisplayListHead, (u8 *)textContext, 0x55, yPosition, &sp5C, 0xFF, 0xFF, 0xFF, 0xFF, textColor, shadowColor);
+    func_80077EE0((s32)&gDisplayListHead, (u8 *)textContext, scoreX, yPosition, &sp48, 0xFF, 0xFF, 0xFF, 0xFF, textColor, shadowColor);
 }

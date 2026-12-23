@@ -27,40 +27,44 @@ extern void *D_800E1F84;
 extern u8 D_801109F0;
 extern u8 D_80110A00[];
 
-void func_8004745C(void) {
-    register u8 *temp_s0;
-    register u8 temp_s1;
-    register u8 temp_s2;
+/**
+ * Releases the active menu's objects and shared state, then routes to the selected entry, versus
+ * setup, or the next game mode.
+ */
+void finishMenuSelection(void) {
+    register u8 *menuState;
+    register u8 selectedMenuIndex;
+    register u8 menuMode;
 
-    temp_s0 = D_800CFB5C;
-    func_80046798(temp_s0);
-    func_800773D0(temp_s0 + 0xE8);
-    func_800773D0(temp_s0 + 0x160);
-    func_800572F8(temp_s0 + 0xD4);
-    if (*(u8 *)((s8 *)temp_s0 + 2) != 0) {
-        func_800572F8(temp_s0 + 0xC);
-        func_800572F8(temp_s0 + 0x20);
+    menuState = D_800CFB5C;
+    func_80046798(menuState);
+    func_800773D0(menuState + 0xE8);
+    func_800773D0(menuState + 0x160);
+    func_800572F8(menuState + 0xD4);
+    if (*(u8 *)((s8 *)menuState + 2) != 0) {
+        func_800572F8(menuState + 0xC);
+        func_800572F8(menuState + 0x20);
     }
-    for (temp_s1 = 0; temp_s1 < 8; temp_s1++) {
-        func_800572F8(temp_s0 + 0x34 + (temp_s1 * 0x14));
+    for (selectedMenuIndex = 0; selectedMenuIndex < 8; selectedMenuIndex++) {
+        func_800572F8(menuState + 0x34 + (selectedMenuIndex * 0x14));
     }
     func_8007E328(D_800E1F80);
     func_8007E328(D_800E1F84);
-    temp_s1 = *(u8 *)((s8 *)temp_s0 + 3);
-    temp_s2 = *(u8 *)((s8 *)temp_s0 + 0);
+    selectedMenuIndex = *(u8 *)((s8 *)menuState + 3);
+    menuMode = *(u8 *)((s8 *)menuState + 0);
     func_8007E328(D_800CFB5C);
     D_800CFB5C = NULL;
     func_8004A34C();
     D_800D3CF0 = 0;
-    if (temp_s2 == 6) {
-        if ((s32)temp_s1 < D_800CF838) {
+    if (menuMode == 6) {
+        if ((s32)selectedMenuIndex < D_800CF838) {
             {
                 register s8 var_s3;
-                var_s3 = (s8)func_8004624C((s8)temp_s1);
+                var_s3 = (s8)func_8004624C((s8)selectedMenuIndex);
                 func_80045BDC(var_s3);
             }
-        } else if (temp_s1 == D_800CF838) {
-            if (temp_s1 == 7) {
+        } else if (selectedMenuIndex == D_800CF838) {
+            if (selectedMenuIndex == 7) {
                 func_80045BDC(0x31);
             } else {
                 func_80045BDC(D_800CF830);
