@@ -16,11 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK freeAiScrollerAssetBuffer();                            /* extern */
-M2C_UNK freeSidewaysPiecePreview();                            /* extern */
-M2C_UNK freeHeapBlock(s32);                         /* extern */
+M2C_UNK freeAiScrollerAssetBuffer();
+M2C_UNK freeSidewaysPiecePreview();
+M2C_UNK freeHeapBlock(s32);
 extern s32 gAiPlacementData;
 
+/** Frees the AI placement data and associated scroller and preview allocations when initialized. */
 void deinitializeAiPlacementData(void) {
     if (gAiPlacementData != 0) {
         freeAiScrollerAssetBuffer();

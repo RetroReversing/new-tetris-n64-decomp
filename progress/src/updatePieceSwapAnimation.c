@@ -11,7 +11,7 @@ void func_8006D090(Anim *, u8);
 Pair getSwappedPieceMotionTarget(Anim *);
 Pair getPieceSwapDisplayPositions(Anim *);
 void setPiecePanelAnimationDeltas(Panel *, Pair, Pair, u16, s32, u16);
-void func_80065720(u8 *, s32);
+void setSwapAnimationVelocity(u8 *, s32);
 void initializePieceAnimation(Panel *, u8, Pair, Pair, u16, s16);
 void initializePieceSwapAnimation(u8 *, u8, Pair, Pair, u16, s16, s32);
 void startCurrentPieceSwapIndicator(Swap *);
@@ -31,7 +31,7 @@ void updatePieceSwapAnimation(Swap *swapState, Src *incomingPiece) {
     func_8006D090(&swapState->anim, activePanel->kind);
     setPiecePanelAnimationDeltas(activePanel, getSwappedPieceMotionTarget(&swapState->anim), getPieceSwapDisplayPositions(&swapState->anim), swapState->anim.shape->scale << 14, 0x100, swapState->time);
     activePanel->state = 2;
-    func_80065720(activePanel->fade, swapState->time);
+    setSwapAnimationVelocity(activePanel->fade, swapState->time);
     activePanel = &swapState->panel[1 - swapState->current];
     pieceObject = &incomingPiece->obj;
     pieceShape = gPieceTypeDataPointers[incomingPiece->kind];
