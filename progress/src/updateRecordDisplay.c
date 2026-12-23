@@ -116,14 +116,18 @@ extern s32 D_80128FA0;
 extern Sprite *D_801291F4;
 
 #define SYNC(p) { Gfx *_g = (Gfx *)(p); _g->w0 = 0xE7000000; _g->w1 = 0; }
+/**
+ * Updates the Wonder record display, handles controller pak save prompts, and transitions to the next
+ * scene when the display sequence ends.
+ */
 void updateRecordDisplay(void) {
     Game *g = (Game *)(&gWonderImageBuffer + 0xE49C);
     Player *players = (Player *)(&gWonderImageBuffer + 0xE13C);
-    Entry *entry;
-    u8 buf[0x3C];
-    s32 y;
+    Entry *recordEntry;
+    u8 textBuffer[0x3C];
+    s32 rowY;
     s32 unused;
-    s32 i;
+    s32 playerIndex;
 
     if (D_800D0144 != 0 && D_800D0140 != 0) {
         waitForAssetTransfers();
@@ -262,13 +266,13 @@ void updateRecordDisplay(void) {
                 tx = 0x3C;
                 ty = 0x32;
                 func_80057460(&gDisplayListHead, D_8011F258, 0, 0x32, 0x28, 0xFF, 0xFF, 0xFF, 0xFF);
-                sprintf(buf, D_800DD0B4, players[D_800D0154].name);
-                drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, buf, 0xFF, 0xFF, 0xFF, 0xFF);
+                sprintf(textBuffer, D_800DD0B4, players[D_800D0154].name);
+                drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, textBuffer, 0xFF, 0xFF, 0xFF, 0xFF);
                 ty += 0xF;
                 drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, D_800DD0B8, 0xFF, 0xFF, 0xFF, 0xFF);
                 ty += 0xF;
-                sprintf(buf, D_800DD0DC, D_800D0154 + 1);
-                drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, buf, 0xFF, 0xFF, 0xFF, 0xFF);
+                sprintf(textBuffer, D_800DD0DC, D_800D0154 + 1);
+                drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, textBuffer, 0xFF, 0xFF, 0xFF, 0xFF);
                 ty += 0x14;
                 drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, D_800DD104, 0xFF, 0xFF, 0, 0xFF);
                 tx += getMenuTextWidth(&D_80128F28, D_800DD10C);
@@ -296,15 +300,15 @@ void updateRecordDisplay(void) {
                 tx = 0x3C;
                 ty = 0x32;
                 func_80057460(&gDisplayListHead, D_8011F258, 0, 0x34, 0x29, 0xFF, 0xFF, 0xFF, 0xFF);
-                sprintf(buf, D_800DD148, players[D_800D0154].name);
-                drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, buf, 0xFF, 0xFF, 0xFF, 0xFF);
+                sprintf(textBuffer, D_800DD148, players[D_800D0154].name);
+                drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, textBuffer, 0xFF, 0xFF, 0xFF, 0xFF);
                 ty += 0xF;
                 drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, D_800DD14C, 0xFF, 0xFF, 0xFF, 0xFF);
                 ty += 0xE;
                 drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, &D_800DD174, 0xFF, 0xFF, 0xFF, 0xFF);
                 ty += 0xE;
-                sprintf(buf, &D_800DD19C, D_800D0154 + 1);
-                drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, buf, 0xFF, 0xFF, 0xFF, 0xFF);
+                sprintf(textBuffer, &D_800DD19C, D_800D0154 + 1);
+                drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, textBuffer, 0xFF, 0xFF, 0xFF, 0xFF);
                 ty += 0x11;
                 drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, &D_800DD1C4, 0xFF, 0xFF, 0, 0xFF);
                 tx += getMenuTextWidth(&D_80128FA0, &D_800DD1CC);
@@ -342,16 +346,16 @@ void updateRecordDisplay(void) {
         s32 n;
 
         D_800D0150++;
-        y = 0x5A;
-        for (i = 0; i < g->count; i++, y += 0x19) {
-            p = &players[i];
+        rowY = 0x5A;
+        for (playerIndex = 0; playerIndex < g->count; playerIndex++, rowY += 0x19) {
+            p = &players[playerIndex];
             SYNC(gDisplayListHead++);
-            drawMenuText(&gDisplayListHead, &D_80128F28, 0x2E, y + 4, p, 0xFF, 0xFF, 0xFF, 0xFF);
+            drawMenuText(&gDisplayListHead, &D_80128F28, 0x2E, rowY + 4, p, 0xFF, 0xFF, 0xFF, 0xFF);
             SYNC(gDisplayListHead++);
             if (D_800D0150 > 0x5A) {
-                entry = findPlayerRecordEntry(&D_800D2D98, p);
-                if (entry != NULL) {
-                    n = getWonderRankFromRate(entry->c) + 1;
+                recordEntry = findPlayerRecordEntry(&D_800D2D98, p);
+                if (recordEntry != NULL) {
+                    n = getWonderRankFromRate(recordEntry->c) + 1;
                 } else {
                     n = getWonderRankFromRate(p) + 1;
                 }
@@ -359,33 +363,33 @@ void updateRecordDisplay(void) {
                 n = getWonderRankFromRate(p) + 1;
             }
             SYNC(gDisplayListHead++);
-            sprintf(buf, &D_800DD210, n);
-            drawMenuText(&gDisplayListHead, &D_80128F28, 0xA6 - getMenuTextWidth(&D_80128F28, buf) / 2, y + 4, buf, 0xFF, 0xFF, 0xFF, 0xFF);
+            sprintf(textBuffer, &D_800DD210, n);
+            drawMenuText(&gDisplayListHead, &D_80128F28, 0xA6 - getMenuTextWidth(&D_80128F28, textBuffer) / 2, rowY + 4, textBuffer, 0xFF, 0xFF, 0xFF, 0xFF);
         }
         if (D_800D0150 > 0x1E) {
-            y = 0x5D;
-            for (i = 0; i < g->count; i++, y += 0x19) {
-                sprintf(buf, &D_800DD214, g->lines[i]);
-                drawMenuText(&gDisplayListHead, &D_80128F28, 0xF0 - getMenuTextWidth(&D_80128F28, buf) / 2, y, buf, 0xFF, 0xFF, 0xFF, 0xFF);
-                drawFormattedTimeRightAligned(g->time[i] * 60, &D_80128F28, 0x14D, y, 0xFF, 0xFF, 0xFF, 0xFF);
+            rowY = 0x5D;
+            for (playerIndex = 0; playerIndex < g->count; playerIndex++, rowY += 0x19) {
+                sprintf(textBuffer, &D_800DD214, g->lines[playerIndex]);
+                drawMenuText(&gDisplayListHead, &D_80128F28, 0xF0 - getMenuTextWidth(&D_80128F28, textBuffer) / 2, rowY, textBuffer, 0xFF, 0xFF, 0xFF, 0xFF);
+                drawFormattedTimeRightAligned(g->time[playerIndex] * 60, &D_80128F28, 0x14D, rowY, 0xFF, 0xFF, 0xFF, 0xFF);
                 SYNC(gDisplayListHead++);
             }
         }
         if (D_800D0150 > 0x3C && g->count >= 2) {
-            y = 0x5A;
-            for (i = 0; i < g->count; i++, y += 0x19) {
-                if (g->won[i] == 1) {
-                    func_80057460(&gDisplayListHead, D_8011F240, 0, 0xC, y, 0xFF, 0xFF, 0xFF, 0xFF);
+            rowY = 0x5A;
+            for (playerIndex = 0; playerIndex < g->count; playerIndex++, rowY += 0x19) {
+                if (g->won[playerIndex] == 1) {
+                    func_80057460(&gDisplayListHead, D_8011F240, 0, 0xC, rowY, 0xFF, 0xFF, 0xFF, 0xFF);
                 }
             }
         }
         if (D_800D0150 > 0x5A) {
-            y = 0x5A;
-            for (i = 0; i < g->count; i++, y += 0x19) {
-                p = &players[i];
-                entry = findPlayerRecordEntry(&D_800D2D98, p);
-                if (entry != NULL) {
-                    if (getWonderRankFromRate(entry->c) != getWonderRankFromRate(p)) {
+            rowY = 0x5A;
+            for (playerIndex = 0; playerIndex < g->count; playerIndex++, rowY += 0x19) {
+                p = &players[playerIndex];
+                recordEntry = findPlayerRecordEntry(&D_800D2D98, p);
+                if (recordEntry != NULL) {
+                    if (getWonderRankFromRate(recordEntry->c) != getWonderRankFromRate(p)) {
                     }
                 }
             }
@@ -394,22 +398,22 @@ void updateRecordDisplay(void) {
             if (g->mode >= 2) {
                 if (g->rounds != 0) {
                     if (g->rounds == 1) {
-                        sprintf(buf, &D_800DD218, g->rounds);
+                        sprintf(textBuffer, &D_800DD218, g->rounds);
                     } else {
-                        sprintf(buf, &D_800DD22C, g->rounds);
+                        sprintf(textBuffer, &D_800DD22C, g->rounds);
                     }
-                    drawMenuText(&gDisplayListHead, &D_80128F28, 0x3E, 0xC6, buf, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawMenuText(&gDisplayListHead, &D_80128F28, 0x3E, 0xC6, textBuffer, 0xFF, 0xFF, 0xFF, 0xFF);
                 }
             } else {
-                for (i = 0; i < g->count; i++) {
-                    p = &players[i];
-                    if (g->won[i] == 1 && g->rounds != 0) {
+                for (playerIndex = 0; playerIndex < g->count; playerIndex++) {
+                    p = &players[playerIndex];
+                    if (g->won[playerIndex] == 1 && g->rounds != 0) {
                         if (g->rounds == 1) {
-                            sprintf(buf, &D_800DD244, p, g->rounds);
+                            sprintf(textBuffer, &D_800DD244, p, g->rounds);
                         } else {
-                            sprintf(buf, &D_800DD254, p, g->rounds);
+                            sprintf(textBuffer, &D_800DD254, p, g->rounds);
                         }
-                        drawMenuText(&gDisplayListHead, &D_80128F28, 0x3E, 0xC3, buf, 0xFF, 0xFF, 0xFF, 0xFF);
+                        drawMenuText(&gDisplayListHead, &D_80128F28, 0x3E, 0xC3, textBuffer, 0xFF, 0xFF, 0xFF, 0xFF);
                     }
                 }
             }
