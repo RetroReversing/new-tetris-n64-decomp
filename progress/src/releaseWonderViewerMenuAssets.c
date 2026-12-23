@@ -21,7 +21,10 @@ M2C_UNK unloadWonderViewerMenuAssets();                            /* extern */
 extern s32 D_8011F240;
 extern s32 D_8011F258;
 
-void func_80055704(void) {
+/**
+ * Frees the two allocations used by the record display, then unloads the Wonder Viewer menu assets.
+ */
+void releaseWonderViewerMenuAssets(void) {
     volatile s32 scratch;
     freeHeapBlock(D_8011F258);
     freeHeapBlock(D_8011F240);

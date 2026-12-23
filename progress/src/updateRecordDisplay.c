@@ -42,7 +42,7 @@ void initializeHallOfFameAnimation(s8); /* matched callee */
 s32 updatePlayerRank(void); /* matched callee */
 void waitForAssetTransfers(void); /* matched callee */
 void initializeWonderSceneAssets(void); /* matched callee */
-void func_80055704(void); /* matched callee */
+void releaseWonderViewerMenuAssets(void); /* matched callee */
 void beginDisplayListBatch(Gfx **); /* matched callee */
 void finishDisplayListBatch(Gfx **); /* matched callee */
 s32 getMenuTextWidth(s32 *, void *); /* matched callee */
@@ -166,7 +166,7 @@ void updateRecordDisplay(void) {
         D_800D014C = 0xBB8;
         if (D_800D0158-- == 0) {
             D_800D0158 = 2;
-            func_80055704();
+            releaseWonderViewerMenuAssets();
             if (g->mode != 0 && updatePlayerRank() != 0) {
                 D_8011EEF8 = gWonderViewerAssets;
                 if (g->count >= 2 && players[1].cpu == 0) {
