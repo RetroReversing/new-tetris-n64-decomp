@@ -1,6 +1,6 @@
 extern u32 advanceRandomSeed(u8);
 extern f32 D_800E0914;
-extern f32 D_80129358[];
+extern f32 randomUnitFloatValue[];
 extern u64 osGetTime(void);
 extern u32 osGetCount(void);
 extern void advancePlacementIndex(void *);
@@ -29,7 +29,7 @@ f32 getRandomNormalizedValue(u8 randomStream) {
     u32 randomValue = advanceRandomSeed(randomStream) % 100001U;
     f32 scaledValue = (f32)randomValue;
     f32 normalizedValue = scaledValue / D_800E0914;
-    D_80129358[randomStream] = normalizedValue;
+    randomUnitFloatValue[randomStream] = normalizedValue;
     return normalizedValue;
 }
 

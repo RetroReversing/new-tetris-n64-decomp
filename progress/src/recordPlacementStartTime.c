@@ -1,6 +1,6 @@
 extern u32 advanceRandomSeed(u8);
 extern f32 D_800E0914;
-extern f32 D_80129358[];
+extern f32 randomUnitFloatValue[];
 extern u64 osGetTime(void);
 extern u32 osGetCount(void);
 extern void advancePlacementIndex(void *);

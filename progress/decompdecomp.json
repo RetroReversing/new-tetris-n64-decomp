@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798002807.008187,
- "revision": 14221,
+ "saved_at": 1798002815.53064,
+ "revision": 14223,
  "title": "NEW TETRIS",
  "platform": "n64",
  "game": {
@@ -2670,7 +2670,7 @@
   },
   "457076:2148177652": {
    "vram": 2148177652,
-   "function": "func_800A96F4",
+   "function": "recordPlacementTime",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -4110,21 +4110,6 @@
     "-Xcpluscomm",
     "-Wab,-r4300_mul"
    ]
-  },
-  "348164:2148068740": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O1",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "relinkAudioListItems",
-   "vram": 2148068740
   }
  },
  "instructions": "",
@@ -10098,8 +10083,7 @@
   "func_800A3550": {
    "vram": 2148152656,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false,
-   "build": "src/main/func_800A3550.c"
+   "readable": false
   },
   "nextRandomNumber": {
    "vram": 2148152748,
@@ -10120,7 +10104,7 @@
   "randomUnitFloat": {
    "vram": 2148152972,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "randomFloatInRange": {
    "vram": 2148153072,
@@ -10848,11 +10832,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
   },
-  "func_800A96F4": {
+  "recordPlacementTime": {
    "vram": 2148177652,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false,
-   "build": "src/main/func_800A96F4.c"
+   "readable": false
   },
   "advanceActiveEffects": {
    "vram": 2148177752,
@@ -12403,7 +12386,7 @@
   "recordTimingSample": "local_source_12884903070",
   "recordPlacementStartTime": "local_source_12884903071",
   "updateActivePiecePlacement": "local_source_12884903072",
-  "func_800A96F4": "local_source_12884903073",
+  "recordPlacementTime": "local_source_12884903073",
   "advancePlacementIndex": "local_source_12884903075",
   "advanceEffectSourceSlot": "local_source_12884903076",
   "drawTaskTimeline": "local_source_12884903079",
@@ -19635,7 +19618,7 @@
    "status": "open"
   },
   {
-   "name": "func_800A96F4",
+   "name": "recordPlacementTime",
    "vram": 2148177652,
    "size": 100,
    "status": "open"
@@ -26717,6 +26700,12 @@
    "kind": "func"
   },
   {
+   "name": "recordPlacementTime",
+   "address": 2148177652,
+   "size": 100,
+   "kind": "func"
+  },
+  {
    "name": "advanceActiveEffects",
    "address": 2148177752,
    "size": 252,
@@ -28955,6 +28944,12 @@
    "kind": "string"
   },
   {
+   "name": "randomFloatScale",
+   "address": 2148403472,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "gMatrixDebugHeader",
    "address": 2148403640,
    "size": 4,
@@ -29348,6 +29343,12 @@
    "name": "gWonderViewerRenderBuffer",
    "address": 2148700636,
    "size": 8,
+   "kind": "bss"
+  },
+  {
+   "name": "randomUnitFloatValue",
+   "address": 2148701016,
+   "size": 24,
    "kind": "bss"
   },
   {
@@ -34997,7 +34998,7 @@
   },
   {
    "address": 2148701016,
-   "type": "f32[]",
+   "type": "f32",
    "source": "match"
   },
   {

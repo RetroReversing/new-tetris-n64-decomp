@@ -1949,7 +1949,7 @@
   "score_after": 400
  },
  {
-  "function": "func_800A96F4",
+  "function": "recordPlacementTime",
   "text": "Profile probe: this saved C scores 410 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 2707 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795733932.0267441,
@@ -3640,6 +3640,14 @@
   "score_after": 403
  },
  {
+  "function": "relinkAudioListItems",
+  "text": "Profile probe: this saved C scores 474 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (270 functions of this project were built with it), 989 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795798850.877891,
+  "score_before": 989,
+  "score_after": 474
+ },
+ {
   "function": "copyBytes",
   "text": "Load-delay nops: func_800812C4's byte-identical C scored 100 with -mips2 (only a missing `nop` after `lbu $t9,($t8)`) and EXACT with the same C under `ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul` (saved via suggest). This similar function's recorded better attempt (324) was also under -mips1, so test -mips1 via compiler_experiments before rewriting its C.",
   "by": "opencode-hy4-flash-free-1",
@@ -3664,7 +3672,7 @@
   "score_after": 124
  },
  {
-  "function": "func_800A96F4",
+  "function": "recordPlacementTime",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 410 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), the saved C scores 1898 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795799270.763325,
@@ -3728,7 +3736,7 @@
   "score_after": 370
  },
  {
-  "function": "func_800A96F4",
+  "function": "recordPlacementTime",
   "text": "Best C (not a match): `void func_800A9854(void *); void func_800A96F4(u8 *arg0, s32 arg1) { register void *temp_t1; register s32 k_0x18; if (*(s32 *)arg0 == 0) { k_0x18 = 0x18; temp_t1 = arg0 + (*(u8 *)(arg0 + 4)) * k_0x18; *(s32 *)((s8 *)temp_t1 + 0x10) = 0; *(s32 *)((s8 *)temp_t1 + 0x14) = arg1; temp_t1 = arg0 + (*(u8 *)(arg0 + 4)) * k_0x18; *(u16 *)((s8 *)temp_t1 + 8) = (u16)(*(u16 *)((s8 *)temp_t1 + 8) | 3); func_800A9854(arg0); } }`. Under ido-5.3 -O2 this scores 305 (87.8%, 25 insns); under the project's -O1 it scores 2042 and the inherited 1898 draft remains saved_best. Target is built at -O2 (evidence: search_flags 2042/-O1 vs 305/-O2, matching multu and 0x18 frame). Remaining -O2 diff: target has `addiu $t8,$zero,0` materialized before `multu $t7,$v1`; candidate folds the stored zero to `sw $zero` and uses $t8 for mflo, $v0 for first pointer, cascading into 11 register diffs + 1 missing + 1 operand. Tried with no gain: plain locals and struct indexing (struct size must be 0x18, not 0x10), z/stride locals, k_zero register/small-type/volatile variants, arg1 copy, third parameter, `*(s32*)arg0` as stored value, statement reordering/formatting, -O3, -g, ido-7.1, ido-6.0, K&R callee declaration. The two `lbu`/`multu` recomputations and store order (0 then arg1) are correct. Next: find the source shape that makes IDO allocate $t8 for the stored zero, then suggest the -O2 profile with that exact source.\nRegister locals k_0x18/temp_t1 assigned inside the guard; every attempt to materialize the stored zero into a register (register/small-type/volatile k_zero, z = arg0[0], third parameter, arg1 copy, formatting) either kept the 305 score or regressed (367-425). -O1 and -g always spill $s0/$s1 and strength-reduce.\n-O2 reaches 305 (87.8%) with the right instruction count, 0x18 in $v1, no arg1 clobber and correct store order; the sole structural gap remains `addiu $t8,$zero,0`. -O1 under the native profile is 2042 with frame 0x28.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795800073.52957,
@@ -10223,7 +10231,7 @@
   "score_after": 360
  },
  {
-  "function": "func_800A96F4",
+  "function": "recordPlacementTime",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 410 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 2198 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1795986388.7048252,
@@ -48954,13 +48962,5 @@
   "created_at": 1797996483.8366342,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "relinkAudioListItems",
-  "text": "Profile probe: this saved C scores 474 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (270 functions of this project were built with it), 989 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795798850.877891,
-  "score_before": 989,
-  "score_after": 474
  }
 ]
