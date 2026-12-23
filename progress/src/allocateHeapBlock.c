@@ -5,7 +5,7 @@ typedef struct Block {
     struct Block *mC;
 } Block;
 
-extern Block *D_800D3190;
+extern Block *assetHeapFreeList;
 extern u8 *D_801201D4;
 
 /**
@@ -19,7 +19,7 @@ void *allocateHeapBlock(s32 size)
     Block *block;
     Block *tailBlock;
 
-    block = D_800D3190;
+    block = assetHeapFreeList;
     alignedSize = (size + 0xF) & ~0xF;
     blockSpan = alignedSize + 0x10;
     if (block != NULL) {

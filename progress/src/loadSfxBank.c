@@ -2,7 +2,7 @@ typedef s32 M2C_UNK;
 
 extern void debugPrint(char *, ...);
 extern s32 func_8007E4A4(void);
-extern u32 func_8007E4F4(void);
+extern u32 getAvailableAssetHeapSize(void);
 extern s32 getWonderImageLoadSize(s32, s32);
 extern void *allocateScrollerAssetBuffer(s32);
 extern void releaseHeapBlock(void *);
@@ -67,7 +67,7 @@ void loadSfxBank(s32 *bankHeader) {
     firstSampleId = *(u16 *)((u8 *)bankHeader + 6);
     initializeAudioPlayer(&pieceAudioState, 1, 0x10);
     debugPrint(D_800DF428, *(s32 *)((u8 *)bankHeader + 0x10), (s32)bankHeader, D_80121FF0);
-    if (*(u32 *)((u8 *)bankHeader + 0x10) > func_8007E4F4()) {
+    if (*(u32 *)((u8 *)bankHeader + 0x10) > getAvailableAssetHeapSize()) {
         debugPrint(D_800DF450);
         reportGameError(D_800DF470, D_800DF488);
         return;

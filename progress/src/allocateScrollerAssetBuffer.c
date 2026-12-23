@@ -1,7 +1,7 @@
 void printHeapWalkStatistics(void);
 void reportGameError(u8 *, void *);
 void debugPrint(s32 *);
-extern void *D_800D3190;
+extern void *assetHeapFreeList;
 extern u32 D_800D3198;
 extern char D_800DE040[];
 
@@ -15,7 +15,7 @@ void *allocateScrollerAssetBuffer(s32 requestedSize) {
     u8 *block;
     u8 *newBlock;
 
-    block = D_800D3190;
+    block = assetHeapFreeList;
     alignedSize = (requestedSize + 0xF) & ~0xF;
     D_800D3198 += alignedSize;
     if (block != NULL) {

@@ -1,4 +1,4 @@
-extern s32 D_800D3190;
+extern s32 assetHeapFreeList;
 extern s32 D_801201D0;
 extern s32 D_801201D4;
 /**
@@ -11,11 +11,11 @@ void configureVideoHeapBounds(s32 heapStart, s32 heapSize)
     alignedHeapStart = heapStart;
     alignedHeapStart = (alignedHeapStart + 0xF) & ~0xF;
     heapSize = (heapSize + 0xF) & ~0xF;
-    D_800D3190 = alignedHeapStart;
-    *((s32 *) ((u8 *) D_800D3190 + 0)) = 0;
-    *((s32 *) ((u8 *) D_800D3190 + 4)) = heapSize - 0x10;
-    *((s32 *) ((u8 *) D_800D3190 + 8)) = 0;
-    *((s32 *) ((u8 *) D_800D3190 + 0xC)) = 0;
+    assetHeapFreeList = alignedHeapStart;
+    *((s32 *) ((u8 *) assetHeapFreeList + 0)) = 0;
+    *((s32 *) ((u8 *) assetHeapFreeList + 4)) = heapSize - 0x10;
+    *((s32 *) ((u8 *) assetHeapFreeList + 8)) = 0;
+    *((s32 *) ((u8 *) assetHeapFreeList + 0xC)) = 0;
     D_801201D0 = heapStart;
     D_801201D4 = heapStart + heapSize;
 }

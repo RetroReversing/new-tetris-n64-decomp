@@ -5,14 +5,14 @@ typedef struct Block {
     struct Block *mC;
 } Block;
 
-extern Block *D_800D3190;
+extern Block *assetHeapFreeList;
 
 /**
  * Finds the block that owns an allocation, clears its allocation marker, and merges adjacent free
  * blocks in both directions. It updates neighboring links so the free list remains connected.
  */
 void releaseHeapBlock(void *allocation) {
-    register Block *block = D_800D3190;
+    register Block *block = assetHeapFreeList;
     register Block *neighbor;
 
     if (block == NULL) goto end;
