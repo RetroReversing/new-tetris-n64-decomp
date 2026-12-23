@@ -20,6 +20,10 @@ M2C_UNK clearScrollerAssetBuffer(s32, M2C_UNK);                /* extern */
 s32 allocateScrollerAssetBuffer(M2C_UNK);                         /* extern */
 extern s32 gBoardCells;
 
+/**
+ * Allocates the board cell buffer with 0x264 bytes, stores its address in gBoardCells, and clears the
+ * trailing region beginning at offset 0x258. initializeGameSession calls this during session setup.
+ */
 void initializeBoardCells(void) {
     gBoardCells = allocateScrollerAssetBuffer(0x264);
     clearScrollerAssetBuffer(gBoardCells + 0x258, 1);
