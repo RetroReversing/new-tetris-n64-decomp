@@ -72567,10 +72567,10 @@
     "platform": "n64",
     "rom_sha1": "83fff25e82181a6993f28c91b9eeb8430396838b"
    },
-   "symbols_sha256": "5f17e266dd65383bdd9571e95184ce62d631e47cb180780b102d701696718101",
-   "recorded_at": 1797269398.2737632,
-   "attempt_id": 12884950673,
-   "source_sha256": "f832bbcefb078f71a3d93e883ecb23a5daf02eff8d73423700b2de42bf30493c",
+   "symbols_sha256": "67c528267175a8253d5da651aac011416af858cd9b9bbc577563cd28d9823522",
+   "recorded_at": 1798003356.9325728,
+   "attempt_id": 12884958105,
+   "source_sha256": "030369301fb24c5517c443c654c07076160548452bb340ce697fb54cb23451e9",
    "header_sha256": "3213dd259bd854e8eb284193b287a40631e9c629859488795d49588082380d8b",
    "context_version": 142,
    "compiler": {
@@ -72588,7 +72588,7 @@
    },
    "compiler_identity": {
     "toolchain": "ido-5.3",
-    "registry_sha256": "37a81152e50ee780a690732116de67687192d4b6b15e0dc9a5b58ab372286d9c",
+    "registry_sha256": "2b59e1c633fcfbfeed32867335b3aa65d29ecb9c831d083121b02a84b92db78d",
     "install_sha256": "5ea70e77f87b16375b5cc08c3b0626a0d784a6402fe28fe15af1e7ae2dbb8723",
     "executables": {}
    },
@@ -72608,7 +72608,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -72617,22 +72617,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Volumes/Data/Toolchains/decompnet/ido-5.3/cc",
-     "-c",
-     "-O1",
-     "-mips1",
-     "-G",
-     "0",
-     "-non_shared",
-     "-Xcpluscomm",
-     "-Wab,-r4300_mul",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "local_source_12884902857",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "3213dd259bd854e8eb284193b287a40631e9c629859488795d49588082380d8b"
@@ -105416,7 +105400,8 @@
   "5b4db981ade1ba505624858e680934c0c60950c2e0e3b57b0585fc86c6544b1f": "/* identical to func_800480D8 (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nvoid func_800C27A8(void) {\n\n}\n",
   "574fd30127c2142a65897da0e55dd6439372d89a40b721fc96a806966950fa49": "typedef struct PiHandleRec {\n    struct PiHandleRec *next;\n    volatile u8 type;\n    u8 latency;\n    u8 pageSize;\n    u8 relDuration;\n    u8 pulse;\n    u8 domain;\n    u32 baseAddress;\n} PiHandleRec;\n\nextern PiHandleRec *piDomainHandles[2];\n\n#define IO_READ(addr) (*(volatile u32 *) (addr))\n#define IO_WRITE(addr, data) (*(volatile u32 *) (addr) = (u32) (data))\n#define UPDATE_REG(reg, var) if (cHandle->var != pihandle->var) IO_WRITE(reg, pihandle->var);\n\n/**\n * Waits for the PI bus to become idle, updates device timing registers when the selected handle\n * changes, then writes a word to the requested device address.\n */\ns32 writePiBusWord(PiHandleRec *pihandle, u32 devAddr, u32 data) {\n    register u32 stat;\n    register u32 domain;\n\n    stat = IO_READ(0xA4600010);\n    while (stat & 3) stat = IO_READ(0xA4600010);\n    domain = pihandle->domain;\n    if (piDomainHandles[domain]->type != pihandle->type) {\n        PiHandleRec *cHandle = piDomainHandles[domain];\n        if (domain == 0) {\n            UPDATE_REG(0xA4600014, latency);\n            UPDATE_REG(0xA460001C, pageSize);\n            UPDATE_REG(0xA4600020, relDuration);\n            UPDATE_REG(0xA4600018, pulse);\n        } else {\n            UPDATE_REG(0xA4600024, latency);\n            UPDATE_REG(0xA460002C, pageSize);\n            UPDATE_REG(0xA4600030, relDuration);\n            UPDATE_REG(0xA4600028, pulse);\n        }\n        cHandle->type = pihandle->type;\n        cHandle->latency = pihandle->latency;\n        cHandle->pageSize = pihandle->pageSize;\n        cHandle->relDuration = pihandle->relDuration;\n        cHandle->pulse = pihandle->pulse;\n    }\n    IO_WRITE(pihandle->baseAddress | devAddr | 0xA0000000, data);\n    return 0;\n}\n",
   "6edb4fd9184b1b343afc5e328b2396165f5f9fcdb403fee706df1c1be7a22ded": "\ntypedef struct PiHandleRec {\n    struct PiHandleRec *next;\n    volatile u8 type;\n    u8 latency;\n    u8 pageSize;\n    u8 relDuration;\n    u8 pulse;\n    u8 domain;\n    u32 baseAddress;\n} PiHandleRec;\n\nextern PiHandleRec *D_800DA780[2];\n\n#define IO_READ(addr) (*(volatile u32 *) (addr))\n#define IO_WRITE(addr, data) (*(volatile u32 *) (addr) = (u32) (data))\n#define UPDATE_REG(reg, var) if (cHandle->var != pihandle->var) IO_WRITE(reg, pihandle->var);\n\n/**\n * Waits for the PI bus to become idle, configures the selected device domain when its settings change,\n * then reads a 32-bit device register into the output pointer.\n */\ns32 readParallelIoDevice(PiHandleRec *pihandle, u32 devAddr, u32 *data) {\n    register u32 stat;\n    register u32 domain;\n\n    stat = IO_READ(0xA4600010);\n    while (stat & 3) stat = IO_READ(0xA4600010);\n    domain = pihandle->domain;\n    if (D_800DA780[domain]->type != pihandle->type) {\n        PiHandleRec *cHandle = D_800DA780[domain];\n        if (domain == 0) {\n            UPDATE_REG(0xA4600014, latency);\n            UPDATE_REG(0xA460001C, pageSize);\n            UPDATE_REG(0xA4600020, relDuration);\n            UPDATE_REG(0xA4600018, pulse);\n        } else {\n            UPDATE_REG(0xA4600024, latency);\n            UPDATE_REG(0xA460002C, pageSize);\n            UPDATE_REG(0xA4600030, relDuration);\n            UPDATE_REG(0xA4600028, pulse);\n        }\n        cHandle->type = pihandle->type;\n        cHandle->latency = pihandle->latency;\n        cHandle->pageSize = pihandle->pageSize;\n        cHandle->relDuration = pihandle->relDuration;\n        cHandle->pulse = pihandle->pulse;\n    }\n    *data = IO_READ(pihandle->baseAddress | devAddr | 0xA0000000);\n    return 0;\n}\n\n",
-  "a00a795a8f247c00e0d6e9eb2dd1fd3823ce7cfba747cae3961cff1ae04ae46f": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK *loadVoiceSample(s32, s32, u8, M2C_UNK);      /* extern */\nextern M2C_UNK gSoundEffectVoiceState;\nextern s32 soundEffectsBankHandle;\n\n/**\n * Starts the requested piece movement voice when the sound effects bank is loaded. If the bank is\n * unavailable, returns the zeroed fallback voice state.\n */\nM2C_UNK *playPieceMoveSound(s32 sampleId, s32 voiceId, u8 priority) {\n    if (soundEffectsBankHandle != 0) {\n        return loadVoiceSample(sampleId, voiceId, priority, 0);\n    }\n    return &gSoundEffectVoiceState;\n}"
+  "a00a795a8f247c00e0d6e9eb2dd1fd3823ce7cfba747cae3961cff1ae04ae46f": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK *loadVoiceSample(s32, s32, u8, M2C_UNK);      /* extern */\nextern M2C_UNK gSoundEffectVoiceState;\nextern s32 soundEffectsBankHandle;\n\n/**\n * Starts the requested piece movement voice when the sound effects bank is loaded. If the bank is\n * unavailable, returns the zeroed fallback voice state.\n */\nM2C_UNK *playPieceMoveSound(s32 sampleId, s32 voiceId, u8 priority) {\n    if (soundEffectsBankHandle != 0) {\n        return loadVoiceSample(sampleId, voiceId, priority, 0);\n    }\n    return &gSoundEffectVoiceState;\n}",
+  "030369301fb24c5517c443c654c07076160548452bb340ce697fb54cb23451e9": "/* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern void *alGlobals;\n\n/**\n * Removes and returns the first event from the audio voice-event free list. It clears the returned\n * event's link field, or returns NULL when the list is empty.\n */\ns32 *allocateVoiceEvent(void) {\n  s32 *voiceEvent;\n  s8 *audioState;\n  audioState = (s8 *)alGlobals;\n  voiceEvent = NULL;\n  if (((*(s32 **)(audioState + 0x2C))) != NULL)\n  {\n    voiceEvent = ((*(s32 **)((s8 *)alGlobals + 0x2C)));\n    (*(s32 **)((s8 *)alGlobals + 0x2C)) = (s32 *) *(*(s32 **)((s8 *)alGlobals + 0x2C));\n    *voiceEvent = 0;\n  }\n  return voiceEvent;\n}\n\n"
  },
  "headers": {
   "3213dd259bd854e8eb284193b287a40631e9c629859488795d49588082380d8b": "/* context.h for NEWTETRIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

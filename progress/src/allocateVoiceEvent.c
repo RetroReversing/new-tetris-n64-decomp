@@ -18,17 +18,21 @@ extern f32 m2c_fbits;
 
 extern void *alGlobals;
 
+/**
+ * Removes and returns the first event from the audio voice-event free list. It clears the returned
+ * event's link field, or returns NULL when the list is empty.
+ */
 s32 *allocateVoiceEvent(void) {
-  s32 *sp4;
-  s8 *temp;
-  temp = (s8 *)alGlobals;
-  sp4 = NULL;
-  if (((*(s32 **)(temp + 0x2C))) != NULL)
+  s32 *voiceEvent;
+  s8 *audioState;
+  audioState = (s8 *)alGlobals;
+  voiceEvent = NULL;
+  if (((*(s32 **)(audioState + 0x2C))) != NULL)
   {
-    sp4 = ((*(s32 **)((s8 *)alGlobals + 0x2C)));
+    voiceEvent = ((*(s32 **)((s8 *)alGlobals + 0x2C)));
     (*(s32 **)((s8 *)alGlobals + 0x2C)) = (s32 *) *(*(s32 **)((s8 *)alGlobals + 0x2C));
-    *sp4 = 0;
+    *voiceEvent = 0;
   }
-  return sp4;
+  return voiceEvent;
 }
 
