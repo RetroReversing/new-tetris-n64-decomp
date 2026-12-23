@@ -1,3 +1,6 @@
-f32 audioLevelToLinear(f32 arg0) {
-    return __builtin_sqrtf(arg0);
+/**
+ * Returns the square root of an audio level value.
+ */
+f32 audioLevelToLinear(f32 audioLevel) {
+    return __builtin_sqrtf(audioLevel);
 }

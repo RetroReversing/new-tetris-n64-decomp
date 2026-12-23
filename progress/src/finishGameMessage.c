@@ -16,6 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void finishGameMessage(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x1599) = 0;
+/**
+ * Clears the signed byte at offset 0x1599 in the game state. Callers use this to finish the active
+ * game message.
+ */
+void finishGameMessage(void *gameState) {
+    M2C_FIELD(gameState, s8 *, 0x1599) = 0;
 }

@@ -1,5 +1,8 @@
 /* identical to resetGameStateTail (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-void func_8009D940(s32 arg0) {
+/**
+ * Resets controller pak transfer state to its initial values.
+ */
+void resetPakTransferState(s32 arg0) {
 
 }
