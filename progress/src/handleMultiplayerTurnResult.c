@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80069E84();                            /* extern */
+M2C_UNK markMultiplayerTurnSlots();                            /* extern */
 M2C_UNK markWonderPieceCells();                            /* extern */
 s32 updateMultiplayerPlayerState(s32, s32);                        /* extern */
 extern s8 D_800CFF50;
@@ -43,7 +43,7 @@ void handleMultiplayerTurnResult(void *playerState) {
         case 2:
             M2C_FIELD(playerState, s8 *, 0) = 5;
             M2C_FIELD(playerState, s8 *, 2) = 0;
-            func_80069E84();
+            markMultiplayerTurnSlots();
             *g_gameState = 1;
             D_800CFF50 = 1;
             return;

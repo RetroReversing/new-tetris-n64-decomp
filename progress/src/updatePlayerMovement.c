@@ -2,7 +2,7 @@
 extern void updateHeldPieceAudioMorphs(s32, s32);
 extern void toggleActivePieceMotionBuffer(void *, s32);
 extern void updatePieceDisplayAndEffects(u8 *, s32);
-extern s32 func_80067020(void *);
+extern s32 isPlayerPieceAtTarget(void *);
 extern void func_8006705C(void *);
 extern s32 movePieceUpWithWallKick(void *);
 extern void checkFallingPieceLanding(void);
@@ -118,7 +118,7 @@ u8 updatePlayerMovement(u8 *player, volatile int frameCount)
       {
         *((s16 *) (((s8 *) player) + 0x30)) = (s16) ((*((s8 *) (((s8 *) player) + 0x12))) << 8);
       }
-      if (func_80067020(player) != 0)
+      if (isPlayerPieceAtTarget(player) != 0)
       {
         if ((*((u8 *) (((s8 *) player) + 4))) == 0)
         {

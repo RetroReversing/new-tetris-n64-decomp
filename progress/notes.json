@@ -1565,6 +1565,14 @@
   "score_after": 1595
  },
  {
+  "function": "getInputQueueState",
+  "text": "Profile probe: this saved C scores 710 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1005 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795731584.828366,
+  "score_before": 1005,
+  "score_after": 710
+ },
+ {
   "function": "readInputQueueStatePrimary",
   "text": "Profile probe: this saved C scores 710 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1005 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -6133,7 +6141,7 @@
   "score_after": 3205
  },
  {
-  "function": "func_80069E84",
+  "function": "markMultiplayerTurnSlots",
   "text": "Progress: 650 \u2192 505 \u2192 240 (84% match). Correct C: `void func_80069E84(void) { register s8 *p = D_8011FB90; register s32 i = 0; for (; i < 20; i++) p[i * 2 + 3] = 1; }`. Declaration order matters: p first (gets $a0), i second (gets $a1). `register` on p is essential \u2014 without it the pointer load stays in the loop and spills (score 710). `register` on i is essential. Remaining diff is PURE PROLOGUE SCHEDULING (7 reordered instructions): target has `lui $a0; or $a1,$zero,$zero; lw $a0; slti; beqz; addiu $sp,-8(delay)` while ours has `or $a1,$zero,$zero; lui $a0; slti; addiu $sp,-8; beqz; lw(delay)`. Loop body matches exactly. Tried with no improvement: separate assignments, if+do-while (duplicated slti, score 300), while loop (300), u8 pointer, u32 i, non-register p (710), all flag variants (search_flags: -O1 best). compiler_experiments/try_compiler tool errors on other IDO versions. Next step: find source form that makes IDO 5.3 -O1 emit lui before i=0 and keep lw before the branch.\nregister pointer + for loop with declaration order swapped; separate assignments; if/do-while; while; u8/u32 variants\nbest 240 (84%); remaining 7 reordered prologue instructions\n\nUnfinished: score 240 (84%), remaining diff is pure prologue scheduling (lw position relative to beqz, addiu sp in delay slot). Try ido-5.3 -O1 -mips1 flags: func_8006F21C had a similar scheduling symptom and matched exactly under -mips1. Use compiler_experiments on saved C then suggest(trial_id=...).",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795824068.8242261,
@@ -48963,13 +48971,5 @@
   "score_before": 520,
   "score_after": 520,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:96d0b349dfc4208070b7f849e24d91a86fd4baa3616d3b89f831ae4ace1ddb1c:86c33676306eae263c7b46b20e4720ecce3115e77c82f5c709dd29c79725d880"
- },
- {
-  "function": "getInputQueueState",
-  "text": "Profile probe: this saved C scores 710 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1005 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795731584.828366,
-  "score_before": 1005,
-  "score_after": 710
  }
 ]
