@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
+#include "decompdecomp_sync_93e4f9e412dc7dce2a5a.h"
 #line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } GfxT;
 typedef struct { f32 m[4][4]; } MtxF4;
@@ -46,6 +46,10 @@ void guMtxF2L(MtxF4 *, MtxT *);
 extern GfxT D_800D9208[];
 extern GfxT D_800D9248[];
 
+/**
+ * Appends graphics commands for each active Wonder Viewer puff. It builds each puff's scaled camera
+ * transform, interpolates its color and alpha, and returns the updated display-list pointer.
+ */
 GfxT *func_800AD2FC(GfxT *gfx, PuffSys *sys, Cam *cam) {
     s32 i;
     Puff *p;

@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 s32 waitForAssetTransfers();
-s32 func_80080EC8(s32 *, s32 *, s32, s32);
+s32 decompressAssetBuffer(s32 *, s32 *, s32, s32);
 s32 readAssetDataSynchronously(s32, s32 *, s32);
 s32 osWritebackDCacheAll();
 extern s8 wonderAssetLoadComplete;
@@ -49,7 +49,7 @@ void func_800746C0(s32 assetBase, s32 *imageData, unsigned int imageIndex)
   if ((imageMagic & 0xFF) == 0x53)
   {
     readAssetDataSynchronously((*((s32 *) (((char *) imageOffsets) + 0))) + assetBase, (s32 *) 0x80000400, imageSize);
-    func_80080EC8(imageData, &decodedSize, decodeBuffer + 8, imageSize - 8);
+    decompressAssetBuffer(imageData, &decodedSize, decodeBuffer + 8, imageSize - 8);
   }
   else
   {

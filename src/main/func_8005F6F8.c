@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-s32 func_8005F388(s32 *);
+s32 confirmInputQueueState(s32 *);
 /**
  * Consumes pending primary and secondary input flags from the input state's event queues. It handles
  * special event types, advances queues when entries are consumed, and recursively processes remaining
@@ -34,7 +34,7 @@ s32 func_8005F6F8(void *inputState, s32 **primaryEvent, s32 **secondaryEvent, s3
     }
   }
   else
-    if (func_8005F388(currentEvent) != 0)
+    if (confirmInputQueueState(currentEvent) != 0)
   {
     switch (((*((s32 *) (((char *) currentEvent) + 8))) & 7))
     {

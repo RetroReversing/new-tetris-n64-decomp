@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800B1A7C(void *); /* matched callee */
+void initializeAnimationListBuffer(void *); /* matched callee */
 M2C_UNK bzero();                         /* extern */
 void *allocateScrollerAssetBuffer(M2C_UNK);                       /* extern */
 
@@ -38,7 +38,7 @@ void func_800A34A8(void *scroller) {
         assetMetadata = allocateScrollerAssetBuffer(0x54);
         M2C_FIELD(scroller, M2C_UNK **, 0x14) = assetMetadata;
         if (assetMetadata != NULL) {
-            func_800B1A7C(M2C_FIELD(scroller, M2C_UNK **, 0x14));
+            initializeAnimationListBuffer(M2C_FIELD(scroller, M2C_UNK **, 0x14));
         }
     }
 }

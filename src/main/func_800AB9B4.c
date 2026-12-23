@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
+#include "decompdecomp_sync_93e4f9e412dc7dce2a5a.h"
 #line 1 "func.c"
 typedef struct S_func_800AB9B4_ret {
     /* 0x00 */ s32 unk_00;

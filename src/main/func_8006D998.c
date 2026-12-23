@@ -18,17 +18,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8006D998(u8 *arg0) {
-    register u8 *var_a1;
+/**
+ * If the trail node has neither low flag bit set, sets bit 0 on every node in its linked ring.
+ */
+void func_8006D998(u8 *trailNode) {
+    register u8 *currentNode;
 
-    if (!(*arg0 & 3)) {
-        var_a1 = arg0;
+    if (!(*trailNode & 3)) {
+        currentNode = trailNode;
  do
  {
    {
-              (*(u8 *)((s8 *)var_a1 + 0)) |= 1;
-              var_a1 = (*(u8 **)((s8 *)var_a1 + 4));
+              (*(u8 *)((s8 *)currentNode + 0)) |= 1;
+              currentNode = (*(u8 **)((s8 *)currentNode + 4));
           }
- } while (var_a1 != arg0);
+ } while (currentNode != trailNode);
     }
 }

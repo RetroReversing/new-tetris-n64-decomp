@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK waitForAssetTransfers();                            /* extern */
 s32 allocateScrollerAssetBuffer(s32);                             /* extern */
-M2C_UNK releaseHeapBlock(s32);                         /* extern */
+M2C_UNK freeHeapBlock(s32);                         /* extern */
 extern s32 D_800CFD40;
 extern s32 D_800CFD44;
 extern u16 gEndScrollerPlayerIndex;
@@ -42,10 +42,10 @@ void func_800481C0(s32 displayListBytes, s32 assetBufferBytes) {
     displayListEntryCount = displayListBytes * 8;
     vertexListEntryCount = assetBufferBytes * 0x10;
     waitForAssetTransfers();
-    releaseHeapBlock(M2C_FIELD(&displayListReservedEntries, s32 *, 0));
-    releaseHeapBlock(M2C_FIELD(&displayListReservedEntries, s32 *, 4));
-    releaseHeapBlock(M2C_FIELD(&vertexListReservedEntries, s32 *, 0));
-    releaseHeapBlock(M2C_FIELD(&vertexListReservedEntries, s32 *, 4));
+    freeHeapBlock(M2C_FIELD(&displayListReservedEntries, s32 *, 0));
+    freeHeapBlock(M2C_FIELD(&displayListReservedEntries, s32 *, 4));
+    freeHeapBlock(M2C_FIELD(&vertexListReservedEntries, s32 *, 0));
+    freeHeapBlock(M2C_FIELD(&vertexListReservedEntries, s32 *, 4));
     if (displayListEntryCount != 0) {
         M2C_FIELD(&displayListReservedEntries, s32 *, 0) = allocateScrollerAssetBuffer(displayListEntryCount);
         M2C_FIELD(&displayListReservedEntries, s32 *, 4) = allocateScrollerAssetBuffer(displayListEntryCount);

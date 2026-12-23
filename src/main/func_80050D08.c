@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-s32 findPlayerRecordIndex(void *, s32);
+s32 getPlayerRecordIndexById(void *, s32);
 u32 getRecordFlags(s32);
 extern s32 D_8011EB2C[];
 
 /**
  * Scans a player's records and returns the greatest combined flag value among entries selected by
- * findPlayerRecordIndex. Returns zero when no entry qualifies.
+ * getPlayerRecordIndexById. Returns zero when no entry qualifies.
  */
 u32 func_80050D08(void *playerRecord) {
     register u32 highestRecordFlags;
@@ -17,7 +17,7 @@ u32 func_80050D08(void *playerRecord) {
     recordIndex = 0;
     if (recordIndex < (s32) (*(u8 *)((s8 *)playerRecord + 5))) {
         do {
-            if (findPlayerRecordIndex(playerRecord, recordIndex) == 0xFF) {
+            if (getPlayerRecordIndexById(playerRecord, recordIndex) == 0xFF) {
                 recordFlags = getRecordFlags(D_8011EB2C[recordIndex] + 0x681C);
                 if (highestRecordFlags < recordFlags) {
                     highestRecordFlags = recordFlags;

@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 extern char D_800DE9B4[];
 extern char D_800DE9CC[];
-void func_8004A5A0(s32, s32, s32);
+void reportAssertionFailure(s32, s32, s32);
 s32 advanceScrollerEntry(void *, s32);
-void func_8007FFB8(u8 *);
+void setEndScrollerFlagFromPlacementText(u8 *);
 s32 func_8008080C(void *, s32);
 
 /**
@@ -19,9 +19,9 @@ s32 func_8008023C(u8 *scroller, s32 frameLimit) {
 
     frameCount = 0;
     if (scroller[0] == 0) {
-        func_8004A5A0((s32)D_800DE9B4, (s32)D_800DE9CC, 0x1C4);
+        reportAssertionFailure((s32)D_800DE9B4, (s32)D_800DE9CC, 0x1C4);
     }
-    func_8007FFB8(scroller);
+    setEndScrollerFlagFromPlacementText(scroller);
     if (scroller[1] != 0) {
         return 1;
     }

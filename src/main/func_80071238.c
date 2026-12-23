@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 u32 generateNextPieceSeed(u32);
-void func_800711E0(u8 *);
+void initializeLinkCableInputQueue(u8 *);
 
 /**
  * Consumes buffered link-cable input records until the read and write indices match. It replenishes
@@ -29,7 +29,7 @@ void func_80071238(u8 *arg0) {
             }
             *(u16 *)(arg0 + 0x74) = *(u16 *)(arg0 + 0x74) - 1;
             if (*(u16 *)(arg0 + 0x74) == 0) {
-                func_800711E0(arg0);
+                initializeLinkCableInputQueue(arg0);
             }
             *(s32 *)(arg0 + *(u32 *)(arg0 + 4) * 4 + 8) = temp_s4;
             *(u32 *)(arg0 + 4) = (*(u32 *)(arg0 + 4) + 1) % 25;

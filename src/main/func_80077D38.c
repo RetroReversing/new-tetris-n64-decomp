@@ -1,18 +1,22 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-extern u8 D_800D2CD0[];
+extern u8 glyphMetricIndexByCharacter[];
 
-s32 func_80077D38(s32 *arg0, u8 arg1) {
-    s32 sp4;
+/**
+ * Looks up the horizontal advance for a character in a font metrics table. Returns zero when the
+ * metrics pointer is null.
+ */
+s32 func_80077D38(s32 *fontMetrics, u8 character) {
+    s32 readComplete;
     s32 sp0;
 
-    if (*arg0 == 0) {
+    if (*fontMetrics == 0) {
         return 0;
     }
-    sp4 = 0;
+    readComplete = 0;
     sp0 = 0;
-    sp0 = ((s16 *)arg0)[D_800D2CD0[arg1] + 2];
-    sp4 = 1;
+    sp0 = ((s16 *)fontMetrics)[glyphMetricIndexByCharacter[character] + 2];
+    readComplete = 1;
     return sp0;
 }
 

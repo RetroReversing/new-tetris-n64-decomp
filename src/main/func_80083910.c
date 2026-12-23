@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct {
     u64 at, v0, v1, a0, a1, a2, a3;
@@ -172,7 +172,11 @@ s32 drawMultilineText(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, u8 arg5, 
 }
 
 
-void func_80083910(OSThread *t) {
+/**
+ * Stops normal processing and displays the faulted thread's CPU state on a diagnostic screen. It then
+ * runs a controller and rendering loop to show a secret code and recovery instructions.
+ */
+void func_80083910(OSThread *faultedThread) {
     s32 i;
     s32 pad88[2];
     OSMesg msg;
@@ -187,10 +191,10 @@ void func_80083910(OSThread *t) {
     u16 sp4A;
     u16 sp48;
     OSContPad pad[4];
-    __OSThreadContext *ctx;
+    __OSThreadContext *savedContext;
 
     sp4C = 0;
-    ctx = &t->context;
+    savedContext = &faultedThread->context;
     osCreateMesgQueue(&mq, &msg, 1);
     osSetEventMesg(5, &mq, (OSMesg) 1);
     printHeapWalkStatistics();
@@ -212,22 +216,22 @@ void func_80083910(OSThread *t) {
     osViSwapBuffer(D_801209A0);
     osViSetEvent(&D_801209B0, (OSMesg) 0x29A, 1);
     osWritebackDCacheAll();
-    debugPrint("\nFault in thread %d:\n\n", t->id);
-    debugPrint("epc\t\t0x%08x\n", ctx->pc);
-    printAudioDebugFlags(ctx->cause, "cause", D_800D3340);
-    printAudioDebugFlags(ctx->sr, "sr", D_800D3490);
-    debugPrint("badvaddr\t0x%08x\n\n", ctx->badvaddr);
-    debugPrint("at 0x%016llx v0 0x%016llx v1 0x%016llx\n", ctx->at, ctx->v0, ctx->v1);
-    debugPrint("a0 0x%016llx a1 0x%016llx a2 0x%016llx\n", ctx->a0, ctx->a1, ctx->a2);
-    debugPrint("a3 0x%016llx t0 0x%016llx t1 0x%016llx\n", ctx->a3, ctx->t0, ctx->t1);
-    debugPrint("t2 0x%016llx t3 0x%016llx t4 0x%016llx\n", ctx->t2, ctx->t3, ctx->t4);
-    debugPrint("t5 0x%016llx t6 0x%016llx t7 0x%016llx\n", ctx->t5, ctx->t6, ctx->t7);
-    debugPrint("s0 0x%016llx s1 0x%016llx s2 0x%016llx\n", ctx->s0, ctx->s1, ctx->s2);
-    debugPrint("s3 0x%016llx s4 0x%016llx s5 0x%016llx\n", ctx->s3, ctx->s4, ctx->s5);
-    debugPrint("s6 0x%016llx s7 0x%016llx t8 0x%016llx\n", ctx->s6, ctx->s7, ctx->t8);
-    debugPrint("t9 0x%016llx gp 0x%016llx sp 0x%016llx\n", ctx->t9, ctx->gp, ctx->sp);
-    debugPrint("s8 0x%016llx ra 0x%016llx\n\n", ctx->s8, ctx->ra);
-    printAudioDebugFlags(ctx->fpcsr, "fpcsr", D_800D3604);
+    debugPrint("\nFault in thread %d:\n\n", faultedThread->id);
+    debugPrint("epc\t\t0x%08x\n", savedContext->pc);
+    printAudioDebugFlags(savedContext->cause, "cause", D_800D3340);
+    printAudioDebugFlags(savedContext->sr, "sr", D_800D3490);
+    debugPrint("badvaddr\t0x%08x\n\n", savedContext->badvaddr);
+    debugPrint("at 0x%016llx v0 0x%016llx v1 0x%016llx\n", savedContext->at, savedContext->v0, savedContext->v1);
+    debugPrint("a0 0x%016llx a1 0x%016llx a2 0x%016llx\n", savedContext->a0, savedContext->a1, savedContext->a2);
+    debugPrint("a3 0x%016llx t0 0x%016llx t1 0x%016llx\n", savedContext->a3, savedContext->t0, savedContext->t1);
+    debugPrint("t2 0x%016llx t3 0x%016llx t4 0x%016llx\n", savedContext->t2, savedContext->t3, savedContext->t4);
+    debugPrint("t5 0x%016llx t6 0x%016llx t7 0x%016llx\n", savedContext->t5, savedContext->t6, savedContext->t7);
+    debugPrint("s0 0x%016llx s1 0x%016llx s2 0x%016llx\n", savedContext->s0, savedContext->s1, savedContext->s2);
+    debugPrint("s3 0x%016llx s4 0x%016llx s5 0x%016llx\n", savedContext->s3, savedContext->s4, savedContext->s5);
+    debugPrint("s6 0x%016llx s7 0x%016llx t8 0x%016llx\n", savedContext->s6, savedContext->s7, savedContext->t8);
+    debugPrint("t9 0x%016llx gp 0x%016llx sp 0x%016llx\n", savedContext->t9, savedContext->gp, savedContext->sp);
+    debugPrint("s8 0x%016llx ra 0x%016llx\n\n", savedContext->s8, savedContext->ra);
+    printAudioDebugFlags(savedContext->fpcsr, "fpcsr", D_800D3604);
     sp60 = D_80120A28;
     sp5C = 1;
     sp4A = 0x400;

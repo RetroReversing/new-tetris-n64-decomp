@@ -1,6 +1,9 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-void func_800B3BE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+/**
+ * Provides the line effect callback interface; this stub currently performs no work.
+ */
+void func_800B3BE0(s32 callback, s32 context, s32 parameterA, s32 parameterB) {
     s32 dummy;
     (void)&dummy;
 }

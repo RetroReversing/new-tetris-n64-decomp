@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,7 +20,10 @@ extern f32 m2c_fbits;
 
 M2C_UNK stopPieceIndicatorAnimation(s32);                         /* extern */
 
-void func_80066020(s32 arg0) {
-    stopPieceIndicatorAnimation(arg0 + 0x518);
+/**
+ * Stops the indicator animation associated with a piece cell, clearing its active visual state.
+ */
+void func_80066020(s32 pieceCell) {
+    stopPieceIndicatorAnimation(pieceCell + 0x518);
 }
 

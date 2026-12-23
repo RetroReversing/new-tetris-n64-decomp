@@ -18,17 +18,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK releaseHeapBlock(void);                         /* extern */
+M2C_UNK freeHeapBlock(void);                         /* extern */
 M2C_UNK releaseOverlayResourceReference(s32);                    /* extern */
 
-void func_800AA8DC(s32 *arg0) {
-    s32 temp_a1;
+/**
+ * Releases one resource bundle entry with the appropriate cleanup routine. The -1 sentinel identifies
+ * heap blocks; other values identify overlay resources.
+ */
+void func_800AA8DC(s32 *resourceHandle) {
+    s32 resourceId;
 
-    temp_a1 = *arg0;
-    if (temp_a1 == -1) {
-        releaseHeapBlock();
+    resourceId = *resourceHandle;
+    if (resourceId == -1) {
+        freeHeapBlock();
         return;
     }
-    releaseOverlayResourceReference(temp_a1);
+    releaseOverlayResourceReference(resourceId);
 }
 

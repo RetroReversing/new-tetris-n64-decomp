@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800A6B14(void *, f32); /* matched callee */
+void applyJointMotionByMode(void *, f32); /* matched callee */
 M2C_UNK clearAnimationGroupValues(s32);                         /* extern */
 M2C_UNK advanceAnimationChannels(s32);                         /* extern */
 
@@ -69,7 +69,7 @@ void func_800A70A8(void *animationState) {
                         channelPointer = M2C_FIELD(group, M2C_UNK **, 0x28);
                         if (channelCount2 != 0) {
                             do {
-                                func_800A6B14(channelPointer, groupRate);
+                                applyJointMotionByMode(channelPointer, groupRate);
                                 channelCount2 -= 1;
                                 channelPointer += 0x24;
                             } while (channelCount2 != 0);

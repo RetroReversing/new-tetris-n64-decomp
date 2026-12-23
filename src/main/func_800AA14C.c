@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
+#include "decompdecomp_sync_93e4f9e412dc7dce2a5a.h"
 #line 1 "func.c"
 typedef struct { s16 type; s16 comp; s32 unk4; s32 size; s32 offset; } AssetInfo;
 typedef struct { s32 count; void *data; } AssetSlot;

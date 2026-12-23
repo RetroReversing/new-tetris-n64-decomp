@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 extern s32 getGameUpdateDelta(void);
 extern u8 *gDisplayListHead;
-extern f32 D_801201F0;
-extern f32 D_801201F4;
+extern f32 logoFadeInRate;
+extern f32 logoFadeInProgress;
 
 /**
  * Writes the display-list commands for a translucent fade, then advances its progress using the frame
@@ -20,7 +20,7 @@ s32 func_8007ED00(void) {
     s32 *endSyncCommand;
     register s32 frameDelta;
 
-    if ((f64)D_801201F4 <= 1.0) {
+    if ((f64)logoFadeInProgress <= 1.0) {
         pipeSyncCommand = (s32 *)gDisplayListHead;
         gDisplayListHead += 8;
         pipeSyncCommand[0] = 0xE7000000;
@@ -44,7 +44,7 @@ s32 func_8007ED00(void) {
         primitiveColorCommand = (s32 *)gDisplayListHead;
         gDisplayListHead += 8;
         primitiveColorCommand[0] = 0xFA000000;
-        primitiveColorCommand[1] = (u8)(D_801201F4 * 255.0f) | -256;
+        primitiveColorCommand[1] = (u8)(logoFadeInProgress * 255.0f) | -256;
         fillRectangleCommand = (s32 *)gDisplayListHead;
         gDisplayListHead += 8;
         fillRectangleCommand[0] = 0xF66404B0;
@@ -54,8 +54,8 @@ s32 func_8007ED00(void) {
         endSyncCommand[0] = 0xE7000000;
         endSyncCommand[1] = 0;
         frameDelta = getGameUpdateDelta();
-        D_801201F4 += (D_801201F0 * (f32)frameDelta);
-        if ((f64)D_801201F4 >= 1.0) {
+        logoFadeInProgress += (logoFadeInRate * (f32)frameDelta);
+        if ((f64)logoFadeInProgress >= 1.0) {
             return 1;
         }
         return 0;

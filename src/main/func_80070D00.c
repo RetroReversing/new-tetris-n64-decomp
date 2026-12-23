@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-/* adapted from similar verified C in func_80070C40 (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in setActiveTrailPieceCount (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,10 +19,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *gTrailGeometry;
+extern void *gCurrentTrail;
 
-void func_80070D00(u16 arg0) {
-    M2C_FIELD(gTrailGeometry, s16 *, 6) = arg0;
-    M2C_FIELD(gTrailGeometry, u8 *, 0) = (u8) (M2C_FIELD(gTrailGeometry, u8 *, 0) | 2);
+/**
+ * Sets the current trail's piece count and marks the trail state as updated.
+ */
+void func_80070D00(u16 pieceCount) {
+    M2C_FIELD(gCurrentTrail, s16 *, 6) = pieceCount;
+    M2C_FIELD(gCurrentTrail, u8 *, 0) = (u8) (M2C_FIELD(gCurrentTrail, u8 *, 0) | 2);
 }
 

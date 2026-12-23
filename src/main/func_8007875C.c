@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct { u8 e[8]; u8 pad[2]; u8 a; u8 b; u32 c; u32 d; u16 f; u16 g; } Rec;
 typedef struct { u8 pad[0xF0C]; Rec m0[5]; Rec m2[5]; Rec m1[5]; } Board;
@@ -33,11 +33,15 @@ typedef struct {
 } Result;
 
 u8 getWonderRankFromRate(Player *arg0);
-void func_800798F0(Player *arg0, Board *arg1, u32 arg2);
+void loadWonderViewerBackdropAssets(Player *arg0, Board *arg1, u32 arg2);
 void updateWonderBackdropDisplay(Board *arg0);
 extern u8 D_8011EEEC;
-extern Board *D_8011FCF0;
+extern Board *wonderBackdropState;
 
+/**
+ * Adds a Wonder stage result to the player's totals and, when it qualifies, inserts the player's
+ * record into the matching leaderboard. Completed stages also refresh the Wonder backdrop display.
+ */
 void func_8007875C(Player *arg0, Result *arg1, u8 arg2) {
     u8 sp3F;
     u8 sp3E;
@@ -81,10 +85,10 @@ void func_8007875C(Player *arg0, Result *arg1, u8 arg2) {
             }
         }
         for (sp38 = 0; sp38 < 5; sp38++) {
-            if (D_8011FCF0->m0[sp38].c < arg1->lines[arg2]) {
+            if (wonderBackdropState->m0[sp38].c < arg1->lines[arg2]) {
                 for (sp34 = 3; sp34 >= sp38; sp34--) {
-                    sp2C = &D_8011FCF0->m0[sp34];
-                    sp28 = &D_8011FCF0->m0[sp34 + 1];
+                    sp2C = &wonderBackdropState->m0[sp34];
+                    sp28 = &wonderBackdropState->m0[sp34 + 1];
                     for (sp30 = 0; sp30 < 8; sp30++) {
                         sp28->e[sp30] = sp2C->e[sp30];
                     }
@@ -96,7 +100,7 @@ void func_8007875C(Player *arg0, Result *arg1, u8 arg2) {
                     sp28->f = sp2C->f;
                     sp28->g = sp2C->g;
                 }
-                sp2C = &D_8011FCF0->m0[sp38];
+                sp2C = &wonderBackdropState->m0[sp38];
                 for (sp34 = 0; sp34 < 8; sp34++) {
                     sp2C->e[sp34] = arg0->name[sp34];
                 }
@@ -130,10 +134,10 @@ void func_8007875C(Player *arg0, Result *arg1, u8 arg2) {
                 }
             }
             for (sp38 = 0; sp38 < 5; sp38++) {
-                if (D_8011FCF0->m1[sp38].c < arg1->lines[arg2]) {
+                if (wonderBackdropState->m1[sp38].c < arg1->lines[arg2]) {
                     for (sp34 = 3; sp34 >= sp38; sp34--) {
-                        sp2C = &D_8011FCF0->m1[sp34];
-                        sp28 = &D_8011FCF0->m1[sp34 + 1];
+                        sp2C = &wonderBackdropState->m1[sp34];
+                        sp28 = &wonderBackdropState->m1[sp34 + 1];
                         for (sp30 = 0; sp30 < 8; sp30++) {
                             sp28->e[sp30] = sp2C->e[sp30];
                         }
@@ -145,7 +149,7 @@ void func_8007875C(Player *arg0, Result *arg1, u8 arg2) {
                         sp28->f = sp2C->f;
                         sp28->g = sp2C->g;
                     }
-                    sp2C = &D_8011FCF0->m1[sp38];
+                    sp2C = &wonderBackdropState->m1[sp38];
                     for (sp34 = 0; sp34 < 8; sp34++) {
                         sp2C->e[sp34] = arg0->name[sp34];
                     }
@@ -177,10 +181,10 @@ void func_8007875C(Player *arg0, Result *arg1, u8 arg2) {
                 }
             }
             for (sp38 = 0; sp38 < 5; sp38++) {
-                if (D_8011FCF0->m2[sp38].d > arg1->time[arg2]) {
+                if (wonderBackdropState->m2[sp38].d > arg1->time[arg2]) {
                     for (sp34 = 3; sp34 >= sp38; sp34--) {
-                        sp2C = &D_8011FCF0->m2[sp34];
-                        sp28 = &D_8011FCF0->m2[sp34 + 1];
+                        sp2C = &wonderBackdropState->m2[sp34];
+                        sp28 = &wonderBackdropState->m2[sp34 + 1];
                         for (sp30 = 0; sp30 < 8; sp30++) {
                             sp28->e[sp30] = sp2C->e[sp30];
                         }
@@ -192,7 +196,7 @@ void func_8007875C(Player *arg0, Result *arg1, u8 arg2) {
                         sp28->f = sp2C->f;
                         sp28->g = sp2C->g;
                     }
-                    sp2C = &D_8011FCF0->m2[sp38];
+                    sp2C = &wonderBackdropState->m2[sp38];
                     for (sp34 = 0; sp34 < 8; sp34++) {
                         sp2C->e[sp34] = arg0->name[sp34];
                     }
@@ -212,8 +216,8 @@ void func_8007875C(Player *arg0, Result *arg1, u8 arg2) {
     if (arg1->done[arg2] == 1) {
         switch (arg0->state & 0xF) {
         case 0xD:
-            func_800798F0(arg0, D_8011FCF0, arg1->add);
-            updateWonderBackdropDisplay(D_8011FCF0);
+            loadWonderViewerBackdropAssets(arg0, wonderBackdropState, arg1->add);
+            updateWonderBackdropDisplay(wonderBackdropState);
             break;
         case 0xC:
             if (arg0->total + arg1->add < 0x100000) {
@@ -221,10 +225,10 @@ void func_8007875C(Player *arg0, Result *arg1, u8 arg2) {
             } else {
                 arg0->total = 0x100000;
             }
-            updateWonderBackdropDisplay(D_8011FCF0);
+            updateWonderBackdropDisplay(wonderBackdropState);
             break;
         default:
-            updateWonderBackdropDisplay(D_8011FCF0);
+            updateWonderBackdropDisplay(wonderBackdropState);
             break;
         }
     }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 s32 drawMenuText(s32 *, s32 *, u16, u16, s32 *, s32, s32, s32, s32);
 s32 getMenuTextWidth(s32 *, u8 *);
@@ -35,14 +35,17 @@ typedef struct {
     void *m8;
 } Rec_800A2148_arg0;
 
-void func_800A2148(void *arg0, f32 arg1) {
+/**
+ * Draws the on-screen name-entry instructions, choosing text based on the active menu state.
+ */
+void func_800A2148(void *menuState, f32 unused) {
     char pad[0x50];
     u16 sp3E;
     u16 sp3C;
 
     sp3E = 0x98;
     sp3C = 0x3C;
-    if (((*(u8 *)((char *)((Rec_800A2148_arg0 *) arg0)->m8 + 0xB)) & 0xF) == 9) {
+    if (((*(u8 *)((char *)((Rec_800A2148_arg0 *) menuState)->m8 + 0xB)) & 0xF) == 9) {
         drawMenuText(&gDisplayListHead, &D_80128FA0, 0x3C, 0x98, (s32 *) D_800E05AC, 0xFF, 0xFF, 0xFF, 0xFF);
         sp3C += getMenuTextWidth(&D_80128FA0, D_800E05B4);
         drawMenuText(&gDisplayListHead, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E05BC, 0x5A, 0x50, 0xB9, 0xFF);
@@ -61,7 +64,7 @@ void func_800A2148(void *arg0, f32 arg1) {
         drawMenuText(&gDisplayListHead, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E0634, 0xFF, 0xFF, 0xFF, 0xFF);
         return;
     }
-    if (*(s32 **)((char *)((Rec_800A2148_arg0 *) arg0)->m8 + 0xC) != 0) {
+    if (*(s32 **)((char *)((Rec_800A2148_arg0 *) menuState)->m8 + 0xC) != 0) {
         drawMenuText(&gDisplayListHead, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E0648, 0xFF, 0xFF, 0xFF, 0xFF);
         sp3C += getMenuTextWidth(&D_80128FA0, D_800E0650);
         drawMenuText(&gDisplayListHead, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E0658, 0x5A, 0x50, 0xB9, 0xFF);

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800467F8(void *); /* matched callee */
+void refreshHallOfFameEntry(void *); /* matched callee */
 void releaseSceneAssetBlocks(void *); /* matched callee */
 M2C_UNK updateHallOfFamePlayerState(u8 *);                        /* extern */
 M2C_UNK setupHallOfFameEntry(u8 *);                        /* extern */
 M2C_UNK initializePlayerStatusPanel(u8 *);                        /* extern */
 M2C_UNK finishMenuSelection();                            /* extern */
 M2C_UNK waitForAssetTransfers();                            /* extern */
-M2C_UNK releaseHeapBlock(s32);                         /* extern */
+M2C_UNK freeHeapBlock(s32);                         /* extern */
 extern u8 *gWonderViewerState;
 extern M2C_UNK gWonderViewerMenuText;
 extern s32 gWonderViewerRenderBuffer;
@@ -46,7 +46,7 @@ void func_80046A34(void) {
             return;
         case 1:
             if (D_801291E4 != 0) {
-                releaseHeapBlock(gWonderViewerRenderBuffer);
+                freeHeapBlock(gWonderViewerRenderBuffer);
                 releaseSceneAssetBlocks(&gWonderViewerMenuText);
                 *sceneState = 2;
                 waitForAssetTransfers();
@@ -63,7 +63,7 @@ void func_80046A34(void) {
             setupHallOfFameEntry(sceneState);
             return;
         case 5:
-            func_800467F8(sceneState);
+            refreshHallOfFameEntry(sceneState);
             return;
         case 6:
         case 7:

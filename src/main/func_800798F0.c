@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
@@ -9,14 +9,19 @@ u32 getRemainingWonderAssetBytes(s32);
 M2C_UNK func_800795D8(s32, Rec *, u32, M2C_UNK);
 s8 findMatchingWonderPiece(s32, Board *);
 M2C_UNK insertResourceByPriority(s32, Board *, u32, M2C_UNK);
-M2C_UNK func_8007BC90(s32, s32);
+M2C_UNK updateWonderBackdropProgress(s32, s32);
 s32 getWonderAssetLoadProgress(s32);
 extern s8 gWonderViewerAssets;
-extern s32 D_8011FCF0;
+extern s32 wonderBackdropState;
 extern u32 D_8011FCF4;
 extern s32 D_8011FCF8;
 extern s32 D_8011FCFC;
 
+/**
+ * Loads Wonder Viewer backdrop data as the available asset budget permits. It updates loading
+ * progress, reuses matching pieces when possible, and organizes current pieces into the next backdrop
+ * record.
+ */
 void func_800798F0(s32 arg0, Board *arg1, u32 arg2) {
     s32 sp9C;
     s32 sp98;
@@ -33,7 +38,7 @@ loop_1:
         D_8011FCF4 = getRemainingWonderAssetBytes(D_8011FCFC);
         if (arg2 >= (u32) D_8011FCF4) {
             arg2 -= D_8011FCF4;
-            func_8007BC90(D_8011FCF0, getWonderAssetLoadProgress(D_8011FCF0) + D_8011FCF4);
+            updateWonderBackdropProgress(wonderBackdropState, getWonderAssetLoadProgress(wonderBackdropState) + D_8011FCF4);
             sp8F = findMatchingWonderPiece(arg0, arg1);
             if (sp8F == -1) {
                 insertResourceByPriority(arg0, arg1, D_8011FCF4, 0);
@@ -83,7 +88,7 @@ loop_1:
                 goto block_27;
             }
         } else {
-            func_8007BC90(D_8011FCF0, getWonderAssetLoadProgress(D_8011FCF0) + arg2);
+            updateWonderBackdropProgress(wonderBackdropState, getWonderAssetLoadProgress(wonderBackdropState) + arg2);
             sp8F = findMatchingWonderPiece(arg0, arg1);
             if (sp8F == -1) {
                 insertResourceByPriority(arg0, arg1, arg2, 0);
@@ -98,5 +103,5 @@ block_27:
             }
         }
     }
-    func_8007BC90(D_8011FCF0, getWonderAssetLoadProgress(D_8011FCF0) + arg2);
+    updateWonderBackdropProgress(wonderBackdropState, getWonderAssetLoadProgress(wonderBackdropState) + arg2);
 }

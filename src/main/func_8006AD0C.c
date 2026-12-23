@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8006A708(void *);
-void func_8006A9BC(void *);
+void advanceWonderPieceCountdown(void *);
+void updateWonderPieceCounter(void *);
 M2C_UNK findNextClearingRow(u8 *);
 M2C_UNK createBoardMultisquares(u8 *);
 extern u8 *gWonderPieceState;
@@ -31,9 +31,9 @@ u8 func_8006AD0C(void) {
     register u8 *wonderState = gWonderPieceState;
     switch (wonderState[0]) {
         case 1: findNextClearingRow(wonderState); break;
-        case 2: func_8006A708(wonderState); break;
+        case 2: advanceWonderPieceCountdown(wonderState); break;
         case 3: createBoardMultisquares(wonderState); break;
-        case 4: func_8006A9BC(wonderState); break;
+        case 4: updateWonderPieceCounter(wonderState); break;
     }
     return wonderState[1];
 }

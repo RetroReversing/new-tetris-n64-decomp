@@ -1,15 +1,15 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 extern u8 numberOfActivePlayers;
 extern u8 D_8011EF21;
-extern u8 *D_8011F260;
+extern u8 *gPieceTransformMatrix;
 /**
  * Sets the Wonder panel's horizontal and vertical coordinates based on the active layout and player
  * index.
  */
 void func_8005FAE0(void)
 {
-  register u8 *panel = D_8011F260;
+  register u8 *panel = gPieceTransformMatrix;
   switch (numberOfActivePlayers)
   {
     case 1:

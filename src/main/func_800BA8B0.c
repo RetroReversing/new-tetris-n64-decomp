@@ -3,9 +3,13 @@
 extern void guAlignF(f32 *m, f32 a, f32 b, f32 c, f32 d);
 extern void guMtxF2L(f32 *m, s32 arg);
 
-void func_800BA8B0(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
-    f32 sp20[16];
+/**
+ * Builds a floating point alignment matrix from the supplied axes and angle, then converts it into the
+ * destination N64 matrix format.
+ */
+void func_800BA8B0(s32 destinationMatrix, f32 axisX, f32 axisY, f32 axisZ, f32 angle) {
+    f32 matrix[16];
 
-    guAlignF(sp20, arg1, arg2, arg3, arg4);
-    guMtxF2L(sp20, arg0);
+    guAlignF(matrix, axisX, axisY, axisZ, angle);
+    guMtxF2L(matrix, destinationMatrix);
 }

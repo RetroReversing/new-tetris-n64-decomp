@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 extern char D_80128DE0[];
 /**
@@ -8,7 +8,7 @@ void func_80089D5C(u8 *audioPlayer) {
     u32 voiceIndex;
     voiceIndex = 0;
     sendGraphicsStopMessageAndWait(audioPlayer);
-    func_8008A7C0();
+    initializeAudioVoiceSlots();
     for (voiceIndex = 0; voiceIndex < *(u32 *)(audioPlayer + 0x8C); voiceIndex++) {
         u8 *voice = *(u8 **)(audioPlayer + 0x1C) + voiceIndex * 0x2C;
         u32 dummy[2];

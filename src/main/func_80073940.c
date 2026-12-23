@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-void func_8004A5A0(s32 arg0, s32 arg1, s32 arg2);
-void func_80073130(u8 *arg0, u8 arg1);
+void reportAssertionFailure(s32 arg0, s32 arg1, s32 arg2);
+void initializePlayerIndicator(u8 *arg0, u8 arg1);
 void updatePlayerIndicatorRows(u8 *arg0, u8 arg1, u8 arg2);
 void initializePlayerIndicatorVertices(void *arg0);
 s32 allocateScrollerAssetBuffer(s32 arg0);
@@ -30,7 +30,7 @@ void func_80073940(u8 *arg0)
   var_s1 = 0;
   while (var_s1 < (s32)*(u8 *)(arg0 + 4))
   {
-    func_80073130((u8 *)(*(s32 *)arg0 + var_s1 * 0xC), (u8)var_s1);
+    initializePlayerIndicator((u8 *)(*(s32 *)arg0 + var_s1 * 0xC), (u8)var_s1);
     var_s1++;
   }
   switch (*(u8 *)(arg0 + 4)) {
@@ -38,13 +38,13 @@ void func_80073940(u8 *arg0)
   case 2:
     break;
   case 3:
-    func_8004A5A0((s32)D_800DDAA0, (s32)D_800DDAB8, 0x18F);
+    reportAssertionFailure((s32)D_800DDAA0, (s32)D_800DDAB8, 0x18F);
     break;
   case 4:
     initializePlayerIndicatorVertices(arg0);
     break;
   default:
-    func_8004A5A0((s32)D_800DDAC4, (s32)D_800DDADC, 0x197);
+    reportAssertionFailure((s32)D_800DDAC4, (s32)D_800DDADC, 0x197);
     break;
   }
   if (temp_s0 == 3) {

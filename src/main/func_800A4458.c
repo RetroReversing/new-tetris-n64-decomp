@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,10 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_800A4458(void *arg0) {
+/**
+ * Returns the actor's animation value from its nested state, or 0.0 when that state is absent.
+ */
+f32 func_800A4458(void *actor) {
     void *temp_v0;
 
-    temp_v0 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 8), M2C_UNK **, 0x34);
+    temp_v0 = M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 8), M2C_UNK **, 0x34);
     if (temp_v0 == NULL) {
         return 0.0f;
     }

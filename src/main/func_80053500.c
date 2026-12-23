@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -21,10 +21,14 @@ extern f32 m2c_fbits;
 M2C_UNK scalePieceCoordinatesForRender();                            /* extern */
 M2C_UNK initializeCosineLookupTable();                            /* extern */
 M2C_UNK initializeTetrominoColorData();                            /* extern */
-extern s16 D_800CFED4;
+extern s16 pieceRenderDataInitialized;
 
+/**
+ * Sets the piece rendering initialization flag, builds the cosine and tetromino color tables, and
+ * scales piece coordinates for rendering.
+ */
 void func_80053500(void) {
-    D_800CFED4 = 1;
+    pieceRenderDataInitialized = 1;
     initializeCosineLookupTable();
     initializeTetrominoColorData();
     scalePieceCoordinatesForRender();

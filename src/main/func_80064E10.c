@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 
 s32 getSineValue(u16);
 s32 getCosineValue(u16);
-extern void *gTrailGeometry;
+extern void *gCurrentTrail;
 
 typedef struct { unsigned char pad_0[4]; int field_4; unsigned short field_8; short field_A; short field_C; short field_E; short field_10; } __repair_record_arg0;
 /**
@@ -38,9 +38,9 @@ void func_80064E10(void *trail, u8 pointIndex, void *output) {
     point = ((__repair_record_arg0*)trail)->field_4 + (pointIndex * 2);
     localX = ((M2C_FIELD(point, s8 *, 1) << 8) - ((__repair_record_arg0*)trail)->field_A) + 0x80;
     localY = ((M2C_FIELD(point, s8 *, 2) << 8) - ((__repair_record_arg0*)trail)->field_C) + 0x80;
-    localX = M2C_FIELD(gTrailGeometry, u16 *, 6) * localX;
+    localX = M2C_FIELD(gCurrentTrail, u16 *, 6) * localX;
     localX = (s32) localX >> 8;
-    localY = M2C_FIELD(gTrailGeometry, u16 *, 6) * localY;
+    localY = M2C_FIELD(gCurrentTrail, u16 *, 6) * localY;
     localY = (s32) localY >> 8;
     point = (void *)((s8 *)point + 1);
     M2C_FIELD(output, s16 *, 0) = (s16) (((s32) ((localX * cosine) - (localY * sine)) >> 0xE) + ((__repair_record_arg0*)trail)->field_E);

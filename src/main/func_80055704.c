@@ -18,15 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK releaseHeapBlock(s32);                         /* extern */
+M2C_UNK freeHeapBlock(s32);                         /* extern */
 M2C_UNK unloadWonderViewerMenuAssets();                            /* extern */
 extern s32 D_8011F240;
 extern s32 D_8011F258;
 
+/**
+ * Frees the two allocations used by the record display, then unloads the Wonder Viewer menu assets.
+ */
 void func_80055704(void) {
     volatile s32 scratch;
-    releaseHeapBlock(D_8011F258);
-    releaseHeapBlock(D_8011F240);
+    freeHeapBlock(D_8011F258);
+    freeHeapBlock(D_8011F240);
     unloadWonderViewerMenuAssets();
 }
 

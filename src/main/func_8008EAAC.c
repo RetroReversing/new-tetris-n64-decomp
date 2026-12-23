@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8008ED84(u8 *); /* matched callee */
+void relinkAudioListItems(u8 *); /* matched callee */
 s32 scaleAudioSampleCount(void *, s32); /* matched callee */
 s32 findNearestAudioSampleNode(void *, void **); /* matched callee */
 extern s32 *alGlobals;
@@ -92,7 +92,7 @@ s32 *func_8008EAAC(s32 *displayList, s32 *commandCount, s32 sampleBuffer, s32 sa
         } while (sampleCount > 0);
     }
     *commandCount = (s32) ((s8 *)commandCursor - (s8 *)displayList) >> 3;
-    func_8008ED84(audioGlobals);
+    relinkAudioListItems(audioGlobals);
     return commandCursor;
 }
 

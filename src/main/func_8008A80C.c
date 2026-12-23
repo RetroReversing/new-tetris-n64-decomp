@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct { s32 unk0; s32 delta; s16 type; s32 data; s32 moredata; } Param_8A80C;
 typedef struct Filter_8A80C { s32 unk0; s32 unk4; s32 (*setParam)(struct Filter_8A80C *, s32, void *); } Filter_8A80C;
@@ -52,7 +52,7 @@ extern s32 alSynSetPitch(void *, void *, f32);
 extern s32 alSynStartVoiceParams(void *, void *, void *, f32, s16, s32, s32, s32);
 extern s32 updateTimedPieceMoveEvents();
 extern f32 calculateAudioPitch();
-extern u32 func_8008C0E0();
+extern u32 decodeSignedBigEndian16();
 extern s32 queuePieceVoiceEvent();
 extern Param_8A80C *allocateVoiceEvent();
 extern s32 debugPrint();
@@ -67,6 +67,10 @@ extern char D_80128D18[];
 extern char D_80128D50[];
 extern u8 D_80128DE0[];
 
+/**
+ * Handles sequence player messages and decodes active tracks into voice pitch, volume, pan, sample,
+ * start, and stop updates. Returns the current audio rate.
+ */
 s32 func_8008A80C(void *arg0) {
     Voice_8A80C *voice;
     u32 value;
@@ -224,7 +228,7 @@ s32 func_8008A80C(void *arg0) {
                             D_800D3B98[D_800D3BA0] = flags & 0x7F;
                         } else {
                             if (flags & 0x40) {
-                                value = func_8008C0E0(seq->tracks[D_800D3BA0].cur);
+                                value = decodeSignedBigEndian16(seq->tracks[D_800D3BA0].cur);
                                 seq->tracks[D_800D3BA0].cur += 2;
                                 value &= 0xFFFF;
                                 shift = value >> 14;

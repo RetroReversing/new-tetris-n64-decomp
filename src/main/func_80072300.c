@@ -2,10 +2,14 @@
 #line 1 "func.c"
 extern u8 *playerLandfillRenderStates;
 
-void func_80072300(u8 arg0) {
-    register u8 *p = playerLandfillRenderStates;
-    if (p[0x30] == arg0) {
-        p[0x31] = 1;
+/**
+ * Marks a landfill render state as complete when its stored player index matches. The two state bytes
+ * are part of the player landfill render state table.
+ */
+void func_80072300(u8 playerIndex) {
+    register u8 *renderStates = playerLandfillRenderStates;
+    if (renderStates[0x30] == playerIndex) {
+        renderStates[0x31] = 1;
     }
 }
 

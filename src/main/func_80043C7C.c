@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct {
     /* 0x00 */ s8 unk_00;
@@ -14,7 +14,7 @@ extern void *D_800CF7D0[];
 void waitForAssetTransfers(void);
 s32 getHallOfFamePage(s8);
 void configureHallOfFamePageLayout(s8, s32);
-void func_80076EC0(void *, s32);
+void initializeOptionalDisplayTransforms(void *, s32);
 void clearHallOfFameTransition(void *);
 void func_800A4620(s32 *);
 void func_800A4644(s32 *);
@@ -35,7 +35,7 @@ void func_80043C7C(S_func_80043C7C_arg0 *screen) {
     screen->unk_04 = D_800CF7D0[page];
     objectIndex = 0;
     while (screen->unk_08[objectIndex] != 0) {
-        func_80076EC0(screen->unk_08[objectIndex], 1);
+        initializeOptionalDisplayTransforms(screen->unk_08[objectIndex], 1);
         if (objectIndex != 0) {
             func_800A4620(*(s32 **)screen->unk_08[objectIndex]);
         }

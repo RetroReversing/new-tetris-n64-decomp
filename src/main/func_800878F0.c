@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct VKnob { s32 pad0[2]; s32 (*setParam)(void *, s32, void *); } VKnob;
 typedef struct VPVoice { s32 pad0[3]; VKnob *knob; u8 pad10[0xC8]; s32 offset; } VPVoice;
@@ -40,6 +40,10 @@ extern s32 D_80128CE0;
 extern s32 D_80128D18;
 extern s32 D_80128DDC;
 
+/**
+ * Handles audio player messages, then decodes queued commands for active voices to update pitch,
+ * volume, pan, samples, and playback. Returns the player's current audio rate.
+ */
 s32 func_800878F0(VPlayer *arg0) {
     VPlayer *p;
     VPlayer *q;

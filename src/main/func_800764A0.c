@@ -18,7 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800764A0(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 *, 0x80) = (s32) M2C_FIELD(arg1, s32 *, 0x80);
-    M2C_FIELD(arg0, s32 *, 0x84) = (s32) M2C_FIELD(arg1, s32 *, 0x84);
+/**
+ * Copies two asset pointer fields from the source descriptor to the destination. The Wonder Mode asset
+ * loader uses this helper to transfer the loaded pointers.
+ */
+void func_800764A0(void *destinationAssets, void *sourceAssets) {
+    M2C_FIELD(destinationAssets, s32 *, 0x80) = (s32) M2C_FIELD(sourceAssets, s32 *, 0x80);
+    M2C_FIELD(destinationAssets, s32 *, 0x84) = (s32) M2C_FIELD(sourceAssets, s32 *, 0x84);
 }

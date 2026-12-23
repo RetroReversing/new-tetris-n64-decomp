@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,11 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK releaseHeapBlock(s32);                         /* extern */
+M2C_UNK freeHeapBlock(s32);                         /* extern */
 
-void func_800ACCDC(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0) & 0x800) {
-        releaseHeapBlock(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 8), s32 *, 8));
+/**
+ * Frees the asset allocation stored in a piece record when its allocation flag is set. The nested
+ * fields provide the heap block pointer passed to the heap allocator.
+ */
+void func_800ACCDC(void *piece) {
+    if (M2C_FIELD(piece, s32 *, 0) & 0x800) {
+        freeHeapBlock(M2C_FIELD(M2C_FIELD(piece, M2C_UNK **, 8), s32 *, 8));
     }
 }
 

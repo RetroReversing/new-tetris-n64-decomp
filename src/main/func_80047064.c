@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-s32 func_80057460();
+s32 drawTiledTextureImage();
 s32 beginDisplayListBatch();
 s32 finishDisplayListBatch();
 s32 updatePlayerSceneRendering();
@@ -35,7 +35,7 @@ void func_80047064(void)
     gDisplayListHead += 8;
     *((s32 *) (((char *) textureCommand) + 0)) = (s32) (((D_800CFD50 - 1) & 0xFFF) | 0xFF100000);
     *((s32 *) (((char *) textureCommand) + 4)) = (s32) (gWonderViewerRenderBuffer + 0x80000000);
-    func_80057460(&gDisplayListHead, gWonderViewerImageMode3, gWonderViewerImageMode4, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
+    drawTiledTextureImage(&gDisplayListHead, gWonderViewerImageMode3, gWonderViewerImageMode4, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
     imageCommand = gDisplayListHead;
     gDisplayListHead += 8;
     *((s32 *) (((char *) imageCommand) + 0)) = (s32) (((D_800CFD50 - 1) & 0xFFF) | 0xFF100000);

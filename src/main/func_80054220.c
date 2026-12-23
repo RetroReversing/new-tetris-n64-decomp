@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,11 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80054220(void *arg0, u8 arg1) {
+/**
+ * Stores the pause-menu transition state and sets its follow-up flag when the new state is zero.
+ */
+void func_80054220(void *transition, u8 state) {
 
-    (*(s8 *)((s8 *)arg0 + 3)) = (arg1);
-    if ((arg1) == 0) {
-        (*(s8 *)((s8 *)arg0 + 4)) = 1;
+    (*(s8 *)((s8 *)transition + 3)) = (state);
+    if ((state) == 0) {
+        (*(s8 *)((s8 *)transition + 4)) = 1;
     }
 }
 

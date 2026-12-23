@@ -20,8 +20,11 @@ extern f32 m2c_fbits;
 
 M2C_UNK initializeCharacterAnimations(void *);                      /* extern */
 
-void func_80044464(void *arg0) {
-    initializeCharacterAnimations(arg0);
-    M2C_FIELD(arg0, s16 *, 2) = 0;
-    M2C_FIELD(arg0, s8 *, 0) = 0;
+/**
+ * Initializes the character's animations and clears its state fields for the Hall of Fame menu.
+ */
+void func_80044464(void *character) {
+    initializeCharacterAnimations(character);
+    M2C_FIELD(character, s16 *, 2) = 0;
+    M2C_FIELD(character, s8 *, 0) = 0;
 }

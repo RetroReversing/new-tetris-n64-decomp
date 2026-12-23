@@ -20,10 +20,10 @@ extern f32 m2c_fbits;
 
 void func_80070D30(u8); /* matched callee */
 M2C_UNK updateTrailGeometryState();                            /* extern */
-M2C_UNK func_80070C40(M2C_UNK);                     /* extern */
-M2C_UNK func_80070C70(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_80070CB8(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_80070D00(M2C_UNK);                     /* extern */
+M2C_UNK setActiveTrailPieceCount(M2C_UNK);                     /* extern */
+M2C_UNK setActiveTrailDimensions(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK setTrailSegmentBounds(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK setTrailPieceCount(M2C_UNK);                     /* extern */
 M2C_UNK setTrailRenderMode(M2C_UNK);                     /* extern */
 extern s32 D_8011FC40;
 
@@ -57,10 +57,10 @@ void func_80070D40(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s16 *, 0x56) = 0;
     M2C_FIELD(arg0, s16 *, 0x58) = 0x380;
     M2C_FIELD(arg0, s16 *, 0x5A) = 0x380;
-    func_80070C40(0x100);
-    func_80070C70(0x500, 0xA00);
-    func_80070CB8(0, 0);
-    func_80070D00(0x100);
+    setActiveTrailPieceCount(0x100);
+    setActiveTrailDimensions(0x500, 0xA00);
+    setTrailSegmentBounds(0, 0);
+    setTrailPieceCount(0x100);
     setTrailRenderMode(0);
     func_80070D30(0xFFU);
     updateTrailGeometryState();

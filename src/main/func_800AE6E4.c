@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,7 +19,10 @@ extern f32 m2c_fbits;
 #endif
 
 typedef struct { s32 w[3]; } __repair_words3;
-void func_800AE6E4(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, __repair_words3 *, 0x134) = *(__repair_words3 *) ((s8 *) arg1 + 0x0);
+/**
+ * Copies a three-word state block from the source into the wonder scene. Called by updateWonderScene.
+ */
+void func_800AE6E4(void *scene, void *stateSource) {
+    M2C_FIELD(scene, __repair_words3 *, 0x134) = *(__repair_words3 *) ((s8 *) stateSource + 0x0);
 }
 

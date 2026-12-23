@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80075760(void *, u8); /* matched callee */
-void func_80075830(s32); /* matched callee */
+void setScrollerVideoMode(void *, u8); /* matched callee */
+void initializeScrollerVideoMode(s32); /* matched callee */
 M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK loadWonderImage(M2C_UNK *, void *, M2C_UNK);  /* extern */
 M2C_UNK blendRgbPixelsToRgba16(void *, M2C_UNK **, void **);    /* extern */
 M2C_UNK setSceneImageParameters(void *, void *, M2C_UNK, M2C_UNK); /* extern */
 void *allocateScrollerAssetBuffer(M2C_UNK);                       /* extern */
-M2C_UNK releaseHeapBlock(void *);                      /* extern */
+M2C_UNK freeHeapBlock(void *);                      /* extern */
 extern M2C_UNK gWonderImageAsset;
 
 /**
@@ -75,7 +75,7 @@ void func_800804F0(u8 *videoState) {
         derivedPixels += 2;
         sourcePixels += 1;
     }
-    releaseHeapBlock(sourceBuffer);
+    freeHeapBlock(sourceBuffer);
     zeroValue = 0;
     colorScale = 0x100;
     colorBuffer = M2C_FIELD(videoState, M2C_UNK **, 4);
@@ -85,8 +85,8 @@ void func_800804F0(u8 *videoState) {
     M2C_FIELD(videoState, s8 *, 0x2C) = 0;
     M2C_FIELD(videoState, s8 *, 0x2D) = 2;
     blendRgbPixelsToRgba16(videoState + 0x24, &colorBuffer, &depthBuffer);
-    func_80075830((s32) (videoState + 0x1C));
-    func_80075760(videoState + 0x1C, 1U);
+    initializeScrollerVideoMode((s32) (videoState + 0x1C));
+    setScrollerVideoMode(videoState + 0x1C, 1U);
     setSceneImageParameters(videoState + 0x1C, M2C_FIELD(videoState, M2C_UNK **, 0xC), 0x80, 0x80);
     M2C_FIELD(videoState, s16 *, 0x7C) = 0;
     M2C_FIELD(videoState, s16 *, 0x7E) = 0;

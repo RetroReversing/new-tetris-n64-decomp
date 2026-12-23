@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
+#include "decompdecomp_sync_93e4f9e412dc7dce2a5a.h"
 #line 1 "func.c"
 typedef struct {
     u8 unk00[0x18];
@@ -30,8 +30,8 @@ extern s32 __osIdCheckSum(IdBlock *, u16 *, u16 *);
 extern s32 __osPfsGetStatus(s32, s32);
 extern s32 __osPfsSelectBank(Pfs *, s32);
 extern void bcopy(void *, void *, s32);
-extern void func_800BB760(void);
-extern void func_800BB7A4(void);
+extern void waitForControllerCommand(void);
+extern void wakeControllerCommandQueue(void);
 extern s32 repairControllerPakId(Pfs *, IdBlock *, IdBlock *);
 extern s32 osPfsChecker(Pfs *);
 
@@ -44,9 +44,9 @@ s32 func_800B3620(s32 messageQueue, Pfs *pak, s32 channel) {
     s32 k;
     IdBlock repairedIdBlock;
 
-    func_800BB760();
+    waitForControllerCommand();
     result = __osPfsGetStatus(messageQueue, channel);
-    func_800BB7A4();
+    wakeControllerCommandQueue();
     if (result != 0) return result;
     pak->mq = messageQueue;
     pak->channel = channel;

@@ -20,8 +20,12 @@ extern f32 m2c_fbits;
 
 M2C_UNK initializeHallOfFameScreen(void *);                      /* extern */
 
-void func_80044424(void *arg0) {
-    initializeHallOfFameScreen(arg0);
-    M2C_FIELD(arg0, s16 *, 2) = 0;
-    M2C_FIELD(arg0, s8 *, 0) = 4;
+/**
+ * Initializes the Hall of Fame screen, then sets its page timer and state fields for the opening
+ * state.
+ */
+void func_80044424(void *screen) {
+    initializeHallOfFameScreen(screen);
+    M2C_FIELD(screen, s16 *, 2) = 0;
+    M2C_FIELD(screen, s8 *, 0) = 4;
 }

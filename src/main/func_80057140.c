@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80057460(void **, s32, M2C_UNK, s16, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK drawTiledTextureImage(void **, s32, M2C_UNK, s16, s32, s32, s32, s32, s32); /* extern */
 extern u8 *gDisplayListHead;
 
 /**
@@ -32,5 +32,5 @@ void func_80057140(void *rectangle) {
     gDisplayListHead += 8;
     M2C_FIELD(displayListCommand, s32 *, 0) = 0xE7000000;
     M2C_FIELD(displayListCommand, s32 *, 4) = 0;
-    func_80057460(&gDisplayListHead, M2C_FIELD(rectangle, s32 *, 0), 0, M2C_FIELD(rectangle, s16 *, 4), (s32) M2C_FIELD(rectangle, s16 *, 6), (s32) M2C_FIELD(rectangle, u8 *, 8), (s32) M2C_FIELD(rectangle, u8 *, 9), (s32) M2C_FIELD(rectangle, u8 *, 0xA), (s32) M2C_FIELD(rectangle, u8 *, 0xB));
+    drawTiledTextureImage(&gDisplayListHead, M2C_FIELD(rectangle, s32 *, 0), 0, M2C_FIELD(rectangle, s16 *, 4), (s32) M2C_FIELD(rectangle, s16 *, 6), (s32) M2C_FIELD(rectangle, u8 *, 8), (s32) M2C_FIELD(rectangle, u8 *, 9), (s32) M2C_FIELD(rectangle, u8 *, 0xA), (s32) M2C_FIELD(rectangle, u8 *, 0xB));
 }

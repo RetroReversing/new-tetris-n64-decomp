@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /**
  * Scales a nonzero envelope rate into the range [0.5, 1.0) and records the power-of-two adjustment

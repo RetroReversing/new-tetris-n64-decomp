@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800711E0(void *);                      /* extern */
+M2C_UNK initializeLinkCableInputQueue(void *);                      /* extern */
 M2C_UNK drainLinkCableInputQueue(void *);                      /* extern */
 
 /**
@@ -26,7 +26,7 @@ M2C_UNK drainLinkCableInputQueue(void *);                      /* extern */
  * drains pending records. It returns the updated input state through the caller's pointer.
  */
 void func_800713F0(void *playerState, s32 *inputState) {
-    func_800711E0(playerState);
+    initializeLinkCableInputQueue(playerState);
     M2C_FIELD(playerState, s32 *, 0xB8) = (s32) *inputState;
     M2C_FIELD(playerState, s32 *, 0) = 0;
     M2C_FIELD(playerState, s32 *, 4) = 1;

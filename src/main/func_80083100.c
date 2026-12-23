@@ -19,12 +19,16 @@ extern f32 m2c_fbits;
 #endif
 
 void func_800A4654(s32 *); /* matched callee */
-M2C_UNK func_80076EC0(s32 **, M2C_UNK);             /* extern */
-extern s32 *D_800D32E0;
+M2C_UNK initializeOptionalDisplayTransforms(s32 **, M2C_UNK);             /* extern */
+extern s32 *wonderHallDisplayTransforms;
 extern s32 wonderHallTransitionState;
 
+/**
+ * Initializes optional Wonder Hall display transforms, initializes their display state, and resets the
+ * transition state.
+ */
 void func_80083100(void) {
-    func_80076EC0(&D_800D32E0, 1);
-    func_800A4654(D_800D32E0);
+    initializeOptionalDisplayTransforms(&wonderHallDisplayTransforms, 1);
+    func_800A4654(wonderHallDisplayTransforms);
     wonderHallTransitionState = 0;
 }

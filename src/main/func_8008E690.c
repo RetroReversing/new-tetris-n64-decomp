@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -31,8 +31,8 @@ M2C_UNK alSaveParam(s32, M2C_UNK, s32);             /* extern */
 M2C_UNK alSynAllocFX(void *, M2C_UNK, void *, s32); /* extern */
 M2C_UNK handleAudioEvent(void *, M2C_UNK, void *);     /* extern */
 M2C_UNK configureAudioCommandList(void *, M2C_UNK, M2C_UNK);    /* extern */
-M2C_UNK func_800B9780(s32, M2C_UNK, s32);           /* extern */
-M2C_UNK func_800B9BD0(s32, M2C_UNK, void *);        /* extern */
+M2C_UNK appendAudioCommandIfRequested(s32, M2C_UNK, s32);           /* extern */
+M2C_UNK appendAudioCommandWhenRequested(s32, M2C_UNK, void *);        /* extern */
 
 /**
  * Initializes the audio synthesizer, allocating and linking its buses, voice processing chains, and
@@ -69,7 +69,7 @@ void func_8008E690(u8 *synthesizer, void *config) {
     if (M2C_FIELD(config, u8 *, 0x1C) != 0) {
         alSynAllocFX(synthesizer, 0, config, heapSize);
     } else {
-        func_800B9780(M2C_FIELD(synthesizer, s32 *, 0x30), 2, M2C_FIELD(synthesizer, s32 *, 0x34));
+        appendAudioCommandIfRequested(M2C_FIELD(synthesizer, s32 *, 0x30), 2, M2C_FIELD(synthesizer, s32 *, 0x34));
     }
     M2C_FIELD(synthesizer, s32 *, 4) = 0;
     M2C_FIELD(synthesizer, s32 *, 8) = 0;
@@ -90,7 +90,7 @@ void func_8008E690(u8 *synthesizer, void *config) {
             alResampleParam(voiceState + 0x58, 1, voiceState + 0x10);
             alEnvmixerNew(voiceState + 0x8C, heapSize);
             handleAudioEvent(voiceState + 0x8C, 1, voiceState + 0x58);
-            func_800B9BD0(M2C_FIELD(synthesizer, s32 *, 0x34), 2, voiceState + 0x8C);
+            appendAudioCommandWhenRequested(M2C_FIELD(synthesizer, s32 *, 0x34), 2, voiceState + 0x8C);
             M2C_FIELD(voiceState, M2C_UNK **, 0xC) = (void *) (voiceState + 0x8C);
         } while (++index < M2C_FIELD(config, s32 *, 4));
     }

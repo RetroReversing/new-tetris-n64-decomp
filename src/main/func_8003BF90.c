@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 
 typedef struct { u8 b[0x18]; } Mq;
@@ -43,7 +43,7 @@ s32 initializeControllerPak(); s32 transferPfsFileData(); s32 osPfsAllocateFile(
 s32 countControllerPakFiles(); s32 getControllerPakFileState(); s32 osPfsRepairId(); s32 osPfsFreeBlocks(); s32 initializeGbPak();
 s32 osGbpakPower(); s32 readGameBoyPakIdentity(); s32 readGameBoyPakStatus(); s32 osMotorInit(); s32 __osMotorAccess();
 s32 osRecvMesg(); s32 osSendMesg(); s32 osEepromRead(); s32 osEepromWrite(); s32 osContStartReadData();
-s32 osContStartQuery(); void osContGetQuery(); void osContGetReadData(); void appendRecentGameEvent(); void func_8005ED58();
+s32 osContStartQuery(); void osContGetQuery(); void osContGetReadData(); void appendRecentGameEvent(); void enqueueAudioCommand();
 void debugPrint();
 extern u8 D_800C5590;
 extern u8 D_800C5594;
@@ -53,10 +53,14 @@ extern s32 eepromBufferSize;
 extern u8 D_800E1F14[];
 extern Ctl *D_800E1F18;
 
-void func_8003BF90(Ctl *arg0) {
+/**
+ * Runs the controller manager thread, processing controller input and queued motor, EEPROM, Controller
+ * Pak, and Game Boy Pak requests on each event.
+ */
+void func_8003BF90(Ctl *controller) {
     Pad6 *pad;
     s16 exit;
-    s16 *msg;
+    s16 *message;
     MotorMsg *motor;
     EepMsg *eep;
     QueryMsg *query;
@@ -79,18 +83,18 @@ void func_8003BF90(Ctl *arg0) {
     u8 bank;
 
     exit = 0;
-    msg = 0;
+    message = 0;
     motor = 0;
     eep = 0;
     query = 0;
     pak = 0;
     gb = 0;
     ready = 1;
-    D_800E1F18 = arg0;
-    func_8005ED58(D_800E1F18->sched, D_800E1F18->client, &D_800E1F18->evQ);
+    D_800E1F18 = controller;
+    enqueueAudioCommand(D_800E1F18->sched, D_800E1F18->client, &D_800E1F18->evQ);
     while (1) {
-        osRecvMesg(&D_800E1F18->evQ, &msg, 1);
-        switch (*msg) {
+        osRecvMesg(&D_800E1F18->evQ, &message, 1);
+        switch (*message) {
         case 1:
             if (ready) {
                 ready = 0;

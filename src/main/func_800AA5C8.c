@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-/* identical to func_800AA8DC (matched), with its names changed by decompdecomp */
+/* identical to releaseResourceBundleEntry (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,17 +19,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK releaseHeapBlock(void);                         /* extern */
+M2C_UNK freeHeapBlock(void);                         /* extern */
 M2C_UNK releaseOverlayResourceReference(s32);                    /* extern */
 
-void func_800AA5C8(s32 *arg0) {
-    s32 temp_a1;
+/**
+ * Releases a resource handle using the matching cleanup path. The -1 sentinel frees a heap block;
+ * other values release an overlay resource reference.
+ */
+void func_800AA5C8(s32 *resourceHandle) {
+    s32 resourceId;
 
-    temp_a1 = *arg0;
-    if (temp_a1 == -1) {
-        releaseHeapBlock();
+    resourceId = *resourceHandle;
+    if (resourceId == -1) {
+        freeHeapBlock();
         return;
     }
-    releaseOverlayResourceReference(temp_a1);
+    releaseOverlayResourceReference(resourceId);
 }
 

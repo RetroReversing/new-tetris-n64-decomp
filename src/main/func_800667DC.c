@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct { s16 lo; u16 hi; } Pair800667DC;
 s32 initializePieceDisplayState();
 s32 copyPieceDisplayData();
-s32 findPieceSpawnHeight();
+s32 adjustPieceToSpawnHeight();
 
 /**
  * Checks whether the piece's displayed position or type changed. If so, it refreshes the render data
@@ -20,7 +20,7 @@ void func_800667DC(u8 *pieceState, Pair800667DC pieceX, Pair800667DC pieceY, Pai
         *(s16 *)((s8 *)pieceState + 0x526) = pieceX.lo;
         initializePieceDisplayState(pieceState + 8, *(s32 *)((s8 *)pieceState + 0x520), pieceX, pieceY, pieceType.hi, 0xFF);
         copyPieceDisplayData(pieceState + 0x500, pieceState + 8);
-        findPieceSpawnHeight(pieceState);
+        adjustPieceToSpawnHeight(pieceState);
     }
 }
 

@@ -1,18 +1,21 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-void func_8006AEBC(u8 *arg0, u8 arg1) {
-    register u8 *p;
-    register u32 i;
-    i = 0;
-    p = arg0 + 4;
-    if (i < 0x2CU) {
+/**
+ * Walks 44 player visual entries and writes the requested state byte for every active entry.
+ */
+void func_8006AEBC(u8 *playerVisuals, u8 state) {
+    register u8 *playerVisual;
+    register u32 playerIndex;
+    playerIndex = 0;
+    playerVisual = playerVisuals + 4;
+    if (playerIndex < 0x2CU) {
         do {
-            if (*p != 0) {
-                *(s8 *)(p + 0x10) = arg1;
+            if (*playerVisual != 0) {
+                *(s8 *)(playerVisual + 0x10) = state;
             }
-            i += 1;
-            p += 0x12;
-        } while (i < 0x2CU);
+            playerIndex += 1;
+            playerVisual += 0x12;
+        } while (playerIndex < 0x2CU);
     }
 }
 

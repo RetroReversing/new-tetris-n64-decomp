@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct {
     s32 pad0[2];
@@ -7,7 +7,7 @@ typedef struct {
 
 extern s32 D_800E1F68;
 
-void func_800A6AA8(s32);
+void releaseHallOfFameOverlay(s32);
 void releaseHallOfFamePageAssets(void *);
 void waitForAssetTransfers(void);
 
@@ -21,7 +21,7 @@ void func_80044218(S_func_80044218_arg0 *assetGroup) {
     if (assetGroup == 0) return;
     if (assetGroup->entries == 0) return;
     if (D_800E1F68 != 0) {
-        func_800A6AA8(D_800E1F68);
+        releaseHallOfFameOverlay(D_800E1F68);
         D_800E1F68 = 0;
     }
     assetIndex = 0;

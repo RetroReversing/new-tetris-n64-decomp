@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct {
     u32 ctrl;
@@ -34,7 +34,7 @@ void osWritebackDCacheAll(void);
 extern s32 gVideoModeSelection;
 extern s32 D_800D0280;
 extern s32 D_800D0284;
-extern s32 D_800D0288;
+extern s32 currentVideoModeConfig;
 extern s32 D_800D028C;
 extern s32 D_800D0294;
 extern ViMode D_800D9570[];
@@ -49,7 +49,7 @@ extern ViMode D_800DA7E0;
 void func_80060E30(void) {
     s32 previousViMode;
 
-    if (D_800D0288 != 0) {
+    if (currentVideoModeConfig != 0) {
         if (gVideoModeSelection == 1) {
             setVideoModeParameters(D_800DA6F0);
         }
@@ -83,7 +83,7 @@ void func_80060E30(void) {
         func_800B6A90(previousViMode);
         osWritebackDCacheAll();
         osViSetSpecialFeatures(0x42);
-        D_800D0288 = 0;
+        currentVideoModeConfig = 0;
     }
 }
 

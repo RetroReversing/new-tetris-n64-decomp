@@ -1,14 +1,14 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct { s16 lo; s16 hi; } Pair;
 
-void func_8006D17C(void *, u8, u8);
+void initializeGamePiecePairFields(void *, u8, u8);
 void setPiecePairSpawnPosition(s16 *, s32, s32, u8);
 void func_80065FF0(s8 *);
 s32 generateNextPieceSeed(u32);
 void initializePieceAnimation(u8 *, u8, Pair, Pair, u16, s16);
 void initializePieceSwapAnimation(u8 *, u8, Pair, Pair, u16, s16, s32);
-void func_80066464(s8 *);
+void setPieceCellState(s8 *);
 extern char gPieceTypeDataPointers[];
 extern u8 numberOfActivePlayers;
 extern u8 D_8011EF21;
@@ -21,7 +21,7 @@ void func_80066518(s8 *gameState, u32 *randomSeed, u8 playerId, u8 opponentId, u
     register u8 pieceIndex;
     register void *pieceDefinition;
 
-    func_8006D17C(gameState + 0x1498, playerId, opponentId);
+    initializeGamePiecePairFields(gameState + 0x1498, playerId, opponentId);
     *(u8 *)(gameState + 0x1496) = 0x10;
     setPiecePairSpawnPosition((s16 *)(gameState + 0x1490), numberOfActivePlayers, D_8011EF21, mode);
     *(s8 *)(gameState + 0x1494) = 0;
@@ -32,6 +32,6 @@ void func_80066518(s8 *gameState, u32 *randomSeed, u8 playerId, u8 opponentId, u
     pieceDefinition = *(void **)(gPieceTypeDataPointers + (pieceIndex * 4));
     initializePieceAnimation(gameState, pieceIndex, *(Pair *)(gameState + 0x1490), *(Pair *)((u8 *)pieceDefinition + 0xA), *(u8 *)((u8 *)pieceDefinition + 0x1E) << 0xE, 0xC0);
     initializePieceSwapAnimation(gameState + 0x538, pieceIndex, *(Pair *)(gameState + 0x1490), *(Pair *)((u8 *)pieceDefinition + 0xA), *(u8 *)((u8 *)pieceDefinition + 0x1E) << 0xE, 0xC0, *(u8 *)(gameState + 0x1496));
-    func_80066464(gameState);
+    setPieceCellState(gameState);
 }
 

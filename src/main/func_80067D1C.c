@@ -9,10 +9,14 @@ typedef struct {
 
 s32 expandPieceBounds(s32, S67 *);
 
-s32 func_80067D1C(s32 arg0)
+/**
+ * Returns the vertical height of a piece's bounding box. It expands the piece bounds, then computes
+ * the inclusive row span from minimum to maximum.
+ */
+s32 func_80067D1C(s32 pieceOffsets)
 {
     S67 sp18;
-    expandPieceBounds(arg0, &sp18);
+    expandPieceBounds(pieceOffsets, &sp18);
     return sp18.f6 - sp18.f2 + 1;
 }
 

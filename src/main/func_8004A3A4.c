@@ -1,14 +1,14 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 s32 initializeControllerQueues();
 s32 initializeRumblePakControllers();
-s32 func_8003DB60();
+s32 startControllerManagerThread();
 s32 initializeVideoBuffersAndTasks();
-s32 func_80053500();
-s32 func_80053538();
-s32 func_800535A0();
-s32 func_8005ED58();
-s32 func_8006110C();
+s32 initializePieceRenderingData();
+s32 clearWonderPauseMenuBuffers();
+s32 setCurrentAiPlacementTargetText();
+s32 enqueueAudioCommand();
+s32 setVideoModeConfigActive();
 s32 configureVideoHeapBounds();
 s32 initializeAudio();
 s32 initializeScrollerAssetTables();
@@ -28,8 +28,8 @@ extern u8 audioManagerThreadStack[];
 extern char D_8010DE28[];
 extern s32 D_8010DE30[];
 extern u8 D_8010DE40[];
-extern char wonderPauseMenuTextBuffer[];
-extern s16 *D_8011F210;
+extern char aiPlacementTextBuffers[];
+extern s16 *gCurrentAiPlacementTargetText;
 extern char D_8012F7D0[];
 extern char D_8034AD00[];
 extern char D_A8190[];
@@ -45,30 +45,30 @@ void func_8004A3A4(void) {
 
     osCreateMesgQueue(D_8010BAE8, D_8010BB00, 1);
     osCreateMesgQueue(D_8010BB08, D_8010BB20, 0x20);
-    func_8005ED58(audioManagerThreadStack, D_8010DE28, D_8010BB08);
+    enqueueAudioCommand(audioManagerThreadStack, D_8010DE28, D_8010BB08);
     D_800CFD50 = 0x190;
     D_800CFD54 = 0x12C;
     D_800CFD60 = 0;
     D_800CFD64 = 0;
     D_800CFD68 = 0x190;
     D_800CFD6C = 0x12C;
-    func_8006110C(0x190, 0x12C);
+    setVideoModeConfigActive(0x190, 0x12C);
     configureVideoHeapBounds(D_8012F7D0, D_8034AD00 - (s32) &D_8012F7D0);
     initializeScrollerAssetEntries(D_A8190, D_ADAE0);
-    func_80053538();
-    func_80053500();
+    clearWonderPauseMenuBuffers();
+    initializePieceRenderingData();
     initializeVideoBuffersAndTasks();
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
-        D_8011F210 = (s16 *)((playerIndex * 0xB8) + wonderPauseMenuTextBuffer);
-        initializeScrollerAssetTables((playerIndex * 0xB8) + wonderPauseMenuTextBuffer + 4);
-        func_800535A0(playerIndex);
+        gCurrentAiPlacementTargetText = (s16 *)((playerIndex * 0xB8) + aiPlacementTextBuffers);
+        initializeScrollerAssetTables((playerIndex * 0xB8) + aiPlacementTextBuffers + 4);
+        setCurrentAiPlacementTargetText(playerIndex);
     }
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
-        D_8010DE30[playerIndex] = (s32)((playerIndex * 0xB8) + 4 + wonderPauseMenuTextBuffer);
+        D_8010DE30[playerIndex] = (s32)((playerIndex * 0xB8) + 4 + aiPlacementTextBuffers);
     }
     initializeControllerQueues(D_8010DE40, audioManagerThreadStack, D_8010DE30, 4);
     initializeRumblePakControllers(D_8010DE40);
-    func_8003DB60(D_8010DE40, 5, 0xB);
+    startControllerManagerThread(D_8010DE40, 5, 0xB);
     initializeAudio();
 }
 

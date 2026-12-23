@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,7 +16,7 @@ extern s32 D_800CFD64;
 extern s32 D_800CFD68;
 extern s32 D_800CFD6C;
 extern void *gDisplayListHead;
-extern void *D_8011F260;
+extern void *gPieceTransformMatrix;
 
 /**
  * Initializes the gameplay model and projection matrices, then appends their matrix, render mode, and
@@ -27,7 +27,7 @@ void func_8005FC78(void) {
     register u8 *displayList;
     u8 *sp2C, *sp28, *sp24, *sp20;
 
-    renderState = D_8011F260;
+    renderState = gPieceTransformMatrix;
     displayList = gDisplayListHead;
     guMtxIdent(renderState + 0x50);
     guMtxIdent(renderState + 0x10);

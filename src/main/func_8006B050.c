@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #endif
 
 void reportGameError(u8 *, void *);
-extern void *wonderImageBuffer;
+extern void *gWonderImageAllocation;
 
 typedef struct MultisquarePosition {
     s16 x;
@@ -38,22 +38,22 @@ void func_8006B050(void *effect, MultisquarePosition worldPosition, u8 unitSize)
     switch (unitSize) {
     case 0xB:
         M2C_FIELD(effect, s8 *, 1) = 0;
-        screenWidth = M2C_FIELD(wonderImageBuffer, u16 *, 0);
-        screenHeight = M2C_FIELD(wonderImageBuffer, u16 *, 2);
+        screenWidth = M2C_FIELD(gWonderImageAllocation, u16 *, 0);
+        screenHeight = M2C_FIELD(gWonderImageAllocation, u16 *, 2);
         M2C_FIELD(effect, s16 *, 8) = (s16) ((worldPosition.x >> 2) - ((s32) (screenWidth - 0x2C) >> 1));
         M2C_FIELD(effect, s16 *, 0xA) = (s16) ((worldPosition.y >> 2) - ((s32) (screenWidth - 0x2C) >> 1));
         break;
     case 0xA:
         M2C_FIELD(effect, s8 *, 1) = 1;
-        screenWidth = M2C_FIELD(wonderImageBuffer, u16 *, 0);
-        screenHeight = M2C_FIELD(wonderImageBuffer, u16 *, 2);
+        screenWidth = M2C_FIELD(gWonderImageAllocation, u16 *, 0);
+        screenHeight = M2C_FIELD(gWonderImageAllocation, u16 *, 2);
         M2C_FIELD(effect, s16 *, 8) = (s16) ((worldPosition.x >> 2) - ((s32) (screenWidth - 0x28) >> 1));
         M2C_FIELD(effect, s16 *, 0xA) = (s16) ((worldPosition.y >> 2) - ((s32) (screenWidth - 0x28) >> 1));
         break;
     case 8:
         M2C_FIELD(effect, s8 *, 1) = 2;
-        screenWidth = M2C_FIELD(wonderImageBuffer, u16 *, 0);
-        screenHeight = M2C_FIELD(wonderImageBuffer, u16 *, 2);
+        screenWidth = M2C_FIELD(gWonderImageAllocation, u16 *, 0);
+        screenHeight = M2C_FIELD(gWonderImageAllocation, u16 *, 2);
         M2C_FIELD(effect, s16 *, 8) = (s16) ((worldPosition.x >> 2) - ((s32) (screenWidth - 0x20) >> 1));
         M2C_FIELD(effect, s16 *, 0xA) = (s16) ((worldPosition.y >> 2) - ((s32) (screenWidth - 0x20) >> 1));
         break;

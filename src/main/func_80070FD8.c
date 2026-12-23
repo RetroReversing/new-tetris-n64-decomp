@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct {
     s16 f0;
@@ -14,14 +14,14 @@ typedef struct {
     s16 off14;
 } UnkStruct;
 
-extern UnkStruct *gTrailGeometry;
+extern UnkStruct *gCurrentTrail;
 
 /**
  * Scales an input trail point around the trail origin and writes the transformed x and y coordinates
  * plus a zero depth.
  */
 void func_80070FD8(s16 *output, s16 *input, s32 unused) {
-    register UnkStruct *trailGeometry = gTrailGeometry;
+    register UnkStruct *trailGeometry = gCurrentTrail;
     register s32 scaledX = input[0] - trailGeometry->off12;
     register s32 scaledY = input[1] - trailGeometry->off14;
     scaledX = (trailGeometry->scale * scaledX) >> 10;

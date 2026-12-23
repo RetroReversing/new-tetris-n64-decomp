@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK emitTextureLoadCommands;
-extern M2C_UNK func_8008DD18;
+extern M2C_UNK appendAudioDmaCommands;
 
 /** Sets up audio command list state for the selected load mode and source data. */
 void func_8008E368(void *audioState, s32 mode, s32 *commandData) {
@@ -51,7 +51,7 @@ void func_8008E368(void *audioState, s32 mode, s32 *commandData) {
         }
         break;
         case 2:
-        M2C_FIELD(sp8, M2C_UNK **, 4) = &func_8008DD18;
+        M2C_FIELD(sp8, M2C_UNK **, 4) = &appendAudioDmaCommands;
         if (M2C_FIELD(M2C_FIELD(spC, s32 **, 0x28), s32 **, 0xC) != NULL)
         {
           M2C_FIELD(spC, s32 *, 0x1C) = (s32) *M2C_FIELD(M2C_FIELD(spC, s32 **, 0x28), s32 **, 0xC);

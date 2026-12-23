@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,9 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80071B2C(void *arg0) {
-    M2C_FIELD(arg0, u8 *, 8) = 0xFF;
-    M2C_FIELD(arg0, u8 *, 0xB) = 0xFF;
-    M2C_FIELD(arg0, s8 *, 0x14) = 0;
+/**
+ * Resets two state transition fields to 0xFF and clears the transition flag. The state transition
+ * processor calls this helper while preparing a transition.
+ */
+void func_80071B2C(void *transition) {
+    M2C_FIELD(transition, u8 *, 8) = 0xFF;
+    M2C_FIELD(transition, u8 *, 0xB) = 0xFF;
+    M2C_FIELD(transition, s8 *, 0x14) = 0;
 }
 

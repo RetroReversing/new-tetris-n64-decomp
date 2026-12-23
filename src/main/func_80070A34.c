@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct {
     /* 0x00 */ u8 flags;
@@ -21,14 +21,14 @@ typedef struct {
 
 typedef struct { char b[4]; } U4;
 
-extern UnkStruct80070A34 *gTrailGeometry;
+extern UnkStruct80070A34 *gCurrentTrail;
 
 /**
  * Applies pending updates to the shared trail geometry state, calculating scaled offsets and
  * reciprocal values before clearing its update flags.
  */
 void func_80070A34(void) {
-    register UnkStruct80070A34 *geometry = gTrailGeometry;
+    register UnkStruct80070A34 *geometry = gCurrentTrail;
     register u32 scaledArea;
 
     if (geometry->flags & 8) {

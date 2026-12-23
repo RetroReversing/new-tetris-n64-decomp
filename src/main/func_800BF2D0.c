@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 __osSiDeviceBusy();                             /* extern */
+s32 __osSiDeviceBusy();
 extern s16 D_A0000000;
 
-s32 func_800BF2D0(s32 arg0, s32 *arg1) {
+/** Reads one word from a physical address when the SI device is idle. */
+s32 func_800BF2D0(s32 physicalAddress, s32 *value) {
     if (__osSiDeviceBusy() != 0) {
         return -1;
     }
-    *(s32 *)arg1 = *(s32 *)(arg0 | 0xA0000000);
+    *(s32 *)value = *(s32 *)(physicalAddress | 0xA0000000);
     return 0;
 }
-

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,9 +19,12 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK guMtxIdent(s32);                            /* extern */
-extern s32 D_8011F260;
+extern s32 gPieceTransformMatrix;
 
+/**
+ * Builds an identity matrix in the piece transform buffer for later piece rendering.
+ */
 void func_8005FAB8(void) {
-    guMtxIdent(D_8011F260 + 0x10);
+    guMtxIdent(gPieceTransformMatrix + 0x10);
 }
 

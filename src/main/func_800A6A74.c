@@ -18,18 +18,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800A9D50();                            /* extern */
-M2C_UNK func_800A9D60();                            /* extern */
+M2C_UNK enableAssetLoading();                            /* extern */
+M2C_UNK disableAssetLoading();                            /* extern */
 s32 loadAssetByIndex(s32);                             /* extern */
 
-s32 func_800A6A74(s32 arg0) {
+/**
+ * Temporarily disables asset caching, loads the requested asset, then restores caching and returns the
+ * loaded asset pointer.
+ */
+s32 func_800A6A74(s32 assetIndex) {
     
-    s32 temp_v0;
+    s32 asset;
 
-    func_800A9D50();
-    temp_v0 = loadAssetByIndex(arg0);
-    arg0 = temp_v0;
-    func_800A9D60();
-    return temp_v0;
+    enableAssetLoading();
+    asset = loadAssetByIndex(assetIndex);
+    assetIndex = asset;
+    disableAssetLoading();
+    return asset;
 }
 

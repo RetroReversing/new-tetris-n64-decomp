@@ -18,10 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80053280(void *);                      /* extern */
+M2C_UNK drawPieceSpriteIfVisible(void *);                      /* extern */
 
-void func_80053DC0(u8 *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0xC) != 0) {
-        func_80053280(arg0 + 0x10);
+/**
+ * Checks a piece's visibility flag and draws its sprite data when the piece kind is supported.
+ */
+void func_80053DC0(u8 *piece) {
+    if (M2C_FIELD(piece, u8 *, 0xC) != 0) {
+        drawPieceSpriteIfVisible(piece + 0x10);
     }
 }

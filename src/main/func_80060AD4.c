@@ -20,6 +20,9 @@ extern f32 m2c_fbits;
 
 M2C_UNK initializeSelectedPieceStates(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
-void func_80060AD4(s32 arg0) {
-    initializeSelectedPieceStates(arg0, -1, 0, 0);
+/**
+ * Initializes the selected player's piece states with default selection settings.
+ */
+void func_80060AD4(s32 playerIndex) {
+    initializeSelectedPieceStates(playerIndex, -1, 0, 0);
 }

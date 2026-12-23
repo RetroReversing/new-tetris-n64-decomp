@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 extern u8 *gCurrentFallingPiece;
 extern u8 *gMultisquareTrailVertices;
 extern u8 *D_8011F230;
 extern void *D_8011FC00;
 
-extern s32 func_8004A5A0(char *, char *, s32);
+extern s32 reportAssertionFailure(char *, char *, s32);
 extern void updateGameFinishMotion(void *, u32);
 extern void func_80052DA0(u8 *, u32);
 extern void advanceGameFinishEffectTimer(u8 *, u32);
@@ -49,7 +49,7 @@ u8 func_80053040(u8 *finishState, u32 frameCount) {
             finishState[1] = 1;
             break;
         default:
-            func_8004A5A0("invalid state", "gamefinish.c", 0x17F);
+            reportAssertionFailure("invalid state", "gamefinish.c", 0x17F);
             break;
     }
     updateGameFinishMotion(finishState + 0x20, frameCount);

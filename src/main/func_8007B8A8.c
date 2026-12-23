@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 extern char D_800D2F40[];
 typedef struct { unsigned char pad[4]; int value; } __repair_field_4;

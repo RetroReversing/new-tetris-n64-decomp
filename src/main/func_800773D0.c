@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-/* identical to func_800756A8 (matched), with its names changed by decompdecomp */
+/* identical to freeAndClearHeapBlock (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,10 +19,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK releaseHeapBlock(s32);                         /* extern */
+M2C_UNK freeHeapBlock(s32);                         /* extern */
 
-void func_800773D0(s32 *arg0) {
-    releaseHeapBlock(*arg0);
-    *arg0 = 0;
+/**
+ * Frees the heap allocation stored in a pointer slot, then clears the slot to zero.
+ */
+void func_800773D0(s32 *allocationSlot) {
+    freeHeapBlock(*allocationSlot);
+    *allocationSlot = 0;
 }
 

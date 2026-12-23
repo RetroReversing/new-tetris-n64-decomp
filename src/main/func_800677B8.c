@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 #define F(expr, type, off) (*(type *)((s8 *)(expr) + (off)))
 extern void updateHeldPieceAudioMorphs(s32, s32);
-extern void func_800655C4(void *, s32);
+extern void toggleActivePieceMotionBuffer(void *, s32);
 extern void updatePieceDisplayAndEffects(u8 *, s32);
-extern s32 func_80067020(void *);
-extern void func_8006705C(void *);
+extern s32 isPlayerPieceAtTarget(void *);
+extern void advancePlayerMovementTimer(void *);
 extern s32 movePieceUpWithWallKick(void *);
 extern void checkFallingPieceLanding(void);
 extern void processPieceMovementButtons(void *);
@@ -21,7 +21,7 @@ u8 func_800677B8(u8 *player, volatile int frameCount)
   register s16 targetAngle;
   register s16 targetHeight;
   positionState = player + 0x20;
-  func_800655C4(player + 0x518, frameCount);
+  toggleActivePieceMotionBuffer(player + 0x518, frameCount);
   updateHeldPieceAudioMorphs((s32)(player + 0x20), frameCount);
   if (frameCount != 0)
   {
@@ -110,17 +110,17 @@ u8 func_800677B8(u8 *player, volatile int frameCount)
       }
       if ((*((u8 *) (((s8 *) player) + 3))) == 0)
       {
-        func_8006705C(player);
+        advancePlayerMovementTimer(player);
       }
       else if (movePieceUpWithWallKick(player) != 0)
       {
-        func_8006705C(player);
+        advancePlayerMovementTimer(player);
       }
       else
       {
         *((s16 *) (((s8 *) player) + 0x30)) = (s16) ((*((s8 *) (((s8 *) player) + 0x12))) << 8);
       }
-      if (func_80067020(player) != 0)
+      if (isPlayerPieceAtTarget(player) != 0)
       {
         if ((*((u8 *) (((s8 *) player) + 4))) == 0)
         {

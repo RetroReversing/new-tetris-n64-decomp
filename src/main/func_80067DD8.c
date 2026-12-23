@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct { s16 a, b; } H4;
 typedef struct { char b[4]; } U4;
@@ -35,15 +35,15 @@ s32 hasValidPiecePlacementNearRow(u8, s8, u8);
 u8 hasSidewaysPieceOpening(s32, s8, s32);
 H4 getPieceSpawnOffset(u8);
 H4 getPieceTypeDimensions(u8);
-u8 func_80066BE8(u8);
-u16 func_80066BB4(u8);
+u8 getPieceTypeAttribute(u8);
+u16 getPieceVisualFlags(u8);
 void initializePieceDisplayState(u8 *, void *, H4, H4, u16, u8);
 void copyPieceDisplayData(void *, void *);
 void startPieceIndicatorAnimation(u8 *);
-void func_800656CC(void *, void *);
+void copyPieceAnimationBlock(void *, void *);
 void interpolatePieceVisualState(void *, void *, s32);
 void updatePiecePositionDisplay(u8 *, H4, H4, s32);
-void func_800668EC(void *, void *, u8);
+void initializePieceVisualState(void *, void *, u8);
 
 /**
  * Initializes the current piece's timing and sprite state, builds its preview and placement graphics,
@@ -68,7 +68,7 @@ void func_80067DD8(u8 pieceType) {
     piece->unkF = pieceBounds.a >> 8;
     piece->unk10 = pieceBounds.b >> 8;
     piece->unk14 = 0xFF;
-    piece->unkA = func_80066BE8(pieceType);
+    piece->unkA = getPieceTypeAttribute(pieceType);
     piece->unkC = 0;
     piece->unkE = 0;
     piece->unk4 = 0x14;
@@ -77,12 +77,12 @@ void func_80067DD8(u8 pieceType) {
     piece->unk6 = piece->unk8;
     piece->unk0 = 1;
     piece->unk1 = 0;
-    initializePieceDisplayState((u8 *) piece + 0x20, gPieceTypeDataPointers[pieceType], getPieceSpawnOffset(pieceType), getPieceTypeDimensions(pieceType), func_80066BB4(pieceType), 0xFF);
+    initializePieceDisplayState((u8 *) piece + 0x20, gPieceTypeDataPointers[pieceType], getPieceSpawnOffset(pieceType), getPieceTypeDimensions(pieceType), getPieceVisualFlags(pieceType), 0xFF);
     copyPieceDisplayData((u8 *) piece + 0x518, (u8 *) piece + 0x20);
     previewBlock = *(*(Mid **) ((u8 *) piece + 0x24))->unk18;
     interpolatePieceVisualState(&previewBlock, &D_800D0014, 0xC0);
-    func_800656CC((u8 *) piece + 0x518, &previewBlock);
-    func_800668EC((u8 *) piece + 0x540, gPieceTypeDataPointers[piece->unk13], piece->unk538);
+    copyPieceAnimationBlock((u8 *) piece + 0x518, &previewBlock);
+    initializePieceVisualState((u8 *) piece + 0x540, gPieceTypeDataPointers[piece->unk13], piece->unk538);
     pieceOrigin.a = piece->unk2E;
     pieceOrigin.b = piece->unk12 << 8;
     pieceDestination.a = piece->unk2A;

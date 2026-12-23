@@ -3,7 +3,7 @@
 extern char D_80128DE8[];
 extern char D_80128DEC[];
 extern char D_80128DF0[];
-extern char D_80128DF2[];
+extern char audioVoiceSlots[];
 
 /**
  * Finds the first event queue slot whose timer has expired, or uses the final slot after checking
@@ -14,7 +14,7 @@ void func_8008A6EC(s32 eventValue, s32 eventData, u8 eventType, s16 eventTimer) 
 
     slotIndex = 0;
     for (;;) {
-        if (*((s16 *)(D_80128DF2 + (slotIndex * 0xC))) == 0x7D00) {
+        if (*((s16 *)(audioVoiceSlots + (slotIndex * 0xC))) == 0x7D00) {
             break;
         }
         slotIndex++;
@@ -25,5 +25,5 @@ void func_8008A6EC(s32 eventValue, s32 eventData, u8 eventType, s16 eventTimer) 
     *((s32 *)(D_80128DE8 + (slotIndex * 0xC))) = eventValue;
     *((s32 *)(D_80128DEC + (slotIndex * 0xC))) = eventData;
     *((u8 *)(D_80128DF0 + (slotIndex * 0xC))) = eventType;
-    *((s16 *)(D_80128DF2 + (slotIndex * 0xC))) = eventTimer;
+    *((s16 *)(audioVoiceSlots + (slotIndex * 0xC))) = eventTimer;
 }

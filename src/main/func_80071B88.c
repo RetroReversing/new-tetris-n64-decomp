@@ -18,9 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80071DEC(void *);                      /* extern */
+M2C_UNK freePauseMenuContinueResources(void *);                      /* extern */
 
-void func_80071B88(void *arg0) {
-    func_80071DEC(arg0);
-    M2C_FIELD(arg0, s8 *, 1) = 2;
+/**
+ * Releases the pause menu's continue resources and sets its progress state to 2. This prepares the
+ * menu to move to the next pause screen stage.
+ */
+void func_80071B88(void *menu) {
+    freePauseMenuContinueResources(menu);
+    M2C_FIELD(menu, s8 *, 1) = 2;
 }

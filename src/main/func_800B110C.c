@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
+#include "decompdecomp_sync_93e4f9e412dc7dce2a5a.h"
 #line 1 "func.c"
-f32 func_800B10C0(void);
+f32 randomFloatRange(void);
 extern f64 D_800E12E0;
 
 /**
@@ -8,7 +8,7 @@ extern f64 D_800E12E0;
  * conversion. It returns zero outside the central half-cycle and a linear peak within it.
  */
 f32 func_800B110C(f32 huePosition) {
-    huePosition = fabs(func_800B10C0() * D_800E12E0 + huePosition);
+    huePosition = fabs(randomFloatRange() * D_800E12E0 + huePosition);
     if (huePosition > 1.0) {
         return 0.0f;
     }

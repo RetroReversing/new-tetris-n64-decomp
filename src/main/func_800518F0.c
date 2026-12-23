@@ -3,7 +3,7 @@
 s32 updateControllerStates(void *, s32, s32);
 void func_8006CF08(s32, s32);
 extern s32 gFrameDelta;
-extern char wonderPauseMenuTextBuffer[];
+extern char aiPlacementTextBuffers[];
 
 /**
  * Refreshes controller-repeat state for each active player using that player's button and repeat
@@ -17,7 +17,7 @@ void func_800518F0(void *playerState) {
     playerIndex = 0;
     if (playerIndex < (s32)(*(u8 *)((s8 *)playerState + 5))) {
         do {
-            playerData = (u8 *)(wonderPauseMenuTextBuffer + playerIndex * 0xB8);
+            playerData = (u8 *)(aiPlacementTextBuffers + playerIndex * 0xB8);
             repeatState = (void *)((s8 *)playerData + 0x28);
             *(s32 *)((s8 *)repeatState + 0x88) = **(s32 **)((s8 *)playerData + 0x1C);
             *(s32 *)((s8 *)repeatState + 0x8C) = *(s32 *)((s8 *)playerData + 0x24);

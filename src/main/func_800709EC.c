@@ -1,7 +1,10 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-void func_800709EC(void *arg0, u8 arg1, s32 arg2) {
-    *(u8 *)((char *)arg0 + 0x1E) = arg1;
-    *(u8 *)((char *)arg0 + 0x1D) = (arg1 - *(u8 *)((char *)arg0 + 0x1C)) / arg2;
+/**
+ * Updates a board row's piece height and stores the per-row height change.
+ */
+void func_800709EC(void *boardRow, u8 pieceHeight, s32 rowCount) {
+    *(u8 *)((char *)boardRow + 0x1E) = pieceHeight;
+    *(u8 *)((char *)boardRow + 0x1D) = (pieceHeight - *(u8 *)((char *)boardRow + 0x1C)) / rowCount;
 }
 

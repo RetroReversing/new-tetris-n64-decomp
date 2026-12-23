@@ -1,18 +1,18 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 void updateWonderSceneSequence(void);
 void updateWonderSceneFrame(void);
 void updateWonderSceneGameplay(void);
-void func_8006CEDC(void);
+void updateWonderSceneDisplayList(void);
 void updateWonderHallOfFameTransition(void);
 s32 dispatchHallOfFameMenuState();
 s32 updateHallOfFameFlow();
 s32 updateWonderViewerScene();
 s32 renderWonderViewerScene();
-s32 func_8004AD7C();
+s32 updateControllerPakNotesScreen();
 s32 updateRecordDisplay();
 s32 updateGameplayScene();
-s32 func_8007F344();
+s32 updateWonderViewerSequence();
 s32 updateLogoSequence();
 s32 advanceWonderViewerScene();
 s32 initializeVersusMenu(s32);
@@ -34,7 +34,7 @@ void func_8006CF14(void)
       return;
 
     case 14:
-      func_8004AD7C();
+      updateControllerPakNotesScreen();
       return;
 
     case 1:
@@ -46,7 +46,7 @@ void func_8006CF14(void)
       return;
 
     case 3:
-      func_8007F344();
+      updateWonderViewerSequence();
       return;
 
     case 4:
@@ -80,7 +80,7 @@ void func_8006CF14(void)
       return;
 
     case 13:
-      func_8006CEDC();
+      updateWonderSceneDisplayList();
       return;
 
     case 10:

@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 void bzero(void *, u16);
 void initializeWonderParticle(s32, u8, u8);
-void func_80075218(void *, s16, s16);
+void setWonderSceneParticleOrigin(void *, s16, s16);
 s32 allocateScrollerAssetBuffer(u16);
 
 typedef struct {
@@ -56,6 +56,6 @@ s32 func_8007523C(Dst *arg0, Src *arg1) {
             var_s1 += 0x14;
         } while (var_s0 > 0);
     }
-    func_80075218(arg0, arg1->f2, arg1->f4);
+    setWonderSceneParticleOrigin(arg0, arg1->f2, arg1->f4);
     return 1;
 }

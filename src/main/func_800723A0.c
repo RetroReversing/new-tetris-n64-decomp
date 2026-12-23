@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,12 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80072CC8(s32, u8, u8);                 /* extern */
-M2C_UNK func_80073690(s32 *, u8, u8, u8);           /* extern */
+M2C_UNK setPlayerIndicatorValue(s32, u8, u8);                 /* extern */
+M2C_UNK setLandfillRenderCell(s32 *, u8, u8, u8);           /* extern */
 extern s32 *playerLandfillRenderStates;
 
-void func_800723A0(u8 arg0, u8 arg1, u8 arg2) {
-    func_80072CC8(*playerLandfillRenderStates + (arg0 * 0x24), arg1, arg2);
-    func_80073690((s8 *) playerLandfillRenderStates + 8, arg0, arg1, arg2);
+/**
+ * Initializes the selected player's landfill render state using the requested mode and palette.
+ */
+void func_800723A0(u8 playerIndex, u8 renderMode, u8 palette) {
+    setPlayerIndicatorValue(*playerLandfillRenderStates + (playerIndex * 0x24), renderMode, palette);
+    setLandfillRenderCell((s8 *) playerLandfillRenderStates + 8, playerIndex, renderMode, palette);
 }
 

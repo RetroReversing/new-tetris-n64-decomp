@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80057460(s32, s32, M2C_UNK, s16, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK drawTiledTextureImage(s32, s32, M2C_UNK, s16, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK beginDisplayListBatch(s32);                         /* extern */
 M2C_UNK finishDisplayListBatch(s32);                         /* extern */
 s32 getCosineValue(u16);                             /* extern */
@@ -45,7 +45,7 @@ void func_80052B30(void *sprite, s32 displayList) {
     x = (((Rec_func_80052B30_arg0 *) sprite)->m4);
     y = (((Rec_func_80052B30_arg0 *) sprite)->m6) - ((s32) (getCosineValue((((Rec_func_80052B30_arg0 *) sprite)->mC)) * (((Rec_func_80052B30_arg0 *) sprite)->m10)) >> 0x16);
     beginDisplayListBatch(displayList);
-    func_80057460(displayList, (((Rec_func_80052B30_arg0 *) sprite)->m0), 0, x, (s32) y, 0xFF, 0xFF, 0xFF, (s16) (((Rec_func_80052B30_arg0 *) sprite)->m14) >> 4);
+    drawTiledTextureImage(displayList, (((Rec_func_80052B30_arg0 *) sprite)->m0), 0, x, (s32) y, 0xFF, 0xFF, 0xFF, (s16) (((Rec_func_80052B30_arg0 *) sprite)->m14) >> 4);
     finishDisplayListBatch(displayList);
 }
 

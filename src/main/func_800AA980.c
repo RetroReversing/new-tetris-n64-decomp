@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
+#include "decompdecomp_sync_93e4f9e412dc7dce2a5a.h"
 #line 1 "func.c"
 typedef struct { s32 unk0; s32 unk4; u8 pad8[0x38]; } Ent;
 typedef struct {

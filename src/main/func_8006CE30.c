@@ -26,7 +26,7 @@ M2C_UNK deinitializeGame();                            /* extern */
 extern s8 wonderSceneReady;
 extern s32 D_800D0550;
 extern s32 gFrameDelta;
-extern M2C_UNK D_80110A00;
+extern M2C_UNK gWonderImageBuffer;
 extern u8 D_80110A01;
 
 /**
@@ -37,8 +37,8 @@ extern u8 D_80110A01;
 void func_8006CE30(void) {
     D_800D0550 += 1;
     gFrameDelta = getGameUpdateDelta();
-    updateGameplayPlayers(&D_80110A00);
-    renderAllPlayers(&D_80110A00);
+    updateGameplayPlayers(&gWonderImageBuffer);
+    renderAllPlayers(&gWonderImageBuffer);
     if (D_80110A01 == 2) {
         D_800D0550 = 0xFA0;
     }

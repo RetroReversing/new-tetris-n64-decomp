@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct { u32 size; u32 game; u16 company; u8 ext[4]; u8 name[16]; u8 pad[2]; } NoteState;
 typedef struct { u8 pad0[0x44]; s32 held; u8 pad48[0x70]; } PadState;
-void func_8003B5D0();
-u8 func_8003B654();
+void initializeControllerMessageQueues();
+u8 getControllerInputByte();
 s32 initializeAudioTask();
 s32 submitControllerPakCommand();
 s32 initializePlayerIoQueue();
@@ -11,12 +11,12 @@ s32 sendControllerResetAndWait();
 s32 initializeControllerTask();
 void beginDisplayListBatch();
 void finishDisplayListBatch();
-void func_800773D0();
+void releaseAndClearHeapBlock();
 s32 bzero();
 s32 waitForAssetTransfers();
 s32 moveToPreviousControllerPakNote();
 s32 moveToNextControllerPakNote();
-s32 func_80057460();
+s32 drawTiledTextureImage();
 s32 loadWonderImage();
 s32 getWonderImageLoadSize();
 s32 loadScrollerImagePaletteMap();
@@ -25,7 +25,7 @@ s32 drawHallOfFameDigits();
 s32 drawMenuText();
 s32 getMenuTextWidth();
 void *allocateScrollerAssetBuffer();
-s32 releaseHeapBlock();
+s32 freeHeapBlock();
 s32 osWritebackDCacheAll();
 s32 sprintf();
 extern char gWonderImageAsset[];
@@ -47,7 +47,7 @@ extern f32 D_800CFEC0;
 extern f32 D_800CFEC4;
 extern f32 D_800CFEC8;
 extern f32 D_800CFECC;
-extern s16 D_800CFED4;
+extern s16 pieceRenderDataInitialized;
 extern s8 wonderSceneReady;
 extern void *gDisplayListHead;
 extern u8 D_8010DE40;
@@ -70,6 +70,11 @@ extern s32 D_801109DC;
 extern s32 D_801109E0;
 extern PadState D_8011EF10[];
 
+/**
+ * Scans the selected Controller Pak, displays note names and free pages, and handles note navigation,
+ * deletion, repair, and error prompts. It loads the screen assets and transitions back to the Wonder
+ * scene when finished.
+ */
 void func_8004AD7C(void) {
     char sp68[0x15];
     char sp60[6];
@@ -108,14 +113,14 @@ void func_8004AD7C(void) {
     if (D_800CFEB4 != 0) {
         D_800CFEA4 = 0xFF;
         D_800CFEB4 = 0;
-        func_8003B5D0(&D_8010DE40);
+        initializeControllerMessageQueues(&D_8010DE40);
         D_800CFEB8 = 0.5f;
         D_800CFEBC = 0.04f;
         D_800CFEC0 = 0.6f;
         D_800CFEC4 = 0.03f;
         D_800CFEC8 = 0.7f;
         D_800CFECC = 0.01f;
-        D_801109C4 = func_8003B654((s32) &D_8010DE40, D_80110584);
+        D_801109C4 = getControllerInputByte((s32) &D_8010DE40, D_80110584);
         if (D_801109C4 & 1) {
             if (D_800CFE50 != 0) {
                 loadScrollerImagePaletteMap(&D_80110590, 9);
@@ -333,7 +338,7 @@ void func_8004AD7C(void) {
         D_801109D8 += getMenuTextWidth(&D_80110680, "B ");
         drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, 0x10C, "TO CANCEL ", 0xFF, 0xFF, 0, 0xFF);
         D_801109E0 = (D_800CFD50 >> 1) - ((((D_801109C0[0] << 8) | D_801109C0[1]) & 0xFFFF) >> 1);
-        func_80057460(&gDisplayListHead, D_801109C0, 0, D_801109E0, 0x46, 0xFF, 0xFF, 0xFF, 0xFF);
+        drawTiledTextureImage(&gDisplayListHead, D_801109C0, 0, D_801109E0, 0x46, 0xFF, 0xFF, 0xFF, 0xFF);
         D_801109E0 = (D_800CFD50 >> 1) - (getMenuTextWidth(&D_80110680, "WARNING") >> 1);
         drawMenuText(&gDisplayListHead, &D_80110680, D_801109E0, 0x50, "WARNING", 0xFF, 0, 0, 0xFF);
         D_801109E0 = (D_800CFD50 >> 1) - (getMenuTextWidth(&D_80110680, "YOU ARE ABOUT TO DELETE") >> 1);
@@ -366,7 +371,7 @@ void func_8004AD7C(void) {
         drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, 0x10C, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "TO CONTINUE ");
         D_801109E0 = (D_800CFD50 >> 1) - ((((D_801109C0[0] << 8) | D_801109C0[1]) & 0xFFFF) >> 1);
-        func_80057460(&gDisplayListHead, D_801109C0, 0, D_801109E0, 0x46, 0xFF, 0xFF, 0xFF, 0xFF);
+        drawTiledTextureImage(&gDisplayListHead, D_801109C0, 0, D_801109E0, 0x46, 0xFF, 0xFF, 0xFF, 0xFF);
         D_801109E0 = (D_800CFD50 >> 1) - (getMenuTextWidth(&D_80110680, "ERROR") >> 1);
         drawMenuText(&gDisplayListHead, &D_80110680, D_801109E0, 0x50, "ERROR", 0xFF, 0, 0, 0xFF);
         D_801109E0 = (D_800CFD50 >> 1) - (getMenuTextWidth(&D_80110680, "PLEASE REINSERT THE") >> 1);
@@ -394,17 +399,17 @@ void func_8004AD7C(void) {
             D_800CFE54 = 1;
             wonderSceneReady = 0xF;
         } else {
-            D_800CFED4 = 1;
+            pieceRenderDataInitialized = 1;
             wonderSceneReady = 2;
             D_800CFE54 = 5;
         }
         finishDisplayListBatch(&gDisplayListHead);
         waitForAssetTransfers();
-        func_800773D0(&D_801106F8);
-        func_800773D0(&D_80110680);
-        func_800773D0(&D_80110608);
-        func_800773D0(&D_80110590);
-        releaseHeapBlock(D_801109C0);
+        releaseAndClearHeapBlock(&D_801106F8);
+        releaseAndClearHeapBlock(&D_80110680);
+        releaseAndClearHeapBlock(&D_80110608);
+        releaseAndClearHeapBlock(&D_80110590);
+        freeHeapBlock(D_801109C0);
         D_800CFE50 = 0;
         D_800CFEB4 = 1;
         return;
@@ -490,17 +495,17 @@ void func_8004AD7C(void) {
                 D_800CFE54 = 1;
                 wonderSceneReady = 0xF;
             } else {
-                D_800CFED4 = 1;
+                pieceRenderDataInitialized = 1;
                 wonderSceneReady = 2;
                 D_800CFE54 = 5;
             }
             finishDisplayListBatch(&gDisplayListHead);
             waitForAssetTransfers();
-            func_800773D0(&D_801106F8);
-            func_800773D0(&D_80110680);
-            func_800773D0(&D_80110608);
-            func_800773D0(&D_80110590);
-            releaseHeapBlock(D_801109C0);
+            releaseAndClearHeapBlock(&D_801106F8);
+            releaseAndClearHeapBlock(&D_80110680);
+            releaseAndClearHeapBlock(&D_80110608);
+            releaseAndClearHeapBlock(&D_80110590);
+            freeHeapBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFEB4 = 1;
             return;
@@ -517,17 +522,17 @@ void func_8004AD7C(void) {
                 D_800CFE54 = 1;
                 wonderSceneReady = 0xF;
             } else {
-                D_800CFED4 = 1;
+                pieceRenderDataInitialized = 1;
                 wonderSceneReady = 2;
                 D_800CFE54 = 5;
             }
             finishDisplayListBatch(&gDisplayListHead);
             waitForAssetTransfers();
-            func_800773D0(&D_801106F8);
-            func_800773D0(&D_80110680);
-            func_800773D0(&D_80110608);
-            func_800773D0(&D_80110590);
-            releaseHeapBlock(D_801109C0);
+            releaseAndClearHeapBlock(&D_801106F8);
+            releaseAndClearHeapBlock(&D_80110680);
+            releaseAndClearHeapBlock(&D_80110608);
+            releaseAndClearHeapBlock(&D_80110590);
+            freeHeapBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFE24 = 1;
             D_800CFEB4 = 1;
@@ -570,17 +575,17 @@ void func_8004AD7C(void) {
                 D_800CFE54 = 1;
                 wonderSceneReady = 0xF;
             } else {
-                D_800CFED4 = 1;
+                pieceRenderDataInitialized = 1;
                 wonderSceneReady = 2;
                 D_800CFE54 = 5;
             }
             finishDisplayListBatch(&gDisplayListHead);
             waitForAssetTransfers();
-            func_800773D0(&D_801106F8);
-            func_800773D0(&D_80110680);
-            func_800773D0(&D_80110608);
-            func_800773D0(&D_80110590);
-            releaseHeapBlock(D_801109C0);
+            releaseAndClearHeapBlock(&D_801106F8);
+            releaseAndClearHeapBlock(&D_80110680);
+            releaseAndClearHeapBlock(&D_80110608);
+            releaseAndClearHeapBlock(&D_80110590);
+            freeHeapBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFEB4 = 1;
             return;
@@ -624,17 +629,17 @@ void func_8004AD7C(void) {
                 D_800CFE54 = 1;
                 wonderSceneReady = 0xF;
             } else {
-                D_800CFED4 = 1;
+                pieceRenderDataInitialized = 1;
                 wonderSceneReady = 2;
                 D_800CFE54 = 5;
             }
             finishDisplayListBatch(&gDisplayListHead);
             waitForAssetTransfers();
-            func_800773D0(&D_801106F8);
-            func_800773D0(&D_80110680);
-            func_800773D0(&D_80110608);
-            func_800773D0(&D_80110590);
-            releaseHeapBlock(D_801109C0);
+            releaseAndClearHeapBlock(&D_801106F8);
+            releaseAndClearHeapBlock(&D_80110680);
+            releaseAndClearHeapBlock(&D_80110608);
+            releaseAndClearHeapBlock(&D_80110590);
+            freeHeapBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFEB4 = 1;
             return;
@@ -680,17 +685,17 @@ void func_8004AD7C(void) {
                 D_800CFE54 = 1;
                 wonderSceneReady = 0xF;
             } else {
-                D_800CFED4 = 1;
+                pieceRenderDataInitialized = 1;
                 wonderSceneReady = 2;
                 D_800CFE54 = 5;
             }
             finishDisplayListBatch(&gDisplayListHead);
             waitForAssetTransfers();
-            func_800773D0(&D_801106F8);
-            func_800773D0(&D_80110680);
-            func_800773D0(&D_80110608);
-            func_800773D0(&D_80110590);
-            releaseHeapBlock(D_801109C0);
+            releaseAndClearHeapBlock(&D_801106F8);
+            releaseAndClearHeapBlock(&D_80110680);
+            releaseAndClearHeapBlock(&D_80110608);
+            releaseAndClearHeapBlock(&D_80110590);
+            freeHeapBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFEB4 = 1;
             return;
@@ -734,17 +739,17 @@ void func_8004AD7C(void) {
                 D_800CFE54 = 1;
                 wonderSceneReady = 0xF;
             } else {
-                D_800CFED4 = 1;
+                pieceRenderDataInitialized = 1;
                 wonderSceneReady = 2;
                 D_800CFE54 = 5;
             }
             finishDisplayListBatch(&gDisplayListHead);
             waitForAssetTransfers();
-            func_800773D0(&D_801106F8);
-            func_800773D0(&D_80110680);
-            func_800773D0(&D_80110608);
-            func_800773D0(&D_80110590);
-            releaseHeapBlock(D_801109C0);
+            releaseAndClearHeapBlock(&D_801106F8);
+            releaseAndClearHeapBlock(&D_80110680);
+            releaseAndClearHeapBlock(&D_80110608);
+            releaseAndClearHeapBlock(&D_80110590);
+            freeHeapBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFEB4 = 1;
             return;
@@ -788,17 +793,17 @@ void func_8004AD7C(void) {
                 D_800CFE54 = 1;
                 wonderSceneReady = 0xF;
             } else {
-                D_800CFED4 = 1;
+                pieceRenderDataInitialized = 1;
                 wonderSceneReady = 2;
                 D_800CFE54 = 5;
             }
             finishDisplayListBatch(&gDisplayListHead);
             waitForAssetTransfers();
-            func_800773D0(&D_801106F8);
-            func_800773D0(&D_80110680);
-            func_800773D0(&D_80110608);
-            func_800773D0(&D_80110590);
-            releaseHeapBlock(D_801109C0);
+            releaseAndClearHeapBlock(&D_801106F8);
+            releaseAndClearHeapBlock(&D_80110680);
+            releaseAndClearHeapBlock(&D_80110608);
+            releaseAndClearHeapBlock(&D_80110590);
+            freeHeapBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFEB4 = 1;
             return;
@@ -873,11 +878,11 @@ void func_8004AD7C(void) {
                 }
                 finishDisplayListBatch(&gDisplayListHead);
                 waitForAssetTransfers();
-                func_800773D0(&D_801106F8);
-                func_800773D0(&D_80110680);
-                func_800773D0(&D_80110608);
-                func_800773D0(&D_80110590);
-                releaseHeapBlock(D_801109C0);
+                releaseAndClearHeapBlock(&D_801106F8);
+                releaseAndClearHeapBlock(&D_80110680);
+                releaseAndClearHeapBlock(&D_80110608);
+                releaseAndClearHeapBlock(&D_80110590);
+                freeHeapBlock(D_801109C0);
                 D_800CFE50 = 0;
                 D_800CFEB4 = 1;
                 D_800CFEB0 = 0;

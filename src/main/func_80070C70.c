@@ -18,10 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *gTrailGeometry;
+extern void *gCurrentTrail;
 
-void func_80070C70(s16 arg0, s16 arg1) {
-    M2C_FIELD(gTrailGeometry, s16 *, 0x16) = arg0;
-    M2C_FIELD(gTrailGeometry, s16 *, 0x18) = arg1;
-    M2C_FIELD(gTrailGeometry, u8 *, 0) = (u8) (M2C_FIELD(gTrailGeometry, u8 *, 0) | 8);
+/**
+ * Stores the active trail's width and height and sets its initialized flag.
+ */
+void func_80070C70(s16 trailWidth, s16 trailHeight) {
+    M2C_FIELD(gCurrentTrail, s16 *, 0x16) = trailWidth;
+    M2C_FIELD(gCurrentTrail, s16 *, 0x18) = trailHeight;
+    M2C_FIELD(gCurrentTrail, u8 *, 0) = (u8) (M2C_FIELD(gCurrentTrail, u8 *, 0) | 8);
 }

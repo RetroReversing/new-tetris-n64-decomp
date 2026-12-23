@@ -20,11 +20,15 @@ extern f32 m2c_fbits;
 
 s32 togglePieceMotionBuffer(void *);                      /* extern */
 
-void func_800655C4(void *arg0, s32 arg1) {
+/**
+ * Toggles the motion buffer for an active piece when its referenced motion state is not already set.
+ * The frame delta parameter is unused.
+ */
+void func_800655C4(void *piece, s32 frameDelta) {
     do { } while (0);
-    if ((*(u8 *)((s8 *)arg0 + 0)) != 0) {
-        do { if (((*(u8 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x1C)) + 0x1A)) == 0)) {
-            togglePieceMotionBuffer(arg0);
+    if ((*(u8 *)((s8 *)piece + 0)) != 0) {
+        do { if (((*(u8 *)((s8 *)(*(s32 **)((s8 *)piece + 0x1C)) + 0x1A)) == 0)) {
+            togglePieceMotionBuffer(piece);
         } } while (0);
     }
 }

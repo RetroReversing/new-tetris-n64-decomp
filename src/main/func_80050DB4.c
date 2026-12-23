@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-s32 findPlayerRecordIndex();
+s32 getPlayerRecordIndexById();
 extern s32 D_8011EB2C[];
 
 /**
@@ -16,7 +16,7 @@ u32 func_80050DB4(void *playerState) {
     playerIndex = 0;
     if (playerIndex < (s32) (*(u8 *)((s8 *)playerState + 5))) {
         do {
-            if (findPlayerRecordIndex(playerState, playerIndex) == 0xFF) {
+            if (getPlayerRecordIndexById(playerState, playerIndex) == 0xFF) {
                 playerScore = (*(u32 *)((s8 *)D_8011EB2C[playerIndex] + 0x6818));
                 if (playerScore < lowestScore) {
                     lowestScore = playerScore;

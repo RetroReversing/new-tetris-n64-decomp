@@ -21,7 +21,7 @@ void deinitializeEndScroller(u8 *);
 s32 updateEndScroller(u8 *, s32);
 void renderEndScroller(u8 *);
 void setupWonderViewerScene(void);
-void finishWonderViewerTransition(void);
+void releaseWonderViewerMenuResources(void);
 s32 initializeMenuScene(s32 *, s32 *);
 void updateLoadingScene(void);
 extern s8 gWonderViewerConfig;
@@ -51,7 +51,7 @@ void func_80083470(void) {
         break;
     case 2:
         deinitializeEndScroller(D_80120248);
-        finishWonderViewerTransition();
+        releaseWonderViewerMenuResources();
         initializeMenuScene(D_800D53C8, D_800D5378);
         wonderSceneReady = 4;
         gWonderViewerConfig = 1;

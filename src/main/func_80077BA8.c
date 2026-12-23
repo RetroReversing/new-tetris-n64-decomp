@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-s32 func_8005AA9C();
-extern u8 D_800D2CD0[];
+s32 drawClippedTexturedImage();
+extern u8 glyphMetricIndexByCharacter[];
 typedef struct { int field_0; unsigned char pad_4[114]; short field_76; } __repair_record_arg1;
 /**
  * Renders each nonzero encoded row in a piece pattern. It uses the row code to select a tile width and
@@ -19,12 +19,12 @@ void func_80077BA8(s32 renderer, u8 *arg1, s32 xOffset, s32 yOffset, u8 *rowCode
     {
       do
       {
-        func_8005AA9C(renderer, ((__repair_record_arg1*)arg1)->field_0, 0, 0,
-          (*(D_800D2CD0 + (*(rowCodes + sp4C)))) * (((__repair_record_arg1*)arg1)->field_76),
-          ((s16 *)((s8 *) arg1 + 4))[*(D_800D2CD0 + (*(rowCodes + sp4C)))] - 1,
-          ((*(D_800D2CD0 + (*(rowCodes + sp4C)))) * (((__repair_record_arg1*)arg1)->field_76)) + (((__repair_record_arg1*)arg1)->field_76) - 1,
+        drawClippedTexturedImage(renderer, ((__repair_record_arg1*)arg1)->field_0, 0, 0,
+          (*(glyphMetricIndexByCharacter + (*(rowCodes + sp4C)))) * (((__repair_record_arg1*)arg1)->field_76),
+          ((s16 *)((s8 *) arg1 + 4))[*(glyphMetricIndexByCharacter + (*(rowCodes + sp4C)))] - 1,
+          ((*(glyphMetricIndexByCharacter + (*(rowCodes + sp4C)))) * (((__repair_record_arg1*)arg1)->field_76)) + (((__repair_record_arg1*)arg1)->field_76) - 1,
           xOffset, yOffset, color, scaleX, scaleY, flags, tileSize, tileSize);
-        xOffset += (((s16 *)((s8 *) arg1 + 4))[*(D_800D2CD0 + (*(rowCodes + sp4C)))] << 12) / tileSize;
+        xOffset += (((s16 *)((s8 *) arg1 + 4))[*(glyphMetricIndexByCharacter + (*(rowCodes + sp4C)))] << 12) / tileSize;
         sp4C += 1;
       }
       while ((*(rowCodes + sp4C)) != 0);

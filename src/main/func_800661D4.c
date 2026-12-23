@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct { s16 lo; s16 hi; } Pair;
 typedef struct { u8 pad0[0xA]; Pair size; u8 padE[0x10]; u8 scale; } Shape;
@@ -9,14 +9,14 @@ typedef struct { u8 state; u8 pad1[0x12]; u8 kind; u8 pad14[0xC]; Obj obj; } Src
 typedef struct { Panel panel[2]; Pair target; u8 current; u8 active; u8 time; u8 pad1497; Anim anim; } Swap;
 
 extern Shape *gPieceTypeDataPointers[];
-void func_8006D090(Anim *, u8);
+void getPieceTypeDataPointer(Anim *, u8);
 Pair getSwappedPieceMotionTarget(Anim *);
-Pair func_8006D11C(Anim *);
+Pair getPieceSwapDisplayPositions(Anim *);
 void setPiecePanelAnimationDeltas(Panel *, Pair, Pair, u16, s32, u16);
-void func_80065720(u8 *, s32);
+void setSwapAnimationVelocity(u8 *, s32);
 void initializePieceAnimation(Panel *, u8, Pair, Pair, u16, s16);
 void initializePieceSwapAnimation(u8 *, u8, Pair, Pair, u16, s16, s32);
-void func_800664C0(Swap *);
+void startCurrentPieceSwapIndicator(Swap *);
 
 /** Updates both panels during a piece swap, then advances the active panel. */
 void func_800661D4(Swap *swapState, Src *incomingPiece) {
@@ -30,10 +30,10 @@ void func_800661D4(Swap *swapState, Src *incomingPiece) {
     }
     activePanel = &swapState->panel[swapState->current];
     pieceShape = gPieceTypeDataPointers[activePanel->kind];
-    func_8006D090(&swapState->anim, activePanel->kind);
-    setPiecePanelAnimationDeltas(activePanel, getSwappedPieceMotionTarget(&swapState->anim), func_8006D11C(&swapState->anim), swapState->anim.shape->scale << 14, 0x100, swapState->time);
+    getPieceTypeDataPointer(&swapState->anim, activePanel->kind);
+    setPiecePanelAnimationDeltas(activePanel, getSwappedPieceMotionTarget(&swapState->anim), getPieceSwapDisplayPositions(&swapState->anim), swapState->anim.shape->scale << 14, 0x100, swapState->time);
     activePanel->state = 2;
-    func_80065720(activePanel->fade, swapState->time);
+    setSwapAnimationVelocity(activePanel->fade, swapState->time);
     activePanel = &swapState->panel[1 - swapState->current];
     pieceObject = &incomingPiece->obj;
     pieceShape = gPieceTypeDataPointers[incomingPiece->kind];
@@ -43,6 +43,6 @@ void func_800661D4(Swap *swapState, Src *incomingPiece) {
     incomingPiece->state = 0;
     initializePieceSwapAnimation(activePanel->fade, incomingPiece->kind, swapState->target, pieceShape->size, pieceShape->scale << 14, 0xC0, swapState->time);
     swapState->current = 1 - swapState->current;
-    func_800664C0(swapState);
+    startCurrentPieceSwapIndicator(swapState);
 }
 

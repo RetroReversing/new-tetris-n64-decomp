@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006DD64(s32);
+s32 isGarbageRowSettled(s32);
 s32 hasUnfilledCellsInColumn(s32);
 void shiftBoardRowsAndRefillTop(void *);
 extern u8 *D_8011FC80;
@@ -37,7 +37,7 @@ void func_80072E3C(void) {
         }
         goto block_5;
     }
-    if (func_8006DD64(0) != 0) {
+    if (isGarbageRowSettled(0) != 0) {
         M2C_FIELD(animationState, s8 *, 4) = 1;
         return;
     }

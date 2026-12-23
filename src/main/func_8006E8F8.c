@@ -1,21 +1,25 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-void func_8006E8F8(void *arg0, int arg1, s32 arg2)
+/**
+ * Stores the cell width and height, then clears its second animation-value block and initializes the
+ * scaled dimensions when a buffer exists.
+ */
+void func_8006E8F8(void *cell, int width, s32 height)
 {
-  register s16 *temp_a3;
-  temp_a3 = *(s16 **) (((s8 *) arg0) + 4);
-  *((s8 *) (((s8 *) arg0) + 1)) = arg1;
-  *((s8 *) (((s8 *) arg0) + 2)) = arg2;
-  if (temp_a3 != NULL)
+  register s16 *animationValues;
+  animationValues = *(s16 **) (((s8 *) cell) + 4);
+  *((s8 *) (((s8 *) cell) + 1)) = width;
+  *((s8 *) (((s8 *) cell) + 2)) = height;
+  if (animationValues != NULL)
   {
-    temp_a3[10] = 0;
-    temp_a3[11] = 0;
-    temp_a3[12] = 0;
-    temp_a3[14] = (temp_a3[13] = arg1 << 8, arg2 << 8);
-    temp_a3[15] = 0;
-    temp_a3[16] = 0;
-    temp_a3[17] = 0;
-    temp_a3[18] = 0;
+    animationValues[10] = 0;
+    animationValues[11] = 0;
+    animationValues[12] = 0;
+    animationValues[14] = (animationValues[13] = width << 8, height << 8);
+    animationValues[15] = 0;
+    animationValues[16] = 0;
+    animationValues[17] = 0;
+    animationValues[18] = 0;
   }
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct Block {
     void *m0;
@@ -7,7 +7,7 @@ typedef struct Block {
     struct Block *mC;
 } Block;
 
-extern Block *D_800D3190;
+extern Block *assetHeapFreeList;
 extern u8 *D_801201D4;
 
 /**
@@ -21,7 +21,7 @@ void *func_8007E1DC(s32 size)
     Block *block;
     Block *tailBlock;
 
-    block = D_800D3190;
+    block = assetHeapFreeList;
     alignedSize = (size + 0xF) & ~0xF;
     blockSpan = alignedSize + 0x10;
     if (block != NULL) {

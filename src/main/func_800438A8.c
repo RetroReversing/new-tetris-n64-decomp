@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 getHallOfFamePage(s8);
-void func_80076EC0(s32 **, u8);
+void initializeOptionalDisplayTransforms(s32 **, u8);
 void clearHallOfFameTransition(void *);
 s32 chooseRandomPieceVariant(s32, s32);
 void func_800A4620(s32 *);
@@ -41,7 +41,7 @@ void func_800438A8(void *menuState) {
     D_800E1F70 = 0;
     if (*M2C_FIELD(menuState, s32 **, 8) != 0) {
         do {
-            func_80076EC0(M2C_FIELD(menuState, s32 **, 8)[D_800E1F70], 1);
+            initializeOptionalDisplayTransforms(M2C_FIELD(menuState, s32 **, 8)[D_800E1F70], 1);
             if (getHallOfFamePage(M2C_FIELD(menuState, s8 *, 1)) >= 3) {
                 if (D_800E1F70 != 1) {
                     func_800A4620(*(s32 *) M2C_FIELD(menuState, s32 **, 8)[D_800E1F70]);

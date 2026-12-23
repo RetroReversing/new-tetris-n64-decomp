@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 s32 initializeWonderViewer(s8 arg0, s32 arg1, u8 arg2);
 void resetPauseMenuState(s32 *arg0);
@@ -15,7 +15,7 @@ extern u8 wonderSceneReady;
 extern u8 *wonderPauseMenuState;
 extern s8 D_801109F0;
 extern s32 gFrameDelta;
-extern s32 D_80110A00;
+extern s32 gWonderImageBuffer;
 
 /**
  * Updates gameplay each frame, then handles pause menu requests to resume, open the Wonder viewer, or
@@ -26,13 +26,13 @@ void func_8006CC80(void) {
 
     pauseAction = updateWonderPauseMenu();
     gFrameDelta = getGameUpdateDelta();
-    updateGameplayPlayers(&D_80110A00);
-    renderAllPlayers(&D_80110A00);
+    updateGameplayPlayers(&gWonderImageBuffer);
+    renderAllPlayers(&gWonderImageBuffer);
     renderWonderPauseMenu();
     switch (pauseAction) {
     case 1:
         clearWonderPauseMenu();
-        resetPauseMenuState(&D_80110A00);
+        resetPauseMenuState(&gWonderImageBuffer);
         wonderSceneReady = 9;
         gWonderViewerConfig = 1;
         break;

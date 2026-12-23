@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
+#include "decompdecomp_sync_93e4f9e412dc7dce2a5a.h"
 #line 1 "func.c"
 typedef struct {
     s16 time;
@@ -21,7 +21,7 @@ typedef struct {
     AnimChannel *channels;
 } AnimSet;
 
-void func_800A6AC8(AnimChannel *);
+void copyControllerPakAnimationValues(AnimChannel *);
 
 /**
  * Advances every animation channel by one frame, loading new keyframe components when the channel
@@ -43,13 +43,13 @@ void func_800A6E48(AnimSet *animationSet) {
         if (chan->time == chan->length) {
             switch (chan->mode) {
                 case 0:
-                    func_800A6AC8(chan);
+                    copyControllerPakAnimationValues(chan);
                     break;
                 case 1:
-                    func_800A6AC8(chan);
+                    copyControllerPakAnimationValues(chan);
                     break;
                 case 2:
-                    func_800A6AC8(chan);
+                    copyControllerPakAnimationValues(chan);
                     break;
             }
         } else {

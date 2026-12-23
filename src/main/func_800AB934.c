@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK releaseHeapBlock();                 /* extern */
-s32 func_800AA3DC(s32);                        /* extern */
+M2C_UNK freeHeapBlock();                 /* extern */
+s32 getOverlayResourceReferenceCount(s32);                        /* extern */
 M2C_UNK releaseOverlayResourceReference(s32);                         /* extern */
 
 /**
@@ -31,12 +31,12 @@ void func_800AB934(void *overlayResource) {
 
     resourceIndex = M2C_FIELD(overlayResource, s32 *, 0);
     if (resourceIndex == -1) {
-        releaseHeapBlock(M2C_FIELD(M2C_FIELD(M2C_FIELD(overlayResource, M2C_UNK **, 0x28), M2C_UNK **, 0x1C), M2C_UNK **, 0x10), resourceIndex);
-        releaseHeapBlock(overlayResource);
+        freeHeapBlock(M2C_FIELD(M2C_FIELD(M2C_FIELD(overlayResource, M2C_UNK **, 0x28), M2C_UNK **, 0x1C), M2C_UNK **, 0x10), resourceIndex);
+        freeHeapBlock(overlayResource);
         return;
     }
-    if (func_800AA3DC(resourceIndex) == 1) {
-        releaseHeapBlock(M2C_FIELD(M2C_FIELD(M2C_FIELD(overlayResource, M2C_UNK **, 0x28), M2C_UNK **, 0x1C), M2C_UNK **, 0x10));
+    if (getOverlayResourceReferenceCount(resourceIndex) == 1) {
+        freeHeapBlock(M2C_FIELD(M2C_FIELD(M2C_FIELD(overlayResource, M2C_UNK **, 0x28), M2C_UNK **, 0x1C), M2C_UNK **, 0x10));
     }
     releaseOverlayResourceReference(M2C_FIELD(overlayResource, s32 *, 0));
 }

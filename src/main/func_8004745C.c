@@ -1,14 +1,14 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef s32 M2C_UNK;
 extern void initializeHallOfFameAnimation(s8);
-extern s32 func_8004624C(s8);
-extern M2C_UNK func_80046798(void *);
+extern s32 getLastHallOfFameEntry(s8);
+extern M2C_UNK releaseHallOfFamePageHandle(void *);
 extern void waitForAssetTransfers(void);
 extern void resetPauseMenuState(u8 *);
-extern M2C_UNK func_800572F8(void *);
-extern M2C_UNK func_800773D0(void *);
-extern M2C_UNK releaseHeapBlock(void *);
+extern M2C_UNK freeMenuObjectPair(void *);
+extern M2C_UNK releaseAndClearHeapBlock(void *);
+extern M2C_UNK freeHeapBlock(void *);
 extern M2C_UNK unloadSoundEffects(void);
 extern M2C_UNK loadSfxBank(M2C_UNK *);
 extern M2C_UNK initializeMenuScene(M2C_UNK *, M2C_UNK *);
@@ -18,7 +18,7 @@ extern s8 gWonderViewerAssets;
 extern void *gWonderViewerState;
 extern s8 gWonderViewerConfig;
 extern s8 wonderSceneReady;
-extern M2C_UNK pieceMoveAudioParameters;
+extern M2C_UNK pieceMoveSfxBankParameters;
 extern s8 D_800D3CF0;
 extern M2C_UNK D_800D5808;
 extern M2C_UNK D_800D5850;
@@ -27,7 +27,7 @@ extern M2C_UNK D_800D5D48;
 extern void *gWonderViewerImageMode3;
 extern void *gWonderViewerImageMode4;
 extern u8 D_801109F0;
-extern u8 D_80110A00[];
+extern u8 gWonderImageBuffer[];
 
 /**
  * Releases the active menu's objects and shared state, then routes to the selected entry, versus
@@ -39,22 +39,22 @@ void func_8004745C(void) {
     register u8 menuMode;
 
     menuState = gWonderViewerState;
-    func_80046798(menuState);
-    func_800773D0(menuState + 0xE8);
-    func_800773D0(menuState + 0x160);
-    func_800572F8(menuState + 0xD4);
+    releaseHallOfFamePageHandle(menuState);
+    releaseAndClearHeapBlock(menuState + 0xE8);
+    releaseAndClearHeapBlock(menuState + 0x160);
+    freeMenuObjectPair(menuState + 0xD4);
     if (*(u8 *)((s8 *)menuState + 2) != 0) {
-        func_800572F8(menuState + 0xC);
-        func_800572F8(menuState + 0x20);
+        freeMenuObjectPair(menuState + 0xC);
+        freeMenuObjectPair(menuState + 0x20);
     }
     for (selectedMenuIndex = 0; selectedMenuIndex < 8; selectedMenuIndex++) {
-        func_800572F8(menuState + 0x34 + (selectedMenuIndex * 0x14));
+        freeMenuObjectPair(menuState + 0x34 + (selectedMenuIndex * 0x14));
     }
-    releaseHeapBlock(gWonderViewerImageMode3);
-    releaseHeapBlock(gWonderViewerImageMode4);
+    freeHeapBlock(gWonderViewerImageMode3);
+    freeHeapBlock(gWonderViewerImageMode4);
     selectedMenuIndex = *(u8 *)((s8 *)menuState + 3);
     menuMode = *(u8 *)((s8 *)menuState + 0);
-    releaseHeapBlock(gWonderViewerState);
+    freeHeapBlock(gWonderViewerState);
     gWonderViewerState = NULL;
     waitForAssetTransfers();
     D_800D3CF0 = 0;
@@ -62,7 +62,7 @@ void func_8004745C(void) {
         if ((s32)selectedMenuIndex < gWonderViewerAssets) {
             {
                 register s8 var_s3;
-                var_s3 = (s8)func_8004624C((s8)selectedMenuIndex);
+                var_s3 = (s8)getLastHallOfFameEntry((s8)selectedMenuIndex);
                 initializeHallOfFameAnimation(var_s3);
             }
         } else if (selectedMenuIndex == gWonderViewerAssets) {
@@ -94,9 +94,9 @@ void func_8004745C(void) {
         return;
     }
     unloadSoundEffects();
-    resetPauseMenuState(&D_80110A00);
+    resetPauseMenuState(&gWonderImageBuffer);
     wonderSceneReady = 9;
     gWonderViewerConfig = 1;
-    loadSfxBank(&pieceMoveAudioParameters);
+    loadSfxBank(&pieceMoveSfxBankParameters);
 }
 

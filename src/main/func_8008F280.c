@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 M2C_UNK loadWonderImage(M2C_UNK *, s32, s32);         /* extern */
 s32 getWonderImageLoadSize(M2C_UNK *, s32);                  /* extern */
 s32 allocateScrollerAssetBuffer(s32);                             /* extern */
-M2C_UNK func_8009F2DC(void *);                      /* extern */
+M2C_UNK initializeWonderViewerAssets(void *);                      /* extern */
 extern M2C_UNK gWonderImageAsset;
 
 /**
@@ -41,5 +41,5 @@ void func_8008F280(void *framebuffer, s32 imageIndex, s32 xPosition, s32 yPositi
     M2C_FIELD(framebuffer, s32 *, 0x134) = 0;
     M2C_FIELD(framebuffer, f32 *, 0x128) = 0.0f;
     M2C_FIELD(framebuffer, s32 *, 0x120) = 0;
-    func_8009F2DC(framebuffer);
+    initializeWonderViewerAssets(framebuffer);
 }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
+#include "decompdecomp_sync_93e4f9e412dc7dce2a5a.h"
 #line 1 "func.c"
 typedef struct {
     s32 w0;
@@ -203,7 +203,7 @@ RPacket *buildRenderModeCommands(RPacket *arg0) {
 }
 
 
-RPacket *func_800A74DC(RPacket *gfx) {
+RPacket *emitMaterialRenderState(RPacket *gfx) {
     u32 flags;
     s32 r, g, b, a;
 
@@ -404,6 +404,11 @@ RPacket *func_800A74DC(RPacket *gfx) {
 }
 
 
+/**
+ * Builds the model's display list by setting camera and light state, then processing scene commands
+ * for textures, joints, objects, and materials. It updates per-frame matrices and returns the
+ * completed display list.
+ */
 RPacket *func_800A7EFC(RPacket *gfx, RInstance *inst) {
     RCamera *cam;
     static s32 D_80129580;
@@ -635,7 +640,7 @@ RPacket *func_800A7EFC(RPacket *gfx, RInstance *inst) {
             if (D_801293F0.material != NULL && D_801293F0.object->transparency < 1 && *(__unaligned f32 *) &D_801293F0.material->transparency < 1) {
                 RMtx look;
 
-                gfx = func_800A74DC(gfx);
+                gfx = emitMaterialRenderState(gfx);
                 if (*(__unaligned u32 *) &D_801293F0.material->flags & 1) {
                     guLookAtReflect(&look, &D_801293F0.object->lookat[frame], inst->eye.x, inst->eye.y, inst->eye.z,
                                     D_801293F0.joint->data->world.m[3][0], D_801293F0.joint->data->world.m[3][1], D_801293F0.joint->data->world.m[3][2],

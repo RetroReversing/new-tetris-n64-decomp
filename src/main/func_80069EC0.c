@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 struct UnkStruct_8011FB70 {
     /* 0x00 */ u8 pad[1];                             /* inferred */
@@ -25,16 +25,20 @@ struct UnkStruct_8011FB90 {
 }; 
 
 extern struct UnkStruct_8011FB70* gCurrentFallingPiece;
-extern struct UnkStruct_8011FB90* D_8011FB90;
+extern struct UnkStruct_8011FB90* g_gameState;
+/**
+ * Marks the four cells occupied by the current falling piece in the game state grid. It reads each
+ * cell index from the piece's cell data.
+ */
 void func_80069EC0(void) {
-    register struct UnkStruct_8011FB90* var_a0 = D_8011FB90;
-    register s8* var_a1;
-    register s32 var_a2;
+    register struct UnkStruct_8011FB90* gameState = g_gameState;
+    register s8* pieceCellData;
+    register s32 cellCount;
 
-    var_a1 = (s8*) &gCurrentFallingPiece->pad[0] + 0x15;
+    pieceCellData = (s8*) &gCurrentFallingPiece->pad[0] + 0x15;
 
-    for (var_a2 = 4; var_a2 > 0; var_a2--, var_a1 += 2) {
-        D_8011FB90->unk3[var_a1[1]].unk0 = 1;
+    for (cellCount = 4; cellCount > 0; cellCount--, pieceCellData += 2) {
+        g_gameState->unk3[pieceCellData[1]].unk0 = 1;
     }
 }
 

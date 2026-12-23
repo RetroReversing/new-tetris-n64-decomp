@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,7 +20,11 @@ extern f32 m2c_fbits;
 
 extern s32 gPieceTypeDataPointers;
 
-void func_8006D090(s32 *arg0, u8 arg1) {
-    *arg0 = *((s32 *)((s8 *)&gPieceTypeDataPointers + ((arg1) * 4)));
+/**
+ * Loads the data pointer for a piece type from the pointer table. Called while updating the piece swap
+ * animation.
+ */
+void func_8006D090(s32 *destination, u8 pieceType) {
+    *destination = *((s32 *)((s8 *)&gPieceTypeDataPointers + ((pieceType) * 4)));
 }
 

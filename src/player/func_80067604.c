@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 void *playPieceMoveSound(s32, s32, u8);
-void func_800675A8(void);
-void func_80066CC8(void);
+void checkFallingPieceCells(void);
+void applyFallingPiecePattern(void);
 extern u8 *gCurrentFallingPiece;
 extern s32 pieceAudioState;
-extern s32 pieceMoveAudioParameters;
+extern s32 pieceMoveSfxBankParameters;
 
 /**
  * Updates the falling piece state and scans its four cells; if any cell is marked, it records the
@@ -16,9 +16,9 @@ void func_80067604(void) {
     register s32 cellIndex;
 
     pieceState = gCurrentFallingPiece;
-    playPieceMoveSound((s32)&pieceAudioState, (s32)&pieceMoveAudioParameters, 2);
-    func_800675A8();
-    func_80066CC8();
+    playPieceMoveSound((s32)&pieceAudioState, (s32)&pieceMoveSfxBankParameters, 2);
+    checkFallingPieceCells();
+    applyFallingPiecePattern();
     cellIndex = 0;
     pieceState[1] = 1;
     for (; cellIndex < 4; cellIndex++) {

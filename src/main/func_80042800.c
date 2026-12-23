@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-void func_8003DFA0(void);
-void func_8003E1E0(s8 *);
-void func_8003F760(s8 *, u8, s8, u8, u8);
-void func_80041DD0(void);
+void initializeAiScrollerAssetBuffer(void);
+void resetAiPlayerRecords(s8 *);
+void initializeAiPlacementRecord(s8 *, u8, s8, u8, u8);
+void initializeSidewaysPiecePreview(void);
 void *allocateScrollerAssetBuffer(s32);
 void reportGameError(u8 *, u8 *);
 s32 chooseRandomPieceVariant(s32, s32);
@@ -80,12 +80,12 @@ void func_80042800(u8 playerMask, u8 gameMode, u8 aiRank) {
             gAiPlacementData[3] = 5;
         }
         gAiPlacementData[4] = 0;
-        func_8003F760(gAiPlacementData + 5, 0, -1, 4, 6);
+        initializeAiPlacementRecord(gAiPlacementData + 5, 0, -1, 4, 6);
         if (gAiPlacementData[1] & 8) {
-            func_8003E1E0(gAiPlacementData + 0x2E);
+            resetAiPlayerRecords(gAiPlacementData + 0x2E);
         }
-        func_80041DD0();
-        func_8003DFA0();
+        initializeSidewaysPiecePreview();
+        initializeAiScrollerAssetBuffer();
         D_800E1F52 = 0;
         D_800E1F51 = 0;
         D_800E1F55 = -1;

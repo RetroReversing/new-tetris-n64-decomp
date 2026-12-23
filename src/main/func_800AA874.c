@@ -1,18 +1,22 @@
 #include "decompdecomp_sync_3213dd259bd854e8eb28.h"
 #line 1 "func.c"
-void releaseHeapBlock(s32 *);
-void func_800AA3DC(s32);
+void freeHeapBlock(s32 *);
+void getOverlayResourceReferenceCount(s32);
 void releaseOverlayResourceReference(s32);
 
-void func_800AA874(s32 *arg0) {
-    s32 temp_a1;
+/**
+ * Releases a heap block when the handle contains the -1 sentinel. Otherwise it resolves the handle's
+ * resource index and releases that overlay resource reference.
+ */
+void func_800AA874(s32 *resourceHandle) {
+    s32 resourceIndex;
 
-    temp_a1 = *arg0;
-    if (temp_a1 == -1) {
-        releaseHeapBlock(arg0);
+    resourceIndex = *resourceHandle;
+    if (resourceIndex == -1) {
+        freeHeapBlock(resourceHandle);
         return;
     }
-    func_800AA3DC(temp_a1);
-    releaseOverlayResourceReference(*arg0);
+    getOverlayResourceReferenceCount(resourceIndex);
+    releaseOverlayResourceReference(*resourceHandle);
 }
 

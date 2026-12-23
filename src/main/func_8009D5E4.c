@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,18 +19,18 @@ extern f32 m2c_fbits;
 #endif
 
 void waitForAssetTransfers(void);                            /* extern */
-M2C_UNK func_80057460(void **, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK drawTiledTextureImage(void **, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
 void beginDisplayListBatch(void **);                     /* extern */
 void finishDisplayListBatch(void **);                     /* extern */
 M2C_UNK loadScrollerImagePaletteMap(M2C_UNK *, M2C_UNK);          /* extern */
-void releaseHeapBlock(void *);                         /* extern */
+void freeHeapBlock(void *);                         /* extern */
 void loadWonderSceneAssets(s32, void *, u8);     /* extern */
 M2C_UNK waitForGraphicsTaskCompletion(M2C_UNK *);                   /* extern */
-M2C_UNK func_8008F360(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
+M2C_UNK initializeSceneAndControllerAssets(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK freeModelResources(M2C_UNK *);                   /* extern */
 M2C_UNK releaseSceneObjectAssets(M2C_UNK *);                   /* extern */
 void reloadMenuModel(void *);                 /* extern */
-M2C_UNK func_80099674(M2C_UNK *);                   /* extern */
+M2C_UNK updateWonderViewerMenu(M2C_UNK *);                   /* extern */
 M2C_UNK releaseSceneAssetBlocks(M2C_UNK *);                   /* extern */
 M2C_UNK updatePlayerSceneRendering(M2C_UNK *);                   /* extern */
 M2C_UNK debugPrint(M2C_UNK *, s32);              /* extern */
@@ -42,7 +42,7 @@ extern M2C_UNK D_800D4E1C;
 extern M2C_UNK D_800E0364;
 extern u16 gEndScrollerPlayerIndex;
 extern u8 *gDisplayListHead;
-extern void *D_8011FCF0;
+extern void *wonderBackdropState;
 extern M2C_UNK gWonderBackdropState;
 extern M2C_UNK D_80128EB0;
 extern M2C_UNK D_80128F28;
@@ -69,10 +69,10 @@ void func_8009D5E4(void) {
         waitForAssetTransfers();
         freeModelResources(&gWonderViewerMenuText);
         releaseSceneObjectAssets(&gWonderViewerMenuText);
-        debugPrint(&D_800E0364, M2C_FIELD(D_8011FCF0, s32 *, 0x18EC));
-        loadWonderSceneAssets(M2C_FIELD(D_8011FCF0, s32 *, 0x18EC), &gWonderBackdropState, 1);
+        debugPrint(&D_800E0364, M2C_FIELD(wonderBackdropState, s32 *, 0x18EC));
+        loadWonderSceneAssets(M2C_FIELD(wonderBackdropState, s32 *, 0x18EC), &gWonderBackdropState, 1);
         waitForAssetTransfers();
-        func_8008F360(&gWonderViewerMenuText, &D_800D4E1C, &D_800D4DD4);
+        initializeSceneAndControllerAssets(&gWonderViewerMenuText, &D_800D4E1C, &D_800D4DD4);
         loadScrollerImagePaletteMap(&D_80128EB0, 7);
         loadScrollerImagePaletteMap(&D_80128F28, 8);
         loadScrollerImagePaletteMap(&D_80128FA0, 9);
@@ -84,7 +84,7 @@ void func_8009D5E4(void) {
         updatePlayerSceneRendering(&gWonderViewerMenuText);
     }
     if (D_801291E4 == 1) {
-        releaseHeapBlock((void *)gWonderViewerRenderBuffer);
+        freeHeapBlock((void *)gWonderViewerRenderBuffer);
         releaseSceneAssetBlocks(&gWonderViewerMenuText);
         D_801291E4 = 2;
     }
@@ -99,15 +99,15 @@ void func_8009D5E4(void) {
         gDisplayListHead = framebufferCommand + 8;
         M2C_FIELD(framebufferCommand, s32 *, 0) = (s32) (((D_800CFD50 - 1) & 0xFFF) | 0xFF100000);
         M2C_FIELD(framebufferCommand, s32 *, 4) = (s32) (M2C_FIELD(*(&D_8012902C + D_800D3CF4), s32 *, 0x10C) + 0x80000000);
-        func_80057460(&gDisplayListHead, M2C_FIELD(modelTransform, s32 *, 0), M2C_FIELD(modelTransform, s32 *, 4), M2C_FIELD(modelTransform, s32 *, 8), M2C_FIELD(modelTransform, s32 *, 0xC), M2C_FIELD(modelTransform, s32 *, 0x10), M2C_FIELD(modelTransform, s32 *, 0x14), M2C_FIELD(modelTransform, s32 *, 0x18), M2C_FIELD(modelTransform, s32 *, 0x1C));
+        drawTiledTextureImage(&gDisplayListHead, M2C_FIELD(modelTransform, s32 *, 0), M2C_FIELD(modelTransform, s32 *, 4), M2C_FIELD(modelTransform, s32 *, 8), M2C_FIELD(modelTransform, s32 *, 0xC), M2C_FIELD(modelTransform, s32 *, 0x10), M2C_FIELD(modelTransform, s32 *, 0x14), M2C_FIELD(modelTransform, s32 *, 0x18), M2C_FIELD(modelTransform, s32 *, 0x1C));
         depthCommand = gDisplayListHead;
         gDisplayListHead = depthCommand + 8;
         M2C_FIELD(depthCommand, s32 *, 0) = (s32) (((D_800CFD50 - 1) & 0xFFF) | 0xFF100000);
         M2C_FIELD(depthCommand, M2C_UNK **, 4) = (void *) ((gEndScrollerPlayerIndex * 0x3A980) + 0x80000000 + &D_8038AD00);
     } else {
-        func_80057460(&gDisplayListHead, M2C_FIELD(modelTransform, s32 *, 0), M2C_FIELD(modelTransform, s32 *, 4), M2C_FIELD(modelTransform, s32 *, 8), M2C_FIELD(modelTransform, s32 *, 0xC), M2C_FIELD(modelTransform, s32 *, 0x10), M2C_FIELD(modelTransform, s32 *, 0x14), M2C_FIELD(modelTransform, s32 *, 0x18), M2C_FIELD(modelTransform, s32 *, 0x1C));
+        drawTiledTextureImage(&gDisplayListHead, M2C_FIELD(modelTransform, s32 *, 0), M2C_FIELD(modelTransform, s32 *, 4), M2C_FIELD(modelTransform, s32 *, 8), M2C_FIELD(modelTransform, s32 *, 0xC), M2C_FIELD(modelTransform, s32 *, 0x10), M2C_FIELD(modelTransform, s32 *, 0x14), M2C_FIELD(modelTransform, s32 *, 0x18), M2C_FIELD(modelTransform, s32 *, 0x1C));
     }
     finishDisplayListBatch(&gDisplayListHead);
-    func_80099674(&gWonderViewerMenuText);
+    updateWonderViewerMenu(&gWonderViewerMenuText);
 }
 

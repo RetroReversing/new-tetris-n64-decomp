@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct { s32 x, y, z; } V3i_6A050;
 typedef struct { s16 x, y; } P2_6A050;
@@ -12,17 +12,17 @@ typedef struct { u16 f0; u16 f2; } Tick_6A050;
 
 void clearBoardCellIfOccupied(s32, s32);
 void calculatePieceMotionStep(void *, void *, int);
-void func_80071100(s16 *, s16 *);
+void transformTrailPointWithGeometry(s16 *, s16 *);
 void reportGameError(u8 *, void *);
 void *playPieceMoveSound(s32, s32, u8);
 void initializeMultisquareGlow(void *, P2_6A050, u8);
 void relabelConnectedPieceGroup(void *, void *);
 extern V3i_6A050 D_800CFFE4;
 extern V3i_6A050 D_800CFFF0;
-extern s32 pieceMoveAudioParameters;
+extern s32 pieceMoveSfxBankParameters;
 extern Squares_6A050 *gWonderPieceState;
 extern Board_6A050 *boardColumnCellPointers;
-extern Tick_6A050 *gTrailGeometry;
+extern Tick_6A050 *gCurrentTrail;
 extern s32 pieceAudioState;
 
 /** Allocates a multisquare, assigns its four-by-four board blocks, and initializes its visual state.
@@ -61,8 +61,8 @@ void *func_8006A050(s32 originX, s32 originY, u8 squareType) {
     }
     worldOrigin.x = (originX << 8) - 0x80; worldOrigin.y = (originY << 8) - 0x80;
     worldOrigin.z = 0;
-    func_80071100((s16 *) &screenOrigin, (s16 *) &worldOrigin);
-    initializeMultisquareGlow(square->anim, screenOrigin, gTrailGeometry->f2 >> 8);
+    transformTrailPointWithGeometry((s16 *) &screenOrigin, (s16 *) &worldOrigin);
+    initializeMultisquareGlow(square->anim, screenOrigin, gCurrentTrail->f2 >> 8);
     squareId = square->id;
     for (row = originY; row < originY + 4; row++) {
         for (column = originX; column < originX + 4; column++) {
@@ -87,10 +87,10 @@ void *func_8006A050(s32 originX, s32 originY, u8 squareType) {
     square->left = 0x10;
     gWonderPieceState->count++;
     if (squareType == 1) {
-        playPieceMoveSound((s32) &pieceAudioState, (s32) &pieceMoveAudioParameters, 3);
+        playPieceMoveSound((s32) &pieceAudioState, (s32) &pieceMoveSfxBankParameters, 3);
     } else if (squareType == 2) {
-        playPieceMoveSound((s32) &pieceAudioState, (s32) &pieceMoveAudioParameters, 3);
-        playPieceMoveSound((s32) &pieceAudioState, (s32) &pieceMoveAudioParameters, 4);
+        playPieceMoveSound((s32) &pieceAudioState, (s32) &pieceMoveSfxBankParameters, 3);
+        playPieceMoveSound((s32) &pieceAudioState, (s32) &pieceMoveSfxBankParameters, 4);
     }
     return square;
 }

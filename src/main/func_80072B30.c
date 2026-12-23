@@ -18,9 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80072B30(void *arg0, u32 arg1) {
-    M2C_FIELD(arg0, s8 *, 0) = 0xC;
-    M2C_FIELD(arg0, s8 *, 2) = 0;
-    M2C_FIELD(arg0, u32 *, 4) = arg1;
-    M2C_FIELD(arg0, s8 *, 1) = (s8) (arg1 % 10U);
+/**
+ * Initializes a player piece state record with its fixed state flags and the supplied value.
+ */
+void func_80072B30(void *pieceState, u32 pieceValue) {
+    M2C_FIELD(pieceState, s8 *, 0) = 0xC;
+    M2C_FIELD(pieceState, s8 *, 2) = 0;
+    M2C_FIELD(pieceState, u32 *, 4) = pieceValue;
+    M2C_FIELD(pieceState, s8 *, 1) = (s8) (pieceValue % 10U);
 }

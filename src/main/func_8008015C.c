@@ -1,8 +1,8 @@
 #include "decompdecomp_sync_3213dd259bd854e8eb28.h"
 #line 1 "func.c"
-s32 func_8004A5A0(s32 *, s32 *, s32);
-s32 func_800773D0(void *);
-s32 releaseHeapBlock(s32);
+s32 reportAssertionFailure(s32 *, s32 *, s32);
+s32 releaseAndClearHeapBlock(void *);
+s32 freeHeapBlock(s32);
 s32 func_8007FFB0(s32);
 s32 freeEndScrollerResources(void *);
 s32 debugPrint(s32 *);
@@ -17,7 +17,7 @@ void func_8008015C(u8 *scroller)
   register s32 line;
   if (scroller[0] == 0)
   {
-    func_8004A5A0("deinit when not active", "endscroller.c", 0x1A0);
+    reportAssertionFailure("deinit when not active", "endscroller.c", 0x1A0);
   }
   line = *((s32 *) (((s8 *) scroller) + 0xF8));
   for (lineIndex = 0; lineIndex < ((u32) (*((u32 *) (((s8 *) scroller) + 0xF4)))); lineIndex++)
@@ -25,9 +25,9 @@ void func_8008015C(u8 *scroller)
     func_8007FFB0(line);
     line += 0x1C;
   }
-  releaseHeapBlock(*((s32 *) (((s8 *) scroller) + 0xF8)));
-  func_800773D0(scroller + 0x7C);
-  func_800773D0(scroller + 4);
+  freeHeapBlock(*((s32 *) (((s8 *) scroller) + 0xF8)));
+  releaseAndClearHeapBlock(scroller + 0x7C);
+  releaseAndClearHeapBlock(scroller + 4);
   freeEndScrollerResources(scroller + 0x104);
   *scroller = 0;
   debugPrint(&D_800DE994);

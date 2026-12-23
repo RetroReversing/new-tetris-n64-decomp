@@ -18,14 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80071DEC(void *);                      /* extern */
+M2C_UNK freePauseMenuContinueResources(void *);                      /* extern */
 M2C_UNK unloadSoundEffects();                            /* extern */
 M2C_UNK loadSfxBank(M2C_UNK *);                   /* extern */
-extern M2C_UNK pieceMoveAudioParameters;
+extern M2C_UNK pieceMoveSfxBankParameters;
 
-void func_80071B44(void *arg0) {
+/**
+ * Stops the current sound effects, releases pause menu resources, and reloads the piece movement sound
+ * bank before selecting Continue.
+ */
+void func_80071B44(void *pauseMenu) {
     unloadSoundEffects();
-    func_80071DEC(arg0);
-    loadSfxBank(&pieceMoveAudioParameters);
-    M2C_FIELD(arg0, s8 *, 1) = 1;
+    freePauseMenuContinueResources(pauseMenu);
+    loadSfxBank(&pieceMoveSfxBankParameters);
+    M2C_FIELD(pauseMenu, s8 *, 1) = 1;
 }

@@ -21,15 +21,19 @@ extern f32 m2c_fbits;
 M2C_UNK setWonderVideoBuffer(M2C_UNK);                     /* extern */
 M2C_UNK cacheSelectedVideoMode();                            /* extern */
 M2C_UNK copyVideoModeSettings();                            /* extern */
-extern s32 D_8000030C;
-extern u8 gVideoInitComplete;
+extern s32 selectedVideoModeId;
+extern u8 videoInitComplete;
 
+/**
+ * On subsequent video initialization, copies the configured mode and selects the Wonder buffer; on
+ * first initialization, clears the selected mode and caches the default.
+ */
 void func_80061198(void) {
-    if (gVideoInitComplete != 0) {
+    if (videoInitComplete != 0) {
         copyVideoModeSettings();
         setWonderVideoBuffer(1);
         return;
     }
-    D_8000030C = 0;
+    selectedVideoModeId = 0;
     cacheSelectedVideoMode();
 }

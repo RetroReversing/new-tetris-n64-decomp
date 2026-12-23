@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006E8B0(void *, s32, s32);            /* extern */
-M2C_UNK func_8006E8F8(void *, s32, s32);            /* extern */
+M2C_UNK initializeBoardPieceCellAnimation(void *, s32, s32);            /* extern */
+M2C_UNK initializeBoardPieceCellAnimationSecondary(void *, s32, s32);            /* extern */
 s32 allocateBoardPieceRenderState();                                /* extern */
 M2C_UNK resetPieceDisplayState(s32);                         /* extern */
-M2C_UNK func_80070820(s32, s32);                    /* extern */
+M2C_UNK copyPieceDisplayBlock(s32, s32);                    /* extern */
 
 /**
  * Allocates render state for a board piece cell, initializes its geometry and display properties, then
@@ -30,8 +30,8 @@ M2C_UNK func_80070820(s32, s32);                    /* extern */
  */
 void func_8006E940(void *pieceCell, s32 column, s32 row, s32 pieceType) {
     M2C_FIELD(pieceCell, s32 *, 4) = allocateBoardPieceRenderState();
-    func_80070820(M2C_FIELD(pieceCell, s32 *, 4) + 0x28, pieceType);
-    func_8006E8B0(pieceCell, column, row);
-    func_8006E8F8(pieceCell, column, row);
+    copyPieceDisplayBlock(M2C_FIELD(pieceCell, s32 *, 4) + 0x28, pieceType);
+    initializeBoardPieceCellAnimation(pieceCell, column, row);
+    initializeBoardPieceCellAnimationSecondary(pieceCell, column, row);
     resetPieceDisplayState(M2C_FIELD(pieceCell, s32 *, 4) + 0x28);
 }

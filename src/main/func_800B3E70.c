@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_4c5f4c90c2b938690e2a.h"
+#include "decompdecomp_sync_e4121f8525997dd72e2c.h"
 #line 1 "func.c"
 typedef struct { u8 a, b, c, d; u16 e; s8 f, g; } Unk;
 extern u8 __osContPifRam[];

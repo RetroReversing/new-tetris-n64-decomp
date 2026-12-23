@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #endif
 
 s32 alClose();
-s32 func_8005ED58();
+s32 enqueueAudioCommand();
 s32 initializeVideoModeTables();
 s32 submitAudioTask();
-s32 func_80085B9C();
+s32 checkAudioManagerIdle();
 s32 debugPrint();
 s32 osRecvMesg();
-extern u32 D_800D3910;
+extern u32 audioWrapCounter;
 extern s32 D_800D391C;
 extern char preNmiAudioMessage[];
 extern char audioManagerThreadStack[];
@@ -44,16 +44,16 @@ void func_800857B8(s32 unused) {
     audioTaskSubmitted = 0;
     shouldExit = 0;
     message = NULL;
-    func_8005ED58(audioManagerThreadStack, &threadMessageQueue, audioManagerState + 0x1C8);
+    enqueueAudioCommand(audioManagerThreadStack, &threadMessageQueue, audioManagerState + 0x1C8);
     if (shouldExit == 0) {
         do {
             osRecvMesg(audioManagerState + 0x1C8, &message, 1);
             switch (M2C_FIELD(message, s16 *, 0)) {
             case 1:
-                audioTaskSubmitted = submitAudioTask(*(s32 *)(audioOutputBuffers + ((D_800D3910 % 3U) * 4)), D_800D391C);
+                audioTaskSubmitted = submitAudioTask(*(s32 *)(audioOutputBuffers + ((audioWrapCounter % 3U) * 4)), D_800D391C);
                 if (audioTaskSubmitted != 0) {
                     osRecvMesg(audioManagerState + 0x200, &message, 1);
-                    func_80085B9C(M2C_FIELD(message, s32 *, 4));
+                    checkAudioManagerIdle(M2C_FIELD(message, s32 *, 4));
                     D_800D391C = M2C_FIELD(message, s32 *, 4);
                 }
                 break;

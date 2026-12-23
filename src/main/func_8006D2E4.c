@@ -1,11 +1,14 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct { s16 a, b; } H4;
-void *func_8006D2E4(void *arg0, void *arg1) {
+/**
+ * Scales the piece's center coordinate into two related offsets and stores them in the output pair.
+ */
+void *func_8006D2E4(void *offset, void *piece) {
     H4 tmp;
-    tmp.a = *(s16 *)((s8 *)arg1 + 4) * 0xA;
-    tmp.b = *(s16 *)((s8 *)arg1 + 4) * 0x14;
-    *(H4 *)arg0 = tmp;
-    return arg0;
+    tmp.a = *(s16 *)((s8 *)piece + 4) * 0xA;
+    tmp.b = *(s16 *)((s8 *)piece + 4) * 0x14;
+    *(H4 *)offset = tmp;
+    return offset;
 }
 

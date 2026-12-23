@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct 
 {
@@ -7,13 +7,17 @@ typedef struct
   s16 m4;
   s16 m6;
 } Rec_func_80060704_arg0;
-s32 func_80060704(void *arg0, s32 arg1, s32 arg2)
+/**
+ * Returns the inclusive area of a rectangle from its two signed-coordinate corners. It adds one to
+ * each coordinate difference before multiplying the dimensions.
+ */
+s32 func_80060704(void *bounds, s32 width, s32 height)
 {
   u8 __repair_frame[8];
-  arg1 = ((Rec_func_80060704_arg0 *) arg0)->m4 - ((Rec_func_80060704_arg0 *) arg0)->m0;
-  arg2 = ((Rec_func_80060704_arg0 *) arg0)->m6 - ((Rec_func_80060704_arg0 *) arg0)->m2;
-  arg1 += 1;
-  arg2 += 1;
-  return arg1 * arg2;
+  width = ((Rec_func_80060704_arg0 *) bounds)->m4 - ((Rec_func_80060704_arg0 *) bounds)->m0;
+  height = ((Rec_func_80060704_arg0 *) bounds)->m6 - ((Rec_func_80060704_arg0 *) bounds)->m2;
+  width += 1;
+  height += 1;
+  return width * height;
 }
 

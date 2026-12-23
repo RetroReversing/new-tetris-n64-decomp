@@ -18,10 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8006B454(void *); /* matched callee */
-void func_8006C644(u8 *arg0) {
-    func_8006B454(arg0 + 0x62);
-    M2C_FIELD(arg0, s8 *, 0) = 8;
-    M2C_FIELD(arg0, s8 *, 1) = 0;
-    M2C_FIELD(arg0, s8 *, 2) = 0;
+void resetMultiplayerPlayerSubstate(void *); /* matched callee */
+/**
+ * Initializes the multiplayer player's embedded state by resetting its substate and setting the
+ * initial status fields.
+ */
+void func_8006C644(u8 *player) {
+    resetMultiplayerPlayerSubstate(player + 0x62);
+    M2C_FIELD(player, s8 *, 0) = 8;
+    M2C_FIELD(player, s8 *, 1) = 0;
+    M2C_FIELD(player, s8 *, 2) = 0;
 }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,12 +18,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800A46DC(void *arg0, void *arg1, s32 arg2) {
-    void *temp_v0;
+/**
+ * Copies the selected player's piece position into a three-float output vector. The piece index
+ * selects a 64-byte record, and the position values come from offsets 0xF0 through 0xF8 in that
+ * record.
+ */
+void func_800A46DC(void *player, void *position, s32 pieceIndex) {
+    void *piece;
 
-    temp_v0 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 8), s32 *, 0x28) + (arg2 << 6);
-    M2C_FIELD(arg1, f32 *, 0) = (f32) M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 0xC), f32 *, 0xF0);
-    M2C_FIELD(arg1, f32 *, 4) = (f32) M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 0xC), f32 *, 0xF4);
-    M2C_FIELD(arg1, f32 *, 8) = (f32) M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 0xC), f32 *, 0xF8);
+    piece = M2C_FIELD(M2C_FIELD(player, M2C_UNK **, 8), s32 *, 0x28) + (pieceIndex << 6);
+    M2C_FIELD(position, f32 *, 0) = (f32) M2C_FIELD(M2C_FIELD(piece, M2C_UNK **, 0xC), f32 *, 0xF0);
+    M2C_FIELD(position, f32 *, 4) = (f32) M2C_FIELD(M2C_FIELD(piece, M2C_UNK **, 0xC), f32 *, 0xF4);
+    M2C_FIELD(position, f32 *, 8) = (f32) M2C_FIELD(M2C_FIELD(piece, M2C_UNK **, 0xC), f32 *, 0xF8);
 }
 

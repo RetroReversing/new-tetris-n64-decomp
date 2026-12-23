@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-s32 func_8003E68C();
+s32 findAiMoveForPattern();
 u8 countConnectedBoardCells();
 s32 countMatchingPiecePatterns();
 s32 getPieceBounds();
@@ -12,12 +12,12 @@ typedef struct { u8 b[3]; } AiTri;
 typedef struct { u8 count[2]; AiTri list[2][400]; } AiList;
 typedef struct { s16 score; u8 b[6]; } AiScore;
 typedef struct { u8 pad0; s8 sel[6]; AiTri pos[1]; } AiPiece;
-extern AiList *D_800E1F20;
+extern AiList *aiScrollerAssetBuffer;
 typedef struct { AiTri c[200]; } AiGrid;
 typedef struct { AiTri c[20][10]; } AiGrid2;
 typedef struct { u8 x, y, z; } AiPos;
 extern AiTri *gBoardCells;
-extern s32 *gSidewaysPiecePreview;
+extern s32 *sidewaysPiecePreviewAllocation;
 /**
  * Evaluates candidate AI piece placements against the board, scores the valid positions and appends
  * them to the score list. It returns early with a maximum-score entry when a placement completes the
@@ -45,7 +45,7 @@ s32 func_8003ED40(AiPiece *arg0, u8 arg1, u8 *arg2, u8 arg3, u8 arg4)
   var_s1 = 0;
   var_s0 = *arg2;
   temp_s4 = arg0->pos[arg0->sel[arg1]].b;
-  while (var_s1 < D_800E1F20->count[arg3])
+  while (var_s1 < aiScrollerAssetBuffer->count[arg3])
   {
     if (var_s0 >= 0xC8)
     {
@@ -53,7 +53,7 @@ s32 func_8003ED40(AiPiece *arg0, u8 arg1, u8 *arg2, u8 arg3, u8 arg4)
       *arg2 = var_s0 = 0xC8;
       return 0;
     }
-    base = D_800E1F20->list[arg3][var_s1].b;
+    base = aiScrollerAssetBuffer->list[arg3][var_s1].b;
     sp5B = base[0];
     sp5A = *((s8 *) (base + 1));
     sp59 = base[2];
@@ -65,7 +65,7 @@ s32 func_8003ED40(AiPiece *arg0, u8 arg1, u8 *arg2, u8 arg3, u8 arg4)
       {
         if (sp58 == 4)
         {
-          temp_s5 = (u8 *) &((AiScore *) *gSidewaysPiecePreview)[var_s0];
+          temp_s5 = (u8 *) &((AiScore *) *sidewaysPiecePreviewAllocation)[var_s0];
           *(temp_s5 + 2) = sp5B;
           *(temp_s5 + 3) = sp5A;
           *(temp_s5 + 4) = sp59;
@@ -108,7 +108,7 @@ s32 func_8003ED40(AiPiece *arg0, u8 arg1, u8 *arg2, u8 arg3, u8 arg4)
           {
             for (var_s2 = 0; var_s2 < 5; var_s2++)
             {
-              if ((countMatchingPiecePatterns(sp40, 0, sp57, var_s2) != 0) && (func_8003E68C(temp_s4, 0, sp58, sp57, &sp52, (s32) arg4) != 0))
+              if ((countMatchingPiecePatterns(sp40, 0, sp57, var_s2) != 0) && (findAiMoveForPattern(temp_s4, 0, sp58, sp57, &sp52, (s32) arg4) != 0))
               {
                 sp52 += 0x14;
               }
@@ -118,7 +118,7 @@ s32 func_8003ED40(AiPiece *arg0, u8 arg1, u8 *arg2, u8 arg3, u8 arg4)
           for (var_s2 = 0; var_s2 < 0x13; var_s2++)
           {
             sp55 = countMatchingPiecePatterns(sp40, 1, sp57, var_s2);
-            if ((sp55 != 0) && (func_8003E68C(temp_s4, 1, sp58, sp57, &sp52, (s32) arg4) != 0))
+            if ((sp55 != 0) && (findAiMoveForPattern(temp_s4, 1, sp58, sp57, &sp52, (s32) arg4) != 0))
             {
               sp52 += sp55 * 0xA;
             }
@@ -132,7 +132,7 @@ s32 func_8003ED40(AiPiece *arg0, u8 arg1, u8 *arg2, u8 arg3, u8 arg4)
       }
         if (sp52 != 0)
         {
-          temp_s5 = (u8 *) &((AiScore *) *gSidewaysPiecePreview)[var_s0];
+          temp_s5 = (u8 *) &((AiScore *) *sidewaysPiecePreviewAllocation)[var_s0];
           *(temp_s5 + 2) = sp5B;
           *(temp_s5 + 3) = sp5A;
           *(temp_s5 + 4) = sp59;

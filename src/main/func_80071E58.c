@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK initializePauseMenuSelection(void *);
-M2C_UNK func_80071B2C(void *);
+M2C_UNK resetStateTransitionFields(void *);
 M2C_UNK playPieceMoveSound(M2C_UNK *, M2C_UNK *, M2C_UNK);
 extern M2C_UNK wonderPauseMenuSoundBank;
 extern M2C_UNK D_8011EF54;
@@ -35,7 +35,7 @@ void func_80071E58(void *actor) {
     transitionFlags = M2C_FIELD(&D_8011EF54, M2C_UNK *, M2C_FIELD(actor, u8 *, 0x89) * 0xB8);
     if (transitionFlags & 0x800) {
         if (M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x84), s32 *, 0x24) != 0) {
-            func_80071B2C(M2C_FIELD(actor, M2C_UNK **, 0x84));
+            resetStateTransitionFields(M2C_FIELD(actor, M2C_UNK **, 0x84));
             M2C_FIELD(actor, M2C_UNK **, 0x84) = M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x84), M2C_UNK **, 0x24);
             initializePauseMenuSelection(M2C_FIELD(actor, M2C_UNK **, 0x84));
             playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 1);
@@ -43,7 +43,7 @@ void func_80071E58(void *actor) {
     }
     if (transitionFlags & 0x400) {
         if (M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x84), s32 *, 0x28) != 0) {
-            func_80071B2C(M2C_FIELD(actor, M2C_UNK **, 0x84));
+            resetStateTransitionFields(M2C_FIELD(actor, M2C_UNK **, 0x84));
             M2C_FIELD(actor, M2C_UNK **, 0x84) = M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x84), M2C_UNK **, 0x28);
             initializePauseMenuSelection(M2C_FIELD(actor, M2C_UNK **, 0x84));
             playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 1);
@@ -51,14 +51,14 @@ void func_80071E58(void *actor) {
     }
     if (transitionFlags & 0x100) {
         if (M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x84), s32 *, 0x30) != 0) {
-            func_80071B2C(M2C_FIELD(actor, M2C_UNK **, 0x84));
+            resetStateTransitionFields(M2C_FIELD(actor, M2C_UNK **, 0x84));
             M2C_FIELD(actor, M2C_UNK **, 0x84) = M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x84), M2C_UNK **, 0x30);
             initializePauseMenuSelection(M2C_FIELD(actor, M2C_UNK **, 0x84));
         }
     }
     if (transitionFlags & 0x200) {
         if (M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x84), s32 *, 0x2C) != 0) {
-            func_80071B2C(M2C_FIELD(actor, M2C_UNK **, 0x84));
+            resetStateTransitionFields(M2C_FIELD(actor, M2C_UNK **, 0x84));
             M2C_FIELD(actor, M2C_UNK **, 0x84) = M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x84), M2C_UNK **, 0x2C);
             initializePauseMenuSelection(M2C_FIELD(actor, M2C_UNK **, 0x84));
         }

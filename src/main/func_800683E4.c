@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct { u8 b[4]; } FourB800683E4;
 
@@ -24,7 +24,7 @@ typedef struct S_sub800683E4 {
 } S_sub800683E4;
 
 void renderNextPieceShadow(u8 *, u8);
-void func_80070D00(u16);
+void setTrailPieceCount(u16);
 void renderPieceAnimation(void *);
 void func_8006CF08(void *, void *);
 
@@ -44,7 +44,7 @@ void func_800683E4(u8 *piece, u8 scale) {
     } else {
         sub->unk_0 = (s8)(((u32)((S_arg800683E4 *)piece)->unk_16 * scale) >> 0xC);
     }
-    func_80070D00(((S_arg800683E4 *)piece)->unk_12);
+    setTrailPieceCount(((S_arg800683E4 *)piece)->unk_12);
     func_8006CF08("AFTER", "Minos_SetScale");
     renderPieceAnimation(sub);
     func_8006CF08("AFTER", "MobilePiece_Render");

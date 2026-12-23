@@ -20,7 +20,10 @@ extern f32 m2c_fbits;
 
 M2C_UNK updateHeldPiece(s32, s32);                    /* extern */
 
-void func_80066160(s32 arg0, s32 arg1) {
-    updateHeldPiece(arg0, arg1);
-    updateHeldPiece(arg0 + 0xA48, arg1);
+/**
+ * Updates the held piece for each player by calling updateHeldPiece on both player state blocks.
+ */
+void func_80066160(s32 gameState, s32 pieceType) {
+    updateHeldPiece(gameState, pieceType);
+    updateHeldPiece(gameState + 0xA48, pieceType);
 }

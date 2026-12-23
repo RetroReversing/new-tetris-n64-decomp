@@ -1,13 +1,17 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-void func_8006073C(void *arg0, s32 arg1_in, s32 arg2)
+/**
+ * Stores each signed extent in both corresponding bounds fields. expandPieceBounds uses this helper to
+ * set the piece's horizontal and vertical limits.
+ */
+void func_8006073C(void *bounds, s32 horizontalExtent, s32 verticalExtent)
 {
-  register s32 x;
-  x = (s16)arg1_in;
-  *((s16 *)arg0 + 2) = x;
-  *((s16 *)arg0 + 0) = x;
-  x = (s16)arg2;
-  *((s16 *)arg0 + 3) = x;
-  *((s16 *)arg0 + 1) = x;
+  register s32 extent;
+  extent = (s16)horizontalExtent;
+  *((s16 *)bounds + 2) = extent;
+  *((s16 *)bounds + 0) = extent;
+  extent = (s16)verticalExtent;
+  *((s16 *)bounds + 3) = extent;
+  *((s16 *)bounds + 1) = extent;
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 s32 hasGarbageRowOpening(void *, s32);
 /** Checks the active garbage row slots, marks cleared rows, and updates the object's row counters. */

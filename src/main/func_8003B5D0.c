@@ -21,10 +21,11 @@ extern f32 m2c_fbits;
 M2C_UNK osRecvMesg(void *, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK osSendMesg(void *, void *, M2C_UNK);        /* extern */
 
-void func_8003B5D0(u8 *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x2568) = 0;
-    M2C_FIELD(arg0, M2C_UNK **, 0x2564) = (void *) (arg0 + 0x240);
-    M2C_FIELD(arg0, M2C_UNK **, 0x256C) = (void *) (arg0 + 0x2362);
-    osSendMesg(arg0 + 0x210, arg0 + 0x2564, 0);
-    osRecvMesg(arg0 + 0x240, 0, 1);
+/** Initializes the controller communication queue fields and waits for the worker queue to become ready. */
+void func_8003B5D0(u8 *controllerState) {
+    M2C_FIELD(controllerState, s16 *, 0x2568) = 0;
+    M2C_FIELD(controllerState, M2C_UNK **, 0x2564) = (void *) (controllerState + 0x240);
+    M2C_FIELD(controllerState, M2C_UNK **, 0x256C) = (void *) (controllerState + 0x2362);
+    osSendMesg(controllerState + 0x210, controllerState + 0x2564, 0);
+    osRecvMesg(controllerState + 0x240, 0, 1);
 }

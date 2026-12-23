@@ -18,10 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80052D40(s32); /* matched callee */
-void func_80053400(u8 *arg0) {
-    func_80052D40(arg0 + 0x20);
-    M2C_FIELD(arg0, s8 *, 0x18) = 0;
-    M2C_FIELD(arg0, s8 *, 0) = 5;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 3;
+void initializeScrollerAnimation(s32); /* matched callee */
+/**
+ * Initializes the animation state embedded in a scroller entry, then resets the entry's status and
+ * mode fields.
+ */
+void func_80053400(u8 *entry) {
+    initializeScrollerAnimation(entry + 0x20);
+    M2C_FIELD(entry, s8 *, 0x18) = 0;
+    M2C_FIELD(entry, s8 *, 0) = 5;
+    M2C_FIELD(entry, s32 *, 0x1C) = 3;
 }

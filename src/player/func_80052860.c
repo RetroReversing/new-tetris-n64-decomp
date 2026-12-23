@@ -24,13 +24,13 @@ s32 finishDisplayListBatch();
 s32 drawMenuText();
 s32 sprintf();
 extern char gDisplayListHead[];
-extern char D_80110A00[];
+extern char gWonderImageBuffer[];
 
 void func_80052860(void *menuObject) {
     char formattedFlags[0x8];
 
     sprintf(formattedFlags, "%d", getRecordFlags(menuObject));
     beginDisplayListBatch(gDisplayListHead);
-    drawMenuText(gDisplayListHead, D_80110A00 + 8, M2C_FIELD(menuObject, s16 *, 0), M2C_FIELD(menuObject, s16 *, 2), formattedFlags, 0xFF, 0xFF, 0xFF, 0xFF);
+    drawMenuText(gDisplayListHead, gWonderImageBuffer + 8, M2C_FIELD(menuObject, s16 *, 0), M2C_FIELD(menuObject, s16 *, 2), formattedFlags, 0xFF, 0xFF, 0xFF, 0xFF);
     finishDisplayListBatch(gDisplayListHead);
 }

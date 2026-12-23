@@ -22,9 +22,13 @@ M2C_UNK updateModelTransforms(s32);                         /* extern */
 M2C_UNK updateAnimationGroups();                            /* extern */
 extern s32 D_801293F0;
 
-void func_800A7288(s32 arg0) {
-    D_801293F0 = arg0;
-    updateAnimationGroups(arg0);
-    updateModelTransforms(arg0);
+/**
+ * Stores the current animation state, advances its animation groups, and updates the model transforms
+ * for that state.
+ */
+void func_800A7288(s32 animationState) {
+    D_801293F0 = animationState;
+    updateAnimationGroups(animationState);
+    updateModelTransforms(animationState);
 }
 

@@ -1,13 +1,13 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct { u8 b[0x14]; } Sprite;
 typedef struct { u8 pad[0x74]; u16 width; u8 pad76[2]; } Font;
 typedef struct { u8 type; u8 unk1; u8 buttons; s8 row; u8 pad4[8]; Sprite icon[2]; Sprite count[8]; Sprite back; Font font[2]; } Panel;
 extern s32 getHallOfFamePage();
-extern s32 func_8004624C();
+extern s32 getLastHallOfFameEntry();
 extern s32 getRemainingWonderAssetBytes();
 extern s32 drawImageWithTint();
-extern s32 func_80057460();
+extern s32 drawTiledTextureImage();
 extern s32 beginDisplayListBatch();
 extern s32 finishDisplayListBatch();
 extern s32 drawMenuText();
@@ -40,10 +40,10 @@ void func_80046B28(void) {
 
     if (panel != NULL) {
         beginDisplayListBatch(gDisplayListHead);
-        func_80057460(gDisplayListHead, gWonderViewerImageMode3, gWonderViewerImageMode4, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
+        drawTiledTextureImage(gDisplayListHead, gWonderViewerImageMode3, gWonderViewerImageMode4, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
         drawImageWithTint(&panel->back);
         if ((panel->row != gWonderViewerAssets) || (getHallOfFamePage(D_800CF830) != panel->row)) {
-            level = func_8004624C(panel->row);
+            level = getLastHallOfFameEntry(panel->row);
         } else {
             level = D_800CF830;
         }

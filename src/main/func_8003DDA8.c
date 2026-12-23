@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 s32 countValidBoardRows(u8 *);
 s32 placePieceOnBoard(u8, u8, u8, s32);
-s32 func_800416CC(u8, u8, u8);
+s32 placePieceAndClear(u8, u8, u8);
 s32 hasValidPiecePlacementAt(u8, s8, u8);
 s32 validatePiecePlacement(s8, s8, s32 *, u8 *, s32 *);
 /**
@@ -24,7 +24,7 @@ s32 func_8003DDA8(u8 column, s8 row, u8 pieceType)
   if (candidateRow < (row + 4))
   {
     loop_1:
-    if ((hasValidPiecePlacementAt(column, candidateRow, pieceType) != 0) && (func_800416CC(column, candidateRow, pieceType) != 0))
+    if ((hasValidPiecePlacementAt(column, candidateRow, pieceType) != 0) && (placePieceAndClear(column, candidateRow, pieceType) != 0))
     {
       placePieceOnBoard(column, candidateRow, pieceType, 8);
       if ((candidateRow - 3) > 0)

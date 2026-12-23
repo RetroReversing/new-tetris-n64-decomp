@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 extern s32 createMultisquare(s32, s32, s32);
-extern s32 func_8006A6BC(void *);
+extern s32 testBoardRegionForPieceTypes(void *);
 extern s32 boardColumnCellPointers;
 
 /**
@@ -16,7 +16,7 @@ void func_8006A9F4(void *gameState) {
     for (row = 0; row < 0x11; row++) {
         for (column = 0; column < 7; column++) {
             boardBlock = *(void **)((s8 *)(u32)boardColumnCellPointers + ((column + row * 0xA) * 4) + 4);
-            if (*(u8 *)((s8 *)boardBlock + 1) != 7 && *(u8 *)((s8 *)boardBlock + 3) == 0xFF && func_8006A6BC(boardBlock) == 2) {
+            if (*(u8 *)((s8 *)boardBlock + 1) != 7 && *(u8 *)((s8 *)boardBlock + 3) == 0xFF && testBoardRegionForPieceTypes(boardBlock) == 2) {
                 createMultisquare(column, row, 2);
             }
         }
@@ -24,7 +24,7 @@ void func_8006A9F4(void *gameState) {
     for (row = 0; row < 0x11; row++) {
         for (column = 0; column < 7; column++) {
             boardBlock = *(void **)((s8 *)(u32)boardColumnCellPointers + ((column + row * 0xA) * 4) + 4);
-            if (*(u8 *)((s8 *)boardBlock + 1) != 7 && *(u8 *)((s8 *)boardBlock + 3) == 0xFF && func_8006A6BC(boardBlock) == 1) {
+            if (*(u8 *)((s8 *)boardBlock + 1) != 7 && *(u8 *)((s8 *)boardBlock + 3) == 0xFF && testBoardRegionForPieceTypes(boardBlock) == 1) {
                 createMultisquare(column, row, 1);
             }
         }

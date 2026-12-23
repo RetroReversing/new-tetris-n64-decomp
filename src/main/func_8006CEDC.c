@@ -4,6 +4,10 @@
 s32 updateWonderScene(s32);                             /* extern */
 extern s32 gDisplayListHead;
 
+/**
+ * Updates the global display list by passing its current head through the wonder scene renderer. The
+ * renderer's returned head becomes the new global display list head.
+ */
 void func_8006CEDC(void) {
     gDisplayListHead = updateWonderScene(gDisplayListHead);
 }

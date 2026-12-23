@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 releaseHeapBlock(s32);                         /* extern */
+s32 freeHeapBlock(s32);                         /* extern */
 
 /**
  * Releases the two heap blocks owned by a hall-of-fame display entry and clears both stored pointers.
@@ -26,12 +26,12 @@ s32 releaseHeapBlock(s32);                         /* extern */
 void func_8006307C(void *entry) {
   if (((*(s32 *)((s8 *)entry + 0))) != 0)
   {
-    releaseHeapBlock(((*(s32 *)((s8 *)entry + 0))));
+    freeHeapBlock(((*(s32 *)((s8 *)entry + 0))));
     (*(s32 *)((s8 *)entry + 0)) = 0;
   }
   if (((*(s32 *)((s8 *)entry + 0x1C))) != 0)
   {
-    releaseHeapBlock(((*(s32 *)((s8 *)entry + 0x1C))));
+    freeHeapBlock(((*(s32 *)((s8 *)entry + 0x1C))));
     (*(s32 *)((s8 *)entry + 0x1C)) = 0;
   }
 }

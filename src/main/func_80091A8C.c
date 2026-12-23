@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 void *releaseMenuTextBlocks(void *);
 s32 resetNameEntryInputState();
@@ -7,8 +7,8 @@ extern char D_800D2DB0[];
 extern char D_800D2DC8[];
 extern s32 D_800D3CF8;
 extern s32 D_800D3CFC;
-extern s32 D_800D3D00[];
-extern s32 D_800D3D10[];
+extern s32 controllerInputState[];
+extern s32 controllerInputPreviousState[];
 extern s32 *D_800D4CE4;
 extern u8 D_800D4D39;
 extern u8 D_800D4D3C;
@@ -40,14 +40,14 @@ void func_80091A8C(void *menuState) {
 
     selectedEntry = *(s32 **)((s8 *)menuState + 0x124);
     if ((*(s32 *)((s8 *)selectedEntry + 0x2C) != 0) && (D_800D3CF8 == 0)) {
-        *(s32 *)((s8 *)(selectedEntry + (*D_800D3D00 * 0x38)) + 0x1C) = 0xA0;
-        *(s32 *)((s8 *)(selectedEntry + (*D_800D3D00 * 0x38)) + 0x10) = 0xFF;
-        *(s32 *)((s8 *)(selectedEntry + (*D_800D3D00 * 0x38)) + 0x14) = 0xFF;
-        *(s32 *)((s8 *)(selectedEntry + (*D_800D3D00 * 0x38)) + 0x18) = 0xFF;
-        *(s32 *)((s8 *)(selectedEntry + (*D_800D3D10 * 0x38)) + 0x1C) = 0xA0;
-        *(s32 *)((s8 *)(selectedEntry + (*D_800D3D10 * 0x38)) + 0x10) = 0xFF;
-        *(s32 *)((s8 *)(selectedEntry + (*D_800D3D10 * 0x38)) + 0x14) = 0xFF;
-        *(s32 *)((s8 *)(selectedEntry + (*D_800D3D10 * 0x38)) + 0x18) = 0xFF;
+        *(s32 *)((s8 *)(selectedEntry + (*controllerInputState * 0x38)) + 0x1C) = 0xA0;
+        *(s32 *)((s8 *)(selectedEntry + (*controllerInputState * 0x38)) + 0x10) = 0xFF;
+        *(s32 *)((s8 *)(selectedEntry + (*controllerInputState * 0x38)) + 0x14) = 0xFF;
+        *(s32 *)((s8 *)(selectedEntry + (*controllerInputState * 0x38)) + 0x18) = 0xFF;
+        *(s32 *)((s8 *)(selectedEntry + (*controllerInputPreviousState * 0x38)) + 0x1C) = 0xA0;
+        *(s32 *)((s8 *)(selectedEntry + (*controllerInputPreviousState * 0x38)) + 0x10) = 0xFF;
+        *(s32 *)((s8 *)(selectedEntry + (*controllerInputPreviousState * 0x38)) + 0x14) = 0xFF;
+        *(s32 *)((s8 *)(selectedEntry + (*controllerInputPreviousState * 0x38)) + 0x18) = 0xFF;
         D_800D3CF8 = *(s32 *)((s8 *)selectedEntry + 0x2C);
         D_800D3CFC = *(s32 *)((s8 *)selectedEntry + 0x30);
     }

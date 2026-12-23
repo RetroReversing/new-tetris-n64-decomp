@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct {
     s32 unk0;
@@ -24,13 +24,13 @@ extern void sendSynchronousRequest(void *, u32, u32);
 extern void writeEepromBlockSynchronously(void *, u32, u32);
 extern u64 osGetTime(void);
 extern s32 gVideoModeSelection;
-extern s32 D_8000030C;
+extern s32 selectedVideoModeId;
 extern s8 gWonderViewerAssets;
 extern s8 D_800D4914;
 extern s8 D_800D4CD8;
-extern s8 D_800D4DD0;
+extern s8 wonderBackdropImageId;
 extern s8 D_8011EEF8;
-extern SaveRecord *D_8011FCF0;
+extern SaveRecord *wonderBackdropState;
 extern s32 gWonderBackdropState;
 
 /**
@@ -41,11 +41,11 @@ void func_8007C0EC(u8 mode) {
     SaveRecord *save;
 
     if (mode == 0) {
-        D_8011FCF0 = allocateScrollerAssetBuffer(0x1900);
-        save = D_8011FCF0;
+        wonderBackdropState = allocateScrollerAssetBuffer(0x1900);
+        save = wonderBackdropState;
         sendSynchronousRequest(save, 0x08000000, 0x1900);
     }
-    save = D_8011FCF0;
+    save = wonderBackdropState;
     if (bcmp(save->magic, "0.0b", 4) != 0 || mode == 1) {
         bzero(save, 0x1900);
         save->unk0 = 0;
@@ -57,7 +57,7 @@ void func_8007C0EC(u8 mode) {
         save->unk18E8 = 0x7000;
         save->unk18EC = 0;
         save->unk18F4 = (u64)(osGetTime()) * 64LL / 3LL;
-        initializePlayerNameEntries(D_8011FCF0);
+        initializePlayerNameEntries(wonderBackdropState);
         save->checksum = computeSaveRecordChecksum(save, 0x18FC);
         writeEepromBlockSynchronously(save, 0x08000000, 0x1900);
         writeEepromBlockSynchronously(save, 0x08001900, 0x1900);
@@ -81,8 +81,8 @@ void func_8007C0EC(u8 mode) {
                     save->unk18E4 = 0x5B68;
                     save->unk18E8 = 0x7000;
                     save->unk18EC = 0;
-                    save->unk18F4 = (u64)(osGetTime() + gVideoModeSelection + D_8000030C + save->checksum) * 64LL / 3LL;
-                    initializePlayerNameEntries(D_8011FCF0);
+                    save->unk18F4 = (u64)(osGetTime() + gVideoModeSelection + selectedVideoModeId + save->checksum) * 64LL / 3LL;
+                    initializePlayerNameEntries(wonderBackdropState);
                     save->checksum = computeSaveRecordChecksum(save, 0x18FC);
                     writeEepromBlockSynchronously(save, 0x08000000, 0x1900);
                     writeEepromBlockSynchronously(save, 0x08001900, 0x1900);
@@ -96,7 +96,7 @@ void func_8007C0EC(u8 mode) {
         }
         setWonderBackdropFrame(save->unk18E4, &gWonderBackdropState);
         rebuildAudioVolumeTable(save->unk18E8);
-        D_800D4DD0 = save->unk18F0;
+        wonderBackdropImageId = save->unk18F0;
         updateSaveRecordRanks();
         D_800D4914 = save->unk18E4 / 2340;
         D_800D4CD8 = save->unk18E8 / 2340;

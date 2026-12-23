@@ -20,6 +20,9 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK elapsedGameTimeSeconds;
 
+/**
+ * Clears the six-word game clock state, resetting elapsed-time bookkeeping before gameplay starts.
+ */
 void func_800A39B0(void) {
     M2C_FIELD(&elapsedGameTimeSeconds, s32 *, 0) = 0;
     M2C_FIELD(&elapsedGameTimeSeconds, s32 *, 4) = 0;

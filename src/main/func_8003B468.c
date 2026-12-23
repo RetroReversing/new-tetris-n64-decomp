@@ -20,11 +20,15 @@ extern f32 m2c_fbits;
 
 M2C_UNK osSendMesg(void *, void *, M2C_UNK);        /* extern */
 
-void func_8003B468(u8 *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, u16 *, 0x25AE) & 0xF) {
-        M2C_FIELD(arg0, s16 *, 0x254C) = 0;
-        M2C_FIELD(arg0, s32 *, 0x2550) = arg1;
-        M2C_FIELD(arg0, s32 *, 0x2554) = 0;
-        osSendMesg(arg0 + 0x1E0, arg0 + 0x254C, 0);
+/**
+ * If the controller has a pending request, fills its message with the command and sends it to the
+ * controller task queue.
+ */
+void func_8003B468(u8 *controller, s32 command) {
+    if (M2C_FIELD(controller, u16 *, 0x25AE) & 0xF) {
+        M2C_FIELD(controller, s16 *, 0x254C) = 0;
+        M2C_FIELD(controller, s32 *, 0x2550) = command;
+        M2C_FIELD(controller, s32 *, 0x2554) = 0;
+        osSendMesg(controller + 0x1E0, controller + 0x254C, 0);
     }
 }

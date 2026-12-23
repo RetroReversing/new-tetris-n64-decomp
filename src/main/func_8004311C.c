@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 void resetControllerInputStates(void *);
 void movePieceLeftWithWallKick(void *);
 void tryMovePieceDown(void *);
-void func_800676AC(void *);
+void raisePieceUntilBlocked(void *);
 s32 getGameUpdateDelta(void);
 s32 buildAiPlacementPlan();
 s32 updatePieceSwapAnimation(s32, void *);
@@ -12,8 +12,8 @@ extern volatile u8 *gAiPlacementData;
 extern u8 D_800E1F51;
 extern u8 D_800E1F54;
 extern u8 **D_8011EB2C;
-extern s32 wonderPauseMenuTextBuffer;
-extern s32 D_8011F210;
+extern s32 aiPlacementTextBuffers;
+extern s32 gCurrentAiPlacementTargetText;
 extern s32 D_8011F230;
 extern void *gCurrentFallingPiece;
 typedef struct 
@@ -63,8 +63,8 @@ void func_8004311C(void)
   register s32 temp_s4;
   u8 temp_t8;
   u8 temp_t8_2;
-  temp_s3 = (void *) (D_8011F210 + 0x28);
-  if (!((((((s32) gAiPlacementData) != ((s32) NULL)) && (((s32) (((u8 *) (&wonderPauseMenuTextBuffer)) + (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m0 * 0xB8))) == ((s32) D_8011F210))) && ((*((u8 *) (((char *) (*((&D_8011EB2C) + ((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m0))) + 2))) != 0)) && (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m4 != 0)))
+  temp_s3 = (void *) (gCurrentAiPlacementTargetText + 0x28);
+  if (!((((((s32) gAiPlacementData) != ((s32) NULL)) && (((s32) (((u8 *) (&aiPlacementTextBuffers)) + (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m0 * 0xB8))) == ((s32) gCurrentAiPlacementTargetText))) && ((*((u8 *) (((char *) (*((&D_8011EB2C) + ((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m0))) + 2))) != 0)) && (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m4 != 0)))
   {
   }
   else
@@ -105,7 +105,7 @@ void func_8004311C(void)
       case 6:
         if ((D_800E1F54 != 0) || (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m1 & 0x10))
       {
-        func_800676AC(gCurrentFallingPiece);
+        raisePieceUntilBlocked(gCurrentFallingPiece);
         return;
       }
         if ((temp_s2 < 0x3C) && (((Rec_func_8004311C_D_8011FB70 *) gCurrentFallingPiece)->m12 < ((Rec_func_8004311C_temp_s1 *) temp_s1)->m1))

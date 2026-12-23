@@ -20,12 +20,16 @@ extern f32 m2c_fbits;
 
 s32 func_800B6A90(s32);                             /* extern */
 
-void func_8005ED58(void *arg0, void *arg1, s32 arg2) {
-    s32 sp1C;
+/**
+ * Adds a command node to the audio manager's pending command list while interrupts are masked, then
+ * restores the previous mask.
+ */
+void func_8005ED58(void *audioManager, void *commandNode, s32 command) {
+    s32 previousInterruptMask;
 
-    sp1C = func_800B6A90(1);
-    M2C_FIELD(arg1, s32 *, 4) = arg2;
-    M2C_FIELD(arg1, M2C_UNK **, 0) = (void *) M2C_FIELD(arg0, M2C_UNK **, 0x260);
-    M2C_FIELD(arg0, M2C_UNK **, 0x260) = arg1;
-    func_800B6A90(sp1C);
+    previousInterruptMask = func_800B6A90(1);
+    M2C_FIELD(commandNode, s32 *, 4) = command;
+    M2C_FIELD(commandNode, M2C_UNK **, 0) = (void *) M2C_FIELD(audioManager, M2C_UNK **, 0x260);
+    M2C_FIELD(audioManager, M2C_UNK **, 0x260) = commandNode;
+    func_800B6A90(previousInterruptMask);
 }

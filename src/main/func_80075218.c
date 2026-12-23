@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,8 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80075218(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s16 *, 0) = (s16) (arg1 - ((s32) M2C_FIELD(arg0, u8 *, 0x14) >> 1));
-    M2C_FIELD(arg0, s16 *, 2) = (s16) ((arg2 - M2C_FIELD(arg0, u8 *, 0x15)) + 3);
+/**
+ * Computes the initial coordinates for a Wonder scene particle. It centers the horizontal position
+ * using half the scene width and offsets the vertical position from the scene height.
+ */
+void func_80075218(void *scene, s32 horizontalOffset, s32 verticalOffset) {
+    M2C_FIELD(scene, s16 *, 0) = (s16) (horizontalOffset - ((s32) M2C_FIELD(scene, u8 *, 0x14) >> 1));
+    M2C_FIELD(scene, s16 *, 2) = (s16) ((verticalOffset - M2C_FIELD(scene, u8 *, 0x15)) + 3);
 }
 

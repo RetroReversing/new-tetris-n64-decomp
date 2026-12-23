@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,9 +19,13 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK releaseHallOfFamePageAssets(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_800D32E0;
+extern M2C_UNK wonderHallDisplayTransforms;
 
+/**
+ * Releases the display transform assets used by the Wonder Hall of Fame screen. This wrapper passes
+ * the shared transform state to the page asset cleanup routine.
+ */
 void func_8008313C(void) {
-    releaseHallOfFamePageAssets(&D_800D32E0);
+    releaseHallOfFamePageAssets(&wonderHallDisplayTransforms);
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
+#include "decompdecomp_sync_93e4f9e412dc7dce2a5a.h"
 #line 1 "func.c"
 typedef struct { s16 state; u64 p; u64 q; } Slot_9758;
 typedef struct Obj_9758 { s32 id; u8 idx1; u8 idx2; Slot_9758 a[2]; u8 idx3; u8 idx4; Slot_9758 b[2]; u8 c70; u8 c71; u8 c72; struct Obj_9758 *next; } Obj_9758;

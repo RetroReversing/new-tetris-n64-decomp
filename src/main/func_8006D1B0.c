@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-/* adapted from similar verified C in func_8006E6F4 (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in updateEmbeddedBoardPieceQueue (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,9 +19,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006E6F4(s32, s32);                    /* extern */
+M2C_UNK updateEmbeddedBoardPieceQueue(s32, s32);                    /* extern */
 
-void func_8006D1B0(s32 arg0, s32 arg1) {
-    func_8006E6F4(arg0 + 0x33A8, arg1);
+/**
+ * Updates the piece queue embedded in a player board by forwarding the board pointer plus its queue
+ * offset and the requested value.
+ */
+void func_8006D1B0(s32 playerBoard, s32 queueValue) {
+    updateEmbeddedBoardPieceQueue(playerBoard + 0x33A8, queueValue);
 }
 

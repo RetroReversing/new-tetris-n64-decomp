@@ -1,17 +1,21 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-s32 func_80070820(s32, s32);
-void func_8006531C(volatile unsigned int arg0, s32 arg1)
+s32 copyPieceDisplayBlock(s32, s32);
+/**
+ * Copies the source display block into four consecutive piece records, starting at offset 0x18 in each
+ * 0x138-byte record.
+ */
+void func_8006531C(volatile unsigned int pieceRecords, s32 sourceBlock)
 {
-  register s32 var_s0;
-  var_s0 = 0;
+  register s32 pieceIndex;
+  pieceIndex = 0;
   ;
   do
   {
-    func_80070820((arg0 + (((unsigned long) var_s0) * 0x138)) + 0x18, arg1);
-    var_s0 += 1;
+    copyPieceDisplayBlock((pieceRecords + (((unsigned long) pieceIndex) * 0x138)) + 0x18, sourceBlock);
+    pieceIndex += 1;
   }
-  while (var_s0 < 4);
+  while (pieceIndex < 4);
 }
 
 

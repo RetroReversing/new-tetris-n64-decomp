@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-void func_8006AEBC(u8 *arg0, u8 arg1);
+void setActivePlayerVisualState(u8 *arg0, u8 arg1);
 void setVisualStateForActivePlayers(void *arg0, u8 arg1);
 extern u8 numberOfActivePlayers;
 
@@ -21,7 +21,7 @@ void func_80050B54(u8 *arg0, u8 arg1) {
             *(u8 *)(*(u8 **)(arg0 + var_s0 * 4 + 0xE12C) + 0x5729) = arg1;
             *(u8 *)(*(u8 **)(arg0 + var_s0 * 4 + 0xE12C) + 0x5C58) = arg1;
             *(u8 *)(*(u8 **)(arg0 + var_s0 * 4 + 0xE12C) + 0x6171) = arg1;
-            func_8006AEBC(*(u8 **)(arg0 + 0xE12C + var_s0 * 4) + 0x44C, arg1);
+            setActivePlayerVisualState(*(u8 **)(arg0 + 0xE12C + var_s0 * 4) + 0x44C, arg1);
             var_s0++;
         } while (var_s0 < (s32)numberOfActivePlayers);
     }

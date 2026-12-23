@@ -18,9 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK releaseHeapBlock(s32);                         /* extern */
-extern s32 gStatusIconImage;
+M2C_UNK freeHeapBlock(s32);                         /* extern */
+extern s32 gStatusIconImageBuffer;
 
+/**
+ * Frees the heap allocation used for the status icon image during landfill cleanup.
+ */
 void func_80073BA4(void) {
-    releaseHeapBlock(gStatusIconImage);
+    freeHeapBlock(gStatusIconImageBuffer);
 }

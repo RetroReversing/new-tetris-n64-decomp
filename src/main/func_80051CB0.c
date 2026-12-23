@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK processGameplayControllerInput();
-M2C_UNK func_8004A5A0(M2C_UNK *, M2C_UNK *, M2C_UNK);
+M2C_UNK reportAssertionFailure(M2C_UNK *, M2C_UNK *, M2C_UNK);
 void resetAllPlayerVisualStates(u8 *, u32);
-s32 func_80051104(s32);
+s32 countPlayersWithActiveRecords(s32);
 void updateGameplayPlayerRecords(u8 *volatile);
-void func_800515F8(s32 *);
+void markPlayerStatusIfActive(s32 *);
 void updatePlayerControllerRepeats(s32 *);
 void updatePauseMenuSelection(s32 *);
 void updateEachGameplayPlayer(s32 *);
 M2C_UNK advanceClampedValue(void *, f32);
-M2C_UNK func_800763EC(u32);
+M2C_UNK advanceConfiguredGridMotion(u32);
 extern u8 wonderSceneReady;
 extern u32 gFrameDelta;
 
@@ -37,7 +37,7 @@ extern u32 gFrameDelta;
  */
 void func_80051CB0(s32 *gameState) {
     if (M2C_FIELD(gameState, u8 *, 2) == 0) {
-        func_8004A5A0("oops", "game.c", 0x30E);
+        reportAssertionFailure("oops", "game.c", 0x30E);
     }
     if (M2C_FIELD(gameState, u8 *, 0) == 1) {
         return;
@@ -51,10 +51,10 @@ void func_80051CB0(s32 *gameState) {
         }
     }
     if (M2C_FIELD(gameState, u8 *, 3) == 0) {
-        if (func_80051104((s32)gameState) != 0) {
+        if (countPlayersWithActiveRecords((s32)gameState) != 0) {
             M2C_FIELD(gameState, s32 *, 0xE4E8) = (s32) (M2C_FIELD(gameState, s32 *, 0xE4E8) + gFrameDelta);
         }
-        func_800763EC(gFrameDelta);
+        advanceConfiguredGridMotion(gFrameDelta);
         updatePlayerControllerRepeats(gameState);
         if (M2C_FIELD(gameState, u8 *, 0) == 0) {
             processGameplayControllerInput();
@@ -62,7 +62,7 @@ void func_80051CB0(s32 *gameState) {
         if (wonderSceneReady != 0xC) {
             updatePauseMenuSelection(gameState);
         }
-        func_800515F8(gameState);
+        markPlayerStatusIfActive(gameState);
         if (M2C_FIELD(gameState, u8 *, 1) == 1) {
             return;
         }

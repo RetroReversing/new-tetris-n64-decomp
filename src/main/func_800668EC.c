@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,12 +18,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800668EC(void *arg0, s32 arg1, u8 arg2) {
-    (*(volatile s32 *)((s8 *)arg0 + 0x520)) = arg1;
-    (*(u16 *)((s8 *)arg0 + 0x528)) = 0xFFFF;
-    (*(s16 *)((s8 *)arg0 + 0x524)) = -1;
-    (*(s16 *)((s8 *)arg0 + 0x526)) = -1;
-    (*(s8 *)((s8 *)arg0 + 0)) = (s8) (arg2);
-    (*(s8 *)((s8 *)arg0 + 0x52A)) = 0;
+/**
+ * Initializes a piece visual state with its identifier and default sentinel values. The final byte
+ * records whether the state is enabled.
+ */
+void func_800668EC(void *visualState, s32 stateId, u8 enabled) {
+    (*(volatile s32 *)((s8 *)visualState + 0x520)) = stateId;
+    (*(u16 *)((s8 *)visualState + 0x528)) = 0xFFFF;
+    (*(s16 *)((s8 *)visualState + 0x524)) = -1;
+    (*(s16 *)((s8 *)visualState + 0x526)) = -1;
+    (*(s8 *)((s8 *)visualState + 0)) = (s8) (enabled);
+    (*(s8 *)((s8 *)visualState + 0x52A)) = 0;
 }
 

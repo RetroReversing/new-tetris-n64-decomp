@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /** Averages the grid coordinates of a piece's four blocks and stores the center. */
 void func_8009D948(void *gameState, u8 pieceIndex) {

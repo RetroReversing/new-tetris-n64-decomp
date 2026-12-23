@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 extern u8 *D_8011EB2C[];
 extern u8 numberOfActivePlayers;
@@ -13,7 +13,7 @@ typedef struct GameState {
     u32 limit2;
 } GameState;
 
-s32 func_8004A5A0(s32, s32, s32);
+s32 reportAssertionFailure(s32, s32, s32);
 s32 getRecordFlags(void *);
 
 /**
@@ -44,7 +44,7 @@ s32 func_800511EC(GameState *gameState) {
         }
         return 0;
     default:
-        return func_8004A5A0((s32)D_800DCAC0, (s32)D_800DCAD0, 0x195);
+        return reportAssertionFailure((s32)D_800DCAC0, (s32)D_800DCAD0, 0x195);
     }
 }
 

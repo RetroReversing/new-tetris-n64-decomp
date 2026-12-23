@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,7 +17,7 @@ void *appendWonderViewerRenderCommands();
 s32 updateControllerInputState();
 s32 getAudioManagerBufferCount();
 s32 dispatchWonderSceneUpdate();
-s32 func_800A3A8C();
+s32 advanceGameClockToTime();
 s32 drawScoreProgressBars();
 s32 osGetCount();
 s64 osGetTime();
@@ -31,10 +31,10 @@ extern s32 D_800CFD6C;
 extern char D_800CFD70[];
 extern s8 D_800CFE24;
 extern u8 D_800CFE5C;
-extern s16 D_800CFED4;
+extern s16 pieceRenderDataInitialized;
 extern s32 D_800CFED8;
 extern u8 D_800CFEE0;
-extern s32 D_800CFEF0;
+extern s32 gAssetTransferWriteCount;
 extern char D_800E1FA0[];
 extern u16 gEndScrollerPlayerIndex;
 extern char displayListReservedEntries[];
@@ -43,8 +43,8 @@ extern char vertexListReservedEntries[];
 extern s32 gVertexListHead;
 extern char audioManagerThreadStack[];
 extern s32 D_8010BE1C;
-extern char wonderPauseMenuTextBuffer[];
-extern void *D_8011F210;
+extern char aiPlacementTextBuffers[];
+extern void *gCurrentAiPlacementTargetText;
 extern s32 D_801295E0;
 extern s32 D_801295E4;
 extern s32 D_801295E8;
@@ -52,6 +52,10 @@ extern s32 D_801295EC;
 extern s64 D_801295F0;
 extern char D_8038AD00[];
 
+/**
+ * Builds the selected player's end-scroller display list, updates controller and Wonder scene state,
+ * and queues the completed frame for audio-manager processing.
+ */
 void func_80048B64(void) {
     void *sp6C;
     void *sp68;
@@ -73,7 +77,7 @@ void func_80048B64(void) {
     void *sp28;
     void *sp24;
 
-    func_800A3A8C(D_8010BE1C);
+    advanceGameClockToTime(D_8010BE1C);
     D_801295E8 = osGetCount();
     sp6C = (gEndScrollerPlayerIndex * 0x68) + D_800E1FA0;
     (*(s64 *)((s8 *)(*(s32 **)((s8 *)sp6C + 0x54)) + 8)) = osGetTime();
@@ -139,13 +143,13 @@ void func_80048B64(void) {
     sp2C = 0;
     if (D_800CFE5C != 0) {
         for (sp30 = 0; sp30 < 4; sp30++) {
-            D_8011F210 = (sp30 * 0xB8) + wonderPauseMenuTextBuffer;
+            gCurrentAiPlacementTargetText = (sp30 * 0xB8) + aiPlacementTextBuffers;
             updateControllerInputState();
         }
         D_800CFE24 = 0;
     } else {
-        for (sp30 = 0; sp30 < D_800CFED4; sp30++) {
-            D_8011F210 = (sp30 * 0xB8) + wonderPauseMenuTextBuffer;
+        for (sp30 = 0; sp30 < pieceRenderDataInitialized; sp30++) {
+            gCurrentAiPlacementTargetText = (sp30 * 0xB8) + aiPlacementTextBuffers;
             updateControllerInputState();
         }
     }
@@ -173,7 +177,7 @@ void func_80048B64(void) {
     (*(s32 *)((s8 *)sp6C + 0)) = 0;
     (*(s64 *)((s8 *)sp6C + 96)) = 0;
     osSendMesg(getAudioManagerBufferCount(audioManagerThreadStack), sp6C, 1);
-    D_800CFEF0 += 1;
+    gAssetTransferWriteCount += 1;
     (*(s64 *)((s8 *)(*(s32 **)((s8 *)sp6C + 0x54)) + 0x10)) = osGetTime();
     D_800CFED8 += 1;
 }

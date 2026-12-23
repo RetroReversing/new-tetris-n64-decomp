@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -21,7 +21,11 @@ extern f32 m2c_fbits;
 M2C_UNK advanceGameClock(s32);                         /* extern */
 extern s32 elapsedGameTimeSeconds;
 
-void func_800A3A8C(s32 arg0) {
-    advanceGameClock(arg0 - elapsedGameTimeSeconds);
+/**
+ * Advances the game clock to the requested elapsed time by passing the difference from the current
+ * elapsed time to the clock updater.
+ */
+void func_800A3A8C(s32 targetTimeSeconds) {
+    advanceGameClock(targetTimeSeconds - elapsedGameTimeSeconds);
 }
 

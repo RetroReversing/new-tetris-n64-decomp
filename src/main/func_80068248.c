@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct { u8 b[4]; } FourB80068248;
 
@@ -23,7 +23,7 @@ typedef struct S_sub80068248 {
 
 s32 renderPieceAnimation(void *);
 void func_8006CF08(char *, char *);
-void func_80070D00(u16);
+void setTrailPieceCount(u16);
 
 /**
  * Prepares and renders the next piece's shadow. It copies position data, applies the requested scale,
@@ -41,7 +41,7 @@ void func_80068248(u8 *pieceShadow, u8 scale) {
     } else {
         renderPiece->unk_0 = (s8)(((u32)((S_arg80068248 *)pieceShadow)->unk_0E * scale) >> 0xC);
     }
-    func_80070D00(((S_arg80068248 *)pieceShadow)->unk_0A);
+    setTrailPieceCount(((S_arg80068248 *)pieceShadow)->unk_0A);
     func_8006CF08("NextPieceShadow:Render()", "Minos_SetScale");
     renderPieceAnimation(renderPiece);
     func_8006CF08("NextPieceShadow:Render()", "MobilePiece_Render");

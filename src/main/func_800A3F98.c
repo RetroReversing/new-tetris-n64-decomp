@@ -1,9 +1,12 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-/* adapted from similar verified C in func_800A3BF8 (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in buildObjectRotationMatrix (matched), with its names changed by decompdecomp */
 void buildRotationMatrix(s32, f32, f32, f32);
 
-void func_800A3F98(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
-    buildRotationMatrix(arg0 + 0x4C, arg1, arg2, arg3);
+/**
+ * Builds a second rotation matrix for the object, stored at byte offset 0x4C.
+ */
+void func_800A3F98(s32 object, f32 xRotation, f32 yRotation, f32 zRotation) {
+    buildRotationMatrix(object + 0x4C, xRotation, yRotation, zRotation);
 }
 

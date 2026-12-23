@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 s32 coss(u16);
 s32 sins(u16);
-void func_80075700(void *, s32, s32, s32);
-void func_80057460(void **, s32, s32, s32, s32, s32, s32, s32, s32);
+void initializeTextureScaleParameters(void *, s32, s32, s32);
+void drawTiledTextureImage(void **, s32, s32, s32, s32, s32, s32, s32, s32);
 void beginDisplayListBatch(void **);
 void finishDisplayListBatch(void **);
 extern u16 gEndScrollerPlayerIndex;
@@ -47,7 +47,7 @@ void func_8008085C(u8 *scroller) {
     *(s32 *)((s8 *)titlePanel + 0x3C) = (leftX + depthOffset) >> 1;
     *(s32 *)((s8 *)titlePanel + 0x40) = (depthOffset / 2) + topY;
 
-    func_80075700(titlePanel, 0xC8, 0x96, 2);
+    initializeTextureScaleParameters(titlePanel, 0xC8, 0x96, 2);
     *(s32 *)((s8 *)titlePanel + 8) = *(s32 *)(scroller + 0);
     *(s32 *)titlePanel = *(s32 *)(scroller + 8);
     ((void (*)(u8 *))(*(u32 *)(scroller + 0x74)))(scroller + 0x1C);
@@ -57,6 +57,6 @@ void func_8008085C(u8 *scroller) {
     *(s32 *)displayListCommand = 0xED000000;
     *(s32 *)((s8 *)displayListCommand + 4) = 0x63C4AC;
     beginDisplayListBatch(&gDisplayListHead);
-    func_80057460(&gDisplayListHead, *(s32 *)((scroller + 0x14) + (gEndScrollerPlayerIndex * 4)), 0, 0x67, 0x46, 0xFF, 0xFF, 0xFF, 0xFF);
+    drawTiledTextureImage(&gDisplayListHead, *(s32 *)((scroller + 0x14) + (gEndScrollerPlayerIndex * 4)), 0, 0x67, 0x46, 0xFF, 0xFF, 0xFF, 0xFF);
     finishDisplayListBatch(&gDisplayListHead);
 }

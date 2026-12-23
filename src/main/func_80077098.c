@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #endif
 
 extern s32 getGameUpdateDelta(void);
-extern void func_800A3B00(void *, f32, f32, f32);
-extern void func_800A3BF8(s32, f32, f32, f32);
-extern void func_800A4698(void *);
+extern void setHallOfFameTextPosition(void *, f32, f32, f32);
+extern void buildObjectRotationMatrix(s32, f32, f32, f32);
+extern void clearControllerPakRequestState(void *);
 extern void func_800A46C0(char *, int);
-extern s32 func_800A724C(s32, s32);
+extern s32 updateModelAnimation(s32, s32);
 extern u8 *gDisplayListHead;
 
 /**
@@ -43,7 +43,7 @@ void func_80077098(void *textObject) {
     }
     if (M2C_FIELD(textObject, s32 *, 0x2C) != 0) {
         if (M2C_FIELD(textObject, u8 *, 0x20) & 2) {
-            func_800A4698(M2C_FIELD(textObject, s8 **, 0));
+            clearControllerPakRequestState(M2C_FIELD(textObject, s8 **, 0));
             func_800A46C0(M2C_FIELD(textObject, s8 **, 0), 0);
             M2C_FIELD(textObject, u8 *, 0x20) = (u8) (M2C_FIELD(textObject, u8 *, 0x20) & ~2);
         }
@@ -61,10 +61,10 @@ void func_80077098(void *textObject) {
         func_800A46C0(M2C_FIELD(textObject, s8 **, 0), characterAdvance);
     }
     if (M2C_FIELD(textObject, u8 *, 0x20) & 0x10) {
-        func_800A3BF8((s32) M2C_FIELD(textObject, s8 **, 0), M2C_FIELD(textObject, f32 *, 0x14), M2C_FIELD(textObject, f32 *, 0x18), M2C_FIELD(textObject, f32 *, 0x1C));
+        buildObjectRotationMatrix((s32) M2C_FIELD(textObject, s8 **, 0), M2C_FIELD(textObject, f32 *, 0x14), M2C_FIELD(textObject, f32 *, 0x18), M2C_FIELD(textObject, f32 *, 0x1C));
     }
     if (M2C_FIELD(textObject, u8 *, 0x20) & 8) {
-        func_800A3B00(M2C_FIELD(textObject, s8 **, 0), M2C_FIELD(textObject, f32 *, 8), M2C_FIELD(textObject, f32 *, 0xC), M2C_FIELD(textObject, f32 *, 0x10));
+        setHallOfFameTextPosition(M2C_FIELD(textObject, s8 **, 0), M2C_FIELD(textObject, f32 *, 8), M2C_FIELD(textObject, f32 *, 0xC), M2C_FIELD(textObject, f32 *, 0x10));
     }
     sp38 = gDisplayListHead;
     gDisplayListHead += 8;
@@ -90,7 +90,7 @@ void func_80077098(void *textObject) {
     gDisplayListHead += 8;
     M2C_FIELD(sp24, s32 *, 0) = 0xDB04001C;
     M2C_FIELD(sp24, s32 *, 4) = 0xFFFF;
-    gDisplayListHead = (u8 *) func_800A724C((s32) gDisplayListHead, (s32) M2C_FIELD(textObject, s8 **, 0));
+    gDisplayListHead = (u8 *) updateModelAnimation((s32) gDisplayListHead, (s32) M2C_FIELD(textObject, s8 **, 0));
     if (M2C_FIELD(textObject, s32 *, 0x2C) != 0) {
         if (M2C_FIELD(textObject, u8 *, 0x20) & 4) {
             M2C_FIELD(textObject, u8 *, 0x20) = (u8) (M2C_FIELD(textObject, u8 *, 0x20) & ~1);

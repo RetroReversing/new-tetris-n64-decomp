@@ -18,8 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8007AADC(void *arg0, u8 arg1, u8 arg2) {
-    if ((M2C_FIELD(arg0, u8 *, 6) == (arg1)) && (M2C_FIELD(arg0, u8 *, 7) == (arg2))) {
+/**
+ * Returns 1 when the record's two byte fields at offsets 6 and 7 equal the supplied values, and 0
+ * otherwise.
+ */
+s32 func_8007AADC(void *record, u8 firstValue, u8 secondValue) {
+    if ((M2C_FIELD(record, u8 *, 6) == (firstValue)) && (M2C_FIELD(record, u8 *, 7) == (secondValue))) {
         return 1;
     }
     return 0;

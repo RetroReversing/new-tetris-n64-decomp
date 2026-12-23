@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK waitForAssetTransfers();                            /* extern */
 s32 allocateScrollerAssetBuffer(s32);                             /* extern */
-M2C_UNK releaseHeapBlock(s32);                         /* extern */
+M2C_UNK freeHeapBlock(s32);                         /* extern */
 extern s32 D_800CFD40;
 extern u16 gEndScrollerPlayerIndex;
 extern M2C_UNK displayListReservedEntries;
@@ -36,8 +36,8 @@ void func_8004831C(s32 elementCount) {
     D_800CFD40 = 0;
     displayListEntryCount = elementCount * 8;
     waitForAssetTransfers();
-    releaseHeapBlock(M2C_FIELD(&displayListReservedEntries, s32 *, 0));
-    releaseHeapBlock(M2C_FIELD(&displayListReservedEntries, s32 *, 4));
+    freeHeapBlock(M2C_FIELD(&displayListReservedEntries, s32 *, 0));
+    freeHeapBlock(M2C_FIELD(&displayListReservedEntries, s32 *, 4));
     if (displayListEntryCount != 0) {
         M2C_FIELD(&displayListReservedEntries, s32 *, 0) = allocateScrollerAssetBuffer(displayListEntryCount);
         M2C_FIELD(&displayListReservedEntries, s32 *, 4) = allocateScrollerAssetBuffer(displayListEntryCount);

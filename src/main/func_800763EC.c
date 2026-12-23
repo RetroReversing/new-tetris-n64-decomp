@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,9 +19,12 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK advanceGridMotion(s32, s32);                    /* extern */
-extern s32 D_8011FCD4;
+extern s32 gGridMotionTargets;
 
-void func_800763EC(s32 arg0) {
-    advanceGridMotion(D_8011FCD4, arg0);
+/**
+ * Advances grid motion using the shared target configuration and the supplied motion step.
+ */
+void func_800763EC(s32 motionStep) {
+    advanceGridMotion(gGridMotionTargets, motionStep);
 }
 

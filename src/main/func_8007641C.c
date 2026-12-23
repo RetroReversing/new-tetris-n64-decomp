@@ -18,7 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8007641C(void *arg0, void *arg1) {
-    M2C_FIELD(arg1, s32 *, 0) = (s32) ((M2C_FIELD(arg0, s16 *, 0) * 0xA00) + 0x800000);
-    M2C_FIELD(arg1, s32 *, 4) = (s32) ((M2C_FIELD(arg0, s16 *, 2) * 0xA00) + 0x800000);
+/**
+ * Scales two signed source coordinates and stores the results as sprite quad vertex offsets. The
+ * sprite setup code uses this to prepare a pair of vertices.
+ */
+void func_8007641C(void *sourceCoordinates, void *vertexCoordinates) {
+    M2C_FIELD(vertexCoordinates, s32 *, 0) = (s32) ((M2C_FIELD(sourceCoordinates, s16 *, 0) * 0xA00) + 0x800000);
+    M2C_FIELD(vertexCoordinates, s32 *, 4) = (s32) ((M2C_FIELD(sourceCoordinates, s16 *, 2) * 0xA00) + 0x800000);
 }

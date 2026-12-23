@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,7 +20,11 @@ extern f32 m2c_fbits;
 
 extern s32 eepromBufferSize;
 
-void func_8007A508(s32 arg0, u8 arg1) {
-    M2C_FIELD((arg0 + eepromBufferSize), s8 *, -1) = (s8) (M2C_FIELD((eepromBufferSize + arg0), u8 *, -1) & ~(1 << (arg1)));
+/**
+ * Clears the selected bit in the EEPROM buffer byte at bufferOffset. Used to update individual flags
+ * in the EEPROM data before it is written.
+ */
+void func_8007A508(s32 bufferOffset, u8 bitIndex) {
+    M2C_FIELD((bufferOffset + eepromBufferSize), s8 *, -1) = (s8) (M2C_FIELD((eepromBufferSize + bufferOffset), u8 *, -1) & ~(1 << (bitIndex)));
 }
 

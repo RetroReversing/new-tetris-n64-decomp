@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul */
 #ifndef M2C_DEFINES
@@ -23,7 +23,7 @@ M2C_UNK alSynAllocVoice(s32, s32, s16 *);           /* extern */
 M2C_UNK debugPrint(M2C_UNK *);                   /* extern */
 extern s32 alGlobals;
 extern M2C_UNK D_800DF640;
-extern M2C_UNK func_800878F0;
+extern M2C_UNK processVoiceSequenceCommands;
 
 /**
  * Initializes an audio player structure, clears its voice state array, and allocates the requested
@@ -58,7 +58,7 @@ void func_80085D50(void *player, s32 voiceState, s32 voiceParameters, u8 voiceCo
     M2C_FIELD(player, s32 *, 0x43C) = voiceParameters;
     M2C_FIELD(player, u8 *, 0x158E) = voiceMode;
     M2C_FIELD(player, s32 *, 0) = 0;
-    M2C_FIELD(player, M2C_UNK **, 8) = &func_800878F0;
+    M2C_FIELD(player, M2C_UNK **, 8) = &processVoiceSequenceCommands;
     M2C_FIELD(player, M2C_UNK **, 4) = player;
     M2C_FIELD(player, s32 *, 0xC) = 0;
     alSynAddPlayer(alGlobals, player);

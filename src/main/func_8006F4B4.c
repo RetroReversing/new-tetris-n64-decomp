@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-extern void *gTrailGeometry;
+extern void *gCurrentTrail;
 extern u8 D_8011FC18[];
 extern s8 D_8011FC44;
 s32 coss(u16);
@@ -43,11 +43,11 @@ void func_8006F4B4(void *tileStrip) {
     vertices = D_8011FC18;
     sine = sins(*(u16 *)((s8 *)tileStrip + 0x10));
     cosine = coss(*(u16 *)((s8 *)tileStrip + 0x10));
-    rotationExtent = ((__rec_8006F4B4 *)gTrailGeometry)->field_6;
-    xOrigin = *(s16 *)((s8 *)tileStrip + 6) - ((__rec_8006F4B4 *)gTrailGeometry)->field_E;
-    yOrigin = *(s16 *)((s8 *)tileStrip + 8) - ((__rec_8006F4B4 *)gTrailGeometry)->field_10;
-    x = *(s16 *)tileStrip - ((__rec_8006F4B4 *)gTrailGeometry)->field_8;
-    y = *(s16 *)((s8 *)tileStrip + 2) - ((__rec_8006F4B4 *)gTrailGeometry)->field_8;
+    rotationExtent = ((__rec_8006F4B4 *)gCurrentTrail)->field_6;
+    xOrigin = *(s16 *)((s8 *)tileStrip + 6) - ((__rec_8006F4B4 *)gCurrentTrail)->field_E;
+    yOrigin = *(s16 *)((s8 *)tileStrip + 8) - ((__rec_8006F4B4 *)gCurrentTrail)->field_10;
+    x = *(s16 *)tileStrip - ((__rec_8006F4B4 *)gCurrentTrail)->field_8;
+    y = *(s16 *)((s8 *)tileStrip + 2) - ((__rec_8006F4B4 *)gCurrentTrail)->field_8;
 
     *(s16 *)(vertices + 0x00) = (s16) (((x * cosine - y * sine) >> 0xF) + xOrigin);
     *(s16 *)(vertices + 0x02) = (s16) (((x * sine + y * cosine) >> 0xF) + yOrigin);
@@ -61,9 +61,9 @@ void func_8006F4B4(void *tileStrip) {
     *(s16 *)(vertices + 0x14) = (s16) (((x * cosine - y * sine) >> 0xF) + xOrigin);
     *(s16 *)(vertices + 0x16) = (s16) (((x * sine + y * cosine) >> 0xF) + yOrigin);
 
-    coordinateScale = ((__rec_8006F4B4 *)gTrailGeometry)->field_2;
-    xOffset = ((__rec_8006F4B4 *)gTrailGeometry)->field_12;
-    yOffset = ((__rec_8006F4B4 *)gTrailGeometry)->field_14;
+    coordinateScale = ((__rec_8006F4B4 *)gCurrentTrail)->field_2;
+    xOffset = ((__rec_8006F4B4 *)gCurrentTrail)->field_12;
+    yOffset = ((__rec_8006F4B4 *)gCurrentTrail)->field_14;
 
     *(s16 *)(vertices + 0x06) = (s16) (((u32) (*(s16 *)(vertices + 0x00) * coordinateScale) >> 0xE) + xOffset);
     *(s16 *)(vertices + 0x08) = (s16) (((u32) (*(s16 *)(vertices + 0x02) * coordinateScale) >> 0xE) + yOffset);

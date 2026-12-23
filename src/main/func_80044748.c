@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
@@ -14,12 +14,12 @@ void updateHallOfFameTextState();
 void startHallOfFameTransition();
 void clearHallOfFameTransition();
 s32 getMenuTextWidth();
-void func_8007EFB0(f32);
+void initializeLogoFadeIn(f32);
 s32 getGameUpdateDelta();
 void func_800A4620();
 void func_800A4630();
-void func_800A6A2C();
-void func_800A6AA8();
+void freeAnimationScene();
+void releaseHallOfFameOverlay();
 s32 drawMenuText();
 s32 sprintf();
 extern u8 *gHallOfFameMenuState;
@@ -36,6 +36,10 @@ extern s32 D_800E1F64;
 extern u8 D_800E1F6E;
 extern char gDisplayListHead[];
 
+/**
+ * Updates the Hall of Fame timer and advances text and scene transitions as their timing thresholds
+ * are reached. It also reports remaining Wonder assets and draws the status and page labels.
+ */
 void func_80044748(void) {
     register u8 *temp_s0;
     register s32 var_s1;
@@ -81,9 +85,9 @@ void func_80044748(void) {
                         D_800E1F64 = M2C_FIELD(*(s32 *)(M2C_FIELD(temp_s0, s32 *, 8) + (var_s1 * 4)), s32 *, 4);
                         D_800E1F60 = *(s32 *)*(s32 *)(M2C_FIELD(temp_s0, s32 *, 8) + (var_s1 * 4));
                         initializeScrollerDisplay(*(s32 *)(M2C_FIELD(temp_s0, s32 *, 8) + (var_s1 * 4)));
-                        func_800A6AA8(D_800E1F64);
+                        releaseHallOfFameOverlay(D_800E1F64);
                         D_800E1F64 = 0;
-                        func_800A6A2C(D_800E1F60);
+                        freeAnimationScene(D_800E1F60);
                         D_800E1F60 = 0;
                         waitForAssetTransfers();
                     }
@@ -91,7 +95,7 @@ void func_80044748(void) {
                         if (getHallOfFamePage(M2C_FIELD(temp_s0, s8 *, 1)) >= 3) {
                             M2C_FIELD(temp_s0, u8 *, 0) = 2U;
                         } else {
-                            func_8007EFB0(10.0f);
+                            initializeLogoFadeIn(10.0f);
                             M2C_FIELD(temp_s0, u8 *, 0) = 3U;
                         }
                     }

@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-void func_800529BC(u8 *, s32);
-void func_80066160(s32, s32);
-void func_8006ADEC(u8 *, s32);
-void func_8006D1B0(s32, s32);
+void advanceRecordAnimation(u8 *, s32);
+void updateBothHeldPieces(s32, s32);
+void updateActiveGameplayTimers(u8 *, s32);
+void updatePlayerBoardPieceQueue(s32, s32);
 void updateAiPieceTargets(void);
 void updateActivePiecePreviews(void);
 s32 updateWonderSceneObject(void *, s32);
@@ -31,11 +31,11 @@ u8 func_8005423C(u8 *gameState) {
         gameState[0] = 0;
     }
     if (gameState[2] != 0 && gameState[3] == 0) {
-        func_80066160((s32)(gameState + 0x51F0), gFrameDelta);
+        updateBothHeldPieces((s32)(gameState + 0x51F0), gFrameDelta);
         func_8006CF08("Tetris_Update", "PieceHold_Update");
-        func_8006D1B0((s32)(gameState + 0x830), gFrameDelta);
+        updatePlayerBoardPieceQueue((s32)(gameState + 0x830), gFrameDelta);
         func_8006CF08("Tetris_Update", "Board_Update");
-        func_800529BC(gameState + 0x6808, gFrameDelta);
+        advanceRecordAnimation(gameState + 0x6808, gFrameDelta);
         func_8006CF08("Tetris_Update", "GameStats_Update");
         remainingFrames = gFrameDelta;
         if (remainingFrames > 0) {
@@ -47,7 +47,7 @@ u8 func_8005423C(u8 *gameState) {
                 remainingFrames -= 1;
             } while (remainingFrames > 0);
         }
-        func_8006ADEC(gameState + 0x44C, gFrameDelta);
+        updateActiveGameplayTimers(gameState + 0x44C, gFrameDelta);
         func_8006CF08("Tetris_Update", "Multisquares_UpdateGlows");
     }
     if (gameState[3] != 0) {

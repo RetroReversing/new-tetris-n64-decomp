@@ -1,8 +1,8 @@
 #include "decompdecomp_sync_3213dd259bd854e8eb28.h"
 #line 1 "func.c"
 s32 dispatchWonderPieceState();
-s32 func_80072FC4();
-extern void *D_8011FB90;
+s32 updateWonderPieceAnimationFlags();
+extern void *g_gameState;
 extern s8 *gWonderPieceState;
 /**
  * Updates a piece's state for the current Wonder scene mode. It selects the appropriate state and
@@ -11,7 +11,7 @@ extern s8 *gWonderPieceState;
 void func_80053934(void *piece)
 {
   dispatchWonderPieceState();
-  switch (*((u8 *) (((s8 *) D_8011FB90) + 1)))
+  switch (*((u8 *) (((s8 *) g_gameState) + 1)))
   {
     case 1:
       if ((*((u8 *) (((s8 *) piece) + 0xC))) != 0)
@@ -25,7 +25,7 @@ void func_80053934(void *piece)
       }
       *((s8 *) (((s8 *) piece) + 0)) = 6;
       *((s8 *) (((s8 *) piece) + 2)) = 0;
-      func_80072FC4();
+      updateWonderPieceAnimationFlags();
     }
       break;
 

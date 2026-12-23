@@ -18,8 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8006705C(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x30) += M2C_FIELD(arg0, s16 *, 6);
-    M2C_FIELD(arg0, s8 *, 4) = 0x14;
+/**
+ * Advances the player's movement value by its delta and sets the related byte to 20. Called during
+ * player movement updates.
+ */
+void func_8006705C(void *player) {
+    M2C_FIELD(player, s16 *, 0x30) += M2C_FIELD(player, s16 *, 6);
+    M2C_FIELD(player, s8 *, 4) = 0x14;
 }
 

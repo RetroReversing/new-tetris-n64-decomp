@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 void func_8008777C();
 void debugPrint();
 void loadWonderImage();
 s32 getWonderImageLoadSize(s32, s32);
 void *allocateScrollerAssetBuffer(s32);
-void releaseHeapBlock(void *);
-s32 func_8007E4A4(void);
+void freeHeapBlock(void *);
+s32 getAssetHeapFreeBytes(void);
 void loadWonderSongStream();
 void waitForGraphicsTaskCompletion();
 extern char D_5B9AB0[];
@@ -25,14 +25,14 @@ void func_80084AB0(s32 songId, void *audioState) {
     D_80128DC0 = 0;
     debugPrint((s32)D_800DF204, songId, D_80128DDC);
     assetBuffer = (s32)allocateScrollerAssetBuffer(getWonderImageLoadSize((s32)D_5B9AB0, songId));
-    debugPrint((s32)D_800DF228, (s32)D_800DF264, getWonderImageLoadSize((s32)D_5B9AB0, songId), getWonderImageLoadSize((s32)D_5B9AB0, songId), assetBuffer, func_8007E4A4());
+    debugPrint((s32)D_800DF228, (s32)D_800DF264, getWonderImageLoadSize((s32)D_5B9AB0, songId), getWonderImageLoadSize((s32)D_5B9AB0, songId), assetBuffer, getAssetHeapFreeBytes());
     loadWonderImage((s32)D_5B9AB0, assetBuffer, songId);
     loadWonderSongStream((s32)gWonderBackdropState, assetBuffer);
-    debugPrint((s32)D_800DF274, (s32)D_800DF2A4, assetBuffer, func_8007E4A4());
-    releaseHeapBlock((void *)assetBuffer);
+    debugPrint((s32)D_800DF274, (s32)D_800DF2A4, assetBuffer, getAssetHeapFreeBytes());
+    freeHeapBlock((void *)assetBuffer);
     if (*(s32 *)((char *)audioState + 0x444) != 0) {
-        debugPrint((s32)D_800DF2B4, (s32)D_800DF2E4, *(s32 *)((char *)audioState + 0x444), func_8007E4A4());
-        releaseHeapBlock((void *)*(s32 *)((char *)audioState + 0x444));
+        debugPrint((s32)D_800DF2B4, (s32)D_800DF2E4, *(s32 *)((char *)audioState + 0x444), getAssetHeapFreeBytes());
+        freeHeapBlock((void *)*(s32 *)((char *)audioState + 0x444));
         *(s32 *)((char *)audioState + 0x444) = 0;
     }
     *(s32 *)((char *)audioState + 0x444) = *(s32 *)((char *)audioState + 0x44C);

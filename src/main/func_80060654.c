@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_8004360C in MICROMACHINES64TURBO (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -15,9 +15,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005FC70();                            /* extern */
+M2C_UNK clearBoardPieceState();                            /* extern */
 
+/**
+ * Calls the empty clearBoardPieceState helper; the wrapper currently performs no board changes.
+ */
 void func_80060654(void) {
-    func_8005FC70();
+    clearBoardPieceState();
 }
 

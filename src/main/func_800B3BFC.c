@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-/* identical to func_800B3BE0 (matched), with its names changed by decompdecomp */
-void func_800B3BFC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+/* identical to initializeLineEffectCallback (matched), with its names changed by decompdecomp */
+void func_800B3BFC(s32 callback, s32 context, s32 parameterA, s32 parameterB) {
     s32 dummy;
     (void)&dummy;
 }

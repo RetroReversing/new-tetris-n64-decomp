@@ -18,14 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800508A8(void *arg0, s32 arg1, u32 arg2) {
-    register u8 *temp_a3;
+/**
+ * Decrements one byte counter in the player state. If the decrement reaches or exceeds the counter, it
+ * clears the counter and records the selected index.
+ */
+void func_800508A8(void *playerState, s32 counterIndex, u32 decrement) {
+    register u8 *counter;
 
-    temp_a3 = M2C_FIELD(arg0, s32 *, 0) + arg1;
-    if (arg2 >= (u8) *temp_a3) {
-        *temp_a3 = 0;
-        M2C_FIELD(arg0, s32 *, 8) = arg1;
+    counter = M2C_FIELD(playerState, s32 *, 0) + counterIndex;
+    if (decrement >= (u8) *counter) {
+        *counter = 0;
+        M2C_FIELD(playerState, s32 *, 8) = counterIndex;
         return;
     }
-    *temp_a3 -= arg2;
+    *counter -= decrement;
 }

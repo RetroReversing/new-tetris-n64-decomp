@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,11 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8006D17C(void *arg0, u8 arg1, u8 arg2) {
+/**
+ * Sets the two piece type bytes in a game piece pair and clears its initial state field. The pair
+ * initializer calls this helper when preparing a new piece pair.
+ */
+void func_8006D17C(void *piecePair, u8 firstPieceType, u8 secondPieceType) {
     do {
-    M2C_FIELD(arg0, s8 *, 4) = (s8) (arg1);
-    M2C_FIELD(arg0, s8 *, 5) = (s8) (arg2);
-    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(piecePair, s8 *, 4) = (s8) (firstPieceType);
+    M2C_FIELD(piecePair, s8 *, 5) = (s8) (secondPieceType);
+    M2C_FIELD(piecePair, s32 *, 0) = 0;
     } while (0);
 }
 

@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* identical to drawHallOfFameDigits (matched), with its names changed by decompdecomp */
 s32 drawGlyphTile();
-extern u8 D_800D2CD0[];
+extern u8 glyphMetricIndexByCharacter[];
 typedef struct { int field_0; unsigned char pad_4[114]; short field_76; } S_func_80077818_arg1;
 /**
  * Draws each character in a zero-terminated string by selecting its glyph from the font atlas and
@@ -20,8 +20,8 @@ void func_80077960(s32 renderMode, u8 *font, s32 x, s32 y, u8 *text, s32 arg5, s
     {
       do
       {
-        drawGlyphTile(renderMode, ((S_func_80077818_arg1*)font)->field_0, 0, ((*(D_800D2CD0 + (*(text + characterIndex)))) * (((S_func_80077818_arg1*)font)->field_76)), ((s16 *)((s8 *) font + 4))[*(D_800D2CD0 + (*(text + characterIndex)))] - 1, ((*(D_800D2CD0 + (*(text + characterIndex)))) * (((S_func_80077818_arg1*)font)->field_76)) + (((S_func_80077818_arg1*)font)->field_76) - 1, x, y, arg5, arg6, arg7, arg8);
-        x += *((s16 *) (((s8 *) (font + ((*(D_800D2CD0 + (*(text + characterIndex)))) * 2))) + 4));
+        drawGlyphTile(renderMode, ((S_func_80077818_arg1*)font)->field_0, 0, ((*(glyphMetricIndexByCharacter + (*(text + characterIndex)))) * (((S_func_80077818_arg1*)font)->field_76)), ((s16 *)((s8 *) font + 4))[*(glyphMetricIndexByCharacter + (*(text + characterIndex)))] - 1, ((*(glyphMetricIndexByCharacter + (*(text + characterIndex)))) * (((S_func_80077818_arg1*)font)->field_76)) + (((S_func_80077818_arg1*)font)->field_76) - 1, x, y, arg5, arg6, arg7, arg8);
+        x += *((s16 *) (((s8 *) (font + ((*(glyphMetricIndexByCharacter + (*(text + characterIndex)))) * 2))) + 4));
         characterIndex += 1;
       }
       while ((*(text + characterIndex)) != 0);

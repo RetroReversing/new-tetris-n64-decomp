@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 s32 *alHeapDBAlloc(s32, s32, s32 *, s32, s32);
 s32 alHeapInit(s32 *, s32 *, s32);
@@ -6,10 +6,10 @@ s32 waitForAssetTransfers();
 s32 loadWonderImage(s32 *, void *, s32);
 s32 *getWonderImageLoadSize(s32 *, s32);
 s32 *allocateScrollerAssetBuffer(s32 *);
-s32 releaseHeapBlock(s32 *);
-s32 *func_8007E4A4();
+s32 freeHeapBlock(s32 *);
+s32 *getAssetHeapFreeBytes();
 s32 loadSfxBank(s32 *);
-s32 func_80085408(s32 *);
+s32 loadSampleBankAsset(s32 *);
 s32 initializeAudioManager(s32 *, s32, s32 *);
 s32 initializeAudioVoicePlayer(s32 *, s32 *, s32 *, s32, s32, s32);
 s32 *loadAudioSequence(s32 *, void *, s32, s32);
@@ -90,7 +90,7 @@ void func_80084700(void)
   initializeAudioVoicePlayer(&D_80122010, &D_80125858, &D_801264B8, 0x10, 0x7FFF, 0);
   D_80122000 = allocateScrollerAssetBuffer((s32 *) 0xBCF20);
   D_80126790 = allocateScrollerAssetBuffer(getWonderImageLoadSize(&D_5B9AB0, 0));
-  debugPrint(&D_800DF164, &D_800DF1A0, getWonderImageLoadSize(&D_5B9AB0, 0), getWonderImageLoadSize(&D_5B9AB0, 0), D_80126790, func_8007E4A4());
+  debugPrint(&D_800DF164, &D_800DF1A0, getWonderImageLoadSize(&D_5B9AB0, 0), getWonderImageLoadSize(&D_5B9AB0, 0), D_80126790, getAssetHeapFreeBytes());
   loadWonderImage(&D_5B9AB0, D_80126790, 0);
   D_80126788 = loadAudioSequence(&gWonderBackdropState, D_80126790, D_80126794, 1); D_80121FF0.unk0 = 0; D_80121FF0.unk2 = 0; D_80121FF0.unk4 = 0; D_80128DDC = 5;
   waitForAssetTransfers();
@@ -98,12 +98,12 @@ void func_80084700(void)
   {
     do
     {
-      func_80085408(&gWonderBackdropState);
+      loadSampleBankAsset(&gWonderBackdropState);
     }
     while (D_80121FF0.unk4 == 0);
   }
-  debugPrint(&D_800DF1AC, &D_800DF1DC, D_80126790, func_8007E4A4());
-  releaseHeapBlock(D_80126790);
+  debugPrint(&D_800DF1AC, &D_800DF1DC, D_80126790, getAssetHeapFreeBytes());
+  freeHeapBlock(D_80126790);
   D_80126788 = D_800D3990;
   audioBufferStart = D_800D3990;
   initializeAudioPlayer(&pieceAudioState, 0, 0x10);

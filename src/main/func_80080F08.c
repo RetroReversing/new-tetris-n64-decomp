@@ -20,6 +20,9 @@ extern f32 m2c_fbits;
 
 M2C_UNK allocateScrollerAssetBuffer(s32);                         /* extern */
 
-void func_80080F08(s32 arg0) {
-    allocateScrollerAssetBuffer(arg0);
+/**
+ * Requests the scroller asset buffer for the given asset index.
+ */
+void func_80080F08(s32 assetIndex) {
+    allocateScrollerAssetBuffer(assetIndex);
 }

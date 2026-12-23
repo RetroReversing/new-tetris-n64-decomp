@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
+#include "decompdecomp_sync_93e4f9e412dc7dce2a5a.h"
 #line 1 "func.c"
 typedef struct { s16 ob[3]; u16 flag; s16 tc[2]; u8 cn[4]; } SVtx;
 typedef struct { f32 alpha; u8 pad4[0x18]; s32 image; u8 *mtxA; u8 *mtxB; } SPart;
@@ -22,7 +22,7 @@ typedef struct {
     s32 f11c;
 } SObj;
 void *allocateScrollerAssetBuffer(s32);
-void *func_800B303C(void);
+void *getRadialAlphaTexture(void);
 extern f32 defaultSceneObjectAlpha;
 
 /**
@@ -47,7 +47,7 @@ void *func_800ACEA0(s32 partCount, void *imageArg) {
     sceneObject->partsCur = (SPart *) (sceneObject + 1);
     sceneObject->f11c = 0;
     if (imageArg == NULL) {
-        sceneObject->image = func_800B303C();
+        sceneObject->image = getRadialAlphaTexture();
     } else {
         sceneObject->image = imageArg;
     }

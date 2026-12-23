@@ -18,12 +18,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK releaseHeapBlock(s32);                         /* extern */
-extern s32 D_800E1F20;
+M2C_UNK freeHeapBlock(s32);                         /* extern */
+extern s32 aiScrollerAssetBuffer;
 
+/**
+ * Frees the AI scroller's asset buffer when one is allocated, then clears the stored pointer. This
+ * cleanup is called during AI placement data deinitialization.
+ */
 void func_8003E004(void) {
-    if (D_800E1F20 != 0) {
-        releaseHeapBlock(D_800E1F20);
-        D_800E1F20 = 0;
+    if (aiScrollerAssetBuffer != 0) {
+        freeHeapBlock(aiScrollerAssetBuffer);
+        aiScrollerAssetBuffer = 0;
     }
 }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 struct UnkStruct_80057080 {
     s32 unk0;
@@ -10,11 +10,12 @@ struct UnkStruct_80057080 {
     u8 unkB;
 };
 
-void func_80057080(struct UnkStruct_80057080* arg0) {
-    arg0->unk0 = 0;
-    arg0->unk4 = 0;
-    arg0->unk6 = 0;
-    arg0->unk8 = 0xFF, arg0->unk9 = 0xFF, arg0->unkA = 0xFF, arg0->unkB = 0xFF;
+/**
+ * Resets placement bookkeeping fields and marks each of the four placement slots unavailable.
+ */
+void func_80057080(struct UnkStruct_80057080* playerState) {
+    playerState->unk0 = 0;
+    playerState->unk4 = 0;
+    playerState->unk6 = 0;
+    playerState->unk8 = 0xFF, playerState->unk9 = 0xFF, playerState->unkA = 0xFF, playerState->unkB = 0xFF;
 }
-
-

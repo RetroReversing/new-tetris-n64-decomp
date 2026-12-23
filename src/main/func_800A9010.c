@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 u64 __ll_mul(s32, s32, f32, u32);
 u64 __ull_div(u64, u32, u32, u32);
@@ -37,7 +37,7 @@ void func_800A9010(void *displayList) {
             firstBarLength = 256.0f;
         }
     }
-    func_800B1BFC(displayList, 0, D_800D7430, 0x120, 3, firstBarLength / 288.0f, 1.0f, 0x10, 0xD2, 0xFF, 0xFF, 0, 0x85);
+    drawTexturedSprite(displayList, 0, D_800D7430, 0x120, 3, firstBarLength / 288.0f, 1.0f, 0x10, 0xD2, 0xFF, 0xFF, 0, 0x85);
     progressLength = (f32) ((u32) (D_801295EC - D_801295E8) / 9765U);
     if (progressLength < 2.0f) {
         progressLength = 2.0f;
@@ -45,7 +45,7 @@ void func_800A9010(void *displayList) {
     if (progressLength > 288.0f) {
         progressLength = 288.0f;
     }
-    func_800B1BFC(displayList, 0, D_800D7430, 0x120, 3, progressLength / 288.0f, 1.0f, 0x10, 0xD5, 0xFF, 0, 0, 0x85);
+    drawTexturedSprite(displayList, 0, D_800D7430, 0x120, 3, progressLength / 288.0f, 1.0f, 0x10, 0xD5, 0xFF, 0, 0, 0x85);
     scoreProgress = __ll_mul(D_801295F0, D_801295F4, 0.0f, 0x40);
     scoreProgress = scoreProgress / 0xBB8;
     scoreProgress = scoreProgress / 0xD0;
@@ -56,7 +56,7 @@ void func_800A9010(void *displayList) {
     if (progressLength > 288.0f) {
         progressLength = 288.0f;
     }
-    func_800B1BFC(displayList, 0, D_800D7430, 0x120, 3, progressLength / 288.0f, 1.0f, 0x10, 0xD8, 0, 0xFF, 0, 0x85);
-    func_800B1BFC(displayList, 0, D_800D6228, 0x120, 8, 1.0f, 1.0f, 0x10, 0xDB, 0xFF, 0xFF, 0xFF, 0x85);
+    drawTexturedSprite(displayList, 0, D_800D7430, 0x120, 3, progressLength / 288.0f, 1.0f, 0x10, 0xD8, 0, 0xFF, 0, 0x85);
+    drawTexturedSprite(displayList, 0, D_800D6228, 0x120, 8, 1.0f, 1.0f, 0x10, 0xDB, 0xFF, 0xFF, 0xFF, 0x85);
 }
 

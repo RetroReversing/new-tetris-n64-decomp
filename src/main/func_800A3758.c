@@ -1,8 +1,8 @@
 #include "decompdecomp_sync_3213dd259bd854e8eb28.h"
 #line 1 "func.c"
 u64 osGetTime(void);
-extern u32 D_80129340;
-extern f32 D_80129358;
+extern u32 randomSeeds;
+extern f32 randomUnitFloatValue;
 
 /**
  * Reads the system time, stores its low 32 bits, and fills five timestamp and scaled-time samples with
@@ -11,10 +11,10 @@ extern f32 D_80129358;
 void func_800A3758(void) {
     u8 sampleIndex;
 
-    D_80129340 = (u32)osGetTime();
-    D_80129358 = (f32)(D_80129340 / 100001U);
+    randomSeeds = (u32)osGetTime();
+    randomUnitFloatValue = (f32)(randomSeeds / 100001U);
     for (sampleIndex = 1; sampleIndex < 5; sampleIndex++) {
-        (&D_80129340)[sampleIndex] = D_80129340;
-        (&D_80129358)[sampleIndex] = D_80129358;
+        (&randomSeeds)[sampleIndex] = randomSeeds;
+        (&randomUnitFloatValue)[sampleIndex] = randomUnitFloatValue;
     }
 }

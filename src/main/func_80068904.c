@@ -3,11 +3,15 @@
 s32 updateWonderTrailPieces();                            /* extern */
 extern u8 *gMultisquareTrailVertices;
 
+/**
+ * Checks the first multisquare trail vertex flag and updates the wonder trail pieces when it is set to
+ * 1. This runs as part of the next-piece animation update.
+ */
 void func_80068904(void) {
-    register u8 *__base_D_8011FB80;
+    register u8 *trailVertices;
 
-    __base_D_8011FB80 = gMultisquareTrailVertices;
-    if (*__base_D_8011FB80 == 1) {
+    trailVertices = gMultisquareTrailVertices;
+    if (*trailVertices == 1) {
         updateWonderTrailPieces();
     }
 }

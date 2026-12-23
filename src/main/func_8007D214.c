@@ -20,14 +20,18 @@ extern f32 m2c_fbits;
 
 M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK initializeVersusMenu(M2C_UNK);                     /* extern */
-M2C_UNK func_800AD120(s32);                         /* extern */
+M2C_UNK freeVersusWonderSceneAllocation(s32);                         /* extern */
 extern s8 wonderSceneReady;
 extern s8 D_800D3CF0;
 extern s32 D_8011FEA8;
 
+/**
+ * Waits for pending asset transfers, releases the previous scene resource, resets the scene flag,
+ * initializes the versus menu, and marks the Wonder scene ready.
+ */
 void func_8007D214(void) {
     waitForAssetTransfers();
-    func_800AD120(D_8011FEA8);
+    freeVersusWonderSceneAllocation(D_8011FEA8);
     D_800D3CF0 = 0;
     initializeVersusMenu(0);
     wonderSceneReady = 4;

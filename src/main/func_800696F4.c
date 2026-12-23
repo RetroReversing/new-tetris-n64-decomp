@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 extern void *boardColumnCellPointers;
 extern char invalidLineEffectTypeMessage[];
@@ -11,10 +11,10 @@ typedef struct LineEffect {
     s32 data[10];
 } LineEffect;
 
-void func_80069684(void *);
-void func_8006969C(void *, s32);
-void func_800696B8(void *, s32);
-void func_800696D8(void *, s32);
+void setupLineEffectState(void *);
+void initializeLineEffectState(void *, s32);
+void initializeLineEffectFields(void *, s32);
+void clearLineEffectCounters(void *, s32);
 void reportGameError(char *, char *);
 
 /**
@@ -32,17 +32,17 @@ void func_800696F4(LineEffect *lineEffect, s32 rowIndex, u8 effectType) {
     }
     switch (effectType) {
     case 0:
-        func_80069684(lineEffect);
+        setupLineEffectState(lineEffect);
         return;
     case 1:
-        func_8006969C(lineEffect, rowIndex);
+        initializeLineEffectState(lineEffect, rowIndex);
         return;
     case 4:
-        func_800696B8(lineEffect, rowIndex);
+        initializeLineEffectFields(lineEffect, rowIndex);
         return;
     case 2:
     case 3:
-        func_800696D8(lineEffect, rowIndex);
+        clearLineEffectCounters(lineEffect, rowIndex);
         return;
     default:
         reportGameError(invalidLineEffectTypeMessage, lineEffectInitSourceMessage);

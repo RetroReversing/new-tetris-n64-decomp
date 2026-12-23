@@ -20,11 +20,14 @@ extern f32 m2c_fbits;
 
 f32 dotProduct3();
 
-void func_800B0A2C(void *arg0, void *arg1) {
-    f32 temp_fv1;
+/**
+ * Projects the input vector against a normal and accumulates the scaled normal into the vector.
+ */
+void func_800B0A2C(void *normal, void *vector) {
+    f32 negativeDotProduct;
 
-    temp_fv1 = -dotProduct3();
-    M2C_FIELD(arg1, f32 *, 0) += (M2C_FIELD(arg0, f32 *, 0) * temp_fv1);
-    M2C_FIELD(arg1, f32 *, 4) += (M2C_FIELD(arg0, f32 *, 4) * temp_fv1);
-    M2C_FIELD(arg1, f32 *, 8) += (M2C_FIELD(arg0, f32 *, 8) * temp_fv1);
+    negativeDotProduct = -dotProduct3();
+    M2C_FIELD(vector, f32 *, 0) += (M2C_FIELD(normal, f32 *, 0) * negativeDotProduct);
+    M2C_FIELD(vector, f32 *, 4) += (M2C_FIELD(normal, f32 *, 4) * negativeDotProduct);
+    M2C_FIELD(vector, f32 *, 8) += (M2C_FIELD(normal, f32 *, 8) * negativeDotProduct);
 }

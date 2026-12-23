@@ -20,13 +20,16 @@ extern f32 m2c_fbits;
 
 s32 placePieceOnBoard(u8, u8, u8, M2C_UNK);             /* extern */
 
-s32 func_800416CC(u8 arg0, u8 arg1, u8 arg2) {
-    register s32 temp_s0;
+/**
+ * Places a piece at the requested board position, then clears its cells when placement succeeds.
+ */
+s32 func_800416CC(u8 boardX, u8 boardY, u8 rotation) {
+    register s32 placedCellCount;
 
-    temp_s0 = placePieceOnBoard(arg0, arg1, arg2, 8) & 0xFF;
-    if (temp_s0 != 0) {
-        placePieceOnBoard(arg0, arg1, arg2, 7);
+    placedCellCount = placePieceOnBoard(boardX, boardY, rotation, 8) & 0xFF;
+    if (placedCellCount != 0) {
+        placePieceOnBoard(boardX, boardY, rotation, 7);
     }
-    return temp_s0;
+    return placedCellCount;
 }
 

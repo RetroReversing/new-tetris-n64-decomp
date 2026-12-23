@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
+#include "decompdecomp_sync_93e4f9e412dc7dce2a5a.h"
 #line 1 "func.c"
 typedef struct {
     u16 flags;
@@ -36,7 +36,7 @@ void *func_800A98E4(void *displayList) {
     s32 timeIndex;
     s32 pad[2];
 
-    func_800B1BFC(&displayList, 0, D_800D6228, 0x120, 8, 1.0f, 1.0f, 0x10, 0xDC, 0xFF, 0xFF, 0xFF, 0x85);
+    drawTexturedSprite(&displayList, 0, D_800D6228, 0x120, 8, 1.0f, 1.0f, 0x10, 0xDC, 0xFF, 0xFF, 0xFF, 0x85);
     rowY = 0xD9;
     earliestStart = -1;
     for (task = activeEffectList; task != NULL; task = task->next) {
@@ -73,10 +73,10 @@ void *func_800A98E4(void *displayList) {
             } else if (barWidth < 1.0f) {
                 barWidth = 1.0f;
             }
-            func_800B1BFC(&displayList, 0, D_800D7430, 0x120, 3, barWidth / 288.0f, 1.0f, barX, rowY, task->r, task->g, task->b, 0x85);
+            drawTexturedSprite(&displayList, 0, D_800D7430, 0x120, 3, barWidth / 288.0f, 1.0f, barX, rowY, task->r, task->g, task->b, 0x85);
             rowY -= 3;
             task->times[timeIndex].flags = 0;
-            func_800A98C0(task);
+            advanceTimelineSourceSlot(task);
         }
     }
     return displayList;

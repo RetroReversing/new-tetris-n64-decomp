@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,10 +20,14 @@ extern f32 m2c_fbits;
 
 M2C_UNK chooseRandomPieceVariant(s32, s32, s32);               /* extern */
 
-void func_800A3658(s32 arg0) {
-    s32 temp_a1;
+/**
+ * Chooses a random piece variant within a range centered on zero. It divides the requested width in
+ * half and passes the negative and positive bounds to the variant selector.
+ */
+void func_800A3658(s32 rangeWidth) {
+    s32 halfRange;
 
-    temp_a1 = arg0 / 2;
-    chooseRandomPieceVariant(-temp_a1, temp_a1, arg0);
+    halfRange = rangeWidth / 2;
+    chooseRandomPieceVariant(-halfRange, halfRange, rangeWidth);
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,7 +23,7 @@ s32 alSynStopVoice();
 extern s32 *alGlobals;
 extern char D_80124938[];
 extern char D_80125598[];
-extern s32 func_8008A80C;
+extern s32 processSequenceTrackEvents;
 
 typedef struct {
     s16 sp1C;
@@ -47,7 +47,7 @@ void func_80088C84(u8 *player, s32 initialize, u8 voiceCount) {
         M2C_FIELD(player, s32 *, 0x14) = (s32) alGlobals;
         M2C_FIELD(player, s32 *, 0x8C) = (s32) voiceCount;
         M2C_FIELD(player, s32 *, 0) = 0;
-        M2C_FIELD(player, u8 **, 8) = (u8 *) &func_8008A80C;
+        M2C_FIELD(player, u8 **, 8) = (u8 *) &processSequenceTrackEvents;
         M2C_FIELD(player, u8 **, 4) = player;
         M2C_FIELD(player, s32 *, 0xC) = 0;
         alSynAddPlayer(alGlobals, player);

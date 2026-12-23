@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct {
     u8 unk0;
@@ -42,10 +42,10 @@ typedef struct {
 
 u8 selectVoiceSampleVariant(void *, s32);
 void debugPrint(u8 *);
-extern s32 D_800D3910;
+extern s32 audioWrapCounter;
 extern u8 D_800DF908[];
 extern u8 D_800DF97C[];
-extern u8 D_80128AB0[];
+extern u8 gSoundEffectVoiceState[];
 extern VoiceTable *soundEffectsBankHandle;
 extern u8 D_80128DE0[];
 
@@ -66,7 +66,7 @@ u8 *func_8008A088(VoicePool *voicePool, VoiceTable *voiceTable, u8 voiceId, u8 v
 
     if (soundEffectsBankHandle != voiceTable) {
         debugPrint(D_800DF908);
-        return D_80128AB0;
+        return gSoundEffectVoiceState;
     }
     existingChannel = 0xFF;
     for (sampleIndex = 0; sampleIndex < 8; sampleIndex++) {
@@ -92,7 +92,7 @@ u8 *func_8008A088(VoicePool *voicePool, VoiceTable *voiceTable, u8 voiceId, u8 v
             channel = selectVoiceSampleVariant(voicePool, 0xF0);
             if (channel == 0xFF) {
                 debugPrint(D_800DF97C);
-                return D_80128AB0;
+                return gSoundEffectVoiceState;
             }
         }
         voicePool->unk110[channel].unk0 = &voicePool->unk110[firstChannel].unk4;
@@ -121,7 +121,7 @@ u8 *func_8008A088(VoicePool *voicePool, VoiceTable *voiceTable, u8 voiceId, u8 v
             voicePool->unk110[channel].unk1C[byteIndex] = voicePool->unk350[sampleIndices[sampleIndex]]->unk10[byteIndex];
         }
         voicePool->unk20[channel] = sampleStart - sampleIndex;
-        voicePool->unk60[channel] = D_800D3910 - sampleIndex;
+        voicePool->unk60[channel] = audioWrapCounter - sampleIndex;
     }
     return (u8 *) &voicePool->unk110[firstChannel];
 }

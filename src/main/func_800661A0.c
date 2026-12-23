@@ -20,6 +20,10 @@ extern f32 m2c_fbits;
 
 M2C_UNK updateAnimatedPiece(s32);                         /* extern */
 
+/**
+ * Updates the animated piece state for both player records. The second record begins 0xA48 bytes after
+ * the first.
+ */
 void func_800661A0(s32 arg0) {
     updateAnimatedPiece(arg0);
     updateAnimatedPiece(arg0 + 0xA48);

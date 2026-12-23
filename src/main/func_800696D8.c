@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800696D8(void *arg0, M2C_UNK arg1) {
-    M2C_FIELD(arg0, s8 *, 0) = 5;
-    M2C_FIELD(arg0, s8 *, 2) = 0;
-    M2C_FIELD(arg0, s8 *, 3) = 0;
-    M2C_FIELD(arg0, s8 *, 4) = 0;
+/** Resets the line effect state and clears its three per-effect counters before the effect starts. */
+void func_800696D8(void *lineEffect, M2C_UNK arg1) {
+    M2C_FIELD(lineEffect, s8 *, 0) = 5;
+    M2C_FIELD(lineEffect, s8 *, 2) = 0;
+    M2C_FIELD(lineEffect, s8 *, 3) = 0;
+    M2C_FIELD(lineEffect, s8 *, 4) = 0;
 }
-

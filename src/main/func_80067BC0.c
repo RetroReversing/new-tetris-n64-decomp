@@ -9,24 +9,28 @@ struct __rows_arg0_2
     char p1[0x1];
   } e[1];
 };
-s8 func_80067BC0(s32 arg0)
+/**
+ * Returns the smallest row coordinate among the four cells in a piece. It starts at row 20, so pieces
+ * entirely below that bound keep the initialized result.
+ */
+s8 func_80067BC0(s32 piece)
 {
-  register s8 var_a1;
-  register s32 var_a2;
-  var_a2 = 0;
-  var_a1 = 0x14;
+  register s8 topmostRow;
+  register s32 cellIndex;
+  cellIndex = 0;
+  topmostRow = 0x14;
   if (0 < 4)
   {
-    for (; var_a2 < 4; var_a2++)
+    for (; cellIndex < 4; cellIndex++)
     {
-      if (((struct __rows_arg0_2 *) arg0)->e[var_a2].m0 < var_a1)
+      if (((struct __rows_arg0_2 *) piece)->e[cellIndex].m0 < topmostRow)
       {
-        var_a1 = ((struct __rows_arg0_2 *) arg0)->e[var_a2].m0;
+        topmostRow = ((struct __rows_arg0_2 *) piece)->e[cellIndex].m0;
       }
     }
 
   }
-  return var_a1;
+  return topmostRow;
 }
 
 

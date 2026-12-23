@@ -19,12 +19,15 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK copyPieceCell(s32, s32);                    /* extern */
-extern s32 *gSidewaysPiecePreview;
+extern s32 *sidewaysPiecePreviewAllocation;
 
-void func_800427B8(u8 arg0, s32 arg1) {
+/**
+ * Copies a piece cell from the placement plan into the allocated sideways preview, if present.
+ */
+void func_800427B8(u8 cellIndex, s32 pieceCell) {
     volatile s32 scratch;
-    if (gSidewaysPiecePreview != NULL) {
-        copyPieceCell(arg1, *gSidewaysPiecePreview + (arg0 * 8) + 2);
+    if (sidewaysPiecePreviewAllocation != NULL) {
+        copyPieceCell(pieceCell, *sidewaysPiecePreviewAllocation + (cellIndex * 8) + 2);
     }
 }
 

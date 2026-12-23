@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
+#include "decompdecomp_sync_93e4f9e412dc7dce2a5a.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_800598FC in MICROMACHINES64TURBO (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -17,7 +17,11 @@ typedef s32 M2C_UNK32;
 
 void buildQuaternionRotationMatrix(s32, s32, f32);
 
-void func_800A3CB4(s32 arg0, s32 arg1, f32 arg2) {
-    buildQuaternionRotationMatrix(arg0 + 0xC, arg1, arg2);
+/**
+ * Builds a quaternion rotation matrix at destinationBase plus 12 bytes, using the supplied quaternion
+ * and angle.
+ */
+void func_800A3CB4(s32 destinationBase, s32 quaternion, f32 angle) {
+    buildQuaternionRotationMatrix(destinationBase + 0xC, quaternion, angle);
 }
 

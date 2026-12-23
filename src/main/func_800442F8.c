@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8004624C(s8); /* matched callee */
-void func_8007ECC8(f32); /* matched callee */
+s32 getLastHallOfFameEntry(s8); /* matched callee */
+void startLogoFadeOut(f32); /* matched callee */
 M2C_UNK initializeHallOfFameEntries(void *);                      /* extern */
 M2C_UNK loadHallOfFamePageAssets(void *);                      /* extern */
 s32 isHallOfFameInitialsCharacter(s8);                              /* extern */
@@ -41,10 +41,10 @@ void func_800442F8(void *menuState) {
         initializeHallOfFameEntries(menuState);
         D_800CF834 = D_800CF830;
     } else if (D_800CF83C != gWonderViewerAssets) {
-        M2C_FIELD(menuState, s8 *, 1) = func_8004624C(gWonderViewerAssets - 1);
+        M2C_FIELD(menuState, s8 *, 1) = getLastHallOfFameEntry(gWonderViewerAssets - 1);
         loadHallOfFamePageAssets(menuState);
         D_800CF83C = gWonderViewerAssets;
-        func_8007ECC8(90.0f);
+        startLogoFadeOut(90.0f);
         pageChanged = 1;
     } else if (isHallOfFameInitialsCharacter(M2C_FIELD(menuState, s8 *, 1)) != 0) {
         loadHallOfFamePageAssets(menuState);

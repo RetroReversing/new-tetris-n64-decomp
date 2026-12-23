@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct { s16 lo; u16 hi; } Pair80066920;
 void updatePiecePositionDisplay(u8 *arg0, Pair80066920 arg1, Pair80066920 arg2, s32 arg3);

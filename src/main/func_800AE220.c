@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
+#include "decompdecomp_sync_93e4f9e412dc7dce2a5a.h"
 #line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Gfx;
 typedef struct { s16 ob[3]; u16 flag; s16 tc[2]; u8 cn[4]; } BgVtx;
@@ -10,7 +10,7 @@ typedef struct {
     s16 vp[8];
 } Backdrop;
 void buildBackdropViewMatrix(Backdrop *);
-void func_800BB464(BgMtx *, f32, f32, f32, f32, f32, f32, f32);
+void buildOrthographicMatrix(BgMtx *, f32, f32, f32, f32, f32, f32, f32);
 
 /** Configure the backdrop graphics state and emit textured tile commands for its grid. Returns the end of the appended display list. */
 void *func_800AE220(Backdrop *backdrop, Gfx *displayList, void *image, u8 red, u8 green, u8 blue, u8 alpha) {
@@ -36,7 +36,7 @@ void *func_800AE220(Backdrop *backdrop, Gfx *displayList, void *image, u8 red, u
         { Gfx *_g = displayList++; _g->w0 = 0xE200001C; _g->w1 = 0x04404340; }
     }
     { Gfx *_g = displayList++; _g->w0 = 0xFA000000; _g->w1 = ((u32) (((u32) (red) & ((1 << 8) - 1)) << 24)) | ((u32) (((u32) (green) & ((1 << 8) - 1)) << 16)) | ((u32) (((u32) (blue) & ((1 << 8) - 1)) << 8)) | ((u32) (((u32) (alpha) & ((1 << 8) - 1)) << 0)); }
-    func_800BB464(&backdrop->proj[backdrop->cur], 0, backdrop->width, backdrop->height, 0.0f, 1.0f, -1.0f, 2.0f);
+    buildOrthographicMatrix(&backdrop->proj[backdrop->cur], 0, backdrop->width, backdrop->height, 0.0f, 1.0f, -1.0f, 2.0f);
     buildBackdropViewMatrix(backdrop);
     { Gfx *_g = displayList++; _g->w0 = 0xDA380007; _g->w1 = (u32) &backdrop->proj[backdrop->cur]; }
     { Gfx *_g = displayList++; _g->w0 = 0xDA380003; _g->w1 = (u32) &backdrop->view[backdrop->cur]; }

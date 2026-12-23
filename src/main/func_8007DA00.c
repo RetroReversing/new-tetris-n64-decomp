@@ -1,14 +1,14 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct { s32 w[3]; } S_words3;
 
-s32 func_800A724C(s32, s32);
-void func_800AE6E4(void *, void *);
+s32 updateModelAnimation(s32, s32);
+void copyWonderSceneState(void *, void *);
 void func_800AE700(void *, f32);
 s32 buildWonderSceneTexture();
 s32 buildWonderRippleVertices(void *, f32, s32, f32, f32, f32);
-s32 func_800A4304(s32, f32, f32, s32, f32, f32, f32);
-s32 func_800AD970(s32, void *, s32);
+s32 buildVerticalLookAtMatrix(s32, f32, f32, s32, f32, f32, f32);
+s32 appendWonderSceneMatrixCommand(s32, void *, s32);
 s32 drawBackdropTiles(void *, s32, void *, s32, s32, s32, s32);
 s32 convertHslToRgb(f32 *, s32 *);
 f32 cosineApproximation(f32);
@@ -38,7 +38,7 @@ extern f64 D_800DE028;
 extern f64 D_800DE030;
 extern f64 D_800DE038;
 extern u16 gEndScrollerPlayerIndex;
-extern s32 wonderPauseMenuTextBuffer;
+extern s32 aiPlacementTextBuffers;
 extern s32 D_8011FE9C;
 extern void *D_8011FEA8;
 extern void *D_8011FEAC;
@@ -57,15 +57,15 @@ s32 func_8007DA00(s32 arg0) {
 
     if (D_800D3040 != 0) {
         sp38 = D_800D3150;
-        func_800AE6E4(D_8011FEAC, &sp38);
+        copyWonderSceneState(D_8011FEAC, &sp38);
         func_800AE700(D_8011FEAC, D_800D3180);
         arg0 = drawBackdropTiles(D_8011FEAC, arg0, (u8 *)&D_8038AD00 + ((gEndScrollerPlayerIndex ^ 1) * 0x3A980), 0xFA, 0xFA, 0xFA, 0xC0);
     }
-    if ((wonderSceneReady == 0xD) && (*(s32 *)(*(s32 *)((s8 *)&wonderPauseMenuTextBuffer + 0x1C) + 0) & 0x1000) && !(*(s32 *)(*(s32 *)((s8 *)&wonderPauseMenuTextBuffer + 0x1C) + 4) & 0x1000)) {
+    if ((wonderSceneReady == 0xD) && (*(s32 *)(*(s32 *)((s8 *)&aiPlacementTextBuffers + 0x1C) + 0) & 0x1000) && !(*(s32 *)(*(s32 *)((s8 *)&aiPlacementTextBuffers + 0x1C) + 4) & 0x1000)) {
         D_800D3040 ^= 1;
     }
-    func_800A4304(D_8011FE9C, 0.0f, 0.0f, 0xC0A00000, 0.0f, 0.0f, 0.0f);
-    arg0 = func_800A724C(arg0, D_8011FE9C);
+    buildVerticalLookAtMatrix(D_8011FE9C, 0.0f, 0.0f, 0xC0A00000, 0.0f, 0.0f, 0.0f);
+    arg0 = updateModelAnimation(arg0, D_8011FE9C);
     buildWonderRippleVertices(D_8011FEA8, (f32) (((f64) D_800D315C * 20.0) + 50.0), 0x40E00000, (f32) (((f64) cosineApproximation(D_800D316C) * D_800DDFF0) + D_800DDFF8), (f32) ((f64) D_800D315C * 120.0), 2.0f);
     sp44 = (f32) ((f64) sineApproximation(D_800D316C) * 5.0);
     sp48 = (f32) ((f64) sineApproximation(D_800D3174) * 6.0);
@@ -77,7 +77,7 @@ s32 func_8007DA00(s32 arg0) {
     }
     *(f32 *)((s8 *)D_8011FEA8 + 0xD8) = (f32) D_800D3178;
     *(f32 *)((s8 *)D_8011FEA8 + 0xE8) = (f32) ((f64) D_800D3178 + 1.5);
-    arg0 = func_800AD970(arg0, D_8011FEA8, D_8011FE9C);
+    arg0 = appendWonderSceneMatrixCommand(arg0, D_8011FEA8, D_8011FE9C);
     D_800D315C = D_800D315C + D_800D3160;
     if ((D_800D315C >= 1.0f) || (D_800D315C < -1.0f)) {
         D_800D315C -= D_800D3160;

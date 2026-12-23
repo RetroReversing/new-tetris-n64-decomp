@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800535B8(u8 *);
+void resetPauseMenuControllerState(u8 *);
 void initializeMenuTextEntry(void *, void *, s32, s32, s32);
 void initializePauseMenuSelection(void *);
 void loadScrollerImagePaletteMap(s32, s32);
 void *allocateScrollerAssetBuffer(s32);
 void loadSfxBank(void *);
 extern char wonderPauseMenuSoundBank[];
-extern char wonderPauseMenuTextBuffer[];
+extern char aiPlacementTextBuffers[];
 extern s32 selectPauseMenuContinue;
 extern s32 selectPauseMenuProgress;
 extern s32 selectPauseMenuExit;
@@ -65,7 +65,7 @@ void func_80071BF0(S_func_80071BF0_arg0 *menuState) {
     *(void **)(menuState->unk_80 + 0x88) = &selectPauseMenuExit;
     menuState->unk_84 = menuState->unk_80;
     initializePauseMenuSelection(menuState->unk_84);
-    func_800535B8(&wonderPauseMenuTextBuffer);
+    resetPauseMenuControllerState(&aiPlacementTextBuffers);
     menuState->unk_88 = 0;
     menuState->unk_00 = 0;
 }

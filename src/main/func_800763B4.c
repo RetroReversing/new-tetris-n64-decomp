@@ -18,11 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK releaseHeapBlock(s32);                         /* extern */
-extern s32 D_8011FCD0;
-extern s32 D_8011FCD4;
+M2C_UNK freeHeapBlock(s32);                         /* extern */
+extern s32 gridMotionResetBuffer;
+extern s32 gGridMotionTargets;
 
+/**
+ * Releases the buffers used to reset grid motion and store its target data during game
+ * deinitialization.
+ */
 void func_800763B4(void) {
-    releaseHeapBlock(D_8011FCD0);
-    releaseHeapBlock(D_8011FCD4);
+    freeHeapBlock(gridMotionResetBuffer);
+    freeHeapBlock(gGridMotionTargets);
 }

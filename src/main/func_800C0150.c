@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,12 +18,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800C0150(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
-    M2C_FIELD(arg0, s16 *, 0xC) = 0;
-    M2C_FIELD(arg0, s16 *, 0xE) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = arg3;
+/**
+ * Initializes an audio object by clearing its counters and storing its state, handler, and data
+ * pointers.
+ */
+void func_800C0150(void *audioObject, s32 state, s32 handler, s32 data) {
+    M2C_FIELD(audioObject, s32 *, 0) = 0;
+    M2C_FIELD(audioObject, s32 *, 4) = state;
+    M2C_FIELD(audioObject, s32 *, 8) = handler;
+    M2C_FIELD(audioObject, s16 *, 0xC) = 0;
+    M2C_FIELD(audioObject, s16 *, 0xE) = 0;
+    M2C_FIELD(audioObject, s32 *, 0x10) = data;
 }
 

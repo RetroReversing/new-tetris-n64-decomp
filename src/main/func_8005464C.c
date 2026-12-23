@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* identical to clearRowsAboveGarbageInsert (matched), with its names changed by decompdecomp */
-s32 func_80053F40();
+s32 setGarbageRowCount();
 s32 setLowestScannableLine();
 s32 setBoardPieceCell();
 extern u8 D_800CFF00[];
@@ -26,7 +26,7 @@ void func_8005464C(s32 gameState, void *placedPiece)
                 row++;
             } while (row < 0x14);
         }
-        func_80053F40(gameState + 0x6840, 0);
+        setGarbageRowCount(gameState + 0x6840, 0);
     }
 }
 

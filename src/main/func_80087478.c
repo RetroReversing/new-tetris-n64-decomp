@@ -21,6 +21,9 @@ extern f32 m2c_fbits;
 M2C_UNK loadWonderImage(M2C_UNK *, s32, u16);         /* extern */
 extern M2C_UNK D_7C1960;
 
-void func_80087478(s32 arg0, u16 arg1) {
-    loadWonderImage(&D_7C1960, arg0, arg1);
+/**
+ * Loads the requested Wonder image from its asset table into the destination buffer.
+ */
+void func_80087478(s32 assetBase, u16 imageIndex) {
+    loadWonderImage(&D_7C1960, assetBase, imageIndex);
 }

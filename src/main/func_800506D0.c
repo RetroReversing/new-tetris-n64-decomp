@@ -18,10 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK releaseHeapBlock(s32);                         /* extern */
+M2C_UNK freeHeapBlock(s32);                         /* extern */
 
-void func_800506D0(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    releaseHeapBlock(M2C_FIELD(arg0, s32 *, 0));
+/**
+ * Clears two cached pointers in the board resource and frees its allocated backing block.
+ */
+void func_800506D0(void *boardResource) {
+    M2C_FIELD(boardResource, s32 *, 4) = 0;
+    M2C_FIELD(boardResource, s32 *, 8) = 0;
+    freeHeapBlock(M2C_FIELD(boardResource, s32 *, 0));
 }

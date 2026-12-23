@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
-M2C_UNK func_80057460(M2C_UNK *, s32, s32, u16, s32, s32, s32, s32, s32);
+M2C_UNK drawTiledTextureImage(M2C_UNK *, s32, s32, u16, s32, s32, s32, s32, s32);
 void beginDisplayListBatch(void **);
 void finishDisplayListBatch(void **);
 extern void *gDisplayListHead;
@@ -31,6 +31,11 @@ typedef struct {
     u8 m9B;
 } Rec_func_800767C0_arg0;
 
+/**
+ * Advances the current frame of a circular display-list animation and decrements its optional delay.
+ * When enabled, it updates a pulsing alpha value, then submits the selected frame in a display-list
+ * batch.
+ */
 void func_800767C0(void *arg0) {
     if ((((Rec_func_800767C0_arg0 *) arg0)->m8A) != 0) {
         if ((s32)(((Rec_func_800767C0_arg0 *) arg0)->m8A) < (s32)(((Rec_func_800767C0_arg0 *) arg0)->m8B)) {
@@ -75,7 +80,7 @@ void func_800767C0(void *arg0) {
                 (((Rec_func_800767C0_arg0 *) arg0)->m8B) = (u8)((((Rec_func_800767C0_arg0 *) arg0)->m8B) + 1);
             }
             beginDisplayListBatch(&gDisplayListHead);
-            func_80057460(&gDisplayListHead, *(s32 *)((((Rec_func_800767C0_arg0 *) arg0)->m80) + (((Rec_func_800767C0_arg0 *) arg0)->m79) * 4), *(s32 *)((((Rec_func_800767C0_arg0 *) arg0)->m84) + (((Rec_func_800767C0_arg0 *) arg0)->m79) * 4), (((Rec_func_800767C0_arg0 *) arg0)->m7A), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m7C), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m98), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m99), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m9A), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m9B));
+            drawTiledTextureImage(&gDisplayListHead, *(s32 *)((((Rec_func_800767C0_arg0 *) arg0)->m80) + (((Rec_func_800767C0_arg0 *) arg0)->m79) * 4), *(s32 *)((((Rec_func_800767C0_arg0 *) arg0)->m84) + (((Rec_func_800767C0_arg0 *) arg0)->m79) * 4), (((Rec_func_800767C0_arg0 *) arg0)->m7A), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m7C), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m98), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m99), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m9A), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m9B));
             finishDisplayListBatch(&gDisplayListHead);
             return;
         }
@@ -93,7 +98,7 @@ void func_800767C0(void *arg0) {
         (((Rec_func_800767C0_arg0 *) arg0)->m79) = (u8)((s32)((((Rec_func_800767C0_arg0 *) arg0)->m79) + 1) % (s32)(((Rec_func_800767C0_arg0 *) arg0)->m78));
     }
     beginDisplayListBatch(&gDisplayListHead);
-    func_80057460(&gDisplayListHead, *(s32 *)((((Rec_func_800767C0_arg0 *) arg0)->m80) + (((Rec_func_800767C0_arg0 *) arg0)->m79) * 4), *(s32 *)((((Rec_func_800767C0_arg0 *) arg0)->m84) + (((Rec_func_800767C0_arg0 *) arg0)->m79) * 4), (((Rec_func_800767C0_arg0 *) arg0)->m7A), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m7C), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m98), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m99), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m9A), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m9B));
+    drawTiledTextureImage(&gDisplayListHead, *(s32 *)((((Rec_func_800767C0_arg0 *) arg0)->m80) + (((Rec_func_800767C0_arg0 *) arg0)->m79) * 4), *(s32 *)((((Rec_func_800767C0_arg0 *) arg0)->m84) + (((Rec_func_800767C0_arg0 *) arg0)->m79) * 4), (((Rec_func_800767C0_arg0 *) arg0)->m7A), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m7C), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m98), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m99), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m9A), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m9B));
     finishDisplayListBatch(&gDisplayListHead);
 }
 

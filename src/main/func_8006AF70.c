@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-s32 func_80057460(void *, s32, s32, s16, s32, s32, s32, s32, s32);
+s32 drawTiledTextureImage(void *, s32, s32, s16, s32, s32, s32, s32, s32);
 void beginDisplayListBatch(void **);
 void finishDisplayListBatch(void **);
 s32 sins(u16);
 extern u32 gDisplayListHead;
-extern s32 wonderImageBuffer;
+extern s32 gWonderImageAllocation;
 
 /**
  * Renders the active wonder image effect. It derives the image's scale or opacity and position from
@@ -21,7 +21,7 @@ void func_8006AF70(void *effect) {
         var_s0 = (s32)((u32)*(u8 *)((s8 *)effect + 0xC) * var_s0) >> 8;
     }
     beginDisplayListBatch(&gDisplayListHead);
-    func_80057460(&gDisplayListHead, wonderImageBuffer, 0, *(s16 *)((s8 *)effect + 8), (s32)*(s16 *)((s8 *)effect + 0xA), 0xFF, 0xFF, 0xFF, var_s0);
+    drawTiledTextureImage(&gDisplayListHead, gWonderImageAllocation, 0, *(s16 *)((s8 *)effect + 8), (s32)*(s16 *)((s8 *)effect + 0xA), 0xFF, 0xFF, 0xFF, var_s0);
     finishDisplayListBatch(&gDisplayListHead);
 }
 

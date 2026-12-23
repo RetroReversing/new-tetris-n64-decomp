@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 s32 drawMenuText(s32 *, s32 *, u16, u16, s32 *, s32, s32, s32, s32);
 u8 getWonderRankFromRate(void *);
 s32 getWonderAssetLoadProgress(void *);
 s32 sprintf(s32 *, s32 *, s32);
 extern s32 gDisplayListHead;
-extern s32 D_8011FCF0;
+extern s32 wonderBackdropState;
 extern s32 D_80128FA0;
 typedef struct
 {
@@ -32,7 +32,7 @@ void func_800A1C98(void *menuState, f32 opacity)
   x = 0x38;
   if (((*((u8 *) (((char *) ((Rec_func_800A1C98_arg0 *) menuState)->m8) + 0xB))) & 0xF) == 9)
   {
-    sprintf(&lineText, "TOTAL WONDER LINES: %d", getWonderAssetLoadProgress(D_8011FCF0));
+    sprintf(&lineText, "TOTAL WONDER LINES: %d", getWonderAssetLoadProgress(wonderBackdropState));
     drawMenuText(&gDisplayListHead, &D_80128FA0, x, y, &lineText, 0xFF, 0xFF, 0xFF, (s32) (255.0f * opacity));
     y += 0xF;
     return;

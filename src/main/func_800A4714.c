@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,12 +18,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800A4714(void *arg0, void *arg1, s32 arg2) {
-    void *temp_v0;
+/**
+ * Copies a three component position into one target record on the object. The target index selects a
+ * 64 byte record in the object's target array.
+ */
+void func_800A4714(void *object, void *position, s32 targetIndex) {
+    void *target;
 
-    temp_v0 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 8), s32 *, 0x28) + (arg2 << 6);
-    M2C_FIELD(temp_v0, f32 *, 0x1C) = (f32) M2C_FIELD(arg1, f32 *, 0);
-    M2C_FIELD(temp_v0, f32 *, 0x20) = (f32) M2C_FIELD(arg1, f32 *, 4);
-    M2C_FIELD(temp_v0, f32 *, 0x24) = (f32) M2C_FIELD(arg1, f32 *, 8);
+    target = M2C_FIELD(M2C_FIELD(object, M2C_UNK **, 8), s32 *, 0x28) + (targetIndex << 6);
+    M2C_FIELD(target, f32 *, 0x1C) = (f32) M2C_FIELD(position, f32 *, 0);
+    M2C_FIELD(target, f32 *, 0x20) = (f32) M2C_FIELD(position, f32 *, 4);
+    M2C_FIELD(target, f32 *, 0x24) = (f32) M2C_FIELD(position, f32 *, 8);
 }
 

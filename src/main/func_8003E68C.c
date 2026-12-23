@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct { u8 x, y, z; } AiPos;
 typedef struct { u8 pad[0x78]; u8 bits; u8 rest[0xA28 - 0x79]; } AiPlayer;
-extern u8 D_800C55B0[];
+extern u8 gAiPiecePatternMasks[];
 typedef struct { AiPos e[200]; } AiBoard; extern AiBoard *gBoardCells;
 extern u8 *gCurrentFallingPiece;
 extern AiPlayer *gMultisquareTrailVertices;
@@ -13,138 +13,138 @@ s32 hasNoBlockedCellsInColumn();
 s32 findAiPlacementForPiece();
 s32 validatePiecePlacement();
 s32 initializePieceVisuals();
-s32 func_8003E68C(AiPos *arg0, u8 arg1, u8 arg2, u8 arg3, s16 *arg4, u8 arg5)
+/** Searches candidate AI placements and recursively checks whether each placement leaves a valid matching pattern. It updates the score for trail shapes and restores the active piece visuals before returning. */
+s32 func_8003E68C(AiPos *boardOrigin, u8 requiredPieceCount, u8 requiredColor, u8 requiredPattern, s16 *score, u8 difficulty)
 {
-  register u8 i;
-  register u8 saved;
-  register u8 shape;
-  register u8 x;
-  register u8 rot;
-  register u8 j;
-  register u8 *cell;
-  u8 sp58[4];
-  u8 sp57;
-  u8 sp56;
-  u8 sp55;
-  u8 sp54;
-  s8 sp44[16];
-  if (arg2 != 3)
+  register u8 index;
+  register u8 savedShape;
+  register u8 candidateShape;
+  register u8 column;
+  register u8 rotation;
+  register u8 rowOffset;
+  register u8 *boardCell;
+  u8 trailShapeMasks[4];
+  u8 placementRow;
+  u8 pieceCount;
+  u8 placementColor;
+  u8 piecePattern;
+  s8 piecePatternCells[16];
+  if (requiredColor != 3)
   {
     return 1;
   }
-  for (i = 0; i < 4; i++)
+  for (index = 0; index < 4; index++)
   {
-    sp58[i] = 1 << gMultisquareTrailVertices[i].bits;
+    trailShapeMasks[index] = 1 << gMultisquareTrailVertices[index].bits;
   }
-  saved = gCurrentFallingPiece[0x13];
-  for (shape = 0; shape < 7; shape++)
+  savedShape = gCurrentFallingPiece[0x13];
+  for (candidateShape = 0; candidateShape < 7; candidateShape++)
   {
-    for (i = 0; i < 5; i++)
+    for (index = 0; index < 5; index++)
     {
-      if (D_800C55B0[i] == (arg3 | shape))
+      if (gAiPiecePatternMasks[index] == (requiredPattern | candidateShape))
       {
         break;
       }
     }
-    if (i == 5)
+    if (index == 5)
     {
-      for (i = 0; i < 0x13; i++)
+      for (index = 0; index < 0x13; index++)
       {
-        if (D_800C55B0[i] & (arg3 | shape))
+        if (gAiPiecePatternMasks[index] & (requiredPattern | candidateShape))
         {
           break;
         }
       }
     }
-    if (i != 0x13)
+    if (index != 0x13)
     {
-      initializePieceVisuals(shape);
-      for (x = arg0->x; x < arg0->x + 4; x++)
+      initializePieceVisuals(candidateShape);
+      for (column = boardOrigin->x; column < boardOrigin->x + 4; column++)
       {
-        for (rot = 0; rot < 4; rot++)
+        for (rotation = 0; rotation < 4; rotation++)
         {
-          sp57 = arg0->y + 3;
-          while ((findAiPlacementForPiece(x, &sp57, rot, arg5) != 0) && (sp57 >= arg0->y))
+          placementRow = boardOrigin->y + 3;
+          while ((findAiPlacementForPiece(column, &placementRow, rotation, difficulty) != 0) && (placementRow >= boardOrigin->y))
           {
-            placePieceOnBoard(x, sp57, rot, 8);
-            if ((validatePiecePlacement(arg0->x, arg0->y, &sp56, &sp55, &sp54) != 0) && (sp56 == arg1) && (arg2 != sp55) && (arg3 != sp54))
+            placePieceOnBoard(column, placementRow, rotation, 8);
+            if ((validatePiecePlacement(boardOrigin->x, boardOrigin->y, &pieceCount, &placementColor, &piecePattern) != 0) && (pieceCount == requiredPieceCount) && (requiredColor != placementColor) && (requiredPattern != piecePattern))
             {
-              for (j = 0; j < 4; j++)
+              for (rowOffset = 0; rowOffset < 4; rowOffset++)
               {
-                for (i = 0; i < 4; i++)
+                for (index = 0; index < 4; index++)
                 {
-                  sp44[(i * 4) + j] = 0;
+                  piecePatternCells[(index * 4) + rowOffset] = 0;
                 }
               }
-              if (!(countConnectedBoardCells(sp44, arg0->x, arg0->y, arg0->x, arg0->y) % 4))
+              if (!(countConnectedBoardCells(piecePatternCells, boardOrigin->x, boardOrigin->y, boardOrigin->x, boardOrigin->y) % 4))
               {
-                for (j = 0; j < 4; j++)
+                for (rowOffset = 0; rowOffset < 4; rowOffset++)
                 {
-                  for (i = 0; i < 4; i++)
+                  for (index = 0; index < 4; index++)
                   {
-                    cell = (u8 *) &gBoardCells->e[(i + arg0->x) + (j + arg0->y) * 10];
-                    if (cell[0] == 7)
+                    boardCell = (u8 *) &gBoardCells->e[(index + boardOrigin->x) + (rowOffset + boardOrigin->y) * 10];
+                    if (boardCell[0] == 7)
                     {
-                      sp44[(i * 4) + j] = -1;
+                      piecePatternCells[(index * 4) + rowOffset] = -1;
                     }
                     else
                     {
-                      sp44[(i * 4) + j] = cell[1];
+                      piecePatternCells[(index * 4) + rowOffset] = boardCell[1];
                     }
                   }
                 }
-                if (sp56 == 0)
+                if (pieceCount == 0)
                 {
-                  for (i = 0; i < 5; i++)
+                  for (index = 0; index < 5; index++)
                   {
-                    if ((countMatchingPiecePatterns(sp44, 0, sp54, i) != 0) && (func_8003E68C(arg0, sp56, sp55, sp54, arg4, arg5) != 0))
+                    if ((countMatchingPiecePatterns(piecePatternCells, 0, piecePattern, index) != 0) && (func_8003E68C(boardOrigin, pieceCount, placementColor, piecePattern, score, difficulty) != 0))
                     {
-                      for (j = 0; j < 4; j++)
+                      for (rowOffset = 0; rowOffset < 4; rowOffset++)
                       {
-                        if (sp58[j] == shape)
+                        if (trailShapeMasks[rowOffset] == candidateShape)
                         {
-                          *arg4 += 0x14;
+                          *score += 0x14;
                           break;
                         }
                       }
-                      placePieceOnBoard(x, sp57, rot, 7);
-                      initializePieceVisuals(saved);
+                      placePieceOnBoard(column, placementRow, rotation, 7);
+                      initializePieceVisuals(savedShape);
                       return 1;
                     }
                   }
                 }
-                for (i = 0; i < 0x13; i++)
+                for (index = 0; index < 0x13; index++)
                 {
-                  if ((countMatchingPiecePatterns(sp44, 1, sp54, i) != 0) && (func_8003E68C(arg0, sp56, sp55, sp54, arg4, arg5) != 0))
+                  if ((countMatchingPiecePatterns(piecePatternCells, 1, piecePattern, index) != 0) && (func_8003E68C(boardOrigin, pieceCount, placementColor, piecePattern, score, difficulty) != 0))
                   {
-                    for (j = 0; j < 4; j++)
+                    for (rowOffset = 0; rowOffset < 4; rowOffset++)
                     {
-                      if (sp58[j] == shape)
+                      if (trailShapeMasks[rowOffset] == candidateShape)
                       {
-                        *arg4 += 0x14;
+                        *score += 0x14;
                         break;
                       }
                     }
-                    placePieceOnBoard(x, sp57, rot, 7);
-                    initializePieceVisuals(saved);
+                    placePieceOnBoard(column, placementRow, rotation, 7);
+                    initializePieceVisuals(savedShape);
                     return 1;
                   }
                 }
               }
             }
-            placePieceOnBoard(x, sp57, rot, 7);
-            if ((sp57 == 0) || (hasNoBlockedCellsInColumn(x, sp57) != 0))
+            placePieceOnBoard(column, placementRow, rotation, 7);
+            if ((placementRow == 0) || (hasNoBlockedCellsInColumn(column, placementRow) != 0))
             {
               break;
             }
-            sp57--;
+            placementRow--;
           }
         }
       }
     }
   }
-  *arg4 = 0;
-  initializePieceVisuals(saved);
+  *score = 0;
+  initializePieceVisuals(savedShape);
   return 0;
 }
-

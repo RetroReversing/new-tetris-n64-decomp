@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80075760(void *, u8); /* matched callee */
-void func_80075830(s32); /* matched callee */
+void setScrollerVideoMode(void *, u8); /* matched callee */
+void initializeScrollerVideoMode(s32); /* matched callee */
 M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK loadWonderImage(M2C_UNK *, s32, M2C_UNK);     /* extern */
 s32 getWonderImageLoadSize(M2C_UNK *, M2C_UNK);              /* extern */
-M2C_UNK func_80075700(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK initializeTextureScaleParameters(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK setSceneImageParameters(void *, s32, M2C_UNK, M2C_UNK); /* extern */
 s32 allocateScrollerAssetBuffer(s32);                             /* extern */
 extern M2C_UNK gWonderImageAsset;
@@ -33,11 +33,11 @@ extern M2C_UNK gWonderImageAsset;
  * configures the image display.
  */
 void func_80075EB0(u8 *scene) {
-    func_80075700(scene + 0x14, 8, 8, 1);
+    initializeTextureScaleParameters(scene + 0x14, 8, 8, 1);
     waitForAssetTransfers();
     M2C_FIELD(scene, s32 *, 0x64) = allocateScrollerAssetBuffer(getWonderImageLoadSize(&gWonderImageAsset, 6));
     loadWonderImage(&gWonderImageAsset, M2C_FIELD(scene, s32 *, 0x64), 6);
-    func_80075830((s32) scene);
-    func_80075760(scene, 2U);
+    initializeScrollerVideoMode((s32) scene);
+    setScrollerVideoMode(scene, 2U);
     setSceneImageParameters(scene, M2C_FIELD(scene, s32 *, 0x64), 0x80, 0x80);
 }

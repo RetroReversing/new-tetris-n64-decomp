@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,10 +20,14 @@ extern f32 m2c_fbits;
 
 extern u16 gPieceTypeDataPointers;
 
-u8 func_80066BE8(u8 arg0) {
-    void *temp_t7;
+/**
+ * Returns the byte-sized attribute at offset 0x1E in the selected piece type's data record. The piece
+ * type indexes a table of record pointers.
+ */
+u8 func_80066BE8(u8 pieceType) {
+    void *pieceData;
 
-    temp_t7 = *((s32 *)((s8 *)&gPieceTypeDataPointers + ((arg0) * 4)));
-    return (*(u8 *)((s8 *)temp_t7 + 0x1E));
+    pieceData = *((s32 *)((s8 *)&gPieceTypeDataPointers + ((pieceType) * 4)));
+    return (*(u8 *)((s8 *)pieceData + 0x1E));
 }
 

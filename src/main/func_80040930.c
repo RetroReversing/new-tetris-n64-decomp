@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 extern u8 D_800C5DD0[];
 extern u8 D_800C5DD4[];
@@ -8,131 +8,135 @@ void getPieceBounds(u8 *, u8 *, u8 *, u8 *);
 
 #define CELL(c, r) (*(u8 *)((u8 *)gBoardCells + (((c) + (r) * 0xA) * 3)))
 
-s16 func_80040930(u8 arg0, s8 arg1) {
-    register s8 var_s0;
-    register u8 var_s1;
-    register u8 var_s2;
-    register u8 var_s3;
-    register u8 var_s4;
-    register s16 var_s5;
-    u8 sp37;
-    u8 sp36;
-    u8 sp35;
-    u8 sp34;
+/**
+ * Scores an AI piece placement by inspecting occupied cells, complete rows, and blocked paths around
+ * the piece.
+ */
+s16 func_80040930(u8 isVersusMode, s8 scoringPlayer) {
+    register s8 row;
+    register u8 column;
+    register u8 scanRow;
+    register u8 hasOpenPath;
+    register u8 completeRows;
+    register s16 score;
+    u8 leftColumn;
+    u8 rightColumn;
+    u8 topRow;
+    u8 bottomRow;
     u8 sp[4];
 
-    var_s5 = 0;
-    getPieceBounds(&sp37, &sp36, &sp35, &sp34);
-    if ((s32) sp34 >= 4) {
-        sp35 = sp34 - 3;
+    score = 0;
+    getPieceBounds(&leftColumn, &rightColumn, &topRow, &bottomRow);
+    if ((s32) bottomRow >= 4) {
+        topRow = bottomRow - 3;
     } else {
-        sp35 = 0;
+        topRow = 0;
     }
-    if ((s32) sp35 >= 4) {
-        var_s2 = sp35 - 3;
+    if ((s32) topRow >= 4) {
+        scanRow = topRow - 3;
     } else {
-        var_s2 = 0;
+        scanRow = 0;
     }
-    if ((var_s2 + 3) == sp35) {
-        var_s1 = sp37;
-        if ((s32) sp36 >= (s32) var_s1) {
+    if ((scanRow + 3) == topRow) {
+        column = leftColumn;
+        if ((s32) rightColumn >= (s32) column) {
             do {
-                if (CELL(var_s1, var_s2) == 8) {
-                    var_s5 -= 4;
+                if (CELL(column, scanRow) == 8) {
+                    score -= 4;
                 }
-                var_s1++;
-            } while ((s32) sp36 >= (s32) var_s1);
+                column++;
+            } while ((s32) rightColumn >= (s32) column);
         }
-        var_s2++;
+        scanRow++;
     }
-    var_s0 = var_s2;
-    if (var_s0 < (s32) sp35) {
+    row = scanRow;
+    if (row < (s32) topRow) {
         do {
-            var_s1 = sp37;
-            if ((s32) sp36 >= (s32) var_s1) {
+            column = leftColumn;
+            if ((s32) rightColumn >= (s32) column) {
                 do {
-                    if (CELL(var_s1, var_s0) == 8) {
-                        var_s5 -= 1;
+                    if (CELL(column, row) == 8) {
+                        score -= 1;
                     }
-                    var_s1++;
-                } while ((s32) sp36 >= (s32) var_s1);
+                    column++;
+                } while ((s32) rightColumn >= (s32) column);
             }
-            var_s0 += 1;
-        } while (var_s0 < (s32) sp35);
+            row += 1;
+        } while (row < (s32) topRow);
     }
-    var_s0 = (s8) sp35;
-    var_s3 = 1;
-    var_s4 = 0;
-    if ((s32) sp34 >= var_s0) {
+    row = (s8) topRow;
+    hasOpenPath = 1;
+    completeRows = 0;
+    if ((s32) bottomRow >= row) {
         do {
-            var_s1 = 0;
-            sp[var_s0 - sp35] = 1;
-            if (var_s1 < 0xA) {
+            column = 0;
+            sp[row - topRow] = 1;
+            if (column < 0xA) {
 loop_20:
-                if (CELL(var_s1, var_s0) == 7) {
-                    sp[var_s0 - sp35] = 0;
+                if (CELL(column, row) == 7) {
+                    sp[row - topRow] = 0;
                 } else {
-                    var_s1++;
-                    if (var_s1 < 0xA) {
+                    column++;
+                    if (column < 0xA) {
                         goto loop_20;
                     }
                 }
             }
-            if (sp[var_s0 - sp35] != 0) {
-                var_s4++;
+            if (sp[row - topRow] != 0) {
+                completeRows++;
             }
-            var_s1 = sp37;
-            if ((s32) sp36 >= (s32) var_s1) {
+            column = leftColumn;
+            if ((s32) rightColumn >= (s32) column) {
                 do {
-                    if (CELL(var_s1, var_s0) == 8) {
-                        var_s5 += D_800C5DD0[var_s0 - sp35] + D_800C5DDC[var_s0];
-                        if (arg0 != 0) {
-                            var_s5 += D_800C5DDC[var_s0];
+                    if (CELL(column, row) == 8) {
+                        score += D_800C5DD0[row - topRow] + D_800C5DDC[row];
+                        if (isVersusMode != 0) {
+                            score += D_800C5DDC[row];
                         }
-                        if (sp[var_s0 - sp35] == 0) {
-                            var_s2 = var_s0 + 1;
-                            if ((s32) sp34 >= var_s2) {
+                        if (sp[row - topRow] == 0) {
+                            scanRow = row + 1;
+                            if ((s32) bottomRow >= scanRow) {
                                 do {
-                                    if (CELL(var_s1, var_s2) == 7) {
-                                        var_s5 -= D_800C5DD0[var_s2 - sp35];
-                                        if (var_s1 == arg1) {
-                                            var_s5 -= D_800C5DD0[var_s2 - sp35];
+                                    if (CELL(column, scanRow) == 7) {
+                                        score -= D_800C5DD0[scanRow - topRow];
+                                        if (column == scoringPlayer) {
+                                            score -= D_800C5DD0[scanRow - topRow];
                                         }
-                                        var_s3 = 0;
+                                        hasOpenPath = 0;
                                     }
-                                    var_s2++;
-                                } while ((s32) sp34 >= var_s2);
+                                    scanRow++;
+                                } while ((s32) bottomRow >= scanRow);
                             }
                         }
                     }
-                    var_s1++;
-                } while ((s32) sp36 >= (s32) var_s1);
+                    column++;
+                } while ((s32) rightColumn >= (s32) column);
             }
-            var_s0 += 1;
-        } while ((s32) sp34 >= var_s0);
+            row += 1;
+        } while ((s32) bottomRow >= row);
     }
-    var_s5 += (s8) D_800C5DD4[var_s4];
-    if (arg0 != 0) {
-        var_s5 += var_s4 * 0x10;
+    score += (s8) D_800C5DD4[completeRows];
+    if (isVersusMode != 0) {
+        score += completeRows * 0x10;
     }
-    var_s1 = sp37;
-    if ((s32) sp36 >= (s32) var_s1) {
+    column = leftColumn;
+    if ((s32) rightColumn >= (s32) column) {
         do {
-            var_s0 = (s8) sp35;
-            if ((s32) sp34 >= var_s0) {
+            row = (s8) topRow;
+            if ((s32) bottomRow >= row) {
 loop_42:
-                if ((sp[var_s0 - sp35] == 0) && (CELL(var_s1, var_s0) == 8)) {
-                    var_s2 = sp34 + 1;
-                    if (var_s2 < 0x14) {
+                if ((sp[row - topRow] == 0) && (CELL(column, row) == 8)) {
+                    scanRow = bottomRow + 1;
+                    if (scanRow < 0x14) {
 loop_45:
-                        if (CELL(var_s1, var_s2) == 7) {
-                            var_s5 -= 0xC;
-                            if (var_s1 == arg1) {
-                                var_s5 -= 0xC;
+                        if (CELL(column, scanRow) == 7) {
+                            score -= 0xC;
+                            if (column == scoringPlayer) {
+                                score -= 0xC;
                             }
-                            var_s2++;
-                            var_s3 = 0;
-                            if (var_s2 >= 0x14) {
+                            scanRow++;
+                            hasOpenPath = 0;
+                            if (scanRow >= 0x14) {
 
                             } else {
                                 goto loop_45;
@@ -140,18 +144,18 @@ loop_45:
                         }
                     }
                 } else {
-                    var_s0 += 1;
-                    if ((s32) sp34 >= var_s0) {
+                    row += 1;
+                    if ((s32) bottomRow >= row) {
                         goto loop_42;
                     }
                 }
             }
-            var_s1++;
-        } while ((s32) sp36 >= (s32) var_s1);
+            column++;
+        } while ((s32) rightColumn >= (s32) column);
     }
-    if (var_s3 != 0) {
-        var_s5 += 0x10;
+    if (hasOpenPath != 0) {
+        score += 0x10;
     }
-    return var_s5;
+    return score;
 }
 

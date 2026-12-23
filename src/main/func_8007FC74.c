@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80057460(s32, s32, M2C_UNK, s16, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK drawTiledTextureImage(s32, s32, M2C_UNK, s16, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK beginDisplayListBatch(s32);                         /* extern */
 M2C_UNK finishDisplayListBatch(s32);                         /* extern */
 
@@ -29,7 +29,7 @@ M2C_UNK finishDisplayListBatch(s32);                         /* extern */
 void func_8007FC74(void *sprite, s32 displayList) {
     if ((M2C_FIELD(sprite, s32 *, 8) != 0) && (M2C_FIELD(sprite, s32 *, 0) != 0)) {
         beginDisplayListBatch(displayList);
-        func_80057460(displayList, M2C_FIELD(sprite, s32 *, 0), 0, M2C_FIELD(sprite, s16 *, 4), (s32) M2C_FIELD(sprite, s16 *, 6), 0xFF, 0xFF, 0xFF, (s32) M2C_FIELD(sprite, s32 *, 8) >> 8);
+        drawTiledTextureImage(displayList, M2C_FIELD(sprite, s32 *, 0), 0, M2C_FIELD(sprite, s16 *, 4), (s32) M2C_FIELD(sprite, s16 *, 6), 0xFF, 0xFF, 0xFF, (s32) M2C_FIELD(sprite, s32 *, 8) >> 8);
         finishDisplayListBatch(displayList);
     }
 }

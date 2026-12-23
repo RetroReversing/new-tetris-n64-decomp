@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,9 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800A3EA0(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
-    M2C_FIELD(arg0, f32 *, 0x7C) = arg1;
-    M2C_FIELD(arg0, f32 *, 0x80) = arg2;
-    M2C_FIELD(arg0, f32 *, 0x84) = arg3;
+/**
+ * Stores the three-dimensional position used to draw a text object's shadow.
+ */
+void func_800A3EA0(void *textObject, f32 x, f32 y, f32 z) {
+    M2C_FIELD(textObject, f32 *, 0x7C) = x;
+    M2C_FIELD(textObject, f32 *, 0x80) = y;
+    M2C_FIELD(textObject, f32 *, 0x84) = z;
 }
 

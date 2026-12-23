@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 typedef struct {
@@ -12,7 +12,7 @@ typedef struct {
     f32 m8;
 } Rec_func_800AFF04_arg1;
 
-f32 func_800AFF04(void *arg0, void *arg1) {
-    return ((((Rec_func_800AFF04_arg0 *) arg0)->m0) * (((Rec_func_800AFF04_arg1 *) arg1)->m0)) + ((((Rec_func_800AFF04_arg0 *) arg0)->m4) * (((Rec_func_800AFF04_arg1 *) arg1)->m4)) + ((((Rec_func_800AFF04_arg0 *) arg0)->m8) * (((Rec_func_800AFF04_arg1 *) arg1)->m8));
+/** Returns the dot product of two 3D vectors. Used by normalization, reflection, and projection helpers. */
+f32 func_800AFF04(void *leftVector, void *rightVector) {
+    return ((((Rec_func_800AFF04_arg0 *) leftVector)->m0) * (((Rec_func_800AFF04_arg1 *) rightVector)->m0)) + ((((Rec_func_800AFF04_arg0 *) leftVector)->m4) * (((Rec_func_800AFF04_arg1 *) rightVector)->m4)) + ((((Rec_func_800AFF04_arg0 *) leftVector)->m8) * (((Rec_func_800AFF04_arg1 *) rightVector)->m8));
 }
-

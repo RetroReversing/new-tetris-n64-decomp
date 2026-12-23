@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,12 +18,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800A6974(void *arg0, s32 arg1) {
-    void *temp_v0;
+/**
+ * Stores a value in the active menu entry when the entry pointer is non-null. Used to update menu
+ * state.
+ */
+void func_800A6974(void *menu, s32 value) {
+    void *activeEntry;
 
-    temp_v0 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 8), M2C_UNK **, 0x34);
-    if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, s32 *, 0x28) = arg1;
+    activeEntry = M2C_FIELD(M2C_FIELD(menu, M2C_UNK **, 8), M2C_UNK **, 0x34);
+    if (activeEntry != NULL) {
+        M2C_FIELD(activeEntry, s32 *, 0x28) = value;
     }
 }
 

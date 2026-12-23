@@ -18,11 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80075700(void *arg0, u32 arg1, u32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, u32 *, 0xC) = arg1;
-    M2C_FIELD(arg0, u32 *, 0x10) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x14) = arg3;
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) ((0x10000U / arg1) << 0x10);
-    M2C_FIELD(arg0, s32 *, 0x20) = (s32) ((0x10000U / arg2) << 0x10);
-    M2C_FIELD(arg0, s32 *, 0x18) = (s32) (arg1 * arg2);
+/** Stores dimensions, area, and reciprocal scales in a texture render descriptor. */
+void func_80075700(void *renderDescriptor, u32 textureWidth, u32 textureHeight, s32 format) {
+    M2C_FIELD(renderDescriptor, u32 *, 0xC) = textureWidth;
+    M2C_FIELD(renderDescriptor, u32 *, 0x10) = textureHeight;
+    M2C_FIELD(renderDescriptor, s32 *, 0x14) = format;
+    M2C_FIELD(renderDescriptor, s32 *, 0x1C) = (s32) ((0x10000U / textureWidth) << 0x10);
+    M2C_FIELD(renderDescriptor, s32 *, 0x20) = (s32) ((0x10000U / textureHeight) << 0x10);
+    M2C_FIELD(renderDescriptor, s32 *, 0x18) = (s32) (textureWidth * textureHeight);
 }

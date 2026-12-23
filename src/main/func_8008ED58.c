@@ -20,10 +20,14 @@ extern f32 m2c_fbits;
 
 extern void *alGlobals;
 
-void func_8008ED58(s32 *arg0) {
-    void *sp4;
+/**
+ * Replaces the audio list node stored at offset 0x2C of alGlobals. It first saves the previous node
+ * through the supplied slot.
+ */
+void func_8008ED58(s32 *nodeSlot) {
+    void *audioGlobals;
 
-    sp4 = alGlobals;
-    *arg0 = M2C_FIELD(alGlobals, s32 *, 0x2C);
-    M2C_FIELD(sp4, s32 **, 0x2C) = arg0;
+    audioGlobals = alGlobals;
+    *nodeSlot = M2C_FIELD(alGlobals, s32 *, 0x2C);
+    M2C_FIELD(audioGlobals, s32 **, 0x2C) = nodeSlot;
 }

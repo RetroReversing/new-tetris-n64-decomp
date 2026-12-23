@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-void func_8006E8F8(s32, s32, s32);
+void initializeBoardPieceCellAnimationSecondary(s32, s32, s32);
 void reportGameError(u8 *, void *);
 extern s32 boardColumnCellPointers;
 
@@ -28,8 +28,8 @@ void func_8006E0E8(s32 sourceX, s32 sourceY, s32 destinationX, s32 destinationY)
     pieceAddress = ((s32 *)boardColumnCellPointers + (sourceX + (sourceY * 0xA)))[1];
     sourceCell++;
     destinationCell++;
-    func_8006E8F8(pieceAddress + 8, sourceX, sourceY);
+    initializeBoardPieceCellAnimationSecondary(pieceAddress + 8, sourceX, sourceY);
     pieceAddress = ((s32 *)boardColumnCellPointers + (destinationX + (destinationY * 0xA)))[1];
-    func_8006E8F8(pieceAddress + 8, destinationX, destinationY);
+    initializeBoardPieceCellAnimationSecondary(pieceAddress + 8, destinationX, destinationY);
 }
 

@@ -19,16 +19,20 @@ extern f32 m2c_fbits;
 #endif
 
 s32 debugPrint(s32 *);                   /* extern */
-extern s32 D_800D3910;
-extern s32 D_800DF630;
+extern s32 audioWrapCounter;
+extern s32 audioWrapMessage;
 extern s32 audioHeap;
 extern s32 audioHeapEnd;
 
+/**
+ * Advances the audio wrap counter, prints the wrap message when it rolls over, and resets the active
+ * audio heap to its end pointer.
+ */
 void func_80085D04(void) {
 
-    D_800D3910 = (D_800D3910 + 1);
-    if (D_800D3910 == 0) {
-        debugPrint(&D_800DF630);
+    audioWrapCounter = (audioWrapCounter + 1);
+    if (audioWrapCounter == 0) {
+        debugPrint(&audioWrapMessage);
     }
     audioHeap = audioHeapEnd;
 }

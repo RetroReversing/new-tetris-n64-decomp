@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 extern void waitForAssetTransfers(void);
 extern void loadWonderImage(void *, s32, s32);
@@ -6,7 +6,7 @@ extern s32 getWonderImageLoadSize(void *, s32);
 extern s32 allocateScrollerAssetBuffer(s32);
 extern void reportGameError(char *, char *);
 extern s32 gWonderImageAsset;
-extern s32 wonderImageBuffer;
+extern s32 gWonderImageAllocation;
 extern char D_800DD72C[];
 extern char D_800DD754[];
 
@@ -18,17 +18,17 @@ void func_8006B248(u8 playerCount) {
     waitForAssetTransfers();
     switch (playerCount) {
     case 1:
-        wonderImageBuffer = allocateScrollerAssetBuffer(getWonderImageLoadSize(&gWonderImageAsset, 0x7F));
-        loadWonderImage(&gWonderImageAsset, wonderImageBuffer, 0x7F);
+        gWonderImageAllocation = allocateScrollerAssetBuffer(getWonderImageLoadSize(&gWonderImageAsset, 0x7F));
+        loadWonderImage(&gWonderImageAsset, gWonderImageAllocation, 0x7F);
         break;
     case 2:
-        wonderImageBuffer = allocateScrollerAssetBuffer(getWonderImageLoadSize(&gWonderImageAsset, 0x80));
-        loadWonderImage(&gWonderImageAsset, wonderImageBuffer, 0x80);
+        gWonderImageAllocation = allocateScrollerAssetBuffer(getWonderImageLoadSize(&gWonderImageAsset, 0x80));
+        loadWonderImage(&gWonderImageAsset, gWonderImageAllocation, 0x80);
         break;
     case 3:
     case 4:
-        wonderImageBuffer = allocateScrollerAssetBuffer(getWonderImageLoadSize(&gWonderImageAsset, 0x81));
-        loadWonderImage(&gWonderImageAsset, wonderImageBuffer, 0x81);
+        gWonderImageAllocation = allocateScrollerAssetBuffer(getWonderImageLoadSize(&gWonderImageAsset, 0x81));
+        loadWonderImage(&gWonderImageAsset, gWonderImageAllocation, 0x81);
         break;
     default:
         reportGameError(D_800DD72C, D_800DD754);

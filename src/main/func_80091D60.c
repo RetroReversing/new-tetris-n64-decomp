@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct { u8 *text; s32 mode; s32 x; s32 y; s32 r; s32 g; s32 b; s32 a; u8 font; u8 pad21[3]; u16 flags; u16 pad26; s32 (*func)(void *, f32); s32 back; void *data; s32 pad34; } MenuItem;
 typedef struct { u8 pad0[9]; u8 id; u8 slot; u8 padB[0xB9]; s32 lines; u8 padC8[0xC]; u8 kind; } MenuSave;
@@ -9,9 +9,9 @@ typedef struct { u8 pad0[0x84]; s32 pressed; u8 pad88[0x8]; } MenuPad;
 typedef struct { u8 pad0[0x24]; s32 pressed; MenuPad rest; } MenuPads;
 typedef struct { s32 mask; u8 saves[0x20][0x78]; s32 lines; s32 score; u8 padF0C[0x9E0]; u32 last; s32 keep; } MenuPakData;
 typedef struct { s32 size; s32 game; s16 company; u8 ext[4]; u8 name[0x10]; } MenuPakFile;
-s32 func_8003B5D0();
-s32 func_8003B654();
-s32 func_8003B684();
+s32 initializeControllerMessageQueues();
+s32 getControllerInputByte();
+s32 runControllerIoRequest();
 s32 submitNameEntryCommand();
 s32 sendMessageAndWait();
 s32 initializeGraphicsTask();
@@ -22,21 +22,21 @@ s32 sendControllerResetAndWait();
 s32 initializeControllerTask();
 void updateSaveRecordRanks();
 s32 updatePlayerRank();
-void func_80057460();
+void drawTiledTextureImage();
 void drawMenuText();
 s32 drawGlyphStrip();
 s32 getMenuTextWidth();
 MenuNode *releaseMenuTextBlocks();
-void func_800798F0();
+void loadWonderViewerBackdropAssets();
 s32 insertWonderObjectOrActivateExisting();
 void updateNameEntry();
-s32 func_8007A5D4();
-void func_8007A62C();
-void func_8007A648();
-u32 func_8007A660();
+s32 findFirstClearBit();
+void clearPlayerNameEntryFlag();
+void setNameCharacterFlag();
+u32 countSetBits();
 void initializePieceRenderState();
 MenuNode *createWonderSceneObject();
-s32 func_8007AADC();
+s32 recordEntryMatchesValues();
 MenuNode *releaseAllocationBlock();
 void writeSaveRecord();
 void func_8007B420();
@@ -44,7 +44,7 @@ void generatePlayerProfile();
 void initializeOrRestoreSaveRecord();
 void updateWonderBackdropDisplay();
 void *allocateScrollerAssetBuffer();
-void releaseHeapBlock();
+void freeHeapBlock();
 void playPieceMoveSound();
 s32 selectNextMenuEntry();
 s32 updateMenuEntrySelection();
@@ -64,8 +64,8 @@ extern u8 D_800D2DA3;
 extern MenuNode D_800D2DC8;
 extern s32 wonderPauseMenuSoundBank;
 extern u8 D_800D3CF0;
-extern s32 D_800D3D00[];
-extern s32 D_800D3D10[];
+extern s32 controllerInputState[];
+extern s32 controllerInputPreviousState[];
 extern u8 *D_800D3D48[];
 extern u8 D_800D3D88;
 extern u8 D_800D3D94;
@@ -89,7 +89,7 @@ extern s32 D_800D3E14;
 extern s32 D_800D3E18;
 extern s32 D_800D3E1C;
 extern s32 D_800D3E20;
-extern MenuItem D_800D42B4[];
+extern MenuItem controllerDeviceState[];
 extern MenuItem D_800D5850;
 extern MenuNode *D_800D5B30;
 extern u8 D_800D5B87;
@@ -103,14 +103,18 @@ extern s8 D_800E1F50;
 extern s32 gDisplayListHead;
 extern s32 D_8010DE40;
 extern s8 D_8011EEF8;
-extern MenuPads wonderPauseMenuTextBuffer[];
-extern MenuPakData *D_8011FCF0;
+extern MenuPads aiPlacementTextBuffers[];
+extern MenuPakData *wonderBackdropState;
 extern s32 pieceAudioState;
 extern s32 D_80128F28;
 extern s32 D_80128FA0;
 extern char *D_80129018;
 extern void *D_80129028;
 
+/**
+ * Updates Wonder Viewer player entries, including controller input, save creation and deletion, and
+ * status prompts. It draws the active prompt and updates the linked player records and menu state.
+ */
 void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
     register MenuItem *items;
     MenuPad *pad;
@@ -119,21 +123,21 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
     s32 i;
 
     items = state->items;
-    pad = (MenuPad *) ((u8 *) wonderPauseMenuTextBuffer + (name->color * 0xB8 + 0x28));
+    pad = (MenuPad *) ((u8 *) aiPlacementTextBuffers + (name->color * 0xB8 + 0x28));
     if (name->delay == 2) {
         if (name->mode == 0xFE) {
             if (arg2 == 0) {
                 name->node = releaseMenuTextBlocks(name->node);
                 if (name->state != 0xFB) {
                     for (i = 0; i < 0x20; i++) {
-                        if (D_8011FCF0->mask & (1 << i)) {
+                        if (wonderBackdropState->mask & (1 << i)) {
                             entry = allocateScrollerAssetBuffer(0x18);
                             save = allocateScrollerAssetBuffer(0xD8);
-                            generatePlayerProfile(save, D_8011FCF0->saves, i * 0x78);
+                            generatePlayerProfile(save, wonderBackdropState->saves, i * 0x78);
                             initializePieceRenderState(save, entry, 0xD);
                             if (insertWonderObjectOrActivateExisting(name->node, entry)) {
-                                releaseHeapBlock(entry);
-                                releaseHeapBlock(save);
+                                freeHeapBlock(entry);
+                                freeHeapBlock(save);
                             } else {
                                 func_8007B420(save);
                             }
@@ -141,8 +145,8 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     }
                 }
             }
-            func_8003B5D0(&D_8010DE40);
-            name->pak = func_8003B654(&D_8010DE40, name->color);
+            initializeControllerMessageQueues(&D_8010DE40);
+            name->pak = getControllerInputByte(&D_8010DE40, name->color);
             D_800D2DA3 = 0xF;
             D_800D2D8B = 0xE;
             name->color = 0;
@@ -153,24 +157,24 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
             case 0xFE:
             case 0xFF:
                 if (&D_800D5D48 == items) {
-                    if (func_8003B684(&D_8010DE40, 0) == 0) {
+                    if (runControllerIoRequest(&D_8010DE40, 0) == 0) {
                         name->check = 1;
                     }
-                    if (func_8003B684(&D_8010DE40, 1) == 0) {
+                    if (runControllerIoRequest(&D_8010DE40, 1) == 0) {
                         D_800D5B87 = 1;
                     }
-                    if (func_8003B684(&D_8010DE40, 2) == 0) {
+                    if (runControllerIoRequest(&D_8010DE40, 2) == 0) {
                         D_800D5BEB = 1;
                     }
-                    if (func_8003B684(&D_8010DE40, 3) == 0) {
+                    if (runControllerIoRequest(&D_8010DE40, 3) == 0) {
                         D_800D5C4F = 1;
                     }
-                } else if (func_8003B684(&D_8010DE40, 0) == 0) {
+                } else if (runControllerIoRequest(&D_8010DE40, 0) == 0) {
                     name->check = 1;
                 }
                 break;
             case 0xFC:
-                if (func_8003B684(&D_8010DE40, 0) == 0) {
+                if (runControllerIoRequest(&D_8010DE40, 0) == 0) {
                     name->check = 1;
                 }
                 name->color = 0;
@@ -185,7 +189,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
             D_800D3DD8 = 1;
         }
         if (name->check == 1 && D_800D3DD8 == 1) {
-            if (func_8003B654(&D_8010DE40, name->color) & 1) {
+            if (getControllerInputByte(&D_8010DE40, name->color) & 1) {
                 s32 status;
                 MenuPakFile file;
                 MenuNode *found;
@@ -201,7 +205,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                 file.company = 0x3031;
                 sprintf(file.name, "%c%c%c%c%c%c%c%c%c", 0x27, 0x1E, 0x30, 0x2D, 0x1E, 0x2D, 0x2B, 0x22, 0x2C);
                 file.ext[0] = D_800D3DEC + D_800D3DE8;
-                func_8003B684(&D_8010DE40, name->color);
+                runControllerIoRequest(&D_8010DE40, name->color);
                 for (D_800D3DE8 = 0; D_800D3DE8 < 0x10; D_800D3DE8++) {
                     D_800D3DF0 = 0;
                     file.ext[0] = D_800D3DEC + D_800D3DE8;
@@ -213,9 +217,9 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         status = submitNameEntryCommand(&D_8010DE40, number, 0x80, 0, buf, name->color);
                         if (((status >> 4) & 0xF) || (buf[6] == 0 && buf[7] == 0)) {
                             status = initializeAudioTask(&D_8010DE40, &file, name->color);
-                            releaseHeapBlock(found);
-                            releaseHeapBlock(data);
-                            releaseHeapBlock(buf);
+                            freeHeapBlock(found);
+                            freeHeapBlock(data);
+                            freeHeapBlock(buf);
                             D_800D3DF0 = 1;
                         }
                         if (D_800D3DF0 == 0) {
@@ -225,17 +229,17 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                             initializePieceRenderState(data, found, (name->color << 4) | 0xC);
                             data->kind = (name->color << 4) | 0xC;
                             if (insertWonderObjectOrActivateExisting(name->node, found)) {
-                                releaseHeapBlock(found);
-                                releaseHeapBlock(data);
+                                freeHeapBlock(found);
+                                freeHeapBlock(data);
                             }
-                            releaseHeapBlock(buf);
+                            freeHeapBlock(buf);
                         }
                     }
                 }
             }
-            func_8003B5D0(&D_8010DE40);
+            initializeControllerMessageQueues(&D_8010DE40);
             name->check = 0;
-            name->pak = func_8003B654(&D_8010DE40, name->color);
+            name->pak = getControllerInputByte(&D_8010DE40, name->color);
             if (name->state == 0xFC) {
                 name->color = 0xFF;
             }
@@ -270,12 +274,12 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     made->id = j + 1;
                     made->save = 0;
                     if (insertWonderObjectOrActivateExisting(name->node, made)) {
-                        releaseHeapBlock(made);
+                        freeHeapBlock(made);
                     }
                 }
                 name->mode = 0;
                 name->node = &D_800D2DC8;
-                for (j = 0; j < D_8011FCF0->last; j++) {
+                for (j = 0; j < wonderBackdropState->last; j++) {
                     name->node = name->node->prev;
                 }
             } else if (name->mode == 0xF6) {
@@ -287,7 +291,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                 ty = y;
                 tx = x;
-                func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                drawTiledTextureImage(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
                 drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "WARNING THERE ARE NOT", 0xFF, 0xFF, 0xFF, 0xFF);
                 ty += 0xF;
                 drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "ENOUGH NOTES OR PAGES", 0xFF, 0xFF, 0xFF, 0xFF);
@@ -301,13 +305,13 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                 drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
                 tx += getMenuTextWidth(&D_80128F28, "A ");
                 drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
-                if (wonderPauseMenuTextBuffer[arg2].pressed & 0x8000) {
+                if (aiPlacementTextBuffers[arg2].pressed & 0x8000) {
                     name->cursor = 0;
                     name->node = releaseMenuTextBlocks(name->node);
                     name->mode = 0xF6;
-                    D_800D42B4[8].flags = 8;
-                    D_800D3D10[0] = D_800D3D00[0];
-                    D_800D3D00[0] = 5;
+                    controllerDeviceState[8].flags = 8;
+                    controllerInputPreviousState[0] = controllerInputState[0];
+                    controllerInputState[0] = 5;
                     name->state = 0xF8;
                 }
             } else if (name->mode == 0xF3) {
@@ -316,7 +320,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                 ty = y;
                 tx = x;
-                func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 9, 0xFF, 0xFF, 0xFF, 0xFF);
+                drawTiledTextureImage(&gDisplayListHead, D_80129028, 0, x - 10, y - 9, 0xFF, 0xFF, 0xFF, 0xFF);
                 drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "THERE IS NOT ENOUGH", 0xFF, 0xFF, 0xFF, 0xFF);
                 ty += 0xF;
                 drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "SPACE REMAINING ON THE", 0xFF, 0xFF, 0xFF, 0xFF);
@@ -330,7 +334,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                 drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
                 tx += getMenuTextWidth(&D_80128F28, "A ");
                 drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
-                if (wonderPauseMenuTextBuffer[arg2].pressed & 0x8000) {
+                if (aiPlacementTextBuffers[arg2].pressed & 0x8000) {
                     name->active = 0;
                     name->mode = 0;
                     D_800D3DD4 = 0;
@@ -345,7 +349,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     ty = y;
                     tx = x;
                     old = name->node;
-                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawTiledTextureImage(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "ARE YOU SURE YOU WANT TO", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "DELETE THIS PLAYER?", 0xFF, 0xFF, 0xFF, 0xFF);
@@ -357,19 +361,19 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "B ", 0x70, 0xC3, 0x74, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "B ");
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "CANCEL ", 0xFF, 0xFF, 0, 0xFF);
-                    if (wonderPauseMenuTextBuffer[arg2].pressed & 0x8000) {
+                    if (aiPlacementTextBuffers[arg2].pressed & 0x8000) {
                         D_800D3DF4 = 0;
                         switch (old->kind & 0xF) {
                         case 0xD:
                             for (j = 0; j < 0x20; j++) {
-                                if (func_8007AADC(D_8011FCF0->saves[j], name->node->id, name->node->slot)) {
-                                    func_8007A62C(D_8011FCF0, j);
-                                    bzero(D_8011FCF0->saves[j], 0x78);
+                                if (recordEntryMatchesValues(wonderBackdropState->saves[j], name->node->id, name->node->slot)) {
+                                    clearPlayerNameEntryFlag(wonderBackdropState, j);
+                                    bzero(wonderBackdropState->saves[j], 0x78);
                                     name->node = releaseAllocationBlock(name->node);
                                     break;
                                 }
                             }
-                            updateWonderBackdropDisplay(D_8011FCF0);
+                            updateWonderBackdropDisplay(wonderBackdropState);
                             name->mode = 0xF1;
                             return;
                         case 0xC: {
@@ -390,10 +394,10 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                 sprintf(file.name, "%c%c%c%c%c%c%c%c%c", 0x27, 0x1E, 0x30, 0x2D, 0x1E, 0x2D, 0x2B, 0x22, 0x2C);
                                 file.ext[0] = base;
                                 buf = allocateScrollerAssetBuffer(0x80);
-                                status = func_8003B684(&D_8010DE40, name->color);
+                                status = runControllerIoRequest(&D_8010DE40, name->color);
                                 if ((status >> 4) & 0xF) {
                                     name->mode = 0xFA;
-                                    releaseHeapBlock(buf);
+                                    freeHeapBlock(buf);
                                     return;
                                 }
                                 for (m = 0; m < 0x10; m++) {
@@ -402,11 +406,11 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                     if (((status >> 4) & 0xF) == 0) {
                                         number = status;
                                         status = submitNameEntryCommand(&D_8010DE40, number, 0x20, 0, buf, name->color);
-                                        if (func_8007AADC(buf, name->node->save->id, name->node->save->slot)) {
+                                        if (recordEntryMatchesValues(buf, name->node->save->id, name->node->save->slot)) {
                                             status = initializeAudioTask(&D_8010DE40, &file, name->color);
                                             if ((status >> 4) & 0xF) {
                                                 name->mode = 0xFA;
-                                                releaseHeapBlock(buf);
+                                                freeHeapBlock(buf);
                                                 return;
                                             }
                                             name->node = releaseAllocationBlock(name->node);
@@ -414,23 +418,23 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                         }
                                     }
                                 }
-                                releaseHeapBlock(buf);
+                                freeHeapBlock(buf);
                                 name->mode = 0xF1;
                                 return;
                             }
                         }
                     }
-                    if (wonderPauseMenuTextBuffer[arg2].pressed & 0x4000) {
-                        D_800D3D00[name->color] = 5;
-                        D_800D3D10[name->color] = 7;
+                    if (aiPlacementTextBuffers[arg2].pressed & 0x4000) {
+                        controllerInputState[name->color] = 5;
+                        controllerInputPreviousState[name->color] = 7;
                         name->node = releaseMenuTextBlocks(name->node);
                         name->color = 0xFF;
                         name->mode = 0xF6;
                         name->cursor = 0;
                         D_800D3DF4 = 0;
-                        D_800D3D10[0] = D_800D3D00[0];
-                        D_800D3D00[0] = 7;
-                        D_800D42B4[8].flags = 8;
+                        controllerInputPreviousState[0] = controllerInputState[0];
+                        controllerInputState[0] = 7;
+                        controllerDeviceState[8].flags = 8;
                         name->state = 0xF8;
                         D_800D3DF4 = 0;
                     }
@@ -441,7 +445,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                     ty = y + 0xA;
                     tx = x;
-                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawTiledTextureImage(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "DELETE SUCCESSFUL", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0x14;
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
@@ -449,7 +453,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "A ");
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
-                    if (wonderPauseMenuTextBuffer[arg2].pressed & 0x8000) {
+                    if (aiPlacementTextBuffers[arg2].pressed & 0x8000) {
                         D_800D3DF8 = 0;
                         playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 4);
                         name->node = releaseMenuTextBlocks(name->node);
@@ -457,9 +461,9 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         name->state = 0xF8;
                         name->color = 0xFF;
                         name->cursor = 0;
-                        D_800D3D10[0] = D_800D3D00[0];
-                        D_800D3D00[0] = 7;
-                        D_800D42B4[8].flags = 8;
+                        controllerInputPreviousState[0] = controllerInputState[0];
+                        controllerInputState[0] = 7;
+                        controllerDeviceState[8].flags = 8;
                         return;
                     }
                 }
@@ -469,7 +473,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                     ty = y + 0xA;
                     tx = x;
-                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawTiledTextureImage(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "TRANSFER TO CONTROLLER", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "PAK SUCCESSFUL", 0xFF, 0xFF, 0xFF, 0xFF);
@@ -479,16 +483,16 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "A ");
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
-                    if (wonderPauseMenuTextBuffer[arg2].pressed & 0x8000) {
+                    if (aiPlacementTextBuffers[arg2].pressed & 0x8000) {
                         D_800D3DFC = 0;
                         playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 4);
                         name->mode = 0xF6;
                         name->state = 0xF8;
                         name->color = 0xFF;
                         name->cursor = 0;
-                        D_800D3D10[0] = D_800D3D00[0];
-                        D_800D3D00[0] = 5;
-                        D_800D42B4[8].flags = 8;
+                        controllerInputPreviousState[0] = controllerInputState[0];
+                        controllerInputState[0] = 5;
+                        controllerDeviceState[8].flags = 8;
                         return;
                     }
                 }
@@ -498,7 +502,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                     ty = y + 0xA;
                     tx = x;
-                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawTiledTextureImage(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "TRANSFER TO GAME", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "PAK SUCCESSFUL", 0xFF, 0xFF, 0xFF, 0xFF);
@@ -508,16 +512,16 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "A ");
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
-                    if (wonderPauseMenuTextBuffer[arg2].pressed & 0x8000) {
+                    if (aiPlacementTextBuffers[arg2].pressed & 0x8000) {
                         D_800D3E00 = 0;
                         playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 4);
                         name->mode = 0xF6;
                         name->state = 0xF8;
                         name->color = 0xFF;
                         name->cursor = 0;
-                        D_800D3D10[0] = D_800D3D00[0];
-                        D_800D3D00[0] = 5;
-                        D_800D42B4[8].flags = 8;
+                        controllerInputPreviousState[0] = controllerInputState[0];
+                        controllerInputState[0] = 5;
+                        controllerDeviceState[8].flags = 8;
                         return;
                     }
                 }
@@ -529,11 +533,11 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     tx = x;
                     if (D_800D3E04 == 0) {
                         D_800D3E04 = 1;
-                        wonderPauseMenuTextBuffer[arg2].pressed = 0;
+                        aiPlacementTextBuffers[arg2].pressed = 0;
                         D_80129018 = allocateScrollerAssetBuffer(0x14);
                         sprintf(D_80129018, "%d", D_800D3DD0);
                     }
-                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawTiledTextureImage(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "DUMPED ", 0xFF, 0xFF, 0xFF, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "DUMPED ");
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, D_80129018, 0xFF, 0xFF, 0xFF, 0xFF);
@@ -546,17 +550,17 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "A ");
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
-                    if (wonderPauseMenuTextBuffer[arg2].pressed & 0x8000) {
-                        releaseHeapBlock(D_80129018);
+                    if (aiPlacementTextBuffers[arg2].pressed & 0x8000) {
+                        freeHeapBlock(D_80129018);
                         D_800D3E04 = 0;
                         name->node = releaseMenuTextBlocks(name->node);
                         name->color = 0xFF;
                         name->mode = 0xF6;
                         name->cursor = 0;
                         D_800D3E04 = 0;
-                        D_800D3D10[0] = D_800D3D00[0];
-                        D_800D3D00[0] = 6;
-                        D_800D42B4[8].flags = 8;
+                        controllerInputPreviousState[0] = controllerInputState[0];
+                        controllerInputState[0] = 6;
+                        controllerDeviceState[8].flags = 8;
                         return;
                     }
                 }
@@ -566,7 +570,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                     ty = y;
                     tx = x;
-                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawTiledTextureImage(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "ERROR ACCESSING", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "CONTROLLER PAK", 0xFF, 0xFF, 0xFF, 0xFF);
@@ -580,26 +584,26 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "A ");
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
-                    if (wonderPauseMenuTextBuffer[arg2].pressed & 0x8000) {
+                    if (aiPlacementTextBuffers[arg2].pressed & 0x8000) {
                         D_800D3E08 = 0;
                         playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 3);
                         name->cursor = 0;
                         name->node = releaseMenuTextBlocks(name->node);
                         name->mode = 0xF6;
                         name->color = 0xFF;
-                        D_800D42B4[8].flags = 8;
-                        D_800D3D10[0] = D_800D3D00[0];
+                        controllerDeviceState[8].flags = 8;
+                        controllerInputPreviousState[0] = controllerInputState[0];
                         if (name->state == 0xFF) {
-                            D_800D3D00[0] = 7;
+                            controllerInputState[0] = 7;
                         }
                         if (name->state == 0xFE) {
-                            D_800D3D00[0] = 5;
+                            controllerInputState[0] = 5;
                         }
                         if (name->state == 0xFB) {
-                            D_800D3D00[0] = 6;
+                            controllerInputState[0] = 6;
                         }
                         if (name->state == 0xFA) {
-                            D_800D3D00[0] = 4;
+                            controllerInputState[0] = 4;
                         }
                         name->state = 0xF8;
                     }
@@ -610,7 +614,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                     ty = y;
                     tx = x;
-                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawTiledTextureImage(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "ERROR", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "CONTROLLER PAK DAMAGED", 0xFF, 0xFF, 0xFF, 0xFF);
@@ -620,26 +624,26 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "A ");
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
-                    if (wonderPauseMenuTextBuffer[arg2].pressed & 0x8000) {
+                    if (aiPlacementTextBuffers[arg2].pressed & 0x8000) {
                         D_800D3E0C = 0;
                         playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 3);
                         name->cursor = 0;
                         name->node = releaseMenuTextBlocks(name->node);
                         name->mode = 0xF6;
                         name->color = 0xFF;
-                        D_800D42B4[8].flags = 8;
-                        D_800D3D10[0] = D_800D3D00[0];
+                        controllerDeviceState[8].flags = 8;
+                        controllerInputPreviousState[0] = controllerInputState[0];
                         if (name->state == 0xFF) {
-                            D_800D3D00[0] = 7;
+                            controllerInputState[0] = 7;
                         }
                         if (name->state == 0xFE) {
-                            D_800D3D00[0] = 5;
+                            controllerInputState[0] = 5;
                         }
                         if (name->state == 0xFB) {
-                            D_800D3D00[0] = 6;
+                            controllerInputState[0] = 6;
                         }
                         if (name->state == 0xFA) {
-                            D_800D3D00[0] = 4;
+                            controllerInputState[0] = 4;
                         }
                         name->state = 0xF8;
                     }
@@ -650,7 +654,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                     ty = y;
                     tx = x;
-                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawTiledTextureImage(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "ERROR", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "NEW CONTROLLER PAK INSERTED", 0xFF, 0xFF, 0xFF, 0xFF);
@@ -660,26 +664,26 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "A ");
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
-                    if (wonderPauseMenuTextBuffer[arg2].pressed & 0x8000) {
+                    if (aiPlacementTextBuffers[arg2].pressed & 0x8000) {
                         D_800D3E10 = 0;
                         playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 3);
                         name->cursor = 0;
                         name->node = releaseMenuTextBlocks(name->node);
                         name->mode = 0xF6;
                         name->color = 0xFF;
-                        D_800D42B4[8].flags = 8;
-                        D_800D3D10[0] = D_800D3D00[0];
+                        controllerDeviceState[8].flags = 8;
+                        controllerInputPreviousState[0] = controllerInputState[0];
                         if (name->state == 0xFF) {
-                            D_800D3D00[0] = 7;
+                            controllerInputState[0] = 7;
                         }
                         if (name->state == 0xFE) {
-                            D_800D3D00[0] = 5;
+                            controllerInputState[0] = 5;
                         }
                         if (name->state == 0xFB) {
-                            D_800D3D00[0] = 6;
+                            controllerInputState[0] = 6;
                         }
                         if (name->state == 0xFA) {
-                            D_800D3D00[0] = 4;
+                            controllerInputState[0] = 4;
                         }
                         name->state = 0xF8;
                     }
@@ -690,7 +694,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                     ty = y;
                     tx = x;
-                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawTiledTextureImage(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "ERROR", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "DEVICE FAILED", 0xFF, 0xFF, 0xFF, 0xFF);
@@ -700,26 +704,26 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "A ");
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
-                    if (wonderPauseMenuTextBuffer[arg2].pressed & 0x8000) {
+                    if (aiPlacementTextBuffers[arg2].pressed & 0x8000) {
                         D_800D3E14 = 0;
                         playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 3);
                         name->cursor = 0;
                         name->node = releaseMenuTextBlocks(name->node);
                         name->mode = 0xF6;
                         name->color = 0xFF;
-                        D_800D42B4[8].flags = 8;
-                        D_800D3D10[0] = D_800D3D00[0];
+                        controllerDeviceState[8].flags = 8;
+                        controllerInputPreviousState[0] = controllerInputState[0];
                         if (name->state == 0xFF) {
-                            D_800D3D00[0] = 7;
+                            controllerInputState[0] = 7;
                         }
                         if (name->state == 0xFE) {
-                            D_800D3D00[0] = 5;
+                            controllerInputState[0] = 5;
                         }
                         if (name->state == 0xFB) {
-                            D_800D3D00[0] = 6;
+                            controllerInputState[0] = 6;
                         }
                         if (name->state == 0xFA) {
-                            D_800D3D00[0] = 4;
+                            controllerInputState[0] = 4;
                         }
                         name->state = 0xF8;
                     }
@@ -731,7 +735,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                     ty = y - 3;
                     tx = x;
-                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawTiledTextureImage(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
                     drawMenuText(&gDisplayListHead, &D_80128FA0, x, ty, "CORRUPTED CONTROLLER PAK. WOULD YOU", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
                     drawMenuText(&gDisplayListHead, &D_80128FA0, x, ty, "LIKE TO REPAIR THE CONTROLLER PAK?", 0xFF, 0xFF, 0xFF, 0xFF);
@@ -753,10 +757,10 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     ty += 0xF;
                     tx = x;
                     drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, "SAVING TO THE CONTROLLER PAK", 0xFF, 0xFF, 0, 0xFF);
-                    if (wonderPauseMenuTextBuffer[arg2].pressed & 0x8000) {
+                    if (aiPlacementTextBuffers[arg2].pressed & 0x8000) {
                         status = 0;
-                        func_8003B5D0(&D_8010DE40);
-                        status = func_8003B684(&D_8010DE40, arg2);
+                        initializeControllerMessageQueues(&D_8010DE40);
+                        status = runControllerIoRequest(&D_8010DE40, arg2);
                         status = sendControllerResetAndWait(&D_8010DE40, 0, 0);
                         if ((status & 0xF) == 0 || ((status >> 4) & 0xF) == 8 || ((status >> 4) & 0xF) == 7) {
                             name->mode = 0xEC;
@@ -784,26 +788,26 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                             return;
                         }
                     }
-                    if (wonderPauseMenuTextBuffer[arg2].pressed & 0x4000) {
+                    if (aiPlacementTextBuffers[arg2].pressed & 0x4000) {
                         D_800D3E18 = 0;
                         playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 3);
                         name->cursor = 0;
                         name->node = releaseMenuTextBlocks(name->node);
                         name->mode = 0xF6;
                         name->color = 0xFF;
-                        D_800D42B4[8].flags = 8;
-                        D_800D3D10[0] = D_800D3D00[0];
+                        controllerDeviceState[8].flags = 8;
+                        controllerInputPreviousState[0] = controllerInputState[0];
                         if (name->state == 0xFF) {
-                            D_800D3D00[0] = 7;
+                            controllerInputState[0] = 7;
                         }
                         if (name->state == 0xFE) {
-                            D_800D3D00[0] = 5;
+                            controllerInputState[0] = 5;
                         }
                         if (name->state == 0xFB) {
-                            D_800D3D00[0] = 6;
+                            controllerInputState[0] = 6;
                         }
                         if (name->state == 0xFA) {
-                            D_800D3D00[0] = 4;
+                            controllerInputState[0] = 4;
                         }
                         name->state = 0xF8;
                     }
@@ -814,7 +818,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                     ty = y;
                     tx = x;
-                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawTiledTextureImage(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "CONTROLLER PAK", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "SUCCESSFULLY REPAIRED", 0xFF, 0xFF, 0xFF, 0xFF);
@@ -825,26 +829,26 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     tx += getMenuTextWidth(&D_80128F28, "A ");
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
                     ty += 0xF;
-                    if (wonderPauseMenuTextBuffer[arg2].pressed & 0x8000) {
+                    if (aiPlacementTextBuffers[arg2].pressed & 0x8000) {
                         D_800D3E1C = 0;
                         playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 3);
                         name->cursor = 0;
                         name->node = releaseMenuTextBlocks(name->node);
                         name->mode = 0xF6;
                         name->color = 0xFF;
-                        D_800D42B4[8].flags = 8;
-                        D_800D3D10[0] = D_800D3D00[0];
+                        controllerDeviceState[8].flags = 8;
+                        controllerInputPreviousState[0] = controllerInputState[0];
                         if (name->state == 0xFF) {
-                            D_800D3D00[0] = 7;
+                            controllerInputState[0] = 7;
                         }
                         if (name->state == 0xFE) {
-                            D_800D3D00[0] = 5;
+                            controllerInputState[0] = 5;
                         }
                         if (name->state == 0xFB) {
-                            D_800D3D00[0] = 6;
+                            controllerInputState[0] = 6;
                         }
                         if (name->state == 0xFA) {
-                            D_800D3D00[0] = 4;
+                            controllerInputState[0] = 4;
                         }
                         name->state = 0xF8;
                     }
@@ -855,7 +859,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                     ty = y;
                     tx = x;
-                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawTiledTextureImage(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "NO CONTROLLER PAK", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "PLEASE INSERT CONTROLLER", 0xFF, 0xFF, 0xFF, 0xFF);
@@ -867,26 +871,26 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "A ", 0x5A, 0x50, 0xB9, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "A ");
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
-                    if (wonderPauseMenuTextBuffer[arg2].pressed & 0x8000) {
+                    if (aiPlacementTextBuffers[arg2].pressed & 0x8000) {
                         D_800D3E20 = 0;
                         playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 3);
                         name->cursor = 0;
                         name->node = releaseMenuTextBlocks(name->node);
                         name->mode = 0xF6;
                         name->color = 0xFF;
-                        D_800D42B4[8].flags = 8;
-                        D_800D3D10[0] = D_800D3D00[0];
+                        controllerDeviceState[8].flags = 8;
+                        controllerInputPreviousState[0] = controllerInputState[0];
                         if (name->state == 0xFF) {
-                            D_800D3D00[0] = 7;
+                            controllerInputState[0] = 7;
                         }
                         if (name->state == 0xFE) {
-                            D_800D3D00[0] = 5;
+                            controllerInputState[0] = 5;
                         }
                         if (name->state == 0xFB) {
-                            D_800D3D00[0] = 6;
+                            controllerInputState[0] = 6;
                         }
                         if (name->state == 0xFA) {
-                            D_800D3D00[0] = 4;
+                            controllerInputState[0] = 4;
                         }
                         name->state = 0xF8;
                     }
@@ -894,7 +898,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
             }
         } else if (D_800D3DD4 == 0) {
             if (name->color == 0xFF || (arg2 == 0 && name->color != 0)) {
-                if (wonderPauseMenuTextBuffer[arg2].pressed & 0x8000) {
+                if (aiPlacementTextBuffers[arg2].pressed & 0x8000) {
                     if (&D_800D5D48 == items || &D_800D5850 == items) {
                         name->active = 0;
                     }
@@ -906,7 +910,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         name->node->kind = ((1 << name->color) << 4) | (name->node->kind & 0xF);
                     }
                 }
-                if ((wonderPauseMenuTextBuffer[arg2].pressed & 0x4000) && arg2 == 0) {
+                if ((aiPlacementTextBuffers[arg2].pressed & 0x4000) && arg2 == 0) {
                     if (D_800D3D94) {
                         playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 3);
                         return;
@@ -944,27 +948,27 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     }
                 }
                 if (arg2 == 0 && name->color != 0) {
-                    if (wonderPauseMenuTextBuffer[arg2].pressed & 0x800) {
+                    if (aiPlacementTextBuffers[arg2].pressed & 0x800) {
                         if (D_800D3D94) {
                             playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 3);
                             return;
                         }
-                        D_800D3D00[arg2] = selectNextMenuEntry(state, D_800D3D00[arg2], &D_800D3D10[arg2]);
+                        controllerInputState[arg2] = selectNextMenuEntry(state, controllerInputState[arg2], &controllerInputPreviousState[arg2]);
                     }
-                    if (wonderPauseMenuTextBuffer[arg2].pressed & 0x400) {
+                    if (aiPlacementTextBuffers[arg2].pressed & 0x400) {
                         if (D_800D3D94) {
                             playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 3);
                             return;
                         }
                         if (&D_800D5850 == items) {
-                            D_800D3D00[arg2] = updateMenuEntrySelection(state, D_800D3D00[arg2], &D_800D3D10[arg2]);
+                            controllerInputState[arg2] = updateMenuEntrySelection(state, controllerInputState[arg2], &controllerInputPreviousState[arg2]);
                             return;
                         }
-                        if (D_800D3D00[arg2] == 3) {
-                            D_800D3D00[arg2] = 7;
+                        if (controllerInputState[arg2] == 3) {
+                            controllerInputState[arg2] = 7;
                             return;
                         }
-                        D_800D3D00[arg2] = updateMenuEntrySelection(state, D_800D3D00[arg2], &D_800D3D10[arg2]);
+                        controllerInputState[arg2] = updateMenuEntrySelection(state, controllerInputState[arg2], &controllerInputPreviousState[arg2]);
                     }
                 }
             } else if (name->color == arg2 || arg2 == 0) {
@@ -978,19 +982,19 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                             name->node = releaseMenuTextBlocks(name->node);
                             name->mode = 0xF6;
                             name->color = 0xFF;
-                            D_800D42B4[8].flags = 8;
-                            D_800D3D10[0] = D_800D3D00[0];
+                            controllerDeviceState[8].flags = 8;
+                            controllerInputPreviousState[0] = controllerInputState[0];
                             if (name->state == 0xFF) {
-                                D_800D3D00[0] = 7;
+                                controllerInputState[0] = 7;
                             }
                             if (name->state == 0xFE) {
-                                D_800D3D00[0] = 5;
+                                controllerInputState[0] = 5;
                             }
                             if (name->state == 0xFB) {
-                                D_800D3D00[0] = 6;
+                                controllerInputState[0] = 6;
                             }
                             if (name->state == 0xFA) {
-                                D_800D3D00[0] = 4;
+                                controllerInputState[0] = 4;
                             }
                             name->state = 0xF8;
                             return;
@@ -1117,12 +1121,12 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         switch (name->state) {
                         case 0xF9:
                             if (cur->id != 0xFF) {
-                                if (D_8011FCF0->keep == 1) {
-                                    D_8011FCF0->last = cur->id;
-                                    updateWonderBackdropDisplay(D_8011FCF0);
+                                if (wonderBackdropState->keep == 1) {
+                                    wonderBackdropState->last = cur->id;
+                                    updateWonderBackdropDisplay(wonderBackdropState);
                                 } else {
-                                    D_8011FCF0->last = cur->id;
-                                    updateWonderBackdropDisplay(D_8011FCF0);
+                                    wonderBackdropState->last = cur->id;
+                                    updateWonderBackdropDisplay(wonderBackdropState);
                                 }
                                 D_800D3D88 = 1;
                                 return;
@@ -1154,14 +1158,14 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                 sprintf(file.name, "%c%c%c%c%c%c%c%c%c", 0x27, 0x1E, 0x30, 0x2D, 0x1E, 0x2D, 0x2B, 0x22, 0x2C);
                                 file.ext[0] = base;
                                 buf = allocateScrollerAssetBuffer(0x80);
-                                status = func_8003B684(&D_8010DE40, name->color);
+                                status = runControllerIoRequest(&D_8010DE40, name->color);
                                 if ((status >> 4) & 0xF) {
                                     name->mode = 0xFA;
-                                    releaseHeapBlock(buf);
+                                    freeHeapBlock(buf);
                                     return;
                                 }
                                 D_800D3DD0 = name->node->save->lines;
-                                func_800798F0(name->node->save, D_8011FCF0, name->node->save->lines);
+                                loadWonderViewerBackdropAssets(name->node->save, wonderBackdropState, name->node->save->lines);
                                 name->node->save->lines = 0;
                                 for (m = 0; m < 0x10; m++) {
                                     file.ext[0] = base + m;
@@ -1171,20 +1175,20 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                         status = submitNameEntryCommand(&D_8010DE40, number, 0x20, 0, buf, name->color);
                                         if ((status >> 4) & 0xF) {
                                             name->mode = 0xFA;
-                                            releaseHeapBlock(buf);
+                                            freeHeapBlock(buf);
                                             return;
                                         }
-                                        if (func_8007AADC(buf, name->node->save->id, name->node->save->slot)) {
+                                        if (recordEntryMatchesValues(buf, name->node->save->id, name->node->save->slot)) {
                                             status = initializeAudioTask(&D_8010DE40, &file, name->color);
                                             if ((status >> 4) & 0xF) {
                                                 name->mode = 0xFA;
-                                                releaseHeapBlock(buf);
+                                                freeHeapBlock(buf);
                                                 return;
                                             }
                                             status = initializeGraphicsTask(&D_8010DE40, &file, name->color);
                                             if ((status >> 4) & 0xF) {
                                                 name->mode = 0xFA;
-                                                releaseHeapBlock(buf);
+                                                freeHeapBlock(buf);
                                                 return;
                                             }
                                             number = status;
@@ -1194,17 +1198,17 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                             status = sendMessageAndWait(&D_8010DE40, number, 0x80, 0, buf, name->color);
                                             if ((status >> 4) & 0xF) {
                                                 name->mode = 0xFA;
-                                                releaseHeapBlock(buf);
+                                                freeHeapBlock(buf);
                                                 return;
                                             }
                                             updatePlayerRank();
-                                            updateWonderBackdropDisplay(D_8011FCF0);
+                                            updateWonderBackdropDisplay(wonderBackdropState);
                                             break;
                                         }
                                     }
                                 }
                                 name->mode = 0xF2;
-                                releaseHeapBlock(buf);
+                                freeHeapBlock(buf);
                                 return;
                             }
                             break;
@@ -1227,7 +1231,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                     file.company = 0x3031;
                                     sprintf(file.name, "%c%c%c%c%c%c%c%c%c", 0x27, 0x1E, 0x30, 0x2D, 0x1E, 0x2D, 0x2B, 0x22, 0x2C);
                                     file.ext[0] = base;
-                                    if ((func_8003B684(&D_8010DE40, name->color) & 0xF) == 0xF) {
+                                    if ((runControllerIoRequest(&D_8010DE40, name->color) & 0xF) == 0xF) {
                                         name->mode = 0xFA;
                                         return;
                                     }
@@ -1256,8 +1260,8 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                                 }
                                                 if (((status >> 4) & 0xF) == 0) {
                                                     for (j = 0; j < 0x20; j++) {
-                                                        if (func_8007AADC(D_8011FCF0->saves[j], name->node->id, name->node->slot)) {
-                                                            status = sendMessageAndWait(&D_8010DE40, status, 0x80, 0, D_8011FCF0->saves[j], name->color);
+                                                        if (recordEntryMatchesValues(wonderBackdropState->saves[j], name->node->id, name->node->slot)) {
+                                                            status = sendMessageAndWait(&D_8010DE40, status, 0x80, 0, wonderBackdropState->saves[j], name->color);
                                                             if ((status >> 4) & 0xF) {
                                                                 initializeAudioTask(&D_8010DE40, &file, name->color);
                                                                 name->mode = 0xFA;
@@ -1266,9 +1270,9 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                                             status = sendControllerCommandAndWait(&D_8010DE40, &file, name->color);
                                                             if (((status >> 4) & 0xF) == 0) {
                                                                 done = 1;
-                                                                func_8007A62C(D_8011FCF0, j);
-                                                                bzero(D_8011FCF0->saves[j], 0x78);
-                                                                updateWonderBackdropDisplay(D_8011FCF0);
+                                                                clearPlayerNameEntryFlag(wonderBackdropState, j);
+                                                                bzero(wonderBackdropState->saves[j], 0x78);
+                                                                updateWonderBackdropDisplay(wonderBackdropState);
                                                                 name->node->save->kind = 0xC;
                                                                 name->node->kind = (name->color << 4) | 0xC;
                                                                 break;
@@ -1312,11 +1316,11 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                     file.company = 0x3031;
                                     sprintf(file.name, "%c%c%c%c%c%c%c%c%c", 0x27, 0x1E, 0x30, 0x2D, 0x1E, 0x2D, 0x2B, 0x22, 0x2C);
                                     file.ext[0] = base;
-                                    if ((func_8003B684(&D_8010DE40, name->color) & 0xF) == 0xF) {
+                                    if ((runControllerIoRequest(&D_8010DE40, name->color) & 0xF) == 0xF) {
                                         name->mode = 0xFA;
                                         return;
                                     }
-                                    if (func_8007A660(D_8011FCF0) >= 0x10) {
+                                    if (countSetBits(wonderBackdropState) >= 0x10) {
                                         name->mode = 0xF3;
                                         return;
                                     }
@@ -1329,29 +1333,29 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                             status = submitNameEntryCommand(&D_8010DE40, number, 0x20, 0, buf, name->color);
                                             if ((status >> 4) & 0xF) {
                                                 name->mode = 0xFA;
-                                                releaseHeapBlock(buf);
+                                                freeHeapBlock(buf);
                                                 return;
                                             }
-                                            if (func_8007AADC(buf, name->node->save->id, name->node->save->slot)) {
+                                            if (recordEntryMatchesValues(buf, name->node->save->id, name->node->save->slot)) {
                                                 status = initializeAudioTask(&D_8010DE40, &file, name->color);
                                                 if ((status >> 4) & 0xF) {
                                                     name->mode = 0xFA;
-                                                    releaseHeapBlock(buf);
+                                                    freeHeapBlock(buf);
                                                     return;
                                                 }
                                                 name->node->kind = (name->node->kind & 0xF0) | 0xD;
-                                                writeSaveRecord(name->node->save, D_8011FCF0->saves, func_8007A5D4(D_8011FCF0) * 0x78);
-                                                func_8007A648(D_8011FCF0, func_8007A5D4(D_8011FCF0));
-                                                updateWonderBackdropDisplay(D_8011FCF0);
+                                                writeSaveRecord(name->node->save, wonderBackdropState->saves, findFirstClearBit(wonderBackdropState) * 0x78);
+                                                setNameCharacterFlag(wonderBackdropState, findFirstClearBit(wonderBackdropState));
+                                                updateWonderBackdropDisplay(wonderBackdropState);
                                                 done = 1;
                                             } else if (((status >> 4) & 0xF) == 5) {
                                                 name->mode = 0xFA;
-                                                releaseHeapBlock(buf);
+                                                freeHeapBlock(buf);
                                                 return;
                                             }
                                             if (done == 1) {
                                                 name->mode = 0xEE;
-                                                releaseHeapBlock(buf);
+                                                freeHeapBlock(buf);
                                                 break;
                                             }
                                         }
@@ -1360,7 +1364,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                         name->color = 0xFF;
                                         name->mode = 0xFA;
                                         playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 3);
-                                        releaseHeapBlock(buf);
+                                        freeHeapBlock(buf);
                                     }
                                     break;
                                 }
@@ -1374,11 +1378,11 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                 }
                                 name->key = 0;
                                 name->cursor = 0;
-                                if (&D_800D5850 == items && func_8007A660(D_8011FCF0) >= 0x10) {
+                                if (&D_800D5850 == items && countSetBits(wonderBackdropState) >= 0x10) {
                                     name->mode = 0xF3;
                                     return;
                                 }
-                                if (&D_800D5D48 == items && func_8007A660(D_8011FCF0) >= 0xE) {
+                                if (&D_800D5D48 == items && countSetBits(wonderBackdropState) >= 0xE) {
                                     name->mode = 0xF3;
                                     D_800D3DD4 = 1;
                                     return;
@@ -1390,23 +1394,23 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                     playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 2);
                                     items[4].flags = 8;
                                     items[5].flags = 8;
-                                    items[D_800D3D00[0]].a = 0xA0;
-                                    items[D_800D3D00[0]].r = 0xFF;
-                                    items[D_800D3D00[0]].g = 0xFF;
-                                    items[D_800D3D00[0]].b = 0xFF;
-                                    D_800D3D10[0] = D_800D3D00[0];
-                                    D_800D3D00[0] = 3;
+                                    items[controllerInputState[0]].a = 0xA0;
+                                    items[controllerInputState[0]].r = 0xFF;
+                                    items[controllerInputState[0]].g = 0xFF;
+                                    items[controllerInputState[0]].b = 0xFF;
+                                    controllerInputPreviousState[0] = controllerInputState[0];
+                                    controllerInputState[0] = 3;
                                 }
                                 if (&D_800D5D48 == items) {
                                     playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 2);
                                     items[7].flags = 8;
                                     items[8].flags = 8;
-                                    items[D_800D3D00[0]].a = 0xA0;
-                                    items[D_800D3D00[0]].r = 0xFF;
-                                    items[D_800D3D00[0]].g = 0xFF;
-                                    items[D_800D3D00[0]].b = 0xFF;
-                                    D_800D3D10[0] = D_800D3D00[0];
-                                    D_800D3D00[0] = 3;
+                                    items[controllerInputState[0]].a = 0xA0;
+                                    items[controllerInputState[0]].r = 0xFF;
+                                    items[controllerInputState[0]].g = 0xFF;
+                                    items[controllerInputState[0]].b = 0xFF;
+                                    controllerInputPreviousState[0] = controllerInputState[0];
+                                    controllerInputState[0] = 3;
                                 }
                                 D_800D3D94 |= 1 << name->color;
                                 return;
@@ -1415,22 +1419,22 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                 cur->kind = ((1 << arg2) << 4) | cur->kind;
                                 if (D_800D3D94 == 0 && name->color == 0) {
                                     if (&D_800D5850 == items) {
-                                        items[D_800D3D00[arg2]].a = 0xA0;
-                                        items[D_800D3D00[arg2]].r = 0xA0;
-                                        items[D_800D3D00[arg2]].g = 0xA0;
-                                        items[D_800D3D00[arg2]].b = 0xA0;
+                                        items[controllerInputState[arg2]].a = 0xA0;
+                                        items[controllerInputState[arg2]].r = 0xA0;
+                                        items[controllerInputState[arg2]].g = 0xA0;
+                                        items[controllerInputState[arg2]].b = 0xA0;
                                         playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 2);
-                                        D_800D3D10[0] = D_800D3D00[0];
-                                        D_800D3D00[0] = 4;
+                                        controllerInputPreviousState[0] = controllerInputState[0];
+                                        controllerInputState[0] = 4;
                                     }
                                     if (&D_800D5D48 == items) {
-                                        items[D_800D3D00[arg2]].a = 0xA0;
-                                        items[D_800D3D00[arg2]].r = 0xA0;
-                                        items[D_800D3D00[arg2]].g = 0xA0;
-                                        items[D_800D3D00[arg2]].b = 0xA0;
+                                        items[controllerInputState[arg2]].a = 0xA0;
+                                        items[controllerInputState[arg2]].r = 0xA0;
+                                        items[controllerInputState[arg2]].g = 0xA0;
+                                        items[controllerInputState[arg2]].b = 0xA0;
                                         playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 2);
-                                        D_800D3D10[0] = D_800D3D00[0];
-                                        D_800D3D00[0] = 7;
+                                        controllerInputPreviousState[0] = controllerInputState[0];
+                                        controllerInputState[0] = 7;
                                     }
                                 }
                                 name->color = 0xFF;
@@ -1438,29 +1442,29 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                             case 0xD:
                                 name->mode = 0;
                                 name->cursor = 0;
-                                items[D_800D3D00[arg2]].a = 0xA0;
-                                items[D_800D3D00[arg2]].r = 0xA0;
-                                items[D_800D3D00[arg2]].g = 0xA0;
-                                items[D_800D3D00[arg2]].b = 0xA0;
+                                items[controllerInputState[arg2]].a = 0xA0;
+                                items[controllerInputState[arg2]].r = 0xA0;
+                                items[controllerInputState[arg2]].g = 0xA0;
+                                items[controllerInputState[arg2]].b = 0xA0;
                                 cur->kind = ((1 << arg2) << 4) | (cur->kind & 0xF);
                                 if (D_800D3D94 == 0 && name->color == 0) {
                                     if (&D_800D5850 == items) {
-                                        items[D_800D3D00[arg2]].a = 0xA0;
-                                        items[D_800D3D00[arg2]].r = 0xA0;
-                                        items[D_800D3D00[arg2]].g = 0xA0;
-                                        items[D_800D3D00[arg2]].b = 0xA0;
+                                        items[controllerInputState[arg2]].a = 0xA0;
+                                        items[controllerInputState[arg2]].r = 0xA0;
+                                        items[controllerInputState[arg2]].g = 0xA0;
+                                        items[controllerInputState[arg2]].b = 0xA0;
                                         playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 2);
-                                        D_800D3D10[0] = D_800D3D00[0];
-                                        D_800D3D00[0] = 4;
+                                        controllerInputPreviousState[0] = controllerInputState[0];
+                                        controllerInputState[0] = 4;
                                     }
                                     if (&D_800D5D48 == items) {
-                                        items[D_800D3D00[arg2]].a = 0xA0;
-                                        items[D_800D3D00[arg2]].r = 0xA0;
-                                        items[D_800D3D00[arg2]].g = 0xA0;
-                                        items[D_800D3D00[arg2]].b = 0xA0;
+                                        items[controllerInputState[arg2]].a = 0xA0;
+                                        items[controllerInputState[arg2]].r = 0xA0;
+                                        items[controllerInputState[arg2]].g = 0xA0;
+                                        items[controllerInputState[arg2]].b = 0xA0;
                                         playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 2);
-                                        D_800D3D10[0] = D_800D3D00[0];
-                                        D_800D3D00[0] = 7;
+                                        controllerInputPreviousState[0] = controllerInputState[0];
+                                        controllerInputState[0] = 7;
                                     }
                                 }
                                 name->color = 0xFF;
@@ -1470,22 +1474,22 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                 cur->kind = ((1 << arg2) << 4) | (cur->kind & 0xF);
                                 if (D_800D3D94 == 0 && name->color == 0) {
                                     if (&D_800D5850 == items) {
-                                        items[D_800D3D00[arg2]].a = 0xA0;
-                                        items[D_800D3D00[arg2]].r = 0xA0;
-                                        items[D_800D3D00[arg2]].g = 0xA0;
-                                        items[D_800D3D00[arg2]].b = 0xA0;
+                                        items[controllerInputState[arg2]].a = 0xA0;
+                                        items[controllerInputState[arg2]].r = 0xA0;
+                                        items[controllerInputState[arg2]].g = 0xA0;
+                                        items[controllerInputState[arg2]].b = 0xA0;
                                         playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 2);
-                                        D_800D3D10[0] = D_800D3D00[0];
-                                        D_800D3D00[0] = 4;
+                                        controllerInputPreviousState[0] = controllerInputState[0];
+                                        controllerInputState[0] = 4;
                                     }
                                     if (&D_800D5D48 == items) {
-                                        items[D_800D3D00[arg2]].a = 0xA0;
-                                        items[D_800D3D00[arg2]].r = 0xA0;
-                                        items[D_800D3D00[arg2]].g = 0xA0;
-                                        items[D_800D3D00[arg2]].b = 0xA0;
+                                        items[controllerInputState[arg2]].a = 0xA0;
+                                        items[controllerInputState[arg2]].r = 0xA0;
+                                        items[controllerInputState[arg2]].g = 0xA0;
+                                        items[controllerInputState[arg2]].b = 0xA0;
                                         playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 2);
-                                        D_800D3D10[0] = D_800D3D00[0];
-                                        D_800D3D00[0] = 7;
+                                        controllerInputPreviousState[0] = controllerInputState[0];
+                                        controllerInputState[0] = 7;
                                     }
                                 }
                                 name->color = 0xFF;
@@ -1564,14 +1568,14 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         }
                         node->name[name->cursor] = D_800D3DA0[name->key];
                     }
-                    if (wonderPauseMenuTextBuffer[name->color].pressed & 0x1000) {
+                    if (aiPlacementTextBuffers[name->color].pressed & 0x1000) {
                         name->key = 44;
                         playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 4);
                         if (name->cursor < 8) {
                             node->name[name->cursor] = D_800D3DA0[name->key];
                         }
                     }
-                    if (wonderPauseMenuTextBuffer[name->color].pressed & 0x8000) {
+                    if (aiPlacementTextBuffers[name->color].pressed & 0x8000) {
                         if (name->key == 43) {
                             if (name->cursor > 0) {
                                 playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 3);
@@ -1616,9 +1620,9 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                     D_800CF834 = 0;
                                     gWonderViewerAssets = 0;
                                     D_800CF83C = 0;
-                                    D_8011FCF0->lines = 0;
-                                    D_8011FCF0->score = 0;
-                                    updateWonderBackdropDisplay(D_8011FCF0);
+                                    wonderBackdropState->lines = 0;
+                                    wonderBackdropState->score = 0;
+                                    updateWonderBackdropDisplay(wonderBackdropState);
                                     updateSaveRecordRanks();
                                     D_8011EEF8 = gWonderViewerAssets;
                                     guest = 1;
@@ -1653,25 +1657,25 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                     if (&D_800D5850 == items) {
                                         items[4].flags = 0x405;
                                         items[5].flags = 0x405;
-                                        items[D_800D3D00[arg2]].a = 0xA0;
-                                        items[D_800D3D00[arg2]].r = 0xA0;
-                                        items[D_800D3D00[arg2]].g = 0xA0;
-                                        items[D_800D3D00[arg2]].b = 0xA0;
+                                        items[controllerInputState[arg2]].a = 0xA0;
+                                        items[controllerInputState[arg2]].r = 0xA0;
+                                        items[controllerInputState[arg2]].g = 0xA0;
+                                        items[controllerInputState[arg2]].b = 0xA0;
                                         if (guest == 0 && name->color == 0) {
-                                            D_800D3D10[0] = D_800D3D00[0];
-                                            D_800D3D00[0] = 4;
+                                            controllerInputPreviousState[0] = controllerInputState[0];
+                                            controllerInputState[0] = 4;
                                         }
                                     }
                                     if (&D_800D5D48 == items) {
                                         items[7].flags = 0x405;
                                         items[8].flags = 0x405;
-                                        items[D_800D3D00[arg2]].a = 0xA0;
-                                        items[D_800D3D00[arg2]].r = 0xA0;
-                                        items[D_800D3D00[arg2]].g = 0xA0;
-                                        items[D_800D3D00[arg2]].b = 0xA0;
+                                        items[controllerInputState[arg2]].a = 0xA0;
+                                        items[controllerInputState[arg2]].r = 0xA0;
+                                        items[controllerInputState[arg2]].g = 0xA0;
+                                        items[controllerInputState[arg2]].b = 0xA0;
                                         if (guest == 0 && name->color == 0) {
-                                            D_800D3D10[0] = D_800D3D00[0];
-                                            D_800D3D00[0] = 7;
+                                            controllerInputPreviousState[0] = controllerInputState[0];
+                                            controllerInputState[0] = 7;
                                         }
                                     }
                                 }
@@ -1699,7 +1703,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         }
                         node->name[name->cursor] = D_800D3DA0[name->key];
                     }
-                    if (wonderPauseMenuTextBuffer[name->color].pressed & 0x4000) {
+                    if (aiPlacementTextBuffers[name->color].pressed & 0x4000) {
                         if (name->cursor > 0) {
                             playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 3);
                             node->name[name->cursor] = 0;

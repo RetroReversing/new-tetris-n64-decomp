@@ -18,11 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f32 D_800DD9B0;
+extern f32 pauseMenuSelectionRate;
 
-void func_80071B08(void *arg0) {
-    M2C_FIELD(arg0, f32 *, 0xC) = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0x10) = (f32) D_800DD9B0;
-    M2C_FIELD(arg0, s8 *, 0x14) = 1;
+/**
+ * Sets the initial animation values for one pause menu selection entry. It starts the entry at one and
+ * applies the shared selection rate.
+ */
+void func_80071B08(void *selection) {
+    M2C_FIELD(selection, f32 *, 0xC) = 1.0f;
+    M2C_FIELD(selection, f32 *, 0x10) = (f32) pauseMenuSelectionRate;
+    M2C_FIELD(selection, s8 *, 0x14) = 1;
 }
 

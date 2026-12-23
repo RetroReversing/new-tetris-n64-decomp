@@ -1,34 +1,39 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 #define F(expr, type, off) (*(type *)((s8 *)(expr) + (off)))
 #define P(a) F(a, s8 *, 0x124)
 
-extern void func_8003B5D0(void *);
-extern s32 func_8003B654();
-extern s32 func_8003B684();
+extern void initializeControllerMessageQueues(void *);
+extern s32 getControllerInputByte();
+extern s32 runControllerIoRequest();
 extern void waitForAssetTransfers(void);
 extern void loadWonderImage();
 extern s32 getWonderImageLoadSize();
 extern s32 allocateScrollerAssetBuffer();
 extern s8 gWonderImageAsset[];
 extern s8 D_800D2DC8[];
-extern s32 D_800D3D00[];
-extern s32 D_800D3D10[];
+extern s32 controllerInputState[];
+extern s32 controllerInputPreviousState[];
 extern s32 D_800D3D38;
 extern u8 *D_800D3D48[];
 extern u8 D_800D3D88;
-extern s8 D_800D42B4[];
+extern s8 controllerDeviceState[];
 extern s8 D_800D4E1C[];
 extern s8 D_800D517C;
 extern s8 D_800D5180[];
 extern s8 D_800D5850[];
 extern s8 D_800D5D48[];
 extern s8 D_8010DE40[];
-extern void *D_8011FCF0;
+extern void *wonderBackdropState;
 extern s32 D_80129020;
 extern s32 D_80129024;
 extern s32 D_80129028;
 
+/**
+ * Loads image assets referenced by a scene’s display entries, then applies controller-specific state
+ * changes for menu and Wonder scenes. It also ensures shared controller prompt images are resident and
+ * marks scene setup complete.
+ */
 void func_8008F360(void *arg0, void *arg1, s32 arg2) {
     u8 sp37;
     u8 sp36;
@@ -86,77 +91,77 @@ void func_8008F360(void *arg0, void *arg1, s32 arg2) {
         }
     }
     if (arg1 == D_800D5D48) {
-        D_800D3D00[0] = 3;
-        F(D_800D3D00, s32, 4) = 4;
-        F(D_800D3D00, s32, 8) = 5;
-        F(D_800D3D00, s32, 0xC) = 6;
-        D_800D3D10[0] = 3;
-        F(D_800D3D10, s32, 4) = 4;
-        F(D_800D3D10, s32, 8) = 5;
-        F(D_800D3D10, s32, 0xC) = 6;
+        controllerInputState[0] = 3;
+        F(controllerInputState, s32, 4) = 4;
+        F(controllerInputState, s32, 8) = 5;
+        F(controllerInputState, s32, 0xC) = 6;
+        controllerInputPreviousState[0] = 3;
+        F(controllerInputPreviousState, s32, 4) = 4;
+        F(controllerInputPreviousState, s32, 8) = 5;
+        F(controllerInputPreviousState, s32, 0xC) = 6;
     }
     if (arg1 == D_800D5850) {
-        D_800D3D00[0] = 3;
-        F(D_800D3D00, s32, 4) = 0;
-        F(D_800D3D00, s32, 8) = 0;
-        F(D_800D3D00, s32, 0xC) = 0;
-        D_800D3D10[0] = 3;
-        F(D_800D3D10, s32, 4) = 0;
-        F(D_800D3D10, s32, 8) = 0;
-        F(D_800D3D10, s32, 0xC) = 0;
+        controllerInputState[0] = 3;
+        F(controllerInputState, s32, 4) = 0;
+        F(controllerInputState, s32, 8) = 0;
+        F(controllerInputState, s32, 0xC) = 0;
+        controllerInputPreviousState[0] = 3;
+        F(controllerInputPreviousState, s32, 4) = 0;
+        F(controllerInputPreviousState, s32, 8) = 0;
+        F(controllerInputPreviousState, s32, 0xC) = 0;
     }
     if (arg1 == D_800D5180) {
-        D_800D3D00[0] = 5;
-        D_800D3D10[0] = 5;
+        controllerInputState[0] = 5;
+        controllerInputPreviousState[0] = 5;
         D_800D517C = 0;
         F(D_800D5180, s32, 0x1C8) = 5;
     }
-    if (arg1 == D_800D42B4) {
-        func_8003B5D0(D_8010DE40);
-        sp24 = func_8003B654(D_8010DE40, 0);
+    if (arg1 == controllerDeviceState) {
+        initializeControllerMessageQueues(D_8010DE40);
+        sp24 = getControllerInputByte(D_8010DE40, 0);
         if (sp24 & 1) {
-            sp24 = func_8003B684(D_8010DE40, 0);
+            sp24 = runControllerIoRequest(D_8010DE40, 0);
         } else {
             for (sp37 = 0; (F(P(arg0) + (sp37 * 0x38), u16, 0x24) & 0x8000) != 0x8000; sp37++) {
                 if (F(P(arg0) + (sp37 * 0x38), u16, 0x5C) & 0x8000) {
                     F(P(arg0) + (sp37 * 0x38), s32, 0x40) = 5;
-                    D_800D3D10[0] = D_800D3D00[0];
+                    controllerInputPreviousState[0] = controllerInputState[0];
                     break;
                 }
             }
-            F(D_800D42B4, s16, 0xCC) = 8;
-            F(D_800D42B4, s16, 0x104) = 8;
+            F(controllerDeviceState, s16, 0xCC) = 8;
+            F(controllerDeviceState, s16, 0x104) = 8;
         }
         for (sp37 = 0; (F(P(arg0) + (sp37 * 0x38), u16, 0x24) & 0x8000) != 0x8000; sp37++) {
             if (F(P(arg0) + (sp37 * 0x38), u16, 0x5C) & 0x8000) {
                 if (F(P(arg0) + (sp37 * 0x38), s32, 0x40) == 8) {
                     F(P(arg0) + (sp37 * 0x38), s32, 0x40) = 5;
                 }
-                D_800D3D10[0] = D_800D3D00[0];
+                controllerInputPreviousState[0] = controllerInputState[0];
                 break;
             }
         }
-        F(D_800D42B4, s16, 0x1E4) = 8;
+        F(controllerDeviceState, s16, 0x1E4) = 8;
     }
     if ((D_800D3D88 == 0) && (arg1 == D_800D4E1C)) {
         for (sp37 = 0; (F(P(arg0) + (sp37 * 0x38), u16, 0x24) & 0x8000) != 0x8000; sp37++) {
             if (F(P(arg0) + (sp37 * 0x38), u16, 0x5C) & 0x8000) {
                 F(P(arg0) + (sp37 * 0x38), s32, 0x40) = 3;
-                D_800D3D10[0] = D_800D3D00[0];
+                controllerInputPreviousState[0] = controllerInputState[0];
                 break;
             }
         }
-        if (F(D_8011FCF0, s32, 0x18EC) == 0) {
+        if (F(wonderBackdropState, s32, 0x18EC) == 0) {
             sp36 = 0xF;
         } else {
-            sp36 = F(D_8011FCF0, s32, 0x18EC) - 1;
+            sp36 = F(wonderBackdropState, s32, 0x18EC) - 1;
         }
         for (sp37 = 0; D_800D3D48[sp36][sp37] != 0x2E; sp37++) {
             D_800D2DC8[sp37] = D_800D3D48[sp36][sp37];
         }
         D_800D2DC8[sp37] = 0;
     }
-    if ((P(arg0) == D_800D5850) || (P(arg0) == D_800D5D48) || (P(arg0) == D_800D42B4) || (P(arg0) == D_800D5180)) {
+    if ((P(arg0) == D_800D5850) || (P(arg0) == D_800D5D48) || (P(arg0) == controllerDeviceState) || (P(arg0) == D_800D5180)) {
         if (D_80129024 == 0) {
             D_80129024 = allocateScrollerAssetBuffer(getWonderImageLoadSize(gWonderImageAsset, 0x9D));
             loadWonderImage(gWonderImageAsset, D_80129024, 0x9D);

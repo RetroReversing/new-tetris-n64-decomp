@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-extern s32 *gSidewaysPiecePreview;
+extern s32 *sidewaysPiecePreviewAllocation;
 void copyPieceCell(void *, void *);
 
 /**
@@ -9,9 +9,9 @@ void copyPieceCell(void *, void *);
  */
 void func_80042738(s32 destinationColumnOffset) {
     register s32 previewRow;
-    if (gSidewaysPiecePreview != NULL) {
+    if (sidewaysPiecePreviewAllocation != NULL) {
         for (previewRow = 0; previewRow < 3; previewRow = (u8)(previewRow + 1)) {
-            copyPieceCell((previewRow * 3) + destinationColumnOffset, *gSidewaysPiecePreview + (previewRow * 8) + 2);
+            copyPieceCell((previewRow * 3) + destinationColumnOffset, *sidewaysPiecePreviewAllocation + (previewRow * 8) + 2);
         }
     }
 }

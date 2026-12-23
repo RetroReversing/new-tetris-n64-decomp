@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 #define F(expr, type, off) (*(type *)((s8 *)(expr) + (off)))
 
-extern s32 func_8007A5D4(void *);
-extern void func_8007A648(void *, s32);
+extern s32 findFirstClearBit(void *);
+extern void setNameCharacterFlag(void *, s32);
 extern void updateWonderBackdropDisplay(void *);
 extern void *allocateScrollerAssetBuffer(s32);
-extern void releaseHeapBlock(void *);
+extern void freeHeapBlock(void *);
 extern s32 chooseRandomPieceVariant(s32, s32);
 extern void copyNameEntryData(u8, void *);
 extern void writeSaveRecord(void *, void *, s32);
@@ -16,9 +16,9 @@ extern char D_800D2D98[];
 extern u16 D_800D2E1C;
 extern char *D_800D2E20[][9];
 extern char D_800DDE04[];
-extern char D_80110A00[];
+extern char gWonderImageBuffer[];
 extern u8 D_8011EEF8;
-extern u8 *D_8011FCF0;
+extern u8 *wonderBackdropState;
 extern u8 D_8011FD00;
 
 /**
@@ -51,7 +51,7 @@ void func_8007A078(void *entry, u8 playerIndex) {
         F(nameBuffer, s32, 0x14) = 0;
         F(nameBuffer, s32, 0xC) = 0;
         copyNameEntryData(playerIndex, nameBuffer);
-        releaseHeapBlock(nameBuffer);
+        freeHeapBlock(nameBuffer);
         return;
     }
     recordType = ((s32)F(entry, u8, 0xB) >> 4) & 0xF;
@@ -67,9 +67,9 @@ void func_8007A078(void *entry, u8 playerIndex) {
         F(F(entry, s32 *, 0xC), u8, 9) = F(entry, u8, 9);
         F(F(entry, s32 *, 0xC), u8, 0xA) = F(entry, u8, 0xA);
         copyNameEntryData(playerIndex, entry);
-        writeSaveRecord((playerIndex * 0xD8) + 0xE13C + D_80110A00, D_8011FCF0 + 4, func_8007A5D4(D_8011FCF0) * 0x78);
-        func_8007A648(D_8011FCF0, func_8007A5D4(D_8011FCF0));
-        updateWonderBackdropDisplay(D_8011FCF0);
+        writeSaveRecord((playerIndex * 0xD8) + 0xE13C + gWonderImageBuffer, wonderBackdropState + 4, findFirstClearBit(wonderBackdropState) * 0x78);
+        setNameCharacterFlag(wonderBackdropState, findFirstClearBit(wonderBackdropState));
+        updateWonderBackdropDisplay(wonderBackdropState);
         break;
     case 0xC:
         copyNameEntryData(playerIndex, entry);

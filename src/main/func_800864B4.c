@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct {
     s32 start;
@@ -71,179 +71,183 @@ extern char D_800DF7E4[];
 extern char D_800DF814[];
 extern char D_800DF828[];
 void *allocateScrollerAssetBuffer();
-void releaseHeapBlock();
-s32 func_8007E4A4();
-void func_80087478();
-s32 func_8008C0E0();
+void freeHeapBlock();
+s32 getAssetHeapFreeBytes();
+void loadWonderImageFromAsset();
+s32 decodeSignedBigEndian16();
 void debugPrint();
 s32 osWritebackDCacheAll();
 
-void func_800864B4(SampleLoader *arg0) {
-    s32 i;
-    s32 j;
-    s8 *src;
-    s8 *dst8;
+/**
+ * Loads the current sample into the audio bank, converting its encoding and building loop padding when
+ * needed. Once all samples are loaded, it initializes sound slots and marks the bank ready.
+ */
+void func_800864B4(SampleLoader *loader) {
+    s32 sampleIndex;
+    s32 loopIndex;
+    s8 *sourceBytes;
+    s8 *destinationBytes;
     u32 seg;
-    s16 *from;
-    s16 *dst16;
-    s32 n;
-    s8 *buf;
-    s8 *buf8;
-    u8 fade;
-    u8 step;
-    u8 fade8;
-    u8 step8;
+    s16 *sourceSamples;
+    s16 *destinationSamples;
+    s32 remainingSamples;
+    s8 *decodedBuffer;
+    s8 *rawBuffer;
+    u8 fadeValue;
+    u8 fadeStep;
+    u8 rawFadeValue;
+    u8 rawFadeStep;
 
-    if (arg0->loading) {
-        if (arg0->delay != 1) {
-            arg0->delay--;
+    if (loader->loading) {
+        if (loader->delay != 1) {
+            loader->delay--;
             return;
         }
-        arg0->delay = 1;
+        loader->delay = 1;
         seg = 0x80000400;
-        i = arg0->current;
-        if (arg0->samples[i].flags & 1) {
-            buf = allocateScrollerAssetBuffer(arg0->samples[i].len * 2 + 0x20);
-            debugPrint(D_800DF700, D_800DF73C, arg0->samples[i].len * 2 + 0x20, arg0->samples[i].len * 2 + 0x20, buf, func_8007E4A4());
-            func_80087478(buf, arg0->samples[i].id);
-            arg0->bank->tables[i].base = arg0->heap;
-            arg0->bank->bases[i] = arg0->bank->tables[i].base;
-            if (arg0->samples[i].flags & 4) {
-                arg0->heap += (arg0->samples[i].len * 2 + 0x2F) & ~0xF;
-                D_800D3B3C += (arg0->samples[i].len * 2 + 0x2F) & ~0xF;
+        sampleIndex = loader->current;
+        if (loader->samples[sampleIndex].flags & 1) {
+            decodedBuffer = allocateScrollerAssetBuffer(loader->samples[sampleIndex].len * 2 + 0x20);
+            debugPrint(D_800DF700, D_800DF73C, loader->samples[sampleIndex].len * 2 + 0x20, loader->samples[sampleIndex].len * 2 + 0x20, decodedBuffer, getAssetHeapFreeBytes());
+            loadWonderImageFromAsset(decodedBuffer, loader->samples[sampleIndex].id);
+            loader->bank->tables[sampleIndex].base = loader->heap;
+            loader->bank->bases[sampleIndex] = loader->bank->tables[sampleIndex].base;
+            if (loader->samples[sampleIndex].flags & 4) {
+                loader->heap += (loader->samples[sampleIndex].len * 2 + 0x2F) & ~0xF;
+                D_800D3B3C += (loader->samples[sampleIndex].len * 2 + 0x2F) & ~0xF;
             } else {
-                arg0->heap += (arg0->samples[i].len + 0x2F) & ~0xF;
-                D_800D3B3C += (arg0->samples[i].len + 0x2F) & ~0xF;
+                loader->heap += (loader->samples[sampleIndex].len + 0x2F) & ~0xF;
+                D_800D3B3C += (loader->samples[sampleIndex].len + 0x2F) & ~0xF;
             }
-            if (arg0->samples[i].flags & 4) {
-                arg0->bank->tables[i].len = arg0->samples[i].len * 2;
-                arg0->bank->lens[i] = arg0->samples[i].len * 2;
-                arg0->bank->tables[i].type = 1;
-                arg0->bank->tables[i].flags = 0xFF;
-                src = buf;
-                dst16 = (s16 *) arg0->bank->tables[i].base;
-                n = arg0->samples[i].len;
-                while (n--) {
-                    *dst16 = ((src[1] << 8) & 0xFF00) + (src[0] & 0xFF);
-                    dst16++;
-                    src += 2;
+            if (loader->samples[sampleIndex].flags & 4) {
+                loader->bank->tables[sampleIndex].len = loader->samples[sampleIndex].len * 2;
+                loader->bank->lens[sampleIndex] = loader->samples[sampleIndex].len * 2;
+                loader->bank->tables[sampleIndex].type = 1;
+                loader->bank->tables[sampleIndex].flags = 0xFF;
+                sourceBytes = decodedBuffer;
+                destinationSamples = (s16 *) loader->bank->tables[sampleIndex].base;
+                remainingSamples = loader->samples[sampleIndex].len;
+                while (remainingSamples--) {
+                    *destinationSamples = ((sourceBytes[1] << 8) & 0xFF00) + (sourceBytes[0] & 0xFF);
+                    destinationSamples++;
+                    sourceBytes += 2;
                 }
-                if (arg0->samples[i].flags & 4) {
-                    dst16 = (s16 *) arg0->bank->tables[i].base;
-                    from = (s16 *) arg0->bank->tables[i].base;
-                    if (arg0->samples[i].flags & 8) {
-                        for (j = 0; j < 16; j++) {
-                            dst16[arg0->samples[i].loopEnd + j] = from[arg0->samples[i].loopStart - j - 1];
+                if (loader->samples[sampleIndex].flags & 4) {
+                    destinationSamples = (s16 *) loader->bank->tables[sampleIndex].base;
+                    sourceSamples = (s16 *) loader->bank->tables[sampleIndex].base;
+                    if (loader->samples[sampleIndex].flags & 8) {
+                        for (loopIndex = 0; loopIndex < 16; loopIndex++) {
+                            destinationSamples[loader->samples[sampleIndex].loopEnd + loopIndex] = sourceSamples[loader->samples[sampleIndex].loopStart - loopIndex - 1];
                         }
                     } else {
-                        for (j = 0; j < 16; j++) {
-                            dst16[arg0->samples[i].loopEnd + j] = from[arg0->samples[i].loopStart + j];
+                        for (loopIndex = 0; loopIndex < 16; loopIndex++) {
+                            destinationSamples[loader->samples[sampleIndex].loopEnd + loopIndex] = sourceSamples[loader->samples[sampleIndex].loopStart + loopIndex];
                         }
                     }
                 }
             } else {
-                arg0->bank->tables[i].len = arg0->samples[i].len;
-                arg0->bank->lens[i] = arg0->samples[i].len;
-                arg0->bank->tables[i].type = 2;
-                arg0->bank->tables[i].flags = 0xFF;
-                src = buf;
-                dst8 = (s8 *) arg0->bank->tables[i].base;
-                n = arg0->samples[i].len;
-                while (n--) {
-                    *dst8 = func_8008C0E0(src) >> 8;
-                    dst8++;
-                    src += 2;
+                loader->bank->tables[sampleIndex].len = loader->samples[sampleIndex].len;
+                loader->bank->lens[sampleIndex] = loader->samples[sampleIndex].len;
+                loader->bank->tables[sampleIndex].type = 2;
+                loader->bank->tables[sampleIndex].flags = 0xFF;
+                sourceBytes = decodedBuffer;
+                destinationBytes = (s8 *) loader->bank->tables[sampleIndex].base;
+                remainingSamples = loader->samples[sampleIndex].len;
+                while (remainingSamples--) {
+                    *destinationBytes = decodeSignedBigEndian16(sourceBytes) >> 8;
+                    destinationBytes++;
+                    sourceBytes += 2;
                 }
-                dst8 = (s8 *) arg0->bank->tables[i].base;
-                step = dst8[arg0->samples[i].len] >> 4;
-                fade = 0;
-                for (j = 0; j < 16; j++) {
-                    dst8[j + arg0->samples[i].len] = dst8[arg0->samples[i].len] - fade;
-                    fade += step;
+                destinationBytes = (s8 *) loader->bank->tables[sampleIndex].base;
+                fadeStep = destinationBytes[loader->samples[sampleIndex].len] >> 4;
+                fadeValue = 0;
+                for (loopIndex = 0; loopIndex < 16; loopIndex++) {
+                    destinationBytes[loopIndex + loader->samples[sampleIndex].len] = destinationBytes[loader->samples[sampleIndex].len] - fadeValue;
+                    fadeValue += fadeStep;
                 }
             }
-            debugPrint(D_800DF750, D_800DF780, buf, func_8007E4A4());
-            releaseHeapBlock(buf);
+            debugPrint(D_800DF750, D_800DF780, decodedBuffer, getAssetHeapFreeBytes());
+            freeHeapBlock(decodedBuffer);
         } else {
-            buf8 = allocateScrollerAssetBuffer(arg0->samples[i].len + 0x20);
-            debugPrint(D_800DF794, D_800DF7D0, arg0->samples[i].len + 0x20, arg0->samples[i].len + 0x20, buf8, func_8007E4A4());
-            func_80087478(buf8, arg0->samples[i].id);
-            arg0->bank->tables[i].base = arg0->heap;
-            arg0->bank->bases[i] = arg0->bank->tables[i].base;
-            if (arg0->samples[i].flags & 4) {
-                arg0->heap += (arg0->samples[i].len * 2 + 0x2F) & ~0xF;
-                D_800D3B3C += (arg0->samples[i].len * 2 + 0x2F) & ~0xF;
+            rawBuffer = allocateScrollerAssetBuffer(loader->samples[sampleIndex].len + 0x20);
+            debugPrint(D_800DF794, D_800DF7D0, loader->samples[sampleIndex].len + 0x20, loader->samples[sampleIndex].len + 0x20, rawBuffer, getAssetHeapFreeBytes());
+            loadWonderImageFromAsset(rawBuffer, loader->samples[sampleIndex].id);
+            loader->bank->tables[sampleIndex].base = loader->heap;
+            loader->bank->bases[sampleIndex] = loader->bank->tables[sampleIndex].base;
+            if (loader->samples[sampleIndex].flags & 4) {
+                loader->heap += (loader->samples[sampleIndex].len * 2 + 0x2F) & ~0xF;
+                D_800D3B3C += (loader->samples[sampleIndex].len * 2 + 0x2F) & ~0xF;
             } else {
-                arg0->heap += (arg0->samples[i].len + 0x2F) & ~0xF;
-                D_800D3B3C += (arg0->samples[i].len + 0x2F) & ~0xF;
+                loader->heap += (loader->samples[sampleIndex].len + 0x2F) & ~0xF;
+                D_800D3B3C += (loader->samples[sampleIndex].len + 0x2F) & ~0xF;
             }
-            if (arg0->samples[i].flags & 4) {
-                arg0->bank->tables[i].len = arg0->samples[i].len * 2;
-                arg0->bank->tables[i].type = 1;
-                arg0->bank->tables[i].flags = 0xFF;
-                arg0->bank->lens[i] = arg0->samples[i].len * 2;
-                src = buf8;
-                dst16 = (s16 *) arg0->bank->tables[i].base;
-                n = arg0->samples[i].len;
-                while (n--) {
-                    *dst16++ = *src++ << 8;
+            if (loader->samples[sampleIndex].flags & 4) {
+                loader->bank->tables[sampleIndex].len = loader->samples[sampleIndex].len * 2;
+                loader->bank->tables[sampleIndex].type = 1;
+                loader->bank->tables[sampleIndex].flags = 0xFF;
+                loader->bank->lens[sampleIndex] = loader->samples[sampleIndex].len * 2;
+                sourceBytes = rawBuffer;
+                destinationSamples = (s16 *) loader->bank->tables[sampleIndex].base;
+                remainingSamples = loader->samples[sampleIndex].len;
+                while (remainingSamples--) {
+                    *destinationSamples++ = *sourceBytes++ << 8;
                 }
-                dst16 = (s16 *) arg0->bank->tables[i].base;
-                from = (s16 *) arg0->bank->tables[i].base;
-                if (arg0->samples[i].flags & 8) {
-                    for (j = 0; j < 16; j++) {
-                        dst16[arg0->samples[i].loopEnd + j] = from[arg0->samples[i].loopStart - j - 1];
+                destinationSamples = (s16 *) loader->bank->tables[sampleIndex].base;
+                sourceSamples = (s16 *) loader->bank->tables[sampleIndex].base;
+                if (loader->samples[sampleIndex].flags & 8) {
+                    for (loopIndex = 0; loopIndex < 16; loopIndex++) {
+                        destinationSamples[loader->samples[sampleIndex].loopEnd + loopIndex] = sourceSamples[loader->samples[sampleIndex].loopStart - loopIndex - 1];
                     }
                 } else {
-                    for (j = 0; j < 16; j++) {
-                        dst16[arg0->samples[i].loopEnd + j] = from[arg0->samples[i].loopStart + j];
+                    for (loopIndex = 0; loopIndex < 16; loopIndex++) {
+                        destinationSamples[loader->samples[sampleIndex].loopEnd + loopIndex] = sourceSamples[loader->samples[sampleIndex].loopStart + loopIndex];
                     }
                 }
             } else {
-                arg0->bank->tables[i].len = arg0->samples[i].len;
-                arg0->bank->tables[i].type = 2;
-                arg0->bank->tables[i].flags = 0xFF;
-                arg0->bank->lens[i] = arg0->samples[i].len;
-                src = buf8;
-                dst8 = (s8 *) arg0->bank->tables[i].base;
-                n = arg0->samples[i].len;
-                while (n--) {
-                    *dst8++ = *src++;
+                loader->bank->tables[sampleIndex].len = loader->samples[sampleIndex].len;
+                loader->bank->tables[sampleIndex].type = 2;
+                loader->bank->tables[sampleIndex].flags = 0xFF;
+                loader->bank->lens[sampleIndex] = loader->samples[sampleIndex].len;
+                sourceBytes = rawBuffer;
+                destinationBytes = (s8 *) loader->bank->tables[sampleIndex].base;
+                remainingSamples = loader->samples[sampleIndex].len;
+                while (remainingSamples--) {
+                    *destinationBytes++ = *sourceBytes++;
                 }
-                dst8 = (s8 *) arg0->bank->tables[i].base;
-                step8 = dst8[arg0->samples[i].len] >> 4;
-                fade8 = 0;
-                for (j = 0; j < 16; j++) {
-                    dst8[j + arg0->samples[i].len] = dst8[arg0->samples[i].len] - fade8;
-                    fade8 += step8;
+                destinationBytes = (s8 *) loader->bank->tables[sampleIndex].base;
+                rawFadeStep = destinationBytes[loader->samples[sampleIndex].len] >> 4;
+                rawFadeValue = 0;
+                for (loopIndex = 0; loopIndex < 16; loopIndex++) {
+                    destinationBytes[loopIndex + loader->samples[sampleIndex].len] = destinationBytes[loader->samples[sampleIndex].len] - rawFadeValue;
+                    rawFadeValue += rawFadeStep;
                 }
             }
-            debugPrint(D_800DF7E4, D_800DF814, buf8, func_8007E4A4());
-            releaseHeapBlock(buf8);
+            debugPrint(D_800DF7E4, D_800DF814, rawBuffer, getAssetHeapFreeBytes());
+            freeHeapBlock(rawBuffer);
         }
-        if (arg0->samples[i].flags & 4) {
-            arg0->bank->tables[i].loop = &arg0->bank->loops[i];
-            arg0->bank->loops[i].start = arg0->samples[i].loopStart;
-            arg0->bank->loops[i].end = arg0->samples[i].loopEnd;
-            arg0->bank->loopStarts[i] = arg0->samples[i].loopStart;
-            arg0->bank->loopEnds[i] = arg0->samples[i].loopEnd;
-            arg0->bank->loops[i].count = -1;
+        if (loader->samples[sampleIndex].flags & 4) {
+            loader->bank->tables[sampleIndex].loop = &loader->bank->loops[sampleIndex];
+            loader->bank->loops[sampleIndex].start = loader->samples[sampleIndex].loopStart;
+            loader->bank->loops[sampleIndex].end = loader->samples[sampleIndex].loopEnd;
+            loader->bank->loopStarts[sampleIndex] = loader->samples[sampleIndex].loopStart;
+            loader->bank->loopEnds[sampleIndex] = loader->samples[sampleIndex].loopEnd;
+            loader->bank->loops[sampleIndex].count = -1;
         } else {
-            arg0->bank->tables[i].loop = 0;
-            arg0->bank->loops[i].count = 0;
+            loader->bank->tables[sampleIndex].loop = 0;
+            loader->bank->loops[sampleIndex].count = 0;
         }
-        arg0->current++;
-        if (arg0->current == arg0->count) {
-            arg0->loading = 0;
-            for (i = 0; i < 16; i++) {
-                arg0->sounds[i].table = arg0->bank->tables;
-                arg0->sounds[i].pitch = 1.0f;
-                arg0->sounds[i].unk24 = 0;
-                arg0->sounds[i].pan = 0x40;
-                arg0->sounds[i].fxmix = 0;
+        loader->current++;
+        if (loader->current == loader->count) {
+            loader->loading = 0;
+            for (sampleIndex = 0; sampleIndex < 16; sampleIndex++) {
+                loader->sounds[sampleIndex].table = loader->bank->tables;
+                loader->sounds[sampleIndex].pitch = 1.0f;
+                loader->sounds[sampleIndex].unk24 = 0;
+                loader->sounds[sampleIndex].pan = 0x40;
+                loader->sounds[sampleIndex].fxmix = 0;
             }
-            arg0->ready = 1;
-            debugPrint(D_800DF828, arg0->heap, D_800D3B3C, D_800D3B3C);
+            loader->ready = 1;
+            debugPrint(D_800DF828, loader->heap, D_800D3B3C, D_800D3B3C);
             osWritebackDCacheAll();
         }
     }

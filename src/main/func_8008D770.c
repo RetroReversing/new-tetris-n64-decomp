@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 void *func_8008D770(void *texture, s16 *tileCommand, s32 remainingTexels, s32 arg3, void *displayList) {
     u8 *sp4C;

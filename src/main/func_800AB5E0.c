@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800AA3DC(s32); /* matched callee */
-void func_800AA638(s32 *); /* matched callee */
-void func_800AA8DC(s32 *); /* matched callee */
-void func_800AA940(s32 *); /* matched callee */
-M2C_UNK releaseHeapBlock(void *);                      /* extern */
+s32 getOverlayResourceReferenceCount(s32); /* matched callee */
+void releaseResourceHandle(s32 *); /* matched callee */
+void releaseResourceBundleEntry(s32 *); /* matched callee */
+void releaseResourceBundleHandle(s32 *); /* matched callee */
+M2C_UNK freeHeapBlock(void *);                      /* extern */
 M2C_UNK releaseOverlayResourceReference(s32);                         /* extern */
-M2C_UNK func_800AA874(s32);                         /* extern */
+M2C_UNK releaseOverlayResourceHandle(s32);                         /* extern */
 
 /**
  * Releases the bundle's single resource and each entry in its three resource lists. It then frees the
@@ -45,7 +45,7 @@ void func_800AB5E0(void *arg0) {
 
     temp_a1 = M2C_FIELD(arg0, s32 **, 0x34);
     if (temp_a1 != NULL) {
-        func_800AA940(temp_a1);
+        releaseResourceBundleHandle(temp_a1);
     }
     temp_v0 = M2C_FIELD(arg0, s32 ***, 0x38);
     if (temp_v0 != NULL) {
@@ -53,7 +53,7 @@ void func_800AB5E0(void *arg0) {
         var_s1 = temp_v0;
         if (var_s0 != 0) {
             do {
-                func_800AA8DC(*var_s1);
+                releaseResourceBundleEntry(*var_s1);
                 var_s0 -= 1;
                 var_s1 += 1;
             } while (var_s0 != 0);
@@ -65,7 +65,7 @@ void func_800AB5E0(void *arg0) {
         var_s1_2 = temp_v0_2;
         if (var_s0_2 != 0) {
             do {
-                func_800AA874(*var_s1_2);
+                releaseOverlayResourceHandle(*var_s1_2);
                 var_s0_2 -= 1;
                 var_s1_2 += 1;
             } while (var_s0_2 != 0);
@@ -77,7 +77,7 @@ void func_800AB5E0(void *arg0) {
         var_s1_3 = temp_v0_3;
         if (var_s0_3 != 0) {
             do {
-                func_800AA638(*var_s1_3);
+                releaseResourceHandle(*var_s1_3);
                 var_s0_3 -= 1;
                 var_s1_3 += 1;
             } while (var_s0_3 != 0);
@@ -85,12 +85,12 @@ void func_800AB5E0(void *arg0) {
     }
     temp_a0 = M2C_FIELD(arg0, s32 *, 0);
     if (temp_a0 == -1) {
-        releaseHeapBlock(M2C_FIELD(arg0, M2C_UNK **, 8));
-        releaseHeapBlock(arg0);
+        freeHeapBlock(M2C_FIELD(arg0, M2C_UNK **, 8));
+        freeHeapBlock(arg0);
         return;
     }
-    if (func_800AA3DC(temp_a0) == 1) {
-        releaseHeapBlock(M2C_FIELD(arg0, M2C_UNK **, 8));
+    if (getOverlayResourceReferenceCount(temp_a0) == 1) {
+        freeHeapBlock(M2C_FIELD(arg0, M2C_UNK **, 8));
     }
     releaseOverlayResourceReference(M2C_FIELD(arg0, s32 *, 0));
 }

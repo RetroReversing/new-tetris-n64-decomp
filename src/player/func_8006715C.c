@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 s32 canPlacePieceAtOffset(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK playPieceMoveSound(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-extern M2C_UNK pieceMoveAudioParameters;
+extern M2C_UNK pieceMoveSfxBankParameters;
 extern M2C_UNK pieceAudioState;
 
 /**
@@ -32,14 +32,14 @@ void func_8006715C(void *player) {
         if (canPlacePieceAtOffset(player, -1, -1, 0) != 0) {
             M2C_FIELD(player, s8 *, 0x11) = (s8) (M2C_FIELD(player, s8 *, 0x11) - 1);
             M2C_FIELD(player, u8 *, 2) = (u8) (M2C_FIELD(player, u8 *, 2) & ~1);
-            playPieceMoveSound(&pieceAudioState, &pieceMoveAudioParameters, 1);
+            playPieceMoveSound(&pieceAudioState, &pieceMoveSfxBankParameters, 1);
             return;
         }
         if (M2C_FIELD(player, u8 *, 3) != 0) {
             M2C_FIELD(player, s16 *, 0x30) = (s16) (M2C_FIELD(player, s8 *, 0x12) << 8);
             M2C_FIELD(player, s8 *, 0x11) = (s8) (M2C_FIELD(player, s8 *, 0x11) - 1);
             M2C_FIELD(player, u8 *, 2) = (u8) (M2C_FIELD(player, u8 *, 2) & ~1);
-            playPieceMoveSound(&pieceAudioState, &pieceMoveAudioParameters, 1);
+            playPieceMoveSound(&pieceAudioState, &pieceMoveSfxBankParameters, 1);
         }
     }
 }

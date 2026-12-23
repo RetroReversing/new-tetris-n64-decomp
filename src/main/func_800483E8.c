@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 s32 waitForAssetTransfers();                            /* extern */
 s32 allocateScrollerAssetBuffer(s32);                             /* extern */
-s32 releaseHeapBlock(s32);                         /* extern */
+s32 freeHeapBlock(s32);                         /* extern */
 extern s32 D_800CFD44;
 extern u16 gEndScrollerPlayerIndex;
 extern s32 vertexListReservedEntries;
@@ -36,8 +36,8 @@ void func_800483E8(s32 elementCount) {
     D_800CFD44 = 0;
     do { vertexListEntryCount = elementCount * 0x10; } while (0);
     waitForAssetTransfers();
-    releaseHeapBlock((*(s32 *)((s8 *)&vertexListReservedEntries + 0)));
-    releaseHeapBlock((*(s32 *)((s8 *)&vertexListReservedEntries + 4)));
+    freeHeapBlock((*(s32 *)((s8 *)&vertexListReservedEntries + 0)));
+    freeHeapBlock((*(s32 *)((s8 *)&vertexListReservedEntries + 4)));
     if (vertexListEntryCount != 0) {
 do {
         (*(s32 *)((s8 *)&vertexListReservedEntries + 0)) = allocateScrollerAssetBuffer(vertexListEntryCount);

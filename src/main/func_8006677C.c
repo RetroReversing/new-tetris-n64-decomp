@@ -18,11 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 hasPiecePositionClearance(void *);                          /* extern */
+s32 isPiecePositionClear(void *);                          /* extern */
 
-void func_8006677C(u8 *arg0) {
+/**
+ * Raises the piece in 0x100-unit steps until its position has clearance, then backs up one step to the
+ * last blocked position.
+ */
+void func_8006677C(u8 *pieceState) {
     do {
-        M2C_FIELD(arg0, s16 *, 0x18) = (s16) (M2C_FIELD(arg0, s16 *, 0x18) + 0x100);
-    } while (hasPiecePositionClearance(arg0 + 8) != 0);
-    M2C_FIELD(arg0, s16 *, 0x18) = (s16) (M2C_FIELD(arg0, s16 *, 0x18) - 0x100);
+        M2C_FIELD(pieceState, s16 *, 0x18) = (s16) (M2C_FIELD(pieceState, s16 *, 0x18) + 0x100);
+    } while (isPiecePositionClear(pieceState + 8) != 0);
+    M2C_FIELD(pieceState, s16 *, 0x18) = (s16) (M2C_FIELD(pieceState, s16 *, 0x18) - 0x100);
 }

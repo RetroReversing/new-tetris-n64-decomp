@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -21,11 +21,15 @@ extern f32 m2c_fbits;
 s32 __osSiDeviceBusy();                             /* extern */
 extern s32 D_A0000000;
 
-s32 func_800BF320(s32 arg0, s32 arg1) {
+/**
+ * Writes a word to the requested uncached address when the serial interface is idle, and returns -1 if
+ * it is busy.
+ */
+s32 func_800BF320(s32 address, s32 value) {
     if (__osSiDeviceBusy() != 0) {
         return -1;
     }
-    *(s32 *)(arg0 | 0xA0000000) = arg1;
+    *(s32 *)(address | 0xA0000000) = value;
     return 0;
 }
 

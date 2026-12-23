@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-s32 func_80085D04();
+s32 resetAudioHeapAfterTask();
 s32 appendAudioSamples(s32, s32 *, s32, s16);
 s32 startAudioDmaTransfer(s32, s32);
 u32 func_800B88D0();
@@ -27,7 +27,7 @@ s32 func_80085924(u8 *audioState, void *previousTask)
   u32 sp20;
   void *temp_t5;
   sp20 = 0;
-  func_80085D04();
+  resetAudioHeapAfterTask();
   sp2C = osVirtualToPhysical(*((s32 *) (((char *) audioState) + 0)));
   if (previousTask != NULL)
   {

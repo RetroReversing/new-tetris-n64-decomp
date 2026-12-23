@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80060AD4(s32);
+void initializePlayerPieceStates(s32);
 void initializeSelectedPieceStates(void *, s32, u8, u8);
 s32 getWonderImageLoadSize(s32, s32);
 void * allocateScrollerAssetBuffer(s32);
@@ -25,11 +25,11 @@ void initializeWonderViewerFramebuffer(void *, s32, s32, s32, s32);
 M2C_UNK loadWonderImage(M2C_UNK *, void *, M2C_UNK);
 M2C_UNK loadScrollerImagePaletteMap(M2C_UNK *, M2C_UNK);
 M2C_UNK loadSfxBank(M2C_UNK *);
-M2C_UNK func_8008F360(M2C_UNK *, s32, s32);
+M2C_UNK initializeSceneAndControllerAssets(M2C_UNK *, s32, s32);
 M2C_UNK initializeWonderViewerMenuText(M2C_UNK *);
 M2C_UNK clearWonderViewerBuffer(void *, M2C_UNK, M2C_UNK);
 extern M2C_UNK gWonderImageAsset;
-extern s16 D_800CFED4;
+extern s16 pieceRenderDataInitialized;
 extern M2C_UNK wonderPauseMenuSoundBank;
 extern s8 D_800D3CF0;
 extern s32 D_800D3CF8;
@@ -37,7 +37,7 @@ extern M2C_UNK D_800D40B0;
 extern M2C_UNK D_800D40B4;
 extern M2C_UNK D_800D40B8;
 extern M2C_UNK D_800D40BC;
-extern M2C_UNK wonderPauseMenuTextBuffer;
+extern M2C_UNK aiPlacementTextBuffers;
 extern M2C_UNK D_8011EF54;
 extern M2C_UNK D_80128EB0;
 extern M2C_UNK D_80128F28;
@@ -55,15 +55,15 @@ void func_8009035C(s32 menuMode, s32 selectedPlayerCount) {
     void *playerState;
 
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
-        playerState = (playerIndex * 0xB8) + 0x28 + (u8 *)&wonderPauseMenuTextBuffer;
-        func_80060AD4((s32)playerState);
+        playerState = (playerIndex * 0xB8) + 0x28 + (u8 *)&aiPlacementTextBuffers;
+        initializePlayerPieceStates((s32)playerState);
         initializeSelectedPieceStates(playerState, 0xF00, 0x20, 0xA);
         initializeSelectedPieceStates(playerState, 0xC000, 0x10, 0x10);
-        *(s32 *)((u8 *)&wonderPauseMenuTextBuffer + 0x20) = (*(s32 *)((u8 *)&D_8011EF54 + playerIndex * 0xB8) = 0, *(s32 *)((u8 *)&wonderPauseMenuTextBuffer + playerIndex * 0xB8 + 0x24));
+        *(s32 *)((u8 *)&aiPlacementTextBuffers + 0x20) = (*(s32 *)((u8 *)&D_8011EF54 + playerIndex * 0xB8) = 0, *(s32 *)((u8 *)&aiPlacementTextBuffers + playerIndex * 0xB8 + 0x24));
     }
-    D_800CFED4 = 4;
+    pieceRenderDataInitialized = 4;
     D_800D3CF0 = 0;
-    func_8008F360(&gWonderViewerMenuText, menuMode, selectedPlayerCount);
+    initializeSceneAndControllerAssets(&gWonderViewerMenuText, menuMode, selectedPlayerCount);
     gWonderViewerRenderBuffer = allocateScrollerAssetBuffer(0x3A988);
     clearWonderViewerBuffer(gWonderViewerRenderBuffer, 0x1D4C4, 0);
     initializeWonderViewerFramebuffer(&gWonderViewerMenuText, -1, 0x190, 0x12C, (s32)gWonderViewerRenderBuffer);

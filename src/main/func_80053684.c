@@ -18,10 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800688E0();                            /* extern */
+M2C_UNK initializeWonderSceneObjectDefaults();                            /* extern */
 
-void func_80053684(void *arg0) {
-    func_800688E0();
-    M2C_FIELD(arg0, s8 *, 0) = 7;
-    M2C_FIELD(arg0, s8 *, 2) = 1;
+/**
+ * Initializes shared Wonder scene object defaults, then sets the object's type and state bytes.
+ */
+void func_80053684(void *sceneObject) {
+    initializeWonderSceneObjectDefaults();
+    M2C_FIELD(sceneObject, s8 *, 0) = 7;
+    M2C_FIELD(sceneObject, s8 *, 2) = 1;
 }

@@ -20,6 +20,10 @@ extern f32 m2c_fbits;
 
 M2C_UNK decompressLzoStream(s32, s32, s32, s32, s32);     /* extern */
 
-void func_80080EC8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    decompressLzoStream(arg2, arg3, arg0, arg1, 0);
+/**
+ * Passes an input buffer, output buffer, and their sizes to decompressLzoStream, with the final option
+ * set to zero. Used by asset loading paths that decode compressed data.
+ */
+void func_80080EC8(s32 input, s32 output, s32 inputSize, s32 outputSize) {
+    decompressLzoStream(inputSize, outputSize, input, output, 0);
 }

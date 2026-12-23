@@ -6,7 +6,7 @@ s32 freeHallOfFameEntryBuffers();
 s32 freeHallOfFamePageBuffers();
 s32 freeHallOfFameEntries();
 s32 releaseHallOfFamePageAssets();
-extern s16 D_800CFED4;
+extern s16 pieceRenderDataInitialized;
 extern char D_800D02B8[];
 extern char D_800D02E8[];
 extern char D_800D0318[];
@@ -37,7 +37,7 @@ extern u8 D_8011FB5C;
 /** Draws the content groups for the selected Hall of Fame page and its active entry rows. */
 void func_800630EC(s32 arg0) {
     waitForAssetTransfers();
-    if (D_800CFED4 == 1) {
+    if (pieceRenderDataInitialized == 1) {
         switch (D_8011FB5C) {
         case 0:
             releaseHallOfFamePageAssets(D_800D02B8);
@@ -84,11 +84,11 @@ void func_800630EC(s32 arg0) {
         freeHallOfFameEntryBuffers(D_8011FAE0 + 0x20);
         freeHallOfFameEntryBuffers(D_8011FAE0 + 0x40);
     }
-    if (D_800CFED4 == 2) {
+    if (pieceRenderDataInitialized == 2) {
         freeHallOfFameEntryBuffers(D_8011FAE0);
         freeHallOfFameEntryBuffers(D_8011FAE0 + 0x20);
     }
-    if (D_800CFED4 >= 3) {
+    if (pieceRenderDataInitialized >= 3) {
         freeHallOfFameEntryBuffers(D_8011FAE0);
     }
 }

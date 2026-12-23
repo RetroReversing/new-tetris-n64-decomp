@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct Inner8007A738 {
     u8 f00, f01, f02, f03, f04, f05, f06, f07, f08;

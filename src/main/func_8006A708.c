@@ -18,12 +18,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8006A708(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 2) == 0) {
-        M2C_FIELD(arg0, s8 *, 0) = 0;
-        M2C_FIELD(arg0, s8 *, 1) = 2;
+/**
+ * Advances the wonder-piece transition countdown, resetting the state and setting its transition
+ * result when the countdown reaches zero.
+ */
+void func_8006A708(void *wonderState) {
+    if (M2C_FIELD(wonderState, u8 *, 2) == 0) {
+        M2C_FIELD(wonderState, s8 *, 0) = 0;
+        M2C_FIELD(wonderState, s8 *, 1) = 2;
         return;
     }
-    M2C_FIELD(arg0, s8 *, 1) = 0;
-    M2C_FIELD(arg0, u8 *, 2) = (u8) (M2C_FIELD(arg0, u8 *, 2) - 1);
+    M2C_FIELD(wonderState, s8 *, 1) = 0;
+    M2C_FIELD(wonderState, u8 *, 2) = (u8) (M2C_FIELD(wonderState, u8 *, 2) - 1);
 }

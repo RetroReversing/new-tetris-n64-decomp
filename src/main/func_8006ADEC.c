@@ -1,18 +1,18 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-extern void advanceTimedCounter(void *arg0, s32 arg1);
+extern void advanceTimedCounter(void *timer, s32 elapsedTicks);
 
-void func_8006ADEC(u8 *arg0, s32 arg1) {
-    register u8 *var_s0;
-    register u32 var_s1;
+/** Advances each active timer in the gameplay collection by the elapsed tick count. */
+void func_8006ADEC(u8 *timerCollection, s32 elapsedTicks) {
+    register u8 *timer;
+    register u32 timerIndex;
 
-    var_s0 = arg0 + 4;
-    var_s1 = 0;
-    for (; var_s1 < 0x2C; var_s0 += 0x12) {
-        if (*var_s0 != 0) {
-            advanceTimedCounter(var_s0 + 4, arg1);
+    timer = timerCollection + 4;
+    timerIndex = 0;
+    for (; timerIndex < 0x2C; timer += 0x12) {
+        if (*timer != 0) {
+            advanceTimedCounter(timer + 4, elapsedTicks);
         }
-        var_s1++;
+        timerIndex++;
     }
 }
-

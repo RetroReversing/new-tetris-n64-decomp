@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800AC308(M2C_UNK, s32);                /* extern */
+M2C_UNK setScoreDisplayDigitRange(M2C_UNK, s32);                /* extern */
 
 /**
  * Chooses a score digit glyph based on the score's magnitude and the requested display mode. It passes
@@ -26,20 +26,20 @@ M2C_UNK func_800AC308(M2C_UNK, s32);                /* extern */
  */
 void func_80061970(u32 score, s32 displayMode) {
     if (score < 0xAU) {
-        func_800AC308(0x106, displayMode);
+        setScoreDisplayDigitRange(0x106, displayMode);
         return;
     }
     if (score < 0x64U) {
-        func_800AC308(0xFE, displayMode);
+        setScoreDisplayDigitRange(0xFE, displayMode);
         return;
     }
     if (score < 0x3E8U) {
-        func_800AC308(0xF6, displayMode);
+        setScoreDisplayDigitRange(0xF6, displayMode);
         return;
     }
     if (score < 0x2710U) {
-        func_800AC308(0xEE, displayMode);
+        setScoreDisplayDigitRange(0xEE, displayMode);
         return;
     }
-    func_800AC308(0xE6, displayMode);
+    setScoreDisplayDigitRange(0xE6, displayMode);
 }

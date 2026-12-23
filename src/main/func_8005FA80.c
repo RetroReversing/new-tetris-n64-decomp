@@ -19,10 +19,14 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK guMtxIdent(void *);                         /* extern */
-extern u8 *D_8011F260;
+extern u8 *gPieceTransformMatrix;
 
+/**
+ * Builds the identity transform used for a visible piece and marks the trailing 16-bit field as
+ * unavailable. This prepares the shared piece transform buffer for sprite drawing.
+ */
 void func_8005FA80(void) {
-    guMtxIdent(D_8011F260 + 0x50);
-    M2C_FIELD(D_8011F260, u16 *, 0x90) = 0xFFFF;
+    guMtxIdent(gPieceTransformMatrix + 0x50);
+    M2C_FIELD(gPieceTransformMatrix, u16 *, 0x90) = 0xFFFF;
 }
 

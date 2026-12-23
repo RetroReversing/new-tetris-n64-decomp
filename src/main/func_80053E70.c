@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,10 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80053400(void *);                      /* extern */
+M2C_UNK resetScrollerEntryState(void *);                      /* extern */
 
-void func_80053E70(s8 *arg0) {
-    *arg0 = 0;
-    func_80053400(arg0 + 0x10);
+/**
+ * Clears the scroller entry's leading byte and resets the embedded entry state at offset 0x10.
+ */
+void func_80053E70(s8 *entry) {
+    *entry = 0;
+    resetScrollerEntryState(entry + 0x10);
 }
 

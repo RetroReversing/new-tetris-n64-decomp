@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80068204();
+s32 updateWonderObjectPosition();
 
  /** Integrates the object's position and animation values, then updates its embedded animation record. */
 void func_800684E0(u8 *object) {
@@ -28,5 +28,5 @@ void func_800684E0(u8 *object) {
     M2C_FIELD(object, s16 *, 0xC) += M2C_FIELD(object, s16 *, 0x10);
     M2C_FIELD(object, s16 *, 0x16) += M2C_FIELD(object, s16 *, 0x18);
     M2C_FIELD(object, u16 *, 0x12) += M2C_FIELD(object, s16 *, 0x14);
-    func_80068204(object + 0x518);
+    updateWonderObjectPosition(object + 0x518);
 }

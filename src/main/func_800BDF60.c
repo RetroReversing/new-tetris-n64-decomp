@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
+#include "decompdecomp_sync_93e4f9e412dc7dce2a5a.h"
 #line 1 "func.c"
 typedef struct {
     union { s64 ll; f64 ld; } v;
@@ -117,6 +117,11 @@ s32 _Printf(char *(*pfn)(char *, const char *, u32), char *arg, const char *fmt,
     }
 }
 
+/**
+ * Handles one printf conversion specifier by fetching its argument and preparing the output segments.
+ * It delegates numeric formatting to integer or floating point helpers, while string and character
+ * conversions are prepared directly.
+ */
 static void func_800BDF60(Pft *x, char **pap, u8 code, char *ac) {
     x->n0 = x->nz0 = x->n1 = x->nz1 = x->n2 = x->nz2 = 0;
     switch (code) {

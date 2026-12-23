@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-u32 encodeLzBlock(s32, u32, void *, s32 *, s32);    /* extern */
+u32 encodeLz77Block(s32, u32, void *, s32 *, s32);    /* extern */
 
 typedef union {
     u32 w;
@@ -9,7 +9,7 @@ typedef union {
 
 /**
  * Compresses an input block using the game's LZ format, writing encoded bytes and the output size. It
- * delegates match discovery to encodeLzBlock and appends the stream terminator.
+ * delegates match discovery to encodeLz77Block and appends the stream terminator.
  */
 s32 func_800825B0(s32 inputAddress, u32 inputSize, u8 *output, s32 *outputSize, s32 dictionary) {
     u8 *outputCursor;
@@ -21,7 +21,7 @@ s32 func_800825B0(s32 inputAddress, u32 inputSize, u8 *output, s32 *outputSize, 
     if (inputSize < 0xEU) {
         matchLength.w = inputSize;
     } else {
-        matchLength.w = encodeLzBlock(inputAddress, inputSize, outputCursor, outputSize, dictionary);
+        matchLength.w = encodeLz77Block(inputAddress, inputSize, outputCursor, outputSize, dictionary);
         outputCursor += *outputSize;
     }
     if (matchLength.w != 0) {

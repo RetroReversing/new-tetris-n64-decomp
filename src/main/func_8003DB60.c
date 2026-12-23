@@ -20,9 +20,13 @@ extern f32 m2c_fbits;
 
 M2C_UNK osCreateThread(s32, s32, M2C_UNK *, s32, s32, s32); /* extern */
 M2C_UNK osStartThread(s32);                         /* extern */
-extern M2C_UNK func_8003BF90;
+extern M2C_UNK runControllerManagerThread;
 
-void func_8003DB60(s32 arg0, s32 arg1, s32 arg2) {
-    osCreateThread(arg0, arg1, &func_8003BF90, arg0, arg0 + 0x2360, arg2);
-    osStartThread(arg0);
+/**
+ * Creates the controller manager thread with its entry point, stack range, and priority, then starts
+ * it.
+ */
+void func_8003DB60(s32 threadId, s32 stackBase, s32 priority) {
+    osCreateThread(threadId, stackBase, &runControllerManagerThread, threadId, threadId + 0x2360, priority);
+    osStartThread(threadId);
 }

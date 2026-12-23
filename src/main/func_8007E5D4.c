@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 void debugPrint();
-extern void *D_800D3190;
+extern void *assetHeapFreeList;
 extern s32 D_800DE070, D_800DE088, D_800DE098, D_800DE0AC, D_800DE0C0;
 extern s32 D_800DE0D4, D_800DE0E8, D_800DE0FC, D_800DE110, D_800DE128;
 
@@ -9,7 +9,7 @@ extern s32 D_800DE0D4, D_800DE0E8, D_800DE0FC, D_800DE110, D_800DE128;
 void func_8007E5D4(void) {
     register void *block;
     s32 handleMemory, dataMemory, handleCount;
-    block = D_800D3190;
+    block = assetHeapFreeList;
     handleMemory = 0;
     dataMemory = 0;
     handleCount = 0;

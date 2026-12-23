@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,13 +19,16 @@ extern f32 m2c_fbits;
 #endif
 
 s32 renderPieceAnimation(void *);                      /* extern */
-s32 hasPiecePositionClearance(void *);                          /* extern */
+s32 isPiecePositionClear(void *);                          /* extern */
 
-void func_80066730(u8 *arg0) {
-    register void *temp_s0 = arg0 + 8;
+/**
+ * Renders the piece animation when the piece is active and its board position is clear.
+ */
+void func_80066730(u8 *pieceState) {
+    register void *piece = pieceState + 8;
 
-    if ((*arg0 != 0) && (hasPiecePositionClearance(temp_s0) != 0)) {
-        renderPieceAnimation(temp_s0);
+    if ((*pieceState != 0) && (isPiecePositionClear(piece) != 0)) {
+        renderPieceAnimation(piece);
     }
 }
 

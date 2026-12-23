@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 waitForAssetTransfers();                            /* extern */
-s32 releaseHeapBlock(s32);                         /* extern */
+s32 freeHeapBlock(s32);                         /* extern */
 s32 freeModelResources(s32 *);                   /* extern */
 s32 releaseSceneObjectAssets(s32 *);                   /* extern */
 extern s32 D_800D3CF8;
@@ -40,7 +40,7 @@ void func_80090A44(void) {
         waitFrameCount += 1;
     } if (waitFrameCount < 3) { goto loop_0; }
     if (wonderViewerMenuHeapBlock != 0) {
-        releaseHeapBlock(wonderViewerMenuHeapBlock);
+        freeHeapBlock(wonderViewerMenuHeapBlock);
         wonderViewerMenuHeapBlock = 0;
     }
     freeModelResources(&gWonderViewerMenuText);

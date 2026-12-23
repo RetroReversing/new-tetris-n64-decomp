@@ -20,13 +20,13 @@ extern f32 m2c_fbits;
 
 M2C_UNK updateWonderBackdropDisplay(void *);                      /* extern */
 M2C_UNK rebuildAudioVolumeTable(s32);                         /* extern */
-extern void *D_8011FCF0;
+extern void *wonderBackdropState;
 
 /**
  * Rebuilds the audio volume table for the current game mode and updates the backdrop display state.
  */
 void func_800A097C(void *gameState) {
     rebuildAudioVolumeTable(M2C_FIELD(gameState, u8 *, 0x3B0) * 0x924);
-    M2C_FIELD(D_8011FCF0, s32 *, 0x18E8) = (s32) (M2C_FIELD(gameState, u8 *, 0x3B0) * 0x924);
-    updateWonderBackdropDisplay(D_8011FCF0);
+    M2C_FIELD(wonderBackdropState, s32 *, 0x18E8) = (s32) (M2C_FIELD(gameState, u8 *, 0x3B0) * 0x924);
+    updateWonderBackdropDisplay(wonderBackdropState);
 }

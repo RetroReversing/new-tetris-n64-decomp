@@ -1,14 +1,14 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 void buildMultisquareTrail(u8 *);
 void updateTrailGeometryState(void);
-void func_80070C40(u16);
-void func_80070C70(s16, s16);
-void func_80070CB8(s16, s16);
+void setActiveTrailPieceCount(u16);
+void setActiveTrailDimensions(s16, s16);
+void setTrailSegmentBounds(s16, s16);
 void transformTrailPoint(s16 *, s16, s16);
 extern u8 D_800D01A0[];
 extern u8 *D_8011EF10;
-extern u8 *D_8011F260;
+extern u8 *gPieceTransformMatrix;
 
 typedef struct { u8 v[4]; } U4;
 typedef struct { u8 a; u8 b; u16 c; u16 d; } Trail;
@@ -19,9 +19,9 @@ void func_8005FEA0(u8 arg0) {
     u8 sp28[0x10];
     u8 sp1C[0xC];
 
-    func_80070C40(0xB00);
-    func_80070C70(0x500, 0xA00);
-    func_80070CB8(*(s16 *)((u8 *)D_8011F260 + 0xB0), *(s16 *)((u8 *)D_8011F260 + 0xB2));
+    setActiveTrailPieceCount(0xB00);
+    setActiveTrailDimensions(0x500, 0xA00);
+    setTrailSegmentBounds(*(s16 *)((u8 *)gPieceTransformMatrix + 0xB0), *(s16 *)((u8 *)gPieceTransformMatrix + 0xB2));
     updateTrailGeometryState();
 
     *(U4 *)sp1C = *(U4 *)((u8 *)&D_800D01A0[arg0 * 8]);

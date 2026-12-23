@@ -11,12 +11,12 @@ typedef struct S94A8 {
     u64 time;
 } S94A8;
 
-void func_800A94A8(S94A8 *arg0) {
-    u64 t;
-    if (arg0->unk0 == 1) {
-        t = osGetCount();
-        ((S94A8 *)((u8 *)arg0 + arg0->idx * 0x18))->time = t;
-        ((S94A8 *)((u8 *)arg0 + arg0->idx * 0x18))->flags |= 1;
+/** Stores a counter reading and marks the selected placement record as timed when enabled. */
+void func_800A94A8(S94A8 *placementState) {
+    u64 counter;
+    if (placementState->unk0 == 1) {
+        counter = osGetCount();
+        ((S94A8 *)((u8 *)placementState + placementState->idx * 0x18))->time = counter;
+        ((S94A8 *)((u8 *)placementState + placementState->idx * 0x18))->flags |= 1;
     }
 }
-

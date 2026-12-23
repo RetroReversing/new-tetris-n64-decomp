@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 extern u8 *gMultisquareTrailVertices;
-s32 func_80071394(s32);
+s32 readLinkCableInput(s32);
 extern void initializePieceDisplayStateForType(void *, s32);
 extern void updateNextPiecePreviews(void *);
 
@@ -20,7 +20,7 @@ void func_80068F10(s32 trailId) {
     *(s8 *)(trailVertices + 0x2918) = 0;
     if (0 < 4) {
         for (; segmentIndex < 4; segmentIndex++) {
-            segmentDisplayState = func_80071394(*(s32 *)(trailVertices + 0x291C));
+            segmentDisplayState = readLinkCableInput(*(s32 *)(trailVertices + 0x291C));
             initializePieceDisplayStateForType(((u8 (*)[0xA28])trailVertices)[*(u8 *)(trailVertices + 0x2918)] + 0x78, segmentDisplayState);
             *(u8 *)(trailVertices + 0x2918) = (*(u8 *)(trailVertices + 0x2918) + 1) % 4;
         }

@@ -20,9 +20,13 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_800B7450(void *, M2C_UNK);                             /* extern */
 
-void func_800B1A7C(void *arg0) {
-    func_800B7450(arg0, 0x54);
-    M2C_FIELD(arg0, s16 *, 0x48) = 8;
-    M2C_FIELD(arg0, s16 *, 0x4A) = 8;
+/**
+ * Clears the animation list buffer, then initializes its two halfword counters at offsets 0x48 and
+ * 0x4A to 8.
+ */
+void func_800B1A7C(void *animationList) {
+    func_800B7450(animationList, 0x54);
+    M2C_FIELD(animationList, s16 *, 0x48) = 8;
+    M2C_FIELD(animationList, s16 *, 0x4A) = 8;
 }
 

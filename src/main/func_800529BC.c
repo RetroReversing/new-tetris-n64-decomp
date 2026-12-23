@@ -20,7 +20,10 @@ extern f32 m2c_fbits;
 
 M2C_UNK resetRecordAnimationState(s32);                         /* extern */
 
-void func_800529BC(u8 *arg0, s32 arg1) {
-    resetRecordAnimationState(arg0 + 0x14);
-    M2C_FIELD(arg0, s32 *, 0x10) = (s32) (M2C_FIELD(arg0, s32 *, 0x10) + arg1);
+/**
+ * Resets the record animation state, then advances its frame counter by the requested amount.
+ */
+void func_800529BC(u8 *record, s32 frameAdvance) {
+    resetRecordAnimationState(record + 0x14);
+    M2C_FIELD(record, s32 *, 0x10) = (s32) (M2C_FIELD(record, s32 *, 0x10) + frameAdvance);
 }

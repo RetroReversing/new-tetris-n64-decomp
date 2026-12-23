@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct { u8 b[4]; } U4;
 typedef struct { s16 a, b; } H4;
 extern void *gPieceTypeDataPointers[];
-extern void func_8004A5A0(void *, void *, s32);
+extern void reportAssertionFailure(void *, void *, s32);
 extern U4 *getPieceSpawnOffset(U4 *, u8);
 extern U4 *getPieceTypeDimensions(U4 *, u8);
 extern void buildPiecePreviewVertexSteps(void *, void *);
@@ -41,7 +41,7 @@ void func_800685AC(u8 *previewState, void *targetPosition, void *previewImage, u
         *(s16 *)((s8 *)previewState + 0x10) = 0;
         break;
     default:
-        func_8004A5A0("oh oh", "nextpieces.c", 0xE7);
+        reportAssertionFailure("oh oh", "nextpieces.c", 0xE7);
         break;
     }
     *(s16 *)((s8 *)previewState + 0x16) = (s16)(*(u8 *)((s8 *)targetPosition + 8) * 0x10);

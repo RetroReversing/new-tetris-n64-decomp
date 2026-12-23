@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,16 +19,20 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80068FDC();                            /* extern */
-M2C_UNK func_8006E86C(s32);                         /* extern */
-M2C_UNK func_8006EED8();                            /* extern */
-M2C_UNK func_8006F21C();                            /* extern */
+M2C_UNK freePlayerBoardState(s32);                         /* extern */
+M2C_UNK clearAiPieceList();                            /* extern */
+M2C_UNK clearPlayerHeapState();                            /* extern */
 
-void func_8006D278(s32 arg0) {
-int *__repair_home0 = &arg0;
+/**
+ * Resets the selected player's game state by clearing board data, releasing its board allocation, and
+ * clearing AI piece state.
+ */
+void func_8006D278(s32 playerIndex) {
+int *__repair_home0 = &playerIndex;
 
     func_80068FDC();
-    func_8006E86C((*__repair_home0) + 0x33A8);
-    func_8006F21C();
-    func_8006EED8();
+    freePlayerBoardState((*__repair_home0) + 0x33A8);
+    clearPlayerHeapState();
+    clearAiPieceList();
 }
 

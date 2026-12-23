@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c9b7d4d33ef023bde06.h"
+#include "decompdecomp_sync_4337ea868845d6892ca2.h"
 #line 1 "func.c"
 /** Applies a translation to flagged model nodes and their scaled translation matrices. */
 void func_800A5F00(ModelObject *object, Vector3f *delta) {

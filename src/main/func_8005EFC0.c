@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 s32 appendControllerCommand(void *, s32);
 s32 submitRspTaskAndDisplayList(void *, s32, s32);
-s32 func_8005F6AC(void *);
+s32 yieldActiveSpTask(void *);
 s32 processPendingInputQueue(void *, s32 *, s32 *, s32);
 s32 osRecvMesg(void *, s32 *, s32);
 s32 osSendMesg(s32, void *, s32);
@@ -44,7 +44,7 @@ void func_8005EFC0(u8 *arg0) {
         } while (osRecvMesg(arg0 + 0x78, &msg, 0) != -1);
     }
     if (((((Rec_func_8005EFC0_arg0 *) arg0)->m280) != 0) && ((((Rec_func_8005EFC0_arg0 *) arg0)->m274) != 0)) {
-        func_8005F6AC(arg0);
+        yieldActiveSpTask(arg0);
     } else {
         comp = (((((Rec_func_8005EFC0_arg0 *) arg0)->m274) == 0) * 2) | ((((Rec_func_8005EFC0_arg0 *) arg0)->m278) == 0);
         if (processPendingInputQueue(arg0, &sp20, &sp1C, comp) != comp) {

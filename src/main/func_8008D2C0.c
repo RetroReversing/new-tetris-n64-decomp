@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 f64 normalizeEnvelopeRate(f64, s32 *);
-f64 func_8008D290(f64, s32);
+f64 scaleEnvelopeRateByPowerOfTwo(f64, s32);
 
 /**
  * Computes the exponential volume ramp rate and fractional remainder needed to move from the current
@@ -29,11 +29,11 @@ s16 func_8008D2C0(f64 currentVolume, f64 targetVolume, s32 rampFrames, u16 *rate
         f64 logtab[] = { -0.912537, -0.752072, -0.607683, -0.476438,
                          -0.356144, -0.245112, -0.142019, -0.045804 };
 
-        i_invn = (s32) func_8008D290(invn, 30);
+        i_invn = (s32) scaleEnvelopeRateByPowerOfTwo(invn, 30);
         mant = normalizeEnvelopeRate(targetVolume / currentVolume, &ex);
-        indx = (s32) func_8008D290(mant, 4);
+        indx = (s32) scaleEnvelopeRateByPowerOfTwo(mant, 4);
         eps = (logtab[indx - 8] + ex) * 0.69314718055994530942;
-        eps /= func_8008D290(1.0, 30);
+        eps /= scaleEnvelopeRateByPowerOfTwo(1.0, 30);
         fs = 1.0 + eps;
         a = 1.0;
         while (i_invn) {

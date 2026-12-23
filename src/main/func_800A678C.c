@@ -20,19 +20,22 @@ extern f32 m2c_fbits;
 
 M2C_UNK resolveAnimationListEntries();                            /* extern */
 
-void func_800A678C(void *arg0, void *arg1) {
-    void *temp_v0;
+/**
+ * Resolves an unprepared animation entry, then appends it to the display object's animation list.
+ */
+void func_800A678C(void *displayObject, void *animationEntry) {
+    void *lastAnimationEntry;
 
-    if (!(M2C_FIELD(arg1, s32 *, 0x14) & 1)) {
+    if (!(M2C_FIELD(animationEntry, s32 *, 0x14) & 1)) {
         resolveAnimationListEntries();
     }
-    temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x1D0);
-    if (temp_v0 == NULL) {
-        M2C_FIELD(arg0, M2C_UNK **, 0x1D0) = arg1;
+    lastAnimationEntry = M2C_FIELD(displayObject, M2C_UNK **, 0x1D0);
+    if (lastAnimationEntry == NULL) {
+        M2C_FIELD(displayObject, M2C_UNK **, 0x1D0) = animationEntry;
     } else {
-        M2C_FIELD(arg1, M2C_UNK **, 0xC) = temp_v0;
-        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x1D0), M2C_UNK **, 8) = arg1;
-        M2C_FIELD(arg0, M2C_UNK **, 0x1D0) = arg1;
+        M2C_FIELD(animationEntry, M2C_UNK **, 0xC) = lastAnimationEntry;
+        M2C_FIELD(M2C_FIELD(displayObject, M2C_UNK **, 0x1D0), M2C_UNK **, 8) = animationEntry;
+        M2C_FIELD(displayObject, M2C_UNK **, 0x1D0) = animationEntry;
     }
 }
 

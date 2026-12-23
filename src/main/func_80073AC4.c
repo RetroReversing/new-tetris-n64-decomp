@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 void func_80073170(s32);
-void releaseHeapBlock(s32);
+void freeHeapBlock(s32);
 
 /**
  * Calls the landfill entry destructor for every 12-byte entry, then releases the array's heap block.
@@ -15,6 +15,6 @@ void func_80073AC4(u8 *landfill) {
             entryIndex += 1;
         } while (entryIndex < *(u8 *)(landfill + 4));
     }
-    releaseHeapBlock(*(s32 *)(landfill + 0));
+    freeHeapBlock(*(s32 *)(landfill + 0));
 }
 

@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 void *allocateScrollerAssetBuffer(s32);
-extern u8 *gAiPieceList;
+extern u8 *gAiPieceAnimationState;
 
 /**
  * Allocates storage for the requested scroller assets and clears each 0x160-byte record. It also
@@ -12,7 +12,7 @@ void func_8006EE34(s32 assetCount, s32 initialState) {
     register s32 remainingAssets;
     register u8 *assetData;
 
-    scroller = gAiPieceList;
+    scroller = gAiPieceAnimationState;
     *((s32 *)(scroller + 8)) = initialState;
     scroller[6] = 0xFF;
     scroller[5] = 0;

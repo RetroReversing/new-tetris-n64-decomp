@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-s32 func_8004370C();
-s32 func_80066464(s32);
+s32 markAiPlacementForTrail();
+s32 setPieceCellState(s32);
 s32 initializePieceVisuals(s32);
-s32 func_80068904();
-s32 func_80068B18();
+s32 updateNextPieceAnimation();
+s32 getQueuedPieceAndAdvancePreview();
 s32 reportGameError();
 extern s32 gFrameDelta;
 extern void *gMultisquareTrailVertices;
@@ -21,7 +21,7 @@ void func_80053AB0(void *nextPieceState)
   {
     do
     {
-      func_80068904();
+      updateNextPieceAnimation();
       framesRemaining -= 1;
     }
     while (framesRemaining > 0);
@@ -34,10 +34,10 @@ void func_80053AB0(void *nextPieceState)
       *((s8 *) (((char *) nextPieceState) + 0)) = 2;
       *((s8 *) (((char *) nextPieceState) + 1)) = 0;
       *((s8 *) (((char *) nextPieceState) + 2)) = 0;
-      trailState = func_80068B18();
+      trailState = getQueuedPieceAndAdvancePreview();
       initializePieceVisuals(trailState);
-      func_80066464(*((s32 *) (((char *) nextPieceState) + 4)));
-      func_8004370C();
+      setPieceCellState(*((s32 *) (((char *) nextPieceState) + 4)));
+      markAiPlacementForTrail();
       return;
     }
     reportGameError("Invalid return value", "NextPieces:Update, frameact.c");

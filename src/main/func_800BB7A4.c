@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,9 +19,12 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern M2C_UNK D_8012F468;
+extern M2C_UNK controllerCommandMessageQueue;
 
+/**
+ * Posts a nonblocking zero message to the controller command queue to wake its waiting task.
+ */
 void func_800BB7A4(void) {
-    osSendMesg(&D_8012F468, 0, 0);
+    osSendMesg(&controllerCommandMessageQueue, 0, 0);
 }
 

@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 void *allocateScrollerAssetBuffer(s32);
-void releaseHeapBlock(void *);
+void freeHeapBlock(void *);
 
 typedef struct {
     u8 *ptr;
@@ -24,7 +24,7 @@ void func_800508EC(A *destination, B *source) {
     register s32 bytesRemaining;
 
     if (destination->size != source->size) {
-        releaseHeapBlock(destination->ptr);
+        freeHeapBlock(destination->ptr);
         destination->size = source->size;
         destination->unk8 = 0;
         destination->ptr = allocateScrollerAssetBuffer(destination->size);

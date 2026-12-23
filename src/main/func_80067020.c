@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,8 +19,12 @@ extern f32 m2c_fbits;
 #endif
 
 typedef struct { unsigned char pad_0[17]; signed char field_11; signed char field_12; unsigned char pad_13[27]; short field_2E; short field_30; } __repair_record_arg0;
-s32 func_80067020(void *arg0) {
-    if (((((__repair_record_arg0*)arg0)->field_11 << 8) != ((__repair_record_arg0*)arg0)->field_2E) || ((((__repair_record_arg0*)arg0)->field_12 << 8) != ((__repair_record_arg0*)arg0)->field_30)) {
+/**
+ * Returns whether the player's current piece coordinates match the target grid coordinates, checking
+ * both axes.
+ */
+s32 func_80067020(void *player) {
+    if (((((__repair_record_arg0*)player)->field_11 << 8) != ((__repair_record_arg0*)player)->field_2E) || ((((__repair_record_arg0*)player)->field_12 << 8) != ((__repair_record_arg0*)player)->field_30)) {
         return 0;
     }
     return 1;

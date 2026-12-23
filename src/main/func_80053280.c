@@ -21,18 +21,22 @@ extern f32 m2c_fbits;
 s32 drawRotatedPieceSprite(void *, s32 *);           /* extern */
 extern s32 gDisplayListHead;
 
-void func_80053280(u8 *arg0) {
+/**
+ * Draws a piece sprite when its visibility flag is set and its kind is not 4. The piece data begins at
+ * offset 0x20 and is passed to the rotated sprite renderer.
+ */
+void func_80053280(u8 *piece) {
   do
   {
-    if ((*((u8 *)((s8 *)arg0 + 0x18))) != 0)
+    if ((*((u8 *)((s8 *)piece + 0x18))) != 0)
     {
       do
       {
-        if (((*(u8 *)((s8 *)arg0 + 0)) != 4))
+        if (((*(u8 *)((s8 *)piece + 0)) != 4))
         {
           do
           {
-            drawRotatedPieceSprite(arg0 + 0x20, &gDisplayListHead);
+            drawRotatedPieceSprite(piece + 0x20, &gDisplayListHead);
           }
           while (0);
         }

@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
+#include "decompdecomp_sync_93e4f9e412dc7dce2a5a.h"
 #line 1 "func.c"
 typedef struct { u32 inst1, inst2, inst3, inst4; } ExcVec;
 
 u32 __osGetSR(void);
 void __osSetSR(u32);
 u32 __osSetFpcCsr(u32);
-s32 func_800BF2D0(u32, u32 *);
-s32 func_800BF320(u32, u32);
+s32 readPhysicalAddressWord(u32, u32 *);
+s32 writeSerialInterfaceWord(u32, u32);
 s32 osPiRawReadIo(u32, u32 *);
 void osWritebackDCache(void *, s32);
 void osInvalICache(void *, s32);
@@ -20,7 +20,7 @@ u64 D_800DA740;
 extern s32 D_800DA748;
 extern ExcVec D_80000000;
 extern s32 gVideoModeSelection;
-extern s32 D_8000030C;
+extern s32 selectedVideoModeId;
 extern s32 D_8000031C;
 
 /**
@@ -34,9 +34,9 @@ void func_800B6B30(void) {
     D_8012CF50 = 1;
     __osSetSR(__osGetSR() | 0x20000000);
     __osSetFpcCsr(0x01000800);
-    while (func_800BF2D0(0x1FC007FC, &ramEnd)) {
+    while (readPhysicalAddressWord(0x1FC007FC, &ramEnd)) {
     }
-    while (func_800BF320(0x1FC007FC, ramEnd | 8)) {
+    while (writeSerialInterfaceWord(0x1FC007FC, ramEnd | 8)) {
     }
     *(ExcVec *) 0x80000000 = func_800BB7D0;
     *(ExcVec *) 0x80000080 = func_800BB7D0;
@@ -53,7 +53,7 @@ void func_800B6B30(void) {
         D_800DA740 = memoryConfig;
     }
     D_800DA740 = D_800DA740 * 3 / 4;
-    if (D_8000030C == 0) {
+    if (selectedVideoModeId == 0) {
         bzero(&D_8000031C, 0x40);
     }
     if (gVideoModeSelection == 0) {

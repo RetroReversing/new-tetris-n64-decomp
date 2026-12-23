@@ -21,7 +21,11 @@ extern f32 m2c_fbits;
 M2C_UNK alLink(s32, s32);                           /* extern */
 M2C_UNK alUnlink(s32);                              /* extern */
 
-void func_8008EDE8(s32 arg0, s32 arg1) {
-    alUnlink(arg1);
-    alLink(arg1, arg0 + 0x14);
+/**
+ * Removes an audio node from its current list, then links it into the list embedded at offset 0x14 in
+ * the supplied parent. This maintains the audio system's linked-list membership.
+ */
+void func_8008EDE8(s32 parentNode, s32 listNode) {
+    alUnlink(listNode);
+    alLink(listNode, parentNode + 0x14);
 }

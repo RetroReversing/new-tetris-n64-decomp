@@ -19,11 +19,15 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK waitForAssetTransfers();                            /* extern */
-M2C_UNK releaseHeapBlock(s32);                         /* extern */
+M2C_UNK freeHeapBlock(s32);                         /* extern */
 extern s32 wonderPauseMenuState;
 
+/**
+ * Waits for asset transfers to finish, frees the Wonder pause menu allocation, and clears its stored
+ * pointer.
+ */
 void func_800721A4(void) {
     waitForAssetTransfers();
-    releaseHeapBlock(wonderPauseMenuState);
+    freeHeapBlock(wonderPauseMenuState);
     wonderPauseMenuState = 0;
 }

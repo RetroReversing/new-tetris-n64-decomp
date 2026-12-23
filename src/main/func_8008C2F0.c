@@ -1,15 +1,19 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
-void func_8008ED58();
-void func_8008EDE8();
+void replaceAudioListNode();
+void relinkAudioListNode();
 s32 mixEnvelopeAudio();
 f32 scaleByFixedPointPower(f32, s32, s16, u16);              /* extern */
 extern s16 D_800D3BB0[];
 extern s16 D_800D3CAE[];
 extern s32 alGlobals;
 
+/**
+ * Processes audio envelope list commands for a mixer update, advancing or unlinking nodes as their
+ * scheduled times arrive and mixing the requested sample interval.
+ */
 s32 func_8008C2F0(void **arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 sp5C;
     void **sp58;
@@ -130,7 +134,7 @@ loop_5:
                 sp24 = alGlobals;
                 sp20 = M2C_FIELD(sp58, s32 **, 0x3C);
                 M2C_FIELD(M2C_FIELD(sp20, s32 **, 0xC), s32 *, 0xD8) = 0;
-                func_8008EDE8(sp24, M2C_FIELD(sp20, s32 *, 0xC));
+                relinkAudioListNode(sp24, M2C_FIELD(sp20, s32 *, 0xC));
                 break;
             default:
                 sp5C = mixEnvelopeAudio(sp58, &sp56, &sp46, sp48.i, arg3, sp5C);
@@ -145,7 +149,7 @@ loop_5:
             if (M2C_FIELD(sp58, s32 **, 0x3C) == NULL) {
                 M2C_FIELD(sp58, s32 *, 0x40) = 0;
             }
-            func_8008ED58(sp3C);
+            replaceAudioListNode(sp3C);
             if (M2C_FIELD(sp58, s32 **, 0x3C) == NULL) {
                 goto block_42;
             }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5cae51c6e093df224773.h"
+#include "decompdecomp_sync_a8e83be3299a67d3c9f9.h"
 #line 1 "func.c"
 typedef struct {
     u16 button;

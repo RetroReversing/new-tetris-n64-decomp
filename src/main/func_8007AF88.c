@@ -1,15 +1,15 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 #define F(expr, type, off) (*(type *)((s8 *)(expr) + (off)))
 
 extern void writeBitstreamValue(void *, s32, s32);
-extern void func_8007BA38(void *);
+extern void flushSaveBitBuffer(void *);
 extern s32 calculateSaveRecordChecksum(u8 *, u32);
 extern void *allocateScrollerAssetBuffer(s32);
-extern void releaseHeapBlock(void *);
+extern void freeHeapBlock(void *);
 extern void debugPrint(char *, s32);
 extern char D_800DDE08[];
-extern s32 *D_8011FCF0;
+extern s32 *wonderBackdropState;
 
 /**
  * Writes the name and gameplay fields from a player record into the save data stream.
@@ -25,7 +25,7 @@ void func_8007AF88(u8 *record, s32 recordIndex, s32 recordSize) {
     F(saveBuffer, s32, 8) = recordSize;
     F(saveBuffer, s32, 0xC) = recordIndex;
     F(record, u16, 0xD2) = (u16)(calculateSaveRecordChecksum(record, 0xB) & 0xFFFF);
-    debugPrint(D_800DDE08, *D_8011FCF0);
+    debugPrint(D_800DDE08, *wonderBackdropState);
     fieldIndex = 0;
     do {
         if (record[fieldIndex] != 0) {
@@ -81,6 +81,6 @@ void func_8007AF88(u8 *record, s32 recordIndex, s32 recordSize) {
     writeBitstreamValue(saveBuffer, F(record, s32, 0xCC), 0x1E);
     writeBitstreamValue(saveBuffer, F(record, u8, 0xD0), 1);
     writeBitstreamValue(saveBuffer, F(record, u16, 0xD2), 0x10);
-    func_8007BA38(saveBuffer);
-    releaseHeapBlock(saveBuffer);
+    flushSaveBitBuffer(saveBuffer);
+    freeHeapBlock(saveBuffer);
 }

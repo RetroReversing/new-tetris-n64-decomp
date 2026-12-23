@@ -18,13 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006A3EC(void *);                      /* extern */
+M2C_UNK clearTrailCellAndDecrementTimer(void *);                      /* extern */
 
-void func_8006A410(void *arg0, M2C_UNK arg1) {
-    if (M2C_FIELD(arg0, u8 *, 0) != 0) {
-        do { M2C_FIELD(arg0, u8 *, 1) = (u8) (M2C_FIELD(arg0, u8 *, 1) - 1); } while (0);
-        if (M2C_FIELD(arg0, u8 *, 1) == 0) {
-            func_8006A3EC(arg0);
+/** Decrements an active trail timer and handles the trail when its timer reaches zero. */
+void func_8006A410(void *trailOwner, M2C_UNK timerPointer) {
+    if (M2C_FIELD(trailOwner, u8 *, 0) != 0) {
+        do { M2C_FIELD(trailOwner, u8 *, 1) = (u8) (M2C_FIELD(trailOwner, u8 *, 1) - 1); } while (0);
+        if (M2C_FIELD(trailOwner, u8 *, 1) == 0) {
+            clearTrailCellAndDecrementTimer(trailOwner);
         }
     }
 }

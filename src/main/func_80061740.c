@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 void setWonderBackdropFrame(u16, void *); /* matched callee */
 M2C_UNK waitForAssetTransfers();                            /* extern */
-M2C_UNK func_80057460(s32 *, void *, void *, s32, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK drawTiledTextureImage(s32 *, void *, void *, s32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK beginDisplayListBatch(s32 *);                       /* extern */
 M2C_UNK finishDisplayListBatch(s32 *);                       /* extern */
 M2C_UNK setWonderVideoBuffer(M2C_UNK);                     /* extern */
@@ -83,7 +83,7 @@ void func_80061740(void) {
         gWonderImageX = ((s32) D_800CFD50 >> 1) - ((s32) (((((Rec_func_80061740_D_8011FAD0 *) gWonderBackgroundImage)->m1) | ((((Rec_func_80061740_D_8011FAD0 *) gWonderBackgroundImage)->m0) << 8)) & 0xFFFF) >> 1);
         gWonderImageY = ((s32) D_800CFD54 >> 1) - ((s32) (((((Rec_func_80061740_D_8011FAD0 *) gWonderBackgroundImage)->m3) | ((((Rec_func_80061740_D_8011FAD0 *) gWonderBackgroundImage)->m2) << 8)) & 0xFFFF) >> 1);
         beginDisplayListBatch(&gDisplayListHead);
-        func_80057460(&gDisplayListHead, gWonderBackgroundImage, gWonderOverlayImage, gWonderImageX, gWonderImageY, 0xFF, 0xFF, 0xFF, 0xFF);
+        drawTiledTextureImage(&gDisplayListHead, gWonderBackgroundImage, gWonderOverlayImage, gWonderImageX, gWonderImageY, 0xFF, 0xFF, 0xFF, 0xFF);
         finishDisplayListBatch(&gDisplayListHead);
         /* fallthrough */
     default:

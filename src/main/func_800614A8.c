@@ -22,7 +22,7 @@ s32 func_800B6A90(s32);                             /* extern */
 extern s32 gVideoModeSelection;
 extern M2C_UNK D_8000031C;
 extern M2C_UNK D_800D9570;
-extern M2C_UNK D_8011FA80;
+extern M2C_UNK pendingVideoModeConfig;
 extern s32 D_8011FA88;
 extern s32 D_8011FAA0;
 
@@ -37,12 +37,12 @@ void func_800614A8(void) {
     if (gVideoModeSelection == 0) {
         D_8011FA88 = M2C_FIELD(&D_8000031C, s32 *, 0);
         D_8011FAA0 = M2C_FIELD(&D_8000031C, s32 *, 4);
-        M2C_FIELD(&D_8011FA80, s32 *, 0x30) = (s32) M2C_FIELD(&D_8000031C, s32 *, 8);
-        M2C_FIELD(&D_8011FA80, s32 *, 0x44) = (s32) M2C_FIELD(&D_8000031C, s32 *, 0xC);
-        M2C_FIELD(&D_8011FA80, s32 *, 0x28) = (s32) M2C_FIELD(&D_8000031C, s32 *, 0x10);
-        M2C_FIELD(&D_8011FA80, s32 *, 0x3C) = (s32) M2C_FIELD(&D_8000031C, s32 *, 0x14);
-        M2C_FIELD(&D_8011FA80, s32 *, 0x2C) = (s32) M2C_FIELD(&D_8000031C, s32 *, 0x18);
-        M2C_FIELD(&D_8011FA80, s32 *, 0x40) = (s32) M2C_FIELD(&D_8000031C, s32 *, 0x1C);
+        M2C_FIELD(&pendingVideoModeConfig, s32 *, 0x30) = (s32) M2C_FIELD(&D_8000031C, s32 *, 8);
+        M2C_FIELD(&pendingVideoModeConfig, s32 *, 0x44) = (s32) M2C_FIELD(&D_8000031C, s32 *, 0xC);
+        M2C_FIELD(&pendingVideoModeConfig, s32 *, 0x28) = (s32) M2C_FIELD(&D_8000031C, s32 *, 0x10);
+        M2C_FIELD(&pendingVideoModeConfig, s32 *, 0x3C) = (s32) M2C_FIELD(&D_8000031C, s32 *, 0x14);
+        M2C_FIELD(&pendingVideoModeConfig, s32 *, 0x2C) = (s32) M2C_FIELD(&D_8000031C, s32 *, 0x18);
+        M2C_FIELD(&pendingVideoModeConfig, s32 *, 0x40) = (s32) M2C_FIELD(&D_8000031C, s32 *, 0x1C);
     }
     if (gVideoModeSelection == 1) {
         M2C_FIELD(&D_800D9570, s32 *, 0xA8) = (s32) M2C_FIELD(&D_8000031C, s32 *, 0);

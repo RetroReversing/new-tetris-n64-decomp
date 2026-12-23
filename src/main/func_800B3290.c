@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* identical to readPfsControllerStatus (matched), with its names changed by decompdecomp */
 typedef struct { u8 p0, p1, f2, p3, f4, f5, f6, p7; } UnkRec;

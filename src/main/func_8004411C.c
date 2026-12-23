@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct {
     s8 unk0[4];
@@ -8,7 +8,7 @@ typedef struct {
 
 extern s32 *D_800CF510[];
 extern s32 *D_800CF744[];
-void func_80076EC0();
+void initializeOptionalDisplayTransforms();
 void func_800A4654();
 
 /**
@@ -22,7 +22,7 @@ void func_8004411C(S_func_8004411C_arg0 *character) {
     character->unk4 = D_800CF744[character->unk0[1]];
     if (character->entries[animationIndex]) {
         do {
-            func_80076EC0(character->entries[animationIndex], 1);
+            initializeOptionalDisplayTransforms(character->entries[animationIndex], 1);
             func_800A4654(*character->entries[animationIndex]);
             animationIndex++;
         } while (character->entries[animationIndex]);

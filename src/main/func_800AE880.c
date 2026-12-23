@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_42ca2de319c19d86d900.h"
+#include "decompdecomp_sync_4c63a5be49861d2c6fde.h"
 #line 1 "func.c"
 void func_800AE880(Matrix4x4 *transform, Matrix4x4 *inverse) {
     f32 xLengthSquared;

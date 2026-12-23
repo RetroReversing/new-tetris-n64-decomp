@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,20 +19,20 @@ extern f32 m2c_fbits;
 
 u64 __ll_mul(s32, u32, M2C_UNK, M2C_UNK);
 u64 __ull_div(s32, u32, M2C_UNK, M2C_UNK);
-void func_80041260(void);
-void func_8004A5A0(char *, char *, s32);
+void initializeBoardCells(void);
+void reportAssertionFailure(char *, char *, s32);
 M2C_UNK selectPlayerGameState(s32);
-void func_8005061C(u8);
-void func_8005344C(u8);
+void selectAiPlacementTargetText(u8);
+void loadFinishBannerTextures(u8);
 M2C_UNK setupGameSession(s32, u32 *);
-void func_80060AD4(s32);
+void initializePlayerPieceStates(s32);
 void initializeSelectedPieceStates(void *, s32, u8, u8);
-M2C_UNK func_80062788(u8);
+M2C_UNK loadWonderModeAssets(u8);
 M2C_UNK loadWonderImageForPlayerCount(u8);
 M2C_UNK initializeLandfillScroller(void *);
 M2C_UNK initializeCubeTileMappings(void *);
 M2C_UNK loadWonderSceneImage(void *);
-M2C_UNK func_8007635C();
+M2C_UNK initializeGridMotionBuffers();
 M2C_UNK loadScrollerImagePaletteMap(void *, M2C_UNK);
 M2C_UNK updateWonderBackdropDisplay(void *);
 s32 allocateScrollerAssetBuffer(M2C_UNK);
@@ -50,10 +50,10 @@ extern char D_800DCCB4[];
 extern char D_800DCCBC[];
 extern char D_800DCCD0[];
 extern char D_800DCCD8[];
-extern u8 D_80110A00[];
+extern u8 gWonderImageBuffer[];
 extern u8 numberOfActivePlayers;
-extern u8 *D_8011F210;
-extern s32 *D_8011FCF0;
+extern u8 *gCurrentAiPlacementTargetText;
+extern s32 *wonderBackdropState;
 
 struct __rows_base_4 { char pad[0xe12c]; struct { s32 m0; } e[1]; };
 /**
@@ -69,7 +69,7 @@ void func_80052114(u8 playerCount, s32 handicapValues) {
     register s32 setupPlayerIndex;
     register s32 commandBuffer;
 
-    gameState = D_80110A00;
+    gameState = gWonderImageBuffer;
     M2C_FIELD(gameState, s8 *, 2) = 1;
     D_800CFF50 = 1;
     debugPrint(D_800DCC44, playerCount);
@@ -80,14 +80,14 @@ void func_80052114(u8 playerCount, s32 handicapValues) {
     for (validationPlayerIndex = 0; validationPlayerIndex < (s32) playerCount; validationPlayerIndex++) {
         handicap = *(u8 *)(handicapValues + validationPlayerIndex);
         if ((s32) handicap < 0) {
-            func_8004A5A0(D_800DCC7C, D_800DCC94, 0x3DC);
+            reportAssertionFailure(D_800DCC7C, D_800DCC94, 0x3DC);
         }
         if ((s32) handicap >= 0xA) {
-            func_8004A5A0(D_800DCC9C, D_800DCCB4, 0x3DF);
+            reportAssertionFailure(D_800DCC9C, D_800DCCB4, 0x3DF);
         }
     }
     M2C_FIELD(gameState, u8 *, 5) = playerCount;
-    func_80062788(M2C_FIELD(gameState, u8 *, 0xE4F8));
+    loadWonderModeAssets(M2C_FIELD(gameState, u8 *, 0xE4F8));
     M2C_FIELD(gameState, s32 *, 0xE4E8) = 0;
     M2C_FIELD(gameState, s8 *, 0xE50F) = 0;
     M2C_FIELD(gameState, s8 *, 7) = 0x78;
@@ -101,7 +101,7 @@ void func_80052114(u8 playerCount, s32 handicapValues) {
             M2C_FIELD(gameState, s32 *, 0xE4F4) = 0x96;
             break;
         default:
-            func_8004A5A0(D_800DCCBC, D_800DCCD0, 0x419);
+            reportAssertionFailure(D_800DCCBC, D_800DCCD0, 0x419);
             break;
     }
     M2C_FIELD(gameState, s8 *, 0) = 0;
@@ -110,34 +110,34 @@ void func_80052114(u8 playerCount, s32 handicapValues) {
     initializeCubeTileMappings(gameState + 0x80);
     loadWonderSceneImage(gameState + 0xE080);
     initializeLandfillScroller(gameState + 0xE0E8);
-    func_8007635C();
+    initializeGridMotionBuffers();
     loadWonderImageForPlayerCount(playerCount);
-    func_8005344C(playerCount);
+    loadFinishBannerTextures(playerCount);
     loadScrollerImagePaletteMap(gameState + 8, 9);
     M2C_FIELD(gameState, f32 *, 0xE4FC) = 0.0f;
     M2C_FIELD(gameState, f32 *, 0xE504) = 255.0f;
     M2C_FIELD(gameState, f32 *, 0xE500) = (f32) ((255.0f - M2C_FIELD(gameState, f32 *, 0xE4FC)) / 16.0f);
     M2C_FIELD(gameState, s8 *, 0xE508) = 1;
-    params.sp54 = (u32)(((u64) M2C_FIELD(D_8011FCF0, u32 *, 0x18F4) * 0x40) / 3);
-    M2C_FIELD(D_8011FCF0, u32 *, 0x18F4) = (u32)((osGetTime() * 0x40) / 3);
-    updateWonderBackdropDisplay(D_8011FCF0);
+    params.sp54 = (u32)(((u64) M2C_FIELD(wonderBackdropState, u32 *, 0x18F4) * 0x40) / 3);
+    M2C_FIELD(wonderBackdropState, u32 *, 0x18F4) = (u32)((osGetTime() * 0x40) / 3);
+    updateWonderBackdropDisplay(wonderBackdropState);
     params.sp58 = gameState + 0xE080;
     params.sp5C = M2C_FIELD(gameState, u8 *, 0xE4F8);
     params.sp5E = M2C_FIELD(gameState, u8 *, 0xE4EC);
     for (setupPlayerIndex = 0; setupPlayerIndex < (s32) playerCount; setupPlayerIndex++) {
         (((struct __rows_base_4 *)gameState)->e[setupPlayerIndex].m0) = allocateScrollerAssetBuffer(0x6848);
         selectPlayerGameState(setupPlayerIndex);
-        func_8005061C(setupPlayerIndex);
-        commandBuffer = (s32) (D_8011F210 + 0x28);
-        func_80060AD4(commandBuffer);
+        selectAiPlacementTargetText(setupPlayerIndex);
+        commandBuffer = (s32) (gCurrentAiPlacementTargetText + 0x28);
+        initializePlayerPieceStates(commandBuffer);
         initializeSelectedPieceStates(commandBuffer, 0xF00, 8, 4);
         initializeSelectedPieceStates(commandBuffer, 0xC000, 0x10, 0x10);
-        M2C_FIELD(D_8011F210, s32 *, 0x24) = 0;
-        M2C_FIELD(D_8011F210, s32 *, 0x20) = (s32) M2C_FIELD(D_8011F210, s32 *, 0x24);
+        M2C_FIELD(gCurrentAiPlacementTargetText, s32 *, 0x24) = 0;
+        M2C_FIELD(gCurrentAiPlacementTargetText, s32 *, 0x20) = (s32) M2C_FIELD(gCurrentAiPlacementTargetText, s32 *, 0x24);
         params.sp5D = *(u8 *)(handicapValues + setupPlayerIndex);
         setupGameSession((((struct __rows_base_4 *)gameState)->e[setupPlayerIndex].m0), &params.sp54);
     }
-    func_80041260();
+    initializeBoardCells();
     osWritebackDCacheAll();
     debugPrint(D_800DCCD8);
 }

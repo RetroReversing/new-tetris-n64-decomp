@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 #define BYTE(p, o) (*(u8 *)((s8 *)(p) + (o)))
 #define PTR(p, o) (*(s32 **)((s8 *)(p) + (o)))
@@ -11,7 +11,7 @@ void initializeHallOfFameAnimation(s8);
 void waitForAssetTransfers(void);
 void initializeGameSession(s32, void *);
 void updateControllerStates(void *, s32, s32);
-void func_80061B18(s32);
+void loadWonderPieceBackdrop(s32);
 void func_8006CF08(s32, s32);
 void updateNameEntry(char *, s32);
 void initializeBackdropScene(s32);
@@ -21,10 +21,10 @@ extern s8 D_800CF830;
 extern s8 gWonderViewerAssets;
 extern s8 gWonderViewerConfig;
 extern s8 wonderAssetLoadComplete;
-extern s16 D_800CFED4;
+extern s16 pieceRenderDataInitialized;
 extern u8 wonderSceneReady;
 extern char D_800D2D80[];
-extern s32 pieceMoveAudioParameters[];
+extern s32 pieceMoveSfxBankParameters[];
 extern u8 D_800D3CF0;
 extern s32 D_800D3D20;
 extern u8 D_800D3D34;
@@ -36,10 +36,10 @@ extern char D_800D5D48[];
 extern char D_800DFC34[];
 extern char D_800DFC4C[];
 extern u8 D_801109F0;
-extern char D_80110A00[];
+extern char gWonderImageBuffer[];
 extern u8 D_8011EAED;
 extern u8 D_8011EEEC;
-extern char wonderPauseMenuTextBuffer[];
+extern char aiPlacementTextBuffers[];
 extern s32 D_8011EF54[][46];
 extern void *D_801291F4;
 /**
@@ -56,7 +56,7 @@ void func_80090E08(void)
   void *sp38;
   void *sp34;
   
-  register s8 *base = D_80110A00;
+  register s8 *base = gWonderImageBuffer;
   if (D_800D3CF0 == 1)
   {
     waitForAssetTransfers();
@@ -70,9 +70,9 @@ void func_80090E08(void)
     {
       STOREB(chooseRandomPieceVariant(0, gWonderViewerAssets));
     }
-    func_80061B18(BYTE(base + 0x7FFF, 0x64F9));
-    loadSfxBank(pieceMoveAudioParameters);
-    initializeGameSession(D_800CFED4, D_800D3D98);
+    loadWonderPieceBackdrop(BYTE(base + 0x7FFF, 0x64F9));
+    loadSfxBank(pieceMoveSfxBankParameters);
+    initializeGameSession(pieceRenderDataInitialized, D_800D3D98);
     if (D_800D3D20 != 0)
     {
       D_800D3D20 = 0;
@@ -99,11 +99,11 @@ void func_80090E08(void)
       {
         STOREB(chooseRandomPieceVariant(0, gWonderViewerAssets));
       }
-      func_80061B18(BYTE(base + 0x7FFF, 0x64F9));
-      loadSfxBank(pieceMoveAudioParameters);
+      loadWonderPieceBackdrop(BYTE(base + 0x7FFF, 0x64F9));
+      loadSfxBank(pieceMoveSfxBankParameters);
       updateNameEntry(D_800D2D80, 0);
       initializeAiPlayer(1, 0, 6);
-      D_800CFED4 = 1;
+      pieceRenderDataInitialized = 1;
       initializeGameSession(1, D_800D3D98);
       D_800D3CF0 = 0;
       return;
@@ -193,8 +193,8 @@ void func_80090E08(void)
     do
     {
       s32 sp30;
-      { void *sp24; sp24 = (void *) ((((s8 *) wonderPauseMenuTextBuffer) + (sp4C * 0xB8)) + 0x28);
-      *((s32 *) (((s8 *) sp24) + 0x88)) = *((s32 *) *((s32 **) ((((s8 *) wonderPauseMenuTextBuffer) + (sp4C * 0xB8)) + 0x1C)));
+      { void *sp24; sp24 = (void *) ((((s8 *) aiPlacementTextBuffers) + (sp4C * 0xB8)) + 0x28);
+      *((s32 *) (((s8 *) sp24) + 0x88)) = *((s32 *) *((s32 **) ((((s8 *) aiPlacementTextBuffers) + (sp4C * 0xB8)) + 0x1C)));
       *((s32 *) (((s8 *) sp24) + 0x8C)) = D_8011EF54[sp4C][0];
       func_8006CF08((s32) D_800DFC34, (s32) D_800DFC4C);
       updateControllerStates(sp24, *((s32 *) (((s8 *) sp24) + 0x88)), getGameUpdateDelta()); }

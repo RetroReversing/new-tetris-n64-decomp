@@ -18,21 +18,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800756A8(s32);                         /* extern */
-M2C_UNK func_80075870(void *);                      /* extern */
-M2C_UNK releaseHeapBlock(s32);                         /* extern */
+M2C_UNK freeAndClearHeapBlock(s32);                         /* extern */
+M2C_UNK clearScrollerImageSettings(void *);                      /* extern */
+M2C_UNK freeHeapBlock(s32);                         /* extern */
 
 /**
  * Releases the allocated buffers and internal resources owned by the end scroller state.
  */
 void func_8008074C(u8 *scrollerState) {
-    func_800756A8(scrollerState + 0x24);
-    releaseHeapBlock(M2C_FIELD(scrollerState, s32 *, 8));
-    releaseHeapBlock(M2C_FIELD(scrollerState, s32 *, 0x14));
-    releaseHeapBlock(M2C_FIELD(scrollerState, s32 *, 0x18));
-    releaseHeapBlock(M2C_FIELD(scrollerState, s32 *, 4));
-    releaseHeapBlock(M2C_FIELD(scrollerState, s32 *, 0));
-    releaseHeapBlock(M2C_FIELD(scrollerState, s32 *, 0xC));
-    releaseHeapBlock(M2C_FIELD(scrollerState, s32 *, 0x10));
-    func_80075870(scrollerState + 0x1C);
+    freeAndClearHeapBlock(scrollerState + 0x24);
+    freeHeapBlock(M2C_FIELD(scrollerState, s32 *, 8));
+    freeHeapBlock(M2C_FIELD(scrollerState, s32 *, 0x14));
+    freeHeapBlock(M2C_FIELD(scrollerState, s32 *, 0x18));
+    freeHeapBlock(M2C_FIELD(scrollerState, s32 *, 4));
+    freeHeapBlock(M2C_FIELD(scrollerState, s32 *, 0));
+    freeHeapBlock(M2C_FIELD(scrollerState, s32 *, 0xC));
+    freeHeapBlock(M2C_FIELD(scrollerState, s32 *, 0x10));
+    clearScrollerImageSettings(scrollerState + 0x1C);
 }

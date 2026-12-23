@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -22,6 +22,10 @@ M2C_UNK clearScrollerAssetBuffer(s32, M2C_UNK);                /* extern */
 s32 allocateScrollerAssetBuffer(M2C_UNK);                         /* extern */
 extern s32 gBoardCells;
 
+/**
+ * Allocates the board cell buffer with 0x264 bytes, stores its address in gBoardCells, and clears the
+ * trailing region beginning at offset 0x258. initializeGameSession calls this during session setup.
+ */
 void func_80041260(void) {
     gBoardCells = allocateScrollerAssetBuffer(0x264);
     clearScrollerAssetBuffer(gBoardCells + 0x258, 1);

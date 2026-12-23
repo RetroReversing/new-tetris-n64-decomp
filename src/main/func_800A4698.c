@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,11 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800A6DD8();                            /* extern */
+M2C_UNK releaseControllerPakRequestLists();                            /* extern */
 
-void func_800A4698(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 6) = 1;
-    M2C_FIELD(arg0, s8 *, 5) = 0;
-    func_800A6DD8();
+/**
+ * Clears the request state flags, then releases the controller pak request lists.
+ */
+void func_800A4698(void *requestState) {
+    M2C_FIELD(requestState, s16 *, 6) = 1;
+    M2C_FIELD(requestState, s8 *, 5) = 0;
+    releaseControllerPakRequestLists();
 }
 

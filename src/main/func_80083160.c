@@ -17,22 +17,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8007E9F8(f32); /* matched callee */
-void func_8007ECC8(f32); /* matched callee */
-void func_80083100(void); /* matched callee */
-void func_8008313C(void); /* matched callee */
+void startLogoFadeIn(f32); /* matched callee */
+void startLogoFadeOut(f32); /* matched callee */
+void initializeWonderHallTransition(void); /* matched callee */
+void releaseWonderHallDisplayAssets(void); /* matched callee */
 M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK updateHallOfFameTextState(void **);                     /* extern */
 s32 updateLogoFade();                                /* extern */
 s32 updateLogoFadeOut();                                /* extern */
 extern s8 wonderSceneReady;
-extern void *D_800D32E0;
+extern void *wonderHallDisplayTransforms;
 extern s32 wonderHallRevealThreshold;
 extern s32 wonderHallTransitionState;
 extern s32 wonderHallTransitionPending;
 extern s32 wonderHallRevealFrames;
 extern s32 wonderHallFadeOutActive;
-extern M2C_UNK wonderPauseMenuTextBuffer;
+extern M2C_UNK aiPlacementTextBuffers;
 
 /**
  * Advances the Wonder Hall of Fame reveal and logo fade. Once the text is ready, it waits for asset
@@ -41,21 +41,21 @@ extern M2C_UNK wonderPauseMenuTextBuffer;
 void func_80083160(void) {
     if (wonderHallTransitionState == 0) {
         if (wonderHallTransitionPending != 0) {
-            func_80083100();
+            initializeWonderHallTransition();
             wonderHallTransitionPending = 0;
-            func_8007ECC8(100.0f);
+            startLogoFadeOut(100.0f);
             wonderHallFadeOutActive = 1;
             updateLogoFadeOut();
             wonderHallRevealFrames = 0;
             return;
         }
-        if (((M2C_FIELD(&wonderPauseMenuTextBuffer, s32 *, 0x24) & 0x8000) || ((s32) M2C_FIELD(D_800D32E0, u16 *, 6) >= wonderHallRevealThreshold)) && (wonderHallRevealFrames >= 0x3D)) {
-            func_8007E9F8(20.0f);
+        if (((M2C_FIELD(&aiPlacementTextBuffers, s32 *, 0x24) & 0x8000) || ((s32) M2C_FIELD(wonderHallDisplayTransforms, u16 *, 6) >= wonderHallRevealThreshold)) && (wonderHallRevealFrames >= 0x3D)) {
+            startLogoFadeIn(20.0f);
             wonderHallTransitionPending = 1;
             wonderHallTransitionState = 1;
             wonderHallFadeOutActive = 0;
         }
-        updateHallOfFameTextState(&D_800D32E0);
+        updateHallOfFameTextState(&wonderHallDisplayTransforms);
         wonderHallRevealFrames += 1;
         if ((wonderHallFadeOutActive != 0) && (updateLogoFadeOut() == 1)) {
             wonderHallFadeOutActive = 0;
@@ -67,11 +67,11 @@ block_10:
         if (wonderHallTransitionPending != 0) {
             wonderHallTransitionPending = 0;
         } else {
-            updateHallOfFameTextState(&D_800D32E0);
+            updateHallOfFameTextState(&wonderHallDisplayTransforms);
         }
         if (updateLogoFade() == 1) {
             waitForAssetTransfers();
-            func_8008313C();
+            releaseWonderHallDisplayAssets();
             wonderHallTransitionPending = 1;
             wonderSceneReady = 1;
         }

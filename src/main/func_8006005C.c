@@ -1,17 +1,17 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct { char b[4]; } U4;
 
 void buildMultisquareTrail(s16 *);
 void updateTrailGeometryState(void);
-void func_80070C40(u16);
-void func_80070C70(s16, s16);
-void func_80070CB8(s16, s16);
+void setActiveTrailPieceCount(u16);
+void setActiveTrailDimensions(s16, s16);
+void setTrailSegmentBounds(s16, s16);
 void transformTrailPoint(u8 *, s16, s16);
 extern u8 D_800D01E0[];
 extern u8 *D_8011EF10;
 extern u8 D_8011EF21;
-extern u8 *D_8011F260;
+extern u8 *gPieceTransformMatrix;
 
 /**
  * Builds and draws the trail preview for a piece using its corner coordinates and current rotation. It
@@ -27,9 +27,9 @@ void func_8006005C(u8 pieceIndex) {
     s16 pieceCorners[6];
     u8 rotation;
 
-    func_80070C40(0xA00);
-    func_80070C70(0x500, 0xA00);
-    func_80070CB8(*(s16 *)(D_8011F260 + 0xB0), *(s16 *)(D_8011F260 + 0xB2));
+    setActiveTrailPieceCount(0xA00);
+    setActiveTrailDimensions(0x500, 0xA00);
+    setTrailSegmentBounds(*(s16 *)(gPieceTransformMatrix + 0xB0), *(s16 *)(gPieceTransformMatrix + 0xB2));
     updateTrailGeometryState();
     rotation = D_8011EF21;
     *(U4 *)&pieceCorners[0] = *(U4 *)&D_800D01E0[pieceIndex * 0x10 + rotation * 8];

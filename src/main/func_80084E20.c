@@ -1,15 +1,15 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 s32 waitForAssetTransfers();
 s32 loadWonderImage();
-s32 func_80085408();
+s32 loadSampleBankAsset();
 s32 loadAudioSequence();
 s32 func_8008777C();
 s32 sendGameMessageAndWait();
 extern char D_5B9AB0[];
 extern u8 wonderSceneReady;
 extern u16 gEndScrollerPlayerIndex;
-extern void *D_8011FCF0;
+extern void *wonderBackdropState;
 extern s32 D_80126788;
 extern char D_8038AD00[];
 
@@ -23,7 +23,7 @@ void func_80084E20(s32 sceneIndex, void *sceneState, u8 loadMode) {
     if (wonderSceneReady != 0xC) {
         sendGameMessageAndWait(sceneState);
         if (loadMode != 2) {
-            *(s32 *)((s8 *)D_8011FCF0 + 0x18EC) = sceneIndex;
+            *(s32 *)((s8 *)wonderBackdropState + 0x18EC) = sceneIndex;
         }
         *(s16 *)((s8 *)sceneState + 0x1580) = (s16) sceneIndex;
         *(s16 *)((s8 *)sceneState + 0x1582) = (s16) sceneIndex;
@@ -37,7 +37,7 @@ void func_80084E20(s32 sceneIndex, void *sceneState, u8 loadMode) {
         *(u8 *)((s8 *)sceneState + 0x1584) = 0;
         if (*(u8 *)((s8 *)sceneState + 0x1584) == 0) {
             do {
-                func_80085408(sceneState);
+                loadSampleBankAsset(sceneState);
             } while (*(u8 *)((s8 *)sceneState + 0x1584) == 0);
         }
         func_8008777C(sceneState);

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
+#include "decompdecomp_sync_c7e1de144ed656cfefdf.h"
 #line 1 "func.c"
 typedef struct {
     u32 w0;
@@ -37,6 +37,10 @@ void *getSpriteCommandBufferForMode(s32);
     PKT(SHL(0xF1, 24, 8), SHL(dsdx, 16, 16) | SHL(dtdy, 0, 16)); \
 }
 
+/**
+ * Loads a texture in TMEM sized chunks, then draws each chunk as a textured rectangle at the requested
+ * screen position. It sets the requested color and returns the advanced graphics command pointer.
+ */
 void func_800B1BFC(void **arg0, s32 arg1, void *arg2, u16 arg3, u16 arg4, f32 arg5, f32 arg6, u16 arg7, u16 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12) {
     GfxWords *gfx = *arg0;
     u16 i;

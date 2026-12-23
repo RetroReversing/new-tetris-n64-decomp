@@ -18,11 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800864B4(s32);                         /* extern */
+M2C_UNK processNextSampleBankEntry(s32);                         /* extern */
 
-void func_80085408(s32 arg0) {
+/**
+ * Starts loading the sample bank asset identified by its index.
+ */
+void func_80085408(s32 sampleBankIndex) {
     s32 sp1C;
 
     sp1C = 0;
-    func_800864B4(arg0);
+    processNextSampleBankEntry(sampleBankIndex);
 }

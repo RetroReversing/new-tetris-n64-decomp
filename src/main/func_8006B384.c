@@ -18,10 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK releaseHeapBlock(s32);                         /* extern */
-extern s32 wonderImageBuffer;
+M2C_UNK freeHeapBlock(s32);                         /* extern */
+extern s32 gWonderImageAllocation;
 
+/**
+ * Releases the heap allocation referenced by the wonder image buffer during cleanup.
+ */
 void func_8006B384(void) {
-    releaseHeapBlock(wonderImageBuffer);
+    freeHeapBlock(gWonderImageAllocation);
 }
 

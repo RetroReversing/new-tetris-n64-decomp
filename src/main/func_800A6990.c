@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 #endif
 
 void *allocateScrollerAssetBuffer(M2C_UNK);                       /* extern */
-M2C_UNK releaseHeapBlock(void *);                      /* extern */
-M2C_UNK func_800A9D50();                            /* extern */
-M2C_UNK func_800A9D60();                            /* extern */
+M2C_UNK freeHeapBlock(void *);                      /* extern */
+M2C_UNK enableAssetLoading();                            /* extern */
+M2C_UNK disableAssetLoading();                            /* extern */
 s32 loadAssetByIndex(s32);                             /* extern */
 M2C_UNK guMtxIdentF(void *);                        /* extern */
 
@@ -36,11 +36,11 @@ void *func_800A6990(s32 assetIndex) {
     if (instance == NULL) {
         return NULL;
     }
-    func_800A9D50();
+    enableAssetLoading();
     M2C_FIELD(instance, s32 *, 8) = loadAssetByIndex(assetIndex);
-    func_800A9D60();
+    disableAssetLoading();
     if (M2C_FIELD(instance, s32 *, 8) == 0) {
-        releaseHeapBlock(instance);
+        freeHeapBlock(instance);
         return NULL;
     }
     M2C_FIELD(instance, s32 *, 0) = 0;

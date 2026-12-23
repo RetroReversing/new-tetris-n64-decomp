@@ -1,18 +1,17 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-s32 func_800510A4(u8 *arg0)
+s32 func_800510A4(u8 *playerRecords)
 {
-  register s32 var_a1;
-  register s32 var_a2;
+  register s32 recordIndex;
+  register s32 activeRecordCount;
 
-  var_a2 = 0;
-  for (var_a1 = 0; var_a1 < arg0[5]; var_a1++)
+  activeRecordCount = 0;
+  for (recordIndex = 0; recordIndex < playerRecords[5]; recordIndex++)
   {
-    if ((*(*((u8 **) ((char *)((u32 *)arg0 + var_a1) + 0xE12C)))) != 0)
+    if ((*(*((u8 **) ((char *)((u32 *)playerRecords + recordIndex) + 0xE12C)))) != 0)
     {
-      var_a2 += 1;
+      activeRecordCount += 1;
     }
   }
-  return var_a2;
+  return activeRecordCount;
 }
-

@@ -23,7 +23,7 @@ M2C_UNK sendGameMessageAndWait(M2C_UNK *);                   /* extern */
 M2C_UNK sendGraphicsStopMessageAndWait(M2C_UNK *);                   /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, s16 **, M2C_UNK);     /* extern */
 extern s32 D_800CFE38;
-extern s32 D_800CFEEC;
+extern s32 gAssetTransferReadCount;
 extern M2C_UNK D_8010BB08;
 extern M2C_UNK gWonderBackdropState;
 extern M2C_UNK D_80122010;
@@ -41,7 +41,7 @@ void func_8004A280(void) {
     osRecvMesg(&D_8010BB08, &messageType, 1);
     switch ((*messageType)) {
         case 2:
-            D_800CFEEC += 1;
+            gAssetTransferReadCount += 1;
             D_800CFE38 -= 1;
             break;
         case 4:

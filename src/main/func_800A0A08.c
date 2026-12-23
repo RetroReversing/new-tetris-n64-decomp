@@ -19,10 +19,14 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK updateWonderBackdropDisplay(void *);                      /* extern */
-extern u8 D_800D4DD0;
-extern void *D_8011FCF0;
+extern u8 wonderBackdropImageId;
+extern void *wonderBackdropState;
 
+/**
+ * Copies the current Wonder backdrop image identifier into backdrop state and refreshes the backdrop
+ * display.
+ */
 void func_800A0A08(void) {
-    M2C_FIELD(D_8011FCF0, s32 *, 0x18F0) = (s32) D_800D4DD0;
-    updateWonderBackdropDisplay(D_8011FCF0);
+    M2C_FIELD(wonderBackdropState, s32 *, 0x18F0) = (s32) wonderBackdropImageId;
+    updateWonderBackdropDisplay(wonderBackdropState);
 }

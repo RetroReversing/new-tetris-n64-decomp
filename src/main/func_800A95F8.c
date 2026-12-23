@@ -2,7 +2,7 @@
 #line 1 "func.c"
 extern u32 advanceRandomSeed(u8);
 extern f32 D_800E0914;
-extern f32 D_80129358[];
+extern f32 randomUnitFloatValue[];
 extern u64 osGetTime(void);
 extern u32 osGetCount(void);
 extern void advancePlacementIndex(void *);
@@ -26,31 +26,17 @@ typedef struct S95F8 {
     u64 time;
 } S95F8;
 
-f32 getRandomNormalizedValue(u8 arg0) ;
-                                          
-                   
-                           
-                         
-             
- 
+f32 getRandomNormalizedValue(u8 arg0);
 
-void func_800A94A8(S94A8 *arg0) ;
-          
-                          
-                         
-                                                              
-                                                              
-                                                               
-     
- 
+void recordPlacementTiming(S94A8 *arg0);
 
-void func_800A95F8(S95F8 *arg0) {
-    u64 t;
-    if (arg0->unk0 == 2) {
-        t = osGetTime();
-        ((S95F8 *)((u8 *)arg0 + arg0->idx * 0x18))->time = t;
-        ((S95F8 *)((u8 *)arg0 + arg0->idx * 0x18))->flags |= 2;
-        advancePlacementIndex(arg0);
+/** Records the start time for the active placement entry and advances the entry index. */
+void func_800A95F8(S95F8 *placementTiming) {
+    u64 currentTime;
+    if (placementTiming->unk0 == 2) {
+        currentTime = osGetTime();
+        ((S95F8 *)((u8 *)placementTiming + placementTiming->idx * 0x18))->time = currentTime;
+        ((S95F8 *)((u8 *)placementTiming + placementTiming->idx * 0x18))->flags |= 2;
+        advancePlacementIndex(placementTiming);
     }
 }
-

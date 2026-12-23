@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct {
     s32 length;
@@ -59,180 +59,185 @@ typedef struct {
     u8 ids[0x100];
 } SoundState;
 
-void func_80087478(s32, u16);
+void loadWonderImageFromAsset(s32, u16);
 void readAudioStreamHeader(u8 *, void *);
 void decodeAudioCommandParameters(u8 *, void *);
-s32 func_8008C0E0(void *);
+s32 decodeSignedBigEndian16(void *);
 void debugPrint(char *, ...);
 void osWritebackDCacheAll(void);
 extern u16 D_800D3B50;
 extern char D_800DF8D8[];
 
-s32 func_80089030(SoundState *arg0, u8 *arg1, s32 arg2, s32 arg3) {
-    BankHeader sp60;
-    SampleHeader sp50;
-    s32 sp4C;
-    s32 sp48;
-    s8 *sp44;
-    s8 *sp40;
-    s32 sp3C;
-    s16 *sp38;
-    s16 *sp34;
-    s32 sp30;
-    u16 sp2E;
-    u16 sp2C;
-    s32 sp28;
+/**
+ * Loads a sound bank, reuses samples already registered in the audio state, and converts new sample
+ * data into the formats expected by the sound tables. It builds loop or padding data when required and
+ * returns the next aligned asset buffer address.
+ */
+s32 func_80089030(SoundState *soundState, u8 *bankData, s32 assetBuffer, s32 bankFlags) {
+    BankHeader bankHeader;
+    SampleHeader sampleHeader;
+    s32 copyCount;
+    s32 loopIndex;
+    s8 *sourceBytes;
+    s8 *destinationBytes;
+    s32 sampleDataEnd;
+    s16 *loopSource;
+    s16 *sampleOutput;
+    s32 sampleLength;
+    u16 bankIndex;
+    u16 existingSampleIndex;
+    s32 isNewSample;
 
-    sp2E = arg0->bankCount;
-    readAudioStreamHeader(arg1, &sp60);
-    arg1 += 0xE;
-    arg0->banks[sp2E] = (SoundBank *) arg2;
-    arg2 += 0x18;
-    arg2 = (arg2 + 0xF) & ~0xF;
-    arg0->banks[sp2E]->channels = sp60.channels;
-    arg0->banks[sp2E]->data = arg2;
-    arg0->banks[sp2E]->length = sp60.unk8;
-    arg2 += sp60.unk8;
-    arg2 = (arg2 + 0xF) & ~0xF;
-    sp44 = (s8 *) (arg1 + sp60.samples * 0x10);
-    sp4C = sp60.unk8;
-    sp40 = (s8 *) arg0->banks[sp2E]->data;
-    while (sp4C--) {
-        *sp40++ = *sp44++;
+    bankIndex = soundState->bankCount;
+    readAudioStreamHeader(bankData, &bankHeader);
+    bankData += 0xE;
+    soundState->banks[bankIndex] = (SoundBank *) assetBuffer;
+    assetBuffer += 0x18;
+    assetBuffer = (assetBuffer + 0xF) & ~0xF;
+    soundState->banks[bankIndex]->channels = bankHeader.channels;
+    soundState->banks[bankIndex]->data = assetBuffer;
+    soundState->banks[bankIndex]->length = bankHeader.unk8;
+    assetBuffer += bankHeader.unk8;
+    assetBuffer = (assetBuffer + 0xF) & ~0xF;
+    sourceBytes = (s8 *) (bankData + bankHeader.samples * 0x10);
+    copyCount = bankHeader.unk8;
+    destinationBytes = (s8 *) soundState->banks[bankIndex]->data;
+    while (copyCount--) {
+        *destinationBytes++ = *sourceBytes++;
     }
-    sp3C = ((s32) (arg1 + sp60.samples * 0x10 + sp60.unk8) + 0xF) & ~0xF;
-    if (sp60.channels >= 3) {
+    sampleDataEnd = ((s32) (bankData + bankHeader.samples * 0x10 + bankHeader.unk8) + 0xF) & ~0xF;
+    if (bankHeader.channels >= 3) {
         debugPrint(D_800DF8D8);
     }
-    for (sp4C = 0; sp4C < sp60.samples; sp4C++) {
-        decodeAudioCommandParameters(arg1, &sp50);
+    for (copyCount = 0; copyCount < bankHeader.samples; copyCount++) {
+        decodeAudioCommandParameters(bankData, &sampleHeader);
         osWritebackDCacheAll();
-        sp28 = 1;
-        for (sp2C = 0; sp2C < 0xFF; sp2C++) {
-            if (arg0->ids[sp2C] == sp50.id - D_800D3B50) {
-                sp28 = 0;
-                arg0->banks[sp2E]->samples[sp4C] = sp2C;
+        isNewSample = 1;
+        for (existingSampleIndex = 0; existingSampleIndex < 0xFF; existingSampleIndex++) {
+            if (soundState->ids[existingSampleIndex] == sampleHeader.id - D_800D3B50) {
+                isNewSample = 0;
+                soundState->banks[bankIndex]->samples[copyCount] = existingSampleIndex;
                 break;
             }
         }
-        if (sp28 != 0) {
-            arg0->ids[arg0->sampleCount] = sp50.id - D_800D3B50;
-            arg0->banks[sp2E]->samples[sp4C] = arg0->sampleCount;
-            if (sp50.flags & 1) {
-                if (sp50.flags & 4) {
-                    func_80087478(arg2, sp50.id);
-                    arg0->tables->waves[arg0->sampleCount].base = arg2;
-                    arg0->tables->bases[arg0->sampleCount] = arg2;
-                    arg0->tables->waves[arg0->sampleCount].length = sp50.length * 2;
-                    arg0->tables->lengths[arg0->sampleCount] = sp50.length * 2;
-                    arg0->tables->waves[arg0->sampleCount].type = 1;
-                    arg0->tables->waves[arg0->sampleCount].flags = 1;
-                    sp44 = (s8 *) arg0->tables->waves[arg0->sampleCount].base;
-                    sp34 = (s16 *) arg0->tables->waves[arg0->sampleCount].base;
-                    sp30 = sp50.length;
-                    while (sp30--) {
-                        *sp34++ = ((sp44[1] << 8) & 0xFF00) + (sp44[0] & 0xFF);
-                        sp44 += 2;
+        if (isNewSample != 0) {
+            soundState->ids[soundState->sampleCount] = sampleHeader.id - D_800D3B50;
+            soundState->banks[bankIndex]->samples[copyCount] = soundState->sampleCount;
+            if (sampleHeader.flags & 1) {
+                if (sampleHeader.flags & 4) {
+                    loadWonderImageFromAsset(assetBuffer, sampleHeader.id);
+                    soundState->tables->waves[soundState->sampleCount].base = assetBuffer;
+                    soundState->tables->bases[soundState->sampleCount] = assetBuffer;
+                    soundState->tables->waves[soundState->sampleCount].length = sampleHeader.length * 2;
+                    soundState->tables->lengths[soundState->sampleCount] = sampleHeader.length * 2;
+                    soundState->tables->waves[soundState->sampleCount].type = 1;
+                    soundState->tables->waves[soundState->sampleCount].flags = 1;
+                    sourceBytes = (s8 *) soundState->tables->waves[soundState->sampleCount].base;
+                    sampleOutput = (s16 *) soundState->tables->waves[soundState->sampleCount].base;
+                    sampleLength = sampleHeader.length;
+                    while (sampleLength--) {
+                        *sampleOutput++ = ((sourceBytes[1] << 8) & 0xFF00) + (sourceBytes[0] & 0xFF);
+                        sourceBytes += 2;
                     }
-                    arg2 += sp50.length * 2;
-                    arg2 = (arg2 + 0x1F) & ~0xF;
-                    if (sp50.flags & 4) {
-                        sp34 = (s16 *) arg0->tables->waves[arg0->sampleCount].base;
-                        sp38 = (s16 *) arg0->tables->waves[arg0->sampleCount].base;
-                        if (sp50.flags & 8) {
-                            for (sp48 = 0; sp48 < 0x10; sp48++) {
-                                sp34[sp50.loopEnd + sp48] = sp38[sp50.loopStart - sp48 - 1];
+                    assetBuffer += sampleHeader.length * 2;
+                    assetBuffer = (assetBuffer + 0x1F) & ~0xF;
+                    if (sampleHeader.flags & 4) {
+                        sampleOutput = (s16 *) soundState->tables->waves[soundState->sampleCount].base;
+                        loopSource = (s16 *) soundState->tables->waves[soundState->sampleCount].base;
+                        if (sampleHeader.flags & 8) {
+                            for (loopIndex = 0; loopIndex < 0x10; loopIndex++) {
+                                sampleOutput[sampleHeader.loopEnd + loopIndex] = loopSource[sampleHeader.loopStart - loopIndex - 1];
                             }
                         } else {
-                            for (sp48 = 0; sp48 < 0x10; sp48++) {
-                                sp34[sp50.loopEnd + sp48] = sp38[sp48 + sp50.loopStart];
+                            for (loopIndex = 0; loopIndex < 0x10; loopIndex++) {
+                                sampleOutput[sampleHeader.loopEnd + loopIndex] = loopSource[loopIndex + sampleHeader.loopStart];
                             }
                         }
                     } else {
-                        sp34 = (s16 *) arg0->tables->waves[arg0->sampleCount].base;
-                        sp38 = (s16 *) arg0->tables->waves[arg0->sampleCount].base;
-                        for (sp48 = 0; sp48 < 0x10; sp48++) {
-                            sp34[(sp48 + sp50.length) * 2] = 0;
+                        sampleOutput = (s16 *) soundState->tables->waves[soundState->sampleCount].base;
+                        loopSource = (s16 *) soundState->tables->waves[soundState->sampleCount].base;
+                        for (loopIndex = 0; loopIndex < 0x10; loopIndex++) {
+                            sampleOutput[(loopIndex + sampleHeader.length) * 2] = 0;
                         }
                     }
-                } else if (sp50.flags & 4) {
-                    func_80087478(arg2 + sp50.length, sp50.id);
-                    arg0->tables->waves[arg0->sampleCount].base = arg2;
-                    arg0->tables->bases[arg0->sampleCount] = arg2;
-                    arg0->tables->waves[arg0->sampleCount].length = sp50.length;
-                    arg0->tables->lengths[arg0->sampleCount] = sp50.length;
-                    arg0->tables->waves[arg0->sampleCount].type = 1;
-                    arg0->tables->waves[arg0->sampleCount].flags = 1;
-                    sp44 = (s8 *) (arg0->tables->waves[arg0->sampleCount].base + sp50.length);
-                    sp34 = (s16 *) arg0->tables->waves[arg0->sampleCount].base;
-                    sp30 = sp50.length;
-                    while (sp30--) {
-                        *sp34++ = *sp44++ << 8;
+                } else if (sampleHeader.flags & 4) {
+                    loadWonderImageFromAsset(assetBuffer + sampleHeader.length, sampleHeader.id);
+                    soundState->tables->waves[soundState->sampleCount].base = assetBuffer;
+                    soundState->tables->bases[soundState->sampleCount] = assetBuffer;
+                    soundState->tables->waves[soundState->sampleCount].length = sampleHeader.length;
+                    soundState->tables->lengths[soundState->sampleCount] = sampleHeader.length;
+                    soundState->tables->waves[soundState->sampleCount].type = 1;
+                    soundState->tables->waves[soundState->sampleCount].flags = 1;
+                    sourceBytes = (s8 *) (soundState->tables->waves[soundState->sampleCount].base + sampleHeader.length);
+                    sampleOutput = (s16 *) soundState->tables->waves[soundState->sampleCount].base;
+                    sampleLength = sampleHeader.length;
+                    while (sampleLength--) {
+                        *sampleOutput++ = *sourceBytes++ << 8;
                     }
-                    arg2 += sp50.length;
-                    arg2 = (arg2 + 0x1F) & ~0xF;
+                    assetBuffer += sampleHeader.length;
+                    assetBuffer = (assetBuffer + 0x1F) & ~0xF;
                 } else {
-                    func_80087478(arg2, sp50.id);
-                    arg0->tables->waves[arg0->sampleCount].base = arg2;
-                    arg0->tables->bases[arg0->sampleCount] = arg2;
-                    arg0->tables->waves[arg0->sampleCount].length = sp50.length;
-                    arg0->tables->lengths[arg0->sampleCount] = sp50.length;
-                    arg0->tables->waves[arg0->sampleCount].type = 2;
-                    arg0->tables->waves[arg0->sampleCount].flags = 1;
-                    sp44 = (s8 *) arg0->tables->waves[arg0->sampleCount].base;
-                    sp40 = (s8 *) arg0->tables->waves[arg0->sampleCount].base;
-                    sp30 = sp50.length;
-                    while (sp30--) {
-                        *sp40++ = (s16) (func_8008C0E0(sp44) >> 8);
-                        sp44 += 2;
+                    loadWonderImageFromAsset(assetBuffer, sampleHeader.id);
+                    soundState->tables->waves[soundState->sampleCount].base = assetBuffer;
+                    soundState->tables->bases[soundState->sampleCount] = assetBuffer;
+                    soundState->tables->waves[soundState->sampleCount].length = sampleHeader.length;
+                    soundState->tables->lengths[soundState->sampleCount] = sampleHeader.length;
+                    soundState->tables->waves[soundState->sampleCount].type = 2;
+                    soundState->tables->waves[soundState->sampleCount].flags = 1;
+                    sourceBytes = (s8 *) soundState->tables->waves[soundState->sampleCount].base;
+                    destinationBytes = (s8 *) soundState->tables->waves[soundState->sampleCount].base;
+                    sampleLength = sampleHeader.length;
+                    while (sampleLength--) {
+                        *destinationBytes++ = (s16) (decodeSignedBigEndian16(sourceBytes) >> 8);
+                        sourceBytes += 2;
                     }
-                    arg2 += sp50.length * 2;
-                    arg2 = (arg2 + 0x1F) & ~0xF;
+                    assetBuffer += sampleHeader.length * 2;
+                    assetBuffer = (assetBuffer + 0x1F) & ~0xF;
                 }
             } else {
-                func_80087478(arg2, sp50.id);
-                arg0->tables->waves[arg0->sampleCount].base = arg2;
-                arg0->tables->bases[arg0->sampleCount] = arg2;
-                arg0->tables->waves[arg0->sampleCount].length = sp50.length;
-                arg0->tables->waves[arg0->sampleCount].type = 2;
-                arg0->tables->waves[arg0->sampleCount].flags = 1;
-                arg0->tables->lengths[arg0->sampleCount] = sp50.length;
-                sp44 = (s8 *) sp3C;
-                sp40 = (s8 *) arg0->tables->waves[arg0->sampleCount].base;
-                sp30 = sp50.length;
-                arg2 += sp50.length;
-                arg2 = (arg2 + 0x1F) & ~0xF;
-                if (sp50.flags & 4) {
-                    sp40 = (s8 *) arg0->tables->waves[arg0->sampleCount].base;
-                    if (sp50.flags & 8) {
-                        for (sp48 = 0; sp48 < 0x10; sp48++) {
-                            sp40[sp50.loopEnd + sp48] = sp40[sp50.loopStart - sp48 - 1];
+                loadWonderImageFromAsset(assetBuffer, sampleHeader.id);
+                soundState->tables->waves[soundState->sampleCount].base = assetBuffer;
+                soundState->tables->bases[soundState->sampleCount] = assetBuffer;
+                soundState->tables->waves[soundState->sampleCount].length = sampleHeader.length;
+                soundState->tables->waves[soundState->sampleCount].type = 2;
+                soundState->tables->waves[soundState->sampleCount].flags = 1;
+                soundState->tables->lengths[soundState->sampleCount] = sampleHeader.length;
+                sourceBytes = (s8 *) sampleDataEnd;
+                destinationBytes = (s8 *) soundState->tables->waves[soundState->sampleCount].base;
+                sampleLength = sampleHeader.length;
+                assetBuffer += sampleHeader.length;
+                assetBuffer = (assetBuffer + 0x1F) & ~0xF;
+                if (sampleHeader.flags & 4) {
+                    destinationBytes = (s8 *) soundState->tables->waves[soundState->sampleCount].base;
+                    if (sampleHeader.flags & 8) {
+                        for (loopIndex = 0; loopIndex < 0x10; loopIndex++) {
+                            destinationBytes[sampleHeader.loopEnd + loopIndex] = destinationBytes[sampleHeader.loopStart - loopIndex - 1];
                         }
                     } else {
-                        for (sp48 = 0; sp48 < 0x10; sp48++) {
-                            sp40[sp50.loopEnd + sp48] = sp40[sp48 + sp50.loopStart];
+                        for (loopIndex = 0; loopIndex < 0x10; loopIndex++) {
+                            destinationBytes[sampleHeader.loopEnd + loopIndex] = destinationBytes[loopIndex + sampleHeader.loopStart];
                         }
                     }
                 } else {
-                    sp40 = (s8 *) arg0->tables->waves[arg0->sampleCount].base;
-                    for (sp48 = 0; sp48 < 0x10; sp48++) {
-                        sp40[sp48 + sp50.length] = 0;
+                    destinationBytes = (s8 *) soundState->tables->waves[soundState->sampleCount].base;
+                    for (loopIndex = 0; loopIndex < 0x10; loopIndex++) {
+                        destinationBytes[loopIndex + sampleHeader.length] = 0;
                     }
                 }
             }
-            if (sp50.flags & 4) {
-                arg0->tables->waves[arg0->sampleCount].loop = &arg0->tables->loops[arg0->sampleCount];
-                arg0->tables->loops[arg0->sampleCount].start = sp50.loopStart;
-                arg0->tables->loops[arg0->sampleCount].end = sp50.loopEnd;
-                arg0->tables->loops[arg0->sampleCount].count = -1;
+            if (sampleHeader.flags & 4) {
+                soundState->tables->waves[soundState->sampleCount].loop = &soundState->tables->loops[soundState->sampleCount];
+                soundState->tables->loops[soundState->sampleCount].start = sampleHeader.loopStart;
+                soundState->tables->loops[soundState->sampleCount].end = sampleHeader.loopEnd;
+                soundState->tables->loops[soundState->sampleCount].count = -1;
             } else {
-                arg0->tables->waves[arg0->sampleCount].loop = 0;
+                soundState->tables->waves[soundState->sampleCount].loop = 0;
             }
-            arg0->sampleCount++;
+            soundState->sampleCount++;
         }
-        arg1 += 0x10;
+        bankData += 0x10;
     }
-    arg0->bankCount++;
-    return arg2;
+    soundState->bankCount++;
+    return assetBuffer;
 }
 

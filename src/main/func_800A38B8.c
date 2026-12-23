@@ -2,7 +2,7 @@
 #line 1 "func.c"
 extern u32 advanceRandomSeed(u8);
 extern f32 D_800E0914;
-extern f32 D_80129358[];
+extern f32 randomUnitFloatValue[];
 extern u64 osGetTime(void);
 extern u32 osGetCount(void);
 extern void advancePlacementIndex(void *);
@@ -26,15 +26,16 @@ typedef struct S95F8 {
     u64 time;
 } S95F8;
 
-f32 func_800A38B8(u8 arg0) {
-    u32 h = advanceRandomSeed(arg0) % 100001U;
-    f32 v = (f32)h;
-    f32 r = v / D_800E0914;
-    D_80129358[arg0] = r;
-    return r;
+/** Advances the chosen random stream, stores its normalized value, and returns that value. */
+f32 func_800A38B8(u8 randomStream) {
+    u32 randomValue = advanceRandomSeed(randomStream) % 100001U;
+    f32 scaledValue = (f32)randomValue;
+    f32 normalizedValue = scaledValue / D_800E0914;
+    randomUnitFloatValue[randomStream] = normalizedValue;
+    return normalizedValue;
 }
 
-void func_800A94A8(S94A8 *arg0) ;
+void recordPlacementTiming(S94A8 *arg0) ;
           
                           
                          
@@ -44,13 +45,4 @@ void func_800A94A8(S94A8 *arg0) ;
      
  
 
-void func_800A95F8(S95F8 *arg0) ;
-          
-                          
-                        
-                                                             
-                                                               
-                            
-     
- 
-
+void recordPlacementStartTime(S95F8 *arg0) ;

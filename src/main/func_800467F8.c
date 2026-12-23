@@ -19,10 +19,14 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK setupHallOfFameEntry(void *);                      /* extern */
-M2C_UNK func_80046798(void *);                      /* extern */
+M2C_UNK releaseHallOfFamePageHandle(void *);                      /* extern */
 
-void func_800467F8(void *arg0) {
-    func_80046798(arg0);
-    M2C_FIELD(arg0, s8 *, 3) = (s8) M2C_FIELD(arg0, s8 *, 4);
-    setupHallOfFameEntry(arg0);
+/**
+ * Releases the current hall-of-fame page handle, updates the selected page index, and initializes the
+ * corresponding entry.
+ */
+void func_800467F8(void *pageState) {
+    releaseHallOfFamePageHandle(pageState);
+    M2C_FIELD(pageState, s8 *, 3) = (s8) M2C_FIELD(pageState, s8 *, 4);
+    setupHallOfFameEntry(pageState);
 }

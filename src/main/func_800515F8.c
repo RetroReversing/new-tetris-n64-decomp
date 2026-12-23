@@ -18,8 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800515F8(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 3) != 0) {
-        M2C_FIELD(arg0, s8 *, 1) = 1;
+/**
+ * Sets a player's status byte to 1 when its active flag is nonzero.
+ */
+void func_800515F8(void *player) {
+    if (M2C_FIELD(player, u8 *, 3) != 0) {
+        M2C_FIELD(player, s8 *, 1) = 1;
     }
 }

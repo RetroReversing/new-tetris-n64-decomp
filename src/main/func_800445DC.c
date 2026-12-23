@@ -5,9 +5,12 @@ void func_800A4590(s32 *); /* matched callee */
 void func_800A45D8(s32 *); /* matched callee */
 void func_800A4620(s32 *); /* matched callee */
 void func_800A4644(s32 *); /* matched callee */
-void func_800445DC(s32 *arg0) {
-    func_800A4590(arg0);
-    func_800A45D8(arg0);
-    func_800A4620(arg0);
-    func_800A4644(arg0);
+/**
+ * Initializes the four component records that make up the scroller display.
+ */
+void func_800445DC(s32 *display) {
+    func_800A4590(display);
+    func_800A45D8(display);
+    func_800A4620(display);
+    func_800A4644(display);
 }

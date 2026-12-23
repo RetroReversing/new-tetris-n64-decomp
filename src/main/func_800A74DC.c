@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_93e4f9e412dc7dce2a5a.h"
 #line 1 "func.c"
 typedef struct {
     u32 flags;
@@ -68,6 +68,11 @@ extern RState D_80129390;
 #define _SHIFTL(v, s, w) ((u32) (((u32) (v) & ((0x01 << (w)) - 1)) << (s)))
 #define PKT(a, b) { RPacket *p = gfx++; p->w0 = (a); p->w1 = (b); }
 
+/**
+ * Builds graphics commands for the current material, texture, object transparency, and scene fog. It
+ * emits render-state changes that differ from the previous state and returns the updated display-list
+ * pointer.
+ */
 RPacket *func_800A74DC(RPacket *gfx) {
     u32 flags;
     s32 r, g, b, a;

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,8 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80087600(s8 arg0, void *arg1) {
-    M2C_FIELD(arg1, s8 *, 0x158D) = arg0;
-    M2C_FIELD(arg1, s8 *, 0x158C) = 1;
+/**
+ * Stores the requested action in the player state record and marks the action field active. Callers
+ * use it to update the player's current action.
+ */
+void func_80087600(s8 action, void *playerState) {
+    M2C_FIELD(playerState, s8 *, 0x158D) = action;
+    M2C_FIELD(playerState, s8 *, 0x158C) = 1;
 }
 

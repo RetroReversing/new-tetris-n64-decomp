@@ -18,9 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK releaseHeapBlock(s32);                         /* extern */
+M2C_UNK freeHeapBlock(s32);                         /* extern */
 
-void func_800572F8(void *arg0) {
-    releaseHeapBlock(M2C_FIELD(arg0, s32 *, 0));
-    releaseHeapBlock(M2C_FIELD(arg0, s32 *, 4));
+/**
+ * Frees both heap allocations referenced by a menu object pair.
+ */
+void func_800572F8(void *objectPair) {
+    freeHeapBlock(M2C_FIELD(objectPair, s32 *, 0));
+    freeHeapBlock(M2C_FIELD(objectPair, s32 *, 4));
 }

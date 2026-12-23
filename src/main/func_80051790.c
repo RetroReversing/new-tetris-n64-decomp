@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-void func_80054220(void *, u8);
+void setPauseMenuTransitionState(void *, u8);
 
 /**
  * Begins a pause menu transition by closing each active menu item, then setting the selected item and
@@ -12,7 +12,7 @@ void func_80051790(u8 *menu, u8 selection) {
     itemIndex = 0;
     if (itemIndex < (s32)*(u8 *)(menu + 5)) {
         do {
-            func_80054220(*(s32 **)((s8 *)menu + 0xE12C + itemIndex * 4), 1);
+            setPauseMenuTransitionState(*(s32 **)((s8 *)menu + 0xE12C + itemIndex * 4), 1);
             itemIndex++;
         } while (itemIndex < (s32)*(u8 *)(menu + 5));
     }

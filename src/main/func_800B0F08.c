@@ -1,30 +1,33 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_93e4f9e412dc7dce2a5a.h"
 #line 1 "func.c"
-void func_800B0F08(void *arg0, f32 arg1) {
-    f32 temp_fa1;
-    f32 temp_fv0;
-    f32 temp_fv1;
-    f32 two;
+/**
+ * Fills a coefficient matrix for cubic smooth-step interpolation at the supplied time.
+ */
+void func_800B0F08(void *coefficients, f32 time) {
+    f32 sixTimesTimeCubed;
+    f32 timeSquared;
+    f32 timeCubed;
+    f32 twiceTimeSquared;
 
-    temp_fv0 = arg1 * arg1;
-    temp_fv1 = temp_fv0 * arg1;
-    temp_fa1 = 6.0f * temp_fv1;
-    two = temp_fv0 + temp_fv0;
-    *(f32 *)((char *)arg0 + 0x18) = arg1;
-    *(f32 *)((char *)arg0 + 0xC) = 1.0f;
-    *(f32 *)((char *)arg0 + 0) = 0.0f;
-    *(f32 *)((char *)arg0 + 0x14) = temp_fv0;
-    *(f32 *)((char *)arg0 + 4) = 0.0f;
-    *(f32 *)((char *)arg0 + 8) = 0.0f;
-    *(f32 *)((char *)arg0 + 0x1C) = 0.0f;
-    *(f32 *)((char *)arg0 + 0x10) = temp_fv1;
-    *(f32 *)((char *)arg0 + 0x28) = 0.0f;
-    *(f32 *)((char *)arg0 + 0x2C) = 0.0f;
-    *(f32 *)((char *)arg0 + 0x34) = 0.0f;
-    *(f32 *)((char *)arg0 + 0x38) = 0.0f;
-    *(f32 *)((char *)arg0 + 0x3C) = 0.0f;
-    *(f32 *)((char *)arg0 + 0x20) = temp_fa1;
-    *(f32 *)((char *)arg0 + 0x30) = temp_fa1;
-    *(f32 *)((char *)arg0 + 0x24) = two;
+    timeSquared = time * time;
+    timeCubed = timeSquared * time;
+    sixTimesTimeCubed = 6.0f * timeCubed;
+    twiceTimeSquared = timeSquared + timeSquared;
+    *(f32 *)((char *)coefficients + 0x18) = time;
+    *(f32 *)((char *)coefficients + 0xC) = 1.0f;
+    *(f32 *)((char *)coefficients + 0) = 0.0f;
+    *(f32 *)((char *)coefficients + 0x14) = timeSquared;
+    *(f32 *)((char *)coefficients + 4) = 0.0f;
+    *(f32 *)((char *)coefficients + 8) = 0.0f;
+    *(f32 *)((char *)coefficients + 0x1C) = 0.0f;
+    *(f32 *)((char *)coefficients + 0x10) = timeCubed;
+    *(f32 *)((char *)coefficients + 0x28) = 0.0f;
+    *(f32 *)((char *)coefficients + 0x2C) = 0.0f;
+    *(f32 *)((char *)coefficients + 0x34) = 0.0f;
+    *(f32 *)((char *)coefficients + 0x38) = 0.0f;
+    *(f32 *)((char *)coefficients + 0x3C) = 0.0f;
+    *(f32 *)((char *)coefficients + 0x20) = sixTimesTimeCubed;
+    *(f32 *)((char *)coefficients + 0x30) = sixTimesTimeCubed;
+    *(f32 *)((char *)coefficients + 0x24) = twiceTimeSquared;
 }
 

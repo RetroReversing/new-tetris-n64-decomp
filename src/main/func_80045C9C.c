@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -23,8 +23,8 @@ s8 getHallOfFamePage(u8);                               /* extern */
 M2C_UNK initializeWonderViewer(s8, M2C_UNK, M2C_UNK);        /* extern */
 M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK resetPauseMenuState(M2C_UNK *);                   /* extern */
-M2C_UNK func_800773D0(void *);                      /* extern */
-M2C_UNK releaseHeapBlock(void *);                      /* extern */
+M2C_UNK releaseAndClearHeapBlock(void *);                      /* extern */
+M2C_UNK freeHeapBlock(void *);                      /* extern */
 M2C_UNK initializeMenuScene(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK initializeVersusMenu(M2C_UNK);                     /* extern */
 extern void *gHallOfFameMenuState;
@@ -36,7 +36,7 @@ extern M2C_UNK D_800D5850;
 extern M2C_UNK D_800D5CE8;
 extern M2C_UNK D_800D5D48;
 extern u8 D_801109F0;
-extern M2C_UNK D_80110A00;
+extern M2C_UNK gWonderImageBuffer;
 
 /**
  * Releases the Hall of Fame menu resources and waits for pending asset transfers. It then returns to
@@ -48,12 +48,12 @@ void func_80045C9C(void) {
     register u8 temp_s2;
 
     temp_s0 = gHallOfFameMenuState;
-    func_800773D0(temp_s0 + 0xC);
-    func_800773D0(temp_s0 + 0x84);
+    releaseAndClearHeapBlock(temp_s0 + 0xC);
+    releaseAndClearHeapBlock(temp_s0 + 0x84);
     releaseHallOfFameAssets(temp_s0);
     temp_s1 = M2C_FIELD(temp_s0, u8 *, 0);
     temp_s2 = M2C_FIELD(temp_s0, u8 *, 1);
-    releaseHeapBlock(gHallOfFameMenuState);
+    freeHeapBlock(gHallOfFameMenuState);
     gHallOfFameMenuState = NULL;
     waitForAssetTransfers();
     D_800D3CF0 = 0;
@@ -80,7 +80,7 @@ void func_80045C9C(void) {
         gWonderViewerConfig = 1;
         return;
     }
-    resetPauseMenuState(&D_80110A00);
+    resetPauseMenuState(&gWonderImageBuffer);
     wonderSceneReady = 9;
     gWonderViewerConfig = 1;
 }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8007E9F8(f32);
-extern M2C_UNK wonderPauseMenuTextBuffer;
+void startLogoFadeIn(f32);
+extern M2C_UNK aiPlacementTextBuffers;
 
 /**
  * Uses the wonder menu flags to update the current Hall of Fame menu action. The high priority flag
@@ -26,10 +26,10 @@ extern M2C_UNK wonderPauseMenuTextBuffer;
  * actions.
  */
 void func_80043810(u8 *menuAction) {
-    register s32 menuFlags = M2C_FIELD(&wonderPauseMenuTextBuffer, s32 *, 0x24);
+    register s32 menuFlags = M2C_FIELD(&aiPlacementTextBuffers, s32 *, 0x24);
     if (menuFlags & 0x8000) {
         if (*menuAction == 0xA) {
-            func_8007E9F8(90.0f);
+            startLogoFadeIn(90.0f);
             *menuAction = 0xB;
             return;
         }

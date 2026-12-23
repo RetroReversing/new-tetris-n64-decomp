@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 void *playPieceMoveSound(s32, s32, u8);
-void func_8009DDF4(s32);
+void resetMenuEntryBlockTransforms(s32);
 s32 chooseRandomPieceVariant(s32, s32);
 extern s32 wonderPauseMenuSoundBank;
 extern s32 D_800D3D20;
@@ -28,7 +28,7 @@ s32 func_80091440(void *menuState, s32 selectedIndex, s32 *resultIndex)
   }
   if ((*((s32 *) (((char *) menuState) + 0x114))) == 0)
   {
-    func_8009DDF4((s32) menuState);
+    resetMenuEntryBlockTransforms((s32) menuState);
     if (D_800D3D20 != 0)
     {
       D_800D3D20 = 0;

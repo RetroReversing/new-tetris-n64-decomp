@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 void resetPieceDisplayState(s8 *);
-s32 func_8006531C(volatile unsigned int, s32);
+s32 initializeFourPieceDisplayBlocks(volatile unsigned int, s32);
 
 typedef struct { char b[4]; } U4_800653E4;
 /**
@@ -21,5 +21,5 @@ void func_800653E4(u8 *displayState, void *pieceData, U4_800653E4 displayMode, U
         resetPieceDisplayState((s8 *)((s8 *)displayState + pieceIndex * 0x138 + 0x18));
         pieceIndex += 1;
     } while (pieceIndex < 4);
-    func_8006531C((volatile unsigned int)displayState, *(s32 *)((s8 *)pieceData + 0x18));
+    initializeFourPieceDisplayBlocks((volatile unsigned int)displayState, *(s32 *)((s8 *)pieceData + 0x18));
 }

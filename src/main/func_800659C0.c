@@ -20,9 +20,12 @@ extern f32 m2c_fbits;
 
 M2C_UNK initializePieceVisuals(u8);                          /* extern */
 
-void func_800659C0(void *arg0, M2C_UNK arg1) {
-    if (M2C_FIELD(arg0, u8 *, 0x1A) == 0) {
-        initializePieceVisuals(M2C_FIELD(arg0, u8 *, 1));
-        M2C_FIELD(arg0, s8 *, 0) = 0;
+/**
+ * Initializes a piece's visuals when its visual flag is clear, then resets the piece's state byte.
+ */
+void func_800659C0(void *piece, M2C_UNK unused) {
+    if (M2C_FIELD(piece, u8 *, 0x1A) == 0) {
+        initializePieceVisuals(M2C_FIELD(piece, u8 *, 1));
+        M2C_FIELD(piece, s8 *, 0) = 0;
     }
 }

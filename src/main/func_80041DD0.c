@@ -19,11 +19,16 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK *allocateScrollerAssetBuffer(M2C_UNK);                    /* extern */
-extern M2C_UNK *gSidewaysPiecePreview;
+extern M2C_UNK *sidewaysPiecePreviewAllocation;
 
+/**
+ * Allocates the small holder for the sideways piece preview and, when that succeeds, allocates its
+ * 0x640-byte asset buffer. The holder stores a pointer to the preview data used by the player setup
+ * code.
+ */
 void func_80041DD0(void) {
-    gSidewaysPiecePreview = allocateScrollerAssetBuffer(4);
-    if (gSidewaysPiecePreview != NULL) {
-        *gSidewaysPiecePreview = allocateScrollerAssetBuffer(0x640);
+    sidewaysPiecePreviewAllocation = allocateScrollerAssetBuffer(4);
+    if (sidewaysPiecePreviewAllocation != NULL) {
+        *sidewaysPiecePreviewAllocation = allocateScrollerAssetBuffer(0x640);
     }
 }

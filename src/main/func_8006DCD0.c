@@ -1,16 +1,19 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-s32 func_8006DD64(s32);
+s32 isGarbageRowSettled(s32);
 
+/**
+ * Scans garbage rows from index zero and returns the first settled row, or 19 if none has settled.
+ */
 s32 func_8006DCD0(void) {
-    register s32 var_s0 = 0;
+    register s32 row = 0;
 
     do {
-        if (func_8006DD64(var_s0) != 0) {
-            return var_s0;
+        if (isGarbageRowSettled(row) != 0) {
+            return row;
         }
-        var_s0++;
-    } while (var_s0 < 0x13);
+        row++;
+    } while (row < 0x13);
     return 0x13;
 }
 

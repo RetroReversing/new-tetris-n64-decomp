@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,7 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_800A3534(void *arg0) {
-    return (s16) (M2C_FIELD(arg0, s32 *, 8) - M2C_FIELD(arg0, s32 *, 0xC));
+/**
+ * Returns the difference between two controller sample counters as a signed 16-bit value. Controller
+ * input update routines use it to interpret the current sample.
+ */
+s16 func_800A3534(void *controllerState) {
+    return (s16) (M2C_FIELD(controllerState, s32 *, 8) - M2C_FIELD(controllerState, s32 *, 0xC));
 }
 

@@ -1,16 +1,19 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-void func_80075DBC(u8 *arg0) {
-    register u32 i;
-    register u8 *p;
-    i = 0;
-    p = arg0;
-    if (i < 0x20U) {
+/**
+ * Shifts each of the 32 packed tetromino color bytes left by four bits.
+ */
+void func_80075DBC(u8 *colorBytes) {
+    register u32 byteIndex;
+    register u8 *currentByte;
+    byteIndex = 0;
+    currentByte = colorBytes;
+    if (byteIndex < 0x20U) {
         do {
-            i += 1;
-            p += 1;
-            p[-1] = p[-1] << 4;
-        } while (i < 0x20U);
+            byteIndex += 1;
+            currentByte += 1;
+            currentByte[-1] = currentByte[-1] << 4;
+        } while (byteIndex < 0x20U);
     }
 }
 

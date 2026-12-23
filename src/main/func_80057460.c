@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 typedef struct { s32 w0; s32 w1; } Packet;
 typedef struct { u16 width; u16 height; u16 format; u16 unk6; u8 data[1]; } Image;
@@ -10,6 +10,10 @@ extern u8 D_800D0170;
 extern u8 D_800D0174;
 #define PKT(a, b) { Packet *g = (*gfx)++; g->w0 = (a); g->w1 = (b); }
 
+/**
+ * Emits display-list commands to draw an image in row-sized tiles, configuring texture format and tint
+ * as needed. It advances the display-list pointer as commands are written.
+ */
 void func_80057460(Packet **gfx, Image *image, void *palette, s32 x, s32 y, s32 red, s32 green, s32 blue, s32 alpha) {
     s32 rows;
     s32 left;

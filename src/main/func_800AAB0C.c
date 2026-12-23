@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
+#include "decompdecomp_sync_93e4f9e412dc7dce2a5a.h"
 #line 1 "func.c"
 typedef struct { s32 flags; u8 pad[0x10]; } Face;
 typedef struct { s32 w[4]; } Vert;
@@ -15,6 +15,11 @@ void *allocateScrollerAssetBuffer(s32);
 void *loadAssetByIndex();
 void loadAssetGroups(void *);
 
+/**
+ * Resolves the model’s node, skeleton, material, geometry, texture, and animation references, then
+ * allocates and lays out its runtime data buffer. It also copies vertex data and converts animation
+ * track indices to node pointers.
+ */
 s32 func_800AAB0C(Model *m) {
     s32 i;
     s32 n;

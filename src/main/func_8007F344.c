@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -21,19 +21,19 @@ extern f32 m2c_fbits;
 void beginDisplayListBatch(void **); /* matched callee */
 void finishDisplayListBatch(void **); /* matched callee */
 void setWonderVideoBuffer(u8); /* matched callee */
-void func_8007EFB0(f32); /* matched callee */
-void func_8007F288(f32); /* matched callee */
-void func_8007F2C0(void); /* matched callee */
-void func_8007F320(void); /* matched callee */
+void initializeLogoFadeIn(f32); /* matched callee */
+void initializeLogoFadeOut(f32); /* matched callee */
+void initializeWonderBackdropAssets(void); /* matched callee */
+void releaseHallOfFameTextAssets(void); /* matched callee */
 void * playPieceMoveSound(s32, s32, u8); /* matched callee */
 M2C_UNK waitForAssetTransfers();                            /* extern */
-M2C_UNK func_80057460(void **, s32, s32, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK drawTiledTextureImage(void **, s32, s32, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK clearWonderImageBuffers(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK loadWonderImage(M2C_UNK *, s32, M2C_UNK);     /* extern */
 s32 getWonderImageLoadSize(M2C_UNK *, M2C_UNK);              /* extern */
 M2C_UNK updateHallOfFameTextState(void **);                     /* extern */
 s32 allocateScrollerAssetBuffer(s32);                             /* extern */
-M2C_UNK releaseHeapBlock(s32);                         /* extern */
+M2C_UNK freeHeapBlock(s32);                         /* extern */
 s32 updateFadeEffect();                                /* extern */
 s32 updateFadeOutEffect();                                /* extern */
 M2C_UNK loadSfxBank(M2C_UNK *);                   /* extern */
@@ -42,7 +42,7 @@ M2C_UNK initializeVersusMenu(M2C_UNK);                     /* extern */
 extern M2C_UNK gWonderImageAsset;
 extern s8 gWonderViewerConfig;
 extern s8 wonderSceneReady;
-extern void *D_800D31A0;
+extern void *gHallOfFameTextState;
 extern s32 D_800D31D0;
 extern s32 D_800D31D4;
 extern s32 D_800D31D8;
@@ -52,83 +52,88 @@ extern s32 D_800D31E4;
 extern M2C_UNK wonderPauseMenuSoundBank;
 extern M2C_UNK D_800D3B28;
 extern void *gDisplayListHead;
-extern M2C_UNK wonderPauseMenuTextBuffer;
+extern M2C_UNK aiPlacementTextBuffers;
 extern s32 D_80120200;
 extern s32 D_80120204;
 extern M2C_UNK pieceAudioState;
 
+/**
+ * Advances the Wonder Viewer scene through its backdrop, Hall of Fame text, image fade, and menu
+ * handoff. It updates the transition state and draws the loaded images until the viewer is ready to
+ * exit.
+ */
 void func_8007F344(void) {
-    s32 var_t3;
+    s32 unusedCounter;
 
     switch (D_800D31DC) {                           /* switch 1 */
     case 1:                                         /* switch 1 */
-        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 4) {
+        if ((s32) M2C_FIELD(gHallOfFameTextState, u16 *, 6) >= 4) {
             playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 0U);
             D_800D31DC = 2;
         }
         break;
     case 2:                                         /* switch 1 */
-        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0x330) {
+        if ((s32) M2C_FIELD(gHallOfFameTextState, u16 *, 6) >= 0x330) {
             playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 1U);
             D_800D31DC = 3;
         }
         break;
     case 3:                                         /* switch 1 */
-        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0x42B) {
+        if ((s32) M2C_FIELD(gHallOfFameTextState, u16 *, 6) >= 0x42B) {
             playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 2U);
             D_800D31DC = 4;
         }
         break;
     case 4:                                         /* switch 1 */
-        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0x4F8) {
+        if ((s32) M2C_FIELD(gHallOfFameTextState, u16 *, 6) >= 0x4F8) {
             playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 3U);
             D_800D31DC = 5;
         }
         break;
     case 5:                                         /* switch 1 */
-        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0x645) {
+        if ((s32) M2C_FIELD(gHallOfFameTextState, u16 *, 6) >= 0x645) {
             playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 4U);
             D_800D31DC = 6;
         }
         break;
     case 6:                                         /* switch 1 */
-        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0x75D) {
+        if ((s32) M2C_FIELD(gHallOfFameTextState, u16 *, 6) >= 0x75D) {
             playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 5U);
             D_800D31DC = 7;
         }
         break;
     case 7:                                         /* switch 1 */
-        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0x80C) {
+        if ((s32) M2C_FIELD(gHallOfFameTextState, u16 *, 6) >= 0x80C) {
             playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 6U);
             D_800D31DC = 8;
         }
         break;
     case 8:                                         /* switch 1 */
-        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0xAAD) {
+        if ((s32) M2C_FIELD(gHallOfFameTextState, u16 *, 6) >= 0xAAD) {
             playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 7U);
             D_800D31DC = 9;
         }
         break;
     case 9:                                         /* switch 1 */
-        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0xAE5) {
+        if ((s32) M2C_FIELD(gHallOfFameTextState, u16 *, 6) >= 0xAE5) {
             playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 8U);
             D_800D31DC = 0xA;
         }
         break;
     case 10:                                        /* switch 1 */
-        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0xBAB) {
+        if ((s32) M2C_FIELD(gHallOfFameTextState, u16 *, 6) >= 0xBAB) {
             playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 9U);
             D_800D31DC = 0xB;
         }
         break;
     case 11:                                        /* switch 1 */
-        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0xD0C) {
+        if ((s32) M2C_FIELD(gHallOfFameTextState, u16 *, 6) >= 0xD0C) {
             playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 0xAU);
             D_800D31DC = 0xC;
         }
         break;
     case 12:                                        /* switch 1 */
-        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0xEA6) {
+        if ((s32) M2C_FIELD(gHallOfFameTextState, u16 *, 6) >= 0xEA6) {
             playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 0xBU);
             D_800D31DC = 0xD;
         }
@@ -136,28 +141,28 @@ void func_8007F344(void) {
     }
     if (D_800D31D8 == 0) {
         if (D_800D31E0 != 0) {
-            func_8007F2C0();
+            initializeWonderBackdropAssets();
             D_800D31DC = 1;
             D_800D31E0 = 0;
         }
-        if ((M2C_FIELD(&wonderPauseMenuTextBuffer, s32 *, 0x24) & 0x8000) || (M2C_FIELD(&wonderPauseMenuTextBuffer, s32 *, 0x24) & 0x1000) || ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= D_800D31D0)) {
-            func_8007EFB0(20.0f);
+        if ((M2C_FIELD(&aiPlacementTextBuffers, s32 *, 0x24) & 0x8000) || (M2C_FIELD(&aiPlacementTextBuffers, s32 *, 0x24) & 0x1000) || ((s32) M2C_FIELD(gHallOfFameTextState, u16 *, 6) >= D_800D31D0)) {
+            initializeLogoFadeIn(20.0f);
             D_800D31DC = 0xD;
             sendGraphicsStopMessageAndWait(&pieceAudioState);
             D_800D31E0 = 1;
             D_800D31D8 = 1;
         }
-        updateHallOfFameTextState(&D_800D31A0);
+        updateHallOfFameTextState(&gHallOfFameTextState);
     }
     if (D_800D31D8 == 1) {
         if (D_800D31E0 != 0) {
             D_800D31E0 = 0;
         } else {
-            updateHallOfFameTextState(&D_800D31A0);
+            updateHallOfFameTextState(&gHallOfFameTextState);
         }
         if (updateFadeEffect() == 1) {
             waitForAssetTransfers();
-            func_8007F320();
+            releaseHallOfFameTextAssets();
             D_800D31E0 = 1;
             D_800D31D8 = 2;
             return;
@@ -173,13 +178,13 @@ block_41:
         loadWonderImage(&gWonderImageAsset, D_80120204, 1);
         D_800D31E0 = 1;
         D_800D31D8 = 3;
-        func_8007F288(20.0f);
+        initializeLogoFadeOut(20.0f);
         updateFadeOutEffect();
         return;
     }
     if (D_800D31D8 == 3) {
         beginDisplayListBatch(&gDisplayListHead);
-        func_80057460(&gDisplayListHead, D_80120200, D_80120204, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
+        drawTiledTextureImage(&gDisplayListHead, D_80120200, D_80120204, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
         finishDisplayListBatch(&gDisplayListHead);
         if (updateFadeOutEffect() == 1) {
             D_800D31D8 = 4;
@@ -187,11 +192,11 @@ block_41:
         }
     }
     if (D_800D31D8 == 4) {
-        if (((M2C_FIELD(&wonderPauseMenuTextBuffer, s32 *, 0x24) & 0x8000) && (D_800D31E4 >= 0x3C)) || ((M2C_FIELD(&wonderPauseMenuTextBuffer, s32 *, 0x24) & 0x1000) && (D_800D31E4 >= 0x3C)) || (D_800D31E4 >= 0x12C)) {
+        if (((M2C_FIELD(&aiPlacementTextBuffers, s32 *, 0x24) & 0x8000) && (D_800D31E4 >= 0x3C)) || ((M2C_FIELD(&aiPlacementTextBuffers, s32 *, 0x24) & 0x1000) && (D_800D31E4 >= 0x3C)) || (D_800D31E4 >= 0x12C)) {
             setWonderVideoBuffer(1U);
             waitForAssetTransfers();
-            releaseHeapBlock(D_80120200);
-            releaseHeapBlock(D_80120204);
+            freeHeapBlock(D_80120200);
+            freeHeapBlock(D_80120204);
             loadSfxBank(&wonderPauseMenuSoundBank);
             initializeVersusMenu(0);
             gWonderViewerConfig = 1;
@@ -200,7 +205,7 @@ block_41:
             return;
         }
         beginDisplayListBatch(&gDisplayListHead);
-        func_80057460(&gDisplayListHead, D_80120200, D_80120204, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
+        drawTiledTextureImage(&gDisplayListHead, D_80120200, D_80120204, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
         finishDisplayListBatch(&gDisplayListHead);
         D_800D31E4 += 1;
         goto block_55;

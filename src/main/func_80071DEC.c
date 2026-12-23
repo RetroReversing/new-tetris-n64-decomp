@@ -19,18 +19,22 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK waitForAssetTransfers();                            /* extern */
-M2C_UNK func_800535B8(M2C_UNK *);                   /* extern */
-M2C_UNK func_800773D0(void *);                      /* extern */
-M2C_UNK releaseHeapBlock(s32);                         /* extern */
-extern M2C_UNK wonderPauseMenuTextBuffer;
+M2C_UNK resetPauseMenuControllerState(M2C_UNK *);                   /* extern */
+M2C_UNK releaseAndClearHeapBlock(void *);                      /* extern */
+M2C_UNK freeHeapBlock(s32);                         /* extern */
+extern M2C_UNK aiPlacementTextBuffers;
 
-void func_80071DEC(u8 *arg0) {
+/**
+ * Releases the pause menu's continuation resources, resets its controller state, and waits for pending
+ * asset transfers. Called when the player continues, advances, or exits the pause menu.
+ */
+void func_80071DEC(u8 *menuState) {
     waitForAssetTransfers();
-    releaseHeapBlock(M2C_FIELD(arg0, s32 *, 0x80));
-    func_800773D0(arg0 + 4);
-    func_800535B8(&wonderPauseMenuTextBuffer);
-    M2C_FIELD(arg0, s8 *, 0x88) = 0;
-    M2C_FIELD(arg0, s8 *, 0) = 0;
+    freeHeapBlock(M2C_FIELD(menuState, s32 *, 0x80));
+    releaseAndClearHeapBlock(menuState + 4);
+    resetPauseMenuControllerState(&aiPlacementTextBuffers);
+    M2C_FIELD(menuState, s8 *, 0x88) = 0;
+    M2C_FIELD(menuState, s8 *, 0) = 0;
     waitForAssetTransfers();
     waitForAssetTransfers();
 }
