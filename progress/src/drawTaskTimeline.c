@@ -74,7 +74,7 @@ void *drawTaskTimeline(void *displayList) {
             func_800B1BFC(&displayList, 0, D_800D7430, 0x120, 3, barWidth / 288.0f, 1.0f, barX, rowY, task->r, task->g, task->b, 0x85);
             rowY -= 3;
             task->times[timeIndex].flags = 0;
-            func_800A98C0(task);
+            advanceTimelineSourceSlot(task);
         }
     }
     return displayList;

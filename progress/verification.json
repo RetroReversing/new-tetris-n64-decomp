@@ -85260,7 +85260,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_800A98C0": {
+  "advanceTimelineSourceSlot": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -85270,16 +85270,16 @@
     "platform": "n64",
     "rom_sha1": "83fff25e82181a6993f28c91b9eeb8430396838b"
    },
-   "symbols_sha256": "5f17e266dd65383bdd9571e95184ce62d631e47cb180780b102d701696718101",
-   "recorded_at": 1797269421.685583,
-   "attempt_id": 12884950848,
-   "source_sha256": "f9ba95c16a8ded9207284e88263013ca6195909151401002b5623b0a314057d9",
-   "header_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa",
-   "context_version": 418,
+   "symbols_sha256": "c408b43a09e6f70671dda90b09c64f8d296cea4654427297587bb2b686f8c6f5",
+   "recorded_at": 1798005534.861748,
+   "attempt_id": 12884958360,
+   "source_sha256": "f5a69b829ba5a14a18c38c0d71b62404c5be35955089282ffaf91e292413c938",
+   "header_sha256": "79644662ce9c6a3e2af9ea409bc2a44afffeeb51e77f55c81caa9bd496b87ee9",
+   "context_version": 944,
    "compiler": {
     "toolchain": "ido-5.3",
     "flags": [
-     "-O3",
+     "-O2",
      "-mips2",
      "-G",
      "0",
@@ -85291,7 +85291,7 @@
    },
    "compiler_identity": {
     "toolchain": "ido-5.3",
-    "registry_sha256": "37a81152e50ee780a690732116de67687192d4b6b15e0dc9a5b58ab372286d9c",
+    "registry_sha256": "2b59e1c633fcfbfeed32867335b3aa65d29ecb9c831d083121b02a84b92db78d",
     "install_sha256": "5ea70e77f87b16375b5cc08c3b0626a0d784a6402fe28fe15af1e7ae2dbb8723",
     "executables": {}
    },
@@ -85301,7 +85301,7 @@
     "compiler": {
      "toolchain": "ido-5.3",
      "flags": [
-      "-O3",
+      "-O2",
       "-mips2",
       "-G",
       "0",
@@ -85311,7 +85311,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -85320,25 +85320,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Volumes/Data/Toolchains/decompnet/ido-5.3/cc",
-     "-c",
-     "-O3",
-     "-mips2",
-     "-G",
-     "0",
-     "-non_shared",
-     "-Xcpluscomm",
-     "-Wab,-r4300_mul",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
-    "context_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa"
+    "context_sha256": "79644662ce9c6a3e2af9ea409bc2a44afffeeb51e77f55c81caa9bd496b87ee9"
    },
    "target_sha256": "72278dbad75729e19df87ac890732c2583b9bf2526b501485162a1b63e1ea0cb",
    "relocations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
@@ -101176,7 +101160,7 @@
   "333543a538a88312ef31b5bac92cc5d75602a544021a1f2b573a26a89ddd78aa": "/**\n * Advances the placement state index at offset four and wraps it back to zero after the second slot.\n * Placement timing and update routines use this to alternate between two entries.\n */\nvoid advancePlacementIndex(void *placementState) {\n    u8 *placementIndex = (u8 *)((s8 *)placementState + 4);\n    *placementIndex += 1;\n    if (*placementIndex == 2)\n        *placementIndex = 0;\n}\n",
   "c272ba0976ae165b1f62b1d9b49a11db229f1cbf19afc1dbd17602154a4fe1df": "/**\n * Advances the effect's source slot, wrapping it back to zero after the second slot.\n */\nvoid advanceEffectSourceSlot(void *effect) {\n    u8 *p = (u8 *)((s8 *)effect + 5);\n    *p += 1;\n    if (*p == 2)\n        *p = 0;\n}\n",
   "cb02eca5337dc7e0e90f5fe71a31fe0341ec47ab09cf000e77f41307fef7fa8c": "/* adapted from similar verified C in advancePlacementIndex (matched), with its names changed by decompdecomp */\n/**\n * Advances the active effect destination slot stored at offset 56 and wraps it back to zero after the\n * second slot. The effect update routine uses this to alternate destinations.\n */\nvoid advanceEffectDestinationSlot(void *effectState) {\n    u8 *destinationSlot = (u8 *)((s8 *)effectState + 56);\n    *destinationSlot += 1;\n    if (*destinationSlot == 2)\n        *destinationSlot = 0;\n}\n",
-  "f9ba95c16a8ded9207284e88263013ca6195909151401002b5623b0a314057d9": "/* adapted from similar verified C in func_800A9854 (matched), with its names changed by decompdecomp */\nvoid func_800A98C0(void *arg0) {\n    u8 *p = (u8 *)((s8 *)arg0 + 57);\n    *p += 1;\n    if (*p == 2)\n        *p = 0;\n}\n",
+  "f5a69b829ba5a14a18c38c0d71b62404c5be35955089282ffaf91e292413c938": "/* adapted from similar verified C in advancePlacementIndex (matched), with its names changed by decompdecomp */\n/**\n * Advances the timeline's source slot, wrapping it back to zero after the second slot.\n */\nvoid advanceTimelineSourceSlot(void *timeline) {\n    u8 *p = (u8 *)((s8 *)timeline + 57);\n    *p += 1;\n    if (*p == 2)\n        *p = 0;\n}\n",
   "804f31eb11aa448fb5f795547ebeeb6187893535c2a87c2544a357296fe68ee3": "typedef struct {\n    u16 flags;\n    u64 start;\n    u64 end;\n} TaskTime;\n\ntypedef struct Task {\n    s32 type;\n    u8 pad4[0x35];\n    u8 index;\n    u8 pad3A[6];\n    TaskTime times[2];\n    u8 r;\n    u8 g;\n    u8 b;\n    struct Task *next;\n} Task;\n\nextern u8 D_800D6228[];\nextern u8 D_800D7430[];\nextern Task *D_800D7AF0;\n\n/**\n * Draws active tasks as colored timeline bars, scaling each bar to its duration and clearing the\n * task's pending display flag.\n */\nvoid *drawTaskTimeline(void *displayList) {\n    Task *task;\n    s32 rowY;\n    u64 duration;\n    u64 earliestStart;\n    f32 barWidth;\n    f32 barX;\n    s32 timeIndex;\n    s32 pad[2];\n\n    func_800B1BFC(&displayList, 0, D_800D6228, 0x120, 8, 1.0f, 1.0f, 0x10, 0xDC, 0xFF, 0xFF, 0xFF, 0x85);\n    rowY = 0xD9;\n    earliestStart = -1;\n    for (task = D_800D7AF0; task != NULL; task = task->next) {\n        timeIndex = task->index;\n        if ((task->times[timeIndex].flags & 1) && task->type == 2) {\n            if (task->times[timeIndex].start < earliestStart) {\n                earliestStart = task->times[timeIndex].start;\n            }\n        }\n    }\n    for (task = D_800D7AF0; task != NULL && (rowY & 0xFFFFFFFF); task = task->next) {\n        timeIndex = task->index;\n        if (task->times[timeIndex].flags & 1) {\n            switch (task->type) {\n                case 0:\n                    barWidth = task->times[timeIndex].start * 64.0;\n                    barX = 0.0f;\n                    break;\n                case 1:\n                    duration = task->times[timeIndex].end - task->times[timeIndex].start;\n                    barWidth = (f32) duration * 64.0f * 60.0f / 46875000.0;\n                    barX = 0.0f;\n                    break;\n                case 2:\n                    duration = task->times[timeIndex].end - task->times[timeIndex].start;\n                    barWidth = (duration * 64 / 3000) * (64 * 60 * 0.000001);\n                    duration = task->times[timeIndex].start - earliestStart;\n                    barX = (duration * 64 / 3000) * (64 * 60 * 0.000001);\n                    break;\n            }\n            barX += 16.0f;\n            if (barWidth > 288.0f) {\n                barWidth = 288.0f;\n            } else if (barWidth < 1.0f) {\n                barWidth = 1.0f;\n            }\n            func_800B1BFC(&displayList, 0, D_800D7430, 0x120, 3, barWidth / 288.0f, 1.0f, barX, rowY, task->r, task->g, task->b, 0x85);\n            rowY -= 3;\n            task->times[timeIndex].flags = 0;\n            func_800A98C0(task);\n        }\n    }\n    return displayList;\n}\n",
   "75c67a25feed3eae1f62d7786374b93193fabb79add3a6500990706c9d59e64b": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nextern s32 D_800D7B04;\n\nvoid func_800A9D50(void) {\n    D_800D7B04 = 1;\n}\n",
   "000b5b0c3d613aa59a13b9ead7ee142e0dcdcd7ab45b541183b5bb2e27ea89f2": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nextern s32 D_800D7B04;\n\nvoid func_800A9D60(void) {\n    D_800D7B04 = 0;\n}\n",
