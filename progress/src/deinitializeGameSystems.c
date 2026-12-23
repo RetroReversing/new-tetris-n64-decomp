@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void resetGameStateTail(s32); /* matched callee */
 void resetScrollerEntryHeader(s8 *); /* matched callee */
-void func_80053F48(s32); /* matched callee */
+void cleanupScrollerAnimation(s32); /* matched callee */
 void resetPieceAnimationState(s32); /* matched callee */
 void func_8006ADE4(void); /* matched callee */
 void resetPlayerGameState(s32); /* matched callee */
@@ -29,7 +29,7 @@ void func_80072E24(void *); /* matched callee */
  * Releases the game state resources by calling each subsystem's cleanup routine with its state block.
  */
 void deinitializeGameSystems(u8 *gameState) {
-    func_80053F48(gameState + 0x6840);
+    cleanupScrollerAnimation(gameState + 0x6840);
     resetScrollerEntryHeader(gameState + 8);
     resetPieceAnimationState(gameState + 0x51F0);
     resetPlayerGameState(gameState + 0x830);
