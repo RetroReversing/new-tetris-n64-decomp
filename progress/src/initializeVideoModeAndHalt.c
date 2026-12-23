@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK initializeVideoModeTables();                            /* extern */
 s32 func_800B6A90(s32);                             /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, s32 *, M2C_UNK);      /* extern */
-extern s8 gVideoInitComplete;
+extern s8 videoInitComplete;
 extern M2C_UNK D_80110558;
 
 /**
@@ -31,10 +31,10 @@ void initializeVideoModeAndHalt(void) {
     s32 previousInterruptMask;
 
     messageResult = 0;
-    gVideoInitComplete = 0;
+    videoInitComplete = 0;
     osRecvMesg(&D_80110558, &messageResult, 1);
     previousInterruptMask = func_800B6A90(0x80401);
-    gVideoInitComplete = 1;
+    videoInitComplete = 1;
     initializeVideoModeTables();
     func_800B6A90(previousInterruptMask);
 loop_1:

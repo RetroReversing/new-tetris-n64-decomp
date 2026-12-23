@@ -32,7 +32,7 @@ void osWritebackDCacheAll(void);
 extern s32 gVideoModeSelection;
 extern s32 D_800D0280;
 extern s32 D_800D0284;
-extern s32 D_800D0288;
+extern s32 currentVideoModeConfig;
 extern s32 D_800D028C;
 extern s32 D_800D0294;
 extern ViMode D_800D9570[];
@@ -47,7 +47,7 @@ extern ViMode D_800DA7E0;
 void applyPendingVideoMode(void) {
     s32 previousViMode;
 
-    if (D_800D0288 != 0) {
+    if (currentVideoModeConfig != 0) {
         if (gVideoModeSelection == 1) {
             setVideoModeParameters(D_800DA6F0);
         }
@@ -81,6 +81,6 @@ void applyPendingVideoMode(void) {
         func_800B6A90(previousViMode);
         osWritebackDCacheAll();
         osViSetSpecialFeatures(0x42);
-        D_800D0288 = 0;
+        currentVideoModeConfig = 0;
     }
 }

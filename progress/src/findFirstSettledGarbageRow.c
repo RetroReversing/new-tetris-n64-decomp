@@ -1,4 +1,4 @@
-s32 hasGarbageRowSettled(s32);
+s32 isGarbageRowSettled(s32);
 
 /**
  * Scans garbage rows from index zero and returns the first settled row, or 19 if none has settled.
@@ -7,7 +7,7 @@ s32 findFirstSettledGarbageRow(void) {
     register s32 row = 0;
 
     do {
-        if (hasGarbageRowSettled(row) != 0) {
+        if (isGarbageRowSettled(row) != 0) {
             return row;
         }
         row++;

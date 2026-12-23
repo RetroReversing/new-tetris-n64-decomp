@@ -19,9 +19,13 @@ extern f32 m2c_fbits;
 M2C_UNK reportGameError(s32, M2C_UNK *);              /* extern */
 M2C_UNK sprintf(M2C_UNK *, M2C_UNK *, s32, s32);    /* extern */
 
-void reportAssertionFailure(s32 arg0, s32 arg1, s32 arg2) {
-    char sp18[0x50];
+/**
+ * Formats an assertion message from the routine name and line number, then passes it with the error
+ * code to the game's error reporter.
+ */
+void reportAssertionFailure(s32 errorCode, s32 routineName, s32 lineNumber) {
+    char message[0x50];
 
-    sprintf(sp18, "%s line %d", arg1, arg2);
-    reportGameError(arg0, sp18);
+    sprintf(message, "%s line %d", routineName, lineNumber);
+    reportGameError(errorCode, message);
 }

@@ -25,7 +25,7 @@ void clearWonderImageBuffers(s32 arg0, s32 arg1);
 void initializeControllerInputThread(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
 void initializeSecretCheatThread(s32 arg0, void *arg1, s32 arg2, s32 arg3);
 
-extern s8 gVideoInitComplete;
+extern s8 videoInitComplete;
 extern u8 D_80110558[];
 extern u8 D_80110458[];
 extern u8 D_80103370[];
@@ -43,10 +43,10 @@ void initializeVideoModeAndHalt(void *arg0) {
     s32 sp18;
 
     sp1C = 0;
-    gVideoInitComplete = 0;
+    videoInitComplete = 0;
     osRecvMesg(D_80110558, &sp1C, 1);
     sp18 = func_800B6A90(0x80401);
-    gVideoInitComplete = 1;
+    videoInitComplete = 1;
     initializeVideoModeTables();
     func_800B6A90(sp18);
     while (1) {

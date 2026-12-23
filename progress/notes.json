@@ -1645,7 +1645,7 @@
   "score_after": 22
  },
  {
-  "function": "func_8006DD1C",
+  "function": "findHighestSettledGarbageRow",
   "text": "Profile probe: this saved C scores 761 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1056 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795731743.159755,
@@ -6266,7 +6266,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:d7586be3a1523a7d4af66c9999a125481460df575df8e79139515a3850638dca"
  },
  {
-  "function": "func_8006D2E4",
+  "function": "calculatePieceCenterOffset",
   "text": "MATCHED byte-identically (18 insns):\ntypedef struct { s16 a, b; } H4;\nvoid *func_8006D2E4(void *arg0, void *arg1) {\n    H4 tmp;\n    tmp.a = *(s16 *)((s8 *)arg1 + 4) * 0xA;\n    tmp.b = *(s16 *)((s8 *)arg1 + 4) * 0x14;\n    *(H4 *)arg0 = tmp;\n    return arg0;\n}\nSame pattern as matched func_8005FE68. IDO strength-reduces *10 to ((x<<2)+x)<<1 and *20 to ((x<<2)+x)<<2. The H4 struct temp gives `lw $at,($t0)` + `swl/swr` packed store; the m2c UNALIGNED draft never produced that. Note the duplicated `lh 0x4($a1)`: write the source expression twice, do not hoist into a local.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795825857.325863,
@@ -6534,7 +6534,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:3b7e958b487949a149588128424986cc6e96a0306a088f71ebf7ce56c66456e0"
  },
  {
-  "function": "hasGarbageRowSettled",
+  "function": "isGarbageRowSettled",
   "text": "Matched: signature `s32 func_8006DD64(s32 arg0)`, loop counter must be signed `s32` (target uses `slti`, not `sltiu`), and it is zeroed AFTER computing the address (`var_a1 = ...; var_a2 = 0;`). The final match came from writing the pointer expression as `4 + D_8011FBD0 + arg0 * 0xA * 4` \u2014 reordering the addition operands flipped IDO's temporary-to-register assignment ($t7 for the multiply chain, $t6 for the D_8011FBD0 pointer, $t8 for the final offset). Adding a named `base` local made it far worse (277); a named offset local also worse (352). D_8011FBD0 is `u8 *`; the loop reads `(*var_a1)[1] != 7` over 10 pointers at 4-byte stride.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795832058.251015,

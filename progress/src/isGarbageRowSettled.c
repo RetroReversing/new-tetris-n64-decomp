@@ -3,7 +3,7 @@ extern u8 *boardColumnCellPointers;
 /**
  * Checks the ten cells in a board column and returns one if any cell is no longer moving.
  */
-s32 hasGarbageRowSettled(s32 columnIndex) {
+s32 isGarbageRowSettled(s32 columnIndex) {
     register u8 **cellPointer;
     register s32 rowIndex;
 

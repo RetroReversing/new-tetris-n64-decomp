@@ -18,7 +18,7 @@ u64 D_800DA740;
 extern s32 D_800DA748;
 extern ExcVec D_80000000;
 extern s32 gVideoModeSelection;
-extern s32 D_8000030C;
+extern s32 selectedVideoModeId;
 extern s32 D_8000031C;
 
 /**
@@ -51,7 +51,7 @@ void initializeN64Hardware(void) {
         D_800DA740 = memoryConfig;
     }
     D_800DA740 = D_800DA740 * 3 / 4;
-    if (D_8000030C == 0) {
+    if (selectedVideoModeId == 0) {
         bzero(&D_8000031C, 0x40);
     }
     if (gVideoModeSelection == 0) {

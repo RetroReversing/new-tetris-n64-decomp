@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798003768.774019,
- "revision": 14388,
+ "saved_at": 1798003776.482339,
+ "revision": 14391,
  "title": "NEW TETRIS",
  "platform": "n64",
  "game": {
@@ -4110,36 +4110,6 @@
     "-Xcpluscomm",
     "-Wab,-r4300_mul"
    ]
-  },
-  "546208:2148266784": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O1",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "writeSerialInterfaceWord",
-   "vram": 2148266784
-  },
-  "159632:2147880208": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O1",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "setVideoModeParameters",
-   "vram": 2147880208
   }
  },
  "instructions": "",
@@ -4643,8 +4613,7 @@
   "local_source_12884903459": "common_local_source_12884903459.h",
   "local_source_12884903461": "common_local_source_12884903461.h",
   "local_source_12884903467": "common_local_source_12884903467.h",
-  "local_source_12884903468": "common_local_source_12884903468.h",
-  "main": "common_main.h"
+  "local_source_12884903468": "common_local_source_12884903468.h"
  },
  "functions": {
   "initializeControllerQueues": {
@@ -5413,7 +5382,7 @@
   "reportAssertionFailure": {
    "vram": 2147788192,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "updateControllerInputState": {
    "vram": 2147788272,
@@ -6350,14 +6319,12 @@
   "func_8006110C": {
    "vram": 2147881228,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8006110C.c"
+   "readable": false
   },
   "func_80061124": {
    "vram": 2147881252,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80061124.c"
+   "readable": false
   },
   "clearWonderImageBuffers": {
    "vram": 2147881268,
@@ -6367,7 +6334,7 @@
   "initializeVideoModeTables": {
    "vram": 2147881368,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "cacheSelectedVideoMode": {
    "vram": 2147881440,
@@ -7389,11 +7356,10 @@
    "readable": false,
    "build": "src/main/func_8006D2C0.c"
   },
-  "func_8006D2E4": {
+  "calculatePieceCenterOffset": {
    "vram": 2147930852,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false,
-   "build": "src/main/func_8006D2E4.c"
+   "readable": true
   },
   "func_8006D32C": {
    "vram": 2147930924,
@@ -7488,12 +7454,12 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
   },
-  "func_8006DD1C": {
+  "findHighestSettledGarbageRow": {
    "vram": 2147933468,
    "matched_by": "autopilot",
    "readable": false
   },
-  "hasGarbageRowSettled": {
+  "isGarbageRowSettled": {
    "vram": 2147933540,
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
@@ -12085,7 +12051,7 @@
   "refreshBoardPieceAudio": "local_source_12884902427",
   "func_8006D998": "local_source_12884902428",
   "updateQueueEntry": "local_source_12884902432",
-  "func_8006DD1C": "local_source_12884902437",
+  "findHighestSettledGarbageRow": "local_source_12884902437",
   "func_8006E86C": "local_source_12884902451",
   "initializeBoardPieceCell": "local_source_12884902454",
   "initializeScrollerEntryPayload": "local_source_12884902455",
@@ -15588,7 +15554,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006D2E4",
+   "name": "calculatePieceCenterOffset",
    "vram": 2147930852,
    "size": 72,
    "status": "open"
@@ -15702,13 +15668,13 @@
    "status": "open"
   },
   {
-   "name": "func_8006DD1C",
+   "name": "findHighestSettledGarbageRow",
    "vram": 2147933468,
    "size": 72,
    "status": "open"
   },
   {
-   "name": "hasGarbageRowSettled",
+   "name": "isGarbageRowSettled",
    "vram": 2147933540,
    "size": 108,
    "status": "open"
@@ -24458,6 +24424,12 @@
    "kind": "func"
   },
   {
+   "name": "calculatePieceCenterOffset",
+   "address": 2147930852,
+   "size": 72,
+   "kind": "func"
+  },
+  {
    "name": "getPieceCenterOffset",
    "address": 2147930948,
    "size": 120,
@@ -24548,7 +24520,13 @@
    "kind": "func"
   },
   {
-   "name": "hasGarbageRowSettled",
+   "name": "findHighestSettledGarbageRow",
+   "address": 2147933468,
+   "size": 72,
+   "kind": "func"
+  },
+  {
+   "name": "isGarbageRowSettled",
    "address": 2147933540,
    "size": 108,
    "kind": "func"
@@ -30068,6 +30046,11 @@
    "source": "match"
   },
   {
+   "address": 2147484428,
+   "type": "s32",
+   "source": "match"
+  },
+  {
    "address": 2148283360,
    "type": "u8[]",
    "source": "match"
@@ -30334,7 +30317,7 @@
   },
   {
    "address": 2148335156,
-   "type": "s8",
+   "type": "u8",
    "source": "match"
   },
   {

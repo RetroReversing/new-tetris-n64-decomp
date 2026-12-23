@@ -3,7 +3,7 @@ extern s32 findTopmostPieceRow(s32);
 extern void initializePieceSpinVelocity(void *, s32, s32, s32, s32);
 extern void reportGameError(u8 *, void *);
 extern s32 findFirstSettledGarbageRow(void);
-extern s32 func_8006DD1C(void);
+extern s32 findHighestSettledGarbageRow(void);
 
 /**
  * Selects the left and right players participating in a key-spin pulse, initializes their pulse state,
@@ -48,13 +48,13 @@ void initializeKeySpinVelocity(u8 *keySpin) {
     initializePieceSpinVelocity(keySpin + 0x59, leftPulseEnabled, leftPulsePlayer, rightPulseEnabled, rightPulsePlayer);
     if (leftPulseEnabled != 0 && rightPulseEnabled != 0) {
         keySpin[0x66] = findFirstSettledGarbageRow();
-        keySpin[0x67] = func_8006DD1C();
+        keySpin[0x67] = findHighestSettledGarbageRow();
     } else if (leftPulseEnabled != 0) {
         keySpin[0x66] = findFirstSettledGarbageRow();
         keySpin[0x67] = leftPulsePlayer;
     } else {
         keySpin[0x66] = rightPulsePlayer;
-        keySpin[0x67] = func_8006DD1C();
+        keySpin[0x67] = findHighestSettledGarbageRow();
     }
     keySpin[0] = 6;
     keySpin[1] = 0;

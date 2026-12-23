@@ -22,7 +22,7 @@ extern void sendSynchronousRequest(void *, u32, u32);
 extern void writeEepromBlockSynchronously(void *, u32, u32);
 extern u64 osGetTime(void);
 extern s32 gVideoModeSelection;
-extern s32 D_8000030C;
+extern s32 selectedVideoModeId;
 extern s8 gWonderViewerAssets;
 extern s8 D_800D4914;
 extern s8 D_800D4CD8;
@@ -79,7 +79,7 @@ void initializeOrRestoreSaveRecord(u8 mode) {
                     save->unk18E4 = 0x5B68;
                     save->unk18E8 = 0x7000;
                     save->unk18EC = 0;
-                    save->unk18F4 = (u64)(osGetTime() + gVideoModeSelection + D_8000030C + save->checksum) * 64LL / 3LL;
+                    save->unk18F4 = (u64)(osGetTime() + gVideoModeSelection + selectedVideoModeId + save->checksum) * 64LL / 3LL;
                     initializePlayerNameEntries(D_8011FCF0);
                     save->checksum = computeSaveRecordChecksum(save, 0x18FC);
                     writeEepromBlockSynchronously(save, 0x08000000, 0x1900);
