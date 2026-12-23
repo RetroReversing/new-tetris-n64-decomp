@@ -34,7 +34,11 @@ extern s32 D_800E1F64;
 extern u8 D_800E1F6E;
 extern char gDisplayListHead[];
 
-void func_80044748(void) {
+/**
+ * Updates the Hall of Fame timer and advances text and scene transitions as their timing thresholds
+ * are reached. It also reports remaining Wonder assets and draws the status and page labels.
+ */
+void updateHallOfFamePageDisplay(void) {
     register u8 *temp_s0;
     register s32 var_s1;
     register u16 var_s2;

@@ -1,4 +1,4 @@
-s32 func_8003E68C();
+s32 findAiMoveForPattern();
 u8 countConnectedBoardCells();
 s32 countMatchingPiecePatterns();
 s32 getPieceBounds();
@@ -106,7 +106,7 @@ s32 scoreAiPlacement(AiPiece *arg0, u8 arg1, u8 *arg2, u8 arg3, u8 arg4)
           {
             for (var_s2 = 0; var_s2 < 5; var_s2++)
             {
-              if ((countMatchingPiecePatterns(sp40, 0, sp57, var_s2) != 0) && (func_8003E68C(temp_s4, 0, sp58, sp57, &sp52, (s32) arg4) != 0))
+              if ((countMatchingPiecePatterns(sp40, 0, sp57, var_s2) != 0) && (findAiMoveForPattern(temp_s4, 0, sp58, sp57, &sp52, (s32) arg4) != 0))
               {
                 sp52 += 0x14;
               }
@@ -116,7 +116,7 @@ s32 scoreAiPlacement(AiPiece *arg0, u8 arg1, u8 *arg2, u8 arg3, u8 arg4)
           for (var_s2 = 0; var_s2 < 0x13; var_s2++)
           {
             sp55 = countMatchingPiecePatterns(sp40, 1, sp57, var_s2);
-            if ((sp55 != 0) && (func_8003E68C(temp_s4, 1, sp58, sp57, &sp52, (s32) arg4) != 0))
+            if ((sp55 != 0) && (findAiMoveForPattern(temp_s4, 1, sp58, sp57, &sp52, (s32) arg4) != 0))
             {
               sp52 += sp55 * 0xA;
             }

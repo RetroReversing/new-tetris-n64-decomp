@@ -1,4 +1,4 @@
-extern u8 D_800C55B0[];
+extern u8 gAiPiecePatternMasks[];
 extern u8 D_800C55B8[];
 extern u8 D_800C55CC[];
 extern u8 D_800C55CD[];
@@ -14,7 +14,7 @@ s32 countMatchingPiecePatterns(s8 (*arg0)[4], u8 usePatternTable, u8 pieceMask, 
     var_t4 = 0;
 
     if (usePatternTable == 0) {
-        if (D_800C55B0[pieceIndex] == pieceMask) {
+        if (gAiPiecePatternMasks[pieceIndex] == pieceMask) {
             var_t2 = 0;
             while (var_t2 < 4) {
                 var_t1 = 0;

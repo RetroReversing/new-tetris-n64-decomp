@@ -10025,7 +10025,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
  },
  {
-  "function": "func_800767C0",
+  "function": "updateDisplayListAnimation",
   "text": "Low progress after 31 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 47; 90 differing rows (88 register, 2 operand; advisory).\nTarget: mfhi $t8\nCandidate: mfhi $t0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = nop\n  = break 6\nr T: mfhi $t8 | C: mfhi $t0\nr T: sb $t8, 0x79($t4) | C: sb $t0, 0x79($t4)\nr T: lw $t0, 0x30($sp) | C: lw $t8, 0x30($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nRegister-allocation-only residual (88 rows, all $t8<->$t0 swap; score 440) on revision 853a668e467133ae3d4b (and c262ff4a0dbc90312dd3). Everything else is byte-identical; frame 48/48. Tried and FAILED (worse 460 or identical 440): arithmetic_operand_order (swap m94+m90 operands in either of the two float blocks -> score 460), source constants variant (460), argument_weight_scope (440), loop_weight_scope / allocation_schedule_bridge / loop_goto_form (25/18/18 trials, no improvement), later_local_reuse/mapped_register_lifetime/value_lifetime (no untried applicable). search_flags: project flags uniquely best (440); other flags 11105+. Compiler correct (ido-5.3 -O1). Declaration_order family has 12 untried targets (struct field declaration swaps) - UNTESTED. Hint from search brief: 'later_local_reuse', 'allocation/address staging and existing-load qualification'. First differing instruction: mfhi $t8 (target) vs mfhi $t0 (candidate) at the m79 modulo. Next step: try declaration_order family targets (next) via try_local_repairs/compile_family; if exhausted, test introducing explicit local temporaries for the modulo result / pointer reload to influence IDO allocation.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795981440.562722,
@@ -10034,7 +10034,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:cf72d641cb93ccaf648dca9786ae1d7abaada2354ef1cb67103ef8d16e657aca"
  },
  {
-  "function": "func_8003E68C",
+  "function": "findAiMoveForPattern",
   "text": "Large recursive function (470 target instructions); machine draft semantics plausible but far from matching. Best own-profile score 30090 on revision f0264fd9dac80b5aab63 (u8 sp[1]). Target frame 0x68, saved regs s0-s6 at 0x20..0x38 and ra at 0x3C; candidate has same frame but saved regs at 0x00..0x1C: target has ~0x20 more bytes of scalar spills below the saved-register block. sp[256] gives frame 0x168 (30446); sp[0x5C] also 30446. mips2 diagnostic 27797 (better than mips1 30090) but far from exact. Local repairs tried (worse/equal): statement_slide, pointer_byte_step, parameter_read_scope, explicit_loop_backedge, inferred_record_layout, call_arity. Warnings: D_800E1F30 declared s32 but used as pointer.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795981553.722709,
@@ -10123,7 +10123,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:517e5cdc3611602df5b5a213ceba0268291d55dd4f531180fd68964710a05534"
  },
  {
-  "function": "func_80044748",
+  "function": "updateHallOfFamePageDisplay",
   "text": "Low progress after 28 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 375; 3 differing rows (3 register; advisory).\nTarget: addu $s7, $s6, $t5\nCandidate: addu $s7, $t5, $s6\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lhu $s6, 0x80($s0)\n  = sll $t5, $t3, 2\nr T: addu $s7, $s6, $t5 | C: addu $s7, $t5, $s6\n  = andi $t4, $s7, 0xffff\n  = lui $a1, %hi(D_800DB4D0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match at score 15 (revision a152938a88da2dff5be1). Only 3 register-order diffs remain: target `addu $s7,$s6,$t5` (ours reversed), and twice `addu $s1,$s1,$s6` (ours `$s6,$s1`). Frame/stack and all other code match. Verified: func_8007EFB0 takes f32 (call 10.0f); var_s2 declared before var_s3 (var_s2->$s2); if-branch assigns var_s2=float field, var_s3=(u16)(var_s2+0xBE); locals order `u8 sp58[0xC]; s8 sp57;`; var_s1=0x82 preloaded before sprintf(D_800DB4D0) and passed as arg 3, then `var_s1=(temp_s6+var_s1)&0xFFFF`. Tried and FAILED: swapping both addition operand orders (both source orders compile identically), shifting vs multiplying, temp_s6 as s32, temp_s7 as u16, s32/u32 casts of temp_s6. try_local_repairs families store_run_order/statement_slide/explicit_loop_backedge all worse or equal. Next step: investigate IDO RTL operand-order drivers for these three adds (compiler_passes rtl/greg), or try staging operands through a different temporary/local.\n\nScore 15/482 insns, 3 diffs only, all reversed add operands: target `addu $s7,$s6,$t5` vs ours `addu $s7,$t5,$s6`; target `addu $s1,$s1,$s6` twice vs ours `addu $s1,$s6,$s1`. Frame/slots/code otherwise byte-identical. Verified fixes kept: func_8007EFB0(f32) + 10.0f; register declaration order var_s2 before var_s3; if-branch `var_s2 = float field; var_s3 = (u16)(var_s2+0xBE)`; locals `u8 sp58[0xC]; s8 sp57;`; `var_s1 = 0x82;` before sprintf(D_800DB4D0), passed as arg3, then `var_s1 = (temp_s6+var_s1)&0xFFFF` twice. Failed (score unchanged 15 or worse): swapping both addition operand orders (IDO canonicalizes both to same output), `<<2` instead of `*4`, temp_s6 as s32, temp_s7 as u16, s32/u32/s16 casts, `(x+0)`, `*1`, split through temp_v0, `&0xFFFFU`, statement reorder, all three try_local_repairs families, all IDO flags (search_flags), other installed compilers (ido-7.1 far worse; others unavailable). compiler_passes is GCC-only. Next step: find the IDO 5.3 RTL/liveness driver that puts the saved-register operand first in these three adds (target sites 1-based: 376, 400, 446).\nexpression-order, casts, type changes, temporary staging, local repairs, flag search, alternate compilers\nno improvement; verified score stays 15 with the same 3 reversed-add rows",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795984458.501397,
@@ -17925,7 +17925,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:517e5cdc3611602df5b5a213ceba0268291d55dd4f531180fd68964710a05534"
  },
  {
-  "function": "func_8003E68C",
+  "function": "findAiMoveForPattern",
   "text": "Releasing without a match. Reason it cannot get closer this session: the 429-instruction control flow is not rebuilt. The current draft has undefined symbols (D_800C55B0, D_800E1F30), and every compile so far scores on a body that is mostly missing. The stub compile I ran (41207) was worse, and the saved_best (1bc36f89e445, historical 27163, not reverified) is restored. Target frame is 0x68 with ra at 0x3c, a0-a3 spilled at 0x68-0x74, and s0-s6 at 0x20-0x38. Next step: rebuild the sp[] fill loop first (4 iterations, stride 0xA28 on D_8011FB80, byte store at sp+0x58 with 1<<x) and the two scan loops over D_800C55B0 (5 and 0x13 entries), then the recursive call sites, then compare the frame size.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797328609.868058,
@@ -19571,7 +19571,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:c2afcc57f7a493c4709c25306186c80084785d1a72baf27a6c15a4441ebd3df8"
  },
  {
-  "function": "func_8003E68C",
+  "function": "findAiMoveForPattern",
   "text": "Not matched. Current saved best scores 27163 (36.6%) and the diff is structural: the target frame is 0x68 (ours 0x70), and the code is mostly a different control flow (target has ~46 `move $s0,$zero` loop resets where ours reloads sp locals). The draft references D_800C55B0 and D_800E1F30 and has pointer/integer warnings at its D_800E1F30 arithmetic (cfe warning 712), so the C has not been verified block by block. Reason it cannot get closer this session: the 429-instruction recursive body needs rebuilding from the assembly one loop at a time, which this run did not do. Next step: fix the D_800E1F30 pointer/integer cast, then rebuild the 4-iteration sp[] init loop from get_assembly(focus=\"mismatch\") and compile that block alone before adding the rest.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797340498.861071,
@@ -20474,7 +20474,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:012394bfd632ed1fbef1f6f7f01cace2497ff398cc51598567553bec06ba5caa"
  },
  {
-  "function": "func_8003E68C",
+  "function": "findAiMoveForPattern",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile run this session. Saved best is historical (~26528, ~37%). Target frame 0x68 vs ours 0x70; the control flow (~46 `move $s0,$zero` loop resets where ours reloads stack locals) is not rebuilt. The current draft references undefined D_800C55B0 and D_800E1F30 and needs those declared (types from the brief) before it can compile cleanly. Next step: declare D_800C55B0 as a u8 array and D_800E1F30 as a struct/array base, then rewrite the nested loops as do-while forms that match the target block order, starting from the 4-iteration sp[] init loop at the top.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797386368.713709,
@@ -20482,7 +20482,7 @@
   "score_after": 26528
  },
  {
-  "function": "func_8003E68C",
+  "function": "findAiMoveForPattern",
   "text": "[Released without compiling it once; notes not checked by a compile.] Local repairs (6 variants: commute, scalar reuse, loop rewrite, record layout, integer lifetimes, signedness) all retained 26528; no improvement. 407 mismatched rows is structural: target frame 0x68 vs ours 0x70, and target saves $ra at 0x3c($sp) vs ours 0x24. Draft also needs D_800C55B0 and D_800E1F30 declared (D_800C55B0 as u8 array, D_800E1F30 as an s32-like base for 3-byte records). Next step: rewrite from the target assembly rather than tuning this draft, starting with the frame layout (locals sp44/sp54-57 and the 4x4 byte table at sp+0x44 / sp+0x58).",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797386427.43883,
@@ -20856,7 +20856,7 @@
   "score_after": 39523
  },
  {
-  "function": "func_8003E68C",
+  "function": "findAiMoveForPattern",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unexamined. The saved draft is structurally wrong: target frame is 0x68 with $ra saved at 0x3c($sp), ours is 0x70 with $ra at 0x24. Its control flow (about 46 `move $s0,$zero` loop resets) is not rebuilt. The draft also references undeclared D_800C55B0 (u8 array) and D_800E1F30. Next step: declare those globals from the brief, fix the frame layout first, then rebuild the loops from the assembly.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797387387.763703,
@@ -24583,7 +24583,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0b39e779accf9c40304e100b4617f054145f1ffbc31ed619cf63e239c0e9f790"
  },
  {
-  "function": "func_8003E68C",
+  "function": "findAiMoveForPattern",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; I did not compile the saved draft. Saved best 26528 is structural: target frame 0x68 with $ra at 0x3c($sp), draft frame 0x70 with $ra at 0x24, so the local layout and control flow need a rebuild, not tuning. Draft also references undeclared D_800C55B0 (declare as extern u8 array) and D_800E1F30 (declare as extern s32 or u8 table).\nNext step: declare D_800C55B0 and D_800E1F30 first, compile once to get a real score, then rewrite the outer loop with explicit 0..3 and 0..4 bounds for the 4x4 block loops instead of the m2c goto web.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797417294.696379,
@@ -25307,7 +25307,7 @@
   "score_after": 955
  },
  {
-  "function": "func_8003E68C",
+  "function": "findAiMoveForPattern",
   "text": "Releasing for a structural rewrite: the draft's control flow is wrong (target frame 0x68 with $ra at 0x3c, about 46 `move $s0,$zero` loop resets; draft gives frame 0x70, $ra at 0x24). Declaration fixes gave 26988, worse than saved best 26528 (rev 1c328b561e80b7faa3c7). Fixing the call-argument mismatch (arg0 vs sp56 in the recursive calls) and the loop bounds is a rewrite, not a local repair, so this needs a fresh pass from the assembly.\nfixed extern declarations for D_800C55B0 (u8[]) and D_800E1F30 (s32 *)\n26988 (worse than saved best 26528); control flow still differs",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797418391.7111292,
@@ -25956,7 +25956,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:543e393ccf700fc75d01ef14bf25a3edc4bbc87f7e45f9b2c26eae44aabc3fda"
  },
  {
-  "function": "func_8003E68C",
+  "function": "findAiMoveForPattern",
   "text": "Releasing now, not matched. Reason it can't get closer this session: the saved best (26528) has the wrong control flow, and the only compile I ran was my own truncated stub (score 41277, 59 of 429 insns). That stub was a mistake and is not a candidate, so the 'no better' count is from the stub. Getting closer needs a full rebuild of the 470-instruction control flow from the target assembly: the 4x4 block loops at .L8003E6E4, the 7-iteration outer loop, and the recursive calls to func_8003E68C. That is a multi-pass job, so I'm handing it on. Target frame is 0x68 with $ra at 0x3c($sp), with about 51 `move $s0,$zero` loop resets and 16 `bnez $t3` branches. Start from the saved best, not the stub.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797419377.80065,
@@ -32879,7 +32879,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eb7e726528cced1e56be9ef087a00f3e8ba5b0e80668c1fe7090426fcd860878"
  },
  {
-  "function": "func_8003E68C",
+  "function": "findAiMoveForPattern",
   "text": "No match this session. Two stub bodies were compiled (13 insns, score 42415; 58 insns, score 40782). Both are stubs and worse than the saved best (26528), so do not keep them. The saved best is still the starting point. Getting closer needs the full 429-insn control flow rebuilt from the target assembly: the 4x4 block loops, the 7-iteration outer loop, and the recursive self-calls to func_8003E68C.\ntwo stub bodies (13 insns, 42415; 58 insns, 40782), both worse than saved best\nno improvement; restore saved best before continuing",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797700970.3760571,
@@ -35245,7 +35245,7 @@
   "score_after": 925
  },
  {
-  "function": "func_8003E68C",
+  "function": "findAiMoveForPattern",
   "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-5-5-3: claimed and released without compiling. Saved best (26528) is the m2c-derived goto web; the handoff notes say the target needs a full rebuild from assembly (4x4 block loops, 7-iteration outer loop, recursive self-calls), which this session did not get to. Next step: declare D_800C55B0 and D_800E1F30 as extern arrays/s32 first, compile once to get a real score, then rewrite the outer loop with explicit 0..3 and 0..4 bounds for the 4x4 block loops instead of the goto web.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797708234.374174,
@@ -35467,7 +35467,7 @@
   "score_after": 15242
  },
  {
-  "function": "func_8003E68C",
+  "function": "findAiMoveForPattern",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; the saved draft has undefined symbols (D_800C55B0 and D_800E1F30 need extern declarations) and a goto-heavy control flow that does not match the recursive structure. Next step: declare D_800C55B0 as extern char[] and D_800E1F30 as extern s32 in the context, compile once to get a real score, then rebuild the 4x4 block loops and the 7-iteration outer loop from the assembly rather than tuning the m2c goto web.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797708803.283747,
@@ -39225,7 +39225,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0b39e779accf9c40304e100b4617f054145f1ffbc31ed619cf63e239c0e9f790"
  },
  {
-  "function": "func_8003E68C",
+  "function": "findAiMoveForPattern",
   "text": "Not matched. I compiled a stub once (score 41497, worse than saved 26528; it emits 28 of 429 target instructions), so it's no evidence about the real body. Saved best 26528 stays. The target has a 0x68 frame with args at 0x68..0x74 and a 4x4 loop nest over a 0xA28-stride table at D_8011FB80. Next step: write the full body from the target assembly with the 4x4 loops as explicit 0..3 / 0..4 bounds, add the externs (D_800C55B0 extern char[], D_800E1F30 extern s32), and compile the whole body once before judging registers. Note the recursive self-call and the sp[] byte array at sp+0x44..0x58.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797771545.043705,
@@ -40483,7 +40483,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0b39e779accf9c40304e100b4617f054145f1ffbc31ed619cf63e239c0e9f790"
  },
  {
-  "function": "func_8003E68C",
+  "function": "findAiMoveForPattern",
   "text": "Cannot get closer this session: the saved draft is m2c output with a 0x68 frame and goto-based 4x4 loop nest, and my one test stub emitted 22 of 429 target instructions (score 41421, worse than saved 26528). A full rewrite of the control flow is needed before any register tuning is meaningful. Saved_best f5ffce870e19422b85ec restored (historical 26528, not reverified). Next step: write the full body from get_assembly: frame 0x68 with args at 0x68..0x74 and $ra at 0x3c; first loop is 4 iterations storing (1 << D_8011FB80[i*0xA28+0x78]) into sp+i+0x58; then the 7-pass loop over D_800C55B0 scans (5 and 0x13 bounds). Get the frame and stack slots right before tuning registers.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797777096.243222,
@@ -40787,7 +40787,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:5096a3b28223f454b423cec176d395f900261d75863e7c05d738cb2ab0bb4987"
  },
  {
-  "function": "func_8003E68C",
+  "function": "findAiMoveForPattern",
   "text": "Cannot get closer in this session. Compiled saved best (rev f5ffce870e19422b85ec): score 26528 (38.1%), 429 target vs 429 ours instructions, but 407 differing rows: frame and save slots differ (ra at 0x24 vs target 0x3c), and the goto-based 4x4 loop nest from m2c does not match the target's loop structure. A clean rewrite is needed before register tuning means anything. Not matched. Next step: declare D_800C55B0 (char array) and D_800E1F30 (cell-pointer) first, then rewrite the outer 7-iteration loop and the two 4x4 block loops as plain for-loops and compare the frame again.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797778031.632009,
@@ -42675,7 +42675,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
  },
  {
-  "function": "func_8003E68C",
+  "function": "findAiMoveForPattern",
   "text": "Not matched. Saved best 26528 (rev f5ffce870e19422b85ec) is structural: target frame 0x68 with ra at 0x3c($sp), ours 0x40 with ra at 0x24. The m2c goto-based 4x4 loop nest does not match the target loop structure, so a clean rewrite is needed before register tuning helps. Compiled a stub this session (score 41042, worse; not kept). Declarations for D_800C55B0 and D_800E1F30 are in the saved candidate. Next step: start from saved_best, rewrite the outer loop with explicit 0..3 and 0..4 bounds, and compile once to check the frame size before touching registers.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797881270.154991,
@@ -44570,7 +44570,7 @@
   "score_after": 750
  },
  {
-  "function": "func_8003E68C",
+  "function": "findAiMoveForPattern",
   "text": "Not matched. Recursive 7x5 board search; target is 429 insns, frame 0x68, $ra at 0x3c($sp), s0..s6 saved at 0x20..0x38, args a0..a3 spilled to 0x68..0x74. Saved m2c goto-web draft (26528) has the wrong frame and loop shape. A small prefix stub (arg2 check + 4-iteration sp+0x58 loop) scored 41107, so the prefix alone is far from the frame. Next step: rewrite as structured loops with locals declared so the frame reaches 0x68, starting from the saved draft's D_800C55B0/D_800E1F30 declarations, then tune registers.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797893317.905248,
@@ -44932,7 +44932,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:63844d2d5ceb556d7eae709f349752d2a7fb4644749ca87cc7851a124519eebc"
  },
  {
-  "function": "func_8003E68C",
+  "function": "findAiMoveForPattern",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not compiled this session. Saved best is rev f5ffce870e19422b85ec (score 26528, m2c goto-web draft). Known problems: frame should be 0x68 with $ra at 0x3c($sp), s0..s6 at 0x20..0x38, args spilled to 0x68..0x74; the draft's sp[1]/sp57..sp54 layout does not match. Also, D_800E1F30 is used as a pointer in the draft but declared as s32 in the header, which gives a compile warning; declare it as a pointer first.\nNext step: rewrite the draft as structured loops (explicit 0..3 and 0..4 bounds for the 4x4 block loops, no goto web), compile once for a real score, then fix the frame before register rows.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797894665.969481,
@@ -47457,7 +47457,7 @@
   "score_after": 32520
  },
  {
-  "function": "func_8003E68C",
+  "function": "findAiMoveForPattern",
   "text": "Not matched. Saved best f5ffce870e19422b85ec (score 26528, m2c goto-web draft). A one-line change (D_800C55B0 extern to u8) gave no change. A structured for-loop rewrite compiled once to 40067 and emitted only 175 of 429 target instructions, so it was discarded. Target frame is 0x68 with $ra at 0x3c and s0..s6 spilled at 0x20..0x38. The draft's stack layout (u8 sp[1], 0x44/0x58 offsets) is wrong. Next step: fix the frame layout first (4x4 byte block at sp+0x44, row/col temps at sp+0x58), compile the saved draft once, then rebuild the loops from the assembly.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797901220.63065,
@@ -47623,7 +47623,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:202bfb09c5425fbd5f6e971db129e2ec7e779dd2572b036445d257dc533ab8cc"
  },
  {
-  "function": "func_8003E68C",
+  "function": "findAiMoveForPattern",
   "text": "Not matched. Structured rewrite (explicit for-loop bounds, do-while for the sp57 decrement) compiled once: 35060, worse than saved best 26528. Target frame is 0x68 with $ra at 0x3c($sp) and s0-s6 plus a3 saved at 0x20..0x74; my locals gave a 0x1c $ra and no callee saves, so the frame/local layout is the blocker, not the loop bodies. Next step: restart from saved best rev f5ffce870e19422b85ec and declare the locals so the frame reaches 0x68 with $ra at 0x3c, before touching loop structure. Fixing the frame needs several compiles, so this was left for a later pass.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797909879.419109,
@@ -47867,7 +47867,7 @@
   "score_after": 32520
  },
  {
-  "function": "func_8003E68C",
+  "function": "findAiMoveForPattern",
   "text": "Not matched. Saved best is still 26528 (m2c draft, rev f5ffce870e19422b85ec). My structured rewrites reached 33439-33444 (441 vs 429 insns), with the loop shape close. Open problems: (1) frame is 0x70-0x78 instead of 0x68; target arg homes sit at caller area sp+0x68..0x74, s0..s6 saved at 0x20..0x38, ra at 0x3c. (2) The compiler spills the loop counters i/j to the stack (lw from 0x44($sp)). Target keeps them in $s0/$s2/$s4, which suggests the grid/row locals are fewer and smaller than in my draft. (3) The m2c `sp+0x44` grid and `sp+0x58` row offsets overlap with the sp54..57 locals; re-derive them from the assembly before editing.\nStructured for/while rewrite with u8 sp[0x14] grid and sp54..57 locals, plus removing unused row/col/mask locals (compile_patch, 3 compiles total).\nScore 33439-33444 (22%), 441 vs 429 insns. Loop shape close; frame 0x70-0x78 instead of 0x68; loop counters spill to stack instead of s0/s2/s4.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797910869.32713,
@@ -48095,7 +48095,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:543e393ccf700fc75d01ef14bf25a3edc4bbc87f7e45f9b2c26eae44aabc3fda"
  },
  {
-  "function": "func_8003E68C",
+  "function": "findAiMoveForPattern",
   "text": "Not matched. Rewrote as structured loops (sp44[16], sp58[4], 4x4 sp68 array, do/while search): score 34587, worse than saved best 26528 (m2c goto-web). Target frame is 0x68 with $ra at 0x3c($sp) and saves s0-s6 plus a3 at 0x74; my rewrite had a 0x78 frame and missed the s2-s6 saves, so the body's register-held loop state was not captured. Next step: start from the saved best (get_candidate base=saved_best), fix the frame to 0x68 first by matching the saved-register set (s0..s6) and the arg spill slots (a0 at 0x68, a1 at 0x6c, a2 at 0x70, a3 at 0x74), then restructure the loops.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797912613.8753269,
@@ -48286,7 +48286,7 @@
   "score_after": 5263
  },
  {
-  "function": "func_8003E68C",
+  "function": "findAiMoveForPattern",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; reviewed the target only. Target is 470 insns with frame 0x68, ra at 0x3C(sp), args spilled at 0x68..0x74, and s0..s6 saved. The saved draft (f5ffce870e19422b85ec, score 26528) is an m2c goto web and is not a usable structure. Target loop shape: outer `for i<7` (s2), with inner loops over 5 and 0x13 entries (D_800C55B0 lookup), then a 4x4 block loop that writes sp+0x44 cells from D_800E1F30 entries, and a recursive call to func_8003E68C. Next step: write the loops as plain for-loops with the 4x4 nested loops first, compile once to get a real score, then fix the frame size before any register work.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797927725.154176,

@@ -19,7 +19,7 @@ void startLogoFadeIn(f32);
 void startLogoFadeOut(f32);
 void initializeLogoFadeIn(f32);
 void initializeLogoFadeOut(f32);
-s32 func_80044748();
+s32 updateHallOfFamePageDisplay();
 s32 updateHallOfFameScreen();
 s32 updateHallOfFameMenu();
 s32 drawHallOfFameMenu();
@@ -47,7 +47,7 @@ void updateHallOfFameFlow(void) {
     if (menuState != NULL) {
         switch (M2C_FIELD(menuState, u8 *, 0)) {
         case 2:
-            func_80044748();
+            updateHallOfFamePageDisplay();
             if ((s32) M2C_FIELD(menuState, u16 *, 2) >= 0x5D2) {
                 initializeLogoFadeIn(10.0f);
                 M2C_FIELD(menuState, u8 *, 0) = 3;
@@ -55,7 +55,7 @@ void updateHallOfFameFlow(void) {
             }
             break;
         case 3:
-            func_80044748();
+            updateHallOfFamePageDisplay();
             if (updateFadeEffect() != 0) {
                 initializeLogoFadeOut(45.0f);
                 M2C_FIELD(menuState, u8 *, 0) = 5;
@@ -119,7 +119,7 @@ void updateHallOfFameFlow(void) {
                 updateHallOfFameMenu();
                 return;
             }
-            func_80044748();
+            updateHallOfFamePageDisplay();
             break;
         }
     }
