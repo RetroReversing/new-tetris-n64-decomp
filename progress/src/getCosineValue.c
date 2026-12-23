@@ -1,5 +1,9 @@
-extern char D_8011F270[];
+extern char cosineLookupTable[];
 
-s16 getCosineValue(u16 arg0) {
-    return *(s16 *)(D_8011F270 + (((u16)(arg0 + 0x4000) >> 6) * 2));
+/**
+ * Looks up the cosine value for an angle from the shared trigonometry table, using the quarter-turn
+ * offset and table scaling used by the renderer.
+ */
+s16 getCosineValue(u16 angle) {
+    return *(s16 *)(cosineLookupTable + (((u16)(angle + 0x4000) >> 6) * 2));
 }

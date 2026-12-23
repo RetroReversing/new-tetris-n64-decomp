@@ -14,7 +14,7 @@ extern s32 D_800CFD64;
 extern s32 D_800CFD68;
 extern s32 D_800CFD6C;
 extern void *gDisplayListHead;
-extern void *gPieceTransformBuffer;
+extern void *gPieceTransformMatrix;
 
 /**
  * Initializes the gameplay model and projection matrices, then appends their matrix, render mode, and
@@ -25,7 +25,7 @@ void setupGameplayRenderState(void) {
     register u8 *displayList;
     u8 *sp2C, *sp28, *sp24, *sp20;
 
-    renderState = gPieceTransformBuffer;
+    renderState = gPieceTransformMatrix;
     displayList = gDisplayListHead;
     guMtxIdent(renderState + 0x50);
     guMtxIdent(renderState + 0x10);

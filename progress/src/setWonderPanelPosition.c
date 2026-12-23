@@ -1,13 +1,13 @@
 extern u8 numberOfActivePlayers;
 extern u8 D_8011EF21;
-extern u8 *gPieceTransformBuffer;
+extern u8 *gPieceTransformMatrix;
 /**
  * Sets the Wonder panel's horizontal and vertical coordinates based on the active layout and player
  * index.
  */
 void setWonderPanelPosition(void)
 {
-  register u8 *panel = gPieceTransformBuffer;
+  register u8 *panel = gPieceTransformMatrix;
   switch (numberOfActivePlayers)
   {
     case 1:

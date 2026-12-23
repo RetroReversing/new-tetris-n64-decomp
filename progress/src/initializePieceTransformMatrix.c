@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK guMtxIdent(s32);                            /* extern */
-extern s32 gPieceTransformBuffer;
+extern s32 gPieceTransformMatrix;
 
-void func_8005FAB8(void) {
-    guMtxIdent(gPieceTransformBuffer + 0x10);
+void initializePieceTransformMatrix(void) {
+    guMtxIdent(gPieceTransformMatrix + 0x10);
 }

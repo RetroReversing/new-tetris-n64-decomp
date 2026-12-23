@@ -9,7 +9,7 @@ void transformTrailPoint(u8 *, s16, s16);
 extern u8 D_800D01E0[];
 extern u8 *D_8011EF10;
 extern u8 D_8011EF21;
-extern u8 *gPieceTransformBuffer;
+extern u8 *gPieceTransformMatrix;
 
 /**
  * Builds and draws the trail preview for a piece using its corner coordinates and current rotation. It
@@ -27,7 +27,7 @@ void drawPieceTrailPreview(u8 pieceIndex) {
 
     setActiveTrailPieceCount(0xA00);
     setActiveTrailDimensions(0x500, 0xA00);
-    setTrailSegmentBounds(*(s16 *)(gPieceTransformBuffer + 0xB0), *(s16 *)(gPieceTransformBuffer + 0xB2));
+    setTrailSegmentBounds(*(s16 *)(gPieceTransformMatrix + 0xB0), *(s16 *)(gPieceTransformMatrix + 0xB2));
     updateTrailGeometryState();
     rotation = D_8011EF21;
     *(U4 *)&pieceCorners[0] = *(U4 *)&D_800D01E0[pieceIndex * 0x10 + rotation * 8];

@@ -5,7 +5,7 @@ void setActiveTrailDimensions(s16, s16);
 void setTrailSegmentBounds(s16, s16);
 extern u8 *D_8011EF10;
 extern u8 D_8011EF21;
-extern u8 *gPieceTransformBuffer;
+extern u8 *gPieceTransformMatrix;
 
 /**
  * Initializes trail rendering parameters, builds the multisquare trail, and sets its horizontal
@@ -21,7 +21,7 @@ void setupMultisquareTrail(s32 arg0) {
 
     setActiveTrailPieceCount(0x800);
     setActiveTrailDimensions(0x500, 0xA00);
-    setTrailSegmentBounds(*(s16 *)(gPieceTransformBuffer + 0xB0), *(s16 *)(gPieceTransformBuffer + 0xB2));
+    setTrailSegmentBounds(*(s16 *)(gPieceTransformMatrix + 0xB0), *(s16 *)(gPieceTransformMatrix + 0xB2));
     updateTrailGeometryState();
     sp28[0] = 0x100;
     sp28[1] = -0x500;

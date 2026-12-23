@@ -6,7 +6,7 @@ void setTrailSegmentBounds(s16, s16);
 void transformTrailPoint(s16 *, s16, s16);
 extern u8 D_800D01A0[];
 extern u8 *D_8011EF10;
-extern u8 *gPieceTransformBuffer;
+extern u8 *gPieceTransformMatrix;
 
 typedef struct { u8 v[4]; } U4;
 typedef struct { u8 a; u8 b; u16 c; u16 d; } Trail;
@@ -19,7 +19,7 @@ void drawMultisquareTrail(u8 arg0) {
 
     setActiveTrailPieceCount(0xB00);
     setActiveTrailDimensions(0x500, 0xA00);
-    setTrailSegmentBounds(*(s16 *)((u8 *)gPieceTransformBuffer + 0xB0), *(s16 *)((u8 *)gPieceTransformBuffer + 0xB2));
+    setTrailSegmentBounds(*(s16 *)((u8 *)gPieceTransformMatrix + 0xB0), *(s16 *)((u8 *)gPieceTransformMatrix + 0xB2));
     updateTrailGeometryState();
 
     *(U4 *)sp1C = *(U4 *)((u8 *)&D_800D01A0[arg0 * 8]);

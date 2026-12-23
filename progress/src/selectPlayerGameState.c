@@ -3,7 +3,7 @@ extern u8 *D_8011EF10;
 extern u8 D_8011EF21;
 extern u8 *D_8011F220;
 extern u8 *D_8011F230;
-extern u8 *gPieceTransformBuffer;
+extern u8 *gPieceTransformMatrix;
 extern u8 *gCurrentFallingPiece;
 extern u8 *gMultisquareTrailVertices;
 extern u8 *g_gameState;
@@ -35,7 +35,7 @@ void selectPlayerGameState(u8 playerIndex) {
     g_gameState = D_8011F230 + 0x54;
     gWonderPieceState = D_8011F230 + 0x44C;
     D_8011FBC0 = D_8011F230 + 0x768;
-    gPieceTransformBuffer = D_8011F230 + 0x6750;
+    gPieceTransformMatrix = D_8011F230 + 0x6750;
     D_8011EF10 = D_8011F230 + 0x6808;
     gAiPieceList = D_8011F230 + 0x3BC0;
     D_8011FC00 = D_8011F230 + 0x3BCC;

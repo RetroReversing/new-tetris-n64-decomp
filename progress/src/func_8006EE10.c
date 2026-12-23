@@ -1,4 +1,4 @@
-extern char D_8011F270[];
+extern char cosineLookupTable[];
 
 s16 getCosineValue(u16 arg0) ;
                                                                     

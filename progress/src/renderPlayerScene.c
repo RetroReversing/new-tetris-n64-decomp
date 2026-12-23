@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80052A00(s32);                         /* extern */
+M2C_UNK drawPlayerRecordFlags(s32);                         /* extern */
 M2C_UNK drawVisiblePieceSprite(s32);                         /* extern */
 M2C_UNK setupGameplayRenderState();                            /* extern */
 M2C_UNK updateBothPlayerPieceAnimations(s32);                         /* extern */
@@ -43,7 +43,7 @@ int *__repair_home0 = &playerState;
     func_8006CF08("AFTER", "PieceHold_Render");
     renderNextPieceTrails();
     func_8006CF08("AFTER", "NextPieces_Render");
-    func_80052A00((*__repair_home0) + 0x6808);
+    drawPlayerRecordFlags((*__repair_home0) + 0x6808);
     func_8006CF08("AFTER", "GameStats_Render");
     renderActiveWonderImages((*__repair_home0) + 0x44C);
     func_8006CF08("AFTER", "Multisquares_RenderGlows");
