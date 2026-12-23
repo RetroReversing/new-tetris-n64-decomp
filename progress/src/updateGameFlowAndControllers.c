@@ -3,7 +3,7 @@
 #define STOREB(v) (*(s8 *)((s8 *)(base + 0x7FFF) + 0x64F9) = (s8)(v))
 void func_80090A44(void);
 s32 func_800A35EC(s32, s32);
-s32 func_800A3AF0(void);
+s32 getGameUpdateDelta(void);
 void func_80042800(s32, s32, s32);
 void func_80045BDC(s8);
 void func_8004A34C(void);
@@ -11,9 +11,9 @@ void initializeGameSession(s32, void *);
 void func_80060BD4(void *, s32, s32);
 void func_80061B18(s32);
 void func_8006CF08(s32, s32);
-void func_8007A078(char *, s32);
+void updateNameEntry(char *, s32);
 void func_8007CF40(s32);
-void func_80085030(s32 *);
+void loadSfxBank(s32 *);
 void func_8009D5E4(void);
 extern s8 D_800CF830;
 extern s8 D_800CF838;
@@ -69,7 +69,7 @@ void updateGameFlowAndControllers(void)
       STOREB(func_800A35EC(0, D_800CF838));
     }
     func_80061B18(BYTE(base + 0x7FFF, 0x64F9));
-    func_80085030(D_800D3A90);
+    loadSfxBank(D_800D3A90);
     initializeGameSession(D_800CFED4, D_800D3D98);
     if (D_800D3D20 != 0)
     {
@@ -98,8 +98,8 @@ void updateGameFlowAndControllers(void)
         STOREB(func_800A35EC(0, D_800CF838));
       }
       func_80061B18(BYTE(base + 0x7FFF, 0x64F9));
-      func_80085030(D_800D3A90);
-      func_8007A078(D_800D2D80, 0);
+      loadSfxBank(D_800D3A90);
+      updateNameEntry(D_800D2D80, 0);
       func_80042800(1, 0, 6);
       D_800CFED4 = 1;
       initializeGameSession(1, D_800D3D98);
@@ -195,7 +195,7 @@ void updateGameFlowAndControllers(void)
       *((s32 *) (((s8 *) sp24) + 0x88)) = *((s32 *) *((s32 **) ((((s8 *) D_8011EF30) + (sp4C * 0xB8)) + 0x1C)));
       *((s32 *) (((s8 *) sp24) + 0x8C)) = D_8011EF54[sp4C][0];
       func_8006CF08((s32) D_800DFC34, (s32) D_800DFC4C);
-      func_80060BD4(sp24, *((s32 *) (((s8 *) sp24) + 0x88)), func_800A3AF0()); }
+      func_80060BD4(sp24, *((s32 *) (((s8 *) sp24) + 0x88)), getGameUpdateDelta()); }
     }
     while ((++sp4C) < 4);
     func_8009D5E4();

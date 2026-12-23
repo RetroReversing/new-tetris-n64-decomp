@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 func_800A3AF0(void);
+extern s32 getGameUpdateDelta(void);
 extern void func_800A3B00(void *, f32, f32, f32);
 extern void func_800A3BF8(s32, f32, f32, f32);
 extern void func_800A4698(void *);
@@ -45,7 +45,7 @@ void updateHallOfFameTextState(void *arg0) {
             M2C_FIELD(arg0, u8 *, 0x20) = (u8) (M2C_FIELD(arg0, u8 *, 0x20) | 1);
         }
         if (M2C_FIELD(arg0, u8 *, 0x20) & 1) {
-            var_s0 = func_800A3AF0() & 0xFF;
+            var_s0 = getGameUpdateDelta() & 0xFF;
         } else {
             var_s0 = 0;
         }

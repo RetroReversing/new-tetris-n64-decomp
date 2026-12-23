@@ -13,7 +13,7 @@ s32 func_8006CC80();
 s32 func_8007F344();
 s32 func_80080B50();
 s32 func_80083470();
-s32 func_800905E8(s32);
+s32 initializeVersusMenu(s32);
 s32 updateGameFlowAndControllers();
 extern s8 D_800CFD48;
 extern u8 D_800CFEE8;
@@ -87,7 +87,7 @@ void func_8006CF14(void)
     {
       D_800D0554 = 0x1E;
       D_800CFEE8 = 4;
-      func_800905E8(0);
+      initializeVersusMenu(0);
       D_800CFD48 = 1;
     }
 

@@ -8,7 +8,7 @@ typedef struct { u8 pad0[0x10]; JSkel skel; } JModel;
 typedef struct { s32 flags; u8 frame; u8 pad5[3]; JModel *model; JM mC; JM m4C; JM m8C; JM mCC; JM m10C; } JInst;
 
 void func_800A5660(JNode *, JM *);
-void func_800AF558(JM *, JM *, JM *);
+void multiplyMatrix4x4(JM *, JM *, JM *);
 void func_800A56E4(JM *, JM *);
 void func_800A57A4(JM *, JM *);
 void func_800A57FC(JNode *, JM *);
@@ -88,7 +88,7 @@ void updateSkeletonTransforms(JInst *arg0, JM *arg1) {
             }
             guPerspectiveF(&spA0, &cam->norm[arg0->frame], cam->fovy, cam->aspect, near, far, 2.0f);
             arg0->m10C = spA0;
-            func_800AF558(&sp120, &spA0, &arg0->mCC);
+            multiplyMatrix4x4(&sp120, &spA0, &arg0->mCC);
             if (arg0->flags & 0x4000) {
                 guMtxF2L(&spA0, &cam->mtx[arg0->frame]);
             } else {

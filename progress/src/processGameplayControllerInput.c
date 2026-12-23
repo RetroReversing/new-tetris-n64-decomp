@@ -2,7 +2,7 @@ void func_80060CA0(void *);
 void func_8006715C(void *);
 void func_80067254(void *);
 void func_800676AC(void *);
-s32 func_800A3AF0(void);
+s32 getGameUpdateDelta(void);
 s32 buildAiPlacementPlan();
 s32 func_800661D4(s32, void *);
 s32 func_8006734C(void *, s32);
@@ -79,7 +79,7 @@ void processGameplayControllerInput(void)
     temp_s1 = (D_800C5E04 + 6) + (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 * 4);
     if (((s32) D_800E1F51) < ((s32) ((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m3))
     {
-      temp_s4 = func_800A3AF0();
+      temp_s4 = getGameUpdateDelta();
       D_800E1F51 += temp_s4;
       return;
     }

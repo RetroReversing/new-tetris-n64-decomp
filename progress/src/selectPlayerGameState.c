@@ -5,7 +5,7 @@ extern u8 *D_8011F220;
 extern u8 *D_8011F230;
 extern u8 *D_8011F260;
 extern u8 *D_8011FB70;
-extern u8 *D_8011FB80;
+extern u8 *gMultisquareTrailVertices;
 extern u8 *D_8011FB90;
 extern u8 *D_8011FBA0;
 extern u8 *D_8011FBC0;
@@ -38,5 +38,5 @@ void selectPlayerGameState(u8 arg0) {
     D_8011FBE0 = D_8011F230 + 0x3BD4;
     D_8011FBD0 = D_8011F230 + 0x3BD8;
     D_8011FB70 = D_8011F230 + 0x830;
-    D_8011FB80 = D_8011F230 + 0x12A0;
+    gMultisquareTrailVertices = D_8011F230 + 0x12A0;
 }

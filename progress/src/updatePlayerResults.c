@@ -1,0 +1,95 @@
+#define F(expr, type, off) (*(type *)((s8 *)(expr) + (off)))
+
+extern void func_800529A8(void *, s32);
+extern void func_80069668(void *);
+extern void func_800696F4(void *, s32, u8);
+extern void func_80072300(u8);
+extern void func_80073030(u32);
+extern void *func_8008A5C8(s32, s32, u8);
+extern s32 func_8006AC2C(s32, s32);
+extern u8 D_800D0540;
+extern s32 D_800D3A90;
+extern s32 D_8011EF10;
+extern u8 D_8011EF21;
+extern void *D_8011FB70;
+extern s32 D_801235B0;
+
+/**
+ * Processes each active player's results, updates scoring and clear effects, then resets the game
+ * state for the next results step.
+ */
+void updatePlayerResults(u8 *gameState) {
+    register u8 *playerFlags;
+    register s32 playerIndex;
+    register s32 clearedRows;
+    register s32 bonusRows;
+    register s32 isSpecialMode;
+    register s32 rowCount;
+
+    if ((F(gameState, u32, 0x3F0) == 4) && (F(D_8011FB70, u8, 0x13) == 5)) {
+        isSpecialMode = 1;
+        func_800529A8(D_8011EF10 + 0x14, 1);
+    } else {
+        isSpecialMode = 0;
+    }
+    if (F(gameState, u32, 0x3F0) < 4U) {
+        if (F(gameState, u32, 0x3F0) >= 2U) {
+            func_80073030(F(gameState, u32, 0x3F0) - 1);
+        }
+    } else {
+        func_80073030(F(gameState, u32, 0x3F0));
+    }
+    playerIndex = 0;
+    playerFlags = gameState + 3;
+    for (; (u32)playerIndex < 0x14U; playerIndex++, playerFlags += 2) {
+        func_80069668((gameState + 0x2C) + (playerIndex * 0x30));
+        if (F(playerFlags, u8, 1) != 0) {
+            func_800529A8(D_8011EF10 + 0x14, 1);
+            rowCount = func_8006AC2C(playerIndex, 1);
+            func_800529A8(D_8011EF10 + 0x14, rowCount * 5);
+            clearedRows = rowCount > 0;
+            rowCount = func_8006AC2C(playerIndex, 2);
+            func_800529A8(D_8011EF10 + 0x14, rowCount * 0xA);
+            bonusRows = rowCount > 0;
+            if ((clearedRows != 0) || (bonusRows != 0)) {
+                D_800D0540 += 1;
+                func_80073030(1U);
+            }
+            if (bonusRows != 0) {
+                func_800696F4((gameState + 0x2C) + (playerIndex * 0x30), playerIndex, 3U);
+            } else if (clearedRows != 0) {
+                func_800696F4((gameState + 0x2C) + (playerIndex * 0x30), playerIndex, 2U);
+            } else if (isSpecialMode != 0) {
+                func_800696F4((gameState + 0x2C) + (playerIndex * 0x30), playerIndex, 4U);
+            } else {
+                func_800696F4((gameState + 0x2C) + (playerIndex * 0x30), playerIndex, 1U);
+            }
+        }
+    }
+    if (D_800D0540 != 0) {
+        switch (D_800D0540) {
+        case 1:
+            func_8008A5C8((s32)&D_801235B0, (s32)&D_800D3A90, 0xFU);
+            break;
+        case 2:
+            func_8008A5C8((s32)&D_801235B0, (s32)&D_800D3A90, 0xFU);
+            func_8008A5C8((s32)&D_801235B0, (s32)&D_800D3A90, 0x11U);
+            break;
+        case 3:
+            func_8008A5C8((s32)&D_801235B0, (s32)&D_800D3A90, 0xFU);
+            func_8008A5C8((s32)&D_801235B0, (s32)&D_800D3A90, 0x11U);
+            func_8008A5C8((s32)&D_801235B0, (s32)&D_800D3A90, 0x13U);
+            break;
+        case 4:
+            func_8008A5C8((s32)&D_801235B0, (s32)&D_800D3A90, 0xFU);
+            func_8008A5C8((s32)&D_801235B0, (s32)&D_800D3A90, 0x11U);
+            func_8008A5C8((s32)&D_801235B0, (s32)&D_800D3A90, 0x12U);
+            func_8008A5C8((s32)&D_801235B0, (s32)&D_800D3A90, 0x13U);
+            break;
+        }
+        D_800D0540 = 0;
+    }
+    func_80072300(D_8011EF21);
+    F(gameState, s8, 0) = 3;
+    F(gameState, s8, 2) = 0;
+}

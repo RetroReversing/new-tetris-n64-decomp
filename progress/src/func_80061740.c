@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 void func_800875EC(u16, void *); /* matched callee */
 M2C_UNK func_8004A34C();                            /* extern */
 M2C_UNK func_80057460(s32 *, void *, void *, s32, s32, s32, s32, s32, s32); /* extern */
-M2C_UNK func_8005BBFC(s32 *);                       /* extern */
-M2C_UNK func_8005BE40(s32 *);                       /* extern */
+M2C_UNK beginDisplayListBatch(s32 *);                       /* extern */
+M2C_UNK finishDisplayListBatch(s32 *);                       /* extern */
 M2C_UNK func_80060D58(M2C_UNK);                     /* extern */
 M2C_UNK func_80061134(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_800746C0(M2C_UNK *, void *, M2C_UNK);  /* extern */
@@ -76,9 +76,9 @@ void func_80061740(void) {
         D_800E20C0 = updateWonderScene(D_800E20C0);
         D_8011FAD8 = ((s32) D_800CFD50 >> 1) - ((s32) (((((Rec_func_80061740_D_8011FAD0 *) D_8011FAD0)->m1) | ((((Rec_func_80061740_D_8011FAD0 *) D_8011FAD0)->m0) << 8)) & 0xFFFF) >> 1);
         D_8011FADC = ((s32) D_800CFD54 >> 1) - ((s32) (((((Rec_func_80061740_D_8011FAD0 *) D_8011FAD0)->m3) | ((((Rec_func_80061740_D_8011FAD0 *) D_8011FAD0)->m2) << 8)) & 0xFFFF) >> 1);
-        func_8005BBFC(&D_800E20C0);
+        beginDisplayListBatch(&D_800E20C0);
         func_80057460(&D_800E20C0, D_8011FAD0, D_8011FAD4, D_8011FAD8, D_8011FADC, 0xFF, 0xFF, 0xFF, 0xFF);
-        func_8005BE40(&D_800E20C0);
+        finishDisplayListBatch(&D_800E20C0);
         /* fallthrough */
     default:
         return;

@@ -22,7 +22,7 @@ void * func_8007E03C(s32);
 void func_8008F280(void *, s32, s32, s32, s32);
 M2C_UNK func_800746C0(M2C_UNK *, void *, M2C_UNK);
 M2C_UNK func_80077408(M2C_UNK *, M2C_UNK);
-M2C_UNK func_80085030(M2C_UNK *);
+M2C_UNK loadSfxBank(M2C_UNK *);
 M2C_UNK func_8008F360(M2C_UNK *, s32, s32);
 M2C_UNK configureMenuTextEntries(M2C_UNK *);
 M2C_UNK func_800A8FC8(void *, M2C_UNK, M2C_UNK);
@@ -68,7 +68,7 @@ void func_8009035C(s32 arg0, s32 arg1) {
     func_80077408(&D_80128FA0, 9);
     configureMenuTextEntries(&D_801290D0);
     D_800D3CF8 = 0;
-    func_80085030(&D_800D3988);
+    loadSfxBank(&D_800D3988);
     for (i = 0; i < 4; i++) {
         *(s32 *)((u8 *)&D_800D40BC + i * 0x38) = 0xA0;
         *(s32 *)((u8 *)&D_800D40B0 + i * 0x38) = 0xFF;

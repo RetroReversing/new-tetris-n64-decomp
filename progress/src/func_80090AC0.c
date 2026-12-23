@@ -6,7 +6,7 @@ extern void func_80077408(void *, s32);
 extern void *func_8007E03C(s32);
 extern void func_8008F280(void *, s32, s32, s32, s32);
 extern void func_8008F360(void *, s32, s32);
-extern void func_8008FF78(void *);
+extern void freeModelResources(void *);
 extern void func_8009098C(void *);
 extern void configureMenuTextEntries(void *);
 extern void func_800A8FC8(s32, s32, s32);
@@ -43,7 +43,7 @@ loop_3:
             }
         }
         func_8004A34C();
-        func_8008FF78(&D_801290D0);
+        freeModelResources(&D_801290D0);
         func_8009098C(&D_801290D0);
         func_8008F360(&D_801290D0, D_800D3CF8, D_800D3CFC);
         D_801291DC = (s32)func_8007E03C(0x3A988);

@@ -20,7 +20,7 @@ M2C_UNK func_80051CB0(M2C_UNK *);                   /* extern */
 M2C_UNK func_80051F30(M2C_UNK *);                   /* extern */
 M2C_UNK updatePlayerResultsAndRecords();                            /* extern */
 s32 func_80072140(u8);                              /* extern */
-s32 func_800A3AF0();                                /* extern */
+s32 getGameUpdateDelta();                                /* extern */
 extern s8 D_800CFD48;
 extern s8 D_800CFEE8;
 extern s32 D_801109F4;
@@ -29,7 +29,7 @@ extern u8 D_80110A01;
 extern u8 D_80110A04;
 
 void func_8006CD98(void) {
-    D_801109F4 = func_800A3AF0();
+    D_801109F4 = getGameUpdateDelta();
     func_80051CB0(&D_80110A00);
     func_80051F30(&D_80110A00);
     switch (D_80110A01) {

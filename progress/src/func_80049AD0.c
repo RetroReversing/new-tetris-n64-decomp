@@ -323,7 +323,7 @@ s32 updateControllerInputState();
 s32 func_8005EE84();
 s32 func_8006CF14();
 s32 func_800A3A8C();
-s32 func_800A9010();
+s32 drawScoreProgressBars();
 s32 osGetCount();
 s64 osGetTime();
 s32 osSendMesg();
@@ -459,7 +459,7 @@ void func_80048B64(void) {
     D_801295E4 = osGetCount();
     D_801295EC = D_801295E4;
     if (D_800CFEE0 != 0) {
-        func_800A9010(((s32 *(*)) &D_800E20C0));
+        drawScoreProgressBars(((s32 *(*)) &D_800E20C0));
     }
     D_801295E0 = D_801295E4;
     sp28 = ((s32 *) D_800E20C0);

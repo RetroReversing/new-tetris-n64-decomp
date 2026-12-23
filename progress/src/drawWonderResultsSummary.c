@@ -1,4 +1,4 @@
-s32 func_80077960(s32 *, s32 *, u16, u16, s32 *, s32, s32, s32, s32);
+s32 drawMenuText(s32 *, s32 *, u16, u16, s32 *, s32, s32, s32, s32);
 u8 func_80078300(void *);
 s32 func_8007BCB4(void *);
 s32 sprintf(s32 *, s32 *, s32);
@@ -31,29 +31,29 @@ void drawWonderResultsSummary(void *menuState, f32 opacity)
   if (((*((u8 *) (((char *) ((Rec_func_800A1C98_arg0 *) menuState)->m8) + 0xB))) & 0xF) == 9)
   {
     sprintf(&lineText, "TOTAL WONDER LINES: %d", func_8007BCB4(D_8011FCF0));
-    func_80077960(&D_800E20C0, &D_80128FA0, x, y, &lineText, 0xFF, 0xFF, 0xFF, (s32) (255.0f * opacity));
+    drawMenuText(&D_800E20C0, &D_80128FA0, x, y, &lineText, 0xFF, 0xFF, 0xFF, (s32) (255.0f * opacity));
     y += 0xF;
     return;
   }
   if (*((s32 **) (((char *) ((Rec_func_800A1C98_arg0 *) menuState)->m8) + 0xC)) != NULL)
   {
-    func_80077960(&D_800E20C0, &D_80128FA0, x, y, *((s32 **) (((char *) ((Rec_func_800A1C98_arg0 *) menuState)->m8) + 0xC)), 0xFF, 0xFF, 0xFF, (s32) (255.0f * opacity));
+    drawMenuText(&D_800E20C0, &D_80128FA0, x, y, *((s32 **) (((char *) ((Rec_func_800A1C98_arg0 *) menuState)->m8) + 0xC)), 0xFF, 0xFF, 0xFF, (s32) (255.0f * opacity));
     x += 0x50;
     sprintf(&lineText, "%d", func_80078300(*((s32 *) (((char *) ((Rec_func_800A1C98_arg0 *) menuState)->m8) + 0xC))) + 1);
-    func_80077960(&D_800E20C0, &D_80128FA0, x, y, &lineText, 0xFF, 0xFF, 0xFF, (s32) (255.0f * opacity));
+    drawMenuText(&D_800E20C0, &D_80128FA0, x, y, &lineText, 0xFF, 0xFF, 0xFF, (s32) (255.0f * opacity));
     y += 0x13;
     x = 0x38;
     sprintf(&lineText, "LINES TO DUMP: %d", *((s32 *) (((char *) (*((s32 **) (((char *) ((Rec_func_800A1C98_arg0 *) menuState)->m8) + 0xC)))) + 0xC4)));
-    func_80077960(&D_800E20C0, &D_80128FA0, x, y, &lineText, 0xFF, 0xFF, 0xFF, (s32) (255.0f * opacity));
+    drawMenuText(&D_800E20C0, &D_80128FA0, x, y, &lineText, 0xFF, 0xFF, 0xFF, (s32) (255.0f * opacity));
     y += 0xF;
     sprintf(&lineText, "TOTAL LINES NO BONUS: %d", *((s32 *) (((char *) (*((s32 **) (((char *) ((Rec_func_800A1C98_arg0 *) menuState)->m8) + 0xC)))) + 0xC8)));
-    func_80077960(&D_800E20C0, &D_80128FA0, x, y, &lineText, 0xFF, 0xFF, 0xFF, (s32) (255.0f * opacity));
+    drawMenuText(&D_800E20C0, &D_80128FA0, x, y, &lineText, 0xFF, 0xFF, 0xFF, (s32) (255.0f * opacity));
     y += 0xF;
     sprintf(&lineText, "TOTAL BONUS LINES: %d", *((s32 *) (((char *) (*((s32 **) (((char *) ((Rec_func_800A1C98_arg0 *) menuState)->m8) + 0xC)))) + 0xCC)));
-    func_80077960(&D_800E20C0, &D_80128FA0, x, y, &lineText, 0xFF, 0xFF, 0xFF, (s32) (255.0f * opacity));
+    drawMenuText(&D_800E20C0, &D_80128FA0, x, y, &lineText, 0xFF, 0xFF, 0xFF, (s32) (255.0f * opacity));
     y += 0xF;
     sprintf(&lineText, "TOTAL LINES: %d", *((s32 *) (((char *) (*((s32 **) (((char *) ((Rec_func_800A1C98_arg0 *) menuState)->m8) + 0xC)))) + 0xCC)) + *((s32 *) (((char *) (*((s32 **) (((char *) ((Rec_func_800A1C98_arg0 *) menuState)->m8) + 0xC)))) + 0xC8)));
-    func_80077960(&D_800E20C0, &D_80128FA0, x, y, &lineText, 0xFF, 0xFF, 0xFF, (s32) (255.0f * opacity));
+    drawMenuText(&D_800E20C0, &D_80128FA0, x, y, &lineText, 0xFF, 0xFF, 0xFF, (s32) (255.0f * opacity));
     y += 0xF;
   }
 }

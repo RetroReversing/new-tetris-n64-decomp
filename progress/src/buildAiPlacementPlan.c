@@ -12,7 +12,7 @@ void func_8003F760(Path *, u8, s8, u8, u8);
 void func_80041DA0(Step *, Step *);
 void func_800427B8(u8, Step *);
 void func_8003E038(u8, u8);
-s32 func_800400FC(Path *, u8);
+s32 runAiPlacementTurn(Path *, u8);
 s32 func_80040500(u8, u8);
 void func_80040F9C(u8, u8, s8);
 s32 func_800412E0(u8 *);
@@ -136,7 +136,7 @@ void buildAiPlacementPlan(void) {
     fallbackMode = D_8011FB70->x;
     candidateIndex = D_8011FB70->y;
     candidateScore = D_8011FB70->rot;
-    func_800400FC(plannedPath, D_800E1F53);
+    runAiPlacementTurn(plannedPath, D_800E1F53);
     D_8011FB70->x = fallbackMode;
     D_8011FB70->y = candidateIndex;
     D_8011FB70->rot = candidateScore;

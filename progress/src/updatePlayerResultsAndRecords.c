@@ -8,7 +8,7 @@ void func_8007B420();
 void func_8007C5CC();
 s8 func_80050E60();
 s32 func_8007875C();
-void func_8007AF88();
+void writeSaveRecord();
 extern s8 D_800CFD48;
 extern s16 D_800CFED4;
 extern u8 D_800CFEE8;
@@ -102,7 +102,7 @@ void updatePlayerResultsAndRecords(void)
                 {
                   if (func_8007AADC(&((P78 *) D_8011FCF0)->e[recordIndex], *((u8 *) (((char *) (*((s32 *) (((char *) profile) + 0xC)))) + 9)), *((u8 *) (((char *) (*((s32 *) (((char *) profile) + 0xC)))) + 0xA))) != 0)
                   {
-                    func_8007AF88(*((s32 *) (((char *) profile) + 0xC)), ((P78 *) D_8011FCF0)->e, recordIndex * 0x78);
+                    writeSaveRecord(*((s32 *) (((char *) profile) + 0xC)), ((P78 *) D_8011FCF0)->e, recordIndex * 0x78);
                   }
                 }
               }

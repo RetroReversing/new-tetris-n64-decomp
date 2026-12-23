@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8005BBFC(void **); /* matched callee */
-void func_8005BE40(void **); /* matched callee */
+void beginDisplayListBatch(void **); /* matched callee */
+void finishDisplayListBatch(void **); /* matched callee */
 void func_80060D58(u8); /* matched callee */
 void func_8007EFB0(f32); /* matched callee */
 void func_8007F288(f32); /* matched callee */
@@ -34,9 +34,9 @@ s32 func_8007E03C(s32);                             /* extern */
 M2C_UNK func_8007E328(s32);                         /* extern */
 s32 func_8007ED00();                                /* extern */
 s32 func_8007EFE4();                                /* extern */
-M2C_UNK func_80085030(M2C_UNK *);                   /* extern */
+M2C_UNK loadSfxBank(M2C_UNK *);                   /* extern */
 M2C_UNK func_80088C14(M2C_UNK *);                   /* extern */
-M2C_UNK func_800905E8(M2C_UNK);                     /* extern */
+M2C_UNK initializeVersusMenu(M2C_UNK);                     /* extern */
 extern M2C_UNK D_273A00;
 extern s8 D_800CFD48;
 extern s8 D_800CFEE8;
@@ -176,9 +176,9 @@ block_41:
         return;
     }
     if (D_800D31D8 == 3) {
-        func_8005BBFC(&D_800E20C0);
+        beginDisplayListBatch(&D_800E20C0);
         func_80057460(&D_800E20C0, D_80120200, D_80120204, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
-        func_8005BE40(&D_800E20C0);
+        finishDisplayListBatch(&D_800E20C0);
         if (func_8007EFE4() == 1) {
             D_800D31D8 = 4;
             D_800D31E4 = 0;
@@ -190,16 +190,16 @@ block_41:
             func_8004A34C();
             func_8007E328(D_80120200);
             func_8007E328(D_80120204);
-            func_80085030(&D_800D3988);
-            func_800905E8(0);
+            loadSfxBank(&D_800D3988);
+            initializeVersusMenu(0);
             D_800CFD48 = 1;
             func_80061134(0x190, 0x12C);
             D_800D31D8 += 1;
             return;
         }
-        func_8005BBFC(&D_800E20C0);
+        beginDisplayListBatch(&D_800E20C0);
         func_80057460(&D_800E20C0, D_80120200, D_80120204, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
-        func_8005BE40(&D_800E20C0);
+        finishDisplayListBatch(&D_800E20C0);
         D_800D31E4 += 1;
         goto block_55;
     }

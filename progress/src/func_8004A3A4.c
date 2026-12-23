@@ -8,7 +8,7 @@ s32 func_800535A0();
 s32 func_8005ED58();
 s32 func_8006110C();
 s32 func_8007DFC0();
-s32 func_80084700();
+s32 initializeAudio();
 s32 func_800A34A8();
 s32 func_800A9E44();
 s32 osCreateMesgQueue();
@@ -63,5 +63,5 @@ void func_8004A3A4(void) {
     func_8003ADD0(D_8010DE40, D_8010BBA0, D_8010DE30, 4);
     func_8003B29C(D_8010DE40);
     func_8003DB60(D_8010DE40, 5, 0xB);
-    func_80084700();
+    initializeAudio();
 }

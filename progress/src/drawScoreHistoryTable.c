@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 u8 func_80078424();
 s32 func_80071480();
-s32 func_80077960();
+s32 drawMenuText();
 extern s32 sprintf(char *, char *, ...);
 extern u8 D_800E20C0[];
 extern u8 *D_8011FCF0;
@@ -56,13 +56,13 @@ void drawScoreHistoryTable(s32 *arg0, f32 arg1) {
             sp44 = &((Big *)D_8011FCF0)->entries[sp3C];
             if ((((Big *)D_8011FCF0)->entries[sp3C].unkC != 0) && (((Big *)D_8011FCF0)->entries[sp3C].unk10 != 0)) {
                 sprintf(sp48, "%s", sp44);
-                func_80077960(D_800E20C0, &D_80128FA0, sp40, sp42, sp48, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
+                drawMenuText(D_800E20C0, &D_80128FA0, sp40, sp42, sp48, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
                 sp40 += 0x5A;
                 sprintf(sp48, "%d", func_80078424(sp44->unk14, sp44->unk16) + 1);
-                func_80077960(D_800E20C0, &D_80128FA0, sp40, sp42, sp48, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
+                drawMenuText(D_800E20C0, &D_80128FA0, sp40, sp42, sp48, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
                 sp40 += 0x46;
                 sprintf(sp48, "%d", sp44->unkC);
-                func_80077960(D_800E20C0, &D_80128FA0, sp40, sp42, sp48, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
+                drawMenuText(D_800E20C0, &D_80128FA0, sp40, sp42, sp48, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
                 sp40 += 0x50;
                 func_80071480(sp44->unk10 * 60, &D_80128FA0, sp40 + 0x28, sp42, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
                 sp42 += 0x12;
@@ -76,13 +76,13 @@ void drawScoreHistoryTable(s32 *arg0, f32 arg1) {
             if ((*(s32 *)(ARR + sp3C * 4 + 0x48) + *(s32 *)(ARR + sp3C * 4 + 0x5C) != 0) &&
                 (*(s32 *)(ARR + sp3C * 4 + 0x70) != 0)) {
                 sprintf(sp48, "%s", ARR);
-                func_80077960(D_800E20C0, &D_80128FA0, sp40, sp42, sp48, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
+                drawMenuText(D_800E20C0, &D_80128FA0, sp40, sp42, sp48, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
                 sp40 += 0x5A;
                 sprintf(sp48, "%d", func_80078424(*(s32 *)(ARR + sp3C * 4 + 0x70), *(s32 *)(ARR + sp3C * 4 + 0x48) + *(s32 *)(ARR + sp3C * 4 + 0x5C)) + 1);
-                func_80077960(D_800E20C0, &D_80128FA0, sp40, sp42, sp48, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
+                drawMenuText(D_800E20C0, &D_80128FA0, sp40, sp42, sp48, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
                 sp40 += 0x46;
                 sprintf(sp48, "%d", *(s32 *)(ARR + sp3C * 4 + 0x48) + *(s32 *)(ARR + sp3C * 4 + 0x5C));
-                func_80077960(D_800E20C0, &D_80128FA0, sp40, sp42, sp48, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
+                drawMenuText(D_800E20C0, &D_80128FA0, sp40, sp42, sp48, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
                 sp40 += 0x50;
                 func_80071480(*(s32 *)(ARR + sp3C * 4 + 0x70) * 60, &D_80128FA0, sp40 + 0x28, sp42, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
                 sp42 += 0x12;

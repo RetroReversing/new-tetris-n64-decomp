@@ -22,14 +22,14 @@ void func_8007F288(f32);
 s32 func_80044748();
 s32 func_80044ED0();
 s32 updateHallOfFameMenu();
-s32 func_800455BC();
+s32 drawHallOfFameMenu();
 s32 func_8004619C(s8);
-s8 func_80046218(s8);
+s8 getHallOfFamePage(s8);
 s32 func_8007E750();
 s32 func_8007EA2C();
 s32 func_8007ED00();
 s32 func_8007EFE4();
-extern u8 *D_800C5E10;
+extern u8 *gHallOfFameMenuState;
 extern s8 D_800CF838;
 extern s8 D_800CF83C;
 extern char D_800CFB60[];
@@ -39,7 +39,7 @@ void func_80045968(void) {
     register u8 *temp_s0;
     register s8 temp_s1;
 
-    temp_s0 = D_800C5E10;
+    temp_s0 = gHallOfFameMenuState;
     if (temp_s0 != NULL) {
         switch (M2C_FIELD(temp_s0, u8 *, 0)) {
         case 2:
@@ -63,7 +63,7 @@ void func_80045968(void) {
             if (func_8007EFE4() != 0) {
                 M2C_FIELD(temp_s0, u16 *, 2) = 0U;
                 M2C_FIELD(temp_s0, u8 *, 0) = 6;
-                temp_s1 = func_80046218(M2C_FIELD(temp_s0, s8 *, 1));
+                temp_s1 = getHallOfFamePage(M2C_FIELD(temp_s0, s8 *, 1));
                 D_800E1F6C = M2C_FIELD(temp_s0, s16 *, 0xFA) * (M2C_FIELD(&D_800CFB60, u8 *, temp_s1) - 2) * 8;
                 return;
             }
@@ -100,7 +100,7 @@ void func_80045968(void) {
             }
             break;
         case 12:
-            func_800455BC();
+            drawHallOfFameMenu();
             if (func_8007EA2C() != 0) {
                 M2C_FIELD(temp_s0, u8 *, 0) = 0;
                 return;
@@ -108,7 +108,7 @@ void func_80045968(void) {
             break;
         default:
             if (M2C_FIELD(temp_s0, s8 *, 1) >= 0x31) {
-                func_800455BC();
+                drawHallOfFameMenu();
                 return;
             }
             if ((D_800CF83C == D_800CF838) && (func_8004619C(M2C_FIELD(temp_s0, s8 *, 1)) != 0)) {

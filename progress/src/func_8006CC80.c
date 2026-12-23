@@ -6,7 +6,7 @@ void updatePlayerResultsAndRecords(void);
 void func_800721A4(void);
 s32 func_800721D8(void);
 void func_80072248(void);
-s32 func_800A3AF0(void);
+s32 getGameUpdateDelta(void);
 extern s8 D_800CF838;
 extern s8 D_800CFD48;
 extern u8 D_800CFEE8;
@@ -19,7 +19,7 @@ void func_8006CC80(void) {
     register s32 temp_s0;
 
     temp_s0 = func_800721D8();
-    D_801109F4 = func_800A3AF0();
+    D_801109F4 = getGameUpdateDelta();
     func_80051CB0(&D_80110A00);
     func_80051F30(&D_80110A00);
     func_80072248();
