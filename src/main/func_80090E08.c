@@ -1,30 +1,30 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 #define BYTE(p, o) (*(u8 *)((s8 *)(p) + (o)))
 #define PTR(p, o) (*(s32 **)((s8 *)(p) + (o)))
 #define STOREB(v) (*(s8 *)((s8 *)(base + 0x7FFF) + 0x64F9) = (s8)(v))
-void func_80090A44(void);
-s32 func_800A35EC(s32, s32);
-s32 func_800A3AF0(void);
-void func_80042800(s32, s32, s32);
-void func_80045BDC(s8);
-void func_8004A34C(void);
-void func_80052114(s32, void *);
-void func_80060BD4(void *, s32, s32);
+void unloadWonderViewerMenuAssets(void);
+s32 chooseRandomPieceVariant(s32, s32);
+s32 getGameUpdateDelta(void);
+void initializeAiPlayer(s32, s32, s32);
+void initializeHallOfFameAnimation(s8);
+void waitForAssetTransfers(void);
+void initializeGameSession(s32, void *);
+void updateControllerStates(void *, s32, s32);
 void func_80061B18(s32);
 void func_8006CF08(s32, s32);
-void func_8007A078(char *, s32);
-void func_8007CF40(s32);
-void func_80085030(s32 *);
-void func_8009D5E4(void);
+void updateNameEntry(char *, s32);
+void initializeBackdropScene(s32);
+void loadSfxBank(s32 *);
+void updateLoadingScene(void);
 extern s8 D_800CF830;
-extern s8 D_800CF838;
-extern s8 D_800CFD48;
-extern s8 D_800CFD4C;
+extern s8 gWonderViewerAssets;
+extern s8 gWonderViewerConfig;
+extern s8 wonderAssetLoadComplete;
 extern s16 D_800CFED4;
-extern u8 D_800CFEE8;
+extern u8 wonderSceneReady;
 extern char D_800D2D80[];
-extern s32 D_800D3A90[];
+extern s32 pieceMoveAudioParameters[];
 extern u8 D_800D3CF0;
 extern s32 D_800D3D20;
 extern u8 D_800D3D34;
@@ -39,9 +39,13 @@ extern u8 D_801109F0;
 extern char D_80110A00[];
 extern u8 D_8011EAED;
 extern u8 D_8011EEEC;
-extern char D_8011EF30[];
+extern char wonderPauseMenuTextBuffer[];
 extern s32 D_8011EF54[][46];
 extern void *D_801291F4;
+/**
+ * Handles pending game flow transitions, updates controller selection state, and refreshes the four
+ * player scene objects.
+ */
 void func_80090E08(void)
 {
   s32 sp4C;
@@ -55,73 +59,73 @@ void func_80090E08(void)
   register s8 *base = D_80110A00;
   if (D_800D3CF0 == 1)
   {
-    func_8004A34C();
-    func_80090A44();
-    D_800CFEE8 = 9;
-    if (D_800CF838 >= 7)
+    waitForAssetTransfers();
+    unloadWonderViewerMenuAssets();
+    wonderSceneReady = 9;
+    if (gWonderViewerAssets >= 7)
     {
-      STOREB(func_800A35EC(0, 7));
+      STOREB(chooseRandomPieceVariant(0, 7));
     }
     else
     {
-      STOREB(func_800A35EC(0, D_800CF838));
+      STOREB(chooseRandomPieceVariant(0, gWonderViewerAssets));
     }
     func_80061B18(BYTE(base + 0x7FFF, 0x64F9));
-    func_80085030(D_800D3A90);
-    func_80052114(D_800CFED4, D_800D3D98);
+    loadSfxBank(pieceMoveAudioParameters);
+    initializeGameSession(D_800CFED4, D_800D3D98);
     if (D_800D3D20 != 0)
     {
       D_800D3D20 = 0;
     }
     D_800D3CF0 = 0;
-    func_8004A34C();
+    waitForAssetTransfers();
     return;
   }
   if (D_800D3CF0 == 3)
   {
-    func_8004A34C();
-    func_80090A44();
-    if (func_800A35EC(0, 0xA) < 8)
+    waitForAssetTransfers();
+    unloadWonderViewerMenuAssets();
+    if (chooseRandomPieceVariant(0, 0xA) < 8)
     {
       s32 sp30;
-      D_800CFEE8 = 0xC;
+      wonderSceneReady = 0xC;
       D_8011EAED = 0;
       D_8011EEEC = 0;
-      if (D_800CF838 >= 7)
+      if (gWonderViewerAssets >= 7)
       {
-        STOREB(func_800A35EC(0, 7));
+        STOREB(chooseRandomPieceVariant(0, 7));
       }
       else
       {
-        STOREB(func_800A35EC(0, D_800CF838));
+        STOREB(chooseRandomPieceVariant(0, gWonderViewerAssets));
       }
       func_80061B18(BYTE(base + 0x7FFF, 0x64F9));
-      func_80085030(D_800D3A90);
-      func_8007A078(D_800D2D80, 0);
-      func_80042800(1, 0, 6);
+      loadSfxBank(pieceMoveAudioParameters);
+      updateNameEntry(D_800D2D80, 0);
+      initializeAiPlayer(1, 0, 6);
       D_800CFED4 = 1;
-      func_80052114(1, D_800D3D98);
+      initializeGameSession(1, D_800D3D98);
       D_800D3CF0 = 0;
       return;
     }
-    D_800CFEE8 = 3;
-    D_800CFD48 = 1;
-    D_800CFD4C = 1;
+    wonderSceneReady = 3;
+    gWonderViewerConfig = 1;
+    wonderAssetLoadComplete = 1;
     return;
   }
   if (D_800D3CF0 == 2)
   {
     if (D_800D3D9C == 5)
     {
-      func_8004A34C();
-      func_80090A44();
+      waitForAssetTransfers();
+      unloadWonderViewerMenuAssets();
     }
     if ((D_800D3D9C--) == 0)
     {
       D_800D3D9C = 0xA;
-      func_80045BDC(D_800CF830);
+      initializeHallOfFameAnimation(D_800CF830);
       D_801109F0 = 4;
-      D_800CFEE8 = 7;
+      wonderSceneReady = 7;
       D_800D3CF0 = 0;
     }
   }
@@ -129,18 +133,18 @@ void func_80090E08(void)
   {
     if (D_800D3CF0 == 4)
     {
-      func_8004A34C();
-      func_80090A44();
-      D_800CFEE8 = 0xD;
-      func_8007CF40(1);
+      waitForAssetTransfers();
+      unloadWonderViewerMenuAssets();
+      wonderSceneReady = 0xD;
+      initializeBackdropScene(1);
       D_800D3CF0 = 0;
       return;
     }
     if (D_800D3CF0 == 5)
     {
-      func_8004A34C();
-      func_80090A44();
-      D_800CFEE8 = 0x10;
+      waitForAssetTransfers();
+      unloadWonderViewerMenuAssets();
+      wonderSceneReady = 0x10;
       D_800D3CF0 = 0;
       return;
     }
@@ -189,14 +193,14 @@ void func_80090E08(void)
     do
     {
       s32 sp30;
-      { void *sp24; sp24 = (void *) ((((s8 *) D_8011EF30) + (sp4C * 0xB8)) + 0x28);
-      *((s32 *) (((s8 *) sp24) + 0x88)) = *((s32 *) *((s32 **) ((((s8 *) D_8011EF30) + (sp4C * 0xB8)) + 0x1C)));
+      { void *sp24; sp24 = (void *) ((((s8 *) wonderPauseMenuTextBuffer) + (sp4C * 0xB8)) + 0x28);
+      *((s32 *) (((s8 *) sp24) + 0x88)) = *((s32 *) *((s32 **) ((((s8 *) wonderPauseMenuTextBuffer) + (sp4C * 0xB8)) + 0x1C)));
       *((s32 *) (((s8 *) sp24) + 0x8C)) = D_8011EF54[sp4C][0];
       func_8006CF08((s32) D_800DFC34, (s32) D_800DFC4C);
-      func_80060BD4(sp24, *((s32 *) (((s8 *) sp24) + 0x88)), func_800A3AF0()); }
+      updateControllerStates(sp24, *((s32 *) (((s8 *) sp24) + 0x88)), getGameUpdateDelta()); }
     }
     while ((++sp4C) < 4);
-    func_8009D5E4();
+    updateLoadingScene();
   }
 }
 

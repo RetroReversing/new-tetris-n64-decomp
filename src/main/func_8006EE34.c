@@ -1,27 +1,31 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-void *func_8007E03C(s32);
-extern u8 *D_8011FBF0;
+void *allocateScrollerAssetBuffer(s32);
+extern u8 *gAiPieceList;
 
-void func_8006EE34(s32 arg0, s32 arg1) {
-    register u8 *temp_s0;
-    register s32 var_s1;
-    register u8 *var_s2;
+/**
+ * Allocates storage for the requested scroller assets and clears each 0x160-byte record. It also
+ * initializes the shared scroller state and stores the asset count.
+ */
+void func_8006EE34(s32 assetCount, s32 initialState) {
+    register u8 *scroller;
+    register s32 remainingAssets;
+    register u8 *assetData;
 
-    temp_s0 = D_8011FBF0;
-    *((s32 *)(temp_s0 + 8)) = arg1;
-    temp_s0[6] = 0xFF;
-    temp_s0[5] = 0;
-    *((s8 *)(temp_s0 + 4)) = (s8)arg0;
-    *((void **)(temp_s0 + 0)) = func_8007E03C(arg0 * 0x160);
-    var_s2 = *((u8 **)(temp_s0 + 0));
-    var_s1 = arg0;
-    if (var_s1 > 0) {
+    scroller = gAiPieceList;
+    *((s32 *)(scroller + 8)) = initialState;
+    scroller[6] = 0xFF;
+    scroller[5] = 0;
+    *((s8 *)(scroller + 4)) = (s8)assetCount;
+    *((void **)(scroller + 0)) = allocateScrollerAssetBuffer(assetCount * 0x160);
+    assetData = *((u8 **)(scroller + 0));
+    remainingAssets = assetCount;
+    if (remainingAssets > 0) {
         do {
-            var_s1 -= 1;
-            var_s2 += 0x160;
-            *(var_s2 - 0x160) = 0;
-        } while (var_s1 > 0);
+            remainingAssets -= 1;
+            assetData += 0x160;
+            *(assetData - 0x160) = 0;
+        } while (remainingAssets > 0);
     }
 }
 

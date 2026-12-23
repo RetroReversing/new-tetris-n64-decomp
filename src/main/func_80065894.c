@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80064FB0(s8 *);                        /* extern */
+s32 renderPieceAnimation(s8 *);                        /* extern */
 s32 func_80070D00(u16);                         /* extern */
 
 typedef struct {
@@ -31,6 +31,11 @@ typedef struct {
     s8 m10;
 } Rec_func_80065894_arg0;
 
+/**
+ * Updates an active piece animation's position from its base coordinate and current progress, then
+ * selects and renders the frame. In the sentinel mode it updates the stored coordinate using a fixed
+ * shift.
+ */
 void func_80065894(u8 *arg0) {
     s8 *sp1C;
 
@@ -47,7 +52,7 @@ void func_80065894(u8 *arg0) {
             *sp1C = (s8) ((s32) ((((Rec_func_80065894_arg0 *) arg0)->m2) * (((Rec_func_80065894_arg0 *) arg0)->m1)) >> 0xC);
         }
         func_80070D00((((Rec_func_80065894_arg0 *) arg0)->m8));
-        func_80064FB0(sp1C);
+        renderPieceAnimation(sp1C);
     }
         else {
             goto loop_goto_1;

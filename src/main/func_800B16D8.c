@@ -37,12 +37,15 @@ typedef struct {
     f32 mC;
 } Rec_func_800B16D8_arg2;
 
-void func_800B16D8(void *arg0, void *arg1, void *arg2, f32 arg3) {
-    f32 temp_fv0;
+/**
+ * Linearly interpolates four floating-point vector components between start and end using weight.
+ */
+void func_800B16D8(void *result, void *start, void *end, f32 weight) {
+    f32 inverseWeight;
 
-    temp_fv0 = (f32) (1.0 - (f64) arg3);
-    (((Rec_func_800B16D8_arg0 *) arg0)->m0) = (f32) (((((Rec_func_800B16D8_arg1 *) arg1)->m0) * temp_fv0) + ((((Rec_func_800B16D8_arg2 *) arg2)->m0) * arg3));
-    (((Rec_func_800B16D8_arg0 *) arg0)->m4) = (f32) (((((Rec_func_800B16D8_arg1 *) arg1)->m4) * temp_fv0) + ((((Rec_func_800B16D8_arg2 *) arg2)->m4) * arg3));
-    (((Rec_func_800B16D8_arg0 *) arg0)->m8) = (f32) (((((Rec_func_800B16D8_arg1 *) arg1)->m8) * temp_fv0) + ((((Rec_func_800B16D8_arg2 *) arg2)->m8) * arg3));
-    (((Rec_func_800B16D8_arg0 *) arg0)->mC) = (f32) (((((Rec_func_800B16D8_arg1 *) arg1)->mC) * temp_fv0) + ((((Rec_func_800B16D8_arg2 *) arg2)->mC) * arg3));
+    inverseWeight = (f32) (1.0 - (f64) weight);
+    (((Rec_func_800B16D8_arg0 *) result)->m0) = (f32) (((((Rec_func_800B16D8_arg1 *) start)->m0) * inverseWeight) + ((((Rec_func_800B16D8_arg2 *) end)->m0) * weight));
+    (((Rec_func_800B16D8_arg0 *) result)->m4) = (f32) (((((Rec_func_800B16D8_arg1 *) start)->m4) * inverseWeight) + ((((Rec_func_800B16D8_arg2 *) end)->m4) * weight));
+    (((Rec_func_800B16D8_arg0 *) result)->m8) = (f32) (((((Rec_func_800B16D8_arg1 *) start)->m8) * inverseWeight) + ((((Rec_func_800B16D8_arg2 *) end)->m8) * weight));
+    (((Rec_func_800B16D8_arg0 *) result)->mC) = (f32) (((((Rec_func_800B16D8_arg1 *) start)->mC) * inverseWeight) + ((((Rec_func_800B16D8_arg2 *) end)->mC) * weight));
 }

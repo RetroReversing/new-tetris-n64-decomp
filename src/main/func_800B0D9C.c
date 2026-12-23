@@ -1,30 +1,34 @@
 #include "decompdecomp_sync_3213dd259bd854e8eb28.h"
 #line 1 "func.c"
-void func_800AFF34(void *, void *, void *);
-void func_800B0040(void *);
+void crossProduct3f(void *, void *, void *);
+void normalizeVector3f(void *);
 
-void func_800B0D9C(void *arg0, void *arg1) {
-    f32 sp34;
-    f32 sp30;
-    f32 sp2C;
-    f32 sp28;
-    f32 sp24;
-    f32 sp20;
+/**
+ * Builds perpendicular normalized basis vectors from the reference vector and the frame direction,
+ * then stores them in the frame.
+ */
+void func_800B0D9C(void *frame, void *referenceVector) {
+    f32 normalizedX;
+    f32 normalizedY;
+    f32 normalizedZ;
+    f32 originalZ;
+    f32 originalY;
+    f32 originalX;
 
-    sp20 = *(f32 *)((char *)arg0 + 0x20);
-    sp24 = *(f32 *)((char *)arg0 + 0x24);
-    sp28 = *(f32 *)((char *)arg0 + 0x28);
-    func_800AFF34(&sp2C, arg1, &sp20);
-    func_800B0040(&sp2C);
-    func_800AFF34(&sp20, &sp2C, arg1);
-    *(f32 *)((char *)arg0 + 0x0) = sp2C;
-    *(f32 *)((char *)arg0 + 0x4) = sp30;
-    *(f32 *)((char *)arg0 + 0x8) = sp34;
-    *(f32 *)((char *)arg0 + 0x10) = *(f32 *)((char *)arg1 + 0x0);
-    *(f32 *)((char *)arg0 + 0x14) = *(f32 *)((char *)arg1 + 0x4);
-    *(f32 *)((char *)arg0 + 0x18) = *(f32 *)((char *)arg1 + 0x8);
-    *(f32 *)((char *)arg0 + 0x20) = sp20;
-    *(f32 *)((char *)arg0 + 0x24) = sp24;
-    *(f32 *)((char *)arg0 + 0x28) = sp28;
+    originalX = *(f32 *)((char *)frame + 0x20);
+    originalY = *(f32 *)((char *)frame + 0x24);
+    originalZ = *(f32 *)((char *)frame + 0x28);
+    crossProduct3f(&normalizedZ, referenceVector, &originalX);
+    normalizeVector3f(&normalizedZ);
+    crossProduct3f(&originalX, &normalizedZ, referenceVector);
+    *(f32 *)((char *)frame + 0x0) = normalizedZ;
+    *(f32 *)((char *)frame + 0x4) = normalizedY;
+    *(f32 *)((char *)frame + 0x8) = normalizedX;
+    *(f32 *)((char *)frame + 0x10) = *(f32 *)((char *)referenceVector + 0x0);
+    *(f32 *)((char *)frame + 0x14) = *(f32 *)((char *)referenceVector + 0x4);
+    *(f32 *)((char *)frame + 0x18) = *(f32 *)((char *)referenceVector + 0x8);
+    *(f32 *)((char *)frame + 0x20) = originalX;
+    *(f32 *)((char *)frame + 0x24) = originalY;
+    *(f32 *)((char *)frame + 0x28) = originalZ;
 }
 

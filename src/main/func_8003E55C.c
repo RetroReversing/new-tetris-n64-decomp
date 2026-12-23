@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-s32 func_80041B48();
+s32 validatePiecePlacement();
 typedef struct 
 {
   u8 pad[0x7];
@@ -9,15 +9,19 @@ typedef struct
     u8 b[0x3];
   } r[1];
 } func_8003E55C_view1;
-s32 func_8003E55C(u8 *arg0)
+/**
+ * Checks each AI placement candidate with validatePiecePlacement and returns 0 as soon as one is
+ * invalid. Returns 1 when every candidate is valid.
+ */
+s32 func_8003E55C(u8 *placements)
 {
-  register s32 var_s0;
-  register u8 *p;
+  register s32 placementIndex;
+  register u8 *placement;
   u8 sp2F, sp2E, sp2D;
-  for (var_s0 = 0; var_s0 < (*arg0); var_s0 = (var_s0 + 1) & 0xFF)
+  for (placementIndex = 0; placementIndex < (*placements); placementIndex = (placementIndex + 1) & 0xFF)
   {
-    p = &((func_8003E55C_view1 *) arg0)->r[(s8) ((s8 *) (arg0 + var_s0))[1]];
-    if (func_80041B48(p[0], p[1], &sp2F, &sp2E, &sp2D) == 0)
+    placement = &((func_8003E55C_view1 *) placements)->r[(s8) ((s8 *) (placements + placementIndex))[1]];
+    if (validatePiecePlacement(placement[0], placement[1], &sp2F, &sp2E, &sp2D) == 0)
     {
       return 0;
     }

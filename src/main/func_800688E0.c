@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-extern u8 *D_8011FB80;
+extern u8 *gMultisquareTrailVertices;
 
 void func_800688E0(void) {
-    register u8 *p = D_8011FB80;
+    register u8 *p = gMultisquareTrailVertices;
     p[0] = 1;
     p[0x2919] = 0x14;
 }

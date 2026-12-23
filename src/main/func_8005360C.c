@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #endif
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 
-s32 func_80083560();
+s32 reportGameError();
 extern char D_800DCE10[];
-extern char D_8011EF30[];
+extern char wonderPauseMenuTextBuffer[];
 extern s32 D_8011F210;
 
 void func_8005360C(void) {
-    if (((s32)&D_8011EF30 != (s32)D_8011F210) && ((s32)(D_8011EF30 + 0xB8) != (s32)D_8011F210) && ((s32)(D_8011EF30 + 0x170) != (s32)D_8011F210) && ((s32)(D_8011EF30 + 0x228) != (s32)D_8011F210)) {
-        func_80083560("PV does not point to a valid PlayerVars object", D_800DCE10);
+    if (((s32)&wonderPauseMenuTextBuffer != (s32)D_8011F210) && ((s32)(wonderPauseMenuTextBuffer + 0xB8) != (s32)D_8011F210) && ((s32)(wonderPauseMenuTextBuffer + 0x170) != (s32)D_8011F210) && ((s32)(wonderPauseMenuTextBuffer + 0x228) != (s32)D_8011F210)) {
+        reportGameError("PV does not point to a valid PlayerVars object", D_800DCE10);
     }
 }
 

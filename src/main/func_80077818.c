@@ -1,25 +1,29 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-s32 func_80059048();
+s32 drawGlyphTile();
 extern u8 D_800D2D10[];
 typedef struct { int field_0; unsigned char pad_4[114]; short field_76; } S_func_80077818_arg1;
-void func_80077818(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, u8 *arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8)
+/**
+ * Draws each character of a hall-of-fame score using the digit texture mapping table. It advances the
+ * horizontal position by the width of each character.
+ */
+void func_80077818(s32 displayList, u8 *scoreRecord, s32 left, s32 top, u8 *digitText, s32 right, s32 clipLeft, s32 clipTop, s32 clipRight)
 {
-  s32 sp3C;
+  s32 digitIndex;
   s32 sp38;
-  if ((((S_func_80077818_arg1*)arg1)->field_0) != 0)
+  if ((((S_func_80077818_arg1*)scoreRecord)->field_0) != 0)
   {
-    sp3C = 0;
-    sp38 = arg2;
-    if ((*arg4) != 0)
+    digitIndex = 0;
+    sp38 = left;
+    if ((*digitText) != 0)
     {
       do
       {
-        func_80059048(arg0, ((S_func_80077818_arg1*)arg1)->field_0, 0, ((*(D_800D2D10 + (*(arg4 + sp3C)))) * (((S_func_80077818_arg1*)arg1)->field_76)), ((s16 *)((s8 *) arg1 + 4))[*(D_800D2D10 + (*(arg4 + sp3C)))] - 1, ((*(D_800D2D10 + (*(arg4 + sp3C)))) * (((S_func_80077818_arg1*)arg1)->field_76)) + (((S_func_80077818_arg1*)arg1)->field_76) - 1, arg2, arg3, arg5, arg6, arg7, arg8);
-        arg2 += *((s16 *) (((s8 *) (arg1 + ((*(D_800D2D10 + (*(arg4 + sp3C)))) * 2))) + 4));
-        sp3C += 1;
+        drawGlyphTile(displayList, ((S_func_80077818_arg1*)scoreRecord)->field_0, 0, ((*(D_800D2D10 + (*(digitText + digitIndex)))) * (((S_func_80077818_arg1*)scoreRecord)->field_76)), ((s16 *)((s8 *) scoreRecord + 4))[*(D_800D2D10 + (*(digitText + digitIndex)))] - 1, ((*(D_800D2D10 + (*(digitText + digitIndex)))) * (((S_func_80077818_arg1*)scoreRecord)->field_76)) + (((S_func_80077818_arg1*)scoreRecord)->field_76) - 1, left, top, right, clipLeft, clipTop, clipRight);
+        left += *((s16 *) (((s8 *) (scoreRecord + ((*(D_800D2D10 + (*(digitText + digitIndex)))) * 2))) + 4));
+        digitIndex += 1;
       }
-      while ((*(arg4 + sp3C)) != 0);
+      while ((*(digitText + digitIndex)) != 0);
     }
   }
 }

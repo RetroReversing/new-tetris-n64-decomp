@@ -20,18 +20,23 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_80057460(void **, s32, s32, s16, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK func_8005DB90(void **, s32, s32, s16, s32, s32, s32, s32, s32, s32, s32); /* extern */
-extern u8 *D_800E20C0;
+extern u8 *gDisplayListHead;
 
-void func_80057338(void *arg0) {
+/**
+ * Appends a display-list command to draw an image, using its dimensions to choose a specialized
+ * large-image renderer. The draw uses the image data, palette, position, and tint values stored in the
+ * descriptor.
+ */
+void func_80057338(void *image) {
     void *sp3C;
 
-    sp3C = D_800E20C0;
-    D_800E20C0 += 8;
+    sp3C = gDisplayListHead;
+    gDisplayListHead += 8;
     M2C_FIELD(sp3C, s32 *, 0) = 0xE7000000;
     M2C_FIELD(sp3C, s32 *, 4) = 0;
-    if ((M2C_FIELD(arg0, s16 *, 0xC) == 0x400) && (M2C_FIELD(arg0, s16 *, 0xE) == 0x400)) {
-        func_80057460(&D_800E20C0, M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s16 *, 8), (s32) M2C_FIELD(arg0, s16 *, 0xA), (s32) M2C_FIELD(arg0, u8 *, 0x10), (s32) M2C_FIELD(arg0, u8 *, 0x11), (s32) M2C_FIELD(arg0, u8 *, 0x12), (s32) M2C_FIELD(arg0, u8 *, 0x13));
+    if ((M2C_FIELD(image, s16 *, 0xC) == 0x400) && (M2C_FIELD(image, s16 *, 0xE) == 0x400)) {
+        func_80057460(&gDisplayListHead, M2C_FIELD(image, s32 *, 0), M2C_FIELD(image, s32 *, 4), M2C_FIELD(image, s16 *, 8), (s32) M2C_FIELD(image, s16 *, 0xA), (s32) M2C_FIELD(image, u8 *, 0x10), (s32) M2C_FIELD(image, u8 *, 0x11), (s32) M2C_FIELD(image, u8 *, 0x12), (s32) M2C_FIELD(image, u8 *, 0x13));
         return;
     }
-    func_8005DB90(&D_800E20C0, M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s16 *, 8), (s32) M2C_FIELD(arg0, s16 *, 0xA), (s32) M2C_FIELD(arg0, u8 *, 0x10), (s32) M2C_FIELD(arg0, u8 *, 0x11), (s32) M2C_FIELD(arg0, u8 *, 0x12), (s32) M2C_FIELD(arg0, u8 *, 0x13), (s32) M2C_FIELD(arg0, s16 *, 0xC), (s32) M2C_FIELD(arg0, s16 *, 0xE));
+    func_8005DB90(&gDisplayListHead, M2C_FIELD(image, s32 *, 0), M2C_FIELD(image, s32 *, 4), M2C_FIELD(image, s16 *, 8), (s32) M2C_FIELD(image, s16 *, 0xA), (s32) M2C_FIELD(image, u8 *, 0x10), (s32) M2C_FIELD(image, u8 *, 0x11), (s32) M2C_FIELD(image, u8 *, 0x12), (s32) M2C_FIELD(image, u8 *, 0x13), (s32) M2C_FIELD(image, s16 *, 0xC), (s32) M2C_FIELD(image, s16 *, 0xE));
 }

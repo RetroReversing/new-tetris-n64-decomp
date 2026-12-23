@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct {
     s16 f0;
@@ -9,19 +9,24 @@ typedef struct {
     s32 fC;
 } Bounds;
 
-void func_80067C1C(u8 *, void *);
-s32 func_8006A4EC(s32, s32, u8);
-s32 func_8006A050(s32, s32, s32);
+void expandPieceBounds(u8 *, void *);
+s32 testFourByFourBoardRegion(s32, s32, u8);
+s32 createMultisquare(s32, s32, s32);
 void func_8006A6F0(void *);
-extern u8 *D_8011FB70;
+extern u8 *gCurrentFallingPiece;
 
-void func_8006A740(void *arg0) {
+/**
+ * Searches the piece's board bounds for rows ready to clear, prioritizing status 2 before status 1.
+ * When a row is found, it creates the corresponding multisquare effect and advances the clear
+ * animation; otherwise it marks the clear state complete.
+ */
+void func_8006A740(void *clearState) {
     Bounds bounds;
     s16 sp2E, sp2C, sp2A, sp28;
     s32 sp24, sp20;
     u8 sp1F;
 
-    func_80067C1C(D_8011FB70, &bounds);
+    expandPieceBounds(gCurrentFallingPiece, &bounds);
     sp28 = bounds.f4 - 3;
     sp2A = bounds.f6 - 3;
     sp2C = bounds.f0;
@@ -40,7 +45,7 @@ void func_8006A740(void *arg0) {
     }
     for (sp20 = sp2A; sp20 <= sp2E; sp20++) {
         for (sp24 = sp28; sp24 <= sp2C; sp24++) {
-            sp1F = func_8006A4EC(sp24, sp20, D_8011FB70[0x13]);
+            sp1F = testFourByFourBoardRegion(sp24, sp20, gCurrentFallingPiece[0x13]);
             if (sp1F == 2) {
                 break;
             }
@@ -50,13 +55,13 @@ void func_8006A740(void *arg0) {
         }
     }
     if (sp1F == 2) {
-        func_8006A050(sp24, sp20, 2);
-        func_8006A6F0(arg0);
+        createMultisquare(sp24, sp20, 2);
+        func_8006A6F0(clearState);
         return;
     }
     for (sp20 = sp2A; sp20 <= sp2E; sp20++) {
         for (sp24 = sp28; sp24 <= sp2C; sp24++) {
-            sp1F = func_8006A4EC(sp24, sp20, D_8011FB70[0x13]);
+            sp1F = testFourByFourBoardRegion(sp24, sp20, gCurrentFallingPiece[0x13]);
             if (sp1F == 1) {
                 break;
             }
@@ -66,10 +71,10 @@ void func_8006A740(void *arg0) {
         }
     }
     if (sp1F == 1) {
-        func_8006A050(sp24, sp20, 1);
-        func_8006A6F0(arg0);
+        createMultisquare(sp24, sp20, 1);
+        func_8006A6F0(clearState);
         return;
     }
-    *(s8 *)((u8 *)arg0 + 1) = 1;
+    *(s8 *)((u8 *)clearState + 1) = 1;
 }
 

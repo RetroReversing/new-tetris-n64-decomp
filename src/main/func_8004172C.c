@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct S_D_8011FB70 {
     u8 unk_0[0xA];
@@ -14,25 +14,30 @@ typedef struct S_D_8011FB70 {
     u8 unk_13;
 } S_D_8011FB70;
 
-extern S_D_8011FB70 *D_8011FB70;
+extern S_D_8011FB70 *gCurrentFallingPiece;
 
-s32 func_800408B0(u8, u8, u8);
+s32 hasPieceOpeningAtOffset(u8, u8, u8);
 s32 func_800416CC(u8, u8, u8);
 
-s32 func_8004172C(s8 arg0, s8 arg1, s8 arg2) {
-    register S_D_8011FB70 *ptr;
+/**
+ * Applies a movement and rotation to the current falling piece, then checks whether it fits. It keeps
+ * the change when either the row check or full placement check succeeds; otherwise it restores the
+ * original position and rotation.
+ */
+s32 func_8004172C(s8 deltaX, s8 deltaY, s8 rotationDelta) {
+    register S_D_8011FB70 *piece;
 
-    ptr = D_8011FB70;
-    ptr->unk_11 += arg0;
-    ptr->unk_12 += arg1;
-    ptr->unk_A = (ptr->unk_A + arg2) & 3;
-    if (func_800408B0(ptr->unk_12, ptr->unk_A, ptr->unk_13) != 0) {
+    piece = gCurrentFallingPiece;
+    piece->unk_11 += deltaX;
+    piece->unk_12 += deltaY;
+    piece->unk_A = (piece->unk_A + rotationDelta) & 3;
+    if (hasPieceOpeningAtOffset(piece->unk_12, piece->unk_A, piece->unk_13) != 0) {
         return 1;
     }
-    if (func_800416CC(ptr->unk_11, ptr->unk_12, ptr->unk_A) == 0) {
-        ptr->unk_11 -= arg0;
-        ptr->unk_12 -= arg1;
-        ptr->unk_A = (ptr->unk_A - arg2) & 3;
+    if (func_800416CC(piece->unk_11, piece->unk_12, piece->unk_A) == 0) {
+        piece->unk_11 -= deltaX;
+        piece->unk_12 -= deltaY;
+        piece->unk_A = (piece->unk_A - rotationDelta) & 3;
         return 0;
     }
     return 1;

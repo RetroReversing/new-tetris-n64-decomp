@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-extern void *func_8007E03C(s32);
-extern void *D_800D05C0;
+extern void *allocateScrollerAssetBuffer(s32);
+extern void *wonderPauseMenuState;
 
 s32 func_80072140(u8 arg0) {
     register u8 *ptr;
-    D_800D05C0 = func_8007E03C(0x8C);
-    ptr = D_800D05C0;
+    wonderPauseMenuState = allocateScrollerAssetBuffer(0x8C);
+    ptr = wonderPauseMenuState;
     if (ptr == NULL) {
         return 0;
     }

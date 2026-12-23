@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } GfxT;
 typedef struct { f32 m[4][4]; } MtxF4;
@@ -40,8 +40,8 @@ typedef struct {
     MtxF4 mtx;
 } Cam;
 
-GfxT *func_800A4B98(GfxT *, u8 *);
-void func_800B11C4(Hsl *, Rgb *);
+GfxT *appendTextureDisplayListCommands(GfxT *, u8 *);
+void convertHslToRgb(Hsl *, Rgb *);
 void guMtxF2L(MtxF4 *, MtxT *);
 extern GfxT D_800D9208[];
 extern GfxT D_800D9248[];
@@ -65,7 +65,7 @@ GfxT *func_800AD2FC(GfxT *gfx, PuffSys *sys, Cam *cam) {
     } else {
         which = 1;
     }
-    gfx = func_800A4B98(gfx, sys->tex);
+    gfx = appendTextureDisplayListCommands(gfx, sys->tex);
     if (cam->flags & 0x100) {
         { GfxT *g = gfx++; g->w0 = 0xDE000000; g->w1 = (u32) D_800D9248; }
     } else {
@@ -106,7 +106,7 @@ GfxT *func_800AD2FC(GfxT *gfx, PuffSys *sys, Cam *cam) {
             hsl.h = sys->hslStart.h * u + sys->hslEnd.h * t;
             hsl.s = sys->hslStart.s * u + sys->hslEnd.s * t;
             hsl.l = sys->hslStart.l * u + sys->hslEnd.l * t;
-            func_800B11C4(&hsl, &rgb);
+            convertHslToRgb(&hsl, &rgb);
             alpha = sys->alphaStart * u + sys->alphaEnd * t;
             r = rgb.r * 255.0;
             g_ = rgb.g * 255.0;

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -11,51 +11,55 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80051104();
-s32 func_80051790();
-s32 func_80051880();
+s32 beginPauseMenuTransition();
+s32 markActiveFinishTimersElapsed();
 extern u8 D_800CFF50;
-extern u32 D_801109F4;
-extern char D_8011EF30[];
+extern u32 gFrameDelta;
+extern char wonderPauseMenuTextBuffer[];
 
-void func_800519B4(u8 *arg0) {
-    register s32 var_s0;
-    register s32 var_s1;
-    register s32 var_s2;
-    register u8 *temp_s3;
-    register s32 var_s4;
-    register s32 var_s5;
-    register u8 *temp_s6;
-    u8 temp_t2;
+/**
+ * Checks active players for pause menu input and dispatches the selected player's action. When no
+ * player input is pending, it updates the frame timer and handles the menu timeout.
+ */
+void func_800519B4(u8 *menuState) {
+    register s32 hasSelectedPlayer;
+    register s32 selectedPlayerIndex;
+    register s32 playerIndex;
+    register u8 *playerTextState;
+    register s32 hasActiveSelection;
+    register s32 timeoutPlayerIndex;
+    register u8 *timeoutTextState;
+    u8 inputState;
 
-    var_s0 = 0;
-    var_s1 = 0;
-    for (var_s2 = 0; var_s2 < (s32) M2C_FIELD(arg0, u8 *, 5); var_s2++) {
-        if ((M2C_FIELD(M2C_FIELD(((s32 *)arg0 + var_s2), s32 **, 0xE12C), u8 *, 2) != 0) && ((temp_s3 = (u8 *)(D_8011EF30 + ((var_s2 * 0xB8) + 0x28))), (*(s32 *)((s8 *)temp_s3 + 0x8C) & 0x1000)) && (D_800CFF50 != 0)) {
-            var_s0 = 1;
-            var_s1 = var_s2;
+    hasSelectedPlayer = 0;
+    selectedPlayerIndex = 0;
+    for (playerIndex = 0; playerIndex < (s32) M2C_FIELD(menuState, u8 *, 5); playerIndex++) {
+        if ((M2C_FIELD(M2C_FIELD(((s32 *)menuState + playerIndex), s32 **, 0xE12C), u8 *, 2) != 0) && ((playerTextState = (u8 *)(wonderPauseMenuTextBuffer + ((playerIndex * 0xB8) + 0x28))), (*(s32 *)((s8 *)playerTextState + 0x8C) & 0x1000)) && (D_800CFF50 != 0)) {
+            hasSelectedPlayer = 1;
+            selectedPlayerIndex = playerIndex;
         }
     }
-    if (var_s0 != 0) {
-        func_80051790(arg0, var_s1);
+    if (hasSelectedPlayer != 0) {
+        beginPauseMenuTransition(menuState, selectedPlayerIndex);
         return;
     }
-    if (func_80051104(arg0) == 0) {
-        if (M2C_FIELD(arg0, u8 *, 7) > (u32) D_801109F4) {
-            M2C_FIELD(arg0, u8 *, 7) = M2C_FIELD(arg0, u8 *, 7) - D_801109F4;
+    if (func_80051104(menuState) == 0) {
+        if (M2C_FIELD(menuState, u8 *, 7) > (u32) gFrameDelta) {
+            M2C_FIELD(menuState, u8 *, 7) = M2C_FIELD(menuState, u8 *, 7) - gFrameDelta;
             return;
         }
-        var_s5 = 0;
-        var_s4 = 0;
-        for (; var_s5 < (s32) M2C_FIELD(arg0, u8 *, 5); var_s5++) {
-            temp_s6 = (u8 *)(D_8011EF30 + ((var_s5 * 0xB8) + 0x28));
-            if (*(s32 *)((s8 *)temp_s6 + 0x8C) & 0x9000) {
-                var_s4 = 1;
+        timeoutPlayerIndex = 0;
+        hasActiveSelection = 0;
+        for (; timeoutPlayerIndex < (s32) M2C_FIELD(menuState, u8 *, 5); timeoutPlayerIndex++) {
+            timeoutTextState = (u8 *)(wonderPauseMenuTextBuffer + ((timeoutPlayerIndex * 0xB8) + 0x28));
+            if (*(s32 *)((s8 *)timeoutTextState + 0x8C) & 0x9000) {
+                hasActiveSelection = 1;
             }
         }
-        if (var_s4 != 0) {
-            func_80051880(arg0);
+        if (hasActiveSelection != 0) {
+            markActiveFinishTimersElapsed(menuState);
         }
-        M2C_FIELD(arg0, u8 *, 7) = 0U;
+        M2C_FIELD(menuState, u8 *, 7) = 0U;
     }
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,38 +20,42 @@ extern f32 m2c_fbits;
 
 s32 func_8004624C(s8); /* matched callee */
 void func_8007ECC8(f32); /* matched callee */
-M2C_UNK func_800438A8(void *);                      /* extern */
-M2C_UNK func_80043ED8(void *);                      /* extern */
-s32 func_8004619C(s8);                              /* extern */
+M2C_UNK initializeHallOfFameEntries(void *);                      /* extern */
+M2C_UNK loadHallOfFamePageAssets(void *);                      /* extern */
+s32 isHallOfFameInitialsCharacter(s8);                              /* extern */
 extern s8 D_800CF830;
 extern s8 D_800CF834;
-extern s8 D_800CF838;
+extern s8 gWonderViewerAssets;
 extern s8 D_800CF83C;
 
-void func_800442F8(void *arg0) {
-    register s32 var_s0;
+/**
+ * Updates hall-of-fame entries or page assets when the selected view changes. It resets the menu timer
+ * and selects the page-change transition state when needed.
+ */
+void func_800442F8(void *menuState) {
+    register s32 pageChanged;
 
-    var_s0 = 0;
+    pageChanged = 0;
     if (D_800CF834 != D_800CF830) {
-        M2C_FIELD(arg0, s8 *, 1) = (s8) D_800CF830;
-        func_800438A8(arg0);
+        M2C_FIELD(menuState, s8 *, 1) = (s8) D_800CF830;
+        initializeHallOfFameEntries(menuState);
         D_800CF834 = D_800CF830;
-    } else if (D_800CF83C != D_800CF838) {
-        M2C_FIELD(arg0, s8 *, 1) = func_8004624C(D_800CF838 - 1);
-        func_80043ED8(arg0);
-        D_800CF83C = D_800CF838;
+    } else if (D_800CF83C != gWonderViewerAssets) {
+        M2C_FIELD(menuState, s8 *, 1) = func_8004624C(gWonderViewerAssets - 1);
+        loadHallOfFamePageAssets(menuState);
+        D_800CF83C = gWonderViewerAssets;
         func_8007ECC8(90.0f);
-        var_s0 = 1;
-    } else if (func_8004619C(M2C_FIELD(arg0, s8 *, 1)) != 0) {
-        func_80043ED8(arg0);
+        pageChanged = 1;
+    } else if (isHallOfFameInitialsCharacter(M2C_FIELD(menuState, s8 *, 1)) != 0) {
+        loadHallOfFamePageAssets(menuState);
     } else {
-        func_800438A8(arg0);
+        initializeHallOfFameEntries(menuState);
     }
-    M2C_FIELD(arg0, s16 *, 2) = 0;
-    if (var_s0 != 0) {
-        M2C_FIELD(arg0, s8 *, 0) = 8;
+    M2C_FIELD(menuState, s16 *, 2) = 0;
+    if (pageChanged != 0) {
+        M2C_FIELD(menuState, s8 *, 0) = 8;
         return;
     }
-    M2C_FIELD(arg0, s8 *, 0) = 0;
+    M2C_FIELD(menuState, s8 *, 0) = 0;
 }
 

@@ -18,24 +18,28 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800746C0(M2C_UNK *, s32, s32);         /* extern */
-s32 func_80074888(M2C_UNK *, s32);                  /* extern */
-s32 func_8007E03C(s32);                             /* extern */
+M2C_UNK loadWonderImage(M2C_UNK *, s32, s32);         /* extern */
+s32 getWonderImageLoadSize(M2C_UNK *, s32);                  /* extern */
+s32 allocateScrollerAssetBuffer(s32);                             /* extern */
 M2C_UNK func_8009F2DC(void *);                      /* extern */
-extern M2C_UNK D_273A00;
+extern M2C_UNK gWonderImageAsset;
 
-void func_8008F280(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    if (arg1 == -1) {
-        M2C_FIELD(arg0, s32 *, 0x10C) = arg4;
+/**
+ * Initializes the Wonder Viewer framebuffer state and loads its image when an image index is supplied.
+ * It sets the position and animation fields, then prepares the framebuffer for rendering.
+ */
+void func_8008F280(void *framebuffer, s32 imageIndex, s32 xPosition, s32 yPosition, s32 sharedAssetBuffer) {
+    if (imageIndex == -1) {
+        M2C_FIELD(framebuffer, s32 *, 0x10C) = sharedAssetBuffer;
     } else {
-        M2C_FIELD(arg0, s32 *, 0x10C) = func_8007E03C(func_80074888(&D_273A00, arg1));
-        func_800746C0(&D_273A00, M2C_FIELD(arg0, s32 *, 0x10C), arg1);
+        M2C_FIELD(framebuffer, s32 *, 0x10C) = allocateScrollerAssetBuffer(getWonderImageLoadSize(&gWonderImageAsset, imageIndex));
+        loadWonderImage(&gWonderImageAsset, M2C_FIELD(framebuffer, s32 *, 0x10C), imageIndex);
     }
-    M2C_FIELD(arg0, s32 *, 0x118) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x11C) = arg3;
-    M2C_FIELD(arg0, s32 *, 0x114) = 0;
-    M2C_FIELD(arg0, s32 *, 0x134) = 0;
-    M2C_FIELD(arg0, f32 *, 0x128) = 0.0f;
-    M2C_FIELD(arg0, s32 *, 0x120) = 0;
-    func_8009F2DC(arg0);
+    M2C_FIELD(framebuffer, s32 *, 0x118) = xPosition;
+    M2C_FIELD(framebuffer, s32 *, 0x11C) = yPosition;
+    M2C_FIELD(framebuffer, s32 *, 0x114) = 0;
+    M2C_FIELD(framebuffer, s32 *, 0x134) = 0;
+    M2C_FIELD(framebuffer, f32 *, 0x128) = 0.0f;
+    M2C_FIELD(framebuffer, s32 *, 0x120) = 0;
+    func_8009F2DC(framebuffer);
 }

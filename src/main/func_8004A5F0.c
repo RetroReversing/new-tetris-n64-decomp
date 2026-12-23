@@ -1,26 +1,26 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct { s16 m0; } Rec_D_8011F210;
 s32 func_8003B5D0(s32 *);
 s32 func_8003B654(s32 *, s32);
 u8 func_8003B684(s32 *, s32);
-s32 func_8003BA0C(s32 *, s32);
-s32 func_8003BBB0(s32 *, s32, s32);
-s32 func_8003BC3C(s32 *, s32);
-s32 func_80060D58(s32);
+s32 submitControllerPakCommand(s32 *, s32);
+s32 initializeControllerTask(s32 *, s32, s32);
+s32 sendControllerRequestAndWait(s32 *, s32);
+s32 setWonderVideoBuffer(s32);
 s32 func_80061124();
-s32 func_80061134(s32, s32);
-s32 func_80084E20(s32, s32 *, s32);
-s32 func_80087784(s32 *);
-s32 func_800A33E4(void *);
-s32 func_800A3534(void *);
-extern s32 D_80000300;
+s32 clearWonderImageBuffers(s32, s32);
+s32 loadWonderSceneAssets(s32, s32 *, s32);
+s32 waitForGraphicsTaskCompletion(s32 *);
+s32 updateControllerInput(void *);
+s32 readControllerSample(void *);
+extern s32 gVideoModeSelection;
 extern u8 D_800CFE50;
 extern s32 D_800CFE54;
 extern s8 D_800CFE58;
 extern u8 D_800CFE5C;
 extern s16 D_800CFED4;
-extern s8 D_800CFEE8;
+extern s8 wonderSceneReady;
 extern s32 D_8010DE40;
 extern u8 D_801101A0;
 extern u16 D_801103EE;
@@ -28,24 +28,28 @@ extern s32 D_80110584;
 extern s32 D_80110588;
 extern s32 D_8011EF54;
 extern u8 *D_8011F210;
-extern s32 D_80120A70;
+extern s32 gWonderBackdropState;
+/**
+ * Updates controller input state and handles button events, including transitions into and out of
+ * controller configuration actions.
+ */
 void func_8004A5F0(void)
 {
   s32 sp1C;
-  if (D_80000300 == 0)
+  if (gVideoModeSelection == 0)
   {
-    D_800CFEE8 = 0xF;
+    wonderSceneReady = 0xF;
     D_800CFED4 = 0;
     D_800CFE54 = 0;
     return;
   }
-  if (func_800A3534(D_8011F210 + 4) != 0)
+  if (readControllerSample(D_8011F210 + 4) != 0)
   {
     do
     {
-      func_800A33E4(D_8011F210 + 4);
+      updateControllerInput(D_8011F210 + 4);
     }
-    while (func_800A3534(D_8011F210 + 4) != 0);
+    while (readControllerSample(D_8011F210 + 4) != 0);
   }
   *((s32 **) (((char *) D_8011F210) + 0x1C)) = (s32 *) (*((s32 **) (((char *) D_8011F210) + 0x18)));
   *((s32 *) (((char *) D_8011F210) + 0x24)) = (s32) ((*(*((s32 **) (((char *) D_8011F210) + 0x1C)))) & ((*((s32 *) (((char *) D_8011F210) + 0x20))) ^ (-1)));
@@ -55,13 +59,13 @@ void func_8004A5F0(void)
     if (!(D_801101A0 & 1))
     {
       func_80061124();
-      func_80060D58(1);
-      func_80084E20(8, &D_80120A70, 1);
-      func_80087784(&D_80120A70);
-      D_800CFEE8 = 0;
+      setWonderVideoBuffer(1);
+      loadWonderSceneAssets(8, &gWonderBackdropState, 1);
+      waitForGraphicsTaskCompletion(&gWonderBackdropState);
+      wonderSceneReady = 0;
       D_800CFE54 = 0;
-      func_80061134(0x190, 0x12C);
-      func_80060D58(0);
+      clearWonderImageBuffers(0x190, 0x12C);
+      setWonderVideoBuffer(0);
       return;
     }
     if (D_800CFE5C & (1 << ((Rec_D_8011F210 *) D_8011F210)->m0))
@@ -86,19 +90,19 @@ void func_8004A5F0(void)
               D_800CFE50 = 0;
               goto block_30;
             }
-            sp1C = func_8003BC3C(&D_8010DE40, D_80110584);
+            sp1C = sendControllerRequestAndWait(&D_8010DE40, D_80110584);
             if (sp1C == 0)
             {
               D_800CFE50 = 0;
               goto block_30;
             }
             D_800CFE50 = func_8003B684(&D_8010DE40, D_80110584);
-            D_800CFEE8 = 0xE;
+            wonderSceneReady = 0xE;
             D_800CFE54 = 0;
             D_800CFED4 = 4;
             return;
           }
-          if (((func_8003BA0C(&D_8010DE40, D_80110584) & 0xFF) >= 0x10) || (func_8003BBB0(&D_8010DE40, 0, D_80110584) < 0x100))
+          if (((submitControllerPakCommand(&D_8010DE40, D_80110584) & 0xFF) >= 0x10) || (initializeControllerTask(&D_8010DE40, 0, D_80110584) < 0x100))
           {
             if ((*((s32 *) (((s8 *) (&D_8011EF54)) + (D_80110584 * 0xB8)))) & 0x1000)
             {
@@ -108,7 +112,7 @@ void func_8004A5F0(void)
             {
               D_800CFE58 = 0;
             }
-            D_800CFEE8 = 0xE;
+            wonderSceneReady = 0xE;
             D_800CFE54 = 0;
             D_800CFED4 = 4;
             return;
@@ -122,9 +126,9 @@ void func_8004A5F0(void)
         {
           D_800CFE58 = 1;
           D_80110584 = (s32) (*((s16 *) (((char *) D_8011F210) + 0)));
-          if (D_80000300 == 0)
+          if (gVideoModeSelection == 0)
           {
-            D_800CFEE8 = 0xF;
+            wonderSceneReady = 0xF;
             D_800CFED4 = 0;
             return;
           }
@@ -133,7 +137,7 @@ void func_8004A5F0(void)
             D_80110588 = func_8003B684(&D_8010DE40, D_80110584) >> 4;
             if (D_80110588 & 0xF)
             {
-              if (func_8003BC3C(&D_8010DE40, D_80110584) == 0)
+              if (sendControllerRequestAndWait(&D_8010DE40, D_80110584) == 0)
               {
                 D_800CFE54 -= 1;
                 return;
@@ -144,7 +148,7 @@ void func_8004A5F0(void)
               }
               return;
             }
-            D_800CFEE8 = 0xE;
+            wonderSceneReady = 0xE;
             D_800CFE54 = 0;
           }
           D_800CFED4 = 4;
@@ -159,7 +163,7 @@ void func_8004A5F0(void)
       if (D_800CFE54 == 5)
       {
         D_800CFE54 = 0;
-        D_800CFEE8 = 2;
+        wonderSceneReady = 2;
       }
     }
   }

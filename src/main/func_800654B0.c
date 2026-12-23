@@ -20,16 +20,19 @@ extern f32 m2c_fbits;
 
 s32 func_8006537C(s32, void *, s32);        /* extern */
 
-void func_800654B0(u8 *arg0) {
+/**
+ * Toggles between the two piece motion buffers and processes the newly selected buffer.
+ */
+void func_800654B0(u8 *pieceMotionState) {
 
-    switch ((*(u8 *)((s8 *)arg0 + 1))) {
+    switch ((*(u8 *)((s8 *)pieceMotionState + 1))) {
         case 0:
-            (*(u8 *)((s8 *)arg0 + 1)) = 1U;
-            func_8006537C((*(s32 *)((s8 *)arg0 + 0x1C)), arg0 + 2, 0xC);
+            (*(u8 *)((s8 *)pieceMotionState + 1)) = 1U;
+            func_8006537C((*(s32 *)((s8 *)pieceMotionState + 0x1C)), pieceMotionState + 2, 0xC);
             break;
         case 1:
-            (*(u8 *)((s8 *)arg0 + 1)) = 0U;
-            func_8006537C((*(s32 *)((s8 *)arg0 + 0x1C)), arg0 + 0xE, 0xC);
+            (*(u8 *)((s8 *)pieceMotionState + 1)) = 0U;
+            func_8006537C((*(s32 *)((s8 *)pieceMotionState + 0x1C)), pieceMotionState + 0xE, 0xC);
             return;
     }
     return;

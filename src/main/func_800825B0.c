@@ -1,50 +1,54 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-u32 func_80081F0C(s32, u32, void *, s32 *, s32);    /* extern */
+u32 encodeLzBlock(s32, u32, void *, s32 *, s32);    /* extern */
 
 typedef union {
     u32 w;
     struct { u8 b0, b1, b2, b3; } b;
 } U32B;
 
-s32 func_800825B0(s32 arg0, u32 arg1, u8 *arg2, s32 *arg3, s32 arg4) {
-    u8 *sp2C;
-    U32B sp28;
-    u8 *sp24;
-    u32 sp20;
+/**
+ * Compresses an input block using the game's LZ format, writing encoded bytes and the output size. It
+ * delegates match discovery to encodeLzBlock and appends the stream terminator.
+ */
+s32 func_800825B0(s32 inputAddress, u32 inputSize, u8 *output, s32 *outputSize, s32 dictionary) {
+    u8 *outputCursor;
+    U32B matchLength;
+    u8 *matchSource;
+    u32 encodedLength;
 
-    sp2C = arg2;
-    if (arg1 < 0xEU) {
-        sp28.w = arg1;
+    outputCursor = output;
+    if (inputSize < 0xEU) {
+        matchLength.w = inputSize;
     } else {
-        sp28.w = func_80081F0C(arg0, arg1, sp2C, arg3, arg4);
-        sp2C += *arg3;
+        matchLength.w = encodeLzBlock(inputAddress, inputSize, outputCursor, outputSize, dictionary);
+        outputCursor += *outputSize;
     }
-    if (sp28.w != 0) {
-        sp24 = (u8 *) ((arg0 + arg1) - sp28.w);
-        if ((sp2C == arg2) && (sp28.w < 0xEFU)) {
-            *sp2C++ = (u8) (sp28.w + 0x11);
-        } else if (sp28.w < 4U) {
-            sp2C[-2] |= sp28.b.b3;
-        } else if (sp28.w < 0x13U) {
-            *sp2C++ = (u8) (sp28.w - 3);
+    if (matchLength.w != 0) {
+        matchSource = (u8 *) ((inputAddress + inputSize) - matchLength.w);
+        if ((outputCursor == output) && (matchLength.w < 0xEFU)) {
+            *outputCursor++ = (u8) (matchLength.w + 0x11);
+        } else if (matchLength.w < 4U) {
+            outputCursor[-2] |= matchLength.b.b3;
+        } else if (matchLength.w < 0x13U) {
+            *outputCursor++ = (u8) (matchLength.w - 3);
         } else {
-            sp20 = sp28.w - 0x12;
-            *sp2C++ = 0;
-            while (sp20 >= 0x100U) {
-                sp20 -= 0xFF;
-                *sp2C++ = 0;
+            encodedLength = matchLength.w - 0x12;
+            *outputCursor++ = 0;
+            while (encodedLength >= 0x100U) {
+                encodedLength -= 0xFF;
+                *outputCursor++ = 0;
             }
-            *sp2C++ = (u8) sp20;
+            *outputCursor++ = (u8) encodedLength;
         }
         do {
-            *sp2C++ = *sp24++;
-        } while (--sp28.w != 0);
+            *outputCursor++ = *matchSource++;
+        } while (--matchLength.w != 0);
     }
-    *sp2C++ = 0x11;
-    *sp2C++ = 0;
-    *sp2C++ = 0;
-    *arg3 = sp2C - arg2;
+    *outputCursor++ = 0x11;
+    *outputCursor++ = 0;
+    *outputCursor++ = 0;
+    *outputSize = outputCursor - output;
     return 0;
 }
 

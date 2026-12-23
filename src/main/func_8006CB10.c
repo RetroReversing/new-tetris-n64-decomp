@@ -1,46 +1,50 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-void func_8006C09C(u8 *);
-void func_8006C160(u8 *, s32);
-void func_8006C318(u8 *);
-void func_8006C5C4(u8 *, s32);
+void initializeLineClearAnimations(u8 *);
+void updateMultiPlayerTurnState(u8 *, s32);
+void initializeKeySpinVelocity(u8 *);
+void updateMultiplayerPieceState(u8 *, s32);
 void func_8006C644(u8 *);
-void func_8006C690(u8 *, s32);
-void func_8006CA90(void *);
-void func_8008A5C8(s32 *, s32 *, s32);
-extern s32 D_800D3A90;
-extern s32 D_801235B0;
+void updateMultiplayerFallingPieceRow(u8 *, s32);
+void updateMultiplayerEnclosureState(void *);
+void playPieceMoveSound(s32 *, s32 *, s32);
+extern s32 pieceMoveAudioParameters;
+extern s32 pieceAudioState;
 
-u8 func_8006CB10(u8 *arg0, s32 arg1) {
+/**
+ * Dispatches the multiplayer player state to the handler for its current phase, then returns the
+ * resulting action code.
+ */
+u8 func_8006CB10(u8 *playerState, s32 turnMode) {
     do {
-        switch (arg0[0]) {
+        switch (playerState[0]) {
         case 2:
-            func_8006CA90(arg0);
+            updateMultiplayerEnclosureState(playerState);
             break;
         case 3:
-            func_8006C09C(arg0);
-            func_8008A5C8(&D_801235B0, &D_800D3A90, 8);
-            func_8008A5C8(&D_801235B0, &D_800D3A90, 0x14);
+            initializeLineClearAnimations(playerState);
+            playPieceMoveSound(&pieceAudioState, &pieceMoveAudioParameters, 8);
+            playPieceMoveSound(&pieceAudioState, &pieceMoveAudioParameters, 0x14);
             break;
         case 4:
-            func_8006C160(arg0, arg1);
+            updateMultiPlayerTurnState(playerState, turnMode);
             break;
         case 5:
-            func_8008A5C8(&D_801235B0, &D_800D3A90, 8);
-            func_8008A5C8(&D_801235B0, &D_800D3A90, 0x15);
-            func_8006C318(arg0);
+            playPieceMoveSound(&pieceAudioState, &pieceMoveAudioParameters, 8);
+            playPieceMoveSound(&pieceAudioState, &pieceMoveAudioParameters, 0x15);
+            initializeKeySpinVelocity(playerState);
             break;
         case 6:
-            func_8006C5C4(arg0, arg1);
+            updateMultiplayerPieceState(playerState, turnMode);
             break;
         case 7:
-            func_8006C644(arg0);
+            func_8006C644(playerState);
             break;
         case 8:
-            func_8006C690(arg0, arg1);
+            updateMultiplayerFallingPieceRow(playerState, turnMode);
             break;
         }
-    } while (arg0[2] == 0);
-    return arg0[1];
+    } while (playerState[2] == 0);
+    return playerState[1];
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct {
     /* 0x00 */ u8 flags;
@@ -21,28 +21,32 @@ typedef struct {
 
 typedef struct { char b[4]; } U4;
 
-extern UnkStruct80070A34 *D_8011FC10;
+extern UnkStruct80070A34 *gTrailGeometry;
 
+/**
+ * Applies pending updates to the shared trail geometry state, calculating scaled offsets and
+ * reciprocal values before clearing its update flags.
+ */
 void func_80070A34(void) {
-    register UnkStruct80070A34 *p = D_8011FC10;
-    register u32 temp;
+    register UnkStruct80070A34 *geometry = gTrailGeometry;
+    register u32 scaledArea;
 
-    if (p->flags & 8) {
-        *(U4 *)&p->offE = *(U4 *)&p->f16;
+    if (geometry->flags & 8) {
+        *(U4 *)&geometry->offE = *(U4 *)&geometry->f16;
     }
-    if (p->flags & 0xD) {
-        p->off12 = p->f1A + ((p->offE * p->scale) >> 14) + (p->scale >> 7);
-        p->off14 = p->f1C + ((p->off10 * p->scale) >> 14) + (p->scale >> 7);
+    if (geometry->flags & 0xD) {
+        geometry->off12 = geometry->f1A + ((geometry->offE * geometry->scale) >> 14) + (geometry->scale >> 7);
+        geometry->off14 = geometry->f1C + ((geometry->off10 * geometry->scale) >> 14) + (geometry->scale >> 7);
     }
-    if (p->flags & 1) {
-        p->f4 = (u32)(16777216.0f / (f32)p->scale + 0.5f);
+    if (geometry->flags & 1) {
+        geometry->f4 = (u32)(16777216.0f / (f32)geometry->scale + 0.5f);
     }
-    if (p->flags & 3) {
-        temp = ((u32)p->scale * p->f6) >> 8;
-        p->f8 = p->f6 >> 1;
-        p->fA = 0x200000U / temp;
-        p->fC = 0x200000U / temp;
+    if (geometry->flags & 3) {
+        scaledArea = ((u32)geometry->scale * geometry->f6) >> 8;
+        geometry->f8 = geometry->f6 >> 1;
+        geometry->fA = 0x200000U / scaledArea;
+        geometry->fC = 0x200000U / scaledArea;
     }
-    p->flags = 0;
+    geometry->flags = 0;
 }
 

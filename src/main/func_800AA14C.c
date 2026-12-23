@@ -1,67 +1,71 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 typedef struct { s16 type; s16 comp; s32 unk4; s32 size; s32 offset; } AssetInfo;
 typedef struct { s32 count; void *data; } AssetSlot;
 typedef struct { s32 count; s32 unk4; } AssetHead;
 typedef void (*AssetFn)(void *);
-extern AssetSlot *D_800D7B00;
+extern AssetSlot *overlayResourceReferences;
 extern s32 D_800D7B04;
 extern AssetFn D_800D7B08[];
 extern AssetFn D_800D7B3C[];
 extern s32 D_800D7B70[];
-extern s32 D_80129600;
+extern s32 pieceRecordTable;
 extern s32 D_80129604;
 extern s32 D_80129608;
-void *func_8007E03C(s32);
-s32 func_800A9F9C(s32, s32, s32, s32, s32);
-void func_800ABFF0(s32, s32, s32);
+void *allocateScrollerAssetBuffer(s32);
+s32 readOrDecompressAsset(s32, s32, s32, s32, s32);
+void readAssetDataSynchronously(s32, s32, s32);
 
-void *func_800AA14C(s32 arg0) {
+/**
+ * Loads an asset by index, decompresses it, runs its registered setup callbacks, and returns its data.
+ * When asset caching is enabled, it reuses existing entries and updates their reference counts.
+ */
+void *func_800AA14C(s32 assetIndex) {
     s32 pad[2];
-    AssetInfo info;
-    u8 *ptr;
-    s32 src;
-    s32 dst;
+    AssetInfo assetInfo;
+    u8 *assetData;
+    s32 compressedDataAddress;
+    s32 decompressedDataAddress;
 
-    if ((arg0 < 0) || (arg0 >= D_80129608)) {
+    if ((assetIndex < 0) || (assetIndex >= D_80129608)) {
         return NULL;
     }
-    func_800ABFF0(D_80129600 + arg0 * 16 + 8, (s32) &info, 0x10);
+    readAssetDataSynchronously(pieceRecordTable + assetIndex * 16 + 8, (s32) &assetInfo, 0x10);
     if (D_800D7B04 != 0) {
-        ptr = func_8007E03C(D_800D7B70[info.type] + info.size);
-        src = D_80129604 + info.offset;
- func_800A9F9C(src, info.unk4, (s32) (ptr + D_800D7B70[info.type]), info.size, info.comp);
-        if (D_800D7B08[info.type] != NULL) {
-            D_800D7B08[info.type](ptr);
+        assetData = allocateScrollerAssetBuffer(D_800D7B70[assetInfo.type] + assetInfo.size);
+        compressedDataAddress = D_80129604 + assetInfo.offset;
+ readOrDecompressAsset(compressedDataAddress, assetInfo.unk4, (s32) (assetData + D_800D7B70[assetInfo.type]), assetInfo.size, assetInfo.comp);
+        if (D_800D7B08[assetInfo.type] != NULL) {
+            D_800D7B08[assetInfo.type](assetData);
         }
-        if (D_800D7B3C[info.type] != NULL) {
-            D_800D7B3C[info.type](ptr);
+        if (D_800D7B3C[assetInfo.type] != NULL) {
+            D_800D7B3C[assetInfo.type](assetData);
         }
-        ((AssetHead *) ptr)->count = -1;
-        ((AssetHead *) ptr)->unk4 = 0;
-        D_800D7B00[arg0].data = ptr;
-        return ptr;
+        ((AssetHead *) assetData)->count = -1;
+        ((AssetHead *) assetData)->unk4 = 0;
+        overlayResourceReferences[assetIndex].data = assetData;
+        return assetData;
     }
-    if (D_800D7B00[arg0].count != 0) {
-        D_800D7B00[arg0].count++;
-        if (D_800D7B3C[info.type] != NULL) {
-            D_800D7B3C[info.type](ptr);
+    if (overlayResourceReferences[assetIndex].count != 0) {
+        overlayResourceReferences[assetIndex].count++;
+        if (D_800D7B3C[assetInfo.type] != NULL) {
+            D_800D7B3C[assetInfo.type](assetData);
         }
-        return D_800D7B00[arg0].data;
+        return overlayResourceReferences[assetIndex].data;
     }
-    ptr = func_8007E03C(D_800D7B70[info.type] + info.size);
-    src = D_80129604 + info.offset;
- func_800A9F9C(src, info.unk4, (s32) (ptr + D_800D7B70[info.type]), info.size, info.comp);
-    if (D_800D7B08[info.type] != NULL) {
-        D_800D7B08[info.type](ptr);
+    assetData = allocateScrollerAssetBuffer(D_800D7B70[assetInfo.type] + assetInfo.size);
+    compressedDataAddress = D_80129604 + assetInfo.offset;
+ readOrDecompressAsset(compressedDataAddress, assetInfo.unk4, (s32) (assetData + D_800D7B70[assetInfo.type]), assetInfo.size, assetInfo.comp);
+    if (D_800D7B08[assetInfo.type] != NULL) {
+        D_800D7B08[assetInfo.type](assetData);
     }
-    if (D_800D7B3C[info.type] != NULL) {
-        D_800D7B3C[info.type](ptr);
+    if (D_800D7B3C[assetInfo.type] != NULL) {
+        D_800D7B3C[assetInfo.type](assetData);
     }
-    ((AssetHead *) ptr)->count = arg0;
-    ((AssetHead *) ptr)->unk4 = 0;
-    D_800D7B00[arg0].count = 1;
-    D_800D7B00[arg0].data = ptr;
-    return ptr;
+    ((AssetHead *) assetData)->count = assetIndex;
+    ((AssetHead *) assetData)->unk4 = 0;
+    overlayResourceReferences[assetIndex].count = 1;
+    overlayResourceReferences[assetIndex].data = assetData;
+    return assetData;
 }
 

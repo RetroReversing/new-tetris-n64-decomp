@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_80070C40 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -19,10 +19,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8011FC10;
+extern void *gTrailGeometry;
 
 void func_80070D00(u16 arg0) {
-    M2C_FIELD(D_8011FC10, s16 *, 6) = arg0;
-    M2C_FIELD(D_8011FC10, u8 *, 0) = (u8) (M2C_FIELD(D_8011FC10, u8 *, 0) | 2);
+    M2C_FIELD(gTrailGeometry, s16 *, 6) = arg0;
+    M2C_FIELD(gTrailGeometry, u8 *, 0) = (u8) (M2C_FIELD(gTrailGeometry, u8 *, 0) | 2);
 }
 

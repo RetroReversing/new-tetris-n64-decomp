@@ -20,13 +20,13 @@ extern f32 m2c_fbits;
 
 s32 func_80068204();
 
-void func_800684E0(u8 *arg0) {
-    M2C_FIELD(arg0, s16 *, 2) += M2C_FIELD(arg0, s16 *, 6);
-    M2C_FIELD(arg0, s16 *, 4) += M2C_FIELD(arg0, s16 *, 8);
-    M2C_FIELD(arg0, s16 *, 0xA) += M2C_FIELD(arg0, s16 *, 0xE);
-    M2C_FIELD(arg0, s16 *, 0xC) += M2C_FIELD(arg0, s16 *, 0x10);
-    M2C_FIELD(arg0, s16 *, 0x16) += M2C_FIELD(arg0, s16 *, 0x18);
-    M2C_FIELD(arg0, u16 *, 0x12) += M2C_FIELD(arg0, s16 *, 0x14);
-    func_80068204(arg0 + 0x518);
+ /** Integrates the object's position and animation values, then updates its embedded animation record. */
+void func_800684E0(u8 *object) {
+    M2C_FIELD(object, s16 *, 2) += M2C_FIELD(object, s16 *, 6);
+    M2C_FIELD(object, s16 *, 4) += M2C_FIELD(object, s16 *, 8);
+    M2C_FIELD(object, s16 *, 0xA) += M2C_FIELD(object, s16 *, 0xE);
+    M2C_FIELD(object, s16 *, 0xC) += M2C_FIELD(object, s16 *, 0x10);
+    M2C_FIELD(object, s16 *, 0x16) += M2C_FIELD(object, s16 *, 0x18);
+    M2C_FIELD(object, u16 *, 0x12) += M2C_FIELD(object, s16 *, 0x14);
+    func_80068204(object + 0x518);
 }
-

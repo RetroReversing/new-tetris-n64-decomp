@@ -1,18 +1,22 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-void func_80060A1C(void *);
+void clearControllerInputState(void *);
 
-void func_80060CA0(void *arg0) {
-    register u8 *var_s0;
-    register u32 var_s1;
+/**
+ * Clears the controller input state for all 32 controller records and resets three trailing state
+ * fields. Each record is cleared by clearControllerInputState.
+ */
+void func_80060CA0(void *controllerState) {
+    register u8 *controllerRecord;
+    register u32 controllerIndex;
 
-    var_s0 = arg0;
-    *(s32 *)((s8 *)arg0 + 0x84) = 0;
-    for (var_s1 = 0; var_s1 < 0x20; var_s1++) {
-        func_80060A1C(var_s0);
-        var_s0 += 4;
+    controllerRecord = controllerState;
+    *(s32 *)((s8 *)controllerState + 0x84) = 0;
+    for (controllerIndex = 0; controllerIndex < 0x20; controllerIndex++) {
+        clearControllerInputState(controllerRecord);
+        controllerRecord += 4;
     }
-    *(s32 *)((s8 *)arg0 + 0x88) = 0;
-    *(s32 *)((s8 *)arg0 + 0x8C) = 0;
+    *(s32 *)((s8 *)controllerState + 0x88) = 0;
+    *(s32 *)((s8 *)controllerState + 0x8C) = 0;
 }
 

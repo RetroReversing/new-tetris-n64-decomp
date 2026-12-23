@@ -1,36 +1,40 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 typedef struct { s16 id; s16 pad; s32 data; } Entry;
 typedef struct { s32 a; s16 last; s16 b; s32 c; Entry *entries; s32 d; } Seq;
 typedef struct { u8 pad[0x18]; s32 count; Seq *seqs; void *base; } Group;
 typedef struct { u8 pad[0x24]; s32 count; Group *groups; } Bank;
-void func_800AB700(Bank *arg0)
+/**
+ * Relocates group, sequence, and entry pointers in a loaded sequence bank by applying the bank's base
+ * address.
+ */
+void func_800AB700(Bank *bank)
 {
-  Group *g;
-  Seq *q;
-  Entry *e;
-  s32 i;
-  s32 j;
-  s32 n;
-  s32 m;
-  n = arg0->count;
-  arg0->groups = (Group *) ((s32) arg0->groups + (s32) arg0 + 0x20);
-  g = arg0->groups;
-  for (i = 0; i < n; i++, g++)
+  Group *group;
+  Seq *sequence;
+  Entry *entry;
+  s32 groupIndex;
+  s32 sequenceIndex;
+  s32 groupCount;
+  s32 sequenceCount;
+  groupCount = bank->count;
+  bank->groups = (Group *) ((s32) bank->groups + (s32) bank + 0x20);
+  group = bank->groups;
+  for (groupIndex = 0; groupIndex < groupCount; groupIndex++, group++)
   {
-    g->base = arg0;
-    m = g->count;
-    g->seqs = (Seq *) ((s32) g->seqs + (s32) arg0 + 0x20);
-    q = g->seqs;
-    for (j = 0; j < m; j++, q++)
+    group->base = bank;
+    sequenceCount = group->count;
+    group->seqs = (Seq *) ((s32) group->seqs + (s32) bank + 0x20);
+    sequence = group->seqs;
+    for (sequenceIndex = 0; sequenceIndex < sequenceCount; sequenceIndex++, sequence++)
     {
-      q->entries = (Entry *) ((s32) q->entries + (s32) arg0 + 0x20);
-      e = q->entries;
+      sequence->entries = (Entry *) ((s32) sequence->entries + (s32) bank + 0x20);
+      entry = sequence->entries;
       while (1)
       {
-        e->data = e->data + (s32) arg0 + 0x20;
-        if (e->id == q->last) break;
-        e++;
+        entry->data = entry->data + (s32) bank + 0x20;
+        if (entry->id == sequence->last) break;
+        entry++;
       }
     }
   }

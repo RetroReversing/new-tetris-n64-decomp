@@ -18,33 +18,37 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800B3BFC(M2C_UNK *);                   /* extern */
-extern u16 D_800D9190;
+M2C_UNK debugPrint(M2C_UNK *);                   /* extern */
+extern u16 spriteMode;
 extern M2C_UNK D_800D9310;
 extern M2C_UNK D_800D9390;
 extern M2C_UNK D_800D9410;
 extern M2C_UNK D_800D9490;
 extern M2C_UNK D_800E13F8;
 
-M2C_UNK *func_800B1B64(s32 arg0) {
-    M2C_UNK *sp1C;
+/**
+ * Returns the sprite command buffer selected by the current sprite mode. If the mode is outside the
+ * supported range, it prints the existing sprite error message.
+ */
+M2C_UNK *func_800B1B64(s32 unused) {
+    M2C_UNK *commandBuffer;
 
-    switch (D_800D9190) {
+    switch (spriteMode) {
         case 1:
-            sp1C = &D_800D9310;
+            commandBuffer = &D_800D9310;
             break;
         case 2:
-            sp1C = &D_800D9390;
+            commandBuffer = &D_800D9390;
             break;
         case 3:
-            sp1C = &D_800D9410;
+            commandBuffer = &D_800D9410;
             break;
         case 4:
-            sp1C = &D_800D9490;
+            commandBuffer = &D_800D9490;
             break;
         default:
-            func_800B3BFC(&D_800E13F8);
+            debugPrint(&D_800E13F8);
             break;
     }
-    return sp1C;
+    return commandBuffer;
 }

@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80041DA0(s32, s32);                    /* extern */
-extern s32 *D_800E1F40;
+M2C_UNK copyPieceCell(s32, s32);                    /* extern */
+extern s32 *gSidewaysPiecePreview;
 
 void func_800427B8(u8 arg0, s32 arg1) {
     volatile s32 scratch;
-    if (D_800E1F40 != NULL) {
-        func_80041DA0(arg1, *D_800E1F40 + (arg0 * 8) + 2);
+    if (gSidewaysPiecePreview != NULL) {
+        copyPieceCell(arg1, *gSidewaysPiecePreview + (arg0 * 8) + 2);
     }
 }
 

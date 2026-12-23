@@ -1,28 +1,28 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct { s16 f0; s16 f2; } Pair;
 
-void func_8007104C(s16 *arg0, s16 arg1, s16 arg2);
+void transformTrailPoint(s16 *arg0, s16 arg1, s16 arg2);
 extern char D_800D04C0[];
 extern char D_800D04E0[];
 
-void func_80066048(s16 *arg0, register s32 arg1, s32 arg2, u8 arg3) {
-    Pair sp24;
+ /** Sets a piece pair's spawn position using the mode and orientation tables, or a fixed fallback for modes three and four. */
+void func_80066048(s16 *position, register s32 mode, s32 level, u8 orientation) {
+    Pair spawnOffset;
 
-    switch (arg1) {
+    switch (mode) {
     case 1:
-        sp24 = *(Pair *)((arg3 * 4) + D_800D04C0);
-        func_8007104C(arg0, sp24.f0 * 4, sp24.f2 * 4);
+        spawnOffset = *(Pair *)((orientation * 4) + D_800D04C0);
+        transformTrailPoint(position, spawnOffset.f0 * 4, spawnOffset.f2 * 4);
         break;
     case 2:
-        sp24 = *(Pair *)((arg3 * 8) + (arg2 * 4) + D_800D04E0);
-        func_8007104C(arg0, sp24.f0 * 4, sp24.f2 * 4);
+        spawnOffset = *(Pair *)((orientation * 8) + (level * 4) + D_800D04E0);
+        transformTrailPoint(position, spawnOffset.f0 * 4, spawnOffset.f2 * 4);
         break;
     case 3:
     case 4:
-        arg0[0] = 0x800;
-        arg0[1] = -0x240;
+        position[0] = 0x800;
+        position[1] = -0x240;
         break;
     }
 }
-

@@ -18,26 +18,27 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8005F510(void *arg0, M2C_UNK *arg1) {
-    s32 sp4;
+/** Links a controller command into the mode-specific queue and initializes its link and status fields. */
+void func_8005F510(void *controller, M2C_UNK *command) {
+    s32 commandType;
 
-    sp4 = M2C_FIELD(arg1, s32 *, 0x10);
-    if (sp4 == 2) {
-        if (M2C_FIELD(arg0, M2C_UNK **, 0x26C) != NULL) {
-            *M2C_FIELD(arg0, M2C_UNK **, 0x26C) = arg1;
+    commandType = M2C_FIELD(command, s32 *, 0x10);
+    if (commandType == 2) {
+        if (M2C_FIELD(controller, M2C_UNK **, 0x26C) != NULL) {
+            *M2C_FIELD(controller, M2C_UNK **, 0x26C) = command;
         } else {
-            M2C_FIELD(arg0, M2C_UNK **, 0x264) = arg1;
+            M2C_FIELD(controller, M2C_UNK **, 0x264) = command;
         }
-        M2C_FIELD(arg0, M2C_UNK **, 0x26C) = arg1;
-        M2C_FIELD(arg0, s32 *, 0x280) = 1;
+        M2C_FIELD(controller, M2C_UNK **, 0x26C) = command;
+        M2C_FIELD(controller, s32 *, 0x280) = 1;
     } else {
-        if (M2C_FIELD(arg0, M2C_UNK **, 0x270) != NULL) {
-            *M2C_FIELD(arg0, M2C_UNK **, 0x270) = arg1;
+        if (M2C_FIELD(controller, M2C_UNK **, 0x270) != NULL) {
+            *M2C_FIELD(controller, M2C_UNK **, 0x270) = command;
         } else {
-            M2C_FIELD(arg0, M2C_UNK **, 0x268) = arg1;
+            M2C_FIELD(controller, M2C_UNK **, 0x268) = command;
         }
-        M2C_FIELD(arg0, M2C_UNK **, 0x270) = arg1;
+        M2C_FIELD(controller, M2C_UNK **, 0x270) = command;
     }
-    M2C_FIELD(arg1, M2C_UNK **, 0) = NULL;
-    M2C_FIELD(arg1, s32 *, 4) = (s32) (M2C_FIELD(arg1, s32 *, 8) & 3);
+    M2C_FIELD(command, M2C_UNK **, 0) = NULL;
+    M2C_FIELD(command, s32 *, 4) = (s32)(M2C_FIELD(command, s32 *, 8) & 3);
 }

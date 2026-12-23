@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,50 +19,54 @@ extern f32 m2c_fbits;
 
 s32 alClose();
 s32 func_8005ED58();
-s32 func_80061198();
-s32 func_80085924();
+s32 initializeVideoModeTables();
+s32 submitAudioTask();
 s32 func_80085B9C();
-s32 func_800B3BFC();
+s32 debugPrint();
 s32 osRecvMesg();
 extern u32 D_800D3910;
 extern s32 D_800D391C;
-extern char D_800DF5E4[];
-extern char D_8010BBA0[];
-extern char D_801267A8[];
-extern char D_801267B0[];
+extern char preNmiAudioMessage[];
+extern char audioManagerThreadStack[];
+extern char audioManagerState[];
+extern char audioOutputBuffers[];
 
-void func_800857B8(s32 arg0) {
-    s32 sp34;
-    s32 sp30;
-    void *sp2C;
-    s32 sp24[2];
+/**
+ * Runs the audio manager loop, submitting audio tasks, handling the pre-NMI debug message, and closing
+ * audio when asked to exit.
+ */
+void func_800857B8(s32 unused) {
+    s32 audioTaskSubmitted;
+    s32 shouldExit;
+    void *message;
+    s32 threadMessageQueue[2];
 
-    sp34 = 0;
-    sp30 = 0;
-    sp2C = NULL;
-    func_8005ED58(D_8010BBA0, &sp24, D_801267A8 + 0x1C8);
-    if (sp30 == 0) {
+    audioTaskSubmitted = 0;
+    shouldExit = 0;
+    message = NULL;
+    func_8005ED58(audioManagerThreadStack, &threadMessageQueue, audioManagerState + 0x1C8);
+    if (shouldExit == 0) {
         do {
-            osRecvMesg(D_801267A8 + 0x1C8, &sp2C, 1);
-            switch (M2C_FIELD(sp2C, s16 *, 0)) {
+            osRecvMesg(audioManagerState + 0x1C8, &message, 1);
+            switch (M2C_FIELD(message, s16 *, 0)) {
             case 1:
-                sp34 = func_80085924(*(s32 *)(D_801267B0 + ((D_800D3910 % 3U) * 4)), D_800D391C);
-                if (sp34 != 0) {
-                    osRecvMesg(D_801267A8 + 0x200, &sp2C, 1);
-                    func_80085B9C(M2C_FIELD(sp2C, s32 *, 4));
-                    D_800D391C = M2C_FIELD(sp2C, s32 *, 4);
+                audioTaskSubmitted = submitAudioTask(*(s32 *)(audioOutputBuffers + ((D_800D3910 % 3U) * 4)), D_800D391C);
+                if (audioTaskSubmitted != 0) {
+                    osRecvMesg(audioManagerState + 0x200, &message, 1);
+                    func_80085B9C(M2C_FIELD(message, s32 *, 4));
+                    D_800D391C = M2C_FIELD(message, s32 *, 4);
                 }
                 break;
             case 4:
-                func_800B3BFC(D_800DF5E4);
-                func_80061198();
+                debugPrint(preNmiAudioMessage);
+                initializeVideoModeTables();
                 break;
             case 0xA:
-                sp30 = 1;
+                shouldExit = 1;
                 break;
             }
-        } while (sp30 == 0);
+        } while (shouldExit == 0);
     }
-    alClose(D_801267A8 + 0x238);
+    alClose(audioManagerState + 0x238);
 }
 

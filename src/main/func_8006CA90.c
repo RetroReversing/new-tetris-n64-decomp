@@ -18,18 +18,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006C710(void *);                          /* extern */
+s32 isPieceEnclosed(void *);                          /* extern */
 extern s8 D_800CFF50;
 
-void func_8006CA90(void *arg0) {
-    if (func_8006C710(arg0) != 0) {
-        M2C_FIELD(arg0, s8 *, 0) = 3;
-        M2C_FIELD(arg0, s8 *, 1) = 0;
-        M2C_FIELD(arg0, s8 *, 2) = 0;
+/**
+ * Checks whether the player's piece is enclosed. If so, it advances to the lock state and clears the
+ * action code; otherwise it resumes active play.
+ */
+void func_8006CA90(void *playerState) {
+    if (isPieceEnclosed(playerState) != 0) {
+        M2C_FIELD(playerState, s8 *, 0) = 3;
+        M2C_FIELD(playerState, s8 *, 1) = 0;
+        M2C_FIELD(playerState, s8 *, 2) = 0;
         D_800CFF50 = 0;
         return;
     }
-    M2C_FIELD(arg0, s8 *, 0) = 0;
-    M2C_FIELD(arg0, s8 *, 1) = 1;
-    M2C_FIELD(arg0, s8 *, 2) = 1;
+    M2C_FIELD(playerState, s8 *, 0) = 0;
+    M2C_FIELD(playerState, s8 *, 1) = 1;
+    M2C_FIELD(playerState, s8 *, 2) = 1;
 }

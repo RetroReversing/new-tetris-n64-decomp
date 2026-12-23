@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef s32 M2C_UNK;
 
-s32 func_80059048(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern u8 D_800D2CF0[];
+s32 drawGlyphTile(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern u8 gCharacterGlyphWidths[];
 
 struct __table_4_s16 { char pad[0x4]; s16 a[1]; };
 typedef struct {
@@ -11,20 +11,24 @@ typedef struct {
     s16 m76;
 } Rec_func_80078094_arg0;
 
-void func_80078094(u8 *arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
-    if (arg1 >= 0x61 && arg1 < 0x7B) {
-        arg1 = arg1 - 0x20;
+/**
+ * Maps a character to its glyph metrics and draws the matching tile. Lowercase input is converted to
+ * uppercase, and unsupported character codes are skipped.
+ */
+void func_80078094(u8 *font, u8 character, s32 x, s32 y, s32 red, s32 green, s32 blue, s32 alpha, s32 scale) {
+    if (character >= 0x61 && character < 0x7B) {
+        character = character - 0x20;
     }
-    if (arg1 < 0x20 || arg1 >= 0x60) {
+    if (character < 0x20 || character >= 0x60) {
         return;
     }
     {
-        arg1 = arg1 - 0x20;
-        func_80059048(arg2, *(s32 *)arg0, 0,
-            ((Rec_func_80078094_arg0 *) arg0)->m76 * D_800D2CF0[arg1],
-            ((struct __table_4_s16 *)(arg0))->a[D_800D2CF0[arg1]] - 1,
-            D_800D2CF0[arg1] * ((Rec_func_80078094_arg0 *) arg0)->m76 + ((Rec_func_80078094_arg0 *) arg0)->m76 - 1,
-            arg3, arg4, arg5, arg6, arg7, arg8);
+        character = character - 0x20;
+        drawGlyphTile(x, *(s32 *)font, 0,
+            ((Rec_func_80078094_arg0 *) font)->m76 * gCharacterGlyphWidths[character],
+            ((struct __table_4_s16 *)(font))->a[gCharacterGlyphWidths[character]] - 1,
+            gCharacterGlyphWidths[character] * ((Rec_func_80078094_arg0 *) font)->m76 + ((Rec_func_80078094_arg0 *) font)->m76 - 1,
+            y, red, green, blue, alpha, scale);
     }
 }
 

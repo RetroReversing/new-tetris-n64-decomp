@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,25 +18,29 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800ABFF0(s32, s32 *, s32, s32);    /* extern */
-extern s32 D_80129600;
+s32 readAssetDataSynchronously(s32, s32 *, s32, s32);    /* extern */
+extern s32 pieceRecordTable;
 
-s16 func_800AA038(s32 arg0) {
-  s32 D_80129600_stage;
+/**
+ * Reads the piece record table header to check an index, then loads and returns the selected record's
+ * first 16-bit value. It returns -1 when the index is outside the table.
+ */
+s16 func_800AA038(s32 recordIndex) {
+  s32 recordTableAddress;
 int __repair_literal;
-    s32 k_8;
+    s32 headerSize;
 
-    s32 sp18[3];
+    s32 recordBuffer[3];
 
-    k_8 = 8;
-    D_80129600_stage = D_80129600;
-    func_800ABFF0(D_80129600_stage, sp18, k_8, arg0);
+    headerSize = 8;
+    recordTableAddress = pieceRecordTable;
+    readAssetDataSynchronously(recordTableAddress, recordBuffer, headerSize, recordIndex);
 __repair_literal = 0;
 
-    if ((arg0 < __repair_literal) || (arg0 >= sp18[0])) {
+    if ((recordIndex < __repair_literal) || (recordIndex >= recordBuffer[0])) {
         return -1;
     }
-    func_800ABFF0((arg0 * 0x10) + D_80129600 + 8, &sp18[2], 0x10, arg0);
-    return *(s16 *)&sp18[2];
+    readAssetDataSynchronously((recordIndex * 0x10) + pieceRecordTable + 8, &recordBuffer[2], 0x10, recordIndex);
+    return *(s16 *)&recordBuffer[2];
 }
 

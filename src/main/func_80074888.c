@@ -1,37 +1,41 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef s32 M2C_UNK;
 
-void func_800ABFF0(s32, s32 *, s32);
+void readAssetDataSynchronously(s32, s32 *, s32);
 void osWritebackDCacheAll(void);
-extern s32 D_800D0600;
+extern s32 wonderAssetLoadBusy;
 extern volatile s32 D_8011FCAC;
 
-s32 func_80074888(s32 arg0, s32 arg1) {
-    s32 sp38[2];
-    s32 sp28[4];
+/**
+ * Waits briefly for the Wonder asset loader, flushes the data cache, and reads the selected image's
+ * size and metadata from the asset table. Returns the image load size.
+ */
+s32 func_80074888(s32 assetBase, s32 imageIndex) {
+    s32 headerWords[2];
+    s32 imageOffsets[4];
     s32 sp24;
-    s32 sp20;
-    s32 sp18[2];
+    s32 imageLoadSize;
+    s32 imageMetadata[2];
 
     D_8011FCAC = 0;
-    if (D_800D0600 != 0) {
+    if (wonderAssetLoadBusy != 0) {
 loop_1:
         if (D_8011FCAC != 0x1E) {
             D_8011FCAC += 1;
-            if (D_800D0600 != 0) {
+            if (wonderAssetLoadBusy != 0) {
                 goto loop_1;
             }
         }
     }
-    D_800D0600 = 1;
+    wonderAssetLoadBusy = 1;
     osWritebackDCacheAll();
-    func_800ABFF0(arg0, sp38, 2);
-    func_800ABFF0((arg0 + 2) + (arg1 << 2), sp28, 4);
-    func_800ABFF0((arg0 + 2) + ((arg1 + 1) << 2), sp28 + 2, 4);
-    func_800ABFF0(sp28[0] + arg0 + 4, &sp20, 4);
-    func_800ABFF0(sp28[0] + arg0, sp18, 4);
-    D_800D0600 = 0;
-    return sp20;
+    readAssetDataSynchronously(assetBase, headerWords, 2);
+    readAssetDataSynchronously((assetBase + 2) + (imageIndex << 2), imageOffsets, 4);
+    readAssetDataSynchronously((assetBase + 2) + ((imageIndex + 1) << 2), imageOffsets + 2, 4);
+    readAssetDataSynchronously(imageOffsets[0] + assetBase + 4, &imageLoadSize, 4);
+    readAssetDataSynchronously(imageOffsets[0] + assetBase, imageMetadata, 4);
+    wonderAssetLoadBusy = 0;
+    return imageLoadSize;
 }
 

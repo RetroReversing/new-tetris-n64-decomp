@@ -18,18 +18,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80070818(char *, int); /* matched callee */
+void setAudioMorphDebugState(char *, int); /* matched callee */
 M2C_UNK func_800A2F30(s8 *, s32);                   /* extern */
 extern void *D_8011FCB0;
 
-void func_800702E4(s8 *arg0) {
-    func_80070818(arg0, M2C_FIELD(D_8011FCB0, s32 *, 0xDC00));
-    func_800A2F30(arg0 + 0x24, M2C_FIELD(arg0, s32 *, 0x130));
-    M2C_FIELD(arg0, u8 *, 0x1C) = 0xFFU;
-    M2C_FIELD(arg0, u8 *, 0x1E) = (u8) M2C_FIELD(arg0, u8 *, 0x1C);
-    M2C_FIELD(arg0, s8 *, 0x1D) = 0;
-    M2C_FIELD(arg0, s16 *, 0x20) = 0;
-    M2C_FIELD(arg0, s16 *, 0x22) = 0;
-    M2C_FIELD(arg0, s8 *, 0) = 1;
-    M2C_FIELD(arg0, u8 *, 1) = (u8) (M2C_FIELD(arg0, u8 *, 1) | 1);
+/**
+ * Resets a piece's display counters and enables its active display flag after updating morph settings.
+ */
+void func_800702E4(s8 *pieceDisplay) {
+    setAudioMorphDebugState(pieceDisplay, M2C_FIELD(D_8011FCB0, s32 *, 0xDC00));
+    func_800A2F30(pieceDisplay + 0x24, M2C_FIELD(pieceDisplay, s32 *, 0x130));
+    M2C_FIELD(pieceDisplay, u8 *, 0x1C) = 0xFFU;
+    M2C_FIELD(pieceDisplay, u8 *, 0x1E) = (u8) M2C_FIELD(pieceDisplay, u8 *, 0x1C);
+    M2C_FIELD(pieceDisplay, s8 *, 0x1D) = 0;
+    M2C_FIELD(pieceDisplay, s16 *, 0x20) = 0;
+    M2C_FIELD(pieceDisplay, s16 *, 0x22) = 0;
+    M2C_FIELD(pieceDisplay, s8 *, 0) = 1;
+    M2C_FIELD(pieceDisplay, u8 *, 1) = (u8) (M2C_FIELD(pieceDisplay, u8 *, 1) | 1);
 }

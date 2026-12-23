@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,18 +19,22 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80053684(void *); /* matched callee */
-void func_80053868(void *); /* matched callee */
-void func_80053934(void *); /* matched callee */
-M2C_UNK func_800536BC(void *);                      /* extern */
-M2C_UNK func_80053760(void *);                      /* extern */
-M2C_UNK func_800539E4(void *);                      /* extern */
-M2C_UNK func_80053AB0(void *);                      /* extern */
+void handleMultiplayerTurnResult(void *); /* matched callee */
+void updateWonderPieceState(void *); /* matched callee */
+M2C_UNK updateWonderMovementAction(void *);                      /* extern */
+M2C_UNK advanceWonderPieceState(void *);                      /* extern */
+M2C_UNK updateWonderSceneObjectFrameAction(void *);                      /* extern */
+M2C_UNK updateNextPiecesFrameAction(void *);                      /* extern */
 M2C_UNK func_80053C14(void *);                      /* extern */
-extern u8 D_800CFEE8;
+extern u8 wonderSceneReady;
 
+/**
+ * Dispatches a Wonder scene object to the handler for its current state and repeats until the handler
+ * marks it complete. It resets a state flag when the scene is not ready.
+ */
 void func_80053C70(void *arg0, M2C_UNK arg1) {
     do {
-        if ((D_800CFEE8 != 0xC) || (M2C_FIELD(arg0, u8 *, 1) != 1)) {
+        if ((wonderSceneReady != 0xC) || (M2C_FIELD(arg0, u8 *, 1) != 1)) {
             M2C_FIELD(arg0, u8 *, 1) = 0U;
         }
         M2C_FIELD(arg0, u8 *, 2) = 1U;
@@ -39,22 +43,22 @@ void func_80053C70(void *arg0, M2C_UNK arg1) {
             func_80053684(arg0);
             break;
         case 2:
-            func_800536BC(arg0);
+            updateWonderMovementAction(arg0);
             break;
         case 3:
-            func_80053760(arg0);
+            advanceWonderPieceState(arg0);
             break;
         case 4:
-            func_80053868(arg0);
+            handleMultiplayerTurnResult(arg0);
             break;
         case 5:
-            func_80053934(arg0);
+            updateWonderPieceState(arg0);
             break;
         case 6:
-            func_800539E4(arg0);
+            updateWonderSceneObjectFrameAction(arg0);
             break;
         case 7:
-            func_80053AB0(arg0);
+            updateNextPiecesFrameAction(arg0);
             break;
         case 8:
             func_80053C14(arg0);

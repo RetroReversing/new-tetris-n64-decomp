@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 typedef struct {
     u16 flags;
@@ -20,61 +20,65 @@ typedef struct Task {
 
 extern u8 D_800D6228[];
 extern u8 D_800D7430[];
-extern Task *D_800D7AF0;
+extern Task *activeEffectList;
 
-void *func_800A98E4(void *arg0) {
+/**
+ * Draws active tasks as colored timeline bars, scaling each bar to its duration and clearing the
+ * task's pending display flag.
+ */
+void *func_800A98E4(void *displayList) {
     Task *task;
-    s32 y;
-    u64 diff;
-    u64 min;
-    f32 width;
-    f32 x;
-    s32 idx;
+    s32 rowY;
+    u64 duration;
+    u64 earliestStart;
+    f32 barWidth;
+    f32 barX;
+    s32 timeIndex;
     s32 pad[2];
 
-    func_800B1BFC(&arg0, 0, D_800D6228, 0x120, 8, 1.0f, 1.0f, 0x10, 0xDC, 0xFF, 0xFF, 0xFF, 0x85);
-    y = 0xD9;
-    min = -1;
-    for (task = D_800D7AF0; task != NULL; task = task->next) {
-        idx = task->index;
-        if ((task->times[idx].flags & 1) && task->type == 2) {
-            if (task->times[idx].start < min) {
-                min = task->times[idx].start;
+    func_800B1BFC(&displayList, 0, D_800D6228, 0x120, 8, 1.0f, 1.0f, 0x10, 0xDC, 0xFF, 0xFF, 0xFF, 0x85);
+    rowY = 0xD9;
+    earliestStart = -1;
+    for (task = activeEffectList; task != NULL; task = task->next) {
+        timeIndex = task->index;
+        if ((task->times[timeIndex].flags & 1) && task->type == 2) {
+            if (task->times[timeIndex].start < earliestStart) {
+                earliestStart = task->times[timeIndex].start;
             }
         }
     }
-    for (task = D_800D7AF0; task != NULL && (y & 0xFFFFFFFF); task = task->next) {
-        idx = task->index;
-        if (task->times[idx].flags & 1) {
+    for (task = activeEffectList; task != NULL && (rowY & 0xFFFFFFFF); task = task->next) {
+        timeIndex = task->index;
+        if (task->times[timeIndex].flags & 1) {
             switch (task->type) {
                 case 0:
-                    width = task->times[idx].start * 64.0;
-                    x = 0.0f;
+                    barWidth = task->times[timeIndex].start * 64.0;
+                    barX = 0.0f;
                     break;
                 case 1:
-                    diff = task->times[idx].end - task->times[idx].start;
-                    width = (f32) diff * 64.0f * 60.0f / 46875000.0;
-                    x = 0.0f;
+                    duration = task->times[timeIndex].end - task->times[timeIndex].start;
+                    barWidth = (f32) duration * 64.0f * 60.0f / 46875000.0;
+                    barX = 0.0f;
                     break;
                 case 2:
-                    diff = task->times[idx].end - task->times[idx].start;
-                    width = (diff * 64 / 3000) * (64 * 60 * 0.000001);
-                    diff = task->times[idx].start - min;
-                    x = (diff * 64 / 3000) * (64 * 60 * 0.000001);
+                    duration = task->times[timeIndex].end - task->times[timeIndex].start;
+                    barWidth = (duration * 64 / 3000) * (64 * 60 * 0.000001);
+                    duration = task->times[timeIndex].start - earliestStart;
+                    barX = (duration * 64 / 3000) * (64 * 60 * 0.000001);
                     break;
             }
-            x += 16.0f;
-            if (width > 288.0f) {
-                width = 288.0f;
-            } else if (width < 1.0f) {
-                width = 1.0f;
+            barX += 16.0f;
+            if (barWidth > 288.0f) {
+                barWidth = 288.0f;
+            } else if (barWidth < 1.0f) {
+                barWidth = 1.0f;
             }
-            func_800B1BFC(&arg0, 0, D_800D7430, 0x120, 3, width / 288.0f, 1.0f, x, y, task->r, task->g, task->b, 0x85);
-            y -= 3;
-            task->times[idx].flags = 0;
+            func_800B1BFC(&displayList, 0, D_800D7430, 0x120, 3, barWidth / 288.0f, 1.0f, barX, rowY, task->r, task->g, task->b, 0x85);
+            rowY -= 3;
+            task->times[timeIndex].flags = 0;
             func_800A98C0(task);
         }
     }
-    return arg0;
+    return displayList;
 }
 

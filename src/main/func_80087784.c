@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,22 +20,26 @@ extern f32 m2c_fbits;
 typedef struct { s16 m0; s16 m2; s32 m4; } Dc0;
 Dc0 D_80128DC0;
 
-M2C_UNK func_800B3BFC(M2C_UNK *);                   /* extern */
+M2C_UNK debugPrint(M2C_UNK *);                   /* extern */
 M2C_UNK osJamMesg(M2C_UNK *, s16 *, M2C_UNK);       /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
 extern M2C_UNK D_800DF850;
 extern M2C_UNK D_80128CE0;
 extern M2C_UNK D_80128D18;
 
-void func_80087784(void *arg0) {
-    M2C_UNK sp1C;
+/**
+ * Queues a graphics task completion message when the task is idle, waits for the signal, and prints
+ * the graphics status message.
+ */
+void func_80087784(void *graphicsTask) {
+    M2C_UNK messageResult;
 
-    if ((M2C_FIELD(arg0, u8 *, 0x1599) == 0) && (M2C_FIELD(arg0, u8 *, 0x454) != 1)) {
+    if ((M2C_FIELD(graphicsTask, u8 *, 0x1599) == 0) && (M2C_FIELD(graphicsTask, u8 *, 0x454) != 1)) {
         D_80128DC0.m0 = 1;
-        D_80128DC0.m4 = (s32) arg0;
+        D_80128DC0.m4 = (s32) graphicsTask;
         osJamMesg(&D_80128CE0, &D_80128DC0, 0);
-        osRecvMesg(&D_80128D18, &sp1C, 1);
-        func_800B3BFC(&D_800DF850);
+        osRecvMesg(&D_80128D18, &messageResult, 1);
+        debugPrint(&D_800DF850);
     }
 }
 

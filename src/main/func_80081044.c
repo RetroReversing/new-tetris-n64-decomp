@@ -1,53 +1,57 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-s32 func_80081044(u32 arg0, u8 *arg1, u32 arg2) {
-    u32 spC;
-    u32 sp8;
-    u32 sp4;
-    spC = arg0 & 0xFFFF;
-    sp8 = (arg0 >> 0x10) & 0xFFFF;
-    if (arg1 == NULL) {
+/**
+ * Calculates an Adler-32 checksum over a byte buffer, processing it in bounded chunks and returning
+ * the two sums packed into one word. A null buffer returns 1.
+ */
+s32 func_80081044(u32 initialChecksum, u8 *data, u32 length) {
+    u32 sumA;
+    u32 sumB;
+    u32 chunkLength;
+    sumA = initialChecksum & 0xFFFF;
+    sumB = (initialChecksum >> 0x10) & 0xFFFF;
+    if (data == NULL) {
         return 1;
     }
-    if (arg2 != 0) {
+    if (length != 0) {
         do {
-            if (arg2 < 0x15B0U) {
-                sp4 = arg2;
+            if (length < 0x15B0U) {
+                chunkLength = length;
             } else {
-                sp4 = 0x15B0;
+                chunkLength = 0x15B0;
             }
-            arg2 -= sp4;
-            if ((s32) sp4 >= 0x10) {
+            length -= chunkLength;
+            if ((s32) chunkLength >= 0x10) {
                 do {
-                    spC += arg1[0x0]; sp8 += spC;
-                    spC += arg1[0x1]; sp8 += spC;
-                    spC += arg1[0x2]; sp8 += spC;
-                    spC += arg1[0x3]; sp8 += spC;
-                    spC += arg1[0x4]; sp8 += spC;
-                    spC += arg1[0x5]; sp8 += spC;
-                    spC += arg1[0x6]; sp8 += spC;
-                    spC += arg1[0x7]; sp8 += spC;
-                    spC += arg1[0x8]; sp8 += spC;
-                    spC += arg1[0x9]; sp8 += spC;
-                    spC += arg1[0xA]; sp8 += spC;
-                    spC += arg1[0xB]; sp8 += spC;
-                    spC += arg1[0xC]; sp8 += spC;
-                    spC += arg1[0xD]; sp8 += spC;
-                    spC += arg1[0xE]; sp8 += spC;
-                    spC += arg1[0xF]; sp8 += spC;
-                    sp4 -= 0x10;
-                    arg1 += 0x10;
-                } while ((s32) sp4 >= 0x10);
+                    sumA += data[0x0]; sumB += sumA;
+                    sumA += data[0x1]; sumB += sumA;
+                    sumA += data[0x2]; sumB += sumA;
+                    sumA += data[0x3]; sumB += sumA;
+                    sumA += data[0x4]; sumB += sumA;
+                    sumA += data[0x5]; sumB += sumA;
+                    sumA += data[0x6]; sumB += sumA;
+                    sumA += data[0x7]; sumB += sumA;
+                    sumA += data[0x8]; sumB += sumA;
+                    sumA += data[0x9]; sumB += sumA;
+                    sumA += data[0xA]; sumB += sumA;
+                    sumA += data[0xB]; sumB += sumA;
+                    sumA += data[0xC]; sumB += sumA;
+                    sumA += data[0xD]; sumB += sumA;
+                    sumA += data[0xE]; sumB += sumA;
+                    sumA += data[0xF]; sumB += sumA;
+                    chunkLength -= 0x10;
+                    data += 0x10;
+                } while ((s32) chunkLength >= 0x10);
             }
-            if (sp4 != 0) {
+            if (chunkLength != 0) {
                 do {
-                    spC += *arg1++;
-                    sp8 += spC;
-                } while ((s32) --sp4 > 0);
+                    sumA += *data++;
+                    sumB += sumA;
+                } while ((s32) --chunkLength > 0);
             }
-            spC %= 65521U;
-            sp8 %= 65521U;
-        } while (arg2 != 0);
+            sumA %= 65521U;
+            sumB %= 65521U;
+        } while (length != 0);
     }
-    return (sp8 << 0x10) | spC;
+    return (sumB << 0x10) | sumA;
 }

@@ -18,33 +18,37 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8007AEB0(void *);                      /* extern */
+s32 releaseAllocationBlock(void *);                      /* extern */
 
-void *func_8007868C(void *arg0) {
-    void *sp1C;
-    s32 sp18;
+/**
+ * Walks the circular menu text block list, releasing eligible blocks and stopping after a safety
+ * limit.
+ */
+void *func_8007868C(void *firstBlock) {
+    void *block;
+    s32 visitedCount;
 
-    sp18 = 0;
-    sp1C = arg0;
+    visitedCount = 0;
+    block = firstBlock;
 loop_1:
-    if ((((*(u8 *)((s8 *)sp1C + 0xB)) & 0xF) == 0xF) || (((*(u8 *)((s8 *)sp1C + 0xB)) & 0xF) == 0xE) || (((*(u8 *)((s8 *)sp1C + 0xB)) & 0xF) == 0xA) || (((*(u8 *)((s8 *)sp1C + 0xB)) & 0xF) == 9) || (((*(u8 *)((s8 *)sp1C + 0xB)) & 0xF) == 8) || (((*(u8 *)((s8 *)sp1C + 0xB)) & 0xF) == 6) || (((*(u8 *)((s8 *)sp1C + 0xB)) & 0xF) == 5) || (((*(u8 *)((s8 *)sp1C + 0xB)) & 0xF) == 4) || (((*(u8 *)((s8 *)sp1C + 0xB)) & 0xF) == 0xB)) {
-        sp18 += 1;
-        if (sp18 == 0x64) {
+    if ((((*(u8 *)((s8 *)block + 0xB)) & 0xF) == 0xF) || (((*(u8 *)((s8 *)block + 0xB)) & 0xF) == 0xE) || (((*(u8 *)((s8 *)block + 0xB)) & 0xF) == 0xA) || (((*(u8 *)((s8 *)block + 0xB)) & 0xF) == 9) || (((*(u8 *)((s8 *)block + 0xB)) & 0xF) == 8) || (((*(u8 *)((s8 *)block + 0xB)) & 0xF) == 6) || (((*(u8 *)((s8 *)block + 0xB)) & 0xF) == 5) || (((*(u8 *)((s8 *)block + 0xB)) & 0xF) == 4) || (((*(u8 *)((s8 *)block + 0xB)) & 0xF) == 0xB)) {
+        visitedCount += 1;
+        if (visitedCount == 0x64) {
 
         } else {
             goto block_13;
         }
     } else {
-        func_8007AEB0(sp1C);
+        releaseAllocationBlock(block);
 block_13:
         do
         {
-          sp1C = (*(s32 **)((s8 *)sp1C + 0x10));
+          block = (*(s32 **)((s8 *)block + 0x10));
         }
         while (0);
-        if (sp1C != arg0) {
+        if (block != firstBlock) {
             goto loop_1;
         }
     }
-    return sp1C;
+    return block;
 }

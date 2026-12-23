@@ -1,30 +1,34 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-extern s32 func_8006A050(s32, s32, s32);
+extern s32 createMultisquare(s32, s32, s32);
 extern s32 func_8006A6BC(void *);
-extern s32 D_8011FBD0;
+extern s32 boardColumnCellPointers;
 
-void func_8006A9F4(void *arg0) {
-    register void *temp_s0;
-    register s32 var_s1;
-    register s32 var_s2;
+/**
+ * Scans the board for eligible four by four regions, creates multisquares of each type found, and
+ * marks the board scan complete.
+ */
+void func_8006A9F4(void *gameState) {
+    register void *boardBlock;
+    register s32 column;
+    register s32 row;
 
-    for (var_s2 = 0; var_s2 < 0x11; var_s2++) {
-        for (var_s1 = 0; var_s1 < 7; var_s1++) {
-            temp_s0 = *(void **)((s8 *)(u32)D_8011FBD0 + ((var_s1 + var_s2 * 0xA) * 4) + 4);
-            if (*(u8 *)((s8 *)temp_s0 + 1) != 7 && *(u8 *)((s8 *)temp_s0 + 3) == 0xFF && func_8006A6BC(temp_s0) == 2) {
-                func_8006A050(var_s1, var_s2, 2);
+    for (row = 0; row < 0x11; row++) {
+        for (column = 0; column < 7; column++) {
+            boardBlock = *(void **)((s8 *)(u32)boardColumnCellPointers + ((column + row * 0xA) * 4) + 4);
+            if (*(u8 *)((s8 *)boardBlock + 1) != 7 && *(u8 *)((s8 *)boardBlock + 3) == 0xFF && func_8006A6BC(boardBlock) == 2) {
+                createMultisquare(column, row, 2);
             }
         }
     }
-    for (var_s2 = 0; var_s2 < 0x11; var_s2++) {
-        for (var_s1 = 0; var_s1 < 7; var_s1++) {
-            temp_s0 = *(void **)((s8 *)(u32)D_8011FBD0 + ((var_s1 + var_s2 * 0xA) * 4) + 4);
-            if (*(u8 *)((s8 *)temp_s0 + 1) != 7 && *(u8 *)((s8 *)temp_s0 + 3) == 0xFF && func_8006A6BC(temp_s0) == 1) {
-                func_8006A050(var_s1, var_s2, 1);
+    for (row = 0; row < 0x11; row++) {
+        for (column = 0; column < 7; column++) {
+            boardBlock = *(void **)((s8 *)(u32)boardColumnCellPointers + ((column + row * 0xA) * 4) + 4);
+            if (*(u8 *)((s8 *)boardBlock + 1) != 7 && *(u8 *)((s8 *)boardBlock + 3) == 0xFF && func_8006A6BC(boardBlock) == 1) {
+                createMultisquare(column, row, 1);
             }
         }
     }
-    *(s8 *)((s8 *)arg0 + 1) = 3;
+    *(s8 *)((s8 *)gameState + 1) = 3;
 }
 

@@ -21,15 +21,19 @@ extern f32 m2c_fbits;
 M2C_UNK osRecvMesg(void *, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK osSendMesg(void *, void *, M2C_UNK);        /* extern */
 
-s32 func_8003B6E8(u8 *arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5) {
-    M2C_FIELD(arg0, s16 *, 0x2578) = 1;
-    M2C_FIELD(arg0, u8 *, 0x2570) = arg5;
-    M2C_FIELD(arg0, M2C_UNK **, 0x2584) = (void *) (arg0 + 0x240);
-    M2C_FIELD(arg0, u8 *, 0x2571) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x2580) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x2574) = arg4;
-    M2C_FIELD(arg0, s32 *, 0x257C) = arg3;
-    osSendMesg(arg0 + 0x1F8, arg0 + 0x2570, 0);
-    osRecvMesg(arg0 + 0x240, 0, 1);
-    return M2C_FIELD(arg0, s32 *, 0x2580);
+/**
+ * Stores a name entry command and its arguments in the shared state, sends it to the worker queue, and
+ * waits for the command result.
+ */
+s32 func_8003B6E8(u8 *nameEntryState, u8 playerIndex, s32 command, s32 argument1, s32 argument2, u8 commandType) {
+    M2C_FIELD(nameEntryState, s16 *, 0x2578) = 1;
+    M2C_FIELD(nameEntryState, u8 *, 0x2570) = commandType;
+    M2C_FIELD(nameEntryState, M2C_UNK **, 0x2584) = (void *) (nameEntryState + 0x240);
+    M2C_FIELD(nameEntryState, u8 *, 0x2571) = playerIndex;
+    M2C_FIELD(nameEntryState, s32 *, 0x2580) = command;
+    M2C_FIELD(nameEntryState, s32 *, 0x2574) = argument2;
+    M2C_FIELD(nameEntryState, s32 *, 0x257C) = argument1;
+    osSendMesg(nameEntryState + 0x1F8, nameEntryState + 0x2570, 0);
+    osRecvMesg(nameEntryState + 0x240, 0, 1);
+    return M2C_FIELD(nameEntryState, s32 *, 0x2580);
 }

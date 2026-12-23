@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80064FB0(void *);                      /* extern */
-s32 func_800651C8(void *);                          /* extern */
+s32 renderPieceAnimation(void *);                      /* extern */
+s32 hasPiecePositionClearance(void *);                          /* extern */
 
 void func_80066730(u8 *arg0) {
     register void *temp_s0 = arg0 + 8;
 
-    if ((*arg0 != 0) && (func_800651C8(temp_s0) != 0)) {
-        func_80064FB0(temp_s0);
+    if ((*arg0 != 0) && (hasPiecePositionClearance(temp_s0) != 0)) {
+        renderPieceAnimation(temp_s0);
     }
 }
 

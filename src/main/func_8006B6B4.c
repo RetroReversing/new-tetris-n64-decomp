@@ -1,33 +1,37 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-void func_8006B53C(void *, s8);
-void func_8006B608(void *, s32);
+void refreshPieceSpinVelocity(void *, s8);
+void updatePieceColumnMotion(void *, s32);
 
-void func_8006B6B4(void *arg0, s32 arg1)
+/**
+ * Advances the falling piece animation by the requested distance, wrapping its row offset and
+ * refreshing affected piece trails and motion.
+ */
+void func_8006B6B4(void *animation, s32 fallDistance)
 {
-    if ((*((u8 *) (((s8 *) arg0) + 3))) != 0)
+    if ((*((u8 *) (((s8 *) animation) + 3))) != 0)
     {
         do { } while (0);
-        if ((arg1 + 1) <= ((s32) (*((u8 *) (((s8 *) arg0) + 5)))))
+        if ((fallDistance + 1) <= ((s32) (*((u8 *) (((s8 *) animation) + 5)))))
         {
-            *((u8 *) (((s8 *) arg0) + 5)) = (u8) ((*((u8 *) (((s8 *) arg0) + 5))) - arg1);
+            *((u8 *) (((s8 *) animation) + 5)) = (u8) ((*((u8 *) (((s8 *) animation) + 5))) - fallDistance);
             return;
         }
-        *((u8 *) (((s8 *) arg0) + 5)) = (u8) (((*((u8 *) (((s8 *) arg0) + 5))) - arg1) + 6);
-        *((s8 *) (((s8 *) arg0) + 1)) = (s8) ((*((s8 *) (((s8 *) arg0) + 1))) - 1);
-        if ((*((s8 *) (((s8 *) arg0) + 1))) == -3)
+        *((u8 *) (((s8 *) animation) + 5)) = (u8) (((*((u8 *) (((s8 *) animation) + 5))) - fallDistance) + 6);
+        *((s8 *) (((s8 *) animation) + 1)) = (s8) ((*((s8 *) (((s8 *) animation) + 1))) - 1);
+        if ((*((s8 *) (((s8 *) animation) + 1))) == -3)
         {
-            *((u8 *) (((s8 *) arg0) + 3)) = 0U;
+            *((u8 *) (((s8 *) animation) + 3)) = 0U;
             return;
         }
-        if ((*((s8 *) (((s8 *) arg0) + 1))) >= 0)
+        if ((*((s8 *) (((s8 *) animation) + 1))) >= 0)
         {
-            func_8006B53C(arg0, *((s8 *) (((s8 *) arg0) + 1)));
+            refreshPieceSpinVelocity(animation, *((s8 *) (((s8 *) animation) + 1)));
         }
         do { } while (0);
-        if ((*((u8 *) (((s8 *) arg0) + 7))) >= ((*((s8 *) (((s8 *) arg0) + 1))) + 2))
+        if ((*((u8 *) (((s8 *) animation) + 7))) >= ((*((s8 *) (((s8 *) animation) + 1))) + 2))
         {
-            func_8006B608(arg0, (*((s8 *) (((s8 *) arg0) + 1))) + 2);
+            updatePieceColumnMotion(animation, (*((s8 *) (((s8 *) animation) + 1))) + 2);
         }
     }
 }

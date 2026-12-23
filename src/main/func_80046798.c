@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80077028(s32);                         /* extern */
+s32 releaseHallOfFamePageAssets(s32);                         /* extern */
 
 void func_80046798(void *arg0) {
   if ((arg0 != NULL))
@@ -29,7 +29,7 @@ void func_80046798(void *arg0) {
       {
         do
         {
-          func_80077028((*(s32 *)((s8 *)arg0 + 8)));
+          releaseHallOfFamePageAssets((*(s32 *)((s8 *)arg0 + 8)));
         }
         while (0);
         (*(s32 *)((s8 *)arg0 + 8)) = 0;

@@ -18,15 +18,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80074B80(s32, u16, u8, u8);            /* extern */
-M2C_UNK func_80074C80(s32, u16, u8, u8, s32);       /* extern */
-M2C_UNK func_80074D7C(void *);                      /* extern */
-extern u16 D_800E20B0;
+M2C_UNK updateWonderParticles(s32, u16, u8, u8);            /* extern */
+M2C_UNK rasterizeCircularParticles(s32, u16, u8, u8, s32);       /* extern */
+M2C_UNK updateEndScrollerRows(void *);                      /* extern */
+extern u16 gEndScrollerPlayerIndex;
 
 struct __rows_arg0_4 { char pad[0xc]; struct { s32 m0; } e[1]; };
-void func_80074EC4(u8 *arg0) {
-    func_80074D7C(arg0);
-    func_80074B80(M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg0, u16 *, 4), M2C_FIELD(arg0, u8 *, 0x14), M2C_FIELD(arg0, u8 *, 0x15));
-    func_80074C80(M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg0, u16 *, 4), M2C_FIELD(arg0, u8 *, 0x14), M2C_FIELD(arg0, u8 *, 0x15), (((struct __rows_arg0_4 *)arg0)->e[D_800E20B0].m0));
+/**
+ * Updates end scroller rows and advances its wonder particles, then draws the particles into the
+ * scroller grid. Called while rendering the end screen.
+ */
+void func_80074EC4(u8 *scrollerState) {
+    updateEndScrollerRows(scrollerState);
+    updateWonderParticles(M2C_FIELD(scrollerState, s32 *, 8), M2C_FIELD(scrollerState, u16 *, 4), M2C_FIELD(scrollerState, u8 *, 0x14), M2C_FIELD(scrollerState, u8 *, 0x15));
+    rasterizeCircularParticles(M2C_FIELD(scrollerState, s32 *, 8), M2C_FIELD(scrollerState, u16 *, 4), M2C_FIELD(scrollerState, u8 *, 0x14), M2C_FIELD(scrollerState, u8 *, 0x15), (((struct __rows_arg0_4 *)scrollerState)->e[gEndScrollerPlayerIndex].m0));
 }
 

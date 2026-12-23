@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 typedef struct S_func_800AB9B4_ret {
     /* 0x00 */ s32 unk_00;
@@ -19,39 +19,44 @@ typedef struct S_func_800AB9B4_arg0 {
     /* 0x0C */ volatile s32 unk_0C;
 } S_func_800AB9B4_arg0;
 
-void func_800AB9B4(S_func_800AB9B4_arg0 *arg0, s32 arg1) {
-    register S_func_800AB9B4_ret *p;
+/**
+ * Adjusts the pointers stored in an audio relocation entry and in the referenced audio object by the
+ * supplied address offset. The fields updated depend on the entry's type, and optional pointers are
+ * adjusted only when nonzero.
+ */
+void func_800AB9B4(S_func_800AB9B4_arg0 *relocationEntry, s32 addressOffset) {
+    register S_func_800AB9B4_ret *audioObject;
 
-    arg0->ptr = arg0->ptr + arg1;
-    if (arg0->unk_08 != 0) {
-        arg0->unk_08 = arg0->unk_08 + arg1;
+    relocationEntry->ptr = relocationEntry->ptr + addressOffset;
+    if (relocationEntry->unk_08 != 0) {
+        relocationEntry->unk_08 = relocationEntry->unk_08 + addressOffset;
     }
-    if (arg0->unk_0C != 0) {
-        arg0->unk_0C = arg0->unk_0C + arg1;
+    if (relocationEntry->unk_0C != 0) {
+        relocationEntry->unk_0C = relocationEntry->unk_0C + addressOffset;
     }
-    switch (arg0->type) {
+    switch (relocationEntry->type) {
     case 0:
-        p = (S_func_800AB9B4_ret *)arg0->ptr;
-        if (p->unk_10 != 0) {
-            p->unk_10 = p->unk_10 + arg1;
+        audioObject = (S_func_800AB9B4_ret *)relocationEntry->ptr;
+        if (audioObject->unk_10 != 0) {
+            audioObject->unk_10 = audioObject->unk_10 + addressOffset;
         }
         break;
     case 1:
-        p = (S_func_800AB9B4_ret *)arg0->ptr;
-        p->unk_00 = p->unk_00 + arg1;
-        p->unk_04 = p->unk_04 + arg1;
-        p->unk_08 = p->unk_08 + arg1;
-        if (p->unk_0C != 0) {
-            p->unk_0C = p->unk_0C + arg1;
+        audioObject = (S_func_800AB9B4_ret *)relocationEntry->ptr;
+        audioObject->unk_00 = audioObject->unk_00 + addressOffset;
+        audioObject->unk_04 = audioObject->unk_04 + addressOffset;
+        audioObject->unk_08 = audioObject->unk_08 + addressOffset;
+        if (audioObject->unk_0C != 0) {
+            audioObject->unk_0C = audioObject->unk_0C + addressOffset;
         }
-        if (p->unk_10 != 0) {
-            p->unk_10 = p->unk_10 + arg1;
+        if (audioObject->unk_10 != 0) {
+            audioObject->unk_10 = audioObject->unk_10 + addressOffset;
         }
-        if (p->unk_14 != 0) {
-            p->unk_14 = p->unk_14 + arg1;
+        if (audioObject->unk_14 != 0) {
+            audioObject->unk_14 = audioObject->unk_14 + addressOffset;
         }
-        if (p->unk_24 != 0) {
-            p->unk_24 = p->unk_24 + arg1;
+        if (audioObject->unk_24 != 0) {
+            audioObject->unk_24 = audioObject->unk_24 + addressOffset;
         }
         break;
     }

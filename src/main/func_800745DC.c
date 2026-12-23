@@ -1,32 +1,37 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef s32 M2C_UNK;
 
-void func_800ABFF0(s32, s32 *, s32);
+void readAssetDataSynchronously(s32, s32 *, s32);
 void osWritebackDCacheAll(void);
-extern s32 D_800D0600;
+extern s32 wonderAssetLoadBusy;
 extern volatile s32 D_8011FCA4;
 
-s32 func_800745DC(s32 arg0, s32 arg1) {
-    s32 sp28[2];
-    s32 sp18[4];
+/**
+ * Returns the byte size of a Wonder asset entry by reading the start offsets for adjacent entries. It
+ * waits for the shared asset loader, flushes the data cache, and reads the offsets while holding the
+ * loader flag.
+ */
+s32 func_800745DC(s32 assetTable, s32 entryIndex) {
+    s32 tableHeader[2];
+    s32 entryBounds[4];
 
     D_8011FCA4 = 0;
-    if (D_800D0600 != 0) {
+    if (wonderAssetLoadBusy != 0) {
 loop_1:
         if (D_8011FCA4 != 0x1E) {
             D_8011FCA4 += 1;
-            if (D_800D0600 != 0) {
+            if (wonderAssetLoadBusy != 0) {
                 goto loop_1;
             }
         }
     }
-    D_800D0600 = 1;
+    wonderAssetLoadBusy = 1;
     osWritebackDCacheAll();
-    func_800ABFF0(arg0, sp28, 2);
-    func_800ABFF0((arg0 + 2) + (arg1 << 2), sp18, 4);
-    func_800ABFF0((arg0 + 2) + ((arg1 + 1) << 2), sp18 + 2, 4);
-    D_800D0600 = 0;
-    return sp18[2] - sp18[0];
+    readAssetDataSynchronously(assetTable, tableHeader, 2);
+    readAssetDataSynchronously((assetTable + 2) + (entryIndex << 2), entryBounds, 4);
+    readAssetDataSynchronously((assetTable + 2) + ((entryIndex + 1) << 2), entryBounds + 2, 4);
+    wonderAssetLoadBusy = 0;
+    return entryBounds[2] - entryBounds[0];
 }
 

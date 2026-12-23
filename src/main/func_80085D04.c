@@ -18,17 +18,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800B3BFC(s32 *);                   /* extern */
+s32 debugPrint(s32 *);                   /* extern */
 extern s32 D_800D3910;
 extern s32 D_800DF630;
-extern s32 D_80128A9C;
-extern s32 D_80128AA0;
+extern s32 audioHeap;
+extern s32 audioHeapEnd;
 
 void func_80085D04(void) {
 
     D_800D3910 = (D_800D3910 + 1);
     if (D_800D3910 == 0) {
-        func_800B3BFC(&D_800DF630);
+        debugPrint(&D_800DF630);
     }
-    D_80128A9C = D_80128AA0;
+    audioHeap = audioHeapEnd;
 }

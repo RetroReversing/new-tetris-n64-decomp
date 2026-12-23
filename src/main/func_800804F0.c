@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,72 +20,76 @@ extern f32 m2c_fbits;
 
 void func_80075760(void *, u8); /* matched callee */
 void func_80075830(s32); /* matched callee */
-M2C_UNK func_8004A34C();                            /* extern */
-M2C_UNK func_800746C0(M2C_UNK *, void *, M2C_UNK);  /* extern */
-M2C_UNK func_80075480(void *, M2C_UNK **, void **);    /* extern */
-M2C_UNK func_800757BC(void *, void *, M2C_UNK, M2C_UNK); /* extern */
-void *func_8007E03C(M2C_UNK);                       /* extern */
-M2C_UNK func_8007E328(void *);                      /* extern */
-extern M2C_UNK D_273A00;
+M2C_UNK waitForAssetTransfers();                            /* extern */
+M2C_UNK loadWonderImage(M2C_UNK *, void *, M2C_UNK);  /* extern */
+M2C_UNK blendRgbPixelsToRgba16(void *, M2C_UNK **, void **);    /* extern */
+M2C_UNK setSceneImageParameters(void *, void *, M2C_UNK, M2C_UNK); /* extern */
+void *allocateScrollerAssetBuffer(M2C_UNK);                       /* extern */
+M2C_UNK releaseHeapBlock(void *);                      /* extern */
+extern M2C_UNK gWonderImageAsset;
 
-void func_800804F0(u8 *arg0) {
-    void *sp4C;
-    register s32 var_s0;
-    register s32 var_s1;
-    register u8 *var_s2;
-    register u8 *var_s3;
-    s16 sp3A;
+/**
+ * Allocates and registers the video buffers, builds a derived image from source pixels, and
+ * initializes display settings and counters.
+ */
+void func_800804F0(u8 *videoState) {
+    void *sourceBuffer;
+    register s32 column;
+    register s32 row;
+    register u8 *derivedPixels;
+    register u8 *sourcePixels;
+    s16 colorScale;
     s8 sp39;
-    s8 sp38;
-    void *sp34;
-    s16 sp32;
+    s8 zeroValue;
+    void *colorBuffer;
+    s16 depthScale;
     s8 sp31;
-    s8 sp30;
-    void *sp2C;
+    s8 depthZero;
+    void *depthBuffer;
 
-    sp4C = func_8007E03C(0x7530);
-    M2C_FIELD(arg0, M2C_UNK **, 8) = func_8007E03C(0xEA60);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = func_8007E03C(0x7530);
-    M2C_FIELD(arg0, M2C_UNK **, 4) = func_8007E03C(0x300);
-    M2C_FIELD(arg0, M2C_UNK **, 0xC) = func_8007E03C(0x4000);
-    M2C_FIELD(arg0, M2C_UNK **, 0x10) = func_8007E03C(0x300);
-    M2C_FIELD(arg0, M2C_UNK **, 0x14) = func_8007E03C(0xEA68);
-    M2C_FIELD(arg0, M2C_UNK **, 0x18) = func_8007E03C(0xEA68);
-    func_8004A34C();
-    func_800746C0(&D_273A00, M2C_FIELD(arg0, M2C_UNK **, 0), 0x43);
-    func_800746C0(&D_273A00, M2C_FIELD(arg0, M2C_UNK **, 4), 0x44);
-    func_800746C0(&D_273A00, sp4C, 0x45);
-    func_800746C0(&D_273A00, M2C_FIELD(arg0, M2C_UNK **, 0xC), 0x46);
-    func_800746C0(&D_273A00, M2C_FIELD(arg0, M2C_UNK **, 0x10), 0x47);
-    var_s3 = sp4C;
-    var_s2 = M2C_FIELD(arg0, M2C_UNK **, 8);
-    for (var_s1 = 0; var_s1 < 0x95; var_s1++) {
-        for (var_s0 = 0; var_s0 < 0xC7; var_s0++) {
-            M2C_FIELD(var_s2, s8 *, 0) = (s8) (M2C_FIELD(var_s3, u8 *, 0) - M2C_FIELD(var_s3, u8 *, 0xC8));
-            M2C_FIELD(var_s2, s8 *, 1) = (s8) (M2C_FIELD(var_s3, u8 *, 0) - M2C_FIELD(var_s3, u8 *, 1));
-            var_s2 += 2;
-            var_s3 += 1;
+    sourceBuffer = allocateScrollerAssetBuffer(0x7530);
+    M2C_FIELD(videoState, M2C_UNK **, 8) = allocateScrollerAssetBuffer(0xEA60);
+    M2C_FIELD(videoState, M2C_UNK **, 0) = allocateScrollerAssetBuffer(0x7530);
+    M2C_FIELD(videoState, M2C_UNK **, 4) = allocateScrollerAssetBuffer(0x300);
+    M2C_FIELD(videoState, M2C_UNK **, 0xC) = allocateScrollerAssetBuffer(0x4000);
+    M2C_FIELD(videoState, M2C_UNK **, 0x10) = allocateScrollerAssetBuffer(0x300);
+    M2C_FIELD(videoState, M2C_UNK **, 0x14) = allocateScrollerAssetBuffer(0xEA68);
+    M2C_FIELD(videoState, M2C_UNK **, 0x18) = allocateScrollerAssetBuffer(0xEA68);
+    waitForAssetTransfers();
+    loadWonderImage(&gWonderImageAsset, M2C_FIELD(videoState, M2C_UNK **, 0), 0x43);
+    loadWonderImage(&gWonderImageAsset, M2C_FIELD(videoState, M2C_UNK **, 4), 0x44);
+    loadWonderImage(&gWonderImageAsset, sourceBuffer, 0x45);
+    loadWonderImage(&gWonderImageAsset, M2C_FIELD(videoState, M2C_UNK **, 0xC), 0x46);
+    loadWonderImage(&gWonderImageAsset, M2C_FIELD(videoState, M2C_UNK **, 0x10), 0x47);
+    sourcePixels = sourceBuffer;
+    derivedPixels = M2C_FIELD(videoState, M2C_UNK **, 8);
+    for (row = 0; row < 0x95; row++) {
+        for (column = 0; column < 0xC7; column++) {
+            M2C_FIELD(derivedPixels, s8 *, 0) = (s8) (M2C_FIELD(sourcePixels, u8 *, 0) - M2C_FIELD(sourcePixels, u8 *, 0xC8));
+            M2C_FIELD(derivedPixels, s8 *, 1) = (s8) (M2C_FIELD(sourcePixels, u8 *, 0) - M2C_FIELD(sourcePixels, u8 *, 1));
+            derivedPixels += 2;
+            sourcePixels += 1;
         }
-        M2C_FIELD(var_s2, s8 *, 0) = 0;
-        M2C_FIELD(var_s2, s8 *, 1) = 0;
-        var_s2 += 2;
-        var_s3 += 1;
+        M2C_FIELD(derivedPixels, s8 *, 0) = 0;
+        M2C_FIELD(derivedPixels, s8 *, 1) = 0;
+        derivedPixels += 2;
+        sourcePixels += 1;
     }
-    func_8007E328(sp4C);
-    sp38 = 0;
-    sp3A = 0x100;
-    sp34 = M2C_FIELD(arg0, M2C_UNK **, 4);
-    sp30 = 0;
-    sp32 = 0x100;
-    sp2C = M2C_FIELD(arg0, M2C_UNK **, 0x10);
-    M2C_FIELD(arg0, s8 *, 0x2C) = 0;
-    M2C_FIELD(arg0, s8 *, 0x2D) = 2;
-    func_80075480(arg0 + 0x24, &sp34, &sp2C);
-    func_80075830((s32) (arg0 + 0x1C));
-    func_80075760(arg0 + 0x1C, 1U);
-    func_800757BC(arg0 + 0x1C, M2C_FIELD(arg0, M2C_UNK **, 0xC), 0x80, 0x80);
-    M2C_FIELD(arg0, s16 *, 0x7C) = 0;
-    M2C_FIELD(arg0, s16 *, 0x7E) = 0;
-    M2C_FIELD(arg0, s16 *, 0x80) = 0;
+    releaseHeapBlock(sourceBuffer);
+    zeroValue = 0;
+    colorScale = 0x100;
+    colorBuffer = M2C_FIELD(videoState, M2C_UNK **, 4);
+    depthZero = 0;
+    depthScale = 0x100;
+    depthBuffer = M2C_FIELD(videoState, M2C_UNK **, 0x10);
+    M2C_FIELD(videoState, s8 *, 0x2C) = 0;
+    M2C_FIELD(videoState, s8 *, 0x2D) = 2;
+    blendRgbPixelsToRgba16(videoState + 0x24, &colorBuffer, &depthBuffer);
+    func_80075830((s32) (videoState + 0x1C));
+    func_80075760(videoState + 0x1C, 1U);
+    setSceneImageParameters(videoState + 0x1C, M2C_FIELD(videoState, M2C_UNK **, 0xC), 0x80, 0x80);
+    M2C_FIELD(videoState, s16 *, 0x7C) = 0;
+    M2C_FIELD(videoState, s16 *, 0x7E) = 0;
+    M2C_FIELD(videoState, s16 *, 0x80) = 0;
 }
 

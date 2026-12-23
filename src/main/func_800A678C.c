@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800A652C();                            /* extern */
+M2C_UNK resolveAnimationListEntries();                            /* extern */
 
 void func_800A678C(void *arg0, void *arg1) {
     void *temp_v0;
 
     if (!(M2C_FIELD(arg1, s32 *, 0x14) & 1)) {
-        func_800A652C();
+        resolveAnimationListEntries();
     }
     temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x1D0);
     if (temp_v0 == NULL) {

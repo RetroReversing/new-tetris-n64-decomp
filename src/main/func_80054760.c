@@ -18,21 +18,25 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80054588(s32, void *);                 /* extern */
-M2C_UNK func_8005464C(s32, void *);                 /* extern */
-M2C_UNK func_80054710(s32, void *);                 /* extern */
+M2C_UNK clearRowsAboveGarbageInsert(s32, void *);                 /* extern */
+M2C_UNK clearBoardRowsAfterPlacement(s32, void *);                 /* extern */
+M2C_UNK insertGarbageRows(s32, void *);                 /* extern */
 
-void func_80054760(s32 arg0, void *arg1) {
+/**
+ * Selects the garbage insertion operation from the piece state's mode byte, then calls the matching
+ * board update routine.
+ */
+void func_80054760(s32 boardState, void *pieceState) {
 
-    switch (M2C_FIELD(arg1, u8 *, 0xA)) {
+    switch (M2C_FIELD(pieceState, u8 *, 0xA)) {
         case 0:
-            do { do { func_80054588(arg0, arg1); } while (0); } while (0);
+            do { do { clearRowsAboveGarbageInsert(boardState, pieceState); } while (0); } while (0);
             break;
         case 1:
-            func_8005464C(arg0, arg1);
+            clearBoardRowsAfterPlacement(boardState, pieceState);
             return;
         case 2:
-            func_80054710(arg0, arg1);
+            insertGarbageRows(boardState, pieceState);
             return;
     }
     return;

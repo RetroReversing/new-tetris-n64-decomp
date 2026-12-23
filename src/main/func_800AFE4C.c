@@ -1,27 +1,26 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
-void func_800AFE4C(f32 *arg0, u32 *arg1) {
-    s32 i, j;
-    u32 e1, e2;
-    u32 *ai, *af;
-    s32 q1, q2;
-    f32 *p0, *p1;
+void func_800AFE4C(f32 *floatMatrix, u32 *fixedMatrix) {
+    s32 row, column;
+    u32 packedHigh, packedLow;
+    u32 *highWords, *lowWords;
+    s32 fixedValue0, fixedValue1;
+    f32 *output0, *output1;
 
-    ai = arg1;
-    af = arg1 + 8;
-    p0 = arg0;
-    p1 = arg0 + 2;
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 2; j++) {
-            e1 = (*ai & 0xffff0000) | ((*af >> 16) & 0xffff);
-            e2 = ((*(ai++) << 16) & 0xffff0000) | (*(af++) & 0xffff);
-            q1 = *((s32 *)&e1);
-            q2 = *((s32 *)&e2);
-            *p0 = (f32)q1 / 65536.0f;
-            *p1 = (f32)q2 / 65536.0f;
-            p0 += 2;
-            p1 += 2;
+    highWords = fixedMatrix;
+    lowWords = fixedMatrix + 8;
+    output0 = floatMatrix;
+    output1 = floatMatrix + 2;
+    for (row = 0; row < 4; row++) {
+        for (column = 0; column < 2; column++) {
+            packedHigh = (*highWords & 0xffff0000) | ((*lowWords >> 16) & 0xffff);
+            packedLow = ((*(highWords++) << 16) & 0xffff0000) | (*(lowWords++) & 0xffff);
+            fixedValue0 = *((s32 *)&packedHigh);
+            fixedValue1 = *((s32 *)&packedLow);
+            *output0 = (f32)fixedValue0 / 65536.0f;
+            *output1 = (f32)fixedValue1 / 65536.0f;
+            output0 += 2;
+            output1 += 2;
         }
     }
 }
-

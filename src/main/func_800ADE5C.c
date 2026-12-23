@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct {
     s16 ob[3];
@@ -33,10 +33,13 @@ typedef struct {
     f32 angle;
 } Backdrop;
 
-void *func_8007E03C(s32 size);
+void *allocateScrollerAssetBuffer(s32 size);
 void guMtxIdent(BgMtx *m);
 
-void *func_800ADE5C(s32 arg0, s32 arg1) {
+/**
+ * Allocates a backdrop sized to the requested dimensions and fills its tiled vertex grid.
+ */
+void *func_800ADE5C(s32 pixelWidth, s32 pixelHeight) {
     Backdrop *bg;
     BgVtx *p;
     s32 i;
@@ -47,25 +50,25 @@ void *func_800ADE5C(s32 arg0, s32 arg1) {
     s32 y;
     BgVtx *v;
 
-    cols = arg0 / 64;
-    cols += (arg0 % 64 > 0) ? 1 : 0;
-    rows = arg1 / 30;
-    rows += (arg1 % 30 > 0) ? 1 : 0;
-    bg = func_8007E03C(cols * 64 * rows + 0x148);
+    cols = pixelWidth / 64;
+    cols += (pixelWidth % 64 > 0) ? 1 : 0;
+    rows = pixelHeight / 30;
+    rows += (pixelHeight % 30 > 0) ? 1 : 0;
+    bg = allocateScrollerAssetBuffer(cols * 64 * rows + 0x148);
     v = (BgVtx *) (bg + 1);
     bg->rows = rows;
     bg->unk10 = 0;
-    bg->vscale[0] = arg0 * 2;
-    bg->vscale[1] = arg1 * 2;
+    bg->vscale[0] = pixelWidth * 2;
+    bg->vscale[1] = pixelHeight * 2;
     bg->vscale[2] = 0x3FF;
     bg->vscale[3] = 0;
-    bg->vtrans[0] = arg0 * 2;
-    bg->vtrans[1] = arg1 * 2;
+    bg->vtrans[0] = pixelWidth * 2;
+    bg->vtrans[1] = pixelHeight * 2;
     bg->vtrans[2] = 0;
     bg->vtrans[3] = 0;
     bg->vtx = v;
-    bg->width = arg0;
-    bg->height = arg1;
+    bg->width = pixelWidth;
+    bg->height = pixelHeight;
     bg->cols = cols;
     p = v;
     guMtxIdent(&bg->proj);

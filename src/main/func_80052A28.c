@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80052790(void *); /* matched callee */
-M2C_UNK func_80052904(void *);                      /* extern */
+M2C_UNK updateFallingPieceVerticalExtent(void *);                      /* extern */
 extern f32 D_800CFF60;
 extern f32 D_800DCD94;
 
@@ -28,5 +28,5 @@ void func_80052A28(u8 *arg0) {
     M2C_FIELD(arg0, f32 *, 0) = (f32) D_800DCD94;
     M2C_FIELD(arg0, f32 *, 4) = 1.0f;
     M2C_FIELD(arg0, f32 *, 8) = (f32) D_800CFF60;
-    func_80052904(arg0);
+    updateFallingPieceVerticalExtent(arg0);
 }

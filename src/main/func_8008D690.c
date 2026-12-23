@@ -1,22 +1,26 @@
 #include "decompdecomp_sync_3213dd259bd854e8eb28.h"
 #line 1 "func.c"
-f32 func_8008D690(f32 arg0, s32 arg1, s16 arg2, u16 arg3) {
-    f32 spC;
-    f32 sp8;
-    s32 sp4;
+/**
+ * Raises a fixed point scale factor to an integer power and multiplies the input value by it. The
+ * exponent's low three bits are discarded before exponentiation.
+ */
+f32 func_8008D690(f32 value, s32 fixedExponent, s16 integerPart, u16 fractionalPart) {
+    f32 factor;
+    f32 power;
+    s32 iteration;
 
-    arg1 = arg1 >> 3;
-    if (arg1 == 0) return arg0;
-    spC = ((f32)(arg2 << 16) + (f32)arg3) / 65536.0f;
-    sp4 = 0;
-    sp8 = 1.0f;
+    fixedExponent = fixedExponent >> 3;
+    if (fixedExponent == 0) return value;
+    factor = ((f32)(integerPart << 16) + (f32)fractionalPart) / 65536.0f;
+    iteration = 0;
+    power = 1.0f;
     do {
-        if (arg1 & 1) sp8 *= spC;
-        arg1 >>= 1;
-        if (arg1 == 0) break;
-        spC *= spC;
-    } while (++sp4 < 32);
-    arg0 *= sp8;
-    return arg0;
+        if (fixedExponent & 1) power *= factor;
+        fixedExponent >>= 1;
+        if (fixedExponent == 0) break;
+        factor *= factor;
+    } while (++iteration < 32);
+    value *= power;
+    return value;
 }
 

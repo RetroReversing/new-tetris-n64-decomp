@@ -1,39 +1,43 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 typedef struct { s16 state; u64 p; u64 q; } Slot_9758;
 typedef struct Obj_9758 { s32 id; u8 idx1; u8 idx2; Slot_9758 a[2]; u8 idx3; u8 idx4; Slot_9758 b[2]; u8 c70; u8 c71; u8 c72; struct Obj_9758 *next; } Obj_9758;
-void *func_8007E03C(s32);
-extern Obj_9758 *D_800D7AF0;
+void *allocateScrollerAssetBuffer(s32);
+extern Obj_9758 *activeEffectList;
 extern Obj_9758 *D_800D7AF4;
-Obj_9758 *func_800A939C(s32 arg0, u8 arg1, u8 arg2, u8 arg3) {
-    Obj_9758 *o;
-    s32 i;
+/**
+ * Allocates and initializes a scroller asset entry, then appends it to the global entry list. The two
+ * per-entry slot arrays and their indices start cleared.
+ */
+Obj_9758 *func_800A939C(s32 assetId, u8 assetType, u8 assetFlags, u8 assetIndex) {
+    Obj_9758 *entry;
+    s32 slot;
 
-    o = func_8007E03C(sizeof(Obj_9758));
-    o->id = arg0;
-    for (i = 0; i < 2; i++) {
-        o->a[i].state = 0;
-        o->a[i].p = 0;
-        o->a[i].q = 0;
-        o->b[i].state = 0;
-        o->b[i].p = 0;
-        o->b[i].q = 0;
+    entry = allocateScrollerAssetBuffer(sizeof(Obj_9758));
+    entry->id = assetId;
+    for (slot = 0; slot < 2; slot++) {
+        entry->a[slot].state = 0;
+        entry->a[slot].p = 0;
+        entry->a[slot].q = 0;
+        entry->b[slot].state = 0;
+        entry->b[slot].p = 0;
+        entry->b[slot].q = 0;
     }
-    o->idx1 = 0;
-    o->idx2 = 0;
-    o->idx3 = 0;
-    o->idx4 = 0;
-    o->c70 = arg1;
-    o->c71 = arg2;
-    o->c72 = arg3;
-    if (D_800D7AF0 == NULL) {
-        D_800D7AF0 = o;
-        D_800D7AF4 = o;
+    entry->idx1 = 0;
+    entry->idx2 = 0;
+    entry->idx3 = 0;
+    entry->idx4 = 0;
+    entry->c70 = assetType;
+    entry->c71 = assetFlags;
+    entry->c72 = assetIndex;
+    if (activeEffectList == NULL) {
+        activeEffectList = entry;
+        D_800D7AF4 = entry;
     } else {
-        D_800D7AF4->next = o;
-        D_800D7AF4 = o;
+        D_800D7AF4->next = entry;
+        D_800D7AF4 = entry;
     }
     D_800D7AF4->next = NULL;
-    return o;
+    return entry;
 }
 

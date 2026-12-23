@@ -1,16 +1,20 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-extern s32 *D_800E1F30;
+extern s32 *gBoardCells;
 
-s32 func_8004191C(u8 arg0, u8 arg1) {
-    register s8 var_a2;
-    var_a2 = arg1;
-    if (var_a2 >= 0) {
+/**
+ * Checks each board cell from the selected row up through row zero for the blocked-cell marker.
+ * Returns 1 when every cell in that column is clear, or 0 at the first blocked cell.
+ */
+s32 func_8004191C(u8 columnOffset, u8 row) {
+    register s8 scanRow;
+    scanRow = row;
+    if (scanRow >= 0) {
         do {
-            if (*(u8 *)((u8 *)D_800E1F30 + ((arg0 + var_a2 * 0xA) * 3)) != 7)
+            if (*(u8 *)((u8 *)gBoardCells + ((columnOffset + scanRow * 0xA) * 3)) != 7)
                 return 0;
-            var_a2 = (s8)(var_a2 - 1);
-        } while (var_a2 >= 0);
+            scanRow = (s8)(scanRow - 1);
+        } while (scanRow >= 0);
     }
     return 1;
 }

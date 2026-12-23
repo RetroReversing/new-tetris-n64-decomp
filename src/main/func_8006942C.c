@@ -18,16 +18,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8008A5C8(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-extern M2C_UNK D_800D3A90;
-extern M2C_UNK D_801235B0;
+M2C_UNK playPieceMoveSound(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+extern M2C_UNK pieceMoveAudioParameters;
+extern M2C_UNK pieceAudioState;
 
-void func_8006942C(void *arg0, M2C_UNK arg1) {
-    M2C_FIELD(arg0, u8 *, 4) = (u8) (M2C_FIELD(arg0, u8 *, 4) - 1);
-    if (M2C_FIELD(arg0, u8 *, 4) == 0) {
-        M2C_FIELD(arg0, s8 *, 0) = 7;
-        func_8008A5C8(&D_801235B0, &D_800D3A90, 0x10);
+/**
+ * Counts down the piece movement sound timer, plays the movement sound when it reaches zero, and
+ * updates two audio state flags.
+ */
+void func_8006942C(void *audioState, M2C_UNK unused) {
+    M2C_FIELD(audioState, u8 *, 4) = (u8) (M2C_FIELD(audioState, u8 *, 4) - 1);
+    if (M2C_FIELD(audioState, u8 *, 4) == 0) {
+        M2C_FIELD(audioState, s8 *, 0) = 7;
+        playPieceMoveSound(&pieceAudioState, &pieceMoveAudioParameters, 0x10);
     }
-    M2C_FIELD(arg0, s8 *, 3) = 1;
-    M2C_FIELD(arg0, s8 *, 2) = 0;
+    M2C_FIELD(audioState, s8 *, 3) = 1;
+    M2C_FIELD(audioState, s8 *, 2) = 0;
 }

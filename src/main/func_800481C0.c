@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,39 +18,43 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004A34C();                            /* extern */
-s32 func_8007E03C(s32);                             /* extern */
-M2C_UNK func_8007E328(s32);                         /* extern */
+M2C_UNK waitForAssetTransfers();                            /* extern */
+s32 allocateScrollerAssetBuffer(s32);                             /* extern */
+M2C_UNK releaseHeapBlock(s32);                         /* extern */
 extern s32 D_800CFD40;
 extern s32 D_800CFD44;
-extern u16 D_800E20B0;
-extern M2C_UNK D_800E20B8;
-extern s32 D_800E20C0;
-extern s32 D_800E20C4;
-extern M2C_UNK D_800E20C8;
-extern s32 D_800E20D0;
-extern s32 D_800E20D4;
+extern u16 gEndScrollerPlayerIndex;
+extern M2C_UNK displayListReservedEntries;
+extern s32 gDisplayListHead;
+extern s32 displayListEntryCount;
+extern M2C_UNK vertexListReservedEntries;
+extern s32 gVertexListHead;
+extern s32 vertexListEntryCount;
 
-void func_800481C0(s32 arg0, s32 arg1) {
+/**
+ * Releases old scroller buffers, allocates replacements at the requested sizes, and selects the active
+ * buffers.
+ */
+void func_800481C0(s32 displayListBytes, s32 assetBufferBytes) {
 
     D_800CFD40 = 0;
     D_800CFD44 = 0;
-    D_800E20C4 = arg0 * 8;
-    D_800E20D4 = arg1 * 0x10;
-    func_8004A34C();
-    func_8007E328(M2C_FIELD(&D_800E20B8, s32 *, 0));
-    func_8007E328(M2C_FIELD(&D_800E20B8, s32 *, 4));
-    func_8007E328(M2C_FIELD(&D_800E20C8, s32 *, 0));
-    func_8007E328(M2C_FIELD(&D_800E20C8, s32 *, 4));
-    if (D_800E20C4 != 0) {
-        M2C_FIELD(&D_800E20B8, s32 *, 0) = func_8007E03C(D_800E20C4);
-        M2C_FIELD(&D_800E20B8, s32 *, 4) = func_8007E03C(D_800E20C4);
+    displayListEntryCount = displayListBytes * 8;
+    vertexListEntryCount = assetBufferBytes * 0x10;
+    waitForAssetTransfers();
+    releaseHeapBlock(M2C_FIELD(&displayListReservedEntries, s32 *, 0));
+    releaseHeapBlock(M2C_FIELD(&displayListReservedEntries, s32 *, 4));
+    releaseHeapBlock(M2C_FIELD(&vertexListReservedEntries, s32 *, 0));
+    releaseHeapBlock(M2C_FIELD(&vertexListReservedEntries, s32 *, 4));
+    if (displayListEntryCount != 0) {
+        M2C_FIELD(&displayListReservedEntries, s32 *, 0) = allocateScrollerAssetBuffer(displayListEntryCount);
+        M2C_FIELD(&displayListReservedEntries, s32 *, 4) = allocateScrollerAssetBuffer(displayListEntryCount);
     }
-    if (D_800E20D4 != 0) {
-        M2C_FIELD(&D_800E20C8, s32 *, 0) = func_8007E03C(D_800E20D4);
-        M2C_FIELD(&D_800E20C8, s32 *, 4) = func_8007E03C(D_800E20D4);
+    if (vertexListEntryCount != 0) {
+        M2C_FIELD(&vertexListReservedEntries, s32 *, 0) = allocateScrollerAssetBuffer(vertexListEntryCount);
+        M2C_FIELD(&vertexListReservedEntries, s32 *, 4) = allocateScrollerAssetBuffer(vertexListEntryCount);
     }
-    D_800E20C0 = *(&D_800E20B8 + D_800E20B0);
-    D_800E20D0 = *(&D_800E20C8 + D_800E20B0);
+    gDisplayListHead = *(&displayListReservedEntries + gEndScrollerPlayerIndex);
+    gVertexListHead = *(&vertexListReservedEntries + gEndScrollerPlayerIndex);
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct 
 {
@@ -9,14 +9,18 @@ typedef struct
   s16 m8;
   s16 mA;
 } Rec_func_80054B80_arg0;
-void func_80054B80(void *arg0, int arg1)
+/**
+ * Moves six 16-bit color channels toward 0xFF0 according to the blend amount. Each channel is updated
+ * in place.
+ */
+void func_80054B80(void *channels, int blendAmount)
 {
-  ((Rec_func_80054B80_arg0 *) arg0)->m0 = (s16) ((((u32) ((0xFF0 - ((Rec_func_80054B80_arg0 *) arg0)->m0) * arg1)) / 255U) + ((Rec_func_80054B80_arg0 *) arg0)->m0);
-  ((Rec_func_80054B80_arg0 *) arg0)->m2 = (s16) ((((u32) ((0xFF0 - ((Rec_func_80054B80_arg0 *) arg0)->m2) * arg1)) / 255U) + ((Rec_func_80054B80_arg0 *) arg0)->m2);
-  ((Rec_func_80054B80_arg0 *) arg0)->m4 = (s16) ((((u32) ((0xFF0 - ((Rec_func_80054B80_arg0 *) arg0)->m4) * arg1)) / 255U) + ((Rec_func_80054B80_arg0 *) arg0)->m4);
-  ((Rec_func_80054B80_arg0 *) arg0)->m6 = (s16) ((((u32) ((0xFF0 - ((Rec_func_80054B80_arg0 *) arg0)->m6) * arg1)) / 255U) + ((Rec_func_80054B80_arg0 *) arg0)->m6);
-  ((Rec_func_80054B80_arg0 *) arg0)->m8 = (s16) ((((u32) ((0xFF0 - ((Rec_func_80054B80_arg0 *) arg0)->m8) * arg1)) / 255U) + ((Rec_func_80054B80_arg0 *) arg0)->m8);
-  ((Rec_func_80054B80_arg0 *) arg0)->mA = (s16) ((((u32) ((0xFF0 - ((Rec_func_80054B80_arg0 *) arg0)->mA) * arg1)) / 255U) + ((Rec_func_80054B80_arg0 *) arg0)->mA);
+  ((Rec_func_80054B80_arg0 *) channels)->m0 = (s16) ((((u32) ((0xFF0 - ((Rec_func_80054B80_arg0 *) channels)->m0) * blendAmount)) / 255U) + ((Rec_func_80054B80_arg0 *) channels)->m0);
+  ((Rec_func_80054B80_arg0 *) channels)->m2 = (s16) ((((u32) ((0xFF0 - ((Rec_func_80054B80_arg0 *) channels)->m2) * blendAmount)) / 255U) + ((Rec_func_80054B80_arg0 *) channels)->m2);
+  ((Rec_func_80054B80_arg0 *) channels)->m4 = (s16) ((((u32) ((0xFF0 - ((Rec_func_80054B80_arg0 *) channels)->m4) * blendAmount)) / 255U) + ((Rec_func_80054B80_arg0 *) channels)->m4);
+  ((Rec_func_80054B80_arg0 *) channels)->m6 = (s16) ((((u32) ((0xFF0 - ((Rec_func_80054B80_arg0 *) channels)->m6) * blendAmount)) / 255U) + ((Rec_func_80054B80_arg0 *) channels)->m6);
+  ((Rec_func_80054B80_arg0 *) channels)->m8 = (s16) ((((u32) ((0xFF0 - ((Rec_func_80054B80_arg0 *) channels)->m8) * blendAmount)) / 255U) + ((Rec_func_80054B80_arg0 *) channels)->m8);
+  ((Rec_func_80054B80_arg0 *) channels)->mA = (s16) ((((u32) ((0xFF0 - ((Rec_func_80054B80_arg0 *) channels)->mA) * blendAmount)) / 255U) + ((Rec_func_80054B80_arg0 *) channels)->mA);
 }
 
 

@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80069D60(void *);                      /* extern */
+M2C_UNK updateGarbageRows(void *);                      /* extern */
 
 void func_80069E2C(void *arg0) {
-    func_80069D60(arg0);
+    updateGarbageRows(arg0);
     if (M2C_FIELD(arg0, s32 *, 0x3F0) == 0) {
         M2C_FIELD(arg0, s8 *, 1) = 1;
         return;

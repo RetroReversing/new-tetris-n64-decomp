@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 typedef struct {
     union { s64 ll; f64 ld; } v;
@@ -21,7 +21,7 @@ typedef struct {
 #define ARGD(ap) ((((s32)(ap) & 1) ? ((ap) = (char *)((s32)(ap) + 7), (f64 *)((char *)(ap) - 0x16)) : ((s32)(ap) & 2) ? ((ap) = (char *)((s32)(ap) + 10), (f64 *)((char *)(ap) - 0x28)) : ((ap) = (char *)(((s32)((char *)(ap) + 7) & ~7) + 8), (f64 *)(ap)))[-1])
 
 extern void func_800C1FA0(Pft *, u8);
-extern void func_800C27B0(Pft *, u8);
+extern void formatLongDouble(Pft *, u8);
 extern u32 strlen(const char *);
 extern char *func_800B83A4(const char *, s32);
 extern char D_800DB290[];
@@ -188,7 +188,7 @@ static void func_800BDF60(Pft *x, char **pap, u8 code, char *ac) {
             ac[x->n0++] = ' ';
         }
         x->s = &ac[x->n0];
-        func_800C27B0(x, code);
+        formatLongDouble(x, code);
         break;
     case 'n':
         if (x->qual == 'h') {

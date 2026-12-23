@@ -18,16 +18,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80052D70(void *); /* matched callee */
-M2C_UNK func_80052BE4(s32, s32);                    /* extern */
+void activateFinishBanner(void *); /* matched callee */
+M2C_UNK initializeFinishBanner(s32, s32);                    /* extern */
 
-void func_800532E4(u8 *arg0, s32 arg1, u8 arg2) {
-    func_80052BE4(arg0 + 0x20, arg1);
-    M2C_FIELD(arg0, f32 *, 0xC) = 255.0f;
-    M2C_FIELD(arg0, f32 *, 0x14) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x10) = (f32) ((0.0f - M2C_FIELD(arg0, f32 *, 0xC)) / 32.0f);
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
-    M2C_FIELD(arg0, s8 *, 0x18) = 1;
-    M2C_FIELD(arg0, u8 *, 0x38) = arg2;
-    func_80052D70(arg0);
+/**
+ * Initializes the finish banner's nested display state, starting value, animation step, score and
+ * type. It then enables the banner animation.
+ */
+void func_800532E4(u8 *banner, s32 score, u8 bannerType) {
+    initializeFinishBanner(banner + 0x20, score);
+    M2C_FIELD(banner, f32 *, 0xC) = 255.0f;
+    M2C_FIELD(banner, f32 *, 0x14) = 0.0f;
+    M2C_FIELD(banner, f32 *, 0x10) = (f32) ((0.0f - M2C_FIELD(banner, f32 *, 0xC)) / 32.0f);
+    M2C_FIELD(banner, s32 *, 0x1C) = score;
+    M2C_FIELD(banner, s8 *, 0x18) = 1;
+    M2C_FIELD(banner, u8 *, 0x38) = bannerType;
+    activateFinishBanner(banner);
 }

@@ -20,14 +20,14 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_800A9D50();                            /* extern */
 M2C_UNK func_800A9D60();                            /* extern */
-s32 func_800AA14C(s32);                             /* extern */
+s32 loadAssetByIndex(s32);                             /* extern */
 
 s32 func_800A6A74(s32 arg0) {
     
     s32 temp_v0;
 
     func_800A9D50();
-    temp_v0 = func_800AA14C(arg0);
+    temp_v0 = loadAssetByIndex(arg0);
     arg0 = temp_v0;
     func_800A9D60();
     return temp_v0;

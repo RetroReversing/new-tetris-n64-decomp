@@ -1,18 +1,22 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-void func_8007A6C4(u8 *arg0, u8 *arg1, unsigned char arg2)
+/**
+ * Initializes a piece render-state record by copying selected piece bytes, linking the source piece,
+ * and clearing two state fields. It also stores the player index in the record and the piece data.
+ */
+void func_8007A6C4(u8 *pieceData, u8 *renderState, unsigned char playerIndex)
 {
-  s32 i;
+  s32 byteIndex;
 
-  for (i = 0; i < 8; i++) {
-    arg1[i] = arg0[i];
+  for (byteIndex = 0; byteIndex < 8; byteIndex++) {
+    renderState[byteIndex] = pieceData[byteIndex];
   }
-  arg1[8] = 0;
-  arg1[9] = arg0[9];
-  arg1[10] = arg0[10];
-  *(u8 **)(arg1 + 0xC) = arg0;
-  arg1[0xB] = arg2;
-  *(u8 *)(*(u8 **)(arg1 + 0xC) + 0xD4) = arg2;
-  *(s32 *)(arg1 + 0x10) = 0;
-  *(s32 *)(arg1 + 0x14) = 0;
+  renderState[8] = 0;
+  renderState[9] = pieceData[9];
+  renderState[10] = pieceData[10];
+  *(u8 **)(renderState + 0xC) = pieceData;
+  renderState[0xB] = playerIndex;
+  *(u8 *)(*(u8 **)(renderState + 0xC) + 0xD4) = playerIndex;
+  *(s32 *)(renderState + 0x10) = 0;
+  *(s32 *)(renderState + 0x14) = 0;
 }

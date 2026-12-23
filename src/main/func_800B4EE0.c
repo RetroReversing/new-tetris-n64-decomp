@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 typedef struct {
     s32 status;
@@ -25,44 +25,48 @@ typedef struct {
 s32 __osCheckId(Pfs *);
 s32 __osContRamRead(void *, s32, u16, u8 *);
 
-s32 func_800B4EE0(Pfs *pfs, u16 arg1, u32 arg2, u8 *arg3, u8 *arg4, s32 *arg5) {
-    s32 j;
-    s32 i;
+/**
+ * Searches the controller pak directory for an entry matching the company and game codes, plus
+ * optional game and extension names. Stores the matching directory index, or -1 when no entry matches.
+ */
+s32 func_800B4EE0(Pfs *pak, u16 companyCode, u32 gameCode, u8 *gameName, u8 *extension, s32 *fileIndex) {
+    s32 directoryIndex;
+    s32 nameIndex;
     DirEntry dir;
-    s32 ret;
-    s32 fail;
+    s32 result;
+    s32 nameMismatch;
 
-    if (!(pfs->status & 1)) return 5;
-    ret = __osCheckId(pfs);
-    if (ret != 0) return ret;
-    for (j = 0; j < pfs->dir_size; j++) {
-        ret = __osContRamRead(pfs->queue, pfs->channel, pfs->dir_table + j, (u8 *)&dir);
-        if (ret != 0) return ret;
-        if ((dir.company_code == arg1) && (dir.game_code == arg2)) {
-            fail = 0;
-            if (arg3 != NULL) {
-                for (i = 0; i < 16; i++) {
-                    if (dir.game_name[i] != arg3[i]) {
-                        fail = 1;
+    if (!(pak->status & 1)) return 5;
+    result = __osCheckId(pak);
+    if (result != 0) return result;
+    for (directoryIndex = 0; directoryIndex < pak->dir_size; directoryIndex++) {
+        result = __osContRamRead(pak->queue, pak->channel, pak->dir_table + directoryIndex, (u8 *)&dir);
+        if (result != 0) return result;
+        if ((dir.company_code == companyCode) && (dir.game_code == gameCode)) {
+            nameMismatch = 0;
+            if (gameName != NULL) {
+                for (nameIndex = 0; nameIndex < 16; nameIndex++) {
+                    if (dir.game_name[nameIndex] != gameName[nameIndex]) {
+                        nameMismatch = 1;
                         break;
                     }
                 }
             }
-            if ((arg4 != NULL) && (fail == 0)) {
-                for (i = 0; i < 4; i++) {
-                    if (dir.ext_name[i] != arg4[i]) {
-                        fail = 1;
+            if ((extension != NULL) && (nameMismatch == 0)) {
+                for (nameIndex = 0; nameIndex < 4; nameIndex++) {
+                    if (dir.ext_name[nameIndex] != extension[nameIndex]) {
+                        nameMismatch = 1;
                         break;
                     }
                 }
             }
-            if (fail == 0) {
-                *arg5 = j;
-                return ret;
+            if (nameMismatch == 0) {
+                *fileIndex = directoryIndex;
+                return result;
             }
         }
     }
-    *arg5 = -1;
+    *fileIndex = -1;
     return 5;
 }
 

@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8007E328(s32);                         /* extern */
+M2C_UNK releaseHeapBlock(s32);                         /* extern */
 extern s32 D_8011FCD0;
 extern s32 D_8011FCD4;
 
 void func_800763B4(void) {
-    func_8007E328(D_8011FCD0);
-    func_8007E328(D_8011FCD4);
+    releaseHeapBlock(D_8011FCD0);
+    releaseHeapBlock(D_8011FCD4);
 }

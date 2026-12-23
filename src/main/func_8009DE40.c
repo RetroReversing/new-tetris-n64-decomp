@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,17 +17,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8009DE40(void *arg0, u8 arg1) {
-    M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x130) + (arg1 * 0x1D0)), f32 *, 0x10) = 0.0f;
-    M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x130) + (arg1 * 0x1D0)), f32 *, 0x14) = 0.0f;
-    M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x130) + (arg1 * 0x1D0)), f32 *, 0x18) = 0.0f;
-    M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x130) + (arg1 * 0x1D0)), f32 *, 0x1C) = 0.0f;
-    M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x130) + (arg1 * 0x1D0)), f32 *, 0x20) = 0.0f;
-    M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x130) + (arg1 * 0x1D0)), f32 *, 0x24) = 0.0f;
-    M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x130) + (arg1 * 0x1D0)), f32 *, 0x1AC) = 0.0f;
-    M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x130) + (arg1 * 0x1D0)), f32 *, 0x1B4) = 0.0f;
-    M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x130) + (arg1 * 0x1D0)), f32 *, 0x1B0) = 0.0f;
-    M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x130) + (arg1 * 0x1D0)), f32 *, 0x1B8) = 0.0f;
-    M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x130) + (arg1 * 0x1D0)), f32 *, 0x1BC) = 0.0f;
-    M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x130) + (arg1 * 0x1D0)), s32 *, 0x1C4) = 1;
+/**
+ * Resets the selected piece block’s position and rotation values, then marks it enabled. The block is
+ * selected from the piece system’s block array.
+ */
+void func_8009DE40(void *pieceSystem, u8 blockIndex) {
+    M2C_FIELD((M2C_FIELD(pieceSystem, s32 *, 0x130) + (blockIndex * 0x1D0)), f32 *, 0x10) = 0.0f;
+    M2C_FIELD((M2C_FIELD(pieceSystem, s32 *, 0x130) + (blockIndex * 0x1D0)), f32 *, 0x14) = 0.0f;
+    M2C_FIELD((M2C_FIELD(pieceSystem, s32 *, 0x130) + (blockIndex * 0x1D0)), f32 *, 0x18) = 0.0f;
+    M2C_FIELD((M2C_FIELD(pieceSystem, s32 *, 0x130) + (blockIndex * 0x1D0)), f32 *, 0x1C) = 0.0f;
+    M2C_FIELD((M2C_FIELD(pieceSystem, s32 *, 0x130) + (blockIndex * 0x1D0)), f32 *, 0x20) = 0.0f;
+    M2C_FIELD((M2C_FIELD(pieceSystem, s32 *, 0x130) + (blockIndex * 0x1D0)), f32 *, 0x24) = 0.0f;
+    M2C_FIELD((M2C_FIELD(pieceSystem, s32 *, 0x130) + (blockIndex * 0x1D0)), f32 *, 0x1AC) = 0.0f;
+    M2C_FIELD((M2C_FIELD(pieceSystem, s32 *, 0x130) + (blockIndex * 0x1D0)), f32 *, 0x1B4) = 0.0f;
+    M2C_FIELD((M2C_FIELD(pieceSystem, s32 *, 0x130) + (blockIndex * 0x1D0)), f32 *, 0x1B0) = 0.0f;
+    M2C_FIELD((M2C_FIELD(pieceSystem, s32 *, 0x130) + (blockIndex * 0x1D0)), f32 *, 0x1B8) = 0.0f;
+    M2C_FIELD((M2C_FIELD(pieceSystem, s32 *, 0x130) + (blockIndex * 0x1D0)), f32 *, 0x1BC) = 0.0f;
+    M2C_FIELD((M2C_FIELD(pieceSystem, s32 *, 0x130) + (blockIndex * 0x1D0)), s32 *, 0x1C4) = 1;
 }

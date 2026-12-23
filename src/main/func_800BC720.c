@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 typedef struct {
     s32 repaired;
@@ -25,59 +25,63 @@ s32 __osContRamRead(s32, s32, u16, u8 *);
 s32 __osContRamWrite(s32, s32, u16, u8 *, s32);
 s32 __osIdCheckSum(u16 *, u16 *, u16 *);
 
-s32 func_800BC720(Pak *pfs, PakId *badid, PakId *newid) {
-    s32 ret;
-    u8 temp[32];
-    u8 comp[32];
-    u8 mask;
-    s32 i;
-    s32 j;
-    u16 index[4];
+/**
+ * Determines the number of usable controller Pak banks, builds a repaired Pak ID, writes it to the
+ * required ID pages, and checks the result.
+ */
+s32 func_800BC720(Pak *pak, PakId *damagedId, PakId *repairedId) {
+    s32 result;
+    u8 idBlock[32];
+    u8 readbackBlock[32];
+    u8 deviceFlag;
+    s32 index;
+    s32 bankCount;
+    u16 idPages[4];
 
-    j = 0;
-    newid->repaired = -1;
-    newid->random = osGetCount();
-    newid->serial_mid = badid->serial_mid;
-    newid->serial_low = badid->serial_low;
-    if (pfs->activebank != 0) {
-        if ((ret = __osPfsSelectBank(pfs, 0)) != 0) return ret;
+    bankCount = 0;
+    repairedId->repaired = -1;
+    repairedId->random = osGetCount();
+    repairedId->serial_mid = damagedId->serial_mid;
+    repairedId->serial_low = damagedId->serial_low;
+    if (pak->activebank != 0) {
+        if ((result = __osPfsSelectBank(pak, 0)) != 0) return result;
     }
     do {
-        if ((ret = __osPfsSelectBank(pfs, j)) != 0) return ret;
-        if ((ret = __osContRamRead(pfs->queue, pfs->channel, 0, temp)) != 0) return ret;
-        temp[0] = j | 0x80;
-        for (i = 1; i < 32; i++) temp[i] = ~temp[i];
-        if ((ret = __osContRamWrite(pfs->queue, pfs->channel, 0, temp, 0)) != 0) return ret;
-        if ((ret = __osContRamRead(pfs->queue, pfs->channel, 0, comp)) != 0) return ret;
-        for (i = 0; i < 32; i++) {
-            if (comp[i] != temp[i]) break;
+        if ((result = __osPfsSelectBank(pak, bankCount)) != 0) return result;
+        if ((result = __osContRamRead(pak->queue, pak->channel, 0, idBlock)) != 0) return result;
+        idBlock[0] = bankCount | 0x80;
+        for (index = 1; index < 32; index++) idBlock[index] = ~idBlock[index];
+        if ((result = __osContRamWrite(pak->queue, pak->channel, 0, idBlock, 0)) != 0) return result;
+        if ((result = __osContRamRead(pak->queue, pak->channel, 0, readbackBlock)) != 0) return result;
+        for (index = 0; index < 32; index++) {
+            if (readbackBlock[index] != idBlock[index]) break;
         }
-        if (i != 32) break;
-        if (j > 0) {
-            if ((ret = __osPfsSelectBank(pfs, 0)) != 0) return ret;
-            if ((ret = __osContRamRead(pfs->queue, pfs->channel, 0, temp)) != 0) return ret;
-            if (temp[0] != 0x80) break;
+        if (index != 32) break;
+        if (bankCount > 0) {
+            if ((result = __osPfsSelectBank(pak, 0)) != 0) return result;
+            if ((result = __osContRamRead(pak->queue, pak->channel, 0, idBlock)) != 0) return result;
+            if (idBlock[0] != 0x80) break;
         }
-        j++;
-    } while (j < 62);
-    if (pfs->activebank != 0) {
-        if ((ret = __osPfsSelectBank(pfs, 0)) != 0) return ret;
+        bankCount++;
+    } while (bankCount < 62);
+    if (pak->activebank != 0) {
+        if ((result = __osPfsSelectBank(pak, 0)) != 0) return result;
     }
-    mask = (j > 0) ? 1 : 0;
-    newid->deviceid = (badid->deviceid & 0xFFFE) | mask;
-    newid->banks = j;
-    newid->version = badid->version;
-    __osIdCheckSum((u16 *) newid, &newid->checksum, &newid->inverted_checksum);
-    index[0] = 1;
-    index[1] = 3;
-    index[2] = 4;
-    index[3] = 6;
-    for (i = 0; i < 4; i++) {
-        if ((ret = __osContRamWrite(pfs->queue, pfs->channel, index[i], (u8 *) newid, 1)) != 0) return ret;
+    deviceFlag = (bankCount > 0) ? 1 : 0;
+    repairedId->deviceid = (damagedId->deviceid & 0xFFFE) | deviceFlag;
+    repairedId->banks = bankCount;
+    repairedId->version = damagedId->version;
+    __osIdCheckSum((u16 *) repairedId, &repairedId->checksum, &repairedId->inverted_checksum);
+    idPages[0] = 1;
+    idPages[1] = 3;
+    idPages[2] = 4;
+    idPages[3] = 6;
+    for (index = 0; index < 4; index++) {
+        if ((result = __osContRamWrite(pak->queue, pak->channel, idPages[index], (u8 *) repairedId, 1)) != 0) return result;
     }
-    if ((ret = __osContRamRead(pfs->queue, pfs->channel, 1, temp)) != 0) return ret;
-    for (i = 0; i < 32; i++) {
-        if (temp[i] != ((u8 *) newid)[i]) return 10;
+    if ((result = __osContRamRead(pak->queue, pak->channel, 1, idBlock)) != 0) return result;
+    for (index = 0; index < 32; index++) {
+        if (idBlock[index] != ((u8 *) repairedId)[index]) return 10;
     }
     return 0;
 }

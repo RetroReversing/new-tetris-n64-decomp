@@ -1,17 +1,21 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct { s16 a, b; } H4;
 
-extern void func_80064E10(s32, s32, H4 *);
-extern s32 func_8006E4E8(s16, s16);
+extern void projectTrailVertex(s32, s32, H4 *);
+extern s32 hasClearanceForPiecePosition(s16, s16);
 
-s32 func_800651C8(s32 arg0) {
-    register s32 var_s0;
-    H4 sp20;
+/**
+ * Checks the four vertices projected from a piece position for board clearance. Returns 1 when every
+ * vertex is clear and 0 as soon as one is blocked.
+ */
+s32 func_800651C8(s32 piecePosition) {
+    register s32 vertexIndex;
+    H4 projectedVertex;
 
-    for (var_s0 = 0; var_s0 < 4; var_s0++) {
-        func_80064E10(arg0, var_s0, &sp20);
-        if (func_8006E4E8(sp20.a, sp20.b) == 0) {
+    for (vertexIndex = 0; vertexIndex < 4; vertexIndex++) {
+        projectTrailVertex(piecePosition, vertexIndex, &projectedVertex);
+        if (hasClearanceForPiecePosition(projectedVertex.a, projectedVertex.b) == 0) {
             return 0;
         }
     }

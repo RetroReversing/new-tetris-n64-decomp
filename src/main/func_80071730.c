@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,27 +17,31 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80077D88(void *, s32);                     /* extern */
+s32 getMenuTextWidth(void *, s32);                     /* extern */
 
-void func_80071730(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
-    register s32 temp_s0;
-    register u8 temp_s1;
+/**
+ * Initializes a menu text entry with centered horizontal placement, baseline-adjusted vertical
+ * placement, full opacity, and cleared animation fields.
+ */
+void func_80071730(void *textEntry, void *text, s32 fontSize, s32 centerX, s32 baselineY) {
+    register s32 opaqueColor;
+    register u8 alpha;
 
-    M2C_FIELD(arg0, s32 *, 0x18) = arg2;
-    M2C_FIELD(arg0, s32 *, 0) = (s32) (arg3 - (func_80077D88(arg1, arg2) >> 1));
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (arg4 - M2C_FIELD(arg1, s16 *, 0x76));
-    M2C_FIELD(arg0, u8 *, 0xB) = 0xFFU;
-    temp_s1 = M2C_FIELD(arg0, u8 *, 0xB);
-    M2C_FIELD(arg0, u8 *, 0xA) = temp_s1;
-    temp_s0 = temp_s1 & 0xFF;
-    M2C_FIELD(arg0, s8 *, 9) = temp_s0;
-    M2C_FIELD(arg0, s8 *, 8) = temp_s0;
-    M2C_FIELD(arg0, M2C_UNK **, 0x1C) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
-    M2C_FIELD(arg0, s8 *, 0x14) = 0;
+    M2C_FIELD(textEntry, s32 *, 0x18) = fontSize;
+    M2C_FIELD(textEntry, s32 *, 0) = (s32) (centerX - (getMenuTextWidth(text, fontSize) >> 1));
+    M2C_FIELD(textEntry, s32 *, 4) = (s32) (baselineY - M2C_FIELD(text, s16 *, 0x76));
+    M2C_FIELD(textEntry, u8 *, 0xB) = 0xFFU;
+    alpha = M2C_FIELD(textEntry, u8 *, 0xB);
+    M2C_FIELD(textEntry, u8 *, 0xA) = alpha;
+    opaqueColor = alpha & 0xFF;
+    M2C_FIELD(textEntry, s8 *, 9) = opaqueColor;
+    M2C_FIELD(textEntry, s8 *, 8) = opaqueColor;
+    M2C_FIELD(textEntry, M2C_UNK **, 0x1C) = text;
+    M2C_FIELD(textEntry, s32 *, 0x20) = 0;
+    M2C_FIELD(textEntry, s32 *, 0x24) = 0;
+    M2C_FIELD(textEntry, s32 *, 0x28) = 0;
+    M2C_FIELD(textEntry, s32 *, 0x2C) = 0;
+    M2C_FIELD(textEntry, s32 *, 0x30) = 0;
+    M2C_FIELD(textEntry, s8 *, 0x14) = 0;
 }
 

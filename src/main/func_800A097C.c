@@ -18,12 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8007C5CC(void *);                      /* extern */
-M2C_UNK func_80087618(s32);                         /* extern */
+M2C_UNK updateWonderBackdropDisplay(void *);                      /* extern */
+M2C_UNK rebuildAudioVolumeTable(s32);                         /* extern */
 extern void *D_8011FCF0;
 
-void func_800A097C(void *arg0) {
-    func_80087618(M2C_FIELD(arg0, u8 *, 0x3B0) * 0x924);
-    M2C_FIELD(D_8011FCF0, s32 *, 0x18E8) = (s32) (M2C_FIELD(arg0, u8 *, 0x3B0) * 0x924);
-    func_8007C5CC(D_8011FCF0);
+/**
+ * Rebuilds the audio volume table for the current game mode and updates the backdrop display state.
+ */
+void func_800A097C(void *gameState) {
+    rebuildAudioVolumeTable(M2C_FIELD(gameState, u8 *, 0x3B0) * 0x924);
+    M2C_FIELD(D_8011FCF0, s32 *, 0x18E8) = (s32) (M2C_FIELD(gameState, u8 *, 0x3B0) * 0x924);
+    updateWonderBackdropDisplay(D_8011FCF0);
 }

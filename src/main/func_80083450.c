@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_8004360C in MICROMACHINES64TURBO (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80090A44();                            /* extern */
+M2C_UNK unloadWonderViewerMenuAssets();                            /* extern */
 
 void func_80083450(void) {
-    func_80090A44();
+    unloadWonderViewerMenuAssets();
 }
 

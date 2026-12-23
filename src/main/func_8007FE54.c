@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-s32 func_80078244(s32, s32, s32, s32 *, s32, s32, s32, s32, s32, s32);
-extern s32 D_800E20C0;
+s32 drawTextString(s32, s32, s32, s32 *, s32, s32, s32, s32, s32, s32);
+extern s32 gDisplayListHead;
 
 typedef struct {
     s32 m0;
@@ -13,9 +13,13 @@ typedef struct {
     s32 m18;
 } Rec_func_8007FE54_arg0;
 
-void func_8007FE54(Rec_func_8007FE54_arg0 *arg0) {
-    if (arg0->m18 >= 0x12C) return;
-    if ((arg0->m18 + arg0->m10) < 0) return;
-    func_80078244(arg0->m0, arg0->m4, arg0->m8, &D_800E20C0, arg0->m14, arg0->m18, 0xFF, 0xFF, 0xFF, 0xFF);
+/**
+ * Skips scroller text outside the visible vertical range, then draws the entry using its stored
+ * position, color, and display-list state.
+ */
+void func_8007FE54(Rec_func_8007FE54_arg0 *entry) {
+    if (entry->m18 >= 0x12C) return;
+    if ((entry->m18 + entry->m10) < 0) return;
+    drawTextString(entry->m0, entry->m4, entry->m8, &gDisplayListHead, entry->m14, entry->m18, 0xFF, 0xFF, 0xFF, 0xFF);
 }
 

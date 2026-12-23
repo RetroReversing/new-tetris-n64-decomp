@@ -21,11 +21,15 @@ extern f32 m2c_fbits;
 M2C_UNK osRecvMesg(void *, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK osSendMesg(void *, void *, M2C_UNK);        /* extern */
 
-s32 func_8003BC3C(u8 *arg0, u8 arg1) {
-    M2C_FIELD(arg0, s16 *, 0x2590) = 0;
-    M2C_FIELD(arg0, u8 *, 0x2592) = arg1;
-    M2C_FIELD(arg0, M2C_UNK **, 0x25A4) = (void *) (arg0 + 0x240);
-    osSendMesg(arg0 + 0x228, arg0 + 0x2590, 0);
-    osRecvMesg(arg0 + 0x240, 0, 1);
-    return M2C_FIELD(arg0, s32 *, 0x2594);
+/**
+ * Queues a controller request, waits for its response, and returns the controller result code. Used by
+ * controller input and status routines.
+ */
+s32 func_8003BC3C(u8 *controller, u8 requestCode) {
+    M2C_FIELD(controller, s16 *, 0x2590) = 0;
+    M2C_FIELD(controller, u8 *, 0x2592) = requestCode;
+    M2C_FIELD(controller, M2C_UNK **, 0x25A4) = (void *) (controller + 0x240);
+    osSendMesg(controller + 0x228, controller + 0x2590, 0);
+    osRecvMesg(controller + 0x240, 0, 1);
+    return M2C_FIELD(controller, s32 *, 0x2594);
 }

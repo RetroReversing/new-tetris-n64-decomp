@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,18 +19,22 @@ extern f32 m2c_fbits;
 
 void func_8006A708(void *);
 void func_8006A9BC(void *);
-M2C_UNK func_8006A740(u8 *);
-M2C_UNK func_8006A9F4(u8 *);
-extern u8 *D_8011FBA0;
+M2C_UNK findNextClearingRow(u8 *);
+M2C_UNK createBoardMultisquares(u8 *);
+extern u8 *gWonderPieceState;
 
+/**
+ * Dispatches the current wonder-piece handler using its state byte, then returns the handler's
+ * transition result byte.
+ */
 u8 func_8006AD0C(void) {
-    register u8 *p = D_8011FBA0;
-    switch (p[0]) {
-        case 1: func_8006A740(p); break;
-        case 2: func_8006A708(p); break;
-        case 3: func_8006A9F4(p); break;
-        case 4: func_8006A9BC(p); break;
+    register u8 *wonderState = gWonderPieceState;
+    switch (wonderState[0]) {
+        case 1: findNextClearingRow(wonderState); break;
+        case 2: func_8006A708(wonderState); break;
+        case 3: createBoardMultisquares(wonderState); break;
+        case 4: func_8006A9BC(wonderState); break;
     }
-    return p[1];
+    return wonderState[1];
 }
 

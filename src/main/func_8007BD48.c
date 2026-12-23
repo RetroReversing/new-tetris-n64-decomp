@@ -1,15 +1,19 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-u16 func_8007BD48(u8 *arg0, u32 arg1) {
-    u16 sp6 = 0;
-    u32 sp0;
+/**
+ * Calculates a 16-bit checksum over a save record in four-byte groups. The caller uses it to validate
+ * saved data.
+ */
+u16 func_8007BD48(u8 *recordBytes, u32 recordSize) {
+    u16 checksum = 0;
+    u32 offset;
 
-    for (sp0 = 0; sp0 < arg1; sp0 += 4) {
-        sp6 += (arg0[sp0] ^ 0x10);
-        sp6 -= arg0[sp0 + 2];
-        sp6 += (arg0[sp0 + 1] ^ 0x20);
-        sp6 += (arg0[sp0 + 3] << 1);
+    for (offset = 0; offset < recordSize; offset += 4) {
+        checksum += (recordBytes[offset] ^ 0x10);
+        checksum -= recordBytes[offset + 2];
+        checksum += (recordBytes[offset + 1] ^ 0x20);
+        checksum += (recordBytes[offset + 3] << 1);
     }
-    return sp6;
+    return checksum;
 }
 

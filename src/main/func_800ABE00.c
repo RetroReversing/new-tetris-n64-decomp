@@ -18,45 +18,49 @@ M2C_UNK osPiStartDma(OSIoBlock *, M2C_UNK, M2C_UNK, s32, s32, s32, M2C_UNK *);
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK **, M2C_UNK);
 M2C_UNK osSendMesg(s32, void *, M2C_UNK);
 M2C_UNK osWritebackDCache(s32, s32);
-extern M2C_UNK D_8012CA10;
+extern M2C_UNK gEepromRequestQueue;
 extern M2C_UNK D_8012CA48;
 extern s32 D_8012CADC;
 
+/**
+ * Runs the PI DMA worker loop, handling cache maintenance and RAM or cartridge transfers before
+ * sending each request's completion message.
+ */
 void func_800ABE00(void) {
-    OSIoBlock sp78;
-    void *sp74;
-    void *sp70;
-    OSIoBlock sp58;
+    OSIoBlock dmaIoBlock;
+    void *completionMessage;
+    void *request;
+    OSIoBlock deviceIoBlock;
 
 loop_1:
-    osRecvMesg(&D_8012CA10, &sp70, 1);
-    switch (M2C_FIELD(sp70, u8 *, 0xC)) {
+    osRecvMesg(&gEepromRequestQueue, &request, 1);
+    switch (M2C_FIELD(request, u8 *, 0xC)) {
         case 0:
-            osInvalDCache(M2C_FIELD(sp70, s32 *, 4), M2C_FIELD(sp70, s32 *, 8));
-            osPiStartDma(&sp78, 0, 0, M2C_FIELD(sp70, s32 *, 0), M2C_FIELD(sp70, s32 *, 4), M2C_FIELD(sp70, s32 *, 8), &D_8012CA48);
-            osRecvMesg(&D_8012CA48, &sp74, 1);
+            osInvalDCache(M2C_FIELD(request, s32 *, 4), M2C_FIELD(request, s32 *, 8));
+            osPiStartDma(&dmaIoBlock, 0, 0, M2C_FIELD(request, s32 *, 0), M2C_FIELD(request, s32 *, 4), M2C_FIELD(request, s32 *, 8), &D_8012CA48);
+            osRecvMesg(&D_8012CA48, &completionMessage, 1);
             break;
         case 1:
-            osWritebackDCache(M2C_FIELD(sp70, s32 *, 0), M2C_FIELD(sp70, s32 *, 8));
-            ((u8 *)&sp58)[2] = 0;
-            sp58.queue = &D_8012CA48;
-            sp58.a = M2C_FIELD(sp70, s32 *, 0);
-            sp58.b = M2C_FIELD(sp70, s32 *, 4);
-            sp58.c = M2C_FIELD(sp70, s32 *, 8);
-            M2C_FIELD(sp70, s32 *, 8) = osEPiStartDma(D_8012CADC, &sp58, 0);
+            osWritebackDCache(M2C_FIELD(request, s32 *, 0), M2C_FIELD(request, s32 *, 8));
+            ((u8 *)&deviceIoBlock)[2] = 0;
+            deviceIoBlock.queue = &D_8012CA48;
+            deviceIoBlock.a = M2C_FIELD(request, s32 *, 0);
+            deviceIoBlock.b = M2C_FIELD(request, s32 *, 4);
+            deviceIoBlock.c = M2C_FIELD(request, s32 *, 8);
+            M2C_FIELD(request, s32 *, 8) = osEPiStartDma(D_8012CADC, &deviceIoBlock, 0);
             osRecvMesg(&D_8012CA48, NULL, 1);
             break;
         case 2:
-            osWritebackDCache(M2C_FIELD(sp70, s32 *, 0), M2C_FIELD(sp70, s32 *, 8));
-            ((u8 *)&sp58)[2] = 0;
-            sp58.queue = &D_8012CA48;
-            sp58.a = M2C_FIELD(sp70, s32 *, 0);
-            sp58.b = M2C_FIELD(sp70, s32 *, 4);
-            sp58.c = M2C_FIELD(sp70, s32 *, 8);
-            M2C_FIELD(sp70, s32 *, 8) = osEPiStartDma(D_8012CADC, &sp58, 1);
+            osWritebackDCache(M2C_FIELD(request, s32 *, 0), M2C_FIELD(request, s32 *, 8));
+            ((u8 *)&deviceIoBlock)[2] = 0;
+            deviceIoBlock.queue = &D_8012CA48;
+            deviceIoBlock.a = M2C_FIELD(request, s32 *, 0);
+            deviceIoBlock.b = M2C_FIELD(request, s32 *, 4);
+            deviceIoBlock.c = M2C_FIELD(request, s32 *, 8);
+            M2C_FIELD(request, s32 *, 8) = osEPiStartDma(D_8012CADC, &deviceIoBlock, 1);
             osRecvMesg(&D_8012CA48, NULL, 1);
             break;
     }
-    osSendMesg(M2C_FIELD(sp70, s32 *, 0x10), sp70, 1);
+    osSendMesg(M2C_FIELD(request, s32 *, 0x10), request, 1);
     goto loop_1;
 }

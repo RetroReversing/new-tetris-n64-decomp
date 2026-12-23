@@ -21,27 +21,32 @@ extern f32 m2c_fbits;
 s32 func_8007B420(s32);                         /* extern */
 
 typedef struct { unsigned char pad_0[9]; unsigned char field_9; unsigned char field_A; unsigned char pad_B[1]; int field_C; int field_10; } __repair_record_sp1C;
-s32 func_80079F90(void *arg0, void *arg1) {
-    void *sp1C;
+/**
+ * Searches the circular Wonder object list for an object with the same two identifying fields. If
+ * found, it activates that object and returns one; otherwise it inserts the new object at the list
+ * head and returns zero.
+ */
+s32 func_80079F90(void *objectList, void *newObject) {
+    void *currentObject;
 
-    sp1C = arg0;
-    if ((*(s32 **)((s8 *)arg0 + 0x10)) != arg0) {
+    currentObject = objectList;
+    if ((*(s32 **)((s8 *)objectList + 0x10)) != objectList) {
 loop_1:
-        if (((*(u8 *)((s8 *)arg1 + 9)) == (((__repair_record_sp1C*)sp1C)->field_9)) && ((*(u8 *)((s8 *)arg1 + 0xA)) == (((__repair_record_sp1C*)sp1C)->field_A))) {
-            func_8007B420((((__repair_record_sp1C*)sp1C)->field_C));
+        if (((*(u8 *)((s8 *)newObject + 9)) == (((__repair_record_sp1C*)currentObject)->field_9)) && ((*(u8 *)((s8 *)newObject + 0xA)) == (((__repair_record_sp1C*)currentObject)->field_A))) {
+            func_8007B420((((__repair_record_sp1C*)currentObject)->field_C));
             return 1;
         }
-        sp1C = ((*(s32 **)((s8 *)sp1C + 0x10)));
-        if ((s32)(((__repair_record_sp1C*)sp1C)->field_10) == (s32)arg0) {
+        currentObject = ((*(s32 **)((s8 *)currentObject + 0x10)));
+        if ((s32)(((__repair_record_sp1C*)currentObject)->field_10) == (s32)objectList) {
             goto block_5;
         }
         goto loop_1;
     }
 block_5:
-    (*(s32 **)((s8 *)arg1 + 0x10)) = (void *) (*(s32 **)((s8 *)arg0 + 0x10));
-    (*(s32 **)((s8 *)arg1 + 0x14)) = arg0;
-    (*(s32 **)((s8 *)arg0 + 0x10)) = arg1;
-    (*(s32 **)((s8 *)(*(s32 **)((s8 *)arg1 + 0x10)) + 0x14)) = arg1;
+    (*(s32 **)((s8 *)newObject + 0x10)) = (void *) (*(s32 **)((s8 *)objectList + 0x10));
+    (*(s32 **)((s8 *)newObject + 0x14)) = objectList;
+    (*(s32 **)((s8 *)objectList + 0x10)) = newObject;
+    (*(s32 **)((s8 *)(*(s32 **)((s8 *)newObject + 0x10)) + 0x14)) = newObject;
     return 0;
 }
 

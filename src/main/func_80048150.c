@@ -1,19 +1,23 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-void func_80083560(u8 *, void *);
+void reportGameError(u8 *, void *);
 s32 sprintf(s32 *, s32 *, u32);
-extern u16 D_800E20B0;
-extern s32 D_800E20C8;
-extern u32 D_800E20D0;
-extern u32 D_800E20D4;
+extern u16 gEndScrollerPlayerIndex;
+extern s32 vertexListReservedEntries;
+extern u32 gVertexListHead;
+extern u32 vertexListEntryCount;
+/**
+ * Checks the vertex-list pointer against the reserved-entry limit and reports the configured entry
+ * count when it overflows.
+ */
 void func_80048150(void)
 {
   unsigned int pad;
-  long long sp18;
-  if (((u32) D_800E20D0) > ((u32) ((*((&D_800E20C8) + D_800E20B0)) + D_800E20D4)))
+  long long errorMessage;
+  if (((u32) gVertexListHead) > ((u32) ((*((&vertexListReservedEntries) + gEndScrollerPlayerIndex)) + vertexListEntryCount)))
   {
-    sprintf(&sp18, "vlistEntries %d", ((u32) D_800E20D4) >> 4);
-    func_80083560("vlist assert", &sp18);
+    sprintf(&errorMessage, "vlistEntries %d", ((u32) vertexListEntryCount) >> 4);
+    reportGameError("vlist assert", &errorMessage);
   }
 }
 

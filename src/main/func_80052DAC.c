@@ -1,48 +1,48 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 void func_80052D5C(void *arg0);
-void func_8006D5BC(void *arg0);
-void func_80070860(void *arg0, void *arg1, s32 arg2);
+void resetPieceTrail(void *arg0);
+void calculatePieceMotionStep(void *arg0, void *arg1, s32 arg2);
 void func_800709EC(void *arg0, u8 arg1, s32 arg2);
 extern s8 D_800CFF70[];
-extern s32 D_8011FBD0;
+extern s32 boardColumnCellPointers;
 
-void func_80052DAC(void *arg0) {
-    s32 sp3C;
-    register void **var_s0;
-    register s32 var_s1;
-    register void **var_s2;
-    register s32 var_s3;
+/** Updates piece effects in the current and next board rows, then advances the row effect counter. */
+void func_80052DAC(void *rowEffect) {
+    s32 rowIndex;
+    register void **pieceSlot;
+    register s32 remainingSlots;
+    register void **nextRowPieceSlot;
+    register s32 nextRowRemainingSlots;
 
-    sp3C = *(s32 *)((s8 *)arg0 + 4);
-    if (sp3C >= 0) {
-        var_s1 = 0xA;
-        var_s0 = (void **)((s8 *)D_8011FBD0 + sp3C * 0xA * 4 + 4);
-        while (var_s1 > 0) {
-            if (*(u8 *)((s8 *)*var_s0 + 1) != 7) {
-                func_80070860((void *)(*(s32 *)((s8 *)*var_s0 + 0xC) + 0x28), &D_800CFF70, 0x10);
+    rowIndex = *(s32 *)((s8 *)rowEffect + 4);
+    if (rowIndex >= 0) {
+        remainingSlots = 0xA;
+        pieceSlot = (void **)((s8 *)boardColumnCellPointers + rowIndex * 0xA * 4 + 4);
+        while (remainingSlots > 0) {
+            if (*(u8 *)((s8 *)*pieceSlot + 1) != 7) {
+                calculatePieceMotionStep((void *)(*(s32 *)((s8 *)*pieceSlot + 0xC) + 0x28), &D_800CFF70, 0x10);
             }
-            var_s1--;
-            var_s0++;
+            remainingSlots--;
+            pieceSlot++;
         }
     }
-    sp3C = *(s32 *)((s8 *)arg0 + 4) + 5;
-    if (sp3C >= 0 && sp3C < 0x14) {
-        var_s3 = 0xA;
-        var_s2 = (void **)((s8 *)D_8011FBD0 + sp3C * 0xA * 4 + 4);
-        while (var_s3 > 0) {
-            if (*(u8 *)((s8 *)*var_s2 + 1) != 7) {
-                func_800709EC((void *)(*(s32 *)((s8 *)*var_s2 + 0xC) + 0x28), 0, 0x10);
-                func_8006D5BC(*var_s2);
+    rowIndex = *(s32 *)((s8 *)rowEffect + 4) + 5;
+    if (rowIndex >= 0 && rowIndex < 0x14) {
+        nextRowRemainingSlots = 0xA;
+        nextRowPieceSlot = (void **)((s8 *)boardColumnCellPointers + rowIndex * 0xA * 4 + 4);
+        while (nextRowRemainingSlots > 0) {
+            if (*(u8 *)((s8 *)*nextRowPieceSlot + 1) != 7) {
+                func_800709EC((void *)(*(s32 *)((s8 *)*nextRowPieceSlot + 0xC) + 0x28), 0, 0x10);
+                resetPieceTrail(*nextRowPieceSlot);
             }
-            var_s3--;
-            var_s2++;
+            nextRowRemainingSlots--;
+            nextRowPieceSlot++;
         }
     }
-    if (*(s32 *)((s8 *)arg0 + 4) < -4) {
-        func_80052D5C(arg0);
+    if (*(s32 *)((s8 *)rowEffect + 4) < -4) {
+        func_80052D5C(rowEffect);
     } else {
-        *(s32 *)((s8 *)arg0 + 4) = *(s32 *)((s8 *)arg0 + 4) - 1;
+        *(s32 *)((s8 *)rowEffect + 4) = *(s32 *)((s8 *)rowEffect + 4) - 1;
     }
 }
-

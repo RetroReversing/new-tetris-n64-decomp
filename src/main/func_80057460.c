@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct { s32 w0; s32 w1; } Packet;
 typedef struct { u16 width; u16 height; u16 format; u16 unk6; u8 data[1]; } Image;
 extern s32 D_800D0160;
-extern s16 D_800D0164;
+extern s16 displayListBatchState;
 extern u8 D_800D0168;
 extern u8 D_800D016C;
 extern u8 D_800D0170;
@@ -22,7 +22,7 @@ void func_80057460(Packet **gfx, Image *image, void *palette, s32 x, s32 y, s32 
         height = image->height;
         format = image->format;
         if ((w > 0) && (height > 0)) {
-        if (D_800D0164 != format) {
+        if (displayListBatchState != format) {
             switch (format) {
             case 0:
                 D_800D0160 = 0x800;
@@ -59,11 +59,11 @@ void func_80057460(Packet **gfx, Image *image, void *palette, s32 x, s32 y, s32 
         }
         rows = D_800D0160 / ((w + 3) & 0xFFFC);
         if (rows > 0) {
-        if ((D_800D0168 != red) || (D_800D016C != green) || (D_800D0170 != blue) || (D_800D0174 != alpha) || (D_800D0164 != format)) {
+        if ((D_800D0168 != red) || (D_800D016C != green) || (D_800D0170 != blue) || (D_800D0174 != alpha) || (displayListBatchState != format)) {
             if ((alpha == 0xFF) && (red == 0xFF) && (green == 0xFF) && (blue == 0xFF)) {
                 PKT(0xFCFFFFFF, 0xFFFCF279)
             } else {
-                if (((D_800D0168 == 0xFF) && (D_800D016C == 0xFF) && (D_800D0170 == 0xFF) && (D_800D0174 == 0xFF)) || (D_800D0164 != format)) {
+                if (((D_800D0168 == 0xFF) && (D_800D016C == 0xFF) && (D_800D0170 == 0xFF) && (D_800D0174 == 0xFF)) || (displayListBatchState != format)) {
                     PKT(0xFC119623, 0xFF2FFFFF)
                 }
                 PKT(0xFA000000, ((red & 0xFF) << 24) | ((green & 0xFF) << 16) | ((blue & 0xFF) << 8) | (alpha & 0xFF))
@@ -73,7 +73,7 @@ void func_80057460(Packet **gfx, Image *image, void *palette, s32 x, s32 y, s32 
             D_800D0170 = blue;
             D_800D0174 = alpha;
         }
-        D_800D0164 = format;
+        displayListBatchState = format;
         left = height;
         while (left != 0) {
             if (left > rows) {

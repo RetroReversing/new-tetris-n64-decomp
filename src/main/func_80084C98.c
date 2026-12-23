@@ -1,23 +1,27 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 extern char D_800DF324[];
 extern char D_800DF370[];
 static s32 D_800DF2F4;
 static s32 D_800DF340;
-void func_80084C98(void *arg0) {
-  s32 i;
-  func_8008780C(arg0);
-  func_8004A34C();
-  if (*(s32 *)((char *)arg0 + 0x444) != 0) {
-    func_800B3BFC(&D_800DF2F4, D_800DF324, *(s32 *)((char *)arg0 + 0x444), func_8007E4A4());
-    func_8007E328(*(s32 *)((char *)arg0 + 0x444));
-    *(s32 *)((char *)arg0 + 0x444) = 0;
+/**
+ * Waits for audio transfers to finish, then releases any active stream and sample handles tracked by
+ * the audio manager.
+ */
+void func_80084C98(void *audioManager) {
+  s32 sampleIndex;
+  sendGameMessageAndWait(audioManager);
+  waitForAssetTransfers();
+  if (*(s32 *)((char *)audioManager + 0x444) != 0) {
+    debugPrint(&D_800DF2F4, D_800DF324, *(s32 *)((char *)audioManager + 0x444), func_8007E4A4());
+    releaseHeapBlock(*(s32 *)((char *)audioManager + 0x444));
+    *(s32 *)((char *)audioManager + 0x444) = 0;
   }
-  for (i = 0; i < (s32)*(u8 *)((char *)arg0 + 0x41D); i++) {
-    if (*(s32 *)((char *)(*(s32 **)((char *)arg0 + 0x438)) + i * 0x14) != 0) {
-      func_800B3BFC(&D_800DF340, D_800DF370, *(s32 *)((char *)(*(s32 **)((char *)arg0 + 0x438)) + i * 0x14), func_8007E4A4());
-      func_8007E328(*(s32 *)((char *)(*(s32 **)((char *)arg0 + 0x438)) + i * 0x14));
-      *(s32 *)((char *)(*(s32 **)((char *)arg0 + 0x438)) + i * 0x14) = 0;
+  for (sampleIndex = 0; sampleIndex < (s32)*(u8 *)((char *)audioManager + 0x41D); sampleIndex++) {
+    if (*(s32 *)((char *)(*(s32 **)((char *)audioManager + 0x438)) + sampleIndex * 0x14) != 0) {
+      debugPrint(&D_800DF340, D_800DF370, *(s32 *)((char *)(*(s32 **)((char *)audioManager + 0x438)) + sampleIndex * 0x14), func_8007E4A4());
+      releaseHeapBlock(*(s32 *)((char *)(*(s32 **)((char *)audioManager + 0x438)) + sampleIndex * 0x14));
+      *(s32 *)((char *)(*(s32 **)((char *)audioManager + 0x438)) + sampleIndex * 0x14) = 0;
     }
   }
 }

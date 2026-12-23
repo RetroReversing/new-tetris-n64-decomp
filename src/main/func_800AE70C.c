@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
-s32 func_800A8FC8(s32 *, s32, s32);
-f32 func_800B7B40(f32);
-f32 func_800B81D0(f32);
+s32 clearWonderViewerBuffer(s32 *, s32, s32);
+f32 cosineApproximation(f32);
+f32 sineApproximation(f32);
 void guMtxF2L(f32 *, void *);
 struct __record_18_40 { char pad[0x18]; struct { char b[0x40]; } a[1]; };
 typedef struct Rec_func_800AE70C_arg0 {
@@ -19,6 +19,10 @@ typedef struct Rec_func_800AE70C_arg0 {
     u8 pad13C[0x4];
     f32 m140;
 } Rec_func_800AE70C_arg0;
+/**
+ * Builds the backdrop view matrix for the selected tile from its scale, angle, and dimensions. It
+ * stores the converted matrix in the tile's graphics record.
+ */
 void func_800AE70C(Rec_func_800AE70C_arg0 *arg0)
 {
   f32 mtx[16];
@@ -29,15 +33,15 @@ void func_800AE70C(Rec_func_800AE70C_arg0 *arg0)
   f32 d3;
   f32 sp2C, sp28;
   f32 temp_fv0;
-  sp34 = func_800B81D0(arg0->m140);
-  temp_fv0 = func_800B7B40(arg0->m140);
+  sp34 = sineApproximation(arg0->m140);
+  temp_fv0 = cosineApproximation(arg0->m140);
   sp2C = (f32) arg0->m0 * 0.5f;
   sp28 = (f32) arg0->m4 * 0.5f;
   sp44 = arg0->m134 * sp34;
   sp48 = arg0->m134 * temp_fv0;
   sp38 = -temp_fv0 * arg0->m138;
   sp3C = arg0->m138 * sp34;
-  func_800A8FC8((s32 *)mtx, 0, 0x20);
+  clearWonderViewerBuffer((s32 *)mtx, 0, 0x20);
   mtx[0] = sp44;
   mtx[1] = sp48;
   mtx[4] = sp38;

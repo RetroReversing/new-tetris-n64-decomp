@@ -1,15 +1,19 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct { u8 b[3]; } R3;
-s32 func_8003E34C(u8 *arg0, u8 arg1, u8 arg2)
+/**
+ * Checks the piece list for a 4 by 4 bounds overlap with the supplied position. Returns 1 on the first
+ * overlap and 0 if none is found.
+ */
+s32 func_8003E34C(u8 *pieceList, u8 pieceX, u8 pieceY)
 {
-  register s32 i;
-  register u8 *p;
+  register s32 pieceIndex;
+  register u8 *bounds;
 
-  for (i = 0; i < *arg0; i = (i + 1) & 0xFF) {
-    p = ((R3 *)arg0)[((s8 *)arg0)[i + 1]].b + 7;
-    if (((arg1 >= p[0]) && (p[0] + 3 >= arg1) && (arg2 >= p[1]) && (p[1] + 3 >= arg2)) ||
-        ((p[0] >= arg1) && (arg1 + 3 >= p[0]) && (p[1] >= arg2) && (arg2 + 3 >= p[1]))) {
+  for (pieceIndex = 0; pieceIndex < *pieceList; pieceIndex = (pieceIndex + 1) & 0xFF) {
+    bounds = ((R3 *)pieceList)[((s8 *)pieceList)[pieceIndex + 1]].b + 7;
+    if (((pieceX >= bounds[0]) && (bounds[0] + 3 >= pieceX) && (pieceY >= bounds[1]) && (bounds[1] + 3 >= pieceY)) ||
+        ((bounds[0] >= pieceX) && (pieceX + 3 >= bounds[0]) && (bounds[1] >= pieceY) && (pieceY + 3 >= bounds[1]))) {
       return 1;
     }
   }

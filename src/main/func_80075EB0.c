@@ -20,20 +20,24 @@ extern f32 m2c_fbits;
 
 void func_80075760(void *, u8); /* matched callee */
 void func_80075830(s32); /* matched callee */
-M2C_UNK func_8004A34C();                            /* extern */
-M2C_UNK func_800746C0(M2C_UNK *, s32, M2C_UNK);     /* extern */
-s32 func_80074888(M2C_UNK *, M2C_UNK);              /* extern */
+M2C_UNK waitForAssetTransfers();                            /* extern */
+M2C_UNK loadWonderImage(M2C_UNK *, s32, M2C_UNK);     /* extern */
+s32 getWonderImageLoadSize(M2C_UNK *, M2C_UNK);              /* extern */
 M2C_UNK func_80075700(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_800757BC(void *, s32, M2C_UNK, M2C_UNK); /* extern */
-s32 func_8007E03C(s32);                             /* extern */
-extern M2C_UNK D_273A00;
+M2C_UNK setSceneImageParameters(void *, s32, M2C_UNK, M2C_UNK); /* extern */
+s32 allocateScrollerAssetBuffer(s32);                             /* extern */
+extern M2C_UNK gWonderImageAsset;
 
-void func_80075EB0(u8 *arg0) {
-    func_80075700(arg0 + 0x14, 8, 8, 1);
-    func_8004A34C();
-    M2C_FIELD(arg0, s32 *, 0x64) = func_8007E03C(func_80074888(&D_273A00, 6));
-    func_800746C0(&D_273A00, M2C_FIELD(arg0, s32 *, 0x64), 6);
-    func_80075830((s32) arg0);
-    func_80075760(arg0, 2U);
-    func_800757BC(arg0, M2C_FIELD(arg0, s32 *, 0x64), 0x80, 0x80);
+/**
+ * Waits for asset transfers, allocates and loads the Wonder image, then initializes the scene and
+ * configures the image display.
+ */
+void func_80075EB0(u8 *scene) {
+    func_80075700(scene + 0x14, 8, 8, 1);
+    waitForAssetTransfers();
+    M2C_FIELD(scene, s32 *, 0x64) = allocateScrollerAssetBuffer(getWonderImageLoadSize(&gWonderImageAsset, 6));
+    loadWonderImage(&gWonderImageAsset, M2C_FIELD(scene, s32 *, 0x64), 6);
+    func_80075830((s32) scene);
+    func_80075760(scene, 2U);
+    setSceneImageParameters(scene, M2C_FIELD(scene, s32 *, 0x64), 0x80, 0x80);
 }

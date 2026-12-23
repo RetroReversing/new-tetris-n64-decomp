@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,29 +17,33 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800608F4(u16);
-s32 func_80060914(u16);
-extern void *D_8011FC10;
+s32 getSineValue(u16);
+s32 getCosineValue(u16);
+extern void *gTrailGeometry;
 
 typedef struct { unsigned char pad_0[4]; int field_4; unsigned short field_8; short field_A; short field_C; short field_E; short field_10; } __repair_record_arg0;
-void func_80064E10(void *arg0, u8 arg1, void *arg2) {
-    register s32 temp_t1;
-    register s32 temp_t3;
-    register void *temp_s2;
-    register s32 temp_s3;
-    register s32 temp_v0;
+/**
+ * Transforms one sampled trail point using the trail's angle, scale, and origin, then writes the
+ * resulting coordinates to the output pair.
+ */
+void func_80064E10(void *trail, u8 pointIndex, void *output) {
+    register s32 localX;
+    register s32 localY;
+    register void *point;
+    register s32 sine;
+    register s32 cosine;
 
-    temp_s3 = func_800608F4(((__repair_record_arg0*)arg0)->field_8);
-    temp_v0 = func_80060914(((__repair_record_arg0*)arg0)->field_8);
-    temp_s2 = ((__repair_record_arg0*)arg0)->field_4 + (arg1 * 2);
-    temp_t1 = ((M2C_FIELD(temp_s2, s8 *, 1) << 8) - ((__repair_record_arg0*)arg0)->field_A) + 0x80;
-    temp_t3 = ((M2C_FIELD(temp_s2, s8 *, 2) << 8) - ((__repair_record_arg0*)arg0)->field_C) + 0x80;
-    temp_t1 = M2C_FIELD(D_8011FC10, u16 *, 6) * temp_t1;
-    temp_t1 = (s32) temp_t1 >> 8;
-    temp_t3 = M2C_FIELD(D_8011FC10, u16 *, 6) * temp_t3;
-    temp_t3 = (s32) temp_t3 >> 8;
-    temp_s2 = (void *)((s8 *)temp_s2 + 1);
-    M2C_FIELD(arg2, s16 *, 0) = (s16) (((s32) ((temp_t1 * temp_v0) - (temp_t3 * temp_s3)) >> 0xE) + ((__repair_record_arg0*)arg0)->field_E);
-    M2C_FIELD(arg2, s16 *, 2) = (s16) (((s32) ((temp_t1 * temp_s3) + (temp_t3 * temp_v0)) >> 0xE) + ((__repair_record_arg0*)arg0)->field_10);
+    sine = getSineValue(((__repair_record_arg0*)trail)->field_8);
+    cosine = getCosineValue(((__repair_record_arg0*)trail)->field_8);
+    point = ((__repair_record_arg0*)trail)->field_4 + (pointIndex * 2);
+    localX = ((M2C_FIELD(point, s8 *, 1) << 8) - ((__repair_record_arg0*)trail)->field_A) + 0x80;
+    localY = ((M2C_FIELD(point, s8 *, 2) << 8) - ((__repair_record_arg0*)trail)->field_C) + 0x80;
+    localX = M2C_FIELD(gTrailGeometry, u16 *, 6) * localX;
+    localX = (s32) localX >> 8;
+    localY = M2C_FIELD(gTrailGeometry, u16 *, 6) * localY;
+    localY = (s32) localY >> 8;
+    point = (void *)((s8 *)point + 1);
+    M2C_FIELD(output, s16 *, 0) = (s16) (((s32) ((localX * cosine) - (localY * sine)) >> 0xE) + ((__repair_record_arg0*)trail)->field_E);
+    M2C_FIELD(output, s16 *, 2) = (s16) (((s32) ((localX * sine) + (localY * cosine)) >> 0xE) + ((__repair_record_arg0*)trail)->field_10);
 }
 

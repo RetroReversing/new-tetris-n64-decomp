@@ -18,29 +18,34 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800A3AF0(void); /* matched callee */
-M2C_UNK func_8004A34C();                            /* extern */
-M2C_UNK func_80051CB0(M2C_UNK *);                   /* extern */
-M2C_UNK func_80051F30(M2C_UNK *);                   /* extern */
-M2C_UNK func_80052570();                            /* extern */
-extern s8 D_800CFEE8;
+s32 getGameUpdateDelta(void); /* matched callee */
+M2C_UNK waitForAssetTransfers();                            /* extern */
+M2C_UNK updateGameplayPlayers(M2C_UNK *);                   /* extern */
+M2C_UNK renderAllPlayers(M2C_UNK *);                   /* extern */
+M2C_UNK deinitializeGame();                            /* extern */
+extern s8 wonderSceneReady;
 extern s32 D_800D0550;
-extern s32 D_801109F4;
+extern s32 gFrameDelta;
 extern M2C_UNK D_80110A00;
 extern u8 D_80110A01;
 
+/**
+ * Runs one gameplay update and render for the Wonder scene while advancing its frame counter. At the
+ * scene's completion threshold, waits for asset transfers, deinitializes the game, and sets the
+ * scene-ready state.
+ */
 void func_8006CE30(void) {
     D_800D0550 += 1;
-    D_801109F4 = func_800A3AF0();
-    func_80051CB0(&D_80110A00);
-    func_80051F30(&D_80110A00);
+    gFrameDelta = getGameUpdateDelta();
+    updateGameplayPlayers(&D_80110A00);
+    renderAllPlayers(&D_80110A00);
     if (D_80110A01 == 2) {
         D_800D0550 = 0xFA0;
     }
     if (D_800D0550 >= 0xFA0) {
-        func_8004A34C();
-        func_80052570();
-        D_800CFEE8 = 0x11;
+        waitForAssetTransfers();
+        deinitializeGame();
+        wonderSceneReady = 0x11;
         D_800D0550 = 0;
     }
 }

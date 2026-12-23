@@ -18,17 +18,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8007E328(void);                         /* extern */
-M2C_UNK func_800AA3F4(s32);                    /* extern */
+M2C_UNK releaseHeapBlock(void);                         /* extern */
+M2C_UNK releaseOverlayResourceReference(s32);                    /* extern */
 
 void func_800AA8DC(s32 *arg0) {
     s32 temp_a1;
 
     temp_a1 = *arg0;
     if (temp_a1 == -1) {
-        func_8007E328();
+        releaseHeapBlock();
         return;
     }
-    func_800AA3F4(temp_a1);
+    releaseOverlayResourceReference(temp_a1);
 }
 

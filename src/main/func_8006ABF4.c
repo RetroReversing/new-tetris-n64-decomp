@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-extern u8 *D_8011FBA0;
+extern u8 *gWonderPieceState;
 void func_8006ABF4(void) {
     register u8 *base;
     register u8 *p;
     register u32 i;
-    base = D_8011FBA0;
+    base = gWonderPieceState;
     p = base + 4;
     i = 0;
     if (i < 0x2CU) {

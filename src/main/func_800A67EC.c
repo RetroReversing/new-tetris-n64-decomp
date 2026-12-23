@@ -18,39 +18,43 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800B3BFC();   /* extern */
+M2C_UNK debugPrint();   /* extern */
 extern M2C_UNK D_800E0950;
 extern M2C_UNK D_800E0960;
 extern M2C_UNK D_800E0978;
 
-void func_800A67EC(void *arg0) {
+/**
+ * Removes an animation from its handle's linked list and repairs neighboring links. Updates the
+ * handle's tail when the removed animation was last, then clears the animation's links.
+ */
+void func_800A67EC(void *animation) {
     volatile s32 scratch;
-    void *temp_v0;
-    void *temp_v0_2;
-    void *temp_v1;
+    void *previousAnimation;
+    void *nextAnimation;
+    void *animationHandle;
 
-    if (arg0 == NULL) {
-        func_800B3BFC(&D_800E0950);
+    if (animation == NULL) {
+        debugPrint(&D_800E0950);
         return;
     }
-    temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0x10);
-    if (temp_v1 == NULL) {
-        func_800B3BFC(&D_800E0960);
-        func_800B3BFC(&D_800E0978, M2C_FIELD(arg0, M2C_UNK **, 0x10), arg0);
+    animationHandle = M2C_FIELD(animation, M2C_UNK **, 0x10);
+    if (animationHandle == NULL) {
+        debugPrint(&D_800E0960);
+        debugPrint(&D_800E0978, M2C_FIELD(animation, M2C_UNK **, 0x10), animation);
         return;
     }
-    temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 8);
-    if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, M2C_UNK **, 0xC) = (void *) M2C_FIELD(arg0, M2C_UNK **, 0xC);
+    previousAnimation = M2C_FIELD(animation, M2C_UNK **, 8);
+    if (previousAnimation != NULL) {
+        M2C_FIELD(previousAnimation, M2C_UNK **, 0xC) = (void *) M2C_FIELD(animation, M2C_UNK **, 0xC);
     }
-    temp_v0_2 = M2C_FIELD(arg0, M2C_UNK **, 0xC);
-    if (temp_v0_2 != NULL) {
-        M2C_FIELD(temp_v0_2, M2C_UNK **, 8) = (void *) M2C_FIELD(arg0, M2C_UNK **, 8);
+    nextAnimation = M2C_FIELD(animation, M2C_UNK **, 0xC);
+    if (nextAnimation != NULL) {
+        M2C_FIELD(nextAnimation, M2C_UNK **, 8) = (void *) M2C_FIELD(animation, M2C_UNK **, 8);
     }
-    if (arg0 == M2C_FIELD(temp_v1, M2C_UNK **, 0x1D0)) {
-        M2C_FIELD(temp_v1, M2C_UNK **, 0x1D0) = (void *) M2C_FIELD(arg0, M2C_UNK **, 0xC);
+    if (animation == M2C_FIELD(animationHandle, M2C_UNK **, 0x1D0)) {
+        M2C_FIELD(animationHandle, M2C_UNK **, 0x1D0) = (void *) M2C_FIELD(animation, M2C_UNK **, 0xC);
     }
-    M2C_FIELD(arg0, M2C_UNK **, 0xC) = NULL;
-    M2C_FIELD(arg0, M2C_UNK **, 8) = NULL;
+    M2C_FIELD(animation, M2C_UNK **, 0xC) = NULL;
+    M2C_FIELD(animation, M2C_UNK **, 8) = NULL;
 }
 

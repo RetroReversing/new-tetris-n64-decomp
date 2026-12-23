@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 typedef struct { f32 m[4][4]; } GMtx;
 typedef struct { s16 vscale[4]; s16 vtrans[4]; } GVp;
@@ -9,10 +9,14 @@ typedef struct { s32 id; s32 unk4; f32 unk8; f32 unkC; f32 unk10; f32 unk14; GLi
 typedef struct { s32 id; s32 unk4; u8 pad8[8]; f32 unk10; f32 unk14; f32 unk18; f32 unk1C; f32 unk20; f32 unk24; GVp *vp; void *mtx; } GCam;
 typedef struct { s32 id; s32 unk4; void *mem; u8 padC[4]; s32 unk10; s32 unk14; s32 unk18; s32 unk1C; u8 pad20[4]; s32 unk24; GNode *nodes; s32 unk2C; u8 pad30[4]; GCam *cam; GItem **items; u8 pad3C[12]; s32 unk48; } GWorld;
 typedef struct { s32 id; u8 unk4; u8 unk5; s16 unk6; GWorld *world; GMtx m0; GMtx m1; u8 pad8C[0x144]; s32 unk1D0; u8 unk1D4; u8 unk1D5; u8 unk1D6; u8 unk1D7; s32 unk1D8; s32 unk1DC; u8 pad1E0[8]; } GScene;
-void *func_8007E03C(s32);
+void *allocateScrollerAssetBuffer(s32);
 void guMtxIdentF(void *);
 extern f32 D_800E1170;
 
+/**
+ * Allocates a scene and its default world, camera, viewport, nodes, items, geometry, lights, and
+ * identity matrices.
+ */
 void *func_800AC9C0(void) {
     s32 size;
     s32 i;
@@ -41,7 +45,7 @@ void *func_800AC9C0(void) {
     size += 8 * sizeof(GItem);
     size += 8 * sizeof(GItem *);
     size += 9 * sizeof(GGeom);
-    p = func_8007E03C(size);
+    p = allocateScrollerAssetBuffer(size);
     if (p == NULL) {
         return NULL;
     }

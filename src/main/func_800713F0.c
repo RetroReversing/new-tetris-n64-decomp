@@ -19,14 +19,18 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_800711E0(void *);                      /* extern */
-M2C_UNK func_80071238(void *);                      /* extern */
+M2C_UNK drainLinkCableInputQueue(void *);                      /* extern */
 
-void func_800713F0(void *arg0, s32 *arg1) {
-    func_800711E0(arg0);
-    M2C_FIELD(arg0, s32 *, 0xB8) = (s32) *arg1;
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 1;
-    func_80071238(arg0);
-    M2C_FIELD(arg0, s32 *, 0) = 1;
-    *arg1 = M2C_FIELD(arg0, s32 *, 0xB8);
+/**
+ * Resets the link-cable input queue, seeds its initial state from the supplied input value, then
+ * drains pending records. It returns the updated input state through the caller's pointer.
+ */
+void func_800713F0(void *playerState, s32 *inputState) {
+    func_800711E0(playerState);
+    M2C_FIELD(playerState, s32 *, 0xB8) = (s32) *inputState;
+    M2C_FIELD(playerState, s32 *, 0) = 0;
+    M2C_FIELD(playerState, s32 *, 4) = 1;
+    drainLinkCableInputQueue(playerState);
+    M2C_FIELD(playerState, s32 *, 0) = 1;
+    *inputState = M2C_FIELD(playerState, s32 *, 0xB8);
 }

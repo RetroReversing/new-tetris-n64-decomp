@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern s32 D_800D0160;
-extern s16 D_800D0164;
+extern s16 displayListBatchState;
 extern u8 D_800D0168;
 extern u8 D_800D016C;
 extern u8 D_800D0170;
@@ -43,7 +43,7 @@ void func_80059048(s32 **arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
     s32 *spC, *sp8;
 
     if ((arg1 != NULL) && (arg11 != 0) && (sp12C = (s32) M2C_FIELD(arg1, u16 *, 0), sp128 = (s32) M2C_FIELD(arg1, u16 *, 2), sp124 = (s32) M2C_FIELD(arg1, u16 *, 4), (sp12C > 0)) && (sp128 > 0) && (arg4 >= arg2) && (arg5 >= arg3)) {
-        if (D_800D0164 != sp124) {
+        if (displayListBatchState != sp124) {
             switch (sp124) {
             case 0:
                 D_800D0160 = 0x800;
@@ -74,14 +74,14 @@ void func_80059048(s32 **arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
 block_16:
             sp134 = (s32) D_800D0160 / (s32) (((arg4 - arg2) + 4) & 0xFFFC);
             if (sp134 > 0) {
-                if ((D_800D0168 != arg8) || (D_800D016C != arg9) || (D_800D0170 != arg10) || (D_800D0174 != arg11) || (D_800D0164 != sp124)) {
+                if ((D_800D0168 != arg8) || (D_800D016C != arg9) || (D_800D0170 != arg10) || (D_800D0174 != arg11) || (displayListBatchState != sp124)) {
                     if ((arg11 == 0xFF) && (arg8 == 0xFF) && (arg9 == 0xFF) && (arg10 == 0xFF)) {
                         sp114 = *arg0;
                         *arg0 += 2;
                         M2C_FIELD(sp114, s32 *, 0) = 0xFCFFFFFF;
                         M2C_FIELD(sp114, s32 *, 4) = 0xFFFCF279;
                     } else {
-                        if (((D_800D0168 == 0xFF) && (D_800D016C == 0xFF) && (D_800D0170 == 0xFF) && (D_800D0174 == 0xFF)) || (D_800D0164 != sp124)) {
+                        if (((D_800D0168 == 0xFF) && (D_800D016C == 0xFF) && (D_800D0170 == 0xFF) && (D_800D0174 == 0xFF)) || (displayListBatchState != sp124)) {
                             sp110 = *arg0;
                             *arg0 += 2;
                             M2C_FIELD(sp110, s32 *, 0) = 0xFC119623;
@@ -97,7 +97,7 @@ block_16:
                     D_800D0170 = (u8) arg10;
                     D_800D0174 = (u8) arg11;
                 }
-                D_800D0164 = (s16) sp124;
+                displayListBatchState = (s16) sp124;
                 sp130 = (arg5 - arg3) + 1;
                 if (sp130 != 0) {
                     do {

@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80067078(void *);                          /* extern */
+s32 movePieceUpWithWallKick(void *);                          /* extern */
 
 void func_800676AC(void *arg0) {
-    if (func_80067078(arg0) != 0) {
+    if (movePieceUpWithWallKick(arg0) != 0) {
         do {
 
-        } while (func_80067078(arg0) != 0);
+        } while (movePieceUpWithWallKick(arg0) != 0);
     }
     M2C_FIELD(arg0, s16 *, 0x30) = (s16) (M2C_FIELD(arg0, s8 *, 0x12) << 8);
 }

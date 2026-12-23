@@ -18,26 +18,30 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8007E328(s32);                         /* extern */
-extern s32 D_800D7B00[];
+M2C_UNK releaseHeapBlock(s32);                         /* extern */
+extern s32 overlayResourceReferences[];
 extern s32 D_80129608;
 
+/**
+ * Releases each active allocation recorded in the overlay table and clears its pointer and size
+ * fields. This is an overlay cleanup step.
+ */
 void func_800AA514(void) {
-    s32 var_s2;
-    void *temp_v0;
+    s32 allocationIndex;
+    void *allocationRecord;
 
-    var_s2 = 0;
+    allocationIndex = 0;
     if (D_80129608 > 0) {
         
         do {
-            temp_v0 = D_800D7B00[0] + var_s2 * 8;
-            if (M2C_FIELD(temp_v0, s32 *, 0) != 0) {
-                func_8007E328(M2C_FIELD(temp_v0, s32 *, 4));
-                *(s32 *)(D_800D7B00[0] + var_s2 * 8) = 0;
-                M2C_FIELD((D_800D7B00[0] + var_s2 * 8), s32 *, 4) = 0;
+            allocationRecord = overlayResourceReferences[0] + allocationIndex * 8;
+            if (M2C_FIELD(allocationRecord, s32 *, 0) != 0) {
+                releaseHeapBlock(M2C_FIELD(allocationRecord, s32 *, 4));
+                *(s32 *)(overlayResourceReferences[0] + allocationIndex * 8) = 0;
+                M2C_FIELD((overlayResourceReferences[0] + allocationIndex * 8), s32 *, 4) = 0;
             }
-            var_s2 += 1;
+            allocationIndex += 1;
             
-        } while (var_s2 < D_80129608);
+        } while (allocationIndex < D_80129608);
     }
 }

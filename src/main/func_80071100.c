@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct {
     s16 f0;
@@ -14,10 +14,10 @@ typedef struct {
     s16 off14;
 } UnkStruct;
 
-extern UnkStruct *D_8011FC10;
+extern UnkStruct *gTrailGeometry;
 
 void func_80071100(s16 *arg0, s16 *arg1) {
-    register UnkStruct *p = D_8011FC10;
+    register UnkStruct *p = gTrailGeometry;
     register s32 t0 = arg1[0] - p->offE;
     register s32 t1 = arg1[1] - p->off10;
     t0 = (p->scale * t0) >> 14;

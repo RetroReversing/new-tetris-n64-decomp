@@ -17,40 +17,44 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8008015C(u8 *);
-s32 func_8008023C(u8 *, s32);
-void func_80080400(u8 *);
-void func_80083320(void);
-void func_80083450(void);
-s32 func_8009035C(s32 *, s32 *);
-void func_8009D5E4(void);
-extern s8 D_800CFD48;
-extern u8 D_800CFEE8;
+void deinitializeEndScroller(u8 *);
+s32 updateEndScroller(u8 *, s32);
+void renderEndScroller(u8 *);
+void setupWonderViewerScene(void);
+void finishWonderViewerTransition(void);
+s32 initializeMenuScene(s32 *, s32 *);
+void updateLoadingScene(void);
+extern s8 gWonderViewerConfig;
+extern u8 wonderSceneReady;
 extern s32 D_800D3330;
 extern s32 D_800D5378[];
 extern s32 D_800D53C8[];
 extern u8 D_80120248[];
 
+/**
+ * Advances the Wonder Viewer through setup, loading, and completion phases. On completion it
+ * initializes the menu scene and resets the scene phase.
+ */
 void func_80083470(void) {
     switch (D_800D3330) {
     case 0:
-        func_80083320();
+        setupWonderViewerScene();
         D_800D3330 = 1;
         break;
     case 1:
-        func_8009D5E4();
-        if (func_8008023C(D_80120248, 1) == 1) {
+        updateLoadingScene();
+        if (updateEndScroller(D_80120248, 1) == 1) {
             D_800D3330 = 2;
         } else {
-            func_80080400(D_80120248);
+            renderEndScroller(D_80120248);
         }
         break;
     case 2:
-        func_8008015C(D_80120248);
-        func_80083450();
-        func_8009035C(D_800D53C8, D_800D5378);
-        D_800CFEE8 = 4;
-        D_800CFD48 = 1;
+        deinitializeEndScroller(D_80120248);
+        finishWonderViewerTransition();
+        initializeMenuScene(D_800D53C8, D_800D5378);
+        wonderSceneReady = 4;
+        gWonderViewerConfig = 1;
         D_800D3330 = 0;
         break;
     }

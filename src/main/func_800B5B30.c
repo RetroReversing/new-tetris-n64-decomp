@@ -1,62 +1,66 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 typedef struct { u8 pad0[0x4C]; s32 unk4C; s32 unk50; } GbpakPfs;
 typedef struct { u8 pad0[0x47]; u8 unk47; u8 unk48; u8 unk49; u8 pad4A[6]; } GbpakId;
 s32 bcmp();
 void bcopy();
-s32 func_800B5CF0();
+s32 readGameBoyPakStatus();
 s32 osGbpakPower();
 s32 osGbpakReadWrite();
 extern u8 D_800D9520[];
 extern u8 D_800D9550[];
 
-s32 func_800B5B30(GbpakPfs *pfs, GbpakId *id, u8 *status) {
-    s32 i;
-    s32 ret;
-    u8 isum;
-    u8 temp[0x60];
+/**
+ * Reads the Game Boy Pak identity block and validates its Nintendo header and checksum. On success, it
+ * copies the identity fields and updates the Pak’s country and device information.
+ */
+s32 func_800B5B30(GbpakPfs *pakFileSystem, GbpakId *pakIdentity, u8 *pakStatus) {
+    s32 checksumIndex;
+    s32 result;
+    u8 checksum;
+    u8 identityData[0x60];
 
-    ret = func_800B5CF0(pfs, status);
-    if (ret == 0xD) {
-        ret = func_800B5CF0(pfs, status);
+    result = readGameBoyPakStatus(pakFileSystem, pakStatus);
+    if (result == 0xD) {
+        result = readGameBoyPakStatus(pakFileSystem, pakStatus);
     }
-    if (ret == 0xD) {
+    if (result == 0xD) {
         return 4;
     }
-    if (ret == 0) {
-        if (!(*status & 1)) {
-            ret = osGbpakPower(pfs, 1);
-            if (ret != 0) {
-                return ret;
+    if (result == 0) {
+        if (!(*pakStatus & 1)) {
+            result = osGbpakPower(pakFileSystem, 1);
+            if (result != 0) {
+                return result;
             }
         }
-        ret = osGbpakReadWrite(pfs, 0, 0x100, temp, 0x60);
-        if (ret != 0) {
-            return ret;
+        result = osGbpakReadWrite(pakFileSystem, 0, 0x100, identityData, 0x60);
+        if (result != 0) {
+            return result;
         }
-        ret = func_800B5CF0(pfs, status);
-        if (ret == 0xD) {
-            ret = 4;
+        result = readGameBoyPakStatus(pakFileSystem, pakStatus);
+        if (result == 0xD) {
+            result = 4;
         }
-        if (ret != 0) {
-            return ret;
+        if (result != 0) {
+            return result;
         }
-        if (bcmp(D_800D9520, &temp[4], 0x30) != 0) {
+        if (bcmp(D_800D9520, &identityData[4], 0x30) != 0) {
             return 4;
         }
-        isum = 0;
-        for (i = 0x34; i < 0x4E; i++) {
-            isum += temp[i];
+        checksum = 0;
+        for (checksumIndex = 0x34; checksumIndex < 0x4E; checksumIndex++) {
+            checksum += identityData[checksumIndex];
         }
-        if (((isum + 0x19) & 0xFF) != 0) {
+        if (((checksum + 0x19) & 0xFF) != 0) {
             return 4;
         }
-        bcopy(temp, (u8 *) id, 0x50);
-        if (id->unk47 < 0x14) {
-            pfs->unk4C = D_800D9550[id->unk47];
+        bcopy(identityData, (u8 *) pakIdentity, 0x50);
+        if (pakIdentity->unk47 < 0x14) {
+            pakFileSystem->unk4C = D_800D9550[pakIdentity->unk47];
         }
-        pfs->unk50 = id->unk49;
+        pakFileSystem->unk50 = pakIdentity->unk49;
     }
-    return ret;
+    return result;
 }
 

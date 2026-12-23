@@ -20,27 +20,31 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_80069E84();                            /* extern */
 M2C_UNK func_80069EC0();                            /* extern */
-s32 func_8006CB10(s32, s32);                        /* extern */
+s32 updateMultiplayerPlayerState(s32, s32);                        /* extern */
 extern s8 D_800CFF50;
-extern s32 D_801109F4;
+extern s32 gFrameDelta;
 extern s8 *D_8011FB90;
 extern s32 D_8011FBC0;
 
-void func_80053868(void *arg0) {
-    register s32 temp_v0;
+/**
+ * Applies the result of updating a multiplayer player's state. For either transition result, it sets
+ * the state bytes, runs the corresponding setup handler, and raises the related flags.
+ */
+void func_80053868(void *playerState) {
+    register s32 turnResult;
 
-    temp_v0 = func_8006CB10(D_8011FBC0, D_801109F4);
-    switch (temp_v0) {
+    turnResult = updateMultiplayerPlayerState(D_8011FBC0, gFrameDelta);
+    switch (turnResult) {
         case 1:
-            M2C_FIELD(arg0, s8 *, 0) = 5;
-            M2C_FIELD(arg0, s8 *, 2) = 0;
+            M2C_FIELD(playerState, s8 *, 0) = 5;
+            M2C_FIELD(playerState, s8 *, 2) = 0;
             func_80069EC0();
             *D_8011FB90 = 1;
             D_800CFF50 = 1;
             break;
         case 2:
-            M2C_FIELD(arg0, s8 *, 0) = 5;
-            M2C_FIELD(arg0, s8 *, 2) = 0;
+            M2C_FIELD(playerState, s8 *, 0) = 5;
+            M2C_FIELD(playerState, s8 *, 2) = 0;
             func_80069E84();
             *D_8011FB90 = 1;
             D_800CFF50 = 1;

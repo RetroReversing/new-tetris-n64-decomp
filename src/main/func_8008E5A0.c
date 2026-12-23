@@ -48,22 +48,26 @@ typedef struct S_Voice_8E5A0 {
     s32 unk_10;
 } S_Voice_8E5A0;
 
-s32 *func_8008ED04(void);
-s32 func_8008EE24(void *, s32);
+s32 *allocateVoiceEvent(void);
+s32 scaleAudioSampleCount(void *, s32);
 
-void func_8008E5A0(S_Arg0_8E5A0 *arg0, S_Arg1_8E5A0 *arg1, s16 arg2, s32 arg3) {
+/**
+ * Creates a voice event for a piece when its voice state and an event slot are available. It fills the
+ * event fields and submits it through the voice object's callback.
+ */
+void func_8008E5A0(S_Arg0_8E5A0 *piece, S_Arg1_8E5A0 *voiceState, s16 voiceType, s32 voiceParameter) {
     S_Voice_8E5A0 * volatile sp1C;
     S_VTable_8E5A0 *sp18;
 
-    if (arg1->unk_8 != NULL) {
-        sp1C = func_8008ED04();
+    if (voiceState->unk_8 != NULL) {
+        sp1C = allocateVoiceEvent();
         if (sp1C != NULL) {
-            sp1C->unk_4 = arg0->unk_1C + arg1->unk_8->unk_D8;
+            sp1C->unk_4 = piece->unk_1C + voiceState->unk_8->unk_D8;
             sp1C->unk_8 = 0xB;
-            sp1C->unk_C = arg2;
-            sp1C->unk_10 = func_8008EE24(arg0, arg3);
+            sp1C->unk_C = voiceType;
+            sp1C->unk_10 = scaleAudioSampleCount(piece, voiceParameter);
             sp1C->unk_0 = 0;
-            sp18 = arg1->unk_8->unk_C;
+            sp18 = voiceState->unk_8->unk_C;
             sp18->unk_8(sp18, 3, sp1C);
         }
     }

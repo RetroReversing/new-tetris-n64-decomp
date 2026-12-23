@@ -1,48 +1,52 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-s32 func_800472F0(s8 arg0, s32 arg1, u8 arg2);
-void func_80051618(s32 *arg0);
-void func_80051CB0(s32 *arg0);
-void func_80051F30(s32 *arg0);
-void func_80055000(void);
-void func_800721A4(void);
-s32 func_800721D8(void);
-void func_80072248(void);
-s32 func_800A3AF0(void);
-extern s8 D_800CF838;
-extern s8 D_800CFD48;
-extern u8 D_800CFEE8;
-extern u8 *D_800D05C0;
+s32 initializeWonderViewer(s8 arg0, s32 arg1, u8 arg2);
+void resetPauseMenuState(s32 *arg0);
+void updateGameplayPlayers(s32 *arg0);
+void renderAllPlayers(s32 *arg0);
+void updatePlayerResultsAndRecords(void);
+void clearWonderPauseMenu(void);
+s32 updateWonderPauseMenu(void);
+void renderWonderPauseMenu(void);
+s32 getGameUpdateDelta(void);
+extern s8 gWonderViewerAssets;
+extern s8 gWonderViewerConfig;
+extern u8 wonderSceneReady;
+extern u8 *wonderPauseMenuState;
 extern s8 D_801109F0;
-extern s32 D_801109F4;
+extern s32 gFrameDelta;
 extern s32 D_80110A00;
 
+/**
+ * Updates gameplay each frame, then handles pause menu requests to resume, open the Wonder viewer, or
+ * finish the game. It coordinates player updates, rendering, and result recording.
+ */
 void func_8006CC80(void) {
-    register s32 temp_s0;
+    register s32 pauseAction;
 
-    temp_s0 = func_800721D8();
-    D_801109F4 = func_800A3AF0();
-    func_80051CB0(&D_80110A00);
-    func_80051F30(&D_80110A00);
-    func_80072248();
-    switch (temp_s0) {
+    pauseAction = updateWonderPauseMenu();
+    gFrameDelta = getGameUpdateDelta();
+    updateGameplayPlayers(&D_80110A00);
+    renderAllPlayers(&D_80110A00);
+    renderWonderPauseMenu();
+    switch (pauseAction) {
     case 1:
-        func_800721A4();
-        func_80051618(&D_80110A00);
-        D_800CFEE8 = 9;
-        D_800CFD48 = 1;
+        clearWonderPauseMenu();
+        resetPauseMenuState(&D_80110A00);
+        wonderSceneReady = 9;
+        gWonderViewerConfig = 1;
         break;
     case 2:
-        temp_s0 = D_800D05C0[0x89];
-        func_800721A4();
+        pauseAction = wonderPauseMenuState[0x89];
+        clearWonderPauseMenu();
         D_801109F0 = 9;
-        D_800CFEE8 = 8;
-        D_800CFD48 = 1;
-        func_800472F0(D_800CF838, 0, temp_s0);
+        wonderSceneReady = 8;
+        gWonderViewerConfig = 1;
+        initializeWonderViewer(gWonderViewerAssets, 0, pauseAction);
         break;
     case 4:
-        func_800721A4();
-        func_80055000();
+        clearWonderPauseMenu();
+        updatePlayerResultsAndRecords();
         break;
     }
 }

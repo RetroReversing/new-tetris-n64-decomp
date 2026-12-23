@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 typedef struct { s32 status; void *queue; s32 channel; u8 id[32]; u8 label[32]; s32 version; s32 dir_size; s32 inode_table; s32 minode_table; s32 dir_table; s32 inode_start_page; u8 banks; u8 activebank; } GbPfs;
 typedef struct { void *mtqueue; void *fullqueue; s32 validCount; s32 first; s32 msgCount; void **msg; } GbQueue;
@@ -12,38 +12,38 @@ extern GbTimer D_8012CED0;
 extern GbQueue D_8012CEF0;
 extern void *D_8012CF08[1];
 
-s32 func_800B5800(void *mq, GbPfs *pfs, s32 channel) {
-    s32 i;
-    s32 ret;
-    u8 temp[32];
+/** Verifies controller pak RAM with two test patterns and initializes its state when both checks succeed. */
+s32 func_800B5800(void *messageQueue, GbPfs *pakState, s32 controllerChannel) {
+    s32 byteIndex;
+    s32 result;
+    u8 testBuffer[32];
 
-    pfs->status = 0;
-    for (i = 0; i < 32; i++) { temp[i] = 254; }
-    ret = __osContRamWrite(mq, channel, 0x400, temp, 0);
-    if (ret == 2) { ret = __osContRamWrite(mq, channel, 0x400, temp, 0); }
-    if (ret != 0) { return ret; }
-    ret = __osContRamRead(mq, channel, 0x400, temp);
-    if (ret == 2) { ret = 4; }
-    if (ret != 0) { return ret; }
-    if (temp[31] == 254) { return 11; }
-    for (i = 0; i < 32; i++) { temp[i] = 132; }
-    ret = __osContRamWrite(mq, channel, 0x400, temp, 0);
-    if (ret == 2) { ret = 4; }
-    if (ret != 0) { return ret; }
-    ret = __osContRamRead(mq, channel, 0x400, temp);
-    if (ret == 2) { ret = 4; }
-    if (ret != 0) { return ret; }
-    if (temp[31] != 132) { return 11; }
+    pakState->status = 0;
+    for (byteIndex = 0; byteIndex < 32; byteIndex++) { testBuffer[byteIndex] = 254; }
+    result = __osContRamWrite(messageQueue, controllerChannel, 0x400, testBuffer, 0);
+    if (result == 2) { result = __osContRamWrite(messageQueue, controllerChannel, 0x400, testBuffer, 0); }
+    if (result != 0) { return result; }
+    result = __osContRamRead(messageQueue, controllerChannel, 0x400, testBuffer);
+    if (result == 2) { result = 4; }
+    if (result != 0) { return result; }
+    if (testBuffer[31] == 254) { return 11; }
+    for (byteIndex = 0; byteIndex < 32; byteIndex++) { testBuffer[byteIndex] = 132; }
+    result = __osContRamWrite(messageQueue, controllerChannel, 0x400, testBuffer, 0);
+    if (result == 2) { result = 4; }
+    if (result != 0) { return result; }
+    result = __osContRamRead(messageQueue, controllerChannel, 0x400, testBuffer);
+    if (result == 2) { result = 4; }
+    if (result != 0) { return result; }
+    if (testBuffer[31] != 132) { return 11; }
     osCreateMesgQueue(&D_8012CEF0, D_8012CF08, 1);
     osSetTimer(&D_8012CED0, 9000000, 0, &D_8012CEF0, D_8012CF08);
     osRecvMesg(&D_8012CEF0, 0, 1);
-    pfs->queue = mq;
-    pfs->status = 0x10;
-    pfs->channel = channel;
-    pfs->activebank = 132;
-    pfs->banks = 255;
-    pfs->version = 255;
-    pfs->dir_size = 255;
+    pakState->queue = messageQueue;
+    pakState->status = 0x10;
+    pakState->channel = controllerChannel;
+    pakState->activebank = 132;
+    pakState->banks = 255;
+    pakState->version = 255;
+    pakState->dir_size = 255;
     return 0;
 }
-

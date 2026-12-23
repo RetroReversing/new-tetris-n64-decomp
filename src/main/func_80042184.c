@@ -1,29 +1,33 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-void func_80041EF0(void *, void *);
-s16 func_80041FCC(void *, register u8);
-s32 func_800420D8(s16, s16, u8);
+void swapPieceCandidateFields(void *, void *);
+s16 getPieceCandidateMetric(void *, register u8);
+s32 comparePieceCandidateAxis(s16, s16, u8);
 
-s32 func_80042184(s32 *arg0, u8 arg1, u8 arg2, u8 arg3) {
-    register s16 temp_s0;
-    register s16 var_s1;
-    register s16 var_s2;
+/**
+ * Partitions piece candidates around the selected entry's coordinate on one axis and returns the final
+ * partition index.
+ */
+s32 func_80042184(s32 *candidateArray, u8 pivotIndex, u8 lastIndex, u8 coordinateAxis) {
+    register s16 pivotValue;
+    register s16 leftIndex;
+    register s16 rightIndex;
 
-    temp_s0 = func_80041FCC(*arg0 + arg1 * 8, arg3);
-    var_s1 = arg1 - 1;
-    var_s2 = arg2 + 1;
+    pivotValue = getPieceCandidateMetric(*candidateArray + pivotIndex * 8, coordinateAxis);
+    leftIndex = pivotIndex - 1;
+    rightIndex = lastIndex + 1;
 loop_1:
-    var_s2 -= 1;
-    if (func_800420D8(func_80041FCC(*arg0 + var_s2 * 8, arg3), temp_s0, arg3) < 0) {
+    rightIndex -= 1;
+    if (comparePieceCandidateAxis(getPieceCandidateMetric(*candidateArray + rightIndex * 8, coordinateAxis), pivotValue, coordinateAxis) < 0) {
         goto loop_1;
     }
     do {
-        var_s1 += 1;
-    } while (func_800420D8(func_80041FCC(*arg0 + var_s1 * 8, arg3), temp_s0, arg3) > 0);
-    if (var_s1 < var_s2) {
-        func_80041EF0(*arg0 + var_s1 * 8, *arg0 + var_s2 * 8);
+        leftIndex += 1;
+    } while (comparePieceCandidateAxis(getPieceCandidateMetric(*candidateArray + leftIndex * 8, coordinateAxis), pivotValue, coordinateAxis) > 0);
+    if (leftIndex < rightIndex) {
+        swapPieceCandidateFields(*candidateArray + leftIndex * 8, *candidateArray + rightIndex * 8);
         goto loop_1;
     }
-    return var_s2 & 0xFF;
+    return rightIndex & 0xFF;
 }
 

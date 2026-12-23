@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -25,16 +25,19 @@ extern M2C_UNK D_80128D50;
 typedef struct { s16 m0; s16 m2; s32 m4; } Dc8;
 Dc8 D_80128DC8;
 
-void func_80088BA4(void *arg0) {
-    M2C_UNK sp1C;
-    void *sp18;
+/**
+ * Queues an audio task message and waits for completion unless the task is already in state 1.
+ */
+void func_80088BA4(void *audioTask) {
+    M2C_UNK completionMessage;
+    void *taskPointer;
 
-    sp18 = arg0;
-    if (M2C_FIELD(arg0, s32 *, 0x88) != 1) {
+    taskPointer = audioTask;
+    if (M2C_FIELD(audioTask, s32 *, 0x88) != 1) {
         D_80128DC8.m0 = 1;
-        D_80128DC8.m4 = (s32) arg0;
+        D_80128DC8.m4 = (s32) audioTask;
         osJamMesg(&D_80128D50, &D_80128DC8, 0);
-        osRecvMesg(&D_80128D18, &sp1C, 1);
+        osRecvMesg(&D_80128D18, &completionMessage, 1);
     }
 }
 

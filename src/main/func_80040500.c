@@ -1,55 +1,60 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* rewritten from target control flow and matched callee conventions */
-void func_8003E22C(u8 *, u8, u8);
-void func_8003E2C8(s8 *, u8);
-s32 func_8003E458(u8 *, u8 *, u8 *);
-s32 func_8003ED40(u8 *, u8, u8 *, u8, s32);
-s32 func_80041B48(u8, u8, u8 *, u8 *, u8 *);
+void appendAiPlacementCandidate(u8 *, u8, u8);
+void removeAiPlacementCandidate(s8 *, u8);
+s32 findValidAiPlacement(u8 *, u8 *, u8 *);
+s32 scoreAiPlacement(u8 *, u8, u8 *, u8, s32);
+s32 validatePiecePlacement(u8, u8, u8 *, u8 *, u8 *);
 void func_80041E88(void);
-void func_800423F0(u8);
-extern u8 *D_800C5E04;
+void sortDisplayListEntries(u8);
+extern u8 *gAiPlacementData;
 
-s32 func_80040500(u8 arg0, u8 arg1) {
-    register s32 var_s0;
-    register u8 *temp_s1;
-    register u8 *temp_s2;
-    u8 sp33;
-    u8 sp32;
-    u8 sp31;
+/**
+ * Removes invalid AI placement candidates, then scores the remaining options and orders the selected
+ * entries. If none score successfully, it searches for a fallback placement and returns whether a
+ * placement was prepared.
+ */
+s32 func_80040500(u8 playerIndex, u8 difficulty) {
+    register s32 candidateIndex;
+    register u8 *placementList;
+    register u8 *candidate;
+    u8 fallbackX;
+    u8 fallbackY;
+    u8 selectedPlacement;
 
     func_80041E88();
-    var_s0 = 0;
-    temp_s1 = D_800C5E04 + 0x2E;
-    while (var_s0 < *temp_s1) {
-        temp_s2 = (u8 *)(((u8 (*)[3])temp_s1)[(s8)*(s8 *)((s32)temp_s1 + var_s0 + 1)]);
-        temp_s2 += 7;
-        if (func_80041B48(temp_s2[0], temp_s2[1], &sp33, &sp32, &sp31) == 0) {
-            func_8003E2C8((s8 *)temp_s1, var_s0);
+    candidateIndex = 0;
+    placementList = gAiPlacementData + 0x2E;
+    while (candidateIndex < *placementList) {
+        candidate = (u8 *)(((u8 (*)[3])placementList)[(s8)*(s8 *)((s32)placementList + candidateIndex + 1)]);
+        candidate += 7;
+        if (validatePiecePlacement(candidate[0], candidate[1], &fallbackX, &fallbackY, &selectedPlacement) == 0) {
+            removeAiPlacementCandidate((s8 *)placementList, candidateIndex);
         }
-        var_s0 = (var_s0 + 1) & 0xFF;
+        candidateIndex = (candidateIndex + 1) & 0xFF;
     }
-    sp31 = 0;
-    var_s0 = 0;
-    while (var_s0 < *temp_s1) {
-        if (func_8003ED40(temp_s1, var_s0, &sp31, arg0, arg1) != 0) {
-            func_8003E2C8((s8 *)temp_s1, var_s0);
+    selectedPlacement = 0;
+    candidateIndex = 0;
+    while (candidateIndex < *placementList) {
+        if (scoreAiPlacement(placementList, candidateIndex, &selectedPlacement, playerIndex, difficulty) != 0) {
+            removeAiPlacementCandidate((s8 *)placementList, candidateIndex);
             break;
         }
-        var_s0 = (var_s0 + 1) & 0xFF;
+        candidateIndex = (candidateIndex + 1) & 0xFF;
     }
-    if (sp31 == 0) {
-        if (func_8003E458(temp_s1, &sp33, &sp32) != 0) {
-            func_8003E22C(temp_s1, sp33, sp32);
-            func_8003ED40(temp_s1, var_s0, &sp31, arg0, arg1);
-            if (sp31 == 0) {
+    if (selectedPlacement == 0) {
+        if (findValidAiPlacement(placementList, &fallbackX, &fallbackY) != 0) {
+            appendAiPlacementCandidate(placementList, fallbackX, fallbackY);
+            scoreAiPlacement(placementList, candidateIndex, &selectedPlacement, playerIndex, difficulty);
+            if (selectedPlacement == 0) {
                 return 0;
             }
         } else {
             return 0;
         }
     }
-    func_800423F0(sp31);
+    sortDisplayListEntries(selectedPlacement);
     return 1;
 }
 

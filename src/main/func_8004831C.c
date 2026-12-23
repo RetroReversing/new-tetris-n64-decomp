@@ -18,25 +18,30 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004A34C();                            /* extern */
-s32 func_8007E03C(s32);                             /* extern */
-M2C_UNK func_8007E328(s32);                         /* extern */
+M2C_UNK waitForAssetTransfers();                            /* extern */
+s32 allocateScrollerAssetBuffer(s32);                             /* extern */
+M2C_UNK releaseHeapBlock(s32);                         /* extern */
 extern s32 D_800CFD40;
-extern u16 D_800E20B0;
-extern M2C_UNK D_800E20B8;
-extern s32 D_800E20C0;
-extern volatile s32 D_800E20C4;
+extern u16 gEndScrollerPlayerIndex;
+extern M2C_UNK displayListReservedEntries;
+extern s32 gDisplayListHead;
+extern volatile s32 displayListEntryCount;
 
-void func_8004831C(s32 arg0) {
+/**
+ * Waits for asset transfers, releases both existing scroller buffers, and allocates replacements sized
+ * for the requested element count. When the count is nonzero, it updates the display list head to the
+ * selected player's buffer.
+ */
+void func_8004831C(s32 elementCount) {
     D_800CFD40 = 0;
-    D_800E20C4 = arg0 * 8;
-    func_8004A34C();
-    func_8007E328(M2C_FIELD(&D_800E20B8, s32 *, 0));
-    func_8007E328(M2C_FIELD(&D_800E20B8, s32 *, 4));
-    if (D_800E20C4 != 0) {
-        M2C_FIELD(&D_800E20B8, s32 *, 0) = func_8007E03C(D_800E20C4);
-        M2C_FIELD(&D_800E20B8, s32 *, 4) = func_8007E03C(D_800E20C4);
-        D_800E20C0 = *(&D_800E20B8 + D_800E20B0);
+    displayListEntryCount = elementCount * 8;
+    waitForAssetTransfers();
+    releaseHeapBlock(M2C_FIELD(&displayListReservedEntries, s32 *, 0));
+    releaseHeapBlock(M2C_FIELD(&displayListReservedEntries, s32 *, 4));
+    if (displayListEntryCount != 0) {
+        M2C_FIELD(&displayListReservedEntries, s32 *, 0) = allocateScrollerAssetBuffer(displayListEntryCount);
+        M2C_FIELD(&displayListReservedEntries, s32 *, 4) = allocateScrollerAssetBuffer(displayListEntryCount);
+        gDisplayListHead = *(&displayListReservedEntries + gEndScrollerPlayerIndex);
     }
 }
 

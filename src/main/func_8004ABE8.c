@@ -1,11 +1,16 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 extern s32 D_800CFEA4;
 extern s32 D_800CFEA8;
 extern u8 D_801109B0[];
 
+/**
+ * Moves the selected Controller Pak note index backward, wrapping through the 16 slots and skipping
+ * empty entries. If a full scan finds no occupied slot, it marks the selection invalid and sets the
+ * menu error state.
+ */
 void func_8004ABE8(void) {
-    s32 temp_t2;
+    s32 scanCount;
 
     D_800CFEA4 = D_800CFEA4 - 1;
     if (D_800CFEA4 < 0) {
@@ -13,8 +18,8 @@ void func_8004ABE8(void) {
     }
     if (D_801109B0[D_800CFEA4] == 0xFF) {
         do {
-            temp_t2 = temp_t2 + 1;
-            if (temp_t2 >= 0x20) {
+            scanCount = scanCount + 1;
+            if (scanCount >= 0x20) {
                 D_800CFEA4 = 0xFF;
                 D_800CFEA8 = 4;
                 return;

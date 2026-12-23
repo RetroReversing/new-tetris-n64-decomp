@@ -1,24 +1,28 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-s32 func_8007240C(u8, s32);
-s32 func_80072494(u8);
-s32 func_800724C0(u8, s32);
-extern void *D_8011FC70;
+s32 updateLandfillPieceRenderState(u8, s32);
+s32 getLandfillPieceCount(u8);
+s32 updateLandfillPieceVisibility(u8, s32);
+extern void *playerLandfillRenderStates;
 
-void func_80072610(u8 arg0) {
-    register s32 limit;
-    register s32 count;
-    register s32 i;
+/**
+ * Advances the selected landfill menu item with wraparound, skipping unavailable entries and leaving
+ * the selection unchanged when none is available.
+ */
+void func_80072610(u8 menuId) {
+    register s32 lastItemIndex;
+    register s32 currentSelection;
+    register s32 candidateIndex;
 
-    limit = *(u8 *)((u8 *)D_8011FC70 + 4) - 1;
-    count = func_80072494(arg0);
-    i = count;
+    lastItemIndex = *(u8 *)((u8 *)playerLandfillRenderStates + 4) - 1;
+    currentSelection = getLandfillPieceCount(menuId);
+    candidateIndex = currentSelection;
     do {
-        i++;
-        if (limit < i)
-            i = 0;
-    } while ((func_800724C0(arg0, i) == 0) && (i != count));
-    if (i != count)
-        func_8007240C(arg0, i);
+        candidateIndex++;
+        if (lastItemIndex < candidateIndex)
+            candidateIndex = 0;
+    } while ((updateLandfillPieceVisibility(menuId, candidateIndex) == 0) && (candidateIndex != currentSelection));
+    if (candidateIndex != currentSelection)
+        updateLandfillPieceRenderState(menuId, candidateIndex);
 }
 

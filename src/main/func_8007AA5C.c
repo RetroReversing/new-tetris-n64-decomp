@@ -16,16 +16,20 @@ typedef struct {
     void *m10;
 } Rec_func_8007AA5C_sp4;
 
-void *func_8007AA5C(void *arg0, void *arg1) {
-    void *sp4;
+/**
+ * Searches the circular record list for an entry whose three key bytes match the supplied key. Returns
+ * the matching entry, or NULL after reaching the list head again.
+ */
+void *func_8007AA5C(void *recordList, void *recordKey) {
+    void *entry;
 
-    sp4 = arg0;
+    entry = recordList;
 loop_1:
-    if (((((Rec_func_8007AA5C_arg1 *) arg1)->m9) == (((Rec_func_8007AA5C_sp4 *) sp4)->m9)) && ((((Rec_func_8007AA5C_arg1 *) arg1)->mA) == (((Rec_func_8007AA5C_sp4 *) sp4)->mA)) && ((((Rec_func_8007AA5C_arg1 *) arg1)->m0) == (((Rec_func_8007AA5C_sp4 *) sp4)->m0))) {
-        return sp4;
+    if (((((Rec_func_8007AA5C_arg1 *) recordKey)->m9) == (((Rec_func_8007AA5C_sp4 *) entry)->m9)) && ((((Rec_func_8007AA5C_arg1 *) recordKey)->mA) == (((Rec_func_8007AA5C_sp4 *) entry)->mA)) && ((((Rec_func_8007AA5C_arg1 *) recordKey)->m0) == (((Rec_func_8007AA5C_sp4 *) entry)->m0))) {
+        return entry;
     }
-    sp4 = (((Rec_func_8007AA5C_sp4 *) sp4)->m10);
-    do { if (sp4 == arg0) {
+    entry = (((Rec_func_8007AA5C_sp4 *) entry)->m10);
+    do { if (entry == recordList) {
         return NULL;
     } } while (0);
     goto loop_1;

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 typedef struct { f32 m00, m01, m02, m03, m10, m11, m12, m13, m20, m21, m22, m23, m30, m31, m32, m33; } JM;
 typedef struct { s32 w[16]; } JL;
@@ -9,16 +9,21 @@ typedef struct { s32 n; s32 nFixed; u8 pad8[0x10]; JNode *nodes; u8 pad1C[8]; JC
 typedef struct { u8 pad0[0x10]; JSkel skel; } JModel;
 typedef struct { s32 flags; u8 frame; u8 pad5[3]; JModel *model; JM mC; JM m4C; JM m8C; JM mCC; JM m10C; } JInst;
 
-void func_800A5660(JNode *, JM *);
-void func_800AF558(JM *, JM *, JM *);
-void func_800A56E4(JM *, JM *);
+void buildNodeTransformMatrix(JNode *, JM *);
+void multiplyMatrix4x4(JM *, JM *, JM *);
+void scaleRotationMatrixAxes(JM *, JM *);
 void func_800A57A4(JM *, JM *);
-void func_800A57FC(JNode *, JM *);
-void func_800AE880(JM *, JM *);
-void func_800AF0C4(JM *, JM *, JM *);
+void updateNodeWorldTransforms(JNode *, JM *);
+void invertRigidTransform(JM *, JM *);
+void multiplyAffineTransforms(JM *, JM *, JM *);
 void guMtxF2L(JM *, JL *);
 void guPerspectiveF(JM *, u16 *, f32, f32, f32, f32, f32);
 
+/**
+ * Updates the camera and fixed skeleton node transforms, then processes remaining nodes marked for
+ * inherited transforms. It also builds the camera projection and writes the selected matrix for the
+ * current frame.
+ */
 void func_800A59C0(JInst *arg0, JM *arg1) {
     JNode *node;
     s32 n;
@@ -49,27 +54,27 @@ void func_800A59C0(JInst *arg0, JM *arg1) {
                 if (arg0->flags & 0x10) {
                     func_800A57A4(&arg0->m4C, &spE0);
                 } else {
-                    func_800A5660(node, &sp160);
+                    buildNodeTransformMatrix(node, &sp160);
                     func_800A57A4(&arg0->m4C, &sp1A0);
-                    func_800AF0C4(&spE0, &sp160, &sp1A0);
+                    multiplyAffineTransforms(&spE0, &sp160, &sp1A0);
                 }
             } else {
                 if (arg0->flags & 0x10) {
-                    func_800A5660(node, &spE0);
+                    buildNodeTransformMatrix(node, &spE0);
                 } else {
-                    func_800A5660(node, &sp160);
-                    func_800AF0C4(&spE0, &sp1E0, &sp160);
+                    buildNodeTransformMatrix(node, &sp160);
+                    multiplyAffineTransforms(&spE0, &sp1E0, &sp160);
                 }
             }
-            func_800A56E4(&spE0, &node->data->prev);
+            scaleRotationMatrixAxes(&spE0, &node->data->prev);
             tmp = node->data->prev;
             node->data->cur = tmp;
             arg0->m4C = tmp;
-            func_800AE880(&node->data->prev, &arg0->m8C);
+            invertRigidTransform(&node->data->prev, &arg0->m8C);
             node->data->cur.m30 *= 16.0f;
             node->data->cur.m31 *= 16.0f;
             node->data->cur.m32 *= 16.0f;
-            func_800AE880(&node->data->cur, &arg0->mCC);
+            invertRigidTransform(&node->data->cur, &arg0->mCC);
             node->flags |= 2;
             cam = skel->cam;
             near = cam->near * 16.0f;
@@ -85,7 +90,7 @@ void func_800A59C0(JInst *arg0, JM *arg1) {
             }
             guPerspectiveF(&spA0, &cam->norm[arg0->frame], cam->fovy, cam->aspect, near, far, 2.0f);
             arg0->m10C = spA0;
-            func_800AF558(&sp120, &spA0, &arg0->mCC);
+            multiplyMatrix4x4(&sp120, &spA0, &arg0->mCC);
             if (arg0->flags & 0x4000) {
                 guMtxF2L(&spA0, &cam->mtx[arg0->frame]);
             } else {
@@ -98,12 +103,12 @@ void func_800A59C0(JInst *arg0, JM *arg1) {
     if (skel->nFixed != 0) {
         for (i = skel->nFixed - 1; i != 0; i--) {
             if (arg0->flags & 0x20) {
-                func_800A5660(node, &sp120);
+                buildNodeTransformMatrix(node, &sp120);
             } else {
-                func_800A5660(node, &sp160);
-                func_800AF0C4(&sp120, &sp1E0, &sp160);
+                buildNodeTransformMatrix(node, &sp160);
+                multiplyAffineTransforms(&sp120, &sp1E0, &sp160);
             }
-            func_800A56E4(&sp120, &node->data->cur);
+            scaleRotationMatrixAxes(&sp120, &node->data->cur);
             node->data->prev = node->data->cur;
             node->flags |= 2;
             node++;
@@ -112,7 +117,7 @@ void func_800A59C0(JInst *arg0, JM *arg1) {
     }
     for (i = n; i != 0; i--) {
         if (node->flags & 0x100) {
-            func_800A57FC(node, &sp1E0);
+            updateNodeWorldTransforms(node, &sp1E0);
         }
         node++;
     }

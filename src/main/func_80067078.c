@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80066D8C(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-s32 func_80066ED4(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+s32 canPlacePieceAtOffset(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+s32 tryMovePiece(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
 typedef struct {
     char pad0[0x11];
@@ -28,18 +28,22 @@ typedef struct {
     s16 m2E;
 } Rec_func_80067078_arg0;
 
-s32 func_80067078(void *arg0) {
-    if ((((Rec_func_80067078_arg0 *) arg0)->m2E) == ((((Rec_func_80067078_arg0 *) arg0)->m11) << 8)) {
-        return func_80066ED4(arg0, 0, 1, 0);
+/**
+ * Attempts to move a piece up one row. If it is horizontally offset, it first checks the matching side
+ * wall kick, then performs the upward move when valid.
+ */
+s32 func_80067078(void *piece) {
+    if ((((Rec_func_80067078_arg0 *) piece)->m2E) == ((((Rec_func_80067078_arg0 *) piece)->m11) << 8)) {
+        return tryMovePiece(piece, 0, 1, 0);
     }
-    if ((((Rec_func_80067078_arg0 *) arg0)->m2E) < ((((Rec_func_80067078_arg0 *) arg0)->m11) << 8)) {
-        if (func_80066D8C(arg0, -1, 1, 0) != 0) {
-            return func_80066ED4(arg0, 0, 1, 0);
+    if ((((Rec_func_80067078_arg0 *) piece)->m2E) < ((((Rec_func_80067078_arg0 *) piece)->m11) << 8)) {
+        if (canPlacePieceAtOffset(piece, -1, 1, 0) != 0) {
+            return tryMovePiece(piece, 0, 1, 0);
         }
         goto block_7;
     }
-    if (func_80066D8C(arg0, 1, 1, 0) != 0) {
-        return func_80066ED4(arg0, 0, 1, 0);
+    if (canPlacePieceAtOffset(piece, 1, 1, 0) != 0) {
+        return tryMovePiece(piece, 0, 1, 0);
     }
 block_7:
     return 0;

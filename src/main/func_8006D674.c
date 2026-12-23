@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,21 +19,25 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_80050840();
-s32 func_8006D5BC();
-s32 *func_8006F0E0();
-extern s32 D_8011FBD0;
+s32 resetPieceTrail();
+s32 *allocateFallingCubeSlot();
+extern s32 boardColumnCellPointers;
 
-void func_8006D674(void *arg0) {
-    if ((*(u8 *)((s8 *)arg0 + 1)) != 7) {
-        do { func_8006D5BC(arg0); } while (0);
-        func_80050840(D_8011FBD0 + 0x1608, (*(u8 *)(((s8 *)arg0) + 2)));
-        (*(s8 *)((s8 *)arg0 + 0)) = 2;
-        (*(u8 *)((s8 *)arg0 + 1)) = 7U;
-        (*(u8 *)((s8 *)arg0 + 2)) = 0U;
-        (*(u8 *)((s8 *)arg0 + 3)) = 0xFF;
-        (*(s32 **)((s8 *)arg0 + 4)) = arg0;
-        *func_8006F0E0() = (*(s32 *)((s8 *)arg0 + 0xC));
-        (*(s32 *)((s8 *)arg0 + 0xC)) = 0;
+/**
+ * Initializes a falling piece when it is not already in the active state. It clears the trail, updates
+ * the piece fields, releases its held cube slot, and resets the held-cube value.
+ */
+void func_8006D674(void *piece) {
+    if ((*(u8 *)((s8 *)piece + 1)) != 7) {
+        do { resetPieceTrail(piece); } while (0);
+        func_80050840(boardColumnCellPointers + 0x1608, (*(u8 *)(((s8 *)piece) + 2)));
+        (*(s8 *)((s8 *)piece + 0)) = 2;
+        (*(u8 *)((s8 *)piece + 1)) = 7U;
+        (*(u8 *)((s8 *)piece + 2)) = 0U;
+        (*(u8 *)((s8 *)piece + 3)) = 0xFF;
+        (*(s32 **)((s8 *)piece + 4)) = piece;
+        *allocateFallingCubeSlot() = (*(s32 *)((s8 *)piece + 0xC));
+        (*(s32 *)((s8 *)piece + 0xC)) = 0;
     }
 }
 

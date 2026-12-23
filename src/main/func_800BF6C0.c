@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 
 typedef struct PiHandleRec {
@@ -12,7 +12,7 @@ typedef struct PiHandleRec {
     u32 baseAddress;
 } PiHandleRec;
 
-extern PiHandleRec *D_800DA780[2];
+extern PiHandleRec *piDomainHandles[2];
 
 #define IO_READ(addr) (*(volatile u32 *) (addr))
 #define IO_WRITE(addr, data) (*(volatile u32 *) (addr) = (u32) (data))
@@ -20,6 +20,10 @@ extern PiHandleRec *D_800DA780[2];
 
 extern u32 osVirtualToPhysical(void *);
 
+/**
+ * Waits until PI DMA is idle, updates the selected domain's timing registers when the handle changes,
+ * then starts a transfer between RAM and the device.
+ */
 s32 func_800BF6C0(PiHandleRec *pihandle, s32 direction, u32 devAddr, void *dramAddr, u32 size) {
     register u32 stat;
     register u32 domain;
@@ -27,8 +31,8 @@ s32 func_800BF6C0(PiHandleRec *pihandle, s32 direction, u32 devAddr, void *dramA
     stat = IO_READ(0xA4600010);
     while (stat & 3) stat = IO_READ(0xA4600010);
     domain = pihandle->domain;
-    if (D_800DA780[domain]->type != pihandle->type) {
-        PiHandleRec *cHandle = D_800DA780[domain];
+    if (piDomainHandles[domain]->type != pihandle->type) {
+        PiHandleRec *cHandle = piDomainHandles[domain];
         if (domain == 0) {
             UPDATE_REG(0xA4600014, latency);
             UPDATE_REG(0xA460001C, pageSize);

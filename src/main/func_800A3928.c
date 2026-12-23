@@ -1,13 +1,14 @@
 #include "decompdecomp_sync_3213dd259bd854e8eb28.h"
 #line 1 "func.c"
-f32 func_800A38B8(u8 arg0);
-f32 func_800A3928(u8 arg0, f32 arg1, f32 arg2) {
-    if (arg1 == arg2) return arg1;
-    if (arg2 < arg1) {
-        f32 tmp = arg1;
-        arg1 = arg2;
-        arg2 = tmp;
-    }
-    return (func_800A38B8(arg0) * (arg2 - arg1)) + arg1;
-}
+f32 getRandomNormalizedValue(u8);
 
+/** Returns a random float scaled between the supplied bounds, swapping them if reversed. */
+f32 func_800A3928(u8 randomStream, f32 minimum, f32 maximum) {
+    if (minimum == maximum) return minimum;
+    if (maximum < minimum) {
+        f32 lowerBound = minimum;
+        minimum = maximum;
+        maximum = lowerBound;
+    }
+    return (getRandomNormalizedValue(randomStream) * (maximum - minimum)) + minimum;
+}

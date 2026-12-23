@@ -1,63 +1,67 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-void func_80070860(void *, void *, int);
-extern u8 D_800CFFFC[];
+void calculatePieceMotionStep(void *, void *, int);
+extern u8 defaultPieceDisplayBlock[];
 struct Table { s32 state; void *entries[1]; };
-extern struct Table *D_8011FBD0;
-void func_8006BA24(S_func_8006BA24_arg0 *arg0, s16 arg1, s32 arg2)
+extern struct Table *boardColumnCellPointers;
+/**
+ * Initializes the selected player's line-clear animation using the first and last rows marked for
+ * removal. It then erases board data for each affected row.
+ */
+void func_8006BA24(S_func_8006BA24_arg0 *animation, s16 clearedRow, s32 playerState)
 {
-  register s32 var_s0;
-  register s8 temp_s1;
-  register void **var_s2;
-  arg0->unk_00 = 1;
-  arg0->unk_01 = 0;
-  arg0->unk_02 = arg1;
-  arg0->unk_03 = 10;
-  arg0->unk_04 = -1;
-  for (var_s0 = 0; var_s0 < 4; var_s0++)
+  register s32 rowIndex;
+  register s8 rowValue;
+  register void **boardEntry;
+  animation->unk_00 = 1;
+  animation->unk_01 = 0;
+  animation->unk_02 = clearedRow;
+  animation->unk_03 = 10;
+  animation->unk_04 = -1;
+  for (rowIndex = 0; rowIndex < 4; rowIndex++)
   {
-    if (((s8 *) arg2)[(var_s0 * 2) + 0x16] == arg1)
+    if (((s8 *) playerState)[(rowIndex * 2) + 0x16] == clearedRow)
     {
-      arg0->unk_00 = 0;
-      temp_s1 = ((s8 *) arg2)[(var_s0 * 2) + 0x15];
-      if (temp_s1 < arg0->unk_03)
+      animation->unk_00 = 0;
+      rowValue = ((s8 *) playerState)[(rowIndex * 2) + 0x15];
+      if (rowValue < animation->unk_03)
       {
-        arg0->unk_03 = temp_s1;
+        animation->unk_03 = rowValue;
       }
-      if (arg0->unk_04 < temp_s1)
+      if (animation->unk_04 < rowValue)
       {
-        arg0->unk_04 = temp_s1;
+        animation->unk_04 = rowValue;
       }
     }
   }
 
-  if (arg0->unk_00 == 0)
+  if (animation->unk_00 == 0)
   {
     if (0)
     {
     }
-    arg0->unk_01 = 0;
-    arg0->unk_06 = (s16) ((arg0->unk_03 << 8) + 0x80);
-    arg0->unk_0A = (s16) (((-0x100) - arg0->unk_06) / 30);
-    arg0->unk_0E = arg0->unk_03;
-    arg0->unk_10 = 1;
-    arg0->unk_12 = 0;
-    arg0->unk_08 = (s16) ((arg0->unk_04 << 8) + 0x80);
-    arg0->unk_0C = (s16) ((0xA00 - arg0->unk_08) / 30);
-    arg0->unk_0F = arg0->unk_04;
-    arg0->unk_11 = 1;
-    arg0->unk_13 = 0;
-    var_s2 = &D_8011FBD0->entries[arg0->unk_03 + (arg0->unk_02 * 0xA)];
-    var_s0 = arg0->unk_03;
-    if (arg0->unk_04 >= var_s0)
+    animation->unk_01 = 0;
+    animation->unk_06 = (s16) ((animation->unk_03 << 8) + 0x80);
+    animation->unk_0A = (s16) (((-0x100) - animation->unk_06) / 30);
+    animation->unk_0E = animation->unk_03;
+    animation->unk_10 = 1;
+    animation->unk_12 = 0;
+    animation->unk_08 = (s16) ((animation->unk_04 << 8) + 0x80);
+    animation->unk_0C = (s16) ((0xA00 - animation->unk_08) / 30);
+    animation->unk_0F = animation->unk_04;
+    animation->unk_11 = 1;
+    animation->unk_13 = 0;
+    boardEntry = &boardColumnCellPointers->entries[animation->unk_03 + (animation->unk_02 * 0xA)];
+    rowIndex = animation->unk_03;
+    if (animation->unk_04 >= rowIndex)
     {
       do
       {
-        func_80070860((*((s32 *) (((s8 *) (*var_s2)) + 0xC))) + 0x28, D_800CFFFC, 8);
-        var_s0++;
-        var_s2++;
+        calculatePieceMotionStep((*((s32 *) (((s8 *) (*boardEntry)) + 0xC))) + 0x28, defaultPieceDisplayBlock, 8);
+        rowIndex++;
+        boardEntry++;
       }
-      while (arg0->unk_04 >= var_s0);
+      while (animation->unk_04 >= rowIndex);
     }
   }
 }

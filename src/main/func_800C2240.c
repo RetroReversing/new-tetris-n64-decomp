@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 typedef struct {
     union { s64 ll; f64 ld; } v;
@@ -16,7 +16,7 @@ static void func_800C2240(PrintfArgs *px, u8 code, u8 *p, s16 nsig, s16 xexp);
 
 static const f64 pows[] = { 10e0, 10e1, 10e3, 10e7, 10e15, 10e31, 10e63, 10e127, 10e255 };
 
-void func_800C27B0(PrintfArgs *px, u8 code) {
+void formatLongDouble(PrintfArgs *px, u8 code) {
     u8 buff[0x20];
     u8 *p;
     f64 ldval;
@@ -137,6 +137,9 @@ static s16 ldunscale(s16 *pex, PrintfArgs *px) {
     }
 }
 
+/**
+ * Formats generated floating-point digits as fixed or scientific notation in the printf output buffer.
+ */
 static void func_800C2240(PrintfArgs *px, u8 code, u8 *p, s16 nsig, s16 xexp) {
     const u8 point = '.';
 

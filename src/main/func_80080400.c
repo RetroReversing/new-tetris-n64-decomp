@@ -18,29 +18,33 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_8004A5A0(s32 *, s32 *, s32);
-void func_8005BBFC(void **);
-void func_8005BE40(void **);
-s32 func_8007FE54(s32);
-s32 func_8008085C(void *);
-extern void *D_800E20C0;
+void beginDisplayListBatch(void **);
+void finishDisplayListBatch(void **);
+s32 drawVisibleScrollerText(s32);
+s32 renderEndScrollerTitle(void *);
+extern void *gDisplayListHead;
 
-void func_80080400(u8 *arg0) {
-    register u32 var_s0;
-    register s32 var_s1;
+/**
+ * Renders the end scroller title and each visible item in its display list. It skips drawing until the
+ * scroller is active and has finished its transition.
+ */
+void func_80080400(u8 *scroller) {
+    register u32 firstItemIndex;
+    register s32 itemData;
 
-    if (arg0[0] == 0) {
+    if (scroller[0] == 0) {
         func_8004A5A0("called when not active", "endscroller.c", 0x1F6);
     }
-    if (arg0[1] != 0) {
+    if (scroller[1] != 0) {
         return;
     }
-    func_8008085C(arg0 + 0x104);
-    var_s0 = *(u32 *)((s8 *)arg0 + 0xFC);
-    var_s1 = *(s32 *)((s8 *)arg0 + 0xF8) + var_s0 * 0x1C;
-    func_8005BBFC(&D_800E20C0);
-    for (; var_s0 <= *(u32 *)((s8 *)arg0 + 0x100); var_s0++) {
-        func_8007FE54(var_s1);
-        var_s1 += 0x1C;
+    renderEndScrollerTitle(scroller + 0x104);
+    firstItemIndex = *(u32 *)((s8 *)scroller + 0xFC);
+    itemData = *(s32 *)((s8 *)scroller + 0xF8) + firstItemIndex * 0x1C;
+    beginDisplayListBatch(&gDisplayListHead);
+    for (; firstItemIndex <= *(u32 *)((s8 *)scroller + 0x100); firstItemIndex++) {
+        drawVisibleScrollerText(itemData);
+        itemData += 0x1C;
     }
-    func_8005BE40(&D_800E20C0);
+    finishDisplayListBatch(&gDisplayListHead);
 }

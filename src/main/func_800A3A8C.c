@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800A39FC(s32);                         /* extern */
-extern s32 D_80129370;
+M2C_UNK advanceGameClock(s32);                         /* extern */
+extern s32 elapsedGameTimeSeconds;
 
 void func_800A3A8C(s32 arg0) {
-    func_800A39FC(arg0 - D_80129370);
+    advanceGameClock(arg0 - elapsedGameTimeSeconds);
 }
 

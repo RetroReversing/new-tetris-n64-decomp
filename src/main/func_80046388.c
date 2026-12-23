@@ -1,17 +1,21 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-u32 func_8007BCB4(s32);
+u32 getWonderAssetLoadProgress(s32);
 extern s32 D_800CF928;
 extern s32 D_8011FCF0;
 
-s32 func_80046388(s8 arg0) {
-    register u32 temp_s0;
-    register u32 result;
-    register u32 temp_v0;
+/**
+ * Returns how many bytes remain before the selected Wonder asset finishes loading. It returns zero
+ * when the loaded byte count has reached the asset's total size.
+ */
+s32 func_80046388(s8 assetIndex) {
+    register u32 assetByteCount;
+    register u32 remainingBytes;
+    register u32 loadedBytes;
 
-    temp_v0 = func_8007BCB4(D_8011FCF0);
-    temp_s0 = *(&D_800CF928 + arg0);
-    result = (temp_v0 >= temp_s0) ? (s32) (0) : (s32) (temp_s0 - temp_v0);
-    return result;
+    loadedBytes = getWonderAssetLoadProgress(D_8011FCF0);
+    assetByteCount = *(&D_800CF928 + assetIndex);
+    remainingBytes = (loadedBytes >= assetByteCount) ? (s32) (0) : (s32) (assetByteCount - loadedBytes);
+    return remainingBytes;
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,99 +22,103 @@ void func_8007ECC8(f32);
 void func_8007EFB0(f32);
 void func_8007F288(f32);
 s32 func_80044748();
-s32 func_80044ED0();
-s32 func_80045190();
-s32 func_800455BC();
-s32 func_8004619C(s8);
-s8 func_80046218(s8);
-s32 func_8007E750();
-s32 func_8007EA2C();
-s32 func_8007ED00();
-s32 func_8007EFE4();
-extern u8 *D_800C5E10;
-extern s8 D_800CF838;
+s32 updateHallOfFameScreen();
+s32 updateHallOfFameMenu();
+s32 drawHallOfFameMenu();
+s32 isHallOfFameInitialsCharacter(s8);
+s8 getHallOfFamePage(s8);
+s32 updateLogoFade();
+s32 updateLogoFadeOut();
+s32 updateFadeEffect();
+s32 updateFadeOutEffect();
+extern u8 *gHallOfFameMenuState;
+extern s8 gWonderViewerAssets;
 extern s8 D_800CF83C;
 extern char D_800CFB60[];
 extern u16 D_800E1F6C;
 
+/**
+ * Advances the hall-of-fame menu state machine, updating screen animations, fades and the scroll limit
+ * as each transition completes.
+ */
 void func_80045968(void) {
-    register u8 *temp_s0;
-    register s8 temp_s1;
+    register u8 *menuState;
+    register s8 pageIndex;
 
-    temp_s0 = D_800C5E10;
-    if (temp_s0 != NULL) {
-        switch (M2C_FIELD(temp_s0, u8 *, 0)) {
+    menuState = gHallOfFameMenuState;
+    if (menuState != NULL) {
+        switch (M2C_FIELD(menuState, u8 *, 0)) {
         case 2:
             func_80044748();
-            if ((s32) M2C_FIELD(temp_s0, u16 *, 2) >= 0x5D2) {
+            if ((s32) M2C_FIELD(menuState, u16 *, 2) >= 0x5D2) {
                 func_8007EFB0(10.0f);
-                M2C_FIELD(temp_s0, u8 *, 0) = 3;
+                M2C_FIELD(menuState, u8 *, 0) = 3;
                 return;
             }
             break;
         case 3:
             func_80044748();
-            if (func_8007ED00() != 0) {
+            if (updateFadeEffect() != 0) {
                 func_8007F288(45.0f);
-                M2C_FIELD(temp_s0, u8 *, 0) = 5;
+                M2C_FIELD(menuState, u8 *, 0) = 5;
                 return;
             }
             break;
         case 4:
-            func_80044ED0();
-            if (func_8007EFE4() != 0) {
-                M2C_FIELD(temp_s0, u16 *, 2) = 0U;
-                M2C_FIELD(temp_s0, u8 *, 0) = 6;
-                temp_s1 = func_80046218(M2C_FIELD(temp_s0, s8 *, 1));
-                D_800E1F6C = M2C_FIELD(temp_s0, s16 *, 0xFA) * (M2C_FIELD(&D_800CFB60, u8 *, temp_s1) - 2) * 8;
+            updateHallOfFameScreen();
+            if (updateFadeOutEffect() != 0) {
+                M2C_FIELD(menuState, u16 *, 2) = 0U;
+                M2C_FIELD(menuState, u8 *, 0) = 6;
+                pageIndex = getHallOfFamePage(M2C_FIELD(menuState, s8 *, 1));
+                D_800E1F6C = M2C_FIELD(menuState, s16 *, 0xFA) * (M2C_FIELD(&D_800CFB60, u8 *, pageIndex) - 2) * 8;
                 return;
             }
             break;
         case 6:
-            func_80044ED0();
-            if ((s32) M2C_FIELD(temp_s0, u16 *, 2) >= (s32) D_800E1F6C) {
+            updateHallOfFameScreen();
+            if ((s32) M2C_FIELD(menuState, u16 *, 2) >= (s32) D_800E1F6C) {
                 func_8007E9F8(90.0f);
-                M2C_FIELD(temp_s0, u8 *, 0) = 7;
+                M2C_FIELD(menuState, u8 *, 0) = 7;
                 return;
             }
             break;
         case 7:
-            func_80044ED0();
-            if (func_8007E750() != 0) {
+            updateHallOfFameScreen();
+            if (updateLogoFade() != 0) {
                 func_8007ECC8(90.0f);
-                M2C_FIELD(temp_s0, u8 *, 0) = 9;
+                M2C_FIELD(menuState, u8 *, 0) = 9;
                 return;
             }
             break;
         case 8:
-            func_80045190();
-            if (func_8007EA2C() != 0) {
-                M2C_FIELD(temp_s0, u8 *, 0) = 0;
+            updateHallOfFameMenu();
+            if (updateLogoFadeOut() != 0) {
+                M2C_FIELD(menuState, u8 *, 0) = 0;
                 return;
             }
             break;
         case 11:
-            func_80045190();
-            if (func_8007E750() != 0) {
+            updateHallOfFameMenu();
+            if (updateLogoFade() != 0) {
                 func_8007ECC8(90.0f);
-                M2C_FIELD(temp_s0, u8 *, 0) = 0xD;
+                M2C_FIELD(menuState, u8 *, 0) = 0xD;
                 return;
             }
             break;
         case 12:
-            func_800455BC();
-            if (func_8007EA2C() != 0) {
-                M2C_FIELD(temp_s0, u8 *, 0) = 0;
+            drawHallOfFameMenu();
+            if (updateLogoFadeOut() != 0) {
+                M2C_FIELD(menuState, u8 *, 0) = 0;
                 return;
             }
             break;
         default:
-            if (M2C_FIELD(temp_s0, s8 *, 1) >= 0x31) {
-                func_800455BC();
+            if (M2C_FIELD(menuState, s8 *, 1) >= 0x31) {
+                drawHallOfFameMenu();
                 return;
             }
-            if ((D_800CF83C == D_800CF838) && (func_8004619C(M2C_FIELD(temp_s0, s8 *, 1)) != 0)) {
-                func_80045190();
+            if ((D_800CF83C == gWonderViewerAssets) && (isHallOfFameInitialsCharacter(M2C_FIELD(menuState, s8 *, 1)) != 0)) {
+                updateHallOfFameMenu();
                 return;
             }
             func_80044748();

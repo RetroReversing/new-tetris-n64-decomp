@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 extern s32 D_800D0160;
-extern s16 D_800D0164;
+extern s16 displayListBatchState;
 extern u8 D_800D0168;
 extern u8 D_800D016C;
 extern u8 D_800D0170;
@@ -70,7 +70,7 @@ void func_8005AA9C(s32 **arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
         v = ((((arg6 - arg4) + 2) << 0xC) + 0xFFF) / arg14 - 9;
         if (w0 <= 0 || w1 <= 0 || arg5 < arg3 || arg6 < arg4) return;
         {
-            if (D_800D0164 != sw) {
+            if (displayListBatchState != sw) {
                 switch (sw) {
                 case 0:
                     D_800D0160 = 0x800;
@@ -121,12 +121,12 @@ void func_8005AA9C(s32 **arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
                 g15 = *arg0; *arg0 += 2;
                 g15[0] = 0xE7000000; g15[1] = 0;
             }
-            if (D_800D0168 != arg9 || D_800D016C != arg10 || D_800D0170 != arg11 || D_800D0174 != arg12 || D_800D0164 != sw) {
+            if (D_800D0168 != arg9 || D_800D016C != arg10 || D_800D0170 != arg11 || D_800D0174 != arg12 || displayListBatchState != sw) {
                 if (arg12 == 0xFF && arg9 == 0xFF && arg10 == 0xFF && arg11 == 0xFF) {
                     g16 = *arg0; *arg0 += 2;
                     g16[0] = 0xFCFFFFFF; g16[1] = 0xFFFCF279;
                 } else {
-                    if ((D_800D0168 == 0xFF && D_800D016C == 0xFF && D_800D0170 == 0xFF && D_800D0174 == 0xFF) || D_800D0164 != sw) {
+                    if ((D_800D0168 == 0xFF && D_800D016C == 0xFF && D_800D0170 == 0xFF && D_800D0174 == 0xFF) || displayListBatchState != sw) {
                         g17 = *arg0; *arg0 += 2;
                         g17[0] = 0xFC119623; g17[1] = 0xFF2FFFFF;
                     }
@@ -139,7 +139,7 @@ void func_8005AA9C(s32 **arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
                 D_800D0170 = arg11;
                 D_800D0174 = arg12;
             }
-            D_800D0164 = sw;
+            displayListBatchState = sw;
             switch (sw) {
             case 0:
                 g19 = *arg0; *arg0 += 2;

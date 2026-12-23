@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct {
     u8 unk_00[8];
@@ -18,36 +18,40 @@ typedef struct {
 
 void func_800795D8(s32, void *, u32, s32);
 
-void func_800796C8(s32 arg0, S_func_800796C8_arg1 *arg1, u32 arg2, s32 arg3) {
-    s32 var_s0;
-    s32 var_s1;
-    s32 var_s2;
-    S_func_800796C8_rec *src;
-    S_func_800796C8_rec *dst;
+/**
+ * Inserts a resource into the first free slot in a 20 entry table. If all slots are occupied, it
+ * shifts lower priority entries to make room for the new resource.
+ */
+void func_800796C8(s32 resourceType, S_func_800796C8_arg1 *resourceTable, u32 priority, s32 resourceId) {
+    s32 slotIndex;
+    s32 shiftIndex;
+    s32 byteIndex;
+    S_func_800796C8_rec *sourceEntry;
+    S_func_800796C8_rec *destinationEntry;
 
-    for (var_s0 = 0; var_s0 < 20; var_s0++) {
-        if (arg1->unk_1704[var_s0].unk_0A == 0 && arg1->unk_1704[var_s0].unk_0B == 0) {
-            func_800795D8(arg0, &arg1->unk_1704[var_s0], arg2, arg3);
+    for (slotIndex = 0; slotIndex < 20; slotIndex++) {
+        if (resourceTable->unk_1704[slotIndex].unk_0A == 0 && resourceTable->unk_1704[slotIndex].unk_0B == 0) {
+            func_800795D8(resourceType, &resourceTable->unk_1704[slotIndex], priority, resourceId);
             break;
         }
     }
-    if (var_s0 == 20) {
-        for (var_s0 = 0; var_s0 < 20; var_s0++) {
-            if (arg1->unk_1704[var_s0].unk_0C < arg2) {
-                for (var_s1 = 18; var_s1 >= var_s0; var_s1--) {
-                    src = &arg1->unk_1704[var_s1];
-                    dst = &arg1->unk_1704[var_s1 + 1];
-                    for (var_s2 = 0; var_s2 < 8; var_s2++) {
-                        dst->unk_00[var_s2] = src->unk_00[var_s2];
+    if (slotIndex == 20) {
+        for (slotIndex = 0; slotIndex < 20; slotIndex++) {
+            if (resourceTable->unk_1704[slotIndex].unk_0C < priority) {
+                for (shiftIndex = 18; shiftIndex >= slotIndex; shiftIndex--) {
+                    sourceEntry = &resourceTable->unk_1704[shiftIndex];
+                    destinationEntry = &resourceTable->unk_1704[shiftIndex + 1];
+                    for (byteIndex = 0; byteIndex < 8; byteIndex++) {
+                        destinationEntry->unk_00[byteIndex] = sourceEntry->unk_00[byteIndex];
                     }
-                    dst->unk_0A = src->unk_0A;
-                    dst->unk_0B = src->unk_0B;
-                    dst->unk_0C = src->unk_0C;
-                    dst->unk_10 = src->unk_10;
-                    dst->unk_14 = src->unk_14;
-                    dst->unk_16 = src->unk_16;
+                    destinationEntry->unk_0A = sourceEntry->unk_0A;
+                    destinationEntry->unk_0B = sourceEntry->unk_0B;
+                    destinationEntry->unk_0C = sourceEntry->unk_0C;
+                    destinationEntry->unk_10 = sourceEntry->unk_10;
+                    destinationEntry->unk_14 = sourceEntry->unk_14;
+                    destinationEntry->unk_16 = sourceEntry->unk_16;
                 }
-                func_800795D8(arg0, &arg1->unk_1704[var_s0], arg2, arg3);
+                func_800795D8(resourceType, &resourceTable->unk_1704[slotIndex], priority, resourceId);
                 return;
             }
         }

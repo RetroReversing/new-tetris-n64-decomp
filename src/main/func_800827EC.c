@@ -1,94 +1,98 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-s32 func_800827EC(u8 *arg0, s32 arg1, u8 *arg2, s32 *arg3, s32 arg4) {
-    register u8 *op;
-    register u8 *ip;
-    register u32 t;
-    register u8 *m_pos;
-    u8 *ip_end = arg0 + arg1;
+/**
+ * Expands an LZO-style compressed stream into the output buffer and reports its decoded size and
+ * whether the input ended exactly at the stream boundary.
+ */
+s32 func_800827EC(u8 *input, s32 inputSize, u8 *output, s32 *outputSize, s32 outputCapacity) {
+    register u8 *outputPos;
+    register u8 *inputPos;
+    register u32 matchLength;
+    register u8 *backReference;
+    u8 *inputEnd = input + inputSize;
 
-    *arg3 = 0;
-    op = arg2;
-    ip = arg0;
-    if (*ip > 17) {
-        t = *ip++ - 17;
-        if (t < 4) goto match_next;
-        do *op++ = *ip++; while (--t > 0);
+    *outputSize = 0;
+    outputPos = output;
+    inputPos = input;
+    if (*inputPos > 17) {
+        matchLength = *inputPos++ - 17;
+        if (matchLength < 4) goto match_next;
+        do *outputPos++ = *inputPos++; while (--matchLength > 0);
         goto first_literal_run;
     }
     while (1) {
-        t = *ip++;
-        if (t >= 16) goto match;
-        if (t == 0) {
-            while (*ip == 0) {
-                t += 255;
-                ip++;
+        matchLength = *inputPos++;
+        if (matchLength >= 16) goto match;
+        if (matchLength == 0) {
+            while (*inputPos == 0) {
+                matchLength += 255;
+                inputPos++;
             }
-            t += 15 + *ip++;
+            matchLength += 15 + *inputPos++;
         }
-        *op++ = *ip++; *op++ = *ip++; *op++ = *ip++;
-        do *op++ = *ip++; while (--t > 0);
+        *outputPos++ = *inputPos++; *outputPos++ = *inputPos++; *outputPos++ = *inputPos++;
+        do *outputPos++ = *inputPos++; while (--matchLength > 0);
 first_literal_run:
-        t = *ip++;
-        if (t >= 16) goto match;
-        m_pos = op - 0x801;
-        m_pos -= t >> 2;
-        m_pos -= *ip++ << 2;
-        *op++ = *m_pos++; *op++ = *m_pos++; *op++ = *m_pos;
+        matchLength = *inputPos++;
+        if (matchLength >= 16) goto match;
+        backReference = outputPos - 0x801;
+        backReference -= matchLength >> 2;
+        backReference -= *inputPos++ << 2;
+        *outputPos++ = *backReference++; *outputPos++ = *backReference++; *outputPos++ = *backReference;
         goto match_done;
         while (1) {
 match:
-            if (t >= 64) {
-                m_pos = op - 1;
-                m_pos -= (t >> 2) & 7;
-                m_pos -= *ip++ << 3;
-                t = (t >> 5) - 1;
-            } else if (t >= 32) {
-                t &= 31;
-                if (t == 0) {
-                    while (*ip == 0) {
-                        t += 255;
-                        ip++;
+            if (matchLength >= 64) {
+                backReference = outputPos - 1;
+                backReference -= (matchLength >> 2) & 7;
+                backReference -= *inputPos++ << 3;
+                matchLength = (matchLength >> 5) - 1;
+            } else if (matchLength >= 32) {
+                matchLength &= 31;
+                if (matchLength == 0) {
+                    while (*inputPos == 0) {
+                        matchLength += 255;
+                        inputPos++;
                     }
-                    t += 31 + *ip++;
+                    matchLength += 31 + *inputPos++;
                 }
-                m_pos = op - 1;
-                m_pos -= (ip[0] >> 2) + (ip[1] << 6);
-                ip += 2;
-            } else if (t >= 16) {
-                m_pos = op;
-                m_pos -= (t & 8) << 11;
-                t &= 7;
-                if (t == 0) {
-                    while (*ip == 0) {
-                        t += 255;
-                        ip++;
+                backReference = outputPos - 1;
+                backReference -= (inputPos[0] >> 2) + (inputPos[1] << 6);
+                inputPos += 2;
+            } else if (matchLength >= 16) {
+                backReference = outputPos;
+                backReference -= (matchLength & 8) << 11;
+                matchLength &= 7;
+                if (matchLength == 0) {
+                    while (*inputPos == 0) {
+                        matchLength += 255;
+                        inputPos++;
                     }
-                    t += 7 + *ip++;
+                    matchLength += 7 + *inputPos++;
                 }
-                m_pos -= (ip[0] >> 2) + (ip[1] << 6);
-                ip += 2;
-                if (m_pos == op) goto eof_found;
-                m_pos -= 0x4000;
+                backReference -= (inputPos[0] >> 2) + (inputPos[1] << 6);
+                inputPos += 2;
+                if (backReference == outputPos) goto eof_found;
+                backReference -= 0x4000;
             } else {
-                m_pos = op - 1;
-                m_pos -= t >> 2;
-                m_pos -= *ip++ << 2;
-                *op++ = *m_pos++; *op++ = *m_pos;
+                backReference = outputPos - 1;
+                backReference -= matchLength >> 2;
+                backReference -= *inputPos++ << 2;
+                *outputPos++ = *backReference++; *outputPos++ = *backReference;
                 goto match_done;
             }
-            *op++ = *m_pos++; *op++ = *m_pos++;
-            do *op++ = *m_pos++; while (--t > 0);
+            *outputPos++ = *backReference++; *outputPos++ = *backReference++;
+            do *outputPos++ = *backReference++; while (--matchLength > 0);
 match_done:
-            t = ip[-2] & 3;
-            if (t == 0) break;
+            matchLength = inputPos[-2] & 3;
+            if (matchLength == 0) break;
 match_next:
-            do *op++ = *ip++; while (--t > 0);
-            t = *ip++;
+            do *outputPos++ = *inputPos++; while (--matchLength > 0);
+            matchLength = *inputPos++;
         }
     }
 eof_found:
-    *arg3 = op - arg2;
-    return (ip == ip_end ? 0 : (ip < ip_end ? -8 : -4));
+    *outputSize = outputPos - output;
+    return (inputPos == inputEnd ? 0 : (inputPos < inputEnd ? -8 : -4));
 }
 

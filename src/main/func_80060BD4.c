@@ -1,31 +1,35 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-void func_80060A1C(void *arg0);
-s32 func_80060A28(void *arg0, s32 arg1);
+void clearControllerInputState(void *arg0);
+s32 advanceControllerRepeatState(void *arg0, s32 arg1);
 
+/**
+ * Updates the state for each of 32 controllers. Active controllers advance by the frame delta and set
+ * their result bit when the update succeeds; inactive controllers have their state cleared.
+ */
 void func_80060BD4(void *arg0, s32 arg1, s32 arg2) {
-    register u8 *var_s0;
-    register s32 var_s1;
-    register u32 var_s2;
+    register u8 *controllerState;
+    register s32 controllerMask;
+    register u32 controllerIndex;
 
-    var_s0 = (u8 *)arg0;
+    controllerState = (u8 *)arg0;
     *(s32 *)((s8 *)arg0 + 0x84) = 0;
-    var_s2 = 0;
-    var_s1 = 1;
+    controllerIndex = 0;
+    controllerMask = 1;
     arg1 &= *(s32 *)((s8 *)arg0 + 0x80);
-    if (var_s2 < 0x20U) {
+    if (controllerIndex < 0x20U) {
         do {
-            if (arg1 & var_s1) {
-                if (func_80060A28(var_s0, arg2) != 0) {
-                    *(s32 *)((s8 *)arg0 + 0x84) |= var_s1;
+            if (arg1 & controllerMask) {
+                if (advanceControllerRepeatState(controllerState, arg2) != 0) {
+                    *(s32 *)((s8 *)arg0 + 0x84) |= controllerMask;
                 }
             } else {
-                func_80060A1C(var_s0);
+                clearControllerInputState(controllerState);
             }
-            var_s2 += 1;
-            var_s0 += 4;
-            var_s1 *= 2;
-        } while (var_s2 < 0x20U);
+            controllerIndex += 1;
+            controllerState += 4;
+            controllerMask *= 2;
+        } while (controllerIndex < 0x20U);
     }
 }
 

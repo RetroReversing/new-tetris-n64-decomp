@@ -1,56 +1,60 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-extern s32 func_800A3AF0(void);
-extern u8 *D_800E20C0;
+extern s32 getGameUpdateDelta(void);
+extern u8 *gDisplayListHead;
 extern f32 D_801201F8;
 extern f32 D_801201FC;
 
+/**
+ * Writes the display-list commands for a translucent fade-out, then decreases its progress using the
+ * frame delta. Returns 1 when the fade reaches zero and 0 while it is still advancing.
+ */
 s32 func_8007EFE4(void) {
-    s32 *sp44;
-    s32 *sp40;
-    s32 *sp3C;
-    s32 *sp38;
-    s32 *sp34;
-    s32 *sp30;
-    s32 *sp2C;
-    s32 *sp28;
-    register s32 var_s0;
+    s32 *pipeSyncCommand;
+    s32 *renderModeCommand;
+    s32 *combineModeCommand;
+    s32 *blendColorCommand;
+    s32 *combineColorCommand;
+    s32 *primitiveColorCommand;
+    s32 *fillRectangleCommand;
+    s32 *endSyncCommand;
+    register s32 frameDelta;
 
     if ((f64)D_801201FC >= 0.0) {
-        sp44 = (s32 *)D_800E20C0;
-        D_800E20C0 += 8;
-        sp44[0] = 0xE7000000;
-        sp44[1] = 0;
-        sp40 = (s32 *)D_800E20C0;
-        D_800E20C0 += 8;
-        sp40[0] = 0xE3000A01;
-        sp40[1] = 0;
-        sp3C = (s32 *)D_800E20C0;
-        D_800E20C0 += 8;
-        sp3C[0] = 0xD9C0F9FA;
-        sp3C[1] = 0;
-        sp38 = (s32 *)D_800E20C0;
-        D_800E20C0 += 8;
-        sp38[0] = 0xE200001C;
-        sp38[1] = 0x504240;
-        sp34 = (s32 *)D_800E20C0;
-        D_800E20C0 += 8;
-        sp34[0] = 0xFCFFFFFF;
-        sp34[1] = 0xFFFDF6FB;
-        sp30 = (s32 *)D_800E20C0;
-        D_800E20C0 += 8;
-        sp30[0] = 0xFA000000;
-        sp30[1] = (u8)(D_801201FC * 255.0f) | -256;
-        sp2C = (s32 *)D_800E20C0;
-        D_800E20C0 += 8;
-        sp2C[0] = 0xF66404B0;
-        sp2C[1] = 0;
-        sp28 = (s32 *)D_800E20C0;
-        D_800E20C0 += 8;
-        sp28[0] = 0xE7000000;
-        sp28[1] = 0;
-        var_s0 = func_800A3AF0();
-        D_801201FC -= D_801201F8 * var_s0;
+        pipeSyncCommand = (s32 *)gDisplayListHead;
+        gDisplayListHead += 8;
+        pipeSyncCommand[0] = 0xE7000000;
+        pipeSyncCommand[1] = 0;
+        renderModeCommand = (s32 *)gDisplayListHead;
+        gDisplayListHead += 8;
+        renderModeCommand[0] = 0xE3000A01;
+        renderModeCommand[1] = 0;
+        combineModeCommand = (s32 *)gDisplayListHead;
+        gDisplayListHead += 8;
+        combineModeCommand[0] = 0xD9C0F9FA;
+        combineModeCommand[1] = 0;
+        blendColorCommand = (s32 *)gDisplayListHead;
+        gDisplayListHead += 8;
+        blendColorCommand[0] = 0xE200001C;
+        blendColorCommand[1] = 0x504240;
+        combineColorCommand = (s32 *)gDisplayListHead;
+        gDisplayListHead += 8;
+        combineColorCommand[0] = 0xFCFFFFFF;
+        combineColorCommand[1] = 0xFFFDF6FB;
+        primitiveColorCommand = (s32 *)gDisplayListHead;
+        gDisplayListHead += 8;
+        primitiveColorCommand[0] = 0xFA000000;
+        primitiveColorCommand[1] = (u8)(D_801201FC * 255.0f) | -256;
+        fillRectangleCommand = (s32 *)gDisplayListHead;
+        gDisplayListHead += 8;
+        fillRectangleCommand[0] = 0xF66404B0;
+        fillRectangleCommand[1] = 0;
+        endSyncCommand = (s32 *)gDisplayListHead;
+        gDisplayListHead += 8;
+        endSyncCommand[0] = 0xE7000000;
+        endSyncCommand[1] = 0;
+        frameDelta = getGameUpdateDelta();
+        D_801201FC -= D_801201F8 * frameDelta;
         if ((f64)D_801201FC <= 0.0) {
             return 1;
         }

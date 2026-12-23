@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-/* adapted from similar verified C in func_800AC1A8 (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in sendSynchronousRequest (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -26,24 +26,28 @@ typedef struct {
 s32 osCreateMesgQueue(s32 *, s32 *, s32); /* extern */
 s32 osRecvMesg(s32 *, s32 *, s32);      /* extern */
 s32 osSendMesg(s32 *, s32 *, s32);      /* extern */
-extern s32 D_8012CA10;
+extern s32 gEepromRequestQueue;
 
-s32 func_800AC22C(s32 arg0, s32 arg1, s32 arg2) {
-    char sp30[0x18];
-    s32 sp2C;
-    LocalStruct sp24;
-    s32 sp1C;
-    s32 sp20;
-    s32 sp18;
+/**
+ * Queues an EEPROM write request and waits for the worker to signal completion. Returns the requested
+ * byte count after the synchronous write finishes.
+ */
+s32 func_800AC22C(s32 buffer, s32 eepromAddress, s32 byteCount) {
+    char completionQueue[0x18];
+    s32 completionMessage;
+    LocalStruct request;
+    s32 requestByteCount;
+    s32 requestAddress;
+    s32 requestBuffer;
 
-    osCreateMesgQueue(sp30, &sp2C, 1);
-    sp18 = arg0;
-    sp20 = arg1;
-    sp1C = arg2;
-    sp24.flag = 2;
-    sp24.ptr = sp30;
-    osSendMesg(&D_8012CA10, &sp18, 1);
-    osRecvMesg(sp30, &sp18, 1);
-    return sp1C;
+    osCreateMesgQueue(completionQueue, &completionMessage, 1);
+    requestBuffer = buffer;
+    requestAddress = eepromAddress;
+    requestByteCount = byteCount;
+    request.flag = 2;
+    request.ptr = completionQueue;
+    osSendMesg(&gEepromRequestQueue, &requestBuffer, 1);
+    osRecvMesg(completionQueue, &requestBuffer, 1);
+    return requestByteCount;
 }
 

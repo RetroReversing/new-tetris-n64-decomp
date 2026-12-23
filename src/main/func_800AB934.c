@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,22 +18,26 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8007E328();                 /* extern */
+M2C_UNK releaseHeapBlock();                 /* extern */
 s32 func_800AA3DC(s32);                        /* extern */
-M2C_UNK func_800AA3F4(s32);                         /* extern */
+M2C_UNK releaseOverlayResourceReference(s32);                         /* extern */
 
-void func_800AB934(void *arg0) {
-    s32 temp_a1;
+/**
+ * Releases the overlay resource's backing allocation when its index is invalid. For a valid index, it
+ * checks the resource state, frees the allocation when required, and updates the reference.
+ */
+void func_800AB934(void *overlayResource) {
+    s32 resourceIndex;
 
-    temp_a1 = M2C_FIELD(arg0, s32 *, 0);
-    if (temp_a1 == -1) {
-        func_8007E328(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x28), M2C_UNK **, 0x1C), M2C_UNK **, 0x10), temp_a1);
-        func_8007E328(arg0);
+    resourceIndex = M2C_FIELD(overlayResource, s32 *, 0);
+    if (resourceIndex == -1) {
+        releaseHeapBlock(M2C_FIELD(M2C_FIELD(M2C_FIELD(overlayResource, M2C_UNK **, 0x28), M2C_UNK **, 0x1C), M2C_UNK **, 0x10), resourceIndex);
+        releaseHeapBlock(overlayResource);
         return;
     }
-    if (func_800AA3DC(temp_a1) == 1) {
-        func_8007E328(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x28), M2C_UNK **, 0x1C), M2C_UNK **, 0x10));
+    if (func_800AA3DC(resourceIndex) == 1) {
+        releaseHeapBlock(M2C_FIELD(M2C_FIELD(M2C_FIELD(overlayResource, M2C_UNK **, 0x28), M2C_UNK **, 0x1C), M2C_UNK **, 0x10));
     }
-    func_800AA3F4(M2C_FIELD(arg0, s32 *, 0));
+    releaseOverlayResourceReference(M2C_FIELD(overlayResource, s32 *, 0));
 }
 

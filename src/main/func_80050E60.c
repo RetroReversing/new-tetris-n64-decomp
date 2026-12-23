@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul */
 #ifndef M2C_DEFINES
@@ -19,10 +19,10 @@ extern f32 m2c_fbits;
 #endif
 
 void func_8004A5A0(s32, s32, s32);
-s32 func_80050CA8(void *, u8);
-u32 func_80050D08(void *);
-u32 func_80050DB4(void *);
-u32 func_8005282C(void *);
+s32 findPlayerRecordIndex(void *, u8);
+u32 getHighestPlayerRecordFlags(void *);
+u32 findLowestUnassignedPlayerScore(void *);
+u32 getRecordFlags(void *);
 extern u8 *D_8011EB2C[];
 
 typedef struct {
@@ -32,6 +32,7 @@ typedef struct {
     u8 mE4EC;
 } Rec_func_80050E60_arg0;
 
+/** Checks whether a player's record qualifies under the selected game record rules. */
 s32 func_80050E60(void *arg0, u8 arg1) {
     register u8 temp_s0;
     register u32 temp_s1;
@@ -39,8 +40,7 @@ s32 func_80050E60(void *arg0, u8 arg1) {
     register u32 temp_s3;
     register u32 temp_s4;
                          
-
-    temp_s0 = func_80050CA8(arg0, arg1);
+    temp_s0 = findPlayerRecordIndex(arg0, arg1);
     if ((temp_s0 + 1) == (((Rec_func_80050E60_arg0 *) arg0)->m5)) {
         return 1;
     }
@@ -51,16 +51,15 @@ s32 func_80050E60(void *arg0, u8 arg1) {
     case 0:
         return 1;
     case 1:
-        temp_s1 = func_80050D08(arg0);
-        return (func_8005282C(D_8011EB2C[arg1] + 0x681C) == temp_s1) & 0xFF;
+        temp_s1 = getHighestPlayerRecordFlags(arg0);
+        return (getRecordFlags(D_8011EB2C[arg1] + 0x681C) == temp_s1) & 0xFF;
     case 2:
-        temp_s2 = func_80050DB4(arg0);
-        temp_s3 = func_80050D08(arg0);
-        temp_s4 = func_8005282C(D_8011EB2C[arg1] + 0x681C);
+        temp_s2 = findLowestUnassignedPlayerScore(arg0);
+        temp_s3 = getHighestPlayerRecordFlags(arg0);
+        temp_s4 = getRecordFlags(D_8011EB2C[arg1] + 0x681C);
         return ((temp_s4 >= M2C_FIELD(D_8011EB2C[arg1], u32 *, 0x6834) || temp_s4 >= temp_s3) && M2C_FIELD(D_8011EB2C[arg1], s32 *, 0x6818) == temp_s2) & 0xFF;
     default:
         func_8004A5A0("invalid GameType", "game.c", 0x124);
         return 0;
     }
 }
-

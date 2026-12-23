@@ -1,76 +1,80 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-s32 func_800412E0(u8 *);
-s32 func_800413C0(u8, u8, u8, s32);
+s32 countValidBoardRows(u8 *);
+s32 placePieceOnBoard(u8, u8, u8, s32);
 s32 func_800416CC(u8, u8, u8);
-s32 func_80041810(u8, s8, u8);
-s32 func_80041B48(s8, s8, s32 *, u8 *, s32 *);
-s32 func_8003DDA8(u8 arg0, s8 arg1, u8 arg2)
+s32 hasValidPiecePlacementAt(u8, s8, u8);
+s32 validatePiecePlacement(s8, s8, s32 *, u8 *, s32 *);
+/**
+ * Tests candidate rows near the requested row and scans nearby columns for a valid piece placement. It
+ * temporarily marks and then clears the piece while checking for a matching four cell result.
+ */
+s32 func_8003DDA8(u8 column, s8 row, u8 pieceType)
 {
-  register s8 var_s0;
-  register s8 var_s1;
-  register char var_s2;
-  register s8 var_s3;
-  u8 sp33;
-  u8 sp32;
-  u8 sp31;
-  func_800412E0(&sp33);
-  var_s2 = 0;
-  var_s3 = arg1 - 1;
-  if (var_s3 < (arg1 + 4))
+  register s8 searchColumn;
+  register s8 searchRow;
+  register char foundPlacement;
+  register s8 candidateRow;
+  u8 boardState;
+  u8 matchedCellCount;
+  u8 placementFlags;
+  countValidBoardRows(&boardState);
+  foundPlacement = 0;
+  candidateRow = row - 1;
+  if (candidateRow < (row + 4))
   {
     loop_1:
-    if ((func_80041810(arg0, var_s3, arg2) != 0) && (func_800416CC(arg0, var_s3, arg2) != 0))
+    if ((hasValidPiecePlacementAt(column, candidateRow, pieceType) != 0) && (func_800416CC(column, candidateRow, pieceType) != 0))
     {
-      func_800413C0(arg0, var_s3, arg2, 8);
-      if ((var_s3 - 3) > 0)
+      placePieceOnBoard(column, candidateRow, pieceType, 8);
+      if ((candidateRow - 3) > 0)
       {
-        var_s1 = var_s3 - 3;
+        searchRow = candidateRow - 3;
       }
       else
       {
-        var_s1 = 0;
+        searchRow = 0;
       }
-      if (var_s3 >= var_s1)
+      if (candidateRow >= searchRow)
       {
         loop_7:
-        if ((arg0 - 3) > 0)
+        if ((column - 3) > 0)
         {
-          var_s0 = arg0 - 3;
+          searchColumn = column - 3;
         }
         else
         {
-          var_s0 = 0;
+          searchColumn = 0;
         }
 
-        if (((s32) arg0) >= var_s0)
+        if (((s32) column) >= searchColumn)
         {
           loop_11:
-          if ((func_80041B48(var_s0, var_s1, (s32 *) (&sp33), &sp32, (s32 *) (&sp31)) != 0) && (sp32 == 4))
+          if ((validatePiecePlacement(searchColumn, searchRow, (s32 *) (&boardState), &matchedCellCount, (s32 *) (&placementFlags)) != 0) && (matchedCellCount == 4))
           {
-            var_s2 = 1;
+            foundPlacement = 1;
           }
           else
           {
-            var_s0 += 1;
-            if (((s32) arg0) >= var_s0)
+            searchColumn += 1;
+            if (((s32) column) >= searchColumn)
             {
               goto loop_11;
             }
           }
 
         }
-        if (var_s2 == 0)
+        if (foundPlacement == 0)
         {
-          var_s1 += 1;
-          if (var_s3 >= var_s1)
+          searchRow += 1;
+          if (candidateRow >= searchRow)
           {
             goto loop_7;
           }
         }
       }
-      func_800413C0(arg0, var_s3, arg2, 7);
-      if (var_s2 == 0)
+      placePieceOnBoard(column, candidateRow, pieceType, 7);
+      if (foundPlacement == 0)
       {
         goto block_18;
       }
@@ -79,15 +83,15 @@ s32 func_8003DDA8(u8 arg0, s8 arg1, u8 arg2)
     {
       u8 sp30;
       block_18:
-      var_s3 += 1;
+      candidateRow += 1;
 
-      if (var_s3 < (arg1 + 4))
+      if (candidateRow < (row + 4))
       {
         goto loop_1;
       }
     }
 
   }
-  return var_s2 & 0xFF;
+  return foundPlacement & 0xFF;
 }
 

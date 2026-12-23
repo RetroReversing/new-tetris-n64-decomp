@@ -18,28 +18,32 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8004A34C();                            /* extern */
-s32 func_8007E328(s32);                         /* extern */
-s32 func_8008FF78(s32 *);                   /* extern */
-s32 func_8009098C(s32 *);                   /* extern */
+s32 waitForAssetTransfers();                            /* extern */
+s32 releaseHeapBlock(s32);                         /* extern */
+s32 freeModelResources(s32 *);                   /* extern */
+s32 releaseSceneObjectAssets(s32 *);                   /* extern */
 extern s32 D_800D3CF8;
-extern s32 D_8012901C;
-extern s32 D_801290D0;
+extern s32 wonderViewerMenuHeapBlock;
+extern s32 gWonderViewerMenuText;
 
+/**
+ * Waits for pending asset transfers, delays for three frames, then releases the Wonder Viewer menu
+ * heap, model resources, and scene assets. Finally clears the menu asset state.
+ */
 void func_80090A44(void) {
-    s32 sp1C;
+    s32 waitFrameCount;
     s32 temp_t7;
 
-    func_8004A34C();
-    sp1C = 0;
+    waitForAssetTransfers();
+    waitFrameCount = 0;
     loop_0: {
-        sp1C += 1;
-    } if (sp1C < 3) { goto loop_0; }
-    if (D_8012901C != 0) {
-        func_8007E328(D_8012901C);
-        D_8012901C = 0;
+        waitFrameCount += 1;
+    } if (waitFrameCount < 3) { goto loop_0; }
+    if (wonderViewerMenuHeapBlock != 0) {
+        releaseHeapBlock(wonderViewerMenuHeapBlock);
+        wonderViewerMenuHeapBlock = 0;
     }
-    func_8008FF78(&D_801290D0);
-    func_8009098C(&D_801290D0);
+    freeModelResources(&gWonderViewerMenuText);
+    releaseSceneObjectAssets(&gWonderViewerMenuText);
     D_800D3CF8 = 0;
 }

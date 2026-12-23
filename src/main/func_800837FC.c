@@ -1,31 +1,35 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 extern s32 strlen(s32);
-extern s32 func_8008369C(u8, s32, s32, s32, s32, s32, s32);
+extern s32 drawGlyphBitmap(u8, s32, s32, s32, s32, s32, s32);
 
-s32 func_800837FC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, u8 arg5, u8 arg6) {
-    u8 sp2F;
-    u8 sp2E;
-    u8 sp2D;
-    u8 sp2C;
+/**
+ * Draws text one glyph at a time, advancing across each line and moving down when it encounters a
+ * newline. Returns the final text position packed into one integer.
+ */
+s32 func_800837FC(s32 text, s32 startX, s32 startY, s32 glyphHeight, u8 red, u8 green, u8 blue) {
+    u8 character;
+    u8 characterIndex;
+    u8 column;
+    u8 lineStartX;
 
-    sp2E = 0;
-    sp2D = 0;
-    sp2C = (u8) arg1;
-    if ((s32) sp2E < strlen(arg0)) {
+    characterIndex = 0;
+    column = 0;
+    lineStartX = (u8) startX;
+    if ((s32) characterIndex < strlen(text)) {
         do {
-            sp2F = *(u8 *)(sp2E + arg0);
-            if (sp2F == 0xA) {
-                sp2D = 0xFF;
-                arg2 += 9;
-                arg1 = (s32) sp2C;
+            character = *(u8 *)(characterIndex + text);
+            if (character == 0xA) {
+                column = 0xFF;
+                startY += 9;
+                startX = (s32) lineStartX;
             } else {
-                arg1 = sp2C + (sp2D * 8);
-                func_8008369C(sp2F, arg1, arg2, arg3, (s32) arg4, (s32) arg5, (s32) arg6);
+                startX = lineStartX + (column * 8);
+                drawGlyphBitmap(character, startX, startY, glyphHeight, (s32) red, (s32) green, (s32) blue);
             }
-            (sp2E += 1, sp2D += 1);
-        } while ((s32) sp2E < strlen(arg0));
+            (characterIndex += 1, column += 1);
+        } while ((s32) characterIndex < strlen(text));
     }
-    return (arg1 << 0x10) | arg2;
+    return (startX << 0x10) | startY;
 }
 

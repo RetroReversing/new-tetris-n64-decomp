@@ -18,13 +18,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800875EC(u16, void *); /* matched callee */
-M2C_UNK func_8007C5CC(void *);                      /* extern */
+void setWonderBackdropFrame(u16, void *); /* matched callee */
+M2C_UNK updateWonderBackdropDisplay(void *);                      /* extern */
 extern void *D_8011FCF0;
-extern M2C_UNK D_80120A70;
+extern M2C_UNK gWonderBackdropState;
 
-void func_800A08EC(void *arg0) {
-    func_800875EC(M2C_FIELD(arg0, u8 *, 0x3B0) * 0x924, &D_80120A70);
-    M2C_FIELD(D_8011FCF0, s32 *, 0x18E4) = (s32) (M2C_FIELD(arg0, u8 *, 0x3B0) * 0x924);
-    func_8007C5CC(D_8011FCF0);
+/**
+ * Updates the wonder backdrop frame from the current scene state, stores the resulting frame in the
+ * backdrop display state, and refreshes the display.
+ */
+void func_800A08EC(void *wonderSceneState) {
+    setWonderBackdropFrame(M2C_FIELD(wonderSceneState, u8 *, 0x3B0) * 0x924, &gWonderBackdropState);
+    M2C_FIELD(D_8011FCF0, s32 *, 0x18E4) = (s32) (M2C_FIELD(wonderSceneState, u8 *, 0x3B0) * 0x924);
+    updateWonderBackdropDisplay(D_8011FCF0);
 }

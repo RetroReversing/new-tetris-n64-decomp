@@ -18,20 +18,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005282C(void *);                          /* extern */
-M2C_UNK func_8005283C(void *, s32);                 /* extern */
+s32 getRecordFlags(void *);
+M2C_UNK func_8005283C(void *, s32);
 
 typedef struct {
     char pad0[0xC];
-    s32 mC;
-    s32 m10;
-} Rec_func_800527AC_arg0;
+    s32 animationPending;
+    s32 frameCount;
+} RecordAnimationState;
 
-void func_800527AC(void *arg0) {
-    if ((((Rec_func_800527AC_arg0 *) arg0)->mC) != 0) {
-        do { func_8005283C(arg0, func_8005282C(arg0) + ((((Rec_func_800527AC_arg0 *) arg0)->mC) * (((Rec_func_800527AC_arg0 *) arg0)->m10))); } while (0);
-        (((Rec_func_800527AC_arg0 *) arg0)->m10) = 1;
-        (((Rec_func_800527AC_arg0 *) arg0)->mC) = 0;
+void func_800527AC(void *record) {
+    if (((RecordAnimationState *)record)->animationPending != 0) {
+        do { func_8005283C(record, getRecordFlags(record) + (((RecordAnimationState *)record)->animationPending * ((RecordAnimationState *)record)->frameCount)); } while (0);
+        ((RecordAnimationState *)record)->frameCount = 1;
+        ((RecordAnimationState *)record)->animationPending = 0;
     }
 }
-

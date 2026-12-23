@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800B3BFC();         /* extern */
+M2C_UNK debugPrint();         /* extern */
 extern M2C_UNK D_800DF0A8;
 extern M2C_UNK D_800DF0C0;
 
@@ -28,25 +28,29 @@ typedef struct {
     s32 m8;
 } Rec_func_80084490_arg2;
 
-void func_80084490(s32 arg0, s32 arg1, u8 *arg2) {
-    s32 sp1C;
+/**
+ * Prints an audio debug value followed by the names of all matching enabled flags. The flag table ends
+ * at the first entry with a zero mask.
+ */
+void func_80084490(s32 enabledFlags, s32 debugValue, u8 *flagNames) {
+    s32 isFirstMatch;
 
-    sp1C = 1;
-    func_800B3BFC(&D_800DF0A8, arg1, arg0);
-    func_800B3BFC("<");
-    if ((((Rec_func_80084490_arg2 *) arg2)->m0) != 0) {
+    isFirstMatch = 1;
+    debugPrint(&D_800DF0A8, debugValue, enabledFlags);
+    debugPrint("<");
+    if ((((Rec_func_80084490_arg2 *) flagNames)->m0) != 0) {
         do {
-            if (((((Rec_func_80084490_arg2 *) arg2)->m0) & arg0) == (((Rec_func_80084490_arg2 *) arg2)->m4)) {
-                if (sp1C != 0) {
-                    sp1C = 0;
+            if (((((Rec_func_80084490_arg2 *) flagNames)->m0) & enabledFlags) == (((Rec_func_80084490_arg2 *) flagNames)->m4)) {
+                if (isFirstMatch != 0) {
+                    isFirstMatch = 0;
                 } else {
-                    func_800B3BFC(",");
+                    debugPrint(",");
                 }
-                func_800B3BFC("%s", (((Rec_func_80084490_arg2 *) arg2)->m8));
+                debugPrint("%s", (((Rec_func_80084490_arg2 *) flagNames)->m8));
             }
-            arg2 += 0xC;
-        } while ((((Rec_func_80084490_arg2 *) arg2)->m0) != 0);
+            flagNames += 0xC;
+        } while ((((Rec_func_80084490_arg2 *) flagNames)->m0) != 0);
     }
-    func_800B3BFC(&D_800DF0C0);
+    debugPrint(&D_800DF0C0);
 }
 

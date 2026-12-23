@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80061134(M2C_UNK, M2C_UNK);
-M2C_UNK func_800B6B30();
+M2C_UNK clearWonderImageBuffers(M2C_UNK, M2C_UNK);
+M2C_UNK initializeN64Hardware();
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK);
 M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, s32, void *, s32);
 M2C_UNK osSetEventMesg(M2C_UNK, M2C_UNK *, M2C_UNK);
@@ -27,14 +27,18 @@ extern M2C_UNK D_80103370;
 extern M2C_UNK D_801076D0;
 extern M2C_UNK D_80110458;
 extern M2C_UNK D_80110558;
-extern M2C_UNK func_80049D78;
+extern M2C_UNK initializeGameThreads;
 
-void main(s32 arg0) {
-    func_800B6B30();
+/**
+ * Initializes the N64 hardware, creates the main message queue, clears the Wonder image buffers, and
+ * starts the game thread. This is the program's startup entry point.
+ */
+void main(s32 threadArgument) {
+    initializeN64Hardware();
     osCreateMesgQueue(&D_80110558, &D_80110458, 0x40);
     osSetEventMesg(0xE, &D_80110558, 0x309);
-    func_80061134(0x190, 0x12C);
-    osCreateThread(&D_80103370, 1, &func_80049D78, arg0, (u8 *)&D_801076D0 + 0x2000, 0xA);
+    clearWonderImageBuffers(0x190, 0x12C);
+    osCreateThread(&D_80103370, 1, &initializeGameThreads, threadArgument, (u8 *)&D_801076D0 + 0x2000, 0xA);
     osStartThread(&D_80103370);
 }
 

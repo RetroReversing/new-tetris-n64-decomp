@@ -1,27 +1,31 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-s32 func_80075FAC(void *);
+s32 updateGridMotionTargets(void *);
 
-void func_800761D0(u8 *arg0, s32 arg1) {
-    s32 j;
-    s32 i;
-    s32 counter;
+/**
+ * Advances the grid's horizontal and vertical motion values for the requested number of frames. When
+ * its motion timer expires, it refreshes the target values and resets the timer.
+ */
+void func_800761D0(u8 *grid, s32 frameCount) {
+    s32 column;
+    s32 row;
+    s32 framesRemaining;
 
-    counter = arg1;
-    if (arg1 > 0) {
+    framesRemaining = frameCount;
+    if (frameCount > 0) {
         do {
-            for (i = 0; i < 0x18; i++) {
-                for (j = 0; j < 0x10; j++) {
-                    *(s32 *)((char *)arg0 + (i << 6) + (j << 2)) += *(s32 *)((char *)arg0 + (i << 6) + (j << 2) + 0xC00);
-                    *(s32 *)((char *)arg0 + (i << 6) + (j << 2) + 0x600) += *(s32 *)((char *)arg0 + (i << 6) + (j << 2) + 0x1200);
+            for (row = 0; row < 0x18; row++) {
+                for (column = 0; column < 0x10; column++) {
+                    *(s32 *)((char *)grid + (row << 6) + (column << 2)) += *(s32 *)((char *)grid + (row << 6) + (column << 2) + 0xC00);
+                    *(s32 *)((char *)grid + (row << 6) + (column << 2) + 0x600) += *(s32 *)((char *)grid + (row << 6) + (column << 2) + 0x1200);
                 }
             }
-            *(u8 *)(arg0 + 0x1800) -= 1;
-            if (*(u8 *)(arg0 + 0x1800) == 0) {
-                func_80075FAC(arg0);
-                *(s8 *)(arg0 + 0x1800) = 0x20;
+            *(u8 *)(grid + 0x1800) -= 1;
+            if (*(u8 *)(grid + 0x1800) == 0) {
+                updateGridMotionTargets(grid);
+                *(s8 *)(grid + 0x1800) = 0x20;
             }
-        } while (--counter > 0);
+        } while (--framesRemaining > 0);
     }
 }
 

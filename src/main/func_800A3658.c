@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800A35EC(s32, s32, s32);               /* extern */
+M2C_UNK chooseRandomPieceVariant(s32, s32, s32);               /* extern */
 
 void func_800A3658(s32 arg0) {
     s32 temp_a1;
 
     temp_a1 = arg0 / 2;
-    func_800A35EC(-temp_a1, temp_a1, arg0);
+    chooseRandomPieceVariant(-temp_a1, temp_a1, arg0);
 }
 

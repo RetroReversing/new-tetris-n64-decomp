@@ -18,17 +18,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004A34C();                            /* extern */
-M2C_UNK func_800905E8(M2C_UNK);                     /* extern */
+M2C_UNK waitForAssetTransfers();                            /* extern */
+M2C_UNK initializeVersusMenu(M2C_UNK);                     /* extern */
 M2C_UNK func_800AD120(s32);                         /* extern */
-extern s8 D_800CFEE8;
+extern s8 wonderSceneReady;
 extern s8 D_800D3CF0;
 extern s32 D_8011FEA8;
 
 void func_8007D214(void) {
-    func_8004A34C();
+    waitForAssetTransfers();
     func_800AD120(D_8011FEA8);
     D_800D3CF0 = 0;
-    func_800905E8(0);
-    D_800CFEE8 = 4;
+    initializeVersusMenu(0);
+    wonderSceneReady = 4;
 }

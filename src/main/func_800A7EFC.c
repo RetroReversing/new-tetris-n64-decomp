@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 typedef struct {
     s32 w0;
@@ -167,8 +167,8 @@ extern RState D_801293F0;
 extern RState D_80129390;
 extern RGfxLight D_800D6208;
 
-RPacket *func_800A4B98(RPacket *, void *);
-void func_800AFF34(RVec *, RVec *, RVec *);
+RPacket *appendTextureDisplayListCommands(RPacket *, void *);
+void crossProduct3f(RVec *, RVec *, RVec *);
 void guLookAtReflect(RMtx *, RLookAt *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 void guMtxF2L(RMtxF *, RMtx *);
 void guNormalize(f32 *, f32 *, f32 *);
@@ -180,7 +180,7 @@ s32 osVirtualToPhysical(void *);
 
 #define PKT0(a, b) { RPacket *p = gfx++; p->w0 = (a); p->w1 = (b); }
 
-RPacket *func_800A7374(RPacket *arg0) {
+RPacket *buildRenderModeCommands(RPacket *arg0) {
 
     D_801293F0.geomSet = 0x220405;
     D_801293F0.geomClear = 0xD0000;
@@ -538,7 +538,7 @@ RPacket *func_800A7EFC(RPacket *gfx, RInstance *inst) {
     for (D_80129580 = D_80129588; D_80129580 < 8; D_80129580++) {
         D_801293F0.lights[D_80129580] = NULL;
     }
-    gfx = func_800A7374(gfx);
+    gfx = buildRenderModeCommands(gfx);
     D_80129580 = D_801293F0.scene->numCmds;
     for (D_801295DC = D_801293F0.scene->cmds; D_80129580 != 0; D_80129580--, D_801295DC++) {
         cmd = *D_801295DC >> 8;
@@ -559,7 +559,7 @@ RPacket *func_800A7EFC(RPacket *gfx, RInstance *inst) {
                 PKT(0xD7000000, 0)
             } else {
                 D_801293F0.texture = D_801293F0.scene->textures[idx];
-                gfx = func_800A4B98(gfx, D_801293F0.texture);
+                gfx = appendTextureDisplayListCommands(gfx, D_801293F0.texture);
             }
             break;
         case 2:
@@ -587,9 +587,9 @@ RPacket *func_800A7EFC(RPacket *gfx, RInstance *inst) {
                     up.x = world->m[1][0];
                     up.y = world->m[1][1];
                     up.z = world->m[1][2];
-                    func_800AFF34(&right, &up, &fwd);
+                    crossProduct3f(&right, &up, &fwd);
                     guNormalize(&right.x, &right.y, &right.z);
-                    func_800AFF34(&fwd, &right, &up);
+                    crossProduct3f(&fwd, &right, &up);
                     D_801295D8->m[0][0] = joint->scale.x * right.x;
                     D_801295D8->m[0][1] = joint->scale.x * right.y;
                     D_801295D8->m[0][2] = joint->scale.x * right.z;

@@ -18,21 +18,25 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8007AEB0(void *);                      /* extern */
+s32 releaseAllocationBlock(void *);                      /* extern */
 
-void *func_80078534(void *arg0, u8 arg1) {
-    void *sp1C;
+/**
+ * Walks a circular allocation list and releases entries whose backing block carries the requested tag.
+ * Returns the list pointer reached when traversal completes.
+ */
+void *func_80078534(void *allocationList, u8 tag) {
+    void *currentAllocation;
 
-    sp1C = arg0;
+    currentAllocation = allocationList;
     do {
-        if ((((*(s32 **)((s8 *)sp1C + 0xC))) != NULL) && ((*(u8 *)((s8 *)((*(s32 **)((s8 *)sp1C + 0xC))) + 0xD4)) == arg1)) {
-            func_8007AEB0(sp1C);
-            if (sp1C == arg0) {
-                arg0 = (*(s32 **)((s8 *)sp1C + 0x10));
+        if ((((*(s32 **)((s8 *)currentAllocation + 0xC))) != NULL) && ((*(u8 *)((s8 *)((*(s32 **)((s8 *)currentAllocation + 0xC))) + 0xD4)) == tag)) {
+            releaseAllocationBlock(currentAllocation);
+            if (currentAllocation == allocationList) {
+                allocationList = (*(s32 **)((s8 *)currentAllocation + 0x10));
             }
-            sp1C = arg0;
+            currentAllocation = allocationList;
         }
-        sp1C = (*(s32 **)((s8 *)sp1C + 0x10));
-    } while (sp1C != arg0);
-    return sp1C;
+        currentAllocation = (*(s32 **)((s8 *)currentAllocation + 0x10));
+    } while (currentAllocation != allocationList);
+    return currentAllocation;
 }

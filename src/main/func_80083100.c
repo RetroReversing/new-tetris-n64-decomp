@@ -21,10 +21,10 @@ extern f32 m2c_fbits;
 void func_800A4654(s32 *); /* matched callee */
 M2C_UNK func_80076EC0(s32 **, M2C_UNK);             /* extern */
 extern s32 *D_800D32E0;
-extern s32 D_800D3318;
+extern s32 wonderHallTransitionState;
 
 void func_80083100(void) {
     func_80076EC0(&D_800D32E0, 1);
     func_800A4654(D_800D32E0);
-    D_800D3318 = 0;
+    wonderHallTransitionState = 0;
 }

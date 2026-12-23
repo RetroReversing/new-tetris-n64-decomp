@@ -20,11 +20,15 @@ extern f32 m2c_fbits;
 
 M2C_UNK osSendMesg(void *, void *, M2C_UNK);        /* extern */
 
-void func_8003B22C(u8 *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, u16 *, 0x25AE) & 0x10) {
-        M2C_FIELD(arg0, s32 *, 0x25BC) = arg1;
-        M2C_FIELD(arg0, s16 *, 0x2560) = 2;
-        M2C_FIELD(arg0, s8 *, 0x25B8) = 1;
-        osSendMesg(arg0 + 0x1C8, arg0 + 0x2560, 0);
+/**
+ * When the player state has the EEPROM load flag set, stores the requested address and queues an
+ * EEPROM read message. The message is sent through the player's OS queue.
+ */
+void func_8003B22C(u8 *playerState, s32 eepromAddress) {
+    if (M2C_FIELD(playerState, u16 *, 0x25AE) & 0x10) {
+        M2C_FIELD(playerState, s32 *, 0x25BC) = eepromAddress;
+        M2C_FIELD(playerState, s16 *, 0x2560) = 2;
+        M2C_FIELD(playerState, s8 *, 0x25B8) = 1;
+        osSendMesg(playerState + 0x1C8, playerState + 0x2560, 0);
     }
 }

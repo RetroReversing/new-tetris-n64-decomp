@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800413C0(u8, u8, u8, M2C_UNK);             /* extern */
+s32 placePieceOnBoard(u8, u8, u8, M2C_UNK);             /* extern */
 
 s32 func_800416CC(u8 arg0, u8 arg1, u8 arg2) {
     register s32 temp_s0;
 
-    temp_s0 = func_800413C0(arg0, arg1, arg2, 8) & 0xFF;
+    temp_s0 = placePieceOnBoard(arg0, arg1, arg2, 8) & 0xFF;
     if (temp_s0 != 0) {
-        func_800413C0(arg0, arg1, arg2, 7);
+        placePieceOnBoard(arg0, arg1, arg2, 7);
     }
     return temp_s0;
 }

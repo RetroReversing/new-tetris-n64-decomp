@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern s32 D_800D0160;
-extern s16 D_800D0164;
+extern s16 displayListBatchState;
 extern u8 D_800D0168;
 extern u8 D_800D016C;
 extern u8 D_800D0170;
@@ -84,7 +84,7 @@ void func_8005DB90(s32 **arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
     s32 *sp4;
 
     if ((arg1 != NULL) && (arg8 != 0) && (spE4 = (s32) M2C_FIELD(arg1, u16 *, 0), spE0 = (s32) M2C_FIELD(arg1, u16 *, 2), spDC = (s32) M2C_FIELD(arg1, u16 *, 4), (spE4 > 0)) && (spE0 > 0)) {
-        if (D_800D0164 != spDC) {
+        if (displayListBatchState != spDC) {
             switch (spDC) {
             case 0:
                 D_800D0160 = 0x800;
@@ -167,14 +167,14 @@ void func_8005DB90(s32 **arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
                 M2C_FIELD(sp94, s32 *, 4) = 0;
             }
 block_17:
-            if ((D_800D0168 != arg5) || (D_800D016C != arg6) || (D_800D0170 != arg7) || (D_800D0174 != arg8) || (D_800D0164 != spDC)) {
+            if ((D_800D0168 != arg5) || (D_800D016C != arg6) || (D_800D0170 != arg7) || (D_800D0174 != arg8) || (displayListBatchState != spDC)) {
                 if ((arg8 == 0xFF) && (arg5 == 0xFF) && (arg6 == 0xFF) && (arg7 == 0xFF)) {
                     sp90 = *arg0;
                     *arg0 += 2;
                     M2C_FIELD(sp90, s32 *, 0) = 0xFCFFFFFF;
                     M2C_FIELD(sp90, s32 *, 4) = 0xFFFCF279;
                 } else {
-                    if (((D_800D0168 == 0xFF) && (D_800D016C == 0xFF) && (D_800D0170 == 0xFF) && (D_800D0174 == 0xFF)) || (D_800D0164 != spDC)) {
+                    if (((D_800D0168 == 0xFF) && (D_800D016C == 0xFF) && (D_800D0170 == 0xFF) && (D_800D0174 == 0xFF)) || (displayListBatchState != spDC)) {
                         sp8C = *arg0;
                         *arg0 += 2;
                         M2C_FIELD(sp8C, s32 *, 0) = 0xFC119623;
@@ -190,7 +190,7 @@ block_17:
                 D_800D0170 = (u8) arg7;
                 D_800D0174 = (u8) arg8;
             }
-            D_800D0164 = (s16) spDC;
+            displayListBatchState = (s16) spDC;
             switch (spDC) {
             case 0:
                 sp84 = *arg0;

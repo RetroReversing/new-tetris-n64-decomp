@@ -18,13 +18,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8007E328(s32);                         /* extern */
+M2C_UNK releaseHeapBlock(s32);                         /* extern */
 
-void func_80075400(void *arg0) {
-    func_8007E328(M2C_FIELD(arg0, s32 *, 8));
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    func_8007E328(M2C_FIELD(arg0, s32 *, 0xC));
-    func_8007E328(M2C_FIELD(arg0, s32 *, 0x10));
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+/**
+ * Frees the three heap buffers owned by a hall-of-fame page entry and clears their pointers. This
+ * prepares the entry for reuse or teardown.
+ */
+void func_80075400(void *pageEntry) {
+    releaseHeapBlock(M2C_FIELD(pageEntry, s32 *, 8));
+    M2C_FIELD(pageEntry, s32 *, 8) = 0;
+    releaseHeapBlock(M2C_FIELD(pageEntry, s32 *, 0xC));
+    releaseHeapBlock(M2C_FIELD(pageEntry, s32 *, 0x10));
+    M2C_FIELD(pageEntry, s32 *, 0xC) = 0;
+    M2C_FIELD(pageEntry, s32 *, 0x10) = 0;
 }

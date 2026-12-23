@@ -2,11 +2,11 @@
 #line 1 "func.c"
 extern char D_8011F270[];
 
-s16 func_80060914(u16 arg0) ;
+s16 getCosineValue(u16 arg0) ;
                                                                     
  
 
-extern u8 *D_8011FBE0;
+extern u8 *gScrollerTextResetFlag;
 
 s32 func_8006EA18(void) ;
                                 
@@ -15,10 +15,10 @@ s32 func_8006EA18(void) ;
                 
  
 
-extern u8 *D_8011FBF0;
+extern u8 *gAiPieceList;
 
 void func_8006EE10(s8 *arg0) {
-    register u8 *p = D_8011FBF0;
+    register u8 *p = gAiPieceList;
     *arg0 = 0;
     p[5] = p[5] - 1;
 }

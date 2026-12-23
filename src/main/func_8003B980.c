@@ -21,12 +21,16 @@ extern f32 m2c_fbits;
 M2C_UNK osRecvMesg(void *, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK osSendMesg(void *, void *, M2C_UNK);        /* extern */
 
-s32 func_8003B980(u8 *arg0, s32 arg1, u8 arg2) {
-    M2C_FIELD(arg0, s16 *, 0x2578) = 5;
-    M2C_FIELD(arg0, u8 *, 0x2570) = arg2;
-    M2C_FIELD(arg0, M2C_UNK **, 0x2584) = (void *) (arg0 + 0x240);
-    M2C_FIELD(arg0, s32 *, 0x2588) = arg1;
-    osSendMesg(arg0 + 0x1F8, arg0 + 0x2570, 0);
-    osRecvMesg(arg0 + 0x240, 0, 1);
-    return M2C_FIELD(arg0, s32 *, 0x2580);
+/**
+ * Initializes an audio task's message state, submits it to the audio queue, waits for completion, and
+ * returns its result.
+ */
+s32 func_8003B980(u8 *audioTask, s32 taskId, u8 taskType) {
+    M2C_FIELD(audioTask, s16 *, 0x2578) = 5;
+    M2C_FIELD(audioTask, u8 *, 0x2570) = taskType;
+    M2C_FIELD(audioTask, M2C_UNK **, 0x2584) = (void *) (audioTask + 0x240);
+    M2C_FIELD(audioTask, s32 *, 0x2588) = taskId;
+    osSendMesg(audioTask + 0x1F8, audioTask + 0x2570, 0);
+    osRecvMesg(audioTask + 0x240, 0, 1);
+    return M2C_FIELD(audioTask, s32 *, 0x2580);
 }

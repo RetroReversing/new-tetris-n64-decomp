@@ -1,13 +1,17 @@
 #include "decompdecomp_sync_3213dd259bd854e8eb28.h"
 #line 1 "func.c"
-u32 func_800A37F0(u32);
-s32 func_800A3840(u8 arg0, s32 arg1, s32 arg2) {
-    if (arg1 == arg2) return arg1;
-    if (arg2 < arg1) {
-        s32 tmp = arg1;
-        arg1 = arg2;
-        arg2 = tmp;
+u32 advanceRandomSeed(u32);
+/**
+ * Returns a pseudorandom integer within the inclusive bounds, swapping them first when supplied in
+ * reverse order.
+ */
+s32 func_800A3840(u8 seedIndex, s32 lowerBound, s32 upperBound) {
+    if (lowerBound == upperBound) return lowerBound;
+    if (upperBound < lowerBound) {
+        s32 swapValue = lowerBound;
+        lowerBound = upperBound;
+        upperBound = swapValue;
     }
-    return (func_800A37F0(arg0) % (u32)(arg2 - arg1 + 1)) + arg1;
+    return (advanceRandomSeed(seedIndex) % (u32)(upperBound - lowerBound + 1)) + lowerBound;
 }
 

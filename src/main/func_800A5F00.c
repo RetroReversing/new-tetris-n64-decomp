@@ -1,31 +1,25 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_5c9b7d4d33ef023bde06.h"
 #line 1 "func.c"
-typedef struct { f32 x, y, z; } Delta;
-typedef struct { f32 m[4][4]; } Matrix;
-typedef struct { Matrix m[4]; } NodeMatrices;
-typedef struct { u16 flags; char pad2[0xA]; NodeMatrices *mtx; char pad10[0x30]; } Node;
-typedef struct { char pad0[0x10]; s32 count; char pad14[0x14]; Node *nodes; } Model;
-typedef struct { char pad0[8]; Model *model; } Object;
+/** Applies a translation to flagged model nodes and their scaled translation matrices. */
+void func_800A5F00(ModelObject *object, Vector3f *delta) {
+    s32 nodeIndex;
+    s32 nodeCount;
+    ModelNode *node;
+    Matrix4x4f *matrix;
 
-void func_800A5F00(Object *arg0, Delta *d) {
-    s32 i;
-    s32 n;
-    Node *node;
-    Matrix *m;
-    node = arg0->model->nodes;
-    n = arg0->model->count;
-    for (i = 0; i < n; i++) {
+    node = object->model->nodes;
+    nodeCount = object->model->nodeCount;
+    for (nodeIndex = 0; nodeIndex < nodeCount; nodeIndex++) {
         if (node->flags & 2) {
-            m = &node->mtx->m[3];
-            m->m[3][0] += d->x;
-            m->m[3][1] += d->y;
-            m->m[3][2] += d->z;
-            m = &node->mtx->m[2];
-            m->m[3][0] += d->x * 16.0f;
-            m->m[3][1] += d->y * 16.0f;
-            m->m[3][2] += d->z * 16.0f;
+            matrix = &node->matrices->matrices[3];
+            matrix->m[3][0] += delta->x;
+            matrix->m[3][1] += delta->y;
+            matrix->m[3][2] += delta->z;
+            matrix = &node->matrices->matrices[2];
+            matrix->m[3][0] += delta->x * 16.0f;
+            matrix->m[3][1] += delta->y * 16.0f;
+            matrix->m[3][2] += delta->z * 16.0f;
         }
         node++;
     }
 }
-

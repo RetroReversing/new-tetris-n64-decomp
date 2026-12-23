@@ -18,25 +18,29 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003B0A8(void *, s32);                 /* extern */
-M2C_UNK func_8003B22C(void *, s32);                 /* extern */
-M2C_UNK func_8007BB54(s32, void *);                 /* extern */
-extern s32 D_800E1F10;
+M2C_UNK updateEepromBuffer(void *, s32);                 /* extern */
+M2C_UNK queuePlayerEepromLoad(void *, s32);                 /* extern */
+M2C_UNK initializeEepromData(s32, void *);                 /* extern */
+extern s32 eepromBufferSize;
 
-void func_8007BA84(s32 arg0, void *arg1) {
-    func_8003B22C(arg1, arg0);
-    if (M2C_FIELD(arg1, u8 *, 0x25B8) != 0) {
+/**
+ * Selects a player's EEPROM bank, initializes it when its marker is invalid, updates the buffer, and
+ * waits for writes to finish.
+ */
+void func_8007BA84(s32 playerIndex, void *eepromState) {
+    queuePlayerEepromLoad(eepromState, playerIndex);
+    if (M2C_FIELD(eepromState, u8 *, 0x25B8) != 0) {
         do {
 
-        } while (M2C_FIELD(arg1, u8 *, 0x25B8) != 0);
+        } while (M2C_FIELD(eepromState, u8 *, 0x25B8) != 0);
     }
-    if (M2C_FIELD((D_800E1F10 + arg0), u8 *, -2) != 0x69) {
-        func_8007BB54(arg0, arg1);
+    if (M2C_FIELD((eepromBufferSize + playerIndex), u8 *, -2) != 0x69) {
+        initializeEepromData(playerIndex, eepromState);
     }
-    func_8003B0A8(arg1, arg0);
-    if (M2C_FIELD(arg1, u8 *, 0x25B9) != 0) {
+    updateEepromBuffer(eepromState, playerIndex);
+    if (M2C_FIELD(eepromState, u8 *, 0x25B9) != 0) {
         do {
 
-        } while (M2C_FIELD(arg1, u8 *, 0x25B9) != 0);
+        } while (M2C_FIELD(eepromState, u8 *, 0x25B9) != 0);
     }
 }

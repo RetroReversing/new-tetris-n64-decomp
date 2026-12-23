@@ -1,15 +1,19 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-extern void **D_8011FBD0;
+extern void **boardColumnCellPointers;
 
-s32 func_80069CF0(s32 arg0, s32 arg1, s32 var_a2, void **var_a3) {
+/**
+ * Scans one board row for the garbage opening marker and returns zero when it finds one, or one when
+ * the full row has no opening.
+ */
+s32 func_80069CF0(s32 unused, s32 rowIndex, s32 columnIndex, void **cell) {
     volatile u16 pad;
-    var_a3 = D_8011FBD0 + 1 + (arg1 * 0xA);
-    for (var_a2 = 0; var_a2 < 0xA; var_a2++) {
-        if (*(u8 *)((u8 *)*var_a3 + 1) == 7) {
+    cell = boardColumnCellPointers + 1 + (rowIndex * 0xA);
+    for (columnIndex = 0; columnIndex < 0xA; columnIndex++) {
+        if (*(u8 *)((u8 *)*cell + 1) == 7) {
             return 0;
         }
-        var_a3 += 1;
+        cell += 1;
     }
     return 1;
 }

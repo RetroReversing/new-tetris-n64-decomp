@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct Inner8007A738 {
     u8 f00, f01, f02, f03, f04, f05, f06, f07, f08;
@@ -18,72 +18,72 @@ typedef struct Outer8007A738 {
     s32 f10, f14;
 } Outer8007A738;
 
-extern void *func_8007E03C(s32);
-extern u8 func_800A35EC(s32, s32);
-extern s32 func_80079F90(s32, void *);
+extern void *allocateScrollerAssetBuffer(s32);
+extern u8 chooseRandomPieceVariant(s32, s32);
+extern s32 insertWonderObjectOrActivateExisting(s32, void *);
 extern u64 osGetTime(void);
 
-void *func_8007A738(s32 arg0, u8 arg1) {
-    s32 i;
-    Outer8007A738 *outer;
-    Inner8007A738 *inner;
-    u64 p;
-    u64 t;
+/** Allocates and initializes the two state records for a Wonder scene object. */
+void *func_8007A738(s32 sceneId, u8 mode) {
+    s32 cell;
+    Outer8007A738 *object;
+    Inner8007A738 *state;
+    u64 scaledTime;
+    u64 currentTime;
 
-    outer = func_8007E03C(0x18);
-    outer->f0C = func_8007E03C(0xD8);
-    inner = outer->f0C;
+    object = allocateScrollerAssetBuffer(0x18);
+    object->f0C = allocateScrollerAssetBuffer(0xD8);
+    state = object->f0C;
 
-    t = osGetTime();
-    p = t * 64;
-    outer->f09 = (u8)((u32)(p / 3) >> 4);
-    outer->f0A = func_800A35EC(0, 0xFF);
-    outer->f0B = (s8)(((1 << arg1) * 0x10) | 0xB);
+    currentTime = osGetTime();
+    scaledTime = currentTime * 64;
+    object->f09 = (u8)((u32)(scaledTime / 3) >> 4);
+    object->f0A = chooseRandomPieceVariant(0, 0xFF);
+    object->f0B = (s8)(((1 << mode) * 0x10) | 0xB);
 
-    outer->f00 = 0x41;
-    outer->f01 = 0;
-    outer->f02 = 0;
-    outer->f03 = 0;
-    outer->f04 = 0;
-    outer->f05 = 0;
-    outer->f06 = 0;
-    outer->f07 = 0;
-    outer->f08 = 0;
-    outer->f10 = 0;
-    outer->f14 = 0;
+    object->f00 = 0x41;
+    object->f01 = 0;
+    object->f02 = 0;
+    object->f03 = 0;
+    object->f04 = 0;
+    object->f05 = 0;
+    object->f06 = 0;
+    object->f07 = 0;
+    object->f08 = 0;
+    object->f10 = 0;
+    object->f14 = 0;
 
-    inner->f09 = outer->f09;
-    inner->f0A = outer->f0A;
-    inner->f00 = 0;
-    inner->f01 = 0;
-    inner->f02 = 0;
-    inner->f03 = 0;
-    inner->f04 = 0;
-    inner->f05 = 0;
-    inner->f06 = 0;
-    inner->f07 = 0;
-    inner->f08 = 0;
-    inner->f0B = 0;
+    state->f09 = object->f09;
+    state->f0A = object->f0A;
+    state->f00 = 0;
+    state->f01 = 0;
+    state->f02 = 0;
+    state->f03 = 0;
+    state->f04 = 0;
+    state->f05 = 0;
+    state->f06 = 0;
+    state->f07 = 0;
+    state->f08 = 0;
+    state->f0B = 0;
 
-    for (i = 0; i < 5; i++) {
-        inner->grid[0][i] = 0;
-        inner->grid[1][i] = 0;
-        inner->grid[2][i] = 0;
-        inner->grid[3][i] = 0;
-        inner->grid[4][i] = 0;
-        inner->grid[5][i] = 0;
-        inner->grid[6][i] = 0;
-        inner->grid[7][i] = 0;
-        inner->grid[8][i] = 0;
+    for (cell = 0; cell < 5; cell++) {
+        state->grid[0][cell] = 0;
+        state->grid[1][cell] = 0;
+        state->grid[2][cell] = 0;
+        state->grid[3][cell] = 0;
+        state->grid[4][cell] = 0;
+        state->grid[5][cell] = 0;
+        state->grid[6][cell] = 0;
+        state->grid[7][cell] = 0;
+        state->grid[8][cell] = 0;
     }
-    inner->fC0 = 0;
-    inner->fC2 = 0;
-    inner->fC4 = 0;
-    inner->fC8 = 0;
-    inner->fCC = 0;
-    inner->fD0 = 0;
+    state->fC0 = 0;
+    state->fC2 = 0;
+    state->fC4 = 0;
+    state->fC8 = 0;
+    state->fCC = 0;
+    state->fD0 = 0;
 
-    func_80079F90(arg0, outer);
-    return outer;
+    insertWonderObjectOrActivateExisting(sceneId, object);
+    return object;
 }
-

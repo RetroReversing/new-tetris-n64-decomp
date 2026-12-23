@@ -18,31 +18,35 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8007E03C(s32);                             /* extern */
-M2C_UNK func_8007E328(s32);                         /* extern */
+s32 allocateScrollerAssetBuffer(s32);                             /* extern */
+M2C_UNK releaseHeapBlock(s32);                         /* extern */
 M2C_UNK func_80080EC8(s32, s32 *, s32, s32);        /* extern */
-M2C_UNK func_800ABFF0(s32, s32, s32);               /* extern */
+M2C_UNK readAssetDataSynchronously(s32, s32, s32);               /* extern */
 
-void func_800A9F9C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-int *__repair_home1 = &arg1;
+/**
+ * Reads asset bytes directly when mode 0 is selected. In mode 1 it reads into a temporary buffer,
+ * decompresses into the destination, and frees the temporary buffer.
+ */
+void func_800A9F9C(s32 asset, s32 size, s32 destination, s32 compressionMode, s32 readMode) {
+int *__repair_home1 = &size;
 
-int *__repair_home0 = &arg0;
+int *__repair_home0 = &asset;
 
-    s32 sp24;
-    s32 sp20;
-    s32 temp_v0;
+    s32 compressedBuffer;
+    s32 decompressedSize;
+    s32 compressedData;
 
-    switch (arg4) {
+    switch (readMode) {
         case 0:
-            func_800ABFF0((*__repair_home0), arg2, (*__repair_home1));
+            readAssetDataSynchronously((*__repair_home0), destination, (*__repair_home1));
             break;
         case 1:
-            temp_v0 = func_8007E03C((*__repair_home1));
-            sp24 = temp_v0;
-            func_800ABFF0((*__repair_home0), temp_v0, (*__repair_home1));
-            sp20 = arg3;
-            func_80080EC8(arg2, &sp20, sp24, (*__repair_home1));
-            func_8007E328(sp24);
+            compressedData = allocateScrollerAssetBuffer((*__repair_home1));
+            compressedBuffer = compressedData;
+            readAssetDataSynchronously((*__repair_home0), compressedData, (*__repair_home1));
+            decompressedSize = compressionMode;
+            func_80080EC8(destination, &decompressedSize, compressedBuffer, (*__repair_home1));
+            releaseHeapBlock(compressedBuffer);
             return;
     }
     return;

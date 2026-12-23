@@ -1,5 +1,9 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
+/**
+ * Clears animation values selected by the group's bit mask. Group type 1 also resets twelve values in
+ * the linked animation state.
+ */
 void func_800A6D08(void *arg0) {
     void *p; f32 *temp_v0; f32 *var_v1; void *temp_a1; s32 var_v0;
     if ((*(s32 *)((s8 *)arg0 + 0xC)) == 1) {

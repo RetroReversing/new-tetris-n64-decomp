@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,55 +17,59 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004311C();
+M2C_UNK processGameplayControllerInput();
 M2C_UNK func_8004A5A0(M2C_UNK *, M2C_UNK *, M2C_UNK);
-void func_80050B54(u8 *, u32);
+void resetAllPlayerVisualStates(u8 *, u32);
 s32 func_80051104(s32);
-void func_80051464(u8 *volatile);
+void updateGameplayPlayerRecords(u8 *volatile);
 void func_800515F8(s32 *);
-void func_800518F0(s32 *);
-void func_800519B4(s32 *);
-void func_80051BA8(s32 *);
-M2C_UNK func_80060770(void *, f32);
+void updatePlayerControllerRepeats(s32 *);
+void updatePauseMenuSelection(s32 *);
+void updateEachGameplayPlayer(s32 *);
+M2C_UNK advanceClampedValue(void *, f32);
 M2C_UNK func_800763EC(u32);
-extern u8 D_800CFEE8;
-extern u32 D_801109F4;
+extern u8 wonderSceneReady;
+extern u32 gFrameDelta;
 
-void func_80051CB0(s32 *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 2) == 0) {
+/**
+ * Updates the active players for one game frame, including input handling, timers, and per-player
+ * gameplay logic. It returns early when the game state is paused or a player update changes the state.
+ */
+void func_80051CB0(s32 *gameState) {
+    if (M2C_FIELD(gameState, u8 *, 2) == 0) {
         func_8004A5A0("oops", "game.c", 0x30E);
     }
-    if (M2C_FIELD(arg0, u8 *, 0) == 1) {
+    if (M2C_FIELD(gameState, u8 *, 0) == 1) {
         return;
     }
-    M2C_FIELD(arg0, u8 *, 1) = 0U;
-    if (M2C_FIELD(arg0, u8 *, 0xE508) != 0) {
-        func_80060770((u8 *)arg0 + 0xE4FC, (f32) D_801109F4);
-        func_80050B54((u8 *)arg0, (u32) M2C_FIELD(arg0, f32 *, 0xE4FC));
-        if (M2C_FIELD(arg0, f32 *, 0xE500) == 0.0f) {
-            M2C_FIELD(arg0, u8 *, 0xE508) = 0U;
+    M2C_FIELD(gameState, u8 *, 1) = 0U;
+    if (M2C_FIELD(gameState, u8 *, 0xE508) != 0) {
+        advanceClampedValue((u8 *)gameState + 0xE4FC, (f32) gFrameDelta);
+        resetAllPlayerVisualStates((u8 *)gameState, (u32) M2C_FIELD(gameState, f32 *, 0xE4FC));
+        if (M2C_FIELD(gameState, f32 *, 0xE500) == 0.0f) {
+            M2C_FIELD(gameState, u8 *, 0xE508) = 0U;
         }
     }
-    if (M2C_FIELD(arg0, u8 *, 3) == 0) {
-        if (func_80051104((s32)arg0) != 0) {
-            M2C_FIELD(arg0, s32 *, 0xE4E8) = (s32) (M2C_FIELD(arg0, s32 *, 0xE4E8) + D_801109F4);
+    if (M2C_FIELD(gameState, u8 *, 3) == 0) {
+        if (func_80051104((s32)gameState) != 0) {
+            M2C_FIELD(gameState, s32 *, 0xE4E8) = (s32) (M2C_FIELD(gameState, s32 *, 0xE4E8) + gFrameDelta);
         }
-        func_800763EC(D_801109F4);
-        func_800518F0(arg0);
-        if (M2C_FIELD(arg0, u8 *, 0) == 0) {
-            func_8004311C();
+        func_800763EC(gFrameDelta);
+        updatePlayerControllerRepeats(gameState);
+        if (M2C_FIELD(gameState, u8 *, 0) == 0) {
+            processGameplayControllerInput();
         }
-        if (D_800CFEE8 != 0xC) {
-            func_800519B4(arg0);
+        if (wonderSceneReady != 0xC) {
+            updatePauseMenuSelection(gameState);
         }
-        func_800515F8(arg0);
-        if (M2C_FIELD(arg0, u8 *, 1) == 1) {
+        func_800515F8(gameState);
+        if (M2C_FIELD(gameState, u8 *, 1) == 1) {
             return;
         }
-        if (M2C_FIELD(arg0, u8 *, 0) == 0) {
-            func_80051BA8(arg0);
+        if (M2C_FIELD(gameState, u8 *, 0) == 0) {
+            updateEachGameplayPlayer(gameState);
         }
-        func_80051464((u8 *)arg0);
+        updateGameplayPlayerRecords((u8 *)gameState);
     }
 }
 

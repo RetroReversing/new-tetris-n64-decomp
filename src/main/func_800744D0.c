@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,33 +18,37 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800ABFF0(s32, M2C_UNK *, s32);         /* extern */
+M2C_UNK readAssetDataSynchronously(s32, M2C_UNK *, s32);         /* extern */
 M2C_UNK osWritebackDCacheAll();                     /* extern */
-extern s32 D_800D0600;
+extern s32 wonderAssetLoadBusy;
 extern s32 D_8011FCA0;
 
-void func_800744D0(s32 arg0, M2C_UNK *arg1, s32 arg2) {
-    s32 sp34;
-    u8 sp28[0xC];
-    u8 sp18[0x10];
+/**
+ * Loads a selected chunk from a Wonder asset into the destination buffer. It waits briefly for any
+ * active load, reads the chunk offsets, and brackets the transfer with cache writebacks.
+ */
+void func_800744D0(s32 assetBase, M2C_UNK *destination, s32 chunkIndex) {
+    s32 chunkSize;
+    u8 assetHeader[0xC];
+    u8 chunkOffsets[0x10];
 
     D_8011FCA0 = 0;
-    if (D_800D0600 != 0) {
+    if (wonderAssetLoadBusy != 0) {
         do {
             if (D_8011FCA0 == 0x1E) {
                 break;
             }
             D_8011FCA0++;
-        } while (D_800D0600 != 0);
+        } while (wonderAssetLoadBusy != 0);
     }
-    D_800D0600 = 1;
+    wonderAssetLoadBusy = 1;
     osWritebackDCacheAll();
-    func_800ABFF0(arg0, sp28, 2);
-    func_800ABFF0(arg0 + 2 + (arg2 * 4), sp18, 4);
-    func_800ABFF0(arg0 + 2 + ((arg2 + 1) << 2), sp18 + 8, 4);
-    sp34 = M2C_FIELD(sp18, s32 *, 8) - M2C_FIELD(sp18, s32 *, 0);
-    func_800ABFF0(M2C_FIELD(sp18, s32 *, 0) + arg0, arg1, sp34);
+    readAssetDataSynchronously(assetBase, assetHeader, 2);
+    readAssetDataSynchronously(assetBase + 2 + (chunkIndex * 4), chunkOffsets, 4);
+    readAssetDataSynchronously(assetBase + 2 + ((chunkIndex + 1) << 2), chunkOffsets + 8, 4);
+    chunkSize = M2C_FIELD(chunkOffsets, s32 *, 8) - M2C_FIELD(chunkOffsets, s32 *, 0);
+    readAssetDataSynchronously(M2C_FIELD(chunkOffsets, s32 *, 0) + assetBase, destination, chunkSize);
     osWritebackDCacheAll();
-    D_800D0600 = 0;
+    wonderAssetLoadBusy = 0;
 }
 

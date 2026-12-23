@@ -1,18 +1,22 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-s8 func_80079650(void *arg0, s32 arg1)
+/**
+ * Searches the board's 20 current piece records for matching piece identifiers and returns the
+ * matching index, or -1 if none match.
+ */
+s8 func_80079650(void *piece, s32 board)
 {
-  s32 sp4;
+  s32 pieceIndex;
   s32 unksp7;
-  sp4 = 0;
+  pieceIndex = 0;
   loop_1:
-  if (((*((u8 *) (((s8 *) (arg1 + (sp4 * 0x18))) + 0x170E))) == (*((u8 *) (((s8 *) arg0) + 9)))) && ((*((u8 *) (((s8 *) (arg1 + (sp4 * 0x18))) + 0x170F))) == (*((u8 *) (((s8 *) arg0) + 0xA)))))
+  if (((*((u8 *) (((s8 *) (board + (pieceIndex * 0x18))) + 0x170E))) == (*((u8 *) (((s8 *) piece) + 9)))) && ((*((u8 *) (((s8 *) (board + (pieceIndex * 0x18))) + 0x170F))) == (*((u8 *) (((s8 *) piece) + 0xA)))))
   {
-    return sp4;
+    return pieceIndex;
   }
 
-  sp4 = sp4 + 1;
-  if (sp4 >= 0x14)
+  pieceIndex = pieceIndex + 1;
+  if (pieceIndex >= 0x14)
   {
     return -1;
   }

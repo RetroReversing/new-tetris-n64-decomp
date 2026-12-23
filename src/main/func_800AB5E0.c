@@ -21,10 +21,15 @@ s32 func_800AA3DC(s32); /* matched callee */
 void func_800AA638(s32 *); /* matched callee */
 void func_800AA8DC(s32 *); /* matched callee */
 void func_800AA940(s32 *); /* matched callee */
-M2C_UNK func_8007E328(void *);                      /* extern */
-M2C_UNK func_800AA3F4(s32);                         /* extern */
+M2C_UNK releaseHeapBlock(void *);                      /* extern */
+M2C_UNK releaseOverlayResourceReference(s32);                         /* extern */
 M2C_UNK func_800AA874(s32);                         /* extern */
 
+/**
+ * Releases the bundle's single resource and each entry in its three resource lists. It then frees the
+ * bundle storage for a sentinel ID, or frees the backing block when the resource is no longer
+ * referenced.
+ */
 void func_800AB5E0(void *arg0) {
     s32 **temp_v0;
     s32 **temp_v0_3;
@@ -80,13 +85,13 @@ void func_800AB5E0(void *arg0) {
     }
     temp_a0 = M2C_FIELD(arg0, s32 *, 0);
     if (temp_a0 == -1) {
-        func_8007E328(M2C_FIELD(arg0, M2C_UNK **, 8));
-        func_8007E328(arg0);
+        releaseHeapBlock(M2C_FIELD(arg0, M2C_UNK **, 8));
+        releaseHeapBlock(arg0);
         return;
     }
     if (func_800AA3DC(temp_a0) == 1) {
-        func_8007E328(M2C_FIELD(arg0, M2C_UNK **, 8));
+        releaseHeapBlock(M2C_FIELD(arg0, M2C_UNK **, 8));
     }
-    func_800AA3F4(M2C_FIELD(arg0, s32 *, 0));
+    releaseOverlayResourceReference(M2C_FIELD(arg0, s32 *, 0));
 }
 

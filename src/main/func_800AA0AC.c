@@ -1,15 +1,19 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
-void func_800ABFF0(s32, void *, s32);
-extern s32 D_80129600;
-s16 func_800AA0AC(__unaligned s16 *arg0, s32 arg1) {
-    s32 sp18[2];
+void readAssetDataSynchronously(s32, void *, s32);
+extern s32 pieceRecordTable;
+/**
+ * Reads one 16-byte piece record by index from the asset table. Returns the record's first signed
+ * field, or -1 when the index is outside the table.
+ */
+s16 func_800AA0AC(__unaligned s16 *record, s32 recordIndex) {
+    s32 tableHeader[2];
 
-    func_800ABFF0(D_80129600, sp18, 8);
-    if ((arg1 < 0) || (arg1 >= sp18[0])) {
+    readAssetDataSynchronously(pieceRecordTable, tableHeader, 8);
+    if ((recordIndex < 0) || (recordIndex >= tableHeader[0])) {
         return -1;
     }
-    func_800ABFF0((arg1 * 0x10) + D_80129600 + 8, arg0, 0x10);
-    return *arg0;
+    readAssetDataSynchronously((recordIndex * 0x10) + pieceRecordTable + 8, record, 0x10);
+    return *record;
 }
 

@@ -18,15 +18,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006B6B4(void *, s32);                 /* extern */
-M2C_UNK func_8006B7B4(void *, s32);                 /* extern */
+M2C_UNK advancePieceFallAnimation(void *, s32);                 /* extern */
+M2C_UNK advancePieceLockAnimation(void *, s32);                 /* extern */
 
-void func_8006B8B8(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, u8 *, 0) != 0) {
-        do { func_8006B6B4(arg0, arg1); } while (0);
-        func_8006B7B4(arg0, arg1);
-        if ((M2C_FIELD(arg0, u8 *, 3) == 0) && (M2C_FIELD(arg0, u8 *, 4) == 0)) {
-            M2C_FIELD(arg0, u8 *, 0) = 0U;
+/**
+ * Advances an active piece's fall and lock animations by the elapsed frame count. It clears the
+ * animation active flag once both animation components finish.
+ */
+void func_8006B8B8(void *animationState, s32 elapsedFrames) {
+    if (M2C_FIELD(animationState, u8 *, 0) != 0) {
+        do { advancePieceFallAnimation(animationState, elapsedFrames); } while (0);
+        advancePieceLockAnimation(animationState, elapsedFrames);
+        if ((M2C_FIELD(animationState, u8 *, 3) == 0) && (M2C_FIELD(animationState, u8 *, 4) == 0)) {
+            M2C_FIELD(animationState, u8 *, 0) = 0U;
         }
     }
 }

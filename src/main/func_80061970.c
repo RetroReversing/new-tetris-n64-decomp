@@ -20,22 +20,26 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_800AC308(M2C_UNK, s32);                /* extern */
 
-void func_80061970(u32 arg0, s32 arg1) {
-    if (arg0 < 0xAU) {
-        func_800AC308(0x106, arg1);
+/**
+ * Chooses a score digit glyph based on the score's magnitude and the requested display mode. It passes
+ * the selected glyph code and mode to the text renderer.
+ */
+void func_80061970(u32 score, s32 displayMode) {
+    if (score < 0xAU) {
+        func_800AC308(0x106, displayMode);
         return;
     }
-    if (arg0 < 0x64U) {
-        func_800AC308(0xFE, arg1);
+    if (score < 0x64U) {
+        func_800AC308(0xFE, displayMode);
         return;
     }
-    if (arg0 < 0x3E8U) {
-        func_800AC308(0xF6, arg1);
+    if (score < 0x3E8U) {
+        func_800AC308(0xF6, displayMode);
         return;
     }
-    if (arg0 < 0x2710U) {
-        func_800AC308(0xEE, arg1);
+    if (score < 0x2710U) {
+        func_800AC308(0xEE, displayMode);
         return;
     }
-    func_800AC308(0xE6, arg1);
+    func_800AC308(0xE6, displayMode);
 }

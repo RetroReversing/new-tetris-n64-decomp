@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 extern char D_800D0830[];
 extern char D_8011FCB8[];
@@ -6,8 +6,12 @@ extern char D_8011FCB9[];
 extern char D_8011FCBB[];
 extern char D_8011FCBC[];
 
-void func_80083560(u8 *arg0, void *arg1);
+void reportGameError(u8 *arg0, void *arg1);
 
+/**
+ * Builds a tile variant from four board-cell flags, then copies its 4 by 4 pixel block into the
+ * destination buffer.
+ */
 void func_800758B0(s32 arg0, s32 arg1, void *arg2) {
     register u16 *temp_s0;
     register s32 var_s1;
@@ -31,7 +35,7 @@ void func_800758B0(s32 arg0, s32 arg1, void *arg2) {
     }
     temp_s0 = *(u16 **)(D_800D0830 + ((((arg1 * 2) + arg0) << 6) + (var_s1 * 4)));
     if (temp_s0 == NULL) {
-        func_80083560("Null tile in CopyPartialTile()", "cubetiles.c");
+        reportGameError("Null tile in CopyPartialTile()", "cubetiles.c");
     }
     var_s5 = 0;
     var_s3 = arg2;

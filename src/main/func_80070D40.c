@@ -19,14 +19,18 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80070D30(u8); /* matched callee */
-M2C_UNK func_80070A34();                            /* extern */
+M2C_UNK updateTrailGeometryState();                            /* extern */
 M2C_UNK func_80070C40(M2C_UNK);                     /* extern */
 M2C_UNK func_80070C70(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_80070CB8(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_80070D00(M2C_UNK);                     /* extern */
-M2C_UNK func_8007116C(M2C_UNK);                     /* extern */
+M2C_UNK setTrailRenderMode(M2C_UNK);                     /* extern */
 extern s32 D_8011FC40;
 
+/**
+ * Clears the trail geometry points, initializes trail rendering parameters, sets the requested trail
+ * state, and refreshes the trail geometry.
+ */
 void func_80070D40(void *arg0, s32 arg1) {
     D_8011FC40 = arg1;
     M2C_FIELD(arg0, s16 *, 0x20) = 0;
@@ -57,7 +61,7 @@ void func_80070D40(void *arg0, s32 arg1) {
     func_80070C70(0x500, 0xA00);
     func_80070CB8(0, 0);
     func_80070D00(0x100);
-    func_8007116C(0);
+    setTrailRenderMode(0);
     func_80070D30(0xFFU);
-    func_80070A34();
+    updateTrailGeometryState();
 }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 s32 func_80081F0C(u8 *arg0, u32 arg1, u8 *arg2, u32 *arg3, void *arg4) {
     register u8 *ip;

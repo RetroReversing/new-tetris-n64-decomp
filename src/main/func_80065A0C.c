@@ -1,17 +1,21 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-void func_80065A0C(void *arg0, u32 arg1) {
-    if (*(u8 *)((s8 *)arg0 + 0x1A) != 0) {
-        if (*(u8 *)((s8 *)arg0 + 0x1A) < arg1) {
-            arg1 = *(u8 *)((s8 *)arg0 + 0x1A);
+/**
+ * Advances each stored position by its per-frame delta for up to the requested frame count. The count
+ * is capped by the remaining motion frames and then subtracted from that field.
+ */
+void func_80065A0C(void *pieceMotion, u32 frameCount) {
+    if (*(u8 *)((s8 *)pieceMotion + 0x1A) != 0) {
+        if (*(u8 *)((s8 *)pieceMotion + 0x1A) < frameCount) {
+            frameCount = *(u8 *)((s8 *)pieceMotion + 0x1A);
         }
-        *(s16 *)((s8 *)arg0 + 0x12) += *(s16 *)((s8 *)arg0 + 0x16) * arg1;
-        *(s16 *)((s8 *)arg0 + 0x14) += *(s16 *)((s8 *)arg0 + 0x18) * arg1;
-        *(s16 *)((s8 *)arg0 + 0xA) += *(s16 *)((s8 *)arg0 + 0xE) * arg1;
-        *(s16 *)((s8 *)arg0 + 0xC) += *(s16 *)((s8 *)arg0 + 0x10) * arg1;
-        *(s16 *)((s8 *)arg0 + 6) += *(s16 *)((s8 *)arg0 + 8) * arg1;
-        *(u16 *)((s8 *)arg0 + 2) += *(s16 *)((s8 *)arg0 + 4) * arg1;
-        *(u8 *)((s8 *)arg0 + 0x1A) -= arg1;
+        *(s16 *)((s8 *)pieceMotion + 0x12) += *(s16 *)((s8 *)pieceMotion + 0x16) * frameCount;
+        *(s16 *)((s8 *)pieceMotion + 0x14) += *(s16 *)((s8 *)pieceMotion + 0x18) * frameCount;
+        *(s16 *)((s8 *)pieceMotion + 0xA) += *(s16 *)((s8 *)pieceMotion + 0xE) * frameCount;
+        *(s16 *)((s8 *)pieceMotion + 0xC) += *(s16 *)((s8 *)pieceMotion + 0x10) * frameCount;
+        *(s16 *)((s8 *)pieceMotion + 6) += *(s16 *)((s8 *)pieceMotion + 8) * frameCount;
+        *(u16 *)((s8 *)pieceMotion + 2) += *(s16 *)((s8 *)pieceMotion + 4) * frameCount;
+        *(u8 *)((s8 *)pieceMotion + 0x1A) -= frameCount;
     }
 }
 

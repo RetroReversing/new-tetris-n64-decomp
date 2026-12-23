@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -31,55 +31,60 @@ typedef struct {
     s8 sp20;
 } S_80088C84_Locals;
 
-void func_80088C84(u8 *arg0, s32 arg1, u8 arg2) {
-    s32 i;
+/**
+ * Initializes an audio player and its voices when requested, then resets its voice and per voice
+ * buffers. The initialize flag controls whether the shared audio player and voices are first
+ * allocated.
+ */
+void func_80088C84(u8 *player, s32 initialize, u8 voiceCount) {
+    s32 voiceIndex;
     S_80088C84_Locals loc;
-    u8 *sp18;
+    u8 *voice;
 
-    if (arg1 == 0) {
-        M2C_FIELD(arg0, u8 **, 0x18) = (u8 *) D_80124938;
-        M2C_FIELD(arg0, u8 **, 0x1C) = (u8 *) D_80125598;
-        M2C_FIELD(arg0, s32 *, 0x14) = (s32) alGlobals;
-        M2C_FIELD(arg0, s32 *, 0x8C) = (s32) arg2;
-        M2C_FIELD(arg0, s32 *, 0) = 0;
-        M2C_FIELD(arg0, u8 **, 8) = (u8 *) &func_8008A80C;
-        M2C_FIELD(arg0, u8 **, 4) = arg0;
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
-        alSynAddPlayer(alGlobals, arg0);
+    if (initialize == 0) {
+        M2C_FIELD(player, u8 **, 0x18) = (u8 *) D_80124938;
+        M2C_FIELD(player, u8 **, 0x1C) = (u8 *) D_80125598;
+        M2C_FIELD(player, s32 *, 0x14) = (s32) alGlobals;
+        M2C_FIELD(player, s32 *, 0x8C) = (s32) voiceCount;
+        M2C_FIELD(player, s32 *, 0) = 0;
+        M2C_FIELD(player, u8 **, 8) = (u8 *) &func_8008A80C;
+        M2C_FIELD(player, u8 **, 4) = player;
+        M2C_FIELD(player, s32 *, 0xC) = 0;
+        alSynAddPlayer(alGlobals, player);
         loc.sp1C = 5;
         loc.sp1E = 0;
         loc.sp20 = 0;
-        for (i = 0; i < arg2; i++) {
-            alSynAllocVoice(M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, u8 **, 0x1C) + (i * 0x2C), &loc.sp1C);
+        for (voiceIndex = 0; voiceIndex < voiceCount; voiceIndex++) {
+            alSynAllocVoice(M2C_FIELD(player, s32 *, 0x14), M2C_FIELD(player, u8 **, 0x1C) + (voiceIndex * 0x2C), &loc.sp1C);
         }
-        for (i = 0; i < arg2; i++) {
-            M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x1C) + (i * 0x2C), u8 **, 0x1C) = M2C_FIELD(arg0, u8 **, 0x18);
-            M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x1C) + (i * 0x2C), f32 *, 0x20) = 1.0f;
-            M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x1C) + (i * 0x2C), s16 *, 0x24) = 0;
-            M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x1C) + (i * 0x2C), s8 *, 0x26) = 0x40;
-            M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x1C) + (i * 0x2C), s8 *, 0x27) = 0;
+        for (voiceIndex = 0; voiceIndex < voiceCount; voiceIndex++) {
+            M2C_FIELD(M2C_FIELD(player, u8 **, 0x1C) + (voiceIndex * 0x2C), u8 **, 0x1C) = M2C_FIELD(player, u8 **, 0x18);
+            M2C_FIELD(M2C_FIELD(player, u8 **, 0x1C) + (voiceIndex * 0x2C), f32 *, 0x20) = 1.0f;
+            M2C_FIELD(M2C_FIELD(player, u8 **, 0x1C) + (voiceIndex * 0x2C), s16 *, 0x24) = 0;
+            M2C_FIELD(M2C_FIELD(player, u8 **, 0x1C) + (voiceIndex * 0x2C), s8 *, 0x26) = 0x40;
+            M2C_FIELD(M2C_FIELD(player, u8 **, 0x1C) + (voiceIndex * 0x2C), s8 *, 0x27) = 0;
         }
     }
-    for (i = 0; i < arg2; i++) {
-        sp18 = M2C_FIELD(arg0, u8 **, 0x1C) + (i * 0x2C);
-        M2C_FIELD(arg0 + (i * 4), s32 *, 0x20) = 0;
-        M2C_FIELD(arg0 + (i * 0x24), u8 **, 0x110) = (u8 *)((arg0 + 0x114) + (i * 0x24));
-        *M2C_FIELD(arg0 + (i * 0x24), u8 **, 0x110) = 0;
-        if (M2C_FIELD(sp18, u8 *, 0x27) == 1) {
-            M2C_FIELD(sp18, u8 *, 0x27) = 0U;
-            alSynStopVoice(M2C_FIELD(arg0, s32 *, 0x14), sp18);
+    for (voiceIndex = 0; voiceIndex < voiceCount; voiceIndex++) {
+        voice = M2C_FIELD(player, u8 **, 0x1C) + (voiceIndex * 0x2C);
+        M2C_FIELD(player + (voiceIndex * 4), s32 *, 0x20) = 0;
+        M2C_FIELD(player + (voiceIndex * 0x24), u8 **, 0x110) = (u8 *)((player + 0x114) + (voiceIndex * 0x24));
+        *M2C_FIELD(player + (voiceIndex * 0x24), u8 **, 0x110) = 0;
+        if (M2C_FIELD(voice, u8 *, 0x27) == 1) {
+            M2C_FIELD(voice, u8 *, 0x27) = 0U;
+            alSynStopVoice(M2C_FIELD(player, s32 *, 0x14), voice);
         }
-        M2C_FIELD(arg0 + (i * 4), s32 *, 0x20) = 0;
-        M2C_FIELD(arg0 + (i * 4), s32 *, 0x90) = 0;
-        M2C_FIELD(arg0 + (i * 4), s32 *, 0xD0) = 0;
+        M2C_FIELD(player + (voiceIndex * 4), s32 *, 0x20) = 0;
+        M2C_FIELD(player + (voiceIndex * 4), s32 *, 0x90) = 0;
+        M2C_FIELD(player + (voiceIndex * 4), s32 *, 0xD0) = 0;
     }
-    for (i = 0; i < 0xFF; i++) {
-        M2C_FIELD(arg0 + i, u8 *, 0x364) = 0xFF;
+    for (voiceIndex = 0; voiceIndex < 0xFF; voiceIndex++) {
+        M2C_FIELD(player + voiceIndex, u8 *, 0x364) = 0xFF;
     }
-    for (i = 0; i < (arg2 >> 1); i++) {
-        M2C_FIELD(arg0 + (i * 4), s32 *, 0x60) = 0;
+    for (voiceIndex = 0; voiceIndex < (voiceCount >> 1); voiceIndex++) {
+        M2C_FIELD(player + (voiceIndex * 4), s32 *, 0x60) = 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x80) = 0;
-    M2C_FIELD(arg0, s32 *, 0x84) = 0;
+    M2C_FIELD(player, s32 *, 0x80) = 0;
+    M2C_FIELD(player, s32 *, 0x84) = 0;
 }
 

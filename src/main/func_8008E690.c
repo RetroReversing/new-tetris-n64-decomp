@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -29,78 +29,82 @@ M2C_UNK alResampleParam(void *, M2C_UNK, void *);   /* extern */
 M2C_UNK alSaveNew(s32);                             /* extern */
 M2C_UNK alSaveParam(s32, M2C_UNK, s32);             /* extern */
 M2C_UNK alSynAllocFX(void *, M2C_UNK, void *, s32); /* extern */
-M2C_UNK func_8008CB88(void *, M2C_UNK, void *);     /* extern */
-M2C_UNK func_8008E368(void *, M2C_UNK, M2C_UNK);    /* extern */
+M2C_UNK handleAudioEvent(void *, M2C_UNK, void *);     /* extern */
+M2C_UNK configureAudioCommandList(void *, M2C_UNK, M2C_UNK);    /* extern */
 M2C_UNK func_800B9780(s32, M2C_UNK, s32);           /* extern */
 M2C_UNK func_800B9BD0(s32, M2C_UNK, void *);        /* extern */
 
-void func_8008E690(u8 *arg0, void *arg1) {
-    s32 sp3C;
-    u8 *sp38;
-    s32 sp34;
-    s32 sp30;
-    s32 sp2C;
-    s32 sp28;
-    s32 sp24;
-    M2C_UNK *sp20;
+/**
+ * Initializes the audio synthesizer, allocating and linking its buses, voice processing chains, and
+ * free list from the supplied configuration.
+ */
+void func_8008E690(u8 *synthesizer, void *config) {
+    s32 index;
+    u8 *voiceState;
+    s32 auxBus;
+    s32 heapSize;
+    s32 saveState;
+    s32 busInputCount;
+    s32 freeListEntries;
+    M2C_UNK *freeListEntry;
 
-    sp30 = M2C_FIELD(arg1, s32 *, 0x14);
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C) = (s32) M2C_FIELD(arg1, s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x44) = (s32) M2C_FIELD(arg1, s32 *, 0x18);
-    M2C_FIELD(arg0, s32 *, 0x48) = 0xA0;
-    M2C_FIELD(arg0, s32 *, 0x24) = (s32) M2C_FIELD(arg1, s32 *, 0x10);
-    sp2C = alHeapDBAlloc(0, 0, sp30, 1, 0x1C);
-    alSaveNew(sp2C);
-    M2C_FIELD(arg0, s32 *, 0x38) = sp2C;
-    M2C_FIELD(arg0, s32 *, 0x34) = alHeapDBAlloc(0, 0, sp30, 1, 0x48);
-    M2C_FIELD(arg0, s32 *, 0x40) = 1;
-    sp28 = alHeapDBAlloc(0, 0, sp30, M2C_FIELD(arg1, s32 *, 4), 4);
-    alAuxBusNew(M2C_FIELD(arg0, s32 *, 0x34), sp28, M2C_FIELD(arg1, s32 *, 4));
-    M2C_FIELD(arg0, s32 *, 0x30) = alHeapDBAlloc(0, 0, sp30, 1, 0x20);
-    sp28 = alHeapDBAlloc(0, 0, sp30, M2C_FIELD(arg1, s32 *, 4), 4);
-    alMainBusNew(M2C_FIELD(arg0, s32 *, 0x30), sp28, M2C_FIELD(arg1, s32 *, 4));
-    if (M2C_FIELD(arg1, u8 *, 0x1C) != 0) {
-        alSynAllocFX(arg0, 0, arg1, sp30);
+    heapSize = M2C_FIELD(config, s32 *, 0x14);
+    M2C_FIELD(synthesizer, s32 *, 0) = 0;
+    M2C_FIELD(synthesizer, s32 *, 0x3C) = (s32) M2C_FIELD(config, s32 *, 4);
+    M2C_FIELD(synthesizer, s32 *, 0x20) = 0;
+    M2C_FIELD(synthesizer, s32 *, 0x1C) = 0;
+    M2C_FIELD(synthesizer, s32 *, 0x44) = (s32) M2C_FIELD(config, s32 *, 0x18);
+    M2C_FIELD(synthesizer, s32 *, 0x48) = 0xA0;
+    M2C_FIELD(synthesizer, s32 *, 0x24) = (s32) M2C_FIELD(config, s32 *, 0x10);
+    saveState = alHeapDBAlloc(0, 0, heapSize, 1, 0x1C);
+    alSaveNew(saveState);
+    M2C_FIELD(synthesizer, s32 *, 0x38) = saveState;
+    M2C_FIELD(synthesizer, s32 *, 0x34) = alHeapDBAlloc(0, 0, heapSize, 1, 0x48);
+    M2C_FIELD(synthesizer, s32 *, 0x40) = 1;
+    busInputCount = alHeapDBAlloc(0, 0, heapSize, M2C_FIELD(config, s32 *, 4), 4);
+    alAuxBusNew(M2C_FIELD(synthesizer, s32 *, 0x34), busInputCount, M2C_FIELD(config, s32 *, 4));
+    M2C_FIELD(synthesizer, s32 *, 0x30) = alHeapDBAlloc(0, 0, heapSize, 1, 0x20);
+    busInputCount = alHeapDBAlloc(0, 0, heapSize, M2C_FIELD(config, s32 *, 4), 4);
+    alMainBusNew(M2C_FIELD(synthesizer, s32 *, 0x30), busInputCount, M2C_FIELD(config, s32 *, 4));
+    if (M2C_FIELD(config, u8 *, 0x1C) != 0) {
+        alSynAllocFX(synthesizer, 0, config, heapSize);
     } else {
-        func_800B9780(M2C_FIELD(arg0, s32 *, 0x30), 2, M2C_FIELD(arg0, s32 *, 0x34));
+        func_800B9780(M2C_FIELD(synthesizer, s32 *, 0x30), 2, M2C_FIELD(synthesizer, s32 *, 0x34));
     }
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    sp34 = alHeapDBAlloc(0, 0, sp30, M2C_FIELD(arg1, s32 *, 4), 0xDC);
-    sp3C = 0;
-    if (M2C_FIELD(arg1, s32 *, 4) > 0) {
+    M2C_FIELD(synthesizer, s32 *, 4) = 0;
+    M2C_FIELD(synthesizer, s32 *, 8) = 0;
+    M2C_FIELD(synthesizer, s32 *, 0x14) = 0;
+    M2C_FIELD(synthesizer, s32 *, 0x18) = 0;
+    M2C_FIELD(synthesizer, s32 *, 0xC) = 0;
+    M2C_FIELD(synthesizer, s32 *, 0x10) = 0;
+    auxBus = alHeapDBAlloc(0, 0, heapSize, M2C_FIELD(config, s32 *, 4), 0xDC);
+    index = 0;
+    if (M2C_FIELD(config, s32 *, 4) > 0) {
         do {
-            sp38 = (sp3C * 0xDC) + sp34;
-            alLink(sp38, arg0 + 4);
-            M2C_FIELD(sp38, s32 *, 8) = 0;
-            alLoadNew(sp38 + 0x10, M2C_FIELD(arg0, s32 *, 0x24), sp30);
-            func_8008E368(sp38 + 0x10, 1, 0);
-            alResampleNew(sp38 + 0x58, sp30);
-            alResampleParam(sp38 + 0x58, 1, sp38 + 0x10);
-            alEnvmixerNew(sp38 + 0x8C, sp30);
-            func_8008CB88(sp38 + 0x8C, 1, sp38 + 0x58);
-            func_800B9BD0(M2C_FIELD(arg0, s32 *, 0x34), 2, sp38 + 0x8C);
-            M2C_FIELD(sp38, M2C_UNK **, 0xC) = (void *) (sp38 + 0x8C);
-        } while (++sp3C < M2C_FIELD(arg1, s32 *, 4));
+            voiceState = (index * 0xDC) + auxBus;
+            alLink(voiceState, synthesizer + 4);
+            M2C_FIELD(voiceState, s32 *, 8) = 0;
+            alLoadNew(voiceState + 0x10, M2C_FIELD(synthesizer, s32 *, 0x24), heapSize);
+            configureAudioCommandList(voiceState + 0x10, 1, 0);
+            alResampleNew(voiceState + 0x58, heapSize);
+            alResampleParam(voiceState + 0x58, 1, voiceState + 0x10);
+            alEnvmixerNew(voiceState + 0x8C, heapSize);
+            handleAudioEvent(voiceState + 0x8C, 1, voiceState + 0x58);
+            func_800B9BD0(M2C_FIELD(synthesizer, s32 *, 0x34), 2, voiceState + 0x8C);
+            M2C_FIELD(voiceState, M2C_UNK **, 0xC) = (void *) (voiceState + 0x8C);
+        } while (++index < M2C_FIELD(config, s32 *, 4));
     }
-    alSaveParam(sp2C, 1, M2C_FIELD(arg0, s32 *, 0x30));
-    sp24 = alHeapDBAlloc(0, 0, sp30, M2C_FIELD(arg1, s32 *, 8), 0x1C);
-    M2C_FIELD(arg0, M2C_UNK **, 0x2C) = NULL;
-    sp3C = 0;
-    if (M2C_FIELD(arg1, s32 *, 8) > 0) {
+    alSaveParam(saveState, 1, M2C_FIELD(synthesizer, s32 *, 0x30));
+    freeListEntries = alHeapDBAlloc(0, 0, heapSize, M2C_FIELD(config, s32 *, 8), 0x1C);
+    M2C_FIELD(synthesizer, M2C_UNK **, 0x2C) = NULL;
+    index = 0;
+    if (M2C_FIELD(config, s32 *, 8) > 0) {
         do {
-            sp20 = (sp3C * 0x1C) + sp24;
-            *sp20 = M2C_FIELD(arg0, M2C_UNK **, 0x2C);
-            M2C_FIELD(arg0, M2C_UNK **, 0x2C) = sp20;
-        } while (++sp3C < M2C_FIELD(arg1, s32 *, 8));
+            freeListEntry = (index * 0x1C) + freeListEntries;
+            *freeListEntry = M2C_FIELD(synthesizer, M2C_UNK **, 0x2C);
+            M2C_FIELD(synthesizer, M2C_UNK **, 0x2C) = freeListEntry;
+        } while (++index < M2C_FIELD(config, s32 *, 8));
     }
-    M2C_FIELD(arg0, s32 *, 0x28) = sp30;
+    M2C_FIELD(synthesizer, s32 *, 0x28) = heapSize;
 }
 

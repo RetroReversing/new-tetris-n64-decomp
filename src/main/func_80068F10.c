@@ -1,26 +1,30 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-extern u8 *D_8011FB80;
+extern u8 *gMultisquareTrailVertices;
 s32 func_80071394(s32);
-extern void func_8006832C(void *, s32);
-extern void func_800689C4(void *);
+extern void initializePieceDisplayStateForType(void *, s32);
+extern void updateNextPiecePreviews(void *);
 
-void func_80068F10(s32 arg0) {
-    register u8 *base;
-    register s32 var_s1;
-    register s32 temp_s1;
+/**
+ * Builds four display records for a multisquare trail. It initializes each segment using the trail ID,
+ * then sets the trail state to its ready value.
+ */
+void func_80068F10(s32 trailId) {
+    register u8 *trailVertices;
+    register s32 segmentIndex;
+    register s32 segmentDisplayState;
 
-    base = D_8011FB80;
-    var_s1 = 0;
-    *(s32 *)(base + 0x291C) = arg0;
-    *(s8 *)(base + 0x2918) = 0;
+    trailVertices = gMultisquareTrailVertices;
+    segmentIndex = 0;
+    *(s32 *)(trailVertices + 0x291C) = trailId;
+    *(s8 *)(trailVertices + 0x2918) = 0;
     if (0 < 4) {
-        for (; var_s1 < 4; var_s1++) {
-            temp_s1 = func_80071394(*(s32 *)(base + 0x291C));
-            func_8006832C(((u8 (*)[0xA28])base)[*(u8 *)(base + 0x2918)] + 0x78, temp_s1);
-            *(u8 *)(base + 0x2918) = (*(u8 *)(base + 0x2918) + 1) % 4;
+        for (; segmentIndex < 4; segmentIndex++) {
+            segmentDisplayState = func_80071394(*(s32 *)(trailVertices + 0x291C));
+            initializePieceDisplayStateForType(((u8 (*)[0xA28])trailVertices)[*(u8 *)(trailVertices + 0x2918)] + 0x78, segmentDisplayState);
+            *(u8 *)(trailVertices + 0x2918) = (*(u8 *)(trailVertices + 0x2918) + 1) % 4;
         }
     }
-    func_800689C4(base);
-    *(u8 *)(base + 0x291A) = 0xFF;
+    updateNextPiecePreviews(trailVertices);
+    *(u8 *)(trailVertices + 0x291A) = 0xFF;
 }

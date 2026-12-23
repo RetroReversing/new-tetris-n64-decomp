@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 typedef struct S96F4 {
     s32 unk0;
@@ -9,7 +9,7 @@ typedef struct S96F4 {
     u64 time;
 } S96F4;
 
-void func_800A9854(void *arg0);
+void advancePlacementIndex(void *arg0);
 
 void func_800A96F4(S96F4 *arg0, u32 arg1) {
     u64 t;
@@ -17,7 +17,7 @@ void func_800A96F4(S96F4 *arg0, u32 arg1) {
         t = arg1;
         ((S96F4 *)((u8 *)arg0 + arg0->idx * 0x18))->time = t;
         ((S96F4 *)((u8 *)arg0 + arg0->idx * 0x18))->flags |= 3;
-        func_800A9854(arg0);
+        advancePlacementIndex(arg0);
     }
 }
 

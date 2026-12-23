@@ -1,5 +1,9 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
+/**
+ * Decodes an LZO1X compressed block and returns errors for truncated input, output overflow, or
+ * invalid lookbehind references.
+ */
 s32 func_80082B6C(u8 *arg0, s32 arg1, u8 *arg2, s32 *arg3, s32 arg4) {
     register u8 *op;
     register u8 *ip;

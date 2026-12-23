@@ -18,22 +18,26 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006B53C(void *, s32);                 /* extern */
+M2C_UNK refreshPieceSpinVelocity(void *, s32);                 /* extern */
 
-void func_8006B938(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    M2C_FIELD(arg0, s8 *, 0) = 1;
-    M2C_FIELD(arg0, s8 *, 3) = (s8) arg1;
-    M2C_FIELD(arg0, s8 *, 1) = (s8) arg2;
-    M2C_FIELD(arg0, s8 *, 7) = (s8) arg2;
-    M2C_FIELD(arg0, s8 *, 5) = 6;
-    M2C_FIELD(arg0, s8 *, 4) = (s8) arg3;
-    M2C_FIELD(arg0, s8 *, 2) = (s8) arg4;
-    M2C_FIELD(arg0, s8 *, 8) = (s8) arg4;
-    M2C_FIELD(arg0, s8 *, 6) = 6;
-    if (arg1 != 0) {
-        func_8006B53C(arg0, arg2);
+/**
+ * Initializes the nine motion cells in a piece from its four edge values. It then refreshes each
+ * nonzero edge through the shared piece motion helper.
+ */
+void func_8006B938(void *pieceMotion, s32 leftEdge, s32 topEdge, s32 rightEdge, s32 bottomEdge) {
+    M2C_FIELD(pieceMotion, s8 *, 0) = 1;
+    M2C_FIELD(pieceMotion, s8 *, 3) = (s8) leftEdge;
+    M2C_FIELD(pieceMotion, s8 *, 1) = (s8) topEdge;
+    M2C_FIELD(pieceMotion, s8 *, 7) = (s8) topEdge;
+    M2C_FIELD(pieceMotion, s8 *, 5) = 6;
+    M2C_FIELD(pieceMotion, s8 *, 4) = (s8) rightEdge;
+    M2C_FIELD(pieceMotion, s8 *, 2) = (s8) bottomEdge;
+    M2C_FIELD(pieceMotion, s8 *, 8) = (s8) bottomEdge;
+    M2C_FIELD(pieceMotion, s8 *, 6) = 6;
+    if (leftEdge != 0) {
+        refreshPieceSpinVelocity(pieceMotion, topEdge);
     }
-    if (arg3 != 0) {
-        func_8006B53C(arg0, arg4);
+    if (rightEdge != 0) {
+        refreshPieceSpinVelocity(pieceMotion, bottomEdge);
     }
 }

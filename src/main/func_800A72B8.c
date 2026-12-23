@@ -1,17 +1,16 @@
 #include "decompdecomp_sync_3213dd259bd854e8eb28.h"
 #line 1 "func.c"
-extern char D_800E09B8[];
-extern char D_800E09BC[];
-extern char D_800E09C4[];
-void func_800B3BFC();
+extern char gMatrixDebugHeader[];
+extern char gMatrixDebugValueFormat[];
+extern char gMatrixDebugRowBreak[];
+void debugPrint();
 
-void func_800A72B8(s32 (*arg0)[4], s32 arg1) {
-    s32 i, j;
-    func_800B3BFC(D_800E09B8);
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 4; j++)
-            func_800B3BFC(D_800E09BC, arg0[i][j]);
-        func_800B3BFC(D_800E09C4);
+void func_800A72B8(s32 (*matrix)[4], s32 unused) {
+    s32 row, column;
+    debugPrint(gMatrixDebugHeader);
+    for (row = 0; row < 4; row++) {
+        for (column = 0; column < 4; column++)
+            debugPrint(gMatrixDebugValueFormat, matrix[row][column]);
+        debugPrint(gMatrixDebugRowBreak);
     }
 }
-

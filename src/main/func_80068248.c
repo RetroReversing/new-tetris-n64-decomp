@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct { u8 b[4]; } FourB80068248;
 
@@ -21,25 +21,29 @@ typedef struct S_sub80068248 {
     s16 unk_10;
 } S_sub80068248;
 
-s32 func_80064FB0(void *);
+s32 renderPieceAnimation(void *);
 void func_8006CF08(char *, char *);
 void func_80070D00(u16);
 
-void func_80068248(u8 *arg0, u8 arg1) {
-    register S_sub80068248 *sub;
+/**
+ * Prepares and renders the next piece's shadow. It copies position data, applies the requested scale,
+ * then calls the piece renderer between the original scale and render debug markers.
+ */
+void func_80068248(u8 *pieceShadow, u8 scale) {
+    register S_sub80068248 *renderPiece;
 
-    sub = (S_sub80068248 *)(arg0 + 0x18);
-    *(FourB80068248 *)&sub->unk_E = *(FourB80068248 *)&arg0[2];
-    sub->unk_E += 0x80;
-    sub->unk_10 += 0x80;
-    if (arg1 == 0xFF) {
-        sub->unk_0 = (s8)(((S_arg80068248 *)arg0)->unk_0E >> 4);
+    renderPiece = (S_sub80068248 *)(pieceShadow + 0x18);
+    *(FourB80068248 *)&renderPiece->unk_E = *(FourB80068248 *)&pieceShadow[2];
+    renderPiece->unk_E += 0x80;
+    renderPiece->unk_10 += 0x80;
+    if (scale == 0xFF) {
+        renderPiece->unk_0 = (s8)(((S_arg80068248 *)pieceShadow)->unk_0E >> 4);
     } else {
-        sub->unk_0 = (s8)(((u32)((S_arg80068248 *)arg0)->unk_0E * arg1) >> 0xC);
+        renderPiece->unk_0 = (s8)(((u32)((S_arg80068248 *)pieceShadow)->unk_0E * scale) >> 0xC);
     }
-    func_80070D00(((S_arg80068248 *)arg0)->unk_0A);
+    func_80070D00(((S_arg80068248 *)pieceShadow)->unk_0A);
     func_8006CF08("NextPieceShadow:Render()", "Minos_SetScale");
-    func_80064FB0(sub);
+    renderPieceAnimation(renderPiece);
     func_8006CF08("NextPieceShadow:Render()", "MobilePiece_Render");
 }
 

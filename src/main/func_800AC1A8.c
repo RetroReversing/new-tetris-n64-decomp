@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,27 +22,26 @@ typedef struct {
     s32 *ptr;
 } LocalStruct;
 
-s32 osCreateMesgQueue(s32 *, s32 *, s32); /* extern */
-s32 osRecvMesg(s32 *, s32 *, s32);      /* extern */
-s32 osSendMesg(s32 *, s32 *, s32);      /* extern */
-extern s32 D_8012CA10;
+s32 osCreateMesgQueue(s32 *, s32 *, s32);
+s32 osRecvMesg(s32 *, s32 *, s32);
+s32 osSendMesg(s32 *, s32 *, s32);
+extern s32 gEepromRequestQueue;
 
-s32 func_800AC1A8(s32 arg0, s32 arg1, s32 arg2) {
-    char sp30[0x18];
-    s32 sp2C;
-    LocalStruct sp24;
-    s32 sp1C;
-    s32 sp20;
-    s32 sp18;
+s32 func_800AC1A8(s32 requestCode, s32 requestArgument, s32 requestResult) {
+    char messageQueue[0x18];
+    s32 messageBuffer;
+    LocalStruct requestInfo;
+    s32 savedResult;
+    s32 savedArgument;
+    s32 savedCode;
 
-    osCreateMesgQueue(sp30, &sp2C, 1);
-    sp18 = arg0;
-    sp20 = arg1;
-    sp1C = arg2;
-    sp24.flag = 1;
-    sp24.ptr = sp30;
-    osSendMesg(&D_8012CA10, &sp18, 1);
-    osRecvMesg(sp30, &sp18, 1);
-    return sp1C;
+    osCreateMesgQueue(messageQueue, &messageBuffer, 1);
+    savedCode = requestCode;
+    savedArgument = requestArgument;
+    savedResult = requestResult;
+    requestInfo.flag = 1;
+    requestInfo.ptr = (s32 *)messageQueue;
+    osSendMesg(&gEepromRequestQueue, &savedCode, 1);
+    osRecvMesg((s32 *)messageQueue, &savedCode, 1);
+    return savedResult;
 }
-

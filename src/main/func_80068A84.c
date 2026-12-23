@@ -1,18 +1,22 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-extern u8 *D_8011FB80;
+extern u8 *gMultisquareTrailVertices;
 s32 func_80071394(s32);
-extern void func_8006832C(void *, s32);
-extern void func_800689C4(void *);
+extern void initializePieceDisplayStateForType(void *, s32);
+extern void updateNextPiecePreviews(void *);
 
+/**
+ * Initializes display data for the next queued piece, advances the four-entry preview index, and
+ * refreshes the preview display.
+ */
 void func_80068A84(void) {
-    register u8 *base;
-    register s32 temp_s1;
+    register u8 *previewState;
+    register s32 pieceType;
 
-    base = D_8011FB80;
-    temp_s1 = func_80071394(*(s32 *)(base + 0x291C));
-    func_8006832C(((u8 (*)[0xA28])base)[*(u8 *)(base + 0x2918)] + 0x78, temp_s1);
-    *(u8 *)(base + 0x2918) = (*(u8 *)(base + 0x2918) + 1) % 4;
-    func_800689C4(base);
+    previewState = gMultisquareTrailVertices;
+    pieceType = func_80071394(*(s32 *)(previewState + 0x291C));
+    initializePieceDisplayStateForType(((u8 (*)[0xA28])previewState)[*(u8 *)(previewState + 0x2918)] + 0x78, pieceType);
+    *(u8 *)(previewState + 0x2918) = (*(u8 *)(previewState + 0x2918) + 1) % 4;
+    updateNextPiecePreviews(previewState);
 }
 

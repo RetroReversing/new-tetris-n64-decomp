@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,37 +17,41 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800406B0(u8, u8 *, u8 *);              /* extern */
+M2C_UNK getRotationDistancesToFallingPiece(u8, u8 *, u8 *);              /* extern */
 
-s16 func_80041FCC(void *arg0, register u8 arg1) {
-    register s16 var_s0;
+/**
+ * Returns one of the candidate's placement metrics, selected by metric. The rotation metric is the
+ * smaller clockwise or counterclockwise distance to the current falling piece.
+ */
+s16 func_80041FCC(void *candidate, register u8 metric) {
+    register s16 value;
 
-    switch (arg1) {
+    switch (metric) {
     case 0:
-        var_s0 = M2C_FIELD(arg0, s16 *, 0);
+        value = M2C_FIELD(candidate, s16 *, 0);
         break;
     case 1:
-        var_s0 = M2C_FIELD(arg0, u8 *, 6);
+        value = M2C_FIELD(candidate, u8 *, 6);
         break;
     case 2:
-        if ((s32) M2C_FIELD(arg0, u8 *, 5) < 5) {
-            var_s0 = M2C_FIELD(arg0, u8 *, 5);
+        if ((s32) M2C_FIELD(candidate, u8 *, 5) < 5) {
+            value = M2C_FIELD(candidate, u8 *, 5);
         } else {
-            var_s0 = 0xA - M2C_FIELD(arg0, u8 *, 5);
+            value = 0xA - M2C_FIELD(candidate, u8 *, 5);
         }
         break;
     case 3: {
-        u8 sp25;
-        u8 sp24;
-        func_800406B0(M2C_FIELD(arg0, u8 *, 4), &sp25, &sp24);
-        if ((s32) sp25 < (s32) sp24) {
-            var_s0 = sp25;
+        u8 clockwiseTurns;
+        u8 counterclockwiseTurns;
+        getRotationDistancesToFallingPiece(M2C_FIELD(candidate, u8 *, 4), &clockwiseTurns, &counterclockwiseTurns);
+        if ((s32) clockwiseTurns < (s32) counterclockwiseTurns) {
+            value = clockwiseTurns;
         } else {
-            var_s0 = sp24;
+            value = counterclockwiseTurns;
         }
         break;
     }
     }
-    return var_s0;
+    return value;
 }
 

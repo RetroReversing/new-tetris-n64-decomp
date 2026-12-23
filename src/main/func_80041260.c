@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80050650(s32, M2C_UNK);                /* extern */
-s32 func_8007E03C(M2C_UNK);                         /* extern */
-extern s32 D_800E1F30;
+M2C_UNK clearScrollerAssetBuffer(s32, M2C_UNK);                /* extern */
+s32 allocateScrollerAssetBuffer(M2C_UNK);                         /* extern */
+extern s32 gBoardCells;
 
 void func_80041260(void) {
-    D_800E1F30 = func_8007E03C(0x264);
-    func_80050650(D_800E1F30 + 0x258, 1);
+    gBoardCells = allocateScrollerAssetBuffer(0x264);
+    clearScrollerAssetBuffer(gBoardCells + 0x258, 1);
 }
 

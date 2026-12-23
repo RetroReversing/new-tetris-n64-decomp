@@ -1,28 +1,32 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-/* identical to func_80054588 (matched), with its names changed by decompdecomp */
+/* identical to clearRowsAboveGarbageInsert (matched), with its names changed by decompdecomp */
 s32 func_80053F40();
-s32 func_80069F10();
-s32 func_8006DE40();
+s32 setLowestScannableLine();
+s32 setBoardPieceCell();
 extern u8 D_800CFF00[];
-void func_8005464C(s32 arg0, void *arg1)
+/**
+ * Clears board rows below the placed piece's lowest occupied row and refreshes the board state. If no
+ * row needs clearing, it leaves the board unchanged.
+ */
+void func_8005464C(s32 gameState, void *placedPiece)
 {
-    register s32 temp_s0;
-    register s32 temp_s0_2;
-    register s32 var_s2;
-    temp_s0 = 0x13 - D_800CFF00[*(u8 *)((s8 *)arg1 + 9)];
-    if (temp_s0 != 0x13) {
-        func_80069F10(temp_s0);
-        temp_s0_2 = temp_s0 + 1;
-        if (temp_s0_2 < 0x14) {
+    register s32 firstClearedRow;
+    register s32 row;
+    register s32 column;
+    firstClearedRow = 0x13 - D_800CFF00[*(u8 *)((s8 *)placedPiece + 9)];
+    if (firstClearedRow != 0x13) {
+        setLowestScannableLine(firstClearedRow);
+        row = firstClearedRow + 1;
+        if (row < 0x14) {
             do {
-                for (var_s2 = 0; var_s2 < 10; var_s2++) {
-                    func_8006DE40(var_s2, temp_s0_2, 6);
+                for (column = 0; column < 10; column++) {
+                    setBoardPieceCell(column, row, 6);
                 }
-                temp_s0_2++;
-            } while (temp_s0_2 < 0x14);
+                row++;
+            } while (row < 0x14);
         }
-        func_80053F40(arg0 + 0x6840, 0);
+        func_80053F40(gameState + 0x6840, 0);
     }
 }
 

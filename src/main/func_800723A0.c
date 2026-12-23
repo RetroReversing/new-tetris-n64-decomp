@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,10 +20,10 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_80072CC8(s32, u8, u8);                 /* extern */
 M2C_UNK func_80073690(s32 *, u8, u8, u8);           /* extern */
-extern s32 *D_8011FC70;
+extern s32 *playerLandfillRenderStates;
 
 void func_800723A0(u8 arg0, u8 arg1, u8 arg2) {
-    func_80072CC8(*D_8011FC70 + (arg0 * 0x24), arg1, arg2);
-    func_80073690((s8 *) D_8011FC70 + 8, arg0, arg1, arg2);
+    func_80072CC8(*playerLandfillRenderStates + (arg0 * 0x24), arg1, arg2);
+    func_80073690((s8 *) playerLandfillRenderStates + 8, arg0, arg1, arg2);
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct Block {
     void *m0;
@@ -9,44 +9,48 @@ typedef struct Block {
 
 extern Block *D_800D3190;
 
-void func_8007E328(void *arg0) {
-    register Block *a1 = D_800D3190;
-    register Block *a2;
+/**
+ * Finds the block that owns an allocation, clears its allocation marker, and merges adjacent free
+ * blocks in both directions. It updates neighboring links so the free list remains connected.
+ */
+void func_8007E328(void *allocation) {
+    register Block *block = D_800D3190;
+    register Block *neighbor;
 
-    if (a1 == NULL) goto end;
+    if (block == NULL) goto end;
 loop_1:
-    if (a1->m0 != arg0) goto advance;
-    a2 = a1->mC;
-    a1->m0 = 0;
-    if (a2 != NULL) {
+    if (block->m0 != allocation) goto advance;
+    neighbor = block->mC;
+    block->m0 = 0;
+    if (neighbor != NULL) {
 loop_3:
-        if (a2->m0 != 0) goto backmerge;
-        a2->m0 = 0;
-        a2->m4 = a2->m4 + a1->m4 + 0x10;
-        a2->m8 = a1->m8;
-        if (a2->m8 != NULL) a2->m8->mC = a2;
-        a1 = a2;
-        a2 = a2->mC;
-        if (a2 != NULL) goto loop_3;
+        if (neighbor->m0 != 0) goto backmerge;
+        neighbor->m0 = 0;
+        neighbor->m4 = neighbor->m4 + block->m4 + 0x10;
+        neighbor->m8 = block->m8;
+        if (neighbor->m8 != NULL) neighbor->m8->mC = neighbor;
+        block = neighbor;
+        neighbor = neighbor->mC;
+        if (neighbor != NULL) goto loop_3;
     }
 backmerge:
-    a2 = a1->m8;
-    if (a2 != NULL) {
+    neighbor = block->m8;
+    if (neighbor != NULL) {
 loop_8:
-        if (a2->m0 != 0) goto end;
-        a2->m0 = 0;
-        a1->m4 = a1->m4 + a2->m4 + 0x10;
-        a1->m8 = a2->m8;
-        if (a1->m8 != NULL) a1->m8->mC = a1;
-        a1 = a2;
-        a2 = a2->m8;
-        if (a2 == NULL) goto end;
+        if (neighbor->m0 != 0) goto end;
+        neighbor->m0 = 0;
+        block->m4 = block->m4 + neighbor->m4 + 0x10;
+        block->m8 = neighbor->m8;
+        if (block->m8 != NULL) block->m8->mC = block;
+        block = neighbor;
+        neighbor = neighbor->m8;
+        if (neighbor == NULL) goto end;
         goto loop_8;
     }
     goto end;
 advance:
-    a1 = a1->m8;
-    if (a1 != NULL) goto loop_1;
+    block = block->m8;
+    if (block != NULL) goto loop_1;
 end:
     return;
 }

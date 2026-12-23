@@ -1,31 +1,35 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 void func_8006E8F8(s32, s32, s32);
-void func_80083560(u8 *, void *);
-extern s32 D_8011FBD0;
+void reportGameError(u8 *, void *);
+extern s32 boardColumnCellPointers;
 
-void func_8006E0E8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    register s32 *var_s0;
-    register s32 *var_s1;
-    register s32 var_s2;
-    register s32 var_s3;
+/**
+ * Swaps the piece references at two board coordinates and updates each moved piece's position. It
+ * reports invalid source or destination coordinates before performing the swap.
+ */
+void func_8006E0E8(s32 sourceX, s32 sourceY, s32 destinationX, s32 destinationY) {
+    register s32 *sourceCell;
+    register s32 *destinationCell;
+    register s32 savedPiece;
+    register s32 pieceAddress;
 
-    if ((arg0 < 0) || (arg0 >= 0xA) || (arg1 < 0) || (arg1 >= 0x14)) {
-        func_80083560("BoardPieces:SwapCubes", "Invalid source");
+    if ((sourceX < 0) || (sourceX >= 0xA) || (sourceY < 0) || (sourceY >= 0x14)) {
+        reportGameError("BoardPieces:SwapCubes", "Invalid source");
     }
-    if ((arg2 < 0) || (arg2 >= 0xA) || (arg3 < 0) || (arg3 >= 0x14)) {
-        func_80083560("BoardPieces:SwapCubes", "Invalid dest");
+    if ((destinationX < 0) || (destinationX >= 0xA) || (destinationY < 0) || (destinationY >= 0x14)) {
+        reportGameError("BoardPieces:SwapCubes", "Invalid dest");
     }
-    var_s0 = (s32 *)D_8011FBD0 + (arg0 + (arg1 * 0xA));
-    var_s1 = (s32 *)D_8011FBD0 + (arg2 + (arg3 * 0xA));
-    var_s2 = var_s0[1];
-    var_s0[1] = var_s1[1];
-    var_s1[1] = var_s2;
-    var_s3 = ((s32 *)D_8011FBD0 + (arg0 + (arg1 * 0xA)))[1];
-    var_s0++;
-    var_s1++;
-    func_8006E8F8(var_s3 + 8, arg0, arg1);
-    var_s3 = ((s32 *)D_8011FBD0 + (arg2 + (arg3 * 0xA)))[1];
-    func_8006E8F8(var_s3 + 8, arg2, arg3);
+    sourceCell = (s32 *)boardColumnCellPointers + (sourceX + (sourceY * 0xA));
+    destinationCell = (s32 *)boardColumnCellPointers + (destinationX + (destinationY * 0xA));
+    savedPiece = sourceCell[1];
+    sourceCell[1] = destinationCell[1];
+    destinationCell[1] = savedPiece;
+    pieceAddress = ((s32 *)boardColumnCellPointers + (sourceX + (sourceY * 0xA)))[1];
+    sourceCell++;
+    destinationCell++;
+    func_8006E8F8(pieceAddress + 8, sourceX, sourceY);
+    pieceAddress = ((s32 *)boardColumnCellPointers + (destinationX + (destinationY * 0xA)))[1];
+    func_8006E8F8(pieceAddress + 8, destinationX, destinationY);
 }
 

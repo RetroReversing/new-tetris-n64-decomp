@@ -1,22 +1,22 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-void func_800709D8(void *arg0, u8 arg1);
+void setPlayerVisualState(void *, u8);
 
-void func_8006F064(void *arg0, u8 arg1) {
-    register s32 var_s0;
-    register s32 *var_s1;
+/** Stores a visual state on the player list and applies it to each non-null active player entry. */
+void func_8006F064(void *playerList, u8 visualState) {
+    register s32 playersRemaining;
+    register s32 *playerEntry;
 
-    *((u8 *)arg0 + 6) = arg1;
-    var_s0 = *((u8 *)arg0 + 5);
-    var_s1 = *(s32 **)arg0;
-    if (var_s0 > 0) {
+    *((u8 *)playerList + 6) = visualState;
+    playersRemaining = *((u8 *)playerList + 5);
+    playerEntry = *(s32 **)playerList;
+    if (playersRemaining > 0) {
         do {
-            if (*var_s1 != 0) {
-                func_800709D8((void *)((s32)*var_s1 + 0x28), arg1);
-                var_s0--;
+            if (*playerEntry != 0) {
+                setPlayerVisualState((void *)((s32)*playerEntry + 0x28), visualState);
+                playersRemaining--;
             }
-            var_s1++;
-        } while (var_s0 > 0);
+            playerEntry++;
+        } while (playersRemaining > 0);
     }
 }
-

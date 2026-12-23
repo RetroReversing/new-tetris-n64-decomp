@@ -1,16 +1,20 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-extern u8 D_8011EF20;
-extern s32 *D_8011FC70;
+extern u8 numberOfActivePlayers;
+extern s32 *playerLandfillRenderStates;
 
-void func_80073BD0(u8 *arg0) {
+/**
+ * Advances the player index with wraparound until it finds a player whose landfill render state is
+ * active, stopping if it returns to the starting player.
+ */
+void func_80073BD0(u8 *playerIndex) {
     register u8 temp_a1;
     register u8 divisor;
 
-    temp_a1 = *arg0;
-    divisor = D_8011EF20;
+    temp_a1 = *playerIndex;
+    divisor = numberOfActivePlayers;
     do {
-        *arg0 = (u8)((*arg0 + 1) % divisor);
-    } while (*(u8 *)(*arg0 * 0x24 + *D_8011FC70) == 0 && *arg0 != temp_a1);
+        *playerIndex = (u8)((*playerIndex + 1) % divisor);
+    } while (*(u8 *)(*playerIndex * 0x24 + *playerLandfillRenderStates) == 0 && *playerIndex != temp_a1);
 }
 

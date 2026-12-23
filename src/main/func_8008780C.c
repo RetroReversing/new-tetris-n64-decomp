@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -27,15 +27,18 @@ extern M2C_UNK D_80128D18;
 typedef struct { s16 type; s16 pad; s32 arg; } S_msg;
 S_msg D_80128DC0;
 
-void func_8008780C(s32 arg0) {
+/**
+ * Prepares and queues a game message, waits for the completion signal, then performs message cleanup.
+ */
+void func_8008780C(s32 messageArgument) {
     char sp20[0x8];
     s32 pad[2];
 
-    func_80087770(arg0);
+    func_80087770(messageArgument);
     D_80128DC0.type = 0;
-    D_80128DC0.arg = arg0;
+    D_80128DC0.arg = messageArgument;
     osJamMesg(&D_80128CE0, &D_80128DC0, 0);
     osRecvMesg(&D_80128D18, sp20, 1);
-    func_8008777C(arg0);
+    func_8008777C(messageArgument);
 }
 

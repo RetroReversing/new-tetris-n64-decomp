@@ -1,58 +1,62 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 s32 coss(u16);
 s32 sins(u16);
 void func_80075700(void *, s32, s32, s32);
 void func_80057460(void **, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_8005BBFC(void **);
-void func_8005BE40(void **);
-extern u16 D_800E20B0;
-extern u8 *D_800E20C0;
+void beginDisplayListBatch(void **);
+void finishDisplayListBatch(void **);
+extern u16 gEndScrollerPlayerIndex;
+extern u8 *gDisplayListHead;
 
-void func_8008085C(u8 *arg0) {
-    register void *temp_s0;
-    register s16 *temp_s1;
-    register s32 temp_s2;
-    register s32 temp_s3;
-    register s32 temp_s4;
-    void *sp48;
+/**
+ * Builds the end-scroller title panel by calculating its transformed vertices, invoking the panel
+ * setup callback, and drawing the selected player’s title graphic.
+ */
+void func_8008085C(u8 *scroller) {
+    register void *titlePanel;
+    register s16 *vertexData;
+    register s32 leftX;
+    register s32 topY;
+    register s32 depthOffset;
+    void *displayListCommand;
 
-    temp_s0 = arg0 + 0x30;
-    temp_s1 = *(s16 **)((arg0 + 0x14) + (D_800E20B0 * 4));
-    *temp_s1 = 0xC8;
-    temp_s1++;
-    *temp_s1 = 0x96;
-    temp_s1++;
-    *temp_s1 = 0;
-    temp_s1++;
-    *temp_s1 = 0;
-    temp_s1++;
-    *(s16 **)((s8 *)temp_s0 + 4) = temp_s1;
+    titlePanel = scroller + 0x30;
+    vertexData = *(s16 **)((scroller + 0x14) + (gEndScrollerPlayerIndex * 4));
+    *vertexData = 0xC8;
+    vertexData++;
+    *vertexData = 0x96;
+    vertexData++;
+    *vertexData = 0;
+    vertexData++;
+    *vertexData = 0;
+    vertexData++;
+    *(s16 **)((s8 *)titlePanel + 4) = vertexData;
 
-    temp_s2 = sins(*(u16 *)(arg0 + 0x7C)) << 7;
-    temp_s3 = coss(*(u16 *)(arg0 + 0x7E)) << 7;
-    temp_s4 = (sins(*(u16 *)(arg0 + 0x80)) << 7) + 0xF00000;
-    temp_s2 += temp_s3 >> 1;
+    leftX = sins(*(u16 *)(scroller + 0x7C)) << 7;
+    topY = coss(*(u16 *)(scroller + 0x7E)) << 7;
+    depthOffset = (sins(*(u16 *)(scroller + 0x80)) << 7) + 0xF00000;
+    leftX += topY >> 1;
 
-    *(s32 *)((s8 *)temp_s0 + 0x24) = temp_s2;
-    *(s32 *)((s8 *)temp_s0 + 0x28) = temp_s3;
-    *(s32 *)((s8 *)temp_s0 + 0x2C) = temp_s2 + temp_s4;
-    *(s32 *)((s8 *)temp_s0 + 0x30) = temp_s3;
-    *(s32 *)((s8 *)temp_s0 + 0x38) = temp_s3 + temp_s4;
-    *(s32 *)((s8 *)temp_s0 + 0x34) = temp_s2;
-    *(s32 *)((s8 *)temp_s0 + 0x3C) = (temp_s2 + temp_s4) >> 1;
-    *(s32 *)((s8 *)temp_s0 + 0x40) = (temp_s4 / 2) + temp_s3;
+    *(s32 *)((s8 *)titlePanel + 0x24) = leftX;
+    *(s32 *)((s8 *)titlePanel + 0x28) = topY;
+    *(s32 *)((s8 *)titlePanel + 0x2C) = leftX + depthOffset;
+    *(s32 *)((s8 *)titlePanel + 0x30) = topY;
+    *(s32 *)((s8 *)titlePanel + 0x38) = topY + depthOffset;
+    *(s32 *)((s8 *)titlePanel + 0x34) = leftX;
+    *(s32 *)((s8 *)titlePanel + 0x3C) = (leftX + depthOffset) >> 1;
+    *(s32 *)((s8 *)titlePanel + 0x40) = (depthOffset / 2) + topY;
 
-    func_80075700(temp_s0, 0xC8, 0x96, 2);
-    *(s32 *)((s8 *)temp_s0 + 8) = *(s32 *)(arg0 + 0);
-    *(s32 *)temp_s0 = *(s32 *)(arg0 + 8);
-    ((void (*)(u8 *))(*(u32 *)(arg0 + 0x74)))(arg0 + 0x1C);
+    func_80075700(titlePanel, 0xC8, 0x96, 2);
+    *(s32 *)((s8 *)titlePanel + 8) = *(s32 *)(scroller + 0);
+    *(s32 *)titlePanel = *(s32 *)(scroller + 8);
+    ((void (*)(u8 *))(*(u32 *)(scroller + 0x74)))(scroller + 0x1C);
 
-    sp48 = D_800E20C0;
-    D_800E20C0 += 8;
-    *(s32 *)sp48 = 0xED000000;
-    *(s32 *)((s8 *)sp48 + 4) = 0x63C4AC;
-    func_8005BBFC(&D_800E20C0);
-    func_80057460(&D_800E20C0, *(s32 *)((arg0 + 0x14) + (D_800E20B0 * 4)), 0, 0x67, 0x46, 0xFF, 0xFF, 0xFF, 0xFF);
-    func_8005BE40(&D_800E20C0);
+    displayListCommand = gDisplayListHead;
+    gDisplayListHead += 8;
+    *(s32 *)displayListCommand = 0xED000000;
+    *(s32 *)((s8 *)displayListCommand + 4) = 0x63C4AC;
+    beginDisplayListBatch(&gDisplayListHead);
+    func_80057460(&gDisplayListHead, *(s32 *)((scroller + 0x14) + (gEndScrollerPlayerIndex * 4)), 0, 0x67, 0x46, 0xFF, 0xFF, 0xFF, 0xFF);
+    finishDisplayListBatch(&gDisplayListHead);
 }

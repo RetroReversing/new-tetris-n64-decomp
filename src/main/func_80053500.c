@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80054F5C();                            /* extern */
-M2C_UNK func_8006093C();                            /* extern */
-M2C_UNK func_80075DF4();                            /* extern */
+M2C_UNK scalePieceCoordinatesForRender();                            /* extern */
+M2C_UNK initializeCosineLookupTable();                            /* extern */
+M2C_UNK initializeTetrominoColorData();                            /* extern */
 extern s16 D_800CFED4;
 
 void func_80053500(void) {
     D_800CFED4 = 1;
-    func_8006093C();
-    func_80075DF4();
-    func_80054F5C();
+    initializeCosineLookupTable();
+    initializeTetrominoColorData();
+    scalePieceCoordinatesForRender();
 }
 

@@ -1,32 +1,36 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-u32 func_8007BCB4(s32);
-extern s8 D_800CF838;
+u32 getWonderAssetLoadProgress(s32);
+extern s8 gWonderViewerAssets;
 extern s32 D_800CF924[];
 extern s32 D_800CF928[];
 extern s32 D_8011FCF0;
 
-s32 func_80046280(s8 arg0) {
-    register u32 var_s0;
-    register s32 var_s1;
-    register s32 temp_s2;
-    register s32 temp_s3;
+/**
+ * Returns how much of the selected Wonder asset has loaded as a percentage. It uses the asset's offset
+ * range and clamps the result to 0 or 100 when the index is outside the active range.
+ */
+s32 func_80046280(s8 assetIndex) {
+    register u32 percent;
+    register s32 assetStartOffset;
+    register s32 assetSize;
+    register s32 loadedBytes;
 
-    temp_s3 = func_8007BCB4(D_8011FCF0);
-    var_s0 = 0;
-    if (arg0 > D_800CF838) {
-        var_s0 = 0;
-    } else if (arg0 < D_800CF838) {
-        var_s0 = 100;
+    loadedBytes = getWonderAssetLoadProgress(D_8011FCF0);
+    percent = 0;
+    if (assetIndex > gWonderViewerAssets) {
+        percent = 0;
+    } else if (assetIndex < gWonderViewerAssets) {
+        percent = 100;
     } else {
-        if (arg0 != 0) {
-            var_s1 = D_800CF924[arg0];
+        if (assetIndex != 0) {
+            assetStartOffset = D_800CF924[assetIndex];
         } else {
-            var_s1 = 0;
+            assetStartOffset = 0;
         }
-        temp_s2 = D_800CF928[arg0] - var_s1;
-        var_s0 = ((u32)((temp_s3 - var_s1) * 100) / (u32)temp_s2) & 0xFF;
+        assetSize = D_800CF928[assetIndex] - assetStartOffset;
+        percent = ((u32)((loadedBytes - assetStartOffset) * 100) / (u32)assetSize) & 0xFF;
     }
-    return var_s0;
+    return percent;
 }
 

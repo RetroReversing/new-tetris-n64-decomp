@@ -1,13 +1,17 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-extern s32 *D_800E1F40;
-void func_80041DA0(void *, void *);
+extern s32 *gSidewaysPiecePreview;
+void copyPieceCell(void *, void *);
 
-void func_80042738(s32 arg0) {
-    register s32 var_s0;
-    if (D_800E1F40 != NULL) {
-        for (var_s0 = 0; var_s0 < 3; var_s0 = (u8)(var_s0 + 1)) {
-            func_80041DA0((var_s0 * 3) + arg0, *D_800E1F40 + (var_s0 * 8) + 2);
+/**
+ * Copies three rows of the sideways-piece preview into the requested board column. Each row copies one
+ * three-byte cell from the preview buffer.
+ */
+void func_80042738(s32 destinationColumnOffset) {
+    register s32 previewRow;
+    if (gSidewaysPiecePreview != NULL) {
+        for (previewRow = 0; previewRow < 3; previewRow = (u8)(previewRow + 1)) {
+            copyPieceCell((previewRow * 3) + destinationColumnOffset, *gSidewaysPiecePreview + (previewRow * 8) + 2);
         }
     }
 }

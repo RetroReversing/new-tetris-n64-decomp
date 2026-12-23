@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,18 +17,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8006BF90(S_func_8006BC8C_arg0 *arg0, s32 arg1) {
-    if (arg0->unk_00 != 0) {
+/**
+ * Advances both player's turn animations and checks for landing events. When both pieces reach the
+ * completed state, it marks the turn as finished.
+ */
+void func_8006BF90(S_func_8006BC8C_arg0 *turnState, s32 frameStep) {
+    if (turnState->unk_00 != 0) {
         return;
     }
-    func_8006BC8C(arg0, arg1);
-    func_8006BD94(arg0, arg1);
-    if (((arg0->unk_10 == 0) && (arg0->unk_12 == 0)) || ((arg0->unk_11 == 0) && (arg0->unk_13 == 0))) {
-        func_8006BE9C(arg0);
+    advanceLeftPieceTurnAnimation(turnState, frameStep);
+    updateFallingPieceTurnAnimation(turnState, frameStep);
+    if (((turnState->unk_10 == 0) && (turnState->unk_12 == 0)) || ((turnState->unk_11 == 0) && (turnState->unk_13 == 0))) {
+        startBoardPieceTurnAnimation(turnState);
     }
-    if ((arg0->unk_10 == 0) && (arg0->unk_12 != 0) && (arg0->unk_11 == 0) && (arg0->unk_13 != 0)) {
-        arg0->unk_00 = 1;
-        arg0->unk_01 = 1;
+    if ((turnState->unk_10 == 0) && (turnState->unk_12 != 0) && (turnState->unk_11 == 0) && (turnState->unk_13 != 0)) {
+        turnState->unk_00 = 1;
+        turnState->unk_01 = 1;
     }
 }
 

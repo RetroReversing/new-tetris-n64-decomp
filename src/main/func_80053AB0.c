@@ -1,42 +1,46 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 s32 func_8004370C();
 s32 func_80066464(s32);
-s32 func_80067DD8(s32);
+s32 initializePieceVisuals(s32);
 s32 func_80068904();
 s32 func_80068B18();
-s32 func_80083560();
-extern s32 D_801109F4;
-extern void *D_8011FB80;
-void func_80053AB0(void *arg0)
+s32 reportGameError();
+extern s32 gFrameDelta;
+extern void *gMultisquareTrailVertices;
+/**
+ * Advances the next pieces animation once for each elapsed frame, then handles the multisquare trail
+ * completion state. On completion it resets the state bytes and refreshes the next piece visuals.
+ */
+void func_80053AB0(void *nextPieceState)
 {
-  register s32 var_s0;
-  register s32 var_s1;
-  var_s0 = D_801109F4;
-  if (0 < var_s0)
+  register s32 framesRemaining;
+  register s32 trailState;
+  framesRemaining = gFrameDelta;
+  if (0 < framesRemaining)
   {
     do
     {
       func_80068904();
-      var_s0 -= 1;
+      framesRemaining -= 1;
     }
-    while (var_s0 > 0);
+    while (framesRemaining > 0);
   }
-  var_s1 = *((u8 *) (((char *) D_8011FB80) + 1));
-  if (var_s1 != 0)
+  trailState = *((u8 *) (((char *) gMultisquareTrailVertices) + 1));
+  if (trailState != 0)
   {
-    if (var_s1 == 1)
+    if (trailState == 1)
     {
-      *((s8 *) (((char *) arg0) + 0)) = 2;
-      *((s8 *) (((char *) arg0) + 1)) = 0;
-      *((s8 *) (((char *) arg0) + 2)) = 0;
-      var_s1 = func_80068B18();
-      func_80067DD8(var_s1);
-      func_80066464(*((s32 *) (((char *) arg0) + 4)));
+      *((s8 *) (((char *) nextPieceState) + 0)) = 2;
+      *((s8 *) (((char *) nextPieceState) + 1)) = 0;
+      *((s8 *) (((char *) nextPieceState) + 2)) = 0;
+      trailState = func_80068B18();
+      initializePieceVisuals(trailState);
+      func_80066464(*((s32 *) (((char *) nextPieceState) + 4)));
       func_8004370C();
       return;
     }
-    func_80083560("Invalid return value", "NextPieces:Update, frameact.c");
+    reportGameError("Invalid return value", "NextPieces:Update, frameact.c");
   }
 }
 

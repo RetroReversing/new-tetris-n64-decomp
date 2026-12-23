@@ -18,14 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8007BCC4(void *, M2C_UNK);                 /* extern */
-M2C_UNK func_800AC22C(void *, M2C_UNK, M2C_UNK);    /* extern */
+s32 computeSaveRecordChecksum(void *, M2C_UNK);                 /* extern */
+M2C_UNK writeEepromBlockSynchronously(void *, M2C_UNK, M2C_UNK);    /* extern */
 u64 osGetTime();                                    /* extern */
 
-void func_8007C5CC(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x18F4) = (u32) osGetTime();
-    M2C_FIELD(arg0, s32 *, 0x18FC) = func_8007BCC4(arg0, 0x18FC);
-    func_800AC22C(arg0, 0x08000000, 0x1900);
-    func_800AC22C(arg0, 0x08001900, 0x1900);
-    func_800AC22C(arg0, 0x08003200, 0x1900);
+/**
+ * Updates the save record timestamp and checksum, then writes the three EEPROM blocks used by the
+ * Wonder backdrop save data.
+ */
+void func_8007C5CC(void *saveData) {
+    M2C_FIELD(saveData, u32 *, 0x18F4) = (u32) osGetTime();
+    M2C_FIELD(saveData, s32 *, 0x18FC) = computeSaveRecordChecksum(saveData, 0x18FC);
+    writeEepromBlockSynchronously(saveData, 0x08000000, 0x1900);
+    writeEepromBlockSynchronously(saveData, 0x08001900, 0x1900);
+    writeEepromBlockSynchronously(saveData, 0x08003200, 0x1900);
 }

@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006A4EC(s8, s8, u8);                  /* extern */
+M2C_UNK testFourByFourBoardRegion(s8, s8, u8);                  /* extern */
 
 void func_8006A6BC(void *arg0) {
-    func_8006A4EC(M2C_FIELD(arg0, s8 *, 9), M2C_FIELD(arg0, s8 *, 0xA), M2C_FIELD(arg0, u8 *, 1));
+    testFourByFourBoardRegion(M2C_FIELD(arg0, s8 *, 9), M2C_FIELD(arg0, s8 *, 0xA), M2C_FIELD(arg0, u8 *, 1));
 }

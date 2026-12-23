@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 typedef struct { s32 unk0; s32 unk4; } Wave;
 typedef struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; } Inst;
@@ -8,49 +8,53 @@ typedef struct {
     s32 count0; s32 count4; s32 count8; s32 countC;
     s32 unk10; s32 unk14; s32 unk18; s32 unk1C;
 } Bank;
-void func_800AB9B4();
+void relocateAudioPointers();
 
-void func_800ABAB8(Bank *arg0, s32 arg1) {
-    s32 n;
-    Wave *w;
-    Inst *inst;
-    Key *k;
-    Env *e;
+/**
+ * Relocates the wave, instrument, key, and envelope tables in an audio bank by an offset. It also
+ * updates pointer fields inside each table entry and clears each envelope's runtime state.
+ */
+void func_800ABAB8(Bank *bank, s32 relocationOffset) {
+    s32 entryCount;
+    Wave *wave;
+    Inst *instrument;
+    Key *key;
+    Env *envelope;
 
-    if (*(u8 **)&arg0->unk10 != 0) {
-        arg0->unk10 = arg0->unk10 + arg1;
+    if (*(u8 **)&bank->unk10 != 0) {
+        bank->unk10 = bank->unk10 + relocationOffset;
     }
-    if (*(u8 **)&arg0->unk14 != 0) {
-        arg0->unk14 = arg0->unk14 + arg1;
+    if (*(u8 **)&bank->unk14 != 0) {
+        bank->unk14 = bank->unk14 + relocationOffset;
     }
-    if (*(u8 **)&arg0->unk18 != 0) {
-        arg0->unk18 = arg0->unk18 + arg1;
+    if (*(u8 **)&bank->unk18 != 0) {
+        bank->unk18 = bank->unk18 + relocationOffset;
     }
-    if (*(u8 **)&arg0->unk1C != 0) {
-        arg0->unk1C = arg0->unk1C + arg1;
+    if (*(u8 **)&bank->unk1C != 0) {
+        bank->unk1C = bank->unk1C + relocationOffset;
     }
-    w = (Wave *)arg0->unk14;
-    for (n = arg0->count4; n != 0; n--) {
-        w->unk4 = w->unk4 + arg1;
-        w++;
+    wave = (Wave *)bank->unk14;
+    for (entryCount = bank->count4; entryCount != 0; entryCount--) {
+        wave->unk4 = wave->unk4 + relocationOffset;
+        wave++;
     }
-    inst = (Inst *)arg0->unk10;
-    for (n = arg0->count0; n != 0; n--, inst++) {
-        func_800AB9B4(inst, arg1);
+    instrument = (Inst *)bank->unk10;
+    for (entryCount = bank->count0; entryCount != 0; entryCount--, instrument++) {
+        relocateAudioPointers(instrument, relocationOffset);
     }
-    k = (Key *)arg0->unk18;
-    for (n = arg0->count8; n != 0; n--) {
-        if (k->unk10 != 0) {
-            k->unk14 = k->unk14 + arg1;
+    key = (Key *)bank->unk18;
+    for (entryCount = bank->count8; entryCount != 0; entryCount--) {
+        if (key->unk10 != 0) {
+            key->unk14 = key->unk14 + relocationOffset;
         }
-        k++;
+        key++;
     }
-    e = (Env *)arg0->unk1C;
-    for (n = arg0->countC; n != 0; n--) {
-        e->unk0 = e->unk0 + arg1;
-        e->unk4 = e->unk4 + arg1;
-        e->unk8 = 0;
-        e++;
+    envelope = (Env *)bank->unk1C;
+    for (entryCount = bank->countC; entryCount != 0; entryCount--) {
+        envelope->unk0 = envelope->unk0 + relocationOffset;
+        envelope->unk4 = envelope->unk4 + relocationOffset;
+        envelope->unk8 = 0;
+        envelope++;
     }
 }
 

@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80060B04(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK initializeSelectedPieceStates(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
 void func_80060AD4(s32 arg0) {
-    func_80060B04(arg0, -1, 0, 0);
+    initializeSelectedPieceStates(arg0, -1, 0, 0);
 }

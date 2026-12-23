@@ -1,10 +1,14 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-extern u8 *D_800E20C0;
-extern u8 D_8011FC50;
-extern u8 D_8011FC51;
+extern u8 *gDisplayListHead;
+extern u8 spriteRenderMode;
+extern u8 spriteAlphaCompare;
 
-void func_8006FC8C(u8 arg0, u8 arg1) {
+/**
+ * Emits display-list commands when the sprite render mode or alpha-compare setting changes. It caches
+ * both settings to skip redundant state updates.
+ */
+void func_8006FC8C(u8 renderMode, u8 alphaCompare) {
     register u8 *var_a2;
     u8 *sp20;
     u8 *sp1C;
@@ -14,14 +18,14 @@ void func_8006FC8C(u8 arg0, u8 arg1) {
     u8 *spC;
     u8 *sp8;
 
-    if ((arg0 != D_8011FC50) || (arg1 != D_8011FC51)) {
-        var_a2 = D_800E20C0;
+    if ((renderMode != spriteRenderMode) || (alphaCompare != spriteAlphaCompare)) {
+        var_a2 = gDisplayListHead;
         sp20 = var_a2;
         *(s32 *)sp20 = 0xE7000000;
         *(s32 *)(sp20 + 4) = 0;
         var_a2 += 8;
-        if (arg0 != D_8011FC50) {
-            switch (arg0) {
+        if (renderMode != spriteRenderMode) {
+            switch (renderMode) {
             case 1:
                 sp1C = var_a2;
                 *(s32 *)sp1C = 0xE3000A01;
@@ -43,10 +47,10 @@ void func_8006FC8C(u8 arg0, u8 arg1) {
                 *(s32 *)(sp10 + 4) = 0x13FCF8FB;
                 break;
             }
-            D_8011FC50 = arg0;
+            spriteRenderMode = renderMode;
         }
-        if (arg1 != D_8011FC51) {
-            if (arg1 != 0) {
+        if (alphaCompare != spriteAlphaCompare) {
+            if (alphaCompare != 0) {
                 spC = var_a2;
                 *(s32 *)spC = 0xE200001C;
                 var_a2 += 8;
@@ -57,9 +61,9 @@ void func_8006FC8C(u8 arg0, u8 arg1) {
                 var_a2 += 8;
                 *(s32 *)(sp8 + 4) = 0x552048;
             }
-            D_8011FC51 = arg1;
+            spriteAlphaCompare = alphaCompare;
         }
-        D_800E20C0 = var_a2;
+        gDisplayListHead = var_a2;
     }
 }
 

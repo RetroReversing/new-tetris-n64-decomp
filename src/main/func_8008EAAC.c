@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 #endif
 
 void func_8008ED84(u8 *); /* matched callee */
-s32 func_8008EE24(void *, s32); /* matched callee */
-s32 func_8008EEFC(void *, void **); /* matched callee */
+s32 scaleAudioSampleCount(void *, s32); /* matched callee */
+s32 findNearestAudioSampleNode(void *, void **); /* matched callee */
 extern s32 *alGlobals;
 
 typedef struct {
@@ -41,54 +41,58 @@ typedef struct {
     s32 m4;
 } Rec_func_8008EAAC_sp2C;
 
-s32 *func_8008EAAC(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3) {
-    void *sp4C;
-    void *temp_t6;
-    u8 *sp44;
-    s16 sp42;
-    s32 *sp3C;
-    s32 *sp38;
-    s32 sp34;
-    s32 sp30;
-    s32 *sp2C;
+/**
+ * Adds audio sample commands to the display list, waiting for enough audio buffer space and splitting
+ * samples into chunks as needed.
+ */
+s32 *func_8008EAAC(s32 *displayList, s32 *commandCount, s32 sampleBuffer, s32 sampleCount) {
+    void *audioCommand;
+    void *audioDriver;
+    u8 *audioGlobals;
+    s16 resampleFlag;
+    s32 *commandCursor;
+    s32 *nextCommand;
+    s32 chunkSamples;
+    s32 sampleOffset;
+    s32 *command;
 
-    sp42 = 0;
-    sp44 = alGlobals;
-    sp3C = arg0;
-    sp30 = arg2;
+    resampleFlag = 0;
+    audioGlobals = alGlobals;
+    commandCursor = displayList;
+    sampleOffset = sampleBuffer;
     if (*alGlobals == 0) {
-        *arg1 = 0;
-        return arg0;
+        *commandCount = 0;
+        return displayList;
     }
-    (((Rec_func_8008EAAC_sp44 *) sp44)->m1C) = func_8008EEFC(sp44, &sp4C);
-    if (((((Rec_func_8008EAAC_sp44 *) sp44)->m1C) - (((Rec_func_8008EAAC_sp44 *) sp44)->m20)) < arg3) {
+    (((Rec_func_8008EAAC_sp44 *) audioGlobals)->m1C) = findNearestAudioSampleNode(audioGlobals, &audioCommand);
+    if (((((Rec_func_8008EAAC_sp44 *) audioGlobals)->m1C) - (((Rec_func_8008EAAC_sp44 *) audioGlobals)->m20)) < sampleCount) {
         do {
-            (((Rec_func_8008EAAC_sp4C *) sp4C)->m10) = (s32) (func_8008EE24(sp44, M2C_FIELD(sp4C, s32 (**)(void *), 8)(sp4C)) + (((Rec_func_8008EAAC_sp44 *) sp44)->m1C));
-            (((Rec_func_8008EAAC_sp44 *) sp44)->m1C) = func_8008EEFC(sp44, &sp4C);
-        } while (((((Rec_func_8008EAAC_sp44 *) sp44)->m1C) - (((Rec_func_8008EAAC_sp44 *) sp44)->m20)) < arg3);
+            (((Rec_func_8008EAAC_sp4C *) audioCommand)->m10) = (s32) (scaleAudioSampleCount(audioGlobals, M2C_FIELD(audioCommand, s32 (**)(void *), 8)(audioCommand)) + (((Rec_func_8008EAAC_sp44 *) audioGlobals)->m1C));
+            (((Rec_func_8008EAAC_sp44 *) audioGlobals)->m1C) = findNearestAudioSampleNode(audioGlobals, &audioCommand);
+        } while (((((Rec_func_8008EAAC_sp44 *) audioGlobals)->m1C) - (((Rec_func_8008EAAC_sp44 *) audioGlobals)->m20)) < sampleCount);
     }
-    if (arg3 > 0) {
+    if (sampleCount > 0) {
         do {
-            if ((((Rec_func_8008EAAC_sp44 *) sp44)->m48) < arg3) {
-                sp34 = (((Rec_func_8008EAAC_sp44 *) sp44)->m48);
+            if ((((Rec_func_8008EAAC_sp44 *) audioGlobals)->m48) < sampleCount) {
+                chunkSamples = (((Rec_func_8008EAAC_sp44 *) audioGlobals)->m48);
             } else {
-                sp34 = arg3;
+                chunkSamples = sampleCount;
             }
-            sp38 = sp3C;
-            sp38 = sp3C + 2;
-            sp2C = sp3C;
-            *sp3C = 0x07000000;
-            (((Rec_func_8008EAAC_sp2C *) sp2C)->m4) = 0;
-            temp_t6 = (((Rec_func_8008EAAC_sp44 *) sp44)->m38);
-            M2C_FIELD(temp_t6, M2C_UNK (**)(void *, M2C_UNK, s32), 8)(temp_t6, 6, sp30);
-            sp3C = M2C_FIELD(temp_t6, s32 *(**)(void *, s16 *, s32, s32, s32 *), 4)(temp_t6, &sp42, sp34, (((Rec_func_8008EAAC_sp44 *) sp44)->m20), sp38);
-            arg3 -= sp34;
-            sp30 += sp34 * 2 * 2;
-            (((Rec_func_8008EAAC_sp44 *) sp44)->m20) = (s32) ((((Rec_func_8008EAAC_sp44 *) sp44)->m20) + sp34);
-        } while (arg3 > 0);
+            nextCommand = commandCursor;
+            nextCommand = commandCursor + 2;
+            command = commandCursor;
+            *commandCursor = 0x07000000;
+            (((Rec_func_8008EAAC_sp2C *) command)->m4) = 0;
+            audioDriver = (((Rec_func_8008EAAC_sp44 *) audioGlobals)->m38);
+            M2C_FIELD(audioDriver, M2C_UNK (**)(void *, M2C_UNK, s32), 8)(audioDriver, 6, sampleOffset);
+            commandCursor = M2C_FIELD(audioDriver, s32 *(**)(void *, s16 *, s32, s32, s32 *), 4)(audioDriver, &resampleFlag, chunkSamples, (((Rec_func_8008EAAC_sp44 *) audioGlobals)->m20), nextCommand);
+            sampleCount -= chunkSamples;
+            sampleOffset += chunkSamples * 2 * 2;
+            (((Rec_func_8008EAAC_sp44 *) audioGlobals)->m20) = (s32) ((((Rec_func_8008EAAC_sp44 *) audioGlobals)->m20) + chunkSamples);
+        } while (sampleCount > 0);
     }
-    *arg1 = (s32) ((s8 *)sp3C - (s8 *)arg0) >> 3;
-    func_8008ED84(sp44);
-    return sp3C;
+    *commandCount = (s32) ((s8 *)commandCursor - (s8 *)displayList) >> 3;
+    func_8008ED84(audioGlobals);
+    return commandCursor;
 }
 

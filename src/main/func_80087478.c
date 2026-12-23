@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800746C0(M2C_UNK *, s32, u16);         /* extern */
+M2C_UNK loadWonderImage(M2C_UNK *, s32, u16);         /* extern */
 extern M2C_UNK D_7C1960;
 
 void func_80087478(s32 arg0, u16 arg1) {
-    func_800746C0(&D_7C1960, arg0, arg1);
+    loadWonderImage(&D_7C1960, arg0, arg1);
 }

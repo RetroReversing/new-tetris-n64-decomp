@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006D728(s32);                         /* extern */
-M2C_UNK func_80083560();        /* extern */
+M2C_UNK updateBoardNeighborAudioMorph(s32);                         /* extern */
+M2C_UNK reportGameError();        /* extern */
 
 void func_8006DB54(void *arg0, M2C_UNK arg1) {
     if (M2C_FIELD(arg0, u8 *, 4) == 1) {
-        do { func_8006D728(M2C_FIELD(arg0, s32 *, 0)); } while (0);
+        do { updateBoardNeighborAudioMorph(M2C_FIELD(arg0, s32 *, 0)); } while (0);
         return;
     }
-    func_80083560("invalid type, boardpieces.c", "UpdateQueueEntry:Update");
+    reportGameError("invalid type, boardpieces.c", "UpdateQueueEntry:Update");
 }

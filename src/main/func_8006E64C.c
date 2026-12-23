@@ -1,18 +1,22 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-void func_8006DC1C(u8 *, s32, u8);
-extern s32 D_8011FBD0;
+void enqueueBoardPieceUpdate(u8 *, s32, u8);
+extern s32 boardColumnCellPointers;
 
-void func_8006E64C(s32 arg0, s32 arg1) {
-    register void *temp_s0;
+/**
+ * Checks whether the board coordinates are in range and whether the cell contains a removable piece.
+ * If so, clears that piece from the board's active storage.
+ */
+void func_8006E64C(s32 column, s32 row) {
+    register void *cell;
 
-    if (arg0 < 0 || arg0 >= 0xA || arg1 < 0 || arg1 >= 0x14) {
+    if (column < 0 || column >= 0xA || row < 0 || row >= 0x14) {
         return;
     }
-    temp_s0 = *(void **)((u8 *)D_8011FBD0 + ((arg0 + arg1 * 0xA) * 4) + 4);
-    if (((u8 *)temp_s0)[1] == 7) {
+    cell = *(void **)((u8 *)boardColumnCellPointers + ((column + row * 0xA) * 4) + 4);
+    if (((u8 *)cell)[1] == 7) {
         return;
     }
-    func_8006DC1C((u8 *)(D_8011FBD0 + 0x344), (s32)temp_s0, 1);
+    enqueueBoardPieceUpdate((u8 *)(boardColumnCellPointers + 0x344), (s32)cell, 1);
 }
 

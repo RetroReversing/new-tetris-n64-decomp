@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800527AC(s32);                         /* extern */
+M2C_UNK resetRecordAnimationState(s32);                         /* extern */
 
 void func_800529BC(u8 *arg0, s32 arg1) {
-    func_800527AC(arg0 + 0x14);
+    resetRecordAnimationState(arg0 + 0x14);
     M2C_FIELD(arg0, s32 *, 0x10) = (s32) (M2C_FIELD(arg0, s32 *, 0x10) + arg1);
 }

@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80065ADC(s32, s32);                    /* extern */
+M2C_UNK updateHeldPiece(s32, s32);                    /* extern */
 
 void func_80066160(s32 arg0, s32 arg1) {
-    func_80065ADC(arg0, arg1);
-    func_80065ADC(arg0 + 0xA48, arg1);
+    updateHeldPiece(arg0, arg1);
+    updateHeldPiece(arg0 + 0xA48, arg1);
 }

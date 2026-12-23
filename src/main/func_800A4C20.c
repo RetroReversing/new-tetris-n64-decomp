@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 typedef struct {
     u32 w0;
@@ -16,6 +16,10 @@ typedef struct {
 
 u32 osVirtualToPhysical(void *);
 
+/**
+ * Appends a command for the selected model segment, then appends a command for each model display
+ * list. Returns the graphics pointer just past the emitted commands.
+ */
 GfxWords *func_800A4C20(GfxWords *gfx, DrawModel *model, s32 frame) {
     s32 count;
     void **list;

@@ -21,55 +21,59 @@ void func_8007E9F8(f32); /* matched callee */
 void func_8007ECC8(f32); /* matched callee */
 void func_80083100(void); /* matched callee */
 void func_8008313C(void); /* matched callee */
-M2C_UNK func_8004A34C();                            /* extern */
-M2C_UNK func_80077098(void **);                     /* extern */
-s32 func_8007E750();                                /* extern */
-s32 func_8007EA2C();                                /* extern */
-extern s8 D_800CFEE8;
+M2C_UNK waitForAssetTransfers();                            /* extern */
+M2C_UNK updateHallOfFameTextState(void **);                     /* extern */
+s32 updateLogoFade();                                /* extern */
+s32 updateLogoFadeOut();                                /* extern */
+extern s8 wonderSceneReady;
 extern void *D_800D32E0;
-extern s32 D_800D3310;
-extern s32 D_800D3318;
-extern s32 D_800D331C;
-extern s32 D_800D3320;
-extern s32 D_800D3324;
-extern M2C_UNK D_8011EF30;
+extern s32 wonderHallRevealThreshold;
+extern s32 wonderHallTransitionState;
+extern s32 wonderHallTransitionPending;
+extern s32 wonderHallRevealFrames;
+extern s32 wonderHallFadeOutActive;
+extern M2C_UNK wonderPauseMenuTextBuffer;
 
+/**
+ * Advances the Wonder Hall of Fame reveal and logo fade. Once the text is ready, it waits for asset
+ * transfers and marks the scene ready.
+ */
 void func_80083160(void) {
-    if (D_800D3318 == 0) {
-        if (D_800D331C != 0) {
+    if (wonderHallTransitionState == 0) {
+        if (wonderHallTransitionPending != 0) {
             func_80083100();
-            D_800D331C = 0;
+            wonderHallTransitionPending = 0;
             func_8007ECC8(100.0f);
-            D_800D3324 = 1;
-            func_8007EA2C();
-            D_800D3320 = 0;
+            wonderHallFadeOutActive = 1;
+            updateLogoFadeOut();
+            wonderHallRevealFrames = 0;
             return;
         }
-        if (((M2C_FIELD(&D_8011EF30, s32 *, 0x24) & 0x8000) || ((s32) M2C_FIELD(D_800D32E0, u16 *, 6) >= D_800D3310)) && (D_800D3320 >= 0x3D)) {
+        if (((M2C_FIELD(&wonderPauseMenuTextBuffer, s32 *, 0x24) & 0x8000) || ((s32) M2C_FIELD(D_800D32E0, u16 *, 6) >= wonderHallRevealThreshold)) && (wonderHallRevealFrames >= 0x3D)) {
             func_8007E9F8(20.0f);
-            D_800D331C = 1;
-            D_800D3318 = 1;
-            D_800D3324 = 0;
+            wonderHallTransitionPending = 1;
+            wonderHallTransitionState = 1;
+            wonderHallFadeOutActive = 0;
         }
-        func_80077098(&D_800D32E0);
-        D_800D3320 += 1;
-        if ((D_800D3324 != 0) && (func_8007EA2C() == 1)) {
-            D_800D3324 = 0;
+        updateHallOfFameTextState(&D_800D32E0);
+        wonderHallRevealFrames += 1;
+        if ((wonderHallFadeOutActive != 0) && (updateLogoFadeOut() == 1)) {
+            wonderHallFadeOutActive = 0;
         }
         goto block_10;
     }
 block_10:
-    if (D_800D3318 == 1) {
-        if (D_800D331C != 0) {
-            D_800D331C = 0;
+    if (wonderHallTransitionState == 1) {
+        if (wonderHallTransitionPending != 0) {
+            wonderHallTransitionPending = 0;
         } else {
-            func_80077098(&D_800D32E0);
+            updateHallOfFameTextState(&D_800D32E0);
         }
-        if (func_8007E750() == 1) {
-            func_8004A34C();
+        if (updateLogoFade() == 1) {
+            waitForAssetTransfers();
             func_8008313C();
-            D_800D331C = 1;
-            D_800CFEE8 = 1;
+            wonderHallTransitionPending = 1;
+            wonderSceneReady = 1;
         }
     }
 }

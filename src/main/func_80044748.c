@@ -1,28 +1,28 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
-void func_80044628();
-void func_800446AC();
-s32 func_8004619C();
-s32 func_80046218();
-s32 func_80046388();
-void func_8004A34C();
-void func_8005BBFC();
-void func_8005BE40();
-void func_80077098();
-void func_800773A4();
-void func_800773B8();
-s32 func_80077D88();
+void initializeScrollerDisplay();
+void advanceMenuFadeAmount();
+s32 isHallOfFameInitialsCharacter();
+s32 getHallOfFamePage();
+s32 getRemainingWonderAssetBytes();
+void waitForAssetTransfers();
+void beginDisplayListBatch();
+void finishDisplayListBatch();
+void updateHallOfFameTextState();
+void startHallOfFameTransition();
+void clearHallOfFameTransition();
+s32 getMenuTextWidth();
 void func_8007EFB0(f32);
-s32 func_800A3AF0();
+s32 getGameUpdateDelta();
 void func_800A4620();
 void func_800A4630();
 void func_800A6A2C();
 void func_800A6AA8();
-s32 func_80077960();
+s32 drawMenuText();
 s32 sprintf();
-extern u8 *D_800C5E10;
+extern u8 *gHallOfFameMenuState;
 extern char D_800CF5F0[];
 extern char D_800DB4A0[];
 extern char D_800DB4B0[];
@@ -34,7 +34,7 @@ extern char D_800DB4E0[];
 extern s32 D_800E1F60;
 extern s32 D_800E1F64;
 extern u8 D_800E1F6E;
-extern char D_800E20C0[];
+extern char gDisplayListHead[];
 
 void func_80044748(void) {
     register u8 *temp_s0;
@@ -48,8 +48,8 @@ void func_80044748(void) {
     u8 sp58[0xC];
     s8 sp57;
 
-    temp_s0 = D_800C5E10;
-    temp_s4 = func_800A3AF0() & 0xFF;
+    temp_s0 = gHallOfFameMenuState;
+    temp_s4 = getGameUpdateDelta() & 0xFF;
     if ((M2C_FIELD(temp_s0, u16 *, 2) + temp_s4) < 0xFFFF) {
         M2C_FIELD(temp_s0, u16 *, 2) += temp_s4;
     } else {
@@ -59,7 +59,7 @@ void func_80044748(void) {
     if (*(s32 *)(M2C_FIELD(temp_s0, s32 *, 8) + (var_s1 * 4)) != 0) {
         do {
             if (((M2C_FIELD(temp_s0, u8 *, 0) == 0) || (M2C_FIELD(temp_s0, u8 *, 0) == 2)) && (M2C_FIELD(*(s32 *)(M2C_FIELD(temp_s0, s32 *, 8) + (var_s1 * 4)), s32 *, 0x2C) != 0)) {
-                if (((func_80046218(M2C_FIELD(temp_s0, s8 *, 1)) >= 3) && (var_s1 >= 4)) || ((func_80046218(M2C_FIELD(temp_s0, s8 *, 1)) < 3) && (var_s1 >= 3))) {
+                if (((getHallOfFamePage(M2C_FIELD(temp_s0, s8 *, 1)) >= 3) && (var_s1 >= 4)) || ((getHallOfFamePage(M2C_FIELD(temp_s0, s8 *, 1)) < 3) && (var_s1 >= 3))) {
                     var_s2 = M2C_FIELD(*(s32 *)(M2C_FIELD(temp_s0, s32 *, 8) + (var_s1 * 4)), f32 *, 0x24);
                     var_s3 = (u16) (var_s2 + 0xBE);
                 } else {
@@ -67,28 +67,28 @@ void func_80044748(void) {
                     var_s3 = M2C_FIELD(*(s32 *)(M2C_FIELD(temp_s0, s32 *, 4) + (var_s1 * 4)), u16 *, 2);
                 }
                 if (!(M2C_FIELD(*(s32 *)(M2C_FIELD(temp_s0, s32 *, 8) + (var_s1 * 4)), u8 *, 0x20) & 1) && (var_s2 != 0xFFFF) && ((s32) M2C_FIELD(temp_s0, u16 *, 2) < (s32) var_s3) && ((s32) M2C_FIELD(temp_s0, u16 *, 2) >= (s32) var_s2)) {
-                    func_800773A4(*(s32 *)(M2C_FIELD(temp_s0, s32 *, 8) + (var_s1 * 4)));
+                    startHallOfFameTransition(*(s32 *)(M2C_FIELD(temp_s0, s32 *, 8) + (var_s1 * 4)));
                     M2C_FIELD(*(s32 *)(M2C_FIELD(temp_s0, s32 *, 8) + (var_s1 * 4)), f32 *, 0x24) = (f32) (M2C_FIELD(temp_s0, u16 *, 2) - temp_s4);
-                    if ((func_80046218(M2C_FIELD(temp_s0, s8 *, 1)) >= 3) && (var_s1 == 0)) {
+                    if ((getHallOfFamePage(M2C_FIELD(temp_s0, s8 *, 1)) >= 3) && (var_s1 == 0)) {
                         func_800A4620(*M2C_FIELD(M2C_FIELD(temp_s0, s32 **, 8), s32 **, 4));
                         func_800A4630(*M2C_FIELD(M2C_FIELD(temp_s0, s32 **, 8), s32 **, 0));
-                        func_800773B8(M2C_FIELD(M2C_FIELD(temp_s0, s32 **, 8), s32 **, 4));
+                        clearHallOfFameTransition(M2C_FIELD(M2C_FIELD(temp_s0, s32 **, 8), s32 **, 4));
                     }
                 }
                 if ((M2C_FIELD(*(s32 *)(M2C_FIELD(temp_s0, s32 *, 8) + (var_s1 * 4)), u8 *, 0x20) & 1) && (var_s3 != 0xFFFF) && ((s32) M2C_FIELD(temp_s0, u16 *, 2) >= (s32) var_s3)) {
-                    func_800773B8(*(s32 *)(M2C_FIELD(temp_s0, s32 *, 8) + (var_s1 * 4)));
-                    if (((func_80046218(M2C_FIELD(temp_s0, s8 *, 1)) >= 3) && (var_s1 >= 4)) || ((func_80046218(M2C_FIELD(temp_s0, s8 *, 1)) < 3) && (var_s1 >= 3))) {
+                    clearHallOfFameTransition(*(s32 *)(M2C_FIELD(temp_s0, s32 *, 8) + (var_s1 * 4)));
+                    if (((getHallOfFamePage(M2C_FIELD(temp_s0, s8 *, 1)) >= 3) && (var_s1 >= 4)) || ((getHallOfFamePage(M2C_FIELD(temp_s0, s8 *, 1)) < 3) && (var_s1 >= 3))) {
                         D_800E1F64 = M2C_FIELD(*(s32 *)(M2C_FIELD(temp_s0, s32 *, 8) + (var_s1 * 4)), s32 *, 4);
                         D_800E1F60 = *(s32 *)*(s32 *)(M2C_FIELD(temp_s0, s32 *, 8) + (var_s1 * 4));
-                        func_80044628(*(s32 *)(M2C_FIELD(temp_s0, s32 *, 8) + (var_s1 * 4)));
+                        initializeScrollerDisplay(*(s32 *)(M2C_FIELD(temp_s0, s32 *, 8) + (var_s1 * 4)));
                         func_800A6AA8(D_800E1F64);
                         D_800E1F64 = 0;
                         func_800A6A2C(D_800E1F60);
                         D_800E1F60 = 0;
-                        func_8004A34C();
+                        waitForAssetTransfers();
                     }
-                    if ((*(D_800CF5F0 + M2C_FIELD(temp_s0, s8 *, 1)) == var_s1) && (func_8004619C(M2C_FIELD(temp_s0, s8 *, 1)) != 0)) {
-                        if (func_80046218(M2C_FIELD(temp_s0, s8 *, 1)) >= 3) {
+                    if ((*(D_800CF5F0 + M2C_FIELD(temp_s0, s8 *, 1)) == var_s1) && (isHallOfFameInitialsCharacter(M2C_FIELD(temp_s0, s8 *, 1)) != 0)) {
+                        if (getHallOfFamePage(M2C_FIELD(temp_s0, s8 *, 1)) >= 3) {
                             M2C_FIELD(temp_s0, u8 *, 0) = 2U;
                         } else {
                             func_8007EFB0(10.0f);
@@ -97,38 +97,38 @@ void func_80044748(void) {
                     }
                 }
             }
-            func_80077098(*(s32 *)(M2C_FIELD(temp_s0, s32 *, 8) + (var_s1 * 4)));
+            updateHallOfFameTextState(*(s32 *)(M2C_FIELD(temp_s0, s32 *, 8) + (var_s1 * 4)));
             var_s1 = (var_s1 + 1) & 0xFFFF;
         } while (*(s32 *)(M2C_FIELD(temp_s0, s32 *, 8) + (var_s1 * 4)) != 0);
     }
-    sp57 = func_80046218(M2C_FIELD(temp_s0, s8 *, 1));
-    temp_v0 = func_80046388(sp57);
+    sp57 = getHallOfFamePage(M2C_FIELD(temp_s0, s8 *, 1));
+    temp_v0 = getRemainingWonderAssetBytes(sp57);
     if (temp_v0 == 0) {
         sprintf(&sp58, D_800DB4A0);
-        func_800446AC(temp_s4);
+        advanceMenuFadeAmount(temp_s4);
     } else if (temp_v0 == 1) {
         sprintf(&sp58, D_800DB4B0);
     } else {
         sprintf(&sp58, D_800DB4C0, temp_v0);
     }
-    func_8005BBFC(D_800E20C0);
-    var_s1 = (0xC8 - (func_80077D88(temp_s0 + 0xC, &sp58) / 2)) & 0xFFFF;
-    func_80077960(D_800E20C0, temp_s0 + 0xC, var_s1, 0xFA, &sp58, 0xFF, 0xFF, 0xFF, (s32) D_800E1F6E);
+    beginDisplayListBatch(gDisplayListHead);
+    var_s1 = (0xC8 - (getMenuTextWidth(temp_s0 + 0xC, &sp58) / 2)) & 0xFFFF;
+    drawMenuText(gDisplayListHead, temp_s0 + 0xC, var_s1, 0xFA, &sp58, 0xFF, 0xFF, 0xFF, (s32) D_800E1F6E);
     if (M2C_FIELD(temp_s0, u8 *, 0) == 0) {
         temp_s7 = ((M2C_FIELD(temp_s0, s16 *, 0xF8) * 4) + (temp_s6 = M2C_FIELD(temp_s0, u16 *, 0x80))) & 0xFFFF;
         var_s1 = 0x82;
         sprintf(&sp58, D_800DB4D0);
-        func_80077960(D_800E20C0, temp_s0 + 0xC, var_s1, 0x10A, &sp58, 0x7F, 0x7F, 0xFF, 0xFF);
+        drawMenuText(gDisplayListHead, temp_s0 + 0xC, var_s1, 0x10A, &sp58, 0x7F, 0x7F, 0xFF, 0xFF);
         var_s1 = (var_s1 + temp_s6) & 0xFFFF;
         sprintf(&sp58, D_800DB4D4);
-        func_80077960(D_800E20C0, temp_s0 + 0x84, var_s1, 0x10A, &sp58, 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(gDisplayListHead, temp_s0 + 0x84, var_s1, 0x10A, &sp58, 0xFF, 0xFF, 0xFF, 0xFF);
         var_s1 = (var_s1 + temp_s7) & 0xFFFF;
         sprintf(&sp58, D_800DB4DC);
-        func_80077960(D_800E20C0, temp_s0 + 0xC, var_s1, 0x10A, &sp58, 0x7F, 0xFF, 0x7F, 0xFF);
+        drawMenuText(gDisplayListHead, temp_s0 + 0xC, var_s1, 0x10A, &sp58, 0x7F, 0xFF, 0x7F, 0xFF);
         var_s1 = (var_s1 + temp_s6) & 0xFFFF;
         sprintf(&sp58, D_800DB4E0);
-        func_80077960(D_800E20C0, temp_s0 + 0x84, var_s1, 0x10A, &sp58, 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(gDisplayListHead, temp_s0 + 0x84, var_s1, 0x10A, &sp58, 0xFF, 0xFF, 0xFF, 0xFF);
     }
-    func_8005BE40(D_800E20C0);
+    finishDisplayListBatch(gDisplayListHead);
 }
 

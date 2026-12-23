@@ -1,26 +1,30 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-extern u8 *D_8011FBF0;
-s32 func_8006EA40(u8 *);
+extern u8 *gAiPieceList;
+s32 approachAiPieceTarget(u8 *);
 
+/**
+ * Walks the AI piece list and updates each active piece toward its target. The list stride is fixed by
+ * the piece record layout, and empty slots are skipped.
+ */
 void func_8006EC4C(void) {
-    register u8 *temp_s0;
-    register u8 *var_s1;
-    register s32 var_s2;
+    register u8 *aiPieceList;
+    register u8 *piece;
+    register s32 remainingActivePieces;
 
-    temp_s0 = D_8011FBF0;
-    var_s2 = temp_s0[5];
-    var_s1 = *(u8 **)temp_s0;
-    if (var_s2 != 0) {
+    aiPieceList = gAiPieceList;
+    remainingActivePieces = aiPieceList[5];
+    piece = *(u8 **)aiPieceList;
+    if (remainingActivePieces != 0) {
         do {
-            if (*var_s1 == 0) {
-                var_s1 += 0x160;
+            if (*piece == 0) {
+                piece += 0x160;
             } else {
-                func_8006EA40(var_s1);
-                var_s1 += 0x160;
-                var_s2 -= 1;
+                approachAiPieceTarget(piece);
+                piece += 0x160;
+                remainingActivePieces -= 1;
             }
-        } while (var_s2 != 0);
+        } while (remainingActivePieces != 0);
     }
 }
 

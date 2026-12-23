@@ -5,21 +5,25 @@ extern char D_80128DEC[];
 extern char D_80128DF0[];
 extern char D_80128DF2[];
 
-void func_8008A6EC(s32 arg0, s32 arg1, u8 arg2, s16 arg3) {
-    s16 sp6;
+/**
+ * Finds the first event queue slot whose timer has expired, or uses the final slot after checking
+ * sixteen entries. Stores the event value, data, type, and timer in that slot.
+ */
+void func_8008A6EC(s32 eventValue, s32 eventData, u8 eventType, s16 eventTimer) {
+    s16 slotIndex;
 
-    sp6 = 0;
+    slotIndex = 0;
     for (;;) {
-        if (*((s16 *)(D_80128DF2 + (sp6 * 0xC))) == 0x7D00) {
+        if (*((s16 *)(D_80128DF2 + (slotIndex * 0xC))) == 0x7D00) {
             break;
         }
-        sp6++;
-        if (sp6 >= 0x10) {
+        slotIndex++;
+        if (slotIndex >= 0x10) {
             break;
         }
     }
-    *((s32 *)(D_80128DE8 + (sp6 * 0xC))) = arg0;
-    *((s32 *)(D_80128DEC + (sp6 * 0xC))) = arg1;
-    *((u8 *)(D_80128DF0 + (sp6 * 0xC))) = arg2;
-    *((s16 *)(D_80128DF2 + (sp6 * 0xC))) = arg3;
+    *((s32 *)(D_80128DE8 + (slotIndex * 0xC))) = eventValue;
+    *((s32 *)(D_80128DEC + (slotIndex * 0xC))) = eventData;
+    *((u8 *)(D_80128DF0 + (slotIndex * 0xC))) = eventType;
+    *((s16 *)(D_80128DF2 + (slotIndex * 0xC))) = eventTimer;
 }

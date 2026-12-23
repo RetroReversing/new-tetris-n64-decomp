@@ -1,17 +1,20 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
-f32 func_800B7B40(f32);
-f32 func_800B81D0(f32);
+f32 cosineApproximation(f32);
+f32 sineApproximation(f32);
 
-void func_800B0140(f32 *arg0, f32 *arg1, f32 arg2) {
+/**
+ * Builds a 3×3 rotation matrix from an axis vector and angle using half-angle sine and cosine values.
+ */
+void func_800B0140(f32 *matrix, f32 *axis, f32 angle) {
     f32 w, s, half, x, y, z, xx, yy, zz, ww, xy, zw, xz, yw, yz, xw;
 
-    arg2 *= 0.5f;
-    w = func_800B81D0(arg2);
-    s = func_800B7B40(arg2);
-    x = arg1[0] * s;
-    y = arg1[1] * s;
-    z = arg1[2] * s;
+    angle *= 0.5f;
+    w = sineApproximation(angle);
+    s = cosineApproximation(angle);
+    x = axis[0] * s;
+    y = axis[1] * s;
+    z = axis[2] * s;
     yy = y * y;
     zz = z * z;
     xw = 2.0 * x * w;
@@ -22,14 +25,14 @@ void func_800B0140(f32 *arg0, f32 *arg1, f32 arg2) {
     xx = x * x;
     xy = 2.0 * x * y;
     zw = 2.0 * z * w;
-    arg0[0] = ww + xx - yy - zz;
-    arg0[4] = xy - zw;
-    arg0[8] = xz + yw;
-    arg0[1] = xy + zw;
-    arg0[5] = ww - xx + yy - zz;
-    arg0[9] = yz - xw;
-    arg0[2] = xz - yw;
-    arg0[6] = yz + xw;
-    arg0[10] = ww - xx - yy + zz;
+    matrix[0] = ww + xx - yy - zz;
+    matrix[4] = xy - zw;
+    matrix[8] = xz + yw;
+    matrix[1] = xy + zw;
+    matrix[5] = ww - xx + yy - zz;
+    matrix[9] = yz - xw;
+    matrix[2] = xz - yw;
+    matrix[6] = yz + xw;
+    matrix[10] = ww - xx - yy + zz;
 }
 

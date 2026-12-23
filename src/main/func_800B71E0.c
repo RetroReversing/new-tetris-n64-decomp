@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 typedef struct ViContext {
     u16 state;
@@ -27,7 +27,7 @@ typedef struct IoMesg {
 
 ViContext *func_800BFD30(void);
 void __osTimerInterrupt(void);
-void func_800BFD40(void);
+void applyVideoInterfaceMode(void);
 u32 osGetCount(void);
 s32 osRecvMesg(void *, void **, s32);
 s32 osSendMesg(void *, void *, s32);
@@ -35,45 +35,49 @@ extern u64 __osCurrentTime;
 extern u32 __osBaseCounter;
 extern u32 D_8012F5AC;
 
-void func_800B71E0(void *arg0) {
+/**
+ * Runs the video interface manager loop, handling retrace and timer messages. Retrace events apply the
+ * video mode, notify waiting clients, and update the OS time counters.
+ */
+void func_800B71E0(void *deviceManager) {
     static u16 D_8012F430;
-    ViContext *vc;
-    DevMgr *dm;
-    IoMesg *mb;
-    s32 first;
-    u32 count;
+    ViContext *viContext;
+    DevMgr *manager;
+    IoMesg *message;
+    s32 hasInitialCount;
+    u32 counter;
 
-    mb = NULL;
-    first = 0;
-    vc = func_800BFD30();
-    D_8012F430 = vc->retraceCount;
+    message = NULL;
+    hasInitialCount = 0;
+    viContext = func_800BFD30();
+    D_8012F430 = viContext->retraceCount;
     if (D_8012F430 == 0) {
         D_8012F430 = 1;
     }
-    dm = (DevMgr *) arg0;
+    manager = (DevMgr *) deviceManager;
     while (1) {
-        osRecvMesg(dm->evtQueue, (void **) &mb, 1);
-        switch (mb->hdr.type) {
+        osRecvMesg(manager->evtQueue, (void **) &message, 1);
+        switch (message->hdr.type) {
         case 13:
-            func_800BFD40();
+            applyVideoInterfaceMode();
             D_8012F430--;
             if (D_8012F430 == 0) {
-                vc = func_800BFD30();
-                if (vc->msgq != NULL) {
-                    osSendMesg(vc->msgq, vc->msg, 0);
+                viContext = func_800BFD30();
+                if (viContext->msgq != NULL) {
+                    osSendMesg(viContext->msgq, viContext->msg, 0);
                 }
-                D_8012F430 = vc->retraceCount;
+                D_8012F430 = viContext->retraceCount;
             }
             D_8012F5AC++;
-            if (first) {
-                count = osGetCount();
-                __osCurrentTime = count;
-                first = 0;
+            if (hasInitialCount) {
+                counter = osGetCount();
+                __osCurrentTime = counter;
+                hasInitialCount = 0;
             }
-            count = __osBaseCounter;
+            counter = __osBaseCounter;
             __osBaseCounter = osGetCount();
-            count = __osBaseCounter - count;
-            __osCurrentTime = __osCurrentTime + count;
+            counter = __osBaseCounter - counter;
+            __osCurrentTime = __osCurrentTime + counter;
             break;
         case 14:
             __osTimerInterrupt();

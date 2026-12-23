@@ -1,21 +1,25 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-s16 func_8007802C(s32, u8);
-s32 func_800781A8(s32 *arg0, u8 *arg1, s32 arg2) {
-    register s32 var_s0;
-    register s32 temp_v0;
-    var_s0 = 0;
-    if (*arg0 == 0) {
+s16 getGlyphAdvance(s32, u8);
+/**
+ * Sums the glyph advances for the requested characters and returns the text width; an empty font
+ * returns zero.
+ */
+s32 func_800781A8(s32 *font, u8 *text, s32 characterCount) {
+    register s32 textWidth;
+    register s32 glyphAdvance;
+    textWidth = 0;
+    if (*font == 0) {
         return 0;
     }
-    if (arg2 > 0) {
+    if (characterCount > 0) {
         do {
-            temp_v0 = func_8007802C((s32)arg0, *arg1);
-            var_s0 += temp_v0;
-            arg1 += 1;
-            arg2 -= 1;
-        } while (arg2 > 0);
+            glyphAdvance = getGlyphAdvance((s32)font, *text);
+            textWidth += glyphAdvance;
+            text += 1;
+            characterCount -= 1;
+        } while (characterCount > 0);
     }
-    return var_s0;
+    return textWidth;
 }
 

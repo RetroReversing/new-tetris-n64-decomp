@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80075760(void *, u8); /* matched callee */
-M2C_UNK func_800757BC(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK setSceneImageParameters(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
 void func_80075870(void *arg0) {
     func_80075760(arg0, 0U);
-    func_800757BC(arg0, 0, 0, 0);
+    setSceneImageParameters(arg0, 0, 0, 0);
 }

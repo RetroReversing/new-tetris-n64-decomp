@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-extern u8 D_800D2DFC[];
+extern u8 wonderRankThresholds[];
 
 typedef union {
     s32 i;
@@ -13,15 +13,19 @@ typedef struct S_D_80110A00 {
     u16 unk_C2;
 } S_D_80110A00;
 
-u8 func_80078300(S_D_80110A00 *arg0) {
-    U80078424 sp4;
-    s32 sp0;
+/**
+ * Divides the Wonder score field by elapsed time, then returns the first rank whose threshold exceeds
+ * that rate. Returns zero when the time fields are not usable.
+ */
+u8 func_80078300(S_D_80110A00 *results) {
+    U80078424 rankIndex;
+    s32 performanceRate;
 
-    if ((arg0->unk_C0 != 0) && ((arg0->unk_C0 / 60) != 0)) {
-        sp0 = (s32)((f32)arg0->unk_C2 / (f32)((f64)(f32)arg0->unk_C0 / 60.0));
-        for (sp4.i = 0; sp4.i < 30; sp4.i++) {
-            if (sp0 < D_800D2DFC[sp4.i]) {
-                return sp4.bytes.b3;
+    if ((results->unk_C0 != 0) && ((results->unk_C0 / 60) != 0)) {
+        performanceRate = (s32)((f32)results->unk_C2 / (f32)((f64)(f32)results->unk_C0 / 60.0));
+        for (rankIndex.i = 0; rankIndex.i < 30; rankIndex.i++) {
+            if (performanceRate < wonderRankThresholds[rankIndex.i]) {
+                return rankIndex.bytes.b3;
             }
         }
         return 29;

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,31 +19,35 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_8004A5A0(s32 *, s32 *, s32); /* extern */
-s32 func_80073784(void *, s32);             /* extern */
-s32 func_80073940(void *);                      /* extern */
+s32 initializeLandfillEntries(void *, s32);             /* extern */
+s32 initializePlayerIndicators(void *);                      /* extern */
 s32 func_80073B48();                            /* extern */
-s32 func_800743F8(void *);                      /* extern */
-s32 func_8007E03C(s32);                             /* extern */
-extern u8 D_8011EF20;
+s32 initializeLandfillScrollerState(void *);                      /* extern */
+s32 allocateScrollerAssetBuffer(s32);                             /* extern */
+extern u8 numberOfActivePlayers;
 
-void func_8007287C(u8 *arg0) {
+/**
+ * Initializes the landfill state and allocates scroller assets, then sets up indicators and
+ * mode-specific scrolling for the selected landfill type.
+ */
+void func_8007287C(u8 *landfillState) {
 
-    (*(s8 *)((s8 *)arg0 + 4)) = 0;
-    (*(s32 *)((s8 *)arg0 + 0)) = func_8007E03C(D_8011EF20 * 0x24);
-    switch (((*(u8 *)((s8 *)arg0 + 5)))) {
+    (*(s8 *)((s8 *)landfillState + 4)) = 0;
+    (*(s32 *)((s8 *)landfillState + 0)) = allocateScrollerAssetBuffer(numberOfActivePlayers * 0x24);
+    switch (((*(u8 *)((s8 *)landfillState + 5)))) {
         case 0:
             func_80073B48();
-            func_80073940(arg0 + 8);
-            func_80073784(arg0 + 8, 0);
+            initializePlayerIndicators(landfillState + 8);
+            initializeLandfillEntries(landfillState + 8, 0);
             return;
         case 1:
             func_80073B48();
-            func_80073940(arg0 + 8);
-            func_800743F8(arg0 + 0x30);
+            initializePlayerIndicators(landfillState + 8);
+            initializeLandfillScrollerState(landfillState + 0x30);
             return;
         case 2:
             func_80073B48();
-            func_80073940(arg0 + 8);
+            initializePlayerIndicators(landfillState + 8);
             return;
     }
     func_8004A5A0("Invalid Landfill type", "landfill.c", 0x114);

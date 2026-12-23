@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,24 +16,28 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 extern u32 m2c_bits;
 extern f32 m2c_fbits;
-s32 func_800653E4();
-s32 func_800680A0();
-extern char D_800D0110[];
+s32 initializePieceDisplayState();
+s32 initializeFallingPieceDisplayState();
+extern char gPieceTypeDataPointers[];
 extern s32 D_800D0534;
 typedef struct { u8 b[4]; } FourB8006832C;
-void func_8006832C(u8 *arg0, u8 arg1)
+/**
+ * Loads the selected piece type data and initializes its display state and falling-piece display
+ * state.
+ */
+void func_8006832C(u8 *pieceState, u8 pieceType)
 {
   register void *temp_s0;
   volatile s32 sp28;
   do
   {
-    temp_s0 = *((s32 *) (D_800D0110 + (arg1 * 4)));
+    temp_s0 = *((s32 *) (gPieceTypeDataPointers + (pieceType * 4)));
   }
   while (0 != 0);
   sp28 = D_800D0534;
-  *((u8 *) (((s8 *) arg0) + 0)) = arg1;
-  *((u8 *) (((s8 *) arg0) + 1)) = (u8) (*((u8 *) (((s8 *) temp_s0) + 0x1E)));
-  func_800653E4(arg0 + 0x20, temp_s0, *(FourB8006832C *)&sp28, *(FourB8006832C *)&sp28, (*((u8 *) (((s8 *) temp_s0) + 0x1E))) << 0xE, 0);
-  func_800680A0(arg0 + 0x518, arg1);
+  *((u8 *) (((s8 *) pieceState) + 0)) = pieceType;
+  *((u8 *) (((s8 *) pieceState) + 1)) = (u8) (*((u8 *) (((s8 *) temp_s0) + 0x1E)));
+  initializePieceDisplayState(pieceState + 0x20, temp_s0, *(FourB8006832C *)&sp28, *(FourB8006832C *)&sp28, (*((u8 *) (((s8 *) temp_s0) + 0x1E))) << 0xE, 0);
+  initializeFallingPieceDisplayState(pieceState + 0x518, pieceType);
 }
 

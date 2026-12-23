@@ -21,12 +21,16 @@ extern f32 m2c_fbits;
 M2C_UNK osRecvMesg(void *, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK osSendMesg(void *, void *, M2C_UNK);        /* extern */
 
-s32 func_8003B3E4(u8 *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s16 *, 0x254C) = 3;
-    M2C_FIELD(arg0, s32 *, 0x2550) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x2554) = 0;
-    M2C_FIELD(arg0, M2C_UNK **, 0x255C) = (void *) (arg0 + 0x240);
-    osSendMesg(arg0 + 0x1E0, arg0 + 0x254C, 0);
-    osRecvMesg(arg0 + 0x240, 0, 1);
-    return M2C_FIELD(arg0, s32 *, 0x2554);
+/**
+ * Sends a controller command through its message queue, waits for the response, and returns the result
+ * stored in the controller work area.
+ */
+s32 func_8003B3E4(u8 *controller, s32 command) {
+    M2C_FIELD(controller, s16 *, 0x254C) = 3;
+    M2C_FIELD(controller, s32 *, 0x2550) = command;
+    M2C_FIELD(controller, s32 *, 0x2554) = 0;
+    M2C_FIELD(controller, M2C_UNK **, 0x255C) = (void *) (controller + 0x240);
+    osSendMesg(controller + 0x1E0, controller + 0x254C, 0);
+    osRecvMesg(controller + 0x240, 0, 1);
+    return M2C_FIELD(controller, s32 *, 0x2554);
 }

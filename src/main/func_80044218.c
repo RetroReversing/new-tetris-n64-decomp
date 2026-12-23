@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct {
     s32 pad0[2];
@@ -8,23 +8,27 @@ typedef struct {
 extern s32 D_800E1F68;
 
 void func_800A6AA8(s32);
-void func_80077028(void *);
-void func_8004A34C(void);
+void releaseHallOfFamePageAssets(void *);
+void waitForAssetTransfers(void);
 
-void func_80044218(S_func_80044218_arg0 *arg0) {
-    register u8 var_s0;
+/**
+ * Releases every asset in a hall of fame asset group, clears the group's asset pointer, and waits for
+ * outstanding transfers. It also frees the pending global asset when one is set.
+ */
+void func_80044218(S_func_80044218_arg0 *assetGroup) {
+    register u8 assetIndex;
 
-    if (arg0 == 0) return;
-    if (arg0->entries == 0) return;
+    if (assetGroup == 0) return;
+    if (assetGroup->entries == 0) return;
     if (D_800E1F68 != 0) {
         func_800A6AA8(D_800E1F68);
         D_800E1F68 = 0;
     }
-    var_s0 = 0;
-    for (; arg0->entries[var_s0] != 0; var_s0++) {
-        func_80077028(arg0->entries[var_s0]);
+    assetIndex = 0;
+    for (; assetGroup->entries[assetIndex] != 0; assetIndex++) {
+        releaseHallOfFamePageAssets(assetGroup->entries[assetIndex]);
     }
-    arg0->entries = 0;
-    func_8004A34C();
+    assetGroup->entries = 0;
+    waitForAssetTransfers();
 }
 

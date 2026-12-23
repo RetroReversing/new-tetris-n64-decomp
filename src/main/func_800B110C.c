@@ -1,17 +1,21 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 f32 func_800B10C0(void);
 extern f64 D_800E12E0;
 
-f32 func_800B110C(f32 arg0) {
-    arg0 = fabs(func_800B10C0() * D_800E12E0 + arg0);
-    if (arg0 > 1.0) {
+/**
+ * Samples the repeating triangular hue curve used to calculate an RGB channel during HSL-to-RGBA
+ * conversion. It returns zero outside the central half-cycle and a linear peak within it.
+ */
+f32 func_800B110C(f32 huePosition) {
+    huePosition = fabs(func_800B10C0() * D_800E12E0 + huePosition);
+    if (huePosition > 1.0) {
         return 0.0f;
     }
-    if (arg0 < 0.5) {
+    if (huePosition < 0.5) {
         return 1.0f;
     }
-    arg0 = arg0 - 0.5;
-    return 1.0 - 2.0 * arg0;
+    huePosition = huePosition - 0.5;
+    return 1.0 - 2.0 * huePosition;
 }
 

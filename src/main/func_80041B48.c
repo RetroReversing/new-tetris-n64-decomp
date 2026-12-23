@@ -1,68 +1,73 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct { u8 type; u8 color; u8 id; } Cell;
-extern Cell *D_800E1F30;
+extern Cell *gBoardCells;
 
-s32 func_80041B48(u8 arg0, u8 arg1, u8 *arg2, u8 *arg3, u8 *arg4) {
-    register u8 t0;
-    register u8 t1;
-    register u8 t2;
-    register u8 t3;
-    register u8 t4;
-    register u8 t5;
-    Cell *spC;
-    u8 sp8[4];
-    u8 sp4[4];
-    u8 sp3;
-    u8 sp2;
+/**
+ * Checks a 4-by-4 board region for a valid placed piece. It rejects blocked cells or incomplete piece
+ * groups, and returns whether colors are mixed, the number of distinct pieces, and a mask of their
+ * colors.
+ */
+s32 func_80041B48(u8 column, u8 row, u8 *mixedColor, u8 *pieceCount, u8 *colorMask) {
+    register u8 scanColumn;
+    register u8 scanRow;
+    register u8 pieceIndex;
+    register u8 uniquePieceCount;
+    register u8 firstColor;
+    register u8 foundColorMask;
+    Cell *cell;
+    u8 pieceIds[4];
+    u8 pieceCellCounts[4];
+    u8 firstPiece;
+    u8 newPiece;
 
-    if ((arg0 >= 7) || (arg1 >= 0x11)) {
+    if ((column >= 7) || (row >= 0x11)) {
         return 0;
     }
-    sp3 = 1;
-    *arg2 = 0;
-    t3 = 0;
-    t5 = 0;
-    spC = (Cell *)((u8 *)D_800E1F30 + (arg0 + arg1 * 10) * 3);
-    for (t1 = arg1; t1 < arg1 + 4; t1++) {
-        for (t0 = arg0; t0 < arg0 + 4; t0++, spC++) {
-            if (spC->type == 0xA) {
+    firstPiece = 1;
+    *mixedColor = 0;
+    uniquePieceCount = 0;
+    foundColorMask = 0;
+    cell = (Cell *)((u8 *)gBoardCells + (column + row * 10) * 3);
+    for (scanRow = row; scanRow < row + 4; scanRow++) {
+        for (scanColumn = column; scanColumn < column + 4; scanColumn++, cell++) {
+            if (cell->type == 0xA) {
                 return 0;
             }
-            if (spC->type != 7) {
-                if (sp3 == 0 && t4 != spC->color) {
-                    *arg2 = 1;
+            if (cell->type != 7) {
+                if (firstPiece == 0 && firstColor != cell->color) {
+                    *mixedColor = 1;
                 }
-                sp2 = 1;
-                for (t2 = 0; t2 < t3; t2++) {
-                    if (sp8[t2] != spC->id) {
+                newPiece = 1;
+                for (pieceIndex = 0; pieceIndex < uniquePieceCount; pieceIndex++) {
+                    if (pieceIds[pieceIndex] != cell->id) {
                         continue;
                     }
-                    sp4[t2]++;
-                    sp2 = 0;
+                    pieceCellCounts[pieceIndex]++;
+                    newPiece = 0;
                 }
-                if (sp2 != 0) {
-                    if (t3 == 4) {
+                if (newPiece != 0) {
+                    if (uniquePieceCount == 4) {
                         return 0;
                     }
-sp8[t3] = spC->id;
-sp4[t3++] = 1;
-sp3 = 0;
-t4 = spC->color;
-t5 |= 1 << t4;
+pieceIds[uniquePieceCount] = cell->id;
+pieceCellCounts[uniquePieceCount++] = 1;
+firstPiece = 0;
+firstColor = cell->color;
+foundColorMask |= 1 << firstColor;
                 }
             }
            
         }
-        spC += 6;
+        cell += 6;
     }
-    for (t2 = 0; t2 < t3; t2++) {
-        if (sp4[t2] < 4) {
+    for (pieceIndex = 0; pieceIndex < uniquePieceCount; pieceIndex++) {
+        if (pieceCellCounts[pieceIndex] < 4) {
             return 0;
         }
     }
-    *arg3 = t3;
-    *arg4 = t5;
+    *pieceCount = uniquePieceCount;
+    *colorMask = foundColorMask;
     return 1;
 }
 

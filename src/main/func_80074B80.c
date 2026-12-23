@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,22 +18,26 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800749A0(u8 *, s32, s32);
+void initializeWonderParticle(u8 *, s32, s32);
 
-void func_80074B80(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (arg1 != 0) {
+/**
+ * Advances each wonder particle's position and lifetime, reinitializing particles when their lifetime
+ * reaches zero.
+ */
+void func_80074B80(u8 *particles, s32 particleCount, s32 spawnX, s32 spawnY) {
+    if (particleCount != 0) {
         do {
-            (*(u16 *)((s8 *)arg0 + 0)) += (*(s16 *)((s8 *)arg0 + 2));
-            (*(s16 *)((s8 *)arg0 + 0xC)) += (*(s16 *)((s8 *)arg0 + 0xE));
-            (*(s16 *)((s8 *)arg0 + 4)) += (*(s16 *)((s8 *)arg0 + 6));
-            (*(u16 *)((s8 *)arg0 + 8)) += (*(s16 *)((s8 *)arg0 + 0xA));
-            (*(u16 *)((s8 *)arg0 + 0x12)) -= 1;
-            if ((*(u16 *)((s8 *)arg0 + 0x12)) == 0) {
-                func_800749A0(arg0, arg2, arg3);
+            (*(u16 *)((s8 *)particles + 0)) += (*(s16 *)((s8 *)particles + 2));
+            (*(s16 *)((s8 *)particles + 0xC)) += (*(s16 *)((s8 *)particles + 0xE));
+            (*(s16 *)((s8 *)particles + 4)) += (*(s16 *)((s8 *)particles + 6));
+            (*(u16 *)((s8 *)particles + 8)) += (*(s16 *)((s8 *)particles + 0xA));
+            (*(u16 *)((s8 *)particles + 0x12)) -= 1;
+            if ((*(u16 *)((s8 *)particles + 0x12)) == 0) {
+                initializeWonderParticle(particles, spawnX, spawnY);
             }
-            arg0 += 0x14;
-            arg1 -= 1;
-        } while (arg1 != 0);
+            particles += 0x14;
+            particleCount -= 1;
+        } while (particleCount != 0);
     }
 }
 

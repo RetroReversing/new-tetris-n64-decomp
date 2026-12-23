@@ -18,52 +18,56 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800B3BFC(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_800E0360;
+M2C_UNK debugPrint(M2C_UNK *);                   /* extern */
+extern M2C_UNK guiDebugFlagPrintTerminator;
 
-void func_8009D400(u16 arg0) {
-    if (arg0 & 1) {
-        func_800B3BFC("GUI_TITLE ");
+/**
+ * Prints the text label for each enabled GUI debug flag, then prints the shared trailing format
+ * string.
+ */
+void func_8009D400(u16 flags) {
+    if (flags & 1) {
+        debugPrint("GUI_TITLE ");
     }
-    if (arg0 & 2) {
-        func_800B3BFC("GUI_PIC ");
+    if (flags & 2) {
+        debugPrint("GUI_PIC ");
     }
-    if (arg0 & 4) {
-        func_800B3BFC("GUI_FUNC ");
+    if (flags & 4) {
+        debugPrint("GUI_FUNC ");
     }
-    if (arg0 & 8) {
-        func_800B3BFC("GUI_NULL ");
+    if (flags & 8) {
+        debugPrint("GUI_NULL ");
     }
-    if (arg0 & 0x10) {
-        func_800B3BFC("GUI_MENU ");
+    if (flags & 0x10) {
+        debugPrint("GUI_MENU ");
     }
-    if (arg0 & 0x20) {
-        func_800B3BFC("GUI_DIS ");
+    if (flags & 0x20) {
+        debugPrint("GUI_DIS ");
     }
-    if (arg0 & 0x40) {
-        func_800B3BFC("GUI_CENTX ");
+    if (flags & 0x40) {
+        debugPrint("GUI_CENTX ");
     }
-    if (arg0 & 0x80) {
-        func_800B3BFC("GUI_CENTY ");
+    if (flags & 0x80) {
+        debugPrint("GUI_CENTY ");
     }
-    if (arg0 & 0x100) {
-        func_800B3BFC("GUI_NUM ");
+    if (flags & 0x100) {
+        debugPrint("GUI_NUM ");
     }
-    if (arg0 & 0x200) {
-        func_800B3BFC("GUI_TEXTBOX ");
+    if (flags & 0x200) {
+        debugPrint("GUI_TEXTBOX ");
     }
-    if (arg0 & 0x400) {
-        func_800B3BFC("GUI_TOGGLE ");
+    if (flags & 0x400) {
+        debugPrint("GUI_TOGGLE ");
     }
-    if (arg0 & 0x800) {
-        func_800B3BFC("GUI_WINDOW ");
+    if (flags & 0x800) {
+        debugPrint("GUI_WINDOW ");
     }
-    if (arg0 & 0x1000) {
-        func_800B3BFC("GUI_SLIDER ");
+    if (flags & 0x1000) {
+        debugPrint("GUI_SLIDER ");
     }
-    if (arg0 & 0x8000) {
-        func_800B3BFC("GUI_QUIT ");
+    if (flags & 0x8000) {
+        debugPrint("GUI_QUIT ");
     }
-    func_800B3BFC(&D_800E0360);
+    debugPrint(&guiDebugFlagPrintTerminator);
 }
 

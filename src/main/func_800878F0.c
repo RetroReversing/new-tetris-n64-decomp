@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct VKnob { s32 pad0[2]; s32 (*setParam)(void *, s32, void *); } VKnob;
 typedef struct VPVoice { s32 pad0[3]; VKnob *knob; u8 pad10[0xC8]; s32 offset; } VPVoice;
@@ -19,18 +19,18 @@ typedef struct VPlayer {
 } VPlayer;
 typedef struct VMsg { s16 type; VPlayer *player; } VMsg;
 
-void func_800874AC(VPlayer *);
-void func_8008756C(VPlayer *);
-void func_8008E5A0(VSynth *, VVoice *, s16, s32);
-VParam *func_8008ED04(void);
-void func_800B3BFC();
-f32 func_800B8340(f32);
+void decodeRleTileRows(VPlayer *);
+void resetWonderAudioBuffer(VPlayer *);
+void queuePieceVoiceEvent(VSynth *, VVoice *, s16, s32);
+VParam *allocateVoiceEvent(void);
+void debugPrint();
+f32 audioLevelToLinear(f32);
 s32 alSynSetPan(VSynth *, VVoice *, s8);
 s32 alSynSetPitch(VSynth *, VVoice *, f32);
 s32 alSynStartVoiceParams(VSynth *, VVoice *, VTable *, f32, s16, s8, u8, s32);
 s32 alSynStopVoice(VSynth *, VVoice *);
-f32 func_8008BE18(u32);
-s32 func_8008EFA0(s32, u8 *);
+f32 calculateClampedAudioPitch(u32);
+s32 initializeAudioBank(s32, u8 *);
 s32 osRecvMesg(s32 *, VMsg **, s32);
 s32 osSendMesg(s32 *, s32, s32);
 s32 osWritebackDCacheAll();
@@ -77,8 +77,8 @@ s32 func_800878F0(VPlayer *arg0) {
             break;
         case 4:
             q->wait = 0;
-            func_8008EFA0(q->unk444, q->unk458);
-            func_8008756C(q);
+            initializeAudioBank(q->unk444, q->unk458);
+            resetWonderAudioBuffer(q);
             msg->type = 0;
             osSendMesg(&D_80128D18, 0, 0);
             return q->rate;
@@ -93,7 +93,7 @@ s32 func_800878F0(VPlayer *arg0) {
     if (p->state == 1) {
         if (p->pos >= p->unk450) {
             if (p->unk158E != 0) {
-                func_800B3BFC(&D_800DF86C, D_80128DDC, p->unk1580);
+                debugPrint(&D_800DF86C, D_80128DDC, p->unk1580);
                 for (i = 0; i < p->count; i++) {
                     v = &p->voices[i];
                     if (v->unk27 != 0) {
@@ -103,14 +103,14 @@ s32 func_800878F0(VPlayer *arg0) {
                     v->unk14 = 0;
                 }
                 p->unk444 = p->unk448;
-                func_8008EFA0(p->unk444, p->unk458);
-                func_8008756C(p);
+                initializeAudioBank(p->unk444, p->unk458);
+                resetWonderAudioBuffer(p);
                 return p->rate;
             }
             p->state = 0;
             return p->rate;
         }
-        func_800874AC(p);
+        decodeRleTileRows(p);
         if (p->unk1587 != 0) {
             for (i = 0; i < p->count; i++) {
                 v = &p->voices[i];
@@ -118,8 +118,8 @@ s32 func_800878F0(VPlayer *arg0) {
                     if (v->unk28 == 0) {
                         v->unk28 = 1;
                     }
-                    v->unk24 = (u16) (func_800B8340((f32) v->unk28) * (f32) p->unk157C / 16.0f);
-                    func_8008E5A0(p->drvr, v, v->unk24, 1);
+                    v->unk24 = (u16) (audioLevelToLinear((f32) v->unk28) * (f32) p->unk157C / 16.0f);
+                    queuePieceVoiceEvent(p->drvr, v, v->unk24, 1);
                 }
             }
             p->unk1587 = 0;
@@ -159,7 +159,7 @@ s32 func_800878F0(VPlayer *arg0) {
                 oct = pitch >> 14;
                 pitch &= 0x3FFF;
                 pitch = D_800D3B40[oct] + (pitch << oct);
-                v->pitch = func_8008BE18(pitch);
+                v->pitch = calculateClampedAudioPitch(pitch);
             }
             if (cmd & 0x20) {
                 v->unk28 = p->buf[(u8) (p->rd & 0xFF)];
@@ -169,7 +169,7 @@ s32 func_800878F0(VPlayer *arg0) {
                 if (v->unk28 == 0) {
                     v->unk28 = 1;
                 }
-                v->unk24 = (u16) (func_800B8340((f32) v->unk28) * (f32) p->unk157C / 16.0f);
+                v->unk24 = (u16) (audioLevelToLinear((f32) v->unk28) * (f32) p->unk157C / 16.0f);
             }
             if (cmd & 0x10) {
                 v->unk26 = p->buf[(u8) (p->rd & 0xFF)] >> 1;
@@ -185,7 +185,7 @@ s32 func_800878F0(VPlayer *arg0) {
                 if (v->unk27 == 1 && v->pvoice != NULL) {
                     knob = v->pvoice->knob;
                     v->pvoice->offset = 0x140;
-                    param = func_8008ED04();
+                    param = allocateVoiceEvent();
                     if (param != NULL) {
                         param->delta = p->drvr->paramSamples;
                         param->type = 0xB;
@@ -193,7 +193,7 @@ s32 func_800878F0(VPlayer *arg0) {
                         param->moredata = v->pvoice->offset - 0x40;
                         knob->setParam(knob, 3, param);
                     }
-                    param = func_8008ED04();
+                    param = allocateVoiceEvent();
                     if (param != NULL) {
                         param->delta = p->drvr->paramSamples + v->pvoice->offset;
                         param->type = 0xF;
@@ -211,7 +211,7 @@ s32 func_800878F0(VPlayer *arg0) {
                 if (v->unk27 == 1 && v->pvoice != NULL) {
                     knob = v->pvoice->knob;
                     v->pvoice->offset = 0x140;
-                    param = func_8008ED04();
+                    param = allocateVoiceEvent();
                     if (param != NULL) {
                         param->delta = p->drvr->paramSamples;
                         param->type = 0xB;
@@ -219,7 +219,7 @@ s32 func_800878F0(VPlayer *arg0) {
                         param->moredata = v->pvoice->offset - 0x40;
                         knob->setParam(knob, 3, param);
                     }
-                    param = func_8008ED04();
+                    param = allocateVoiceEvent();
                     if (param != NULL) {
                         param->delta = p->drvr->paramSamples + v->pvoice->offset;
                         param->type = 0xF;
@@ -232,7 +232,7 @@ s32 func_800878F0(VPlayer *arg0) {
                 if (v->unk27 == 1 && v->pvoice != NULL) {
                     knob = v->pvoice->knob;
                     v->pvoice->offset = 0x140;
-                    param = func_8008ED04();
+                    param = allocateVoiceEvent();
                     if (param != NULL) {
                         param->delta = p->drvr->paramSamples;
                         param->type = 0xB;
@@ -240,7 +240,7 @@ s32 func_800878F0(VPlayer *arg0) {
                         param->moredata = v->pvoice->offset - 0x40;
                         knob->setParam(knob, 3, param);
                     }
-                    param = func_8008ED04();
+                    param = allocateVoiceEvent();
                     if (param != NULL) {
                         param->delta = p->drvr->paramSamples + v->pvoice->offset;
                         param->type = 0xF;
@@ -261,11 +261,11 @@ s32 func_800878F0(VPlayer *arg0) {
                 alSynSetPitch(p->drvr, v, v->pitch);
             }
             if (v->unk27 != 0 && (cmd & 0x20) && !(cmd & 2)) {
-                v->unk24 = (u16) (func_800B8340((f32) v->unk28) * (f32) p->unk157C / 16.0f);
+                v->unk24 = (u16) (audioLevelToLinear((f32) v->unk28) * (f32) p->unk157C / 16.0f);
                 if (cmd & 4) {
-                    func_8008E5A0(p->drvr, v, v->unk24, 0x64);
+                    queuePieceVoiceEvent(p->drvr, v, v->unk24, 0x64);
                 } else {
-                    func_8008E5A0(p->drvr, v, v->unk24, 1);
+                    queuePieceVoiceEvent(p->drvr, v, v->unk24, 1);
                 }
             }
             if (v->unk27 != 0 && (cmd & 0x10) && !(cmd & 2)) {

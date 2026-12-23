@@ -18,30 +18,34 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80050520(s32);                         /* extern */
+s32 selectPlayerGameState(s32);                         /* extern */
 s32 func_8005061C(s32);                         /* extern */
-s32 func_8005423C(s32);                         /* extern */
+s32 updateGameplayFrame(s32);                         /* extern */
 s32 func_8006CF08(s32 *, s32 *);        /* extern */
-extern u8 D_800CFEE8;
+extern u8 wonderSceneReady;
 extern s32 D_800D0550;
-extern s32 D_8011EF30;
+extern s32 wonderPauseMenuTextBuffer;
 
 struct __rows_arg0_4 { char pad[0xe12c]; struct { s32 m0; } e[1]; };
-void func_80051BA8(u8 *arg0) {
-    register s32 var_s0;
+/**
+ * Runs one gameplay update for each active player, selecting that player's state and global pointers
+ * before calling its frame update.
+ */
+void func_80051BA8(u8 *gameState) {
+    register s32 playerIndex;
 
     
-    for (var_s0 = 0; var_s0 < (s32) (*(u8 *)((s8 *)arg0 + 5)); var_s0++)
+    for (playerIndex = 0; playerIndex < (s32) (*(u8 *)((s8 *)gameState + 5)); playerIndex++)
     {
             func_8006CF08("Game_SetGlobalPointers", "GU");
-            func_80050520(var_s0);
+            selectPlayerGameState(playerIndex);
             func_8006CF08("PlayerVars_SetGlobalPointers", "GU");
-            func_8005061C(var_s0);
-            if ((D_800CFEE8 == 0xC) && ((*(s32 *)((s8 *)&D_8011EF30 + 0x24)) != 0)) {
+            func_8005061C(playerIndex);
+            if ((wonderSceneReady == 0xC) && ((*(s32 *)((s8 *)&wonderPauseMenuTextBuffer + 0x24)) != 0)) {
                 D_800D0550 = 0xFA0;
             }
             func_8006CF08("Tetris:Update() enter", "Game:Update()");
-            func_8005423C(((((struct __rows_arg0_4 *)arg0)->e[var_s0].m0)));
+            updateGameplayFrame(((((struct __rows_arg0_4 *)gameState)->e[playerIndex].m0)));
             func_8006CF08("Tetris:Update() finished", "Game:Update()");
     }
 }

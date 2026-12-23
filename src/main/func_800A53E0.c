@@ -1,14 +1,18 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
-f32 func_800B7B40(f32);
-f32 func_800B81D0(f32);
+f32 cosineApproximation(f32);
+f32 sineApproximation(f32);
 void guNormalize(f32 *, f32 *, f32 *);
 extern f64 D_800E09E0;
 typedef struct { f32 x, y, z; } LookVec;
 typedef struct { f32 m[4][4]; } LookMtx;
 typedef struct { u8 pad[0x10]; LookVec eye; LookVec at; f32 angle; } LookArg;
 
-void func_800A53E0(LookArg *arg0, LookMtx *arg1) {
+/**
+ * Builds a view matrix from the eye and target points, then rotates its right and up axes by the
+ * supplied roll angle. The result is written to matrixOut.
+ */
+void func_800A53E0(LookArg *lookAt, LookMtx *matrixOut) {
     f32 x, y, z;
     LookVec a;
     LookVec b;
@@ -19,13 +23,13 @@ void func_800A53E0(LookArg *arg0, LookMtx *arg1) {
     f32 sn;
     f32 rad;
 
-    x = arg0->eye.x;
-    y = arg0->eye.y;
-    z = arg0->eye.z;
-    a.x = arg0->at.x;
-    a.y = arg0->at.y;
-    a.z = arg0->at.z;
-    angle = arg0->angle;
+    x = lookAt->eye.x;
+    y = lookAt->eye.y;
+    z = lookAt->eye.z;
+    a.x = lookAt->at.x;
+    a.y = lookAt->at.y;
+    a.z = lookAt->at.z;
+    angle = lookAt->angle;
     a.x = x - a.x;
     a.y = y - a.y;
     a.z = z - a.z;
@@ -47,8 +51,8 @@ void func_800A53E0(LookArg *arg0, LookMtx *arg1) {
     mtx.m[2][1] = a.y;
     mtx.m[2][2] = a.z;
     rad = angle * D_800E09E0;
-    cs = func_800B81D0(rad);
-    sn = func_800B7B40(rad);
+    cs = sineApproximation(rad);
+    sn = cosineApproximation(rad);
     mtx.m[0][0] = b.x * cs + c.x * sn;
     mtx.m[0][1] = b.y * cs + c.y * sn;
     mtx.m[0][2] = b.z * cs + c.z * sn;
@@ -59,6 +63,6 @@ void func_800A53E0(LookArg *arg0, LookMtx *arg1) {
     mtx.m[1][3] = 1.0f;
     mtx.m[2][3] = 1.0f;
     mtx.m[3][3] = 1.0f;
-    *arg1 = mtx;
+    *matrixOut = mtx;
 }
 

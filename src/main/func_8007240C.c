@@ -1,16 +1,20 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-void func_80072E34(char *, int);
-extern s32 *D_8011FC70;
+void setLandfillRenderState(char *, int);
+extern s32 *playerLandfillRenderStates;
 
-void func_8007240C(u8 arg0, u8 arg1) {
-    register s32 *temp_s0;
-    register u8 *temp_s1;
-    temp_s0 = D_8011FC70;
-    temp_s1 = *(u8 **)D_8011FC70 + (arg0 * 0x24);
-    if (*temp_s1 != 0) {
-        func_80072E34((char *)temp_s1, arg1);
-        *(u8 *)(*(u8 **)((s8 *)temp_s0 + 8) + (arg0 * 0xC) + 0xA) = arg1;
+/**
+ * Updates a player's landfill piece render record when that record is active. It also stores the
+ * render state in the corresponding player entry.
+ */
+void func_8007240C(u8 playerIndex, u8 renderState) {
+    register s32 *renderStateTable;
+    register u8 *pieceRenderRecord;
+    renderStateTable = playerLandfillRenderStates;
+    pieceRenderRecord = *(u8 **)playerLandfillRenderStates + (playerIndex * 0x24);
+    if (*pieceRenderRecord != 0) {
+        setLandfillRenderState((char *)pieceRenderRecord, renderState);
+        *(u8 *)(*(u8 **)((s8 *)renderStateTable + 8) + (playerIndex * 0xC) + 0xA) = renderState;
     }
 }
 

@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-f32 func_800B81D0(f32);
+f32 sineApproximation(f32);
 
 extern f32 D_800D30A8;
 extern f64 D_800DDEF0;
@@ -11,27 +11,31 @@ extern f64 D_800DDF10;
 extern f64 D_800DDF18;
 extern s8 D_8011FD10[];
 
+/**
+ * Generates a 16 by 16 radial ripple texture, fading values near the edge, then advances the animation
+ * phase.
+ */
 void func_8007C650(void) {
-    s32 sp34;
-    s32 sp30;
-    f32 sp2C;
-    f32 sp28;
-    f32 sp24;
-    f32 sp20;
-    s8 *sp1C;
+    s32 column;
+    s32 row;
+    f32 horizontalOffset;
+    f32 verticalOffset;
+    f32 radiusSquared;
+    f32 edgeFade;
+    s8 *texel;
 
-    sp1C = D_8011FD10;
-    for (sp30 = 0; sp30 < 0x10; sp30++) {
-        sp28 = (f32)((sp30 * 2) - 0x10) / 16.0f;
-        for (sp34 = 0; sp34 < 0x10; sp34++, sp1C++) {
-            sp2C = (f32)((sp34 * 2) - 0x10) / 16.0f;
-            sp24 = sp2C * sp2C + sp28 * sp28;
-            sp20 = (f32)(1.0 - (f64)sp24);
-            if ((f64)sp20 < 0.0) {
-                sp20 = 0.0f;
+    texel = D_8011FD10;
+    for (row = 0; row < 0x10; row++) {
+        verticalOffset = (f32)((row * 2) - 0x10) / 16.0f;
+        for (column = 0; column < 0x10; column++, texel++) {
+            horizontalOffset = (f32)((column * 2) - 0x10) / 16.0f;
+            radiusSquared = horizontalOffset * horizontalOffset + verticalOffset * verticalOffset;
+            edgeFade = (f32)(1.0 - (f64)radiusSquared);
+            if ((f64)edgeFade < 0.0) {
+                edgeFade = 0.0f;
             }
-            sp24 = (f32)((((f64)func_800B81D0(sp24 * 12.0f - D_800D30A8) * D_800DDEF0) + D_800DDEF8) * (f64)sp20);
-            *sp1C = (s8)(u32)((f64)sp24 * D_800DDF00);
+            radiusSquared = (f32)((((f64)sineApproximation(radiusSquared * 12.0f - D_800D30A8) * D_800DDEF0) + D_800DDEF8) * (f64)edgeFade);
+            *texel = (s8)(u32)((f64)radiusSquared * D_800DDF00);
         }
     }
     D_800D30A8 = (f32)((f64)D_800D30A8 + D_800DDF08);

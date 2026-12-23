@@ -18,14 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80053B84(s32, s32);                    /* extern */
-s32 func_800726A4(s32, s32);                    /* extern */
+s32 startPlayerFinishBanner(s32, s32);                    /* extern */
+s32 resetMenuTextSelection(s32, s32);                    /* extern */
 
 struct __rows_arg0_4 { char pad[0xe12c]; struct { s32 m0; } e[1]; };
-void func_80051164(u8 *arg0, s32 arg1, s32 arg2) {
-    func_80053B84(((((struct __rows_arg0_4 *)arg0)->e[arg1].m0)) + 8, arg2);
-    (*(s8 *)((s8 *)(*(s32 **)((s8 *)(arg0 + (arg1 * 4)) + 0xE12C)) + 2)) = 0;
-    func_800726A4(arg0 + 0xE0E8, arg1);
-    (*(s8 *)((s8 *)arg0 + 0xE50A)) = (s8) arg1;
+/**
+ * Starts the player's finish banner, clears its pending record flag, refreshes that player's menu
+ * selection, and records the player index as the latest finisher.
+ */
+void func_80051164(u8 *playerRecords, s32 playerIndex, s32 score) {
+    startPlayerFinishBanner(((((struct __rows_arg0_4 *)playerRecords)->e[playerIndex].m0)) + 8, score);
+    (*(s8 *)((s8 *)(*(s32 **)((s8 *)(playerRecords + (playerIndex * 4)) + 0xE12C)) + 2)) = 0;
+    resetMenuTextSelection(playerRecords + 0xE0E8, playerIndex);
+    (*(s8 *)((s8 *)playerRecords + 0xE50A)) = (s8) playerIndex;
 }
 

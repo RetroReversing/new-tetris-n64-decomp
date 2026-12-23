@@ -18,63 +18,67 @@ extern f32 m2c_fbits;
 #endif
 
 void func_800A6B14(void *, f32); /* matched callee */
-M2C_UNK func_800A6D08(s32);                         /* extern */
-M2C_UNK func_800A6E48(s32);                         /* extern */
+M2C_UNK clearAnimationGroupValues(s32);                         /* extern */
+M2C_UNK advanceAnimationChannels(s32);                         /* extern */
 
-void func_800A70A8(void *arg0) {
-    f32 temp_fs0;
-    s32 var_s0_2;
-    s32 var_s1;
-    s32 var_s2;
-    s32 var_s0;
-    void *temp_v0;
-    u8 *var_s1_2;
-    void *var_s3;
+/**
+ * Advances animation channels in each linked group and applies nonzero group rates. It also advances
+ * the animation state's frame counter by its update count.
+ */
+void func_800A70A8(void *animationState) {
+    f32 groupRate;
+    s32 channelCount2;
+    s32 channelData;
+    s32 channelCount;
+    s32 updateCount;
+    void *firstGroup;
+    u8 *channelPointer;
+    void *group;
 
-    if (M2C_FIELD(arg0, u8 *, 5) != 0) {
-        temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x1D0);
-        if (temp_v0 != NULL) {
-            var_s3 = temp_v0;
-            if (temp_v0 != NULL) {
+    if (M2C_FIELD(animationState, u8 *, 5) != 0) {
+        firstGroup = M2C_FIELD(animationState, M2C_UNK **, 0x1D0);
+        if (firstGroup != NULL) {
+            group = firstGroup;
+            if (firstGroup != NULL) {
                 do {
-                    var_s2 = M2C_FIELD(var_s3, s32 *, 0x24);
-                    var_s1 = M2C_FIELD(var_s3, s32 *, 0x28);
-                    if (var_s2 != 0) {
+                    channelCount = M2C_FIELD(group, s32 *, 0x24);
+                    channelData = M2C_FIELD(group, s32 *, 0x28);
+                    if (channelCount != 0) {
                         do {
-                            var_s0 = M2C_FIELD(arg0, u8 *, 5);
-                            if (var_s0 != 0) {
+                            updateCount = M2C_FIELD(animationState, u8 *, 5);
+                            if (updateCount != 0) {
                                 do {
-                                    func_800A6E48(var_s1);
-                                    var_s0 -= 1;
-                                } while (var_s0 != 0);
+                                    advanceAnimationChannels(channelData);
+                                    updateCount -= 1;
+                                } while (updateCount != 0);
                             }
-                            func_800A6D08(var_s1);
-                            var_s2 -= 1;
-                            var_s1 += 0x24;
-                        } while (var_s2 != 0);
+                            clearAnimationGroupValues(channelData);
+                            channelCount -= 1;
+                            channelData += 0x24;
+                        } while (channelCount != 0);
                     }
-                    var_s3 = M2C_FIELD(var_s3, M2C_UNK **, 0xC);
-                } while (var_s3 != NULL);
-                var_s3 = M2C_FIELD(arg0, M2C_UNK **, 0x1D0);
+                    group = M2C_FIELD(group, M2C_UNK **, 0xC);
+                } while (group != NULL);
+                group = M2C_FIELD(animationState, M2C_UNK **, 0x1D0);
             }
-            if (var_s3 != NULL) {
+            if (group != NULL) {
                 do {
-                    temp_fs0 = M2C_FIELD(var_s3, f32 *, 0x18);
-                    if ((f64) temp_fs0 != 0.0) {
-                        var_s0_2 = M2C_FIELD(var_s3, s32 *, 0x24);
-                        var_s1_2 = M2C_FIELD(var_s3, M2C_UNK **, 0x28);
-                        if (var_s0_2 != 0) {
+                    groupRate = M2C_FIELD(group, f32 *, 0x18);
+                    if ((f64) groupRate != 0.0) {
+                        channelCount2 = M2C_FIELD(group, s32 *, 0x24);
+                        channelPointer = M2C_FIELD(group, M2C_UNK **, 0x28);
+                        if (channelCount2 != 0) {
                             do {
-                                func_800A6B14(var_s1_2, temp_fs0);
-                                var_s0_2 -= 1;
-                                var_s1_2 += 0x24;
-                            } while (var_s0_2 != 0);
+                                func_800A6B14(channelPointer, groupRate);
+                                channelCount2 -= 1;
+                                channelPointer += 0x24;
+                            } while (channelCount2 != 0);
                         }
                     }
-                    var_s3 = M2C_FIELD(var_s3, M2C_UNK **, 0xC);
-                } while (var_s3 != NULL);
+                    group = M2C_FIELD(group, M2C_UNK **, 0xC);
+                } while (group != NULL);
             }
-            M2C_FIELD(arg0, u16 *, 6) += M2C_FIELD(arg0, u8 *, 5);
+            M2C_FIELD(animationState, u16 *, 6) += M2C_FIELD(animationState, u8 *, 5);
         }
     }
 }

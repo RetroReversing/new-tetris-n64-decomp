@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 typedef struct { s16 ob[3]; u16 flag; s16 tc[2]; u8 cn[4]; } SVtx;
 typedef struct { f32 alpha; u8 pad4[0x18]; s32 image; u8 *mtxA; u8 *mtxB; } SPart;
@@ -21,86 +21,90 @@ typedef struct {
     s32 f118;
     s32 f11c;
 } SObj;
-void *func_8007E03C(s32);
+void *allocateScrollerAssetBuffer(s32);
 void *func_800B303C(void);
-extern f32 D_800E1180;
+extern f32 defaultSceneObjectAlpha;
 
-void *func_800ACEA0(s32 arg0, void *arg1) {
-    s32 i;
-    SPart *part;
-    u8 *p;
-    s32 w;
-    SObj *obj;
-    s32 h;
+/**
+ * Allocates and initializes a scene object with its image, four textured vertices, and two
+ * transformation matrices per part. Returns the initialized object, or NULL if allocation fails.
+ */
+void *func_800ACEA0(s32 partCount, void *imageArg) {
+    s32 partIndex;
+    SPart *scenePart;
+    u8 *matrixStorage;
+    s32 imageWidth;
+    SObj *sceneObject;
+    s32 imageHeight;
 
-    obj = func_8007E03C(((arg0 * sizeof(SPart) + sizeof(SObj) + 0xF) & ~0xF) + (arg0 << 7));
-    if (obj == NULL) {
+    sceneObject = allocateScrollerAssetBuffer(((partCount * sizeof(SPart) + sizeof(SObj) + 0xF) & ~0xF) + (partCount << 7));
+    if (sceneObject == NULL) {
         return NULL;
     }
-    obj->count = arg0;
-    obj->parts = (SPart *) (obj + 1);
-    obj->c8 = 0;
-    obj->partsCur = (SPart *) (obj + 1);
-    obj->f11c = 0;
-    if (arg1 == NULL) {
-        obj->image = func_800B303C();
+    sceneObject->count = partCount;
+    sceneObject->parts = (SPart *) (sceneObject + 1);
+    sceneObject->c8 = 0;
+    sceneObject->partsCur = (SPart *) (sceneObject + 1);
+    sceneObject->f11c = 0;
+    if (imageArg == NULL) {
+        sceneObject->image = func_800B303C();
     } else {
-        obj->image = arg1;
+        sceneObject->image = imageArg;
     }
-    obj->d4 = 0x3C;
-    obj->d8 = 0.0f;
-    obj->dc = 1.0f;
-    obj->e0 = 0.0f;
-    obj->e8 = 0.0f;
-    obj->ec = 1.0f;
-    obj->f0 = 0.0f;
-    obj->f104 = 0.5f;
-    obj->f108 = 0.5f;
-    obj->f10c = 16.0f;
-    obj->f110 = 16.0f;
-    obj->f114 = D_800E1180;
-    obj->f118 = 0;
-    obj->f8 = 0.0f;
-    obj->fc = 0.0f;
-    obj->f100 = 0.0f;
-    p = ((arg0 * sizeof(SPart) + sizeof(SObj) + 0xF) & ~0xF) + (u8 *) obj;
-    w = obj->image->width;
-    h = obj->image->height;
-    part = obj->parts;
-    obj->v[0].ob[0] = -0x100;
-    obj->v[0].ob[1] = 0x100;
-    obj->v[0].ob[2] = 0;
-    obj->v[0].flag = 0;
-    obj->v[0].tc[0] = 0;
-    obj->v[0].tc[1] = 0;
-    obj->v[1].ob[0] = 0x100;
-    obj->v[1].ob[1] = 0x100;
-    obj->v[1].ob[2] = 0;
-    obj->v[1].flag = 0;
-    obj->v[1].tc[0] = w << 6;
-    obj->v[1].tc[1] = 0;
-    obj->v[2].ob[0] = 0x100;
-    obj->v[2].ob[1] = -0x100;
-    obj->v[2].ob[2] = 0;
-    obj->v[2].flag = 0;
-    obj->v[2].tc[0] = w << 6;
-    obj->v[2].tc[1] = h << 6;
-    obj->v[3].ob[0] = -0x100;
-    obj->v[3].ob[1] = -0x100;
-    obj->v[3].ob[2] = 0;
-    obj->v[3].flag = 0;
-    obj->v[3].tc[0] = 0;
-    obj->v[3].tc[1] = h << 6;
-    for (i = obj->count; i != 0; i--, part++) {
-        part->mtxA = p;
-        part->image = -1;
-        part->alpha = 1.0f;
-        p += 0x40;
+    sceneObject->d4 = 0x3C;
+    sceneObject->d8 = 0.0f;
+    sceneObject->dc = 1.0f;
+    sceneObject->e0 = 0.0f;
+    sceneObject->e8 = 0.0f;
+    sceneObject->ec = 1.0f;
+    sceneObject->f0 = 0.0f;
+    sceneObject->f104 = 0.5f;
+    sceneObject->f108 = 0.5f;
+    sceneObject->f10c = 16.0f;
+    sceneObject->f110 = 16.0f;
+    sceneObject->f114 = defaultSceneObjectAlpha;
+    sceneObject->f118 = 0;
+    sceneObject->f8 = 0.0f;
+    sceneObject->fc = 0.0f;
+    sceneObject->f100 = 0.0f;
+    matrixStorage = ((partCount * sizeof(SPart) + sizeof(SObj) + 0xF) & ~0xF) + (u8 *) sceneObject;
+    imageWidth = sceneObject->image->width;
+    imageHeight = sceneObject->image->height;
+    scenePart = sceneObject->parts;
+    sceneObject->v[0].ob[0] = -0x100;
+    sceneObject->v[0].ob[1] = 0x100;
+    sceneObject->v[0].ob[2] = 0;
+    sceneObject->v[0].flag = 0;
+    sceneObject->v[0].tc[0] = 0;
+    sceneObject->v[0].tc[1] = 0;
+    sceneObject->v[1].ob[0] = 0x100;
+    sceneObject->v[1].ob[1] = 0x100;
+    sceneObject->v[1].ob[2] = 0;
+    sceneObject->v[1].flag = 0;
+    sceneObject->v[1].tc[0] = imageWidth << 6;
+    sceneObject->v[1].tc[1] = 0;
+    sceneObject->v[2].ob[0] = 0x100;
+    sceneObject->v[2].ob[1] = -0x100;
+    sceneObject->v[2].ob[2] = 0;
+    sceneObject->v[2].flag = 0;
+    sceneObject->v[2].tc[0] = imageWidth << 6;
+    sceneObject->v[2].tc[1] = imageHeight << 6;
+    sceneObject->v[3].ob[0] = -0x100;
+    sceneObject->v[3].ob[1] = -0x100;
+    sceneObject->v[3].ob[2] = 0;
+    sceneObject->v[3].flag = 0;
+    sceneObject->v[3].tc[0] = 0;
+    sceneObject->v[3].tc[1] = imageHeight << 6;
+    for (partIndex = sceneObject->count; partIndex != 0; partIndex--, scenePart++) {
+        scenePart->mtxA = matrixStorage;
+        scenePart->image = -1;
+        scenePart->alpha = 1.0f;
+        matrixStorage += 0x40;
     }
-    for (i = obj->count, part = obj->parts; i != 0; i--, part++) {
-        part->mtxB = p;
-        p += 0x40;
+    for (partIndex = sceneObject->count, scenePart = sceneObject->parts; partIndex != 0; partIndex--, scenePart++) {
+        scenePart->mtxB = matrixStorage;
+        matrixStorage += 0x40;
     }
-    return obj;
+    return sceneObject;
 }
 

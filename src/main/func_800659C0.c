@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80067DD8(u8);                          /* extern */
+M2C_UNK initializePieceVisuals(u8);                          /* extern */
 
 void func_800659C0(void *arg0, M2C_UNK arg1) {
     if (M2C_FIELD(arg0, u8 *, 0x1A) == 0) {
-        func_80067DD8(M2C_FIELD(arg0, u8 *, 1));
+        initializePieceVisuals(M2C_FIELD(arg0, u8 *, 1));
         M2C_FIELD(arg0, s8 *, 0) = 0;
     }
 }

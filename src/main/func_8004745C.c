@@ -1,98 +1,102 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef s32 M2C_UNK;
-extern void func_80045BDC(s8);
+extern void initializeHallOfFameAnimation(s8);
 extern s32 func_8004624C(s8);
 extern M2C_UNK func_80046798(void *);
-extern void func_8004A34C(void);
-extern void func_80051618(u8 *);
+extern void waitForAssetTransfers(void);
+extern void resetPauseMenuState(u8 *);
 extern M2C_UNK func_800572F8(void *);
 extern M2C_UNK func_800773D0(void *);
-extern M2C_UNK func_8007E328(void *);
-extern M2C_UNK func_80084F80(void);
-extern M2C_UNK func_80085030(M2C_UNK *);
-extern M2C_UNK func_8009035C(M2C_UNK *, M2C_UNK *);
-extern M2C_UNK func_800905E8(M2C_UNK);
+extern M2C_UNK releaseHeapBlock(void *);
+extern M2C_UNK unloadSoundEffects(void);
+extern M2C_UNK loadSfxBank(M2C_UNK *);
+extern M2C_UNK initializeMenuScene(M2C_UNK *, M2C_UNK *);
+extern M2C_UNK initializeVersusMenu(M2C_UNK);
 extern s8 D_800CF830;
-extern s8 D_800CF838;
-extern void *D_800CFB5C;
-extern s8 D_800CFD48;
-extern s8 D_800CFEE8;
-extern M2C_UNK D_800D3A90;
+extern s8 gWonderViewerAssets;
+extern void *gWonderViewerState;
+extern s8 gWonderViewerConfig;
+extern s8 wonderSceneReady;
+extern M2C_UNK pieceMoveAudioParameters;
 extern s8 D_800D3CF0;
 extern M2C_UNK D_800D5808;
 extern M2C_UNK D_800D5850;
 extern M2C_UNK D_800D5CE8;
 extern M2C_UNK D_800D5D48;
-extern void *D_800E1F80;
-extern void *D_800E1F84;
+extern void *gWonderViewerImageMode3;
+extern void *gWonderViewerImageMode4;
 extern u8 D_801109F0;
 extern u8 D_80110A00[];
 
+/**
+ * Releases the active menu's objects and shared state, then routes to the selected entry, versus
+ * setup, or the next game mode.
+ */
 void func_8004745C(void) {
-    register u8 *temp_s0;
-    register u8 temp_s1;
-    register u8 temp_s2;
+    register u8 *menuState;
+    register u8 selectedMenuIndex;
+    register u8 menuMode;
 
-    temp_s0 = D_800CFB5C;
-    func_80046798(temp_s0);
-    func_800773D0(temp_s0 + 0xE8);
-    func_800773D0(temp_s0 + 0x160);
-    func_800572F8(temp_s0 + 0xD4);
-    if (*(u8 *)((s8 *)temp_s0 + 2) != 0) {
-        func_800572F8(temp_s0 + 0xC);
-        func_800572F8(temp_s0 + 0x20);
+    menuState = gWonderViewerState;
+    func_80046798(menuState);
+    func_800773D0(menuState + 0xE8);
+    func_800773D0(menuState + 0x160);
+    func_800572F8(menuState + 0xD4);
+    if (*(u8 *)((s8 *)menuState + 2) != 0) {
+        func_800572F8(menuState + 0xC);
+        func_800572F8(menuState + 0x20);
     }
-    for (temp_s1 = 0; temp_s1 < 8; temp_s1++) {
-        func_800572F8(temp_s0 + 0x34 + (temp_s1 * 0x14));
+    for (selectedMenuIndex = 0; selectedMenuIndex < 8; selectedMenuIndex++) {
+        func_800572F8(menuState + 0x34 + (selectedMenuIndex * 0x14));
     }
-    func_8007E328(D_800E1F80);
-    func_8007E328(D_800E1F84);
-    temp_s1 = *(u8 *)((s8 *)temp_s0 + 3);
-    temp_s2 = *(u8 *)((s8 *)temp_s0 + 0);
-    func_8007E328(D_800CFB5C);
-    D_800CFB5C = NULL;
-    func_8004A34C();
+    releaseHeapBlock(gWonderViewerImageMode3);
+    releaseHeapBlock(gWonderViewerImageMode4);
+    selectedMenuIndex = *(u8 *)((s8 *)menuState + 3);
+    menuMode = *(u8 *)((s8 *)menuState + 0);
+    releaseHeapBlock(gWonderViewerState);
+    gWonderViewerState = NULL;
+    waitForAssetTransfers();
     D_800D3CF0 = 0;
-    if (temp_s2 == 6) {
-        if ((s32)temp_s1 < D_800CF838) {
+    if (menuMode == 6) {
+        if ((s32)selectedMenuIndex < gWonderViewerAssets) {
             {
                 register s8 var_s3;
-                var_s3 = (s8)func_8004624C((s8)temp_s1);
-                func_80045BDC(var_s3);
+                var_s3 = (s8)func_8004624C((s8)selectedMenuIndex);
+                initializeHallOfFameAnimation(var_s3);
             }
-        } else if (temp_s1 == D_800CF838) {
-            if (temp_s1 == 7) {
-                func_80045BDC(0x31);
+        } else if (selectedMenuIndex == gWonderViewerAssets) {
+            if (selectedMenuIndex == 7) {
+                initializeHallOfFameAnimation(0x31);
             } else {
-                func_80045BDC(D_800CF830);
+                initializeHallOfFameAnimation(D_800CF830);
             }
         }
-        D_800CFEE8 = 7;
+        wonderSceneReady = 7;
         return;
     }
     if (D_801109F0 == 5) {
-        func_8009035C(&D_800D5850, &D_800D5808);
-        D_800CFEE8 = 4;
-        D_800CFD48 = 1;
+        initializeMenuScene(&D_800D5850, &D_800D5808);
+        wonderSceneReady = 4;
+        gWonderViewerConfig = 1;
         return;
     }
     if (D_801109F0 == 6) {
-        func_8009035C(&D_800D5D48, &D_800D5CE8);
-        D_800CFEE8 = 4;
-        D_800CFD48 = 1;
+        initializeMenuScene(&D_800D5D48, &D_800D5CE8);
+        wonderSceneReady = 4;
+        gWonderViewerConfig = 1;
         return;
     }
     if (D_801109F0 == 4) {
-        func_800905E8(1);
-        D_800CFEE8 = 4;
-        D_800CFD48 = 1;
+        initializeVersusMenu(1);
+        wonderSceneReady = 4;
+        gWonderViewerConfig = 1;
         return;
     }
-    func_80084F80();
-    func_80051618(&D_80110A00);
-    D_800CFEE8 = 9;
-    D_800CFD48 = 1;
-    func_80085030(&D_800D3A90);
+    unloadSoundEffects();
+    resetPauseMenuState(&D_80110A00);
+    wonderSceneReady = 9;
+    gWonderViewerConfig = 1;
+    loadSfxBank(&pieceMoveAudioParameters);
 }
 

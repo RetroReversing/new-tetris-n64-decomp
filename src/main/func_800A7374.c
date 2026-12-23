@@ -1,47 +1,43 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
-typedef struct {
-    s32 f0;
-    s32 f4;
-} S_800A7374_entry;
+typedef struct { s32 command; s32 value; } RenderModeCommand;
 
 typedef struct {
     u8 pad[0x3C];
-    s32 unk_3C;
-    s32 unk_40;
-    s32 unk_44;
-    u8 unk_48;
-    u8 unk_49;
-    u8 unk_4A;
-    u8 unk_4B;
-    s32 unk_4C;
-    s32 unk_50;
-    s32 unk_54;
+    s32 renderMode;
+    s32 cycleType;
+    s32 alphaCompare;
+    u8 primitiveR;
+    u8 primitiveG;
+    u8 primitiveB;
+    u8 primitiveA;
+    s32 blendColor;
+    s32 combineMode;
+    s32 otherMode;
     u8 pad2[8];
-} S_800A7374_global;
+} RenderModeState;
 
-extern S_800A7374_global D_801293F0;
-extern S_800A7374_global D_80129390;
+extern RenderModeState D_801293F0;
+extern RenderModeState D_80129390;
 
-S_800A7374_entry *func_800A7374(S_800A7374_entry *arg0) {
-
-    D_801293F0.unk_3C = 0x220405;
-    D_801293F0.unk_40 = 0xD0000;
-    D_801293F0.unk_4C = 0;
-    D_801293F0.unk_48 = 0;
-    D_801293F0.unk_49 = 0;
-    D_801293F0.unk_4A = 0;
-    D_801293F0.unk_4B = 0;
-    D_801293F0.unk_50 = 0x442078;
-    D_801293F0.unk_54 = 0x112078;
-    D_801293F0.unk_44 = 0x2000;
-    { S_800A7374_entry *p = arg0++; p->f0 = 0xD9000000 | (~D_801293F0.unk_40 & 0xFFFFFF); p->f4 = 0; }
-    { S_800A7374_entry *p = arg0++; p->f0 = 0xD9FFFFFF; p->f4 = D_801293F0.unk_3C; }
-    { S_800A7374_entry *p = arg0++; p->f0 = 0xE3000A01; p->f4 = D_801293F0.unk_4C; }
-    { S_800A7374_entry *p = arg0++; p->f0 = 0xFA000000; p->f4 = ((D_801293F0.unk_48 & 0xFF) << 24) | ((D_801293F0.unk_49 & 0xFF) << 16) | ((D_801293F0.unk_4A & 0xFF) << 8) | (D_801293F0.unk_4B & 0xFF); }
-    { S_800A7374_entry *p = arg0++; p->f0 = 0xE200001C; p->f4 = D_801293F0.unk_50 | D_801293F0.unk_54; }
-    { S_800A7374_entry *p = arg0++; p->f0 = 0xE3001201; p->f4 = D_801293F0.unk_44; }
+/** Initializes render mode state, appends its display-list commands, and saves a state snapshot. */
+RenderModeCommand *func_800A7374(RenderModeCommand *displayList) {
+    D_801293F0.renderMode = 0x220405;
+    D_801293F0.cycleType = 0xD0000;
+    D_801293F0.blendColor = 0;
+    D_801293F0.primitiveR = 0;
+    D_801293F0.primitiveG = 0;
+    D_801293F0.primitiveB = 0;
+    D_801293F0.primitiveA = 0;
+    D_801293F0.combineMode = 0x442078;
+    D_801293F0.otherMode = 0x112078;
+    D_801293F0.alphaCompare = 0x2000;
+    { RenderModeCommand *p = displayList++; p->command = 0xD9000000 | (~D_801293F0.cycleType & 0xFFFFFF); p->value = 0; }
+    { RenderModeCommand *p = displayList++; p->command = 0xD9FFFFFF; p->value = D_801293F0.renderMode; }
+    { RenderModeCommand *p = displayList++; p->command = 0xE3000A01; p->value = D_801293F0.blendColor; }
+    { RenderModeCommand *p = displayList++; p->command = 0xFA000000; p->value = ((D_801293F0.primitiveR & 0xFF) << 24) | ((D_801293F0.primitiveG & 0xFF) << 16) | ((D_801293F0.primitiveB & 0xFF) << 8) | (D_801293F0.primitiveA & 0xFF); }
+    { RenderModeCommand *p = displayList++; p->command = 0xE200001C; p->value = D_801293F0.combineMode | D_801293F0.otherMode; }
+    { RenderModeCommand *p = displayList++; p->command = 0xE3001201; p->value = D_801293F0.alphaCompare; }
     D_80129390 = D_801293F0;
-    return arg0;
+    return displayList;
 }
-

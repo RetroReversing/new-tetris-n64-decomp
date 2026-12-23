@@ -1,23 +1,27 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct { s8 a, b; } H2;
-s32 func_80066C10(s32, s8 *);
-s32 func_8006E5E0(s32, s32);
+s32 transformPieceCellToBoardPosition(s32, s8 *);
+s32 getBoardCell(s32, s32);
 
-s32 func_80066D0C(volatile unsigned int arg0) {
+/**
+ * Checks all four cells of the current piece against the board. Returns 1 when every transformed cell
+ * is empty and 0 as soon as one cell is occupied.
+ */
+s32 func_80066D0C(volatile unsigned int unusedPieceData) {
     s32 dummy;
-    H2 sp28;
-    register s32 var_s0;
-    register s32 temp;
-    var_s0 = 0;
+    H2 boardPosition;
+    register s32 cellIndex;
+    register s32 boardCell;
+    cellIndex = 0;
     if (0 < 4) {
-        while (var_s0 < 4) {
-            func_80066C10(var_s0, (s8 *)&sp28);
-            temp = func_8006E5E0(sp28.a, sp28.b);
-            if (*(u8 *)(temp + 1) != 7) {
+        while (cellIndex < 4) {
+            transformPieceCellToBoardPosition(cellIndex, (s8 *)&boardPosition);
+            boardCell = getBoardCell(boardPosition.a, boardPosition.b);
+            if (*(u8 *)(boardCell + 1) != 7) {
                 return 0;
             }
-            var_s0 += 1;
+            cellIndex += 1;
         }
     }
     return 1;

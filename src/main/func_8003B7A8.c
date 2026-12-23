@@ -21,15 +21,19 @@ extern f32 m2c_fbits;
 M2C_UNK osRecvMesg(void *, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK osSendMesg(void *, void *, M2C_UNK);        /* extern */
 
-s32 func_8003B7A8(u8 *arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5) {
-    M2C_FIELD(arg0, s16 *, 0x2578) = 2;
-    M2C_FIELD(arg0, u8 *, 0x2570) = arg5;
-    M2C_FIELD(arg0, M2C_UNK **, 0x2584) = (void *) (arg0 + 0x240);
-    M2C_FIELD(arg0, u8 *, 0x2571) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x2580) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x2574) = arg4;
-    M2C_FIELD(arg0, s32 *, 0x257C) = arg3;
-    osSendMesg(arg0 + 0x1F8, arg0 + 0x2570, 0);
-    osRecvMesg(arg0 + 0x240, 0, 1);
-    return M2C_FIELD(arg0, s32 *, 0x2580);
+/**
+ * Queues a thread message, waits until the thread receives it, and returns the result written by the
+ * thread. It stores the message parameters and the thread's result slot in the thread structure.
+ */
+s32 func_8003B7A8(u8 *thread, u8 messageType, s32 result, s32 messageArg1, s32 messageArg2, u8 messageArg0) {
+    M2C_FIELD(thread, s16 *, 0x2578) = 2;
+    M2C_FIELD(thread, u8 *, 0x2570) = messageArg0;
+    M2C_FIELD(thread, M2C_UNK **, 0x2584) = (void *) (thread + 0x240);
+    M2C_FIELD(thread, u8 *, 0x2571) = messageType;
+    M2C_FIELD(thread, s32 *, 0x2580) = result;
+    M2C_FIELD(thread, s32 *, 0x2574) = messageArg2;
+    M2C_FIELD(thread, s32 *, 0x257C) = messageArg1;
+    osSendMesg(thread + 0x1F8, thread + 0x2570, 0);
+    osRecvMesg(thread + 0x240, 0, 1);
+    return M2C_FIELD(thread, s32 *, 0x2580);
 }

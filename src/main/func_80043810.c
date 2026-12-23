@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,21 +18,26 @@ extern f32 m2c_fbits;
 #endif
 
 void func_8007E9F8(f32);
-extern M2C_UNK D_8011EF30;
+extern M2C_UNK wonderPauseMenuTextBuffer;
 
-void func_80043810(u8 *arg0) {
-    register s32 flags = M2C_FIELD(&D_8011EF30, s32 *, 0x24);
-    if (flags & 0x8000) {
-        if (*arg0 == 0xA) {
+/**
+ * Uses the wonder menu flags to update the current Hall of Fame menu action. The high priority flag
+ * can start a 90 frame transition when the current action is 0xA; otherwise it selects alternate
+ * actions.
+ */
+void func_80043810(u8 *menuAction) {
+    register s32 menuFlags = M2C_FIELD(&wonderPauseMenuTextBuffer, s32 *, 0x24);
+    if (menuFlags & 0x8000) {
+        if (*menuAction == 0xA) {
             func_8007E9F8(90.0f);
-            *arg0 = 0xB;
+            *menuAction = 0xB;
             return;
         }
-        *arg0 = 0xE;
+        *menuAction = 0xE;
         return;
     }
-    if (flags & 0x4000) {
-        *arg0 = 0xF;
+    if (menuFlags & 0x4000) {
+        *menuAction = 0xF;
     }
 }
 

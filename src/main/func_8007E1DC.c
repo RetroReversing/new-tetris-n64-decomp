@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct Block {
     void *m0;
@@ -10,35 +10,39 @@ typedef struct Block {
 extern Block *D_800D3190;
 extern u8 *D_801201D4;
 
-void *func_8007E1DC(s32 arg0)
+/**
+ * Rounds the requested size up to 16 bytes, then takes a block from the tail of the heap list. It
+ * returns the payload address, or NULL when the tail is already allocated or too small.
+ */
+void *func_8007E1DC(s32 size)
 {
-    u32 spC;
-    u32 sp8;
-    Block *sp4;
-    Block *sp0;
+    u32 alignedSize;
+    u32 blockSpan;
+    Block *block;
+    Block *tailBlock;
 
-    sp4 = D_800D3190;
-    spC = (arg0 + 0xF) & ~0xF;
-    sp8 = spC + 0x10;
-    if (sp4 != NULL) {
+    block = D_800D3190;
+    alignedSize = (size + 0xF) & ~0xF;
+    blockSpan = alignedSize + 0x10;
+    if (block != NULL) {
         do {
-            sp0 = sp4;
-            sp4 = sp0->m8;
-        } while (sp4 != NULL);
+            tailBlock = block;
+            block = tailBlock->m8;
+        } while (block != NULL);
     }
-    if (sp0->m0 != NULL) return NULL;
-    if (spC > sp0->m4) return NULL;
-    if (sp0->m4 == spC) {
-        sp0->m0 = (u8 *)sp0 + 0x10;
-        sp0->m8 = NULL;
-        return sp0->m0;
+    if (tailBlock->m0 != NULL) return NULL;
+    if (alignedSize > tailBlock->m4) return NULL;
+    if (tailBlock->m4 == alignedSize) {
+        tailBlock->m0 = (u8 *)tailBlock + 0x10;
+        tailBlock->m8 = NULL;
+        return tailBlock->m0;
     }
-    sp4 = (Block *)((u8 *)D_801201D4 - sp8);
-    sp4->m0 = (u8 *)sp4 + 0x10;
-    sp4->m4 = spC;
-    sp4->mC = sp0;
-    sp4->m8 = NULL;
-    sp0->m8 = sp4;
-    return sp4->m0;
+    block = (Block *)((u8 *)D_801201D4 - blockSpan);
+    block->m0 = (u8 *)block + 0x10;
+    block->m4 = alignedSize;
+    block->mC = tailBlock;
+    block->m8 = NULL;
+    tailBlock->m8 = block;
+    return block->m0;
 }
 

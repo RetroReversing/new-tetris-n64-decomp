@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -27,6 +27,10 @@ typedef struct {
     u16 m100E;
 } Rec_func_8008F0D0_arg0;
 
+/**
+ * Decodes one byte from a run length encoded stream and writes it to a 4 KB ring buffer. It tracks
+ * either literal bytes or repeated byte runs between calls.
+ */
 u8 func_8008F0D0(u8 *arg0) {
     u8 sp7;
     u16 temp_t6;

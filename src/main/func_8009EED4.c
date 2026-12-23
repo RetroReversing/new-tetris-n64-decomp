@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -21,8 +21,8 @@ extern f32 m2c_fbits;
 void func_800B9F8C(s32, f32, f32, f32); /* matched callee */
 M2C_UNK func_8009E44C(void *, u8, M2C_UNK);         /* extern */
 M2C_UNK guTranslate(void *, f32, f32, f32);         /* extern */
-extern u16 D_800E20B0;
-extern u8 *D_800E20C0;
+extern u16 gEndScrollerPlayerIndex;
+extern u8 *gDisplayListHead;
 
 typedef struct {
     char pad0[0x130];
@@ -67,58 +67,62 @@ typedef struct {
     void *m4;
 } Rec_func_8009EED4_sp20;
 
-void func_8009EED4(u8 *arg0, u8 arg1) {
-    register u8 *temp_s0;
-    void *sp30;
-    void *sp2C;
-    void *sp28;
-    void *sp24;
-    void *sp20;
+/**
+ * Builds the player and scene transformation matrices, emits their display-list commands, and submits
+ * the player's four render layers.
+ */
+void func_8009EED4(u8 *player, u8 playerIndex) {
+    register u8 *playerState;
+    void *playerTranslationCommand;
+    void *rotationCommand;
+    void *modelTranslationCommand;
+    void *sceneTranslationCommand;
+    void *sceneRotationCommand;
 
-    temp_s0 = (((Rec_func_8009EED4_arg0 *) arg0)->m130) + (arg1 * 0x1D0);
-    guTranslate((u8 *) ((s32) temp_s0 + (D_800E20B0 << 6)) + 0x28, (((Rec_func_8009EED4_temp_s0 *) temp_s0)->m4), (((Rec_func_8009EED4_temp_s0 *) temp_s0)->m8), (((Rec_func_8009EED4_temp_s0 *) temp_s0)->mC));
-    func_800B9F8C((s32) ((u8 *) ((s32) temp_s0 + (D_800E20B0 << 6)) + 0xA8), (((Rec_func_8009EED4_temp_s0 *) temp_s0)->m1C), (((Rec_func_8009EED4_temp_s0 *) temp_s0)->m20), (((Rec_func_8009EED4_temp_s0 *) temp_s0)->m24));
-    if ((((Rec_func_8009EED4_temp_s0 *) temp_s0)->m1C8) == 2) {
-        guTranslate((u8 *) ((s32) temp_s0 + (D_800E20B0 << 6)) + 0x128, (((Rec_func_8009EED4_temp_s0 *) temp_s0)->m4) * -1.0f, ((((Rec_func_8009EED4_temp_s0 *) temp_s0)->m8) * -1.0f) + (((Rec_func_8009EED4_temp_s0 *) temp_s0)->m1B8), (((Rec_func_8009EED4_temp_s0 *) temp_s0)->mC));
-    } else if ((((Rec_func_8009EED4_temp_s0 *) temp_s0)->m1C8) == 1) {
-        guTranslate((u8 *) ((s32) temp_s0 + (D_800E20B0 << 6)) + 0x128, ((((Rec_func_8009EED4_temp_s0 *) temp_s0)->m4) * -1.0f) + (((Rec_func_8009EED4_temp_s0 *) temp_s0)->m1B8), (((Rec_func_8009EED4_temp_s0 *) temp_s0)->m8) * -1.0f, (((Rec_func_8009EED4_temp_s0 *) temp_s0)->mC));
-    } else if ((((Rec_func_8009EED4_temp_s0 *) temp_s0)->m1C8) == 3) {
-        guTranslate((u8 *) ((s32) temp_s0 + (D_800E20B0 << 6)) + 0x128, (((Rec_func_8009EED4_temp_s0 *) temp_s0)->m4) * -1.0f, (((Rec_func_8009EED4_temp_s0 *) temp_s0)->m8) * -1.0f, (((Rec_func_8009EED4_temp_s0 *) temp_s0)->mC) + (((Rec_func_8009EED4_temp_s0 *) temp_s0)->m1B8));
+    playerState = (((Rec_func_8009EED4_arg0 *) player)->m130) + (playerIndex * 0x1D0);
+    guTranslate((u8 *) ((s32) playerState + (gEndScrollerPlayerIndex << 6)) + 0x28, (((Rec_func_8009EED4_temp_s0 *) playerState)->m4), (((Rec_func_8009EED4_temp_s0 *) playerState)->m8), (((Rec_func_8009EED4_temp_s0 *) playerState)->mC));
+    func_800B9F8C((s32) ((u8 *) ((s32) playerState + (gEndScrollerPlayerIndex << 6)) + 0xA8), (((Rec_func_8009EED4_temp_s0 *) playerState)->m1C), (((Rec_func_8009EED4_temp_s0 *) playerState)->m20), (((Rec_func_8009EED4_temp_s0 *) playerState)->m24));
+    if ((((Rec_func_8009EED4_temp_s0 *) playerState)->m1C8) == 2) {
+        guTranslate((u8 *) ((s32) playerState + (gEndScrollerPlayerIndex << 6)) + 0x128, (((Rec_func_8009EED4_temp_s0 *) playerState)->m4) * -1.0f, ((((Rec_func_8009EED4_temp_s0 *) playerState)->m8) * -1.0f) + (((Rec_func_8009EED4_temp_s0 *) playerState)->m1B8), (((Rec_func_8009EED4_temp_s0 *) playerState)->mC));
+    } else if ((((Rec_func_8009EED4_temp_s0 *) playerState)->m1C8) == 1) {
+        guTranslate((u8 *) ((s32) playerState + (gEndScrollerPlayerIndex << 6)) + 0x128, ((((Rec_func_8009EED4_temp_s0 *) playerState)->m4) * -1.0f) + (((Rec_func_8009EED4_temp_s0 *) playerState)->m1B8), (((Rec_func_8009EED4_temp_s0 *) playerState)->m8) * -1.0f, (((Rec_func_8009EED4_temp_s0 *) playerState)->mC));
+    } else if ((((Rec_func_8009EED4_temp_s0 *) playerState)->m1C8) == 3) {
+        guTranslate((u8 *) ((s32) playerState + (gEndScrollerPlayerIndex << 6)) + 0x128, (((Rec_func_8009EED4_temp_s0 *) playerState)->m4) * -1.0f, (((Rec_func_8009EED4_temp_s0 *) playerState)->m8) * -1.0f, (((Rec_func_8009EED4_temp_s0 *) playerState)->mC) + (((Rec_func_8009EED4_temp_s0 *) playerState)->m1B8));
     } else {
-        guTranslate((u8 *) ((s32) temp_s0 + (D_800E20B0 << 6)) + 0x128, (((Rec_func_8009EED4_temp_s0 *) temp_s0)->m4) * -1.0f, (((Rec_func_8009EED4_temp_s0 *) temp_s0)->m8) * -1.0f, (((Rec_func_8009EED4_temp_s0 *) temp_s0)->mC));
+        guTranslate((u8 *) ((s32) playerState + (gEndScrollerPlayerIndex << 6)) + 0x128, (((Rec_func_8009EED4_temp_s0 *) playerState)->m4) * -1.0f, (((Rec_func_8009EED4_temp_s0 *) playerState)->m8) * -1.0f, (((Rec_func_8009EED4_temp_s0 *) playerState)->mC));
     }
-    guTranslate((u8 *) ((s32) arg0 + (D_800E20B0 << 6)), 8.0f, -5.0f, 0.0f);
-    func_800B9F8C((s32) ((u8 *) ((s32) arg0 + (D_800E20B0 << 6)) + 0x80), 0.0f, 0.0f, 0.0f);
-    sp30 = D_800E20C0;
-    D_800E20C0 += 8;
-    (((Rec_func_8009EED4_sp30 *) sp30)->m0) = 0xDA380003;
-    (((Rec_func_8009EED4_sp30 *) sp30)->m4) = (void *) ((u8 *) ((s32) temp_s0 + (D_800E20B0 << 6)) + 0x28);
-    sp2C = D_800E20C0;
-    D_800E20C0 += 8;
-    (((Rec_func_8009EED4_sp2C *) sp2C)->m0) = 0xDA380001;
-    (((Rec_func_8009EED4_sp2C *) sp2C)->m4) = (void *) ((u8 *) ((s32) temp_s0 + (D_800E20B0 << 6)) + 0xA8);
-    sp28 = D_800E20C0;
-    D_800E20C0 += 8;
-    (((Rec_func_8009EED4_sp28 *) sp28)->m0) = 0xDA380001;
-    (((Rec_func_8009EED4_sp28 *) sp28)->m4) = (void *) ((u8 *) ((s32) temp_s0 + (D_800E20B0 << 6)) + 0x128);
-    sp24 = D_800E20C0;
-    D_800E20C0 += 8;
-    (((Rec_func_8009EED4_sp24 *) sp24)->m0) = 0xDA380001;
-    (((Rec_func_8009EED4_sp24 *) sp24)->m4) = (void *) ((u8 *) ((s32) arg0 + (D_800E20B0 << 6)));
-    sp20 = D_800E20C0;
-    D_800E20C0 += 8;
-    (((Rec_func_8009EED4_sp20 *) sp20)->m0) = 0xDA380001;
-    (((Rec_func_8009EED4_sp20 *) sp20)->m4) = (void *) ((u8 *) ((s32) arg0 + (D_800E20B0 << 6)) + 0x80);
-    if ((((Rec_func_8009EED4_temp_s0 *) temp_s0)->m1C4) != 0) {
-        func_8009E44C(arg0, (((Rec_func_8009EED4_temp_s0 *) temp_s0)->m0), 0);
-        func_8009E44C(arg0, (((Rec_func_8009EED4_temp_s0 *) temp_s0)->m1), 0);
-        func_8009E44C(arg0, (((Rec_func_8009EED4_temp_s0 *) temp_s0)->m2), 0);
-        func_8009E44C(arg0, (((Rec_func_8009EED4_temp_s0 *) temp_s0)->m3), 0);
+    guTranslate((u8 *) ((s32) player + (gEndScrollerPlayerIndex << 6)), 8.0f, -5.0f, 0.0f);
+    func_800B9F8C((s32) ((u8 *) ((s32) player + (gEndScrollerPlayerIndex << 6)) + 0x80), 0.0f, 0.0f, 0.0f);
+    playerTranslationCommand = gDisplayListHead;
+    gDisplayListHead += 8;
+    (((Rec_func_8009EED4_sp30 *) playerTranslationCommand)->m0) = 0xDA380003;
+    (((Rec_func_8009EED4_sp30 *) playerTranslationCommand)->m4) = (void *) ((u8 *) ((s32) playerState + (gEndScrollerPlayerIndex << 6)) + 0x28);
+    rotationCommand = gDisplayListHead;
+    gDisplayListHead += 8;
+    (((Rec_func_8009EED4_sp2C *) rotationCommand)->m0) = 0xDA380001;
+    (((Rec_func_8009EED4_sp2C *) rotationCommand)->m4) = (void *) ((u8 *) ((s32) playerState + (gEndScrollerPlayerIndex << 6)) + 0xA8);
+    modelTranslationCommand = gDisplayListHead;
+    gDisplayListHead += 8;
+    (((Rec_func_8009EED4_sp28 *) modelTranslationCommand)->m0) = 0xDA380001;
+    (((Rec_func_8009EED4_sp28 *) modelTranslationCommand)->m4) = (void *) ((u8 *) ((s32) playerState + (gEndScrollerPlayerIndex << 6)) + 0x128);
+    sceneTranslationCommand = gDisplayListHead;
+    gDisplayListHead += 8;
+    (((Rec_func_8009EED4_sp24 *) sceneTranslationCommand)->m0) = 0xDA380001;
+    (((Rec_func_8009EED4_sp24 *) sceneTranslationCommand)->m4) = (void *) ((u8 *) ((s32) player + (gEndScrollerPlayerIndex << 6)));
+    sceneRotationCommand = gDisplayListHead;
+    gDisplayListHead += 8;
+    (((Rec_func_8009EED4_sp20 *) sceneRotationCommand)->m0) = 0xDA380001;
+    (((Rec_func_8009EED4_sp20 *) sceneRotationCommand)->m4) = (void *) ((u8 *) ((s32) player + (gEndScrollerPlayerIndex << 6)) + 0x80);
+    if ((((Rec_func_8009EED4_temp_s0 *) playerState)->m1C4) != 0) {
+        func_8009E44C(player, (((Rec_func_8009EED4_temp_s0 *) playerState)->m0), 0);
+        func_8009E44C(player, (((Rec_func_8009EED4_temp_s0 *) playerState)->m1), 0);
+        func_8009E44C(player, (((Rec_func_8009EED4_temp_s0 *) playerState)->m2), 0);
+        func_8009E44C(player, (((Rec_func_8009EED4_temp_s0 *) playerState)->m3), 0);
         return;
     }
-    func_8009E44C(arg0, (((Rec_func_8009EED4_temp_s0 *) temp_s0)->m0), 0);
-    func_8009E44C(arg0, (((Rec_func_8009EED4_temp_s0 *) temp_s0)->m1), 0);
-    func_8009E44C(arg0, (((Rec_func_8009EED4_temp_s0 *) temp_s0)->m2), 0);
-    func_8009E44C(arg0, (((Rec_func_8009EED4_temp_s0 *) temp_s0)->m3), 0);
+    func_8009E44C(player, (((Rec_func_8009EED4_temp_s0 *) playerState)->m0), 0);
+    func_8009E44C(player, (((Rec_func_8009EED4_temp_s0 *) playerState)->m1), 0);
+    func_8009E44C(player, (((Rec_func_8009EED4_temp_s0 *) playerState)->m2), 0);
+    func_8009E44C(player, (((Rec_func_8009EED4_temp_s0 *) playerState)->m3), 0);
 }
 

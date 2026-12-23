@@ -1,36 +1,40 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-void func_8008EFA0(s32 arg0, u8 *arg1) {
-    s16 sp6;
-    s16 sp4;
+/**
+ * Initializes an audio bank's identifier, state fields, and lookup tables used by sequence and stream
+ * loading.
+ */
+void func_8008EFA0(s32 bankId, u8 *audioBank) {
+    s16 tableIndex;
+    s16 channelIndex;
 
-    *(s32 *)(arg1 + 0x1004) = 0;
-    *(s32 *)(arg1 + 0) = arg0;
-    *(s32 *)(arg1 + 0x1008) = *(s32 *)(arg1 + 0x1004);
+    *(s32 *)(audioBank + 0x1004) = 0;
+    *(s32 *)(audioBank + 0) = bankId;
+    *(s32 *)(audioBank + 0x1008) = *(s32 *)(audioBank + 0x1004);
 
-    sp6 = 0;
+    tableIndex = 0;
     do {
-        *(s8 *)(arg1 + sp6 + 4) = (s8)sp6;
-    } while (++sp6 < 0x100);
+        *(s8 *)(audioBank + tableIndex + 4) = (s8)tableIndex;
+    } while (++tableIndex < 0x100);
 
-    sp6 = 0x100;
+    tableIndex = 0x100;
     do {
-        *(s8 *)(arg1 + sp6 + 4) = (s8)(0x1FF - sp6);
-    } while (++sp6 < 0x200);
+        *(s8 *)(audioBank + tableIndex + 4) = (s8)(0x1FF - tableIndex);
+    } while (++tableIndex < 0x200);
 
-    sp6 = 0;
+    tableIndex = 0;
     do {
-        sp4 = 0;
+        channelIndex = 0;
         do {
-            *(s8 *)((arg1 + ((sp6 * 4) + sp4)) + 0x204) = (s8)sp6;
-        } while (++sp4 < 4);
-    } while (++sp6 < 0x100);
+            *(s8 *)((audioBank + ((tableIndex * 4) + channelIndex)) + 0x204) = (s8)tableIndex;
+        } while (++channelIndex < 4);
+    } while (++tableIndex < 0x100);
 
-    sp6 = 0x600;
+    tableIndex = 0x600;
     do {
-        *(s8 *)(arg1 + sp6 + 4) = (s8)(sp6 & 0xFF);
-    } while (++sp6 < 0x1000);
+        *(s8 *)(audioBank + tableIndex + 4) = (s8)(tableIndex & 0xFF);
+    } while (++tableIndex < 0x1000);
 
-    *(s8 *)(arg1 + 0x100C) = 0;
-    *(s16 *)(arg1 + 0x100E) = 0;
+    *(s8 *)(audioBank + 0x100C) = 0;
+    *(s16 *)(audioBank + 0x100E) = 0;
 }

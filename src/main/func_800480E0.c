@@ -1,19 +1,23 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-void func_80083560(u8 *, void *);
+void reportGameError(u8 *, void *);
 s32 sprintf(s32 *, s32 *, u32);
-extern u16 D_800E20B0;
-extern s32 D_800E20B8;
-extern u32 D_800E20C0;
-extern u32 D_800E20C4;
+extern u16 gEndScrollerPlayerIndex;
+extern s32 displayListReservedEntries;
+extern u32 gDisplayListHead;
+extern u32 displayListEntryCount;
+/**
+ * Checks the display-list pointer against the reserved-entry limit and reports the configured entry
+ * count when it overflows.
+ */
 void func_800480E0(void)
 {
   unsigned int pad;
-  long long sp18;
-  if (((u32) D_800E20C0) > ((u32) ((*((&D_800E20B8) + D_800E20B0)) + D_800E20C4)))
+  long long errorMessage;
+  if (((u32) gDisplayListHead) > ((u32) ((*((&displayListReservedEntries) + gEndScrollerPlayerIndex)) + displayListEntryCount)))
   {
-    sprintf(&sp18, "glistEntries %d", ((u32) D_800E20C4) >> 3);
-    func_80083560("glist assert", &sp18);
+    sprintf(&errorMessage, "glistEntries %d", ((u32) displayListEntryCount) >> 3);
+    reportGameError("glist assert", &errorMessage);
   }
 }
 

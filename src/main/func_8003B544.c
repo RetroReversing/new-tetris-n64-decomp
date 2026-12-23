@@ -20,12 +20,15 @@ extern f32 m2c_fbits;
 
 M2C_UNK osSendMesg(void *, void *, M2C_UNK);        /* extern */
 
-void func_8003B544(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (M2C_FIELD(arg0, u16 *, 0x25AE) & 0xF) {
-        M2C_FIELD(arg0, s16 *, 0x254C) = 2;
-        M2C_FIELD(arg0, s32 *, 0x2550) = arg1;
-        M2C_FIELD(arg0, s32 *, 0x2554) = arg2;
-        M2C_FIELD(arg0, s32 *, 0x2558) = arg3;
-        osSendMesg(arg0 + 0x1E0, arg0 + 0x254C, 1);
+/**
+ * Queues a controller command and its three arguments when the controller command queue has capacity.
+ */
+void func_8003B544(u8 *controllerState, s32 commandArg0, s32 commandArg1, s32 commandArg2) {
+    if (M2C_FIELD(controllerState, u16 *, 0x25AE) & 0xF) {
+        M2C_FIELD(controllerState, s16 *, 0x254C) = 2;
+        M2C_FIELD(controllerState, s32 *, 0x2550) = commandArg0;
+        M2C_FIELD(controllerState, s32 *, 0x2554) = commandArg1;
+        M2C_FIELD(controllerState, s32 *, 0x2558) = commandArg2;
+        osSendMesg(controllerState + 0x1E0, controllerState + 0x254C, 1);
     }
 }

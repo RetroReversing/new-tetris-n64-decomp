@@ -18,18 +18,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 *func_80083560();       /* extern */
+s32 *reportGameError();       /* extern */
 extern u16 D_800CFFE4;
 extern s32 D_800CFFF0;
 
-s32 *func_8006A47C(u8 *arg0) {
+/**
+ * Returns the motion data address for either supported wonder piece type, or reports a game error for
+ * an invalid type.
+ */
+s32 *func_8006A47C(u8 *pieceType) {
 
-    switch ((*arg0)) {
+    switch ((*pieceType)) {
         case 1:
             return &D_800CFFE4;
     case 2:
             return &D_800CFFF0;
         }
-    return func_80083560("Multisquare:pGetColor", "invalid type, multisquare.c");
+    return reportGameError("Multisquare:pGetColor", "invalid type, multisquare.c");
 }
 

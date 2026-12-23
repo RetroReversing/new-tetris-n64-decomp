@@ -1,11 +1,11 @@
 #include "decompdecomp_sync_3213dd259bd854e8eb28.h"
 #line 1 "func.c"
-extern u32 func_800A37F0(u8);
+extern u32 advanceRandomSeed(u8);
 extern f32 D_800E0914;
 extern f32 D_80129358[];
 extern u64 osGetTime(void);
 extern u32 osGetCount(void);
-extern void func_800A9854(void *);
+extern void advancePlacementIndex(void *);
 
 typedef struct S94A8 {
     s32 unk0;
@@ -26,7 +26,7 @@ typedef struct S95F8 {
     u64 time;
 } S95F8;
 
-f32 func_800A38B8(u8 arg0) ;
+f32 getRandomNormalizedValue(u8 arg0) ;
                                           
                    
                            
@@ -50,7 +50,7 @@ void func_800A95F8(S95F8 *arg0) {
         t = osGetTime();
         ((S95F8 *)((u8 *)arg0 + arg0->idx * 0x18))->time = t;
         ((S95F8 *)((u8 *)arg0 + arg0->idx * 0x18))->flags |= 2;
-        func_800A9854(arg0);
+        advancePlacementIndex(arg0);
     }
 }
 

@@ -1,26 +1,30 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-s32 func_8007240C(u8, s32);
-s32 func_80072494(u8);
-s32 func_800724C0(u8, s32);
-void func_80072508(u8 arg0) {
-  register s32 count;
-  register s32 i;
+s32 updateLandfillPieceRenderState(u8, s32);
+s32 getLandfillPieceCount(u8);
+s32 updateLandfillPieceVisibility(u8, s32);
+/**
+ * Searches landfill pieces from newest to oldest and refreshes the first piece whose status is
+ * nonzero.
+ */
+void func_80072508(u8 playerIndex) {
+  register s32 pieceCount;
+  register s32 pieceIndex;
 
-  count = func_80072494(arg0);
-  if (count > 0) {
-    i = count;
+  pieceCount = getLandfillPieceCount(playerIndex);
+  if (pieceCount > 0) {
+    pieceIndex = pieceCount;
     while (1) {
-      i--;
-      if (func_800724C0(arg0, i) != 0) {
+      pieceIndex--;
+      if (updateLandfillPieceVisibility(playerIndex, pieceIndex) != 0) {
         break;
       }
-      if (i < 0) {
+      if (pieceIndex < 0) {
         break;
       }
     }
-    if (i >= 0) {
-      func_8007240C(arg0, i);
+    if (pieceIndex >= 0) {
+      updateLandfillPieceRenderState(playerIndex, pieceIndex);
     }
   }
 }

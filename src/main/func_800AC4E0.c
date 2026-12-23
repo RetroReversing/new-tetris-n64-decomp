@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 typedef struct { u32 w0, w1; } Packet;
 typedef struct { s16 w, pad2, s, t, pad8, padA, h, padE; } Glyph;
@@ -8,19 +8,20 @@ extern u8 D_800D8B98[];
 extern s32 D_800D90F8, D_800D90FC, D_800D9100;
 extern s32 D_8012CAE0, D_8012CAE8, D_8012CAEC;
 
-void *func_800AC4E0(Packet *gfx, u8 *str) {
-    s32 idx;
+/** Emits display-list commands for supported glyphs in a string and advances the text cursor, wrapping at the glyph atlas boundary. */
+void *func_800AC4E0(Packet *displayList, u8 *text) {
+    s32 glyphIndex;
 
-    { Packet *g = gfx++; g->w0 = 0xFA000000; g->w1 = ((D_800D90F8 & 0xFF) << 24) | ((D_800D90FC & 0xFF) << 16) | ((D_800D9100 & 0xFF) << 8) | 0xFF; }
-    { Packet *g = gfx++; g->w0 = 0xD7000002; g->w1 = 0x80008000; }
-    while (*str != 0) {
-        idx = find_char_index(D_800D8B98, *str);
-        if (idx != -1) {
-            { Packet *g = gfx++; g->w0 = 0xE4000000 | ((((D_8012CAE8 + D_800D8BEC[idx].w) * 4) & 0xFFF) << 12) | (((D_8012CAEC + D_800D8BEC[idx].h) * 4) & 0xFFF); g->w1 = (((D_8012CAE8 * 4) & 0xFFF) << 12) | ((D_8012CAEC * 4) & 0xFFF); }
-            { Packet *g = gfx++; g->w0 = 0xE1000000; g->w1 = (((D_800D8BEC[idx].s << 5) & 0xFFFF) << 16) | ((D_800D8BEC[idx].t << 5) & 0xFFFF); }
-            { Packet *g = gfx++; g->w0 = 0xF1000000; g->w1 = 0x04000400; }
+    { Packet *g = displayList++; g->w0 = 0xFA000000; g->w1 = ((D_800D90F8 & 0xFF) << 24) | ((D_800D90FC & 0xFF) << 16) | ((D_800D9100 & 0xFF) << 8) | 0xFF; }
+    { Packet *g = displayList++; g->w0 = 0xD7000002; g->w1 = 0x80008000; }
+    while (*text != 0) {
+        glyphIndex = find_char_index(D_800D8B98, *text);
+        if (glyphIndex != -1) {
+            { Packet *g = displayList++; g->w0 = 0xE4000000 | ((((D_8012CAE8 + D_800D8BEC[glyphIndex].w) * 4) & 0xFFF) << 12) | (((D_8012CAEC + D_800D8BEC[glyphIndex].h) * 4) & 0xFFF); g->w1 = (((D_8012CAE8 * 4) & 0xFFF) << 12) | ((D_8012CAEC * 4) & 0xFFF); }
+            { Packet *g = displayList++; g->w0 = 0xE1000000; g->w1 = (((D_800D8BEC[glyphIndex].s << 5) & 0xFFFF) << 16) | ((D_800D8BEC[glyphIndex].t << 5) & 0xFFFF); }
+            { Packet *g = displayList++; g->w0 = 0xF1000000; g->w1 = 0x04000400; }
         }
-        if (*str == '\n') {
+        if (*text == 10) {
             D_8012CAE8 = D_8012CAE0;
             D_8012CAEC += 16;
         } else {
@@ -30,8 +31,7 @@ void *func_800AC4E0(Packet *gfx, u8 *str) {
                 D_8012CAEC += 16;
             }
         }
-        str++;
+        text++;
     }
-    return gfx;
+    return displayList;
 }
-

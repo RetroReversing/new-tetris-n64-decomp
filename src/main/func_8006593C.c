@@ -18,17 +18,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8006593C(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, u8 *, 0) != 0) {
-        M2C_FIELD(arg0, s16 *, 2) += (M2C_FIELD(arg0, s16 *, 4) * arg1);
-        if (M2C_FIELD(arg0, s16 *, 4) > 0) {
-            if (M2C_FIELD(arg0, s16 *, 2) >= M2C_FIELD(arg0, s16 *, 6)) {
-                M2C_FIELD(arg0, s16 *, 4) = 0;
-                M2C_FIELD(arg0, s16 *, 2) = (s16) M2C_FIELD(arg0, s16 *, 6);
+/**
+ * Advances a piece motion value by its speed times the frame step. When it reaches the target in its
+ * direction of travel, stops the motion and clamps the value to the target.
+ */
+void func_8006593C(void *motion, s32 frameStep) {
+    if (M2C_FIELD(motion, u8 *, 0) != 0) {
+        M2C_FIELD(motion, s16 *, 2) += (M2C_FIELD(motion, s16 *, 4) * frameStep);
+        if (M2C_FIELD(motion, s16 *, 4) > 0) {
+            if (M2C_FIELD(motion, s16 *, 2) >= M2C_FIELD(motion, s16 *, 6)) {
+                M2C_FIELD(motion, s16 *, 4) = 0;
+                M2C_FIELD(motion, s16 *, 2) = (s16) M2C_FIELD(motion, s16 *, 6);
             }
-        } else if (M2C_FIELD(arg0, s16 *, 2) <= M2C_FIELD(arg0, s16 *, 6)) {
-            M2C_FIELD(arg0, s16 *, 4) = 0;
-            M2C_FIELD(arg0, s16 *, 2) = (s16) M2C_FIELD(arg0, s16 *, 6);
+        } else if (M2C_FIELD(motion, s16 *, 2) <= M2C_FIELD(motion, s16 *, 6)) {
+            M2C_FIELD(motion, s16 *, 4) = 0;
+            M2C_FIELD(motion, s16 *, 2) = (s16) M2C_FIELD(motion, s16 *, 6);
         }
     }
 }

@@ -18,26 +18,30 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800A0A44(s32 *, s32);              /* extern */
-s32 func_800A1060(s32 *, s32);              /* extern */
-s32 func_800A167C(s32 *, s32);              /* extern */
-s32 func_800A1C98(s32 *, s32);              /* extern */
+s32 drawScoreTable(s32 *, s32);              /* extern */
+s32 drawTotalScoreTable(s32 *, s32);              /* extern */
+s32 drawScoreHistoryTable(s32 *, s32);              /* extern */
+s32 drawWonderResultsSummary(s32 *, s32);              /* extern */
 extern s32 D_800D5014;
 
-void func_800A27BC(void *arg0, s32 arg1) {
+/**
+ * Dispatches rendering to the selected score screen or Wonder results summary using the screen mode
+ * stored in the state object.
+ */
+void func_800A27BC(void *screenState, s32 frameIndex) {
 
-    switch (((*(u8 *)((s8 *)arg0 + 0xC)))) {
+    switch (((*(u8 *)((s8 *)screenState + 0xC)))) {
         case 0:
-            func_800A1C98(&D_800D5014, arg1);
+            drawWonderResultsSummary(&D_800D5014, frameIndex);
             break;
         case 1:
-            func_800A0A44(&D_800D5014, arg1);
+            drawScoreTable(&D_800D5014, frameIndex);
             return;
         case 2:
-            func_800A1060(&D_800D5014, arg1);
+            drawTotalScoreTable(&D_800D5014, frameIndex);
             return;
         case 3:
-            func_800A167C(&D_800D5014, arg1);
+            drawScoreHistoryTable(&D_800D5014, frameIndex);
             return;
     }
     return;

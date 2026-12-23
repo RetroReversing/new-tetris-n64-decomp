@@ -18,18 +18,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800B051C(s32, s32, s32, s32);          /* extern */
+M2C_UNK scaleMatrixAxes(s32, s32, s32, s32);          /* extern */
 M2C_UNK guNormalize(s32, s32, s32, s32);            /* extern */
 
-void func_800A3D54(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 temp_a0;
-    s32 sp1C;
+/**
+ * Normalizes the matrix's three basis vectors, then scales them along the requested x, y, and z axes.
+ */
+void func_800A3D54(s32 matrix, s32 xScale, s32 yScale, s32 zScale) {
+    s32 firstBasisVector;
+    s32 savedBasisVector;
 
-    temp_a0 = arg0 + 0xC;
-    sp1C = temp_a0;
-    guNormalize(temp_a0, arg0 + 0x10, arg0 + 0x14, arg0);
-    guNormalize(arg0 + 0x1C, arg0 + 0x20, arg0 + 0x24, arg0);
-    guNormalize(arg0 + 0x2C, arg0 + 0x30, arg0 + 0x34, arg0);
-    func_800B051C(temp_a0, arg1, arg2, arg3);
+    firstBasisVector = matrix + 0xC;
+    savedBasisVector = firstBasisVector;
+    guNormalize(firstBasisVector, matrix + 0x10, matrix + 0x14, matrix);
+    guNormalize(matrix + 0x1C, matrix + 0x20, matrix + 0x24, matrix);
+    guNormalize(matrix + 0x2C, matrix + 0x30, matrix + 0x34, matrix);
+    scaleMatrixAxes(firstBasisVector, xScale, yScale, zScale);
 }
 

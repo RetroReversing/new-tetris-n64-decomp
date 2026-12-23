@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80077028(M2C_UNK *);                   /* extern */
+M2C_UNK releaseHallOfFamePageAssets(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_800D31A0;
 
 void func_8007F320(void) {
-    func_80077028(&D_800D31A0);
+    releaseHallOfFamePageAssets(&D_800D31A0);
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct { u8 e[8]; u8 pad[2]; u8 a; u8 b; u32 c; u32 d; u16 f; u16 g; } Rec;
 typedef struct { u8 pad[0xF0C]; Rec m0[5]; Rec m2[5]; Rec m1[5]; } Board;
@@ -32,9 +32,9 @@ typedef struct {
     u32 add;
 } Result;
 
-u8 func_80078300(Player *arg0);
+u8 getWonderRankFromRate(Player *arg0);
 void func_800798F0(Player *arg0, Board *arg1, u32 arg2);
-void func_8007C5CC(Board *arg0);
+void updateWonderBackdropDisplay(Board *arg0);
 extern u8 D_8011EEEC;
 extern Board *D_8011FCF0;
 
@@ -48,7 +48,7 @@ void func_8007875C(Player *arg0, Result *arg1, u8 arg2) {
     Rec *sp28;
 
     sp3F = arg1->kind;
-    sp3E = func_80078300(arg0);
+    sp3E = getWonderRankFromRate(arg0);
     arg0->time += arg1->time[arg2];
     arg0->lines += arg1->lines[arg2];
     if (arg0->time >= 900) {
@@ -213,7 +213,7 @@ void func_8007875C(Player *arg0, Result *arg1, u8 arg2) {
         switch (arg0->state & 0xF) {
         case 0xD:
             func_800798F0(arg0, D_8011FCF0, arg1->add);
-            func_8007C5CC(D_8011FCF0);
+            updateWonderBackdropDisplay(D_8011FCF0);
             break;
         case 0xC:
             if (arg0->total + arg1->add < 0x100000) {
@@ -221,10 +221,10 @@ void func_8007875C(Player *arg0, Result *arg1, u8 arg2) {
             } else {
                 arg0->total = 0x100000;
             }
-            func_8007C5CC(D_8011FCF0);
+            updateWonderBackdropDisplay(D_8011FCF0);
             break;
         default:
-            func_8007C5CC(D_8011FCF0);
+            updateWonderBackdropDisplay(D_8011FCF0);
             break;
         }
     }

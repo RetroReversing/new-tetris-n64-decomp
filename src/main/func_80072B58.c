@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u32 func_8006089C(u32);                             /* extern */
+u32 generateNextPieceSeed(u32);                             /* extern */
 
 void func_80072B58(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 4) = func_8006089C(M2C_FIELD(arg0, u32 *, 4));
+    M2C_FIELD(arg0, u32 *, 4) = generateNextPieceSeed(M2C_FIELD(arg0, u32 *, 4));
     M2C_FIELD(arg0, s8 *, 1) = (s8) ((u32) M2C_FIELD(arg0, u32 *, 4) % 10U);
 }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 typedef union {
     struct { u32 w0; u32 w1; } words;
@@ -275,6 +275,9 @@ Acmd *alAdpcmPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd 
 }
 
 
+/**
+ * Loads ADPCM frame bytes into audio memory and appends buffer, loop, and decode commands.
+ */
 Acmd *func_800C1340(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags)
 
 {

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 typedef struct PiHandleRec {
     struct PiHandleRec *next;
@@ -11,12 +11,16 @@ typedef struct PiHandleRec {
     u32 baseAddress;
 } PiHandleRec;
 
-extern PiHandleRec *D_800DA780[2];
+extern PiHandleRec *piDomainHandles[2];
 
 #define IO_READ(addr) (*(volatile u32 *) (addr))
 #define IO_WRITE(addr, data) (*(volatile u32 *) (addr) = (u32) (data))
 #define UPDATE_REG(reg, var) if (cHandle->var != pihandle->var) IO_WRITE(reg, pihandle->var);
 
+/**
+ * Waits for the PI bus to become idle, updates device timing registers when the selected handle
+ * changes, then writes a word to the requested device address.
+ */
 s32 func_800C2DA0(PiHandleRec *pihandle, u32 devAddr, u32 data) {
     register u32 stat;
     register u32 domain;
@@ -24,8 +28,8 @@ s32 func_800C2DA0(PiHandleRec *pihandle, u32 devAddr, u32 data) {
     stat = IO_READ(0xA4600010);
     while (stat & 3) stat = IO_READ(0xA4600010);
     domain = pihandle->domain;
-    if (D_800DA780[domain]->type != pihandle->type) {
-        PiHandleRec *cHandle = D_800DA780[domain];
+    if (piDomainHandles[domain]->type != pihandle->type) {
+        PiHandleRec *cHandle = piDomainHandles[domain];
         if (domain == 0) {
             UPDATE_REG(0xA4600014, latency);
             UPDATE_REG(0xA460001C, pageSize);

@@ -16,21 +16,24 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-s8 func_8008F0D0();
+s8 decodeRleByte();
 typedef struct { u16 v; } Field_u16;
 typedef struct { u8 v; } Field_u8;
-void func_800874AC(u8 *arg0)
+/**
+ * Decodes RLE bytes into tile rows until the decoded row count reaches the requested endpoint.
+ */
+void func_800874AC(u8 *tileData)
 {
-  *((u16 *) (((char *) arg0) + 0x1568)) = (u16) (((((Field_u16 *) (((char *) arg0) + 0x1568))->v)) & 0xFF);
-  *((u16 *) (((char *) arg0) + 0x156A)) = (u16) (((((Field_u16 *) (((char *) arg0) + 0x156A))->v)) & 0xFF);
-  if (((((Field_u8 *) (((char *) arg0) + 0x1569))->v)) != ((*((u8 *) (((char *) (((char *) arg0) + 0x156B)) + 0x0)))))
+  *((u16 *) (((char *) tileData) + 0x1568)) = (u16) (((((Field_u16 *) (((char *) tileData) + 0x1568))->v)) & 0xFF);
+  *((u16 *) (((char *) tileData) + 0x156A)) = (u16) (((((Field_u16 *) (((char *) tileData) + 0x156A))->v)) & 0xFF);
+  if (((((Field_u8 *) (((char *) tileData) + 0x1569))->v)) != ((*((u8 *) (((char *) (((char *) tileData) + 0x156B)) + 0x0)))))
   {
     do
     {
-      *((s8 *) (((char *) (arg0 + ((((Field_u8 *) (((char *) arg0) + 0x156B))->v)))) + 0x1468)) = func_8008F0D0(arg0 + 0x458);
-      *((u16 *) (((char *) arg0) + 0x156A)) = (u16) ((((((Field_u16 *) (((char *) arg0) + 0x156A))->v)) + 1) & 0xFF);
+      *((s8 *) (((char *) (tileData + ((((Field_u8 *) (((char *) tileData) + 0x156B))->v)))) + 0x1468)) = decodeRleByte(tileData + 0x458);
+      *((u16 *) (((char *) tileData) + 0x156A)) = (u16) ((((((Field_u16 *) (((char *) tileData) + 0x156A))->v)) + 1) & 0xFF);
     }
-    while (((((Field_u8 *) (((char *) arg0) + 0x156B))->v)) != ((((Field_u8 *) (((char *) arg0) + 0x1569))->v)));
+    while (((((Field_u8 *) (((char *) tileData) + 0x156B))->v)) != ((((Field_u8 *) (((char *) tileData) + 0x1569))->v)));
   }
 }
 

@@ -1,14 +1,18 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct { s16 lo; s16 hi; } Pair80065E20;
 
-void func_80065E20(S_func_800659C0_arg0 *arg0, Pair80065E20 arg1, Pair80065E20 arg2, u16 arg3, Pair80065E20 arg4, u16 arg5) {
-    arg0->unk_1A = arg5;
-    arg0->unk_16 = (arg1.lo - arg0->unk_12) / arg5;
-    arg0->unk_18 = (arg1.hi - arg0->unk_14) / arg5;
-    arg0->unk_0E = (arg2.lo - arg0->unk_0A) / arg5;
-    arg0->unk_10 = (arg2.hi - arg0->unk_0C) / arg5;
-    arg0->unk_08 = (arg4.hi - arg0->unk_06) / arg5;
-    arg0->unk_04 = (arg3 - arg0->unk_02) / arg5;
+/**
+ * Stores the per-frame position, size, scale, and value changes needed to animate a piece panel toward
+ * its target over the given duration.
+ */
+void func_80065E20(S_func_800659C0_arg0 *panel, Pair80065E20 targetPosition, Pair80065E20 targetSize, u16 targetScale, Pair80065E20 targetValue, u16 duration) {
+    panel->unk_1A = duration;
+    panel->unk_16 = (targetPosition.lo - panel->unk_12) / duration;
+    panel->unk_18 = (targetPosition.hi - panel->unk_14) / duration;
+    panel->unk_0E = (targetSize.lo - panel->unk_0A) / duration;
+    panel->unk_10 = (targetSize.hi - panel->unk_0C) / duration;
+    panel->unk_08 = (targetValue.hi - panel->unk_06) / duration;
+    panel->unk_04 = (targetScale - panel->unk_02) / duration;
 }
 

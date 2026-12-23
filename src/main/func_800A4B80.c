@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern s32 D_800D6204;
+extern s32 currentTextureImage;
 
 void func_800A4B80(void) {
-    D_800D6204 = 0;
+    currentTextureImage = 0;
 }
 

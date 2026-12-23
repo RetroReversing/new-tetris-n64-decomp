@@ -1,57 +1,61 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-extern s32 func_800A3AF0(void);
-extern u8 *D_800E20C0;
-extern f32 D_801201E8;
-extern f32 D_801201EC;
+extern s32 getGameUpdateDelta(void);
+extern u8 *gDisplayListHead;
+extern f32 logoFadeOutRate;
+extern f32 logoFadeOutAlpha;
 
+/**
+ * Queues the display-list commands for one logo fade-out step and reduces its alpha by the game update
+ * delta. Returns 1 when the alpha reaches zero; otherwise returns 0.
+ */
 s32 func_8007EA2C(void) {
-    s32 *sp44;
-    s32 *sp40;
-    s32 *sp3C;
-    s32 *sp38;
-    s32 *sp34;
-    s32 *sp30;
-    s32 *sp2C;
-    s32 *sp28;
-    register s32 var_s0;
+    s32 *pipeSyncCommand;
+    s32 *renderModeCommand;
+    s32 *combinerCommand;
+    s32 *primitiveColorCommand;
+    s32 *environmentColorCommand;
+    s32 *blendColorCommand;
+    s32 *fillRectangleCommand;
+    s32 *restoreSyncCommand;
+    register s32 updateDelta;
 
-    if ((f64)D_801201EC >= 0.0) {
-        sp44 = (s32 *)D_800E20C0;
-        D_800E20C0 += 8;
-        sp44[0] = 0xE7000000;
-        sp44[1] = 0;
-        sp40 = (s32 *)D_800E20C0;
-        D_800E20C0 += 8;
-        sp40[0] = 0xE3000A01;
-        sp40[1] = 0;
-        sp3C = (s32 *)D_800E20C0;
-        D_800E20C0 += 8;
-        sp3C[0] = 0xD9C0F9FA;
-        sp3C[1] = 0;
-        sp38 = (s32 *)D_800E20C0;
-        D_800E20C0 += 8;
-        sp38[0] = 0xE200001C;
-        sp38[1] = 0x504240;
-        sp34 = (s32 *)D_800E20C0;
-        D_800E20C0 += 8;
-        sp34[0] = 0xFCFFFFFF;
-        sp34[1] = 0xFFFDF6FB;
-        sp30 = (s32 *)D_800E20C0;
-        D_800E20C0 += 8;
-        sp30[0] = 0xFA000000;
-        sp30[1] = (u8)(D_801201EC * 255.0f);
-        sp2C = (s32 *)D_800E20C0;
-        D_800E20C0 += 8;
-        sp2C[0] = 0xF66404B0;
-        sp2C[1] = 0;
-        sp28 = (s32 *)D_800E20C0;
-        D_800E20C0 += 8;
-        sp28[0] = 0xE7000000;
-        sp28[1] = 0;
-        var_s0 = func_800A3AF0();
-        D_801201EC -= D_801201E8 * var_s0;
-        if ((f64)D_801201EC <= 0.0) {
+    if ((f64)logoFadeOutAlpha >= 0.0) {
+        pipeSyncCommand = (s32 *)gDisplayListHead;
+        gDisplayListHead += 8;
+        pipeSyncCommand[0] = 0xE7000000;
+        pipeSyncCommand[1] = 0;
+        renderModeCommand = (s32 *)gDisplayListHead;
+        gDisplayListHead += 8;
+        renderModeCommand[0] = 0xE3000A01;
+        renderModeCommand[1] = 0;
+        combinerCommand = (s32 *)gDisplayListHead;
+        gDisplayListHead += 8;
+        combinerCommand[0] = 0xD9C0F9FA;
+        combinerCommand[1] = 0;
+        primitiveColorCommand = (s32 *)gDisplayListHead;
+        gDisplayListHead += 8;
+        primitiveColorCommand[0] = 0xE200001C;
+        primitiveColorCommand[1] = 0x504240;
+        environmentColorCommand = (s32 *)gDisplayListHead;
+        gDisplayListHead += 8;
+        environmentColorCommand[0] = 0xFCFFFFFF;
+        environmentColorCommand[1] = 0xFFFDF6FB;
+        blendColorCommand = (s32 *)gDisplayListHead;
+        gDisplayListHead += 8;
+        blendColorCommand[0] = 0xFA000000;
+        blendColorCommand[1] = (u8)(logoFadeOutAlpha * 255.0f);
+        fillRectangleCommand = (s32 *)gDisplayListHead;
+        gDisplayListHead += 8;
+        fillRectangleCommand[0] = 0xF66404B0;
+        fillRectangleCommand[1] = 0;
+        restoreSyncCommand = (s32 *)gDisplayListHead;
+        gDisplayListHead += 8;
+        restoreSyncCommand[0] = 0xE7000000;
+        restoreSyncCommand[1] = 0;
+        updateDelta = getGameUpdateDelta();
+        logoFadeOutAlpha -= logoFadeOutRate * updateDelta;
+        if ((f64)logoFadeOutAlpha <= 0.0) {
             return 1;
         }
         return 0;

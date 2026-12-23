@@ -1,5 +1,9 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
+/**
+ * Applies each enabled motion entry to the actor's joint position and rotation arrays, scaled by the
+ * supplied weight.
+ */
 void func_800A6BB0(void *arg0, f32 arg1) {
     f32 *temp_t3, *temp_t5;
     f32 *var_a1, *var_a3, *var_v1;

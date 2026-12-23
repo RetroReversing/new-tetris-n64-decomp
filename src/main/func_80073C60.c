@@ -1,34 +1,39 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-u32 func_80060814();
-u32 func_8007232C();
-void func_8007240C(u8, u8);
-void func_80073BD0(u8 *);
-extern u8 D_8011EF20;
+u32 nextRandomValue();
+u32 countPlayersWithLandfillState();
+void updateLandfillPieceRenderState(u8, u8);
+void advanceToNextActiveLandfill(u8 *);
+extern u8 numberOfActivePlayers;
 
-void func_80073C60(u8 *arg0) {
-    register s32 var_s0;
-    register s32 var_s1;
-    register s32 var_s2;
-    register s32 var_s3;
-    register s32 var_s4;
+/**
+ * Randomly shuffles the active player order, applying one swap for two players or a random number of
+ * swaps for larger groups. It then refreshes each player's selected opponent and clears the shuffle
+ * request.
+ */
+void func_80073C60(u8 *playerIndices) {
+    register s32 remainingPlayers;
+    register s32 shuffleCount;
+    register s32 randomIndex;
+    register s32 shuffleIndex;
+    register s32 playerIndex;
 
-    var_s0 = func_8007232C();
-    if ((u32)var_s0 < 2U) {
+    remainingPlayers = countPlayersWithLandfillState();
+    if ((u32)remainingPlayers < 2U) {
         return;
     }
-    if (var_s0 == 2) {
-        func_80073BD0(arg0);
+    if (remainingPlayers == 2) {
+        advanceToNextActiveLandfill(playerIndices);
     } else {
-        var_s1 = func_8007232C() - 1;
-        var_s2 = func_80060814() % var_s1;
-        for (var_s3 = 0; var_s3 <= var_s2; var_s3++) {
-            func_80073BD0(arg0);
+        shuffleCount = countPlayersWithLandfillState() - 1;
+        randomIndex = nextRandomValue() % shuffleCount;
+        for (shuffleIndex = 0; shuffleIndex <= randomIndex; shuffleIndex++) {
+            advanceToNextActiveLandfill(playerIndices);
         }
     }
-    for (var_s4 = 0; var_s4 < D_8011EF20; var_s4++) {
-        func_8007240C(var_s4, *arg0);
+    for (playerIndex = 0; playerIndex < numberOfActivePlayers; playerIndex++) {
+        updateLandfillPieceRenderState(playerIndex, *playerIndices);
     }
-    arg0[1] = 0;
+    playerIndices[1] = 0;
 }
 

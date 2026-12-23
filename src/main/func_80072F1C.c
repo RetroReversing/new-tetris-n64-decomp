@@ -1,21 +1,25 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-s32 func_80072E3C();
+s32 advanceGarbageRowsAnimation();
 extern void *D_8011FC80;
 
-u8 func_80072F1C(s32 arg0) {
-    register u8 *temp_s0;
+/**
+ * Updates the garbage row animation state, advancing the animation when active and returning the
+ * resulting status code.
+ */
+u8 func_80072F1C(s32 animationState) {
+    register u8 *garbageAnimationState;
 
-    temp_s0 = D_8011FC80;
-    temp_s0[2] = 0;
-    if ((temp_s0[1] == 0) || (temp_s0[0] == 0)) {
-        temp_s0[2] = 1;
-        return temp_s0[2];
+    garbageAnimationState = D_8011FC80;
+    garbageAnimationState[2] = 0;
+    if ((garbageAnimationState[1] == 0) || (garbageAnimationState[0] == 0)) {
+        garbageAnimationState[2] = 1;
+        return garbageAnimationState[2];
     }
-    if (temp_s0[1] == 1)
-        func_80072E3C();
-    if (temp_s0[4] != 0)
-        temp_s0[2] = 3;
-    return temp_s0[2];
+    if (garbageAnimationState[1] == 1)
+        advanceGarbageRowsAnimation();
+    if (garbageAnimationState[4] != 0)
+        garbageAnimationState[2] = 3;
+    return garbageAnimationState[2];
 }
 

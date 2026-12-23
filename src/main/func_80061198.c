@@ -18,18 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80060D58(M2C_UNK);                     /* extern */
-M2C_UNK func_800611E0();                            /* extern */
-M2C_UNK func_800614A8();                            /* extern */
+M2C_UNK setWonderVideoBuffer(M2C_UNK);                     /* extern */
+M2C_UNK cacheSelectedVideoMode();                            /* extern */
+M2C_UNK copyVideoModeSettings();                            /* extern */
 extern s32 D_8000030C;
-extern u8 D_800CFE34;
+extern u8 gVideoInitComplete;
 
 void func_80061198(void) {
-    if (D_800CFE34 != 0) {
-        func_800614A8();
-        func_80060D58(1);
+    if (gVideoInitComplete != 0) {
+        copyVideoModeSettings();
+        setWonderVideoBuffer(1);
         return;
     }
     D_8000030C = 0;
-    func_800611E0();
+    cacheSelectedVideoMode();
 }

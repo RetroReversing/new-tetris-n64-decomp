@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 s32 func_80050A64(u8 *arg0, u8 arg1) {
   register s32 var_a2;
@@ -10,7 +10,7 @@ s32 func_80050A64(u8 *arg0, u8 arg1) {
   return 0;
 }
 
-s32 func_80050CA8(u8 *arg0, s32 arg1) ;
+s32 findPlayerRecordIndex(u8 *arg0, s32 arg1) ;
                       
                                                                             
                                                                        

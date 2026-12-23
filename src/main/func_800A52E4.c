@@ -19,32 +19,36 @@ extern f32 m2c_fbits;
 
 M2C_UNK guNormalize(f32 *, f32 *, f32 *, void *);
 
-void func_800A52E4(void *arg0, void *arg1) {
-    f32 sp24;
-    f32 sp20;
-    f32 sp1C;
+/**
+ * Normalizes the direction stored in a transform and writes it into a matrix with identity diagonal
+ * terms.
+ */
+void func_800A52E4(void *transform, void *matrix) {
+    f32 directionX;
+    f32 directionY;
+    f32 directionZ;
 
-    sp24 = M2C_FIELD(arg0, f32 *, 0x10);
-    sp20 = M2C_FIELD(arg0, f32 *, 0x14);
-    sp1C = M2C_FIELD(arg0, f32 *, 0x18);
-    if ((sp24 == 0.0) && (sp20 == 0.0) && (sp1C == 0.0)) {
-        sp20 = 1.0f;
+    directionX = M2C_FIELD(transform, f32 *, 0x10);
+    directionY = M2C_FIELD(transform, f32 *, 0x14);
+    directionZ = M2C_FIELD(transform, f32 *, 0x18);
+    if ((directionX == 0.0) && (directionY == 0.0) && (directionZ == 0.0)) {
+        directionY = 1.0f;
     }
-    guNormalize(&sp24, &sp20, &sp1C, arg1);
-    M2C_FIELD(arg1, f32 *, 0) = 0.0f;
-    M2C_FIELD(arg1, f32 *, 4) = 0.0f;
-    M2C_FIELD(arg1, f32 *, 8) = 0.0f;
-    M2C_FIELD(arg1, f32 *, 0x10) = 0.0f;
-    M2C_FIELD(arg1, f32 *, 0x14) = 0.0f;
-    M2C_FIELD(arg1, f32 *, 0x18) = 0.0f;
-    M2C_FIELD(arg1, f32 *, 0x20) = sp24;
-    M2C_FIELD(arg1, f32 *, 0x24) = sp20;
-    M2C_FIELD(arg1, f32 *, 0x28) = sp1C;
-    M2C_FIELD(arg1, f32 *, 0x30) = 0.0f;
-    M2C_FIELD(arg1, f32 *, 0x34) = 0.0f;
-    M2C_FIELD(arg1, f32 *, 0x38) = 0.0f;
-    M2C_FIELD(arg1, f32 *, 0xC) = 1.0f;
-    M2C_FIELD(arg1, f32 *, 0x1C) = 1.0f;
-    M2C_FIELD(arg1, f32 *, 0x2C) = 1.0f;
-    M2C_FIELD(arg1, f32 *, 0x3C) = 1.0f;
+    guNormalize(&directionX, &directionY, &directionZ, matrix);
+    M2C_FIELD(matrix, f32 *, 0) = 0.0f;
+    M2C_FIELD(matrix, f32 *, 4) = 0.0f;
+    M2C_FIELD(matrix, f32 *, 8) = 0.0f;
+    M2C_FIELD(matrix, f32 *, 0x10) = 0.0f;
+    M2C_FIELD(matrix, f32 *, 0x14) = 0.0f;
+    M2C_FIELD(matrix, f32 *, 0x18) = 0.0f;
+    M2C_FIELD(matrix, f32 *, 0x20) = directionX;
+    M2C_FIELD(matrix, f32 *, 0x24) = directionY;
+    M2C_FIELD(matrix, f32 *, 0x28) = directionZ;
+    M2C_FIELD(matrix, f32 *, 0x30) = 0.0f;
+    M2C_FIELD(matrix, f32 *, 0x34) = 0.0f;
+    M2C_FIELD(matrix, f32 *, 0x38) = 0.0f;
+    M2C_FIELD(matrix, f32 *, 0xC) = 1.0f;
+    M2C_FIELD(matrix, f32 *, 0x1C) = 1.0f;
+    M2C_FIELD(matrix, f32 *, 0x2C) = 1.0f;
+    M2C_FIELD(matrix, f32 *, 0x3C) = 1.0f;
 }

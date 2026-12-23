@@ -1,22 +1,25 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-void func_80060680(s32 arg0, void *arg1, s16 arg2, s16 arg3) {
-    switch (arg0) {
+/**
+ * Writes the two coordinates of a piece offset after applying one of four quarter-turn orientations.
+ */
+void func_80060680(s32 rotation, void *offset, s16 x, s16 y) {
+    switch (rotation) {
         case 0:
-            *(s16 *)((s8 *)arg1 + 0) = arg2;
-            *(s16 *)((s8 *)arg1 + 2) = arg3;
+            *(s16 *)((s8 *)offset + 0) = x;
+            *(s16 *)((s8 *)offset + 2) = y;
             break;
         case 1:
-            *(s16 *)((s8 *)arg1 + 0) = (s16) -arg3;
-            *(s16 *)((s8 *)arg1 + 2) = arg2;
+            *(s16 *)((s8 *)offset + 0) = (s16) -y;
+            *(s16 *)((s8 *)offset + 2) = x;
             return;
         case 2:
-            *(s16 *)((s8 *)arg1 + 0) = (s16) -arg2;
-            *(s16 *)((s8 *)arg1 + 2) = (s16) -arg3;
+            *(s16 *)((s8 *)offset + 0) = (s16) -x;
+            *(s16 *)((s8 *)offset + 2) = (s16) -y;
             return;
         case 3:
-            *(s16 *)((s8 *)arg1 + 0) = arg3;
-            *(s16 *)((s8 *)arg1 + 2) = (s16) -arg2;
+            *(s16 *)((s8 *)offset + 0) = y;
+            *(s16 *)((s8 *)offset + 2) = (s16) -x;
             return;
     }
 }

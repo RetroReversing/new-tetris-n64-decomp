@@ -19,13 +19,13 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_800506D0(s32);                         /* extern */
-M2C_UNK func_8007E328(s32);                         /* extern */
-extern s32 D_800E1F30;
+M2C_UNK releaseHeapBlock(s32);                         /* extern */
+extern s32 gBoardCells;
 
 void func_8004129C(void) {
-    if (D_800E1F30 != 0) {
-        func_800506D0(D_800E1F30 + 0x258);
-        func_8007E328(D_800E1F30);
-        D_800E1F30 = 0;
+    if (gBoardCells != 0) {
+        func_800506D0(gBoardCells + 0x258);
+        releaseHeapBlock(gBoardCells);
+        gBoardCells = 0;
     }
 }

@@ -1,143 +1,147 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 #define F(expr, type, off) (*(type *)((s8 *)(expr) + (off)))
-extern void func_80064F54(s32, s32);
+extern void updateHeldPieceAudioMorphs(s32, s32);
 extern void func_800655C4(void *, s32);
-extern void func_80066920(u8 *, s32);
+extern void updatePieceDisplayAndEffects(u8 *, s32);
 extern s32 func_80067020(void *);
 extern void func_8006705C(void *);
-extern s32 func_80067078(void *);
-extern void func_80067604(void);
-extern void func_80067708(void *);
-u8 func_800677B8(u8 *arg0, volatile int arg1)
+extern s32 movePieceUpWithWallKick(void *);
+extern void checkFallingPieceLanding(void);
+extern void processPieceMovementButtons(void *);
+/**
+ * Advances a player’s movement and eases its position and orientation toward target values for each
+ * requested frame, then updates movement effects and returns the player's status byte.
+ */
+u8 func_800677B8(u8 *player, volatile int frameCount)
 {
-  register void *temp_s0;
-  register s16 temp_s1;
-  register s16 temp_s2;
-  register s16 temp_t7;
-  register s16 temp_s4;
-  temp_s0 = arg0 + 0x20;
-  func_800655C4(arg0 + 0x518, arg1);
-  func_80064F54((s32)(arg0 + 0x20), arg1);
-  if (arg1 != 0)
+  register void *positionState;
+  register s16 targetX;
+  register s16 targetY;
+  register s16 targetAngle;
+  register s16 targetHeight;
+  positionState = player + 0x20;
+  func_800655C4(player + 0x518, frameCount);
+  updateHeldPieceAudioMorphs((s32)(player + 0x20), frameCount);
+  if (frameCount != 0)
   {
     loop_1:
-    if ((*((u8 *) (((s8 *) arg0) + 0))) == 1)
+    if ((*((u8 *) (((s8 *) player) + 0))) == 1)
     {
       goto dummy_label_408170;
       dummy_label_408170: ;
-      *((u8 *) (((s8 *) arg0) + 1)) = 0U;
-      *((u8 *) (((s8 *) arg0) + 3)) = (u8) ((*((s16 *) (((s8 *) temp_s0) + 0x10))) >= (((*((s8 *) (((s8 *) arg0) + 0x12))) << 8) - (*((s16 *) (((s8 *) arg0) + 6)))));
-      func_80067708(arg0);
-      temp_s1 = ((*((s8 *) (((s8 *) arg0) + 0xF))) << 8) + 0x80;
-      temp_s2 = ((*((s8 *) (((s8 *) arg0) + 0x10))) << 8) + 0x80;
-      if ((*((s16 *) (((s8 *) temp_s0) + 0xA))) < temp_s1)
+      *((u8 *) (((s8 *) player) + 1)) = 0U;
+      *((u8 *) (((s8 *) player) + 3)) = (u8) ((*((s16 *) (((s8 *) positionState) + 0x10))) >= (((*((s8 *) (((s8 *) player) + 0x12))) << 8) - (*((s16 *) (((s8 *) player) + 6)))));
+      processPieceMovementButtons(player);
+      targetX = ((*((s8 *) (((s8 *) player) + 0xF))) << 8) + 0x80;
+      targetY = ((*((s8 *) (((s8 *) player) + 0x10))) << 8) + 0x80;
+      if ((*((s16 *) (((s8 *) positionState) + 0xA))) < targetX)
       {
-        if ((*((s16 *) (((s8 *) temp_s0) + 0xA))) < (temp_s1 - 0x40))
+        if ((*((s16 *) (((s8 *) positionState) + 0xA))) < (targetX - 0x40))
         {
-          *((s16 *) (((s8 *) temp_s0) + 0xA)) = (s16) ((*((s16 *) (((s8 *) temp_s0) + 0xA))) + 0x40);
+          *((s16 *) (((s8 *) positionState) + 0xA)) = (s16) ((*((s16 *) (((s8 *) positionState) + 0xA))) + 0x40);
         }
         else
         {
-          *((s16 *) (((s8 *) temp_s0) + 0xA)) = temp_s1;
+          *((s16 *) (((s8 *) positionState) + 0xA)) = targetX;
         }
       }
-      if ((*((s16 *) (((s8 *) temp_s0) + 0xC))) < temp_s2)
+      if ((*((s16 *) (((s8 *) positionState) + 0xC))) < targetY)
       {
-        if ((*((s16 *) (((s8 *) temp_s0) + 0xC))) < (temp_s2 - 0x40))
+        if ((*((s16 *) (((s8 *) positionState) + 0xC))) < (targetY - 0x40))
         {
-          *((s16 *) (((s8 *) temp_s0) + 0xC)) = (s16) ((*((s16 *) (((s8 *) temp_s0) + 0xC))) + 0x40);
+          *((s16 *) (((s8 *) positionState) + 0xC)) = (s16) ((*((s16 *) (((s8 *) positionState) + 0xC))) + 0x40);
         }
         else
         {
-          *((s16 *) (((s8 *) temp_s0) + 0xC)) = temp_s2;
+          *((s16 *) (((s8 *) positionState) + 0xC)) = targetY;
         }
       }
-      if (temp_s1 < (*((s16 *) (((s8 *) temp_s0) + 0xA))))
+      if (targetX < (*((s16 *) (((s8 *) positionState) + 0xA))))
       {
-        if ((temp_s1 + 0x40) < (*((s16 *) (((s8 *) temp_s0) + 0xA))))
+        if ((targetX + 0x40) < (*((s16 *) (((s8 *) positionState) + 0xA))))
         {
-          *((s16 *) (((s8 *) temp_s0) + 0xA)) = (s16) ((*((s16 *) (((s8 *) temp_s0) + 0xA))) - 0x40);
+          *((s16 *) (((s8 *) positionState) + 0xA)) = (s16) ((*((s16 *) (((s8 *) positionState) + 0xA))) - 0x40);
         }
         else
         {
-          *((s16 *) (((s8 *) temp_s0) + 0xA)) = temp_s1;
+          *((s16 *) (((s8 *) positionState) + 0xA)) = targetX;
         }
       }
-      if (temp_s2 < (*((s16 *) (((s8 *) temp_s0) + 0xC))))
+      if (targetY < (*((s16 *) (((s8 *) positionState) + 0xC))))
       {
-        if ((temp_s2 + 0x40) < (*((s16 *) (((s8 *) temp_s0) + 0xC))))
+        if ((targetY + 0x40) < (*((s16 *) (((s8 *) positionState) + 0xC))))
         {
-          *((s16 *) (((s8 *) temp_s0) + 0xC)) = (s16) ((*((s16 *) (((s8 *) temp_s0) + 0xC))) - 0x40);
+          *((s16 *) (((s8 *) positionState) + 0xC)) = (s16) ((*((s16 *) (((s8 *) positionState) + 0xC))) - 0x40);
         }
         else
         {
-          *((s16 *) (((s8 *) temp_s0) + 0xC)) = temp_s2;
+          *((s16 *) (((s8 *) positionState) + 0xC)) = targetY;
         }
       }
-      temp_t7 = (*((s8 *) (((s8 *) arg0) + 0x11))) << 8;
-      temp_s4 = (*((s8 *) (((s8 *) arg0) + 0x12))) << 8;
-      if (temp_t7 < (*((s16 *) (((s8 *) temp_s0) + 0xE))))
+      targetAngle = (*((s8 *) (((s8 *) player) + 0x11))) << 8;
+      targetHeight = (*((s8 *) (((s8 *) player) + 0x12))) << 8;
+      if (targetAngle < (*((s16 *) (((s8 *) positionState) + 0xE))))
       {
-        if ((temp_t7 + 0x40) < (*((s16 *) (((s8 *) temp_s0) + 0xE))))
+        if ((targetAngle + 0x40) < (*((s16 *) (((s8 *) positionState) + 0xE))))
         {
-          *((s16 *) (((s8 *) temp_s0) + 0xE)) = (s16) ((*((s16 *) (((s8 *) temp_s0) + 0xE))) - 0x40);
+          *((s16 *) (((s8 *) positionState) + 0xE)) = (s16) ((*((s16 *) (((s8 *) positionState) + 0xE))) - 0x40);
         }
         else
         {
-          *((s16 *) (((s8 *) temp_s0) + 0xE)) = temp_t7;
+          *((s16 *) (((s8 *) positionState) + 0xE)) = targetAngle;
         }
       }
-      if ((*((s16 *) (((s8 *) temp_s0) + 0xE))) < temp_t7)
+      if ((*((s16 *) (((s8 *) positionState) + 0xE))) < targetAngle)
       {
-        if ((*((s16 *) (((s8 *) temp_s0) + 0xE))) < (temp_t7 - 0x40))
+        if ((*((s16 *) (((s8 *) positionState) + 0xE))) < (targetAngle - 0x40))
         {
-          *((s16 *) (((s8 *) temp_s0) + 0xE)) = (s16) ((*((s16 *) (((s8 *) temp_s0) + 0xE))) + 0x40);
+          *((s16 *) (((s8 *) positionState) + 0xE)) = (s16) ((*((s16 *) (((s8 *) positionState) + 0xE))) + 0x40);
         }
         else
         {
-          *((s16 *) (((s8 *) temp_s0) + 0xE)) = temp_t7;
+          *((s16 *) (((s8 *) positionState) + 0xE)) = targetAngle;
         }
       }
-      if (((s32) (*((u8 *) (((s8 *) arg0) + 0xE)))) > 0)
+      if (((s32) (*((u8 *) (((s8 *) player) + 0xE)))) > 0)
       {
-        *((u16 *) (((s8 *) temp_s0) + 8)) = (u16) ((*((s16 *) (((s8 *) arg0) + 0xC))) + (*((u16 *) (((s8 *) temp_s0) + 8))));
-        *((u8 *) (((s8 *) arg0) + 0xE)) = (u8) ((*((u8 *) (((s8 *) arg0) + 0xE))) - 1);
+        *((u16 *) (((s8 *) positionState) + 8)) = (u16) ((*((s16 *) (((s8 *) player) + 0xC))) + (*((u16 *) (((s8 *) positionState) + 8))));
+        *((u8 *) (((s8 *) player) + 0xE)) = (u8) ((*((u8 *) (((s8 *) player) + 0xE))) - 1);
       }
-      if ((*((u8 *) (((s8 *) arg0) + 3))) == 0)
+      if ((*((u8 *) (((s8 *) player) + 3))) == 0)
       {
-        func_8006705C(arg0);
+        func_8006705C(player);
       }
-      else if (func_80067078(arg0) != 0)
+      else if (movePieceUpWithWallKick(player) != 0)
       {
-        func_8006705C(arg0);
+        func_8006705C(player);
       }
       else
       {
-        *((s16 *) (((s8 *) arg0) + 0x30)) = (s16) ((*((s8 *) (((s8 *) arg0) + 0x12))) << 8);
+        *((s16 *) (((s8 *) player) + 0x30)) = (s16) ((*((s8 *) (((s8 *) player) + 0x12))) << 8);
       }
-      if (func_80067020(arg0) != 0)
+      if (func_80067020(player) != 0)
       {
-        if ((*((u8 *) (((s8 *) arg0) + 4))) == 0)
+        if ((*((u8 *) (((s8 *) player) + 4))) == 0)
         {
-          func_80067604();
+          checkFallingPieceLanding();
         }
         else
         {
-          *((u8 *) (((s8 *) arg0) + 4)) = (u8) ((*((u8 *) (((s8 *) arg0) + 4))) - 1);
+          *((u8 *) (((s8 *) player) + 4)) = (u8) ((*((u8 *) (((s8 *) player) + 4))) - 1);
         }
       }
-      arg1 -= 1;
-      if (arg1 != 0)
+      frameCount -= 1;
+      if (frameCount != 0)
       {
         goto loop_1;
       }
     }
   }
-  if ((*((u8 *) (((s8 *) arg0) + 0))) == 1)
+  if ((*((u8 *) (((s8 *) player) + 0))) == 1)
   {
-    func_80066920(arg0, 1);
+    updatePieceDisplayAndEffects(player, 1);
   }
-  return *((u8 *) (((s8 *) arg0) + 1));
+  return *((u8 *) (((s8 *) player) + 1));
 }
 

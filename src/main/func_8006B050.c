@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,45 +17,48 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80083560(u8 *, void *);
-extern void *D_8011FBB0;
+void reportGameError(u8 *, void *);
+extern void *wonderImageBuffer;
 
-typedef struct { s16 unk0; s16 unk2; } S_func_8006B050_arg1;
+typedef struct MultisquarePosition {
+    s16 x;
+    s16 y;
+} MultisquarePosition;
 
-void func_8006B050(void *arg0, S_func_8006B050_arg1 arg1, u8 arg2) {
-    u16 sp26;
-    u16 sp24;
+/** Initializes a multisquare glow's mode and screen origin based on its unit size. */
+void func_8006B050(void *effect, MultisquarePosition worldPosition, u8 unitSize) {
+    u16 screenWidth;
+    u16 screenHeight;
 
-    M2C_FIELD(arg0, s8 *, 0) = 1;
-    M2C_FIELD(arg0, u8 *, 6) = 0x40U;
-    M2C_FIELD(arg0, s16 *, 2) = 0;
-    M2C_FIELD(arg0, s16 *, 4) = (s16) (0x8000 / (s32) M2C_FIELD(arg0, u8 *, 6));
-    M2C_FIELD(arg0, u8 *, 0xC) = 0xFF;
-    switch (arg2) {
+    M2C_FIELD(effect, s8 *, 0) = 1;
+    M2C_FIELD(effect, u8 *, 6) = 0x40U;
+    M2C_FIELD(effect, s16 *, 2) = 0;
+    M2C_FIELD(effect, s16 *, 4) = (s16) (0x8000 / (s32) M2C_FIELD(effect, u8 *, 6));
+    M2C_FIELD(effect, u8 *, 0xC) = 0xFF;
+    switch (unitSize) {
     case 0xB:
-        M2C_FIELD(arg0, s8 *, 1) = 0;
-        sp26 = M2C_FIELD(D_8011FBB0, u16 *, 0);
-        sp24 = M2C_FIELD(D_8011FBB0, u16 *, 2);
-        M2C_FIELD(arg0, s16 *, 8) = (s16) ((arg1.unk0 >> 2) - ((s32) (sp26 - 0x2C) >> 1));
-        M2C_FIELD(arg0, s16 *, 0xA) = (s16) ((arg1.unk2 >> 2) - ((s32) (sp26 - 0x2C) >> 1));
+        M2C_FIELD(effect, s8 *, 1) = 0;
+        screenWidth = M2C_FIELD(wonderImageBuffer, u16 *, 0);
+        screenHeight = M2C_FIELD(wonderImageBuffer, u16 *, 2);
+        M2C_FIELD(effect, s16 *, 8) = (s16) ((worldPosition.x >> 2) - ((s32) (screenWidth - 0x2C) >> 1));
+        M2C_FIELD(effect, s16 *, 0xA) = (s16) ((worldPosition.y >> 2) - ((s32) (screenWidth - 0x2C) >> 1));
         break;
     case 0xA:
-        M2C_FIELD(arg0, s8 *, 1) = 1;
-        sp26 = M2C_FIELD(D_8011FBB0, u16 *, 0);
-        sp24 = M2C_FIELD(D_8011FBB0, u16 *, 2);
-        M2C_FIELD(arg0, s16 *, 8) = (s16) ((arg1.unk0 >> 2) - ((s32) (sp26 - 0x28) >> 1));
-        M2C_FIELD(arg0, s16 *, 0xA) = (s16) ((arg1.unk2 >> 2) - ((s32) (sp26 - 0x28) >> 1));
+        M2C_FIELD(effect, s8 *, 1) = 1;
+        screenWidth = M2C_FIELD(wonderImageBuffer, u16 *, 0);
+        screenHeight = M2C_FIELD(wonderImageBuffer, u16 *, 2);
+        M2C_FIELD(effect, s16 *, 8) = (s16) ((worldPosition.x >> 2) - ((s32) (screenWidth - 0x28) >> 1));
+        M2C_FIELD(effect, s16 *, 0xA) = (s16) ((worldPosition.y >> 2) - ((s32) (screenWidth - 0x28) >> 1));
         break;
     case 8:
-        M2C_FIELD(arg0, s8 *, 1) = 2;
-        sp26 = M2C_FIELD(D_8011FBB0, u16 *, 0);
-        sp24 = M2C_FIELD(D_8011FBB0, u16 *, 2);
-        M2C_FIELD(arg0, s16 *, 8) = (s16) ((arg1.unk0 >> 2) - ((s32) (sp26 - 0x20) >> 1));
-        M2C_FIELD(arg0, s16 *, 0xA) = (s16) ((arg1.unk2 >> 2) - ((s32) (sp26 - 0x20) >> 1));
+        M2C_FIELD(effect, s8 *, 1) = 2;
+        screenWidth = M2C_FIELD(wonderImageBuffer, u16 *, 0);
+        screenHeight = M2C_FIELD(wonderImageBuffer, u16 *, 2);
+        M2C_FIELD(effect, s16 *, 8) = (s16) ((worldPosition.x >> 2) - ((s32) (screenWidth - 0x20) >> 1));
+        M2C_FIELD(effect, s16 *, 0xA) = (s16) ((worldPosition.y >> 2) - ((s32) (screenWidth - 0x20) >> 1));
         break;
     default:
-        func_80083560("Invalid unitSize, multsiquareglow.c", "MultisquareGlow:Init");
+        reportGameError("Invalid unitSize, multsiquareglow.c", "MultisquareGlow:Init");
         break;
     }
 }
-

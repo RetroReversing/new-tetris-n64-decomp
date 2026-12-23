@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct {
     s32 start;
@@ -70,12 +70,12 @@ extern char D_800DF7D0[];
 extern char D_800DF7E4[];
 extern char D_800DF814[];
 extern char D_800DF828[];
-void *func_8007E03C();
-void func_8007E328();
+void *allocateScrollerAssetBuffer();
+void releaseHeapBlock();
 s32 func_8007E4A4();
 void func_80087478();
 s32 func_8008C0E0();
-void func_800B3BFC();
+void debugPrint();
 s32 osWritebackDCacheAll();
 
 void func_800864B4(SampleLoader *arg0) {
@@ -103,8 +103,8 @@ void func_800864B4(SampleLoader *arg0) {
         seg = 0x80000400;
         i = arg0->current;
         if (arg0->samples[i].flags & 1) {
-            buf = func_8007E03C(arg0->samples[i].len * 2 + 0x20);
-            func_800B3BFC(D_800DF700, D_800DF73C, arg0->samples[i].len * 2 + 0x20, arg0->samples[i].len * 2 + 0x20, buf, func_8007E4A4());
+            buf = allocateScrollerAssetBuffer(arg0->samples[i].len * 2 + 0x20);
+            debugPrint(D_800DF700, D_800DF73C, arg0->samples[i].len * 2 + 0x20, arg0->samples[i].len * 2 + 0x20, buf, func_8007E4A4());
             func_80087478(buf, arg0->samples[i].id);
             arg0->bank->tables[i].base = arg0->heap;
             arg0->bank->bases[i] = arg0->bank->tables[i].base;
@@ -162,11 +162,11 @@ void func_800864B4(SampleLoader *arg0) {
                     fade += step;
                 }
             }
-            func_800B3BFC(D_800DF750, D_800DF780, buf, func_8007E4A4());
-            func_8007E328(buf);
+            debugPrint(D_800DF750, D_800DF780, buf, func_8007E4A4());
+            releaseHeapBlock(buf);
         } else {
-            buf8 = func_8007E03C(arg0->samples[i].len + 0x20);
-            func_800B3BFC(D_800DF794, D_800DF7D0, arg0->samples[i].len + 0x20, arg0->samples[i].len + 0x20, buf8, func_8007E4A4());
+            buf8 = allocateScrollerAssetBuffer(arg0->samples[i].len + 0x20);
+            debugPrint(D_800DF794, D_800DF7D0, arg0->samples[i].len + 0x20, arg0->samples[i].len + 0x20, buf8, func_8007E4A4());
             func_80087478(buf8, arg0->samples[i].id);
             arg0->bank->tables[i].base = arg0->heap;
             arg0->bank->bases[i] = arg0->bank->tables[i].base;
@@ -218,8 +218,8 @@ void func_800864B4(SampleLoader *arg0) {
                     fade8 += step8;
                 }
             }
-            func_800B3BFC(D_800DF7E4, D_800DF814, buf8, func_8007E4A4());
-            func_8007E328(buf8);
+            debugPrint(D_800DF7E4, D_800DF814, buf8, func_8007E4A4());
+            releaseHeapBlock(buf8);
         }
         if (arg0->samples[i].flags & 4) {
             arg0->bank->tables[i].loop = &arg0->bank->loops[i];
@@ -243,7 +243,7 @@ void func_800864B4(SampleLoader *arg0) {
                 arg0->sounds[i].fxmix = 0;
             }
             arg0->ready = 1;
-            func_800B3BFC(D_800DF828, arg0->heap, D_800D3B3C, D_800D3B3C);
+            debugPrint(D_800DF828, arg0->heap, D_800D3B3C, D_800D3B3C);
             osWritebackDCacheAll();
         }
     }

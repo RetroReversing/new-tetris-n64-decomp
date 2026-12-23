@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,107 +18,107 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800A35EC(s32, s32); /* matched callee */
-M2C_UNK func_80084E20(s32, M2C_UNK *, M2C_UNK);     /* extern */
-M2C_UNK func_80087784(M2C_UNK *);                   /* extern */
+s32 chooseRandomPieceVariant(s32, s32); /* matched callee */
+M2C_UNK loadWonderSceneAssets(s32, M2C_UNK *, M2C_UNK);     /* extern */
+M2C_UNK waitForGraphicsTaskCompletion(M2C_UNK *);                   /* extern */
 extern s16 D_800CFED4;
-extern u8 D_800CFEE8;
+extern u8 wonderSceneReady;
 extern void *D_8011FCF0;
-extern M2C_UNK D_80120A70;
+extern M2C_UNK gWonderBackdropState;
 
 void func_80061B18(u32 arg0) {
     s32 sp1C;
     s32 sp18;
 
-    if (D_800CFEE8 == 0xC) {
+    if (wonderSceneReady == 0xC) {
         sp1C = 0xFF;
     } else {
         sp1C = 0;
         if (M2C_FIELD(D_8011FCF0, s32 *, 0x18F0) == 1) {
             sp1C = 0xFF;
         } else if (M2C_FIELD(D_8011FCF0, s32 *, 0x18F0) == 0) {
-            sp18 = func_800A35EC(0, 0x32);
+            sp18 = chooseRandomPieceVariant(0, 0x32);
             if (sp18 < 0x1E) {
                 sp1C = 0xFE;
             } else {
-                sp1C = func_800A35EC(1, arg0 + 9);
+                sp1C = chooseRandomPieceVariant(1, arg0 + 9);
             }
         } else {
-            sp1C = func_800A35EC(1, arg0 + 9);
+            sp1C = chooseRandomPieceVariant(1, arg0 + 9);
         }
     }
     if (D_800CFED4 == 1) {
         switch (arg0) {                             /* switch 1 */
         case 0:                                     /* switch 1 */
             if (sp1C == 0xFE) {
-                func_80084E20(9, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(9, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             } else if (sp1C < 0x10) {
-                func_80084E20(sp1C, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(sp1C, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             }
             break;
         case 1:                                     /* switch 1 */
             if (sp1C == 0xFE) {
-                func_80084E20(0xA, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(0xA, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             } else if (sp1C < 0x10) {
-                func_80084E20(sp1C, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(sp1C, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             }
             break;
         case 2:                                     /* switch 1 */
             if (sp1C == 0xFE) {
-                func_80084E20(0xB, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(0xB, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             } else if (sp1C < 0x10) {
-                func_80084E20(sp1C, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(sp1C, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             }
             break;
         case 3:                                     /* switch 1 */
             if (sp1C == 0xFE) {
-                func_80084E20(0xC, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(0xC, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             } else if (sp1C < 0x10) {
-                func_80084E20(sp1C, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(sp1C, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             }
             break;
         case 4:                                     /* switch 1 */
             if (sp1C == 0xFE) {
-                func_80084E20(0xD, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(0xD, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             } else if (sp1C < 0x10) {
-                func_80084E20(sp1C, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(sp1C, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             }
             break;
         case 5:                                     /* switch 1 */
             if (sp1C == 0xFE) {
-                func_80084E20(0xE, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(0xE, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             } else if (sp1C < 0x10) {
-                func_80084E20(sp1C, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(sp1C, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             }
             break;
         case 6:                                     /* switch 1 */
             if (sp1C == 0xFE) {
-                func_80084E20(0xF, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(0xF, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             } else if (sp1C < 0x10) {
-                func_80084E20(sp1C, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(sp1C, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             }
             break;
         case 7:                                     /* switch 1 */
             if (sp1C == 0xFE) {
-                func_80084E20(0xF, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(0xF, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             } else if (sp1C < 0x10) {
-                func_80084E20(sp1C, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(sp1C, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             }
             break;
         }
@@ -127,74 +127,74 @@ void func_80061B18(u32 arg0) {
         switch (arg0) {                             /* switch 2 */
         case 0:                                     /* switch 2 */
             if (sp1C == 0xFE) {
-                func_80084E20(9, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(9, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             } else if (sp1C < 0x10) {
-                func_80084E20(sp1C, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(sp1C, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             }
             break;
         case 1:                                     /* switch 2 */
             if (sp1C == 0xFE) {
-                func_80084E20(0xA, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(0xA, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             } else if (sp1C < 0x10) {
-                func_80084E20(sp1C, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(sp1C, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             }
             break;
         case 2:                                     /* switch 2 */
             if (sp1C == 0xFE) {
-                func_80084E20(0xB, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(0xB, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             } else if (sp1C < 0x10) {
-                func_80084E20(sp1C, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(sp1C, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             }
             break;
         case 3:                                     /* switch 2 */
             if (sp1C == 0xFE) {
-                func_80084E20(0xC, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(0xC, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             } else if (sp1C < 0x10) {
-                func_80084E20(sp1C, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(sp1C, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             }
             break;
         case 4:                                     /* switch 2 */
             if (sp1C == 0xFE) {
-                func_80084E20(0xD, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(0xD, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             } else if (sp1C < 0x10) {
-                func_80084E20(sp1C, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(sp1C, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             }
             break;
         case 5:                                     /* switch 2 */
             if (sp1C == 0xFE) {
-                func_80084E20(0xE, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(0xE, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             } else if (sp1C < 0x10) {
-                func_80084E20(sp1C, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(sp1C, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             }
             break;
         case 6:                                     /* switch 2 */
             if (sp1C == 0xFE) {
-                func_80084E20(0xF, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(0xF, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             } else if (sp1C < 0x10) {
-                func_80084E20(sp1C, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(sp1C, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             }
             break;
         case 7:                                     /* switch 2 */
             if (sp1C == 0xFE) {
-                func_80084E20(0xF, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(0xF, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             } else if (sp1C < 0x10) {
-                func_80084E20(sp1C, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(sp1C, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             }
             break;
         }
@@ -203,97 +203,97 @@ void func_80061B18(u32 arg0) {
         switch (arg0) {                             /* switch 3 */
         case 0:                                     /* switch 3 */
             if (sp1C == 0xFE) {
-                func_80084E20(9, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(9, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
                 return;
             }
             if (sp1C < 0x10) {
-                func_80084E20(sp1C, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(sp1C, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
                 return;
             }
             break;
         case 1:                                     /* switch 3 */
             if (sp1C == 0xFE) {
-                func_80084E20(0xA, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(0xA, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
                 return;
             }
             if (sp1C < 0x10) {
-                func_80084E20(sp1C, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(sp1C, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
                 return;
             }
             break;
         case 2:                                     /* switch 3 */
             if (sp1C == 0xFE) {
-                func_80084E20(0xB, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(0xB, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
                 return;
             }
             if (sp1C < 0x10) {
-                func_80084E20(sp1C, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(sp1C, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
                 return;
             }
             break;
         case 3:                                     /* switch 3 */
             if (sp1C == 0xFE) {
-                func_80084E20(0xC, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(0xC, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
                 return;
             }
             if (sp1C < 0x10) {
-                func_80084E20(sp1C, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(sp1C, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
                 return;
             }
             break;
         case 4:                                     /* switch 3 */
             if (sp1C == 0xFE) {
-                func_80084E20(0xD, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(0xD, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
                 return;
             }
             if (sp1C < 0x10) {
-                func_80084E20(sp1C, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(sp1C, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
                 return;
             }
             break;
         case 5:                                     /* switch 3 */
             if (sp1C == 0xFE) {
-                func_80084E20(0xE, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(0xE, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
                 return;
             }
             if (sp1C < 0x10) {
-                func_80084E20(sp1C, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(sp1C, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
                 return;
             }
             break;
         case 6:                                     /* switch 3 */
             if (sp1C == 0xFE) {
-                func_80084E20(0xF, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(0xF, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
                 return;
             }
             if (sp1C < 0x10) {
-                func_80084E20(sp1C, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(sp1C, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
                 return;
             }
             break;
         case 7:                                     /* switch 3 */
             if (sp1C == 0xFE) {
-                func_80084E20(0xF, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(0xF, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
                 return;
             }
             if (sp1C < 0x10) {
-                func_80084E20(sp1C, &D_80120A70, 1);
-                func_80087784(&D_80120A70);
+                loadWonderSceneAssets(sp1C, &gWonderBackdropState, 1);
+                waitForGraphicsTaskCompletion(&gWonderBackdropState);
             }
             break;
         }

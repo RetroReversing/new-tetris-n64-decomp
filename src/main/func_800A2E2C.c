@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 extern s8 D_800D2D8B;
 extern s8 D_800D2DA3;
@@ -21,6 +21,10 @@ extern s32 *D_800D5BF8;
 extern s8 D_800D5C4C;
 extern s8 D_800D5C51;
 extern s8 D_800D5C52;
+/**
+ * Resets the name entry screen's cursor positions and input state, and points each player name buffer
+ * back to the default name.
+ */
 void func_800A2E2C(void) {
   D_800D5B20.b = 0xFE;
   D_800D5B20.a = 0xFF;

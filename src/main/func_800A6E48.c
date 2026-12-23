@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 typedef struct {
     s16 time;
@@ -23,7 +23,12 @@ typedef struct {
 
 void func_800A6AC8(AnimChannel *);
 
-void func_800A6E48(AnimSet *arg0) {
+/**
+ * Advances every animation channel by one frame, loading new keyframe components when the channel
+ * reaches a key time and applying stored deltas. Channels at their configured length are reset
+ * according to their mode.
+ */
+void func_800A6E48(AnimSet *animationSet) {
     s32 count;
     AnimChannel *chan;
     AnimKey *key;
@@ -32,8 +37,8 @@ void func_800A6E48(AnimSet *arg0) {
     f32 *src;
     f32 *dst;
 
-    count = arg0->count;
-    chan = arg0->channels;
+    count = animationSet->count;
+    chan = animationSet->channels;
     while (count != 0) {
         if (chan->time == chan->length) {
             switch (chan->mode) {

@@ -1,16 +1,20 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct { s16 a, b; } H4;
 
-extern void func_80064E10(s32, s32, H4 *);
+extern void projectTrailVertex(s32, s32, H4 *);
 
-s32 func_80065154(s32 arg0, s32 arg1) {
-    register s32 var_s0;
-    H4 sp20;
+/**
+ * Projects the four trail vertices and reports whether any projected vertical coordinate is below the
+ * supplied limit.
+ */
+s32 func_80065154(s32 trail, s32 minimumY) {
+    register s32 pointIndex;
+    H4 projectedPoint;
 
-    for (var_s0 = 0; var_s0 < 4; var_s0++) {
-        func_80064E10(arg0, var_s0, &sp20);
-        if (sp20.b < arg1) {
+    for (pointIndex = 0; pointIndex < 4; pointIndex++) {
+        projectTrailVertex(trail, pointIndex, &projectedPoint);
+        if (projectedPoint.b < minimumY) {
             return 1;
         }
     }

@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8007C5CC(void *);                      /* extern */
+M2C_UNK updateWonderBackdropDisplay(void *);                      /* extern */
 extern u8 D_800D4DD0;
 extern void *D_8011FCF0;
 
 void func_800A0A08(void) {
     M2C_FIELD(D_8011FCF0, s32 *, 0x18F0) = (s32) D_800D4DD0;
-    func_8007C5CC(D_8011FCF0);
+    updateWonderBackdropDisplay(D_8011FCF0);
 }

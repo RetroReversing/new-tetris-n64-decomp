@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800704E0(void *);                      /* extern */
-M2C_UNK func_80070818(void *, s32);                 /* extern */
-M2C_UNK func_800B3BFC(M2C_UNK *, u32, void *);      /* extern */
-extern M2C_UNK D_800DD920;
+M2C_UNK finishAudioMorph(void *);                      /* extern */
+M2C_UNK setAudioMorphDebugState(void *, s32);                 /* extern */
+M2C_UNK debugPrint(M2C_UNK *, u32, void *);      /* extern */
+extern M2C_UNK gAudioMorphDebugFormat;
 extern void *D_8011FCB0;
 
 typedef struct {
@@ -55,61 +55,65 @@ typedef struct {
     s32 mDC3C;
 } Rec_func_80070528_D_8011FCB0;
 
-void func_80070528(void *arg0) {
+/**
+ * Advances an audio morph by updating its ramped parameters and bounded fade values, and finalizes
+ * morph data when its source pointer is outside the expected ROM range.
+ */
+void func_80070528(void *morph) {
     register u8 temp_t9;
     register u8 temp_s1;
     u8 temp_cmp;
 
-    if ((((Rec_func_80070528_arg0 *) arg0)->m130) != 0) {
-        if (((((Rec_func_80070528_arg0 *) arg0)->m130) >= 0x80000001U) && ((((Rec_func_80070528_arg0 *) arg0)->m130) < 0x80400000U)) {
-            func_800704E0(arg0);
-            (((Rec_func_80070528_arg0 *) arg0)->m1) = (u8) ((((Rec_func_80070528_arg0 *) arg0)->m1) | 1);
+    if ((((Rec_func_80070528_arg0 *) morph)->m130) != 0) {
+        if (((((Rec_func_80070528_arg0 *) morph)->m130) >= 0x80000001U) && ((((Rec_func_80070528_arg0 *) morph)->m130) < 0x80400000U)) {
+            finishAudioMorph(morph);
+            (((Rec_func_80070528_arg0 *) morph)->m1) = (u8) ((((Rec_func_80070528_arg0 *) morph)->m1) | 1);
         } else {
-            func_800B3BFC(&D_800DD920, (((Rec_func_80070528_arg0 *) arg0)->m130), arg0);
-            func_80070818(arg0, (((Rec_func_80070528_D_8011FCB0 *) D_8011FCB0)->mDC3C));
-            func_800704E0(arg0);
-            (((Rec_func_80070528_arg0 *) arg0)->m1) = (u8) ((((Rec_func_80070528_arg0 *) arg0)->m1) | 1);
+            debugPrint(&gAudioMorphDebugFormat, (((Rec_func_80070528_arg0 *) morph)->m130), morph);
+            setAudioMorphDebugState(morph, (((Rec_func_80070528_D_8011FCB0 *) D_8011FCB0)->mDC3C));
+            finishAudioMorph(morph);
+            (((Rec_func_80070528_arg0 *) morph)->m1) = (u8) ((((Rec_func_80070528_arg0 *) morph)->m1) | 1);
         }
     }
-    if ((((Rec_func_80070528_arg0 *) arg0)->m2) != 0) {
-        (((Rec_func_80070528_arg0 *) arg0)->m4) = (s16) ((((Rec_func_80070528_arg0 *) arg0)->m4) + (((Rec_func_80070528_arg0 *) arg0)->m10));
-        (((Rec_func_80070528_arg0 *) arg0)->m6) = (s16) ((((Rec_func_80070528_arg0 *) arg0)->m6) + (((Rec_func_80070528_arg0 *) arg0)->m12));
-        (((Rec_func_80070528_arg0 *) arg0)->m8) = (s16) ((((Rec_func_80070528_arg0 *) arg0)->m8) + (((Rec_func_80070528_arg0 *) arg0)->m14));
-        (((Rec_func_80070528_arg0 *) arg0)->mA) = (s16) ((((Rec_func_80070528_arg0 *) arg0)->mA) + (((Rec_func_80070528_arg0 *) arg0)->m16));
-        (((Rec_func_80070528_arg0 *) arg0)->mC) = (s16) ((((Rec_func_80070528_arg0 *) arg0)->mC) + (((Rec_func_80070528_arg0 *) arg0)->m18));
-        (((Rec_func_80070528_arg0 *) arg0)->mE) = (s16) ((((Rec_func_80070528_arg0 *) arg0)->mE) + (((Rec_func_80070528_arg0 *) arg0)->m1A));
-        (((Rec_func_80070528_arg0 *) arg0)->m2) = (u8) ((((Rec_func_80070528_arg0 *) arg0)->m2) - 1);
+    if ((((Rec_func_80070528_arg0 *) morph)->m2) != 0) {
+        (((Rec_func_80070528_arg0 *) morph)->m4) = (s16) ((((Rec_func_80070528_arg0 *) morph)->m4) + (((Rec_func_80070528_arg0 *) morph)->m10));
+        (((Rec_func_80070528_arg0 *) morph)->m6) = (s16) ((((Rec_func_80070528_arg0 *) morph)->m6) + (((Rec_func_80070528_arg0 *) morph)->m12));
+        (((Rec_func_80070528_arg0 *) morph)->m8) = (s16) ((((Rec_func_80070528_arg0 *) morph)->m8) + (((Rec_func_80070528_arg0 *) morph)->m14));
+        (((Rec_func_80070528_arg0 *) morph)->mA) = (s16) ((((Rec_func_80070528_arg0 *) morph)->mA) + (((Rec_func_80070528_arg0 *) morph)->m16));
+        (((Rec_func_80070528_arg0 *) morph)->mC) = (s16) ((((Rec_func_80070528_arg0 *) morph)->mC) + (((Rec_func_80070528_arg0 *) morph)->m18));
+        (((Rec_func_80070528_arg0 *) morph)->mE) = (s16) ((((Rec_func_80070528_arg0 *) morph)->mE) + (((Rec_func_80070528_arg0 *) morph)->m1A));
+        (((Rec_func_80070528_arg0 *) morph)->m2) = (u8) ((((Rec_func_80070528_arg0 *) morph)->m2) - 1);
     }
-    if (((((Rec_func_80070528_arg0 *) arg0)->m1C)) != (((Rec_func_80070528_arg0 *) arg0)->m1E)) {
-        temp_t9 = (((Rec_func_80070528_arg0 *) arg0)->m1C);
-        temp_s1 = ((volatile Rec_func_80070528_arg0 *) arg0)->m1E;
+    if (((((Rec_func_80070528_arg0 *) morph)->m1C)) != (((Rec_func_80070528_arg0 *) morph)->m1E)) {
+        temp_t9 = (((Rec_func_80070528_arg0 *) morph)->m1C);
+        temp_s1 = ((volatile Rec_func_80070528_arg0 *) morph)->m1E;
         
-        if ((((Rec_func_80070528_arg0 *) arg0)->m1D) > 0) {
-            if (((((Rec_func_80070528_arg0 *) arg0)->m1D) + temp_t9) >= (s32) temp_s1) {
-                (((Rec_func_80070528_arg0 *) arg0)->m1C) = (u8) (((Rec_func_80070528_arg0 *) arg0)->m1E);
-                (((Rec_func_80070528_arg0 *) arg0)->m1D) = 0;
+        if ((((Rec_func_80070528_arg0 *) morph)->m1D) > 0) {
+            if (((((Rec_func_80070528_arg0 *) morph)->m1D) + temp_t9) >= (s32) temp_s1) {
+                (((Rec_func_80070528_arg0 *) morph)->m1C) = (u8) (((Rec_func_80070528_arg0 *) morph)->m1E);
+                (((Rec_func_80070528_arg0 *) morph)->m1D) = 0;
             } else {
-                (((Rec_func_80070528_arg0 *) arg0)->m1C) = (u8) ((((Rec_func_80070528_arg0 *) arg0)->m1C) + (((Rec_func_80070528_arg0 *) arg0)->m1D));
+                (((Rec_func_80070528_arg0 *) morph)->m1C) = (u8) ((((Rec_func_80070528_arg0 *) morph)->m1C) + (((Rec_func_80070528_arg0 *) morph)->m1D));
             }
         }
-        if ((((Rec_func_80070528_arg0 *) arg0)->m1D) < 0) {
-            if ((s32) temp_s1 >= ((((Rec_func_80070528_arg0 *) arg0)->m1D) + temp_t9)) {
-                (((Rec_func_80070528_arg0 *) arg0)->m1C) = (u8) (((Rec_func_80070528_arg0 *) arg0)->m1E);
-                (((Rec_func_80070528_arg0 *) arg0)->m1D) = 0;
+        if ((((Rec_func_80070528_arg0 *) morph)->m1D) < 0) {
+            if ((s32) temp_s1 >= ((((Rec_func_80070528_arg0 *) morph)->m1D) + temp_t9)) {
+                (((Rec_func_80070528_arg0 *) morph)->m1C) = (u8) (((Rec_func_80070528_arg0 *) morph)->m1E);
+                (((Rec_func_80070528_arg0 *) morph)->m1D) = 0;
             } else {
-                (((Rec_func_80070528_arg0 *) arg0)->m1C) = (u8) ((((Rec_func_80070528_arg0 *) arg0)->m1C) + (((Rec_func_80070528_arg0 *) arg0)->m1D));
+                (((Rec_func_80070528_arg0 *) morph)->m1C) = (u8) ((((Rec_func_80070528_arg0 *) morph)->m1C) + (((Rec_func_80070528_arg0 *) morph)->m1D));
             }
         }
     }
-    if ((((Rec_func_80070528_arg0 *) arg0)->m22) != 0) {
-        (((Rec_func_80070528_arg0 *) arg0)->m20) = (s16) ((((Rec_func_80070528_arg0 *) arg0)->m20) + (((Rec_func_80070528_arg0 *) arg0)->m22));
-        if ((((Rec_func_80070528_arg0 *) arg0)->m20) < 0) {
-            (((Rec_func_80070528_arg0 *) arg0)->m20) = 0;
-            (((Rec_func_80070528_arg0 *) arg0)->m22) = 0;
+    if ((((Rec_func_80070528_arg0 *) morph)->m22) != 0) {
+        (((Rec_func_80070528_arg0 *) morph)->m20) = (s16) ((((Rec_func_80070528_arg0 *) morph)->m20) + (((Rec_func_80070528_arg0 *) morph)->m22));
+        if ((((Rec_func_80070528_arg0 *) morph)->m20) < 0) {
+            (((Rec_func_80070528_arg0 *) morph)->m20) = 0;
+            (((Rec_func_80070528_arg0 *) morph)->m22) = 0;
         }
-        if ((((Rec_func_80070528_arg0 *) arg0)->m20) >= 0x100) {
-            (((Rec_func_80070528_arg0 *) arg0)->m20) = 0xFF;
-            (((Rec_func_80070528_arg0 *) arg0)->m22) = 0;
+        if ((((Rec_func_80070528_arg0 *) morph)->m20) >= 0x100) {
+            (((Rec_func_80070528_arg0 *) morph)->m20) = 0xFF;
+            (((Rec_func_80070528_arg0 *) morph)->m22) = 0;
         }
     }
 }

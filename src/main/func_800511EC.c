@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 extern u8 *D_8011EB2C[];
-extern u8 D_8011EF20;
+extern u8 numberOfActivePlayers;
 extern char D_800DCAC0[];
 extern char D_800DCAD0[];
 
@@ -14,25 +14,30 @@ typedef struct GameState {
 } GameState;
 
 s32 func_8004A5A0(s32, s32, s32);
-s32 func_8005282C(void *);
+s32 getRecordFlags(void *);
 
-s32 func_800511EC(GameState *arg0) {
-    register u32 i;
-    register u8 count;
+/**
+ * Checks the selected game-over rule: a score limit, all active players reaching their limit, or an
+ * invalid rule. It clamps the score counter at the configured limit and returns nonzero when the game
+ * should end.
+ */
+s32 func_800511EC(GameState *gameState) {
+    register u32 playerIndex;
+    register u8 playerCount;
 
-    switch (arg0->type) {
+    switch (gameState->type) {
     case 0:
         return 0;
     case 1:
-        if (arg0->count_or_limit >= arg0->limit2) {
-            arg0->count_or_limit = arg0->limit2;
+        if (gameState->count_or_limit >= gameState->limit2) {
+            gameState->count_or_limit = gameState->limit2;
             return 1;
         }
         return 0;
     case 2:
-        count = D_8011EF20;
-        for (i = 0; i < count; i++) {
-            if ((u32)func_8005282C(D_8011EB2C[i] + 0x681C) < *(u32 *)(D_8011EB2C[i] + 0x6834)) {
+        playerCount = numberOfActivePlayers;
+        for (playerIndex = 0; playerIndex < playerCount; playerIndex++) {
+            if ((u32)getRecordFlags(D_8011EB2C[playerIndex] + 0x681C) < *(u32 *)(D_8011EB2C[playerIndex] + 0x6834)) {
                 continue;
             }
             return 1;

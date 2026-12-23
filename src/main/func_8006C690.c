@@ -18,16 +18,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006B478(s32, s32);                    /* extern */
+M2C_UNK updateFallingPieceRow(s32, s32);                    /* extern */
 
-void func_8006C690(u8 *arg0, s32 arg1) {
-    func_8006B478(arg0 + 0x62, arg1);
-    if (M2C_FIELD(arg0, u8 *, 0x62) != 0) {
-        M2C_FIELD(arg0, s8 *, 1) = 0;
-        M2C_FIELD(arg0, s8 *, 2) = 1;
+/**
+ * Advances the falling piece stored in multiplayer player state by the requested amount. It selects
+ * the continuation state based on whether the piece remains active after the row update.
+ */
+void func_8006C690(u8 *playerState, s32 dropAmount) {
+    updateFallingPieceRow(playerState + 0x62, dropAmount);
+    if (M2C_FIELD(playerState, u8 *, 0x62) != 0) {
+        M2C_FIELD(playerState, s8 *, 1) = 0;
+        M2C_FIELD(playerState, s8 *, 2) = 1;
         return;
     }
-    M2C_FIELD(arg0, s8 *, 0) = 0;
-    M2C_FIELD(arg0, s8 *, 1) = 2;
-    M2C_FIELD(arg0, s8 *, 2) = 1;
+    M2C_FIELD(playerState, s8 *, 0) = 0;
+    M2C_FIELD(playerState, s8 *, 1) = 2;
+    M2C_FIELD(playerState, s8 *, 2) = 1;
 }

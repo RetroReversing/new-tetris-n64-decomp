@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,18 +17,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK func_8008D770;
+extern M2C_UNK emitTextureLoadCommands;
 extern M2C_UNK func_8008DD18;
 
-void func_8008E368(void *arg0, s32 arg1, s32 *arg2) {
+/** Sets up audio command list state for the selected load mode and source data. */
+void func_8008E368(void *audioState, s32 mode, s32 *commandData) {
   void *spC;
   void *sp8;
-  spC = arg0;
-  sp8 = arg0;
-  switch (arg1)
+  spC = audioState;
+  sp8 = audioState;
+  switch (mode)
   {
     case 5:
-      M2C_FIELD(spC, s32 **, 0x28) = arg2;
+      M2C_FIELD(spC, s32 **, 0x28) = commandData;
       M2C_FIELD(spC, s32 *, 0x44) = (s32) *M2C_FIELD(spC, s32 **, 0x28);
       M2C_FIELD(spC, s32 *, 0x38) = 0;
       switch (M2C_FIELD(M2C_FIELD(spC, s32 **, 0x28), u8 *, 8))
@@ -36,7 +37,7 @@ void func_8008E368(void *arg0, s32 arg1, s32 *arg2) {
         case 0:
         break;
         case 1:
-        M2C_FIELD(sp8, M2C_UNK **, 4) = &func_8008D770;
+        M2C_FIELD(sp8, M2C_UNK **, 4) = &emitTextureLoadCommands;
         if (M2C_FIELD(M2C_FIELD(spC, s32 **, 0x28), s32 **, 0xC) != NULL)
         {
           M2C_FIELD(spC, s32 *, 0x1C) = (s32) *M2C_FIELD(M2C_FIELD(spC, s32 **, 0x28), s32 **, 0xC);
@@ -73,4 +74,3 @@ void func_8008E368(void *arg0, s32 arg1, s32 *arg2) {
       break;
   }
 }
-

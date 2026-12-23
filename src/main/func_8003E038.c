@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-s32 func_8004191C(u8, u8);
-s32 func_8004199C(s8, u8 *, s8, u8);
+s32 hasNoBlockedCellsInColumn(u8, u8);
+s32 findAiPlacementForPiece(s8, u8 *, s8, u8);
 extern u8 *D_800E1F20;
 typedef struct 
 {
@@ -13,6 +13,10 @@ typedef struct
     } r[400];
   } r[1];
 } func_8003E038_view1;
+/**
+ * Scans board columns, rows, and piece orientations to collect valid AI placement candidates. It stops
+ * when the per-player candidate buffer reaches its capacity.
+ */
 void func_8003E038(u8 arg0, u8 arg1)
 {
   register u8 var_s0;
@@ -26,7 +30,7 @@ void func_8003E038(u8 arg0, u8 arg1)
       u8 sp2F;
       u8 sp30;
       sp2F = 0x13;
-      if (func_8004199C(var_s0, &sp2F, var_s1, arg1) != 0)
+      if (findAiPlacementForPiece(var_s0, &sp2F, var_s1, arg1) != 0)
       {
         do
         {
@@ -40,13 +44,13 @@ void func_8003E038(u8 arg0, u8 arg1)
           p[4] = var_s1;
           p += 2;
           D_800E1F20[arg0]++;
-          if ((sp2F == 0) || (func_8004191C(var_s0, sp2F) != 0))
+          if ((sp2F == 0) || (hasNoBlockedCellsInColumn(var_s0, sp2F) != 0))
           {
             break;
           }
           sp2F--;
         }
-        while (func_8004199C(var_s0, &sp2F, var_s1, arg1) != 0);
+        while (findAiPlacementForPiece(var_s0, &sp2F, var_s1, arg1) != 0);
       }
     }
 

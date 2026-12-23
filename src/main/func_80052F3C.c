@@ -18,14 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80052DAC(void *);                      /* extern */
+M2C_UNK updateBoardRowPieceEffects(void *);                      /* extern */
 
-void func_80052F3C(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) - arg1);
-    if (M2C_FIELD(arg0, s32 *, 8) <= 0) {
+/**
+ * Subtracts elapsed ticks from the finish effect timer and advances the effect at three-tick
+ * intervals.
+ */
+void func_80052F3C(void *finishEffectState, s32 elapsedTicks) {
+    M2C_FIELD(finishEffectState, s32 *, 8) = (s32) (M2C_FIELD(finishEffectState, s32 *, 8) - elapsedTicks);
+    if (M2C_FIELD(finishEffectState, s32 *, 8) <= 0) {
         do {
-            M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) + 3);
-            func_80052DAC(arg0);
-        } while (M2C_FIELD(arg0, s32 *, 8) <= 0);
+            M2C_FIELD(finishEffectState, s32 *, 8) = (s32) (M2C_FIELD(finishEffectState, s32 *, 8) + 3);
+            updateBoardRowPieceEffects(finishEffectState);
+        } while (M2C_FIELD(finishEffectState, s32 *, 8) <= 0);
     }
 }

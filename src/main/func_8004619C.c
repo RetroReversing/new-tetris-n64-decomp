@@ -1,22 +1,26 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-s32 func_8004619C(s8 arg0) {
-    register s32 var_a1;
+/**
+ * Checks whether a character code is one of the seven symbols accepted for a Hall of Fame initial.
+ * Returns 1 for an accepted code and 0 otherwise.
+ */
+s32 func_8004619C(s8 characterCode) {
+    register s32 isAllowedCharacter;
 
-    var_a1 = arg0 == 6;
-    if (var_a1 != 0) goto end;
-    var_a1 = arg0 == 0xD;
-    if (var_a1 != 0) goto end;
-    var_a1 = arg0 == 0x14;
-    if (var_a1 != 0) goto end;
-    var_a1 = arg0 == 0x1B;
-    if (var_a1 != 0) goto end;
-    var_a1 = arg0 == 0x22;
-    if (var_a1 != 0) goto end;
-    var_a1 = arg0 == 0x29;
-    if (var_a1 != 0) goto end;
-    var_a1 = arg0 == 0x30;
+    isAllowedCharacter = characterCode == 6;
+    if (isAllowedCharacter != 0) goto end;
+    isAllowedCharacter = characterCode == 0xD;
+    if (isAllowedCharacter != 0) goto end;
+    isAllowedCharacter = characterCode == 0x14;
+    if (isAllowedCharacter != 0) goto end;
+    isAllowedCharacter = characterCode == 0x1B;
+    if (isAllowedCharacter != 0) goto end;
+    isAllowedCharacter = characterCode == 0x22;
+    if (isAllowedCharacter != 0) goto end;
+    isAllowedCharacter = characterCode == 0x29;
+    if (isAllowedCharacter != 0) goto end;
+    isAllowedCharacter = characterCode == 0x30;
 end:
-    return var_a1 & 0xFF;
+    return isAllowedCharacter & 0xFF;
 }
 

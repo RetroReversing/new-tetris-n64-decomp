@@ -1,8 +1,12 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-u32 func_8006089C(u32);
+u32 generateNextPieceSeed(u32);
 void func_800711E0(u8 *);
 
+/**
+ * Consumes buffered link-cable input records until the read and write indices match. It replenishes
+ * the queue when it becomes empty and advances the circular read index after each record.
+ */
 void func_80071238(u8 *arg0) {
     register u8 temp_t5;
     register u8 *var_s1;
@@ -12,7 +16,7 @@ void func_80071238(u8 *arg0) {
 
     if (*(u32 *)(arg0 + 4) != *(s32 *)arg0) {
         do {
-            *(u32 *)(arg0 + 0xB8) = func_8006089C(*(u32 *)(arg0 + 0xB8));
+            *(u32 *)(arg0 + 0xB8) = generateNextPieceSeed(*(u32 *)(arg0 + 0xB8));
             temp_hi = *(u32 *)(arg0 + 0xB8) % *(u16 *)(arg0 + 0x74);
             var_s2 = temp_hi;
             temp_s4 = *(arg0 + temp_hi + 0x76);

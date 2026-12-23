@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80043C7C(void *);                      /* extern */
+M2C_UNK initializeHallOfFameScreen(void *);                      /* extern */
 
 void func_80044424(void *arg0) {
-    func_80043C7C(arg0);
+    initializeHallOfFameScreen(arg0);
     M2C_FIELD(arg0, s16 *, 2) = 0;
     M2C_FIELD(arg0, s8 *, 0) = 4;
 }

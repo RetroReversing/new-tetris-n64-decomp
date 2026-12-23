@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-extern void *D_8011FBD0;
-extern char D_800DD5D4[];
-extern char D_800DD5E4[];
+extern void *boardColumnCellPointers;
+extern char invalidLineEffectTypeMessage[];
+extern char lineEffectInitSourceMessage[];
 
 typedef struct LineEffect {
     u8 unk0;
@@ -15,33 +15,37 @@ void func_80069684(void *);
 void func_8006969C(void *, s32);
 void func_800696B8(void *, s32);
 void func_800696D8(void *, s32);
-void func_80083560(char *, char *);
+void reportGameError(char *, char *);
 
-void func_800696F4(LineEffect *arg0, s32 arg1, u8 arg2) {
-    register s32 i;
-    register s32 *src;
+/**
+ * Copies the selected board row into a line-effect record, then runs the initializer for its effect
+ * type. Invalid types report the LineEffect_Init error.
+ */
+void func_800696F4(LineEffect *lineEffect, s32 rowIndex, u8 effectType) {
+    register s32 wordIndex;
+    register s32 *rowData;
 
-    arg0->type = arg2;
-    src = (s32 *)((u8 *)D_8011FBD0 + arg1 * 0xA * 4 + 4);
-    for (i = 0; i < 0xA; i++) {
-        arg0->data[i] = *src++;
+    lineEffect->type = effectType;
+    rowData = (s32 *)((u8 *)boardColumnCellPointers + rowIndex * 0xA * 4 + 4);
+    for (wordIndex = 0; wordIndex < 0xA; wordIndex++) {
+        lineEffect->data[wordIndex] = *rowData++;
     }
-    switch (arg2) {
+    switch (effectType) {
     case 0:
-        func_80069684(arg0);
+        func_80069684(lineEffect);
         return;
     case 1:
-        func_8006969C(arg0, arg1);
+        func_8006969C(lineEffect, rowIndex);
         return;
     case 4:
-        func_800696B8(arg0, arg1);
+        func_800696B8(lineEffect, rowIndex);
         return;
     case 2:
     case 3:
-        func_800696D8(arg0, arg1);
+        func_800696D8(lineEffect, rowIndex);
         return;
     default:
-        func_80083560(D_800DD5D4, D_800DD5E4);
+        reportGameError(invalidLineEffectTypeMessage, lineEffectInitSourceMessage);
         return;
     }
 }

@@ -18,21 +18,25 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006D728(void *);                      /* extern */
-s32 func_8008A5C8(s32 *, s32 *, s32);   /* extern */
-s32 func_800A35EC(s32, s32);                /* extern */
-extern s32 D_800D3A90;
-extern s32 D_801235B0;
+s32 updateBoardNeighborAudioMorph(void *);                      /* extern */
+s32 playPieceMoveSound(s32 *, s32 *, s32);   /* extern */
+s32 chooseRandomPieceVariant(s32, s32);                /* extern */
+extern s32 pieceMoveAudioParameters;
+extern s32 pieceAudioState;
 
-void func_8006D910(void *arg0) {
-    register void *var_s0;
+/**
+ * Plays the board piece movement sound and refreshes audio morph data for each piece in its circular
+ * neighbor list, unless the piece has special type 7.
+ */
+void func_8006D910(void *boardPiece) {
+    register void *currentPiece;
 
-    if ((*(u8 *)((s8 *)arg0 + 1)) != 7) {
-        func_8008A5C8(&D_801235B0, &D_800D3A90, func_800A35EC(5, 7));
-        var_s0 = arg0;
+    if ((*(u8 *)((s8 *)boardPiece + 1)) != 7) {
+        playPieceMoveSound(&pieceAudioState, &pieceMoveAudioParameters, chooseRandomPieceVariant(5, 7));
+        currentPiece = boardPiece;
         do {
-            func_8006D728(var_s0);
-            var_s0 = (*(s32 **)((s8 *)var_s0 + 4));
-        } while (var_s0 != arg0);
+            updateBoardNeighborAudioMorph(currentPiece);
+            currentPiece = (*(s32 **)((s8 *)currentPiece + 4));
+        } while (currentPiece != boardPiece);
     }
 }

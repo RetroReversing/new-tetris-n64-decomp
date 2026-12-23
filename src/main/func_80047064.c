@@ -1,42 +1,46 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 s32 func_80057460();
-s32 func_8005BBFC();
-s32 func_8005BE40();
-s32 func_800A0228();
-extern u8 *D_800CFB5C;
+s32 beginDisplayListBatch();
+s32 finishDisplayListBatch();
+s32 updatePlayerSceneRendering();
+extern u8 *gWonderViewerState;
 extern s32 D_800CFD50;
-extern s32 D_800E1F80;
-extern s32 D_800E1F84;
-extern u16 D_800E20B0;
-extern u8 *D_800E20C0;
-extern char D_801290D0[];
-extern s32 D_801291DC;
+extern s32 gWonderViewerImageMode3;
+extern s32 gWonderViewerImageMode4;
+extern u16 gEndScrollerPlayerIndex;
+extern u8 *gDisplayListHead;
+extern char gWonderViewerMenuText[];
+extern s32 gWonderViewerRenderBuffer;
 extern char D_8038AD00[];
+/**
+ * Draws the end scroller overlay when its scene data is available. It updates scene rendering, emits
+ * display list commands for the overlay texture and image, then closes the display list batch.
+ */
 void func_80047064(void)
 {
-  register u8 *temp_s0 = D_800CFB5C;
-  void *sp40;
-  void *sp3C;
-  void *sp38;
-  if (temp_s0 != NULL)
+  register u8 *scrollerData = gWonderViewerState;
+  void *pipeSyncCommand;
+  void *textureCommand;
+  void *imageCommand;
+  if (scrollerData != NULL)
   {
-    func_800A0228(D_801290D0);
-    func_8005BBFC(&D_800E20C0);
-    sp40 = D_800E20C0;
-    D_800E20C0 += 8;
-    *((s32 *) (((char *) sp40) + 0)) = 0xE7000000;
-    *((s32 *) (((char *) sp40) + 4)) = 0;
-    sp3C = D_800E20C0;
-    D_800E20C0 += 8;
-    *((s32 *) (((char *) sp3C) + 0)) = (s32) (((D_800CFD50 - 1) & 0xFFF) | 0xFF100000);
-    *((s32 *) (((char *) sp3C) + 4)) = (s32) (D_801291DC + 0x80000000);
-    func_80057460(&D_800E20C0, D_800E1F80, D_800E1F84, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
-    sp38 = D_800E20C0;
-    D_800E20C0 += 8;
-    *((s32 *) (((char *) sp38) + 0)) = (s32) (((D_800CFD50 - 1) & 0xFFF) | 0xFF100000);
-    *((s32 **) (((char *) sp38) + 4)) = (void *) ((D_800E20B0 * 0x3A980) + 0x80000000 + D_8038AD00);
-    func_8005BE40(&D_800E20C0);
+    updatePlayerSceneRendering(gWonderViewerMenuText);
+    beginDisplayListBatch(&gDisplayListHead);
+    pipeSyncCommand = gDisplayListHead;
+    gDisplayListHead += 8;
+    *((s32 *) (((char *) pipeSyncCommand) + 0)) = 0xE7000000;
+    *((s32 *) (((char *) pipeSyncCommand) + 4)) = 0;
+    textureCommand = gDisplayListHead;
+    gDisplayListHead += 8;
+    *((s32 *) (((char *) textureCommand) + 0)) = (s32) (((D_800CFD50 - 1) & 0xFFF) | 0xFF100000);
+    *((s32 *) (((char *) textureCommand) + 4)) = (s32) (gWonderViewerRenderBuffer + 0x80000000);
+    func_80057460(&gDisplayListHead, gWonderViewerImageMode3, gWonderViewerImageMode4, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
+    imageCommand = gDisplayListHead;
+    gDisplayListHead += 8;
+    *((s32 *) (((char *) imageCommand) + 0)) = (s32) (((D_800CFD50 - 1) & 0xFFF) | 0xFF100000);
+    *((s32 **) (((char *) imageCommand) + 4)) = (void *) ((gEndScrollerPlayerIndex * 0x3A980) + 0x80000000 + D_8038AD00);
+    finishDisplayListBatch(&gDisplayListHead);
   }
 }
 

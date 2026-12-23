@@ -1,28 +1,32 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-s32 func_8007240C(u8, s32);
-s32 func_80072494(u8);
-s32 func_800724C0(u8, s32);
-extern void *D_8011FC70;
+s32 updateLandfillPieceRenderState(u8, s32);
+s32 getLandfillPieceCount(u8);
+s32 updateLandfillPieceVisibility(u8, s32);
+extern void *playerLandfillRenderStates;
 
-void func_8007257C(u8 arg0) {
-    register s32 limit;
-    register s32 count;
-    register s32 i;
+/**
+ * Searches forward from the player's current landfill row for the next valid row, stopping at the
+ * render limit, then advances the player to it.
+ */
+void func_8007257C(u8 playerIndex) {
+    register s32 lastRow;
+    register s32 currentRow;
+    register s32 candidateRow;
 
-    limit = *(u8 *)((u8 *)D_8011FC70 + 4) - 1;
-    count = func_80072494(arg0);
-    if (count < limit) {
-        i = count;
+    lastRow = *(u8 *)((u8 *)playerLandfillRenderStates + 4) - 1;
+    currentRow = getLandfillPieceCount(playerIndex);
+    if (currentRow < lastRow) {
+        candidateRow = currentRow;
         while (1) {
-            i++;
-            if (func_800724C0(arg0, i) != 0)
+            candidateRow++;
+            if (updateLandfillPieceVisibility(playerIndex, candidateRow) != 0)
                 break;
-            if (limit < i)
+            if (lastRow < candidateRow)
                 break;
         }
-        if (limit >= i)
-            func_8007240C(arg0, i);
+        if (lastRow >= candidateRow)
+            updateLandfillPieceRenderState(playerIndex, candidateRow);
     }
 }
 

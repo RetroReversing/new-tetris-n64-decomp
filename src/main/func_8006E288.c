@@ -1,29 +1,33 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-void func_8006D674(void *);
-void func_8006E0E8(s8, s8, s8, s32);
-void func_8006E64C(s32, s32);
+void initializeFallingPieceState(void *);
+void swapBoardPieceCells(s8, s8, s8, s32);
+void clearBoardCellIfOccupied(s32, s32);
 
-void func_8006E288(void *arg0) {
-    register s8 temp_s0;
-    register s32 var_s1;
+/**
+ * Clears the eight neighboring board cells around a piece, then moves that piece down one row at a
+ * time until it reaches the bottom.
+ */
+void func_8006E288(void *piece) {
+    register s8 column;
+    register s32 row;
 
-    temp_s0 = *(s8 *)((s8 *)arg0 + 9);
-    var_s1 = *(s8 *)((s8 *)arg0 + 0xA);
-    func_8006D674(arg0);
-    func_8006E64C(temp_s0 - 1, var_s1 - 1);
-    func_8006E64C(temp_s0 - 1, var_s1);
-    func_8006E64C(temp_s0 - 1, var_s1 + 1);
-    func_8006E64C(temp_s0, var_s1 - 1);
-    func_8006E64C(temp_s0, var_s1 + 1);
-    func_8006E64C(temp_s0 + 1, var_s1 - 1);
-    func_8006E64C(temp_s0 + 1, var_s1);
-    func_8006E64C(temp_s0 + 1, var_s1 + 1);
-    if (var_s1 > 0) {
+    column = *(s8 *)((s8 *)piece + 9);
+    row = *(s8 *)((s8 *)piece + 0xA);
+    initializeFallingPieceState(piece);
+    clearBoardCellIfOccupied(column - 1, row - 1);
+    clearBoardCellIfOccupied(column - 1, row);
+    clearBoardCellIfOccupied(column - 1, row + 1);
+    clearBoardCellIfOccupied(column, row - 1);
+    clearBoardCellIfOccupied(column, row + 1);
+    clearBoardCellIfOccupied(column + 1, row - 1);
+    clearBoardCellIfOccupied(column + 1, row);
+    clearBoardCellIfOccupied(column + 1, row + 1);
+    if (row > 0) {
         do {
-            func_8006E0E8(temp_s0, var_s1, temp_s0, var_s1 - 1);
-            var_s1 -= 1;
-        } while (var_s1 > 0);
+            swapBoardPieceCells(column, row, column, row - 1);
+            row -= 1;
+        } while (row > 0);
     }
 }
 

@@ -1,33 +1,37 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-extern s32 *D_800E1F30;
+extern s32 *gBoardCells;
 
-void func_80040784(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3) {
-    register s32 var_t0;
-    register s32 var_t1;
+/**
+ * Scans the board for occupied cells and writes the minimum and maximum row and column bounds. The
+ * maximum row and minimum column outputs are optional.
+ */
+void func_80040784(u8 *minRow, u8 *maxRow, u8 *minColumn, u8 *maxColumn) {
+    register s32 row;
+    register s32 column;
 
-    *arg0 = 0xA;
-    if (arg1 != NULL) {
-        *arg1 = 0;
+    *minRow = 0xA;
+    if (maxRow != NULL) {
+        *maxRow = 0;
     }
-    if (arg2 != NULL) {
-        *arg2 = 0x14;
+    if (minColumn != NULL) {
+        *minColumn = 0x14;
     }
-    *arg3 = 0;
-    for (var_t0 = 0; var_t0 < 0xA; var_t0 = (var_t0 + 1) & 0xFF) {
-        for (var_t1 = 0; var_t1 < 0x14; var_t1 = (var_t1 + 1) & 0xFF) {
-            if (*(u8 *)((u8 *)D_800E1F30 + ((var_t0 + var_t1 * 0xA) * 3)) == 8) {
-                if (var_t0 < *arg0) {
-                    *arg0 = var_t0;
+    *maxColumn = 0;
+    for (row = 0; row < 0xA; row = (row + 1) & 0xFF) {
+        for (column = 0; column < 0x14; column = (column + 1) & 0xFF) {
+            if (*(u8 *)((u8 *)gBoardCells + ((row + column * 0xA) * 3)) == 8) {
+                if (row < *minRow) {
+                    *minRow = row;
                 }
-                if ((arg1 != NULL) && (*arg1 < var_t0)) {
-                    *arg1 = var_t0;
+                if ((maxRow != NULL) && (*maxRow < row)) {
+                    *maxRow = row;
                 }
-                if ((arg2 != NULL) && (var_t1 < *arg2)) {
-                    *arg2 = var_t1;
+                if ((minColumn != NULL) && (column < *minColumn)) {
+                    *minColumn = column;
                 }
-                if (*arg3 < var_t1) {
-                    *arg3 = var_t1;
+                if (*maxColumn < column) {
+                    *maxColumn = column;
                 }
             }
         }

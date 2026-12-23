@@ -18,17 +18,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80052AA0(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s16 *, 0x10) += (M2C_FIELD(arg0, s16 *, 0x12) * arg1);
-    if (M2C_FIELD(arg0, s16 *, 0x10) < 0x500) {
-        M2C_FIELD(arg0, s16 *, 0x10) = 0x500;
-        M2C_FIELD(arg0, s16 *, 0x12) = 0;
+/**
+ * Advances the game finish motion fields by the frame step and clamps two values to their allowed
+ * bounds, stopping their motion at each limit.
+ */
+void func_80052AA0(void *finishState, s32 frameStep) {
+    M2C_FIELD(finishState, s16 *, 0x10) += (M2C_FIELD(finishState, s16 *, 0x12) * frameStep);
+    if (M2C_FIELD(finishState, s16 *, 0x10) < 0x500) {
+        M2C_FIELD(finishState, s16 *, 0x10) = 0x500;
+        M2C_FIELD(finishState, s16 *, 0x12) = 0;
     }
-    M2C_FIELD(arg0, u16 *, 0xC) += (M2C_FIELD(arg0, s16 *, 0xE) * arg1);
-    M2C_FIELD(arg0, s16 *, 0x14) += (M2C_FIELD(arg0, s16 *, 0x16) * arg1);
-    if (M2C_FIELD(arg0, s16 *, 0x14) >= 0xFF0) {
-        M2C_FIELD(arg0, s16 *, 0x14) = 0xFF0;
-        M2C_FIELD(arg0, s16 *, 0x16) = 0;
+    M2C_FIELD(finishState, u16 *, 0xC) += (M2C_FIELD(finishState, s16 *, 0xE) * frameStep);
+    M2C_FIELD(finishState, s16 *, 0x14) += (M2C_FIELD(finishState, s16 *, 0x16) * frameStep);
+    if (M2C_FIELD(finishState, s16 *, 0x14) >= 0xFF0) {
+        M2C_FIELD(finishState, s16 *, 0x14) = 0xFF0;
+        M2C_FIELD(finishState, s16 *, 0x16) = 0;
     }
 }
 

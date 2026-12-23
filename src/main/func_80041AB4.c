@@ -1,16 +1,20 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-extern s32 *D_800E1F30;
+extern s32 *gBoardCells;
 
-s32 func_80041AB4(u8 arg0, u8 arg1) {
-    register u8 var_a2;
-    if (arg1 == 0x14)
+/**
+ * Checks four consecutive cells at a board row for the clear marker. Returns true when the cells are
+ * clear, or when the row is beyond the board.
+ */
+s32 func_80041AB4(u8 startColumn, u8 row) {
+    register u8 column;
+    if (row == 0x14)
         return 1;
-    var_a2 = arg0;
-    while (var_a2 < arg0 + 4) {
-        if (*(u8 *)((u8 *)D_800E1F30 + ((var_a2 + arg1 * 0xA) * 3)) == 7)
+    column = startColumn;
+    while (column < startColumn + 4) {
+        if (*(u8 *)((u8 *)gBoardCells + ((column + row * 0xA) * 3)) == 7)
             return 0;
-        var_a2 = (u8)(var_a2 + 1);
+        column = (u8)(column + 1);
     }
     return 1;
 }

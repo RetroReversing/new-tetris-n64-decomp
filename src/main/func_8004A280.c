@@ -18,34 +18,38 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80061198();                            /* extern */
-M2C_UNK func_8008780C(M2C_UNK *);                   /* extern */
-M2C_UNK func_80088C14(M2C_UNK *);                   /* extern */
+M2C_UNK initializeVideoModeTables();                            /* extern */
+M2C_UNK sendGameMessageAndWait(M2C_UNK *);                   /* extern */
+M2C_UNK sendGraphicsStopMessageAndWait(M2C_UNK *);                   /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, s16 **, M2C_UNK);     /* extern */
 extern s32 D_800CFE38;
 extern s32 D_800CFEEC;
 extern M2C_UNK D_8010BB08;
-extern M2C_UNK D_80120A70;
+extern M2C_UNK gWonderBackdropState;
 extern M2C_UNK D_80122010;
-extern M2C_UNK D_801235B0;
+extern M2C_UNK pieceAudioState;
 
+/**
+ * Handles one asset transfer message. It updates the transfer counters for completion messages, or
+ * rebuilds the video mode and graphics buffers when transfers stop.
+ */
 void func_8004A280(void) {
-    s16 *sp24;
+    s16 *messageType;
              
 
-    sp24 = NULL;
-    osRecvMesg(&D_8010BB08, &sp24, 1);
-    switch ((*sp24)) {
+    messageType = NULL;
+    osRecvMesg(&D_8010BB08, &messageType, 1);
+    switch ((*messageType)) {
         case 2:
             D_800CFEEC += 1;
             D_800CFE38 -= 1;
             break;
         case 4:
             D_800CFE38 += 0xF423F;
-            func_80061198();
-            func_80088C14(&D_801235B0);
-            func_8008780C(&D_80122010);
-            func_8008780C(&D_80120A70);
+            initializeVideoModeTables();
+            sendGraphicsStopMessageAndWait(&pieceAudioState);
+            sendGameMessageAndWait(&D_80122010);
+            sendGameMessageAndWait(&gWonderBackdropState);
             return;
     }
     return;

@@ -1,24 +1,28 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
-void func_8006F260(s32);
-void func_8006F300(s32);
-void func_8006F7F0(s32);
-void func_8006FC8C(u8, u8);
-M2C_UNK func_8006F994(void *, void *);
-extern u8 *D_800E20C0;
+void initializeSpriteQuadVertices(s32);
+void updateSpriteVertexColors(s32);
+void emitTextureRectangleCommands(s32);
+void setSpriteRenderMode(u8, u8);
+M2C_UNK emitTexturedQuadDisplayList(void *, void *);
+extern u8 *gDisplayListHead;
 extern M2C_UNK D_8011FC18;
 extern M2C_UNK (*D_8011FC4C)(s32);
 extern u8 D_8011FC52;
-extern u8 D_8011FC54;
+extern u8 gPreviousTextureTileIndex;
 
 typedef struct { unsigned char pad_0[1]; unsigned char field_1; unsigned char pad_2[2]; short field_4; short field_6; short field_8; short field_A; short field_C; short field_E; unsigned char pad_10[12]; unsigned char field_1C; unsigned char pad_1D[4]; unsigned char field_21; } __repair_record_arg0;
 
-void func_8006FE38(u8 *arg0, s16 *arg1) {
-    register u8 temp_s0;
-    register u8 var_s1;
+/**
+ * Updates sprite opacity and animation state, then appends color and texture commands to the display
+ * list.
+ */
+void func_8006FE38(u8 *sprite, s16 *displayMode) {
+    register u8 spriteOpacity;
+    register u8 combinedOpacity;
     register u8 pad_s2;
     register u8 pad_s3;
     register u8 pad_s4;
@@ -28,59 +32,59 @@ void func_8006FE38(u8 *arg0, s16 *arg1) {
     u8 *sp58, *sp54, *sp50;
     u8 *sp4C, *sp48, *sp44, *sp40, *sp3C;
 
-    temp_s0 = ((__repair_record_arg0*)arg0)->field_21;
-    if (((__repair_record_arg0*)arg0)->field_1C == 0xFF) {
-        var_s1 = D_8011FC52;
+    spriteOpacity = ((__repair_record_arg0*)sprite)->field_21;
+    if (((__repair_record_arg0*)sprite)->field_1C == 0xFF) {
+        combinedOpacity = D_8011FC52;
     } else if (D_8011FC52 == 0xFF) {
-        var_s1 = ((__repair_record_arg0*)arg0)->field_1C;
+        combinedOpacity = ((__repair_record_arg0*)sprite)->field_1C;
     } else {
-        var_s1 = (u32)(((__repair_record_arg0*)arg0)->field_1C * D_8011FC52) >> 8;
+        combinedOpacity = (u32)(((__repair_record_arg0*)sprite)->field_1C * D_8011FC52) >> 8;
     }
-    if (var_s1 != 0) {
-        D_8011FC4C((s32)arg1);
-        if ((((__repair_record_arg0*)arg0)->field_1 & 1) || (temp_s0 > 0)) {
-            if (temp_s0 < 0xFF) {
-                func_8006F260((s32) arg0);
+    if (combinedOpacity != 0) {
+        D_8011FC4C((s32)displayMode);
+        if ((((__repair_record_arg0*)sprite)->field_1 & 1) || (spriteOpacity > 0)) {
+            if (spriteOpacity < 0xFF) {
+                initializeSpriteQuadVertices((s32) sprite);
             }
-            if (temp_s0 > 0) {
-                func_8006F300((s32) arg0);
+            if (spriteOpacity > 0) {
+                updateSpriteVertexColors((s32) sprite);
             }
-            ((__repair_record_arg0*)arg0)->field_1 = (u8)(((__repair_record_arg0*)arg0)->field_1 & ~1);
+            ((__repair_record_arg0*)sprite)->field_1 = (u8)(((__repair_record_arg0*)sprite)->field_1 & ~1);
         }
-        if (temp_s0 == 0) {
-            func_8006F7F0((s32)(arg0 + 0xB0));
-        } else if (temp_s0 == 0xFF) {
-            func_8006F7F0((s32)(arg0 + 0xF0));
+        if (spriteOpacity == 0) {
+            emitTextureRectangleCommands((s32)(sprite + 0xB0));
+        } else if (spriteOpacity == 0xFF) {
+            emitTextureRectangleCommands((s32)(sprite + 0xF0));
         } else {
-            func_8006F994(arg0 + 0xB0, arg0 + 0xF0);
+            emitTexturedQuadDisplayList(sprite + 0xB0, sprite + 0xF0);
         }
-        if ((temp_s0 == 0) || (temp_s0 == 0xFF)) {
-            if (var_s1 == 0xFF) {
-                func_8006FC8C(1U, 0U);
+        if ((spriteOpacity == 0) || (spriteOpacity == 0xFF)) {
+            if (combinedOpacity == 0xFF) {
+                setSpriteRenderMode(1U, 0U);
             } else {
-                func_8006FC8C(1U, 1U);
+                setSpriteRenderMode(1U, 1U);
             }
-        } else if (var_s1 == 0xFF) {
-            func_8006FC8C(2U, 0U);
+        } else if (combinedOpacity == 0xFF) {
+            setSpriteRenderMode(2U, 0U);
         } else {
-            func_8006FC8C(2U, 1U);
+            setSpriteRenderMode(2U, 1U);
         }
 
-        dl = D_800E20C0;
+        dl = gDisplayListHead;
         sp68 = dl;
         *(s32 *)sp68 = 0xFA000000;
         dl += 8;
-        *(s32 *)(sp68 + 4) = (u32)((((s16)((__repair_record_arg0*)arg0)->field_4 >> 4) & 0xFF) << 24)
-              | (u32)((((s16)((__repair_record_arg0*)arg0)->field_6 >> 4) & 0xFF) << 16)
-              | (u32)((((s16)((__repair_record_arg0*)arg0)->field_8 >> 4) & 0xFF) << 8)
-              | ((u32)var_s1 & 0xFF);
+        *(s32 *)(sp68 + 4) = (u32)((((s16)((__repair_record_arg0*)sprite)->field_4 >> 4) & 0xFF) << 24)
+              | (u32)((((s16)((__repair_record_arg0*)sprite)->field_6 >> 4) & 0xFF) << 16)
+              | (u32)((((s16)((__repair_record_arg0*)sprite)->field_8 >> 4) & 0xFF) << 8)
+              | ((u32)combinedOpacity & 0xFF);
         sp64 = dl;
         *(s32 *)sp64 = 0xFB000000;
         dl += 8;
-        *(s32 *)(sp64 + 4) = (u32)((((s16)((__repair_record_arg0*)arg0)->field_A >> 4) & 0xFF) << 24)
-              | (u32)((((s16)((__repair_record_arg0*)arg0)->field_C >> 4) & 0xFF) << 16)
-              | (u32)((((s16)((__repair_record_arg0*)arg0)->field_E >> 4) & 0xFF) << 8)
-              | ((u32)temp_s0 & 0xFF);
+        *(s32 *)(sp64 + 4) = (u32)((((s16)((__repair_record_arg0*)sprite)->field_A >> 4) & 0xFF) << 24)
+              | (u32)((((s16)((__repair_record_arg0*)sprite)->field_C >> 4) & 0xFF) << 16)
+              | (u32)((((s16)((__repair_record_arg0*)sprite)->field_E >> 4) & 0xFF) << 8)
+              | ((u32)spriteOpacity & 0xFF);
         sp60 = dl;
         *(s32 *)sp60 = 0xE7000000;
         dl += 8;
@@ -95,7 +99,7 @@ void func_8006FE38(u8 *arg0, s16 *arg1) {
                   | (u32)((M2C_FIELD(st, s16 *, 0x24) & 0xFFF) << 12)
                   | (u32)(M2C_FIELD(st, s16 *, 0x26) & 0xFFF);
             dl += 8;
-            *(s32 *)(sp58 + 4) = (u32)((D_8011FC54 & 7) << 24) | (u32)((M2C_FIELD(st, s16 *, 6) & 0xFFF) << 12) | (u32)(M2C_FIELD(st, s16 *, 8) & 0xFFF);
+            *(s32 *)(sp58 + 4) = (u32)((gPreviousTextureTileIndex & 7) << 24) | (u32)((M2C_FIELD(st, s16 *, 6) & 0xFFF) << 12) | (u32)(M2C_FIELD(st, s16 *, 8) & 0xFFF);
             sp54 = dl;
             *(s32 *)sp54 = 0xE1000000;
             dl += 8;
@@ -128,7 +132,7 @@ void func_8006FE38(u8 *arg0, s16 *arg1) {
             *(s32 *)(sp3C + 4) = 0x20604;
             break;
         }
-        D_800E20C0 = dl;
+        gDisplayListHead = dl;
     }
 }
 

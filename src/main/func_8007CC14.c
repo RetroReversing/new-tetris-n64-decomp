@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 extern f64 D_800DDF60;
 extern f64 D_800DDF68;
@@ -8,58 +8,62 @@ extern f64 D_800DDF80;
 extern f64 D_800DDF88;
 extern f64 D_800DDF90;
 extern f64 D_800DDF98;
-extern s32 func_8007CAC4(void);
-extern f32 func_800B7B40(f32);
-extern f32 func_800B8340(f32);
+extern s32 updateWonderSceneMotion(void);
+extern f32 cosineApproximation(f32);
+extern f32 audioLevelToLinear(f32);
 typedef struct { f32 m0, m4, m8, mC, m10, m14, m18; } Rec_8007CAC4;
 extern u8 D_8011FD10[];
 extern Rec_8007CAC4 D_8011FE10[];
+/**
+ * Fills a 16 by 16 texture from a radial value and scene parameters, then submits the generated
+ * texture for processing.
+ */
 void func_8007CC14(void)
 {
-  Rec_8007CAC4 *p;
-  s32 x;
-  s32 y;
-  s32 i;
-  f32 fx;
-  f32 fy;
-  f32 sum;
-  f32 d;
-  u8 *out;
+  Rec_8007CAC4 *textureParams;
+  s32 column;
+  s32 row;
+  s32 sampleIndex;
+  f32 normalizedX;
+  f32 normalizedY;
+  f32 sampleSum;
+  f32 radialValue;
+  u8 *texturePixel;
 
-  out = D_8011FD10;
-  for (y = 0; y < 16; y++)
+  texturePixel = D_8011FD10;
+  for (row = 0; row < 16; row++)
   {
-    fy = (f32) (y * 2 - 16) / 16.0f;
-    for (x = 0; x < 16; x++, out++)
+    normalizedY = (f32) (row * 2 - 16) / 16.0f;
+    for (column = 0; column < 16; column++, texturePixel++)
     {
-      fx = (f32) (x * 2 - 16) / 16.0f;
-      d = func_800B8340(fx * fx + fy * fy);
-      if (d > D_800DDF60)
+      normalizedX = (f32) (column * 2 - 16) / 16.0f;
+      radialValue = audioLevelToLinear(normalizedX * normalizedX + normalizedY * normalizedY);
+      if (radialValue > D_800DDF60)
       {
-        d = d - D_800DDF68;
-        d = d * D_800DDF70 + D_800DDF78;
-        d = d * D_800DDF80;
+        radialValue = radialValue - D_800DDF68;
+        radialValue = radialValue * D_800DDF70 + D_800DDF78;
+        radialValue = radialValue * D_800DDF80;
       }
       else
       {
-        d = d * D_800DDF88;
-        d = d + D_800DDF90;
+        radialValue = radialValue * D_800DDF88;
+        radialValue = radialValue + D_800DDF90;
       }
-      if (d < 0.0)
+      if (radialValue < 0.0)
       {
-        d = 0.0f;
+        radialValue = 0.0f;
       }
-      sum = 0.0f;
-      for (i = 0, p = D_8011FE10; i < 5; i++, p++)
+      sampleSum = 0.0f;
+      for (sampleIndex = 0, textureParams = D_8011FE10; sampleIndex < 5; sampleIndex++, textureParams++)
       {
-        sum += func_800B7B40(fx * p->mC + fy * p->m10 + p->m14);
+        sampleSum += cosineApproximation(normalizedX * textureParams->mC + normalizedY * textureParams->m10 + textureParams->m14);
       }
-      sum = sum / 5.0f;
-      sum = sum * 0.5;
-      sum = sum + 0.5;
-      *out = d * D_800DDF98;
+      sampleSum = sampleSum / 5.0f;
+      sampleSum = sampleSum * 0.5;
+      sampleSum = sampleSum + 0.5;
+      *texturePixel = radialValue * D_800DDF98;
     }
   }
-  func_8007CAC4();
+  updateWonderSceneMotion();
 }
 

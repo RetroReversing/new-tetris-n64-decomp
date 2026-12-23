@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800B3BFC();         /* extern */
+M2C_UNK debugPrint();         /* extern */
 extern M2C_UNK D_800DFA30;
 extern M2C_UNK D_800DFA8C;
 extern M2C_UNK D_800DFA90;
@@ -25,32 +25,35 @@ extern M2C_UNK D_800DFAAC;
 extern M2C_UNK D_800DFAC8;
 extern M2C_UNK D_800DFAE0;
 
-void func_8008C15C(void *arg0) {
-    func_800B3BFC(&D_800DFA30, M2C_FIELD(arg0, u16 *, 0xC));
-    if (M2C_FIELD(arg0, u16 *, 0xC) & 1) {
-        func_800B3BFC("16-BIT ");
+/**
+ * Prints an audio sample's bit depth, signedness, loop flags, and frame sizes for debugging.
+ */
+void func_8008C15C(void *sample) {
+    debugPrint(&D_800DFA30, M2C_FIELD(sample, u16 *, 0xC));
+    if (M2C_FIELD(sample, u16 *, 0xC) & 1) {
+        debugPrint("16-BIT ");
     } else {
-        func_800B3BFC("8-BIT ");
+        debugPrint("8-BIT ");
     }
-    if (M2C_FIELD(arg0, u16 *, 0xC) & 2) {
-        func_800B3BFC("SIGNED ");
+    if (M2C_FIELD(sample, u16 *, 0xC) & 2) {
+        debugPrint("SIGNED ");
     } else {
-        func_800B3BFC("UNSIGNED ");
+        debugPrint("UNSIGNED ");
     }
-    if (M2C_FIELD(arg0, u16 *, 0xC) & 4) {
-        func_800B3BFC("LOOP ");
+    if (M2C_FIELD(sample, u16 *, 0xC) & 4) {
+        debugPrint("LOOP ");
     } else {
-        func_800B3BFC("NO-LOOP ");
+        debugPrint("NO-LOOP ");
     }
-    if (M2C_FIELD(arg0, u16 *, 0xC) & 8) {
-        func_800B3BFC("BIDI-LOOP ");
+    if (M2C_FIELD(sample, u16 *, 0xC) & 8) {
+        debugPrint("BIDI-LOOP ");
     } else {
-        func_800B3BFC("NO_BIDI ");
+        debugPrint("NO_BIDI ");
     }
-    func_800B3BFC(&D_800DFA8C);
-    func_800B3BFC(&D_800DFA90, M2C_FIELD(arg0, s32 *, 4) * 2, M2C_FIELD(arg0, s32 *, 4));
-    func_800B3BFC(&D_800DFAAC, M2C_FIELD(arg0, s32 *, 8) * 2, M2C_FIELD(arg0, s32 *, 8));
-    func_800B3BFC(&D_800DFAC8, M2C_FIELD(arg0, s32 *, 0) * 2, M2C_FIELD(arg0, s32 *, 0));
-    func_800B3BFC(&D_800DFAE0, M2C_FIELD(arg0, u16 *, 0xE));
+    debugPrint(&D_800DFA8C);
+    debugPrint(&D_800DFA90, M2C_FIELD(sample, s32 *, 4) * 2, M2C_FIELD(sample, s32 *, 4));
+    debugPrint(&D_800DFAAC, M2C_FIELD(sample, s32 *, 8) * 2, M2C_FIELD(sample, s32 *, 8));
+    debugPrint(&D_800DFAC8, M2C_FIELD(sample, s32 *, 0) * 2, M2C_FIELD(sample, s32 *, 0));
+    debugPrint(&D_800DFAE0, M2C_FIELD(sample, u16 *, 0xE));
 }
 

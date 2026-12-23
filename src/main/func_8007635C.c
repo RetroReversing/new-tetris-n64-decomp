@@ -19,14 +19,14 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80075FA0(void *); /* matched callee */
-M2C_UNK func_800760F4(void *);                      /* extern */
-void *func_8007E03C(M2C_UNK);                       /* extern */
+M2C_UNK initializeGridMotionTargets(void *);                      /* extern */
+void *allocateScrollerAssetBuffer(M2C_UNK);                       /* extern */
 extern void *D_8011FCD0;
 extern void *D_8011FCD4;
 
 void func_8007635C(void) {
-    D_8011FCD0 = func_8007E03C(4);
+    D_8011FCD0 = allocateScrollerAssetBuffer(4);
     func_80075FA0(D_8011FCD0);
-    D_8011FCD4 = func_8007E03C(0x1804);
-    func_800760F4(D_8011FCD4);
+    D_8011FCD4 = allocateScrollerAssetBuffer(0x1804);
+    initializeGridMotionTargets(D_8011FCD4);
 }

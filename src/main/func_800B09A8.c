@@ -18,38 +18,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-typedef struct {
-    f32 m0;
-    f32 m4;
-    f32 m8;
-} Rec_func_800B09A8_arg1;
-typedef struct {
-    f32 m0;
-    f32 m4;
-    f32 m8;
-} Rec_func_800B09A8_arg0;
-typedef struct {
-    f32 m0;
-    f32 m4;
-    f32 m8;
-} Rec_func_800B09A8_arg2;
-typedef struct {
-    f32 m0;
-    f32 m4;
-    f32 m8;
-} Rec_func_800B09A8_arg3;
+typedef struct { f32 x; f32 y; f32 z; } Vec3;
 
-f32 func_800B09A8(void *arg0, void *arg1, void *arg2, void *arg3) {
-    f32 temp_fv0;
-    f32 temp_fv1;
+f32 func_800B09A8(void *input, void *axis, void *projected, void *residual) {
+    f32 axisX;
+    f32 projectionScale;
 
-    temp_fv0 = (((Rec_func_800B09A8_arg1 *) arg1)->m0);
-    temp_fv1 = ((((Rec_func_800B09A8_arg0 *) arg0)->m0) * ((((Rec_func_800B09A8_arg1 *) arg1)->m0))) + ((((Rec_func_800B09A8_arg0 *) arg0)->m4) * (((Rec_func_800B09A8_arg1 *) arg1)->m4)) + ((((Rec_func_800B09A8_arg0 *) arg0)->m8) * (((Rec_func_800B09A8_arg1 *) arg1)->m8));
-    (((Rec_func_800B09A8_arg2 *) arg2)->m0) = (f32) (temp_fv0 * temp_fv1);
-    (((Rec_func_800B09A8_arg2 *) arg2)->m4) = (f32) ((((Rec_func_800B09A8_arg1 *) arg1)->m4) * temp_fv1);
-    (((Rec_func_800B09A8_arg2 *) arg2)->m8) = (f32) ((((Rec_func_800B09A8_arg1 *) arg1)->m8) * temp_fv1);
-    (((Rec_func_800B09A8_arg3 *) arg3)->m0) = (f32) ((((Rec_func_800B09A8_arg0 *) arg0)->m0) - (((Rec_func_800B09A8_arg2 *) arg2)->m0));
-    (((Rec_func_800B09A8_arg3 *) arg3)->m4) = (f32) ((((Rec_func_800B09A8_arg0 *) arg0)->m4) - (((Rec_func_800B09A8_arg2 *) arg2)->m4));
-    (((Rec_func_800B09A8_arg3 *) arg3)->m8) = (f32) ((((Rec_func_800B09A8_arg0 *) arg0)->m8) - (((Rec_func_800B09A8_arg2 *) arg2)->m8));
-    return temp_fv1;
+    axisX = ((Vec3 *)axis)->x;
+    projectionScale = (((Vec3 *)input)->x * ((Vec3 *)axis)->x) + (((Vec3 *)input)->y * ((Vec3 *)axis)->y) + (((Vec3 *)input)->z * ((Vec3 *)axis)->z);
+    ((Vec3 *)projected)->x = axisX * projectionScale;
+    ((Vec3 *)projected)->y = ((Vec3 *)axis)->y * projectionScale;
+    ((Vec3 *)projected)->z = ((Vec3 *)axis)->z * projectionScale;
+    ((Vec3 *)residual)->x = ((Vec3 *)input)->x - ((Vec3 *)projected)->x;
+    ((Vec3 *)residual)->y = ((Vec3 *)input)->y - ((Vec3 *)projected)->y;
+    ((Vec3 *)residual)->z = ((Vec3 *)input)->z - ((Vec3 *)projected)->z;
+    return projectionScale;
 }

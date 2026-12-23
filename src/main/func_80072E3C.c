@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,36 +18,40 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_8006DD64(s32);
-s32 func_8006DDD0(s32);
-void func_80072BAC(void *);
+s32 hasUnfilledCellsInColumn(s32);
+void shiftBoardRowsAndRefillTop(void *);
 extern u8 *D_8011FC80;
 
+/**
+ * Advances the garbage row animation state. It handles special completion checks, shifts rows when the
+ * delay reaches zero, and updates progress and delay fields.
+ */
 void func_80072E3C(void) {
-    register u8 *temp_s0;
+    register u8 *animationState;
 
-    temp_s0 = D_8011FC80;
-    if (M2C_FIELD(temp_s0, u8 *, 3) != 0) {
-        if (func_8006DDD0(3) != 0) {
-            M2C_FIELD(temp_s0, s8 *, 2) = 2;
+    animationState = D_8011FC80;
+    if (M2C_FIELD(animationState, u8 *, 3) != 0) {
+        if (hasUnfilledCellsInColumn(3) != 0) {
+            M2C_FIELD(animationState, s8 *, 2) = 2;
             return;
         }
         goto block_5;
     }
     if (func_8006DD64(0) != 0) {
-        M2C_FIELD(temp_s0, s8 *, 4) = 1;
+        M2C_FIELD(animationState, s8 *, 4) = 1;
         return;
     }
 block_5:
-    if (M2C_FIELD(temp_s0, u8 *, 6) == 0) {
-        func_80072BAC(temp_s0 + 0x14);
-        M2C_FIELD(temp_s0, u8 *, 0x1C) = (u8) (M2C_FIELD(temp_s0, u8 *, 0x1C) - 1);
-        M2C_FIELD(temp_s0, u8 *, 5) = (u8) (M2C_FIELD(temp_s0, u8 *, 5) + 1);
-        M2C_FIELD(temp_s0, u8 *, 6) = 4U;
-        if ((M2C_FIELD(temp_s0, u8 *, 0x1C) == 0) || ((s32) M2C_FIELD(temp_s0, u8 *, 5) >= (s32) M2C_FIELD(temp_s0, u8 *, 0x10))) {
-            M2C_FIELD(temp_s0, s8 *, 2) = 2;
+    if (M2C_FIELD(animationState, u8 *, 6) == 0) {
+        shiftBoardRowsAndRefillTop(animationState + 0x14);
+        M2C_FIELD(animationState, u8 *, 0x1C) = (u8) (M2C_FIELD(animationState, u8 *, 0x1C) - 1);
+        M2C_FIELD(animationState, u8 *, 5) = (u8) (M2C_FIELD(animationState, u8 *, 5) + 1);
+        M2C_FIELD(animationState, u8 *, 6) = 4U;
+        if ((M2C_FIELD(animationState, u8 *, 0x1C) == 0) || ((s32) M2C_FIELD(animationState, u8 *, 5) >= (s32) M2C_FIELD(animationState, u8 *, 0x10))) {
+            M2C_FIELD(animationState, s8 *, 2) = 2;
         }
     } else {
-        M2C_FIELD(temp_s0, u8 *, 6) = (u8) (M2C_FIELD(temp_s0, u8 *, 6) - 1);
+        M2C_FIELD(animationState, u8 *, 6) = (u8) (M2C_FIELD(animationState, u8 *, 6) - 1);
     }
 }
 

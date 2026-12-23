@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-void func_80068B7C(s16 *);
-void func_80070A34(void);
+void buildMultisquareTrail(s16 *);
+void updateTrailGeometryState(void);
 void func_80070C40(u16);
 void func_80070C70(s16, s16);
 void func_80070CB8(s16, s16);
@@ -9,6 +9,10 @@ extern u8 *D_8011EF10;
 extern u8 D_8011EF21;
 extern u8 *D_8011F260;
 
+/**
+ * Sets up the Wonder player trail geometry and updates the player's horizontal position from the
+ * active player index.
+ */
 void func_800603F8(s32 arg0) {
     u16 unused;
     u16 sp3C;
@@ -20,7 +24,7 @@ void func_800603F8(s32 arg0) {
     func_80070C40(0x800);
     func_80070C70(0x500, 0xA00);
     func_80070CB8(*(s16 *)(D_8011F260 + 0xB0), *(s16 *)(D_8011F260 + 0xB2));
-    func_80070A34();
+    updateTrailGeometryState();
     sp28[0] = 0x100;
     sp28[1] = -0x500;
     sp28[2] = 0x480;
@@ -33,7 +37,7 @@ void func_800603F8(s32 arg0) {
     sp39 = 0xFF;
     sp3A = 0x80;
     sp3C = 0xD8;
-    func_80068B7C(sp28);
+    buildMultisquareTrail(sp28);
     switch (D_8011EF21) {
     case 0:
         *(s16 *)(D_8011EF10 + 0x14) = 0x27;

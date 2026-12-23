@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,50 +17,55 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80071B08(void *);
+M2C_UNK initializePauseMenuSelection(void *);
 M2C_UNK func_80071B2C(void *);
-M2C_UNK func_8008A5C8(M2C_UNK *, M2C_UNK *, M2C_UNK);
-extern M2C_UNK D_800D3988;
+M2C_UNK playPieceMoveSound(M2C_UNK *, M2C_UNK *, M2C_UNK);
+extern M2C_UNK wonderPauseMenuSoundBank;
 extern M2C_UNK D_8011EF54;
-extern M2C_UNK D_801235B0;
+extern M2C_UNK pieceAudioState;
 
-void func_80071E58(void *arg0) {
-    register s32 temp_s0;
+/**
+ * Reads the actor's transition flags and advances its current state through the corresponding linked
+ * states. Selected transitions also notify the game state system, and the terminal flag invokes the
+ * current state's callback.
+ */
+void func_80071E58(void *actor) {
+    register s32 transitionFlags;
 
-    temp_s0 = M2C_FIELD(&D_8011EF54, M2C_UNK *, M2C_FIELD(arg0, u8 *, 0x89) * 0xB8);
-    if (temp_s0 & 0x800) {
-        if (M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x84), s32 *, 0x24) != 0) {
-            func_80071B2C(M2C_FIELD(arg0, M2C_UNK **, 0x84));
-            M2C_FIELD(arg0, M2C_UNK **, 0x84) = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x84), M2C_UNK **, 0x24);
-            func_80071B08(M2C_FIELD(arg0, M2C_UNK **, 0x84));
-            func_8008A5C8(&D_801235B0, &D_800D3988, 1);
+    transitionFlags = M2C_FIELD(&D_8011EF54, M2C_UNK *, M2C_FIELD(actor, u8 *, 0x89) * 0xB8);
+    if (transitionFlags & 0x800) {
+        if (M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x84), s32 *, 0x24) != 0) {
+            func_80071B2C(M2C_FIELD(actor, M2C_UNK **, 0x84));
+            M2C_FIELD(actor, M2C_UNK **, 0x84) = M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x84), M2C_UNK **, 0x24);
+            initializePauseMenuSelection(M2C_FIELD(actor, M2C_UNK **, 0x84));
+            playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 1);
         }
     }
-    if (temp_s0 & 0x400) {
-        if (M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x84), s32 *, 0x28) != 0) {
-            func_80071B2C(M2C_FIELD(arg0, M2C_UNK **, 0x84));
-            M2C_FIELD(arg0, M2C_UNK **, 0x84) = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x84), M2C_UNK **, 0x28);
-            func_80071B08(M2C_FIELD(arg0, M2C_UNK **, 0x84));
-            func_8008A5C8(&D_801235B0, &D_800D3988, 1);
+    if (transitionFlags & 0x400) {
+        if (M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x84), s32 *, 0x28) != 0) {
+            func_80071B2C(M2C_FIELD(actor, M2C_UNK **, 0x84));
+            M2C_FIELD(actor, M2C_UNK **, 0x84) = M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x84), M2C_UNK **, 0x28);
+            initializePauseMenuSelection(M2C_FIELD(actor, M2C_UNK **, 0x84));
+            playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 1);
         }
     }
-    if (temp_s0 & 0x100) {
-        if (M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x84), s32 *, 0x30) != 0) {
-            func_80071B2C(M2C_FIELD(arg0, M2C_UNK **, 0x84));
-            M2C_FIELD(arg0, M2C_UNK **, 0x84) = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x84), M2C_UNK **, 0x30);
-            func_80071B08(M2C_FIELD(arg0, M2C_UNK **, 0x84));
+    if (transitionFlags & 0x100) {
+        if (M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x84), s32 *, 0x30) != 0) {
+            func_80071B2C(M2C_FIELD(actor, M2C_UNK **, 0x84));
+            M2C_FIELD(actor, M2C_UNK **, 0x84) = M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x84), M2C_UNK **, 0x30);
+            initializePauseMenuSelection(M2C_FIELD(actor, M2C_UNK **, 0x84));
         }
     }
-    if (temp_s0 & 0x200) {
-        if (M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x84), s32 *, 0x2C) != 0) {
-            func_80071B2C(M2C_FIELD(arg0, M2C_UNK **, 0x84));
-            M2C_FIELD(arg0, M2C_UNK **, 0x84) = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x84), M2C_UNK **, 0x2C);
-            func_80071B08(M2C_FIELD(arg0, M2C_UNK **, 0x84));
+    if (transitionFlags & 0x200) {
+        if (M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x84), s32 *, 0x2C) != 0) {
+            func_80071B2C(M2C_FIELD(actor, M2C_UNK **, 0x84));
+            M2C_FIELD(actor, M2C_UNK **, 0x84) = M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x84), M2C_UNK **, 0x2C);
+            initializePauseMenuSelection(M2C_FIELD(actor, M2C_UNK **, 0x84));
         }
     }
-    if ((temp_s0 & 0x8000) && (M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x84), s32 *, 0x20) != 0)) {
-        func_8008A5C8(&D_801235B0, &D_800D3988, 4);
-        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x84), M2C_UNK (**)(void *), 0x20)(arg0);
+    if ((transitionFlags & 0x8000) && (M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x84), s32 *, 0x20) != 0)) {
+        playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 4);
+        M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x84), M2C_UNK (**)(void *), 0x20)(actor);
     }
 }
 

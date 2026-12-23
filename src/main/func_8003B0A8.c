@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 s32 osSendMesg(void *, void *, s32);
-extern s32 D_800E1F10;
+extern s32 eepromBufferSize;
 
 typedef struct S_arg0 {
     u8 pad_0[0x2560];
@@ -16,26 +16,30 @@ typedef struct S_arg0 {
     s32 f_25BC;
 } S_arg0;
 
-void func_8003B0A8(S_arg0 *arg0, u8 *arg1) {
-    s32 sp1C;
-    s32 j;
+/**
+ * Marks eight byte EEPROM blocks that differ from the new image, updates the cached image, and queues
+ * an EEPROM write when writing is enabled.
+ */
+void func_8003B0A8(S_arg0 *eepromManager, u8 *newContents) {
+    s32 blockIndex;
+    s32 byteIndex;
 
-    for (sp1C = 0; sp1C < D_800E1F10 / 8; sp1C++) {
-        for (j = 0; j < 8; j++) {
-            if (arg1[sp1C * 8 + j] != arg0->f_25B0[sp1C * 8 + j]) {
-                arg0->f_25B4[sp1C] = 1;
+    for (blockIndex = 0; blockIndex < eepromBufferSize / 8; blockIndex++) {
+        for (byteIndex = 0; byteIndex < 8; byteIndex++) {
+            if (newContents[blockIndex * 8 + byteIndex] != eepromManager->f_25B0[blockIndex * 8 + byteIndex]) {
+                eepromManager->f_25B4[blockIndex] = 1;
                 break;
             }
         }
     }
-    for (sp1C = 0; sp1C < D_800E1F10; sp1C++) {
-        arg0->f_25B0[sp1C] = arg1[sp1C];
+    for (blockIndex = 0; blockIndex < eepromBufferSize; blockIndex++) {
+        eepromManager->f_25B0[blockIndex] = newContents[blockIndex];
     }
-    if (arg0->f_25AE & 0x10) {
-        arg0->f_25BC = (s32)arg1;
-        arg0->f_2560 = 1;
-        arg0->f_25B9 = 1;
-        osSendMesg((u8 *)arg0 + 0x1C8, (u8 *)arg0 + 0x2560, 0);
+    if (eepromManager->f_25AE & 0x10) {
+        eepromManager->f_25BC = (s32)newContents;
+        eepromManager->f_2560 = 1;
+        eepromManager->f_25B9 = 1;
+        osSendMesg((u8 *)eepromManager + 0x1C8, (u8 *)eepromManager + 0x2560, 0);
     }
 }
 

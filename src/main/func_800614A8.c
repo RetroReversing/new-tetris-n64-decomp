@@ -19,18 +19,22 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_800B6A90(s32);                             /* extern */
-extern s32 D_80000300;
+extern s32 gVideoModeSelection;
 extern M2C_UNK D_8000031C;
 extern M2C_UNK D_800D9570;
 extern M2C_UNK D_8011FA80;
 extern s32 D_8011FA88;
 extern s32 D_8011FAA0;
 
+/**
+ * Copies the selected mode's eight video settings from the active mode record into its runtime
+ * configuration. Restores the previous mode table mapping after the copy.
+ */
 void func_800614A8(void) {
-    s32 sp1C;
+    s32 previousModeTable;
 
-    sp1C = func_800B6A90(0x80401);
-    if (D_80000300 == 0) {
+    previousModeTable = func_800B6A90(0x80401);
+    if (gVideoModeSelection == 0) {
         D_8011FA88 = M2C_FIELD(&D_8000031C, s32 *, 0);
         D_8011FAA0 = M2C_FIELD(&D_8000031C, s32 *, 4);
         M2C_FIELD(&D_8011FA80, s32 *, 0x30) = (s32) M2C_FIELD(&D_8000031C, s32 *, 8);
@@ -40,7 +44,7 @@ void func_800614A8(void) {
         M2C_FIELD(&D_8011FA80, s32 *, 0x2C) = (s32) M2C_FIELD(&D_8000031C, s32 *, 0x18);
         M2C_FIELD(&D_8011FA80, s32 *, 0x40) = (s32) M2C_FIELD(&D_8000031C, s32 *, 0x1C);
     }
-    if (D_80000300 == 1) {
+    if (gVideoModeSelection == 1) {
         M2C_FIELD(&D_800D9570, s32 *, 0xA8) = (s32) M2C_FIELD(&D_8000031C, s32 *, 0);
         M2C_FIELD(&D_800D9570, s32 *, 0xC0) = (s32) M2C_FIELD(&D_8000031C, s32 *, 4);
         M2C_FIELD(&D_800D9570, s32 *, 0xD0) = (s32) M2C_FIELD(&D_8000031C, s32 *, 8);
@@ -50,7 +54,7 @@ void func_800614A8(void) {
         M2C_FIELD(&D_800D9570, s32 *, 0xCC) = (s32) M2C_FIELD(&D_8000031C, s32 *, 0x18);
         M2C_FIELD(&D_800D9570, s32 *, 0xE0) = (s32) M2C_FIELD(&D_8000031C, s32 *, 0x1C);
     }
-    if (D_80000300 == 2) {
+    if (gVideoModeSelection == 2) {
         M2C_FIELD(&D_800D9570, s32 *, 0x968) = (s32) M2C_FIELD(&D_8000031C, s32 *, 0);
         M2C_FIELD(&D_800D9570, s32 *, 0x980) = (s32) M2C_FIELD(&D_8000031C, s32 *, 4);
         M2C_FIELD(&D_800D9570, s32 *, 0x990) = (s32) M2C_FIELD(&D_8000031C, s32 *, 8);
@@ -60,5 +64,5 @@ void func_800614A8(void) {
         M2C_FIELD(&D_800D9570, s32 *, 0x98C) = (s32) M2C_FIELD(&D_8000031C, s32 *, 0x18);
         M2C_FIELD(&D_800D9570, s32 *, 0x9A0) = (s32) M2C_FIELD(&D_8000031C, s32 *, 0x1C);
     }
-    func_800B6A90(sp1C);
+    func_800B6A90(previousModeTable);
 }

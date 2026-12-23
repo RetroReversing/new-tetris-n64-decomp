@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct {
     u8 unk0;
@@ -40,85 +40,89 @@ typedef struct {
     VoiceEntry *unk0;
 } VoiceTable;
 
-u8 func_80089EDC(void *, s32);
-void func_800B3BFC(u8 *);
+u8 selectVoiceSampleVariant(void *, s32);
+void debugPrint(u8 *);
 extern s32 D_800D3910;
 extern u8 D_800DF908[];
 extern u8 D_800DF97C[];
 extern u8 D_80128AB0[];
-extern VoiceTable *D_80128AD4;
+extern VoiceTable *soundEffectsBankHandle;
 extern u8 D_80128DE0[];
 
-u8 *func_8008A088(VoicePool *arg0, VoiceTable *arg1, u8 arg2, u8 arg3) {
-    u8 sp37;
-    u8 sp36;
-    u8 sp35;
-    u8 sp34;
-    u8 sp33;
-    u8 sp28[8];
-    s32 sp24;
-    s32 sp20;
-    s32 sp1C;
+/**
+ * Finds or allocates channels for a voice, loads its sample data and playback settings, and returns
+ * the first channel. It reports invalid tables or exhausted channels and returns a fallback slot.
+ */
+u8 *func_8008A088(VoicePool *voicePool, VoiceTable *voiceTable, u8 voiceId, u8 volume) {
+    u8 channel;
+    u8 sampleStart;
+    u8 sampleCount;
+    u8 loopIndex;
+    u8 firstChannel;
+    u8 sampleIndices[8];
+    s32 sampleIndex;
+    s32 byteIndex;
+    s32 existingChannel;
 
-    if (D_80128AD4 != arg1) {
-        func_800B3BFC(D_800DF908);
+    if (soundEffectsBankHandle != voiceTable) {
+        debugPrint(D_800DF908);
         return D_80128AB0;
     }
-    sp1C = 0xFF;
-    for (sp24 = 0; sp24 < 8; sp24++) {
-        if (D_80128DE0[sp24] == arg2) {
-            arg0->unk110[sp24].unk14 = 1;
-            if (sp1C == 0xFF) {
-                sp1C = sp24;
+    existingChannel = 0xFF;
+    for (sampleIndex = 0; sampleIndex < 8; sampleIndex++) {
+        if (D_80128DE0[sampleIndex] == voiceId) {
+            voicePool->unk110[sampleIndex].unk14 = 1;
+            if (existingChannel == 0xFF) {
+                existingChannel = sampleIndex;
             }
         }
     }
-    if (sp1C != 0xFF) {
-        return (u8 *)arg0 + (sp1C * 0x24) + 0x110;
+    if (existingChannel != 0xFF) {
+        return (u8 *)voicePool + (existingChannel * 0x24) + 0x110;
     }
-    sp36 = arg1->unk0[arg2].unk2;
-    sp35 = arg1->unk0[arg2].unk1;
-    for (sp24 = 0; sp24 < sp35; sp24++) {
-        sp28[sp24] = arg1->unk0[arg2].unk3[sp24];
+    sampleStart = voiceTable->unk0[voiceId].unk2;
+    sampleCount = voiceTable->unk0[voiceId].unk1;
+    for (sampleIndex = 0; sampleIndex < sampleCount; sampleIndex++) {
+        sampleIndices[sampleIndex] = voiceTable->unk0[voiceId].unk3[sampleIndex];
     }
-    sp33 = 0xFF;
-    for (sp24 = 0; sp24 < sp35; sp24++) {
-        sp37 = func_80089EDC(arg0, sp36 - sp24);
-        if (sp37 == 0xFF) {
-            sp37 = func_80089EDC(arg0, 0xF0);
-            if (sp37 == 0xFF) {
-                func_800B3BFC(D_800DF97C);
+    firstChannel = 0xFF;
+    for (sampleIndex = 0; sampleIndex < sampleCount; sampleIndex++) {
+        channel = selectVoiceSampleVariant(voicePool, sampleStart - sampleIndex);
+        if (channel == 0xFF) {
+            channel = selectVoiceSampleVariant(voicePool, 0xF0);
+            if (channel == 0xFF) {
+                debugPrint(D_800DF97C);
                 return D_80128AB0;
             }
         }
-        arg0->unk110[sp37].unk0 = &arg0->unk110[sp33].unk4;
-        arg0->unk354[sp37][0] = 2;
-        arg0->unk354[sp37][1] = 2;
-        if (sp33 == 0xFF) {
-            sp33 = sp37;
+        voicePool->unk110[channel].unk0 = &voicePool->unk110[firstChannel].unk4;
+        voicePool->unk354[channel][0] = 2;
+        voicePool->unk354[channel][1] = 2;
+        if (firstChannel == 0xFF) {
+            firstChannel = channel;
         }
-        for (sp34 = 0; sp34 < 2; sp34++) {
-            arg0->unk20[sp37] = 0;
-            arg0->unk60[sp37] = 0;
+        for (loopIndex = 0; loopIndex < 2; loopIndex++) {
+            voicePool->unk20[channel] = 0;
+            voicePool->unk60[channel] = 0;
         }
-        if (arg3 != 0) {
-            arg0->unk110[sp37].unk0->unk1 = arg3;
-            arg0->unk110[sp37].unk0->unk2 = 1;
+        if (volume != 0) {
+            voicePool->unk110[channel].unk0->unk1 = volume;
+            voicePool->unk110[channel].unk0->unk2 = 1;
         } else {
-            arg0->unk110[sp37].unk0->unk1 = 0;
-            arg0->unk110[sp37].unk0->unk2 = 0;
+            voicePool->unk110[channel].unk0->unk1 = 0;
+            voicePool->unk110[channel].unk0->unk2 = 0;
         }
-        D_80128DE0[sp37] = arg2;
-        arg0->unk110[sp37].unk14 = 0;
-        arg0->unk110[sp37].unk4.unk4 = arg0->unk350[sp28[sp24]]->unk0;
-        arg0->unk110[sp37].unk4.unk8 = arg0->unk110[sp37].unk4.unk4 + arg0->unk350[sp28[sp24]]->unk4;
-        arg0->unk110[sp37].unk18 = arg0->unk350[sp28[sp24]]->unk4;
-        for (sp20 = 0; sp20 < 8; sp20++) {
-            arg0->unk110[sp37].unk1C[sp20] = arg0->unk350[sp28[sp24]]->unk10[sp20];
+        D_80128DE0[channel] = voiceId;
+        voicePool->unk110[channel].unk14 = 0;
+        voicePool->unk110[channel].unk4.unk4 = voicePool->unk350[sampleIndices[sampleIndex]]->unk0;
+        voicePool->unk110[channel].unk4.unk8 = voicePool->unk110[channel].unk4.unk4 + voicePool->unk350[sampleIndices[sampleIndex]]->unk4;
+        voicePool->unk110[channel].unk18 = voicePool->unk350[sampleIndices[sampleIndex]]->unk4;
+        for (byteIndex = 0; byteIndex < 8; byteIndex++) {
+            voicePool->unk110[channel].unk1C[byteIndex] = voicePool->unk350[sampleIndices[sampleIndex]]->unk10[byteIndex];
         }
-        arg0->unk20[sp37] = sp36 - sp24;
-        arg0->unk60[sp37] = D_800D3910 - sp24;
+        voicePool->unk20[channel] = sampleStart - sampleIndex;
+        voicePool->unk60[channel] = D_800D3910 - sampleIndex;
     }
-    return (u8 *) &arg0->unk110[sp33];
+    return (u8 *) &voicePool->unk110[firstChannel];
 }
 

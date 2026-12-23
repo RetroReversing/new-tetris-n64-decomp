@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 struct UnkStruct_8011FB70 {
     /* 0x00 */ u8 pad[1];                             /* inferred */
@@ -24,14 +24,14 @@ struct UnkStruct_8011FB90 {
     /* 0x3F5 */ char pad3F5[3];                     /* maybe part of unk3F4[4]? */
 }; 
 
-extern struct UnkStruct_8011FB70* D_8011FB70;
+extern struct UnkStruct_8011FB70* gCurrentFallingPiece;
 extern struct UnkStruct_8011FB90* D_8011FB90;
 void func_80069EC0(void) {
     register struct UnkStruct_8011FB90* var_a0 = D_8011FB90;
     register s8* var_a1;
     register s32 var_a2;
 
-    var_a1 = (s8*) &D_8011FB70->pad[0] + 0x15;
+    var_a1 = (s8*) &gCurrentFallingPiece->pad[0] + 0x15;
 
     for (var_a2 = 4; var_a2 > 0; var_a2--, var_a1 += 2) {
         D_8011FB90->unk3[var_a1[1]].unk0 = 1;

@@ -13,16 +13,20 @@ extern s32 D_801209A0;
 extern s32 D_801209A4;
 extern u16 D_801209A8;
 extern u16 D_801209AA;
-extern s32 func_8008457C;
+extern s32 runSecretCheatThread;
 
-void func_80084630(s32 arg0, s32 arg1, u16 arg2, u16 arg3) {
-    D_8012099C = arg0;
+/**
+ * Sets up the secret cheat screen's framebuffer dimensions and starts its worker thread. The worker
+ * waits for the thread signal and then draws the screen.
+ */
+void func_80084630(s32 errorHandler, s32 framebuffer, u16 frameWidth, u16 frameHeight) {
+    D_8012099C = errorHandler;
     osCreateMesgQueue(D_80120980, D_80120998, 1);
-    osCreateThread(D_801203D0, 2, &func_8008457C, 0, D_80120580 + 0x80, 0x32);
+    osCreateThread(D_801203D0, 2, &runSecretCheatThread, 0, D_80120580 + 0x80, 0x32);
     osStartThread(D_801203D0);
-    D_801209A0 = arg1;
-    D_801209A4 = (arg2 * arg3 * 2) + arg1;
-    D_801209A8 = arg2;
-    D_801209AA = arg3;
+    D_801209A0 = framebuffer;
+    D_801209A4 = (frameWidth * frameHeight * 2) + framebuffer;
+    D_801209A8 = frameWidth;
+    D_801209AA = frameHeight;
 }
 

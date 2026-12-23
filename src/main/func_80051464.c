@@ -1,50 +1,51 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-s32 func_80050E60(s32, s32);
+s32 isPlayerRecordEligible(s32, s32);
 s32 func_800510A4(u8 *);
-void func_80051164(u8 *, s32, s32);
-s32 func_800511EC(u8 *);
-void func_80051320(s32, u8);
-void func_800513BC(u8 *);
-void func_800B3BFC(s32 *);
+void updateFinishedPlayerRecord(u8 *, s32, s32);
+s32 isGameOverConditionMet(u8 *);
+void recordPlayerTopOutIfFinished(s32, u8);
+void resetInactivePlayerRecords(u8 *);
+void debugPrint(s32 *);
 extern char D_800DCAD8[];
-void func_80051464(u8 *volatile arg0)
+
+/** Updates active player records and enters game over when none remain. */
+void func_80051464(u8 *volatile gameState)
 {
-  register u32 var_s0;
-  register u32 temp_s1;
-  register u8 *temp_s2;
-  register s32 var_s3;
-  temp_s1 = *(arg0 + 5);
-  var_s0 = 0;
-  while (var_s0 < temp_s1)
+  register u32 playerIndex;
+  register u32 numberOfActivePlayers;
+  register u8 *playerRecord;
+  register s32 recordIndex;
+  numberOfActivePlayers = *(gameState + 5);
+  playerIndex = 0;
+  while (playerIndex < numberOfActivePlayers)
   {
-    temp_s2 = (u8 *) *((s32 **) ((char *) arg0 + (var_s0 << 2) + 0xE12C));
-    if (temp_s2[2] != 0)
-      func_80051320((s32) arg0, var_s0);
-    var_s0++;
+    playerRecord = (u8 *) *((s32 **) ((char *) gameState + (playerIndex << 2) + 0xE12C));
+    if (playerRecord[2] != 0)
+      recordPlayerTopOutIfFinished((s32) gameState, playerIndex);
+    playerIndex++;
   }
-  if (temp_s1 >= 2)
-    func_800513BC(arg0);
-  if (func_800511EC(arg0) != 0)
+  if (numberOfActivePlayers >= 2)
+    resetInactivePlayerRecords(gameState);
+  if (isGameOverConditionMet(gameState) != 0)
   {
-    var_s3 = 0;
-    while (var_s3 < (s32) *(arg0 + 5))
+    recordIndex = 0;
+    while (recordIndex < (s32) *(gameState + 5))
     {
-      if (((u8 *) *((s32 **) ((char *) arg0 + (var_s3 << 2) + 0xE12C)))[2] != 0)
+      if (((u8 *) *((s32 **) ((char *) gameState + (recordIndex << 2) + 0xE12C)))[2] != 0)
       {
-        if (func_80050E60((s32) arg0, var_s3) != 0)
-          func_80051164(arg0, var_s3, 0);
+        if (isPlayerRecordEligible((s32) gameState, recordIndex) != 0)
+          updateFinishedPlayerRecord(gameState, recordIndex, 0);
         else
-          func_80051164(arg0, var_s3, 1);
+          updateFinishedPlayerRecord(gameState, recordIndex, 1);
       }
-      var_s3++;
+      recordIndex++;
     }
   }
-  if (func_800510A4(arg0) == 0)
+  if (func_800510A4(gameState) == 0)
   {
-    func_800B3BFC(&D_800DCAD8);
-    *(s8 *) (arg0 + 0) = 1;
-    *(s8 *) (arg0 + 1) = 2;
+    debugPrint(&D_800DCAD8);
+    *(s8 *) (gameState + 0) = 1;
+    *(s8 *) (gameState + 1) = 2;
   }
 }
-

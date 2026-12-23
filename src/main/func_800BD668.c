@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 typedef union {
     struct {
@@ -27,37 +27,37 @@ typedef struct {
 
 s32 __osPfsRWInode(PakPfs *, PakInode *, u8, u8);
 
+/** Clears the inode cache map and records cross-bank inode references from each pak bank. */
 s32 func_800BD668(PakPfs *pfs, PakInodeCache *cache) {
-    s32 i;
-    s32 n;
-    s32 offset;
-    u8 bank;
-    PakInodeUnit tpage;
-    PakInode tmp_inode;
-    s32 ret;
+    s32 pageIndex;
+    s32 mapIndex;
+    s32 firstPage;
+    u8 bankIndex;
+    PakInodeUnit inodePage;
+    PakInode bankInode;
+    s32 result;
 
-    for (i = 0; i < 256; i++) {
-        cache->map[i] = 0;
+    for (pageIndex = 0; pageIndex < 256; pageIndex++) {
+        cache->map[pageIndex] = 0;
     }
     cache->bank = 255;
-    for (bank = 0; bank < pfs->banks; bank++) {
-        if (bank > 0) {
-            offset = 1;
+    for (bankIndex = 0; bankIndex < pfs->banks; bankIndex++) {
+        if (bankIndex > 0) {
+            firstPage = 1;
         } else {
-            offset = pfs->inode_start_page;
+            firstPage = pfs->inode_start_page;
         }
-        ret = __osPfsRWInode(pfs, &tmp_inode, 0, bank);
-        if (ret != 0 && ret != 3) {
-            return ret;
+        result = __osPfsRWInode(pfs, &bankInode, 0, bankIndex);
+        if (result != 0 && result != 3) {
+            return result;
         }
-        for (i = offset; i < 128; i++) {
-            tpage = tmp_inode.inode_page[i];
-            if (tpage.ipage >= pfs->inode_start_page && tpage.inode_t.bank != bank) {
-                n = tpage.inode_t.page / 4 + (tpage.inode_t.bank % 8) * 32;
-                cache->map[n] |= 1 << (bank % 8);
+        for (pageIndex = firstPage; pageIndex < 128; pageIndex++) {
+            inodePage = bankInode.inode_page[pageIndex];
+            if (inodePage.ipage >= pfs->inode_start_page && inodePage.inode_t.bank != bankIndex) {
+                mapIndex = inodePage.inode_t.page / 4 + (inodePage.inode_t.bank % 8) * 32;
+                cache->map[mapIndex] |= 1 << (bankIndex % 8);
             }
         }
     }
     return 0;
 }
-

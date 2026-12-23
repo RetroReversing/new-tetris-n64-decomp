@@ -18,17 +18,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004A34C();                            /* extern */
+M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK func_800773D0(s32 *);                       /* extern */
-M2C_UNK func_8007E328(s32);                         /* extern */
-M2C_UNK func_8009F338(void *);                      /* extern */
+M2C_UNK releaseHeapBlock(s32);                         /* extern */
+M2C_UNK releaseSceneAssetBlocks(void *);                      /* extern */
 extern s32 D_80128EB0;
 extern s32 D_80128F28;
 extern s32 D_80128FA0;
 
-void func_8009098C(void *arg0) {
+/**
+ * Waits for asset transfers to finish, releases any loaded asset buffers and the scene object's
+ * optional heap block, then finalizes the object.
+ */
+void func_8009098C(void *sceneObject) {
 
-    func_8004A34C();
+    waitForAssetTransfers();
     if (D_80128EB0 != 0) {
         func_800773D0(&D_80128EB0);
     }
@@ -38,9 +42,9 @@ void func_8009098C(void *arg0) {
     if (D_80128FA0 != 0) {
         func_800773D0(&D_80128FA0);
     }
-    if ((M2C_FIELD(arg0, s32 *, 0x10C)) != 0) {
-        func_8007E328((M2C_FIELD(arg0, s32 *, 0x10C)));
-        M2C_FIELD(arg0, s32 *, 0x10C) = 0;
+    if ((M2C_FIELD(sceneObject, s32 *, 0x10C)) != 0) {
+        releaseHeapBlock((M2C_FIELD(sceneObject, s32 *, 0x10C)));
+        M2C_FIELD(sceneObject, s32 *, 0x10C) = 0;
     }
-    func_8009F338(arg0);
+    releaseSceneAssetBlocks(sceneObject);
 }

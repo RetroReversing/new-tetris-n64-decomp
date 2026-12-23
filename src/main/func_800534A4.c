@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8007E328(s32);                         /* extern */
-extern s32 D_800CFF80;
-extern s32 D_800CFF84;
-extern s32 D_800CFF88;
+M2C_UNK releaseHeapBlock(s32);                         /* extern */
+extern s32 finishBannerTextureType0;
+extern s32 finishBannerTextureType1;
+extern s32 finishBannerTextureType2;
 
 void func_800534A4(void) {
-    func_8007E328(D_800CFF88);
-    D_800CFF88 = 0;
-    func_8007E328(D_800CFF80);
-    D_800CFF80 = 0;
-    func_8007E328(D_800CFF84);
-    D_800CFF84 = 0;
+    releaseHeapBlock(finishBannerTextureType2);
+    finishBannerTextureType2 = 0;
+    releaseHeapBlock(finishBannerTextureType0);
+    finishBannerTextureType0 = 0;
+    releaseHeapBlock(finishBannerTextureType1);
+    finishBannerTextureType1 = 0;
 }

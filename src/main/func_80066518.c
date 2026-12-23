@@ -1,33 +1,37 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct { s16 lo; s16 hi; } Pair;
 
 void func_8006D17C(void *, u8, u8);
-void func_80066048(s16 *, s32, s32, u8);
+void setPiecePairSpawnPosition(s16 *, s32, s32, u8);
 void func_80065FF0(s8 *);
-s32 func_8006089C(u32);
-void func_80065C74(u8 *, u8, Pair, Pair, u16, s16);
-void func_8006576C(u8 *, u8, Pair, Pair, u16, s16, s32);
+s32 generateNextPieceSeed(u32);
+void initializePieceAnimation(u8 *, u8, Pair, Pair, u16, s16);
+void initializePieceSwapAnimation(u8 *, u8, Pair, Pair, u16, s16, s32);
 void func_80066464(s8 *);
-extern char D_800D0110[];
-extern u8 D_8011EF20;
+extern char gPieceTypeDataPointers[];
+extern u8 numberOfActivePlayers;
 extern u8 D_8011EF21;
 
-void func_80066518(s8 *arg0, u32 *arg1, u8 arg2, u8 arg3, u8 arg4) {
-    register u8 index;
-    register void *ptr;
+/**
+ * Resets the game state and selects a starting piece pair from the updated random seed. It initializes
+ * the pair's animation and associated player state.
+ */
+void func_80066518(s8 *gameState, u32 *randomSeed, u8 playerId, u8 opponentId, u8 mode) {
+    register u8 pieceIndex;
+    register void *pieceDefinition;
 
-    func_8006D17C(arg0 + 0x1498, arg2, arg3);
-    *(u8 *)(arg0 + 0x1496) = 0x10;
-    func_80066048((s16 *)(arg0 + 0x1490), D_8011EF20, D_8011EF21, arg4);
-    *(s8 *)(arg0 + 0x1494) = 0;
-    func_80065FF0(arg0);
-    func_80065FF0(arg0 + 0xA48);
-    *arg1 = func_8006089C(*arg1);
-    index = *arg1 % 7;
-    ptr = *(void **)(D_800D0110 + (index * 4));
-    func_80065C74(arg0, index, *(Pair *)(arg0 + 0x1490), *(Pair *)((u8 *)ptr + 0xA), *(u8 *)((u8 *)ptr + 0x1E) << 0xE, 0xC0);
-    func_8006576C(arg0 + 0x538, index, *(Pair *)(arg0 + 0x1490), *(Pair *)((u8 *)ptr + 0xA), *(u8 *)((u8 *)ptr + 0x1E) << 0xE, 0xC0, *(u8 *)(arg0 + 0x1496));
-    func_80066464(arg0);
+    func_8006D17C(gameState + 0x1498, playerId, opponentId);
+    *(u8 *)(gameState + 0x1496) = 0x10;
+    setPiecePairSpawnPosition((s16 *)(gameState + 0x1490), numberOfActivePlayers, D_8011EF21, mode);
+    *(s8 *)(gameState + 0x1494) = 0;
+    func_80065FF0(gameState);
+    func_80065FF0(gameState + 0xA48);
+    *randomSeed = generateNextPieceSeed(*randomSeed);
+    pieceIndex = *randomSeed % 7;
+    pieceDefinition = *(void **)(gPieceTypeDataPointers + (pieceIndex * 4));
+    initializePieceAnimation(gameState, pieceIndex, *(Pair *)(gameState + 0x1490), *(Pair *)((u8 *)pieceDefinition + 0xA), *(u8 *)((u8 *)pieceDefinition + 0x1E) << 0xE, 0xC0);
+    initializePieceSwapAnimation(gameState + 0x538, pieceIndex, *(Pair *)(gameState + 0x1490), *(Pair *)((u8 *)pieceDefinition + 0xA), *(u8 *)((u8 *)pieceDefinition + 0x1E) << 0xE, 0xC0, *(u8 *)(gameState + 0x1496));
+    func_80066464(gameState);
 }
 

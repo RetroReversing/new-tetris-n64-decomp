@@ -20,31 +20,35 @@ extern f32 m2c_fbits;
 
 M2C_UNK guMtxF2L(s32, s32);                         /* extern */
 
-void func_800A5E80(void *arg0) {
-    s32 temp_s2;
-    s32 temp_v0_2;
-    s32 var_s1;
-    u8 temp_s3;
-    void *temp_v0;
-    u8 *var_s0;
-    int temp;
+/**
+ * Converts each renderable matrix from floating point to fixed point. The matrix slot selects the
+ * destination within the fixed matrix buffer.
+ */
+void func_800A5E80(void *renderContext) {
+    s32 matrixCount;
+    s32 floatingMatrix;
+    s32 matrixIndex;
+    u8 matrixSlot;
+    void *displayList;
+    u8 *matrixEntry;
+    int fixedMatrixOffset;
 
-    temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 8);
-    temp_s3 = M2C_FIELD(arg0, u8 *, 4);
-    var_s1 = 0;
-    temp_s2 = M2C_FIELD(temp_v0, s32 *, 0x10);
-    var_s0 = M2C_FIELD(temp_v0, M2C_UNK **, 0x28);
-    if (temp_s2 > 0) {
+    displayList = M2C_FIELD(renderContext, M2C_UNK **, 8);
+    matrixSlot = M2C_FIELD(renderContext, u8 *, 4);
+    matrixIndex = 0;
+    matrixCount = M2C_FIELD(displayList, s32 *, 0x10);
+    matrixEntry = M2C_FIELD(displayList, M2C_UNK **, 0x28);
+    if (matrixCount > 0) {
         __repair_rows: {
-            if (M2C_FIELD(var_s0, u16 *, 0) & 2) {
-                temp_v0_2 = M2C_FIELD(var_s0, s32 *, 0xC);
-                temp = temp_s3 << 6;
-                guMtxF2L(temp_v0_2 + 0x80, temp_v0_2 + temp);
+            if (M2C_FIELD(matrixEntry, u16 *, 0) & 2) {
+                floatingMatrix = M2C_FIELD(matrixEntry, s32 *, 0xC);
+                fixedMatrixOffset = matrixSlot << 6;
+                guMtxF2L(floatingMatrix + 0x80, floatingMatrix + fixedMatrixOffset);
             }
-            var_s1 += 1;
-            var_s0 += 0x40;
+            matrixIndex += 1;
+            matrixEntry += 0x40;
         }
-if (var_s1 != temp_s2) goto __repair_rows;
+if (matrixIndex != matrixCount) goto __repair_rows;
     }
 }
 

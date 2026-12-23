@@ -18,21 +18,25 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006715C(void *);                      /* extern */
-M2C_UNK func_80067254(void *);                      /* extern */
-M2C_UNK func_8006734C(void *, M2C_UNK);             /* extern */
+M2C_UNK movePieceLeftWithWallKick(void *);                      /* extern */
+M2C_UNK tryMovePieceDown(void *);                      /* extern */
+M2C_UNK checkPieceMoveAndTrigger(void *, M2C_UNK);             /* extern */
 
-void func_80067708(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 2) & 1) {
-        func_8006715C(arg0);
+/**
+ * Applies movement actions encoded in the piece's input bitfield. It handles left, down, and both
+ * rotation directions when their corresponding bits are set.
+ */
+void func_80067708(void *piece) {
+    if (M2C_FIELD(piece, u8 *, 2) & 1) {
+        movePieceLeftWithWallKick(piece);
     }
-    if (M2C_FIELD(arg0, u8 *, 2) & 2) {
-        func_80067254(arg0);
+    if (M2C_FIELD(piece, u8 *, 2) & 2) {
+        tryMovePieceDown(piece);
     }
-    if (M2C_FIELD(arg0, u8 *, 2) & 8) {
-        func_8006734C(arg0, 1);
+    if (M2C_FIELD(piece, u8 *, 2) & 8) {
+        checkPieceMoveAndTrigger(piece, 1);
     }
-    if (M2C_FIELD(arg0, u8 *, 2) & 0x10) {
-        func_8006734C(arg0, -1);
+    if (M2C_FIELD(piece, u8 *, 2) & 0x10) {
+        checkPieceMoveAndTrigger(piece, -1);
     }
 }

@@ -1,32 +1,36 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-void func_80061740(void);
-void func_8006CD98(void);
-void func_8006CE30(void);
+void updateWonderSceneSequence(void);
+void updateWonderSceneFrame(void);
+void updateWonderSceneGameplay(void);
 void func_8006CEDC(void);
-void func_80083160(void);
-s32 func_800444A4();
-s32 func_80045968();
-s32 func_80046A34();
-s32 func_800471F8();
+void updateWonderHallOfFameTransition(void);
+s32 dispatchHallOfFameMenuState();
+s32 updateHallOfFameFlow();
+s32 updateWonderViewerScene();
+s32 renderWonderViewerScene();
 s32 func_8004AD7C();
-s32 func_80055744();
-s32 func_8006CC80();
+s32 updateRecordDisplay();
+s32 updateGameplayScene();
 s32 func_8007F344();
-s32 func_80080B50();
-s32 func_80083470();
-s32 func_800905E8(s32);
-s32 func_80090E08();
-extern s8 D_800CFD48;
-extern u8 D_800CFEE8;
+s32 updateLogoSequence();
+s32 advanceWonderViewerScene();
+s32 initializeVersusMenu(s32);
+s32 updateGameFlowAndControllers();
+extern s8 gWonderViewerConfig;
+extern u8 wonderSceneReady;
 extern s32 D_800D0554;
+/**
+ * Dispatches each frame to the handler for the active Wonder scene, or counts down the delay before
+ * initializing versus mode.
+ */
 void func_8006CF14(void)
 {
   register s32 dummy_reg;
-  switch (D_800CFEE8)
+  switch (wonderSceneReady)
   {
     case 0:
-      func_80061740();
+      updateWonderSceneSequence();
       return;
 
     case 14:
@@ -34,11 +38,11 @@ void func_8006CF14(void)
       return;
 
     case 1:
-      func_80080B50();
+      updateLogoSequence();
       return;
 
     case 2:
-      func_80083160();
+      updateWonderHallOfFameTransition();
       return;
 
     case 3:
@@ -46,33 +50,33 @@ void func_8006CF14(void)
       return;
 
     case 4:
-      func_80090E08();
+      updateGameFlowAndControllers();
       return;
 
     case 7:
-      func_800444A4();
-      func_80045968();
+      dispatchHallOfFameMenuState();
+      updateHallOfFameFlow();
       return;
 
     case 8:
-      func_80046A34();
-      func_800471F8();
+      updateWonderViewerScene();
+      renderWonderViewerScene();
       return;
 
     case 11:
-      func_8006CC80();
+      updateGameplayScene();
       return;
 
     case 9:
-      func_8006CD98();
+      updateWonderSceneFrame();
       return;
 
     case 12:
-      func_8006CE30();
+      updateWonderSceneGameplay();
       return;
 
     case 16:
-      func_80083470();
+      advanceWonderViewerScene();
       return;
 
     case 13:
@@ -80,7 +84,7 @@ void func_8006CF14(void)
       return;
 
     case 10:
-      func_80055744();
+      updateRecordDisplay();
       return;
 
     case 17:
@@ -88,9 +92,9 @@ void func_8006CF14(void)
       if (D_800D0554 == 0)
     {
       D_800D0554 = 0x1E;
-      D_800CFEE8 = 4;
-      func_800905E8(0);
-      D_800CFD48 = 1;
+      wonderSceneReady = 4;
+      initializeVersusMenu(0);
+      gWonderViewerConfig = 1;
     }
 
     default:

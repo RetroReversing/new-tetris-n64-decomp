@@ -1,23 +1,27 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 s32 func_80057460(void *, s32, s32, s16, s32, s32, s32, s32, s32);
-void func_8005BBFC(void **);
-void func_8005BE40(void **);
+void beginDisplayListBatch(void **);
+void finishDisplayListBatch(void **);
 s32 sins(u16);
-extern u32 D_800E20C0;
-extern s32 D_8011FBB0;
+extern u32 gDisplayListHead;
+extern s32 wonderImageBuffer;
 
-void func_8006AF70(void *arg0) {
+/**
+ * Renders the active wonder image effect. It derives the image's scale or opacity and position from
+ * the effect state, then emits the image through the display list.
+ */
+void func_8006AF70(void *effect) {
     register s32 var_s0;
     u8 temp_t1;
 
-    if (*(u8 *)arg0 == 0) return;
-    var_s0 = (s32)(sins(*(u16 *)((s8 *)arg0 + 2)) * 0xC4) >> 0xF;
-    if (*(u8 *)((s8 *)arg0 + 0xC) != 0xFF) {
-        var_s0 = (s32)((u32)*(u8 *)((s8 *)arg0 + 0xC) * var_s0) >> 8;
+    if (*(u8 *)effect == 0) return;
+    var_s0 = (s32)(sins(*(u16 *)((s8 *)effect + 2)) * 0xC4) >> 0xF;
+    if (*(u8 *)((s8 *)effect + 0xC) != 0xFF) {
+        var_s0 = (s32)((u32)*(u8 *)((s8 *)effect + 0xC) * var_s0) >> 8;
     }
-    func_8005BBFC(&D_800E20C0);
-    func_80057460(&D_800E20C0, D_8011FBB0, 0, *(s16 *)((s8 *)arg0 + 8), (s32)*(s16 *)((s8 *)arg0 + 0xA), 0xFF, 0xFF, 0xFF, var_s0);
-    func_8005BE40(&D_800E20C0);
+    beginDisplayListBatch(&gDisplayListHead);
+    func_80057460(&gDisplayListHead, wonderImageBuffer, 0, *(s16 *)((s8 *)effect + 8), (s32)*(s16 *)((s8 *)effect + 0xA), 0xFF, 0xFF, 0xFF, var_s0);
+    finishDisplayListBatch(&gDisplayListHead);
 }
 

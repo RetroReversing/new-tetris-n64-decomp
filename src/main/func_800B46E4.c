@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 typedef struct { u8 bank; u8 page; } InodeT;
 typedef union { InodeT inode_t; u16 ipage; } InodeUnit;
@@ -23,100 +23,100 @@ s32 __osCheckId(Pfs *);
 s32 __osPfsSelectBank(Pfs *, u8);
 s32 __osContRamRead(void *, s32, u16, u8 *);
 s32 __osContRamWrite(void *, s32, u16, u8 *, s32);
-s32 func_800B4610(Pfs *pfs, u8 *bank, Inode *inode, InodeUnit *page);
+s32 readPfsInodePage(Pfs *pak, u8 *cachedBank, Inode *inode, InodeUnit *page);
 
-s32 func_800B46E4(Pfs *pfs, s32 file_no, u8 flag, s32 offset, s32 size_in_bytes, u8 *data_buffer)
+/** Transfers aligned blocks between a controller Pak file and memory, validating its directory entry and inode chain. */
+s32 func_800B46E4(Pfs *pak, s32 fileIndex, u8 write, s32 byteOffset, s32 byteCount, u8 *data)
 {
-    s32 ret;
-    Dir dir;
+    s32 result;
+    Dir directoryEntry;
     Inode inode;
-    InodeUnit cur_page;
-    s32 cur_block;
-    s32 siz_block;
-    u8 *buffer;
-    u8 bank;
-    u16 blockno;
+    InodeUnit inodePage;
+    s32 blockInPage;
+    s32 blocksRemaining;
+    u8 *dataCursor;
+    u8 cachedBank;
+    u16 ramBlock;
 
-    if ((file_no >= pfs->dir_size) || (file_no < 0))
+    if ((fileIndex >= pak->dir_size) || (fileIndex < 0))
         return 5;
-    if ((size_in_bytes <= 0) || ((size_in_bytes & 31) != 0))
+    if ((byteCount <= 0) || ((byteCount & 31) != 0))
         return 5;
-    if ((offset < 0) || ((offset & 31) != 0))
+    if ((byteOffset < 0) || ((byteOffset & 31) != 0))
         return 5;
-    if (!(pfs->status & 1))
+    if (!(pak->status & 1))
         return 5;
-    if (__osCheckId(pfs) == 2)
+    if (__osCheckId(pak) == 2)
         return 2;
-    if (pfs->activebank != 0)
+    if (pak->activebank != 0)
     {
-        ret = __osPfsSelectBank(pfs, 0);
-        if (ret != 0)
-            return ret;
+        result = __osPfsSelectBank(pak, 0);
+        if (result != 0)
+            return result;
     }
-    ret = __osContRamRead(pfs->queue, pfs->channel, pfs->dir_table + file_no, (u8 *)&dir);
-    if (ret != 0)
-        return ret;
-    if ((dir.company_code == 0) || (dir.game_code == 0))
+    result = __osContRamRead(pak->queue, pak->channel, pak->dir_table + fileIndex, (u8 *)&directoryEntry);
+    if (result != 0)
+        return result;
+    if ((directoryEntry.company_code == 0) || (directoryEntry.game_code == 0))
         return 5;
-    if ((dir.start_page.ipage < pfs->inode_start_page) || (dir.start_page.inode_t.bank >= pfs->banks) || (dir.start_page.inode_t.page <= 0) || (dir.start_page.inode_t.page >= 128))
+    if ((directoryEntry.start_page.ipage < pak->inode_start_page) || (directoryEntry.start_page.inode_t.bank >= pak->banks) || (directoryEntry.start_page.inode_t.page <= 0) || (directoryEntry.start_page.inode_t.page >= 128))
     {
-        if (dir.start_page.ipage == 1)
+        if (directoryEntry.start_page.ipage == 1)
             return 5;
         return 3;
     }
-    if ((flag == 0) && ((dir.status & 2) == 0))
+    if ((write == 0) && ((directoryEntry.status & 2) == 0))
         return 6;
-    bank = 255;
-    cur_block = offset / 32;
-    cur_page = dir.start_page;
-    while (cur_block >= 8)
+    cachedBank = 255;
+    blockInPage = byteOffset / 32;
+    inodePage = directoryEntry.start_page;
+    while (blockInPage >= 8)
     {
-        ret = func_800B4610(pfs, &bank, &inode, &cur_page);
-        if (ret != 0)
-            return ret;
-        cur_block -= 8;
+        result = readPfsInodePage(pak, &cachedBank, &inode, &inodePage);
+        if (result != 0)
+            return result;
+        blockInPage -= 8;
     }
-    siz_block = size_in_bytes / 32;
-    buffer = data_buffer;
-    while (siz_block > 0)
+    blocksRemaining = byteCount / 32;
+    dataCursor = data;
+    while (blocksRemaining > 0)
     {
-        if (cur_block == 8)
+        if (blockInPage == 8)
         {
-            ret = func_800B4610(pfs, &bank, &inode, &cur_page);
-            if (ret != 0)
-                return ret;
-            cur_block = 0;
+            result = readPfsInodePage(pak, &cachedBank, &inode, &inodePage);
+            if (result != 0)
+                return result;
+            blockInPage = 0;
         }
-        if (pfs->activebank != cur_page.inode_t.bank)
+        if (pak->activebank != inodePage.inode_t.bank)
         {
-            ret = __osPfsSelectBank(pfs, cur_page.inode_t.bank);
-            if (ret != 0)
-                return ret;
+            result = __osPfsSelectBank(pak, inodePage.inode_t.bank);
+            if (result != 0)
+                return result;
         }
-        blockno = cur_page.inode_t.page * 8 + cur_block;
-        if (flag == 0)
-            ret = __osContRamRead(pfs->queue, pfs->channel, blockno, buffer);
+        ramBlock = inodePage.inode_t.page * 8 + blockInPage;
+        if (write == 0)
+            result = __osContRamRead(pak->queue, pak->channel, ramBlock, dataCursor);
         else
-            ret = __osContRamWrite(pfs->queue, pfs->channel, blockno, buffer, 0);
-        if (ret != 0)
-            return ret;
-        buffer += 32;
-        cur_block++;
-        siz_block--;
+            result = __osContRamWrite(pak->queue, pak->channel, ramBlock, dataCursor, 0);
+        if (result != 0)
+            return result;
+        dataCursor += 32;
+        blockInPage++;
+        blocksRemaining--;
     }
-    if ((flag == 1) && ((dir.status & 2) == 0))
+    if ((write == 1) && ((directoryEntry.status & 2) == 0))
     {
-        dir.status |= 2;
-        if (pfs->activebank != 0)
+        directoryEntry.status |= 2;
+        if (pak->activebank != 0)
         {
-            ret = __osPfsSelectBank(pfs, 0);
-            if (ret != 0)
-                return ret;
+            result = __osPfsSelectBank(pak, 0);
+            if (result != 0)
+                return result;
         }
-        ret = __osContRamWrite(pfs->queue, pfs->channel, pfs->dir_table + file_no, (u8 *)&dir, 0);
-        if (ret != 0)
-            return ret;
+        result = __osContRamWrite(pak->queue, pak->channel, pak->dir_table + fileIndex, (u8 *)&directoryEntry, 0);
+        if (result != 0)
+            return result;
     }
     return 0;
 }
-

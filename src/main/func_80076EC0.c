@@ -20,10 +20,10 @@ extern f32 m2c_fbits;
 
 void func_800A4590(s32 *); /* matched callee */
 void func_800A45D8(s32 *); /* matched callee */
-M2C_UNK func_80076F20(s32 **);                      /* extern */
+M2C_UNK initializeDisplayObjectMatrices(s32 **);                      /* extern */
 
 void func_80076EC0(s32 **arg0, u8 arg1) {
-    func_80076F20(arg0);
+    initializeDisplayObjectMatrices(arg0);
     if (arg1 != 0) {
         func_800A4590(*arg0);
         func_800A45D8(*arg0);

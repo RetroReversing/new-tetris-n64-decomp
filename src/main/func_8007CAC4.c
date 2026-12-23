@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct {
     f32 m0;
@@ -16,9 +16,13 @@ extern f64 D_800DDF48;
 extern f64 D_800DDF50;
 extern f64 D_800DDF58;
 
-f32 func_800B7B40(f32);
-f32 func_800B81D0(f32);
+f32 cosineApproximation(f32);
+f32 sineApproximation(f32);
 
+/**
+ * Advances five wonder scene motion records, wraps their phase values, and recalculates sine and
+ * cosine offsets.
+ */
 void func_8007CAC4(void) {
     s32 i;
     Rec_8007CAC4 *p;
@@ -33,7 +37,7 @@ void func_8007CAC4(void) {
         if ((f64)p->m4 > D_800DDF50) {
             p->m4 = (f32)((f64)p->m4 - D_800DDF58);
         }
-        p->mC = func_800B81D0(p->m4) * p->m0;
-        p->m10 = func_800B7B40(p->m4) * p->m0;
+        p->mC = sineApproximation(p->m4) * p->m0;
+        p->m10 = cosineApproximation(p->m4) * p->m0;
     }
 }

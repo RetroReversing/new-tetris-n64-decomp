@@ -1,22 +1,26 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct { s32 a[24][16]; s32 b[24][16]; s32 c[24][16]; s32 d[24][16]; } Grid4;
-u32 func_80060814(void);
-void func_80075FAC(Grid4 *arg0)
+u32 nextRandomValue(void);
+/**
+ * Updates horizontal and vertical motion values for every cell in the grid using randomized target
+ * coordinates and the current positions.
+ */
+void func_80075FAC(Grid4 *motionGrid)
 {
-  s32 j;
-  s32 i;
-  s32 temp;
-  for (i = 0; i < 0x18; i++)
+  s32 column;
+  s32 row;
+  s32 targetCoordinate;
+  for (row = 0; row < 0x18; row++)
   {
-    for (j = 0; j < 0x10; j++)
+    for (column = 0; column < 0x10; column++)
     {
-      temp = (func_80060814() & 0x1FFFFF) + 0xFFF00000;
-      temp += ((j << 24) + 0x07000000) / 24;
-      arg0->c[i][j] = (temp - arg0->a[i][j]) / 32;
-      temp = (func_80060814() & 0x1FFFFF) + 0xFFF00000;
-      temp += ((i << 24) + 0x02000000) / 24;
-      arg0->d[i][j] = (temp - arg0->b[i][j]) / 32;
+      targetCoordinate = (nextRandomValue() & 0x1FFFFF) + 0xFFF00000;
+      targetCoordinate += ((column << 24) + 0x07000000) / 24;
+      motionGrid->c[row][column] = (targetCoordinate - motionGrid->a[row][column]) / 32;
+      targetCoordinate = (nextRandomValue() & 0x1FFFFF) + 0xFFF00000;
+      targetCoordinate += ((row << 24) + 0x02000000) / 24;
+      motionGrid->d[row][column] = (targetCoordinate - motionGrid->b[row][column]) / 32;
     }
   }
 }

@@ -1,16 +1,16 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-extern void func_8007E328(void *);
-extern s32 *D_800E1F40;
+extern void releaseHeapBlock(void *);
+extern s32 *gSidewaysPiecePreview;
 
 void func_80041E24(void) {
-    if (D_800E1F40 != 0) {
-        if (*D_800E1F40 != 0) {
-            func_8007E328((void *)*D_800E1F40);
-            *D_800E1F40 = 0;
+    if (gSidewaysPiecePreview != 0) {
+        if (*gSidewaysPiecePreview != 0) {
+            releaseHeapBlock((void *)*gSidewaysPiecePreview);
+            *gSidewaysPiecePreview = 0;
         }
-        func_8007E328(D_800E1F40);
-        D_800E1F40 = 0;
+        releaseHeapBlock(gSidewaysPiecePreview);
+        gSidewaysPiecePreview = 0;
     }
 }
 

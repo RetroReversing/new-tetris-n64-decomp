@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8008777C(s32);                         /* extern */
-M2C_UNK func_8008780C(s32);                         /* extern */
+M2C_UNK sendGameMessageAndWait(s32);                         /* extern */
 M2C_UNK osJamMesg(M2C_UNK *, s16 *, M2C_UNK);       /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
 extern M2C_UNK D_80128CE0;
@@ -26,14 +26,18 @@ extern M2C_UNK D_80128D18;
 typedef struct { s16 m0; s16 m2; s32 m4; } Dc0;
 Dc0 D_80128DC0;
 
-void func_8008787C(s32 arg0) {
-    M2C_UNK sp1C;
+/**
+ * Prepares and queues a render task message, then waits for the render task completion message. The
+ * task identifier is stored in the queued message after the setup helpers run.
+ */
+void func_8008787C(s32 taskId) {
+    M2C_UNK messageResult;
 
-    func_8008780C(arg0);
-    func_8008777C(arg0);
+    sendGameMessageAndWait(taskId);
+    func_8008777C(taskId);
     D_80128DC0.m0 = 4;
-    D_80128DC0.m4 = arg0;
+    D_80128DC0.m4 = taskId;
     osJamMesg(&D_80128CE0, &D_80128DC0, 0);
-    osRecvMesg(&D_80128D18, &sp1C, 1);
+    osRecvMesg(&D_80128D18, &messageResult, 1);
 }
 

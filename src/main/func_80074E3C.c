@@ -1,18 +1,21 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-s32 func_80060814(void);
-extern u16 D_800E20B0;
+s32 nextRandomValue(void);
+extern u16 gEndScrollerPlayerIndex;
 
-void func_80074E3C(u8 *arg0) {
-    register u8 *var_s0;
-    register s32 var_s1;
+/**
+ * Selects the active player's end scroller row and fills its interior cells with random values.
+ */
+void func_80074E3C(u8 *scroller) {
+    register u8 *rowData;
+    register s32 cellsRemaining;
 
-    var_s0 = *(u8 **)((s8 *)arg0 + (D_800E20B0 ^ 1) * 4 + 0xC);
-    var_s0 += arg0[0x14] * (arg0[0x15] - 1);
-    var_s0 += 1;
-    var_s1 = arg0[0x14] - 2;
-    for (; var_s1 > 0; var_s0++, var_s1--) {
-        var_s0[0] = func_80060814() & 0xFF;
+    rowData = *(u8 **)((s8 *)scroller + (gEndScrollerPlayerIndex ^ 1) * 4 + 0xC);
+    rowData += scroller[0x14] * (scroller[0x15] - 1);
+    rowData += 1;
+    cellsRemaining = scroller[0x14] - 2;
+    for (; cellsRemaining > 0; rowData++, cellsRemaining--) {
+        rowData[0] = nextRandomValue() & 0xFF;
     }
 }
 

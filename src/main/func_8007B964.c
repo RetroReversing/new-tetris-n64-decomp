@@ -1,27 +1,31 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 extern s32 D_800D2F40[33];
-s32 func_8007B964(void *arg0, s32 arg1)
+/**
+ * Reads the requested number of bits from the stream's buffered bytes and returns them as an integer.
+ * It updates the stream's byte position, remaining bit count, and retained buffer bits.
+ */
+s32 func_8007B964(void *stream, s32 bitCount)
 {
-  s32 sp4;
-  sp4 = 0;
-  if ((*((s32 *) (((char *) arg0) + 0x10))) < arg1)
+  s32 value;
+  value = 0;
+  if ((*((s32 *) (((char *) stream) + 0x10))) < bitCount)
   {
     do
     {
-      sp4 |= (*((s32 *) (((char *) arg0) + 0x14))) << (arg1 - (*((s32 *) (((char *) arg0) + 0x10))));
-      arg1 -= *((s32 *) (((char *) arg0) + 0x10));
-      *((s32 *) (((char *) arg0) + 0x14)) = *((u8 *) ((*((s32 *) (((char *) arg0) + 0xC))) + (*((s32 *) (((char *) arg0) + 8)))++));
-      *((s32 *) (((char *) arg0) + 0x10)) = 8;
+      value |= (*((s32 *) (((char *) stream) + 0x14))) << (bitCount - (*((s32 *) (((char *) stream) + 0x10))));
+      bitCount -= *((s32 *) (((char *) stream) + 0x10));
+      *((s32 *) (((char *) stream) + 0x14)) = *((u8 *) ((*((s32 *) (((char *) stream) + 0xC))) + (*((s32 *) (((char *) stream) + 8)))++));
+      *((s32 *) (((char *) stream) + 0x10)) = 8;
     }
-    while (((*((s32 *) (((char *) arg0) + 0x10))) < arg1));
+    while (((*((s32 *) (((char *) stream) + 0x10))) < bitCount));
   }
-  if (arg1 > 0)
+  if (bitCount > 0)
   {
-    sp4 |= ((s32) (*((s32 *) (((char *) arg0) + 0x14)))) >> ((*((s32 *) (((char *) arg0) + 0x10))) - arg1);
-    *((s32 *) (((char *) arg0) + 0x14)) &= D_800D2F40[(*((s32 *) (((char *) arg0) + 0x10))) - arg1];
-    *((s32 *) (((char *) arg0) + 0x10)) = (*((s32 *) (((char *) arg0) + 0x10))) - arg1;
+    value |= ((s32) (*((s32 *) (((char *) stream) + 0x14)))) >> ((*((s32 *) (((char *) stream) + 0x10))) - bitCount);
+    *((s32 *) (((char *) stream) + 0x14)) &= D_800D2F40[(*((s32 *) (((char *) stream) + 0x10))) - bitCount];
+    *((s32 *) (((char *) stream) + 0x10)) = (*((s32 *) (((char *) stream) + 0x10))) - bitCount;
   }
-  return sp4;
+  return value;
 }
 

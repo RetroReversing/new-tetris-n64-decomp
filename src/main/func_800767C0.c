@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 M2C_UNK func_80057460(M2C_UNK *, s32, s32, u16, s32, s32, s32, s32, s32);
-void func_8005BBFC(void **);
-void func_8005BE40(void **);
-extern void *D_800E20C0;
+void beginDisplayListBatch(void **);
+void finishDisplayListBatch(void **);
+extern void *gDisplayListHead;
 
 typedef struct {
     char pad0[0x78];
@@ -74,9 +74,9 @@ void func_800767C0(void *arg0) {
                 (((Rec_func_800767C0_arg0 *) arg0)->m79) = (u8)((s32)((((Rec_func_800767C0_arg0 *) arg0)->m79) + 1) % (s32)(((Rec_func_800767C0_arg0 *) arg0)->m78));
                 (((Rec_func_800767C0_arg0 *) arg0)->m8B) = (u8)((((Rec_func_800767C0_arg0 *) arg0)->m8B) + 1);
             }
-            func_8005BBFC(&D_800E20C0);
-            func_80057460(&D_800E20C0, *(s32 *)((((Rec_func_800767C0_arg0 *) arg0)->m80) + (((Rec_func_800767C0_arg0 *) arg0)->m79) * 4), *(s32 *)((((Rec_func_800767C0_arg0 *) arg0)->m84) + (((Rec_func_800767C0_arg0 *) arg0)->m79) * 4), (((Rec_func_800767C0_arg0 *) arg0)->m7A), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m7C), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m98), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m99), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m9A), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m9B));
-            func_8005BE40(&D_800E20C0);
+            beginDisplayListBatch(&gDisplayListHead);
+            func_80057460(&gDisplayListHead, *(s32 *)((((Rec_func_800767C0_arg0 *) arg0)->m80) + (((Rec_func_800767C0_arg0 *) arg0)->m79) * 4), *(s32 *)((((Rec_func_800767C0_arg0 *) arg0)->m84) + (((Rec_func_800767C0_arg0 *) arg0)->m79) * 4), (((Rec_func_800767C0_arg0 *) arg0)->m7A), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m7C), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m98), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m99), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m9A), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m9B));
+            finishDisplayListBatch(&gDisplayListHead);
             return;
         }
         (((Rec_func_800767C0_arg0 *) arg0)->m8B) = (u8)((((Rec_func_800767C0_arg0 *) arg0)->m8B) + 1);
@@ -92,8 +92,8 @@ void func_800767C0(void *arg0) {
     } else {
         (((Rec_func_800767C0_arg0 *) arg0)->m79) = (u8)((s32)((((Rec_func_800767C0_arg0 *) arg0)->m79) + 1) % (s32)(((Rec_func_800767C0_arg0 *) arg0)->m78));
     }
-    func_8005BBFC(&D_800E20C0);
-    func_80057460(&D_800E20C0, *(s32 *)((((Rec_func_800767C0_arg0 *) arg0)->m80) + (((Rec_func_800767C0_arg0 *) arg0)->m79) * 4), *(s32 *)((((Rec_func_800767C0_arg0 *) arg0)->m84) + (((Rec_func_800767C0_arg0 *) arg0)->m79) * 4), (((Rec_func_800767C0_arg0 *) arg0)->m7A), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m7C), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m98), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m99), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m9A), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m9B));
-    func_8005BE40(&D_800E20C0);
+    beginDisplayListBatch(&gDisplayListHead);
+    func_80057460(&gDisplayListHead, *(s32 *)((((Rec_func_800767C0_arg0 *) arg0)->m80) + (((Rec_func_800767C0_arg0 *) arg0)->m79) * 4), *(s32 *)((((Rec_func_800767C0_arg0 *) arg0)->m84) + (((Rec_func_800767C0_arg0 *) arg0)->m79) * 4), (((Rec_func_800767C0_arg0 *) arg0)->m7A), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m7C), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m98), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m99), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m9A), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m9B));
+    finishDisplayListBatch(&gDisplayListHead);
 }
 

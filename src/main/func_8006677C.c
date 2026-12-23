@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800651C8(void *);                          /* extern */
+s32 hasPiecePositionClearance(void *);                          /* extern */
 
 void func_8006677C(u8 *arg0) {
     do {
         M2C_FIELD(arg0, s16 *, 0x18) = (s16) (M2C_FIELD(arg0, s16 *, 0x18) + 0x100);
-    } while (func_800651C8(arg0 + 8) != 0);
+    } while (hasPiecePositionClearance(arg0 + 8) != 0);
     M2C_FIELD(arg0, s16 *, 0x18) = (s16) (M2C_FIELD(arg0, s16 *, 0x18) - 0x100);
 }

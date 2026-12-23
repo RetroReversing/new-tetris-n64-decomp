@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8007E328(s32);                         /* extern */
-M2C_UNK func_80090A44();                            /* extern */
+M2C_UNK releaseHeapBlock(s32);                         /* extern */
+M2C_UNK unloadWonderViewerMenuAssets();                            /* extern */
 extern s32 D_8011F240;
 extern s32 D_8011F258;
 
 void func_80055704(void) {
     volatile s32 scratch;
-    func_8007E328(D_8011F258);
-    func_8007E328(D_8011F240);
-    func_80090A44();
+    releaseHeapBlock(D_8011F258);
+    releaseHeapBlock(D_8011F240);
+    unloadWonderViewerMenuAssets();
 }
 

@@ -18,24 +18,28 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80066D8C(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8008A5C8(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-extern M2C_UNK D_800D3A90;
-extern M2C_UNK D_801235B0;
+s32 canPlacePieceAtOffset(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK playPieceMoveSound(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+extern M2C_UNK pieceMoveAudioParameters;
+extern M2C_UNK pieceAudioState;
 
-void func_80067254(void *arg0) {
-    if (func_80066D8C(arg0, 1, 0, 0) != 0) {
-        if (func_80066D8C(arg0, 1, -1, 0) != 0) {
-            M2C_FIELD(arg0, s8 *, 0x11) = (s8) (M2C_FIELD(arg0, s8 *, 0x11) + 1);
-            M2C_FIELD(arg0, u8 *, 2) = (u8) (M2C_FIELD(arg0, u8 *, 2) & ~2);
-            func_8008A5C8(&D_801235B0, &D_800D3A90, 1);
+/**
+ * Moves a piece down when the destination is valid. If only the shifted position is blocked, it
+ * applies the game's wall kick when available, updates the piece state, and plays the movement sound.
+ */
+void func_80067254(void *piece) {
+    if (canPlacePieceAtOffset(piece, 1, 0, 0) != 0) {
+        if (canPlacePieceAtOffset(piece, 1, -1, 0) != 0) {
+            M2C_FIELD(piece, s8 *, 0x11) = (s8) (M2C_FIELD(piece, s8 *, 0x11) + 1);
+            M2C_FIELD(piece, u8 *, 2) = (u8) (M2C_FIELD(piece, u8 *, 2) & ~2);
+            playPieceMoveSound(&pieceAudioState, &pieceMoveAudioParameters, 1);
             return;
         }
-        if (M2C_FIELD(arg0, u8 *, 3) != 0) {
-            M2C_FIELD(arg0, s16 *, 0x30) = (s16) (M2C_FIELD(arg0, s8 *, 0x12) << 8);
-            M2C_FIELD(arg0, s8 *, 0x11) = (s8) (M2C_FIELD(arg0, s8 *, 0x11) + 1);
-            M2C_FIELD(arg0, u8 *, 2) = (u8) (M2C_FIELD(arg0, u8 *, 2) & ~2);
-            func_8008A5C8(&D_801235B0, &D_800D3A90, 1);
+        if (M2C_FIELD(piece, u8 *, 3) != 0) {
+            M2C_FIELD(piece, s16 *, 0x30) = (s16) (M2C_FIELD(piece, s8 *, 0x12) << 8);
+            M2C_FIELD(piece, s8 *, 0x11) = (s8) (M2C_FIELD(piece, s8 *, 0x11) + 1);
+            M2C_FIELD(piece, u8 *, 2) = (u8) (M2C_FIELD(piece, u8 *, 2) & ~2);
+            playPieceMoveSound(&pieceAudioState, &pieceMoveAudioParameters, 1);
         }
     }
 }

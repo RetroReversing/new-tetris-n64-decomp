@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 s32 func_80076EA0(s32);
-s32 func_8007E03C(s32);
+s32 allocateScrollerAssetBuffer(s32);
 s32 osViSetSpecialFeatures(s32);
 s32 osViSwapBuffer(s16 *);
 extern u8 D_800C33E0[];
@@ -12,30 +12,34 @@ extern s32 D_800CFD54;
 extern s32 D_800E1830;
 extern s32 D_800E1FA0;
 extern s32 D_800E2070;
-extern s32 D_800E20B8;
-extern s32 D_800E20C4;
-extern s32 D_800E20D4;
+extern s32 displayListReservedEntries;
+extern s32 displayListEntryCount;
+extern s32 vertexListEntryCount;
 extern s32 D_800E21C0;
 extern s32 D_800E25C0;
 extern s32 D_800E31C0;
 extern s32 D_8010BB08;
 extern s16 D_8038AD00;
 extern s32 func_800C3310;
+/**
+ * Allocates and clears the two framebuffers, configures the video interface, and initializes the
+ * paired graphics task descriptors.
+ */
 void func_800484B4(void)
 {
-  s32 sp1C;
-  s16 *sp18;
-  *((s32 *) (((char *) (&D_800E20B8)) + 0)) = func_8007E03C(0x20000);
-  *((s32 *) (((char *) (&D_800E20B8)) + 4)) = func_8007E03C(0x20000);
+  s32 pixelCount;
+  s16 *framebuffer;
+  *((s32 *) (((char *) (&displayListReservedEntries)) + 0)) = allocateScrollerAssetBuffer(0x20000);
+  *((s32 *) (((char *) (&displayListReservedEntries)) + 4)) = allocateScrollerAssetBuffer(0x20000);
   D_800CFD40 = 0;
-  D_800E20C4 = 0x20000;
+  displayListEntryCount = 0x20000;
   D_800CFD44 = 0;
-  D_800E20D4 = 0;
-  sp18 = &D_8038AD00;
-  sp1C = D_800CFD54 * D_800CFD50;
-  for (; sp1C != 0; sp1C--)
+  vertexListEntryCount = 0;
+  framebuffer = &D_8038AD00;
+  pixelCount = D_800CFD54 * D_800CFD50;
+  for (; pixelCount != 0; pixelCount--)
   {
-    *(sp18++) = 0;
+    *(framebuffer++) = 0;
   }
   osViSetSpecialFeatures(0x42);
   osViSwapBuffer(&D_8038AD00);
@@ -65,7 +69,7 @@ void func_800484B4(void)
   *((s32 **) (((char *) (&D_800E1FA0)) + 0x3C)) = (void *) (((s8 *) (&D_800E31C0)) + 0x20000);
   *((s32 **) (((char *) (&D_800E1FA0)) + 0x48)) = &D_800E25C0;
   *((s32 *) (((char *) (&D_800E1FA0)) + 0x4C)) = 0xC00;
-  *((s32 *) (((char *) (&D_800E1FA0)) + 0x40)) = (s32) (*((s32 *) (((char *) (&D_800E20B8)) + 0)));
+  *((s32 *) (((char *) (&D_800E1FA0)) + 0x40)) = (s32) (*((s32 *) (((char *) (&displayListReservedEntries)) + 0)));
   *((s32 *) (((char *) (&D_800E1FA0)) + 0x44)) = 0;
   *((s32 *) (((char *) (&D_800E1FA0)) + 0x68)) = 0;
   *((s32 *) (((char *) (&D_800E1FA0)) + 0x6C)) = 0;
@@ -87,7 +91,7 @@ void func_800484B4(void)
   *((s32 **) (((char *) (&D_800E1FA0)) + 0xA4)) = (void *) (((s8 *) (&D_800E31C0)) + 0x20000);
   *((s32 **) (((char *) (&D_800E1FA0)) + 0xB0)) = &D_800E25C0;
   *((s32 *) (((char *) (&D_800E1FA0)) + 0xB4)) = 0xC00;
-  *((s32 *) (((char *) (&D_800E1FA0)) + 0xA8)) = (s32) (*((s32 *) (((char *) (&D_800E20B8)) + 4)));
+  *((s32 *) (((char *) (&D_800E1FA0)) + 0xA8)) = (s32) (*((s32 *) (((char *) (&displayListReservedEntries)) + 4)));
   *((s32 *) (((char *) (&D_800E1FA0)) + 0xAC)) = 0;
   func_80076EA0(0);
 }

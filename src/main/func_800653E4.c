@@ -1,21 +1,25 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-void func_800702E4(s8 *);
+void resetPieceDisplayState(s8 *);
 s32 func_8006531C(volatile unsigned int, s32);
 
 typedef struct { char b[4]; } U4_800653E4;
-void func_800653E4(u8 *arg0, void *arg1, U4_800653E4 arg2, U4_800653E4 arg3, u16 arg4, u8 arg5) {
-    register s32 var_s0;
+/**
+ * Initializes a piece display state from its piece data and display settings. It resets the four
+ * per-piece display records, then refreshes the graphics state using the piece data.
+ */
+void func_800653E4(u8 *displayState, void *pieceData, U4_800653E4 displayMode, U4_800653E4 displayFlags, u16 pieceId, u8 playerIndex) {
+    register s32 pieceIndex;
 
-    *(s32 *)((s8 *)arg0 + 4) = (s32)arg1;
-    *(U4_800653E4 *)((s8 *)arg0 + 0xE) = arg2;
-    var_s0 = 0;
-    *(U4_800653E4 *)((s8 *)arg0 + 0xA) = arg3;
-    *(u16 *)((s8 *)arg0 + 8) = arg4;
-    *(u8 *)((s8 *)arg0 + 0) = arg5;
+    *(s32 *)((s8 *)displayState + 4) = (s32)pieceData;
+    *(U4_800653E4 *)((s8 *)displayState + 0xE) = displayMode;
+    pieceIndex = 0;
+    *(U4_800653E4 *)((s8 *)displayState + 0xA) = displayFlags;
+    *(u16 *)((s8 *)displayState + 8) = pieceId;
+    *(u8 *)((s8 *)displayState + 0) = playerIndex;
     do {
-        func_800702E4((s8 *)((s8 *)arg0 + var_s0 * 0x138 + 0x18));
-        var_s0 += 1;
-    } while (var_s0 < 4);
-    func_8006531C((volatile unsigned int)arg0, *(s32 *)((s8 *)arg1 + 0x18));
+        resetPieceDisplayState((s8 *)((s8 *)displayState + pieceIndex * 0x138 + 0x18));
+        pieceIndex += 1;
+    } while (pieceIndex < 4);
+    func_8006531C((volatile unsigned int)displayState, *(s32 *)((s8 *)pieceData + 0x18));
 }

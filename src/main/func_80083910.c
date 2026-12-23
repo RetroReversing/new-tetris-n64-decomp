@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct {
     u64 at, v0, v1, a0, a1, a2, a3;
@@ -39,8 +39,8 @@ typedef struct {
     u8 errno;
 } OSContPad;
 
-void func_8007E5D4(void);
-void func_80084490(u32, char *, void *);
+void printHeapWalkStatistics(void);
+void printAudioDebugFlags(u32, char *, void *);
 void osContGetReadData(OSContPad *);
 s32 osContStartReadData(OSMesgQueue *);
 void osCreateMesgQueue(OSMesgQueue *, OSMesg *, s32);
@@ -55,7 +55,7 @@ void osViSetMode(void *);
 void osViSetSpecialFeatures(u32);
 void osViSwapBuffer(void *);
 
-extern s32 D_80000300;
+extern s32 gVideoModeSelection;
 extern u8 D_800D3340[];
 extern u8 D_800D3490[];
 extern u8 D_800D3604[];
@@ -66,7 +66,7 @@ extern f32 D_800D3904;
 extern f32 D_800D3908;
 extern f32 D_800D390C;
 extern u8 D_800D9570[];
-extern u8 D_8010BBA0[];
+extern u8 audioManagerThreadStack[];
 extern u16 *D_801209A0;
 extern OSMesgQueue D_801209B0;
 extern OSMesg *D_80120A20;
@@ -77,16 +77,16 @@ extern f32 D_800DF0D0, D_800DF0E0, D_800DF0F0, D_800DF100, D_800DF110, D_800DF12
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 s32 strlen();
 s32 sprintf();
-void func_800B3BFC();
+void debugPrint();
 void osWritebackDCacheAll();
 extern s32 D_800D38F0;
 extern s32 *D_800D38F4;
 extern char D_800DEDB4[];
 extern char D_800DEDBC[];
 extern char D_801209C8[];
-extern char D_800D3718[];
+extern char glyphBitmapRows[];
 
-void func_80083560(u8 *arg0, void *arg1) {
+void reportGameError(u8 *arg0, void *arg1) {
   s32 sp1C;
   u8 *temp_t1;
   if (strlen(arg0) >= 0x29)
@@ -112,12 +112,12 @@ void func_80083560(u8 *arg0, void *arg1) {
   }
   sprintf(D_801209C8, D_800DEDB4, arg0, arg1);
   D_800D38F0 = 1;
-  func_800B3BFC(D_800DEDBC, arg0, arg1, D_801209C8);
+  debugPrint(D_800DEDBC, arg0, arg1, D_801209C8);
   osWritebackDCacheAll();
   *D_800D38F4 = 0;
 }
 
-void func_8008369C(u8 arg0, s32 arg1, s32 arg2, u16 *arg3, u8 arg4, u8 arg5, u8 arg6) {
+void drawGlyphBitmap(u8 arg0, s32 arg1, s32 arg2, u16 *arg3, u8 arg4, u8 arg5, u8 arg6) {
     s32 sp24;
     s32 sp20;
     s32 sp1C;
@@ -131,7 +131,7 @@ void func_8008369C(u8 arg0, s32 arg1, s32 arg2, u16 *arg3, u8 arg4, u8 arg5, u8 
     sp18 = arg2 * 0x140 + arg1;
     for (sp20 = 0; sp20 < 8; sp20++) {
         for (sp1C = 0; sp1C < 8; sp1C++) {
-            if ((D_800D3718[sp24] & (1 << (8 - sp1C)) & 0xFFFF) != 0) {
+            if ((glyphBitmapRows[sp24] & (1 << (8 - sp1C)) & 0xFFFF) != 0) {
                 arg3[sp18 + sp1C] = ((arg4 << 8) & 0xF800) | ((arg5 << 3) & 0x7C0) | ((arg6 >> 2) & 0x3E);
             } else {
                 arg3[sp18 + sp1C] = 0xFFFE;
@@ -145,7 +145,7 @@ void func_8008369C(u8 arg0, s32 arg1, s32 arg2, u16 *arg3, u8 arg4, u8 arg5, u8 
 
 
 
-s32 func_800837FC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, u8 arg5, u8 arg6) {
+s32 drawMultilineText(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, u8 arg5, u8 arg6) {
     u8 sp2F;
     u8 sp2E;
     u8 sp2D;
@@ -163,7 +163,7 @@ s32 func_800837FC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, u8 arg5, u8 a
                 arg1 = (s32) sp2C;
             } else {
                 arg1 = sp2C + (sp2D * 8);
-                func_8008369C(sp2F, arg1, arg2, (u16 *) arg3, (s32) arg4, (s32) arg5, (s32) arg6);
+                drawGlyphBitmap(sp2F, arg1, arg2, (u16 *) arg3, (s32) arg4, (s32) arg5, (s32) arg6);
             }
             (sp2E += 1, sp2D += 1);
         } while ((s32) sp2E < strlen(arg0));
@@ -193,41 +193,41 @@ void func_80083910(OSThread *t) {
     ctx = &t->context;
     osCreateMesgQueue(&mq, &msg, 1);
     osSetEventMesg(5, &mq, (OSMesg) 1);
-    func_8007E5D4();
-    func_800B3BFC("My God, That Musta Hurt!\n");
+    printHeapWalkStatistics();
+    debugPrint("My God, That Musta Hurt!\n");
     osCreateMesgQueue(&D_801209B0, D_80120A20, 8);
     osSpTaskYield();
-    osStopThread((OSThread *) (D_8010BBA0 + 0xB0));
+    osStopThread((OSThread *) (audioManagerThreadStack + 0xB0));
     osCreateViManager(0xFE);
-    if (D_80000300 == 0) {
+    if (gVideoModeSelection == 0) {
         osViSetMode(D_800D9570 + 0x460);
     }
-    if (D_80000300 == 1) {
+    if (gVideoModeSelection == 1) {
         osViSetMode(D_800D9570);
     }
-    if (D_80000300 == 2) {
+    if (gVideoModeSelection == 2) {
         osViSetMode(D_800D9570 + 0x8C0);
     }
     osViSetSpecialFeatures(0x42);
     osViSwapBuffer(D_801209A0);
     osViSetEvent(&D_801209B0, (OSMesg) 0x29A, 1);
     osWritebackDCacheAll();
-    func_800B3BFC("\nFault in thread %d:\n\n", t->id);
-    func_800B3BFC("epc\t\t0x%08x\n", ctx->pc);
-    func_80084490(ctx->cause, "cause", D_800D3340);
-    func_80084490(ctx->sr, "sr", D_800D3490);
-    func_800B3BFC("badvaddr\t0x%08x\n\n", ctx->badvaddr);
-    func_800B3BFC("at 0x%016llx v0 0x%016llx v1 0x%016llx\n", ctx->at, ctx->v0, ctx->v1);
-    func_800B3BFC("a0 0x%016llx a1 0x%016llx a2 0x%016llx\n", ctx->a0, ctx->a1, ctx->a2);
-    func_800B3BFC("a3 0x%016llx t0 0x%016llx t1 0x%016llx\n", ctx->a3, ctx->t0, ctx->t1);
-    func_800B3BFC("t2 0x%016llx t3 0x%016llx t4 0x%016llx\n", ctx->t2, ctx->t3, ctx->t4);
-    func_800B3BFC("t5 0x%016llx t6 0x%016llx t7 0x%016llx\n", ctx->t5, ctx->t6, ctx->t7);
-    func_800B3BFC("s0 0x%016llx s1 0x%016llx s2 0x%016llx\n", ctx->s0, ctx->s1, ctx->s2);
-    func_800B3BFC("s3 0x%016llx s4 0x%016llx s5 0x%016llx\n", ctx->s3, ctx->s4, ctx->s5);
-    func_800B3BFC("s6 0x%016llx s7 0x%016llx t8 0x%016llx\n", ctx->s6, ctx->s7, ctx->t8);
-    func_800B3BFC("t9 0x%016llx gp 0x%016llx sp 0x%016llx\n", ctx->t9, ctx->gp, ctx->sp);
-    func_800B3BFC("s8 0x%016llx ra 0x%016llx\n\n", ctx->s8, ctx->ra);
-    func_80084490(ctx->fpcsr, "fpcsr", D_800D3604);
+    debugPrint("\nFault in thread %d:\n\n", t->id);
+    debugPrint("epc\t\t0x%08x\n", ctx->pc);
+    printAudioDebugFlags(ctx->cause, "cause", D_800D3340);
+    printAudioDebugFlags(ctx->sr, "sr", D_800D3490);
+    debugPrint("badvaddr\t0x%08x\n\n", ctx->badvaddr);
+    debugPrint("at 0x%016llx v0 0x%016llx v1 0x%016llx\n", ctx->at, ctx->v0, ctx->v1);
+    debugPrint("a0 0x%016llx a1 0x%016llx a2 0x%016llx\n", ctx->a0, ctx->a1, ctx->a2);
+    debugPrint("a3 0x%016llx t0 0x%016llx t1 0x%016llx\n", ctx->a3, ctx->t0, ctx->t1);
+    debugPrint("t2 0x%016llx t3 0x%016llx t4 0x%016llx\n", ctx->t2, ctx->t3, ctx->t4);
+    debugPrint("t5 0x%016llx t6 0x%016llx t7 0x%016llx\n", ctx->t5, ctx->t6, ctx->t7);
+    debugPrint("s0 0x%016llx s1 0x%016llx s2 0x%016llx\n", ctx->s0, ctx->s1, ctx->s2);
+    debugPrint("s3 0x%016llx s4 0x%016llx s5 0x%016llx\n", ctx->s3, ctx->s4, ctx->s5);
+    debugPrint("s6 0x%016llx s7 0x%016llx t8 0x%016llx\n", ctx->s6, ctx->s7, ctx->t8);
+    debugPrint("t9 0x%016llx gp 0x%016llx sp 0x%016llx\n", ctx->t9, ctx->gp, ctx->sp);
+    debugPrint("s8 0x%016llx ra 0x%016llx\n\n", ctx->s8, ctx->ra);
+    printAudioDebugFlags(ctx->fpcsr, "fpcsr", D_800D3604);
     sp60 = D_80120A28;
     sp5C = 1;
     sp4A = 0x400;
@@ -264,21 +264,21 @@ void func_80083910(OSThread *t) {
             D_800D390C *= -1.0f;
         }
         sprintf(buf, "You have found the Secret Cheat.");
-        D_80120A28 = func_800837FC((s32) buf, 30, 20, (s32) D_801209A0, 0, 0, 0);
+        D_80120A28 = drawMultilineText((s32) buf, 30, 20, (s32) D_801209A0, 0, 0, 0);
         sprintf(buf, "Enter:");
-        D_80120A28 = func_800837FC((s32) buf, 30, 30, (s32) D_801209A0, 0, 0, 0);
+        D_80120A28 = drawMultilineText((s32) buf, 30, 30, (s32) D_801209A0, 0, 0, 0);
         sprintf(buf, "2FAST4U");
-        D_80120A28 = func_800837FC((s32) buf, 80, 30, (s32) D_801209A0, (u32) (255.0f * D_800D38F8), (u32) (255.0f * D_800D3900), (u32) (255.0f * D_800D3908));
+        D_80120A28 = drawMultilineText((s32) buf, 80, 30, (s32) D_801209A0, (u32) (255.0f * D_800D38F8), (u32) (255.0f * D_800D3900), (u32) (255.0f * D_800D3908));
         sprintf(buf, "in the Single Player Name entry");
-        D_80120A28 = func_800837FC((s32) buf, 30, 40, (s32) D_801209A0, 0, 0, 0);
+        D_80120A28 = drawMultilineText((s32) buf, 30, 40, (s32) D_801209A0, 0, 0, 0);
         sprintf(buf, "Screen for Intense game play.");
-        D_80120A28 = func_800837FC((s32) buf, 30, 50, (s32) D_801209A0, 0, 0, 0);
+        D_80120A28 = drawMultilineText((s32) buf, 30, 50, (s32) D_801209A0, 0, 0, 0);
         sprintf(buf, "please power off the control");
-        D_80120A28 = func_800837FC((s32) buf, 30, 80, (s32) D_801209A0, 0, 0, 0);
+        D_80120A28 = drawMultilineText((s32) buf, 30, 80, (s32) D_801209A0, 0, 0, 0);
         sprintf(buf, "deck and then power on the");
-        D_80120A28 = func_800837FC((s32) buf, 30, 90, (s32) D_801209A0, 0, 0, 0);
+        D_80120A28 = drawMultilineText((s32) buf, 30, 90, (s32) D_801209A0, 0, 0, 0);
         sprintf(buf, "control deck to continue.");
-        D_80120A28 = func_800837FC((s32) buf, 30, 100, (s32) D_801209A0, 0, 0, 0);
+        D_80120A28 = drawMultilineText((s32) buf, 30, 100, (s32) D_801209A0, 0, 0, 0);
         sp58 = sp5C;
         sp5C = 0;
         osSetTime(0);

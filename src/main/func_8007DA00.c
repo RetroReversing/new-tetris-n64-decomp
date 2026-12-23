@@ -1,19 +1,19 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct { s32 w[3]; } S_words3;
 
 s32 func_800A724C(s32, s32);
 void func_800AE6E4(void *, void *);
 void func_800AE700(void *, f32);
-s32 func_8007CC14();
-s32 func_8007D510(void *, f32, s32, f32, f32, f32);
+s32 buildWonderSceneTexture();
+s32 buildWonderRippleVertices(void *, f32, s32, f32, f32, f32);
 s32 func_800A4304(s32, f32, f32, s32, f32, f32, f32);
 s32 func_800AD970(s32, void *, s32);
-s32 func_800AE220(void *, s32, void *, s32, s32, s32, s32);
-s32 func_800B11C4(f32 *, s32 *);
-f32 func_800B7B40(f32);
-f32 func_800B81D0(f32);
-extern u8 D_800CFEE8;
+s32 drawBackdropTiles(void *, s32, void *, s32, s32, s32, s32);
+s32 convertHslToRgb(f32 *, s32 *);
+f32 cosineApproximation(f32);
+f32 sineApproximation(f32);
+extern u8 wonderSceneReady;
 extern s32 D_800D3040;
 extern f32 D_800D3130;
 extern S_words3 D_800D3150;
@@ -37,14 +37,18 @@ extern f64 D_800DE020;
 extern f64 D_800DE028;
 extern f64 D_800DE030;
 extern f64 D_800DE038;
-extern u16 D_800E20B0;
-extern s32 D_8011EF30;
+extern u16 gEndScrollerPlayerIndex;
+extern s32 wonderPauseMenuTextBuffer;
 extern s32 D_8011FE9C;
 extern void *D_8011FEA8;
 extern void *D_8011FEAC;
 extern s32 D_801200B0;
 extern u8 D_8038AD00;
 
+/**
+ * Updates the Wonder scene animation, advances its visual effects, and handles the scene's display
+ * toggle.
+ */
 s32 func_8007DA00(s32 arg0) {
     f32 sp4C;
     f32 sp48;
@@ -55,18 +59,18 @@ s32 func_8007DA00(s32 arg0) {
         sp38 = D_800D3150;
         func_800AE6E4(D_8011FEAC, &sp38);
         func_800AE700(D_8011FEAC, D_800D3180);
-        arg0 = func_800AE220(D_8011FEAC, arg0, (u8 *)&D_8038AD00 + ((D_800E20B0 ^ 1) * 0x3A980), 0xFA, 0xFA, 0xFA, 0xC0);
+        arg0 = drawBackdropTiles(D_8011FEAC, arg0, (u8 *)&D_8038AD00 + ((gEndScrollerPlayerIndex ^ 1) * 0x3A980), 0xFA, 0xFA, 0xFA, 0xC0);
     }
-    if ((D_800CFEE8 == 0xD) && (*(s32 *)(*(s32 *)((s8 *)&D_8011EF30 + 0x1C) + 0) & 0x1000) && !(*(s32 *)(*(s32 *)((s8 *)&D_8011EF30 + 0x1C) + 4) & 0x1000)) {
+    if ((wonderSceneReady == 0xD) && (*(s32 *)(*(s32 *)((s8 *)&wonderPauseMenuTextBuffer + 0x1C) + 0) & 0x1000) && !(*(s32 *)(*(s32 *)((s8 *)&wonderPauseMenuTextBuffer + 0x1C) + 4) & 0x1000)) {
         D_800D3040 ^= 1;
     }
     func_800A4304(D_8011FE9C, 0.0f, 0.0f, 0xC0A00000, 0.0f, 0.0f, 0.0f);
     arg0 = func_800A724C(arg0, D_8011FE9C);
-    func_8007D510(D_8011FEA8, (f32) (((f64) D_800D315C * 20.0) + 50.0), 0x40E00000, (f32) (((f64) func_800B7B40(D_800D316C) * D_800DDFF0) + D_800DDFF8), (f32) ((f64) D_800D315C * 120.0), 2.0f);
-    sp44 = (f32) ((f64) func_800B81D0(D_800D316C) * 5.0);
-    sp48 = (f32) ((f64) func_800B81D0(D_800D3174) * 6.0);
-    sp4C = (f32) ((f64) func_800B7B40(D_800D316C) * 5.0);
-    func_800B11C4(&D_800D3130, &D_801200B0);
+    buildWonderRippleVertices(D_8011FEA8, (f32) (((f64) D_800D315C * 20.0) + 50.0), 0x40E00000, (f32) (((f64) cosineApproximation(D_800D316C) * D_800DDFF0) + D_800DDFF8), (f32) ((f64) D_800D315C * 120.0), 2.0f);
+    sp44 = (f32) ((f64) sineApproximation(D_800D316C) * 5.0);
+    sp48 = (f32) ((f64) sineApproximation(D_800D3174) * 6.0);
+    sp4C = (f32) ((f64) cosineApproximation(D_800D316C) * 5.0);
+    convertHslToRgb(&D_800D3130, &D_801200B0);
     D_800D3130 = (f32) ((f64) D_800D3130 + D_800DE000);
     if ((f64) D_800D3130 > 1.0) {
         D_800D3130 = (f32) ((f64) D_800D3130 - 1.0);
@@ -96,7 +100,7 @@ s32 func_8007DA00(s32 arg0) {
     if ((f64) D_800D3178 > 1.0) {
         D_800D3178 = (f32) ((f64) D_800D3178 - 1.0);
     }
-    func_8007CC14();
+    buildWonderSceneTexture();
     return arg0;
 }
 

@@ -18,18 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u8 *D_800E20C0;
+extern u8 *gDisplayListHead;
 
 void func_80070F70(s32 arg0) {
     void *sp4;
     void *sp0;
 
-    sp4 = D_800E20C0;
-    D_800E20C0 += 8;
+    sp4 = gDisplayListHead;
+    gDisplayListHead += 8;
     M2C_FIELD(sp4, s32 *, 0) = 0xE7000000;
     M2C_FIELD(sp4, s32 *, 4) = 0;
-    sp0 = D_800E20C0;
-    D_800E20C0 += 8;
+    sp0 = gDisplayListHead;
+    gDisplayListHead += 8;
     M2C_FIELD(sp0, s32 *, 0) = 0xE3000A01;
     M2C_FIELD(sp0, s32 *, 4) = 0;
 }

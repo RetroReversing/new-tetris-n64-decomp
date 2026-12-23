@@ -1,5 +1,9 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
+/**
+ * Scales a nonzero envelope rate into the range [0.5, 1.0) and records the power-of-two adjustment
+ * through the output pointer.
+ */
 f64 func_8008D128(f64 arg0, s32 *arg2) {
     f64 sp8;
 

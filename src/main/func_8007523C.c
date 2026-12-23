@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 void bzero(void *, u16);
-void func_800749A0(s32, u8, u8);
+void initializeWonderParticle(s32, u8, u8);
 void func_80075218(void *, s16, s16);
-s32 func_8007E03C(u16);
+s32 allocateScrollerAssetBuffer(u16);
 
 typedef struct {
     u8 f0;
@@ -29,6 +29,7 @@ typedef struct {
     u16 f18;
 } Dst;
 
+/** Allocates the Wonder scene particle buffers, initializes each particle, and applies scene settings. */
 s32 func_8007523C(Dst *arg0, Src *arg1) {
     register s32 var_s0;
     register s32 var_s1;
@@ -40,17 +41,17 @@ s32 func_8007523C(Dst *arg0, Src *arg1) {
     if ((s32)arg0->f18 >= 0x1000) {
         return 0;
     }
-    arg0->f0C = func_8007E03C(arg0->f18);
-    arg0->f10 = func_8007E03C(arg0->f18);
+    arg0->f0C = allocateScrollerAssetBuffer(arg0->f18);
+    arg0->f10 = allocateScrollerAssetBuffer(arg0->f18);
     bzero((void *)arg0->f0C, arg0->f18);
     bzero((void *)arg0->f10, arg0->f18);
     arg0->f04 = arg1->f6;
-    arg0->f08 = func_8007E03C((u16)(arg0->f04 * 0x14));
+    arg0->f08 = allocateScrollerAssetBuffer((u16)(arg0->f04 * 0x14));
     var_s0 = arg0->f04;
     var_s1 = arg0->f08;
     if (var_s0 > 0) {
         do {
-            func_800749A0(var_s1, arg0->f14, arg0->f15);
+            initializeWonderParticle(var_s1, arg0->f14, arg0->f15);
             var_s0 -= 1;
             var_s1 += 0x14;
         } while (var_s0 > 0);
@@ -58,4 +59,3 @@ s32 func_8007523C(Dst *arg0, Src *arg1) {
     func_80075218(arg0, arg1->f2, arg1->f4);
     return 1;
 }
-

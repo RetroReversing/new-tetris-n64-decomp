@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,16 +19,16 @@ extern f32 m2c_fbits;
 #endif
 
 void func_800535B8(u8 *);
-void func_80071730(void *, void *, s32, s32, s32);
-void func_80071B08(void *);
-void func_80077408(s32, s32);
-void *func_8007E03C(s32);
-void func_80085030(void *);
-extern char D_800D3988[];
-extern char D_8011EF30[];
-extern s32 func_80071B44;
-extern s32 func_80071B88;
-extern s32 func_80071BBC;
+void initializeMenuTextEntry(void *, void *, s32, s32, s32);
+void initializePauseMenuSelection(void *);
+void loadScrollerImagePaletteMap(s32, s32);
+void *allocateScrollerAssetBuffer(s32);
+void loadSfxBank(void *);
+extern char wonderPauseMenuSoundBank[];
+extern char wonderPauseMenuTextBuffer[];
+extern s32 selectPauseMenuContinue;
+extern s32 selectPauseMenuProgress;
+extern s32 selectPauseMenuExit;
 
 typedef struct S_func_80071BF0_arg0 {
     /* 0x00 */ u8 unk_00;
@@ -42,27 +42,31 @@ typedef struct S_func_80071BF0_arg0 {
     /* 0x89 */ u8 unk_89;
 } S_func_80071BF0_arg0;
 
-void func_80071BF0(S_func_80071BF0_arg0 *arg0) {
-    func_80085030(&D_800D3988);
-    func_80077408((u8 *)arg0 + 4, 7);
-    arg0->unk_7C = 3;
-    arg0->unk_80 = (u8 *)func_8007E03C(arg0->unk_7C * 0x34);
-    func_80071730(arg0->unk_80, (u8 *)arg0 + 4, "CONTINUE", 0xC8, 0x82);
-    func_80071730(arg0->unk_80 + 0x34, (u8 *)arg0 + 4, "PROGRESS", 0xC8, 0x96);
-    func_80071730(arg0->unk_80 + 0x68, (u8 *)arg0 + 4, "EXIT", 0xC8, 0xAA);
-    *(void **)(arg0->unk_80 + 0x28) = arg0->unk_80 + 0x34;
-    *(void **)(arg0->unk_80 + 0x5C) = arg0->unk_80 + 0x68;
-    *(void **)(arg0->unk_80 + 0x90) = arg0->unk_80;
-    *(void **)(arg0->unk_80 + 0x24) = arg0->unk_80 + 0x68;
-    *(void **)(arg0->unk_80 + 0x58) = arg0->unk_80;
-    *(void **)(arg0->unk_80 + 0x8C) = arg0->unk_80 + 0x34;
-    *(void **)(arg0->unk_80 + 0x20) = &func_80071B44;
-    *(void **)(arg0->unk_80 + 0x54) = &func_80071B88;
-    *(void **)(arg0->unk_80 + 0x88) = &func_80071BBC;
-    arg0->unk_84 = arg0->unk_80;
-    func_80071B08(arg0->unk_84);
-    func_800535B8(&D_8011EF30);
-    arg0->unk_88 = 0;
-    arg0->unk_00 = 0;
+/**
+ * Loads the Wonder pause menu sound and image assets, allocates and links its three options, then
+ * initializes the selection and text state.
+ */
+void func_80071BF0(S_func_80071BF0_arg0 *menuState) {
+    loadSfxBank(&wonderPauseMenuSoundBank);
+    loadScrollerImagePaletteMap((u8 *)menuState + 4, 7);
+    menuState->unk_7C = 3;
+    menuState->unk_80 = (u8 *)allocateScrollerAssetBuffer(menuState->unk_7C * 0x34);
+    initializeMenuTextEntry(menuState->unk_80, (u8 *)menuState + 4, "CONTINUE", 0xC8, 0x82);
+    initializeMenuTextEntry(menuState->unk_80 + 0x34, (u8 *)menuState + 4, "PROGRESS", 0xC8, 0x96);
+    initializeMenuTextEntry(menuState->unk_80 + 0x68, (u8 *)menuState + 4, "EXIT", 0xC8, 0xAA);
+    *(void **)(menuState->unk_80 + 0x28) = menuState->unk_80 + 0x34;
+    *(void **)(menuState->unk_80 + 0x5C) = menuState->unk_80 + 0x68;
+    *(void **)(menuState->unk_80 + 0x90) = menuState->unk_80;
+    *(void **)(menuState->unk_80 + 0x24) = menuState->unk_80 + 0x68;
+    *(void **)(menuState->unk_80 + 0x58) = menuState->unk_80;
+    *(void **)(menuState->unk_80 + 0x8C) = menuState->unk_80 + 0x34;
+    *(void **)(menuState->unk_80 + 0x20) = &selectPauseMenuContinue;
+    *(void **)(menuState->unk_80 + 0x54) = &selectPauseMenuProgress;
+    *(void **)(menuState->unk_80 + 0x88) = &selectPauseMenuExit;
+    menuState->unk_84 = menuState->unk_80;
+    initializePauseMenuSelection(menuState->unk_84);
+    func_800535B8(&wonderPauseMenuTextBuffer);
+    menuState->unk_88 = 0;
+    menuState->unk_00 = 0;
 }
 

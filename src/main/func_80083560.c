@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800B3BFC(M2C_UNK *, void *, void *, M2C_UNK *); /* extern */
+M2C_UNK debugPrint(M2C_UNK *, void *, void *, M2C_UNK *); /* extern */
 M2C_UNK osWritebackDCacheAll();                     /* extern */
 M2C_UNK sprintf(M2C_UNK *, M2C_UNK *, void *, void *); /* extern */
 s32 strlen(void *);                                 /* extern */
@@ -28,33 +28,37 @@ extern M2C_UNK D_800DEDB4;
 extern M2C_UNK D_800DEDBC;
 extern M2C_UNK D_801209C8;
 
-void func_80083560(u8 *arg0, void *arg1) {
-  s32 sp1C;
-  u8 *temp_t1;
-  if (strlen(arg0) >= 0x29)
+/**
+ * Bounds and normalizes the error reason, formats a diagnostic message, prints it, flushes the data
+ * cache, and clears the error flag.
+ */
+void func_80083560(u8 *reason, void *routineName) {
+  s32 characterIndex;
+  u8 *textCursor;
+  if (strlen(reason) >= 0x29)
   {
-    M2C_FIELD(arg0, s8 *, 0x28) = 0;
+    M2C_FIELD(reason, s8 *, 0x28) = 0;
   }
-  if (strlen(arg1) >= 0x29)
+  if (strlen(routineName) >= 0x29)
   {
-    M2C_FIELD(arg1, s8 *, 0x28) = 0;
+    M2C_FIELD(routineName, s8 *, 0x28) = 0;
   }
-  sp1C = 0;
-  if (sp1C < strlen(arg0))
+  characterIndex = 0;
+  if (characterIndex < strlen(reason))
   {
     do
     {
-      if (((s32) (*(arg0 + sp1C)) >= 0x41) && ((s32) (*(arg0 + sp1C)) < 0x60))
+      if (((s32) (*(reason + characterIndex)) >= 0x41) && ((s32) (*(reason + characterIndex)) < 0x60))
       {
-        *(arg0 + sp1C) = (*(arg0 + sp1C)) + 0x20;
+        *(reason + characterIndex) = (*(reason + characterIndex)) + 0x20;
       }
-      sp1C += 1;
+      characterIndex += 1;
     }
-    while (sp1C < strlen(arg0));
+    while (characterIndex < strlen(reason));
   }
-  sprintf(&D_801209C8, &D_800DEDB4, arg0, arg1);
+  sprintf(&D_801209C8, &D_800DEDB4, reason, routineName);
   D_800D38F0 = 1;
-  func_800B3BFC(&D_800DEDBC, arg0, arg1, &D_801209C8);
+  debugPrint(&D_800DEDBC, reason, routineName, &D_801209C8);
   osWritebackDCacheAll();
   *D_800D38F4 = 0;
 }

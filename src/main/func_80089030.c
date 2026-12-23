@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct {
     s32 length;
@@ -60,10 +60,10 @@ typedef struct {
 } SoundState;
 
 void func_80087478(s32, u16);
-void func_8008BF58(u8 *, void *);
-void func_8008C014(u8 *, void *);
+void readAudioStreamHeader(u8 *, void *);
+void decodeAudioCommandParameters(u8 *, void *);
 s32 func_8008C0E0(void *);
-void func_800B3BFC(char *, ...);
+void debugPrint(char *, ...);
 void osWritebackDCacheAll(void);
 extern u16 D_800D3B50;
 extern char D_800DF8D8[];
@@ -84,7 +84,7 @@ s32 func_80089030(SoundState *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     s32 sp28;
 
     sp2E = arg0->bankCount;
-    func_8008BF58(arg1, &sp60);
+    readAudioStreamHeader(arg1, &sp60);
     arg1 += 0xE;
     arg0->banks[sp2E] = (SoundBank *) arg2;
     arg2 += 0x18;
@@ -102,10 +102,10 @@ s32 func_80089030(SoundState *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     }
     sp3C = ((s32) (arg1 + sp60.samples * 0x10 + sp60.unk8) + 0xF) & ~0xF;
     if (sp60.channels >= 3) {
-        func_800B3BFC(D_800DF8D8);
+        debugPrint(D_800DF8D8);
     }
     for (sp4C = 0; sp4C < sp60.samples; sp4C++) {
-        func_8008C014(arg1, &sp50);
+        decodeAudioCommandParameters(arg1, &sp50);
         osWritebackDCacheAll();
         sp28 = 1;
         for (sp2C = 0; sp2C < 0xFF; sp2C++) {

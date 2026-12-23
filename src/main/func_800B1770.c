@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_5cae51c6e093df224773.h"
 #line 1 "func.c"
 typedef struct {
     u16 button;
@@ -19,115 +19,115 @@ typedef struct {
     s16 outY;
 } PadState;
 
-void func_800B1770(PadState *arg0, PadRead *arg1) {
-    s32 temp;
+/** Updates controller button history and hold counters, filters and clamps the stick axes, then scales them for game input. */
+void func_800B1770(PadState *padState, PadRead *sample) {
+    s32 buttonBits;
 
-    temp = arg1->button;
-    arg0->previous = arg0->held;
-    arg0->held = temp;
-    arg0->pressed = (arg0->previous ^ -1) & temp;
-    if (temp & 0x800) {
-        arg0->c0C++;
+    buttonBits = sample->button;
+    padState->previous = padState->held;
+    padState->held = buttonBits;
+    padState->pressed = (padState->previous ^ -1) & buttonBits;
+    if (buttonBits & 0x800) {
+        padState->c0C++;
     } else {
-        arg0->c0C = 0;
+        padState->c0C = 0;
     }
-    if (temp & 0x400) {
-        arg0->c10++;
+    if (buttonBits & 0x400) {
+        padState->c10++;
     } else {
-        arg0->c10 = 0;
+        padState->c10 = 0;
     }
-    if (temp & 0x100) {
-        arg0->c14++;
+    if (buttonBits & 0x100) {
+        padState->c14++;
     } else {
-        arg0->c14 = 0;
+        padState->c14 = 0;
     }
-    if (temp & 0x200) {
-        arg0->c18++;
+    if (buttonBits & 0x200) {
+        padState->c18++;
     } else {
-        arg0->c18 = 0;
+        padState->c18 = 0;
     }
-    if (temp & 0x8) {
-        arg0->c1C++;
+    if (buttonBits & 0x8) {
+        padState->c1C++;
     } else {
-        arg0->c1C = 0;
+        padState->c1C = 0;
     }
-    if (temp & 0x4) {
-        arg0->c20++;
+    if (buttonBits & 0x4) {
+        padState->c20++;
     } else {
-        arg0->c20 = 0;
+        padState->c20 = 0;
     }
-    if (temp & 0x1) {
-        arg0->c24++;
+    if (buttonBits & 0x1) {
+        padState->c24++;
     } else {
-        arg0->c24 = 0;
+        padState->c24 = 0;
     }
-    if (temp & 0x2) {
-        arg0->c28++;
+    if (buttonBits & 0x2) {
+        padState->c28++;
     } else {
-        arg0->c28 = 0;
+        padState->c28 = 0;
     }
-    if (temp & 0x20) {
-        arg0->c2C++;
+    if (buttonBits & 0x20) {
+        padState->c2C++;
     } else {
-        arg0->c2C = 0;
+        padState->c2C = 0;
     }
-    if (temp & 0x10) {
-        arg0->c30++;
+    if (buttonBits & 0x10) {
+        padState->c30++;
     } else {
-        arg0->c30 = 0;
+        padState->c30 = 0;
     }
-    if (temp & 0x2000) {
-        arg0->c34++;
+    if (buttonBits & 0x2000) {
+        padState->c34++;
     } else {
-        arg0->c34 = 0;
+        padState->c34 = 0;
     }
-    if (temp & 0x1000) {
-        arg0->c38++;
-        arg0->c3C++;
+    if (buttonBits & 0x1000) {
+        padState->c38++;
+        padState->c3C++;
     } else {
-        arg0->c38 = arg0->c3C = 0;
+        padState->c38 = padState->c3C = 0;
     }
-    if (temp & 0x8000) {
-        arg0->c40++;
+    if (buttonBits & 0x8000) {
+        padState->c40++;
     } else {
-        arg0->c40 = 0;
+        padState->c40 = 0;
     }
-    if (temp & 0x4000) {
-        arg0->c44++;
+    if (buttonBits & 0x4000) {
+        padState->c44++;
     } else {
-        arg0->c44 = 0;
+        padState->c44 = 0;
     }
-    arg0->x = arg1->stick_x;
-    arg0->y = arg1->stick_y;
-    if (arg0->x >= 0) {
-        temp = arg0->x;
+    padState->x = sample->stick_x;
+    padState->y = sample->stick_y;
+    if (padState->x >= 0) {
+        buttonBits = padState->x;
     } else {
-        temp = -arg0->x;
+        buttonBits = -padState->x;
     }
-    if (temp < arg0->deadX) {
-        arg0->x = 0;
+    if (buttonBits < padState->deadX) {
+        padState->x = 0;
     }
-    if (arg0->y >= 0) {
-        temp = arg0->y;
+    if (padState->y >= 0) {
+        buttonBits = padState->y;
     } else {
-        temp = -arg0->y;
+        buttonBits = -padState->y;
     }
-    if (temp < arg0->deadY) {
-        arg0->y = 0;
+    if (buttonBits < padState->deadY) {
+        padState->y = 0;
     }
-    if (arg0->x > 80) {
-        arg0->x = 80;
+    if (padState->x > 80) {
+        padState->x = 80;
     }
-    if (arg0->y > 80) {
-        arg0->y = 80;
+    if (padState->y > 80) {
+        padState->y = 80;
     }
-    if (arg0->x < -80) {
-        arg0->x = -80;
+    if (padState->x < -80) {
+        padState->x = -80;
     }
-    if (arg0->y < -80) {
-        arg0->y = -80;
+    if (padState->y < -80) {
+        padState->y = -80;
     }
-    arg0->outX = arg0->x * 255 / 80;
-    arg0->outY = arg0->y * 255 / 80;
+    padState->outX = padState->x * 255 / 80;
+    padState->outY = padState->y * 255 / 80;
 }
-

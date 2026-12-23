@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80052B30(void *, s32 *);           /* extern */
-extern s32 D_800E20C0;
+s32 drawRotatedPieceSprite(void *, s32 *);           /* extern */
+extern s32 gDisplayListHead;
 
 void func_80053280(u8 *arg0) {
   do
@@ -32,7 +32,7 @@ void func_80053280(u8 *arg0) {
         {
           do
           {
-            func_80052B30(arg0 + 0x20, &D_800E20C0);
+            drawRotatedPieceSprite(arg0 + 0x20, &gDisplayListHead);
           }
           while (0);
         }

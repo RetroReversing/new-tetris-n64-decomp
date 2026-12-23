@@ -1,26 +1,30 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-s32 func_80050CA8();
+s32 findPlayerRecordIndex();
 extern s32 D_8011EB2C[];
 
-u32 func_80050DB4(void *arg0) {
-    register u32 var_s0;
-    register s32 var_s1;
-    register u32 temp_s2;
+/**
+ * Scans active players that have no matching player record and returns the smallest score stored for
+ * those entries. Returns UINT32_MAX when every active player already has a record.
+ */
+u32 func_80050DB4(void *playerState) {
+    register u32 lowestScore;
+    register s32 playerIndex;
+    register u32 playerScore;
 
-    var_s0 = -1U;
-    var_s1 = 0;
-    if (var_s1 < (s32) (*(u8 *)((s8 *)arg0 + 5))) {
+    lowestScore = -1U;
+    playerIndex = 0;
+    if (playerIndex < (s32) (*(u8 *)((s8 *)playerState + 5))) {
         do {
-            if (func_80050CA8(arg0, var_s1) == 0xFF) {
-                temp_s2 = (*(u32 *)((s8 *)D_8011EB2C[var_s1] + 0x6818));
-                if (temp_s2 < var_s0) {
-                    var_s0 = temp_s2;
+            if (findPlayerRecordIndex(playerState, playerIndex) == 0xFF) {
+                playerScore = (*(u32 *)((s8 *)D_8011EB2C[playerIndex] + 0x6818));
+                if (playerScore < lowestScore) {
+                    lowestScore = playerScore;
                 }
             }
-            var_s1 += 1;
-        } while (var_s1 < (s32) (*(u8 *)((s8 *)arg0 + 5)));
+            playerIndex += 1;
+        } while (playerIndex < (s32) (*(u8 *)((s8 *)playerState + 5)));
     }
-    return var_s0;
+    return lowestScore;
 }
 

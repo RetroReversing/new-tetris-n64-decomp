@@ -1,27 +1,31 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-s32 func_80073C60(void *);
-s32 func_80073D70(void *);
-s32 func_80074024(void *);
-s32 func_80083560();
-extern u8 D_8011EF20;
+s32 shuffleActivePlayers(void *);
+s32 drawCharacterPortrait(void *);
+s32 drawWonderSceneOverlay(void *);
+s32 reportGameError();
+extern u8 numberOfActivePlayers;
 
-void func_8007434C(void *arg0) {
-    if (*((u8 *)arg0 + 1) != 0) {
-        func_80073C60(arg0);
+/**
+ * Optionally shuffles active players, then selects the Hot Potato rendering path for the current
+ * player count. Reports a game error for unsupported counts.
+ */
+void func_8007434C(void *modeState) {
+    if (*((u8 *)modeState + 1) != 0) {
+        shuffleActivePlayers(modeState);
     }
-    switch (D_8011EF20) {
+    switch (numberOfActivePlayers) {
     case 1:
         break;
     case 2:
-        func_80073D70(arg0);
+        drawCharacterPortrait(modeState);
         break;
     case 3:
     case 4:
-        func_80074024(arg0);
+        drawWonderSceneOverlay(modeState);
         break;
     default:
-        func_80083560("Invalid player count for HotPotato", "HotPotato_Render(), hotpotato.c");
+        reportGameError("Invalid player count for HotPotato", "HotPotato_Render(), hotpotato.c");
         break;
     }
 }

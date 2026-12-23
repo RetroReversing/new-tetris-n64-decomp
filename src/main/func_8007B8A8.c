@@ -1,26 +1,30 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 extern char D_800D2F40[];
 typedef struct { unsigned char pad[4]; int value; } __repair_field_4;
-void func_8007B8A8(void *arg0, s32 arg1, s32 arg2)
+/**
+ * Writes a value into a bitstream, emitting a byte whenever the current byte fills and masking off the
+ * bits already written. It updates the stream's partial byte and remaining bit count in place.
+ */
+void func_8007B8A8(void *bitstreamState, s32 valueToWrite, s32 remainingBitCount)
 {
-  if (arg2 >= (((__repair_field_4 *)arg0)->value))
+  if (remainingBitCount >= (((__repair_field_4 *)bitstreamState)->value))
   {
     do
     {
-      *((s32 *) (((s8 *) arg0) + 0)) = (s32) (((*((s32 *) (((s8 *) arg0) + 0))) << (((__repair_field_4 *)arg0)->value)) | (arg1 >> (arg2 - (((__repair_field_4 *)arg0)->value))));
-      *((s8 *) ((*((s32 *) (((s8 *) arg0) + 0xC))) + (*((s32 *) (((s8 *) arg0) + 8))))) = (s8) (*((s32 *) (((s8 *) arg0) + 0)));
-      *((s32 *) (((s8 *) arg0) + 8)) += 1;
-      arg1 &= *(s32 *)(D_800D2F40 + ((arg2 - (((__repair_field_4 *)arg0)->value)) * 4));
-      arg2 -= ((__repair_field_4 *)arg0)->value;
-      *((s32 *) (((s8 *) arg0) + 0)) = 0;
-      ((__repair_field_4 *)arg0)->value = 8;
+      *((s32 *) (((s8 *) bitstreamState) + 0)) = (s32) (((*((s32 *) (((s8 *) bitstreamState) + 0))) << (((__repair_field_4 *)bitstreamState)->value)) | (valueToWrite >> (remainingBitCount - (((__repair_field_4 *)bitstreamState)->value))));
+      *((s8 *) ((*((s32 *) (((s8 *) bitstreamState) + 0xC))) + (*((s32 *) (((s8 *) bitstreamState) + 8))))) = (s8) (*((s32 *) (((s8 *) bitstreamState) + 0)));
+      *((s32 *) (((s8 *) bitstreamState) + 8)) += 1;
+      valueToWrite &= *(s32 *)(D_800D2F40 + ((remainingBitCount - (((__repair_field_4 *)bitstreamState)->value)) * 4));
+      remainingBitCount -= ((__repair_field_4 *)bitstreamState)->value;
+      *((s32 *) (((s8 *) bitstreamState) + 0)) = 0;
+      ((__repair_field_4 *)bitstreamState)->value = 8;
     }
-    while (arg2 >= (((__repair_field_4 *)arg0)->value));
+    while (remainingBitCount >= (((__repair_field_4 *)bitstreamState)->value));
   }
-  if (arg2 > 0)
+  if (remainingBitCount > 0)
   {
-    *((s32 *) (((s8 *) arg0) + 0)) = (s32) (((*((s32 *) (((s8 *) arg0) + 0))) << arg2) | arg1);
-    ((__repair_field_4 *)arg0)->value -= arg2;
+    *((s32 *) (((s8 *) bitstreamState) + 0)) = (s32) (((*((s32 *) (((s8 *) bitstreamState) + 0))) << remainingBitCount) | valueToWrite);
+    ((__repair_field_4 *)bitstreamState)->value -= remainingBitCount;
   }
 }

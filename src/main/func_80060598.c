@@ -1,30 +1,34 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-s32 func_8005FAE0();                            /* extern */
-s32 func_8005FEA0(u8);                          /* extern */
-s32 func_8006005C(u8);                          /* extern */
-s32 func_80060284(u8);                          /* extern */
-s32 func_800603F8(u8);                          /* extern */
-s32 func_80083560(s32 *, s32 *);        /* extern */
-extern u8 D_8011EF20;
+s32 setWonderPanelPosition();                            /* extern */
+s32 drawMultisquareTrail(u8);                          /* extern */
+s32 drawPieceTrailPreview(u8);                          /* extern */
+s32 setupMultisquareTrail(u8);                          /* extern */
+s32 prepareWonderPlayerTrail(u8);                          /* extern */
+s32 reportGameError(s32 *, s32 *);        /* extern */
+extern u8 numberOfActivePlayers;
 
-void func_80060598(u8 arg0) {
-    func_8005FAE0();
-    switch (D_8011EF20) {
+/**
+ * Sets the Wonder panel position and initializes playfield graphics for the active player count,
+ * reporting an error for unsupported counts.
+ */
+void func_80060598(u8 playerIndex) {
+    setWonderPanelPosition();
+    switch (numberOfActivePlayers) {
         case 1:
-            func_8005FEA0(arg0);
+            drawMultisquareTrail(playerIndex);
             break;
         case 2:
-            func_8006005C(arg0);
+            drawPieceTrailPreview(playerIndex);
             break;
         case 3:
-            func_80060284(arg0);
+            setupMultisquareTrail(playerIndex);
             break;
         case 4:
-            func_800603F8(arg0);
+            prepareWonderPlayerTrail(playerIndex);
             break;
         default:
-            func_80083560("Playfield:Init invalid playercount", "pfgfx.c");
+            reportGameError("Playfield:Init invalid playercount", "pfgfx.c");
             break;
     }
 }

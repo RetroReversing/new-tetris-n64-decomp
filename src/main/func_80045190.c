@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,81 +17,85 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80046218();
-s32 func_80047C58();
-s32 func_8005BBFC();
-s32 func_8005BE40();
-s32 func_80077098();
-s32 func_800773A4();
-s32 func_800773B8();
-s32 func_80077960();
-s32 func_800A3AF0();
+s32 getHallOfFamePage();
+s32 drawHallOfFameEntries();
+s32 beginDisplayListBatch();
+s32 finishDisplayListBatch();
+s32 updateHallOfFameTextState();
+s32 startHallOfFameTransition();
+s32 clearHallOfFameTransition();
+s32 drawMenuText();
+s32 getGameUpdateDelta();
 s32 sprintf();
-extern void *D_800C5E10;
+extern void *gHallOfFameMenuState;
 extern u8 D_800CF840;
-extern char D_800E20C0[];
+extern char gDisplayListHead[];
 
+/**
+ * Advances and draws the Hall of Fame menu, updates its page transition and draws the A, mode, B, and
+ * Exit labels.
+ */
 void func_80045190(void) {
-    register u8 *temp_s0;
-    register s32 temp_s1;
-    register s32 temp_s2;
-    register void *temp_s3;
-    register u16 temp_s4;
-    register s32 temp_s5;
+    register u8 *menuState;
+    register s32 frameAdvance;
+    register s32 pageOrRow;
+    register void *animationState;
+    register u16 rowHeight;
+    register s32 secondOptionHeight;
     s32 sp48;
     char sp4C[0x8];
 
-    temp_s0 = D_800C5E10;
-    if ((M2C_FIELD(temp_s0, u8 *, 0) == 0) && !(M2C_FIELD(*M2C_FIELD(temp_s0, void ****, 8), u8 *, 0x20) & 1)) {
-        func_800773A4(*M2C_FIELD(temp_s0, void ****, 8));
+    menuState = gHallOfFameMenuState;
+    if ((M2C_FIELD(menuState, u8 *, 0) == 0) && !(M2C_FIELD(*M2C_FIELD(menuState, void ****, 8), u8 *, 0x20) & 1)) {
+        startHallOfFameTransition(*M2C_FIELD(menuState, void ****, 8));
     }
-    temp_s1 = func_800A3AF0() & 0xFF;
-    if ((M2C_FIELD(temp_s0, u16 *, 2) + temp_s1) < 0xFFFF) {
-        M2C_FIELD(temp_s0, u16 *, 2) += temp_s1;
+    frameAdvance = getGameUpdateDelta() & 0xFF;
+    if ((M2C_FIELD(menuState, u16 *, 2) + frameAdvance) < 0xFFFF) {
+        M2C_FIELD(menuState, u16 *, 2) += frameAdvance;
     } else {
-        M2C_FIELD(temp_s0, u16 *, 2) = 0xFFFFU;
+        M2C_FIELD(menuState, u16 *, 2) = 0xFFFFU;
     }
-    temp_s2 = func_80046218(M2C_FIELD(temp_s0, s8 *, 1)) & 0xFFFF;
-    if ((M2C_FIELD(*M2C_FIELD(temp_s0, s32 **, 8), u8 *, 0x20) & 1) && ((s32) M2C_FIELD(temp_s0, u16 *, 2) >= (s32) M2C_FIELD(*M2C_FIELD(temp_s0, void ***, 4), u16 *, 2))) {
-        if ((temp_s2 == 0) || (temp_s2 == 6)) {
-            temp_s3 = M2C_FIELD(*(s32 *)*M2C_FIELD(temp_s0, s32 **, 8), s32 **, 0x1D0);
-            if (M2C_FIELD(temp_s3, f32 *, 0x18) == 0.0f) {
-                M2C_FIELD(temp_s3, f32 *, 0x18) = 1.0f;
-                M2C_FIELD(M2C_FIELD(temp_s3, s32 **, 0xC), f32 *, 0x18) = 0.0f;
+    pageOrRow = getHallOfFamePage(M2C_FIELD(menuState, s8 *, 1)) & 0xFFFF;
+    if ((M2C_FIELD(*M2C_FIELD(menuState, s32 **, 8), u8 *, 0x20) & 1) && ((s32) M2C_FIELD(menuState, u16 *, 2) >= (s32) M2C_FIELD(*M2C_FIELD(menuState, void ***, 4), u16 *, 2))) {
+        if ((pageOrRow == 0) || (pageOrRow == 6)) {
+            animationState = M2C_FIELD(*(s32 *)*M2C_FIELD(menuState, s32 **, 8), s32 **, 0x1D0);
+            if (M2C_FIELD(animationState, f32 *, 0x18) == 0.0f) {
+                M2C_FIELD(animationState, f32 *, 0x18) = 1.0f;
+                M2C_FIELD(M2C_FIELD(animationState, s32 **, 0xC), f32 *, 0x18) = 0.0f;
             }
         } else {
-            func_800773B8(*M2C_FIELD(temp_s0, s32 **, 8));
+            clearHallOfFameTransition(*M2C_FIELD(menuState, s32 **, 8));
         }
-        if ((M2C_FIELD(temp_s0, u8 *, 0) == 0) && (M2C_FIELD(temp_s0, s8 *, 1) == 0x30) && (D_800CF840 == 0)) {
-            M2C_FIELD(temp_s0, u8 *, 0) = 0xAU;
+        if ((M2C_FIELD(menuState, u8 *, 0) == 0) && (M2C_FIELD(menuState, s8 *, 1) == 0x30) && (D_800CF840 == 0)) {
+            M2C_FIELD(menuState, u8 *, 0) = 0xAU;
         }
     }
-    func_80077098(*M2C_FIELD(temp_s0, s32 **, 8));
-    if ((M2C_FIELD(temp_s0, u8 *, 0) == 0) || (M2C_FIELD(temp_s0, u8 *, 0) == 0xA)) {
-        func_8005BBFC(D_800E20C0);
-        if (!(M2C_FIELD(*M2C_FIELD(temp_s0, s32 **, 8), u8 *, 0x20) & 1) || ((temp_s2 == 0) && ((s32) M2C_FIELD(temp_s0, u16 *, 2) >= 0xABD)) || ((temp_s2 == 6) && ((s32) M2C_FIELD(temp_s0, u16 *, 2) >= 0xF9F))) {
-            func_80047C58(temp_s0 + 0xC);
+    updateHallOfFameTextState(*M2C_FIELD(menuState, s32 **, 8));
+    if ((M2C_FIELD(menuState, u8 *, 0) == 0) || (M2C_FIELD(menuState, u8 *, 0) == 0xA)) {
+        beginDisplayListBatch(gDisplayListHead);
+        if (!(M2C_FIELD(*M2C_FIELD(menuState, s32 **, 8), u8 *, 0x20) & 1) || ((pageOrRow == 0) && ((s32) M2C_FIELD(menuState, u16 *, 2) >= 0xABD)) || ((pageOrRow == 6) && ((s32) M2C_FIELD(menuState, u16 *, 2) >= 0xF9F))) {
+            drawHallOfFameEntries(menuState + 0xC);
         }
-        temp_s5 = ((M2C_FIELD(temp_s0, s16 *, 0xF8) * 4) + (temp_s4 = M2C_FIELD(temp_s0, u16 *, 0x80))) & 0xFFFF;
-        temp_s2 = 0x82;
+        secondOptionHeight = ((M2C_FIELD(menuState, s16 *, 0xF8) * 4) + (rowHeight = M2C_FIELD(menuState, u16 *, 0x80))) & 0xFFFF;
+        pageOrRow = 0x82;
         sprintf(sp4C, "A");
-        func_80077960(D_800E20C0, temp_s0 + 0xC, temp_s2, 0x10A, sp4C, 0x7F, 0x7F, 0xFF, 0xFF);
-        temp_s2 += temp_s4;
-        temp_s2 &= 0xFFFF;
-        if (M2C_FIELD(temp_s0, u8 *, 0) == 0xA) {
+        drawMenuText(gDisplayListHead, menuState + 0xC, pageOrRow, 0x10A, sp4C, 0x7F, 0x7F, 0xFF, 0xFF);
+        pageOrRow += rowHeight;
+        pageOrRow &= 0xFFFF;
+        if (M2C_FIELD(menuState, u8 *, 0) == 0xA) {
             sprintf(sp4C, "FINALE");
         } else {
             sprintf(sp4C, "HALL");
         }
-        func_80077960(D_800E20C0, temp_s0 + 0x84, temp_s2, 0x10A, sp4C, 0xFF, 0xFF, 0xFF, 0xFF);
-        temp_s2 = (temp_s2 + temp_s5) & 0xFFFF;
+        drawMenuText(gDisplayListHead, menuState + 0x84, pageOrRow, 0x10A, sp4C, 0xFF, 0xFF, 0xFF, 0xFF);
+        pageOrRow = (pageOrRow + secondOptionHeight) & 0xFFFF;
         sprintf(sp4C, "B");
-        func_80077960(D_800E20C0, temp_s0 + 0xC, temp_s2, 0x10A, sp4C, 0x7F, 0xFF, 0x7F, 0xFF);
-        temp_s2 += temp_s4;
-        temp_s2 &= 0xFFFF;
+        drawMenuText(gDisplayListHead, menuState + 0xC, pageOrRow, 0x10A, sp4C, 0x7F, 0xFF, 0x7F, 0xFF);
+        pageOrRow += rowHeight;
+        pageOrRow &= 0xFFFF;
         sprintf(sp4C, "EXIT");
-        func_80077960(D_800E20C0, temp_s0 + 0x84, temp_s2, 0x10A, sp4C, 0xFF, 0xFF, 0xFF, 0xFF);
-        func_8005BE40(D_800E20C0);
+        drawMenuText(gDisplayListHead, menuState + 0x84, pageOrRow, 0x10A, sp4C, 0xFF, 0xFF, 0xFF, 0xFF);
+        finishDisplayListBatch(gDisplayListHead);
     }
 }
 

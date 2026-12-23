@@ -18,23 +18,27 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80061198();                            /* extern */
+M2C_UNK initializeVideoModeTables();                            /* extern */
 s32 func_800B6A90(s32);                             /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, s32 *, M2C_UNK);      /* extern */
-extern s8 D_800CFE34;
+extern s8 gVideoInitComplete;
 extern M2C_UNK D_80110558;
 
+/**
+ * Waits for the startup message, masks interrupts while setting up video mode tables, restores the
+ * previous interrupt mask, and then idles forever.
+ */
 void func_80049C70(void) {
-    s32 sp1C;
-    s32 sp18;
+    s32 messageResult;
+    s32 previousInterruptMask;
 
-    sp1C = 0;
-    D_800CFE34 = 0;
-    osRecvMesg(&D_80110558, &sp1C, 1);
-    sp18 = func_800B6A90(0x80401);
-    D_800CFE34 = 1;
-    func_80061198();
-    func_800B6A90(sp18);
+    messageResult = 0;
+    gVideoInitComplete = 0;
+    osRecvMesg(&D_80110558, &messageResult, 1);
+    previousInterruptMask = func_800B6A90(0x80401);
+    gVideoInitComplete = 1;
+    initializeVideoModeTables();
+    func_800B6A90(previousInterruptMask);
 loop_1:
     goto loop_1;
 }

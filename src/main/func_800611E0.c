@@ -18,20 +18,24 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80061198();                            /* extern */
-extern s32 D_80000300;
+M2C_UNK initializeVideoModeTables();                            /* extern */
+extern s32 gVideoModeSelection;
 extern s32 D_8000030C;
 extern M2C_UNK D_8000031C;
 extern M2C_UNK D_800D9570;
 
+/**
+ * Caches the active video mode's register values for later use, initializing the mode tables first
+ * when the video mode has already been set.
+ */
 void func_800611E0(void) {
     if (D_8000030C == 1) {
-        func_80061198();
-        if (D_80000300 == 2) {
+        initializeVideoModeTables();
+        if (gVideoModeSelection == 2) {
 
         }
     } else {
-        if (D_80000300 == 0) {
+        if (gVideoModeSelection == 0) {
             M2C_FIELD(&D_8000031C, s32 *, 0) = (s32) M2C_FIELD(&D_800D9570, s32 *, 0x508);
             M2C_FIELD(&D_8000031C, s32 *, 4) = (s32) M2C_FIELD(&D_800D9570, s32 *, 0x520);
             M2C_FIELD(&D_8000031C, s32 *, 8) = (s32) M2C_FIELD(&D_800D9570, s32 *, 0x530);
@@ -41,7 +45,7 @@ void func_800611E0(void) {
             M2C_FIELD(&D_8000031C, s32 *, 0x18) = (s32) M2C_FIELD(&D_800D9570, s32 *, 0x52C);
             M2C_FIELD(&D_8000031C, s32 *, 0x1C) = (s32) M2C_FIELD(&D_800D9570, s32 *, 0x540);
         }
-        if (D_80000300 == 1) {
+        if (gVideoModeSelection == 1) {
             M2C_FIELD(&D_8000031C, s32 *, 0) = (s32) M2C_FIELD(&D_800D9570, s32 *, 0xA8);
             M2C_FIELD(&D_8000031C, s32 *, 4) = (s32) M2C_FIELD(&D_800D9570, s32 *, 0xC0);
             M2C_FIELD(&D_8000031C, s32 *, 8) = (s32) M2C_FIELD(&D_800D9570, s32 *, 0xD0);
@@ -51,7 +55,7 @@ void func_800611E0(void) {
             M2C_FIELD(&D_8000031C, s32 *, 0x18) = (s32) M2C_FIELD(&D_800D9570, s32 *, 0xCC);
             M2C_FIELD(&D_8000031C, s32 *, 0x1C) = (s32) M2C_FIELD(&D_800D9570, s32 *, 0xE0);
         }
-        if (D_80000300 == 2) {
+        if (gVideoModeSelection == 2) {
             M2C_FIELD(&D_8000031C, s32 *, 0) = (s32) M2C_FIELD(&D_800D9570, s32 *, 0x968);
             M2C_FIELD(&D_8000031C, s32 *, 4) = (s32) M2C_FIELD(&D_800D9570, s32 *, 0x980);
             M2C_FIELD(&D_8000031C, s32 *, 8) = (s32) M2C_FIELD(&D_800D9570, s32 *, 0x990);

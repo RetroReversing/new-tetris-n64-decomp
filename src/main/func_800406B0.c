@@ -1,40 +1,44 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct {
     u8 pad[0xA];
     u8 val;
 } S_D_8011FB70;
 
-extern S_D_8011FB70 *D_8011FB70;
+extern S_D_8011FB70 *gCurrentFallingPiece;
 
-void func_800406B0(u8 arg0, s8 *arg1, s8 *arg2) {
-    register s8 var_a3;
-    register u8 var_t0;
-    register u8 var_t1;
+/**
+ * Counts clockwise and counterclockwise quarter turns from a candidate rotation to the falling piece's
+ * current rotation. It writes both distances to the caller's output values.
+ */
+void func_800406B0(u8 startingRotation, s8 *clockwiseDistance, s8 *counterclockwiseDistance) {
+    register s8 rotation;
+    register u8 clockwiseSteps;
+    register u8 counterclockwiseSteps;
 
-    var_a3 = arg0;
-    var_t0 = 0;
-    if (var_a3 != D_8011FB70->val) {
+    rotation = startingRotation;
+    clockwiseSteps = 0;
+    if (rotation != gCurrentFallingPiece->val) {
         do {
-            var_a3 += 1;
-            if (var_a3 >= 4) {
-                var_a3 = 0;
+            rotation += 1;
+            if (rotation >= 4) {
+                rotation = 0;
             }
-            var_t0 = var_t0 + 1;
-        } while (var_a3 != D_8011FB70->val);
+            clockwiseSteps = clockwiseSteps + 1;
+        } while (rotation != gCurrentFallingPiece->val);
     }
-    var_a3 = arg0;
-    var_t1 = 0;
-    if (var_a3 != D_8011FB70->val) {
+    rotation = startingRotation;
+    counterclockwiseSteps = 0;
+    if (rotation != gCurrentFallingPiece->val) {
         do {
-            var_a3 -= 1;
-            if (var_a3 < 0) {
-                var_a3 = 3;
+            rotation -= 1;
+            if (rotation < 0) {
+                rotation = 3;
             }
-            var_t1 = var_t1 + 1;
-        } while (var_a3 != D_8011FB70->val);
+            counterclockwiseSteps = counterclockwiseSteps + 1;
+        } while (rotation != gCurrentFallingPiece->val);
     }
-    *arg1 = var_t0;
-    *arg2 = var_t1;
+    *clockwiseDistance = clockwiseSteps;
+    *counterclockwiseDistance = counterclockwiseSteps;
 }
 

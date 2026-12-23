@@ -1,13 +1,13 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 typedef struct {
     u32 w0;
     u32 w1;
 } GfxWords;
 
-extern u16 D_800D9190;
-extern s32 D_800D9194;
-void *func_800B1B64(s32);
+extern u16 spriteMode;
+extern s32 spriteModeState;
+void *getSpriteCommandBufferForMode(s32);
 
 #define SHL(v, s, w) ((u32) (((u32) (v) & ((0x01 << (w)) - 1)) << (s)))
 
@@ -69,15 +69,15 @@ void func_800B1BFC(void **arg0, s32 arg1, void *arg2, u16 arg3, u16 arg4, f32 ar
     size = arg3 * tileH;
     for (i = 0; i < rows; i++) {
         y = i * drawH;
-        LOAD_TILE(i * size + (u16 *) arg2, D_800D9194, arg3, 0, 0, arg3 - 1, tileH - 1);
-        PKT(SHL(0xDE, 24, 8), func_800B1B64(D_800D9190));
+        LOAD_TILE(i * size + (u16 *) arg2, spriteModeState, arg3, 0, 0, arg3 - 1, tileH - 1);
+        PKT(SHL(0xDE, 24, 8), getSpriteCommandBufferForMode(spriteMode));
         TEX_RECT(arg7 << 2, (arg8 + y) << 2, ((arg7 + drawW) << 2) - 1, ((arg8 + drawH + y) << 2) - 1, 0, 0, 0, dsdx, dtdy);
     }
     if (rem) {
         y += drawH;
         remH = rem * arg6;
-        LOAD_TILE(i * size + (u16 *) arg2, D_800D9194, arg3, 0, 0, arg3 - 1, rem - 1);
-        PKT(SHL(0xDE, 24, 8), func_800B1B64(D_800D9190));
+        LOAD_TILE(i * size + (u16 *) arg2, spriteModeState, arg3, 0, 0, arg3 - 1, rem - 1);
+        PKT(SHL(0xDE, 24, 8), getSpriteCommandBufferForMode(spriteMode));
         TEX_RECT(arg7 << 2, (arg8 + y) << 2, ((arg7 + drawW) << 2) - 1, ((arg8 + remH + y) << 2) - 1, 0, 0, 0, dsdx, dtdy);
     }
     *arg0 = gfx;

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* identical to func_80060654 (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8004360C in MICROMACHINES64TURBO (matched), with its names changed by decompdecomp */
@@ -16,9 +16,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800AB934();                            /* extern */
+M2C_UNK releaseOverlayResource();                            /* extern */
 
 void func_800A6AA8(void) {
-    func_800AB934();
+    releaseOverlayResource();
 }
 

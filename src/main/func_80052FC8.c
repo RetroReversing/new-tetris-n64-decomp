@@ -18,20 +18,24 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80052D48(void *);                      /* extern */
+s32 markFinishTimerElapsed(void *);                      /* extern */
 
-void func_80052FC8(void *arg0, u32 arg1) {
-  if ((*(u8 *)((s8 *)arg0 + 0x38)) == 0)
+/**
+ * Advances the game finish timer while finish timing is active. If the remaining time is shorter than
+ * the elapsed frames, it marks the timer as elapsed.
+ */
+void func_80052FC8(void *gameState, u32 elapsedFrames) {
+  if ((*(u8 *)((s8 *)gameState + 0x38)) == 0)
   {
     do
     {
-      if (((u32) (*(u32 *)((s8 *)arg0 + 8))) < arg1)
+      if (((u32) (*(u32 *)((s8 *)gameState + 8))) < elapsedFrames)
       {
-        func_80052D48(arg0);
+        markFinishTimerElapsed(gameState);
         return;
       }
     }
     while (0);
-    (*(u32 *)((s8 *)arg0 + 8)) = (u32) ((*(u32 *)((s8 *)arg0 + 8)) - arg1);
+    (*(u32 *)((s8 *)gameState + 8)) = (u32) ((*(u32 *)((s8 *)gameState + 8)) - elapsedFrames);
   }
 }

@@ -18,30 +18,34 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80051CB0(M2C_UNK *);                   /* extern */
-M2C_UNK func_80051F30(M2C_UNK *);                   /* extern */
-M2C_UNK func_80055000();                            /* extern */
+M2C_UNK updateGameplayPlayers(M2C_UNK *);                   /* extern */
+M2C_UNK renderAllPlayers(M2C_UNK *);                   /* extern */
+M2C_UNK updatePlayerResultsAndRecords();                            /* extern */
 s32 func_80072140(u8);                              /* extern */
-s32 func_800A3AF0();                                /* extern */
-extern s8 D_800CFD48;
-extern s8 D_800CFEE8;
-extern s32 D_801109F4;
+s32 getGameUpdateDelta();                                /* extern */
+extern s8 gWonderViewerConfig;
+extern s8 wonderSceneReady;
+extern s32 gFrameDelta;
 extern M2C_UNK D_80110A00;
 extern u8 D_80110A01;
 extern u8 D_80110A04;
 
+/**
+ * Advances the gameplay and rendering for all players, then updates results or checks whether the
+ * Wonder scene is ready. It stores the frame delta used by the game loop.
+ */
 void func_8006CD98(void) {
-    D_801109F4 = func_800A3AF0();
-    func_80051CB0(&D_80110A00);
-    func_80051F30(&D_80110A00);
+    gFrameDelta = getGameUpdateDelta();
+    updateGameplayPlayers(&D_80110A00);
+    renderAllPlayers(&D_80110A00);
     switch (D_80110A01) {
         case 2:
-            func_80055000();
+            updatePlayerResultsAndRecords();
             break;
         case 1:
             if (func_80072140(D_80110A04) != 0) {
-                D_800CFEE8 = 0xB;
-                D_800CFD48 = 0;
+                wonderSceneReady = 0xB;
+                gWonderViewerConfig = 0;
             }
             break;
     }

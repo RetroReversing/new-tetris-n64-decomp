@@ -1,16 +1,20 @@
 #include "decompdecomp_sync_3213dd259bd854e8eb28.h"
 #line 1 "func.c"
-void func_8003E2C8(s8 *arg0, u8 arg1) {
-    register s32 i;
-    (arg0 + (arg0[arg1 + 1] * 3))[9] = 0;
-    i = arg1 & 0xFF;
-    if (i < 5) {
+/**
+ * Removes one candidate from the compact AI placement list by shifting later entries down. Clears the
+ * removed candidate's marker, terminates the list, and decrements its count.
+ */
+void func_8003E2C8(s8 *candidates, u8 candidateIndex) {
+    register s32 shiftIndex;
+    (candidates + (candidates[candidateIndex + 1] * 3))[9] = 0;
+    shiftIndex = candidateIndex & 0xFF;
+    if (shiftIndex < 5) {
         do {
-            if ((arg0 + i)[2] == -1) break;
-            (arg0 + i)[1] = (arg0 + i)[2];
-            i = (i + 1) & 0xFF;
-        } while (i < 5);
+            if ((candidates + shiftIndex)[2] == -1) break;
+            (candidates + shiftIndex)[1] = (candidates + shiftIndex)[2];
+            shiftIndex = (shiftIndex + 1) & 0xFF;
+        } while (shiftIndex < 5);
     }
-    (arg0 + i)[1] = -1;
-    *(u8 *)arg0 -= 1;
+    (candidates + shiftIndex)[1] = -1;
+    *(u8 *)candidates -= 1;
 }

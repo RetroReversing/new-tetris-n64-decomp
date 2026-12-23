@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct { u8 *img; s32 mode; s32 x; s32 y; s32 r; s32 g; s32 b; s32 a; s32 pad; } MenuSprite;
 typedef struct { u8 *text; s32 mode; s32 x; s32 y; s32 r; s32 g; s32 b; s32 a; u8 font; u8 pad21[3]; u16 flags; u16 pad26; s32 (*func)(void *, f32); s32 back; void *data; s32 pad34; } MenuItem;
@@ -11,31 +11,31 @@ typedef struct { u8 pad0[0x84]; s32 pressed; } MenuPad;
 typedef struct { u8 pad0[0x24]; s32 pressed; MenuPad rest; } MenuPads;
 s32 func_8003B5D0(void *);
 s32 func_8003B66C(void *, s32);
-s32 func_8004A34C(void);
+s32 waitForAssetTransfers(void);
 s32 func_80057460(void *, void *, s32, s32, s32, s32, s32, s32, s32);
-s32 func_8005BBFC(void *);
-s32 func_8005BE40(void *);
-s32 func_80077960(void *, void *, s32, s32, void *, s32, s32, s32, s32);
-s32 func_80077AA8(void *, void *, s32, s32, s32, s32, s32, s32, s32);
+s32 beginDisplayListBatch(void *);
+s32 finishDisplayListBatch(void *);
+s32 drawMenuText(void *, void *, s32, s32, void *, s32, s32, s32, s32);
+s32 drawGlyphStrip(void *, void *, s32, s32, s32, s32, s32, s32, s32);
 s32 func_80077D38(void *, s32);
-s32 func_80077D88(void *, void *);
-u8 func_80078300(s32);
-s32 func_8007E750(void);
+s32 getMenuTextWidth(void *, void *);
+u8 getWonderRankFromRate(s32);
+s32 updateLogoFade(void);
 s32 func_8007E9F8(f32);
-s32 func_80083560(char *, char *);
-s32 func_8008A5C8(void *, void *, s32);
-s32 func_80090A44(void);
-s32 func_80091440(MenuState *, s32, s32 *);
-s32 func_80091744(MenuState *, s32, s32 *);
-s32 func_80091A8C(MenuState *);
+s32 reportGameError(char *, char *);
+s32 playPieceMoveSound(void *, void *, s32);
+s32 unloadWonderViewerMenuAssets(void);
+s32 selectNextMenuEntry(MenuState *, s32, s32 *);
+s32 updateMenuEntrySelection(MenuState *, s32, s32 *);
+s32 resetMenuTextOnSelection(MenuState *);
 s32 func_80091D60(void *, MenuState *, s32, f32);
 s32 func_8009DDF4(MenuState *);
-s32 func_800A3AF0(void);
-extern u8 D_800CFD48;
+s32 getGameUpdateDelta(void);
+extern u8 gWonderViewerConfig;
 extern s32 D_800CFD50;
 extern u8 D_800CFEE4;
-extern u8 D_800CFEE8;
-extern s32 D_800D3988;
+extern u8 wonderSceneReady;
+extern s32 wonderPauseMenuSoundBank;
 extern u8 D_800D3CF0;
 extern s32 D_800D3CF8;
 extern s32 D_800D3CFC;
@@ -76,13 +76,13 @@ extern f64 D_800E03E8;
 extern f64 D_800E03F0;
 extern f64 D_800E03F8;
 extern f64 D_800E0400;
-extern s32 D_800E20C0;
+extern s32 gDisplayListHead;
 extern s32 D_8010DE40;
-extern MenuPads D_8011EF30[];
-extern s32 D_801235B0;
+extern MenuPads wonderPauseMenuTextBuffer[];
+extern s32 pieceAudioState;
 extern s32 D_80128EB0;
 extern s32 D_80128F28;
-extern void *D_8012901C;
+extern void *wonderViewerMenuHeapBlock;
 extern void *D_80129020;
 extern void *D_80129024;
 extern MenuItem *D_801291F4;
@@ -120,10 +120,10 @@ void func_80099674(MenuState *arg0) {
         func_8003B5D0(&D_8010DE40);
         D_800D3E40 = 8;
         if (func_8003B66C(&D_8010DE40, 0)) {
-            func_8004A34C();
-            func_80090A44();
-            D_800CFEE8 = 0;
-            D_800CFD48 = 1;
+            waitForAssetTransfers();
+            unloadWonderViewerMenuAssets();
+            wonderSceneReady = 0;
+            gWonderViewerConfig = 1;
             return;
         }
         if (D_800D3D30) {
@@ -141,26 +141,26 @@ void func_80099674(MenuState *arg0) {
         }
     }
     if (items != 0) {
-        func_8005BBFC(&D_800E20C0);
+        beginDisplayListBatch(&gDisplayListHead);
         if (arg0->active) {
             if (D_800D3E34) {
                 if (D_800D3E2C > 0.0) {
-                    D_800D3E2C -= D_800D3E30 * func_800A3AF0();
+                    D_800D3E2C -= D_800D3E30 * getGameUpdateDelta();
                 }
                 if (D_800D3E2C < 0.0) {
                     D_800D3E2C = 0.0f;
                 }
-                func_8007E750();
+                updateLogoFade();
                 if (D_800D3E2C == 0.0) {
                     D_800D3D24 = 2;
                     if (D_800D3E34 == 1) {
                         items[0].a = 0xFF;
                         items[D_800D3D00[0]].a = 0xA0;
                         items[D_800D3D10[0]].a = 0xA0;
-                        func_80091A8C(arg0);
+                        resetMenuTextOnSelection(arg0);
                         D_800D3E2C = 0.0f;
                         D_800D3E34 = 0;
-                        func_8005BE40(&D_800E20C0);
+                        finishDisplayListBatch(&gDisplayListHead);
                         return;
                     }
                     if (D_800D3E34 == 2) {
@@ -171,13 +171,13 @@ void func_80099674(MenuState *arg0) {
                         D_800D3CF8 = items[D_800D3D00[0]].back;
                         D_800D3CFC = (s32) items[D_800D3D00[0]].data;
                         D_800D3E34 = 0;
-                        func_8005BE40(&D_800E20C0);
+                        finishDisplayListBatch(&gDisplayListHead);
                         return;
                     }
                 }
             } else {
                 if (D_800D3E2C < 1.0) {
-                    D_800D3E2C += D_800D3E30 * func_800A3AF0();
+                    D_800D3E2C += D_800D3E30 * getGameUpdateDelta();
                 }
                 if (D_800D3E2C > 1.0) {
                     D_800D3E2C = 1.0f;
@@ -195,9 +195,9 @@ void func_80099674(MenuState *arg0) {
                     y = pick->sprites[pick->cur].y;
                     a = items[i].a * D_800D3E2C;
                     if (pick->drawn[pick->cur]) {
-                        func_80057460(&D_800E20C0, pick->sprites[pick->cur].img, pick->sprites[pick->cur].mode, x, y, pick->sprites[pick->cur].r, pick->sprites[pick->cur].g, pick->sprites[pick->cur].b, a);
+                        func_80057460(&gDisplayListHead, pick->sprites[pick->cur].img, pick->sprites[pick->cur].mode, x, y, pick->sprites[pick->cur].r, pick->sprites[pick->cur].g, pick->sprites[pick->cur].b, a);
                     } else {
-                        func_80077960(&D_800E20C0, D_800D3D3C[items[i].font], x, y, pick->sprites[pick->cur].img, pick->sprites[pick->cur].r, pick->sprites[pick->cur].g, pick->sprites[pick->cur].b, a);
+                        drawMenuText(&gDisplayListHead, D_800D3D3C[items[i].font], x, y, pick->sprites[pick->cur].img, pick->sprites[pick->cur].r, pick->sprites[pick->cur].g, pick->sprites[pick->cur].b, a);
                     }
                 }
                 if ((items[i].flags & 2) && i != 0) {
@@ -211,7 +211,7 @@ void func_80099674(MenuState *arg0) {
                     if (items[i].flags & 0x40) {
                         x = (D_800CFD50 >> 1) - ((u16) ((items[i].text[0] << 8) | items[i].text[1]) >> 1);
                     }
-                    func_80057460(&D_800E20C0, items[i].text, items[i].mode, x, y, items[i].r, items[i].g, items[i].b, a);
+                    func_80057460(&gDisplayListHead, items[i].text, items[i].mode, x, y, items[i].r, items[i].g, items[i].b, a);
                 }
                 if ((items[i].flags & 0x1000) && i != 0 && !(items[i].flags & 8)) {
                     s32 x;
@@ -234,7 +234,7 @@ void func_80099674(MenuState *arg0) {
                     g = slider->back.g;
                     b = slider->back.b;
                     a = slider->back.a * D_800D3E2C;
-                    func_80057460(&D_800E20C0, slider->back.img, slider->back.mode, x, y, r, g, b, a);
+                    func_80057460(&gDisplayListHead, slider->back.img, slider->back.mode, x, y, r, g, b, a);
                     for (k = 0; k < slider->count; k++) {
                         x = slider->marks[k].x;
                         y = slider->marks[k].y;
@@ -250,7 +250,7 @@ void func_80099674(MenuState *arg0) {
                         } else {
                             a = 0xFF;
                         }
-                        func_80057460(&D_800E20C0, slider->marks[k].img, slider->marks[k].mode, x, y, r, g, b, a);
+                        func_80057460(&gDisplayListHead, slider->marks[k].img, slider->marks[k].mode, x, y, r, g, b, a);
                     }
                 }
                 for (j = 3; j >= 0; j--) {
@@ -304,7 +304,7 @@ void func_80099674(MenuState *arg0) {
                             if (name->color != 0xFF) {
                                 other = items[i].data;
                                 if (D_800D3D94 & (1 << name->color)) {
-                                    func_80057460(&D_800E20C0, D_8012901C, 0, (name->key % 15) * 18 + 0x3B, (name->key / 15) * 23 + base - 6, items[i].r, items[i].g, items[i].b, items[i].a * D_800D3E2C);
+                                    func_80057460(&gDisplayListHead, wonderViewerMenuHeapBlock, 0, (name->key % 15) * 18 + 0x3B, (name->key / 15) * 23 + base - 6, items[i].r, items[i].g, items[i].b, items[i].a * D_800D3E2C);
                                 }
                             }
                             if (j == 0) {
@@ -330,9 +330,9 @@ void func_80099674(MenuState *arg0) {
                     if (D_800D3D94) {
                         x = 0x3F;
                         for (j = 0; j < 15; j++, x += 18) {
-                            func_80077AA8(&D_800E20C0, &D_80128F28, x - func_80077D38(&D_80128F28, D_800D3DA0[j]) / 2 + 9, base, D_800D3DA0[j], 0xFF, 0xFF, 0xFF, 0xFF);
-                            func_80077AA8(&D_800E20C0, &D_80128F28, x - func_80077D38(&D_80128F28, D_800D3DAF[j]) / 2 + 9, base + 0x17, D_800D3DAF[j], 0xFF, 0xFF, 0xFF, 0xFF);
-                            func_80077AA8(&D_800E20C0, &D_80128F28, x - func_80077D38(&D_80128F28, D_800D3DBE[j]) / 2 + 9, base + 0x2E, D_800D3DBE[j], 0xFF, 0xFF, 0xFF, 0xFF);
+                            drawGlyphStrip(&gDisplayListHead, &D_80128F28, x - func_80077D38(&D_80128F28, D_800D3DA0[j]) / 2 + 9, base, D_800D3DA0[j], 0xFF, 0xFF, 0xFF, 0xFF);
+                            drawGlyphStrip(&gDisplayListHead, &D_80128F28, x - func_80077D38(&D_80128F28, D_800D3DAF[j]) / 2 + 9, base + 0x17, D_800D3DAF[j], 0xFF, 0xFF, 0xFF, 0xFF);
+                            drawGlyphStrip(&gDisplayListHead, &D_80128F28, x - func_80077D38(&D_80128F28, D_800D3DBE[j]) / 2 + 9, base + 0x2E, D_800D3DBE[j], 0xFF, 0xFF, 0xFF, 0xFF);
                         }
                     }
                     if (&D_800D5D48 == items) {
@@ -340,29 +340,29 @@ void func_80099674(MenuState *arg0) {
                             if (!func_8003B66C(&D_8010DE40, j) && (j != 3 || !func_8003B66C(&D_8010DE40, 2)) && j + 3 == i) {
                                 if (name->color == 0xFF) {
                                     if (D_800D3D00[0] == i) {
-                                        func_80077960(&D_800E20C0, &D_80128F28, name->x + 5, name->y + 8, name->stats, 0xFF, 255.0f * D_800D3E24, 255.0f * D_800D3E24, items[i].a * D_800D3E2C);
+                                        drawMenuText(&gDisplayListHead, &D_80128F28, name->x + 5, name->y + 8, name->stats, 0xFF, 255.0f * D_800D3E24, 255.0f * D_800D3E24, items[i].a * D_800D3E2C);
                                     } else {
-                                        func_80077960(&D_800E20C0, &D_80128F28, name->x + 5, name->y + 8, name->stats, 0xFF, 0xFF, 0xFF, items[i].a * D_800D3E2C);
+                                        drawMenuText(&gDisplayListHead, &D_80128F28, name->x + 5, name->y + 8, name->stats, 0xFF, 0xFF, 0xFF, items[i].a * D_800D3E2C);
                                     }
                                 } else {
-                                    func_80057460(&D_800E20C0, (void *) name->image, 0, name->x, name->y, items[i].r, items[i].g, items[i].b, items[i].a * D_800D3E2C);
-                                    func_80077960(&D_800E20C0, &D_80128F28, name->x + 5, name->y + 8, name->stats, 0xFF, 255.0f * D_800D3E24, 255.0f * D_800D3E24, items[i].a * D_800D3E2C * D_800D3E24);
+                                    func_80057460(&gDisplayListHead, (void *) name->image, 0, name->x, name->y, items[i].r, items[i].g, items[i].b, items[i].a * D_800D3E2C);
+                                    drawMenuText(&gDisplayListHead, &D_80128F28, name->x + 5, name->y + 8, name->stats, 0xFF, 255.0f * D_800D3E24, 255.0f * D_800D3E24, items[i].a * D_800D3E2C * D_800D3E24);
                                 }
                             }
                         }
                     } else if (name->color == 0xFF) {
                         if (D_800D3D00[0] == i) {
-                            func_80077960(&D_800E20C0, &D_80128F28, name->x + 5, name->y + 8, name->stats, items[i].r, items[i].g * D_800D3E24, items[i].b * D_800D3E24, items[i].a * D_800D3E2C);
+                            drawMenuText(&gDisplayListHead, &D_80128F28, name->x + 5, name->y + 8, name->stats, items[i].r, items[i].g * D_800D3E24, items[i].b * D_800D3E24, items[i].a * D_800D3E2C);
                         } else {
-                            func_80077960(&D_800E20C0, &D_80128F28, name->x + 5, name->y + 8, name->stats, items[i].r, items[i].g, items[i].b, items[i].a * D_800D3E2C);
+                            drawMenuText(&gDisplayListHead, &D_80128F28, name->x + 5, name->y + 8, name->stats, items[i].r, items[i].g, items[i].b, items[i].a * D_800D3E2C);
                         }
                         if (name->state == 0xFF || name->state == 0xFE || name->state == 0xFB || name->state == 0xFA || name->state == 0xF9 || name->state == 0xF8 || name->state == 0xFC) {
-                            func_80057460(&D_800E20C0, (void *) name->image, 0, name->x, name->y, 0xFF, 0xFF, 0xFF, items[i].a * D_800D3E2C);
+                            func_80057460(&gDisplayListHead, (void *) name->image, 0, name->x, name->y, 0xFF, 0xFF, 0xFF, items[i].a * D_800D3E2C);
                         }
                     } else {
-                        func_80057460(&D_800E20C0, (void *) name->image, 0, name->x, name->y, items[i].r, items[i].g, items[i].b, items[i].a * D_800D3E2C);
+                        func_80057460(&gDisplayListHead, (void *) name->image, 0, name->x, name->y, items[i].r, items[i].g, items[i].b, items[i].a * D_800D3E2C);
                         if (name->mode != 1) {
-                            func_80077960(&D_800E20C0, &D_80128F28, name->x + 5, name->y + 8, name->stats, 0xFF, 255.0f * D_800D3E24, 255.0f * D_800D3E24, items[i].a * D_800D3E2C * D_800D3E24);
+                            drawMenuText(&gDisplayListHead, &D_80128F28, name->x + 5, name->y + 8, name->stats, 0xFF, 255.0f * D_800D3E24, 255.0f * D_800D3E24, items[i].a * D_800D3E2C * D_800D3E24);
                         }
                     }
                 }
@@ -418,58 +418,58 @@ void func_80099674(MenuState *arg0) {
                     if (q->mode != 1 && q->stats->score != 0 && q->state != 0xFA) {
                         if (&D_800D5D48 == D_801291F4) {
                             if ((q->stats->kind & 0xF) == 0xC) {
-                                func_80057460(&D_800E20C0, D_80129020, 0, q->x + 0x80, q->y + 3, 0xFF, 0xFF, 0xFF, 255.0f * D_800D3E2C);
+                                func_80057460(&gDisplayListHead, D_80129020, 0, q->x + 0x80, q->y + 3, 0xFF, 0xFF, 0xFF, 255.0f * D_800D3E2C);
                             } else {
-                                func_80057460(&D_800E20C0, D_80129024, 0, q->x + 0x80, q->y + 3, 0xFF, 0xFF, 0xFF, 255.0f * D_800D3E2C);
+                                func_80057460(&gDisplayListHead, D_80129024, 0, q->x + 0x80, q->y + 3, 0xFF, 0xFF, 0xFF, 255.0f * D_800D3E2C);
                             }
-                            if (func_80078300(q->stats->score) + 1 >= 10) {
-                                nx = func_80077AA8(&D_800E20C0, &D_80128F28, q->x + 0x85, q->y + 8, (func_80078300(q->stats->score) + 1) / 10 + 0x30, 0xFF, 0xFF, 0, 255.0f * D_800D3E2C);
-                                func_80077AA8(&D_800E20C0, &D_80128F28, nx, q->y + 8, (func_80078300(q->stats->score) + 1) % 10 + 0x30, 0xFF, 0xFF, 0, 255.0f * D_800D3E2C);
+                            if (getWonderRankFromRate(q->stats->score) + 1 >= 10) {
+                                nx = drawGlyphStrip(&gDisplayListHead, &D_80128F28, q->x + 0x85, q->y + 8, (getWonderRankFromRate(q->stats->score) + 1) / 10 + 0x30, 0xFF, 0xFF, 0, 255.0f * D_800D3E2C);
+                                drawGlyphStrip(&gDisplayListHead, &D_80128F28, nx, q->y + 8, (getWonderRankFromRate(q->stats->score) + 1) % 10 + 0x30, 0xFF, 0xFF, 0, 255.0f * D_800D3E2C);
                             } else {
-                                func_80077AA8(&D_800E20C0, &D_80128F28, q->x + 0x89, q->y + 8, func_80078300(q->stats->score) + 0x31, 0xFF, 0xFF, 0, 255.0f * D_800D3E2C);
+                                drawGlyphStrip(&gDisplayListHead, &D_80128F28, q->x + 0x89, q->y + 8, getWonderRankFromRate(q->stats->score) + 0x31, 0xFF, 0xFF, 0, 255.0f * D_800D3E2C);
                             }
                         } else {
                             if ((q->stats->kind & 0xF) == 0xC) {
-                                func_80057460(&D_800E20C0, D_80129020, 0, q->x + 0x80, q->y + 3, 0xFF, 0xFF, 0xFF, 255.0f * D_800D3E2C);
+                                func_80057460(&gDisplayListHead, D_80129020, 0, q->x + 0x80, q->y + 3, 0xFF, 0xFF, 0xFF, 255.0f * D_800D3E2C);
                             } else {
-                                func_80057460(&D_800E20C0, D_80129024, 0, q->x + 0x80, q->y + 3, 0xFF, 0xFF, 0xFF, 255.0f * D_800D3E2C);
+                                func_80057460(&gDisplayListHead, D_80129024, 0, q->x + 0x80, q->y + 3, 0xFF, 0xFF, 0xFF, 255.0f * D_800D3E2C);
                             }
-                            func_8005BBFC(&D_800E20C0);
-                            if (func_80078300(q->stats->score) + 1 >= 10) {
-                                nx = func_80077AA8(&D_800E20C0, &D_80128F28, q->x + 0x85, q->y + 8, (func_80078300(q->stats->score) + 1) / 10 + 0x30, 0xFF, 0xFF, 0, 255.0f * D_800D3E2C);
-                                func_80077AA8(&D_800E20C0, &D_80128F28, nx, q->y + 8, (func_80078300(q->stats->score) + 1) % 10 + 0x30, 0xFF, 0xFF, 0, 255.0f * D_800D3E2C);
+                            beginDisplayListBatch(&gDisplayListHead);
+                            if (getWonderRankFromRate(q->stats->score) + 1 >= 10) {
+                                nx = drawGlyphStrip(&gDisplayListHead, &D_80128F28, q->x + 0x85, q->y + 8, (getWonderRankFromRate(q->stats->score) + 1) / 10 + 0x30, 0xFF, 0xFF, 0, 255.0f * D_800D3E2C);
+                                drawGlyphStrip(&gDisplayListHead, &D_80128F28, nx, q->y + 8, (getWonderRankFromRate(q->stats->score) + 1) % 10 + 0x30, 0xFF, 0xFF, 0, 255.0f * D_800D3E2C);
                             } else {
-                                func_80077AA8(&D_800E20C0, &D_80128F28, q->x + 0x89, q->y + 8, func_80078300(q->stats->score) + 0x31, 0xFF, 0xFF, 0, 255.0f * D_800D3E2C);
+                                drawGlyphStrip(&gDisplayListHead, &D_80128F28, q->x + 0x89, q->y + 8, getWonderRankFromRate(q->stats->score) + 0x31, 0xFF, 0xFF, 0, 255.0f * D_800D3E2C);
                             }
                         }
                     }
                 }
                 if (items[i].flags & 1) {
                     if (items[i].flags & 0x40) {
-                        func_80077960(&D_800E20C0, D_800D3D3C[items[i].font], (D_800CFD50 >> 1) - (func_80077D88(&D_80128EB0, items[i].text) >> 1), items[i].y, items[i].text, items[i].r, items[i].g, items[i].b, items[i].a * D_800D3E2C);
+                        drawMenuText(&gDisplayListHead, D_800D3D3C[items[i].font], (D_800CFD50 >> 1) - (getMenuTextWidth(&D_80128EB0, items[i].text) >> 1), items[i].y, items[i].text, items[i].r, items[i].g, items[i].b, items[i].a * D_800D3E2C);
                     } else {
-                        func_80077960(&D_800E20C0, D_800D3D3C[items[i].font], items[i].x, items[i].y, items[i].text, items[i].r, items[i].g, items[i].b, items[i].a * D_800D3E2C);
+                        drawMenuText(&gDisplayListHead, D_800D3D3C[items[i].font], items[i].x, items[i].y, items[i].text, items[i].r, items[i].g, items[i].b, items[i].a * D_800D3E2C);
                     }
                 }
                 i++;
             }
         }
-        if (D_800CFEE4 == 0 && D_800CFEE8 != 0xA && D_800CFEE8 != 0x10) {
+        if (D_800CFEE4 == 0 && wonderSceneReady != 0xA && wonderSceneReady != 0x10) {
             MenuPad *pad;
             
-            pad = &D_8011EF30[0].rest;
+            pad = &wonderPauseMenuTextBuffer[0].rest;
             if (items[D_800D3D00[0]].flags & 0x800) {
                 items[D_800D3D00[0]].func(items[D_800D3D00[0]].data, D_800D3E2C);
             }
-            if (D_8011EF30[0].pressed & 0x1000) {
+            if (wonderPauseMenuTextBuffer[0].pressed & 0x1000) {
                 if (&D_800D5850 == D_801291F4 && D_800D3D34 == 1) {
                     items[D_800D3D00[0]].a = 0xA0;
                     items[D_800D3D00[0]].r = 0xFF;
                     items[D_800D3D00[0]].g = 0xFF;
                     items[D_800D3D00[0]].b = 0xFF;
                     items[6].func(items[6].data, 0.0f);
-                    func_8008A5C8(&D_801235B0, &D_800D3988, 4);
-                    func_8005BE40(&D_800E20C0);
+                    playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 4);
+                    finishDisplayListBatch(&gDisplayListHead);
                     D_800D5805 = 0;
                     return;
                 }
@@ -479,8 +479,8 @@ void func_80099674(MenuState *arg0) {
                     items[D_800D3D00[0]].g = 0xFF;
                     items[D_800D3D00[0]].b = 0xFF;
                     items[9].func(items[9].data, 0.0f);
-                    func_8008A5C8(&D_801235B0, &D_800D3988, 4);
-                    func_8005BE40(&D_800E20C0);
+                    playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 4);
+                    finishDisplayListBatch(&gDisplayListHead);
                     D_800D5B25 = 0;
                     D_800D5B89 = 0;
                     D_800D5BED = 0;
@@ -497,10 +497,10 @@ void func_80099674(MenuState *arg0) {
                         if (slider->cur != 0) {
                             slider->cur--;
                             if (items[D_800D3D00[0]].func == 0) {
-                                func_80083560("gui func call in menu", "bad mojo");
+                                reportGameError("gui func call in menu", "bad mojo");
                             }
                             items[D_800D3D00[0]].func(items[D_800D3D00[0]].data, 0.0f);
-                            func_8008A5C8(&D_801235B0, &D_800D3988, 1);
+                            playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 1);
                         } else {
                             return;
                         }
@@ -509,26 +509,26 @@ void func_80099674(MenuState *arg0) {
                         if (slider->cur < slider->count - 1) {
                             slider->cur++;
                             if (items[D_800D3D00[0]].func == 0) {
-                                func_80083560("gui func call in menu", "bad mojo");
+                                reportGameError("gui func call in menu", "bad mojo");
                             }
                             items[D_800D3D00[0]].func(items[D_800D3D00[0]].data, 0.0f);
-                            func_8008A5C8(&D_801235B0, &D_800D3988, 1);
+                            playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 1);
                         } else {
                             return;
                         }
                     }
                 }
-                if ((items[D_800D3D00[0]].flags & 0x400) && arg0->active && ((D_8011EF30[0].pressed & 0x200) || (D_8011EF30[0].pressed & 0x100))) {
+                if ((items[D_800D3D00[0]].flags & 0x400) && arg0->active && ((wonderPauseMenuTextBuffer[0].pressed & 0x200) || (wonderPauseMenuTextBuffer[0].pressed & 0x100))) {
                     MenuPick *pick;
                     
                     pick = items[D_800D3D00[0]].data;
-                    if (D_8011EF30[0].pressed & 0x200) {
+                    if (wonderPauseMenuTextBuffer[0].pressed & 0x200) {
                         if (pick->cur == 0) {
                             pick->cur = pick->count;
                         }
                         pick->cur--;
                     }
-                    if (D_8011EF30[0].pressed & 0x100) {
+                    if (wonderPauseMenuTextBuffer[0].pressed & 0x100) {
                         pick->cur++;
                         if (pick->cur >= pick->count) {
                             pick->cur = 0;
@@ -537,36 +537,36 @@ void func_80099674(MenuState *arg0) {
                     if (items[D_800D3D00[0]].func) {
                         items[D_800D3D00[0]].func(items[D_800D3D00[0]].data, D_800D3E2C);
                     }
-                    func_8008A5C8(&D_801235B0, &D_800D3988, 1);
+                    playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 1);
                 }
-                if ((items[D_800D3D00[0]].flags & 4) && arg0->active && ((D_8011EF30[0].pressed & 0x8000) || (D_8011EF30[0].pressed & 0x1000))) {
+                if ((items[D_800D3D00[0]].flags & 4) && arg0->active && ((wonderPauseMenuTextBuffer[0].pressed & 0x8000) || (wonderPauseMenuTextBuffer[0].pressed & 0x1000))) {
                     if (D_800D3FF8 == D_801291F4) {
-                        if (D_8011EF30[0].pressed & 0x1000) {
-                            func_8005BE40(&D_800E20C0);
+                        if (wonderPauseMenuTextBuffer[0].pressed & 0x1000) {
+                            finishDisplayListBatch(&gDisplayListHead);
                             return;
                         }
                         if (items[D_800D3D00[0]].func == 0) {
-                            func_80083560("gui func call in menu", "bad mojo");
+                            reportGameError("gui func call in menu", "bad mojo");
                         }
                         items[D_800D3D00[0]].func(items[D_800D3D00[0]].data, 0.0f);
-                        func_8008A5C8(&D_801235B0, &D_800D3988, 2);
-                        func_8005BE40(&D_800E20C0);
+                        playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 2);
+                        finishDisplayListBatch(&gDisplayListHead);
                         return;
                     }
                     if (items[D_800D3D00[0]].func == 0) {
-                        func_80083560("gui func call in menu", "bad mojo");
+                        reportGameError("gui func call in menu", "bad mojo");
                     }
                     items[D_800D3D00[0]].func(items[D_800D3D00[0]].data, 0.0f);
-                    func_8008A5C8(&D_801235B0, &D_800D3988, 2);
-                    func_8005BE40(&D_800E20C0);
+                    playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 2);
+                    finishDisplayListBatch(&gDisplayListHead);
                     return;
                 }
-                if ((items[D_800D3D00[0]].flags & 0x10) && arg0->active && (D_8011EF30[0].pressed & 0x8000) && D_800D3CF8 == 0) {
+                if ((items[D_800D3D00[0]].flags & 0x10) && arg0->active && (wonderPauseMenuTextBuffer[0].pressed & 0x8000) && D_800D3CF8 == 0) {
                     D_800D3E34 = 2;
                     func_8007E9F8(9.0f);
-                    func_8008A5C8(&D_801235B0, &D_800D3988, 4);
+                    playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 4);
                 }
-                if (D_800D3E34 == 0 && (D_8011EF30[0].pressed & 0x8000)) {
+                if (D_800D3E34 == 0 && (wonderPauseMenuTextBuffer[0].pressed & 0x8000)) {
                     D_800D3E2C = 0.0f;
                     func_8009DDF4(arg0);
                     if (D_800D3D20) {
@@ -574,7 +574,7 @@ void func_80099674(MenuState *arg0) {
                     }
                     D_800D3D90 = 1;
                 }
-                if ((D_8011EF30[0].pressed & 0x4000) && D_800D3CF8 == 0 && items[0].back) {
+                if ((wonderPauseMenuTextBuffer[0].pressed & 0x4000) && D_800D3CF8 == 0 && items[0].back) {
                     if (&D_800D5D48 == items && D_800D5B25) {
                         D_800D5B25 = 0;
                         D_800D5B20 = 0;
@@ -601,13 +601,13 @@ void func_80099674(MenuState *arg0) {
                     }
                     func_8007E9F8(9.0f);
                     D_800D3E34 = 1;
-                    func_8008A5C8(&D_801235B0, &D_800D3988, 5);
+                    playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 5);
                     return;
                 }
                 if (pad->pressed & 0x800) {
                     if (&D_800D5D48 == items) {
                         if (D_800D3D94) {
-                            func_8008A5C8(&D_801235B0, &D_800D3988, 3);
+                            playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 3);
                             return;
                         }
                         if (D_800D3D00[0] == 7) {
@@ -618,17 +618,17 @@ void func_80099674(MenuState *arg0) {
                             D_800D3D00[0] = 3;
                             return;
                         }
-                        D_800D3D00[0] = func_80091440(arg0, D_800D3D00[0], D_800D3D10);
+                        D_800D3D00[0] = selectNextMenuEntry(arg0, D_800D3D00[0], D_800D3D10);
                         D_800D3D2C = 0;
                         return;
                     }
-                    D_800D3D00[0] = func_80091440(arg0, D_800D3D00[0], D_800D3D10);
+                    D_800D3D00[0] = selectNextMenuEntry(arg0, D_800D3D00[0], D_800D3D10);
                     D_800D3D2C = 0;
                     return;
                 }
                 if (pad->pressed & 0x400) {
                     if (D_800D3D94) {
-                        func_8008A5C8(&D_801235B0, &D_800D3988, 3);
+                        playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 3);
                         return;
                     }
                     if (&D_800D5D48 == items) {
@@ -640,11 +640,11 @@ void func_80099674(MenuState *arg0) {
                             D_800D3D00[0] = 7;
                             return;
                         }
-                        D_800D3D00[0] = func_80091744(arg0, D_800D3D00[0], D_800D3D10);
+                        D_800D3D00[0] = updateMenuEntrySelection(arg0, D_800D3D00[0], D_800D3D10);
                         D_800D3D2C = 0;
                         return;
                     }
-                    D_800D3D00[0] = func_80091744(arg0, D_800D3D00[0], D_800D3D10);
+                    D_800D3D00[0] = updateMenuEntrySelection(arg0, D_800D3D00[0], D_800D3D10);
                     D_800D3D2C = 0;
                     return;
                 }
@@ -661,7 +661,7 @@ void func_80099674(MenuState *arg0) {
                 }
             }
         }
-        func_8005BE40(&D_800E20C0);
+        finishDisplayListBatch(&gDisplayListHead);
     }
 }
 

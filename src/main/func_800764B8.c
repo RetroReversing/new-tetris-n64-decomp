@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct {
     /* 0x00 */ u16 unk_00[0x1E];
@@ -14,32 +14,36 @@ typedef struct {
     /* 0x94 */ f32 unk_94;
 } S_D_800D1030;
 
-extern void func_8004A34C(void);
-extern void func_800746C0(void *, s32, s32);
-extern s32 func_80074888(void *, s32);
-extern s32 func_8007E03C(s32);
+extern void waitForAssetTransfers(void);
+extern void loadWonderImage(void *, s32, s32);
+extern s32 getWonderImageLoadSize(void *, s32);
+extern s32 allocateScrollerAssetBuffer(s32);
 extern s32 D_5206B0;
 
-void func_800764B8(S_D_800D1030 *arg0) {
-    s32 sp24;
+/**
+ * Allocates storage and loads each configured Wonder scene image pair, then initializes the optional
+ * fade step.
+ */
+void func_800764B8(S_D_800D1030 *scene) {
+    s32 imageIndex;
 
-    func_8004A34C();
-    arg0->unk_80 = (s32 *)func_8007E03C(arg0->unk_78 * 4);
-    arg0->unk_84 = (s32 *)func_8007E03C(arg0->unk_78 * 4);
-    sp24 = 0;
-    if ((s32)arg0->unk_78 > 0) {
+    waitForAssetTransfers();
+    scene->unk_80 = (s32 *)allocateScrollerAssetBuffer(scene->unk_78 * 4);
+    scene->unk_84 = (s32 *)allocateScrollerAssetBuffer(scene->unk_78 * 4);
+    imageIndex = 0;
+    if ((s32)scene->unk_78 > 0) {
         do {
-            arg0->unk_80[sp24] = func_8007E03C(func_80074888(&D_5206B0, arg0->unk_00[sp24]));
-            func_800746C0(&D_5206B0, arg0->unk_80[sp24], arg0->unk_00[sp24]);
-            if (arg0->unk_3C[sp24] != 0) {
-                arg0->unk_84[sp24] = func_8007E03C(func_80074888(&D_5206B0, arg0->unk_3C[sp24]));
-                func_800746C0(&D_5206B0, arg0->unk_84[sp24], arg0->unk_3C[sp24]);
+            scene->unk_80[imageIndex] = allocateScrollerAssetBuffer(getWonderImageLoadSize(&D_5206B0, scene->unk_00[imageIndex]));
+            loadWonderImage(&D_5206B0, scene->unk_80[imageIndex], scene->unk_00[imageIndex]);
+            if (scene->unk_3C[imageIndex] != 0) {
+                scene->unk_84[imageIndex] = allocateScrollerAssetBuffer(getWonderImageLoadSize(&D_5206B0, scene->unk_3C[imageIndex]));
+                loadWonderImage(&D_5206B0, scene->unk_84[imageIndex], scene->unk_3C[imageIndex]);
             }
-        } while (++sp24 < (s32)arg0->unk_78);
+        } while (++imageIndex < (s32)scene->unk_78);
     }
-    if (arg0->unk_8C != 0) {
-        arg0->unk_90 = (f32)(1.0 / (f64)(f32)((s32)arg0->unk_78 / 2));
-        arg0->unk_94 = 0.0f;
+    if (scene->unk_8C != 0) {
+        scene->unk_90 = (f32)(1.0 / (f64)(f32)((s32)scene->unk_78 / 2));
+        scene->unk_94 = 0.0f;
     }
 }
 

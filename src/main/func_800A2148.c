@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-s32 func_80077960(s32 *, s32 *, u16, u16, s32 *, s32, s32, s32, s32);
-s32 func_80077D88(s32 *, u8 *);
+s32 drawMenuText(s32 *, s32 *, u16, u16, s32 *, s32, s32, s32, s32);
+s32 getMenuTextWidth(s32 *, u8 *);
 
-extern s32 D_800E20C0;
+extern s32 gDisplayListHead;
 extern s32 D_80128FA0;
 extern u8 D_800E05AC[];
 extern u8 D_800E05B4[];
@@ -43,41 +43,41 @@ void func_800A2148(void *arg0, f32 arg1) {
     sp3E = 0x98;
     sp3C = 0x3C;
     if (((*(u8 *)((char *)((Rec_800A2148_arg0 *) arg0)->m8 + 0xB)) & 0xF) == 9) {
-        func_80077960(&D_800E20C0, &D_80128FA0, 0x3C, 0x98, (s32 *) D_800E05AC, 0xFF, 0xFF, 0xFF, 0xFF);
-        sp3C += func_80077D88(&D_80128FA0, D_800E05B4);
-        func_80077960(&D_800E20C0, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E05BC, 0x5A, 0x50, 0xB9, 0xFF);
-        sp3C += func_80077D88(&D_80128FA0, D_800E05C0);
-        func_80077960(&D_800E20C0, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E05C4, 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80128FA0, 0x3C, 0x98, (s32 *) D_800E05AC, 0xFF, 0xFF, 0xFF, 0xFF);
+        sp3C += getMenuTextWidth(&D_80128FA0, D_800E05B4);
+        drawMenuText(&gDisplayListHead, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E05BC, 0x5A, 0x50, 0xB9, 0xFF);
+        sp3C += getMenuTextWidth(&D_80128FA0, D_800E05C0);
+        drawMenuText(&gDisplayListHead, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E05C4, 0xFF, 0xFF, 0xFF, 0xFF);
         sp3E += 0xF;
         sp3C = 0x3C;
-        func_80077960(&D_800E20C0, &D_80128FA0, 0x3C, sp3E, (s32 *) D_800E05E0, 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80128FA0, 0x3C, sp3E, (s32 *) D_800E05E0, 0xFF, 0xFF, 0xFF, 0xFF);
         sp3E += 0xF;
-        func_80077960(&D_800E20C0, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E0600, 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E0600, 0xFF, 0xFF, 0xFF, 0xFF);
         sp3E += 0xF;
-        func_80077960(&D_800E20C0, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E0614, 0xFF, 0xFF, 0xFF, 0xFF);
-        sp3C += func_80077D88(&D_80128FA0, D_800E0620);
-        func_80077960(&D_800E20C0, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E062C, 0x5A, 0x50, 0xB9, 0xFF);
-        sp3C += func_80077D88(&D_80128FA0, D_800E0630);
-        func_80077960(&D_800E20C0, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E0634, 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E0614, 0xFF, 0xFF, 0xFF, 0xFF);
+        sp3C += getMenuTextWidth(&D_80128FA0, D_800E0620);
+        drawMenuText(&gDisplayListHead, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E062C, 0x5A, 0x50, 0xB9, 0xFF);
+        sp3C += getMenuTextWidth(&D_80128FA0, D_800E0630);
+        drawMenuText(&gDisplayListHead, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E0634, 0xFF, 0xFF, 0xFF, 0xFF);
         return;
     }
     if (*(s32 **)((char *)((Rec_800A2148_arg0 *) arg0)->m8 + 0xC) != 0) {
-        func_80077960(&D_800E20C0, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E0648, 0xFF, 0xFF, 0xFF, 0xFF);
-        sp3C += func_80077D88(&D_80128FA0, D_800E0650);
-        func_80077960(&D_800E20C0, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E0658, 0x5A, 0x50, 0xB9, 0xFF);
-        sp3C += func_80077D88(&D_80128FA0, D_800E065C);
-        func_80077960(&D_800E20C0, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E0660, 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E0648, 0xFF, 0xFF, 0xFF, 0xFF);
+        sp3C += getMenuTextWidth(&D_80128FA0, D_800E0650);
+        drawMenuText(&gDisplayListHead, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E0658, 0x5A, 0x50, 0xB9, 0xFF);
+        sp3C += getMenuTextWidth(&D_80128FA0, D_800E065C);
+        drawMenuText(&gDisplayListHead, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E0660, 0xFF, 0xFF, 0xFF, 0xFF);
         sp3E += 0xF;
         sp3C = 0x3C;
-        func_80077960(&D_800E20C0, &D_80128FA0, 0x3C, sp3E, (s32 *) D_800E067C, 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80128FA0, 0x3C, sp3E, (s32 *) D_800E067C, 0xFF, 0xFF, 0xFF, 0xFF);
         sp3E += 0xF;
-        func_80077960(&D_800E20C0, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E069C, 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E069C, 0xFF, 0xFF, 0xFF, 0xFF);
         sp3E += 0xF;
-        func_80077960(&D_800E20C0, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E06B0, 0xFF, 0xFF, 0xFF, 0xFF);
-        sp3C += func_80077D88(&D_80128FA0, D_800E06BC);
-        func_80077960(&D_800E20C0, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E06C8, 0x5A, 0x50, 0xB9, 0xFF);
-        sp3C += func_80077D88(&D_80128FA0, D_800E06CC);
-        func_80077960(&D_800E20C0, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E06D0, 0xFF, 0xFF, 0xFF, 0xFF);
+        drawMenuText(&gDisplayListHead, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E06B0, 0xFF, 0xFF, 0xFF, 0xFF);
+        sp3C += getMenuTextWidth(&D_80128FA0, D_800E06BC);
+        drawMenuText(&gDisplayListHead, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E06C8, 0x5A, 0x50, 0xB9, 0xFF);
+        sp3C += getMenuTextWidth(&D_80128FA0, D_800E06CC);
+        drawMenuText(&gDisplayListHead, &D_80128FA0, sp3C, sp3E, (s32 *) D_800E06D0, 0xFF, 0xFF, 0xFF, 0xFF);
     }
 }
 

@@ -21,12 +21,16 @@ extern f32 m2c_fbits;
 M2C_UNK osRecvMesg(void *, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK osSendMesg(void *, void *, M2C_UNK);        /* extern */
 
-s32 func_8003B868(u8 *arg0, s32 arg1, u8 arg2) {
-    M2C_FIELD(arg0, s16 *, 0x2578) = 3;
-    M2C_FIELD(arg0, u8 *, 0x2570) = arg2;
-    M2C_FIELD(arg0, M2C_UNK **, 0x2584) = (void *) (arg0 + 0x240);
-    M2C_FIELD(arg0, s32 *, 0x2588) = arg1;
-    osSendMesg(arg0 + 0x1F8, arg0 + 0x2570, 0);
-    osRecvMesg(arg0 + 0x240, 0, 1);
-    return M2C_FIELD(arg0, s32 *, 0x2580);
+/**
+ * Initializes a graphics task's message state, submits it to the graphics queue, waits for completion,
+ * and returns its result.
+ */
+s32 func_8003B868(u8 *graphicsTask, s32 taskId, u8 taskType) {
+    M2C_FIELD(graphicsTask, s16 *, 0x2578) = 3;
+    M2C_FIELD(graphicsTask, u8 *, 0x2570) = taskType;
+    M2C_FIELD(graphicsTask, M2C_UNK **, 0x2584) = (void *) (graphicsTask + 0x240);
+    M2C_FIELD(graphicsTask, s32 *, 0x2588) = taskId;
+    osSendMesg(graphicsTask + 0x1F8, graphicsTask + 0x2570, 0);
+    osRecvMesg(graphicsTask + 0x240, 0, 1);
+    return M2C_FIELD(graphicsTask, s32 *, 0x2580);
 }

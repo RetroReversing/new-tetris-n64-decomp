@@ -18,19 +18,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u32 func_80060814();                                /* extern */
-extern u8 D_8011EF20;
+u32 nextRandomValue();                                /* extern */
+extern u8 numberOfActivePlayers;
 
-void func_800743F8(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0) = (s8) (func_80060814() % (u8) D_8011EF20);
-    M2C_FIELD(arg0, s8 *, 1) = 0;
-    M2C_FIELD(arg0, s16 *, 2) = 0xFF;
-    M2C_FIELD(arg0, s16 *, 4) = 0;
-    M2C_FIELD(arg0, s16 *, 6) = 0;
-    M2C_FIELD(arg0, s16 *, 8) = 0xFF;
-    M2C_FIELD(arg0, s16 *, 0xA) = 0xFF;
-    M2C_FIELD(arg0, s16 *, 0xC) = 0xFF;
-    M2C_FIELD(arg0, s16 *, 0xE) = 0xFF;
-    M2C_FIELD(arg0, s16 *, 0x10) = 0x20;
-    M2C_FIELD(arg0, s16 *, 0x12) = 0;
+/**
+ * Initializes the landfill scroller state, choosing a random active player and setting its counters
+ * and sentinel fields to their starting values.
+ */
+void func_800743F8(void *scroller) {
+    M2C_FIELD(scroller, s8 *, 0) = (s8) (nextRandomValue() % (u8) numberOfActivePlayers);
+    M2C_FIELD(scroller, s8 *, 1) = 0;
+    M2C_FIELD(scroller, s16 *, 2) = 0xFF;
+    M2C_FIELD(scroller, s16 *, 4) = 0;
+    M2C_FIELD(scroller, s16 *, 6) = 0;
+    M2C_FIELD(scroller, s16 *, 8) = 0xFF;
+    M2C_FIELD(scroller, s16 *, 0xA) = 0xFF;
+    M2C_FIELD(scroller, s16 *, 0xC) = 0xFF;
+    M2C_FIELD(scroller, s16 *, 0xE) = 0xFF;
+    M2C_FIELD(scroller, s16 *, 0x10) = 0x20;
+    M2C_FIELD(scroller, s16 *, 0x12) = 0;
 }

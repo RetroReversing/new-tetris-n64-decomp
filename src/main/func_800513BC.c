@@ -1,18 +1,22 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-void func_80051164(u8 *, s32, s32);
+void updateFinishedPlayerRecord(u8 *, s32, s32);
 s32 func_80051104(u8 *);
-extern u8 D_8011EF20;
+extern u8 numberOfActivePlayers;
 
-void func_800513BC(u8 *arg0) {
-    register u8 temp_s0;
-    register s32 var_s1;
+/**
+ * For multiplayer games, checks each player record and resets records marked inactive. It does nothing
+ * in single player or when the active record check fails.
+ */
+void func_800513BC(u8 *gameState) {
+    register u8 playerCount;
+    register s32 playerIndex;
 
-    temp_s0 = D_8011EF20;
-    if ((temp_s0 != 1) && (func_80051104(arg0) == 1)) {
-        for (var_s1 = 0; var_s1 < (s32)temp_s0; var_s1++) {
-            if (((u8 *)((s32 *)(arg0 + 0xE12C))[var_s1])[2] != 0) {
-                do { do { func_80051164(arg0, var_s1, 0); } while (0); } while (0);
+    playerCount = numberOfActivePlayers;
+    if ((playerCount != 1) && (func_80051104(gameState) == 1)) {
+        for (playerIndex = 0; playerIndex < (s32)playerCount; playerIndex++) {
+            if (((u8 *)((s32 *)(gameState + 0xE12C))[playerIndex])[2] != 0) {
+                do { do { updateFinishedPlayerRecord(gameState, playerIndex, 0); } while (0); } while (0);
             }
         }
     }

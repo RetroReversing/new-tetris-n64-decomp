@@ -6,25 +6,29 @@ typedef struct S_800B3978 {
 } S_800B3978;
 extern s32 __osContAddressCrc(s32, u8 *);
 
-void func_800B3978(s32 arg0, u8 *arg1) {
-    u8 *v1 = arg1;
-    S_800B3978 sp24;
-    s32 i;
+/**
+ * Builds the motor pak command packet in the supplied buffer, zeroing the requested prefix and
+ * appending the command trailer.
+ */
+void func_800B3978(s32 paddingLength, u8 *commandBuffer) {
+    u8 *writeCursor = commandBuffer;
+    S_800B3978 motorPakCommand;
+    s32 paddingIndex;
 
-    sp24.f0 = 0xFF;
-    sp24.f1 = 0x23;
-    sp24.f2 = 1;
-    sp24.f3 = 3;
-    sp24.f4 = 0xC0;
-    sp24.f5 = __osContAddressCrc(0x600, arg1) | 0xC000;
+    motorPakCommand.f0 = 0xFF;
+    motorPakCommand.f1 = 0x23;
+    motorPakCommand.f2 = 1;
+    motorPakCommand.f3 = 3;
+    motorPakCommand.f4 = 0xC0;
+    motorPakCommand.f5 = __osContAddressCrc(0x600, commandBuffer) | 0xC000;
 
-    if (arg0 != 0) {
-        for (i = 0; i < arg0; i++) {
-            *v1++ = 0;
+    if (paddingLength != 0) {
+        for (paddingIndex = 0; paddingIndex < paddingLength; paddingIndex++) {
+            *writeCursor++ = 0;
         }
     }
-    *(S_800B3978 *)v1 = sp24;
-    v1 += 0x27;
-    *v1 = 0xFE;
+    *(S_800B3978 *)writeCursor = motorPakCommand;
+    writeCursor += 0x27;
+    *writeCursor = 0xFE;
 }
 

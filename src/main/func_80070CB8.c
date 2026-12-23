@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8011FC10;
+extern void *gTrailGeometry;
 
 void func_80070CB8(s16 arg0, s16 arg1) {
-    M2C_FIELD(D_8011FC10, s16 *, 0x1A) = arg0;
-    M2C_FIELD(D_8011FC10, s16 *, 0x1C) = arg1;
-    M2C_FIELD(D_8011FC10, u8 *, 0) = (u8) (M2C_FIELD(D_8011FC10, u8 *, 0) | 4);
+    M2C_FIELD(gTrailGeometry, s16 *, 0x1A) = arg0;
+    M2C_FIELD(gTrailGeometry, s16 *, 0x1C) = arg1;
+    M2C_FIELD(gTrailGeometry, u8 *, 0) = (u8) (M2C_FIELD(gTrailGeometry, u8 *, 0) | 4);
 }

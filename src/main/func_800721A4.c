@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004A34C();                            /* extern */
-M2C_UNK func_8007E328(s32);                         /* extern */
-extern s32 D_800D05C0;
+M2C_UNK waitForAssetTransfers();                            /* extern */
+M2C_UNK releaseHeapBlock(s32);                         /* extern */
+extern s32 wonderPauseMenuState;
 
 void func_800721A4(void) {
-    func_8004A34C();
-    func_8007E328(D_800D05C0);
-    D_800D05C0 = 0;
+    waitForAssetTransfers();
+    releaseHeapBlock(wonderPauseMenuState);
+    wonderPauseMenuState = 0;
 }

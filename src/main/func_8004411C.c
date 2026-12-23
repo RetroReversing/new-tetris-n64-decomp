@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct {
     s8 unk0[4];
@@ -11,17 +11,21 @@ extern s32 *D_800CF744[];
 void func_80076EC0();
 void func_800A4654();
 
-void func_8004411C(S_func_8004411C_arg0 *arg0) {
-    register u8 var_s0;
-    arg0->entries = D_800CF510[arg0->unk0[1]];
-    var_s0 = 0;
-    arg0->unk4 = D_800CF744[arg0->unk0[1]];
-    if (arg0->entries[var_s0]) {
+/**
+ * Selects animation tables for a character and initializes each animation entry until the table's null
+ * terminator.
+ */
+void func_8004411C(S_func_8004411C_arg0 *character) {
+    register u8 animationIndex;
+    character->entries = D_800CF510[character->unk0[1]];
+    animationIndex = 0;
+    character->unk4 = D_800CF744[character->unk0[1]];
+    if (character->entries[animationIndex]) {
         do {
-            func_80076EC0(arg0->entries[var_s0], 1);
-            func_800A4654(*arg0->entries[var_s0]);
-            var_s0++;
-        } while (arg0->entries[var_s0]);
+            func_80076EC0(character->entries[animationIndex], 1);
+            func_800A4654(*character->entries[animationIndex]);
+            animationIndex++;
+        } while (character->entries[animationIndex]);
     }
 }
 

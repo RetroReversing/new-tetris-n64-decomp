@@ -1,27 +1,31 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-s32 func_8006089C(u32);
+s32 generateNextPieceSeed(u32);
 void func_80072B30(void *, u32);
 void func_80072CC8(s32, u8, u8);
 void func_80072E2C(char *, s32);
 extern u8 D_8011EF21;
 
-void func_80072D38(u8 *arg0, s32 *arg1) {
-    register s32 var_s0;
+/**
+ * Initializes a player's piece state and its four piece records. It resets state fields, initializes
+ * the piece data, advances the shared seed, and sets each piece's initial mode.
+ */
+void func_80072D38(u8 *pieceState, s32 *seed) {
+    register s32 pieceIndex;
 
-    *(s8 *)(arg0 + 1) = 0;
-    func_80072E2C((char *)arg0, 0);
-    *(s8 *)(arg0 + 0x1C) = 0;
-    *(s32 *)(arg0 + 8) = 0;
-    *(s32 *)(arg0 + 0xC) = 0;
-    *(s8 *)(arg0 + 0x10) = 5;
-    *(u8 *)(arg0 + 0x1D) = D_8011EF21;
-    *(s8 *)(arg0 + 3) = 0;
-    *(s8 *)(arg0 + 4) = 0;
-    func_80072B30(arg0 + 0x14, *arg1);
-    *arg1 = func_8006089C(*arg1);
-    for (var_s0 = 0; var_s0 < 4; var_s0++) {
-        func_80072CC8((s32)arg0, var_s0, 1);
+    *(s8 *)(pieceState + 1) = 0;
+    func_80072E2C((char *)pieceState, 0);
+    *(s8 *)(pieceState + 0x1C) = 0;
+    *(s32 *)(pieceState + 8) = 0;
+    *(s32 *)(pieceState + 0xC) = 0;
+    *(s8 *)(pieceState + 0x10) = 5;
+    *(u8 *)(pieceState + 0x1D) = D_8011EF21;
+    *(s8 *)(pieceState + 3) = 0;
+    *(s8 *)(pieceState + 4) = 0;
+    func_80072B30(pieceState + 0x14, *seed);
+    *seed = generateNextPieceSeed(*seed);
+    for (pieceIndex = 0; pieceIndex < 4; pieceIndex++) {
+        func_80072CC8((s32)pieceState, pieceIndex, 1);
     }
 }
 

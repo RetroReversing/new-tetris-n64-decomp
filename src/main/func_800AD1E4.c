@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 typedef struct particle {
     u8 pad0[4];
@@ -28,38 +28,43 @@ typedef struct emitter {
     void (*cb)(Particle *);
 } Emitter;
 
-void func_800AD1E4(Emitter *arg0) {
-    s32 n;
-    Particle *p;
+/**
+ * Advances each active particle, updates its position and velocity, and marks it inactive when it
+ * reaches the emitter lifetime. A custom callback can replace the emitter's built-in acceleration
+ * step.
+ */
+void func_800AD1E4(Emitter *particleEmitter) {
+    s32 particlesLeft;
+    Particle *particleEntry;
     s32 v;
-    s32 invalid = -1;
-    n = arg0->count;
-    p = arg0->list;
-    if (n != 0) {
+    s32 retiredState = -1;
+    particlesLeft = particleEmitter->count;
+    particleEntry = particleEmitter->list;
+    if (particlesLeft != 0) {
         do {
-            if (invalid == p->state) {
+            if (retiredState == particleEntry->state) {
             } else {
-                p->state++;
-                if (p->state == arg0->max) {
-                    p->state = invalid;
+                particleEntry->state++;
+                if (particleEntry->state == particleEmitter->max) {
+                    particleEntry->state = retiredState;
                 } else {
-                    p->f4 = p->f4 + p->vx;
-                    p->f8 = p->f8 + p->vy;
-                    p->fC = p->fC + p->vz;
-                    if (arg0->cb != 0) {
-                        arg0->cb(p);
+                    particleEntry->f4 = particleEntry->f4 + particleEntry->vx;
+                    particleEntry->f8 = particleEntry->f8 + particleEntry->vy;
+                    particleEntry->fC = particleEntry->fC + particleEntry->vz;
+                    if (particleEmitter->cb != 0) {
+                        particleEmitter->cb(particleEntry);
                     } else {
-                        p->vx = p->vx + arg0->accX;
-                        p->vy = p->vy + arg0->accY;
-                        p->vz = p->vz + arg0->accZ;
+                        particleEntry->vx = particleEntry->vx + particleEmitter->accX;
+                        particleEntry->vy = particleEntry->vy + particleEmitter->accY;
+                        particleEntry->vz = particleEntry->vz + particleEmitter->accZ;
                     }
-                    p->vx = p->vx * arg0->scale;
-                    p->vy = p->vy * arg0->scale;
-                    p->vz = p->vz * arg0->scale;
+                    particleEntry->vx = particleEntry->vx * particleEmitter->scale;
+                    particleEntry->vy = particleEntry->vy * particleEmitter->scale;
+                    particleEntry->vz = particleEntry->vz * particleEmitter->scale;
                 }
             }
-            n -= 1;
-            p += 1;
-        } while (n != 0);
+            particlesLeft -= 1;
+            particleEntry += 1;
+        } while (particlesLeft != 0);
     }
 }

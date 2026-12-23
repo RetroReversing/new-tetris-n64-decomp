@@ -1,15 +1,18 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-void func_80052D48(void *);
+void markFinishTimerElapsed(void *);
 
-void func_80051880(u8 *arg0) {
-    register s32 var_s0;
-    var_s0 = 0;
-    if (var_s0 < *(u8 *)(arg0 + 5)) {
+/**
+ * Marks the finish timer elapsed for each active player in the game state.
+ */
+void func_80051880(u8 *gameState) {
+    register s32 playerIndex;
+    playerIndex = 0;
+    if (playerIndex < *(u8 *)(gameState + 5)) {
         do {
-            func_80052D48((void *)(((s32 *)(arg0 + 0xE12C))[var_s0] + 0x18));
-            var_s0 += 1;
-        } while (var_s0 < *(u8 *)(arg0 + 5));
+            markFinishTimerElapsed((void *)(((s32 *)(gameState + 0xE12C))[playerIndex] + 0x18));
+            playerIndex += 1;
+        } while (playerIndex < *(u8 *)(gameState + 5));
     }
 }
 

@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-extern s32 D_8011FBD0;
+extern s32 boardColumnCellPointers;
 s32 func_8006E5E0(s32 arg0, s32 arg1)
 {
   register s32 temp2;
-  temp2 = D_8011FBD0;
+  temp2 = boardColumnCellPointers;
   if (((arg0 < 0) || (arg0 >= 0xA)) || (arg1 >= 0x14))
   {
     return temp2 + 0x334;
@@ -14,6 +14,6 @@ s32 func_8006E5E0(s32 arg0, s32 arg1)
     return temp2 + 0x324;
   }
   ;
-  return *((s32 *) (((s8 *) (D_8011FBD0 + ((((unsigned long) arg0) + (arg1 * 0xA)) * 4))) + 4));
+  return *((s32 *) (((s8 *) (boardColumnCellPointers + ((((unsigned long) arg0) + (arg1 * 0xA)) * 4))) + 4));
 }
 

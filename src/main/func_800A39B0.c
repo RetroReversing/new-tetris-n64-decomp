@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80129370;
+extern M2C_UNK elapsedGameTimeSeconds;
 
 void func_800A39B0(void) {
-    M2C_FIELD(&D_80129370, s32 *, 0) = 0;
-    M2C_FIELD(&D_80129370, s32 *, 4) = 0;
-    M2C_FIELD(&D_80129370, s32 *, 8) = 0;
-    M2C_FIELD(&D_80129370, s32 *, 0xC) = 0;
-    M2C_FIELD(&D_80129370, s32 *, 0x10) = 0;
-    M2C_FIELD(&D_80129370, s32 *, 0x14) = 0;
+    M2C_FIELD(&elapsedGameTimeSeconds, s32 *, 0) = 0;
+    M2C_FIELD(&elapsedGameTimeSeconds, s32 *, 4) = 0;
+    M2C_FIELD(&elapsedGameTimeSeconds, s32 *, 8) = 0;
+    M2C_FIELD(&elapsedGameTimeSeconds, s32 *, 0xC) = 0;
+    M2C_FIELD(&elapsedGameTimeSeconds, s32 *, 0x10) = 0;
+    M2C_FIELD(&elapsedGameTimeSeconds, s32 *, 0x14) = 0;
 }

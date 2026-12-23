@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80075870(void *);                      /* extern */
-M2C_UNK func_8007E328(s32);                         /* extern */
+M2C_UNK releaseHeapBlock(s32);                         /* extern */
 
 void func_80075F5C(void *arg0) {
     func_80075870(arg0);
-    func_8007E328(M2C_FIELD(arg0, s32 *, 0x64));
+    releaseHeapBlock(M2C_FIELD(arg0, s32 *, 0x64));
 }

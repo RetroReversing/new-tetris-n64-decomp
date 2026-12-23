@@ -1,24 +1,28 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-s32 func_8006E5E0(s32, s32);
-s32 func_8006D9D8(void *arg0, s32 arg1, s32 arg2) {
-  register void *var_s0;
-  register void *temp_v0;
-  register s8 temp_s2;
-  register s8 temp_s3;
-  register u8 temp_s4;
+s32 getBoardCell(s32, s32);
+/**
+ * Checks every cell in a linked piece against the board at the requested origin. Returns 1 when each
+ * destination cell is empty or already belongs to the same piece type, and 0 on a collision.
+ */
+s32 func_8006D9D8(void *firstPieceCell, s32 originColumn, s32 originRow) {
+  register void *pieceCell;
+  register void *boardCell;
+  register s8 columnOffset;
+  register s8 rowOffset;
+  register u8 pieceType;
   volatile u64 scratch;
-  var_s0 = arg0;
-  temp_s4 = *((u8 *)((s8 *)arg0 + 2));
+  pieceCell = firstPieceCell;
+  pieceType = *((u8 *)((s8 *)firstPieceCell + 2));
   do {
-    temp_s2 = *((s8 *)((s8 *)var_s0 + 9));
-    temp_s3 = *((s8 *)((s8 *)var_s0 + 0xA));
-    temp_v0 = func_8006E5E0(temp_s2 + arg1, temp_s3 + arg2);
-    if ((*((u8 *)((s8 *)temp_v0 + 1)) != 7) && (*((u8 *)((s8 *)temp_v0 + 2)) != temp_s4)) {
+    columnOffset = *((s8 *)((s8 *)pieceCell + 9));
+    rowOffset = *((s8 *)((s8 *)pieceCell + 0xA));
+    boardCell = getBoardCell(columnOffset + originColumn, rowOffset + originRow);
+    if ((*((u8 *)((s8 *)boardCell + 1)) != 7) && (*((u8 *)((s8 *)boardCell + 2)) != pieceType)) {
       return 0;
     }
-    var_s0 = *((s32 **)((s8 *)var_s0 + 4));
-  } while (var_s0 != arg0);
+    pieceCell = *((s32 **)((s8 *)pieceCell + 4));
+  } while (pieceCell != firstPieceCell);
   return 1;
 }
 

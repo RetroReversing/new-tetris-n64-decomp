@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,10 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80060A00(void *arg0, u8 arg1, u8 arg2) {
-    M2C_FIELD(arg0, s8 *, 0) = 0;
-    M2C_FIELD(arg0, s8 *, 1) = 0;
-    M2C_FIELD(arg0, s8 *, 2) = (s8) (arg1);
-    M2C_FIELD(arg0, s8 *, 3) = (s8) (arg2);
+/**
+ * Clears a piece state record and stores its two initial state bytes.
+ */
+void func_80060A00(void *pieceState, u8 stateA, u8 stateB) {
+    M2C_FIELD(pieceState, s8 *, 0) = 0;
+    M2C_FIELD(pieceState, s8 *, 1) = 0;
+    M2C_FIELD(pieceState, s8 *, 2) = (s8) (stateA);
+    M2C_FIELD(pieceState, s8 *, 3) = (s8) (stateB);
 }
 

@@ -17,34 +17,38 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800A484C(void *arg0, s32 *arg1, s32 arg2, s32 arg3) {
-    u8 *addr;
-    void *temp_v1;
-    s32 var_a0;
-    u8 *var_a2;
+/**
+ * Finds the vertex index for the first selected attribute bit in a display-list entry. Writes zero
+ * when the entry is missing or contains none of the requested attributes.
+ */
+void func_800A484C(void *renderContext, s32 *vertexIndex, s32 displayListIndex, s32 attributeMask) {
+    u8 *displayListEntry;
+    void *attributeData;
+    s32 remainingAttributes;
+    u8 *attributeRecord;
 
-    addr = (u8 *) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 8), s32 *, 0x28) + (arg2 << 6);
-    temp_v1 = M2C_FIELD(addr, M2C_UNK **, 8);
-    if (temp_v1 == NULL) {
-        *arg1 = 0;
+    displayListEntry = (u8 *) M2C_FIELD(M2C_FIELD(renderContext, M2C_UNK **, 8), s32 *, 0x28) + (displayListIndex << 6);
+    attributeData = M2C_FIELD(displayListEntry, M2C_UNK **, 8);
+    if (attributeData == NULL) {
+        *vertexIndex = 0;
         return;
     }
-    if (!(M2C_FIELD(temp_v1, s32 *, 0x14) & arg3)) {
-        *arg1 = 0;
+    if (!(M2C_FIELD(attributeData, s32 *, 0x14) & attributeMask)) {
+        *vertexIndex = 0;
         return;
     }
-    var_a0 = M2C_FIELD(temp_v1, s32 *, 0x14);
-    var_a2 = M2C_FIELD(temp_v1, M2C_UNK **, 0x1C);
-    while (arg3 != 0) {
-        if (arg3 & 1) {
-            *arg1 = (s32) M2C_FIELD(var_a2, s16 *, 6);
+    remainingAttributes = M2C_FIELD(attributeData, s32 *, 0x14);
+    attributeRecord = M2C_FIELD(attributeData, M2C_UNK **, 0x1C);
+    while (attributeMask != 0) {
+        if (attributeMask & 1) {
+            *vertexIndex = (s32) M2C_FIELD(attributeRecord, s16 *, 6);
             return;
         }
-        arg3 >>= 1;
-        if (var_a0 & 1) {
-            var_a2 += 0x14;
+        attributeMask >>= 1;
+        if (remainingAttributes & 1) {
+            attributeRecord += 0x14;
         }
-        var_a0 >>= 1;
+        remainingAttributes >>= 1;
     }
 }
 

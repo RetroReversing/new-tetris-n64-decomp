@@ -18,13 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8007E03C(s32, s32 *);                      /* extern */
-M2C_UNK func_800ABFF0(s32, s32 *, M2C_UNK);         /* extern */
-extern s32 D_800D7B00;
-extern s32 D_80129600;
+s32 allocateScrollerAssetBuffer(s32, s32 *);                      /* extern */
+M2C_UNK readAssetDataSynchronously(s32, s32 *, M2C_UNK);         /* extern */
+extern s32 overlayResourceReferences;
+extern s32 pieceRecordTable;
 extern s32 D_80129604;
 extern s32 D_80129608;
 
+/**
+ * Reads the scroller asset entry count, allocates space for eight-byte entries, and clears both words
+ * in every allocated entry. Stores the resource identifiers and allocation count in shared state for
+ * later scroller asset use.
+ */
 void func_800A9E44(s32 arg0, s32 arg1) {
 int *__repair_home1 = &arg1;
 
@@ -32,18 +37,18 @@ int *__repair_home1 = &arg1;
     s32 var_v0;
     s32 var_v1;
 
-    D_80129600 = arg0;
+    pieceRecordTable = arg0;
     D_80129604 = (*__repair_home1);
-    do { func_800ABFF0(D_80129600, &sp20, 8); } while (0);
+    do { readAssetDataSynchronously(pieceRecordTable, &sp20, 8); } while (0);
     D_80129608 = sp20;
-    D_800D7B00 = func_8007E03C(sp20 * 8, &D_80129608);
+    overlayResourceReferences = allocateScrollerAssetBuffer(sp20 * 8, &D_80129608);
     var_v1 = 0;
     if (D_80129608 > 0) {
         var_v0 = 0;
         do {
             var_v1 += 1;
-            *(s32 *)(D_800D7B00 + var_v0) = 0;
-            M2C_FIELD((D_800D7B00 + var_v0), s32 *, 4) = 0;
+            *(s32 *)(overlayResourceReferences + var_v0) = 0;
+            M2C_FIELD((overlayResourceReferences + var_v0), s32 *, 4) = 0;
             var_v0 += 8;
         } while (var_v1 < D_80129608);
     }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct { u8 b[4]; } FourB800683E4;
 
@@ -23,26 +23,30 @@ typedef struct S_sub800683E4 {
     s16 unk_10;
 } S_sub800683E4;
 
-void func_80068248(u8 *, u8);
+void renderNextPieceShadow(u8 *, u8);
 void func_80070D00(u16);
-void func_80064FB0(void *);
+void renderPieceAnimation(void *);
 void func_8006CF08(void *, void *);
 
-void func_800683E4(u8 *arg0, u8 arg1) {
+/**
+ * Copies piece geometry into a temporary animation record, applies the requested scale, and renders
+ * the piece.
+ */
+void func_800683E4(u8 *piece, u8 scale) {
     register S_sub800683E4 *sub;
 
-    func_80068248(arg0 + 0x518, arg1);
-    sub = (S_sub800683E4 *)(arg0 + 0x20);
-    *(FourB800683E4 *)&sub->unk_E = *(FourB800683E4 *)&arg0[2];
-    *(FourB800683E4 *)&sub->unk_A = *(FourB800683E4 *)&arg0[0xA];
-    if (arg1 == 0xFF) {
-        sub->unk_0 = (s8)(((S_arg800683E4 *)arg0)->unk_16 >> 4);
+    renderNextPieceShadow(piece + 0x518, scale);
+    sub = (S_sub800683E4 *)(piece + 0x20);
+    *(FourB800683E4 *)&sub->unk_E = *(FourB800683E4 *)&piece[2];
+    *(FourB800683E4 *)&sub->unk_A = *(FourB800683E4 *)&piece[0xA];
+    if (scale == 0xFF) {
+        sub->unk_0 = (s8)(((S_arg800683E4 *)piece)->unk_16 >> 4);
     } else {
-        sub->unk_0 = (s8)(((u32)((S_arg800683E4 *)arg0)->unk_16 * arg1) >> 0xC);
+        sub->unk_0 = (s8)(((u32)((S_arg800683E4 *)piece)->unk_16 * scale) >> 0xC);
     }
-    func_80070D00(((S_arg800683E4 *)arg0)->unk_12);
+    func_80070D00(((S_arg800683E4 *)piece)->unk_12);
     func_8006CF08("AFTER", "Minos_SetScale");
-    func_80064FB0(sub);
+    renderPieceAnimation(sub);
     func_8006CF08("AFTER", "MobilePiece_Render");
 }
 

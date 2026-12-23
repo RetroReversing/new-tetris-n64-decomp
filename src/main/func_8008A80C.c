@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct { s32 unk0; s32 delta; s16 type; s32 data; s32 moredata; } Param_8A80C;
 typedef struct Filter_8A80C { s32 unk0; s32 unk4; s32 (*setParam)(struct Filter_8A80C *, s32, void *); } Filter_8A80C;
@@ -50,19 +50,19 @@ extern s32 alSynStopVoice();
 extern s32 alSynSetPan();
 extern s32 alSynSetPitch(void *, void *, f32);
 extern s32 alSynStartVoiceParams(void *, void *, void *, f32, s16, s32, s32, s32);
-extern s32 func_8008A61C();
-extern f32 func_8008BCD8();
+extern s32 updateTimedPieceMoveEvents();
+extern f32 calculateAudioPitch();
 extern u32 func_8008C0E0();
-extern s32 func_8008E5A0();
-extern Param_8A80C *func_8008ED04();
-extern s32 func_800B3BFC();
+extern s32 queuePieceVoiceEvent();
+extern Param_8A80C *allocateVoiceEvent();
+extern s32 debugPrint();
 extern s32 D_800D3940;
 extern s32 D_800D3B40[];
 extern u8 D_800D3B98[];
 extern u8 D_800D3BA0;
 extern char D_800DF990[];
 extern char D_800DF9B0[];
-extern u16 D_80128AD8[];
+extern u16 audioVolumeTable[];
 extern char D_80128D18[];
 extern char D_80128D50[];
 extern u8 D_80128DE0[];
@@ -112,7 +112,7 @@ s32 func_8008A80C(void *arg0) {
         return D_800D3940;
     }
     if (seq->state == 1) {
-        func_8008A61C();
+        updateTimedPieceMoveEvents();
         for (i = 0; i < seq->count; i++) {
             voice = &seq->voices[i];
             if (seq->tracks[i >> 1].restart != 0) {
@@ -124,7 +124,7 @@ s32 func_8008A80C(void *arg0) {
                     if (voice->pvoice != NULL) {
                         f = voice->pvoice->channelKnob;
                         voice->pvoice->offset = 0x240;
-                        update = func_8008ED04();
+                        update = allocateVoiceEvent();
                         if (update != NULL) {
                             update->delta = seq->drvr->paramSamples;
                             update->type = 0xB;
@@ -132,7 +132,7 @@ s32 func_8008A80C(void *arg0) {
                             update->moredata = voice->pvoice->offset - 0x40;
                             (*f->setParam)(f, 3, update);
                         }
-                        update = func_8008ED04();
+                        update = allocateVoiceEvent();
                         if (update != NULL) {
                             update->delta = seq->drvr->paramSamples + voice->pvoice->offset;
                             update->type = 0xF;
@@ -154,7 +154,7 @@ s32 func_8008A80C(void *arg0) {
                     if (voice->pvoice != NULL) {
                         f = voice->pvoice->channelKnob;
                         voice->pvoice->offset = 0x240;
-                        update = func_8008ED04();
+                        update = allocateVoiceEvent();
                         if (update != NULL) {
                             update->delta = seq->drvr->paramSamples;
                             update->type = 0xB;
@@ -162,7 +162,7 @@ s32 func_8008A80C(void *arg0) {
                             update->moredata = voice->pvoice->offset - 0x40;
                             (*f->setParam)(f, 3, update);
                         }
-                        update = func_8008ED04();
+                        update = allocateVoiceEvent();
                         if (update != NULL) {
                             update->delta = seq->drvr->paramSamples + voice->pvoice->offset;
                             update->type = 0xF;
@@ -179,7 +179,7 @@ s32 func_8008A80C(void *arg0) {
                     if (voice->pvoice != NULL) {
                         f = voice->pvoice->channelKnob;
                         voice->pvoice->offset = 0x240;
-                        update = func_8008ED04();
+                        update = allocateVoiceEvent();
                         if (update != NULL) {
                             update->delta = seq->drvr->paramSamples;
                             update->type = 0xB;
@@ -187,7 +187,7 @@ s32 func_8008A80C(void *arg0) {
                             update->moredata = voice->pvoice->offset - 0x40;
                             (*f->setParam)(f, 3, update);
                         }
-                        update = func_8008ED04();
+                        update = allocateVoiceEvent();
                         if (update != NULL) {
                             update->delta = seq->drvr->paramSamples + voice->pvoice->offset;
                             update->type = 0xF;
@@ -205,7 +205,7 @@ s32 func_8008A80C(void *arg0) {
             if (seq->active[D_800D3BA0] != 0 && cur != NULL) {
                 if (seq->tracks[D_800D3BA0].ctl->mode == 3) {
                     seq->tracks[D_800D3BA0].ctl->mode = 0;
-                    func_800B3BFC(D_800DF990);
+                    debugPrint(D_800DF990);
                 }
                 for (i = 0; i < 2; i++) {
                     voice = &seq->voices[i + D_800D3BA0 * 2];
@@ -230,14 +230,14 @@ s32 func_8008A80C(void *arg0) {
                                 shift = value >> 14;
                                 value &= 0x3FFF;
                                 value = D_800D3B40[shift] + (value << shift);
-                                voice->pitch = func_8008BCD8(value);
+                                voice->pitch = calculateAudioPitch(value);
                             }
                             if (flags & 0x20) {
                                 vol = *seq->tracks[D_800D3BA0].cur++;
                                 if (seq->tracks[D_800D3BA0].ctl->useVol != 0) {
-                                    voice->vol = D_80128AD8[seq->tracks[D_800D3BA0].ctl->vol];
+                                    voice->vol = audioVolumeTable[seq->tracks[D_800D3BA0].ctl->vol];
                                 } else {
-                                    voice->vol = D_80128AD8[vol];
+                                    voice->vol = audioVolumeTable[vol];
                                 }
                             }
                             if (flags & 0x10) {
@@ -252,7 +252,7 @@ s32 func_8008A80C(void *arg0) {
                                     if (voice->pvoice != NULL) {
                                         f = voice->pvoice->channelKnob;
                                         voice->pvoice->offset = 0x240;
-                                        update = func_8008ED04();
+                                        update = allocateVoiceEvent();
                                         if (update != NULL) {
                                             update->delta = seq->drvr->paramSamples;
                                             update->type = 0xB;
@@ -260,7 +260,7 @@ s32 func_8008A80C(void *arg0) {
                                             update->moredata = voice->pvoice->offset - 0x40;
                                             (*f->setParam)(f, 3, update);
                                         }
-                                        update = func_8008ED04();
+                                        update = allocateVoiceEvent();
                                         if (update != NULL) {
                                             update->delta = seq->drvr->paramSamples + voice->pvoice->offset;
                                             update->type = 0xF;
@@ -283,7 +283,7 @@ s32 func_8008A80C(void *arg0) {
                                     if (voice->pvoice != NULL) {
                                         f = voice->pvoice->channelKnob;
                                         voice->pvoice->offset = 0x240;
-                                        update = func_8008ED04();
+                                        update = allocateVoiceEvent();
                                         if (update != NULL) {
                                             update->delta = seq->drvr->paramSamples;
                                             update->type = 0xB;
@@ -291,7 +291,7 @@ s32 func_8008A80C(void *arg0) {
                                             update->moredata = voice->pvoice->offset - 0x40;
                                             (*f->setParam)(f, 3, update);
                                         }
-                                        update = func_8008ED04();
+                                        update = allocateVoiceEvent();
                                         if (update != NULL) {
                                             update->delta = seq->drvr->paramSamples + voice->pvoice->offset;
                                             update->type = 0xF;
@@ -309,14 +309,14 @@ s32 func_8008A80C(void *arg0) {
                                 alSynSetPitch(seq->drvr, voice, voice->pitch);
                             }
                             if (voice->state != 0 && (flags & 0x20) && !(flags & 2)) {
-                                func_8008E5A0(seq->drvr, voice, voice->vol, 0x1F4);
+                                queuePieceVoiceEvent(seq->drvr, voice, voice->vol, 0x1F4);
                             }
                             if (voice->state != 0 && (flags & 0x10) && !(flags & 2)) {
                                 alSynSetPan(seq->drvr, voice, voice->pan);
                             }
                             if (voice->state != 0 && seq->tracks[D_800D3BA0].ctl->useVol != 0) {
-                                voice->vol = D_80128AD8[seq->tracks[D_800D3BA0].ctl->vol];
-                                func_8008E5A0(seq->drvr, voice, voice->vol, 0x1F4);
+                                voice->vol = audioVolumeTable[seq->tracks[D_800D3BA0].ctl->vol];
+                                queuePieceVoiceEvent(seq->drvr, voice, voice->vol, 0x1F4);
                             }
                             if (flags & 1) {
                                 flags = *seq->tracks[D_800D3BA0].cur++;
@@ -325,7 +325,7 @@ s32 func_8008A80C(void *arg0) {
                                         D_800D3940 = 0x7735940 / (*seq->tracks[D_800D3BA0].cur * 50);
                                         seq->tracks[D_800D3BA0].cur++;
                                     } else {
-                                        func_800B3BFC(D_800DF9B0);
+                                        debugPrint(D_800DF9B0);
                                         seq->tracks[D_800D3BA0].cur++;
                                     }
                                 }

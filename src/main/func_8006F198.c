@@ -1,25 +1,29 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-void *func_8007E03C(s32);
+void *allocateScrollerAssetBuffer(s32);
 extern void *D_8011FC00;
 
-void func_8006F198(s32 arg0) {
-    register void *temp_s0;
-    register s32 var_s1;
-    register s32 *var_s2;
-    temp_s0 = D_8011FC00;
-    *(u8 *)((s8 *)temp_s0 + 6) = 0xFF;
-    *(u8 *)((s8 *)temp_s0 + 4) = arg0;
-    *(u8 *)((s8 *)temp_s0 + 5) = 0;
-    *(s32 **)((s8 *)temp_s0 + 0) = func_8007E03C(arg0 * 4);
-    var_s1 = *(u8 *)((s8 *)temp_s0 + 4);
-    var_s2 = *(s32 **)((s8 *)temp_s0 + 0);
-    if (var_s1 > 0) {
+/**
+ * Allocates storage for the requested number of scroller assets, initializes the state fields, and
+ * clears each entry.
+ */
+void func_8006F198(s32 assetCount) {
+    register void *scrollerState;
+    register s32 remainingAssets;
+    register s32 *assetEntries;
+    scrollerState = D_8011FC00;
+    *(u8 *)((s8 *)scrollerState + 6) = 0xFF;
+    *(u8 *)((s8 *)scrollerState + 4) = assetCount;
+    *(u8 *)((s8 *)scrollerState + 5) = 0;
+    *(s32 **)((s8 *)scrollerState + 0) = allocateScrollerAssetBuffer(assetCount * 4);
+    remainingAssets = *(u8 *)((s8 *)scrollerState + 4);
+    assetEntries = *(s32 **)((s8 *)scrollerState + 0);
+    if (remainingAssets > 0) {
         do {
-            var_s1 -= 1;
-            var_s2 += 1;
-            *(var_s2 - 1) = 0;
-        } while (var_s1 > 0);
+            remainingAssets -= 1;
+            assetEntries += 1;
+            *(assetEntries - 1) = 0;
+        } while (remainingAssets > 0);
     }
 }
 

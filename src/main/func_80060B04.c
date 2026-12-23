@@ -1,27 +1,30 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-void func_80060A00(void *, u8, u8);
+void initializePieceState(void *, u8, u8);
 
-void func_80060B04(void *arg0, s32 arg1, u8 arg2, u8 arg3) {
-    register u8 *var_s0;
-    register s32 var_s1;
-    register u32 var_s2;
+/**
+ * Initializes each selected piece state, then sets or clears those pieces in the supplied mask.
+ */
+void func_80060B04(void *pieceStates, s32 pieceMask, u8 stateA, u8 stateB) {
+    register u8 *pieceState;
+    register s32 pieceBit;
+    register u32 pieceIndex;
 
-    var_s2 = 0;
-    var_s0 = arg0;
-    var_s1 = 1;
-    while (var_s2 < 0x20) {
-        if (arg1 & var_s1) {
-            func_80060A00(var_s0, arg2, arg3);
+    pieceIndex = 0;
+    pieceState = pieceStates;
+    pieceBit = 1;
+    while (pieceIndex < 0x20) {
+        if (pieceMask & pieceBit) {
+            initializePieceState(pieceState, stateA, stateB);
         }
-        var_s2++;
-        var_s0 += 4;
-        var_s1 *= 2;
+        pieceIndex++;
+        pieceState += 4;
+        pieceBit *= 2;
     }
-    if (arg3 != 0) {
-        *(s32 *)((s8 *)arg0 + 0x80) |= arg1;
+    if (stateB != 0) {
+        *(s32 *)((s8 *)pieceStates + 0x80) |= pieceMask;
     } else {
-        *(s32 *)((s8 *)arg0 + 0x80) &= ~arg1;
+        *(s32 *)((s8 *)pieceStates + 0x80) &= ~pieceMask;
     }
 }
 

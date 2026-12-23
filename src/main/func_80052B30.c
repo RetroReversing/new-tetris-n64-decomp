@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80057460(s32, s32, M2C_UNK, s16, s32, s32, s32, s32, s32); /* extern */
-M2C_UNK func_8005BBFC(s32);                         /* extern */
-M2C_UNK func_8005BE40(s32);                         /* extern */
-s32 func_80060914(u16);                             /* extern */
+M2C_UNK beginDisplayListBatch(s32);                         /* extern */
+M2C_UNK finishDisplayListBatch(s32);                         /* extern */
+s32 getCosineValue(u16);                             /* extern */
 
 typedef struct {
     s32 m0;
@@ -35,14 +35,17 @@ typedef struct {
     s16 m14;
 } Rec_func_80052B30_arg0;
 
-void func_80052B30(void *arg0, s32 arg1) {
-    s16 sp36;
-    s16 sp34;
+/**
+ * Computes a cosine-adjusted sprite position and emits its draw commands in a display-list batch.
+ */
+void func_80052B30(void *sprite, s32 displayList) {
+    s16 y;
+    s16 x;
 
-    sp34 = (((Rec_func_80052B30_arg0 *) arg0)->m4);
-    sp36 = (((Rec_func_80052B30_arg0 *) arg0)->m6) - ((s32) (func_80060914((((Rec_func_80052B30_arg0 *) arg0)->mC)) * (((Rec_func_80052B30_arg0 *) arg0)->m10)) >> 0x16);
-    func_8005BBFC(arg1);
-    func_80057460(arg1, (((Rec_func_80052B30_arg0 *) arg0)->m0), 0, sp34, (s32) sp36, 0xFF, 0xFF, 0xFF, (s16) (((Rec_func_80052B30_arg0 *) arg0)->m14) >> 4);
-    func_8005BE40(arg1);
+    x = (((Rec_func_80052B30_arg0 *) sprite)->m4);
+    y = (((Rec_func_80052B30_arg0 *) sprite)->m6) - ((s32) (getCosineValue((((Rec_func_80052B30_arg0 *) sprite)->mC)) * (((Rec_func_80052B30_arg0 *) sprite)->m10)) >> 0x16);
+    beginDisplayListBatch(displayList);
+    func_80057460(displayList, (((Rec_func_80052B30_arg0 *) sprite)->m0), 0, x, (s32) y, 0xFF, 0xFF, 0xFF, (s16) (((Rec_func_80052B30_arg0 *) sprite)->m14) >> 4);
+    finishDisplayListBatch(displayList);
 }
 

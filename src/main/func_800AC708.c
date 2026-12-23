@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 typedef struct { u32 w0, w1; } Packet;
 typedef struct { s16 w, pad2, s, t, pad8, padA, h, padE; } Glyph;
@@ -8,6 +8,7 @@ extern u8 D_800D8B98[];
 extern s32 D_800D90F8, D_800D90FC, D_800D9100;
 extern s32 D_8012CAE0, D_8012CAE8, D_8012CAEC;
 
+/** Emits font-atlas display-list commands for a string and advances the text cursor. */
 void *func_800AC708(Packet *gfx, u8 *str, s32 width, s32 alpha) {
     s32 idx;
 
@@ -36,4 +37,3 @@ void *func_800AC708(Packet *gfx, u8 *str, s32 width, s32 alpha) {
     }
     return gfx;
 }
-

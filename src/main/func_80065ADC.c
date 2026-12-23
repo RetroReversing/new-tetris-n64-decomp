@@ -1,30 +1,34 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-void func_8006593C(void *, s32);
+void advancePieceMotion(void *, s32);
 void func_800655C4(void *, s32);
-void func_80064F54(s32, s32);
-void func_80065A0C(void *, u32);
+void updateHeldPieceAudioMorphs(s32, s32);
+void advanceHeldPieceMotion(void *, u32);
 void func_800659C0(void *, s32);
-void func_80083560(u8 *, void *);
+void reportGameError(u8 *, void *);
 
-void func_80065ADC(u8 *arg0, s32 arg1) {
-    func_8006593C(arg0 + 0x538, arg1);
-    switch (*arg0) {
+/**
+ * Updates the held piece for one frame count. It advances the shared piece animation and, for active
+ * hold states, updates its display, audio morphs, and movement.
+ */
+void func_80065ADC(u8 *pieceHold, s32 frames) {
+    advancePieceMotion(pieceHold + 0x538, frames);
+    switch (*pieceHold) {
         case 0:
             break;
         case 1:
-            func_800655C4(arg0 + 0x518, arg1);
-            func_80064F54((s32)(arg0 + 0x20), arg1);
-            func_80065A0C(arg0, arg1);
+            func_800655C4(pieceHold + 0x518, frames);
+            updateHeldPieceAudioMorphs((s32)(pieceHold + 0x20), frames);
+            advanceHeldPieceMotion(pieceHold, frames);
             break;
         case 2:
-            func_800655C4(arg0 + 0x518, arg1);
-            func_80064F54((s32)(arg0 + 0x20), arg1);
-            func_80065A0C(arg0, arg1);
-            func_800659C0(arg0, arg1);
+            func_800655C4(pieceHold + 0x518, frames);
+            updateHeldPieceAudioMorphs((s32)(pieceHold + 0x20), frames);
+            advanceHeldPieceMotion(pieceHold, frames);
+            func_800659C0(pieceHold, frames);
             break;
         default:
-            func_80083560("PieceHoldPiece_Update", "piecehold.c");
+            reportGameError("PieceHoldPiece_Update", "piecehold.c");
             break;
     }
 }

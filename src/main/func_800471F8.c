@@ -1,35 +1,39 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-void func_80046B28(void);
+void drawLevelSelectPanel(void);
 void func_80047014(void);
-void func_80047064(void);
+void renderEndScrollerOverlay(void);
 void func_80057460(void *, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_8005BBFC(void **);
-void func_8005BE40(void **);
-extern u8 *D_800CFB5C;
-extern s32 D_800E1F80;
-extern s32 D_800E1F84;
-extern s32 D_800E20C0;
+void beginDisplayListBatch(void **);
+void finishDisplayListBatch(void **);
+extern u8 *gWonderViewerState;
+extern s32 gWonderViewerImageMode3;
+extern s32 gWonderViewerImageMode4;
+extern s32 gDisplayListHead;
 
+/**
+ * Dispatches wonder viewer rendering based on the current viewer state, including overlays and the
+ * level selection panel.
+ */
 void func_800471F8(void) {
-    register u8 *temp_s0 = D_800CFB5C;
+    register u8 *viewerState = gWonderViewerState;
 
-    if (temp_s0 != NULL) {
-        if (*temp_s0 == 0) {
+    if (viewerState != NULL) {
+        if (*viewerState == 0) {
             func_80047014();
             return;
         }
-        if (*temp_s0 == 1) {
-            func_80047064();
+        if (*viewerState == 1) {
+            renderEndScrollerOverlay();
             return;
         }
-        if ((*temp_s0 == 2) || (*temp_s0 == 3)) {
-            func_8005BBFC((void **)&D_800E20C0);
-            func_80057460(&D_800E20C0, D_800E1F80, D_800E1F84, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
-            func_8005BE40((void **)&D_800E20C0);
+        if ((*viewerState == 2) || (*viewerState == 3)) {
+            beginDisplayListBatch((void **)&gDisplayListHead);
+            func_80057460(&gDisplayListHead, gWonderViewerImageMode3, gWonderViewerImageMode4, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
+            finishDisplayListBatch((void **)&gDisplayListHead);
             return;
         }
-        func_80046B28();
+        drawLevelSelectPanel();
     }
 }
 

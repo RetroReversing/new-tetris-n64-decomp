@@ -1,21 +1,25 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct { s16 lo; s16 hi; } Pair8006576C;
-s32 func_800653E4();
+s32 initializePieceDisplayState();
 s32 func_8006531C();
 extern char D_800D0008[];
-extern char D_800D0110[];
+extern char gPieceTypeDataPointers[];
 
-void func_8006576C(u8 *arg0, u8 arg1, Pair8006576C arg2, Pair8006576C arg3, u16 arg4, s16 arg5, s32 arg6)
+/**
+ * Builds the rendered piece for a swap animation from its rotation and size. It also initializes the
+ * animation timing fields and marks the animation active.
+ */
+void func_8006576C(u8 *animation, u8 rotation, Pair8006576C origin, Pair8006576C pieceSize, u16 color, s16 frameCount, s32 interpolationSteps)
 {
-    arg2.lo += 0x80;
-    arg2.hi += 0x80;
-    func_800653E4(arg0 + 0x10, *(s32 *)(D_800D0110 + (arg1 * 4)), arg2, arg3, arg4, 0xFF);
-    func_8006531C(arg0 + 0x10, &D_800D0008);
-    *(s16 *)((s8 *)arg0 + 2) = 0;
-    *(s16 *)((s8 *)arg0 + 6) = 0xAA0;
-    *(s16 *)((s8 *)arg0 + 4) = (s16)(((s32)(*(s16 *)((s8 *)arg0 + 6) - *(s16 *)((s8 *)arg0 + 2))) / arg6);
-    *(s16 *)((s8 *)arg0 + 8) = arg5;
-    *(s8 *)((s8 *)arg0 + 0) = 1;
+    origin.lo += 0x80;
+    origin.hi += 0x80;
+    initializePieceDisplayState(animation + 0x10, *(s32 *)(gPieceTypeDataPointers + (rotation * 4)), origin, pieceSize, color, 0xFF);
+    func_8006531C(animation + 0x10, &D_800D0008);
+    *(s16 *)((s8 *)animation + 2) = 0;
+    *(s16 *)((s8 *)animation + 6) = 0xAA0;
+    *(s16 *)((s8 *)animation + 4) = (s16)(((s32)(*(s16 *)((s8 *)animation + 6) - *(s16 *)((s8 *)animation + 2))) / interpolationSteps);
+    *(s16 *)((s8 *)animation + 8) = frameCount;
+    *(s8 *)((s8 *)animation + 0) = 1;
 }
 

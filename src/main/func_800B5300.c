@@ -26,26 +26,30 @@ s32 __osCheckId(Pfs *);
 s32 __osContRamRead(s32, s32, s32, s32 *);
 s32 __osPfsSelectBank(Pfs *, s32);
 
-s32 func_800B5300(Pfs *pfs, s32 *arg1, s32 *arg2) {
-    s32 i;
-    s32 count;
-    s32 ret;
-    RamBuf buf;
+/**
+ * Validates the controller pak, selects bank zero when needed, and scans its directory entries.
+ * Returns the total number of files and the number of occupied entries through the output parameters.
+ */
+s32 func_800B5300(Pfs *pak, s32 *totalFileCount, s32 *usedFileCount) {
+    s32 entryIndex;
+    s32 usedCount;
+    s32 result;
+    RamBuf directoryEntry;
 
-    count = 0;
-    if (!(pfs->status & 1)) return 5;
-    ret = __osCheckId(pfs);
-    if (ret != 0) return ret;
-    if (pfs->bank != 0) {
-        ret = __osPfsSelectBank(pfs, 0);
-        if (ret != 0) return ret;
+    usedCount = 0;
+    if (!(pak->status & 1)) return 5;
+    result = __osCheckId(pak);
+    if (result != 0) return result;
+    if (pak->bank != 0) {
+        result = __osPfsSelectBank(pak, 0);
+        if (result != 0) return result;
     }
-    for (i = 0; i < pfs->unk50; i++) {
-        ret = __osContRamRead(pfs->mq, pfs->channel, (pfs->unk5C + i) & 0xFFFF, &buf.unk0);
-        if (ret != 0) return ret;
-        if (buf.unk4 != 0 && buf.unk0 != 0) count++;
+    for (entryIndex = 0; entryIndex < pak->unk50; entryIndex++) {
+        result = __osContRamRead(pak->mq, pak->channel, (pak->unk5C + entryIndex) & 0xFFFF, &directoryEntry.unk0);
+        if (result != 0) return result;
+        if (directoryEntry.unk4 != 0 && directoryEntry.unk0 != 0) usedCount++;
     }
-    *arg2 = count;
-    *arg1 = pfs->unk50;
+    *usedFileCount = usedCount;
+    *totalFileCount = pak->unk50;
     return 0;
 }

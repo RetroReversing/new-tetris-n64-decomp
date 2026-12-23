@@ -1,6 +1,10 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 typedef struct{f32 m00,m01,m02,m03,m10,m11,m12,m13,m20,m21,m22,m23,m30,m31,m32,m33;}M;
+/**
+ * Normalizes each of the matrix's three basis vectors independently to unit length. Translation and
+ * the remaining matrix fields are left untouched.
+ */
 void func_800B05A4(M *a) {
 f32 s1,s2,s3;
 s1=a->m00*a->m00+a->m01*a->m01+a->m02*a->m02;

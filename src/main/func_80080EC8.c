@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800827EC(s32, s32, s32, s32, s32);     /* extern */
+M2C_UNK decompressLzoStream(s32, s32, s32, s32, s32);     /* extern */
 
 void func_80080EC8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_800827EC(arg2, arg3, arg0, arg1, 0);
+    decompressLzoStream(arg2, arg3, arg0, arg1, 0);
 }

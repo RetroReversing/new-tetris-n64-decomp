@@ -19,13 +19,17 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80057460(s32, s32, M2C_UNK, s16, s32, s32, s32, s32, s32); /* extern */
-M2C_UNK func_8005BBFC(s32);                         /* extern */
-M2C_UNK func_8005BE40(s32);                         /* extern */
+M2C_UNK beginDisplayListBatch(s32);                         /* extern */
+M2C_UNK finishDisplayListBatch(s32);                         /* extern */
 
-void func_8007FC74(void *arg0, s32 arg1) {
-    if ((M2C_FIELD(arg0, s32 *, 8) != 0) && (M2C_FIELD(arg0, s32 *, 0) != 0)) {
-        func_8005BBFC(arg1);
-        func_80057460(arg1, M2C_FIELD(arg0, s32 *, 0), 0, M2C_FIELD(arg0, s16 *, 4), (s32) M2C_FIELD(arg0, s16 *, 6), 0xFF, 0xFF, 0xFF, (s32) M2C_FIELD(arg0, s32 *, 8) >> 8);
-        func_8005BE40(arg1);
+/**
+ * Checks that a sprite has texture data and a nonzero size, then queues its quad for drawing in a
+ * display-list batch.
+ */
+void func_8007FC74(void *sprite, s32 displayList) {
+    if ((M2C_FIELD(sprite, s32 *, 8) != 0) && (M2C_FIELD(sprite, s32 *, 0) != 0)) {
+        beginDisplayListBatch(displayList);
+        func_80057460(displayList, M2C_FIELD(sprite, s32 *, 0), 0, M2C_FIELD(sprite, s16 *, 4), (s32) M2C_FIELD(sprite, s16 *, 6), 0xFF, 0xFF, 0xFF, (s32) M2C_FIELD(sprite, s32 *, 8) >> 8);
+        finishDisplayListBatch(displayList);
     }
 }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,11 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void * func_8008A5C8();
-extern char D_800D3988[];
-extern char D_801235B0[];
+void * playPieceMoveSound();
+extern char wonderPauseMenuSoundBank[];
+extern char pieceAudioState[];
 
 typedef struct { unsigned char pad_0[296]; float field_128; unsigned char pad_12C[4]; int field_130; } __repair_record_arg0;
+/**
+ * Advances one model animation toward its target, handles its completion event, and updates any active
+ * rotation axes.
+ */
 void func_8009FF08(void *arg0, u8 arg1) {
     register f32 __repair_var_fs0_1;
     register f32 var_fs1;
@@ -57,7 +61,7 @@ void func_8009FF08(void *arg0, u8 arg1) {
                 (*(f32 *)((s8 *)temp_s0 + 0x1BC)) = 0.0f;
                 (*(s32 *)((s8 *)temp_s0 + 0x1C4)) = 1;
                 (*(f32 *)((s8 *)temp_s0 + 0x1B8)) = (f32) (((__repair_record_arg0*)arg0)->field_128);
-                func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3988, 0U);
+                playPieceMoveSound((s32) &pieceAudioState, (s32) &wonderPauseMenuSoundBank, 0U);
             }
         }
         (*(f32 *)((s8 *)temp_s0 + 0x1B8)) += (*(f32 *)((s8 *)temp_s0 + 0x1BC));

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 typedef struct { s32 x, y, z; } V3i_6A050;
 typedef struct { s16 x, y; } P2_6A050;
@@ -10,86 +10,87 @@ typedef struct { u8 pad0[3]; u8 square; u8 pad4[5]; s8 x; s8 y; u8 padB; Cube_6A
 typedef struct { s32 f0; Block_6A050 *b[200]; } Board_6A050;
 typedef struct { u16 f0; u16 f2; } Tick_6A050;
 
-void func_8006E64C(s32, s32);
-void func_80070860(void *, void *, int);
+void clearBoardCellIfOccupied(s32, s32);
+void calculatePieceMotionStep(void *, void *, int);
 void func_80071100(s16 *, s16 *);
-void func_80083560(u8 *, void *);
-void *func_8008A5C8(s32, s32, u8);
-void func_8006B050(void *, P2_6A050, u8);
-void func_8006D450(void *, void *);
+void reportGameError(u8 *, void *);
+void *playPieceMoveSound(s32, s32, u8);
+void initializeMultisquareGlow(void *, P2_6A050, u8);
+void relabelConnectedPieceGroup(void *, void *);
 extern V3i_6A050 D_800CFFE4;
 extern V3i_6A050 D_800CFFF0;
-extern s32 D_800D3A90;
-extern Squares_6A050 *D_8011FBA0;
-extern Board_6A050 *D_8011FBD0;
-extern Tick_6A050 *D_8011FC10;
-extern s32 D_801235B0;
+extern s32 pieceMoveAudioParameters;
+extern Squares_6A050 *gWonderPieceState;
+extern Board_6A050 *boardColumnCellPointers;
+extern Tick_6A050 *gTrailGeometry;
+extern s32 pieceAudioState;
 
-void *func_8006A050(s32 arg0, s32 arg1, u8 arg2) {
-    register Square_6A050 *p;
-    V3i_6A050 sp78;
-    register s32 i;
-    P2_6A050 sp70;
-    P3_6A050 sp68;
-    register s32 col;
+/** Allocates a multisquare, assigns its four-by-four board blocks, and initializes its visual state.
+ * Returns the new square record; its type also selects the accompanying sound effect. */
+void *func_8006A050(s32 originX, s32 originY, u8 squareType) {
+    register Square_6A050 *square;
+    V3i_6A050 cubeColors;
+    register s32 squareIndex;
+    P2_6A050 screenOrigin;
+    P3_6A050 worldOrigin;
+    register s32 column;
     register s32 row;
-    register u8 id;
+    register u8 squareId;
     register Block_6A050 *block;
-    register Block_6A050 *first;
-    register Block_6A050 **pp;
-    s32 sp4C;
-    s32 sp48;
-    s32 sp44;
-    s32 sp40;
+    register Block_6A050 *firstBlock;
+    register Block_6A050 **blockPtr;
+    s32 columnIndex;
+    s32 rowIndex;
+    s32 blockX;
+    s32 blockY;
 
-    p = D_8011FBA0->sq;
-    for (i = 0; p->kind != 0 && i < 0x2C; p++, i++) {
+    square = gWonderPieceState->sq;
+    for (squareIndex = 0; square->kind != 0 && squareIndex < 0x2C; square++, squareIndex++) {
     }
-    if (i == 0x2C) {
-        func_80083560("Multisquares:", "Out of multisquares");
+    if (squareIndex == 0x2C) {
+        reportGameError("Multisquares:", "Out of multisquares");
     }
-    p->kind = arg2;
-    switch (arg2) {
+    square->kind = squareType;
+    switch (squareType) {
     case 2:
-        sp78 = D_800CFFF0;
+        cubeColors = D_800CFFF0;
         break;
     case 1:
-        sp78 = D_800CFFE4;
+        cubeColors = D_800CFFE4;
         break;
     }
-    sp68.x = (arg0 << 8) - 0x80; sp68.y = (arg1 << 8) - 0x80;
-    sp68.z = 0;
-    func_80071100((s16 *) &sp70, (s16 *) &sp68);
-    func_8006B050(p->anim, sp70, D_8011FC10->f2 >> 8);
-    id = p->id;
-    for (row = arg1; row < arg1 + 4; row++) {
-        for (col = arg0; col < arg0 + 4; col++) {
-            block = D_8011FBD0->b[col + row * 10];
-            block->square = id;
+    worldOrigin.x = (originX << 8) - 0x80; worldOrigin.y = (originY << 8) - 0x80;
+    worldOrigin.z = 0;
+    func_80071100((s16 *) &screenOrigin, (s16 *) &worldOrigin);
+    initializeMultisquareGlow(square->anim, screenOrigin, gTrailGeometry->f2 >> 8);
+    squareId = square->id;
+    for (row = originY; row < originY + 4; row++) {
+        for (column = originX; column < originX + 4; column++) {
+            block = boardColumnCellPointers->b[column + row * 10];
+            block->square = squareId;
             block->cube->f4A = (0xFF - block->cube->f48) / 16;
-            func_80070860(block->cube->f28, &sp78, 0x10);
+            calculatePieceMotionStep(block->cube->f28, &cubeColors, 0x10);
         }
     }
-    pp = &D_8011FBD0->b[arg0 + arg1 * 10];
-    first = *pp;
-    for (sp48 = 4; sp48 > 0; sp48--) {
-        for (sp4C = 4; sp4C > 0; sp4C--) {
-            func_8006D450(first, *pp);
-            sp44 = (*pp)->x;
-            sp40 = (*pp)->y;
-            func_8006E64C(sp44, sp40);
-            pp++;
+    blockPtr = &boardColumnCellPointers->b[originX + originY * 10];
+    firstBlock = *blockPtr;
+    for (rowIndex = 4; rowIndex > 0; rowIndex--) {
+        for (columnIndex = 4; columnIndex > 0; columnIndex--) {
+            relabelConnectedPieceGroup(firstBlock, *blockPtr);
+            blockX = (*blockPtr)->x;
+            blockY = (*blockPtr)->y;
+            clearBoardCellIfOccupied(blockX, blockY);
+            blockPtr++;
         }
-        pp += 6;
+        blockPtr += 6;
     }
-    p->left = 0x10;
-    D_8011FBA0->count++;
-    if (arg2 == 1) {
-        func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3A90, 3);
-    } else if (arg2 == 2) {
-        func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3A90, 3);
-        func_8008A5C8((s32) &D_801235B0, (s32) &D_800D3A90, 4);
+    square->left = 0x10;
+    gWonderPieceState->count++;
+    if (squareType == 1) {
+        playPieceMoveSound((s32) &pieceAudioState, (s32) &pieceMoveAudioParameters, 3);
+    } else if (squareType == 2) {
+        playPieceMoveSound((s32) &pieceAudioState, (s32) &pieceMoveAudioParameters, 3);
+        playPieceMoveSound((s32) &pieceAudioState, (s32) &pieceMoveAudioParameters, 4);
     }
-    return p;
+    return square;
 }
-

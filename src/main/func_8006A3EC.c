@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8011FBA0;
+extern void *gWonderPieceState;
 
 void func_8006A3EC(s8 *arg0) {
     *arg0 = 0;
-    M2C_FIELD(D_8011FBA0, u8 *, 3) = (u8) (M2C_FIELD(D_8011FBA0, u8 *, 3) - 1);
+    M2C_FIELD(gWonderPieceState, u8 *, 3) = (u8) (M2C_FIELD(gWonderPieceState, u8 *, 3) - 1);
 }

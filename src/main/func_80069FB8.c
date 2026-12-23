@@ -1,19 +1,23 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 void func_80069E2C(void *);
-void func_80069830(void *);
-void func_800698E0(void *);
+void finishWonderHallEffects(void *);
+void updatePlayerResults(void *);
 extern void *D_8011FB90;
+/**
+ * Runs the active Wonder piece state handler and repeats until the state marks itself complete. The
+ * state byte selects initialization, player result updates, or Wonder Hall effects.
+ */
 void func_80069FB8(void) {
-    register u8 *p = D_8011FB90;
-    p[1] = 0;
+    register u8 *wonderPieceState = D_8011FB90;
+    wonderPieceState[1] = 0;
     do {
-        p[2] = 1;
-        switch (p[0]) {
-            case 1: func_80069E2C(p); break;
-            case 2: func_800698E0(p); break;
-            case 3: func_80069830(p); break;
+        wonderPieceState[2] = 1;
+        switch (wonderPieceState[0]) {
+            case 1: func_80069E2C(wonderPieceState); break;
+            case 2: updatePlayerResults(wonderPieceState); break;
+            case 3: finishWonderHallEffects(wonderPieceState); break;
         }
-    } while (p[2] == 0);
+    } while (wonderPieceState[2] == 0);
 }
 

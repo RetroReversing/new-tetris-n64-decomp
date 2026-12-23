@@ -1,25 +1,29 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-extern void *D_800D05C0;
-extern void *D_800E20C0;
-extern void func_8005BBFC(void **);
-extern void func_8005BE40(void **);
-extern void func_80071A40(void *);
+extern void *wonderPauseMenuState;
+extern void *gDisplayListHead;
+extern void beginDisplayListBatch(void **);
+extern void finishDisplayListBatch(void **);
+extern void drawWonderPauseMenuEntry(void *);
 
+/**
+ * Renders each active Wonder pause menu entry inside a display list batch when the pause menu is
+ * enabled.
+ */
 void func_80072248(void) {
-    register u8 *temp_s0;
-    register u8 *var_s1;
-    register s32 var_s2;
+    register u8 *pauseMenuState;
+    register u8 *menuEntry;
+    register s32 entryIndex;
 
-    temp_s0 = D_800D05C0;
-    if ((temp_s0 != NULL) && (*(u8 *)(temp_s0 + 0x88) != 0)) {
-        var_s1 = *(u8 **)(temp_s0 + 0x80);
-        func_8005BBFC(&D_800E20C0);
-        for (var_s2 = 0; var_s2 < *(u8 *)(temp_s0 + 0x7C); var_s2++) {
-            func_80071A40(var_s1);
-            var_s1 += 0x34;
+    pauseMenuState = wonderPauseMenuState;
+    if ((pauseMenuState != NULL) && (*(u8 *)(pauseMenuState + 0x88) != 0)) {
+        menuEntry = *(u8 **)(pauseMenuState + 0x80);
+        beginDisplayListBatch(&gDisplayListHead);
+        for (entryIndex = 0; entryIndex < *(u8 *)(pauseMenuState + 0x7C); entryIndex++) {
+            drawWonderPauseMenuEntry(menuEntry);
+            menuEntry += 0x34;
         }
-        func_8005BE40(&D_800E20C0);
+        finishDisplayListBatch(&gDisplayListHead);
     }
 }
 

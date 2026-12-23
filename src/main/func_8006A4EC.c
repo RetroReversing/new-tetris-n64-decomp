@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-void func_80083560(u8 *, void *);
-extern s32 D_8011FBD0;
+void reportGameError(u8 *, void *);
+extern s32 boardColumnCellPointers;
 
 typedef struct {
     u8 a;
@@ -10,6 +10,11 @@ typedef struct {
     u8 d;
 } Cell;
 
+/**
+ * Checks a 4 by 4 board region for filled cells with at most four distinct piece types. Returns 0 for
+ * an invalid or incomplete region, 2 when all cells match the requested unit type, and 1 when they do
+ * not.
+ */
 s32 func_8006A4EC(s32 arg0, s32 arg1, u8 arg2) {
     register s32 i;
     register Cell **p;
@@ -20,7 +25,7 @@ s32 func_8006A4EC(s32 arg0, s32 arg1, u8 arg2) {
     register u8 type;
 
     if ((arg0 < 0) || (arg1 < 0) || (arg0 >= 7) || (arg1 >= 0x11)) {
-        func_80083560("Multisquares_Test4x4byType()", "Bad x,y");
+        reportGameError("Multisquares_Test4x4byType()", "Bad x,y");
     }
     i = 4;
     q = sp;
@@ -32,7 +37,7 @@ s32 func_8006A4EC(s32 arg0, s32 arg1, u8 arg2) {
         } while (i > 0);
     }
     match = 1;
-    p = (Cell **)((u8 *)D_8011FBD0 + (arg0 + arg1 * 0xA) * 4 + 4);
+    p = (Cell **)((u8 *)boardColumnCellPointers + (arg0 + arg1 * 0xA) * 4 + 4);
     arg1 = 4;
 loop_8:
     arg0 = 4;

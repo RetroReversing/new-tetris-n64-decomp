@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 typedef struct {
     char pad0[0x8];
@@ -31,19 +31,23 @@ typedef struct {
     Vtx *m0C;
 } Rec;
 
-void func_800A60FC(void *arg0) {
-    s32 n;
-    Rec *p;
+/**
+ * Computes the direction vector for each vertex record by subtracting its stored origin vector from
+ * its position. It processes the number of records specified by the model data.
+ */
+void func_800A60FC(void *model) {
+    s32 vertexCount;
+    Rec *vertexRecords;
 
-    p = (Rec *)((Temp *)((Arg0 *)arg0)->m8)->m28;
-    n = ((Temp *)((Arg0 *)arg0)->m8)->m10;
-    while (n != 0) {
-        Vtx *v = p->m0C;
-        v->f17C = v->f0 - v->f170;
-        v->f180 = v->f4 - v->f174;
-        v->f184 = v->f8 - v->f178;
-        p = (Rec *)((u8 *)p + 0x40);
-        n--;
+    vertexRecords = (Rec *)((Temp *)((Arg0 *)model)->m8)->m28;
+    vertexCount = ((Temp *)((Arg0 *)model)->m8)->m10;
+    while (vertexCount != 0) {
+        Vtx *vertex = vertexRecords->m0C;
+        vertex->f17C = vertex->f0 - vertex->f170;
+        vertex->f180 = vertex->f4 - vertex->f174;
+        vertex->f184 = vertex->f8 - vertex->f178;
+        vertexRecords = (Rec *)((u8 *)vertexRecords + 0x40);
+        vertexCount--;
     }
 }
 

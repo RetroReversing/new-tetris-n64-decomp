@@ -18,17 +18,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8007E328(s32);                         /* extern */
+s32 releaseHeapBlock(s32);                         /* extern */
 
-void func_8009F338(void *arg0) {
-  if (((*(s32 *)((s8 *)arg0 + 0x12C))) != 0)
+/**
+ * Releases the two heap blocks referenced by a scene object's asset fields and clears each field after
+ * freeing it.
+ */
+void func_8009F338(void *sceneObject) {
+  if (((*(s32 *)((s8 *)sceneObject + 0x12C))) != 0)
   {
-    func_8007E328(((*(s32 *)((s8 *)arg0 + 0x12C))));
-    (*(s32 *)((s8 *)arg0 + 0x12C)) = 0;
+    releaseHeapBlock(((*(s32 *)((s8 *)sceneObject + 0x12C))));
+    (*(s32 *)((s8 *)sceneObject + 0x12C)) = 0;
   }
-  if (((*(s32 *)((s8 *)arg0 + 0x130))) != 0)
+  if (((*(s32 *)((s8 *)sceneObject + 0x130))) != 0)
   {
-    func_8007E328(((*(s32 *)((s8 *)arg0 + 0x130))));
-    (*(s32 *)((s8 *)arg0 + 0x130)) = 0;
+    releaseHeapBlock(((*(s32 *)((s8 *)sceneObject + 0x130))));
+    (*(s32 *)((s8 *)sceneObject + 0x130)) = 0;
   }
 }

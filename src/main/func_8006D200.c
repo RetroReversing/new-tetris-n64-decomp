@@ -18,19 +18,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80068090(void *); /* matched callee */
-M2C_UNK func_80068F10(s32);                         /* extern */
-M2C_UNK func_8006E724(s32);                         /* extern */
-M2C_UNK func_8006EE34(M2C_UNK, s32);                /* extern */
-M2C_UNK func_8006F198(M2C_UNK);                     /* extern */
-extern s8 *D_8011FBE0;
+void markScrollerSessionReady(void *); /* matched callee */
+M2C_UNK initializeMultisquareTrail(s32);                         /* extern */
+M2C_UNK initializeScrollerState(s32);                         /* extern */
+M2C_UNK initializeScrollerAssets(M2C_UNK, s32);                /* extern */
+M2C_UNK initializeScrollerAssetBuffer(M2C_UNK);                     /* extern */
+extern s8 *gScrollerTextResetFlag;
 
-void func_8006D200(s8 *arg0, s32 arg1, s32 arg2) {
-    func_8006EE34(0xDC, arg2);
-    func_8006F198(0xC8);
-    *D_8011FBE0 = 0;
-    func_8006E724(arg0 + 0x33A8);
-    func_80068F10(arg1);
-    func_80068090(arg0);
-    *arg0 = 0;
+/**
+ * Initializes the session's scroller assets and text state, resets the text flag, initializes the
+ * trail, and marks the session scroller ready. Called during game session setup.
+ */
+void func_8006D200(s8 *gameSession, s32 trailId, s32 scrollerState) {
+    initializeScrollerAssets(0xDC, scrollerState);
+    initializeScrollerAssetBuffer(0xC8);
+    *gScrollerTextResetFlag = 0;
+    initializeScrollerState(gameSession + 0x33A8);
+    initializeMultisquareTrail(trailId);
+    markScrollerSessionReady(gameSession);
+    *gameSession = 0;
 }

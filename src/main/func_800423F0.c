@@ -1,73 +1,73 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-extern s32 *D_800E1F40;
-void func_80042368(s32 arg0, u8 arg1, u8 arg2, u8 arg3);
+extern s32 *gSidewaysPiecePreview;
+void sortEntryRange(s32 arg0, u8 arg1, u8 arg2, u8 arg3);
 
-void func_800423F0(s32 arg0) {
-    register s32 var_s0;
-    register s32 var_s1;
-    register u8 *ptr_a;
-    register u8 *ptr_b;
+/** Sorts display list entries in three passes, grouping runs by their shared key fields for rendering. */
+void func_800423F0(s32 entryCount) {
+    register s32 rangeStart;
+    register s32 rangeEnd;
+    register u8 *rangeBase;
+    register u8 *entry;
 
-    if ((u8) arg0 == 0 || (u8) arg0 >= 0xC9) return;
-    if (D_800E1F40 != NULL) {
-        func_80042368((s32) D_800E1F40, 0, (u8) arg0 - 1, 0);
-        var_s0 = 0;
+    if ((u8) entryCount == 0 || (u8) entryCount >= 0xC9) return;
+    if (gSidewaysPiecePreview != NULL) {
+        sortEntryRange((s32) gSidewaysPiecePreview, 0, (u8) entryCount - 1, 0);
+        rangeStart = 0;
         do {
-            var_s1 = var_s0 & 0xFF;
-            ptr_a = (u8 *)*D_800E1F40 + var_s0 * 8;
-            ptr_b = (u8 *)*D_800E1F40 + var_s1 * 8;
-            if ((var_s1 < (s32)((u8) arg0)) && (*(s16 *)ptr_b == *(s16 *)ptr_a)) {
+            rangeEnd = rangeStart & 0xFF;
+            rangeBase = (u8 *)*gSidewaysPiecePreview + rangeStart * 8;
+            entry = (u8 *)*gSidewaysPiecePreview + rangeEnd * 8;
+            if ((rangeEnd < (s32)((u8) entryCount)) && (*(s16 *)entry == *(s16 *)rangeBase)) {
                 do {
-                    var_s1 = (var_s1 + 1) & 0xFF;
-                    ptr_b = (u8 *)*D_800E1F40 + var_s1 * 8;
-                } while ((var_s1 < (s32)((u8) arg0)) && (*(s16 *)ptr_b == *(s16 *)ptr_a));
+                    rangeEnd = (rangeEnd + 1) & 0xFF;
+                    entry = (u8 *)*gSidewaysPiecePreview + rangeEnd * 8;
+                } while ((rangeEnd < (s32)((u8) entryCount)) && (*(s16 *)entry == *(s16 *)rangeBase));
             }
-            if (var_s0 != var_s1) {
-                func_80042368((s32) D_800E1F40, var_s0, var_s1 - 1, 1);
-                var_s0 = var_s1 & 0xFF;
+            if (rangeStart != rangeEnd) {
+                sortEntryRange((s32) gSidewaysPiecePreview, rangeStart, rangeEnd - 1, 1);
+                rangeStart = rangeEnd & 0xFF;
             } else {
-                var_s0 = (var_s0 + 1) & 0xFF;
+                rangeStart = (rangeStart + 1) & 0xFF;
             }
-        } while (var_s0 < 3);
+        } while (rangeStart < 3);
 
-        var_s0 = 0;
+        rangeStart = 0;
         do {
-            var_s1 = var_s0 & 0xFF;
-            ptr_a = (u8 *)*D_800E1F40 + var_s0 * 8;
-            ptr_b = (u8 *)*D_800E1F40 + var_s1 * 8;
-            if ((var_s1 < (s32)((u8) arg0)) && (*(s16 *)ptr_b == *(s16 *)ptr_a) && (ptr_b[6] == ptr_a[6])) {
+            rangeEnd = rangeStart & 0xFF;
+            rangeBase = (u8 *)*gSidewaysPiecePreview + rangeStart * 8;
+            entry = (u8 *)*gSidewaysPiecePreview + rangeEnd * 8;
+            if ((rangeEnd < (s32)((u8) entryCount)) && (*(s16 *)entry == *(s16 *)rangeBase) && (entry[6] == rangeBase[6])) {
                 do {
-                    var_s1 = (var_s1 + 1) & 0xFF;
-                    ptr_b = (u8 *)*D_800E1F40 + var_s1 * 8;
-                } while ((var_s1 < (s32)((u8) arg0)) && (*(s16 *)ptr_b == *(s16 *)ptr_a) && (ptr_b[6] == ptr_a[6]));
+                    rangeEnd = (rangeEnd + 1) & 0xFF;
+                    entry = (u8 *)*gSidewaysPiecePreview + rangeEnd * 8;
+                } while ((rangeEnd < (s32)((u8) entryCount)) && (*(s16 *)entry == *(s16 *)rangeBase) && (entry[6] == rangeBase[6]));
             }
-            if (var_s0 != var_s1) {
-                func_80042368((s32) D_800E1F40, var_s0, var_s1 - 1, 2);
-                var_s0 = var_s1 & 0xFF;
+            if (rangeStart != rangeEnd) {
+                sortEntryRange((s32) gSidewaysPiecePreview, rangeStart, rangeEnd - 1, 2);
+                rangeStart = rangeEnd & 0xFF;
             } else {
-                var_s0 = (var_s0 + 1) & 0xFF;
+                rangeStart = (rangeStart + 1) & 0xFF;
             }
-        } while (var_s0 < 3);
+        } while (rangeStart < 3);
 
-        var_s0 = 0;
+        rangeStart = 0;
         do {
-            var_s1 = var_s0 & 0xFF;
-            ptr_a = (u8 *)*D_800E1F40 + var_s0 * 8;
-            ptr_b = (u8 *)*D_800E1F40 + var_s1 * 8;
-            if ((var_s1 < (s32)((u8) arg0)) && (*(s16 *)ptr_b == *(s16 *)ptr_a) && (ptr_b[6] == ptr_a[6]) && (ptr_b[5] == ptr_a[5])) {
+            rangeEnd = rangeStart & 0xFF;
+            rangeBase = (u8 *)*gSidewaysPiecePreview + rangeStart * 8;
+            entry = (u8 *)*gSidewaysPiecePreview + rangeEnd * 8;
+            if ((rangeEnd < (s32)((u8) entryCount)) && (*(s16 *)entry == *(s16 *)rangeBase) && (entry[6] == rangeBase[6]) && (entry[5] == rangeBase[5])) {
                 do {
-                    var_s1 = (var_s1 + 1) & 0xFF;
-                    ptr_b = (u8 *)*D_800E1F40 + var_s1 * 8;
-                } while ((var_s1 < (s32)((u8) arg0)) && (*(s16 *)ptr_b == *(s16 *)ptr_a) && (ptr_b[6] == ptr_a[6]) && (ptr_b[5] == ptr_a[5]));
+                    rangeEnd = (rangeEnd + 1) & 0xFF;
+                    entry = (u8 *)*gSidewaysPiecePreview + rangeEnd * 8;
+                } while ((rangeEnd < (s32)((u8) entryCount)) && (*(s16 *)entry == *(s16 *)rangeBase) && (entry[6] == rangeBase[6]) && (entry[5] == rangeBase[5]));
             }
-            if (var_s0 != var_s1) {
-                func_80042368((s32) D_800E1F40, var_s0, var_s1 - 1, 3);
-                var_s0 = var_s1 & 0xFF;
+            if (rangeStart != rangeEnd) {
+                sortEntryRange((s32) gSidewaysPiecePreview, rangeStart, rangeEnd - 1, 3);
+                rangeStart = rangeEnd & 0xFF;
             } else {
-                var_s0 = (var_s0 + 1) & 0xFF;
+                rangeStart = (rangeStart + 1) & 0xFF;
             }
-        } while (var_s0 < 3);
+        } while (rangeStart < 3);
     }
 }
-

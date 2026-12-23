@@ -21,13 +21,17 @@ extern f32 m2c_fbits;
 M2C_UNK osRecvMesg(void *, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK osSendMesg(void *, void *, M2C_UNK);        /* extern */
 
-s32 func_8003BA84(u8 *arg0, s32 arg1, u8 arg2, u8 arg3) {
-    M2C_FIELD(arg0, s16 *, 0x2578) = 7;
-    M2C_FIELD(arg0, u8 *, 0x2570) = arg3;
-    M2C_FIELD(arg0, M2C_UNK **, 0x2584) = (void *) (arg0 + 0x240);
-    M2C_FIELD(arg0, s32 *, 0x2588) = arg1;
-    M2C_FIELD(arg0, u8 *, 0x2571) = arg2;
-    osSendMesg(arg0 + 0x1F8, arg0 + 0x2570, 0);
-    osRecvMesg(arg0 + 0x240, 0, 1);
-    return M2C_FIELD(arg0, s32 *, 0x2580);
+/**
+ * Initializes the player's I/O message fields, sends the prepared message, waits for a response, and
+ * returns the resulting status value.
+ */
+s32 func_8003BA84(u8 *playerState, s32 messageValue, u8 messageType, u8 messageCode) {
+    M2C_FIELD(playerState, s16 *, 0x2578) = 7;
+    M2C_FIELD(playerState, u8 *, 0x2570) = messageCode;
+    M2C_FIELD(playerState, M2C_UNK **, 0x2584) = (void *) (playerState + 0x240);
+    M2C_FIELD(playerState, s32 *, 0x2588) = messageValue;
+    M2C_FIELD(playerState, u8 *, 0x2571) = messageType;
+    osSendMesg(playerState + 0x1F8, playerState + 0x2570, 0);
+    osRecvMesg(playerState + 0x240, 0, 1);
+    return M2C_FIELD(playerState, s32 *, 0x2580);
 }

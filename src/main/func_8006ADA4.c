@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-extern u8 *D_8011FBA0;
+extern u8 *gWonderPieceState;
 void func_8006ADA4(void)
 {
-  register u8 *var_a0 = D_8011FBA0;
+  register u8 *var_a0 = gWonderPieceState;
   register u8 *var_a1;
   register s32 var_a2;
   var_a2 = 0;

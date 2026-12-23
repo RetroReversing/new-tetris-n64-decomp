@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,23 +18,27 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u32 func_80060814();                                /* extern */
+u32 nextRandomValue();                                /* extern */
 
-void func_800749A0(void *arg0, s32 arg1, s32 arg2) {
-    register s16 temp_s0;
-    register s32 temp_s1;
+/**
+ * Initializes a Wonder particle's randomized lifetime, position, and velocity using the supplied
+ * movement ranges.
+ */
+void func_800749A0(void *particle, s32 horizontalRange, s32 verticalRange) {
+    register s16 lifetime;
+    register s32 velocity;
 
-    temp_s0 = (func_80060814() % 120U) + 0xF;
-    M2C_FIELD(arg0, s16 *, 0x12) = temp_s0;
-    M2C_FIELD(arg0, s16 *, 4) = (s16) ((arg2 - 1) << 8);
-    temp_s1 = M2C_FIELD(arg0, s16 *, 4) - (func_80060814() % (u32) (arg2 << 5));
-    M2C_FIELD(arg0, s16 *, 6) = (s16) (-temp_s1 / temp_s0);
-    M2C_FIELD(arg0, u16 *, 0) = (u16) ((func_80060814() & 0xFF) << 8);
-    M2C_FIELD(arg0, s16 *, 2) = (s16) ((s32) -(s32) M2C_FIELD(arg0, u16 *, 0) / temp_s0);
-    M2C_FIELD(arg0, s16 *, 8) = (s16) (func_80060814() & 0xFFFF);
-    M2C_FIELD(arg0, s16 *, 0xA) = (s16) ((func_80060814() & 0x3FF) - 0x200);
-    M2C_FIELD(arg0, s16 *, 0xC) = (s16) (func_80060814() % (u32) (arg1 * 0x78));
-    M2C_FIELD(arg0, s16 *, 0xE) = (s16) (-M2C_FIELD(arg0, s16 *, 0xC) / temp_s0);
-    M2C_FIELD(arg0, s16 *, 0x10) = (s16) ((func_80060814() & 0x3F) - 0x1F);
+    lifetime = (nextRandomValue() % 120U) + 0xF;
+    M2C_FIELD(particle, s16 *, 0x12) = lifetime;
+    M2C_FIELD(particle, s16 *, 4) = (s16) ((verticalRange - 1) << 8);
+    velocity = M2C_FIELD(particle, s16 *, 4) - (nextRandomValue() % (u32) (verticalRange << 5));
+    M2C_FIELD(particle, s16 *, 6) = (s16) (-velocity / lifetime);
+    M2C_FIELD(particle, u16 *, 0) = (u16) ((nextRandomValue() & 0xFF) << 8);
+    M2C_FIELD(particle, s16 *, 2) = (s16) ((s32) -(s32) M2C_FIELD(particle, u16 *, 0) / lifetime);
+    M2C_FIELD(particle, s16 *, 8) = (s16) (nextRandomValue() & 0xFFFF);
+    M2C_FIELD(particle, s16 *, 0xA) = (s16) ((nextRandomValue() & 0x3FF) - 0x200);
+    M2C_FIELD(particle, s16 *, 0xC) = (s16) (nextRandomValue() % (u32) (horizontalRange * 0x78));
+    M2C_FIELD(particle, s16 *, 0xE) = (s16) (-M2C_FIELD(particle, s16 *, 0xC) / lifetime);
+    M2C_FIELD(particle, s16 *, 0x10) = (s16) ((nextRandomValue() & 0x3F) - 0x1F);
 }
 

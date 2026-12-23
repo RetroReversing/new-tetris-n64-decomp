@@ -1,31 +1,35 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-extern s32 D_800D32D4;
-extern s32 func_80081A68(void);
+extern s32 startupValidationEnabled;
+extern s32 runStartupSelfTests(void);
 
-s32 func_80081D1C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
-    s32 var_s0;
+/**
+ * Checks required startup arguments and verifies that each option uses an accepted value. If
+ * validation succeeds, it runs the startup self-tests and returns their result.
+ */
+s32 func_80081D1C(s32 requiredArgument, s32 modeArgument, s32 option2, s32 option3, s32 option4, s32 option5, s32 option6, s32 option7, s32 option8, s32 option9) {
+    s32 validationResult;
 
-    D_800D32D4 = 1;
-    if (arg0 == 0) {
+    startupValidationEnabled = 1;
+    if (requiredArgument == 0) {
         return -1;
     }
-    var_s0 = ((arg1 == -1) || (arg1 == 2)) &&
-             ((arg2 == -1) || (arg2 == 4)) &&
-             ((arg3 == -1) || (arg3 == 4)) &&
-             ((arg4 == -1) || (arg4 == 4)) &&
-             ((arg5 == -1) || (arg5 == 4)) &&
-             ((arg6 == -1) || (arg6 == 4)) &&
-             ((arg7 == -1) || (arg7 == 4)) &&
-             ((arg8 == -1) || (arg8 == 4)) &&
-             ((arg9 == -1) || (arg9 == 4));
-    if (var_s0 == 0) {
+    validationResult = ((modeArgument == -1) || (modeArgument == 2)) &&
+             ((option2 == -1) || (option2 == 4)) &&
+             ((option3 == -1) || (option3 == 4)) &&
+             ((option4 == -1) || (option4 == 4)) &&
+             ((option5 == -1) || (option5 == 4)) &&
+             ((option6 == -1) || (option6 == 4)) &&
+             ((option7 == -1) || (option7 == 4)) &&
+             ((option8 == -1) || (option8 == 4)) &&
+             ((option9 == -1) || (option9 == 4));
+    if (validationResult == 0) {
         return -1;
     }
-    var_s0 = func_80081A68();
-    if (var_s0 != 0) {
-        return var_s0;
+    validationResult = runStartupSelfTests();
+    if (validationResult != 0) {
+        return validationResult;
     }
-    return var_s0;
+    return validationResult;
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80065238(s32, s32);                    /* extern */
+M2C_UNK copyPlayerData(s32, s32);                    /* extern */
 
 void func_80065FBC(s32 arg0, s32 arg1) {
-    func_80065238(arg0 + 0x20, arg1 + 0x20);
+    copyPlayerData(arg0 + 0x20, arg1 + 0x20);
 }
 

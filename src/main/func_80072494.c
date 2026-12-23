@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 *D_8011FC70;
+extern s32 *playerLandfillRenderStates;
 
 u8 func_80072494(u8 arg0) {
-    return M2C_FIELD((*D_8011FC70 + ((arg0) * 0x24)), u8 *, 0x1D);
+    return M2C_FIELD((*playerLandfillRenderStates + ((arg0) * 0x24)), u8 *, 0x1D);
 }
 

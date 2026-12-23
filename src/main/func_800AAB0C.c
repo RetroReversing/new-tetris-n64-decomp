@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_6133539f3479c4b00ea5.h"
 #line 1 "func.c"
 typedef struct { s32 flags; u8 pad[0x10]; } Face;
 typedef struct { s32 w[4]; } Vert;
@@ -11,9 +11,9 @@ typedef struct {
     s32 id; s32 unk4; u8 *data; s32 unkC; s32 nodeCount; s32 matCount; s32 geoCount; s32 texCount; s32 unk20; s32 unk24;
     Node *nodes; Anim *anim; s32 unk30; void *skel; Geo **mats; Geo **geos; void **texs;
 } Model;
-void *func_8007E03C(s32);
-void *func_800AA14C();
-void func_800ABD64(void *);
+void *allocateScrollerAssetBuffer(s32);
+void *loadAssetByIndex();
+void loadAssetGroups(void *);
 
 s32 func_800AAB0C(Model *m) {
     s32 i;
@@ -44,7 +44,7 @@ s32 func_800AAB0C(Model *m) {
         }
     }
     if ((s32) m->skel != -1) {
-        m->skel = func_800AA14C((s32) m->skel);
+        m->skel = loadAssetByIndex((s32) m->skel);
         size += 0x80;
     } else {
         m->skel = NULL;
@@ -52,14 +52,14 @@ s32 func_800AAB0C(Model *m) {
     if (m->mats != NULL) {
         mat = m->mats;
         for (i = m->matCount; i != 0; i--, mat++) {
-            *mat = func_800AA14C((s32) *mat);
+            *mat = loadAssetByIndex((s32) *mat);
             size += 0x20;
         }
     }
     if (m->geos != NULL) {
         geo = m->geos;
         for (i = m->geoCount; i != 0; i--, geo++) {
-            *geo = func_800AA14C((s32) *geo);
+            *geo = loadAssetByIndex((s32) *geo);
             flag = 0;
             if ((*geo)->unk28 != 0) {
                 size += 7;
@@ -85,10 +85,10 @@ s32 func_800AAB0C(Model *m) {
     if (m->texs != NULL) {
         tex = m->texs;
         for (i = m->texCount; i != 0; i--, tex++) {
-            *tex = func_800AA14C((s32) *tex);
+            *tex = loadAssetByIndex((s32) *tex);
         }
     }
-    m->data = func_8007E03C(size);
+    m->data = allocateScrollerAssetBuffer(size);
     node = m->nodes;
     size = (s32) m->data;
     for (i = m->nodeCount; i != 0; i--, node++) {
@@ -143,7 +143,7 @@ s32 func_800AAB0C(Model *m) {
         }
     }
     if (m->anim != NULL) {
-        func_800ABD64(m->anim);
+        loadAssetGroups(m->anim);
         track = m->anim->tracks;
         for (i = m->anim->count; i != 0; i--, track++) {
             if ((s32) track->node == -1) {

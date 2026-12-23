@@ -1,17 +1,22 @@
 #include "decompdecomp_sync_3213dd259bd854e8eb28.h"
 #line 1 "func.c"
-void func_800A56E4(f32 *a, f32 *b) {
-    f32 s, x, y, z;
-    s = a[3]; x = a[0]; y = a[1]; z = a[2];
-    x *= s; y *= s; z *= s;
-    b[0] = x; b[1] = y; b[2] = z;
-    x = a[4]; y = a[5]; z = a[6]; s = a[7];
-    x *= s; y *= s; z *= s;
-    b[4] = x; b[5] = y; b[6] = z;
-    x = a[8]; y = a[9]; z = a[10]; s = a[11];
-    x *= s; y *= s; z *= s;
-    b[8] = x; b[9] = y; b[10] = z;
-    b[12] = a[12]; b[13] = a[13]; b[14] = a[14];
-    b[11] = 0.0f; b[7] = 0.0f; b[3] = 0.0f; b[15] = 1.0f;
+/**
+ * Scales each of the first three matrix basis vectors by its corresponding scale value and copies the
+ * translation components. It writes the affine matrix's zero and one constants into the final row and
+ * column.
+ */
+void func_800A56E4(f32 *sourceMatrix, f32 *scaledMatrix) {
+    f32 scale, x, y, z;
+    scale = sourceMatrix[3]; x = sourceMatrix[0]; y = sourceMatrix[1]; z = sourceMatrix[2];
+    x *= scale; y *= scale; z *= scale;
+    scaledMatrix[0] = x; scaledMatrix[1] = y; scaledMatrix[2] = z;
+    x = sourceMatrix[4]; y = sourceMatrix[5]; z = sourceMatrix[6]; scale = sourceMatrix[7];
+    x *= scale; y *= scale; z *= scale;
+    scaledMatrix[4] = x; scaledMatrix[5] = y; scaledMatrix[6] = z;
+    x = sourceMatrix[8]; y = sourceMatrix[9]; z = sourceMatrix[10]; scale = sourceMatrix[11];
+    x *= scale; y *= scale; z *= scale;
+    scaledMatrix[8] = x; scaledMatrix[9] = y; scaledMatrix[10] = z;
+    scaledMatrix[12] = sourceMatrix[12]; scaledMatrix[13] = sourceMatrix[13]; scaledMatrix[14] = sourceMatrix[14];
+    scaledMatrix[11] = 0.0f; scaledMatrix[7] = 0.0f; scaledMatrix[3] = 0.0f; scaledMatrix[15] = 1.0f;
 }
 

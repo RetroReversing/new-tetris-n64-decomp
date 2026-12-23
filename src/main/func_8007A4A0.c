@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
 #line 1 "func.c"
-extern s32 D_800E1F10;
+extern s32 eepromBufferSize;
 
 s8 func_8007A4A0(s32 arg0) {
     u8 sp7;
     s32 sp0;
 
-    sp7 = (*(u8 *)((s8 *)(D_800E1F10 + arg0) + (-1)));
+    sp7 = (*(u8 *)((s8 *)(eepromBufferSize + arg0) + (-1)));
     sp0 = 0;
 loop_1:
     if (!(sp7 & (1 << sp0))) {

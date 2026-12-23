@@ -1,26 +1,30 @@
 #include "decompdecomp_sync_65e8908e16a4388c1b32.h"
 #line 1 "func.c"
-s32 func_80060BD4(void *, s32, s32);
+s32 updateControllerStates(void *, s32, s32);
 void func_8006CF08(s32, s32);
-extern s32 D_801109F4;
-extern char D_8011EF30[];
+extern s32 gFrameDelta;
+extern char wonderPauseMenuTextBuffer[];
 
-void func_800518F0(void *arg0) {
-    register s32 var_s0;
-    register u8 *temp_s1;
-    register void *temp_s2;
+/**
+ * Refreshes controller-repeat state for each active player using that player's button and repeat
+ * parameters. The update runs once per player listed in the player-state record.
+ */
+void func_800518F0(void *playerState) {
+    register s32 playerIndex;
+    register u8 *playerData;
+    register void *repeatState;
 
-    var_s0 = 0;
-    if (var_s0 < (s32)(*(u8 *)((s8 *)arg0 + 5))) {
+    playerIndex = 0;
+    if (playerIndex < (s32)(*(u8 *)((s8 *)playerState + 5))) {
         do {
-            temp_s1 = (u8 *)(D_8011EF30 + var_s0 * 0xB8);
-            temp_s2 = (void *)((s8 *)temp_s1 + 0x28);
-            *(s32 *)((s8 *)temp_s2 + 0x88) = **(s32 **)((s8 *)temp_s1 + 0x1C);
-            *(s32 *)((s8 *)temp_s2 + 0x8C) = *(s32 *)((s8 *)temp_s1 + 0x24);
+            playerData = (u8 *)(wonderPauseMenuTextBuffer + playerIndex * 0xB8);
+            repeatState = (void *)((s8 *)playerData + 0x28);
+            *(s32 *)((s8 *)repeatState + 0x88) = **(s32 **)((s8 *)playerData + 0x1C);
+            *(s32 *)((s8 *)repeatState + 0x8C) = *(s32 *)((s8 *)playerData + 0x24);
             func_8006CF08((s32)"ControllerRepeat_Update", (s32)"GU");
-            func_80060BD4(temp_s2, *(s32 *)((s8 *)temp_s2 + 0x88), D_801109F4);
-            var_s0++;
-        } while (var_s0 < (s32)(*(u8 *)((s8 *)arg0 + 5)));
+            updateControllerStates(repeatState, *(s32 *)((s8 *)repeatState + 0x88), gFrameDelta);
+            playerIndex++;
+        } while (playerIndex < (s32)(*(u8 *)((s8 *)playerState + 5)));
     }
 }
 
