@@ -1909,7 +1909,7 @@
   "score_after": 380
  },
  {
-  "function": "func_800A4304",
+  "function": "buildVerticalLookAtMatrix",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 865 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), the saved C scores 1675 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795733424.698215,
@@ -3592,7 +3592,7 @@
   "score_after": 1195
  },
  {
-  "function": "func_800A4304",
+  "function": "buildVerticalLookAtMatrix",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 865 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), the saved C scores 1250 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795797819.960642,
@@ -5132,7 +5132,7 @@
   "score_after": 897
  },
  {
-  "function": "func_800A4304",
+  "function": "buildVerticalLookAtMatrix",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 865 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), the saved C scores 1241 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795822803.351861,
@@ -6240,7 +6240,7 @@
   "score_after": 927
  },
  {
-  "function": "func_800A4304",
+  "function": "buildVerticalLookAtMatrix",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 855 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), the saved C scores 1265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795825377.079382,
@@ -6426,7 +6426,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:4c987c968c8c11545366c851afef2b30111c8d6eb80d3fc4173eec33ff80743b"
  },
  {
-  "function": "func_8007FD14",
+  "function": "initializeAnimationStepData",
   "text": "Best 700 (rev ee921fbcd9aa067dad1d) replaces m2c's undefined M2C_UNALIGNED32(arg2) with `*(s32 *)((s8 *)arg0 + 4) = arg2;`; that alone cut 2605->700 but emits plain `sw $a2,4($a0)`. Target needs arg2's address taken: `sw $a2,8($sp); addiu $t6,$sp,8; lw $at,0($t6); swl $at,4($a0); swr $at,7($a0)`. Failed: U4 char[4] copy from &arg2 (730, lwl/lwr load), W4 s32-member struct copy (870), H4 temp via *(s32*)&t=arg2 (1010), H4 temp field assignments from arg2 (970), union temp (831), two s16 stores via s8* (900), struct-typed arg0 with s16 fields (900), u8*/s8* arg0 (700 unchanged), volatile temp (901). The H4 field-assign trick that won on sibling functions does not work when the source value is an already-available argument.\n\nBest 700. Target wants arg2 spilled to its home slot, loaded with `lw $at`, then `swl/swr` to arg0+4. Every struct-copy spelling tried either yields plain sw or lwl/lwr on the load. See add_note for full list of failed variants. Note another profile (gcc-2.7.2-kmc -O2) scored 2105 with the raw m2c draft, still not exact.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795830677.9649112,
@@ -7169,7 +7169,7 @@
   "score_after": 2950
  },
  {
-  "function": "func_800A4304",
+  "function": "buildVerticalLookAtMatrix",
   "text": "[Released without compiling it once; notes not checked by a compile.] Neighbours use ido-5.3 -O2 -mips3 -32. Diagnostics: try_compiler -O2 -mips3 -32 and -O2 -mips2 both give score 510 (78.8%) on `typedef s32 M2C_UNK; M2C_UNK func_800A40FC(M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,f32,f32,f32,f32,f32,f32); void func_800A4304(s32 a0,s32 a1,s32 a2,s32 a3,f32 f4,f32 f5,f32 f6){func_800A40FC(a0,a1,a2,a3,f4,f5,f6,0.0f,1.0f,0.0f);}`. Remaining diff: target has 5 extra instructions \u2014 mtc1 $a1,$f12; mtc1 $a2,$f14; sw $a3,0x3c($sp); mfc1 $a1,$f12; mfc1 $a2,$f14. Need bit-reinterpretation of two integer params through FP registers. Tried: *(f32*)&a1 and union punning -> spilled to stack (score 1157/510); declaring a1/a2 as f32 params with (s32) casts -> mfc1 present but added trunc.w.s and lost mtc1 (score 360); K&R style with multiple f32 params fails to compile (IDO '__P' redeclaration bug). Function's own -O1 profile best is 1265.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795846274.8818948,
@@ -10223,7 +10223,7 @@
   "score_after": 20
  },
  {
-  "function": "func_800A4304",
+  "function": "buildVerticalLookAtMatrix",
   "text": "Profile probe: this saved C scores 360 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), 1265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1795986357.3872159,
@@ -10882,7 +10882,7 @@
   "score_after": 320
  },
  {
-  "function": "func_800A4304",
+  "function": "buildVerticalLookAtMatrix",
   "text": "[Released without compiling it once; notes not checked by a compile.] Inherited from earlier agents; no new compile this session. Closer attempt at 360 under ido-5.3 -O2 -mips3 -32; project -O1 profile stuck at ~1256. Target frame -0x30 and mtc1 $a1,$f12 / mtc1 $a2,$f14 first; candidate spills a1 and uses -0x38 frame. Next step: work from the -O2 -mips3 -32 closer attempt in get_function(section='brief'), fix arg conversion order (unsigned char arg1) and the float temp lifetime; exact result there can be saved by suggest().",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1796003551.3231459,
@@ -11105,7 +11105,7 @@
   "score_after": 790
  },
  {
-  "function": "func_800A4304",
+  "function": "buildVerticalLookAtMatrix",
   "text": "Own profile -O1 -mips1 best ~1256. Neighbours (11/12) built with ido-5.3 -O2 -mips3 -32; under that profile: plain int/float call source = 360; `*(s32*)&a1` bitcast source = 510 (closest). At 510 ALL other instructions match; only diff: target has mtc1 $a1,$f12 / mtc1 $a2,$f14 / mfc1 $a1,$f12 / mfc1 $a2,$f14 and `sw $a3,0x3c($sp)`; candidate has `sw $a1,0x34($sp)` and `sw $a2,0x38($sp)` instead. Taking address of a1/a2 forces IDO to spill them. Need a bitcast spelling IDO keeps in FP arg regs f12/f14.\n\n[Released without compiling it once; notes not checked by a compile.] Own profile best ~1256; -O2 -mips3-32 gives 360 (plain) or 510 (bitcast). Need mtc1/mfc1 through f12/f14 without spills.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1796010219.8797991,

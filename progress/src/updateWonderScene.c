@@ -5,7 +5,7 @@ void func_800AE6E4(void *, void *);
 void func_800AE700(void *, f32);
 s32 buildWonderSceneTexture();
 s32 buildWonderRippleVertices(void *, f32, s32, f32, f32, f32);
-s32 func_800A4304(s32, f32, f32, s32, f32, f32, f32);
+s32 buildVerticalLookAtMatrix(s32, f32, f32, s32, f32, f32, f32);
 s32 func_800AD970(s32, void *, s32);
 s32 drawBackdropTiles(void *, s32, void *, s32, s32, s32, s32);
 s32 convertHslToRgb(f32 *, s32 *);
@@ -62,7 +62,7 @@ s32 updateWonderScene(s32 arg0) {
     if ((wonderSceneReady == 0xD) && (*(s32 *)(*(s32 *)((s8 *)&wonderPauseMenuTextBuffers + 0x1C) + 0) & 0x1000) && !(*(s32 *)(*(s32 *)((s8 *)&wonderPauseMenuTextBuffers + 0x1C) + 4) & 0x1000)) {
         D_800D3040 ^= 1;
     }
-    func_800A4304(D_8011FE9C, 0.0f, 0.0f, 0xC0A00000, 0.0f, 0.0f, 0.0f);
+    buildVerticalLookAtMatrix(D_8011FE9C, 0.0f, 0.0f, 0xC0A00000, 0.0f, 0.0f, 0.0f);
     arg0 = func_800A724C(arg0, D_8011FE9C);
     buildWonderRippleVertices(D_8011FEA8, (f32) (((f64) D_800D315C * 20.0) + 50.0), 0x40E00000, (f32) (((f64) cosineApproximation(D_800D316C) * D_800DDFF0) + D_800DDFF8), (f32) ((f64) D_800D315C * 120.0), 2.0f);
     sp44 = (f32) ((f64) sineApproximation(D_800D316C) * 5.0);

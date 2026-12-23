@@ -16,14 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void advanceClampedProgress(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, s32 *, 0) != 0) {
-        M2C_FIELD(arg0, s32 *, 8) += (M2C_FIELD(arg0, s32 *, 0xC) * arg1);
-        if (M2C_FIELD(arg0, s32 *, 8) < 0) {
-            M2C_FIELD(arg0, s32 *, 8) = 0;
+/** Advances an enabled progress value, clamping it to the range 0 through 0xFF00. */
+void advanceClampedProgress(void *progressState, s32 stepScale) {
+    if (M2C_FIELD(progressState, s32 *, 0) != 0) {
+        M2C_FIELD(progressState, s32 *, 8) += (M2C_FIELD(progressState, s32 *, 0xC) * stepScale);
+        if (M2C_FIELD(progressState, s32 *, 8) < 0) {
+            M2C_FIELD(progressState, s32 *, 8) = 0;
         }
-        if (M2C_FIELD(arg0, s32 *, 8) >= 0xFF01) {
-            M2C_FIELD(arg0, s32 *, 8) = 0xFF00;
+        if (M2C_FIELD(progressState, s32 *, 8) >= 0xFF01) {
+            M2C_FIELD(progressState, s32 *, 8) = 0xFF00;
         }
     }
 }
