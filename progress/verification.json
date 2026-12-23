@@ -17878,7 +17878,7 @@
    "unit": "local_source_12884902129",
    "mode": "rom"
   },
-  "func_80053C14": {
+  "markWonderObjectFinished": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -17888,10 +17888,10 @@
     "platform": "n64",
     "rom_sha1": "83fff25e82181a6993f28c91b9eeb8430396838b"
    },
-   "symbols_sha256": "5f17e266dd65383bdd9571e95184ce62d631e47cb180780b102d701696718101",
-   "recorded_at": 1797269288.369417,
-   "attempt_id": 12884950020,
-   "source_sha256": "53ef277c7cecebd831a7c0470a2719aa26fcd7b8acb7d2aa53e6b534bc711a00",
+   "symbols_sha256": "1062c083b29d9cfbe43c5d12025a6b930033999501a6e4d16d62593cc699dd13",
+   "recorded_at": 1798003044.622444,
+   "attempt_id": 12884958068,
+   "source_sha256": "18599e29e5bf52dcdd18b5eac7a925696165b2f85dbdaa4c4f1c012985a7d56d",
    "header_sha256": "3213dd259bd854e8eb284193b287a40631e9c629859488795d49588082380d8b",
    "context_version": 309,
    "compiler": {
@@ -17909,7 +17909,7 @@
    },
    "compiler_identity": {
     "toolchain": "ido-5.3",
-    "registry_sha256": "37a81152e50ee780a690732116de67687192d4b6b15e0dc9a5b58ab372286d9c",
+    "registry_sha256": "2b59e1c633fcfbfeed32867335b3aa65d29ecb9c831d083121b02a84b92db78d",
     "install_sha256": "5ea70e77f87b16375b5cc08c3b0626a0d784a6402fe28fe15af1e7ae2dbb8723",
     "executables": {}
    },
@@ -17929,7 +17929,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -17938,22 +17938,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Volumes/Data/Toolchains/decompnet/ido-5.3/cc",
-     "-c",
-     "-O1",
-     "-mips1",
-     "-G",
-     "0",
-     "-non_shared",
-     "-Xcpluscomm",
-     "-Wab,-r4300_mul",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "local_source_12884902130",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "3213dd259bd854e8eb284193b287a40631e9c629859488795d49588082380d8b"
@@ -104880,7 +104864,7 @@
   "ece893c61229ec4a8045a99807123ec4131cb97304a89f3ca7e34dd327f4985a": "void func_8004376C(void);\nvoid func_800688E0(void);\nu8 func_80072F1C(s32 arg0);\nvoid func_8004A5A0(s32 arg0, s32 arg1, s32 arg2);\nextern s32 gFrameDelta;\n\n/** Applies the current frame action to a Wonder scene object, including the required cleanup or sound response. */\nvoid updateWonderSceneObjectFrameAction(void *sceneObject) {\n    register s32 frameAction;\n\n    frameAction = func_80072F1C(gFrameDelta);\n    switch (frameAction) {\n        case 0:\n            break;\n        case 1:\n            *(s8 *)((s8 *)sceneObject + 0) = 7;\n            *(s8 *)((s8 *)sceneObject + 2) = 0;\n            func_800688E0();\n            break;\n        case 2:\n            func_8004376C();\n            *(s8 *)((s8 *)sceneObject + 0) = 7;\n            func_800688E0();\n            break;\n        case 3:\n            *(s8 *)((s8 *)sceneObject + 3) = 1;\n            break;\n        default:\n            func_8004A5A0(\"invalid retval\", \"frameact.c\", 0xFD);\n            break;\n    }\n}",
   "187dee9514f01f99b015ff0f80d347b01d42d0c02fec04bafeab4d0e906469ae": "s32 func_8004370C();\ns32 func_80066464(s32);\ns32 initializePieceVisuals(s32);\ns32 func_80068904();\ns32 func_80068B18();\ns32 reportGameError();\nextern s32 gFrameDelta;\nextern void *gMultisquareTrailVertices;\n/**\n * Advances the next pieces animation once for each elapsed frame, then handles the multisquare trail\n * completion state. On completion it resets the state bytes and refreshes the next piece visuals.\n */\nvoid updateNextPiecesFrameAction(void *nextPieceState)\n{\n  register s32 framesRemaining;\n  register s32 trailState;\n  framesRemaining = gFrameDelta;\n  if (0 < framesRemaining)\n  {\n    do\n    {\n      func_80068904();\n      framesRemaining -= 1;\n    }\n    while (framesRemaining > 0);\n  }\n  trailState = *((u8 *) (((char *) gMultisquareTrailVertices) + 1));\n  if (trailState != 0)\n  {\n    if (trailState == 1)\n    {\n      *((s8 *) (((char *) nextPieceState) + 0)) = 2;\n      *((s8 *) (((char *) nextPieceState) + 1)) = 0;\n      *((s8 *) (((char *) nextPieceState) + 2)) = 0;\n      trailState = func_80068B18();\n      initializePieceVisuals(trailState);\n      func_80066464(*((s32 *) (((char *) nextPieceState) + 4)));\n      func_8004370C();\n      return;\n    }\n    reportGameError(\"Invalid return value\", \"NextPieces:Update, frameact.c\");\n  }\n}\n",
   "ab8e15559727563e533a3c6ea410e738af034953a0d6d71c7864fea95529a6c0": "/* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK startFinishBannerAnimation(void *, s32, M2C_UNK);        /* extern */\nextern u8 wonderSceneReady;\n\n/**\n * Starts a player's finish banner once its state is inactive. It marks the banner active and starts\n * the finish animation, selecting its type from the current wonder scene.\n */\nvoid startPlayerFinishBanner(u8 *playerFinishState, s32 score) {\n    if (M2C_FIELD(playerFinishState, u8 *, 0xC) == 0) {\n        do { M2C_FIELD(playerFinishState, u8 *, 0xC) = 1U; } while (0);\n        do { M2C_FIELD(playerFinishState, s8 *, 0) = 8; } while (0);\n        if (wonderSceneReady == 0xC) {\n            startFinishBannerAnimation(playerFinishState + 0x10, score, 0);\n            return;\n        }\n        startFinishBannerAnimation(playerFinishState + 0x10, score, 1);\n    }\n}\n",
-  "53ef277c7cecebd831a7c0470a2719aa26fcd7b8acb7d2aa53e6b534bc711a00": "s32 func_80053040(s32, s32);\nextern s32 D_801109F4;\nvoid func_80053C14(u8 *arg0_in)\n{\n  s8 *temp;\n  if (func_80053040(arg0_in + 0x10, D_801109F4) == ((0, 1)))\n  {\n    ;\n    *((s8 *) (((s8 *) arg0_in) + 0)) = 0;\n    *((s8 *) (((s8 *) arg0_in) + 1)) = 1;\n  }\n}\n\n",
+  "18599e29e5bf52dcdd18b5eac7a925696165b2f85dbdaa4c4f1c012985a7d56d": "s32 updateGameFinishState(s32, s32);\nextern s32 gFrameDelta;\n/**\n * Updates the embedded finish state for a wonder scene object. When the state reports completion, the\n * object flags are set to inactive and finished.\n */\nvoid markWonderObjectFinished(u8 *wonderObject)\n{\n  s8 *temp;\n  if (updateGameFinishState(wonderObject + 0x10, gFrameDelta) == ((0, 1)))\n  {\n    ;\n    *((s8 *) (((s8 *) wonderObject) + 0)) = 0;\n    *((s8 *) (((s8 *) wonderObject) + 1)) = 1;\n  }\n}\n\n",
   "afe9c71d9ba09ceb65fd90ab5e297c03cd7fd773b1da4bfa4dc83dd6ee8f40bf": "/* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_80053684(void *); /* matched callee */\nvoid func_80053868(void *); /* matched callee */\nvoid func_80053934(void *); /* matched callee */\nM2C_UNK func_800536BC(void *);                      /* extern */\nM2C_UNK func_80053760(void *);                      /* extern */\nM2C_UNK func_800539E4(void *);                      /* extern */\nM2C_UNK func_80053AB0(void *);                      /* extern */\nM2C_UNK func_80053C14(void *);                      /* extern */\nextern u8 wonderSceneReady;\n\n/**\n * Dispatches a Wonder scene object to the handler for its current state and repeats until the handler\n * marks it complete. It resets a state flag when the scene is not ready.\n */\nvoid updateWonderSceneObject(void *arg0, M2C_UNK arg1) {\n    do {\n        if ((wonderSceneReady != 0xC) || (M2C_FIELD(arg0, u8 *, 1) != 1)) {\n            M2C_FIELD(arg0, u8 *, 1) = 0U;\n        }\n        M2C_FIELD(arg0, u8 *, 2) = 1U;\n        switch (M2C_FIELD(arg0, u8 *, 0)) {\n        case 1:\n            func_80053684(arg0);\n            break;\n        case 2:\n            func_800536BC(arg0);\n            break;\n        case 3:\n            func_80053760(arg0);\n            break;\n        case 4:\n            func_80053868(arg0);\n            break;\n        case 5:\n            func_80053934(arg0);\n            break;\n        case 6:\n            func_800539E4(arg0);\n            break;\n        case 7:\n            func_80053AB0(arg0);\n            break;\n        case 8:\n            func_80053C14(arg0);\n            break;\n        }\n    } while (M2C_FIELD(arg0, u8 *, 2) == 0);\n}\n",
   "164a8a11f0d159972b6f621f51e423cb049a2d30e3d452b4e2ca473458160f23": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_80053280(void *);                      /* extern */\n\nvoid func_80053DC0(u8 *arg0) {\n    if (M2C_FIELD(arg0, u8 *, 0xC) != 0) {\n        func_80053280(arg0 + 0x10);\n    }\n}",
   "50b0ea6e12429e20a12784f5b5eaba56ad5febb7f26ba1a1a14f8277d86a092e": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_80053390(void *, s32);                 /* extern */\n\n/**\n * Clears the session state flags, stores the selected mode and player count, then initializes the\n * embedded game settings.\n */\nvoid initializeGameSessionSettings(u8 *sessionState, s32 mode, s32 playerCount, s32 settings) {\n    M2C_FIELD(sessionState, s8 *, 0) = 0;\n    M2C_FIELD(sessionState, s8 *, 3) = 0;\n    M2C_FIELD(sessionState, s8 *, 0xC) = 0;\n    M2C_FIELD(sessionState, s32 *, 4) = mode;\n    M2C_FIELD(sessionState, s32 *, 8) = playerCount;\n    func_80053390(sessionState + 0x10, settings);\n}",

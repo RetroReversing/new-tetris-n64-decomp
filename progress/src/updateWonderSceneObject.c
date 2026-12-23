@@ -23,7 +23,7 @@ M2C_UNK updateWonderMovementAction(void *);                      /* extern */
 M2C_UNK advanceWonderPieceState(void *);                      /* extern */
 M2C_UNK updateWonderSceneObjectFrameAction(void *);                      /* extern */
 M2C_UNK updateNextPiecesFrameAction(void *);                      /* extern */
-M2C_UNK func_80053C14(void *);                      /* extern */
+M2C_UNK markWonderObjectFinished(void *);                      /* extern */
 extern u8 wonderSceneReady;
 
 /**
@@ -59,7 +59,7 @@ void updateWonderSceneObject(void *arg0, M2C_UNK arg1) {
             updateNextPiecesFrameAction(arg0);
             break;
         case 8:
-            func_80053C14(arg0);
+            markWonderObjectFinished(arg0);
             break;
         }
     } while (M2C_FIELD(arg0, u8 *, 2) == 0);
