@@ -1,6 +1,6 @@
 typedef struct { s16 a, b; } H4;
 typedef struct { char b[4]; } U4;
-extern void func_80054F08(H4 *, void *);
+extern void readPieceTypeDimensions(H4 *, void *);
 extern void *gPieceTypeDataPointers[];
 
 /**
@@ -12,7 +12,7 @@ U4 *getPieceTypeDimensions(U4 *dimensionsOut, u8 pieceType) {
     H4 dimensions;
 
     pieceData = gPieceTypeDataPointers[pieceType];
-    func_80054F08(&dimensions, pieceData);
+    readPieceTypeDimensions(&dimensions, pieceData);
     dimensions.a += 0x80;
     dimensions.b += 0x80;
     *(H4 *)dimensionsOut = dimensions;

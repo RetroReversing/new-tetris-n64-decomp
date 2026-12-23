@@ -1,7 +1,7 @@
 extern u32 nextRandomValue(void);
 extern void setBoardPieceCell(s32, s32, u8);
 extern void swapBoardPieceCells(s32, s32, s32, s32);
-extern void func_80072B58(void *);
+extern void advancePieceRandomizer(void *);
 
 /**
  * Shifts each board row down by one, then fills the top row with random pieces except in the current
@@ -26,6 +26,6 @@ void shiftBoardRowsAndRefillTop(void *transition) {
     }
     *(u8 *)((s8 *)transition + 2) = *(u8 *)((s8 *)transition + 2) + 1;
     if (*(u8 *)transition == *(u8 *)((s8 *)transition + 2)) {
-        func_80072B58(transition);
+        advancePieceRandomizer(transition);
     }
 }

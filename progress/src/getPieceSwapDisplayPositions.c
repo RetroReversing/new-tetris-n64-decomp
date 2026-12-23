@@ -1,4 +1,4 @@
-void func_80054F08(s16 *, s32);
+void readPieceTypeDimensions(s16 *, s32);
 
 typedef struct { s16 a, b; } H4;
 /**
@@ -6,7 +6,7 @@ typedef struct { s16 a, b; } H4;
  */
 void *getPieceSwapDisplayPositions(void *destination, s32 *playerRecord) {
     H4 piecePositions;
-    func_80054F08(&piecePositions.a, *playerRecord);
+    readPieceTypeDimensions(&piecePositions.a, *playerRecord);
     piecePositions.a += 0x80;
     piecePositions.b += 0x80;
     *(H4 *)destination = piecePositions;

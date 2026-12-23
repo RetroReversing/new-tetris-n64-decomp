@@ -19536,7 +19536,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_80054F08": {
+  "readPieceTypeDimensions": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -48775,7 +48775,7 @@
    "unit": "local_source_12884902539",
    "mode": "rom"
   },
-  "func_80072B58": {
+  "advancePieceRandomizer": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -48785,10 +48785,10 @@
     "platform": "n64",
     "rom_sha1": "83fff25e82181a6993f28c91b9eeb8430396838b"
    },
-   "symbols_sha256": "5f17e266dd65383bdd9571e95184ce62d631e47cb180780b102d701696718101",
-   "recorded_at": 1797269364.99061,
-   "attempt_id": 12884950405,
-   "source_sha256": "cddefbdc5821b662258212d8bf60d388f7c8ecf9fae7b25c6f3932663ad8b1e5",
+   "symbols_sha256": "7e943d7be1249e6b4d44310376cdcbcd1fc31cc64d1807b636dc8418ebdc2102",
+   "recorded_at": 1798003321.136592,
+   "attempt_id": 12884958099,
+   "source_sha256": "102305bb2f88b6e17b6e68cb630ab36bef68fd6c95874788cb20f7021e2743f9",
    "header_sha256": "3213dd259bd854e8eb284193b287a40631e9c629859488795d49588082380d8b",
    "context_version": 140,
    "compiler": {
@@ -48806,7 +48806,7 @@
    },
    "compiler_identity": {
     "toolchain": "ido-5.3",
-    "registry_sha256": "37a81152e50ee780a690732116de67687192d4b6b15e0dc9a5b58ab372286d9c",
+    "registry_sha256": "2b59e1c633fcfbfeed32867335b3aa65d29ecb9c831d083121b02a84b92db78d",
     "install_sha256": "5ea70e77f87b16375b5cc08c3b0626a0d784a6402fe28fe15af1e7ae2dbb8723",
     "executables": {}
    },
@@ -48826,7 +48826,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -48835,22 +48835,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Volumes/Data/Toolchains/decompnet/ido-5.3/cc",
-     "-c",
-     "-O1",
-     "-mips1",
-     "-G",
-     "0",
-     "-non_shared",
-     "-Xcpluscomm",
-     "-Wab,-r4300_mul",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "local_source_12884902540",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "3213dd259bd854e8eb284193b287a40631e9c629859488795d49588082380d8b"
@@ -104791,7 +104775,7 @@
   "6f17a47e9c54ece95934dbe02fdc774b6a550a3b479b142d4ecab5c2144dde73": "/* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_8004A5A0(s32 *, s32 *, s32); /* extern */\ns32 func_80073AC4(void *);                      /* extern */\ns32 func_80073BA4();                            /* extern */\ns32 func_800744C0(void *);                      /* extern */\ns32 releaseMemoryBlock(s32);                         /* extern */\n\n/**\n * Releases the resources owned by a landfill of the selected type, then frees and clears its record.\n */\nvoid destroyLandfill(u8 *landfill) {\n\n    switch (((*(u8 *)((s8 *)landfill + 5)))) {\n        case 0:\n            func_80073AC4(landfill + 8);\n            func_80073BA4();\n            break;\n        case 1:\n            func_80073AC4(landfill + 8);\n            func_80073BA4();\n            func_800744C0(landfill + 0x30);\n            break;\n        case 2:\n            func_80073AC4(landfill + 8);\n            func_80073BA4();\n            break;\n        default:\n            func_8004A5A0(\"Invalid Landfill type\", \"landfill.c\", 0x133);\n            break;\n    }\n    releaseMemoryBlock((*(s32 *)((s8 *)landfill + 0)));\n    (*(s32 *)((s8 *)landfill + 0)) = 0;\n    (*(s8 *)((s8 *)landfill + 4)) = 0;\n    (*(u8 *)((s8 *)landfill + 5)) = 0U;\n}\n",
   "472ae442d11b8066c93927d38f55efa8f369ed570e95cf3e08a2e86f6c88870c": "void renderPieceStatusIcons(void *);\nvoid renderHotPotatoMode(void *);\nvoid reportGameError(u8 *, void *);\nextern u8 *landfillRenderState;\n\n/**\n * Renders the current player's landfill status icons and, in Hot Potato mode, its additional mode\n * display. Invalid landfill modes report a game error.\n */\nvoid renderLandfillMode(void) {\n    register u8 *landfill = landfillRenderState;\n\n    switch (landfill[5]) {\n        case 0:\n            renderPieceStatusIcons(landfill + 8);\n            break;\n        case 1:\n            renderHotPotatoMode(landfill + 0x30);\n            renderPieceStatusIcons(landfill + 8);\n            return;\n        case 2:\n            renderPieceStatusIcons(landfill + 8);\n            return;\n        default:\n            reportGameError(\"Invalid landfill type for Landfill\", \"Landfill_Render(), landfill.c\");\n            return;\n    }\n}\n",
   "b3ae9ce0898f2db55fc49df51f0e0018154a568c56706cd5bff5443e702f61d7": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_80072B30(void *arg0, u32 arg1) {\n    M2C_FIELD(arg0, s8 *, 0) = 0xC;\n    M2C_FIELD(arg0, s8 *, 2) = 0;\n    M2C_FIELD(arg0, u32 *, 4) = arg1;\n    M2C_FIELD(arg0, s8 *, 1) = (s8) (arg1 % 10U);\n}",
-  "cddefbdc5821b662258212d8bf60d388f7c8ecf9fae7b25c6f3932663ad8b1e5": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nu32 func_8006089C(u32);                             /* extern */\n\nvoid func_80072B58(void *arg0) {\n    M2C_FIELD(arg0, u32 *, 4) = func_8006089C(M2C_FIELD(arg0, u32 *, 4));\n    M2C_FIELD(arg0, s8 *, 1) = (s8) ((u32) M2C_FIELD(arg0, u32 *, 4) % 10U);\n}",
+  "102305bb2f88b6e17b6e68cb630ab36bef68fd6c95874788cb20f7021e2743f9": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nu32 generateNextPieceSeed(u32);                             /* extern */\n\n/**\n * Advances the piece randomizer seed and stores the next piece index as the seed modulo ten.\n */\nvoid advancePieceRandomizer(void *pieceState) {\n    M2C_FIELD(pieceState, u32 *, 4) = generateNextPieceSeed(M2C_FIELD(pieceState, u32 *, 4));\n    M2C_FIELD(pieceState, s8 *, 1) = (s8) ((u32) M2C_FIELD(pieceState, u32 *, 4) % 10U);\n}",
   "1615c091e1852a6af713b4c1ea470268cdbd95d124acf6066dff8f8f09ddd36a": "extern u32 nextRandomValue(void);\nextern void setBoardCellPiece(s32, s32, u8);\nextern void swapBoardPieceCells(s32, s32, s32, s32);\nextern void func_80072B58(void *);\n\n/**\n * Shifts each board row down by one, then fills the top row with random pieces except in the current\n * column. It advances the transition counter and calls the completion helper when the configured count\n * is reached.\n */\nvoid shiftBoardRowsAndRefillTop(void *transition) {\n    register s32 column;\n    register s32 row;\n    register u32 randomValue;\n\n    for (row = 0; row < 0x13; row++) {\n        for (column = 0; column < 0xA; column++) {\n            swapBoardPieceCells(column, row, column, row + 1);\n        }\n    }\n    for (column = 0; column < 0xA; column++) {\n        if (*(u8 *)((s8 *)transition + 1) != column) {\n            randomValue = nextRandomValue();\n            setBoardCellPiece(column, 0x13, (u8) (randomValue % 7U));\n        }\n    }\n    *(u8 *)((s8 *)transition + 2) = *(u8 *)((s8 *)transition + 2) + 1;\n    if (*(u8 *)transition == *(u8 *)((s8 *)transition + 2)) {\n        func_80072B58(transition);\n    }\n}\n",
   "0e93c70a57e2e4ab03a3cb0a07772a0d702b066cad64225d9bb7dd597033294b": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8004A5A0(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */\n\n/**\n * Stores a value in one of four player indicator slots at offset 0x1E. Reports an out-of-bounds error\n * when the index is 4 or greater.\n */\nvoid setPlayerIndicatorValue(s32 player, u8 indicatorIndex, u8 value) {\n    if ((s32) indicatorIndex >= 4) {\n        func_8004A5A0(\"out of bounds\", \"garbage.c\", 0x60);\n    }\n    M2C_FIELD((player + indicatorIndex), u8 *, 0x1E) = value;\n}",
   "a46cafb9c30ad90b3ce6979d2ce0691d6cf8216418006828157a948025e3f6d5": "u8 func_80072D24(s32 arg0, u8 arg1)\n{\n  return *((u8 *) (((char *) (((unsigned long) arg0) + arg1)) + 0x1E));\n}\n\n",
