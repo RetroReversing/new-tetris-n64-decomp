@@ -18,20 +18,24 @@ extern f32 m2c_fbits;
 
 extern void *assetHeapFreeList;
 
-s32 func_8007E550(void) {
-    register s32 var_a0;
-    register void *var_a1;
+/**
+ * Counts qualifying entries in the asset heap free list. An entry counts when its first field is zero
+ * and its next pointer is non-null.
+ */
+s32 countLinkedHeapAssets(void) {
+    register s32 assetCount;
+    register void *heapNode;
 
-    var_a1 = assetHeapFreeList;
-    var_a0 = 0;
-    if (var_a1 != NULL) {
+    heapNode = assetHeapFreeList;
+    assetCount = 0;
+    if (heapNode != NULL) {
         
         do {
-            if (((*(s32 *)((s8 *)var_a1 + 0)) == 0) && ((*(s32 **)((s8 *)var_a1 + 8)) != NULL)) {
-                var_a0 += 1;
+            if (((*(s32 *)((s8 *)heapNode + 0)) == 0) && ((*(s32 **)((s8 *)heapNode + 8)) != NULL)) {
+                assetCount += 1;
             }
-            var_a1 = (*(s32 **)((s8 *)var_a1 + 8));
-        } while (var_a1 != NULL);
+            heapNode = (*(s32 **)((s8 *)heapNode + 8));
+        } while (heapNode != NULL);
     }
-    return var_a0;
+    return assetCount;
 }

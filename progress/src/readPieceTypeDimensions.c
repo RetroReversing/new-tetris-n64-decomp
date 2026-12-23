@@ -5,11 +5,15 @@ typedef struct {
     u8 m1E;
 } Rec_func_80054F08_arg1;
 
-void *readPieceTypeDimensions(void *arg0, void *arg1) {
-    S2 v;
+/**
+ * Reads the two 8.8 fixed-point dimensions from a piece type record and copies them to the output
+ * pair. It is shared by piece dimension and swap display position setup.
+ */
+void *readPieceTypeDimensions(void *dimensionsOut, void *pieceData) {
+    S2 dimensions;
 
-    v.a = (*(s8 *)((s8 *)arg1 + ((((Rec_func_80054F08_arg1 *) arg1)->m1E) * 2) + 0xE)) << 8;
-    v.b = (*(s8 *)((s8 *)arg1 + ((((Rec_func_80054F08_arg1 *) arg1)->m1E) * 2) + 0xF)) << 8;
-    *(S2 *)arg0 = v;
-    return arg0;
+    dimensions.a = (*(s8 *)((s8 *)pieceData + ((((Rec_func_80054F08_arg1 *) pieceData)->m1E) * 2) + 0xE)) << 8;
+    dimensions.b = (*(s8 *)((s8 *)pieceData + ((((Rec_func_80054F08_arg1 *) pieceData)->m1E) * 2) + 0xF)) << 8;
+    *(S2 *)dimensionsOut = dimensions;
+    return dimensionsOut;
 }
