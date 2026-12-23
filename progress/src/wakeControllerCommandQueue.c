@@ -17,8 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern M2C_UNK piAccessMessageQueue;
+extern M2C_UNK controllerCommandMessageQueue;
 
-void func_800BF594(void) {
-    osSendMesg(&piAccessMessageQueue, 0, 0);
+/**
+ * Posts a nonblocking zero message to the controller command queue to wake its waiting task.
+ */
+void wakeControllerCommandQueue(void) {
+    osSendMesg(&controllerCommandMessageQueue, 0, 0);
 }

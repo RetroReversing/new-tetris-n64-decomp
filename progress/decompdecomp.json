@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798005033.043752,
- "revision": 14584,
+ "saved_at": 1798005057.902193,
+ "revision": 14590,
  "title": "NEW TETRIS",
  "platform": "n64",
  "game": {
@@ -1101,7 +1101,7 @@
   },
   "436628:2148157204": {
    "vram": 2148157204,
-   "function": "func_800A4714",
+   "function": "setObjectTargetPosition",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -3118,7 +3118,7 @@
   },
   "468360:2148188936": {
    "vram": 2148188936,
-   "function": "func_800AC308",
+   "function": "setScoreDisplayDigitRange",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -10157,7 +10157,7 @@
   "getAudioPlaybackTempo": {
    "vram": 2148156428,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_800A4438": {
    "vram": 2148156472,
@@ -10306,11 +10306,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_800A4714": {
+  "setObjectTargetPosition": {
    "vram": 2148157204,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800A4714.c"
+   "readable": true
   },
   "accumulateWeightedCornerPositions": {
    "vram": 2148157248,
@@ -10920,11 +10919,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
   },
-  "func_800AC308": {
+  "setScoreDisplayDigitRange": {
    "vram": 2148188936,
    "matched_by": "manual-214f29ac8b3044e3",
-   "readable": false,
-   "build": "src/main/func_800AC308.c"
+   "readable": true
   },
   "func_800AC334": {
    "vram": 2148188980,
@@ -11644,10 +11642,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_800BB7A4": {
+  "wakeControllerCommandQueue": {
    "vram": 2148251556,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "repairControllerPakId": {
    "vram": 2148255520,
@@ -11691,10 +11689,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_800BF594": {
+  "wakePiAccessQueue": {
    "vram": 2148267412,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_800BF5C0": {
    "vram": 2148267456,
@@ -12172,7 +12170,7 @@
   "runPiDmaWorker": "local_source_12884903121",
   "initializeSramPiHandle": "local_source_12884903124",
   "findStringCharacterIndex": "local_source_12884903127",
-  "func_800AC308": "local_source_12884903128",
+  "setScoreDisplayDigitRange": "local_source_12884903128",
   "setupTexturedRectangleDisplayList": "local_source_12884903130",
   "renderFontGlyphString": "local_source_12884903131",
   "renderFontString": "local_source_12884903132",
@@ -18977,7 +18975,7 @@
    "status": "open"
   },
   {
-   "name": "func_800A4714",
+   "name": "setObjectTargetPosition",
    "vram": 2148157204,
    "size": 44,
    "status": "open"
@@ -19709,7 +19707,7 @@
    "status": "open"
   },
   {
-   "name": "func_800AC308",
+   "name": "setScoreDisplayDigitRange",
    "vram": 2148188936,
    "size": 44,
    "status": "open"
@@ -21221,7 +21219,7 @@
    "status": "open"
   },
   {
-   "name": "func_800BB7A4",
+   "name": "wakeControllerCommandQueue",
    "vram": 2148251556,
    "size": 44,
    "status": "open"
@@ -21515,7 +21513,7 @@
    "status": "open"
   },
   {
-   "name": "func_800BF594",
+   "name": "wakePiAccessQueue",
    "vram": 2148267412,
    "size": 44,
    "status": "open"
@@ -27355,6 +27353,12 @@
    "kind": "func"
   },
   {
+   "name": "setObjectTargetPosition",
+   "address": 2148157204,
+   "size": 44,
+   "kind": "func"
+  },
+  {
    "name": "accumulateWeightedCornerPositions",
    "address": 2148157248,
    "size": 268,
@@ -27922,6 +27926,12 @@
    "name": "findStringCharacterIndex",
    "address": 2148188848,
    "size": 88,
+   "kind": "func"
+  },
+  {
+   "name": "setScoreDisplayDigitRange",
+   "address": 2148188936,
+   "size": 44,
    "kind": "func"
   },
   {
@@ -29275,6 +29285,12 @@
    "kind": "func"
   },
   {
+   "name": "wakeControllerCommandQueue",
+   "address": 2148251556,
+   "size": 44,
+   "kind": "func"
+  },
+  {
    "name": "__osEnqueueThread",
    "address": 2148253420,
    "size": 72,
@@ -29524,6 +29540,12 @@
    "name": "waitForPiAccess",
    "address": 2148267344,
    "size": 68,
+   "kind": "func"
+  },
+  {
+   "name": "wakePiAccessQueue",
+   "address": 2148267412,
+   "size": 44,
    "kind": "func"
   },
   {
@@ -30742,6 +30764,30 @@
    "name": "gEepromRequestQueue",
    "address": 2148715024,
    "size": 24,
+   "kind": "bss"
+  },
+  {
+   "name": "scoreDigitRangeStart",
+   "address": 2148715232,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "scoreDigitRangeEnd",
+   "address": 2148715236,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "previousScoreDigitRangeStart",
+   "address": 2148715240,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "previousScoreDigitRangeEnd",
+   "address": 2148715244,
+   "size": 148,
    "kind": "bss"
   },
   {

@@ -16,12 +16,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 getAudioPlaybackTempo(void *arg0) {
-    void *temp_v0;
+/**
+ * Returns the audio playback tempo parameter from the nested playback state, or its default value of
+ * 16.0 when the state is absent.
+ */
+f32 getAudioPlaybackTempo(void *audioState) {
+    void *playbackState;
 
-    temp_v0 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 8), M2C_UNK **, 0x34);
-    if (temp_v0 == NULL) {
+    playbackState = M2C_FIELD(M2C_FIELD(audioState, M2C_UNK **, 8), M2C_UNK **, 0x34);
+    if (playbackState == NULL) {
         return 16.0f;
     }
-    return M2C_FIELD(temp_v0, f32 *, 0x18);
+    return M2C_FIELD(playbackState, f32 *, 0x18);
 }

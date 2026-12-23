@@ -16,9 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern M2C_UNK controllerCommandMessageQueue;
+/**
+ * Copies a three component position into one target record on the object. The target index selects a
+ * 64 byte record in the object's target array.
+ */
+void setObjectTargetPosition(void *object, void *position, s32 targetIndex) {
+    void *target;
 
-void func_800BB7A4(void) {
-    osSendMesg(&controllerCommandMessageQueue, 0, 0);
+    target = M2C_FIELD(M2C_FIELD(object, M2C_UNK **, 8), s32 *, 0x28) + (targetIndex << 6);
+    M2C_FIELD(target, f32 *, 0x1C) = (f32) M2C_FIELD(position, f32 *, 0);
+    M2C_FIELD(target, f32 *, 0x20) = (f32) M2C_FIELD(position, f32 *, 4);
+    M2C_FIELD(target, f32 *, 0x24) = (f32) M2C_FIELD(position, f32 *, 8);
 }
