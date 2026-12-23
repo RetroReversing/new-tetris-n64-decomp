@@ -8,6 +8,10 @@ extern s16 D_800D3BB0[];
 extern s16 D_800D3CAE[];
 extern s32 alGlobals;
 
+/**
+ * Processes audio envelope list commands for a mixer update, advancing or unlinking nodes as their
+ * scheduled times arrive and mixing the requested sample interval.
+ */
 s32 updateAudioEnvelopeMixer(void **arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 sp5C;
     void **sp58;

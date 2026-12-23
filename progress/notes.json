@@ -10271,15 +10271,6 @@
   "score_after": 992
  },
  {
-  "function": "updateAudioEnvelopeMixer",
-  "text": "Best candidate revision bf41ff45d1ade8647e62, score 1780 (96.7%), frame matches (-0x60). Key wins: (1) inline every m2c temp_* - IDO -O1 gives each declared local a 4-byte stack slot; only the 16 spNN locals belong in the original. (2) D_800D3BB0/D_800D3CAE are `extern s16[]`, index directly (target uses lh, not lbu). (3) sp48 needs a plain stack reload at the inner `if (sp48 < 0)`: declare `union { s32 i; volatile s32 v; } sp48;` and check `sp48.v` (plain cast gives addiu;lw, volatile local adds an extra load before the outer comparison). (4) case 13's bit-copy is `union { f32 f; s32 i; } sp2C; sp2C.f = *(f32*)&sp38->0xC; call(..., sp2C.i)` - target is lwc1/swc1 then lw $a2,0x2c($sp), no cvt. Remaining: only register-allocation/scheduling diffs (~232 rows), no opcode diffs. First diff: case 13 callback reloads use $t0/$t1 swapped vs target; multiplication blocks have `lh; lui(other table); multu` in target vs our `lh; nop; multu; lui`. Jump table first entry still 8 bytes off (2 extra insns). Try declaration/statement order changes to shift IDO register allocation.\n\nBest revision bf41ff45d1ade8647e62 scores 1780 (96.7%, 550 target / 552 ours, frame -0x60). Wins: inline all 15 m2c temp_* locals (IDO -O1 slots every local); D_800D3BB0/D_800D3CAE are s16[] indexed directly; sp48 = union { s32 i; volatile s32 v; } gives the target's `lw $t2,0x48($sp); nop; bgez` (plain volatile cast adds addiu; whole volatile adds an early load); case 13 bit-copy = union { f32 f; s32 i; } sp2C; sp2C.f = *(f32*)&sp38->0xC, pass sp2C.i (lwc1/swc1 then lw $a2,0x2c($sp), no cvt). Remaining: ~232 register/scheduling rows, 2 extra insns (jump table entry 8 bytes off), first diff at case 13 callback reloads (target $t0=sp38/$t1=sp58, ours swapped); table mult target `lh; lui; multu` vs ours `lh; nop; multu; lui`. Regressed: register temp, f32 sp2C, pointer-cast copy, local-repair families.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795986652.89827,
-  "score_before": 3845,
-  "score_after": 1780,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ecd1a65b60e6f1a20697be85a4c17e4a80a57b3d719d02ed36fc57cd51a09c23:512a2c4dfd1638a6059f9287f29708de0e291ad091f365f3bb9938b81ed66d49"
- },
- {
   "function": "clearAnimationGroupValues",
   "text": "Profile probe: this saved C scores 245 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 6220 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -48988,5 +48979,14 @@
   "score_before": 805,
   "score_after": 805,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:cd718c6e1017987dbce8f5bacdb1d7bffc1422d92fbd108b943587bf41d3fa70"
+ },
+ {
+  "function": "updateAudioEnvelopeMixer",
+  "text": "Best candidate revision bf41ff45d1ade8647e62, score 1780 (96.7%), frame matches (-0x60). Key wins: (1) inline every m2c temp_* - IDO -O1 gives each declared local a 4-byte stack slot; only the 16 spNN locals belong in the original. (2) D_800D3BB0/D_800D3CAE are `extern s16[]`, index directly (target uses lh, not lbu). (3) sp48 needs a plain stack reload at the inner `if (sp48 < 0)`: declare `union { s32 i; volatile s32 v; } sp48;` and check `sp48.v` (plain cast gives addiu;lw, volatile local adds an extra load before the outer comparison). (4) case 13's bit-copy is `union { f32 f; s32 i; } sp2C; sp2C.f = *(f32*)&sp38->0xC; call(..., sp2C.i)` - target is lwc1/swc1 then lw $a2,0x2c($sp), no cvt. Remaining: only register-allocation/scheduling diffs (~232 rows), no opcode diffs. First diff: case 13 callback reloads use $t0/$t1 swapped vs target; multiplication blocks have `lh; lui(other table); multu` in target vs our `lh; nop; multu; lui`. Jump table first entry still 8 bytes off (2 extra insns). Try declaration/statement order changes to shift IDO register allocation.\n\nBest revision bf41ff45d1ade8647e62 scores 1780 (96.7%, 550 target / 552 ours, frame -0x60). Wins: inline all 15 m2c temp_* locals (IDO -O1 slots every local); D_800D3BB0/D_800D3CAE are s16[] indexed directly; sp48 = union { s32 i; volatile s32 v; } gives the target's `lw $t2,0x48($sp); nop; bgez` (plain volatile cast adds addiu; whole volatile adds an early load); case 13 bit-copy = union { f32 f; s32 i; } sp2C; sp2C.f = *(f32*)&sp38->0xC, pass sp2C.i (lwc1/swc1 then lw $a2,0x2c($sp), no cvt). Remaining: ~232 register/scheduling rows, 2 extra insns (jump table entry 8 bytes off), first diff at case 13 callback reloads (target $t0=sp38/$t1=sp58, ours swapped); table mult target `lh; lui; multu` vs ours `lh; nop; multu; lui`. Regressed: register temp, f32 sp2C, pointer-cast copy, local-repair families.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795986652.89827,
+  "score_before": 3845,
+  "score_after": 1780,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ecd1a65b60e6f1a20697be85a4c17e4a80a57b3d719d02ed36fc57cd51a09c23:512a2c4dfd1638a6059f9287f29708de0e291ad091f365f3bb9938b81ed66d49"
  }
 ]
