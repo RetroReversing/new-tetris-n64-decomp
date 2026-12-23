@@ -666,7 +666,7 @@ typedef struct {
 } S_Copy80;
 
 s32 applyPendingVideoMode();
-s32 func_8006110C();
+s32 setVideoModeConfigActive();
 s32 func_80061124();
 s32 copyVideoModeSettings();
 s32 initializeBackdropScene();
@@ -723,7 +723,7 @@ void initializeVideoOutput(void) {
     D_800CFD68 = 0x190;
     D_800CFD6C = 0x12C;
     debugPrint(D_800DC080);
-    func_8006110C(0x190, 0x12C);
+    setVideoModeConfigActive(0x190, 0x12C);
     applyPendingVideoMode();
 loop_1:
     osRecvMesg(((char (*)) &D_8010BB08), &sp5C, 1);

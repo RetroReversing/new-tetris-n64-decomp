@@ -10,7 +10,7 @@ typedef struct {
 void expandPieceBounds(u8 *, void *);
 s32 testFourByFourBoardRegion(s32, s32, u8);
 s32 createMultisquare(s32, s32, s32);
-void func_8006A6F0(void *);
+void initializeClearingRowRecord(void *);
 extern u8 *gCurrentFallingPiece;
 
 /**
@@ -54,7 +54,7 @@ void findNextClearingRow(void *clearState) {
     }
     if (sp1F == 2) {
         createMultisquare(sp24, sp20, 2);
-        func_8006A6F0(clearState);
+        initializeClearingRowRecord(clearState);
         return;
     }
     for (sp20 = sp2A; sp20 <= sp2E; sp20++) {
@@ -70,7 +70,7 @@ void findNextClearingRow(void *clearState) {
     }
     if (sp1F == 1) {
         createMultisquare(sp24, sp20, 1);
-        func_8006A6F0(clearState);
+        initializeClearingRowRecord(clearState);
         return;
     }
     *(s8 *)((u8 *)clearState + 1) = 1;

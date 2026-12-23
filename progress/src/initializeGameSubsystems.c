@@ -4,9 +4,9 @@ s32 startControllerManagerThread();
 s32 initializeVideoBuffersAndTasks();
 s32 initializePieceRenderingData();
 s32 clearWonderPauseMenuBuffers();
-s32 func_800535A0();
+s32 setCurrentAiPlacementTargetText();
 s32 enqueueAudioCommand();
-s32 func_8006110C();
+s32 setVideoModeConfigActive();
 s32 configureVideoHeapBounds();
 s32 initializeAudio();
 s32 initializeScrollerAssetTables();
@@ -50,7 +50,7 @@ void initializeGameSubsystems(void) {
     D_800CFD64 = 0;
     D_800CFD68 = 0x190;
     D_800CFD6C = 0x12C;
-    func_8006110C(0x190, 0x12C);
+    setVideoModeConfigActive(0x190, 0x12C);
     configureVideoHeapBounds(D_8012F7D0, D_8034AD00 - (s32) &D_8012F7D0);
     initializeScrollerAssetEntries(D_A8190, D_ADAE0);
     clearWonderPauseMenuBuffers();
@@ -59,7 +59,7 @@ void initializeGameSubsystems(void) {
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
         gCurrentAiPlacementTargetText = (s16 *)((playerIndex * 0xB8) + aiPlacementTextBuffers);
         initializeScrollerAssetTables((playerIndex * 0xB8) + aiPlacementTextBuffers + 4);
-        func_800535A0(playerIndex);
+        setCurrentAiPlacementTargetText(playerIndex);
     }
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
         D_8010DE30[playerIndex] = (s32)((playerIndex * 0xB8) + 4 + aiPlacementTextBuffers);

@@ -16,8 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 currentVideoModeConfig;
-
-void func_8006110C(s32 arg0, M2C_UNK arg1) {
-    currentVideoModeConfig = 1;
+/**
+ * Initializes three byte fields in a clearing row record with the values used by the row search.
+ * findNextClearingRow calls this helper while preparing a record.
+ */
+void initializeClearingRowRecord(void *rowRecord) {
+    M2C_FIELD(rowRecord, s8 *, 2) = 0x2D;
+    M2C_FIELD(rowRecord, s8 *, 0) = 2;
+    M2C_FIELD(rowRecord, s8 *, 1) = 0;
 }
