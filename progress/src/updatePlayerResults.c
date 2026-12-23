@@ -1,7 +1,7 @@
 #define F(expr, type, off) (*(type *)((s8 *)(expr) + (off)))
 
 extern void func_800529A8(void *, s32);
-extern void func_80069668(void *);
+extern void initializePlayerResultFlags(void *);
 extern void initializeLineEffect(void *, s32, u8);
 extern void markLandfillRenderStateComplete(u8);
 extern void forwardPlayerOverflow(u32);
@@ -42,7 +42,7 @@ void updatePlayerResults(u8 *gameState) {
     playerIndex = 0;
     playerFlags = gameState + 3;
     for (; (u32)playerIndex < 0x14U; playerIndex++, playerFlags += 2) {
-        func_80069668((gameState + 0x2C) + (playerIndex * 0x30));
+        initializePlayerResultFlags((gameState + 0x2C) + (playerIndex * 0x30));
         if (F(playerFlags, u8, 1) != 0) {
             func_800529A8(D_8011EF10 + 0x14, 1);
             rowCount = markPlayerResultPieceCells(playerIndex, 1);

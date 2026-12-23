@@ -10,9 +10,9 @@ typedef struct LineEffect {
 } LineEffect;
 
 void func_80069684(void *);
-void func_8006969C(void *, s32);
+void initializeLineEffectState(void *, s32);
 void initializeLineEffectFields(void *, s32);
-void func_800696D8(void *, s32);
+void clearLineEffectCounters(void *, s32);
 void reportGameError(char *, char *);
 
 /**
@@ -33,14 +33,14 @@ void initializeLineEffect(LineEffect *lineEffect, s32 rowIndex, u8 effectType) {
         func_80069684(lineEffect);
         return;
     case 1:
-        func_8006969C(lineEffect, rowIndex);
+        initializeLineEffectState(lineEffect, rowIndex);
         return;
     case 4:
         initializeLineEffectFields(lineEffect, rowIndex);
         return;
     case 2:
     case 3:
-        func_800696D8(lineEffect, rowIndex);
+        clearLineEffectCounters(lineEffect, rowIndex);
         return;
     default:
         reportGameError(invalidLineEffectTypeMessage, lineEffectInitSourceMessage);

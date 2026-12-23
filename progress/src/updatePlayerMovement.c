@@ -3,7 +3,7 @@ extern void updateHeldPieceAudioMorphs(s32, s32);
 extern void toggleActivePieceMotionBuffer(void *, s32);
 extern void updatePieceDisplayAndEffects(u8 *, s32);
 extern s32 isPlayerPieceAtTarget(void *);
-extern void func_8006705C(void *);
+extern void advancePlayerMovementTimer(void *);
 extern s32 movePieceUpWithWallKick(void *);
 extern void checkFallingPieceLanding(void);
 extern void processPieceMovementButtons(void *);
@@ -108,11 +108,11 @@ u8 updatePlayerMovement(u8 *player, volatile int frameCount)
       }
       if ((*((u8 *) (((s8 *) player) + 3))) == 0)
       {
-        func_8006705C(player);
+        advancePlayerMovementTimer(player);
       }
       else if (movePieceUpWithWallKick(player) != 0)
       {
-        func_8006705C(player);
+        advancePlayerMovementTimer(player);
       }
       else
       {
