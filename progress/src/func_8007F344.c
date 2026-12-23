@@ -28,9 +28,9 @@ M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK func_80057460(void **, s32, s32, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK clearWonderImageBuffers(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK loadWonderImage(M2C_UNK *, s32, M2C_UNK);     /* extern */
-s32 func_80074888(M2C_UNK *, M2C_UNK);              /* extern */
+s32 getWonderImageLoadSize(M2C_UNK *, M2C_UNK);              /* extern */
 M2C_UNK updateHallOfFameTextState(void **);                     /* extern */
-s32 func_8007E03C(s32);                             /* extern */
+s32 allocateAssetBuffer(s32);                             /* extern */
 M2C_UNK func_8007E328(s32);                         /* extern */
 s32 updateFadeEffect();                                /* extern */
 s32 updateFadeOutEffect();                                /* extern */
@@ -47,10 +47,10 @@ extern s32 D_800D31D8;
 extern s32 D_800D31DC;
 extern s32 D_800D31E0;
 extern s32 D_800D31E4;
-extern M2C_UNK D_800D3988;
+extern M2C_UNK wonderPauseMenuSoundBank;
 extern M2C_UNK D_800D3B28;
 extern void *gDisplayListHead;
-extern M2C_UNK D_8011EF30;
+extern M2C_UNK wonderPauseMenuTextBuffer;
 extern s32 D_80120200;
 extern s32 D_80120204;
 extern M2C_UNK D_801235B0;
@@ -138,7 +138,7 @@ void func_8007F344(void) {
             D_800D31DC = 1;
             D_800D31E0 = 0;
         }
-        if ((M2C_FIELD(&D_8011EF30, s32 *, 0x24) & 0x8000) || (M2C_FIELD(&D_8011EF30, s32 *, 0x24) & 0x1000) || ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= D_800D31D0)) {
+        if ((M2C_FIELD(&wonderPauseMenuTextBuffer, s32 *, 0x24) & 0x8000) || (M2C_FIELD(&wonderPauseMenuTextBuffer, s32 *, 0x24) & 0x1000) || ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= D_800D31D0)) {
             func_8007EFB0(20.0f);
             D_800D31DC = 0xD;
             func_80088C14(&D_801235B0);
@@ -165,9 +165,9 @@ void func_8007F344(void) {
 block_41:
     if ((D_800D31D8 == 2) && (D_800D31E0 != 0)) {
         waitForAssetTransfers();
-        D_80120200 = func_8007E03C(func_80074888(&D_273A00, 0));
+        D_80120200 = allocateAssetBuffer(getWonderImageLoadSize(&D_273A00, 0));
         loadWonderImage(&D_273A00, D_80120200, 0);
-        D_80120204 = func_8007E03C(func_80074888(&D_273A00, 1));
+        D_80120204 = allocateAssetBuffer(getWonderImageLoadSize(&D_273A00, 1));
         loadWonderImage(&D_273A00, D_80120204, 1);
         D_800D31E0 = 1;
         D_800D31D8 = 3;
@@ -185,12 +185,12 @@ block_41:
         }
     }
     if (D_800D31D8 == 4) {
-        if (((M2C_FIELD(&D_8011EF30, s32 *, 0x24) & 0x8000) && (D_800D31E4 >= 0x3C)) || ((M2C_FIELD(&D_8011EF30, s32 *, 0x24) & 0x1000) && (D_800D31E4 >= 0x3C)) || (D_800D31E4 >= 0x12C)) {
+        if (((M2C_FIELD(&wonderPauseMenuTextBuffer, s32 *, 0x24) & 0x8000) && (D_800D31E4 >= 0x3C)) || ((M2C_FIELD(&wonderPauseMenuTextBuffer, s32 *, 0x24) & 0x1000) && (D_800D31E4 >= 0x3C)) || (D_800D31E4 >= 0x12C)) {
             setWonderVideoBuffer(1U);
             waitForAssetTransfers();
             func_8007E328(D_80120200);
             func_8007E328(D_80120204);
-            loadSfxBank(&D_800D3988);
+            loadSfxBank(&wonderPauseMenuSoundBank);
             initializeVersusMenu(0);
             D_800CFD48 = 1;
             clearWonderImageBuffers(0x190, 0x12C);

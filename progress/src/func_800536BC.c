@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 updatePlayerMovement(s32, s32);                        /* extern */
 void func_80052904(void *arg0_in);                  /* extern */
-extern s32 D_801109F4;
+extern s32 gFrameDelta;
 extern void *D_8011EF10;
 extern s32 D_8011FB70;
 extern s8 *D_8011FBA0;
@@ -26,7 +26,7 @@ extern s8 *D_8011FBA0;
 void func_800536BC(void *arg0) {
     register s32 temp_v0;
 
-    temp_v0 = updatePlayerMovement(D_8011FB70, D_801109F4);
+    temp_v0 = updatePlayerMovement(D_8011FB70, gFrameDelta);
     switch (temp_v0) {
         case 1:
             M2C_FIELD(arg0, s8 *, 0) = 3;

@@ -1,7 +1,7 @@
-/* adapted from similar verified C in func_80077610 (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in loadWonderImageRowMap (matched), with its names changed by decompdecomp */
 extern void waitForAssetTransfers(void);
-extern s32 func_80074888(s32, s32);
-extern void *func_8007E03C(s32);
+extern s32 getWonderImageLoadSize(s32, s32);
+extern void *allocateAssetBuffer(s32);
 extern void loadWonderImage(void *, u16 *, s32);
 extern s32 D_273A00;
 
@@ -12,27 +12,31 @@ typedef struct Rec_func_80077610_arg0 {
     s16 m74;
     s16 m76;
 } Rec_func_80077610_arg0;
-void loadWonderImagePaletteMap(Rec_func_80077610_arg0 *arg0, s32 arg1) {
-    s32 sp24;
+/**
+ * Loads the Wonder image asset and dimensions, then records a usable palette column for each of its 46
+ * rows.
+ */
+void loadWonderImagePaletteMap(Rec_func_80077610_arg0 *image, s32 loadMode) {
+    s32 row;
 
-    if (arg1 != 0) {
+    if (loadMode != 0) {
         waitForAssetTransfers();
-        arg0->m0 = func_8007E03C(func_80074888((s32)&D_273A00, arg1));
-        loadWonderImage(&D_273A00, arg0->m0, arg1);
-        arg0->m74 = *(u16 *)arg0->m0;
-        arg0->m76 = (s16)(*(u16 *)((u8 *)arg0->m0 + 2) / 46);
-        sp24 = 0;
+        image->m0 = allocateAssetBuffer(getWonderImageLoadSize((s32)&D_273A00, loadMode));
+        loadWonderImage(&D_273A00, image->m0, loadMode);
+        image->m74 = *(u16 *)image->m0;
+        image->m76 = (s16)(*(u16 *)((u8 *)image->m0 + 2) / 46);
+        row = 0;
         do {
-            ((struct __table_4_s16 *)(arg0))->a[sp24] = arg0->m74 - 1;
-            if ((*(u8 *)(((struct __table_4_s16 *)(arg0))->a[sp24] + (u32)sp24 * arg0->m74 * arg0->m76 + (u32)arg0->m0 + 8) & 0xF0) == 0xF0) {
+            ((struct __table_4_s16 *)(image))->a[row] = image->m74 - 1;
+            if ((*(u8 *)(((struct __table_4_s16 *)(image))->a[row] + (u32)row * image->m74 * image->m76 + (u32)image->m0 + 8) & 0xF0) == 0xF0) {
                 do {
-                    (((struct __table_4_s16 *)(arg0))->a[sp24]) -= 1;
-                } while ((*(u8 *)((u32)arg0->m0 + ((u32)sp24 * arg0->m74 * arg0->m76 + ((struct __table_4_s16 *)(arg0))->a[sp24]) + 8) & 0xF0) == 0xF0);
+                    (((struct __table_4_s16 *)(image))->a[row]) -= 1;
+                } while ((*(u8 *)((u32)image->m0 + ((u32)row * image->m74 * image->m76 + ((struct __table_4_s16 *)(image))->a[row]) + 8) & 0xF0) == 0xF0);
             }
-            ((struct __table_4_s16 *)(arg0))->a[sp24] = ((struct __table_4_s16 *)(arg0))->a[sp24] + 1;
-            if (((struct __table_4_s16 *)(arg0))->a[sp24] < 2) {
-                ((struct __table_4_s16 *)(arg0))->a[sp24] = arg0->m74 - 1;
+            ((struct __table_4_s16 *)(image))->a[row] = ((struct __table_4_s16 *)(image))->a[row] + 1;
+            if (((struct __table_4_s16 *)(image))->a[row] < 2) {
+                ((struct __table_4_s16 *)(image))->a[row] = image->m74 - 1;
             }
-        } while (++sp24 < 46);
+        } while (++row < 46);
     }
 }

@@ -24,10 +24,10 @@ M2C_UNK finishDisplayListBatch(s32 *);                       /* extern */
 M2C_UNK setWonderVideoBuffer(M2C_UNK);                     /* extern */
 M2C_UNK clearWonderImageBuffers(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK loadWonderImage(M2C_UNK *, void *, M2C_UNK);  /* extern */
-s32 func_80074888(M2C_UNK *, M2C_UNK);              /* extern */
+s32 getWonderImageLoadSize(M2C_UNK *, M2C_UNK);              /* extern */
 M2C_UNK initializeBackdropScene(M2C_UNK);                     /* extern */
 s32 updateWonderScene(s32);                             /* extern */
-void *func_8007E03C(s32);                           /* extern */
+void *allocateAssetBuffer(s32);                           /* extern */
 extern M2C_UNK D_273A00;
 extern s32 D_800CFD50;
 extern s32 D_800CFD54;
@@ -55,9 +55,9 @@ void updateWonderSceneSequence(void) {
     case 0:
         waitForAssetTransfers();
         setWonderVideoBuffer(1);
-        gWonderBackgroundImage = func_8007E03C(func_80074888(&D_273A00, 0x4B));
+        gWonderBackgroundImage = allocateAssetBuffer(getWonderImageLoadSize(&D_273A00, 0x4B));
         loadWonderImage(&D_273A00, gWonderBackgroundImage, 0x4B);
-        gWonderOverlayImage = func_8007E03C(func_80074888(&D_273A00, 0x4C));
+        gWonderOverlayImage = allocateAssetBuffer(getWonderImageLoadSize(&D_273A00, 0x4C));
         loadWonderImage(&D_273A00, gWonderOverlayImage, 0x4C);
         initializeBackdropScene(0);
         func_800875EC(0x6000U, &gWonderBackdropState);

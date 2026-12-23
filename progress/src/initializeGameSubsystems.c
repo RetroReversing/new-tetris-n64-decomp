@@ -26,15 +26,19 @@ extern u8 audioManagerThreadStack[];
 extern char D_8010DE28[];
 extern s32 D_8010DE30[];
 extern u8 D_8010DE40[];
-extern char D_8011EF30[];
+extern char wonderPauseMenuTextBuffer[];
 extern s16 *D_8011F210;
 extern char D_8012F7D0[];
 extern char D_8034AD00[];
 extern char D_A8190[];
 extern char D_ADAE0[];
 
-void func_8004A3A4(void) {
-    s16 sp1E;
+/**
+ * Sets up the game's audio and video message queues, initializes four player records, then starts the
+ * audio manager. This runs during startup before gameplay begins.
+ */
+void initializeGameSubsystems(void) {
+    s16 playerIndex;
     char *temp_t5;
 
     osCreateMesgQueue(D_8010BAE8, D_8010BB00, 1);
@@ -52,13 +56,13 @@ void func_8004A3A4(void) {
     func_80053538();
     func_80053500();
     initializeVideoBuffersAndTasks();
-    for (sp1E = 0; sp1E < 4; sp1E++) {
-        D_8011F210 = (s16 *)((sp1E * 0xB8) + D_8011EF30);
-        func_800A34A8((sp1E * 0xB8) + D_8011EF30 + 4);
-        func_800535A0(sp1E);
+    for (playerIndex = 0; playerIndex < 4; playerIndex++) {
+        D_8011F210 = (s16 *)((playerIndex * 0xB8) + wonderPauseMenuTextBuffer);
+        func_800A34A8((playerIndex * 0xB8) + wonderPauseMenuTextBuffer + 4);
+        func_800535A0(playerIndex);
     }
-    for (sp1E = 0; sp1E < 4; sp1E++) {
-        D_8010DE30[sp1E] = (s32)((sp1E * 0xB8) + 4 + D_8011EF30);
+    for (playerIndex = 0; playerIndex < 4; playerIndex++) {
+        D_8010DE30[playerIndex] = (s32)((playerIndex * 0xB8) + 4 + wonderPauseMenuTextBuffer);
     }
     func_8003ADD0(D_8010DE40, audioManagerThreadStack, D_8010DE30, 4);
     func_8003B29C(D_8010DE40);

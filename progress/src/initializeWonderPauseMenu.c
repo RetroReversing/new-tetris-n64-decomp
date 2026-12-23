@@ -17,16 +17,16 @@ extern f32 m2c_fbits;
 #endif
 
 void func_800535B8(u8 *);
-void func_80071730(void *, void *, s32, s32, s32);
-void func_80071B08(void *);
+void initializeMenuTextEntry(void *, void *, s32, s32, s32);
+void initializePauseMenuSelection(void *);
 void loadWonderImagePaletteMap(s32, s32);
-void *func_8007E03C(s32);
+void *allocateAssetBuffer(s32);
 void loadSfxBank(void *);
-extern char D_800D3988[];
-extern char D_8011EF30[];
-extern s32 func_80071B44;
-extern s32 func_80071B88;
-extern s32 func_80071BBC;
+extern char wonderPauseMenuSoundBank[];
+extern char wonderPauseMenuTextBuffer[];
+extern s32 selectPauseMenuContinue;
+extern s32 selectPauseMenuProgress;
+extern s32 selectPauseMenuExit;
 
 typedef struct S_func_80071BF0_arg0 {
     /* 0x00 */ u8 unk_00;
@@ -40,26 +40,26 @@ typedef struct S_func_80071BF0_arg0 {
     /* 0x89 */ u8 unk_89;
 } S_func_80071BF0_arg0;
 
-void func_80071BF0(S_func_80071BF0_arg0 *arg0) {
-    loadSfxBank(&D_800D3988);
+void initializeWonderPauseMenu(S_func_80071BF0_arg0 *arg0) {
+    loadSfxBank(&wonderPauseMenuSoundBank);
     loadWonderImagePaletteMap((u8 *)arg0 + 4, 7);
     arg0->unk_7C = 3;
-    arg0->unk_80 = (u8 *)func_8007E03C(arg0->unk_7C * 0x34);
-    func_80071730(arg0->unk_80, (u8 *)arg0 + 4, "CONTINUE", 0xC8, 0x82);
-    func_80071730(arg0->unk_80 + 0x34, (u8 *)arg0 + 4, "PROGRESS", 0xC8, 0x96);
-    func_80071730(arg0->unk_80 + 0x68, (u8 *)arg0 + 4, "EXIT", 0xC8, 0xAA);
+    arg0->unk_80 = (u8 *)allocateAssetBuffer(arg0->unk_7C * 0x34);
+    initializeMenuTextEntry(arg0->unk_80, (u8 *)arg0 + 4, "CONTINUE", 0xC8, 0x82);
+    initializeMenuTextEntry(arg0->unk_80 + 0x34, (u8 *)arg0 + 4, "PROGRESS", 0xC8, 0x96);
+    initializeMenuTextEntry(arg0->unk_80 + 0x68, (u8 *)arg0 + 4, "EXIT", 0xC8, 0xAA);
     *(void **)(arg0->unk_80 + 0x28) = arg0->unk_80 + 0x34;
     *(void **)(arg0->unk_80 + 0x5C) = arg0->unk_80 + 0x68;
     *(void **)(arg0->unk_80 + 0x90) = arg0->unk_80;
     *(void **)(arg0->unk_80 + 0x24) = arg0->unk_80 + 0x68;
     *(void **)(arg0->unk_80 + 0x58) = arg0->unk_80;
     *(void **)(arg0->unk_80 + 0x8C) = arg0->unk_80 + 0x34;
-    *(void **)(arg0->unk_80 + 0x20) = &func_80071B44;
-    *(void **)(arg0->unk_80 + 0x54) = &func_80071B88;
-    *(void **)(arg0->unk_80 + 0x88) = &func_80071BBC;
+    *(void **)(arg0->unk_80 + 0x20) = &selectPauseMenuContinue;
+    *(void **)(arg0->unk_80 + 0x54) = &selectPauseMenuProgress;
+    *(void **)(arg0->unk_80 + 0x88) = &selectPauseMenuExit;
     arg0->unk_84 = arg0->unk_80;
-    func_80071B08(arg0->unk_84);
-    func_800535B8(&D_8011EF30);
+    initializePauseMenuSelection(arg0->unk_84);
+    func_800535B8(&wonderPauseMenuTextBuffer);
     arg0->unk_88 = 0;
     arg0->unk_00 = 0;
 }

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK waitForAssetTransfers();                            /* extern */
-s32 func_8007E03C(s32);                             M2C_UNK func_8007E328();                         /* extern */
+s32 allocateAssetBuffer(s32);                             M2C_UNK func_8007E328();                         /* extern */
 extern s32 D_800CFD40;
 extern s32 D_800CFD44;
 extern u16 gEndScrollerPlayerIndex;
@@ -40,12 +40,12 @@ void func_800481C0(s32 arg0, s32 arg1) {
     func_8007E328(M2C_FIELD(&D_800E20C8, s32 *, 0));
     func_8007E328(M2C_FIELD(&D_800E20C8, s32 *, 4));
     if (D_800E20C4 != 0) {
-        M2C_FIELD(&D_800E20B8, s32 *, 0) = func_8007E03C(D_800E20C4);
-        M2C_FIELD(&D_800E20B8, s32 *, 4) = func_8007E03C(D_800E20C4);
+        M2C_FIELD(&D_800E20B8, s32 *, 0) = allocateAssetBuffer(D_800E20C4);
+        M2C_FIELD(&D_800E20B8, s32 *, 4) = allocateAssetBuffer(D_800E20C4);
     }
     if (D_800E20D4 != 0) {
-        M2C_FIELD(&D_800E20C8, s32 *, 0) = func_8007E03C(D_800E20D4);
-        M2C_FIELD(&D_800E20C8, s32 *, 4) = func_8007E03C(D_800E20D4);
+        M2C_FIELD(&D_800E20C8, s32 *, 0) = allocateAssetBuffer(D_800E20D4);
+        M2C_FIELD(&D_800E20C8, s32 *, 4) = allocateAssetBuffer(D_800E20D4);
     }
     gDisplayListHead = *(&D_800E20B8 + gEndScrollerPlayerIndex);
     D_800E20D0 = *(&D_800E20C8 + gEndScrollerPlayerIndex);
@@ -71,7 +71,7 @@ extern f32 m2c_fbits;
 #endif
 
                             /* extern */
-s32 func_8007E03C(s32);                                                      /* extern */
+s32 allocateAssetBuffer(s32);                                                      /* extern */
 extern s32 D_800CFD40;
 extern u16 gEndScrollerPlayerIndex;
 extern M2C_UNK D_800E20B8;
@@ -87,8 +87,8 @@ void func_8004831C(s32 arg0) {
     if (D_800E20C4 == 0) {
         return;
     }
-        M2C_FIELD(&D_800E20B8, s32 *, 0) = func_8007E03C(D_800E20C4);
-        M2C_FIELD(&D_800E20B8, s32 *, 4) = func_8007E03C(D_800E20C4);
+        M2C_FIELD(&D_800E20B8, s32 *, 0) = allocateAssetBuffer(D_800E20C4);
+        M2C_FIELD(&D_800E20B8, s32 *, 4) = allocateAssetBuffer(D_800E20C4);
         gDisplayListHead = *(&D_800E20B8 + gEndScrollerPlayerIndex);
 }
 
@@ -112,7 +112,7 @@ extern f32 m2c_fbits;
 #endif
 
                             /* extern */
-s32 func_8007E03C(s32);                                                      /* extern */
+s32 allocateAssetBuffer(s32);                                                      /* extern */
 extern s32 D_800CFD44;
 extern u16 gEndScrollerPlayerIndex;
 extern M2C_UNK D_800E20C8;
@@ -127,8 +127,8 @@ void func_800483E8(s32 arg0) {
     func_8007E328((*(s32 *)((s8 *)((s32 (*)) &D_800E20C8) + 4)));
     if (D_800E20D4 != 0) {
 do {
-        (*(s32 *)((s8 *)((s32 (*)) &D_800E20C8) + 0)) = func_8007E03C(D_800E20D4);
-        (*(s32 *)((s8 *)((s32 (*)) &D_800E20C8) + 4)) = func_8007E03C(D_800E20D4);
+        (*(s32 *)((s8 *)((s32 (*)) &D_800E20C8) + 0)) = allocateAssetBuffer(D_800E20D4);
+        (*(s32 *)((s8 *)((s32 (*)) &D_800E20C8) + 4)) = allocateAssetBuffer(D_800E20D4);
         D_800E20D0 = *(((s32 (*)) &D_800E20C8) + gEndScrollerPlayerIndex);
 } while (0);
 }
@@ -136,7 +136,7 @@ do {
 
 
 s32 func_80076EA0(s32);
-s32 func_8007E03C(s32);
+s32 allocateAssetBuffer(s32);
 s32 osViSetSpecialFeatures(s32);
 s32 osViSwapBuffer();
 extern u8 D_800C33E0[];
@@ -160,8 +160,8 @@ void initializeVideoBuffersAndTasks(void)
 {
   s32 sp1C;
   s16 *sp18;
-  *((s32 *) (((char *) (((s32 (*)) &D_800E20B8))) + 0)) = func_8007E03C(0x20000);
-  *((s32 *) (((char *) (((s32 (*)) &D_800E20B8))) + 4)) = func_8007E03C(0x20000);
+  *((s32 *) (((char *) (((s32 (*)) &D_800E20B8))) + 0)) = allocateAssetBuffer(0x20000);
+  *((s32 *) (((char *) (((s32 (*)) &D_800E20B8))) + 4)) = allocateAssetBuffer(0x20000);
   D_800CFD40 = 0;
   D_800E20C4 = 0x20000;
   D_800CFD44 = 0;
@@ -348,7 +348,7 @@ extern M2C_UNK D_800E20C8;
 extern s32 D_800E20D0;
 extern char audioManagerThreadStack[];
 extern s32 D_8010BE1C;
-extern char D_8011EF30[];
+extern char wonderPauseMenuTextBuffer[];
 extern void *D_8011F210;
 extern s32 D_801295E0;
 extern s32 D_801295E4;
@@ -444,13 +444,13 @@ void func_80048B64(void) {
     sp2C = 0;
     if (D_800CFE5C != 0) {
         for (sp30 = 0; sp30 < 4; sp30++) {
-            D_8011F210 = (sp30 * 0xB8) + D_8011EF30;
+            D_8011F210 = (sp30 * 0xB8) + wonderPauseMenuTextBuffer;
             updateControllerInputState();
         }
         D_800CFE24 = 0;
     } else {
         for (sp30 = 0; sp30 < D_800CFED4; sp30++) {
-            D_8011F210 = (sp30 * 0xB8) + D_8011EF30;
+            D_8011F210 = (sp30 * 0xB8) + wonderPauseMenuTextBuffer;
             updateControllerInputState();
         }
     }

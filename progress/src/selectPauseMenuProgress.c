@@ -17,13 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80071DEC(void *);                      /* extern */
-M2C_UNK func_80084F80();                            /* extern */
-M2C_UNK loadSfxBank(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_800D3A90;
 
-void func_80071B44(void *arg0) {
-    func_80084F80();
+void selectPauseMenuProgress(void *arg0) {
     func_80071DEC(arg0);
-    loadSfxBank(&D_800D3A90);
-    M2C_FIELD(arg0, s8 *, 1) = 1;
+    M2C_FIELD(arg0, s8 *, 1) = 2;
 }

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 
 s32 getMenuTextWidth(void *, s32);                     /* extern */
 
-void func_80071730(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+void initializeMenuTextEntry(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     register s32 temp_s0;
     register u8 temp_s1;
 

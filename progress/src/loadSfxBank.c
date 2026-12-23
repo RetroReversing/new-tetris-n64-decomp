@@ -3,8 +3,8 @@ typedef s32 M2C_UNK;
 extern void audioDebugPrint(char *, ...);
 extern s32 func_8007E4A4(void);
 extern u32 func_8007E4F4(void);
-extern s32 func_80074888(s32, s32);
-extern void *func_8007E03C(s32);
+extern s32 getWonderImageLoadSize(s32, s32);
+extern void *allocateAssetBuffer(s32);
 extern void func_8007E328(void *);
 extern void loadWonderImage(s32 *, void *, s32);
 extern void *func_80089030(s32 *, void *, s32, s32);
@@ -72,7 +72,7 @@ void loadSfxBank(s32 *bankHeader) {
         func_80083560(D_800DF470, D_800DF488);
         return;
     }
-    *(s32 *)((u8 *)bankHeader + 8) = (s32)func_8007E03C(*(s32 *)((u8 *)bankHeader + 0x10));
+    *(s32 *)((u8 *)bankHeader + 8) = (s32)allocateAssetBuffer(*(s32 *)((u8 *)bankHeader + 0x10));
     audioDebugPrint(D_800DF490, (s32)bankHeader, *(s32 *)((u8 *)bankHeader + 8));
     D_80126788 = *(s32 *)((u8 *)bankHeader + 8);
     audioDebugPrint(D_800DF4AC, D_800DF4E8, *(s32 *)((u8 *)bankHeader + 0x10), *(s32 *)((u8 *)bankHeader + 0x10), *(s32 *)((u8 *)bankHeader + 8), func_8007E4A4());
@@ -81,8 +81,8 @@ void loadSfxBank(s32 *bankHeader) {
     
     for (sampleIndex = 0; sampleIndex < (s32)*(u16 *)((u8 *)bankHeader + 4); sampleIndex += 1) {
 
-            sampleData = func_8007E03C(func_80074888((s32)&D_5B9AB0, firstSampleId));
-            audioDebugPrint(D_800DF4F8, D_800DF534, func_80074888((s32)&D_5B9AB0, firstSampleId), func_80074888((s32)&D_5B9AB0, firstSampleId), sampleData, func_8007E4A4());
+            sampleData = allocateAssetBuffer(getWonderImageLoadSize((s32)&D_5B9AB0, firstSampleId));
+            audioDebugPrint(D_800DF4F8, D_800DF534, getWonderImageLoadSize((s32)&D_5B9AB0, firstSampleId), getWonderImageLoadSize((s32)&D_5B9AB0, firstSampleId), sampleData, func_8007E4A4());
             loadWonderImage(&D_5B9AB0, (void *)sampleData, firstSampleId);
             firstSampleId += 1;
             D_80126788 = (s32)func_80089030(&D_801235B0, (void *)sampleData, D_80126788, 3);

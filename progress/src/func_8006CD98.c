@@ -23,13 +23,13 @@ s32 func_80072140(u8);                              /* extern */
 s32 getGameUpdateDelta();                                /* extern */
 extern s8 D_800CFD48;
 extern s8 D_800CFEE8;
-extern s32 D_801109F4;
+extern s32 gFrameDelta;
 extern M2C_UNK D_80110A00;
 extern u8 D_80110A01;
 extern u8 D_80110A04;
 
 void func_8006CD98(void) {
-    D_801109F4 = getGameUpdateDelta();
+    gFrameDelta = getGameUpdateDelta();
     updateGameplayPlayers(&D_80110A00);
     func_80051F30(&D_80110A00);
     switch (D_80110A01) {

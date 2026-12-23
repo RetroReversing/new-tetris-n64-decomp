@@ -1,6 +1,6 @@
 s32 beginDisplayListBatch(s32 *);
 s32 finishDisplayListBatch(s32 *);
-s32 func_800731EC(s32);
+s32 drawStatusIcons(s32);
 s32 func_800733F0(void *);
 extern s32 gDisplayListHead;
 void func_800735D8(void *arg0)
@@ -19,7 +19,7 @@ register s32 var_s0;
     {
       loop_0:
       {
-        func_800731EC((*((s32 *) (((s8 *) arg0) + 0))) + (var_s0 * 0xC));
+        drawStatusIcons((*((s32 *) (((s8 *) arg0) + 0))) + (var_s0 * 0xC));
         var_s0 += 1;
       }
 

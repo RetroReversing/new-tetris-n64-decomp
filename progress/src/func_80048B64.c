@@ -41,7 +41,7 @@ extern char D_800E20C8[];
 extern s32 D_800E20D0;
 extern char audioManagerThreadStack[];
 extern s32 D_8010BE1C;
-extern char D_8011EF30[];
+extern char wonderPauseMenuTextBuffer[];
 extern void *D_8011F210;
 extern s32 D_801295E0;
 extern s32 D_801295E4;
@@ -137,13 +137,13 @@ void func_80048B64(void) {
     sp2C = 0;
     if (D_800CFE5C != 0) {
         for (sp30 = 0; sp30 < 4; sp30++) {
-            D_8011F210 = (sp30 * 0xB8) + D_8011EF30;
+            D_8011F210 = (sp30 * 0xB8) + wonderPauseMenuTextBuffer;
             updateControllerInputState();
         }
         D_800CFE24 = 0;
     } else {
         for (sp30 = 0; sp30 < D_800CFED4; sp30++) {
-            D_8011F210 = (sp30 * 0xB8) + D_8011EF30;
+            D_8011F210 = (sp30 * 0xB8) + wonderPauseMenuTextBuffer;
             updateControllerInputState();
         }
     }

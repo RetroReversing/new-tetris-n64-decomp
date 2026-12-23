@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK loadWonderImage(M2C_UNK *, s32, s32);         /* extern */
-s32 func_80074888(M2C_UNK *, s32);                  /* extern */
-s32 func_8007E03C(s32);                             /* extern */
+s32 getWonderImageLoadSize(M2C_UNK *, s32);                  /* extern */
+s32 allocateAssetBuffer(s32);                             /* extern */
 M2C_UNK func_8009F2DC(void *);                      /* extern */
 extern M2C_UNK D_273A00;
 
@@ -26,7 +26,7 @@ void func_8008F280(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (arg1 == -1) {
         M2C_FIELD(arg0, s32 *, 0x10C) = arg4;
     } else {
-        M2C_FIELD(arg0, s32 *, 0x10C) = func_8007E03C(func_80074888(&D_273A00, arg1));
+        M2C_FIELD(arg0, s32 *, 0x10C) = allocateAssetBuffer(getWonderImageLoadSize(&D_273A00, arg1));
         loadWonderImage(&D_273A00, M2C_FIELD(arg0, s32 *, 0x10C), arg1);
     }
     M2C_FIELD(arg0, s32 *, 0x118) = arg2;

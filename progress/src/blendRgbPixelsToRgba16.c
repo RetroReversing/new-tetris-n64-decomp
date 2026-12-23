@@ -12,7 +12,7 @@ typedef struct {
     u16 f6;
 } S1;
 
-void *func_8007E03C(s32);
+void *allocateAssetBuffer(s32);
 
 /**
  * Blends each source RGB pixel with its mask pixel and stores the result as RGBA16. The output
@@ -33,7 +33,7 @@ s32 blendRgbPixelsToRgba16(S0 *texture, S1 *sourceRgb, S1 *maskRgb) {
     texture->f4 = sourceRgb->f6;
     texture->f6 = maskRgb->f6;
     pixelCount = texture->f4 * texture->f6 * texture->f9;
-    texture->f0 = (s32)func_8007E03C(pixelCount);
+    texture->f0 = (s32)allocateAssetBuffer(pixelCount);
     outputPixel = (u8 *)texture->f0;
     maskPixel = maskRgb->f0;
     for (row = 0; row < maskRgb->f6; row++) {

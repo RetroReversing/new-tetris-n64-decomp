@@ -20,16 +20,16 @@ void func_80075760(void *, u8); /* matched callee */
 void func_80075830(s32); /* matched callee */
 M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK loadWonderImage(M2C_UNK *, s32, M2C_UNK);     /* extern */
-s32 func_80074888(M2C_UNK *, M2C_UNK);              /* extern */
+s32 getWonderImageLoadSize(M2C_UNK *, M2C_UNK);              /* extern */
 M2C_UNK func_80075700(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_800757BC(void *, s32, M2C_UNK, M2C_UNK); /* extern */
-s32 func_8007E03C(s32);                             /* extern */
+s32 allocateAssetBuffer(s32);                             /* extern */
 extern M2C_UNK D_273A00;
 
 void func_80075EB0(u8 *arg0) {
     func_80075700(arg0 + 0x14, 8, 8, 1);
     waitForAssetTransfers();
-    M2C_FIELD(arg0, s32 *, 0x64) = func_8007E03C(func_80074888(&D_273A00, 6));
+    M2C_FIELD(arg0, s32 *, 0x64) = allocateAssetBuffer(getWonderImageLoadSize(&D_273A00, 6));
     loadWonderImage(&D_273A00, M2C_FIELD(arg0, s32 *, 0x64), 6);
     func_80075830((s32) arg0);
     func_80075760(arg0, 2U);

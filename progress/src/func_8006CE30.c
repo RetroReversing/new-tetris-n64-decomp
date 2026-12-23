@@ -23,13 +23,13 @@ M2C_UNK func_80051F30(M2C_UNK *);                   /* extern */
 M2C_UNK deinitializeGame();                            /* extern */
 extern s8 D_800CFEE8;
 extern s32 D_800D0550;
-extern s32 D_801109F4;
+extern s32 gFrameDelta;
 extern M2C_UNK D_80110A00;
 extern u8 D_80110A01;
 
 void func_8006CE30(void) {
     D_800D0550 += 1;
-    D_801109F4 = getGameUpdateDelta();
+    gFrameDelta = getGameUpdateDelta();
     updateGameplayPlayers(&D_80110A00);
     func_80051F30(&D_80110A00);
     if (D_80110A01 == 2) {

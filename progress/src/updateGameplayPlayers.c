@@ -27,7 +27,7 @@ void func_80051BA8(s32 *);
 M2C_UNK func_80060770(void *, f32);
 M2C_UNK func_800763EC(u32);
 extern u8 D_800CFEE8;
-extern u32 D_801109F4;
+extern u32 gFrameDelta;
 
 /**
  * Updates the active players for one game frame, including input handling, timers, and per-player
@@ -42,7 +42,7 @@ void updateGameplayPlayers(s32 *gameState) {
     }
     M2C_FIELD(gameState, u8 *, 1) = 0U;
     if (M2C_FIELD(gameState, u8 *, 0xE508) != 0) {
-        func_80060770((u8 *)gameState + 0xE4FC, (f32) D_801109F4);
+        func_80060770((u8 *)gameState + 0xE4FC, (f32) gFrameDelta);
         func_80050B54((u8 *)gameState, (u32) M2C_FIELD(gameState, f32 *, 0xE4FC));
         if (M2C_FIELD(gameState, f32 *, 0xE500) == 0.0f) {
             M2C_FIELD(gameState, u8 *, 0xE508) = 0U;
@@ -50,9 +50,9 @@ void updateGameplayPlayers(s32 *gameState) {
     }
     if (M2C_FIELD(gameState, u8 *, 3) == 0) {
         if (func_80051104((s32)gameState) != 0) {
-            M2C_FIELD(gameState, s32 *, 0xE4E8) = (s32) (M2C_FIELD(gameState, s32 *, 0xE4E8) + D_801109F4);
+            M2C_FIELD(gameState, s32 *, 0xE4E8) = (s32) (M2C_FIELD(gameState, s32 *, 0xE4E8) + gFrameDelta);
         }
-        func_800763EC(D_801109F4);
+        func_800763EC(gFrameDelta);
         func_800518F0(gameState);
         if (M2C_FIELD(gameState, u8 *, 0) == 0) {
             processGameplayControllerInput();

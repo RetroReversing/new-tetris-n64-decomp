@@ -4,13 +4,13 @@ s32 initializePieceVisuals(s32);
 s32 func_80068904();
 s32 func_80068B18();
 s32 func_80083560();
-extern s32 D_801109F4;
+extern s32 gFrameDelta;
 extern void *gMultisquareTrailVertices;
 void func_80053AB0(void *arg0)
 {
   register s32 var_s0;
   register s32 var_s1;
-  var_s0 = D_801109F4;
+  var_s0 = gFrameDelta;
   if (0 < var_s0)
   {
     do

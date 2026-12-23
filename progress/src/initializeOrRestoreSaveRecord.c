@@ -15,7 +15,7 @@ extern void bzero(void *, s32);
 extern void func_80045E50(void);
 extern u32 func_8007BCC4(void *, u32);
 extern void initializePlayerNameEntries(void *);
-extern void *func_8007E03C(s32);
+extern void *allocateAssetBuffer(s32);
 extern void func_800875EC(u16, void *);
 extern void func_80087618(u16);
 extern void func_800AC1A8(void *, u32, u32);
@@ -39,7 +39,7 @@ void initializeOrRestoreSaveRecord(u8 mode) {
     SaveRecord *save;
 
     if (mode == 0) {
-        D_8011FCF0 = func_8007E03C(0x1900);
+        D_8011FCF0 = allocateAssetBuffer(0x1900);
         save = D_8011FCF0;
         func_800AC1A8(save, 0x08000000, 0x1900);
     }

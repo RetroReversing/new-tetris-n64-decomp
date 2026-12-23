@@ -1,4 +1,4 @@
-s32 func_8007183C(s32);
+s32 updatePulsingOverlayAlpha(s32);
 void processStateTransitions(void *);
 
 void func_800720C0(u8 *arg0) {
@@ -9,7 +9,7 @@ void func_800720C0(u8 *arg0) {
     var_s0 = *(s32 *)(arg0 + 0x80);
     if (var_s1 < *(u8 *)(arg0 + 0x7C)) {
         do {
-            func_8007183C(var_s0);
+            updatePulsingOverlayAlpha(var_s0);
             var_s1++;
             var_s0 += 0x34;
         } while (var_s1 < *(u8 *)(arg0 + 0x7C));

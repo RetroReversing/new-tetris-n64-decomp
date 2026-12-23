@@ -96,7 +96,7 @@ void initializeGameThreads(void *arg0) {
 }
 
 void func_80048B64(void);
-void func_8004A3A4(void);
+void initializeGameSubsystems(void);
 void applyPendingVideoMode(void);
 void initializeOrRestoreSaveRecord(s32 arg0);
 void func_8008780C(void *arg0);
@@ -122,7 +122,7 @@ void func_8004A0A0(void *arg0) {
 
     sp2C = NULL;
     func_800AC06C(0x14, 5);
-    func_8004A3A4();
+    initializeGameSubsystems();
     func_800AC0F8();
     initializeOrRestoreSaveRecord(0);
     for (sp28 = 0; sp28 < (u32)&D_800C5590 - (u32)func_8003ADD0; sp28++) {

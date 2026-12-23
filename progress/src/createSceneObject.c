@@ -19,7 +19,7 @@ typedef struct {
     s32 f118;
     s32 f11c;
 } SObj;
-void *func_8007E03C(s32);
+void *allocateAssetBuffer(s32);
 void *func_800B303C(void);
 extern f32 defaultSceneObjectAlpha;
 
@@ -35,7 +35,7 @@ void *createSceneObject(s32 partCount, void *imageArg) {
     SObj *sceneObject;
     s32 imageHeight;
 
-    sceneObject = func_8007E03C(((partCount * sizeof(SPart) + sizeof(SObj) + 0xF) & ~0xF) + (partCount << 7));
+    sceneObject = allocateAssetBuffer(((partCount * sizeof(SPart) + sizeof(SObj) + 0xF) & ~0xF) + (partCount << 7));
     if (sceneObject == NULL) {
         return NULL;
     }

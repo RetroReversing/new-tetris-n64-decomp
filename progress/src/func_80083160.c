@@ -30,7 +30,7 @@ extern s32 D_800D3318;
 extern s32 D_800D331C;
 extern s32 D_800D3320;
 extern s32 D_800D3324;
-extern M2C_UNK D_8011EF30;
+extern M2C_UNK wonderPauseMenuTextBuffer;
 
 void func_80083160(void) {
     if (D_800D3318 == 0) {
@@ -43,7 +43,7 @@ void func_80083160(void) {
             D_800D3320 = 0;
             return;
         }
-        if (((M2C_FIELD(&D_8011EF30, s32 *, 0x24) & 0x8000) || ((s32) M2C_FIELD(D_800D32E0, u16 *, 6) >= D_800D3310)) && (D_800D3320 >= 0x3D)) {
+        if (((M2C_FIELD(&wonderPauseMenuTextBuffer, s32 *, 0x24) & 0x8000) || ((s32) M2C_FIELD(D_800D32E0, u16 *, 6) >= D_800D3310)) && (D_800D3320 >= 0x3D)) {
             func_8007E9F8(20.0f);
             D_800D331C = 1;
             D_800D3318 = 1;

@@ -1,6 +1,6 @@
 void waitForAssetTransfers(void);
 void loadWonderImagePaletteMap(void *, s32);
-void *func_8007E03C(s32);
+void *allocateAssetBuffer(s32);
 void func_80083560(u8 *, void *);
 extern void *gHallOfFameMenuState;
 extern u8 D_800E1F6E;
@@ -9,7 +9,7 @@ void func_80045BDC(s8 arg0)
 {
   register u8 *temp_s0;
   waitForAssetTransfers();
-  gHallOfFameMenuState = func_8007E03C(0xFC);
+  gHallOfFameMenuState = allocateAssetBuffer(0xFC);
   temp_s0 = gHallOfFameMenuState;
   if (temp_s0 == NULL)
   {

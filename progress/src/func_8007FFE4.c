@@ -3,7 +3,7 @@ typedef struct { s32 m0; R78 m4[2]; } S0;
 void initializeVideoBuffers(void *arg0);
 void loadWonderImagePaletteMap(void *arg0, s32 arg1);
 s32 func_80080B08(u8 *arg0);
-s32 func_8007E03C(s32 arg0);
+s32 allocateAssetBuffer(s32 arg0);
 void func_8007FEF4(s32 arg0, u8 *arg1, u8 *arg2);
 u8 *func_80080A70(u8 *arg0, u8 arg1);
 void audioDebugPrint();
@@ -23,7 +23,7 @@ void func_8007FFE4(u8 *arg0, u8 *arg1)
   loadWonderImagePaletteMap(arg0 + 4, 9);
   loadWonderImagePaletteMap(arg0 + 0x7C, 8);
   *(s32 *)(arg0 + 0xF4) = func_80080B08(arg1);
-  *(s32 *)(arg0 + 0xF8) = func_8007E03C(*(s32 *)(arg0 + 0xF4) * 0x1C);
+  *(s32 *)(arg0 + 0xF8) = allocateAssetBuffer(*(s32 *)(arg0 + 0xF4) * 0x1C);
   audioDebugPrint(D_800DE910, *(s32 *)(arg0 + 0xF4));
   audioDebugPrint(D_800DE934, *(s32 *)(arg0 + 0xF8));
   var_s1 = *(s32 *)(arg0 + 0xF8);

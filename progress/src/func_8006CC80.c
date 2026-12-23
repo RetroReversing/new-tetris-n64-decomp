@@ -12,14 +12,14 @@ extern s8 D_800CFD48;
 extern u8 D_800CFEE8;
 extern u8 *D_800D05C0;
 extern s8 D_801109F0;
-extern s32 D_801109F4;
+extern s32 gFrameDelta;
 extern s32 D_80110A00;
 
 void func_8006CC80(void) {
     register s32 temp_s0;
 
     temp_s0 = func_800721D8();
-    D_801109F4 = getGameUpdateDelta();
+    gFrameDelta = getGameUpdateDelta();
     updateGameplayPlayers(&D_80110A00);
     func_80051F30(&D_80110A00);
     func_80072248();

@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 
 M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK loadWonderImage(M2C_UNK *, s32, M2C_UNK);     /* extern */
-s32 func_80074888(M2C_UNK *, M2C_UNK);              /* extern */
-s32 func_8007E03C(s32);                             /* extern */
+s32 getWonderImageLoadSize(M2C_UNK *, M2C_UNK);              /* extern */
+s32 allocateAssetBuffer(s32);                             /* extern */
 extern M2C_UNK D_273A00;
-extern s32 D_8011FC90;
+extern s32 gStatusIconImage;
 
 void func_80073B48(void) {
     waitForAssetTransfers();
-    D_8011FC90 = func_8007E03C(func_80074888(&D_273A00, 0x50));
-    loadWonderImage(&D_273A00, D_8011FC90, 0x50);
+    gStatusIconImage = allocateAssetBuffer(getWonderImageLoadSize(&D_273A00, 0x50));
+    loadWonderImage(&D_273A00, gStatusIconImage, 0x50);
 }

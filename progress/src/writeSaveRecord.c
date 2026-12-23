@@ -3,7 +3,7 @@
 extern void func_8007B8A8(void *, s32, s32);
 extern void func_8007BA38(void *);
 extern s32 func_8007BD48(u8 *, u32);
-extern void *func_8007E03C(s32);
+extern void *allocateAssetBuffer(s32);
 extern void func_8007E328(void *);
 extern void audioDebugPrint(char *, s32);
 extern char D_800DDE08[];
@@ -17,7 +17,7 @@ void writeSaveRecord(u8 *record, s32 recordIndex, s32 recordSize) {
     void *saveBuffer;
     register s32 encodedCharacter;
 
-    saveBuffer = func_8007E03C(0x18);
+    saveBuffer = allocateAssetBuffer(0x18);
     F(saveBuffer, s32, 0) = 0;
     F(saveBuffer, s32, 4) = 8;
     F(saveBuffer, s32, 8) = recordSize;

@@ -8,7 +8,7 @@ s32 func_80053C70(void *, s32);
 void updateGameplayPlayerInput(void);
 s32 func_8006CF08(char *, char *);
 extern u8 D_800CFEE8;
-extern s32 D_801109F4;
+extern s32 gFrameDelta;
 extern void *D_8011F220;
 
 /** Runs scheduled gameplay updates for the current frame and returns the resulting gameplay status. */
@@ -23,19 +23,19 @@ u8 updateGameplayFrame(u8 *gameState) {
     if (gameState[2] != 0 && D_800CFEE8 != 0xC) {
         updateGameplayPlayerInput();
     }
-    func_80053C70(gameState + 8, D_801109F4);
+    func_80053C70(gameState + 8, gFrameDelta);
     func_8006CF08("Tetris_Update", "FrameAct_ScheduleEvents");
     if (((u8 *)D_8011F220)[1] == 1) {
         gameState[0] = 0;
     }
     if (gameState[2] != 0 && gameState[3] == 0) {
-        func_80066160((s32)(gameState + 0x51F0), D_801109F4);
+        func_80066160((s32)(gameState + 0x51F0), gFrameDelta);
         func_8006CF08("Tetris_Update", "PieceHold_Update");
-        func_8006D1B0((s32)(gameState + 0x830), D_801109F4);
+        func_8006D1B0((s32)(gameState + 0x830), gFrameDelta);
         func_8006CF08("Tetris_Update", "Board_Update");
-        func_800529BC(gameState + 0x6808, D_801109F4);
+        func_800529BC(gameState + 0x6808, gFrameDelta);
         func_8006CF08("Tetris_Update", "GameStats_Update");
-        remainingFrames = D_801109F4;
+        remainingFrames = gFrameDelta;
         if (remainingFrames > 0) {
             do {
                 func_8006EFEC();
@@ -45,7 +45,7 @@ u8 updateGameplayFrame(u8 *gameState) {
                 remainingFrames -= 1;
             } while (remainingFrames > 0);
         }
-        func_8006ADEC(gameState + 0x44C, D_801109F4);
+        func_8006ADEC(gameState + 0x44C, gFrameDelta);
         func_8006CF08("Tetris_Update", "Multisquares_UpdateGlows");
     }
     if (gameState[3] != 0) {

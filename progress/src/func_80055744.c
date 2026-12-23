@@ -50,7 +50,7 @@ u8 func_80078300(void *); /* matched callee */
 void * func_8007AA5C(void *, void *); /* matched callee */
 s32 func_8007AADC(void *, u8, u8); /* matched callee */
 void func_8007B420(void *); /* matched callee */
-void * func_8007E03C(s32); /* matched callee */
+void * allocateAssetBuffer(s32); /* matched callee */
 void func_8007E328(void *); /* matched callee */
 M2C_UNK bzero(void *, M2C_UNK);                     /* extern */
 M2C_UNK deinitializeGame();                            /* extern */
@@ -105,7 +105,7 @@ extern u8 D_8010DE40;
 extern s8 D_801109F0;
 extern u8 D_80110A00;
 extern s8 D_8011EEF8;
-extern M2C_UNK D_8011EF30;
+extern M2C_UNK wonderPauseMenuTextBuffer;
 typedef struct { s32 held; s32 pad[45]; } PadRow;
 extern PadRow D_8011EF54[];
 extern s32 D_8011F240;
@@ -148,7 +148,7 @@ void func_80055744(void) {
         D_800D0154 = 0;
         return;
     }
-    if (D_800D0150 < 0x78 && (M2C_FIELD(&D_8011EF30, s32 *, 0x24) & 0x8000)) {
+    if (D_800D0150 < 0x78 && (M2C_FIELD(&wonderPauseMenuTextBuffer, s32 *, 0x24) & 0x8000)) {
         if (D_800D0150 < 0x1E) {
             D_800D0150 = 0x1E;
         } else if (D_800D0150 < 0x3C) {
@@ -162,7 +162,7 @@ void func_80055744(void) {
     if (D_8011F254 == 0) {
         D_800D014C++;
     }
-    if (D_800D014C >= 0xBB8 || ((M2C_FIELD(&D_8011EF30, s32 *, 0x24) & 0x8000) && D_800D0150 > 0x78)) {
+    if (D_800D014C >= 0xBB8 || ((M2C_FIELD(&wonderPauseMenuTextBuffer, s32 *, 0x24) & 0x8000) && D_800D0150 > 0x78)) {
         D_800D014C = 0xBB8;
         if (D_800D0158-- == 0) {
             D_800D0158 = 2;
@@ -225,7 +225,7 @@ void func_80055744(void) {
                 note.company = 0x3031;
                 sprintf(note.name, &D_800DD0A0, 0x27, 0x1E, 0x30, 0x2D, 0x1E, 0x2D, 0x2B, 0x22, 0x2C);
                 note.ext[0] = c;
-                mem = func_8007E03C(0x80);
+                mem = allocateAssetBuffer(0x80);
                 full = 0;
                 for (j = 0, k = 0; j < 16; j++) {
                     note.ext[0] = c + j;

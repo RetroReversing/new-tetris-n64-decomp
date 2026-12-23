@@ -1,72 +1,76 @@
 s32 func_80081000();
 s32 calculateAdler32();
 s32 initializeStartupCheckOne();
-s32 func_80081530();
+s32 initializeStartupCheckTwo();
 s32 checkStackAlignmentAndMemory();
-s32 func_80081C74();
-s32 func_80081CC8();
-extern u32 D_800D32D0;
-extern char D_80120230[];
+s32 checkStartupGlobalState();
+s32 checkStartupTestValues();
+extern u32 startupTestWordCount;
+extern char startupTestValues[];
 
+/**
+ * Runs startup self-tests for initialization helpers, a checksum, global state, a test-value buffer,
+ * and stack and memory behavior. Returns 0 when all checks pass and -1 otherwise.
+ */
 s32 runStartupSelfTests(void) {
-    s32 sp44;
-    s32 sp40;
-    s32 sp3C;
+    s32 checksPassed;
+    s32 index;
+    s32 expectedChecksum;
     u8 sp[16];
-    register u32 var_s0;
-    register s32 var_s1;
+    register u32 helperResult;
+    register s32 checkResult;
 
-    sp44 = 1;
-    var_s1 = initializeStartupCheckOne();
-    sp44 &= var_s1;
-    var_s1 = func_80081530();
-    sp44 &= var_s1;
-    if (sp44 != 1) {
+    checksPassed = 1;
+    checkResult = initializeStartupCheckOne();
+    checksPassed &= checkResult;
+    checkResult = initializeStartupCheckTwo();
+    checksPassed &= checkResult;
+    if (checksPassed != 1) {
         return -1;
     }
-    sp40 = 0;
+    index = 0;
     do {
-        sp[sp40] = (u8) sp40;
-    } while (++sp40 < 16);
-    sp44 &= 1;
-    if (sp44 == 1) {
-        sp3C = calculateAdler32(0, 0, 0);
-        var_s1 = func_80081000();
-        sp3C = calculateAdler32(sp3C, var_s1, 0xC8);
-        if (sp3C == 0xFC1C43C4) {
-            var_s1 = 1;
+        sp[index] = (u8) index;
+    } while (++index < 16);
+    checksPassed &= 1;
+    if (checksPassed == 1) {
+        expectedChecksum = calculateAdler32(0, 0, 0);
+        checkResult = func_80081000();
+        expectedChecksum = calculateAdler32(expectedChecksum, checkResult, 0xC8);
+        if (expectedChecksum == 0xFC1C43C4) {
+            checkResult = 1;
         } else {
-            var_s1 = 0;
+            checkResult = 0;
         }
-        sp44 &= var_s1;
+        checksPassed &= checkResult;
     }
-    if (sp44 == 1) {
-        if (func_80081C74() == 0) {
-            var_s1 = 1;
+    if (checksPassed == 1) {
+        if (checkStartupGlobalState() == 0) {
+            checkResult = 1;
         } else {
-            var_s1 = 0;
+            checkResult = 0;
         }
-        sp44 &= var_s1;
+        checksPassed &= checkResult;
     }
-    if (sp44 == 1) {
-        for (var_s0 = 0; var_s0 < D_800D32D0; var_s0++) {
-            ((s32 *) D_80120230)[var_s0] = var_s0 - 3;
+    if (checksPassed == 1) {
+        for (helperResult = 0; helperResult < startupTestWordCount; helperResult++) {
+            ((s32 *) startupTestValues)[helperResult] = helperResult - 3;
         }
-        if (func_80081CC8(D_80120230) == 0) {
-            var_s1 = 1;
+        if (checkStartupTestValues(startupTestValues) == 0) {
+            checkResult = 1;
         } else {
-            var_s1 = 0;
+            checkResult = 0;
         }
-        sp44 &= var_s1;
+        checksPassed &= checkResult;
     }
-    if (sp44 == 1) {
-        var_s1 = checkStackAlignmentAndMemory();
-        sp44 &= var_s1;
+    if (checksPassed == 1) {
+        checkResult = checkStackAlignmentAndMemory();
+        checksPassed &= checkResult;
     }
-    if (sp44 == 1) {
-        var_s1 = 0;
+    if (checksPassed == 1) {
+        checkResult = 0;
     } else {
-        var_s1 = -1;
+        checkResult = -1;
     }
-    return var_s1;
+    return checkResult;
 }

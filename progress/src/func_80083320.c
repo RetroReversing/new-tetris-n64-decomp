@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 waitForAssetTransfers();
-void *func_8007E03C();
+void *allocateAssetBuffer();
 s32 func_8007FFE4();
 s32 func_8008F280();
 s32 func_8008F360();
@@ -35,7 +35,7 @@ extern s32 D_801291E4;
 
 void func_80083320(void) {
     waitForAssetTransfers();
-    D_80120240 = func_8007E03C(0x3A988);
+    D_80120240 = allocateAssetBuffer(0x3A988);
     M2C_FIELD(D_80120240, s8 *, 0) = 1;
     M2C_FIELD(D_80120240, u8 *, 1) = 0x90;
     M2C_FIELD(D_80120240, s8 *, 2) = 1;

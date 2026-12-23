@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK waitForAssetTransfers();                            /* extern */
-s32 func_8007E03C(s32);                             /* extern */
+s32 allocateAssetBuffer(s32);                             /* extern */
 M2C_UNK func_8007E328(s32);                         /* extern */
 extern s32 D_800CFD40;
 extern u16 gEndScrollerPlayerIndex;
@@ -32,8 +32,8 @@ void func_8004831C(s32 arg0) {
     func_8007E328(M2C_FIELD(&D_800E20B8, s32 *, 0));
     func_8007E328(M2C_FIELD(&D_800E20B8, s32 *, 4));
     if (D_800E20C4 != 0) {
-        M2C_FIELD(&D_800E20B8, s32 *, 0) = func_8007E03C(D_800E20C4);
-        M2C_FIELD(&D_800E20B8, s32 *, 4) = func_8007E03C(D_800E20C4);
+        M2C_FIELD(&D_800E20B8, s32 *, 0) = allocateAssetBuffer(D_800E20C4);
+        M2C_FIELD(&D_800E20B8, s32 *, 4) = allocateAssetBuffer(D_800E20C4);
         gDisplayListHead = *(&D_800E20B8 + gEndScrollerPlayerIndex);
     }
 }

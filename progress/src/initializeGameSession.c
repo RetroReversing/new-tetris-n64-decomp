@@ -33,7 +33,7 @@ M2C_UNK func_80075EB0(void *);
 M2C_UNK func_8007635C();
 M2C_UNK loadWonderImagePaletteMap(void *, M2C_UNK);
 M2C_UNK func_8007C5CC(void *);
-s32 func_8007E03C(M2C_UNK);
+s32 allocateAssetBuffer(M2C_UNK);
 M2C_UNK audioDebugPrint();
 u64 osGetTime();
 M2C_UNK osWritebackDCacheAll();
@@ -123,7 +123,7 @@ void initializeGameSession(u8 playerCount, s32 handicapValues) {
     params.sp5C = M2C_FIELD(gameState, u8 *, 0xE4F8);
     params.sp5E = M2C_FIELD(gameState, u8 *, 0xE4EC);
     for (setupPlayerIndex = 0; setupPlayerIndex < (s32) playerCount; setupPlayerIndex++) {
-        (((struct __rows_base_4 *)gameState)->e[setupPlayerIndex].m0) = func_8007E03C(0x6848);
+        (((struct __rows_base_4 *)gameState)->e[setupPlayerIndex].m0) = allocateAssetBuffer(0x6848);
         selectPlayerGameState(setupPlayerIndex);
         func_8005061C(setupPlayerIndex);
         commandBuffer = (s32) (D_8011F210 + 0x28);

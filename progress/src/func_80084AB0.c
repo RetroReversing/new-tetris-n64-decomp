@@ -1,8 +1,8 @@
 void func_8008777C();
 void audioDebugPrint();
 void loadWonderImage();
-s32 func_80074888(s32, s32);
-void *func_8007E03C(s32);
+s32 getWonderImageLoadSize(s32, s32);
+void *allocateAssetBuffer(s32);
 void func_8007E328(void *);
 s32 func_8007E4A4(void);
 void func_80085F8C();
@@ -18,8 +18,8 @@ void func_80084AB0(s32 arg0, void *arg1) {
 
     D_80128DC0 = 0;
     audioDebugPrint((s32)D_800DF204, arg0, D_80128DDC);
-    sp3C = (s32)func_8007E03C(func_80074888((s32)D_5B9AB0, arg0));
-    audioDebugPrint((s32)D_800DF228, (s32)D_800DF264, func_80074888((s32)D_5B9AB0, arg0), func_80074888((s32)D_5B9AB0, arg0), sp3C, func_8007E4A4());
+    sp3C = (s32)allocateAssetBuffer(getWonderImageLoadSize((s32)D_5B9AB0, arg0));
+    audioDebugPrint((s32)D_800DF228, (s32)D_800DF264, getWonderImageLoadSize((s32)D_5B9AB0, arg0), getWonderImageLoadSize((s32)D_5B9AB0, arg0), sp3C, func_8007E4A4());
     loadWonderImage((s32)D_5B9AB0, sp3C, arg0);
     func_80085F8C((s32)gWonderBackdropState, sp3C);
     audioDebugPrint((s32)D_800DF274, (s32)D_800DF2A4, sp3C, func_8007E4A4());

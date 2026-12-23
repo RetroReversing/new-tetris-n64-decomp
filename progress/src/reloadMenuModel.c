@@ -3,7 +3,7 @@
 
 extern void waitForAssetTransfers(void);
 extern void loadWonderImagePaletteMap(void *, s32);
-extern void *func_8007E03C(s32);
+extern void *allocateAssetBuffer(s32);
 extern void func_8008F280(void *, s32, s32, s32, s32);
 extern void func_8008F360(void *, s32, s32);
 extern void freeModelResources(void *);
@@ -51,7 +51,7 @@ loop_3:
         freeModelResources(&D_801290D0);
         func_8009098C(&D_801290D0);
         func_8008F360(&D_801290D0, D_800D3CF8, D_800D3CFC);
-        D_801291DC = (s32)func_8007E03C(0x3A988);
+        D_801291DC = (s32)allocateAssetBuffer(0x3A988);
         func_800A8FC8(D_801291DC, 0x1D4C4, 0);
         func_8008F280(&D_801290D0, -1, 0x190, 0x12C, D_801291DC);
         loadWonderImagePaletteMap(&D_80128EB0, 7);

@@ -2,7 +2,7 @@ void func_8003DFA0(void);
 void func_8003E1E0(s8 *);
 void func_8003F760(s8 *, u8, s8, u8, u8);
 void func_80041DD0(void);
-void *func_8007E03C(s32);
+void *allocateAssetBuffer(s32);
 void func_80083560(u8 *, u8 *);
 s32 func_800A35EC(s32, s32);
 
@@ -28,7 +28,7 @@ void initializeAiPlayer(u8 playerMask, u8 gameMode, u8 aiRank) {
     u8 selectedPlayerFlags[4];
     register s32 initialPlayerIndex;
 
-    D_800C5E04 = func_8007E03C(0x47);
+    D_800C5E04 = allocateAssetBuffer(0x47);
     if (D_800C5E04 != NULL) {
         for (playerIndex = 0; playerIndex < 4; playerIndex = (playerIndex + 1) & 0xFF) {
             if (playerMask & (1 << playerIndex)) {

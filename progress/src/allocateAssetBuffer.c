@@ -5,7 +5,7 @@ extern void *D_800D3190;
 extern u32 D_800D3198;
 extern char D_800DE040[];
 
-void *func_8007E03C(s32 arg0) {
+void *allocateAssetBuffer(s32 arg0) {
     u32 sp24;
     u32 sp20;
     u8 *sp1C;

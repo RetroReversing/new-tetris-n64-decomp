@@ -14,8 +14,8 @@ typedef struct {
 
 extern void waitForAssetTransfers(void);
 extern void loadWonderImage(void *, s32, s32);
-extern s32 func_80074888(void *, s32);
-extern s32 func_8007E03C(s32);
+extern s32 getWonderImageLoadSize(void *, s32);
+extern s32 allocateAssetBuffer(s32);
 extern s32 D_5206B0;
 
 /**
@@ -26,15 +26,15 @@ void loadWonderSceneImages(S_D_800D1030 *scene) {
     s32 imageIndex;
 
     waitForAssetTransfers();
-    scene->unk_80 = (s32 *)func_8007E03C(scene->unk_78 * 4);
-    scene->unk_84 = (s32 *)func_8007E03C(scene->unk_78 * 4);
+    scene->unk_80 = (s32 *)allocateAssetBuffer(scene->unk_78 * 4);
+    scene->unk_84 = (s32 *)allocateAssetBuffer(scene->unk_78 * 4);
     imageIndex = 0;
     if ((s32)scene->unk_78 > 0) {
         do {
-            scene->unk_80[imageIndex] = func_8007E03C(func_80074888(&D_5206B0, scene->unk_00[imageIndex]));
+            scene->unk_80[imageIndex] = allocateAssetBuffer(getWonderImageLoadSize(&D_5206B0, scene->unk_00[imageIndex]));
             loadWonderImage(&D_5206B0, scene->unk_80[imageIndex], scene->unk_00[imageIndex]);
             if (scene->unk_3C[imageIndex] != 0) {
-                scene->unk_84[imageIndex] = func_8007E03C(func_80074888(&D_5206B0, scene->unk_3C[imageIndex]));
+                scene->unk_84[imageIndex] = allocateAssetBuffer(getWonderImageLoadSize(&D_5206B0, scene->unk_3C[imageIndex]));
                 loadWonderImage(&D_5206B0, scene->unk_84[imageIndex], scene->unk_3C[imageIndex]);
             }
         } while (++imageIndex < (s32)scene->unk_78);

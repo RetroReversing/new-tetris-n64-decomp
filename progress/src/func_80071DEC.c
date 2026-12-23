@@ -20,13 +20,13 @@ M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK func_800535B8(M2C_UNK *);                   /* extern */
 M2C_UNK func_800773D0(void *);                      /* extern */
 M2C_UNK func_8007E328(s32);                         /* extern */
-extern M2C_UNK D_8011EF30;
+extern M2C_UNK wonderPauseMenuTextBuffer;
 
 void func_80071DEC(u8 *arg0) {
     waitForAssetTransfers();
     func_8007E328(M2C_FIELD(arg0, s32 *, 0x80));
     func_800773D0(arg0 + 4);
-    func_800535B8(&D_8011EF30);
+    func_800535B8(&wonderPauseMenuTextBuffer);
     M2C_FIELD(arg0, s8 *, 0x88) = 0;
     M2C_FIELD(arg0, s8 *, 0) = 0;
     waitForAssetTransfers();

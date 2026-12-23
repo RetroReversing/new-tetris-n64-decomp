@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s8 *func_8007E03C(s8 *);
+s8 *allocateAssetBuffer(s8 *);
 s32 func_8007E4A4();
 M2C_UNK func_8008756C(void *);
 M2C_UNK func_8008BF58(s32, s32);
@@ -32,7 +32,7 @@ void func_80085F8C(u8 *arg0, s32 arg1) {
     func_8008BF58(arg1, arg0 + 0x418);
     arg1 += 0xE;
     M2C_FIELD(arg0, s32 *, 0x440) = (s32) M2C_FIELD(arg0, u8 *, 0x41C);
-    M2C_FIELD(arg0, s8 **, 0x44C) = func_8007E03C(M2C_FIELD(arg0, s8 **, 0x420));
+    M2C_FIELD(arg0, s8 **, 0x44C) = allocateAssetBuffer(M2C_FIELD(arg0, s8 **, 0x420));
     audioDebugPrint(&D_800DF650, "allocDcmHeader", M2C_FIELD(arg0, s8 **, 0x420), M2C_FIELD(arg0, s8 **, 0x420), M2C_FIELD(arg0, s8 **, 0x44C), func_8007E4A4());
     M2C_FIELD(arg0, s8 **, 0x448) = M2C_FIELD(arg0, s8 **, 0x44C);
     sp34 = (M2C_FIELD(arg0, u8 *, 0x41D) * 0x10) + arg1;

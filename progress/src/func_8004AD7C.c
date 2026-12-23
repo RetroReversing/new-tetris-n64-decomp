@@ -16,13 +16,13 @@ s32 func_8004ABE8();
 s32 func_8004ACB0();
 s32 func_80057460();
 s32 loadWonderImage();
-s32 func_80074888();
+s32 getWonderImageLoadSize();
 s32 loadWonderImagePaletteMap();
-s32 func_80077610();
+s32 loadWonderImageRowMap();
 s32 func_80077818();
 s32 drawMenuText();
 s32 getMenuTextWidth();
-void *func_8007E03C();
+void *allocateAssetBuffer();
 s32 func_8007E328();
 s32 osWritebackDCacheAll();
 s32 sprintf();
@@ -119,16 +119,16 @@ void func_8004AD7C(void) {
                 loadWonderImagePaletteMap(&D_80110590, 9);
                 loadWonderImagePaletteMap(&D_80110608, 7);
                 loadWonderImagePaletteMap(&D_80110680, 8);
-                func_80077610(&D_801106F8, 0xA);
-                D_801109C0 = func_8007E03C(func_80074888(D_273A00, 0x9C));
+                loadWonderImageRowMap(&D_801106F8, 0xA);
+                D_801109C0 = allocateAssetBuffer(getWonderImageLoadSize(D_273A00, 0x9C));
                 loadWonderImage(D_273A00, D_801109C0, 0x9C);
                 D_800CFEA8 = 5;
             } else {
             loadWonderImagePaletteMap(&D_80110590, 9);
             loadWonderImagePaletteMap(&D_80110608, 7);
             loadWonderImagePaletteMap(&D_80110680, 8);
-            func_80077610(&D_801106F8, 0xA);
-            D_801109C0 = func_8007E03C(func_80074888(D_273A00, 0x9C));
+            loadWonderImageRowMap(&D_801106F8, 0xA);
+            D_801109C0 = allocateAssetBuffer(getWonderImageLoadSize(D_273A00, 0x9C));
             loadWonderImage(D_273A00, D_801109C0, 0x9C);
             D_80110580 = func_8003BA0C(&D_8010DE40, D_80110584) & 0xFF;
             if (((func_8003BA0C(&D_8010DE40, D_80110584) & 0xFF) >= 0x10) || (func_8003BBB0(&D_8010DE40, 0, D_80110584) < 0x100)) {

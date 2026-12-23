@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 
 void func_80060AD4(s32);
 void func_80060B04(void *, s32, u8, u8);
-s32 func_80074888(s32, s32);
-void * func_8007E03C(s32);
+s32 getWonderImageLoadSize(s32, s32);
+void * allocateAssetBuffer(s32);
 void func_8008F280(void *, s32, s32, s32, s32);
 M2C_UNK loadWonderImage(M2C_UNK *, void *, M2C_UNK);
 M2C_UNK loadWonderImagePaletteMap(M2C_UNK *, M2C_UNK);
@@ -28,14 +28,14 @@ M2C_UNK configureMenuTextEntries(M2C_UNK *);
 M2C_UNK func_800A8FC8(void *, M2C_UNK, M2C_UNK);
 extern M2C_UNK D_273A00;
 extern s16 D_800CFED4;
-extern M2C_UNK D_800D3988;
+extern M2C_UNK wonderPauseMenuSoundBank;
 extern s8 D_800D3CF0;
 extern s32 D_800D3CF8;
 extern M2C_UNK D_800D40B0;
 extern M2C_UNK D_800D40B4;
 extern M2C_UNK D_800D40B8;
 extern M2C_UNK D_800D40BC;
-extern M2C_UNK D_8011EF30;
+extern M2C_UNK wonderPauseMenuTextBuffer;
 extern M2C_UNK D_8011EF54;
 extern M2C_UNK D_80128EB0;
 extern M2C_UNK D_80128F28;
@@ -53,26 +53,26 @@ void initializeMenuScene(s32 menuMode, s32 selectedPlayerCount) {
     void *playerState;
 
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
-        playerState = (playerIndex * 0xB8) + 0x28 + (u8 *)&D_8011EF30;
+        playerState = (playerIndex * 0xB8) + 0x28 + (u8 *)&wonderPauseMenuTextBuffer;
         func_80060AD4((s32)playerState);
         func_80060B04(playerState, 0xF00, 0x20, 0xA);
         func_80060B04(playerState, 0xC000, 0x10, 0x10);
-        *(s32 *)((u8 *)&D_8011EF30 + 0x20) = (*(s32 *)((u8 *)&D_8011EF54 + playerIndex * 0xB8) = 0, *(s32 *)((u8 *)&D_8011EF30 + playerIndex * 0xB8 + 0x24));
+        *(s32 *)((u8 *)&wonderPauseMenuTextBuffer + 0x20) = (*(s32 *)((u8 *)&D_8011EF54 + playerIndex * 0xB8) = 0, *(s32 *)((u8 *)&wonderPauseMenuTextBuffer + playerIndex * 0xB8 + 0x24));
     }
     D_800CFED4 = 4;
     D_800D3CF0 = 0;
     func_8008F360(&D_801290D0, menuMode, selectedPlayerCount);
-    D_801291DC = func_8007E03C(0x3A988);
+    D_801291DC = allocateAssetBuffer(0x3A988);
     func_800A8FC8(D_801291DC, 0x1D4C4, 0);
     func_8008F280(&D_801290D0, -1, 0x190, 0x12C, (s32)D_801291DC);
-    D_8012901C = func_8007E03C(func_80074888((s32)&D_273A00, 0x99));
+    D_8012901C = allocateAssetBuffer(getWonderImageLoadSize((s32)&D_273A00, 0x99));
     loadWonderImage(&D_273A00, D_8012901C, 0x99);
     loadWonderImagePaletteMap(&D_80128EB0, 7);
     loadWonderImagePaletteMap(&D_80128F28, 8);
     loadWonderImagePaletteMap(&D_80128FA0, 9);
     configureMenuTextEntries(&D_801290D0);
     D_800D3CF8 = 0;
-    loadSfxBank(&D_800D3988);
+    loadSfxBank(&wonderPauseMenuSoundBank);
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
         *(s32 *)((u8 *)&D_800D40BC + playerIndex * 0x38) = 0xA0;
         *(s32 *)((u8 *)&D_800D40B0 + playerIndex * 0x38) = 0xFF;

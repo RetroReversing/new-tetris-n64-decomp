@@ -22,7 +22,7 @@ M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK loadWonderImage(M2C_UNK *, void *, M2C_UNK);  /* extern */
 M2C_UNK blendRgbPixelsToRgba16(void *, M2C_UNK **, void **);    /* extern */
 M2C_UNK func_800757BC(void *, void *, M2C_UNK, M2C_UNK); /* extern */
-void *func_8007E03C(M2C_UNK);                       /* extern */
+void *allocateAssetBuffer(M2C_UNK);                       /* extern */
 M2C_UNK func_8007E328(void *);                      /* extern */
 extern M2C_UNK D_273A00;
 
@@ -45,14 +45,14 @@ void initializeVideoBuffers(u8 *videoState) {
     s8 depthZero;
     void *depthBuffer;
 
-    sourceBuffer = func_8007E03C(0x7530);
-    M2C_FIELD(videoState, M2C_UNK **, 8) = func_8007E03C(0xEA60);
-    M2C_FIELD(videoState, M2C_UNK **, 0) = func_8007E03C(0x7530);
-    M2C_FIELD(videoState, M2C_UNK **, 4) = func_8007E03C(0x300);
-    M2C_FIELD(videoState, M2C_UNK **, 0xC) = func_8007E03C(0x4000);
-    M2C_FIELD(videoState, M2C_UNK **, 0x10) = func_8007E03C(0x300);
-    M2C_FIELD(videoState, M2C_UNK **, 0x14) = func_8007E03C(0xEA68);
-    M2C_FIELD(videoState, M2C_UNK **, 0x18) = func_8007E03C(0xEA68);
+    sourceBuffer = allocateAssetBuffer(0x7530);
+    M2C_FIELD(videoState, M2C_UNK **, 8) = allocateAssetBuffer(0xEA60);
+    M2C_FIELD(videoState, M2C_UNK **, 0) = allocateAssetBuffer(0x7530);
+    M2C_FIELD(videoState, M2C_UNK **, 4) = allocateAssetBuffer(0x300);
+    M2C_FIELD(videoState, M2C_UNK **, 0xC) = allocateAssetBuffer(0x4000);
+    M2C_FIELD(videoState, M2C_UNK **, 0x10) = allocateAssetBuffer(0x300);
+    M2C_FIELD(videoState, M2C_UNK **, 0x14) = allocateAssetBuffer(0xEA68);
+    M2C_FIELD(videoState, M2C_UNK **, 0x18) = allocateAssetBuffer(0xEA68);
     waitForAssetTransfers();
     loadWonderImage(&D_273A00, M2C_FIELD(videoState, M2C_UNK **, 0), 0x43);
     loadWonderImage(&D_273A00, M2C_FIELD(videoState, M2C_UNK **, 4), 0x44);
