@@ -22,7 +22,7 @@ void func_8004A5A0(char *, char *, s32);
 M2C_UNK selectPlayerGameState(s32);
 void func_8005061C(u8);
 void func_8005344C(u8);
-M2C_UNK func_800547F0(s32, u32 *);
+M2C_UNK setupGameSession(s32, u32 *);
 void func_80060AD4(s32);
 void func_80060B04(void *, s32, u8, u8);
 M2C_UNK func_80062788(u8);
@@ -133,7 +133,7 @@ void initializeGameSession(u8 playerCount, s32 handicapValues) {
         M2C_FIELD(D_8011F210, s32 *, 0x24) = 0;
         M2C_FIELD(D_8011F210, s32 *, 0x20) = (s32) M2C_FIELD(D_8011F210, s32 *, 0x24);
         params.sp5D = *(u8 *)(handicapValues + setupPlayerIndex);
-        func_800547F0((((struct __rows_base_4 *)gameState)->e[setupPlayerIndex].m0), &params.sp54);
+        setupGameSession((((struct __rows_base_4 *)gameState)->e[setupPlayerIndex].m0), &params.sp54);
     }
     func_80041260();
     osWritebackDCacheAll();

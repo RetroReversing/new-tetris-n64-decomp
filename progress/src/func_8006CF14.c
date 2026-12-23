@@ -11,7 +11,7 @@ s32 func_8004AD7C();
 s32 func_80055744();
 s32 func_8006CC80();
 s32 func_8007F344();
-s32 func_80080B50();
+s32 updateLogoSequence();
 s32 func_80083470();
 s32 initializeVersusMenu(s32);
 s32 updateGameFlowAndControllers();
@@ -32,7 +32,7 @@ void func_8006CF14(void)
       return;
 
     case 1:
-      func_80080B50();
+      updateLogoSequence();
       return;
 
     case 2:

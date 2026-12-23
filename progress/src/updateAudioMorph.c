@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800704E0(void *);                      /* extern */
+M2C_UNK finishAudioMorph(void *);                      /* extern */
 M2C_UNK func_80070818(void *, s32);                 /* extern */
 M2C_UNK audioDebugPrint(M2C_UNK *, u32, void *);      /* extern */
 extern M2C_UNK D_800DD920;
@@ -53,19 +53,19 @@ typedef struct {
     s32 mDC3C;
 } Rec_func_80070528_D_8011FCB0;
 
-void func_80070528(void *arg0) {
+void updateAudioMorph(void *arg0) {
     register u8 temp_t9;
     register u8 temp_s1;
     u8 temp_cmp;
 
     if ((((Rec_func_80070528_arg0 *) arg0)->m130) != 0) {
         if (((((Rec_func_80070528_arg0 *) arg0)->m130) >= 0x80000001U) && ((((Rec_func_80070528_arg0 *) arg0)->m130) < 0x80400000U)) {
-            func_800704E0(arg0);
+            finishAudioMorph(arg0);
             (((Rec_func_80070528_arg0 *) arg0)->m1) = (u8) ((((Rec_func_80070528_arg0 *) arg0)->m1) | 1);
         } else {
             audioDebugPrint(&D_800DD920, (((Rec_func_80070528_arg0 *) arg0)->m130), arg0);
             func_80070818(arg0, (((Rec_func_80070528_D_8011FCB0 *) D_8011FCB0)->mDC3C));
-            func_800704E0(arg0);
+            finishAudioMorph(arg0);
             (((Rec_func_80070528_arg0 *) arg0)->m1) = (u8) ((((Rec_func_80070528_arg0 *) arg0)->m1) | 1);
         }
     }

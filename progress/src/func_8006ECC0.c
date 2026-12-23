@@ -1,5 +1,5 @@
 void emitSpriteDisplayList(void *, void *);
-void func_80070528(void *);
+void updateAudioMorph(void *);
 void func_80070D00(u16);
 void func_80070D30(u8);
 s32 func_80070EC8(s32);
@@ -27,7 +27,7 @@ void func_8006ECC0(void)
                 if (*(u8 *)((char *)var_s1 + 0x26) != 0) {
                     *(u8 *)((char *)var_s1 + 0x29) = (u8)(*(u8 *)((char *)var_s1 + 0x29) | 1);
                 }
-                func_80070528(var_s1 + 0x28);
+                updateAudioMorph(var_s1 + 0x28);
                 emitSpriteDisplayList(var_s1 + 0x28, var_s1 + 2);
                 var_s1 += 0x160;
                 var_s2 -= 1;

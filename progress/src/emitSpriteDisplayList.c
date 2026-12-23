@@ -5,7 +5,7 @@ void func_8006F260(s32);
 void func_8006F300(s32);
 void func_8006F7F0(s32);
 void func_8006FC8C(u8, u8);
-M2C_UNK func_8006F994(void *, void *);
+M2C_UNK emitTexturedQuadDisplayList(void *, void *);
 extern u8 *D_800E20C0;
 extern M2C_UNK D_8011FC18;
 extern M2C_UNK (*D_8011FC4C)(s32);
@@ -54,7 +54,7 @@ void emitSpriteDisplayList(u8 *sprite, s16 *displayMode) {
         } else if (spriteOpacity == 0xFF) {
             func_8006F7F0((s32)(sprite + 0xF0));
         } else {
-            func_8006F994(sprite + 0xB0, sprite + 0xF0);
+            emitTexturedQuadDisplayList(sprite + 0xB0, sprite + 0xF0);
         }
         if ((spriteOpacity == 0) || (spriteOpacity == 0xFF)) {
             if (combinedOpacity == 0xFF) {

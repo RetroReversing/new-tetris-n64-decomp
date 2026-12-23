@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797990347.569786,
- "revision": 13401,
+ "saved_at": 1797990521.173654,
+ "revision": 13415,
  "title": "NEW TETRIS",
  "platform": "n64",
  "game": {
@@ -2824,7 +2824,7 @@
   },
   "431716:2148152292": {
    "vram": 2148152292,
-   "function": "func_800A33E4",
+   "function": "updateControllerInput",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -3525,7 +3525,7 @@
   },
   "486680:2148207256": {
    "vram": 2148207256,
-   "function": "func_800B0A98",
+   "function": "applyScaledRotation",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -3791,7 +3791,7 @@
   },
   "548800:2148269376": {
    "vram": 2148269376,
-   "function": "func_800BFD40",
+   "function": "applyVideoInterfaceMode",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -3875,7 +3875,7 @@
   },
   "489968:2148210544": {
    "vram": 2148210544,
-   "function": "func_800B1770",
+   "function": "updateControllerPadState",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -4110,21 +4110,6 @@
     "-Xcpluscomm",
     "-Wab,-r4300_mul"
    ]
-  },
-  "358852:2148079428": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O1",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "updateMenuEntrySelection",
-   "vram": 2148079428
   }
  },
  "instructions": "",
@@ -4628,8 +4613,7 @@
   "local_source_12884903459": "common_local_source_12884903459.h",
   "local_source_12884903461": "common_local_source_12884903461.h",
   "local_source_12884903467": "common_local_source_12884903467.h",
-  "local_source_12884903468": "common_local_source_12884903468.h",
-  "main": "common_main.h"
+  "local_source_12884903468": "common_local_source_12884903468.h"
  },
  "functions": {
   "func_8003ADD0": {
@@ -6115,11 +6099,10 @@
    "readable": false,
    "build": "src/main/func_80054760.c"
   },
-  "func_800547F0": {
+  "setupGameSession": {
    "vram": 2147829744,
    "matched_by": "claude-haiku-5-5-3",
-   "readable": false,
-   "build": "src/main/func_800547F0.c"
+   "readable": true
   },
   "func_80054AF4": {
    "vram": 2147830516,
@@ -6652,8 +6635,7 @@
   "func_80064F54": {
    "vram": 2147897172,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false,
-   "build": "src/main/func_80064F54.c"
+   "readable": false
   },
   "func_80064FB0": {
    "vram": 2147897264,
@@ -8041,11 +8023,10 @@
    "readable": false,
    "build": "src/main/func_8006F7F0.c"
   },
-  "func_8006F994": {
+  "emitTexturedQuadDisplayList": {
    "vram": 2147940756,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false,
-   "build": "src/main/func_8006F994.c"
+   "readable": true
   },
   "func_8006FC8C": {
    "vram": 2147941516,
@@ -8070,13 +8051,12 @@
    "readable": false,
    "build": "src/main/func_80070398.c"
   },
-  "func_800704E0": {
+  "finishAudioMorph": {
    "vram": 2147943648,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false,
-   "build": "src/main/func_800704E0.c"
+   "readable": false
   },
-  "func_80070528": {
+  "updateAudioMorph": {
    "vram": 2147943720,
    "matched_by": "",
    "readable": false
@@ -9605,10 +9585,10 @@
    "readable": false,
    "build": "src/main/func_80080B08.c"
   },
-  "func_80080B50": {
+  "updateLogoSequence": {
    "vram": 2148010832,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "func_80080E50": {
    "vram": 2148011600,
@@ -10326,11 +10306,10 @@
    "matched_by": "",
    "readable": true
   },
-  "func_80091440": {
+  "selectNextMenuEntry": {
    "vram": 2148078656,
    "matched_by": "manual-f2101fd3d3754d8a",
-   "readable": false,
-   "build": "src/main/func_80091440.c"
+   "readable": true
   },
   "updateMenuEntrySelection": {
    "vram": 2148079428,
@@ -10566,11 +10545,10 @@
    "readable": false,
    "build": "src/main/func_800A3300.c"
   },
-  "func_800A33E4": {
+  "updateControllerInput": {
    "vram": 2148152292,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false,
-   "build": "src/main/func_800A33E4.c"
+   "readable": false
   },
   "func_800A3460": {
    "vram": 2148152416,
@@ -12118,11 +12096,10 @@
    "readable": false,
    "build": "src/main/func_800B0A2C.c"
   },
-  "func_800B0A98": {
+  "applyScaledRotation": {
    "vram": 2148207256,
    "matched_by": "manual-82c9bc6b36bb49c5",
-   "readable": false,
-   "build": "src/main/func_800B0A98.c"
+   "readable": true
   },
   "func_800B0D9C": {
    "vram": 2148208028,
@@ -12183,11 +12160,10 @@
    "readable": false,
    "build": "src/main/func_800B16D8.c"
   },
-  "func_800B1770": {
+  "updateControllerPadState": {
    "vram": 2148210544,
    "matched_by": "manual-32667c06b39e4bcf",
-   "readable": false,
-   "build": "src/main/func_800B1770.c"
+   "readable": true
   },
   "func_800B1A7C": {
    "vram": 2148211324,
@@ -12388,8 +12364,7 @@
   "func_800B71E0": {
    "vram": 2148233696,
    "matched_by": "manual-fdd723e7c6144cdb",
-   "readable": false,
-   "build": "src/main/func_800B71E0.c"
+   "readable": false
   },
   "osSetThreadPri": {
    "vram": 2148234096,
@@ -12620,11 +12595,10 @@
    "readable": false,
    "build": "src/main/func_800BFD30.c"
   },
-  "func_800BFD40": {
+  "applyVideoInterfaceMode": {
    "vram": 2148269376,
    "matched_by": "manual-6b84f5ae49024890",
-   "readable": false,
-   "build": "src/main/func_800BFD40.c"
+   "readable": false
   },
   "func_800C0040": {
    "vram": 2148270144,
@@ -12991,7 +12965,7 @@
   "func_800A0A08": "local_source_12884902905",
   "func_800A27BC": "local_source_12884902911",
   "func_800A3300": "local_source_12884902926",
-  "func_800A33E4": "local_source_12884902927",
+  "updateControllerInput": "local_source_12884902927",
   "func_800A34A8": "local_source_12884902929",
   "func_800A3550": "local_source_12884902932",
   "func_800A35AC": "local_source_12884902933",
@@ -13122,7 +13096,7 @@
   "func_800B0890": "local_source_12884903190",
   "func_800B09A8": "local_source_12884903192",
   "func_800B0A2C": "local_source_12884903193",
-  "func_800B0A98": "local_source_12884903194",
+  "applyScaledRotation": "local_source_12884903194",
   "func_800B0D9C": "local_source_12884903195",
   "func_800B0E50": "local_source_12884903196",
   "func_800B0F08": "local_source_12884903197",
@@ -13130,7 +13104,7 @@
   "func_800B11C4": "local_source_12884903202",
   "convertRgbToHlsa": "local_source_12884903203",
   "func_800B16D8": "local_source_12884903204",
-  "func_800B1770": "local_source_12884903205",
+  "updateControllerPadState": "local_source_12884903205",
   "func_800B1A7C": "local_source_12884903206",
   "func_800B1AB0": "local_source_12884903207",
   "func_800B1B64": "local_source_12884903208",
@@ -13178,7 +13152,7 @@
   "func_800BD668": "local_source_12884903400",
   "func_800BDF60": "local_source_12884903406",
   "func_800BF6C0": "local_source_12884903432",
-  "func_800BFD40": "local_source_12884903435",
+  "applyVideoInterfaceMode": "local_source_12884903435",
   "func_800C1340": "local_source_12884903451",
   "func_800C1ED0": "local_source_12884903459",
   "formatFixedOrScientificDigits": "local_source_12884903461",
@@ -14735,7 +14709,7 @@
    "status": "open"
   },
   {
-   "name": "func_800547F0",
+   "name": "setupGameSession",
    "vram": 2147829744,
    "size": 772,
    "status": "open"
@@ -16709,7 +16683,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006F994",
+   "name": "emitTexturedQuadDisplayList",
    "vram": 2147940756,
    "size": 760,
    "status": "open"
@@ -16739,13 +16713,13 @@
    "status": "open"
   },
   {
-   "name": "func_800704E0",
+   "name": "finishAudioMorph",
    "vram": 2147943648,
    "size": 72,
    "status": "open"
   },
   {
-   "name": "func_80070528",
+   "name": "updateAudioMorph",
    "vram": 2147943720,
    "size": 752,
    "status": "open"
@@ -18329,7 +18303,7 @@
    "status": "open"
   },
   {
-   "name": "func_80080B50",
+   "name": "updateLogoSequence",
    "vram": 2148010832,
    "size": 760,
    "status": "open"
@@ -19103,7 +19077,7 @@
    "status": "open"
   },
   {
-   "name": "func_80091440",
+   "name": "selectNextMenuEntry",
    "vram": 2148078656,
    "size": 772,
    "status": "open"
@@ -19415,7 +19389,7 @@
    "status": "open"
   },
   {
-   "name": "func_800A33E4",
+   "name": "updateControllerInput",
    "vram": 2148152292,
    "size": 124,
    "status": "open"
@@ -21017,7 +20991,7 @@
    "status": "open"
   },
   {
-   "name": "func_800B0A98",
+   "name": "applyScaledRotation",
    "vram": 2148207256,
    "size": 772,
    "status": "open"
@@ -21083,7 +21057,7 @@
    "status": "open"
   },
   {
-   "name": "func_800B1770",
+   "name": "updateControllerPadState",
    "vram": 2148210544,
    "size": 780,
    "status": "open"
@@ -22463,7 +22437,7 @@
    "status": "open"
   },
   {
-   "name": "func_800BFD40",
+   "name": "applyVideoInterfaceMode",
    "vram": 2148269376,
    "size": 760,
    "status": "open"
@@ -22849,6 +22823,12 @@
    "kind": "func"
   },
   {
+   "name": "setupGameSession",
+   "address": 2147829744,
+   "size": 772,
+   "kind": "func"
+  },
+  {
    "name": "updatePlayerResultsAndRecords",
    "address": 2147831808,
    "size": 1316,
@@ -22927,9 +22907,27 @@
    "kind": "func"
   },
   {
+   "name": "emitTexturedQuadDisplayList",
+   "address": 2147940756,
+   "size": 760,
+   "kind": "func"
+  },
+  {
    "name": "emitSpriteDisplayList",
    "address": 2147941944,
    "size": 1196,
+   "kind": "func"
+  },
+  {
+   "name": "finishAudioMorph",
+   "address": 2147943648,
+   "size": 72,
+   "kind": "func"
+  },
+  {
+   "name": "updateAudioMorph",
+   "address": 2147943720,
+   "size": 752,
    "kind": "func"
   },
   {
@@ -23026,6 +23024,12 @@
    "name": "updateWonderScene",
    "address": 2147998208,
    "size": 1464,
+   "kind": "func"
+  },
+  {
+   "name": "updateLogoSequence",
+   "address": 2148010832,
+   "size": 760,
    "kind": "func"
   },
   {
@@ -23149,6 +23153,12 @@
    "kind": "func"
   },
   {
+   "name": "selectNextMenuEntry",
+   "address": 2148078656,
+   "size": 772,
+   "kind": "func"
+  },
+  {
    "name": "updateMenuEntrySelection",
    "address": 2148079428,
    "size": 840,
@@ -23233,6 +23243,12 @@
    "kind": "func"
   },
   {
+   "name": "updateControllerInput",
+   "address": 2148152292,
+   "size": 124,
+   "kind": "func"
+  },
+  {
    "name": "getGameUpdateDelta",
    "address": 2148154096,
    "size": 12,
@@ -23293,9 +23309,21 @@
    "kind": "func"
   },
   {
+   "name": "applyScaledRotation",
+   "address": 2148207256,
+   "size": 772,
+   "kind": "func"
+  },
+  {
    "name": "convertRgbToHlsa",
    "address": 2148209576,
    "size": 816,
+   "kind": "func"
+  },
+  {
+   "name": "updateControllerPadState",
+   "address": 2148210544,
+   "size": 780,
    "kind": "func"
   },
   {
@@ -24277,6 +24305,12 @@
    "kind": "func"
   },
   {
+   "name": "applyVideoInterfaceMode",
+   "address": 2148269376,
+   "size": 760,
+   "kind": "func"
+  },
+  {
    "name": "__osProbeTLB",
    "address": 2148270176,
    "size": 184,
@@ -25001,7 +25035,7 @@
   },
   {
    "address": 2148335336,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
@@ -25376,7 +25410,7 @@
   },
   {
    "address": 2148336992,
-   "type": "s8",
+   "type": "u8",
    "source": "match"
   },
   {
@@ -26136,7 +26170,7 @@
   },
   {
    "address": 2148350344,
-   "type": "char[]",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -29866,7 +29900,7 @@
   },
   {
    "address": 2148677040,
-   "type": "char[]",
+   "type": "s32",
    "source": "match"
   },
   {

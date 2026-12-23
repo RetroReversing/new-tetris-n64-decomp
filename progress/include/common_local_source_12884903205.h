@@ -147,3 +147,24 @@ typedef struct S_func_8006BA24_arg0 {
 
 extern s32 *D_800E1F40;
 
+typedef struct {
+    u16 button;
+    s8 stick_x;
+    s8 stick_y;
+} ControllerPadSample;
+
+typedef struct {
+    s32 held;
+    s32 previous;
+    s32 pressed;
+    s32 holdL, holdR, holdZ, holdStart;
+    s32 holdUp, holdDown, holdLeft, holdRight;
+    s32 holdB, holdA, holdCUp, holdCDown;
+    s32 holdLTrigger, holdRTrigger;
+    s16 deadX;
+    s16 deadY;
+    s16 x;
+    s16 y;
+    s16 outX;
+    s16 outY;
+} ControllerPadState;

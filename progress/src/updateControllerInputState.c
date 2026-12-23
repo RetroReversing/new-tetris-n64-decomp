@@ -10,7 +10,7 @@ s32 func_80061124();
 s32 func_80061134(s32, s32);
 s32 func_80084E20(s32, s32 *, s32);
 s32 func_80087784(s32 *);
-s32 func_800A33E4(void *);
+s32 updateControllerInput(void *);
 s32 func_800A3534(void *);
 extern s32 D_80000300;
 extern u8 D_800CFE50;
@@ -45,7 +45,7 @@ void updateControllerInputState(void)
   {
     do
     {
-      func_800A33E4(D_8011F210 + 4);
+      updateControllerInput(D_8011F210 + 4);
     }
     while (func_800A3534(D_8011F210 + 4) != 0);
   }

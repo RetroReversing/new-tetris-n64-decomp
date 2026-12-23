@@ -44,7 +44,7 @@ void func_8007C5CC();
 void *func_8007E03C();
 void func_8007E328();
 void func_8008A5C8();
-s32 func_80091440();
+s32 selectNextMenuEntry();
 s32 updateMenuEntrySelection();
 void func_80091A8C();
 void resetNameEntryInputState();
@@ -947,7 +947,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                             func_8008A5C8(&D_801235B0, &D_800D3988, 3);
                             return;
                         }
-                        D_800D3D00[arg2] = func_80091440(state, D_800D3D00[arg2], &D_800D3D10[arg2]);
+                        D_800D3D00[arg2] = selectNextMenuEntry(state, D_800D3D00[arg2], &D_800D3D10[arg2]);
                     }
                     if (D_8011EF30[arg2].pressed & 0x400) {
                         if (D_800D3D94) {

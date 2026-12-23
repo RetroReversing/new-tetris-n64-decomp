@@ -23,9 +23,13 @@ extern s32 D_8011EF30;
 extern s32 D_80120210;
 extern s32 D_80120214;
 extern s32 D_80120218;
-void func_80080B50(void)
+/**
+ * Advances the logo animation through its load, display, and fade states. It queues the logo textures,
+ * updates the timing and state, then processes the display list.
+ */
+void updateLogoSequence(void)
 {
-  s32 temp_t1;
+  s32 unusedTemp;
   if (((D_800D32C8 == 1) || (D_800D32C8 == 2)) || (D_800D32C8 == 3))
   {
     beginDisplayListBatch(&D_800E20C0);
