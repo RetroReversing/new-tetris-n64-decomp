@@ -19,6 +19,9 @@ extern f32 m2c_fbits;
 M2C_UNK guMtxIdent(s32);                            /* extern */
 extern s32 gPieceTransformMatrix;
 
+/**
+ * Builds an identity matrix in the piece transform buffer for later piece rendering.
+ */
 void initializePieceTransformMatrix(void) {
     guMtxIdent(gPieceTransformMatrix + 0x10);
 }

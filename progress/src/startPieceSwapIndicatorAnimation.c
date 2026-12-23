@@ -18,6 +18,9 @@ extern f32 m2c_fbits;
 
 M2C_UNK startPieceIndicatorAnimation(s32);                         /* extern */
 
-void startPieceSwapIndicatorAnimation(s32 arg0) {
-    startPieceIndicatorAnimation(arg0 + 0x518);
+/**
+ * Starts the piece indicator animation for the player state field at offset 0x518.
+ */
+void startPieceSwapIndicatorAnimation(s32 playerState) {
+    startPieceIndicatorAnimation(playerState + 0x518);
 }

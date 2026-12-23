@@ -18,6 +18,9 @@ extern f32 m2c_fbits;
 
 M2C_UNK stopPieceIndicatorAnimation(s32);                         /* extern */
 
-void clearPieceCell(s32 arg0) {
-    stopPieceIndicatorAnimation(arg0 + 0x518);
+/**
+ * Stops the indicator animation associated with a piece cell, clearing its active visual state.
+ */
+void clearPieceCellState(s32 pieceCell) {
+    stopPieceIndicatorAnimation(pieceCell + 0x518);
 }
