@@ -17,10 +17,14 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK bcopy(s32 *, M2C_UNK *, M2C_UNK);           /* extern */
-extern s32 D_800D0288;
-extern M2C_UNK D_8011FA80;
+extern s32 currentVideoModeConfig;
+extern M2C_UNK pendingVideoModeConfig;
 
-void setVideoModeParameters(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    D_800D0288 = 1;
-    bcopy(&arg0, &D_8011FA80, 0x50);
+/**
+ * Marks the video mode configuration as active and copies the supplied 0x50-byte parameter block into
+ * pending storage.
+ */
+void setVideoModeParameters(s32 modeParameters, M2C_UNK unused1, M2C_UNK unused2, M2C_UNK unused3) {
+    currentVideoModeConfig = 1;
+    bcopy(&modeParameters, &pendingVideoModeConfig, 0x50);
 }
