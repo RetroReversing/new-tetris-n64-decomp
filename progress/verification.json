@@ -22636,7 +22636,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_80060704": {
+  "getTuningGridArea": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -22646,12 +22646,12 @@
     "platform": "n64",
     "rom_sha1": "83fff25e82181a6993f28c91b9eeb8430396838b"
    },
-   "symbols_sha256": "5f17e266dd65383bdd9571e95184ce62d631e47cb180780b102d701696718101",
-   "recorded_at": 1797269301.4859688,
-   "attempt_id": 12884950081,
-   "source_sha256": "5ba4fd855a4e45ffeb671b0a2995fdb2b6d64b9e2a361a68751b1ab2c36b8b08",
-   "header_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa",
-   "context_version": 418,
+   "symbols_sha256": "4c315e464b208567770098a281b133da183a67a658cfa5fb9d39f41f1a361343",
+   "recorded_at": 1798004357.028974,
+   "attempt_id": 12884958240,
+   "source_sha256": "df43f6f9c72fe1bbbe11e3eae780cb5b5fe36ec9631d7f1bfcb46f4d4678b761",
+   "header_sha256": "0a21a61d70d6086270e4cf3a56fa6becbc164b59b2faec1843b25a75a5f41170",
+   "context_version": 737,
    "compiler": {
     "toolchain": "ido-5.3",
     "flags": [
@@ -22667,7 +22667,7 @@
    },
    "compiler_identity": {
     "toolchain": "ido-5.3",
-    "registry_sha256": "37a81152e50ee780a690732116de67687192d4b6b15e0dc9a5b58ab372286d9c",
+    "registry_sha256": "2b59e1c633fcfbfeed32867335b3aa65d29ecb9c831d083121b02a84b92db78d",
     "install_sha256": "5ea70e77f87b16375b5cc08c3b0626a0d784a6402fe28fe15af1e7ae2dbb8723",
     "executables": {}
    },
@@ -22687,7 +22687,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -22696,25 +22696,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Volumes/Data/Toolchains/decompnet/ido-5.3/cc",
-     "-c",
-     "-O1",
-     "-mips1",
-     "-G",
-     "0",
-     "-non_shared",
-     "-Xcpluscomm",
-     "-Wab,-r4300_mul",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
-    "context_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa"
+    "context_sha256": "0a21a61d70d6086270e4cf3a56fa6becbc164b59b2faec1843b25a75a5f41170"
    },
    "target_sha256": "f533c2ff53e520fa2d754d209e6cd68288af9787b172b84f8311f6c36b9ea631",
    "relocations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
@@ -102213,7 +102197,7 @@
   "e669d2442d52a85ca0ba3c3e47e5fb9bafb1f37ff2f169dea2f9b5cb19f78161": "s32 setWonderPanelPosition();                            /* extern */\ns32 drawMultisquareTrail(u8);                          /* extern */\ns32 drawPieceTrailPreview(u8);                          /* extern */\ns32 setupMultisquareTrail(u8);                          /* extern */\ns32 prepareWonderPlayerTrail(u8);                          /* extern */\ns32 reportGameError(s32 *, s32 *);        /* extern */\nextern u8 activePlayerCount;\n\n/**\n * Sets the Wonder panel position and initializes playfield graphics for the active player count,\n * reporting an error for unsupported counts.\n */\nvoid initializePlayfieldGraphics(u8 playerIndex) {\n    setWonderPanelPosition();\n    switch (activePlayerCount) {\n        case 1:\n            drawMultisquareTrail(playerIndex);\n            break;\n        case 2:\n            drawPieceTrailPreview(playerIndex);\n            break;\n        case 3:\n            setupMultisquareTrail(playerIndex);\n            break;\n        case 4:\n            prepareWonderPlayerTrail(playerIndex);\n            break;\n        default:\n            reportGameError(\"Playfield:Init invalid playercount\", \"pfgfx.c\");\n            break;\n    }\n}",
   "6c561a37017bb3546a456793b8b8ac117e1341f3edb6a7574301bba6b916ec33": "/* adapted from similar verified C in func_8004360C in MICROMACHINES64TURBO (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8005FC70();                            /* extern */\n\nvoid func_80060654(void) {\n    func_8005FC70();\n}\n",
   "39300f3f6a4cd8c4fdd80eb4fb216a4dbf1c48c1b44e7c8d8bc5e268bfde8d35": "/**\n * Writes the two coordinates of a piece offset after applying one of four quarter-turn orientations.\n */\nvoid rotatePieceOffset(s32 rotation, void *offset, s16 x, s16 y) {\n    switch (rotation) {\n        case 0:\n            *(s16 *)((s8 *)offset + 0) = x;\n            *(s16 *)((s8 *)offset + 2) = y;\n            break;\n        case 1:\n            *(s16 *)((s8 *)offset + 0) = (s16) -y;\n            *(s16 *)((s8 *)offset + 2) = x;\n            return;\n        case 2:\n            *(s16 *)((s8 *)offset + 0) = (s16) -x;\n            *(s16 *)((s8 *)offset + 2) = (s16) -y;\n            return;\n        case 3:\n            *(s16 *)((s8 *)offset + 0) = y;\n            *(s16 *)((s8 *)offset + 2) = (s16) -x;\n            return;\n    }\n}\n",
-  "5ba4fd855a4e45ffeb671b0a2995fdb2b6d64b9e2a361a68751b1ab2c36b8b08": "typedef struct \n{\n  s16 m0;\n  s16 m2;\n  s16 m4;\n  s16 m6;\n} Rec_func_80060704_arg0;\ns32 func_80060704(void *arg0, s32 arg1, s32 arg2)\n{\n  u8 __repair_frame[8];\n  arg1 = ((Rec_func_80060704_arg0 *) arg0)->m4 - ((Rec_func_80060704_arg0 *) arg0)->m0;\n  arg2 = ((Rec_func_80060704_arg0 *) arg0)->m6 - ((Rec_func_80060704_arg0 *) arg0)->m2;\n  arg1 += 1;\n  arg2 += 1;\n  return arg1 * arg2;\n}\n",
+  "df43f6f9c72fe1bbbe11e3eae780cb5b5fe36ec9631d7f1bfcb46f4d4678b761": "typedef struct \n{\n  s16 m0;\n  s16 m2;\n  s16 m4;\n  s16 m6;\n} Rec_func_80060704_arg0;\n/**\n * Returns the inclusive area of a rectangle from its two signed-coordinate corners. It adds one to\n * each coordinate difference before multiplying the dimensions.\n */\ns32 getTuningGridArea(void *bounds, s32 width, s32 height)\n{\n  u8 __repair_frame[8];\n  width = ((Rec_func_80060704_arg0 *) bounds)->m4 - ((Rec_func_80060704_arg0 *) bounds)->m0;\n  height = ((Rec_func_80060704_arg0 *) bounds)->m6 - ((Rec_func_80060704_arg0 *) bounds)->m2;\n  width += 1;\n  height += 1;\n  return width * height;\n}\n",
   "aa7f7000852cba472628fc15a9713709908acb23b2593991e0464296b7dab155": "void func_8006073C(void *arg0, s32 arg1_in, s32 arg2)\n{\n  register s32 x;\n  x = (s16)arg1_in;\n  *((s16 *)arg0 + 2) = x;\n  *((s16 *)arg0 + 0) = x;\n  x = (s16)arg2;\n  *((s16 *)arg0 + 3) = x;\n  *((s16 *)arg0 + 1) = x;\n}\n",
   "718675ef60d9d5d0d0c57997d64cec5ad7bfb7b2f492c38b00030f0b096c83a9": "/* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/** Advances a value by its velocity and clamps it to the target when it crosses that target. */\ns32 advanceClampedValue(void *state, f32 deltaTime) {\n    M2C_FIELD(state, f32 *, 0) += (M2C_FIELD(state, f32 *, 4) * deltaTime);\n    if (((M2C_FIELD(state, f32 *, 4) < 0.0f) && (M2C_FIELD(state, f32 *, 0) < M2C_FIELD(state, f32 *, 8))) || ((M2C_FIELD(state, f32 *, 4) > 0.0f) && (M2C_FIELD(state, f32 *, 0) > M2C_FIELD(state, f32 *, 8)))) {\n        M2C_FIELD(state, f32 *, 0) = (f32) M2C_FIELD(state, f32 *, 8);\n        M2C_FIELD(state, f32 *, 4) = 0.0f;\n        return 0;\n    }\n    return 1;\n}",
   "cb8ce32fcda0370297026a18f7a1882060f86051d62522473a240c8db3170e37": "extern u32 randomGeneratorState;\n\n/**\n * Advances the shared pseudorandom generator state and assembles the generated bits into a 32-bit\n * value. Returns that value for callers needing randomized game behavior.\n */\nu32 nextRandomValue(void) {\n    register s32 randomBits;\n    register s32 bitIndex;\n\n    randomGeneratorState = randomGeneratorState + 1;\n    randomBits = 0;\n    for (bitIndex = 0; bitIndex < 0x20; bitIndex++) {\n        randomGeneratorState = ((randomGeneratorState << 3) | ((randomGeneratorState >> 29) & 7)) ^ 0x80500000;\n        randomBits |= (randomGeneratorState & 1) << bitIndex;\n    }\n    randomGeneratorState = randomBits;\n    return randomBits;\n}\n",
