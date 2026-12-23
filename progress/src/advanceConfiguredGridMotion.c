@@ -1,5 +1,4 @@
-/* adapted from similar verified C in func_80070C40 (matched), with its names changed by decompdecomp */
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+/* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,9 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *gActiveTrail;
+M2C_UNK advanceGridMotion(s32, s32);                    /* extern */
+extern s32 gGridMotionTargets;
 
-void func_80070D00(u16 arg0) {
-    M2C_FIELD(gActiveTrail, s16 *, 6) = arg0;
-    M2C_FIELD(gActiveTrail, u8 *, 0) = (u8) (M2C_FIELD(gActiveTrail, u8 *, 0) | 2);
+/**
+ * Advances grid motion using the shared target configuration and the supplied motion step.
+ */
+void advanceConfiguredGridMotion(s32 motionStep) {
+    advanceGridMotion(gGridMotionTargets, motionStep);
 }

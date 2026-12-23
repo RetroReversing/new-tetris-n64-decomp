@@ -1461,7 +1461,7 @@
   "score_after": 850
  },
  {
-  "function": "func_80057080",
+  "function": "resetPlayerPlacementState",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 470 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 620 under its own settings (the saved C: 20); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795731210.984052,
@@ -3076,7 +3076,7 @@
   "score_after": 30
  },
  {
-  "function": "func_80070C40",
+  "function": "setActiveTrailPieceCount",
   "text": "Compiler detection: func_80070C40's saved C scores 45 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, 245 under its own settings. Evidence: 1 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1795789415.264412,
@@ -3084,7 +3084,7 @@
   "score_after": 45
  },
  {
-  "function": "func_80070C40",
+  "function": "setActiveTrailPieceCount",
   "text": "Profile probe: this saved C scores 45 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 functions of this project were built with it), 245 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795789417.8445911,
@@ -3108,7 +3108,7 @@
   "score_after": 850
  },
  {
-  "function": "func_80070D00",
+  "function": "setTrailPieceCount",
   "text": "Compiler detection: func_80070D00's saved C scores 45 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, 245 under its own settings. Evidence: 3 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1795789594.582968,
@@ -3116,7 +3116,7 @@
   "score_after": 45
  },
  {
-  "function": "func_80070D00",
+  "function": "setTrailPieceCount",
   "text": "Profile probe: this saved C scores 45 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (28 functions of this project were built with it), 245 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795789596.228107,
@@ -4867,7 +4867,7 @@
   "score_after": 700
  },
  {
-  "function": "func_80057080",
+  "function": "resetPlayerPlacementState",
   "text": "Score 20, 4 register-only rows. Target: constants addiu t6..t9 at top, stores B<-t9, A<-t8, 9<-t7, 8<-t6 (descending). Baseline (stores descending) compiles B<-t6..8<-t9. Ascending statement order gives score 40 (correct register mapping but ascending stores). Three named s32 locals (v0/v1/v2 for offsets 8/9/A, literal at B) give the EXACT register mapping (t6/t7/t8/t9) but spill the three locals to stack (score 1130); register locals instead use a1,a2,a3,t0 (score 435). Tested without success: -mips1, -O2, -O0, -g, dropping -Wab, KMC GCC profiles, nested blocks, compound literals (IDO C89 rejects them), comma-operator preludes, casts of literals, u8/s8 parameter types, struct field access, try_local_repairs 6 families, prove_chain.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795820950.639882,
@@ -8520,7 +8520,7 @@
   "score_after": 9977
  },
  {
-  "function": "func_80057080",
+  "function": "resetPlayerPlacementState",
   "text": "Score-20 ceiling under IDO 5.3 -O1 -mips1 -G0. Target = four addiu $t6..$t9,0xFF then stores 0xB<-t9,0xA<-t8,9<-t7,8<-t6 (delay slot). Descending source stores give same instructions but t6..t9 in source order (20). Ascending source stores give correct register mapping but ascending stores (40). IDO allocates constant temporaries in source-store order; no pure-C shape found that defines constants ascending yet emits stores descending. Tested: locals of every type incl. register s32 (exact mapping but a1-a3+frame, 435), struct fields, volatile stores, static helper args (not inlined), u32 store (950), all flag variants (-O2 325, -O3 325, -G8 320, -mips2 320), prove_chain 157 children, try_local_repairs.\n\nScore 20, 4 register-only rows. Target stores 0xB<-t9,0xA<-t8,9<-t7,8<-t6 with addiu t6..t9,0xFF hoisted; IDO allocates constant temps in source-store order. Need constants defined ascending, stores descending. Header has S_func_80057080_arg0/bytes.\nStore orders, all local types, struct fields, volatile stores, helper args, u32 store, zero-store reorder, flags, local repairs, 157 prove_chain children.\nAll worse/equal: ascending 40, register locals 435 (exact regs but a1-a3+frame), structs/helper >1600, flags 320-325. Best stays 20.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795911497.068021,
@@ -9515,7 +9515,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:48b5ec30cf8645afd15b4e34a12961b98b9faa4c1114e17ec467736c42936323"
  },
  {
-  "function": "func_80057080",
+  "function": "resetPlayerPlacementState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Score-20 ceiling after ~1780 trials. Target: four addiu $t6..$t9,0xFF then stores 0xB<-t9,0xA<-t8,9<-t7,8<-t6 (delay slot). Descending source stores give same insns but t6..t9 in source order (score 20); ascending stores give correct register mapping but ascending stores (score 40). IDO allocates constant temporaries in source-store order; no pure-C shape found. Next: compiler_experiments probing register allocation / scheduling flags.}",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795955893.935173,
@@ -9856,7 +9856,7 @@
   "score_after": 26272
  },
  {
-  "function": "func_80057080",
+  "function": "resetPlayerPlacementState",
   "text": "Best 20 (98.3%). Target: four `addiu $t6..$t9,$zero,0xFF` then `sb $t9,0xB; sb $t8,0xA; sb $t7,9; jr; sb $t6,8`. Descending source stores give correct store order but reversed register pairing (t6\u21920xB, score 20); ascending stores give correct pairing but ascending order (score 40). Need constants created ascending but stores emitted descending. Tried no gain: u8/s32 locals (1470/435), register locals ($a1..$t0 plus frame, 435), `(u8)-1` (20), chained assignment (880), struct/field/const_read local repairs (all 20), all flags (-O2/-O3 325, -g 760). Saved best: revision ebbd43bb3d56bfe6c340.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795974870.661771,
@@ -10166,7 +10166,7 @@
   "score_after": 170
  },
  {
-  "function": "func_80057080",
+  "function": "resetPlayerPlacementState",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 470 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 620 under its own settings (the saved C: 20); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1795986043.862377,
@@ -10691,7 +10691,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eb9c719540e6b901a29d754aba920dabeaec17b1bad3f20d8f09bda28c976750"
  },
  {
-  "function": "func_80057080",
+  "function": "resetPlayerPlacementState",
   "text": "Move on: 20 score is a hard ceiling across ~1780 trials by multiple agents. The 4 remaining diffs are all IDO's constant-register allocation order (t6..t9 created in source-store order vs target's reverse); every tested source shape (ascending/descending stores, locals, casts, flags, CSE tricks) either reproduces 20 or regresses to 40+. No further local edit can close it without original translation-unit compiler context; leave precise handoff and work on tractable functions.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795999190.537647,
@@ -10951,7 +10951,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4bf2cea6e909c8dd23393e4b76f529c2034beac80c60257bd2856b96202b092f"
  },
  {
-  "function": "func_80057080",
+  "function": "resetPlayerPlacementState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Historical 20-point ceiling over ~1780 trials; no new experiment attempted this session.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1796005501.281286,
@@ -11061,7 +11061,7 @@
   "score_after": 1881
  },
  {
-  "function": "func_80057080",
+  "function": "resetPlayerPlacementState",
   "text": "12-insn leaf, score-20 ceiling. Target materializes four 0xFF constants as t6,t7,t8,t9 ascending but stores descending (0xB<-t9 ... 8<-t6 in delay slot). Descending source gives correct store order but t6<-0xB; ascending source gives correct registers but ascending stores. Staging spills/CSEs; local repairs regress.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1796008133.846671,
@@ -11363,7 +11363,7 @@
   "score_after": 1180
  },
  {
-  "function": "func_80057080",
+  "function": "resetPlayerPlacementState",
   "text": "12-insn leaf with a hard 20-point ceiling (~1780 prior trials). Target: addiu t6,t7,t8,t9 = 0xFF ascending, then sw/sh/sh zero, then sb B<-t9, A<-t8, 9<-t7, 8<-t6 (last in jr delay slot). Descending source gives correct store order but constants t6<-B..t9<-8 (score 20); ascending source gives correct mapping but ascending stores (score 40). All 23 permutations of the four store lines scored 30/35/40, none beat 20. This session: try_compiler ascending -O1-mips1=40, descending -O1-mips1=20, -O2-mips2 ascending=345 (CSEs constants to one register); struct-assignment forms spill to stack (1565/1930); compiler_experiments -O2-mips1=325, -O1-mips2=20, -O3-mips1=325, -O0-mips1=760; try_local_repairs families shared_store_constant=1420, constant_store_chain=1140, store_pair_move=80. No flag profile or source form found that keeps ascending constant registers while emitting descending stores.\nall 24 store-line permutations; ascending/descending direct stores; Four-struct assignment; s8-array indexing; 6 flag profiles; 3 local-repair families\nbest unchanged at 20 (4 regalloc rows)",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1796017715.7208152,

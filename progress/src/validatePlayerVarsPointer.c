@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 
 s32 reportGameError();
 extern char D_800DCE10[];
-extern char wonderPauseMenuTextBuffers[];
-extern s32 gAiPlacementTargetText;
+extern char aiPlacementTextBuffers[];
+extern s32 gCurrentAiPlacementTargetText;
 
 /**
  * Checks that the active PlayerVars pointer matches one of the four known player records. Reports a
  * game error when it points elsewhere.
  */
 void validatePlayerVarsPointer(void) {
-    if (((s32)&wonderPauseMenuTextBuffers != (s32)gAiPlacementTargetText) && ((s32)(wonderPauseMenuTextBuffers + 0xB8) != (s32)gAiPlacementTargetText) && ((s32)(wonderPauseMenuTextBuffers + 0x170) != (s32)gAiPlacementTargetText) && ((s32)(wonderPauseMenuTextBuffers + 0x228) != (s32)gAiPlacementTargetText)) {
+    if (((s32)&aiPlacementTextBuffers != (s32)gCurrentAiPlacementTargetText) && ((s32)(aiPlacementTextBuffers + 0xB8) != (s32)gCurrentAiPlacementTargetText) && ((s32)(aiPlacementTextBuffers + 0x170) != (s32)gCurrentAiPlacementTargetText) && ((s32)(aiPlacementTextBuffers + 0x228) != (s32)gCurrentAiPlacementTargetText)) {
         reportGameError("PV does not point to a valid PlayerVars object", D_800DCE10);
     }
 }

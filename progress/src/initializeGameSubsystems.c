@@ -26,8 +26,8 @@ extern u8 audioManagerThreadStack[];
 extern char D_8010DE28[];
 extern s32 D_8010DE30[];
 extern u8 D_8010DE40[];
-extern char wonderPauseMenuTextBuffers[];
-extern s16 *gAiPlacementTargetText;
+extern char aiPlacementTextBuffers[];
+extern s16 *gCurrentAiPlacementTargetText;
 extern char D_8012F7D0[];
 extern char D_8034AD00[];
 extern char D_A8190[];
@@ -57,12 +57,12 @@ void initializeGameSubsystems(void) {
     initializePieceRenderingData();
     initializeVideoBuffersAndTasks();
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
-        gAiPlacementTargetText = (s16 *)((playerIndex * 0xB8) + wonderPauseMenuTextBuffers);
-        initializeScrollerAssetTables((playerIndex * 0xB8) + wonderPauseMenuTextBuffers + 4);
+        gCurrentAiPlacementTargetText = (s16 *)((playerIndex * 0xB8) + aiPlacementTextBuffers);
+        initializeScrollerAssetTables((playerIndex * 0xB8) + aiPlacementTextBuffers + 4);
         func_800535A0(playerIndex);
     }
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
-        D_8010DE30[playerIndex] = (s32)((playerIndex * 0xB8) + 4 + wonderPauseMenuTextBuffers);
+        D_8010DE30[playerIndex] = (s32)((playerIndex * 0xB8) + 4 + aiPlacementTextBuffers);
     }
     initializeControllerQueues(D_8010DE40, audioManagerThreadStack, D_8010DE30, 4);
     initializeRumblePakControllers(D_8010DE40);

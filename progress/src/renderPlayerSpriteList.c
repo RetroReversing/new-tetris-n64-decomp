@@ -1,6 +1,6 @@
 void emitSpriteDisplayList(void *, void *);
 void updateAudioMorph(void *);
-void func_80070D00(u16);
+void setTrailPieceCount(u16);
 void func_80070D30(u8);
 s32 loadSpriteTextureTile(s32);
 void resetDisplayListState(s32);
@@ -17,7 +17,7 @@ void renderPlayerSpriteList(void)
     register s32 spritesRemaining;
 
     playerState = gAiPieceList;
-    func_80070D00(0x100);
+    setTrailPieceCount(0x100);
     func_80070D30(*(u8 *)((char *)playerState + 6));
     loadSpriteTextureTile(*(s32 *)((char *)playerState + 8));
     setTrailRenderMode(0);

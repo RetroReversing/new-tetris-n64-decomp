@@ -1,7 +1,7 @@
 void func_80054220(void *, u8);
 void resetControllerInputStates(void *);
 void resetAnimationListState(void *);
-extern u8 wonderPauseMenuTextBuffers[];
+extern u8 aiPlacementTextBuffers[];
 
 /**
  * Resets pause menu selection state, clears text and animation data for each active player, and starts
@@ -25,7 +25,7 @@ void resetPauseMenuState(u8 *menuState) {
     *(s8 *)(menuState + 6) = 1;
     if (playerIndex < (s32)*(u8 *)(menuState + 5)) {
         do {
-            playerText = (u8 *)((s8 *)wonderPauseMenuTextBuffers + playerIndex * 0xB8);
+            playerText = (u8 *)((s8 *)aiPlacementTextBuffers + playerIndex * 0xB8);
             playerMenu = playerText + 0x28;
             *(s32 *)((s8 *)playerMenu + 0x88) = 0;
             *(s32 *)((s8 *)playerMenu + 0x8C) = 0;

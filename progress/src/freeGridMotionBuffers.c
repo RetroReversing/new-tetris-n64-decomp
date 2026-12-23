@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK freeHeapBlock(s32);                         /* extern */
 extern s32 gridMotionResetBuffer;
-extern s32 gridMotionTargets;
+extern s32 gGridMotionTargets;
 
 /**
  * Releases the buffers used to reset grid motion and store its target data during game
@@ -26,5 +26,5 @@ extern s32 gridMotionTargets;
  */
 void freeGridMotionBuffers(void) {
     freeHeapBlock(gridMotionResetBuffer);
-    freeHeapBlock(gridMotionTargets);
+    freeHeapBlock(gGridMotionTargets);
 }

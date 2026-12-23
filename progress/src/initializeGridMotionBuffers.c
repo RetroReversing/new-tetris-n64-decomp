@@ -20,7 +20,7 @@ void resetGridMotionTarget(void *); /* matched callee */
 M2C_UNK initializeGridMotionTargets(void *);                      /* extern */
 void *allocateScrollerAssetBuffer(M2C_UNK);                       /* extern */
 extern void *gridMotionResetBuffer;
-extern void *gridMotionTargets;
+extern void *gGridMotionTargets;
 
 /**
  * Allocates a small reset buffer and the main grid motion target area, then initializes both for the
@@ -29,6 +29,6 @@ extern void *gridMotionTargets;
 void initializeGridMotionBuffers(void) {
     gridMotionResetBuffer = allocateScrollerAssetBuffer(4);
     resetGridMotionTarget(gridMotionResetBuffer);
-    gridMotionTargets = allocateScrollerAssetBuffer(0x1804);
-    initializeGridMotionTargets(gridMotionTargets);
+    gGridMotionTargets = allocateScrollerAssetBuffer(0x1804);
+    initializeGridMotionTargets(gGridMotionTargets);
 }

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80052A90(s32); /* matched callee */
-void func_80053E70(s8 *); /* matched callee */
+void resetScrollerEntryHeader(s8 *); /* matched callee */
 void func_80053F48(s32); /* matched callee */
 void func_800666A8(s32); /* matched callee */
 void func_8006ADE4(void); /* matched callee */
@@ -30,7 +30,7 @@ void func_80072E24(void *); /* matched callee */
  */
 void deinitializeGameSystems(u8 *gameState) {
     func_80053F48(gameState + 0x6840);
-    func_80053E70(gameState + 8);
+    resetScrollerEntryHeader(gameState + 8);
     func_800666A8(gameState + 0x51F0);
     resetPlayerGameState(gameState + 0x830);
     func_80070EC0(gameState + 0x7D0);

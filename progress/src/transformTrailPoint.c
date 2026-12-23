@@ -1,8 +1,8 @@
-extern TrailGeometry *gActiveTrail;
+extern TrailGeometry *gCurrentTrail;
 
 /** Maps an input point relative to the trail origin into scaled trail coordinates. */
 void transformTrailPoint(s16 *outputPoint, s16 inputX, s16 inputY) {
-    register TrailGeometry *geometry = gActiveTrail;
+    register TrailGeometry *geometry = gCurrentTrail;
     inputX = inputX - geometry->inputXOrigin;
     inputY = inputY - geometry->inputYOrigin;
     inputX = (inputX * geometry->scale) >> 10;

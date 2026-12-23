@@ -37,7 +37,7 @@ extern u8 D_801109F0;
 extern char gWonderImageBuffer[];
 extern u8 D_8011EAED;
 extern u8 D_8011EEEC;
-extern char wonderPauseMenuTextBuffers[];
+extern char aiPlacementTextBuffers[];
 extern s32 D_8011EF54[][46];
 extern void *D_801291F4;
 /**
@@ -191,8 +191,8 @@ void updateGameFlowAndControllers(void)
     do
     {
       s32 sp30;
-      { void *sp24; sp24 = (void *) ((((s8 *) wonderPauseMenuTextBuffers) + (sp4C * 0xB8)) + 0x28);
-      *((s32 *) (((s8 *) sp24) + 0x88)) = *((s32 *) *((s32 **) ((((s8 *) wonderPauseMenuTextBuffers) + (sp4C * 0xB8)) + 0x1C)));
+      { void *sp24; sp24 = (void *) ((((s8 *) aiPlacementTextBuffers) + (sp4C * 0xB8)) + 0x28);
+      *((s32 *) (((s8 *) sp24) + 0x88)) = *((s32 *) *((s32 **) ((((s8 *) aiPlacementTextBuffers) + (sp4C * 0xB8)) + 0x1C)));
       *((s32 *) (((s8 *) sp24) + 0x8C)) = D_8011EF54[sp4C][0];
       func_8006CF08((s32) D_800DFC34, (s32) D_800DFC4C);
       updateControllerStates(sp24, *((s32 *) (((s8 *) sp24) + 0x88)), getGameUpdateDelta()); }

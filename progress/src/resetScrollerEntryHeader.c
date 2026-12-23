@@ -1,4 +1,4 @@
-/* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,9 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK advanceGridMotion(s32, s32);                    /* extern */
-extern s32 gridMotionTargets;
+M2C_UNK resetScrollerEntryState(void *);                      /* extern */
 
-void func_800763EC(s32 arg0) {
-    advanceGridMotion(gridMotionTargets, arg0);
+/**
+ * Clears the scroller entry's leading byte and resets the embedded entry state at offset 0x10.
+ */
+void resetScrollerEntryHeader(s8 *entry) {
+    *entry = 0;
+    resetScrollerEntryState(entry + 0x10);
 }

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 renderPieceAnimation(s8 *);                        /* extern */
-s32 func_80070D00(u16);                         /* extern */
+s32 setTrailPieceCount(u16);                         /* extern */
 
 typedef struct {
     u8 m0;
@@ -49,7 +49,7 @@ void updatePieceAnimationFrame(u8 *arg0) {
         } else {
             *sp1C = (s8) ((s32) ((((Rec_func_80065894_arg0 *) arg0)->m2) * (((Rec_func_80065894_arg0 *) arg0)->m1)) >> 0xC);
         }
-        func_80070D00((((Rec_func_80065894_arg0 *) arg0)->m8));
+        setTrailPieceCount((((Rec_func_80065894_arg0 *) arg0)->m8));
         renderPieceAnimation(sp1C);
     }
         else {

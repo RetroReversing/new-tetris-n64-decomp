@@ -1,5 +1,5 @@
 extern void bzero(void *, s32);
-extern char wonderPauseMenuTextBuffers[];
+extern char aiPlacementTextBuffers[];
 
 /**
  * Clears the four wonder pause menu text buffers using their fixed 0xB8-byte stride.
@@ -9,6 +9,6 @@ void clearWonderPauseMenuBuffers(void) {
 
     bufferIndex = 0;
     do {
-        bzero(wonderPauseMenuTextBuffers + bufferIndex * 0xB8, 0xB8);
+        bzero(aiPlacementTextBuffers + bufferIndex * 0xB8, 0xB8);
     } while (++bufferIndex < 4);
 }

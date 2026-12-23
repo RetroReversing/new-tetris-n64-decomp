@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK renderPieceAnimation(void *);                      /* extern */
 M2C_UNK renderActivePieceIfClear(void *);                      /* extern */
-M2C_UNK func_80070D00(M2C_UNK);                     /* extern */
+M2C_UNK setTrailPieceCount(M2C_UNK);                     /* extern */
 
 /**
  * When the player's scene is active, prepares the current piece's render state and renders its
@@ -26,7 +26,7 @@ M2C_UNK func_80070D00(M2C_UNK);                     /* extern */
  */
 void renderActivePlayerPiece(u8 *playerRenderState) {
     if (M2C_FIELD(playerRenderState, u8 *, 0) == 1) {
-        func_80070D00(0x100);
+        setTrailPieceCount(0x100);
         M2C_FIELD(playerRenderState, s8 *, 0x548) = (s8) ((s32) (M2C_FIELD(playerRenderState, u8 *, 0x14) * 0x60) >> 8);
         renderActivePieceIfClear(playerRenderState + 0x540);
         M2C_FIELD(playerRenderState, u8 *, 0x20) = (u8) M2C_FIELD(playerRenderState, u8 *, 0x14);

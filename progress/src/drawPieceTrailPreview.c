@@ -2,7 +2,7 @@ typedef struct { char b[4]; } U4;
 
 void buildMultisquareTrail(s16 *);
 void updateTrailGeometryState(void);
-void func_80070C40(u16);
+void setActiveTrailPieceCount(u16);
 void setActiveTrailDimensions(s16, s16);
 void setTrailSegmentBounds(s16, s16);
 void transformTrailPoint(u8 *, s16, s16);
@@ -25,7 +25,7 @@ void drawPieceTrailPreview(u8 pieceIndex) {
     s16 pieceCorners[6];
     u8 rotation;
 
-    func_80070C40(0xA00);
+    setActiveTrailPieceCount(0xA00);
     setActiveTrailDimensions(0x500, 0xA00);
     setTrailSegmentBounds(*(s16 *)(gPieceTransformBuffer + 0xB0), *(s16 *)(gPieceTransformBuffer + 0xB2));
     updateTrailGeometryState();

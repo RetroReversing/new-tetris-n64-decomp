@@ -1,6 +1,6 @@
 void buildMultisquareTrail(s16 *);
 void updateTrailGeometryState(void);
-void func_80070C40(u16);
+void setActiveTrailPieceCount(u16);
 void setActiveTrailDimensions(s16, s16);
 void setTrailSegmentBounds(s16, s16);
 extern u8 *D_8011EF10;
@@ -19,7 +19,7 @@ void setupMultisquareTrail(s32 arg0) {
     u8 sp38;
     s16 sp28[8];
 
-    func_80070C40(0x800);
+    setActiveTrailPieceCount(0x800);
     setActiveTrailDimensions(0x500, 0xA00);
     setTrailSegmentBounds(*(s16 *)(gPieceTransformBuffer + 0xB0), *(s16 *)(gPieceTransformBuffer + 0xB2));
     updateTrailGeometryState();

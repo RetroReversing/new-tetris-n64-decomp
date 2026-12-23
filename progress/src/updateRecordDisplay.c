@@ -105,7 +105,7 @@ extern u8 D_8010DE40;
 extern s8 D_801109F0;
 extern u8 gWonderImageBuffer;
 extern s8 D_8011EEF8;
-extern M2C_UNK wonderPauseMenuTextBuffers;
+extern M2C_UNK aiPlacementTextBuffers;
 typedef struct { s32 held; s32 pad[45]; } PadRow;
 extern PadRow D_8011EF54[];
 extern s32 D_8011F240;
@@ -148,7 +148,7 @@ void updateRecordDisplay(void) {
         D_800D0154 = 0;
         return;
     }
-    if (D_800D0150 < 0x78 && (M2C_FIELD(&wonderPauseMenuTextBuffers, s32 *, 0x24) & 0x8000)) {
+    if (D_800D0150 < 0x78 && (M2C_FIELD(&aiPlacementTextBuffers, s32 *, 0x24) & 0x8000)) {
         if (D_800D0150 < 0x1E) {
             D_800D0150 = 0x1E;
         } else if (D_800D0150 < 0x3C) {
@@ -162,7 +162,7 @@ void updateRecordDisplay(void) {
     if (D_8011F254 == 0) {
         D_800D014C++;
     }
-    if (D_800D014C >= 0xBB8 || ((M2C_FIELD(&wonderPauseMenuTextBuffers, s32 *, 0x24) & 0x8000) && D_800D0150 > 0x78)) {
+    if (D_800D014C >= 0xBB8 || ((M2C_FIELD(&aiPlacementTextBuffers, s32 *, 0x24) & 0x8000) && D_800D0150 > 0x78)) {
         D_800D014C = 0xBB8;
         if (D_800D0158-- == 0) {
             D_800D0158 = 2;

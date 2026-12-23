@@ -76,7 +76,7 @@ extern f64 D_800E03F8;
 extern f64 D_800E0400;
 extern s32 gDisplayListHead;
 extern s32 D_8010DE40;
-extern MenuPads wonderPauseMenuTextBuffers[];
+extern MenuPads aiPlacementTextBuffers[];
 extern s32 pieceAudioState;
 extern s32 D_80128EB0;
 extern s32 D_80128F28;
@@ -455,11 +455,11 @@ void func_80099674(MenuState *arg0) {
         if (D_800CFEE4 == 0 && wonderSceneReady != 0xA && wonderSceneReady != 0x10) {
             MenuPad *pad;
             
-            pad = &wonderPauseMenuTextBuffers[0].rest;
+            pad = &aiPlacementTextBuffers[0].rest;
             if (items[controllerInputState[0]].flags & 0x800) {
                 items[controllerInputState[0]].func(items[controllerInputState[0]].data, D_800D3E2C);
             }
-            if (wonderPauseMenuTextBuffers[0].pressed & 0x1000) {
+            if (aiPlacementTextBuffers[0].pressed & 0x1000) {
                 if (&D_800D5850 == D_801291F4 && D_800D3D34 == 1) {
                     items[controllerInputState[0]].a = 0xA0;
                     items[controllerInputState[0]].r = 0xFF;
@@ -516,17 +516,17 @@ void func_80099674(MenuState *arg0) {
                         }
                     }
                 }
-                if ((items[controllerInputState[0]].flags & 0x400) && arg0->active && ((wonderPauseMenuTextBuffers[0].pressed & 0x200) || (wonderPauseMenuTextBuffers[0].pressed & 0x100))) {
+                if ((items[controllerInputState[0]].flags & 0x400) && arg0->active && ((aiPlacementTextBuffers[0].pressed & 0x200) || (aiPlacementTextBuffers[0].pressed & 0x100))) {
                     MenuPick *pick;
                     
                     pick = items[controllerInputState[0]].data;
-                    if (wonderPauseMenuTextBuffers[0].pressed & 0x200) {
+                    if (aiPlacementTextBuffers[0].pressed & 0x200) {
                         if (pick->cur == 0) {
                             pick->cur = pick->count;
                         }
                         pick->cur--;
                     }
-                    if (wonderPauseMenuTextBuffers[0].pressed & 0x100) {
+                    if (aiPlacementTextBuffers[0].pressed & 0x100) {
                         pick->cur++;
                         if (pick->cur >= pick->count) {
                             pick->cur = 0;
@@ -537,9 +537,9 @@ void func_80099674(MenuState *arg0) {
                     }
                     playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 1);
                 }
-                if ((items[controllerInputState[0]].flags & 4) && arg0->active && ((wonderPauseMenuTextBuffers[0].pressed & 0x8000) || (wonderPauseMenuTextBuffers[0].pressed & 0x1000))) {
+                if ((items[controllerInputState[0]].flags & 4) && arg0->active && ((aiPlacementTextBuffers[0].pressed & 0x8000) || (aiPlacementTextBuffers[0].pressed & 0x1000))) {
                     if (D_800D3FF8 == D_801291F4) {
-                        if (wonderPauseMenuTextBuffers[0].pressed & 0x1000) {
+                        if (aiPlacementTextBuffers[0].pressed & 0x1000) {
                             finishDisplayListBatch(&gDisplayListHead);
                             return;
                         }
@@ -559,12 +559,12 @@ void func_80099674(MenuState *arg0) {
                     finishDisplayListBatch(&gDisplayListHead);
                     return;
                 }
-                if ((items[controllerInputState[0]].flags & 0x10) && arg0->active && (wonderPauseMenuTextBuffers[0].pressed & 0x8000) && D_800D3CF8 == 0) {
+                if ((items[controllerInputState[0]].flags & 0x10) && arg0->active && (aiPlacementTextBuffers[0].pressed & 0x8000) && D_800D3CF8 == 0) {
                     D_800D3E34 = 2;
                     startLogoFadeIn(9.0f);
                     playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 4);
                 }
-                if (D_800D3E34 == 0 && (wonderPauseMenuTextBuffers[0].pressed & 0x8000)) {
+                if (D_800D3E34 == 0 && (aiPlacementTextBuffers[0].pressed & 0x8000)) {
                     D_800D3E2C = 0.0f;
                     resetMenuEntryBlockTransforms(arg0);
                     if (D_800D3D20) {
@@ -572,7 +572,7 @@ void func_80099674(MenuState *arg0) {
                     }
                     D_800D3D90 = 1;
                 }
-                if ((wonderPauseMenuTextBuffers[0].pressed & 0x4000) && D_800D3CF8 == 0 && items[0].back) {
+                if ((aiPlacementTextBuffers[0].pressed & 0x4000) && D_800D3CF8 == 0 && items[0].back) {
                     if (&D_800D5D48 == items && D_800D5B25) {
                         D_800D5B25 = 0;
                         D_800D5B20 = 0;

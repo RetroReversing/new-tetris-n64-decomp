@@ -20,7 +20,7 @@ M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK resetPauseMenuControllerState(M2C_UNK *);                   /* extern */
 M2C_UNK releaseAndClearHeapBlock(void *);                      /* extern */
 M2C_UNK freeHeapBlock(s32);                         /* extern */
-extern M2C_UNK wonderPauseMenuTextBuffers;
+extern M2C_UNK aiPlacementTextBuffers;
 
 /**
  * Releases the pause menu's continuation resources, resets its controller state, and waits for pending
@@ -30,7 +30,7 @@ void freePauseMenuContinueResources(u8 *menuState) {
     waitForAssetTransfers();
     freeHeapBlock(M2C_FIELD(menuState, s32 *, 0x80));
     releaseAndClearHeapBlock(menuState + 4);
-    resetPauseMenuControllerState(&wonderPauseMenuTextBuffers);
+    resetPauseMenuControllerState(&aiPlacementTextBuffers);
     M2C_FIELD(menuState, s8 *, 0x88) = 0;
     M2C_FIELD(menuState, s8 *, 0) = 0;
     waitForAssetTransfers();

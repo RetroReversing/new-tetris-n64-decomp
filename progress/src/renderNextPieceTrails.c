@@ -1,6 +1,6 @@
 extern u8 *gMultisquareTrailVertices;
 s32 renderScaledPieceAnimation(void *, u8);
-void func_80070D00(u16);
+void setTrailPieceCount(u16);
 void func_80070D30(u8);
 
 /**
@@ -17,6 +17,6 @@ void renderNextPieceTrails(void) {
             renderScaledPieceAnimation(0x78 + trailVertices + previewIndex * 0xA28, *(u8 *)(trailVertices + 0x291A));
         }
     }
-    func_80070D00(0x100);
+    setTrailPieceCount(0x100);
     func_80070D30(0xFF);
 }

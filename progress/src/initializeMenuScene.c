@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80060AD4(s32);
+void initializePlayerPieceStates(s32);
 void initializeSelectedPieceStates(void *, s32, u8, u8);
 s32 getWonderImageLoadSize(s32, s32);
 void * allocateScrollerAssetBuffer(s32);
@@ -35,7 +35,7 @@ extern M2C_UNK D_800D40B0;
 extern M2C_UNK D_800D40B4;
 extern M2C_UNK D_800D40B8;
 extern M2C_UNK D_800D40BC;
-extern M2C_UNK wonderPauseMenuTextBuffers;
+extern M2C_UNK aiPlacementTextBuffers;
 extern M2C_UNK D_8011EF54;
 extern M2C_UNK D_80128EB0;
 extern M2C_UNK D_80128F28;
@@ -53,11 +53,11 @@ void initializeMenuScene(s32 menuMode, s32 selectedPlayerCount) {
     void *playerState;
 
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
-        playerState = (playerIndex * 0xB8) + 0x28 + (u8 *)&wonderPauseMenuTextBuffers;
-        func_80060AD4((s32)playerState);
+        playerState = (playerIndex * 0xB8) + 0x28 + (u8 *)&aiPlacementTextBuffers;
+        initializePlayerPieceStates((s32)playerState);
         initializeSelectedPieceStates(playerState, 0xF00, 0x20, 0xA);
         initializeSelectedPieceStates(playerState, 0xC000, 0x10, 0x10);
-        *(s32 *)((u8 *)&wonderPauseMenuTextBuffers + 0x20) = (*(s32 *)((u8 *)&D_8011EF54 + playerIndex * 0xB8) = 0, *(s32 *)((u8 *)&wonderPauseMenuTextBuffers + playerIndex * 0xB8 + 0x24));
+        *(s32 *)((u8 *)&aiPlacementTextBuffers + 0x20) = (*(s32 *)((u8 *)&D_8011EF54 + playerIndex * 0xB8) = 0, *(s32 *)((u8 *)&aiPlacementTextBuffers + playerIndex * 0xB8 + 0x24));
     }
     pieceRenderDataInitialized = 4;
     D_800D3CF0 = 0;

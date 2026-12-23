@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK resetScrollerEntryState(void *);                      /* extern */
+extern void *gCurrentTrail;
 
-void func_80053E70(s8 *arg0) {
-    *arg0 = 0;
-    resetScrollerEntryState(arg0 + 0x10);
+void setActiveTrailPieceCount(u16 arg0) {
+    M2C_FIELD(gCurrentTrail, s16 *, 2) = arg0;
+    M2C_FIELD(gCurrentTrail, u8 *, 0) = (u8) (M2C_FIELD(gCurrentTrail, u8 *, 0) | 1);
 }

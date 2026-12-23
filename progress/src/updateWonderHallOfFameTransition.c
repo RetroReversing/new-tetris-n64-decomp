@@ -30,7 +30,7 @@ extern s32 wonderHallTransitionState;
 extern s32 wonderHallTransitionPending;
 extern s32 wonderHallRevealFrames;
 extern s32 wonderHallFadeOutActive;
-extern M2C_UNK wonderPauseMenuTextBuffers;
+extern M2C_UNK aiPlacementTextBuffers;
 
 /**
  * Advances the Wonder Hall of Fame reveal and logo fade. Once the text is ready, it waits for asset
@@ -47,7 +47,7 @@ void updateWonderHallOfFameTransition(void) {
             wonderHallRevealFrames = 0;
             return;
         }
-        if (((M2C_FIELD(&wonderPauseMenuTextBuffers, s32 *, 0x24) & 0x8000) || ((s32) M2C_FIELD(wonderHallDisplayTransforms, u16 *, 6) >= wonderHallRevealThreshold)) && (wonderHallRevealFrames >= 0x3D)) {
+        if (((M2C_FIELD(&aiPlacementTextBuffers, s32 *, 0x24) & 0x8000) || ((s32) M2C_FIELD(wonderHallDisplayTransforms, u16 *, 6) >= wonderHallRevealThreshold)) && (wonderHallRevealFrames >= 0x3D)) {
             startLogoFadeIn(20.0f);
             wonderHallTransitionPending = 1;
             wonderHallTransitionState = 1;

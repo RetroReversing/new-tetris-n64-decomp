@@ -20,10 +20,10 @@ u64 __ull_div(s32, u32, M2C_UNK, M2C_UNK);
 void initializeBoardCells(void);
 void reportAssertionFailure(char *, char *, s32);
 M2C_UNK selectPlayerGameState(s32);
-void func_8005061C(u8);
+void selectAiPlacementTargetText(u8);
 void loadFinishBannerTextures(u8);
 M2C_UNK setupGameSession(s32, u32 *);
-void func_80060AD4(s32);
+void initializePlayerPieceStates(s32);
 void initializeSelectedPieceStates(void *, s32, u8, u8);
 M2C_UNK func_80062788(u8);
 M2C_UNK loadWonderImageForPlayerCount(u8);
@@ -50,7 +50,7 @@ extern char D_800DCCD0[];
 extern char D_800DCCD8[];
 extern u8 gWonderImageBuffer[];
 extern u8 numberOfActivePlayers;
-extern u8 *gAiPlacementTargetText;
+extern u8 *gCurrentAiPlacementTargetText;
 extern s32 *wonderBackdropState;
 
 struct __rows_base_4 { char pad[0xe12c]; struct { s32 m0; } e[1]; };
@@ -125,13 +125,13 @@ void initializeGameSession(u8 playerCount, s32 handicapValues) {
     for (setupPlayerIndex = 0; setupPlayerIndex < (s32) playerCount; setupPlayerIndex++) {
         (((struct __rows_base_4 *)gameState)->e[setupPlayerIndex].m0) = allocateScrollerAssetBuffer(0x6848);
         selectPlayerGameState(setupPlayerIndex);
-        func_8005061C(setupPlayerIndex);
-        commandBuffer = (s32) (gAiPlacementTargetText + 0x28);
-        func_80060AD4(commandBuffer);
+        selectAiPlacementTargetText(setupPlayerIndex);
+        commandBuffer = (s32) (gCurrentAiPlacementTargetText + 0x28);
+        initializePlayerPieceStates(commandBuffer);
         initializeSelectedPieceStates(commandBuffer, 0xF00, 8, 4);
         initializeSelectedPieceStates(commandBuffer, 0xC000, 0x10, 0x10);
-        M2C_FIELD(gAiPlacementTargetText, s32 *, 0x24) = 0;
-        M2C_FIELD(gAiPlacementTargetText, s32 *, 0x20) = (s32) M2C_FIELD(gAiPlacementTargetText, s32 *, 0x24);
+        M2C_FIELD(gCurrentAiPlacementTargetText, s32 *, 0x24) = 0;
+        M2C_FIELD(gCurrentAiPlacementTargetText, s32 *, 0x20) = (s32) M2C_FIELD(gCurrentAiPlacementTargetText, s32 *, 0x24);
         params.sp5D = *(u8 *)(handicapValues + setupPlayerIndex);
         setupGameSession((((struct __rows_base_4 *)gameState)->e[setupPlayerIndex].m0), &params.sp54);
     }

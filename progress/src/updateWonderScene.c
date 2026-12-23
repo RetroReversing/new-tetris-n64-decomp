@@ -36,7 +36,7 @@ extern f64 D_800DE028;
 extern f64 D_800DE030;
 extern f64 D_800DE038;
 extern u16 gEndScrollerPlayerIndex;
-extern s32 wonderPauseMenuTextBuffers;
+extern s32 aiPlacementTextBuffers;
 extern s32 D_8011FE9C;
 extern void *D_8011FEA8;
 extern void *D_8011FEAC;
@@ -59,7 +59,7 @@ s32 updateWonderScene(s32 arg0) {
         func_800AE700(D_8011FEAC, D_800D3180);
         arg0 = drawBackdropTiles(D_8011FEAC, arg0, (u8 *)&D_8038AD00 + ((gEndScrollerPlayerIndex ^ 1) * 0x3A980), 0xFA, 0xFA, 0xFA, 0xC0);
     }
-    if ((wonderSceneReady == 0xD) && (*(s32 *)(*(s32 *)((s8 *)&wonderPauseMenuTextBuffers + 0x1C) + 0) & 0x1000) && !(*(s32 *)(*(s32 *)((s8 *)&wonderPauseMenuTextBuffers + 0x1C) + 4) & 0x1000)) {
+    if ((wonderSceneReady == 0xD) && (*(s32 *)(*(s32 *)((s8 *)&aiPlacementTextBuffers + 0x1C) + 0) & 0x1000) && !(*(s32 *)(*(s32 *)((s8 *)&aiPlacementTextBuffers + 0x1C) + 4) & 0x1000)) {
         D_800D3040 ^= 1;
     }
     buildVerticalLookAtMatrix(D_8011FE9C, 0.0f, 0.0f, 0xC0A00000, 0.0f, 0.0f, 0.0f);

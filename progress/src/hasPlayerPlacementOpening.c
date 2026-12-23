@@ -1,5 +1,5 @@
 s32 selectPlayerGameState(u32);
-s32 func_8005061C(u32);
+s32 selectAiPlacementTargetText(u32);
 s32 hasUnfilledCellsInColumn(s32);
 extern u8 numberOfActivePlayers;
 
@@ -12,7 +12,7 @@ s32 hasPlayerPlacementOpening(s32 arg0) {
     register u32 playerIndex = 0;
     while (playerIndex < (u8)numberOfActivePlayers && hasOpening == 0) {
         selectPlayerGameState(playerIndex);
-        func_8005061C(playerIndex);
+        selectAiPlacementTargetText(playerIndex);
         if (hasUnfilledCellsInColumn(7) != 0) {
             hasOpening = 1;
         }

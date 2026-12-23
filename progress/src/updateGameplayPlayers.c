@@ -25,7 +25,7 @@ void updatePlayerControllerRepeats(s32 *);
 void updatePauseMenuSelection(s32 *);
 void updateEachGameplayPlayer(s32 *);
 M2C_UNK advanceClampedValue(void *, f32);
-M2C_UNK func_800763EC(u32);
+M2C_UNK advanceConfiguredGridMotion(u32);
 extern u8 wonderSceneReady;
 extern u32 gFrameDelta;
 
@@ -52,7 +52,7 @@ void updateGameplayPlayers(s32 *gameState) {
         if (countPlayersWithActiveRecords((s32)gameState) != 0) {
             M2C_FIELD(gameState, s32 *, 0xE4E8) = (s32) (M2C_FIELD(gameState, s32 *, 0xE4E8) + gFrameDelta);
         }
-        func_800763EC(gFrameDelta);
+        advanceConfiguredGridMotion(gFrameDelta);
         updatePlayerControllerRepeats(gameState);
         if (M2C_FIELD(gameState, u8 *, 0) == 0) {
             processGameplayControllerInput();

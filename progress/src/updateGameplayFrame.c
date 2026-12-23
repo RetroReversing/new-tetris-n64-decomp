@@ -1,7 +1,7 @@
 void advanceRecordAnimation(u8 *, s32);
 void updateBothHeldPieces(s32, s32);
 void updateActiveGameplayTimers(u8 *, s32);
-void func_8006D1B0(s32, s32);
+void updatePlayerBoardPieceQueue(s32, s32);
 void updateAiPieceTargets(void);
 void updateActivePiecePreviews(void);
 s32 updateWonderSceneObject(void *, s32);
@@ -31,7 +31,7 @@ u8 updateGameplayFrame(u8 *gameState) {
     if (gameState[2] != 0 && gameState[3] == 0) {
         updateBothHeldPieces((s32)(gameState + 0x51F0), gFrameDelta);
         func_8006CF08("Tetris_Update", "PieceHold_Update");
-        func_8006D1B0((s32)(gameState + 0x830), gFrameDelta);
+        updatePlayerBoardPieceQueue((s32)(gameState + 0x830), gFrameDelta);
         func_8006CF08("Tetris_Update", "Board_Update");
         advanceRecordAnimation(gameState + 0x6808, gFrameDelta);
         func_8006CF08("Tetris_Update", "GameStats_Update");

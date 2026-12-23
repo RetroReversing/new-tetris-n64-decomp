@@ -13,7 +13,7 @@ s32 beginPauseMenuTransition();
 s32 markActiveFinishTimersElapsed();
 extern u8 D_800CFF50;
 extern u32 gFrameDelta;
-extern char wonderPauseMenuTextBuffers[];
+extern char aiPlacementTextBuffers[];
 
 /**
  * Checks active players for pause menu input and dispatches the selected player's action. When no
@@ -32,7 +32,7 @@ void updatePauseMenuSelection(u8 *menuState) {
     hasSelectedPlayer = 0;
     selectedPlayerIndex = 0;
     for (playerIndex = 0; playerIndex < (s32) M2C_FIELD(menuState, u8 *, 5); playerIndex++) {
-        if ((M2C_FIELD(M2C_FIELD(((s32 *)menuState + playerIndex), s32 **, 0xE12C), u8 *, 2) != 0) && ((playerTextState = (u8 *)(wonderPauseMenuTextBuffers + ((playerIndex * 0xB8) + 0x28))), (*(s32 *)((s8 *)playerTextState + 0x8C) & 0x1000)) && (D_800CFF50 != 0)) {
+        if ((M2C_FIELD(M2C_FIELD(((s32 *)menuState + playerIndex), s32 **, 0xE12C), u8 *, 2) != 0) && ((playerTextState = (u8 *)(aiPlacementTextBuffers + ((playerIndex * 0xB8) + 0x28))), (*(s32 *)((s8 *)playerTextState + 0x8C) & 0x1000)) && (D_800CFF50 != 0)) {
             hasSelectedPlayer = 1;
             selectedPlayerIndex = playerIndex;
         }
@@ -49,7 +49,7 @@ void updatePauseMenuSelection(u8 *menuState) {
         timeoutPlayerIndex = 0;
         hasActiveSelection = 0;
         for (; timeoutPlayerIndex < (s32) M2C_FIELD(menuState, u8 *, 5); timeoutPlayerIndex++) {
-            timeoutTextState = (u8 *)(wonderPauseMenuTextBuffers + ((timeoutPlayerIndex * 0xB8) + 0x28));
+            timeoutTextState = (u8 *)(aiPlacementTextBuffers + ((timeoutPlayerIndex * 0xB8) + 0x28));
             if (*(s32 *)((s8 *)timeoutTextState + 0x8C) & 0x9000) {
                 hasActiveSelection = 1;
             }

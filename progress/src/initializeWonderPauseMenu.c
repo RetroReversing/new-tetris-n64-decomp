@@ -23,7 +23,7 @@ void loadScrollerImagePaletteMap(s32, s32);
 void *allocateScrollerAssetBuffer(s32);
 void loadSfxBank(void *);
 extern char wonderPauseMenuSoundBank[];
-extern char wonderPauseMenuTextBuffers[];
+extern char aiPlacementTextBuffers[];
 extern s32 selectPauseMenuContinue;
 extern s32 selectPauseMenuProgress;
 extern s32 selectPauseMenuExit;
@@ -63,7 +63,7 @@ void initializeWonderPauseMenu(S_func_80071BF0_arg0 *menuState) {
     *(void **)(menuState->unk_80 + 0x88) = &selectPauseMenuExit;
     menuState->unk_84 = menuState->unk_80;
     initializePauseMenuSelection(menuState->unk_84);
-    resetPauseMenuControllerState(&wonderPauseMenuTextBuffers);
+    resetPauseMenuControllerState(&aiPlacementTextBuffers);
     menuState->unk_88 = 0;
     menuState->unk_00 = 0;
 }

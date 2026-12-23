@@ -18,6 +18,9 @@ extern f32 m2c_fbits;
 
 M2C_UNK updateBoardPieceQueue(s32, s32);                    /* extern */
 
-void func_8006E6F4(s32 arg0, s32 arg1) {
-    updateBoardPieceQueue(arg0 + 0x344, arg1);
+/**
+ * Updates the board piece queue embedded at offset 0x344 in the player state.
+ */
+void updateEmbeddedBoardPieceQueue(s32 playerState, s32 updateMode) {
+    updateBoardPieceQueue(playerState + 0x344, updateMode);
 }

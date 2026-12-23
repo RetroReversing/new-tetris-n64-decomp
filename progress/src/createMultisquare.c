@@ -20,7 +20,7 @@ extern V3i_6A050 D_800CFFF0;
 extern s32 pieceMoveSfxBankParameters;
 extern Squares_6A050 *gWonderPieceState;
 extern Board_6A050 *boardColumnCellPointers;
-extern Tick_6A050 *gActiveTrail;
+extern Tick_6A050 *gCurrentTrail;
 extern s32 pieceAudioState;
 
 /** Allocates a multisquare, assigns its four-by-four board blocks, and initializes its visual state.
@@ -60,7 +60,7 @@ void *createMultisquare(s32 originX, s32 originY, u8 squareType) {
     worldOrigin.x = (originX << 8) - 0x80; worldOrigin.y = (originY << 8) - 0x80;
     worldOrigin.z = 0;
     transformTrailPointWithGeometry((s16 *) &screenOrigin, (s16 *) &worldOrigin);
-    initializeMultisquareGlow(square->anim, screenOrigin, gActiveTrail->f2 >> 8);
+    initializeMultisquareGlow(square->anim, screenOrigin, gCurrentTrail->f2 >> 8);
     squareId = square->id;
     for (row = originY; row < originY + 4; row++) {
         for (column = originX; column < originX + 4; column++) {

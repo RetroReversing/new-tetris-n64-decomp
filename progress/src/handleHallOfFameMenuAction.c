@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 void startLogoFadeIn(f32);
-extern M2C_UNK wonderPauseMenuTextBuffers;
+extern M2C_UNK aiPlacementTextBuffers;
 
 /**
  * Uses the wonder menu flags to update the current Hall of Fame menu action. The high priority flag
@@ -24,7 +24,7 @@ extern M2C_UNK wonderPauseMenuTextBuffers;
  * actions.
  */
 void handleHallOfFameMenuAction(u8 *menuAction) {
-    register s32 menuFlags = M2C_FIELD(&wonderPauseMenuTextBuffers, s32 *, 0x24);
+    register s32 menuFlags = M2C_FIELD(&aiPlacementTextBuffers, s32 *, 0x24);
     if (menuFlags & 0x8000) {
         if (*menuAction == 0xA) {
             startLogoFadeIn(90.0f);

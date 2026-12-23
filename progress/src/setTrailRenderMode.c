@@ -1,4 +1,4 @@
-extern void *gActiveTrail;
+extern void *gCurrentTrail;
 extern s32 *D_8011FC4C;
 extern s32 buildTrailQuadVertices(void);
 extern s32 transformTileStripVertices(void);
@@ -9,7 +9,7 @@ extern s32 func_8006F7E8(void);
  * rendering.
  */
 void setTrailRenderMode(u8 renderMode) {
-    *(s8 *)((s8 *)gActiveTrail + 0x1E) = renderMode;
+    *(s8 *)((s8 *)gCurrentTrail + 0x1E) = renderMode;
     switch (renderMode) {
         case 0:
             D_8011FC4C = &buildTrailQuadVertices;
