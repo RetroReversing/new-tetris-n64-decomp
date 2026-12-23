@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80073178(void *, u8, u8); /* matched callee */
-void func_8007318C(u8 *, u8);      /* matched callee */
+void initializeIndicatorRow(u8 *, u8);      /* matched callee */
 
 /**
  * Updates each player indicator row using the supplied value, then sets that same value on the
@@ -33,5 +33,5 @@ void updatePlayerIndicatorRows(u8 *indicatorState, u8 selectedRow, u8 indicatorV
             rowIndex += 1;
         } while (rowIndex < *(u8 *)(indicatorState + 4));
     }
-    func_8007318C((u8 *)(*(s32 *)(indicatorState + 0) + selectedRow * 0xC), indicatorValue);
+    initializeIndicatorRow((u8 *)(*(s32 *)(indicatorState + 0) + selectedRow * 0xC), indicatorValue);
 }

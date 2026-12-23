@@ -3600,7 +3600,7 @@
   "score_after": 865
  },
  {
-  "function": "func_8007318C",
+  "function": "initializeIndicatorRow",
   "text": "Profile probe: this saved C scores 440 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (270 functions of this project were built with it), 680 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795797935.0212858,
@@ -5092,7 +5092,7 @@
   "score_after": 124
  },
  {
-  "function": "func_8006D11C",
+  "function": "getPieceSwapDisplayPositions",
   "text": "Profile probe: this saved C scores 905 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (300 functions of this project were built with it), 1495 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795822799.1664178,
@@ -5100,7 +5100,7 @@
   "score_after": 905
  },
  {
-  "function": "func_8007318C",
+  "function": "initializeIndicatorRow",
   "text": "Profile probe: this saved C scores 440 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (300 functions of this project were built with it), 680 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795822799.192066,
@@ -6381,6 +6381,15 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:f994eafc33b74206e0140c72e01d87c35a1aa1af4b509db2bcf0d46db07d3cfd"
  },
  {
+  "function": "getPlayerRecordIndexById",
+  "text": "Matched with `s32 func_80050CA8(u8 *arg0, u8 arg1)` and direct `== arg1` (no explicit mask), identical trick to func_80050A64.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795829888.3246772,
+  "score_before": 520,
+  "score_after": 0,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:86c33676306eae263c7b46b20e4720ecce3115e77c82f5c709dd29c79725d880"
+ },
+ {
   "function": "countPlayersWithActiveRecords",
   "text": "Matched C: three `register` locals (u32 i, s32 count, u32 n) with `n = D_8011EF20;` before the for loop. IDO allocates them to $a1/$a2/$a3 and reserves a 0x10 frame (4 bytes per register local). Address `((char *)((u32 *)arg0 + var_a1) + 0xE12C)` gives the base-first addu.",
   "by": "opencode-hy4-flash-free-1",
@@ -6408,7 +6417,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:1eff6be23316e7c59f74ead03ffd912ff620b23ca8186e06bcfc46623ef41f03"
  },
  {
-  "function": "func_8006D11C",
+  "function": "getPieceSwapDisplayPositions",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 15; 3 differing rows (1 opcode, 1 operand, 1 inserted; advisory).\nTarget: \nCandidate: lwl $at, ($t2)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sh $t0, 0x1e($sp)\n  = addiu $t2, $sp, 0x1c\n> T:  | C: lwl $at, ($t2)\ni T: lw $at, ($t2) | C: lw $t1, 0x20($sp)\n| T: lw $t1, 0x20($sp) | C: lwr $at, 3($t2)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795830450.56283,
@@ -6577,7 +6586,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:19f2a9d7abb8c352a9ecc9be7f012cbbc09e41e02a89bda5d2e7503855247aff"
  },
  {
-  "function": "hasPiecePositionClearance",
+  "function": "isPiecePositionClear",
   "text": "Matched with `typedef struct { s16 a, b; } H4;`, `register s32 var_s0;` and `for (var_s0 = 0; var_s0 < 4; var_s0++) { func_80064E10(arg0, var_s0, &sp20); if (func_8006E4E8(sp20.a, sp20.b) == 0) return 0; } return 1;`. The `lh a0,0x20; lh a1,0x22` pair is two s16 fields of the H4 output struct, not two separate locals.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795833179.615947,
@@ -48953,15 +48962,6 @@
   "created_at": 1797996483.8366342,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "getPlayerRecordIndexById",
-  "text": "Matched with `s32 func_80050CA8(u8 *arg0, u8 arg1)` and direct `== arg1` (no explicit mask), identical trick to func_80050A64.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795829888.3246772,
-  "score_before": 520,
-  "score_after": 0,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:86c33676306eae263c7b46b20e4720ecce3115e77c82f5c709dd29c79725d880"
  },
  {
   "function": "getPlayerRecordIndexById",

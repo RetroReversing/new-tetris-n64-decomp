@@ -7,7 +7,7 @@ extern s32 hasClearanceForPiecePosition(s16, s16);
  * Checks the four vertices projected from a piece position for board clearance. Returns 1 when every
  * vertex is clear and 0 as soon as one is blocked.
  */
-s32 hasPiecePositionClearance(s32 piecePosition) {
+s32 isPiecePositionClear(s32 piecePosition) {
     register s32 vertexIndex;
     H4 projectedVertex;
 

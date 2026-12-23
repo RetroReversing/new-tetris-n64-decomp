@@ -1,7 +1,7 @@
 typedef struct { s16 lo; u16 hi; } Pair800667DC;
 s32 initializePieceDisplayState();
 s32 copyPieceDisplayData();
-s32 findPieceSpawnHeight();
+s32 adjustPieceToSpawnHeight();
 
 /**
  * Checks whether the piece's displayed position or type changed. If so, it refreshes the render data
@@ -18,6 +18,6 @@ void updatePiecePositionDisplay(u8 *pieceState, Pair800667DC pieceX, Pair800667D
         *(s16 *)((s8 *)pieceState + 0x526) = pieceX.lo;
         initializePieceDisplayState(pieceState + 8, *(s32 *)((s8 *)pieceState + 0x520), pieceX, pieceY, pieceType.hi, 0xFF);
         copyPieceDisplayData(pieceState + 0x500, pieceState + 8);
-        findPieceSpawnHeight(pieceState);
+        adjustPieceToSpawnHeight(pieceState);
     }
 }

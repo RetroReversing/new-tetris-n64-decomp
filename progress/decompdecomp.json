@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798002934.075448,
- "revision": 14242,
+ "saved_at": 1798002952.872235,
+ "revision": 14247,
  "title": "NEW TETRIS",
  "platform": "n64",
  "game": {
@@ -4110,21 +4110,6 @@
     "-Xcpluscomm",
     "-Wab,-r4300_mul"
    ]
-  },
-  "93992:2147814568": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O1",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "getPlayerRecordIndexById",
-   "vram": 2147814568
   }
  },
  "instructions": "",
@@ -4628,8 +4613,7 @@
   "local_source_12884903459": "common_local_source_12884903459.h",
   "local_source_12884903461": "common_local_source_12884903461.h",
   "local_source_12884903467": "common_local_source_12884903467.h",
-  "local_source_12884903468": "common_local_source_12884903468.h",
-  "main": "common_main.h"
+  "local_source_12884903468": "common_local_source_12884903468.h"
  },
  "functions": {
   "initializeControllerQueues": {
@@ -6478,7 +6462,7 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
   },
-  "hasPiecePositionClearance": {
+  "isPiecePositionClear": {
    "vram": 2147897800,
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
@@ -6674,13 +6658,12 @@
   "func_80066730": {
    "vram": 2147903280,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false,
-   "build": "src/main/func_80066730.c"
+   "readable": false
   },
-  "findPieceSpawnHeight": {
+  "adjustPieceToSpawnHeight": {
    "vram": 2147903356,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "updatePiecePositionDisplay": {
    "vram": 2147903452,
@@ -7361,11 +7344,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
   },
-  "func_8006D11C": {
+  "getPieceSwapDisplayPositions": {
    "vram": 2147930396,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false,
-   "build": "src/main/func_8006D11C.c"
+   "readable": true
   },
   "func_8006D17C": {
    "vram": 2147930492,
@@ -8146,11 +8128,10 @@
    "readable": false,
    "build": "src/main/func_80073178.c"
   },
-  "func_8007318C": {
+  "initializeIndicatorRow": {
    "vram": 2147955084,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false,
-   "build": "src/main/func_8007318C.c"
+   "readable": false
   },
   "drawStatusIcons": {
    "vram": 2147955180,
@@ -12151,7 +12132,7 @@
   "func_800659C0": "local_source_12884902259",
   "func_80066160": "local_source_12884902270",
   "func_800661A0": "local_source_12884902271",
-  "findPieceSpawnHeight": "local_source_12884902279",
+  "adjustPieceToSpawnHeight": "local_source_12884902279",
   "func_8006705C": "local_source_12884902293",
   "movePieceUpWithWallKick": "local_source_12884902294",
   "movePieceLeftWithWallKick": "local_source_12884902295",
@@ -14638,7 +14619,7 @@
    "status": "open"
   },
   {
-   "name": "hasPiecePositionClearance",
+   "name": "isPiecePositionClear",
    "vram": 2147897800,
    "size": 112,
    "status": "open"
@@ -14860,7 +14841,7 @@
    "status": "open"
   },
   {
-   "name": "findPieceSpawnHeight",
+   "name": "adjustPieceToSpawnHeight",
    "vram": 2147903356,
    "size": 96,
    "status": "open"
@@ -15634,7 +15615,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006D11C",
+   "name": "getPieceSwapDisplayPositions",
    "vram": 2147930396,
    "size": 96,
    "status": "open"
@@ -16528,7 +16509,7 @@
    "status": "open"
   },
   {
-   "name": "func_8007318C",
+   "name": "initializeIndicatorRow",
    "vram": 2147955084,
    "size": 96,
    "status": "open"
@@ -23640,7 +23621,7 @@
    "kind": "func"
   },
   {
-   "name": "hasPiecePositionClearance",
+   "name": "isPiecePositionClear",
    "address": 2147897800,
    "size": 112,
    "kind": "func"
@@ -23778,7 +23759,7 @@
    "kind": "func"
   },
   {
-   "name": "findPieceSpawnHeight",
+   "name": "adjustPieceToSpawnHeight",
    "address": 2147903356,
    "size": 96,
    "kind": "func"
@@ -24315,6 +24296,12 @@
    "name": "getSwappedPieceMotionTarget",
    "address": 2147930284,
    "size": 112,
+   "kind": "func"
+  },
+  {
+   "name": "getPieceSwapDisplayPositions",
+   "address": 2147930396,
+   "size": 96,
    "kind": "func"
   },
   {
@@ -24921,6 +24908,12 @@
    "name": "forwardPlayerOverflow",
    "address": 2147954736,
    "size": 252,
+   "kind": "func"
+  },
+  {
+   "name": "initializeIndicatorRow",
+   "address": 2147955084,
+   "size": 96,
    "kind": "func"
   },
   {
