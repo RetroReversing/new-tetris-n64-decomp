@@ -1,5 +1,5 @@
 s32 drawGlyphTile();
-extern u8 glyphAdvanceIndexByCharacter[];
+extern u8 glyphMetricIndexByCharacter[];
 typedef struct { int field_0; unsigned char pad_4[114]; short field_76; } __repair_record_arg1;
 /**
  * Draws the text rows stored in a hall-of-fame record, emitting display-list commands for the selected
@@ -18,8 +18,8 @@ void drawHallOfFameTextRows(s32 displayList, u8 *textRecord, s32 top, s32 left, 
     {
       do
       {
-        drawGlyphTile(displayList, ((__repair_record_arg1*)textRecord)->field_0, 0, ((*(glyphAdvanceIndexByCharacter + (*(right + rowIndex)))) * (((__repair_record_arg1*)textRecord)->field_76)) + green, ((s16 *)((s8 *) textRecord + 4))[*(glyphAdvanceIndexByCharacter + (*(right + rowIndex)))] - 1, ((*(glyphAdvanceIndexByCharacter + (*(right + rowIndex)))) * (((__repair_record_arg1*)textRecord)->field_76)) + blue, top, left, bottom, clipLeft, clipTop, red);
-        top += *((s16 *) (((s8 *) (textRecord + ((*(glyphAdvanceIndexByCharacter + (*(right + rowIndex)))) * 2))) + 4));
+        drawGlyphTile(displayList, ((__repair_record_arg1*)textRecord)->field_0, 0, ((*(glyphMetricIndexByCharacter + (*(right + rowIndex)))) * (((__repair_record_arg1*)textRecord)->field_76)) + green, ((s16 *)((s8 *) textRecord + 4))[*(glyphMetricIndexByCharacter + (*(right + rowIndex)))] - 1, ((*(glyphMetricIndexByCharacter + (*(right + rowIndex)))) * (((__repair_record_arg1*)textRecord)->field_76)) + blue, top, left, bottom, clipLeft, clipTop, red);
+        top += *((s16 *) (((s8 *) (textRecord + ((*(glyphMetricIndexByCharacter + (*(right + rowIndex)))) * 2))) + 4));
         rowIndex += 1;
       }
       while ((*(right + rowIndex)) != 0);

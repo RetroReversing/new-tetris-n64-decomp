@@ -3334,7 +3334,7 @@
   "score_after": 20
  },
  {
-  "function": "func_80077D38",
+  "function": "getGlyphCharacterAdvance",
   "text": "Profile probe: this saved C scores 122 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 342 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795793858.837543,
@@ -6320,7 +6320,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:eb9c719540e6b901a29d754aba920dabeaec17b1bad3f20d8f09bda28c976750"
  },
  {
-  "function": "func_80077D38",
+  "function": "getGlyphCharacterAdvance",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 1; 9 differing rows (3 register, 3 stack, 3 operand; advisory).\nTarget: addiu $sp, $sp, -8\nCandidate: addiu $sp, $sp, -0x18\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lw $t6, ($a0)\ns T: addiu $sp, $sp, -8 | C: addiu $sp, $sp, -0x18\n  = bnez $t6, 0x18\n  = andi $a1, $a1, 0xff\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest C so far (score 27, revision 4bf8a4fde12354d835de):\n```\nextern u8 D_800D2CD0[];\ns16 func_80077D38(s32 *arg0, u8 arg1) {\n    register s16 temp_t0;\n    s32 sp0;\n    s32 sp4;\n    s32 sp2;\n    if (*arg0 == 0) return 0;\n    sp4 = 0; sp2 = 0;\n    temp_t0 = ((s16 *)arg0)[D_800D2CD0[arg1] + 2];\n    sp4 = 1; sp2 = (s32) temp_t0;\n    return temp_t0;\n}\n```\nKey: original m2c draft used s32* pointer arithmetic (idx*8 bytes); correct is s16 array index ([idx+2]) giving byte offset idx*2+4. Removing sp0 costs 21 points (stores move to 4/8($sp)); keeping sp0 puts stores at 4($sp)/0($sp) as target does. Remaining 7 diff rows: only frame size (0x10 vs target 0x8) and register allocation (temp in $a2 vs $t0, constant in $t0 vs $t1). Tried unsuccessfully: s32/plain temp, struct of 2 s32, s32 sp[2] array, register sp0/sp2, s16/u8 sp0, static/volatile sp0, union overlay, return type s32, -O2/-O3 flags, array locals. Need a way to get 4($sp)/0($sp) stores with an 8-byte frame (maybe register variable home slot elimination) and $t0/$t1 allocation.\n\nImproved inherited best from 122 to 27. Score-27 C (revision 4bf8a4fde12354d835de) is in saved_best:\nextern u8 D_800D2CD0[]; s16 func(s32 *arg0,u8 arg1){ register s16 temp_t0; s32 sp0; s32 sp4; s32 sp2; if(*arg0==0)return 0; sp4=0; sp2=0; temp_t0=((s16*)arg0)[D_800D2CD0[arg1]+2]; sp4=1; sp2=(s32)temp_t0; return temp_t0; }\nRemaining 7 diff rows: frame addiu $sp,-0x10 vs target -0x8, and register chain (temp in $a2 vs $t0, constant in $t0 vs $t1).\nFAILED approaches (all judged worse or equal): plain s32/s16 temp (spills), struct of 2 s32, s32 sp[2] array (extra addiu), register sp0/sp2/dummy, s16/u8/static/volatile sp0, union overlays, nested block temp, reordering declarations, extra parameters, return type s32, all IDO flag variants (-O2/-O3/-g/mips2/mips3/G8/KPIC). Note: sp0 is needed for stores at 4($sp)/0($sp) but costs 4 bytes of frame; no spelling found that keeps those offsets with an 8-byte frame. sp0 in a union with sp2 (score 42) fixes sp4->4 but puts sp2 at 8.\nroughly 30 source/flag variants: sp0 type/scope/union, temp type/register, declaration order, struct/array locals, flags, extra params\nbest score improved 122 -> 27; no variant beat 27; stores at 4($sp)/0($sp) and all non-frame instructions match; frame 0x10 vs 0x8 and $a2/$t0 register chain remain",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795828307.382376,
@@ -10726,7 +10726,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eb9c719540e6b901a29d754aba920dabeaec17b1bad3f20d8f09bda28c976750"
  },
  {
-  "function": "func_80077D38",
+  "function": "getGlyphCharacterAdvance",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 1; 9 differing rows (5 register, 2 stack, 2 operand; advisory).\nTarget: addiu $sp, $sp, -8\nCandidate: addiu $sp, $sp, -0x10\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lw $t6, ($a0)\ns T: addiu $sp, $sp, -8 | C: addiu $sp, $sp, -0x10\n  = bnez $t6, 0x18\n  = andi $a1, $a1, 0xff\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match plateau score 27 (revision 4bf8a4fde12354d835de: register s16 temp_t0 + s32 sp0/sp4/sp2; stack stores at +4/+0 match target, frame is -0x10 vs target -8; only 5 regalloc rows + 2 frame rows remain). Judged experiments from that revision: non-register `s16 temp_t0` -> 102 but fixes all register rows, adds `sh $t0,0xe($sp)` spill; removing temp_t0 and returning (s16)sp2 -> 228 (load lands in t0 and constant in t1 as target wants, but stack offsets become 8/4, frame -0x10, extra `lh $v0,6($sp)` reload); `s32 sp[2]` array -> 997; `register s32 one=1` used for sp4 -> 303; declaration order permutations -> 42-48; `s16 sp0` -> 48; `register s32 temp_t0` -> 427; `register s16 temp_t0 = 0` -> 187; `sp2=temp_t0` (no cast) -> unchanged 27; chained `sp2=sp4=0` -> unchanged 27; swapping the two zero stores -> 47; `short` instead of `s16` -> unchanged. Automatic families constant_local_narrow/entry_parameter_copy/clobber -> 422/1182/1182. Flags search: -O1 is best (27); -g/-O2/-O3 are 1116/1740/1740. Next untested idea: find C that keeps the load in t0/constant in t1 (as the no-temp version does) while restoring stack offsets 4/0 with frame 8 \u2014 e.g. use a `register s16` temp only for the return, assign the local directly, or try a struct/union of two s32 for the dead stores.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795999791.970452,
@@ -14619,7 +14619,7 @@
   "score_after": 76846
  },
  {
-  "function": "func_80077D38",
+  "function": "getGlyphCharacterAdvance",
   "text": "Stuck: every variant either gets a 0x10 frame (any third stack-visible local, including a register-declared temp that still gets a slot) or returns sp0 from memory (lh $v0,2($sp)) instead of keeping the loaded halfword in $t0. Best frame-8 variant: `sp4=0; sp0=0; sp0=((s16*)arg0)[D_800D2CD0[arg1]+2]; sp4=1; return sp0;` scored 220 (target store order sw sp4 before sw sp0 and move $v0,$t0 not reproduced). Tried also `return sp0 = ...` after sp4=1 (850, reordered). Next step: find a way to return the loaded value in a register without a third slot, e.g. a return expression computed from a register-only s16 path, or check whether the saved_best 27 frame-0x10 family is the real original layout.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797298935.241676,
@@ -16658,7 +16658,7 @@
   "score_after": 211114
  },
  {
-  "function": "func_80077D38",
+  "function": "getGlyphCharacterAdvance",
   "text": "Tried one more variant this session (s16 temp + s32 sp0/sp4, sp0=0; sp4=1; sp0=temp): score 213, frame 0x10 instead of 8. Target needs exactly two 4-byte stack slots (sw zero at 0, sw 1 at 4, sw t0 at 0). Any extra stack-visible temp adds a slot and breaks the 8-byte frame. Saved best 27 remains the best. Next step: find a source shape where the temp lives in a register and only sp0/sp4 are stack locals, possibly by making the sp4 store the last assignment-free use.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797326561.615133,
@@ -18084,7 +18084,7 @@
   "score_after": 1075
  },
  {
-  "function": "func_80077D38",
+  "function": "getGlyphCharacterAdvance",
   "text": "Tested at low effort: two stack locals (sp0, sp4) plus register temp_t0, with sp0=0 before the load. Scored 42 (candidate da04dbfd1836), worse than saved best 27. Frame is still 0x10 vs target 8 and the register assignment differs (target loads lh into $t0, not $a2). Next step: restore saved best 27 with get_candidate(base=\"saved_best\") and try a source where the frame is 8 by keeping the stored zero and 1 as the only stack writes.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797329761.329083,
@@ -21935,7 +21935,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d588bc8d608fd28ec8e76b8d2086f10857a935dc47ff2e80bff624a07e055281"
  },
  {
-  "function": "func_80077D38",
+  "function": "getGlyphCharacterAdvance",
   "text": "Best saved 27 (earlier source). Best reproducible here: `register s16 temp_t0; s32 sp4; s32 sp0;` with sp4=0, sp0=0, temp load, sp4=1, sp0=temp, return temp: score 48. Body and register use match; only the frame differs: target allocates 8 bytes (sp0 at 0(sp), sp4 at 4(sp)), mine allocates 0x10 with slots at 4/8. Tried: non-register temp (122), declaration order swap (48, same), s32 temp variant (42/48). Next step: the frame-size question is the one to test: try a single s32 local whose address is taken or a `s16` local array of 4 entries, or check whether the 8-byte target frame comes from an explicit `char pad[8]`-free layout (IDO rounds leaf frames to 8 only when locals total <= 8). Needs a compile_patch that changes only the declarations.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797413441.443494,
@@ -22644,7 +22644,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:72e6e7b904ea2903a2e28bf634e37206528ab436e36cb99a207257f74efc77cc"
  },
  {
-  "function": "func_80077D38",
+  "function": "getGlyphCharacterAdvance",
   "text": "Cannot get closer from here: every 2-local variant (with or without u8 idx temp, with sp4/sp0 order swaps, or with temp_t0 in a nested block) compiles to a 0x10 stack frame, while the target is 8 bytes (sw zero 4($sp), sw zero 0($sp)). Best saved 27 (earlier source) still stands. try_local_repairs this session: 6 variants, all worse than 142. Next step: check whether the 0x10 frame comes from IDO padding for the s16 register temp or from the function's frame being declared with fewer s32 slots; try compiler_experiments on frame size before more source rewrites.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797414423.061637,
@@ -22851,7 +22851,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:145d764d7e070b2d71bc987f165bef6049801e0cd074e8c23f5882095e02f1d3"
  },
  {
-  "function": "func_80077D38",
+  "function": "getGlyphCharacterAdvance",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; released unclaimed to free the lease.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797414703.734938,
@@ -24761,7 +24761,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d92bfe2d5b0beb6e513ad7592a2f2f9230633a1b9156231a9271400a231b9a30"
  },
  {
-  "function": "func_80077D38",
+  "function": "getGlyphCharacterAdvance",
   "text": "Matched (opus-tetris-1): s32 return, two s32 locals, sp2 = ((s16 *)arg0)[D_800D2CD0[arg1] + 2]; sp4 = 1; return sp2;. The register s16 temp cost the 0x10 frame and the s16 return reloaded the halfword. decomp-repair register_temp_return_sink.",
   "by": "manual-74d696ac24cc44d9",
   "created_at": 1797417546.522418,

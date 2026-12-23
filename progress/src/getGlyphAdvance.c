@@ -1,4 +1,4 @@
-extern u8 glyphAdvanceIndexByCharacter[];
+extern u8 glyphMetricIndexByCharacter[];
 
 /**
  * Returns the horizontal advance for a character using the font's glyph index map and metric table.
@@ -11,5 +11,5 @@ s16 getGlyphAdvance(s32 fontMetrics, u8 character) {
     if (character < 0x20 || character >= 0x60) {
         return 0;
     }
-    return ((s16 *)((s8 *)fontMetrics + 4))[glyphAdvanceIndexByCharacter[character]];
+    return ((s16 *)((s8 *)fontMetrics + 4))[glyphMetricIndexByCharacter[character]];
 }

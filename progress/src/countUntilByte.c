@@ -1,15 +1,19 @@
-s32 countUntilByte(u8 *arg0, u8 arg1) {
-    register s32 var_a2;
-    var_a2 = 0;
-    if ((*arg0 != arg1) && (*arg0 != 0)) {
+/**
+ * Counts bytes from the start of a string up to the first matching stop byte or the terminating zero
+ * byte.
+ */
+s32 countUntilByte(u8 *text, u8 stopByte) {
+    register s32 byteCount;
+    byteCount = 0;
+    if ((*text != stopByte) && (*text != 0)) {
         for (;;) {
-            arg0 += 1;
-            var_a2 += 1;
-            if (arg1 != *arg0) {
-                if (*arg0 != 0) continue;
+            text += 1;
+            byteCount += 1;
+            if (stopByte != *text) {
+                if (*text != 0) continue;
             }
             break;
         }
     }
-    return var_a2;
+    return byteCount;
 }

@@ -15,7 +15,7 @@ s32 beginDisplayListBatch(void *);
 s32 finishDisplayListBatch(void *);
 s32 drawMenuText(void *, void *, s32, s32, void *, s32, s32, s32, s32);
 s32 drawGlyphStrip(void *, void *, s32, s32, s32, s32, s32, s32, s32);
-s32 func_80077D38(void *, s32);
+s32 getGlyphCharacterAdvance(void *, s32);
 s32 getMenuTextWidth(void *, void *);
 u8 getWonderRankFromRate(s32);
 s32 updateLogoFade(void);
@@ -328,9 +328,9 @@ void func_80099674(MenuState *arg0) {
                     if (D_800D3D94) {
                         x = 0x3F;
                         for (j = 0; j < 15; j++, x += 18) {
-                            drawGlyphStrip(&gDisplayListHead, &D_80128F28, x - func_80077D38(&D_80128F28, D_800D3DA0[j]) / 2 + 9, base, D_800D3DA0[j], 0xFF, 0xFF, 0xFF, 0xFF);
-                            drawGlyphStrip(&gDisplayListHead, &D_80128F28, x - func_80077D38(&D_80128F28, D_800D3DAF[j]) / 2 + 9, base + 0x17, D_800D3DAF[j], 0xFF, 0xFF, 0xFF, 0xFF);
-                            drawGlyphStrip(&gDisplayListHead, &D_80128F28, x - func_80077D38(&D_80128F28, D_800D3DBE[j]) / 2 + 9, base + 0x2E, D_800D3DBE[j], 0xFF, 0xFF, 0xFF, 0xFF);
+                            drawGlyphStrip(&gDisplayListHead, &D_80128F28, x - getGlyphCharacterAdvance(&D_80128F28, D_800D3DA0[j]) / 2 + 9, base, D_800D3DA0[j], 0xFF, 0xFF, 0xFF, 0xFF);
+                            drawGlyphStrip(&gDisplayListHead, &D_80128F28, x - getGlyphCharacterAdvance(&D_80128F28, D_800D3DAF[j]) / 2 + 9, base + 0x17, D_800D3DAF[j], 0xFF, 0xFF, 0xFF, 0xFF);
+                            drawGlyphStrip(&gDisplayListHead, &D_80128F28, x - getGlyphCharacterAdvance(&D_80128F28, D_800D3DBE[j]) / 2 + 9, base + 0x2E, D_800D3DBE[j], 0xFF, 0xFF, 0xFF, 0xFF);
                         }
                     }
                     if (&D_800D5D48 == items) {
