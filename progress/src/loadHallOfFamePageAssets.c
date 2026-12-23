@@ -24,7 +24,7 @@ s32 getHallOfFamePage(s8);
 void initializeOptionalDisplayTransforms(void *, s32);
 void func_800A4654(s32);
 void appendAnimationListEntry(void *, void *);
-void *func_800A6A74(s32);
+void *loadAssetWithoutCaching(s32);
 void configureHallOfFamePageLayout(s8, s32);
 
 /** Loads each asset for the selected Hall of Fame page and applies page-specific display resources. */
@@ -42,10 +42,10 @@ void loadHallOfFamePageAssets(S_func_80043ED8_arg0 *pageState) {
         func_800A4654(*(s32 *)pageState->pageObjects[assetIndex]);
         if (page == 0) {
             ((S_func_80043ED8_obj *)*(void **)pageState->pageObjects[assetIndex])->unk_1D0->unk_18 = 1.0f;
-            D_800E1F68 = func_800A6A74(0x574);
+            D_800E1F68 = loadAssetWithoutCaching(0x574);
         } else if (page == 6) {
             ((S_func_80043ED8_obj *)*(void **)pageState->pageObjects[assetIndex])->unk_1D0->unk_18 = 1.0f;
-            D_800E1F68 = func_800A6A74(0x578);
+            D_800E1F68 = loadAssetWithoutCaching(0x578);
         } else {
             D_800E1F68 = 0;
         }

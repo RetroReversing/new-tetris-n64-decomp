@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798004617.92483,
- "revision": 14544,
+ "saved_at": 1798004659.32655,
+ "revision": 14548,
  "title": "NEW TETRIS",
  "platform": "n64",
  "game": {
@@ -821,7 +821,7 @@
   },
   "470876:2148191452": {
    "vram": 2148191452,
-   "function": "func_800ACCDC",
+   "function": "freePieceAssetIfAllocated",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -905,7 +905,7 @@
   },
   "432344:2148152920": {
    "vram": 2148152920,
-   "function": "func_800A3658",
+   "function": "chooseRandomPieceVariantFromRange",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -1367,7 +1367,7 @@
   },
   "445684:2148166260": {
    "vram": 2148166260,
-   "function": "func_800A6A74",
+   "function": "loadAssetWithoutCaching",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -9929,11 +9929,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
   },
-  "func_800A3658": {
+  "chooseRandomPieceVariantFromRange": {
    "vram": 2148152920,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800A3658.c"
+   "readable": true
   },
   "randomUnitFloat": {
    "vram": 2148152972,
@@ -10521,11 +10520,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_800A6A74": {
+  "loadAssetWithoutCaching": {
    "vram": 2148166260,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_800A6A74.c"
+   "readable": true
   },
   "func_800A6AA8": {
    "vram": 2148166312,
@@ -10686,17 +10684,15 @@
    "matched_by": "manual-7db0b70d6f9b48c1",
    "readable": true
   },
-  "func_800A9D50": {
+  "enableAssetLoading": {
    "vram": 2148179280,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800A9D50.c"
+   "readable": false
   },
-  "func_800A9D60": {
+  "disableAssetLoading": {
    "vram": 2148179296,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800A9D60.c"
+   "readable": false
   },
   "func_800A9D6C": {
    "vram": 2148179308,
@@ -10978,10 +10974,10 @@
    "matched_by": "manual-1f0a631a813543b1",
    "readable": true
   },
-  "func_800ACCDC": {
+  "freePieceAssetIfAllocated": {
    "vram": 2148191452,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "setMenuSelectionCount": {
    "vram": 2148191504,
@@ -12151,7 +12147,7 @@
   "resolveAnimationListEntries": "local_source_12884903037",
   "appendAnimationListEntry": "local_source_12884903039",
   "unlinkAnimation": "local_source_12884903040",
-  "func_800A6A74": "local_source_12884903045",
+  "loadAssetWithoutCaching": "local_source_12884903045",
   "copyControllerPakAnimationValues": "local_source_12884903047",
   "applyJointMotionByMode": "local_source_12884903048",
   "applyEnabledJointMotion": "local_source_12884903049",
@@ -18574,7 +18570,7 @@
    "status": "open"
   },
   {
-   "name": "func_800A3658",
+   "name": "chooseRandomPieceVariantFromRange",
    "vram": 2148152920,
    "size": 52,
    "status": "open"
@@ -19234,7 +19230,7 @@
    "status": "open"
   },
   {
-   "name": "func_800A6A74",
+   "name": "loadAssetWithoutCaching",
    "vram": 2148166260,
    "size": 52,
    "status": "open"
@@ -19444,13 +19440,13 @@
    "status": "open"
   },
   {
-   "name": "func_800A9D50",
+   "name": "enableAssetLoading",
    "vram": 2148179280,
    "size": 16,
    "status": "open"
   },
   {
-   "name": "func_800A9D60",
+   "name": "disableAssetLoading",
    "vram": 2148179296,
    "size": 12,
    "status": "open"
@@ -19774,7 +19770,7 @@
    "status": "open"
   },
   {
-   "name": "func_800ACCDC",
+   "name": "freePieceAssetIfAllocated",
    "vram": 2148191452,
    "size": 52,
    "status": "open"
@@ -27072,6 +27068,12 @@
    "kind": "func"
   },
   {
+   "name": "chooseRandomPieceVariantFromRange",
+   "address": 2148152920,
+   "size": 52,
+   "kind": "func"
+  },
+  {
    "name": "randomUnitFloat",
    "address": 2148152972,
    "size": 100,
@@ -27402,6 +27404,12 @@
    "kind": "func"
   },
   {
+   "name": "loadAssetWithoutCaching",
+   "address": 2148166260,
+   "size": 52,
+   "kind": "func"
+  },
+  {
    "name": "copyControllerPakAnimationValues",
    "address": 2148166344,
    "size": 76,
@@ -27567,6 +27575,18 @@
    "name": "drawTaskTimeline",
    "address": 2148178148,
    "size": 1124,
+   "kind": "func"
+  },
+  {
+   "name": "enableAssetLoading",
+   "address": 2148179280,
+   "size": 16,
+   "kind": "func"
+  },
+  {
+   "name": "disableAssetLoading",
+   "address": 2148179296,
+   "size": 12,
    "kind": "func"
   },
   {
@@ -27795,6 +27815,12 @@
    "name": "createDefaultScene",
    "address": 2148190656,
    "size": 796,
+   "kind": "func"
+  },
+  {
+   "name": "freePieceAssetIfAllocated",
+   "address": 2148191452,
+   "size": 52,
    "kind": "func"
   },
   {

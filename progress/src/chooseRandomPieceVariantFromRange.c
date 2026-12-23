@@ -16,10 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK freeHeapBlock(s32);                         /* extern */
+M2C_UNK chooseRandomPieceVariant(s32, s32, s32);               /* extern */
 
-void func_800ACCDC(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0) & 0x800) {
-        freeHeapBlock(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 8), s32 *, 8));
-    }
+/**
+ * Chooses a random piece variant within a range centered on zero. It divides the requested width in
+ * half and passes the negative and positive bounds to the variant selector.
+ */
+void chooseRandomPieceVariantFromRange(s32 rangeWidth) {
+    s32 halfRange;
+
+    halfRange = rangeWidth / 2;
+    chooseRandomPieceVariant(-halfRange, halfRange, rangeWidth);
 }

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void appendAnimationListEntry(void *, void *);                 /* extern */
 void *createScrollerAssetInstance(s32);                            /* extern */
-s32 func_800A6A74(s32);                              /* extern */
+s32 loadAssetWithoutCaching(s32);                              /* extern */
 void guMtxIdentF(void *);                            /* extern */
 
 /**
@@ -30,7 +30,7 @@ void initializeDisplayObjectMatrices(void *displayObject) {
         M2C_FIELD(displayObject, s32 *, 0) = (s32) createScrollerAssetInstance(M2C_FIELD(displayObject, s32 *, 0x28));
     }
     if (M2C_FIELD(displayObject, s32 *, 0x2C) != 0) {
-        M2C_FIELD(displayObject, s32 *, 4) = func_800A6A74(M2C_FIELD(displayObject, s32 *, 0x2C));
+        M2C_FIELD(displayObject, s32 *, 4) = loadAssetWithoutCaching(M2C_FIELD(displayObject, s32 *, 0x2C));
         if (M2C_FIELD(displayObject, s32 *, 0x28) == 0) {
             M2C_FIELD(displayObject, s32 *, 0) = (s32) createScrollerAssetInstance(M2C_FIELD(M2C_FIELD(displayObject, s32 *, 4), s32 *, 0x20));
         }
