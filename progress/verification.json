@@ -81602,7 +81602,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_800A46DC": {
+  "copyPlayerPiecePosition": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -81612,18 +81612,17 @@
     "platform": "n64",
     "rom_sha1": "83fff25e82181a6993f28c91b9eeb8430396838b"
    },
-   "symbols_sha256": "5f17e266dd65383bdd9571e95184ce62d631e47cb180780b102d701696718101",
-   "recorded_at": 1797269414.0852501,
-   "attempt_id": 12884950798,
-   "source_sha256": "98d7585aeb2df6587c1e92b4db1ae4cdab5289808fc42a6627c42e6fc9cda6fb",
-   "header_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa",
-   "context_version": 418,
+   "symbols_sha256": "3f3561130626db03145f3f798884c9cced86a15d083befaca0ea0fc4cf608b87",
+   "recorded_at": 1798004492.523561,
+   "attempt_id": 12884958257,
+   "source_sha256": "e35ebef114d192fd6bba381cffd9f155ccd50af474531010a03dfba982ddd54e",
+   "header_sha256": "0a21a61d70d6086270e4cf3a56fa6becbc164b59b2faec1843b25a75a5f41170",
+   "context_version": 737,
    "compiler": {
     "toolchain": "ido-5.3",
     "flags": [
      "-O2",
-     "-mips3",
-     "-32",
+     "-mips2",
      "-G",
      "0",
      "-non_shared",
@@ -81634,7 +81633,7 @@
    },
    "compiler_identity": {
     "toolchain": "ido-5.3",
-    "registry_sha256": "37a81152e50ee780a690732116de67687192d4b6b15e0dc9a5b58ab372286d9c",
+    "registry_sha256": "2b59e1c633fcfbfeed32867335b3aa65d29ecb9c831d083121b02a84b92db78d",
     "install_sha256": "5ea70e77f87b16375b5cc08c3b0626a0d784a6402fe28fe15af1e7ae2dbb8723",
     "executables": {}
    },
@@ -81645,8 +81644,7 @@
      "toolchain": "ido-5.3",
      "flags": [
       "-O2",
-      "-mips3",
-      "-32",
+      "-mips2",
       "-G",
       "0",
       "-non_shared",
@@ -81655,7 +81653,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -81664,26 +81662,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Volumes/Data/Toolchains/decompnet/ido-5.3/cc",
-     "-c",
-     "-O2",
-     "-mips3",
-     "-32",
-     "-G",
-     "0",
-     "-non_shared",
-     "-Xcpluscomm",
-     "-Wab,-r4300_mul",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
-    "context_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa"
+    "context_sha256": "0a21a61d70d6086270e4cf3a56fa6becbc164b59b2faec1843b25a75a5f41170"
    },
    "target_sha256": "7242dbef4db2d3edf128b45e23d5e5f8b4bd9be046b832d985684ffc193e1fdd",
    "relocations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
@@ -102719,7 +102700,7 @@
   "63c55db3e884d13d2e62540dee9eafacee3f62a8b1dc58a563402a87124e23c7": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_800A6DD8();                            /* extern */\n\nvoid func_800A4698(void *arg0) {\n    M2C_FIELD(arg0, s16 *, 6) = 1;\n    M2C_FIELD(arg0, s8 *, 5) = 0;\n    func_800A6DD8();\n}\n",
   "addc68544df440ae3d2bcbc13868771d81928ae0e5dd15b07f6e4b2e904978fd": "void func_800A46C0(char *p, int value) { *(char *)(p + (5)) = value; }",
   "73a20fc984c3e9115b93036380e7e7f16c79f22bc5dc641832b81a8e94198570": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_800A46C8(void *arg0, s32 arg1) {\n    return M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 8), s32 *, 0x28) + (arg1 << 6);\n}\n",
-  "98d7585aeb2df6587c1e92b4db1ae4cdab5289808fc42a6627c42e6fc9cda6fb": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_800A46DC(void *arg0, void *arg1, s32 arg2) {\n    void *temp_v0;\n\n    temp_v0 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 8), s32 *, 0x28) + (arg2 << 6);\n    M2C_FIELD(arg1, f32 *, 0) = (f32) M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 0xC), f32 *, 0xF0);\n    M2C_FIELD(arg1, f32 *, 4) = (f32) M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 0xC), f32 *, 0xF4);\n    M2C_FIELD(arg1, f32 *, 8) = (f32) M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 0xC), f32 *, 0xF8);\n}\n",
+  "e35ebef114d192fd6bba381cffd9f155ccd50af474531010a03dfba982ddd54e": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/**\n * Copies the selected player's piece position into a three-float output vector. The piece index\n * selects a 64-byte record, and the position values come from offsets 0xF0 through 0xF8 in that\n * record.\n */\nvoid copyPlayerPiecePosition(void *player, void *position, s32 pieceIndex) {\n    void *piece;\n\n    piece = M2C_FIELD(M2C_FIELD(player, M2C_UNK **, 8), s32 *, 0x28) + (pieceIndex << 6);\n    M2C_FIELD(position, f32 *, 0) = (f32) M2C_FIELD(M2C_FIELD(piece, M2C_UNK **, 0xC), f32 *, 0xF0);\n    M2C_FIELD(position, f32 *, 4) = (f32) M2C_FIELD(M2C_FIELD(piece, M2C_UNK **, 0xC), f32 *, 0xF4);\n    M2C_FIELD(position, f32 *, 8) = (f32) M2C_FIELD(M2C_FIELD(piece, M2C_UNK **, 0xC), f32 *, 0xF8);\n}\n",
   "dc95f517439c6d96cce7954bd07b72f57c7f70ceac6ed5208e3eb9d6926323b7": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_800A4714(void *arg0, void *arg1, s32 arg2) {\n    void *temp_v0;\n\n    temp_v0 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 8), s32 *, 0x28) + (arg2 << 6);\n    M2C_FIELD(temp_v0, f32 *, 0x1C) = (f32) M2C_FIELD(arg1, f32 *, 0);\n    M2C_FIELD(temp_v0, f32 *, 0x20) = (f32) M2C_FIELD(arg1, f32 *, 4);\n    M2C_FIELD(temp_v0, f32 *, 0x24) = (f32) M2C_FIELD(arg1, f32 *, 8);\n}\n",
   "b69974798d8abf2d2e129abdba8b10d07ef88756c64066a0f39f3b74266e11d0": "/**\n * Clears the three output vectors, then walks the linked geometry nodes and accumulates each enabled\n * corner position scaled by its node weight.\n */\nvoid accumulateWeightedCornerPositions(void *geometryState, f32 *weightedX, f32 *weightedY, f32 *weightedZ) {\n    f32 *yOutput;\n    f32 *zOutput;\n    f32 *xOutput;\n    f32 nodeWeight;\n    s32 cornerMask;\n    s32 cornerIndex;\n    void *firstNode;\n    u8 *cornerData;\n    void *node;\n\n    (*(f32 *)((s8 *)weightedX + 0)) = 0.0f;\n    (*(f32 *)((s8 *)weightedX + 4)) = 0.0f;\n    (*(f32 *)((s8 *)weightedX + 8)) = 0.0f;\n    (*(f32 *)((s8 *)weightedY + 0)) = 0.0f;\n    (*(f32 *)((s8 *)weightedY + 4)) = 0.0f;\n    (*(f32 *)((s8 *)weightedY + 8)) = 0.0f;\n    (*(f32 *)((s8 *)weightedZ + 0)) = 0.0f;\n    (*(f32 *)((s8 *)weightedZ + 4)) = 0.0f;\n    (*(f32 *)((s8 *)weightedZ + 8)) = 0.0f;\n    firstNode = (*(s32 **)((s8 *)geometryState + 8));\n    if (firstNode != NULL) {\n        node = firstNode;\n        if (firstNode != NULL) {\n            loop_0: {\n                xOutput = weightedX;\n                yOutput = weightedY;\n                zOutput = weightedZ;\n                cornerData = (*(s32 **)((s8 *)node + 0x1C));\n                cornerMask = (*(s16 *)((s8 *)node + 0x16));\n                nodeWeight = (*(f32 *)((s8 *)(*(s32 **)((s8 *)node + 0x20)) + 0x18));\n                for (cornerIndex = 3; cornerIndex != 0; cornerIndex--) {\n                    if (cornerMask & 1) {\n                        cornerData += 0x14;\n                    }\n                    cornerMask = (s16) (cornerMask >> 1);\n                }\n                for (cornerIndex = 3; cornerIndex != 0; cornerIndex--) {\n                    if (cornerMask & 1) {\n                        cornerData += 0x14;\n                        *xOutput += *(*(f32 **)(cornerData - 4)) * nodeWeight;\n                        *yOutput += (*(f32 *)((s8 *)(*(s32 **)((s8 *)cornerData + (-4))) + 4)) * nodeWeight;\n                        *zOutput += (*(f32 *)((s8 *)(*(s32 **)((s8 *)cornerData + (-4))) + 8)) * nodeWeight;\n                    }\n                    cornerMask = (s16) (cornerMask >> 1);\n                    xOutput++;\n                    yOutput++;\n                    zOutput++;\n                }\n                node = (*(s32 **)((s8 *)node + 4));\n            } if (node != NULL) { goto loop_0; }\n        }\n    }\n}",
   "8c195719596c0cc292a2e336eb709bb07e240787e5f8a4ed0018329cc4aa5b77": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/**\n * Finds the vertex index for the first selected attribute bit in a display-list entry. Writes zero\n * when the entry is missing or contains none of the requested attributes.\n */\nvoid getDisplayListVertexIndex(void *renderContext, s32 *vertexIndex, s32 displayListIndex, s32 attributeMask) {\n    u8 *displayListEntry;\n    void *attributeData;\n    s32 remainingAttributes;\n    u8 *attributeRecord;\n\n    displayListEntry = (u8 *) M2C_FIELD(M2C_FIELD(renderContext, M2C_UNK **, 8), s32 *, 0x28) + (displayListIndex << 6);\n    attributeData = M2C_FIELD(displayListEntry, M2C_UNK **, 8);\n    if (attributeData == NULL) {\n        *vertexIndex = 0;\n        return;\n    }\n    if (!(M2C_FIELD(attributeData, s32 *, 0x14) & attributeMask)) {\n        *vertexIndex = 0;\n        return;\n    }\n    remainingAttributes = M2C_FIELD(attributeData, s32 *, 0x14);\n    attributeRecord = M2C_FIELD(attributeData, M2C_UNK **, 0x1C);\n    while (attributeMask != 0) {\n        if (attributeMask & 1) {\n            *vertexIndex = (s32) M2C_FIELD(attributeRecord, s16 *, 6);\n            return;\n        }\n        attributeMask >>= 1;\n        if (remainingAttributes & 1) {\n            attributeRecord += 0x14;\n        }\n        remainingAttributes >>= 1;\n    }\n}\n",
