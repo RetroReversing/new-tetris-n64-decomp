@@ -1,4 +1,4 @@
-void func_80054220(void *, u8);
+void setPauseMenuTransitionState(void *, u8);
 void resetControllerInputStates(void *);
 void resetAnimationListState(void *);
 extern u8 aiPlacementTextBuffers[];
@@ -15,7 +15,7 @@ void resetPauseMenuState(u8 *menuState) {
     playerIndex = 0;
     if (playerIndex < (s32)*(u8 *)(menuState + 5)) {
         do {
-            func_80054220(*(s32 **)((s8 *)menuState + 0xE12C + playerIndex * 4), 0);
+            setPauseMenuTransitionState(*(s32 **)((s8 *)menuState + 0xE12C + playerIndex * 4), 0);
             playerIndex++;
         } while (playerIndex < (s32)*(u8 *)(menuState + 5));
     }

@@ -16,6 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+/**
+ * Sets the finish banner object's state, animation identifier, and display mode to begin its finish
+ * sequence.
+ */
 void activateFinishBanner(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0) = 2;
     M2C_FIELD(arg0, s32 *, 4) = 0x13;

@@ -1,4 +1,4 @@
-void func_80054220(void *, u8);
+void setPauseMenuTransitionState(void *, u8);
 
 /**
  * Begins a pause menu transition by closing each active menu item, then setting the selected item and
@@ -10,7 +10,7 @@ void beginPauseMenuTransition(u8 *menu, u8 selection) {
     itemIndex = 0;
     if (itemIndex < (s32)*(u8 *)(menu + 5)) {
         do {
-            func_80054220(*(s32 **)((s8 *)menu + 0xE12C + itemIndex * 4), 1);
+            setPauseMenuTransitionState(*(s32 **)((s8 *)menu + 0xE12C + itemIndex * 4), 1);
             itemIndex++;
         } while (itemIndex < (s32)*(u8 *)(menu + 5));
     }
