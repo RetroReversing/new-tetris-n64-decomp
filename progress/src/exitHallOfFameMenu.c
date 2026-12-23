@@ -21,7 +21,7 @@ s8 getHallOfFamePage(u8);                               /* extern */
 M2C_UNK initializeWonderViewer(s8, M2C_UNK, M2C_UNK);        /* extern */
 M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK resetPauseMenuState(M2C_UNK *);                   /* extern */
-M2C_UNK func_800773D0(void *);                      /* extern */
+M2C_UNK releaseAndClearHeapBlock(void *);                      /* extern */
 M2C_UNK freeHeapBlock(void *);                      /* extern */
 M2C_UNK initializeMenuScene(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK initializeVersusMenu(M2C_UNK);                     /* extern */
@@ -46,8 +46,8 @@ void exitHallOfFameMenu(void) {
     register u8 temp_s2;
 
     temp_s0 = gHallOfFameMenuState;
-    func_800773D0(temp_s0 + 0xC);
-    func_800773D0(temp_s0 + 0x84);
+    releaseAndClearHeapBlock(temp_s0 + 0xC);
+    releaseAndClearHeapBlock(temp_s0 + 0x84);
     releaseHallOfFameAssets(temp_s0);
     temp_s1 = M2C_FIELD(temp_s0, u8 *, 0);
     temp_s2 = M2C_FIELD(temp_s0, u8 *, 1);

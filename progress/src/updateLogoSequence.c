@@ -1,7 +1,7 @@
 void beginDisplayListBatch(void **);
 void finishDisplayListBatch(void **);
 void func_8007E9F8(f32);
-void func_8007ECC8(f32);
+void startLogoFadeOut(f32);
 s32 waitForAssetTransfers();
 s32 func_80057460(void **, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_800722E0();
@@ -47,7 +47,7 @@ void updateLogoSequence(void)
         D_80120214 = allocateScrollerAssetBuffer(getWonderImageLoadSize(&gWonderImageAsset, *((&D_800D32C4) + D_800D32CC)));
         loadWonderImage(&gWonderImageAsset, D_80120214, *((&D_800D32C4) + D_800D32CC));
       }
-      func_8007ECC8(10.0f);
+      startLogoFadeOut(10.0f);
       D_800D32C8 = 1;
       break;
 

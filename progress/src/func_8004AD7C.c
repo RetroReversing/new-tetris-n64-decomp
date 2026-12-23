@@ -9,7 +9,7 @@ s32 sendControllerResetAndWait();
 s32 initializeControllerTask();
 void beginDisplayListBatch();
 void finishDisplayListBatch();
-void func_800773D0();
+void releaseAndClearHeapBlock();
 s32 bzero();
 s32 waitForAssetTransfers();
 s32 moveToPreviousControllerPakNote();
@@ -398,10 +398,10 @@ void func_8004AD7C(void) {
         }
         finishDisplayListBatch(&gDisplayListHead);
         waitForAssetTransfers();
-        func_800773D0(&D_801106F8);
-        func_800773D0(&D_80110680);
-        func_800773D0(&D_80110608);
-        func_800773D0(&D_80110590);
+        releaseAndClearHeapBlock(&D_801106F8);
+        releaseAndClearHeapBlock(&D_80110680);
+        releaseAndClearHeapBlock(&D_80110608);
+        releaseAndClearHeapBlock(&D_80110590);
         freeHeapBlock(D_801109C0);
         D_800CFE50 = 0;
         D_800CFEB4 = 1;
@@ -494,10 +494,10 @@ void func_8004AD7C(void) {
             }
             finishDisplayListBatch(&gDisplayListHead);
             waitForAssetTransfers();
-            func_800773D0(&D_801106F8);
-            func_800773D0(&D_80110680);
-            func_800773D0(&D_80110608);
-            func_800773D0(&D_80110590);
+            releaseAndClearHeapBlock(&D_801106F8);
+            releaseAndClearHeapBlock(&D_80110680);
+            releaseAndClearHeapBlock(&D_80110608);
+            releaseAndClearHeapBlock(&D_80110590);
             freeHeapBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFEB4 = 1;
@@ -521,10 +521,10 @@ void func_8004AD7C(void) {
             }
             finishDisplayListBatch(&gDisplayListHead);
             waitForAssetTransfers();
-            func_800773D0(&D_801106F8);
-            func_800773D0(&D_80110680);
-            func_800773D0(&D_80110608);
-            func_800773D0(&D_80110590);
+            releaseAndClearHeapBlock(&D_801106F8);
+            releaseAndClearHeapBlock(&D_80110680);
+            releaseAndClearHeapBlock(&D_80110608);
+            releaseAndClearHeapBlock(&D_80110590);
             freeHeapBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFE24 = 1;
@@ -574,10 +574,10 @@ void func_8004AD7C(void) {
             }
             finishDisplayListBatch(&gDisplayListHead);
             waitForAssetTransfers();
-            func_800773D0(&D_801106F8);
-            func_800773D0(&D_80110680);
-            func_800773D0(&D_80110608);
-            func_800773D0(&D_80110590);
+            releaseAndClearHeapBlock(&D_801106F8);
+            releaseAndClearHeapBlock(&D_80110680);
+            releaseAndClearHeapBlock(&D_80110608);
+            releaseAndClearHeapBlock(&D_80110590);
             freeHeapBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFEB4 = 1;
@@ -628,10 +628,10 @@ void func_8004AD7C(void) {
             }
             finishDisplayListBatch(&gDisplayListHead);
             waitForAssetTransfers();
-            func_800773D0(&D_801106F8);
-            func_800773D0(&D_80110680);
-            func_800773D0(&D_80110608);
-            func_800773D0(&D_80110590);
+            releaseAndClearHeapBlock(&D_801106F8);
+            releaseAndClearHeapBlock(&D_80110680);
+            releaseAndClearHeapBlock(&D_80110608);
+            releaseAndClearHeapBlock(&D_80110590);
             freeHeapBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFEB4 = 1;
@@ -684,10 +684,10 @@ void func_8004AD7C(void) {
             }
             finishDisplayListBatch(&gDisplayListHead);
             waitForAssetTransfers();
-            func_800773D0(&D_801106F8);
-            func_800773D0(&D_80110680);
-            func_800773D0(&D_80110608);
-            func_800773D0(&D_80110590);
+            releaseAndClearHeapBlock(&D_801106F8);
+            releaseAndClearHeapBlock(&D_80110680);
+            releaseAndClearHeapBlock(&D_80110608);
+            releaseAndClearHeapBlock(&D_80110590);
             freeHeapBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFEB4 = 1;
@@ -738,10 +738,10 @@ void func_8004AD7C(void) {
             }
             finishDisplayListBatch(&gDisplayListHead);
             waitForAssetTransfers();
-            func_800773D0(&D_801106F8);
-            func_800773D0(&D_80110680);
-            func_800773D0(&D_80110608);
-            func_800773D0(&D_80110590);
+            releaseAndClearHeapBlock(&D_801106F8);
+            releaseAndClearHeapBlock(&D_80110680);
+            releaseAndClearHeapBlock(&D_80110608);
+            releaseAndClearHeapBlock(&D_80110590);
             freeHeapBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFEB4 = 1;
@@ -792,10 +792,10 @@ void func_8004AD7C(void) {
             }
             finishDisplayListBatch(&gDisplayListHead);
             waitForAssetTransfers();
-            func_800773D0(&D_801106F8);
-            func_800773D0(&D_80110680);
-            func_800773D0(&D_80110608);
-            func_800773D0(&D_80110590);
+            releaseAndClearHeapBlock(&D_801106F8);
+            releaseAndClearHeapBlock(&D_80110680);
+            releaseAndClearHeapBlock(&D_80110608);
+            releaseAndClearHeapBlock(&D_80110590);
             freeHeapBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFEB4 = 1;
@@ -871,10 +871,10 @@ void func_8004AD7C(void) {
                 }
                 finishDisplayListBatch(&gDisplayListHead);
                 waitForAssetTransfers();
-                func_800773D0(&D_801106F8);
-                func_800773D0(&D_80110680);
-                func_800773D0(&D_80110608);
-                func_800773D0(&D_80110590);
+                releaseAndClearHeapBlock(&D_801106F8);
+                releaseAndClearHeapBlock(&D_80110680);
+                releaseAndClearHeapBlock(&D_80110608);
+                releaseAndClearHeapBlock(&D_80110590);
                 freeHeapBlock(D_801109C0);
                 D_800CFE50 = 0;
                 D_800CFEB4 = 1;

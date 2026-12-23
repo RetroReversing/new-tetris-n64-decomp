@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_8007E9F8(f32); /* matched callee */
-void func_8007ECC8(f32); /* matched callee */
+void startLogoFadeOut(f32); /* matched callee */
 void initializeWonderHallTransition(void); /* matched callee */
 void func_8008313C(void); /* matched callee */
 M2C_UNK waitForAssetTransfers();                            /* extern */
@@ -41,7 +41,7 @@ void updateWonderHallOfFameTransition(void) {
         if (wonderHallTransitionPending != 0) {
             initializeWonderHallTransition();
             wonderHallTransitionPending = 0;
-            func_8007ECC8(100.0f);
+            startLogoFadeOut(100.0f);
             wonderHallFadeOutActive = 1;
             updateLogoFadeOut();
             wonderHallRevealFrames = 0;

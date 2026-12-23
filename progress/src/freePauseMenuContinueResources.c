@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK resetPauseMenuControllerState(M2C_UNK *);                   /* extern */
-M2C_UNK func_800773D0(void *);                      /* extern */
+M2C_UNK releaseAndClearHeapBlock(void *);                      /* extern */
 M2C_UNK freeHeapBlock(s32);                         /* extern */
 extern M2C_UNK wonderPauseMenuTextBuffers;
 
@@ -29,7 +29,7 @@ extern M2C_UNK wonderPauseMenuTextBuffers;
 void freePauseMenuContinueResources(u8 *menuState) {
     waitForAssetTransfers();
     freeHeapBlock(M2C_FIELD(menuState, s32 *, 0x80));
-    func_800773D0(menuState + 4);
+    releaseAndClearHeapBlock(menuState + 4);
     resetPauseMenuControllerState(&wonderPauseMenuTextBuffers);
     M2C_FIELD(menuState, s8 *, 0x88) = 0;
     M2C_FIELD(menuState, s8 *, 0) = 0;

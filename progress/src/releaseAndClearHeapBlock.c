@@ -19,7 +19,10 @@ extern f32 m2c_fbits;
 
 M2C_UNK freeHeapBlock(s32);                         /* extern */
 
-void func_800773D0(s32 *arg0) {
-    freeHeapBlock(*arg0);
-    *arg0 = 0;
+/**
+ * Frees the heap allocation stored in a pointer slot, then clears the slot to zero.
+ */
+void releaseAndClearHeapBlock(s32 *allocationSlot) {
+    freeHeapBlock(*allocationSlot);
+    *allocationSlot = 0;
 }

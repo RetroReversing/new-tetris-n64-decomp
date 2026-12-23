@@ -5,7 +5,7 @@ extern M2C_UNK releaseHallOfFamePageHandle(void *);
 extern void waitForAssetTransfers(void);
 extern void resetPauseMenuState(u8 *);
 extern M2C_UNK freeMenuObjectPair(void *);
-extern M2C_UNK func_800773D0(void *);
+extern M2C_UNK releaseAndClearHeapBlock(void *);
 extern M2C_UNK freeHeapBlock(void *);
 extern M2C_UNK unloadSoundEffects(void);
 extern M2C_UNK loadSfxBank(M2C_UNK *);
@@ -38,8 +38,8 @@ void finishMenuSelection(void) {
 
     menuState = gWonderViewerState;
     releaseHallOfFamePageHandle(menuState);
-    func_800773D0(menuState + 0xE8);
-    func_800773D0(menuState + 0x160);
+    releaseAndClearHeapBlock(menuState + 0xE8);
+    releaseAndClearHeapBlock(menuState + 0x160);
     freeMenuObjectPair(menuState + 0xD4);
     if (*(u8 *)((s8 *)menuState + 2) != 0) {
         freeMenuObjectPair(menuState + 0xC);

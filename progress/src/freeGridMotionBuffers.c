@@ -20,7 +20,11 @@ M2C_UNK freeHeapBlock(s32);                         /* extern */
 extern s32 gridMotionResetBuffer;
 extern s32 gridMotionTargets;
 
-void func_800763B4(void) {
+/**
+ * Releases the buffers used to reset grid motion and store its target data during game
+ * deinitialization.
+ */
+void freeGridMotionBuffers(void) {
     freeHeapBlock(gridMotionResetBuffer);
     freeHeapBlock(gridMotionTargets);
 }

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_8007E9F8(f32);
-void func_8007ECC8(f32);
+void startLogoFadeOut(f32);
 void func_8007EFB0(f32);
 void func_8007F288(f32);
 s32 func_80044748();
@@ -83,7 +83,7 @@ void updateHallOfFameFlow(void) {
         case 7:
             updateHallOfFameScreen();
             if (updateLogoFade() != 0) {
-                func_8007ECC8(90.0f);
+                startLogoFadeOut(90.0f);
                 M2C_FIELD(menuState, u8 *, 0) = 9;
                 return;
             }
@@ -98,7 +98,7 @@ void updateHallOfFameFlow(void) {
         case 11:
             updateHallOfFameMenu();
             if (updateLogoFade() != 0) {
-                func_8007ECC8(90.0f);
+                startLogoFadeOut(90.0f);
                 M2C_FIELD(menuState, u8 *, 0) = 0xD;
                 return;
             }
