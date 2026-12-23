@@ -18,6 +18,10 @@ extern f32 m2c_fbits;
 
 M2C_UNK testFourByFourBoardRegion(s8, s8, u8);                  /* extern */
 
-void testBoardRegionForPieceTypes(void *arg0) {
-    testFourByFourBoardRegion(M2C_FIELD(arg0, s8 *, 9), M2C_FIELD(arg0, s8 *, 0xA), M2C_FIELD(arg0, u8 *, 1));
+/**
+ * Reads a board record's x and y offsets and requested cell type, then checks that 4x4 board region.
+ * It returns the validation result from testFourByFourBoardRegion.
+ */
+void testBoardRegionForPieceTypes(void *boardRecord) {
+    testFourByFourBoardRegion(M2C_FIELD(boardRecord, s8 *, 9), M2C_FIELD(boardRecord, s8 *, 0xA), M2C_FIELD(boardRecord, u8 *, 1));
 }
