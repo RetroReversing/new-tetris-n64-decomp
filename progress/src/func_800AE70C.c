@@ -1,5 +1,5 @@
 s32 func_800A8FC8(s32 *, s32, s32);
-f32 func_800B7B40(f32);
+f32 cosineApproximation(f32);
 f32 sineApproximation(f32);
 void guMtxF2L(f32 *, void *);
 struct __record_18_40 { char pad[0x18]; struct { char b[0x40]; } a[1]; };
@@ -28,7 +28,7 @@ void func_800AE70C(Rec_func_800AE70C_arg0 *arg0)
   f32 sp2C, sp28;
   f32 temp_fv0;
   sp34 = sineApproximation(arg0->m140);
-  temp_fv0 = func_800B7B40(arg0->m140);
+  temp_fv0 = cosineApproximation(arg0->m140);
   sp2C = (f32) arg0->m0 * 0.5f;
   sp28 = (f32) arg0->m4 * 0.5f;
   sp44 = arg0->m134 * sp34;

@@ -12,7 +12,7 @@ extern char D_800DCD78[];
 
 void func_8004A5A0(s32, s32, s32);
 void audioDebugPrint();
-s32 func_80050E60();
+s32 isPlayerRecordEligible();
 void drawHallOfFamePageEntries(s32);
 void func_80042B3C(void);
 void func_8004129C(void);
@@ -43,7 +43,7 @@ void deinitializeGame(void) {
     gameState[2] = 0;
     audioDebugPrint(D_800DCCFC);
     for (playerIndex = 0; playerIndex < gameState[5]; playerIndex++) {
-        if (func_80050E60(gameState, playerIndex) != 0) {
+        if (isPlayerRecordEligible(gameState, playerIndex) != 0) {
             audioDebugPrint(D_800DCD20, playerIndex);
         } else {
             audioDebugPrint(D_800DCD38, playerIndex);
@@ -51,7 +51,7 @@ void deinitializeGame(void) {
     }
     audioDebugPrint(D_800DCD50);
     for (winnerIndex = 0; winnerIndex < gameState[5]; winnerIndex++) {
-        if (func_80050E60(gameState, winnerIndex) != 0) {
+        if (isPlayerRecordEligible(gameState, winnerIndex) != 0) {
             audioDebugPrint(D_800DCD68, winnerIndex);
         }
     }

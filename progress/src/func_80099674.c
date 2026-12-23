@@ -32,7 +32,7 @@ s32 getGameUpdateDelta(void);
 extern u8 D_800CFD48;
 extern s32 D_800CFD50;
 extern u8 D_800CFEE4;
-extern u8 D_800CFEE8;
+extern u8 wonderSceneReady;
 extern s32 wonderPauseMenuSoundBank;
 extern u8 D_800D3CF0;
 extern s32 D_800D3CF8;
@@ -120,7 +120,7 @@ void func_80099674(MenuState *arg0) {
         if (func_8003B66C(&D_8010DE40, 0)) {
             waitForAssetTransfers();
             func_80090A44();
-            D_800CFEE8 = 0;
+            wonderSceneReady = 0;
             D_800CFD48 = 1;
             return;
         }
@@ -452,7 +452,7 @@ void func_80099674(MenuState *arg0) {
                 i++;
             }
         }
-        if (D_800CFEE4 == 0 && D_800CFEE8 != 0xA && D_800CFEE8 != 0x10) {
+        if (D_800CFEE4 == 0 && wonderSceneReady != 0xA && wonderSceneReady != 0x10) {
             MenuPad *pad;
             
             pad = &wonderPauseMenuTextBuffer[0].rest;

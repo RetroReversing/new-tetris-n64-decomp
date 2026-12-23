@@ -21,7 +21,7 @@ M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK updateGameplayPlayers(M2C_UNK *);                   /* extern */
 M2C_UNK func_80051F30(M2C_UNK *);                   /* extern */
 M2C_UNK deinitializeGame();                            /* extern */
-extern s8 D_800CFEE8;
+extern s8 wonderSceneReady;
 extern s32 D_800D0550;
 extern s32 gFrameDelta;
 extern M2C_UNK D_80110A00;
@@ -38,7 +38,7 @@ void func_8006CE30(void) {
     if (D_800D0550 >= 0xFA0) {
         waitForAssetTransfers();
         deinitializeGame();
-        D_800CFEE8 = 0x11;
+        wonderSceneReady = 0x11;
         D_800D0550 = 0;
     }
 }

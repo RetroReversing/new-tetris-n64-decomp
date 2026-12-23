@@ -20,14 +20,14 @@ void func_800A4654(s32 *); /* matched callee */
 M2C_UNK func_80076EC0(s32 **, M2C_UNK);             /* extern */
 M2C_UNK loadSfxBank(M2C_UNK *);                   /* extern */
 M2C_UNK func_80087784(M2C_UNK *);                   /* extern */
-extern s8 D_800CFD4C;
+extern s8 wonderAssetLoadComplete;
 extern s32 *D_800D31A0;
 extern s32 D_800D31D8;
 extern M2C_UNK D_800D3B28;
 extern M2C_UNK gWonderBackdropState;
 
 void func_8007F2C0(void) {
-    D_800CFD4C = 1;
+    wonderAssetLoadComplete = 1;
     func_80076EC0(&D_800D31A0, 1);
     func_800A4654(D_800D31A0);
     func_80087784(&gWonderBackdropState);

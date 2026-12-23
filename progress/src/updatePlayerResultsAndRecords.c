@@ -6,12 +6,12 @@ void *func_8007AA5C();
 s32 func_8007AADC();
 void func_8007B420();
 void func_8007C5CC();
-s8 func_80050E60();
+s8 isPlayerRecordEligible();
 s32 func_8007875C();
 void writeSaveRecord();
 extern s8 D_800CFD48;
 extern s16 D_800CFED4;
-extern u8 D_800CFEE8;
+extern u8 wonderSceneReady;
 extern s32 D_800D0140;
 extern s32 D_800D0144;
 extern s8 D_800D0148;
@@ -36,7 +36,7 @@ void updatePlayerResultsAndRecords(void)
   D_800D014C = 0;
   D_8011F254 = 0;
   D_800D0148 = 0;
-  if (D_800CFEE8 != 0xB)
+  if (wonderSceneReady != 0xB)
   {
     for (playerIndex = 0; playerIndex < 4; playerIndex++)
     {
@@ -73,7 +73,7 @@ void updatePlayerResultsAndRecords(void)
     {
       for (playerIndex = 0; playerIndex < ((s32) (*((u8 *) (results + 5)))); playerIndex++)
       {
-        *((s8 *) ((results + playerIndex) + 1)) = func_80050E60(D_80110A00, playerIndex);
+        *((s8 *) ((results + playerIndex) + 1)) = isPlayerRecordEligible(D_80110A00, playerIndex);
       }
 
     }
@@ -128,7 +128,7 @@ void updatePlayerResultsAndRecords(void)
     *((u8 *) (results + 5)) = D_8011EF20;
     D_800D0144 = 1;
   }
-  D_800CFEE8 = 0xA;
+  wonderSceneReady = 0xA;
   D_800CFD48 = 1;
   D_800D0140 = 1;
 }

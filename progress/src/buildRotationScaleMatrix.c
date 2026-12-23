@@ -1,4 +1,4 @@
-f32 func_800B7B40(f32);
+f32 cosineApproximation(f32);
 f32 sineApproximation(f32);
 extern f64 D_800E09C8;
 typedef struct { u8 pad_0[16]; f32 rx; f32 ry; f32 rz; f32 x; f32 y; f32 z; f32 sx; f32 sy; f32 sz; } SrtRecord;
@@ -16,11 +16,11 @@ void buildRotationScaleMatrix(SrtRecord *transform, f32 (*matrix)[4]) {
     a *= D_800E09C8;
     b *= D_800E09C8;
     c *= D_800E09C8;
-    sb = func_800B7B40(b);
+    sb = cosineApproximation(b);
     cb = sineApproximation(b);
-    sa = func_800B7B40(a);
+    sa = cosineApproximation(a);
     ca = sineApproximation(a);
-    sc = func_800B7B40(c);
+    sc = cosineApproximation(c);
     cc = sineApproximation(c);
     sx = transform->sx;
     sy = transform->sy;

@@ -1,5 +1,5 @@
 void func_8006C09C(u8 *);
-void func_8006C160(u8 *, s32);
+void updateMultiPlayerTurnState(u8 *, s32);
 void initializeKeySpinVelocity(u8 *);
 void func_8006C5C4(u8 *, s32);
 void func_8006C644(u8 *);
@@ -21,7 +21,7 @@ u8 func_8006CB10(u8 *arg0, s32 arg1) {
             func_8008A5C8(&D_801235B0, &D_800D3A90, 0x14);
             break;
         case 4:
-            func_8006C160(arg0, arg1);
+            updateMultiPlayerTurnState(arg0, arg1);
             break;
         case 5:
             func_8008A5C8(&D_801235B0, &D_800D3A90, 8);

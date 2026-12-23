@@ -10,7 +10,7 @@ extern void freeModelResources(void *);
 extern void func_8009098C(void *);
 extern void configureMenuTextEntries(void *);
 extern void func_800A8FC8(s32, s32, s32);
-extern u8 D_800CFEE8;
+extern u8 wonderSceneReady;
 extern s32 D_800D3CF4;
 extern s32 D_800D3CF8;
 extern s32 D_800D3CFC;
@@ -60,7 +60,7 @@ loop_3:
         D_800D3CF4 = 0;
         D_800D3CF8 = 0;
         if (D_800D3D90 == 0) {
-            if ((D_800CFEE8 != 0xB) && (D_800CFEE8 != 0xA)) {
+            if ((wonderSceneReady != 0xB) && (wonderSceneReady != 0xA)) {
                 configureMenuTextEntries(&D_801290D0);
             }
         } else {

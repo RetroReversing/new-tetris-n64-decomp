@@ -1,0 +1,41 @@
+u32 func_8007BCB4(s32);
+extern s8 D_800CF830;
+extern s8 D_800CF834;
+extern s8 D_800CF838;
+extern s8 D_800CF83C;
+extern u32 D_800CF868[];
+extern u32 D_800CF928[];
+extern s32 D_8011FCF0;
+
+/**
+ * Compares the player's score with rank and grade thresholds and updates the current values when they
+ * change. Returns 1 when a new rank is reached, otherwise 0.
+ */
+s32 updatePlayerRank(void) {
+    register s8 rank;
+    register u8 grade;
+    register u32 playerScore;
+
+    if (D_800CF830 == 0x30) {
+        return 0;
+    }
+    playerScore = func_8007BCB4(D_8011FCF0);
+    rank = -1;
+    D_800CF834 = D_800CF830;
+    for (; rank < 0x30 && playerScore >= D_800CF868[rank]; rank++) {
+    }
+    D_800CF830 = rank;
+    if (D_800CF834 != D_800CF830) {
+        grade = 0;
+        D_800CF83C = D_800CF838;
+        for (; grade < 6 && playerScore >= D_800CF928[grade]; grade++) {
+        }
+        if (grade == 6 && playerScore >= D_800CF928[grade]) {
+            D_800CF838 = 7;
+        } else {
+            D_800CF838 = grade;
+        }
+        return 1;
+    }
+    return 0;
+}

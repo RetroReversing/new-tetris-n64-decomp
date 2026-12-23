@@ -18,7 +18,7 @@ extern s32 D_800CFE54;
 extern s8 D_800CFE58;
 extern u8 D_800CFE5C;
 extern s16 D_800CFED4;
-extern s8 D_800CFEE8;
+extern s8 wonderSceneReady;
 extern s32 D_8010DE40;
 extern u8 D_801101A0;
 extern u16 D_801103EE;
@@ -36,7 +36,7 @@ void updateControllerInputState(void)
   s32 sp1C;
   if (gVideoModeSelection == 0)
   {
-    D_800CFEE8 = 0xF;
+    wonderSceneReady = 0xF;
     D_800CFED4 = 0;
     D_800CFE54 = 0;
     return;
@@ -60,7 +60,7 @@ void updateControllerInputState(void)
       setWonderVideoBuffer(1);
       func_80084E20(8, &gWonderBackdropState, 1);
       func_80087784(&gWonderBackdropState);
-      D_800CFEE8 = 0;
+      wonderSceneReady = 0;
       D_800CFE54 = 0;
       clearWonderImageBuffers(0x190, 0x12C);
       setWonderVideoBuffer(0);
@@ -95,7 +95,7 @@ void updateControllerInputState(void)
               goto block_30;
             }
             D_800CFE50 = func_8003B684(&D_8010DE40, D_80110584);
-            D_800CFEE8 = 0xE;
+            wonderSceneReady = 0xE;
             D_800CFE54 = 0;
             D_800CFED4 = 4;
             return;
@@ -110,7 +110,7 @@ void updateControllerInputState(void)
             {
               D_800CFE58 = 0;
             }
-            D_800CFEE8 = 0xE;
+            wonderSceneReady = 0xE;
             D_800CFE54 = 0;
             D_800CFED4 = 4;
             return;
@@ -126,7 +126,7 @@ void updateControllerInputState(void)
           D_80110584 = (s32) (*((s16 *) (((char *) D_8011F210) + 0)));
           if (gVideoModeSelection == 0)
           {
-            D_800CFEE8 = 0xF;
+            wonderSceneReady = 0xF;
             D_800CFED4 = 0;
             return;
           }
@@ -146,7 +146,7 @@ void updateControllerInputState(void)
               }
               return;
             }
-            D_800CFEE8 = 0xE;
+            wonderSceneReady = 0xE;
             D_800CFE54 = 0;
           }
           D_800CFED4 = 4;
@@ -161,7 +161,7 @@ void updateControllerInputState(void)
       if (D_800CFE54 == 5)
       {
         D_800CFE54 = 0;
-        D_800CFEE8 = 2;
+        wonderSceneReady = 2;
       }
     }
   }

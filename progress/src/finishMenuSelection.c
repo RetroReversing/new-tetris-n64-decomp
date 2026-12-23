@@ -15,7 +15,7 @@ extern s8 D_800CF830;
 extern s8 D_800CF838;
 extern void *D_800CFB5C;
 extern s8 D_800CFD48;
-extern s8 D_800CFEE8;
+extern s8 wonderSceneReady;
 extern M2C_UNK D_800D3A90;
 extern s8 D_800D3CF0;
 extern M2C_UNK D_800D5808;
@@ -70,30 +70,30 @@ void finishMenuSelection(void) {
                 func_80045BDC(D_800CF830);
             }
         }
-        D_800CFEE8 = 7;
+        wonderSceneReady = 7;
         return;
     }
     if (D_801109F0 == 5) {
         initializeMenuScene(&D_800D5850, &D_800D5808);
-        D_800CFEE8 = 4;
+        wonderSceneReady = 4;
         D_800CFD48 = 1;
         return;
     }
     if (D_801109F0 == 6) {
         initializeMenuScene(&D_800D5D48, &D_800D5CE8);
-        D_800CFEE8 = 4;
+        wonderSceneReady = 4;
         D_800CFD48 = 1;
         return;
     }
     if (D_801109F0 == 4) {
         initializeVersusMenu(1);
-        D_800CFEE8 = 4;
+        wonderSceneReady = 4;
         D_800CFD48 = 1;
         return;
     }
     func_80084F80();
     func_80051618(&D_80110A00);
-    D_800CFEE8 = 9;
+    wonderSceneReady = 9;
     D_800CFD48 = 1;
     loadSfxBank(&D_800D3A90);
 }

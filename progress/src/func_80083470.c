@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #endif
 
 void func_8008015C(u8 *);
-s32 func_8008023C(u8 *, s32);
+s32 updateEndScroller(u8 *, s32);
 void func_80080400(u8 *);
 void func_80083320(void);
 void func_80083450(void);
 s32 initializeMenuScene(s32 *, s32 *);
 void updateLoadingScene(void);
 extern s8 D_800CFD48;
-extern u8 D_800CFEE8;
+extern u8 wonderSceneReady;
 extern s32 D_800D3330;
 extern s32 D_800D5378[];
 extern s32 D_800D53C8[];
@@ -37,7 +37,7 @@ void func_80083470(void) {
         break;
     case 1:
         updateLoadingScene();
-        if (func_8008023C(D_80120248, 1) == 1) {
+        if (updateEndScroller(D_80120248, 1) == 1) {
             D_800D3330 = 2;
         } else {
             func_80080400(D_80120248);
@@ -47,7 +47,7 @@ void func_80083470(void) {
         func_8008015C(D_80120248);
         func_80083450();
         initializeMenuScene(D_800D53C8, D_800D5378);
-        D_800CFEE8 = 4;
+        wonderSceneReady = 4;
         D_800CFD48 = 1;
         D_800D3330 = 0;
         break;

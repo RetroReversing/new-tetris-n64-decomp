@@ -5,7 +5,7 @@ s32 loadAudioSequence();
 s32 func_8008777C();
 s32 func_8008780C();
 extern char D_5B9AB0[];
-extern u8 D_800CFEE8;
+extern u8 wonderSceneReady;
 extern u16 gEndScrollerPlayerIndex;
 extern void *D_8011FCF0;
 extern s32 D_80126788;
@@ -15,7 +15,7 @@ void func_80084E20(s32 arg0, void *arg1, u8 arg2) {
     s32 sp1C;
     void *sp18;
 
-    if (D_800CFEE8 != 0xC) {
+    if (wonderSceneReady != 0xC) {
         func_8008780C(arg1);
         if (arg2 != 2) {
             *(s32 *)((s8 *)D_8011FCF0 + 0x18EC) = arg0;

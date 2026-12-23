@@ -1,6 +1,6 @@
-extern u8 D_800D0560;
+extern u8 gTextureTileIndex;
 extern u8 *gDisplayListHead;
-extern u8 D_8011FC54;
+extern u8 gPreviousTextureTileIndex;
 
 /**
  * Appends RDP commands to load two texture images and configure their render tiles for a textured
@@ -72,7 +72,7 @@ void emitTexturedQuadDisplayList(s32 firstTextureAddress, s32 secondTextureAddre
     ((s32 *)loadBlockB)[0] = 0xF3000000;
     ((s32 *)loadBlockB)[1] = 0x0701F800;
     displayList += 8;
-    setTextureImage = displayList, ((s32 *)setTextureImage)[0] = ((D_800D0560 & 7) << 8) | 0xD7000000 | 2;
+    setTextureImage = displayList, ((s32 *)setTextureImage)[0] = ((gTextureTileIndex & 7) << 8) | 0xD7000000 | 2;
     ((s32 *)setTextureImage)[1] = 0x80008000;
     displayList += 8;
     loadSyncE = displayList;
@@ -81,11 +81,11 @@ void emitTexturedQuadDisplayList(s32 firstTextureAddress, s32 secondTextureAddre
     displayList += 8;
     renderTileA = displayList;
     ((s32 *)renderTileA)[0] = 0xF5880200;
-    ((s32 *)renderTileA)[1] = ((D_800D0560 & 7) << 24) | 0x80000 | 0x200;
+    ((s32 *)renderTileA)[1] = ((gTextureTileIndex & 7) << 24) | 0x80000 | 0x200;
     displayList += 8;
     tileSizeA = displayList;
     ((s32 *)tileSizeA)[0] = 0xF2000000;
-    ((s32 *)tileSizeA)[1] = ((D_800D0560 & 7) << 24) | 0x1C000 | 0x1C;
+    ((s32 *)tileSizeA)[1] = ((gTextureTileIndex & 7) << 24) | 0x1C000 | 0x1C;
     displayList += 8;
     loadSyncF = displayList;
     ((s32 *)loadSyncF)[0] = 0xE8000000;
@@ -93,13 +93,13 @@ void emitTexturedQuadDisplayList(s32 firstTextureAddress, s32 secondTextureAddre
     displayList += 8;
     renderTileB = displayList;
     ((s32 *)renderTileB)[0] = 0xF5880208;
-    ((s32 *)renderTileB)[1] = ((D_800D0560 + 1) & 7) << 24 | 0x80000 | 0x200;
+    ((s32 *)renderTileB)[1] = ((gTextureTileIndex + 1) & 7) << 24 | 0x80000 | 0x200;
     displayList += 8;
     tileSizeB = displayList;
     ((s32 *)tileSizeB)[0] = 0xF2000000;
-    ((s32 *)tileSizeB)[1] = ((D_800D0560 + 1) & 7) << 24 | 0x1C000 | 0x1C;
-    D_8011FC54 = D_800D0560;
-    D_800D0560 ^= 2;
+    ((s32 *)tileSizeB)[1] = ((gTextureTileIndex + 1) & 7) << 24 | 0x1C000 | 0x1C;
+    gPreviousTextureTileIndex = gTextureTileIndex;
+    gTextureTileIndex ^= 2;
     displayList += 8;
     gDisplayListHead = displayList;
 }

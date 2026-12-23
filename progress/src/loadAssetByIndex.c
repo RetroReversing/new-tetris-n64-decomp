@@ -12,7 +12,7 @@ extern s32 D_80129604;
 extern s32 D_80129608;
 void *allocateAssetBuffer(s32);
 s32 func_800A9F9C(s32, s32, s32, s32, s32);
-void func_800ABFF0(s32, s32, s32);
+void readAssetData(s32, s32, s32);
 
 /**
  * Loads an asset by index, decompresses it, runs its registered setup callbacks, and returns its data.
@@ -28,7 +28,7 @@ void *loadAssetByIndex(s32 assetIndex) {
     if ((assetIndex < 0) || (assetIndex >= D_80129608)) {
         return NULL;
     }
-    func_800ABFF0(D_80129600 + assetIndex * 16 + 8, (s32) &assetInfo, 0x10);
+    readAssetData(D_80129600 + assetIndex * 16 + 8, (s32) &assetInfo, 0x10);
     if (D_800D7B04 != 0) {
         assetData = allocateAssetBuffer(D_800D7B70[assetInfo.type] + assetInfo.size);
         compressedDataAddress = D_80129604 + assetInfo.offset;

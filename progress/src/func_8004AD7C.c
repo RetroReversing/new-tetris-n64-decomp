@@ -46,7 +46,7 @@ extern f32 D_800CFEC4;
 extern f32 D_800CFEC8;
 extern f32 D_800CFECC;
 extern s16 D_800CFED4;
-extern s8 D_800CFEE8;
+extern s8 wonderSceneReady;
 extern void *gDisplayListHead;
 extern u8 D_8010DE40;
 extern s32 D_80110580;
@@ -177,7 +177,7 @@ void func_8004AD7C(void) {
             }
             }
         } else {
-            D_800CFEE8 = 2;
+            wonderSceneReady = 2;
             return;
         }
     }
@@ -390,10 +390,10 @@ void func_8004AD7C(void) {
         }
         if (D_800CFE5C != 0) {
             D_800CFE54 = 1;
-            D_800CFEE8 = 0xF;
+            wonderSceneReady = 0xF;
         } else {
             D_800CFED4 = 1;
-            D_800CFEE8 = 2;
+            wonderSceneReady = 2;
             D_800CFE54 = 5;
         }
         finishDisplayListBatch(&gDisplayListHead);
@@ -486,10 +486,10 @@ void func_8004AD7C(void) {
             D_800CFEA8 = 3;
             if (D_800CFE5C != 0) {
                 D_800CFE54 = 1;
-                D_800CFEE8 = 0xF;
+                wonderSceneReady = 0xF;
             } else {
                 D_800CFED4 = 1;
-                D_800CFEE8 = 2;
+                wonderSceneReady = 2;
                 D_800CFE54 = 5;
             }
             finishDisplayListBatch(&gDisplayListHead);
@@ -513,10 +513,10 @@ void func_8004AD7C(void) {
         if (D_8011EF10[D_80110584].held & 0x1000) {
             if (D_800CFE5C != 0) {
                 D_800CFE54 = 1;
-                D_800CFEE8 = 0xF;
+                wonderSceneReady = 0xF;
             } else {
                 D_800CFED4 = 1;
-                D_800CFEE8 = 2;
+                wonderSceneReady = 2;
                 D_800CFE54 = 5;
             }
             finishDisplayListBatch(&gDisplayListHead);
@@ -566,10 +566,10 @@ void func_8004AD7C(void) {
             D_800CFEA8 = 3;
             if (D_800CFE5C != 0) {
                 D_800CFE54 = 1;
-                D_800CFEE8 = 0xF;
+                wonderSceneReady = 0xF;
             } else {
                 D_800CFED4 = 1;
-                D_800CFEE8 = 2;
+                wonderSceneReady = 2;
                 D_800CFE54 = 5;
             }
             finishDisplayListBatch(&gDisplayListHead);
@@ -620,10 +620,10 @@ void func_8004AD7C(void) {
             D_800CFEA8 = 3;
             if (D_800CFE5C != 0) {
                 D_800CFE54 = 1;
-                D_800CFEE8 = 0xF;
+                wonderSceneReady = 0xF;
             } else {
                 D_800CFED4 = 1;
-                D_800CFEE8 = 2;
+                wonderSceneReady = 2;
                 D_800CFE54 = 5;
             }
             finishDisplayListBatch(&gDisplayListHead);
@@ -676,10 +676,10 @@ void func_8004AD7C(void) {
             D_800CFEA8 = 3;
             if (D_800CFE5C != 0) {
                 D_800CFE54 = 1;
-                D_800CFEE8 = 0xF;
+                wonderSceneReady = 0xF;
             } else {
                 D_800CFED4 = 1;
-                D_800CFEE8 = 2;
+                wonderSceneReady = 2;
                 D_800CFE54 = 5;
             }
             finishDisplayListBatch(&gDisplayListHead);
@@ -730,10 +730,10 @@ void func_8004AD7C(void) {
             D_800CFEA8 = 3;
             if (D_800CFE5C != 0) {
                 D_800CFE54 = 1;
-                D_800CFEE8 = 0xF;
+                wonderSceneReady = 0xF;
             } else {
                 D_800CFED4 = 1;
-                D_800CFEE8 = 2;
+                wonderSceneReady = 2;
                 D_800CFE54 = 5;
             }
             finishDisplayListBatch(&gDisplayListHead);
@@ -784,10 +784,10 @@ void func_8004AD7C(void) {
             D_800CFEA8 = 3;
             if (D_800CFE5C != 0) {
                 D_800CFE54 = 1;
-                D_800CFEE8 = 0xF;
+                wonderSceneReady = 0xF;
             } else {
                 D_800CFED4 = 1;
-                D_800CFEE8 = 2;
+                wonderSceneReady = 2;
                 D_800CFE54 = 5;
             }
             finishDisplayListBatch(&gDisplayListHead);
@@ -864,7 +864,7 @@ void func_8004AD7C(void) {
         if (((D_8011EF10[D_80110584].held) & 0x4000) && !((D_8011EF10[D_80110584].held) & 0x1000)) {
             if (D_800CFEB0 != 0) {
                 if (D_800CFE5C != 0) {
-                    D_800CFEE8 = 0xF;
+                    wonderSceneReady = 0xF;
                     D_800CFE54 = 1;
                 } else {
                     D_800CFE54 = 5;

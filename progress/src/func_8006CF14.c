@@ -2,7 +2,7 @@ void updateWonderSceneSequence(void);
 void func_8006CD98(void);
 void func_8006CE30(void);
 void func_8006CEDC(void);
-void func_80083160(void);
+void updateWonderHallOfFameTransition(void);
 s32 func_800444A4();
 s32 updateHallOfFameFlow();
 s32 func_80046A34();
@@ -16,12 +16,12 @@ s32 func_80083470();
 s32 initializeVersusMenu(s32);
 s32 updateGameFlowAndControllers();
 extern s8 D_800CFD48;
-extern u8 D_800CFEE8;
+extern u8 wonderSceneReady;
 extern s32 D_800D0554;
 void func_8006CF14(void)
 {
   register s32 dummy_reg;
-  switch (D_800CFEE8)
+  switch (wonderSceneReady)
   {
     case 0:
       updateWonderSceneSequence();
@@ -36,7 +36,7 @@ void func_8006CF14(void)
       return;
 
     case 2:
-      func_80083160();
+      updateWonderHallOfFameTransition();
       return;
 
     case 3:
@@ -86,7 +86,7 @@ void func_8006CF14(void)
       if (D_800D0554 == 0)
     {
       D_800D0554 = 0x1E;
-      D_800CFEE8 = 4;
+      wonderSceneReady = 4;
       initializeVersusMenu(0);
       D_800CFD48 = 1;
     }

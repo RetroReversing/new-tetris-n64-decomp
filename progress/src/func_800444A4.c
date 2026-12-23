@@ -3,7 +3,7 @@ void func_80044464(void *); /* matched callee */
 void func_80043810(u8 *);
 void func_80044218(void *);
 void func_800442F8(void *);
-void func_80045C9C(void);
+void exitHallOfFameMenu(void);
 extern void *gHallOfFameMenuState;
 extern u8 D_800CF840;
 
@@ -47,7 +47,7 @@ void func_800444A4(void) {
             return;
         case 14:
         case 15:
-            func_80045C9C();
+            exitHallOfFameMenu();
             break;
         }
     }

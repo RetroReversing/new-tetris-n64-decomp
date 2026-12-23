@@ -512,7 +512,7 @@ s32 osViSetEvent();
 s32 osWritebackDCacheAll();
 extern s32 D_80000400;
 extern u8 D_800CFD48;
-extern u8 D_800CFD4C;
+extern u8 wonderAssetLoadComplete;
 extern s32 D_800CFD50;
 extern s32 D_800CFD60;
 extern s32 D_800CFD64;
@@ -579,7 +579,7 @@ void func_800492FC(void) {
     gDisplayListHead += 8;
     M2C_FIELD(sp50, s32 *, 0) = 0xDB06000C;
     M2C_FIELD(sp50, s32 **, 4) = (void *) ((s32 *)((s8 *)((char (*)) &D_80000400) + 0x80000000));
-    if (D_800CFD4C != 0) {
+    if (wonderAssetLoadComplete != 0) {
         gDisplayListHead = (u8 *) func_80048A6C(((u8 *) gDisplayListHead), gEndScrollerPlayerIndex);
     }
     if (D_800CFD48 != 0) {

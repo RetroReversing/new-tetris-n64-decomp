@@ -13,7 +13,7 @@ s32 updateLogoFade();
 s32 updateLogoFadeOut();
 extern s32 D_273A00;
 extern s8 D_800CFD48;
-extern s8 D_800CFEE8;
+extern s8 wonderSceneReady;
 extern s32 D_800D32C0;
 extern s32 D_800D32C4;
 extern u32 D_800D32C8;
@@ -89,7 +89,7 @@ void updateLogoSequence(void)
 
     case 4:
       D_800CFD48 = 1;
-      D_800CFEE8 = 3;
+      wonderSceneReady = 3;
       break;
 
   }

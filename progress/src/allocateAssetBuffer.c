@@ -5,39 +5,43 @@ extern void *D_800D3190;
 extern u32 D_800D3198;
 extern char D_800DE040[];
 
-void *allocateAssetBuffer(s32 arg0) {
-    u32 sp24;
-    u32 sp20;
-    u8 *sp1C;
-    u8 *sp18;
+/**
+ * Allocates an aligned block from the asset heap's free list, splitting a larger free block when
+ * needed. On exhaustion it reports the error and returns NULL.
+ */
+void *allocateAssetBuffer(s32 requestedSize) {
+    u32 alignedSize;
+    u32 remainingSize;
+    u8 *block;
+    u8 *newBlock;
 
-    sp1C = D_800D3190;
-    sp24 = (arg0 + 0xF) & ~0xF;
-    D_800D3198 += sp24;
-    if (sp1C != NULL) {
+    block = D_800D3190;
+    alignedSize = (requestedSize + 0xF) & ~0xF;
+    D_800D3198 += alignedSize;
+    if (block != NULL) {
         do {
-            if ((*(void **)sp1C == NULL) && (*(u32 *)(sp1C + 4) >= sp24)) {
-                *(void **)sp1C = sp1C + 0x10;
-                sp20 = *(u32 *)(sp1C + 4) - sp24;
-                if (sp20 >= 0x11) {
-                    sp20 -= 0x10;
+            if ((*(void **)block == NULL) && (*(u32 *)(block + 4) >= alignedSize)) {
+                *(void **)block = block + 0x10;
+                remainingSize = *(u32 *)(block + 4) - alignedSize;
+                if (remainingSize >= 0x11) {
+                    remainingSize -= 0x10;
                     do {
-                        sp18 = sp1C + sp24 + 0x10;
-                        *(u32 *)(sp1C + sp24 + 0x14) = sp20;
+                        newBlock = block + alignedSize + 0x10;
+                        *(u32 *)(block + alignedSize + 0x14) = remainingSize;
                     } while (0);
-                    *(void **)sp18 = NULL;
-                    *(u8 **)(sp18 + 0xC) = sp1C;
-                    *(u8 **)(sp18 + 8) = *(u8 **)(sp1C + 8);
-                    *(u8 **)(sp1C + 8) = sp18;
-                    if (*(u8 **)(sp18 + 8) != NULL) {
-                        *(u8 **)(*(u8 **)(sp18 + 8) + 0xC) = sp18;
+                    *(void **)newBlock = NULL;
+                    *(u8 **)(newBlock + 0xC) = block;
+                    *(u8 **)(newBlock + 8) = *(u8 **)(block + 8);
+                    *(u8 **)(block + 8) = newBlock;
+                    if (*(u8 **)(newBlock + 8) != NULL) {
+                        *(u8 **)(*(u8 **)(newBlock + 8) + 0xC) = newBlock;
                     }
-                    *(u32 *)(sp1C + 4) = sp24;
+                    *(u32 *)(block + 4) = alignedSize;
                 }
-                return *(void **)sp1C;
+                return *(void **)block;
             }
-            sp1C = *(u8 **)(sp1C + 8);
-        } while (sp1C != NULL);
+            block = *(u8 **)(block + 8);
+        } while (block != NULL);
     }
     audioDebugPrint(&D_800DE040);
     func_8007E5D4();

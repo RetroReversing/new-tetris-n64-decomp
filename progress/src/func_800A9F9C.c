@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 allocateAssetBuffer(s32);                             /* extern */
 M2C_UNK func_8007E328(s32);                         /* extern */
 M2C_UNK func_80080EC8(s32, s32 *, s32, s32);        /* extern */
-M2C_UNK func_800ABFF0(s32, s32, s32);               /* extern */
+M2C_UNK readAssetData(s32, s32, s32);               /* extern */
 
 void func_800A9F9C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 int *__repair_home1 = &arg1;
@@ -32,12 +32,12 @@ int *__repair_home0 = &arg0;
 
     switch (arg4) {
         case 0:
-            func_800ABFF0((*__repair_home0), arg2, (*__repair_home1));
+            readAssetData((*__repair_home0), arg2, (*__repair_home1));
             break;
         case 1:
             temp_v0 = allocateAssetBuffer((*__repair_home1));
             sp24 = temp_v0;
-            func_800ABFF0((*__repair_home0), temp_v0, (*__repair_home1));
+            readAssetData((*__repair_home0), temp_v0, (*__repair_home1));
             sp20 = arg3;
             func_80080EC8(arg2, &sp20, sp24, (*__repair_home1));
             func_8007E328(sp24);

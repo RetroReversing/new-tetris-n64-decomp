@@ -20,7 +20,7 @@ s32 func_800A35EC(s32, s32); /* matched callee */
 M2C_UNK func_80084E20(s32, M2C_UNK *, M2C_UNK);     /* extern */
 M2C_UNK func_80087784(M2C_UNK *);                   /* extern */
 extern s16 D_800CFED4;
-extern u8 D_800CFEE8;
+extern u8 wonderSceneReady;
 extern void *D_8011FCF0;
 extern M2C_UNK gWonderBackdropState;
 
@@ -28,7 +28,7 @@ void func_80061B18(u32 arg0) {
     s32 sp1C;
     s32 sp18;
 
-    if (D_800CFEE8 == 0xC) {
+    if (wonderSceneReady == 0xC) {
         sp1C = 0xFF;
     } else {
         sp1C = 0;

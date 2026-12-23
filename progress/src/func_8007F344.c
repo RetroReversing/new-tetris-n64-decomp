@@ -39,7 +39,7 @@ M2C_UNK func_80088C14(M2C_UNK *);                   /* extern */
 M2C_UNK initializeVersusMenu(M2C_UNK);                     /* extern */
 extern M2C_UNK D_273A00;
 extern s8 D_800CFD48;
-extern s8 D_800CFEE8;
+extern s8 wonderSceneReady;
 extern void *D_800D31A0;
 extern s32 D_800D31D0;
 extern s32 D_800D31D4;
@@ -215,7 +215,7 @@ block_55:
     case 10:                                        /* switch 2 */
         D_800D31E4 = 0;
         setWonderVideoBuffer(0U);
-        D_800CFEE8 = 4;
+        wonderSceneReady = 4;
         D_800D31D8 = 0;
         D_800D31D4 = 1;
         /* fallthrough */

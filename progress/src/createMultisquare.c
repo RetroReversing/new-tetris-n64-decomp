@@ -14,7 +14,7 @@ void func_80071100(s16 *, s16 *);
 void func_80083560(u8 *, void *);
 void *func_8008A5C8(s32, s32, u8);
 void initializeMultisquareGlow(void *, P2_6A050, u8);
-void func_8006D450(void *, void *);
+void connectBoardPieceNodes(void *, void *);
 extern V3i_6A050 D_800CFFE4;
 extern V3i_6A050 D_800CFFF0;
 extern s32 D_800D3A90;
@@ -74,7 +74,7 @@ void *createMultisquare(s32 originX, s32 originY, u8 squareType) {
     firstBlock = *blockPtr;
     for (rowIndex = 4; rowIndex > 0; rowIndex--) {
         for (columnIndex = 4; columnIndex > 0; columnIndex--) {
-            func_8006D450(firstBlock, *blockPtr);
+            connectBoardPieceNodes(firstBlock, *blockPtr);
             blockX = (*blockPtr)->x;
             blockY = (*blockPtr)->y;
             func_8006E64C(blockX, blockY);

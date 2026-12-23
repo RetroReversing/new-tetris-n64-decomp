@@ -1,0 +1,33 @@
+s32 osEepromProbe(void *);
+s32 allocateAssetBuffer(s32);
+extern s32 eepromSize;
+
+/**
+ * Probes the EEPROM attached to the save data, allocates buffers sized for the detected device, and
+ * clears them. Returns the save status bits with the initialization flag removed.
+ */
+s32 initializeEepromBuffers(u8 *saveData) {
+    s32 eepromType;
+
+    eepromType = osEepromProbe(saveData + 0x258);
+    if (eepromType != 0) {
+        switch (eepromType) {
+            case 1:
+                eepromSize = 0x200;
+                break;
+            case 2:
+                eepromSize = 0x800;
+                break;
+        }
+        *(s32 *)(saveData + 0x25B0) = allocateAssetBuffer(eepromSize);
+        *(s32 *)(saveData + 0x25B4) = allocateAssetBuffer(eepromSize / 8);
+        *(u16 *)(saveData + 0x25AE) |= 0x10;
+        for (eepromType = 0; eepromType < eepromSize; eepromType++) {
+            *(s8 *)(*(s32 *)(saveData + 0x25B0) + eepromType) = 0;
+        }
+        for (eepromType = 0; eepromType < eepromSize / 8; eepromType++) {
+            *(s8 *)(*(s32 *)(saveData + 0x25B4) + eepromType) = 0;
+        }
+    }
+    return *(u16 *)(saveData + 0x25AE) & ~0x10;
+}

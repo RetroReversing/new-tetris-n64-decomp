@@ -14,7 +14,7 @@ extern f64 D_800DDF48;
 extern f64 D_800DDF50;
 extern f64 D_800DDF58;
 
-f32 func_800B7B40(f32);
+f32 cosineApproximation(f32);
 f32 sineApproximation(f32);
 
 void func_8007CAC4(void) {
@@ -32,6 +32,6 @@ void func_8007CAC4(void) {
             p->m4 = (f32)((f64)p->m4 - D_800DDF58);
         }
         p->mC = sineApproximation(p->m4) * p->m0;
-        p->m10 = func_800B7B40(p->m4) * p->m0;
+        p->m10 = cosineApproximation(p->m4) * p->m0;
     }
 }

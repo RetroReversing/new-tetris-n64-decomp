@@ -27,7 +27,7 @@ void updateHallOfFameTextState ( s32 * ) ;
 void drawMenuText ( Packet * * , u8 * , s32 , s32 , u8 * , s32 , s32 , s32 , s32 ) ;
 s32 sprintf ( u8 * , u8 * , s32 ) ;
 extern s16 D_800CFED4 ;
-extern u8 D_800CFEE8 ;
+extern u8 wonderSceneReady ;
 extern u8 D_800D02B0 ;
 extern u8 D_800D02B4 ;
 extern s32 D_800D02B8 ;
@@ -130,7 +130,7 @@ Packet *sp54;
 u8 sp40[20];
 Packet *sp3C;
 spA4 = & D_80110A00 ;
-if ( D_800CFEE8 == 9 ) {
+if ( wonderSceneReady == 9 ) {
 if ( --D_800D02B0 == 0 ) {
 spA3 = func_80050AC4 ( spA4 ) ;
 if ( D_800D02B4 == spA3 ) {
@@ -324,7 +324,7 @@ drawFormattedTimeRightAligned ( spA4->elapsed , spA4->font , 0xD9 , 0x116 , 0xFF
 finishDisplayListBatch ( & gDisplayListHead ) ;
 sp3C = gDisplayListHead++ ; sp3C->w0 = 0xE7000000 ; sp3C->w1 = 0 ;
 }
-if ( D_800CFEE8 == 0xC ) {
+if ( wonderSceneReady == 0xC ) {
 if ( D_800D04B8 < 0x14 ) {
 beginDisplayListBatch ( & gDisplayListHead ) ;
 drawMenuText ( & gDisplayListHead , spA4->font , 0x109 , 0x6E , "PRESS START" , 0xFF , 0xFF , 0xFF , 0xFF ) ;

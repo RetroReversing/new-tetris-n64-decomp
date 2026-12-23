@@ -9,7 +9,7 @@ void func_80072248(void);
 s32 getGameUpdateDelta(void);
 extern s8 D_800CF838;
 extern s8 D_800CFD48;
-extern u8 D_800CFEE8;
+extern u8 wonderSceneReady;
 extern u8 *D_800D05C0;
 extern s8 D_801109F0;
 extern s32 gFrameDelta;
@@ -27,14 +27,14 @@ void func_8006CC80(void) {
     case 1:
         func_800721A4();
         func_80051618(&D_80110A00);
-        D_800CFEE8 = 9;
+        wonderSceneReady = 9;
         D_800CFD48 = 1;
         break;
     case 2:
         temp_s0 = D_800D05C0[0x89];
         func_800721A4();
         D_801109F0 = 9;
-        D_800CFEE8 = 8;
+        wonderSceneReady = 8;
         D_800CFD48 = 1;
         func_800472F0(D_800CF838, 0, temp_s0);
         break;

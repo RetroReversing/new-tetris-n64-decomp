@@ -18,9 +18,9 @@ void updateLoadingScene(void);
 extern s8 D_800CF830;
 extern s8 D_800CF838;
 extern s8 D_800CFD48;
-extern s8 D_800CFD4C;
+extern s8 wonderAssetLoadComplete;
 extern s16 D_800CFED4;
-extern u8 D_800CFEE8;
+extern u8 wonderSceneReady;
 extern char D_800D2D80[];
 extern s32 D_800D3A90[];
 extern u8 D_800D3CF0;
@@ -59,7 +59,7 @@ void updateGameFlowAndControllers(void)
   {
     waitForAssetTransfers();
     func_80090A44();
-    D_800CFEE8 = 9;
+    wonderSceneReady = 9;
     if (D_800CF838 >= 7)
     {
       STOREB(func_800A35EC(0, 7));
@@ -86,7 +86,7 @@ void updateGameFlowAndControllers(void)
     if (func_800A35EC(0, 0xA) < 8)
     {
       s32 sp30;
-      D_800CFEE8 = 0xC;
+      wonderSceneReady = 0xC;
       D_8011EAED = 0;
       D_8011EEEC = 0;
       if (D_800CF838 >= 7)
@@ -106,9 +106,9 @@ void updateGameFlowAndControllers(void)
       D_800D3CF0 = 0;
       return;
     }
-    D_800CFEE8 = 3;
+    wonderSceneReady = 3;
     D_800CFD48 = 1;
-    D_800CFD4C = 1;
+    wonderAssetLoadComplete = 1;
     return;
   }
   if (D_800D3CF0 == 2)
@@ -123,7 +123,7 @@ void updateGameFlowAndControllers(void)
       D_800D3D9C = 0xA;
       func_80045BDC(D_800CF830);
       D_801109F0 = 4;
-      D_800CFEE8 = 7;
+      wonderSceneReady = 7;
       D_800D3CF0 = 0;
     }
   }
@@ -133,7 +133,7 @@ void updateGameFlowAndControllers(void)
     {
       waitForAssetTransfers();
       func_80090A44();
-      D_800CFEE8 = 0xD;
+      wonderSceneReady = 0xD;
       initializeBackdropScene(1);
       D_800D3CF0 = 0;
       return;
@@ -142,7 +142,7 @@ void updateGameFlowAndControllers(void)
     {
       waitForAssetTransfers();
       func_80090A44();
-      D_800CFEE8 = 0x10;
+      wonderSceneReady = 0x10;
       D_800D3CF0 = 0;
       return;
     }

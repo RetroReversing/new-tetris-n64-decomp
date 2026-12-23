@@ -3,14 +3,14 @@ typedef s32 M2C_UNK;
 
 void func_8006F260(s32);
 void func_8006F300(s32);
-void func_8006F7F0(s32);
-void func_8006FC8C(u8, u8);
+void emitTextureRectangleCommands(s32);
+void setSpriteRenderMode(u8, u8);
 M2C_UNK emitTexturedQuadDisplayList(void *, void *);
 extern u8 *gDisplayListHead;
 extern M2C_UNK D_8011FC18;
 extern M2C_UNK (*D_8011FC4C)(s32);
 extern u8 D_8011FC52;
-extern u8 D_8011FC54;
+extern u8 gPreviousTextureTileIndex;
 
 typedef struct { unsigned char pad_0[1]; unsigned char field_1; unsigned char pad_2[2]; short field_4; short field_6; short field_8; short field_A; short field_C; short field_E; unsigned char pad_10[12]; unsigned char field_1C; unsigned char pad_1D[4]; unsigned char field_21; } __repair_record_arg0;
 
@@ -50,22 +50,22 @@ void emitSpriteDisplayList(u8 *sprite, s16 *displayMode) {
             ((__repair_record_arg0*)sprite)->field_1 = (u8)(((__repair_record_arg0*)sprite)->field_1 & ~1);
         }
         if (spriteOpacity == 0) {
-            func_8006F7F0((s32)(sprite + 0xB0));
+            emitTextureRectangleCommands((s32)(sprite + 0xB0));
         } else if (spriteOpacity == 0xFF) {
-            func_8006F7F0((s32)(sprite + 0xF0));
+            emitTextureRectangleCommands((s32)(sprite + 0xF0));
         } else {
             emitTexturedQuadDisplayList(sprite + 0xB0, sprite + 0xF0);
         }
         if ((spriteOpacity == 0) || (spriteOpacity == 0xFF)) {
             if (combinedOpacity == 0xFF) {
-                func_8006FC8C(1U, 0U);
+                setSpriteRenderMode(1U, 0U);
             } else {
-                func_8006FC8C(1U, 1U);
+                setSpriteRenderMode(1U, 1U);
             }
         } else if (combinedOpacity == 0xFF) {
-            func_8006FC8C(2U, 0U);
+            setSpriteRenderMode(2U, 0U);
         } else {
-            func_8006FC8C(2U, 1U);
+            setSpriteRenderMode(2U, 1U);
         }
 
         dl = gDisplayListHead;
@@ -97,7 +97,7 @@ void emitSpriteDisplayList(u8 *sprite, s16 *displayMode) {
                   | (u32)((M2C_FIELD(st, s16 *, 0x24) & 0xFFF) << 12)
                   | (u32)(M2C_FIELD(st, s16 *, 0x26) & 0xFFF);
             dl += 8;
-            *(s32 *)(sp58 + 4) = (u32)((D_8011FC54 & 7) << 24) | (u32)((M2C_FIELD(st, s16 *, 6) & 0xFFF) << 12) | (u32)(M2C_FIELD(st, s16 *, 8) & 0xFFF);
+            *(s32 *)(sp58 + 4) = (u32)((gPreviousTextureTileIndex & 7) << 24) | (u32)((M2C_FIELD(st, s16 *, 6) & 0xFFF) << 12) | (u32)(M2C_FIELD(st, s16 *, 8) & 0xFFF);
             sp54 = dl;
             *(s32 *)sp54 = 0xE1000000;
             dl += 8;

@@ -19,14 +19,14 @@ M2C_UNK processGameplayControllerInput();
 M2C_UNK func_8004A5A0(M2C_UNK *, M2C_UNK *, M2C_UNK);
 void func_80050B54(u8 *, u32);
 s32 func_80051104(s32);
-void func_80051464(u8 *volatile);
+void updateGameplayPlayerRecords(u8 *volatile);
 void func_800515F8(s32 *);
 void func_800518F0(s32 *);
 void updatePauseMenuSelection(s32 *);
 void func_80051BA8(s32 *);
 M2C_UNK func_80060770(void *, f32);
 M2C_UNK func_800763EC(u32);
-extern u8 D_800CFEE8;
+extern u8 wonderSceneReady;
 extern u32 gFrameDelta;
 
 /**
@@ -57,7 +57,7 @@ void updateGameplayPlayers(s32 *gameState) {
         if (M2C_FIELD(gameState, u8 *, 0) == 0) {
             processGameplayControllerInput();
         }
-        if (D_800CFEE8 != 0xC) {
+        if (wonderSceneReady != 0xC) {
             updatePauseMenuSelection(gameState);
         }
         func_800515F8(gameState);
@@ -67,6 +67,6 @@ void updateGameplayPlayers(s32 *gameState) {
         if (M2C_FIELD(gameState, u8 *, 0) == 0) {
             func_80051BA8(gameState);
         }
-        func_80051464((u8 *)gameState);
+        updateGameplayPlayerRecords((u8 *)gameState);
     }
 }

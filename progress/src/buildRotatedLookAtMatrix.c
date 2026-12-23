@@ -1,4 +1,4 @@
-f32 func_800B7B40(f32);
+f32 cosineApproximation(f32);
 f32 sineApproximation(f32);
 void guNormalize(f32 *, f32 *, f32 *);
 extern f64 D_800E09E0;
@@ -50,7 +50,7 @@ void buildRotatedLookAtMatrix(LookArg *lookAt, LookMtx *matrixOut) {
     mtx.m[2][2] = a.z;
     rad = angle * D_800E09E0;
     cs = sineApproximation(rad);
-    sn = func_800B7B40(rad);
+    sn = cosineApproximation(rad);
     mtx.m[0][0] = b.x * cs + c.x * sn;
     mtx.m[0][1] = b.y * cs + c.y * sn;
     mtx.m[0][2] = b.z * cs + c.z * sn;

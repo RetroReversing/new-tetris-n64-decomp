@@ -22,7 +22,7 @@ M2C_UNK updatePlayerResultsAndRecords();                            /* extern */
 s32 func_80072140(u8);                              /* extern */
 s32 getGameUpdateDelta();                                /* extern */
 extern s8 D_800CFD48;
-extern s8 D_800CFEE8;
+extern s8 wonderSceneReady;
 extern s32 gFrameDelta;
 extern M2C_UNK D_80110A00;
 extern u8 D_80110A01;
@@ -38,7 +38,7 @@ void func_8006CD98(void) {
             break;
         case 1:
             if (func_80072140(D_80110A04) != 0) {
-                D_800CFEE8 = 0xB;
+                wonderSceneReady = 0xB;
                 D_800CFD48 = 0;
             }
             break;

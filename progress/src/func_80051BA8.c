@@ -20,7 +20,7 @@ s32 selectPlayerGameState(s32);                         /* extern */
 s32 func_8005061C(s32);                         /* extern */
 s32 updateGameplayFrame(s32);                         /* extern */
 s32 func_8006CF08(s32 *, s32 *);        /* extern */
-extern u8 D_800CFEE8;
+extern u8 wonderSceneReady;
 extern s32 D_800D0550;
 extern s32 wonderPauseMenuTextBuffer;
 
@@ -35,7 +35,7 @@ void func_80051BA8(u8 *arg0) {
             selectPlayerGameState(var_s0);
             func_8006CF08("PlayerVars_SetGlobalPointers", "GU");
             func_8005061C(var_s0);
-            if ((D_800CFEE8 == 0xC) && ((*(s32 *)((s8 *)&wonderPauseMenuTextBuffer + 0x24)) != 0)) {
+            if ((wonderSceneReady == 0xC) && ((*(s32 *)((s8 *)&wonderPauseMenuTextBuffer + 0x24)) != 0)) {
                 D_800D0550 = 0xFA0;
             }
             func_8006CF08("Tetris:Update() enter", "Game:Update()");

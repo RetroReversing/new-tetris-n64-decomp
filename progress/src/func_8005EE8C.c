@@ -15,7 +15,7 @@ typedef struct Arg {
 } Arg;
 
 void func_8005EFC0(void *);
-void func_8005F118(void *);
+void handleYieldedGraphicsTask(void *);
 void func_8005F2D0(void *);
 void initializeVideoModeTables(void);
 s32 osRecvMesg(void *, s32 *, s32);
@@ -36,7 +36,7 @@ loop:
         func_8005EFC0(p);
         goto loop;
     case 0x29B:
-        func_8005F118(p);
+        handleYieldedGraphicsTask(p);
         goto loop;
     case 0x29C:
         func_8005F2D0(p);

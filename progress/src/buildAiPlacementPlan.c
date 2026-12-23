@@ -11,14 +11,14 @@ void func_8003E608(u8 *, u8);
 void func_8003F760(Path *, u8, s8, u8, u8);
 void func_80041DA0(Step *, Step *);
 void func_800427B8(u8, Step *);
-void func_8003E038(u8, u8);
+void buildAiPlacementCandidates(u8, u8);
 s32 runAiPlacementTurn(Path *, u8);
-s32 func_80040500(u8, u8);
-void func_80040F9C(u8, u8, s8);
+s32 prepareAiPlacementCandidates(u8, u8);
+void buildAiDisplayPlacements(u8, u8, s8);
 s32 func_800412E0(u8 *);
 s32 placePieceOnBoard(u8, u8, u8, u8);
 void initializePieceVisuals(u8);
-extern Ai *D_800C5E04;
+extern Ai *gAiPlacementData;
 extern Board *boardCells;
 extern s32 *D_800E1F40;
 extern u8 D_800E1F53;
@@ -47,15 +47,15 @@ void buildAiPlacementPlan(void) {
     Step alternatePlacement;
 
     currentPiece = func_800412E0(&swapPiece);
-    forceFallback = currentPiece > D_800C5E04->limit;
+    forceFallback = currentPiece > gAiPlacementData->limit;
     if ((forceFallback == 0) && ((swapPiece < 7) || (D_800E1F55 != -1))) {
         forceFallback = 1;
     }
     D_800E1F53 = swapPiece < 4;
     D_800E1F54 = (currentPiece > 0x5A) || (D_800E1F53 != 0);
-    if (D_800C5E04->flags & 1) {
+    if (gAiPlacementData->flags & 1) {
         fallbackMode = 0;
-    } else if (D_800C5E04->flags & 2) {
+    } else if (gAiPlacementData->flags & 2) {
         fallbackMode = 1;
     } else {
         fallbackMode = 2;
@@ -68,12 +68,12 @@ void buildAiPlacementPlan(void) {
     currentPiece = D_8011FB70->shape;
     nextPiece = D_8011F230->p[D_8011F230->who].next;
     useAlternatePiece = 0;
-    func_8003E038(0, D_800E1F53);
+    buildAiPlacementCandidates(0, D_800E1F53);
     initializePieceVisuals(nextPiece);
-    func_8003E038(1, D_800E1F53);
+    buildAiPlacementCandidates(1, D_800E1F53);
     initializePieceVisuals(currentPiece);
-    if ((D_800C5E04->flags & 8) && (forceFallback == 0)) {
-        useAlternatePiece = func_80040500(0, D_800E1F53);
+    if ((gAiPlacementData->flags & 8) && (forceFallback == 0)) {
+        useAlternatePiece = prepareAiPlacementCandidates(0, D_800E1F53);
         candidateScore = 0;
         if (useAlternatePiece != 0) {
             func_800427B8(candidateIndex, &alternatePlacement);
@@ -81,7 +81,7 @@ void buildAiPlacementPlan(void) {
         }
         if ((candidateScore != 0x7FFF) && (currentPiece != nextPiece)) {
             initializePieceVisuals(nextPiece);
-            if (func_80040500(1, D_800E1F53) != 0) {
+            if (prepareAiPlacementCandidates(1, D_800E1F53) != 0) {
                 if (candidateScore < ((Move *) *D_800E1F40)[candidateIndex].score) {
                     func_800427B8(candidateIndex, &alternatePlacement);
                     swapPiece = 1;
@@ -95,12 +95,12 @@ void buildAiPlacementPlan(void) {
         }
     }
     if ((forceFallback != 0) || (useAlternatePiece == 0)) {
-        func_80040F9C(forceFallback, 0, D_800E1F55);
+        buildAiDisplayPlacements(forceFallback, 0, D_800E1F55);
         func_800427B8(fallbackMode, &fallbackPlacement);
         candidateScore = ((Move *) *D_800E1F40)[fallbackMode].score;
         if (currentPiece != nextPiece) {
             initializePieceVisuals(nextPiece);
-            func_80040F9C(forceFallback, 1, D_800E1F55);
+            buildAiDisplayPlacements(forceFallback, 1, D_800E1F55);
             if (candidateScore < ((Move *) *D_800E1F40)[fallbackMode].score) {
                 func_800427B8(fallbackMode, &fallbackPlacement);
                 swapPiece = 1;
@@ -109,7 +109,7 @@ void buildAiPlacementPlan(void) {
             }
         }
     }
-    plannedPath = &D_800C5E04->path;
+    plannedPath = &gAiPlacementData->path;
     func_8003F760(plannedPath, 0, -1, 4, 6);
     plannedPath->n = 1;
     plannedPath->e[1].op = 0;
@@ -119,7 +119,7 @@ void buildAiPlacementPlan(void) {
     } else {
         func_80041DA0(placementStep, &fallbackPlacement);
     }
-    if (D_800C5E04->flags & 8) {
+    if (gAiPlacementData->flags & 8) {
         placePieceOnBoard(placementStep->x, placementStep->y, placementStep->rot, 8);
         for (candidateIndex = 0; candidateIndex < 20; candidateIndex++) {
             for (fallbackMode = 0; fallbackMode < 10; fallbackMode++) {
@@ -128,7 +128,7 @@ void buildAiPlacementPlan(void) {
                 }
             }
             if (fallbackMode == 10) {
-                func_8003E608(D_800C5E04->lines, candidateIndex);
+                func_8003E608(gAiPlacementData->lines, candidateIndex);
             }
         }
         placePieceOnBoard(placementStep->x, placementStep->y, placementStep->rot, 7);

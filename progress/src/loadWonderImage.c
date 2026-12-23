@@ -1,56 +1,61 @@
 s32 waitForAssetTransfers();
 s32 func_80080EC8(s32 *, s32 *, s32, s32);
-s32 func_800ABFF0(s32, s32 *, s32);
+s32 readAssetData(s32, s32 *, s32);
 s32 osWritebackDCacheAll();
-extern s8 D_800CFD4C;
-extern s32 D_800D0600;
-extern volatile s32 D_8011FCA8;
-void loadWonderImage(s32 arg0, s32 *arg1, unsigned int arg2)
+extern s8 wonderAssetLoadComplete;
+extern s32 wonderAssetLoadBusy;
+extern volatile s32 wonderAssetLoadWaitFrames;
+/**
+ * Loads a Wonder scene image by reading its asset table and copying the selected image data. It
+ * handles the compressed image format when the header signature indicates compression, then waits for
+ * transfers to finish and marks the load complete.
+ */
+void loadWonderImage(s32 assetBase, s32 *imageData, unsigned int imageIndex)
 {
-  s32 sp4C;
-  u8 sp40[0xC];
-  u8 sp30[0x10];
-  u8 sp28[0x8];
+  s32 imageSize;
+  u8 assetHeader[0xC];
+  u8 imageOffsets[0x10];
+  u8 imageSignature[0x8];
   s32 sp24;
-  s32 sp20;
-  s32 sp1C;
-  s32 sp18;
-  D_800CFD4C = 0;
-  D_8011FCA8 = 0;
-  if (D_800D0600 != 0)
+  s32 imageMagic;
+  s32 decodedSize;
+  s32 decodeBuffer;
+  wonderAssetLoadComplete = 0;
+  wonderAssetLoadWaitFrames = 0;
+  if (wonderAssetLoadBusy != 0)
   {
     loop_1:
-    if (D_8011FCA8 != 0x1E)
+    if (wonderAssetLoadWaitFrames != 0x1E)
     {
-      D_8011FCA8 += 1;
-      if (D_800D0600 != 0)
+      wonderAssetLoadWaitFrames += 1;
+      if (wonderAssetLoadBusy != 0)
       {
         goto loop_1;
       }
     }
 
   }
-  D_800D0600 = 1;
+  wonderAssetLoadBusy = 1;
   osWritebackDCacheAll();
-  func_800ABFF0(arg0, sp40, 2);
-  func_800ABFF0((arg0 + (arg2 << 2)) + 2, sp30, 4);
-  func_800ABFF0((arg0 + ((arg2 + 1) << 2)) + 2, sp30 + 8, 4);
-  func_800ABFF0(((*((s32 *) (((char *) sp30) + 0))) + arg0) + 4, sp28, 4);
-  func_800ABFF0((*((s32 *) (((char *) sp30) + 0))) + arg0, &sp20, 4);
-  sp4C = (*((s32 *) (((char *) sp30) + 8))) - (*((s32 *) (((char *) sp30) + 0)));
-  sp18 = 0x80000400;
-  if ((sp20 & 0xFF) == 0x53)
+  readAssetData(assetBase, assetHeader, 2);
+  readAssetData((assetBase + (imageIndex << 2)) + 2, imageOffsets, 4);
+  readAssetData((assetBase + ((imageIndex + 1) << 2)) + 2, imageOffsets + 8, 4);
+  readAssetData(((*((s32 *) (((char *) imageOffsets) + 0))) + assetBase) + 4, imageSignature, 4);
+  readAssetData((*((s32 *) (((char *) imageOffsets) + 0))) + assetBase, &imageMagic, 4);
+  imageSize = (*((s32 *) (((char *) imageOffsets) + 8))) - (*((s32 *) (((char *) imageOffsets) + 0)));
+  decodeBuffer = 0x80000400;
+  if ((imageMagic & 0xFF) == 0x53)
   {
-    func_800ABFF0((*((s32 *) (((char *) sp30) + 0))) + arg0, (s32 *) 0x80000400, sp4C);
-    func_80080EC8(arg1, &sp1C, sp18 + 8, sp4C - 8);
+    readAssetData((*((s32 *) (((char *) imageOffsets) + 0))) + assetBase, (s32 *) 0x80000400, imageSize);
+    func_80080EC8(imageData, &decodedSize, decodeBuffer + 8, imageSize - 8);
   }
   else
   {
-    func_800ABFF0(((*((s32 *) (((char *) sp30) + 0))) + arg0) + 8, arg1, sp4C - 8);
+    readAssetData(((*((s32 *) (((char *) imageOffsets) + 0))) + assetBase) + 8, imageData, imageSize - 8);
   }
-  D_800D0600 = 0;
+  wonderAssetLoadBusy = 0;
   osWritebackDCacheAll();
   waitForAssetTransfers();
-  D_800CFD4C = 1;
+  wonderAssetLoadComplete = 1;
 }
 

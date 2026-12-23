@@ -1,6 +1,6 @@
 void drawLevelSelectPanel(void);
 void func_80047014(void);
-void func_80047064(void);
+void renderEndScrollerOverlay(void);
 void func_80057460(void *, s32, s32, s32, s32, s32, s32, s32, s32);
 void beginDisplayListBatch(void **);
 void finishDisplayListBatch(void **);
@@ -18,7 +18,7 @@ void func_800471F8(void) {
             return;
         }
         if (*temp_s0 == 1) {
-            func_80047064();
+            renderEndScrollerOverlay();
             return;
         }
         if ((*temp_s0 == 2) || (*temp_s0 == 3)) {

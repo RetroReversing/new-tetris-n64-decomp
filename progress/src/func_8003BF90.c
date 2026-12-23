@@ -37,9 +37,9 @@ typedef struct {
     void **players; /* 2610 */
 } Ctl;
 s32 osGbpakReadWrite();
-s32 initializeControllerPak(); s32 transferPfsFileData(); s32 osPfsAllocateFile(); s32 func_800B4EE0(); s32 osPfsDeleteFile();
+s32 initializeControllerPak(); s32 transferPfsFileData(); s32 osPfsAllocateFile(); s32 findControllerPakFile(); s32 osPfsDeleteFile();
 s32 func_800B5300(); s32 getControllerPakFileState(); s32 osPfsRepairId(); s32 osPfsFreeBlocks(); s32 initializeGbPak();
-s32 osGbpakPower(); s32 func_800B5B30(); s32 func_800B5CF0(); s32 osMotorInit(); s32 __osMotorAccess();
+s32 osGbpakPower(); s32 readGameBoyPakIdentity(); s32 func_800B5CF0(); s32 osMotorInit(); s32 __osMotorAccess();
 s32 osRecvMesg(); s32 osSendMesg(); s32 osEepromRead(); s32 osEepromWrite(); s32 osContStartReadData();
 s32 osContStartQuery(); void osContGetQuery(); void osContGetReadData(); void func_800A3300(); void func_8005ED58();
 void audioDebugPrint();
@@ -47,7 +47,7 @@ extern u8 D_800C5590;
 extern u8 D_800C5594;
 extern u8 D_800C5598;
 extern char D_800DB3BC[];
-extern s32 D_800E1F10;
+extern s32 eepromSize;
 extern u8 D_800E1F14[];
 extern Ctl *D_800E1F18;
 
@@ -171,7 +171,7 @@ void func_8003BF90(Ctl *arg0) {
                 if (osRecvMesg(&D_800E1F18->eepQ, &eep, 0) == 0) {
                     switch (eep->type) {
                     case 1:
-                        for (j = 0; j < D_800E1F10 / 8; j++) {
+                        for (j = 0; j < eepromSize / 8; j++) {
                             if (D_800E1F18->eepDirty[j] == 1) {
                                 D_800E1F18->eepDirty[j] = 0;
                                 if (osEepromWrite(&D_800E1F18->siQ, j, &D_800E1F18->eepBuf[j * 8]) != 0) {
@@ -183,13 +183,13 @@ void func_8003BF90(Ctl *arg0) {
                         D_800E1F18->writing = 0;
                         break;
                     case 2:
-                        for (j = 0; j < D_800E1F10 / 8; j++) {
+                        for (j = 0; j < eepromSize / 8; j++) {
                             if (osEepromRead(&D_800E1F18->siQ, j, &D_800E1F18->eepBuf[j * 8]) != 0) {
                                 break;
                             }
                             osRecvMesg(&D_800E1F18->siQ, &eep, 1);
                         }
-                        for (j = 0; j < D_800E1F10; j++) {
+                        for (j = 0; j < eepromSize; j++) {
                             D_800E1F18->eepOut[j] = D_800E1F18->eepBuf[j];
                         }
                         D_800E1F18->reading = 0;
@@ -236,7 +236,7 @@ void func_8003BF90(Ctl *arg0) {
             break;
 
         case 4:
-            pak->ret = func_800B4EE0(&D_800E1F18->pfs[pak->ch], pak->info->company, pak->info->game, pak->info->name, pak->info->ext, &sp64);
+            pak->ret = findControllerPakFile(&D_800E1F18->pfs[pak->ch], pak->info->company, pak->info->game, pak->info->name, pak->info->ext, &sp64);
             if (pak->ret == 0) {
                 pak->ret = sp64;
             } else {
@@ -303,7 +303,7 @@ osSendMesg(&D_800E1F18->doneQ, 0, 1);
 break;
                     case 1:
 osGbpakPower(&D_800E1F18->pfs[gb->ch], 1);
-gb->ret = func_800B5B30(&D_800E1F18->pfs[gb->ch], D_800E1F18->gbId, gb->status);
+gb->ret = readGameBoyPakIdentity(&D_800E1F18->pfs[gb->ch], D_800E1F18->gbId, gb->status);
 if (gb->ret != 0) {
     gb->ret = ((gb->ret << 4) & 0xF0) | 0xF;
 }

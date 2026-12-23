@@ -1,5 +1,5 @@
 extern f64 D_800E12D0;
-f32 func_800B7B40(f32);
+f32 cosineApproximation(f32);
 f32 sineApproximation(f32);
 
 void func_800B036C(f32 *m, f32 a, f32 b, f32 c) {
@@ -11,9 +11,9 @@ void func_800B036C(f32 *m, f32 a, f32 b, f32 c) {
     s0 = sineApproximation(a);
     s1 = sineApproximation(b);
     s2 = sineApproximation(c);
-    c0 = func_800B7B40(a);
-    c1 = func_800B7B40(b);
-    c2 = func_800B7B40(c);
+    c0 = cosineApproximation(a);
+    c1 = cosineApproximation(b);
+    c2 = cosineApproximation(c);
     m[0] = s0*s2 + c0*c1*c2;
     m[4] = -s0*c2 + c0*c1*s2;
     m[8] = c0*s1;

@@ -7,7 +7,7 @@ void func_8006EFEC(void);
 s32 func_80053C70(void *, s32);
 void updateGameplayPlayerInput(void);
 s32 func_8006CF08(char *, char *);
-extern u8 D_800CFEE8;
+extern u8 wonderSceneReady;
 extern s32 gFrameDelta;
 extern void *D_8011F220;
 
@@ -20,7 +20,7 @@ u8 updateGameplayFrame(u8 *gameState) {
         gameState[1] = 1;
         return 1;
     }
-    if (gameState[2] != 0 && D_800CFEE8 != 0xC) {
+    if (gameState[2] != 0 && wonderSceneReady != 0xC) {
         updateGameplayPlayerInput();
     }
     func_80053C70(gameState + 8, gFrameDelta);

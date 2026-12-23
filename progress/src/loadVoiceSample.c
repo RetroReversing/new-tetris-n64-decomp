@@ -38,7 +38,7 @@ typedef struct {
     VoiceEntry *unk0;
 } VoiceTable;
 
-u8 func_80089EDC(void *, s32);
+u8 selectVoiceSampleVariant(void *, s32);
 void audioDebugPrint(u8 *);
 extern s32 D_800D3910;
 extern u8 D_800DF908[];
@@ -85,9 +85,9 @@ u8 *loadVoiceSample(VoicePool *voicePool, VoiceTable *voiceTable, u8 voiceId, u8
     }
     firstChannel = 0xFF;
     for (sampleIndex = 0; sampleIndex < sampleCount; sampleIndex++) {
-        channel = func_80089EDC(voicePool, sampleStart - sampleIndex);
+        channel = selectVoiceSampleVariant(voicePool, sampleStart - sampleIndex);
         if (channel == 0xFF) {
-            channel = func_80089EDC(voicePool, 0xF0);
+            channel = selectVoiceSampleVariant(voicePool, 0xF0);
             if (channel == 0xFF) {
                 audioDebugPrint(D_800DF97C);
                 return D_80128AB0;

@@ -4,7 +4,7 @@ void func_80076EC0();
 s32 bzero();
 s32 waitForAssetTransfers();
 s32 func_80061A3C();
-s32 func_8007523C();
+s32 initializeWonderScene();
 s32 func_800764A0();
 s32 loadWonderSceneImages();
 extern s16 D_800CFED4;
@@ -95,7 +95,7 @@ void func_80062788(u32 arg0) {
             sp20.b0 = 0x11; sp20.b1 = 0x40;
             sp20.h2 = 0x4A; sp20.h4 = 0xD0;
             sp20.h6 = 0x80;
-            func_8007523C(D_8011FB40, &sp20);
+            initializeWonderScene(D_8011FB40, &sp20);
             break;
         case 1:
             loadWonderSceneImages(D_800D2890);

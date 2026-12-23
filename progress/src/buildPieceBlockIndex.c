@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 void updatePieceCenterFromBlocks(void *, u8);
-void func_8009DE40(void *, u8);
+void resetPieceBlockTransform(void *, u8);
 
 /** Builds four block indices per piece from packed block coordinates, then updates each piece's center and derived state. */
 void buildPieceBlockIndex(u8 *packedBlockCoordinates, void *gameState) {
@@ -44,6 +44,6 @@ void buildPieceBlockIndex(u8 *packedBlockCoordinates, void *gameState) {
     }
     for (pieceIndex = 0; pieceIndex < 0x10; pieceIndex++) {
         updatePieceCenterFromBlocks(gameState, (u8) pieceIndex);
-        func_8009DE40(gameState, (u8) pieceIndex);
+        resetPieceBlockTransform(gameState, (u8) pieceIndex);
     }
 }

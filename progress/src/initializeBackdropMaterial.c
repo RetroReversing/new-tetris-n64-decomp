@@ -1,6 +1,6 @@
 s32 func_800A35EC(s32, s32);
 f32 func_800A36F0(f32, f32);
-f32 func_800B7B40(f32);
+f32 cosineApproximation(f32);
 f32 sineApproximation(f32);
 
 extern f32 D_800DDF20;
@@ -32,7 +32,7 @@ void initializeBackdropMaterial(void) {
         D_8011FE18[layerIndex][0] = func_800A36F0(D_800DDF24, D_800DDF28) * (f32)((func_800A35EC(1, 2) * 2) - 1);
         D_8011FE10[layerIndex][0] = D_800DDF2C;
         D_8011FE10[layerIndex][3] = D_8011FE10[layerIndex][0] * sineApproximation(D_8011FE14[layerIndex][0]);
-        D_8011FE10[layerIndex][4] = D_8011FE10[layerIndex][0] * func_800B7B40(D_8011FE14[layerIndex][0]);
+        D_8011FE10[layerIndex][4] = D_8011FE10[layerIndex][0] * cosineApproximation(D_8011FE14[layerIndex][0]);
         D_8011FE24[layerIndex][0] = func_800A36F0(0.0f, D_800DDF30);
         D_8011FE28[layerIndex][0] = func_800A36F0(D_800DDF34, D_800DDF38) * (f32)((func_800A35EC(1, 2) * 2) - 1);
     } while (++layerIndex < 5);

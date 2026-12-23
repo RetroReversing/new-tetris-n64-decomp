@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006FC8C(M2C_UNK, M2C_UNK);            /* extern */
-extern s8 D_800D0560;
+M2C_UNK setSpriteRenderMode(M2C_UNK, M2C_UNK);            /* extern */
+extern s8 gTextureTileIndex;
 extern M2C_UNK D_800D0568;
 extern u8 *gDisplayListHead;
-typedef struct { u8 a; u8 b; } FC50s; FC50s D_8011FC50;
+typedef struct { u8 a; u8 b; } FC50s; FC50s spriteRenderMode;
 
 void func_80070EC8(s32 arg0) {
     void *sp1C;
@@ -34,8 +34,8 @@ void func_80070EC8(s32 arg0) {
     gDisplayListHead += 8;
     M2C_FIELD(sp18, s32 *, 0) = 0x01004008;
     M2C_FIELD(sp18, s32 *, 4) = (s32) (arg0 + 0x20);
-    D_8011FC50.a = 2;
-    D_8011FC50.b = 1;
-    func_8006FC8C(1, 0);
-    D_800D0560 = 0;
+    spriteRenderMode.a = 2;
+    spriteRenderMode.b = 1;
+    setSpriteRenderMode(1, 0);
+    gTextureTileIndex = 0;
 }

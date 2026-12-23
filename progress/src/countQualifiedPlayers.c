@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80050E60(void *, s32);                     /* extern */
+s32 isPlayerRecordEligible(void *, s32);                     /* extern */
 
 s32 countQualifiedPlayers(const void *arg0_in) {
     register s32 var_s0;
@@ -26,7 +26,7 @@ s32 countQualifiedPlayers(const void *arg0_in) {
     
     for (scratch = 0; scratch < (s32) (*(u8 *)((s8 *)arg0_in + 5)); scratch++)
     {
-            do { if (func_80050E60(arg0_in, scratch) != 0) {
+            do { if (isPlayerRecordEligible(arg0_in, scratch) != 0) {
                 var_s0 += 1;
             } } while (0);
     }

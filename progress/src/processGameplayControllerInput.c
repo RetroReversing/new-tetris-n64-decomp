@@ -6,7 +6,7 @@ s32 getGameUpdateDelta(void);
 s32 buildAiPlacementPlan();
 s32 updatePieceSwapAnimation(s32, void *);
 s32 checkPieceMoveAndTrigger(void *, s32);
-extern volatile u8 *D_800C5E04;
+extern volatile u8 *gAiPlacementData;
 extern u8 D_800E1F51;
 extern u8 D_800E1F54;
 extern u8 **D_8011EB2C;
@@ -62,22 +62,22 @@ void processGameplayControllerInput(void)
   u8 temp_t8;
   u8 temp_t8_2;
   temp_s3 = (void *) (D_8011F210 + 0x28);
-  if (!((((((s32) D_800C5E04) != ((s32) NULL)) && (((s32) (((u8 *) (&wonderPauseMenuTextBuffer)) + (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m0 * 0xB8))) == ((s32) D_8011F210))) && ((*((u8 *) (((char *) (*((&D_8011EB2C) + ((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m0))) + 2))) != 0)) && (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m4 != 0)))
+  if (!((((((s32) gAiPlacementData) != ((s32) NULL)) && (((s32) (((u8 *) (&wonderPauseMenuTextBuffer)) + (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m0 * 0xB8))) == ((s32) D_8011F210))) && ((*((u8 *) (((char *) (*((&D_8011EB2C) + ((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m0))) + 2))) != 0)) && (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m4 != 0)))
   {
   }
   else
   {
-    if (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m4 == 1)
+    if (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m4 == 1)
     {
       buildAiPlacementPlan();
-      ((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m4 = 2U;
+      ((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m4 = 2U;
     }
     if ((((Rec_func_8004311C_temp_s3 *) temp_s3)->m88 != 0x1000) && (((Rec_func_8004311C_temp_s3 *) temp_s3)->m8C != 0x1000))
     {
       func_80060CA0(temp_s3);
     }
-    temp_s1 = (D_800C5E04 + 6) + (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 * 4);
-    if (((s32) D_800E1F51) < ((s32) ((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m3))
+    temp_s1 = (gAiPlacementData + 6) + (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m5 * 4);
+    if (((s32) D_800E1F51) < ((s32) ((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m3))
     {
       temp_s4 = getGameUpdateDelta();
       D_800E1F51 += temp_s4;
@@ -95,25 +95,25 @@ void processGameplayControllerInput(void)
       }
         if (((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m0 == 1)
       {
-        ((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 = (s8) (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 - 1);
+        ((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m5 = (s8) (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m5 - 1);
         return;
       }
         break;
 
       case 6:
-        if ((D_800E1F54 != 0) || (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m1 & 0x10))
+        if ((D_800E1F54 != 0) || (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m1 & 0x10))
       {
         func_800676AC(D_8011FB70);
         return;
       }
         if ((temp_s2 < 0x3C) && (((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m12 < ((Rec_func_8004311C_temp_s1 *) temp_s1)->m1))
       {
-        if (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m1 & 0x20)
+        if (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m1 & 0x20)
         {
           ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m6 = 0x100;
           return;
         }
-        if (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m1 & 0x40)
+        if (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m1 & 0x40)
         {
           ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m8 = 0x40;
           ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m6 = (s16) ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m8;
@@ -123,7 +123,7 @@ void processGameplayControllerInput(void)
         break;
 
       case 0:
-        if (((temp_s2 < 0x3C) && ((D_800E1F54 != 0) || (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m1 & 0x40))) && ((((Rec_func_8004311C_temp_s1 *) temp_s1)->m1 - 1) >= ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m12))
+        if (((temp_s2 < 0x3C) && ((D_800E1F54 != 0) || (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m1 & 0x40))) && ((((Rec_func_8004311C_temp_s1 *) temp_s1)->m1 - 1) >= ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m12))
       {
         ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m8 = 0x40;
         ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m6 = (s16) ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m8;
@@ -131,14 +131,14 @@ void processGameplayControllerInput(void)
       }
         if (((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m12 >= ((Rec_func_8004311C_temp_s1 *) temp_s1)->m1)
       {
-        ((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 = (s8) (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 - 1);
+        ((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m5 = (s8) (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m5 - 1);
         return;
       }
         break;
 
       case 1:
         temp_s0 = ((Rec_func_8004311C_temp_s1 *) temp_s1)->m0 - ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m11;
-        if (((D_800E1F54 != 0) || (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m1 & 0x80)) && (temp_s0 >= 2))
+        if (((D_800E1F54 != 0) || (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m1 & 0x80)) && (temp_s0 >= 2))
       {
         func_80067254(D_8011FB70);
         func_80067254(D_8011FB70);
@@ -149,12 +149,12 @@ void processGameplayControllerInput(void)
         func_80067254(D_8011FB70);
         return;
       }
-        ((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 = (s8) (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 - 1);
+        ((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m5 = (s8) (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m5 - 1);
         return;
 
       case 2:
         temp_s0 = ((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->m11 - ((Rec_func_8004311C_temp_s1 *) temp_s1)->m0;
-        if (((D_800E1F54 != 0) || (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m1 & 0x80)) && (temp_s0 >= 2))
+        if (((D_800E1F54 != 0) || (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m1 & 0x80)) && (temp_s0 >= 2))
       {
         func_8006715C(D_8011FB70);
         func_8006715C(D_8011FB70);
@@ -165,7 +165,7 @@ void processGameplayControllerInput(void)
         func_8006715C(D_8011FB70);
         return;
       }
-        ((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 = (s8) (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 - 1);
+        ((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m5 = (s8) (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m5 - 1);
         return;
 
       case 3:
@@ -174,7 +174,7 @@ void processGameplayControllerInput(void)
         checkPieceMoveAndTrigger(D_8011FB70, 1);
         return;
       }
-        ((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 = (s8) (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 - 1);
+        ((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m5 = (s8) (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m5 - 1);
         return;
 
       case 4:
@@ -183,7 +183,7 @@ void processGameplayControllerInput(void)
         checkPieceMoveAndTrigger(D_8011FB70, -1);
         return;
       }
-        ((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 = (s8) (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 - 1);
+        ((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m5 = (s8) (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m5 - 1);
         break;
 
     }

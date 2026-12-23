@@ -10,7 +10,7 @@ extern u8 D_800C5DF0[];
 extern u8 D_800C5DF1[];
 extern u8 D_800C5DF2[];
 extern u8 D_800C5E00[];
-extern u8 *D_800C5E04;
+extern u8 *gAiPlacementData;
 extern u8 D_800E1F50;
 extern s8 D_800E1F51;
 extern s8 D_800E1F52;
@@ -28,8 +28,8 @@ void initializeAiPlayer(u8 playerMask, u8 gameMode, u8 aiRank) {
     u8 selectedPlayerFlags[4];
     register s32 initialPlayerIndex;
 
-    D_800C5E04 = allocateAssetBuffer(0x47);
-    if (D_800C5E04 != NULL) {
+    gAiPlacementData = allocateAssetBuffer(0x47);
+    if (gAiPlacementData != NULL) {
         for (playerIndex = 0; playerIndex < 4; playerIndex = (playerIndex + 1) & 0xFF) {
             if (playerMask & (1 << playerIndex)) {
                 activePlayerFlags[playerIndex] = 1;
@@ -51,7 +51,7 @@ void initializeAiPlayer(u8 playerMask, u8 gameMode, u8 aiRank) {
                 break;
             }
         }
-        D_800C5E04[0] = initialPlayerIndex;
+        gAiPlacementData[0] = initialPlayerIndex;
         if (aiRank == 6) {
             aiRank = func_800A35EC(0, 4);
         }
@@ -59,28 +59,28 @@ void initializeAiPlayer(u8 playerMask, u8 gameMode, u8 aiRank) {
             func_80083560(D_800DB460, D_800DB470);
         }
         if (D_800E1F50 != 0) {
-            D_800C5E04[1] = D_800C5E00[0];
+            gAiPlacementData[1] = D_800C5E00[0];
         } else {
-            D_800C5E04[1] = D_800C5DF0[aiRank * 3];
+            gAiPlacementData[1] = D_800C5DF0[aiRank * 3];
         }
         if (gameMode == 2) {
-            D_800C5E04[1] = D_800C5E04[1] & ~8;
+            gAiPlacementData[1] = gAiPlacementData[1] & ~8;
         }
         if (D_800E1F50 != 0) {
-            D_800C5E04[2] = D_800C5E00[1];
-            D_800C5E04[3] = D_800C5E00[2];
+            gAiPlacementData[2] = D_800C5E00[1];
+            gAiPlacementData[3] = D_800C5E00[2];
         } else {
-            D_800C5E04[2] = D_800C5DF1[aiRank * 3];
-            D_800C5E04[3] = D_800C5DF2[aiRank * 3];
+            gAiPlacementData[2] = D_800C5DF1[aiRank * 3];
+            gAiPlacementData[3] = D_800C5DF2[aiRank * 3];
         }
         if (playerMask == 1) {
-            D_800C5E04[1] = D_800C5E04[1] | 0x18;
-            D_800C5E04[3] = 5;
+            gAiPlacementData[1] = gAiPlacementData[1] | 0x18;
+            gAiPlacementData[3] = 5;
         }
-        D_800C5E04[4] = 0;
-        func_8003F760(D_800C5E04 + 5, 0, -1, 4, 6);
-        if (D_800C5E04[1] & 8) {
-            func_8003E1E0(D_800C5E04 + 0x2E);
+        gAiPlacementData[4] = 0;
+        func_8003F760(gAiPlacementData + 5, 0, -1, 4, 6);
+        if (gAiPlacementData[1] & 8) {
+            func_8003E1E0(gAiPlacementData + 0x2E);
         }
         func_80041DD0();
         func_8003DFA0();

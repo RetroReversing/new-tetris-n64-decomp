@@ -1,4 +1,4 @@
-f32 func_800B7B40(f32);
+f32 cosineApproximation(f32);
 f32 sineApproximation(f32);
 extern f64 D_800E09D0;
 typedef struct { u8 pad_0[16]; f32 rx; f32 ry; f32 rz; f32 x; f32 y; f32 z; f32 sx; f32 sy; f32 sz; f32 px; f32 py; f32 pz; } SrtPivotRecord;
@@ -18,11 +18,11 @@ void buildSrtPivotMatrix(SrtPivotRecord *transform, f32 (*matrix)[4]) {
     rotationX *= D_800E09D0;
     rotationY *= D_800E09D0;
     rotationZ *= D_800E09D0;
-    sinY = func_800B7B40(rotationY);
+    sinY = cosineApproximation(rotationY);
     cosY = sineApproximation(rotationY);
-    sinX = func_800B7B40(rotationX);
+    sinX = cosineApproximation(rotationX);
     cosX = sineApproximation(rotationX);
-    sinZ = func_800B7B40(rotationZ);
+    sinZ = cosineApproximation(rotationZ);
     cosZ = sineApproximation(rotationZ);
     scaleX = transform->sx;
     scaleY = transform->sy;

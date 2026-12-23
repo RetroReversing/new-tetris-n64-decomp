@@ -1,5 +1,5 @@
 extern f64 D_800E09D8;
-f32 func_800B7B40(f32);
+f32 cosineApproximation(f32);
 f32 sineApproximation(f32);
 
 /**
@@ -12,13 +12,13 @@ void buildEulerRotationTranslationMatrix(u8 *transform, void *matrix) {
     f32 sp3C, sp38, sp34;
 
     p = (f32 *)(transform + 0x10);
-    sp38 = func_800B7B40((f32) ((f64) -*p * 0.017453293));
+    sp38 = cosineApproximation((f32) ((f64) -*p * 0.017453293));
     temp_fs1 = sineApproximation((f32) ((f64) -*p * 0.017453293));
     p++;
-    sp3C = func_800B7B40((f32) ((f64) -*p * 0.017453293));
+    sp3C = cosineApproximation((f32) ((f64) -*p * 0.017453293));
     sp48 = sineApproximation((f32) ((f64) -*p * 0.017453293));
     p++;
-    sp34 = func_800B7B40((f32) ((f64) -*p * 0.017453293));
+    sp34 = cosineApproximation((f32) ((f64) -*p * 0.017453293));
     temp_fv0 = sineApproximation((f32) ((f64) -*p * 0.017453293));
     p += 6;
     *(f32 *)((s8 *)matrix + 8) = sp38;

@@ -1,0 +1,49 @@
+s32 isPlayerRecordEligible(s32, s32);
+s32 func_800510A4(u8 *);
+void func_80051164(u8 *, s32, s32);
+s32 func_800511EC(u8 *);
+void func_80051320(s32, u8);
+void func_800513BC(u8 *);
+void audioDebugPrint(s32 *);
+extern char D_800DCAD8[];
+
+/** Updates active player records and enters game over when none remain. */
+void updateGameplayPlayerRecords(u8 *volatile gameState)
+{
+  register u32 playerIndex;
+  register u32 activePlayerCount;
+  register u8 *playerRecord;
+  register s32 recordIndex;
+  activePlayerCount = *(gameState + 5);
+  playerIndex = 0;
+  while (playerIndex < activePlayerCount)
+  {
+    playerRecord = (u8 *) *((s32 **) ((char *) gameState + (playerIndex << 2) + 0xE12C));
+    if (playerRecord[2] != 0)
+      func_80051320((s32) gameState, playerIndex);
+    playerIndex++;
+  }
+  if (activePlayerCount >= 2)
+    func_800513BC(gameState);
+  if (func_800511EC(gameState) != 0)
+  {
+    recordIndex = 0;
+    while (recordIndex < (s32) *(gameState + 5))
+    {
+      if (((u8 *) *((s32 **) ((char *) gameState + (recordIndex << 2) + 0xE12C)))[2] != 0)
+      {
+        if (isPlayerRecordEligible((s32) gameState, recordIndex) != 0)
+          func_80051164(gameState, recordIndex, 0);
+        else
+          func_80051164(gameState, recordIndex, 1);
+      }
+      recordIndex++;
+    }
+  }
+  if (func_800510A4(gameState) == 0)
+  {
+    audioDebugPrint(&D_800DCAD8);
+    *(s8 *) (gameState + 0) = 1;
+    *(s8 *) (gameState + 1) = 2;
+  }
+}

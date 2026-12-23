@@ -19,7 +19,7 @@ s32 func_8003BA0C();
 s32 func_8003BB24();
 s32 func_8003BBB0();
 void func_80045E50();
-s32 func_80045FDC();
+s32 updatePlayerRank();
 void func_80057460();
 void drawMenuText();
 s32 func_80077AA8();
@@ -1195,7 +1195,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                                 func_8007E328(buf);
                                                 return;
                                             }
-                                            func_80045FDC();
+                                            updatePlayerRank();
                                             func_8007C5CC(D_8011FCF0);
                                             break;
                                         }

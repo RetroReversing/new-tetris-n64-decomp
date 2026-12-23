@@ -4,14 +4,14 @@ s32 func_800A724C(s32, s32);
 void func_800AE6E4(void *, void *);
 void func_800AE700(void *, f32);
 s32 buildWonderSceneTexture();
-s32 func_8007D510(void *, f32, s32, f32, f32, f32);
+s32 buildWonderRippleVertices(void *, f32, s32, f32, f32, f32);
 s32 func_800A4304(s32, f32, f32, s32, f32, f32, f32);
 s32 func_800AD970(s32, void *, s32);
 s32 drawBackdropTiles(void *, s32, void *, s32, s32, s32, s32);
 s32 convertHslToRgb(f32 *, s32 *);
-f32 func_800B7B40(f32);
+f32 cosineApproximation(f32);
 f32 sineApproximation(f32);
-extern u8 D_800CFEE8;
+extern u8 wonderSceneReady;
 extern s32 D_800D3040;
 extern f32 D_800D3130;
 extern S_words3 D_800D3150;
@@ -59,15 +59,15 @@ s32 updateWonderScene(s32 arg0) {
         func_800AE700(D_8011FEAC, D_800D3180);
         arg0 = drawBackdropTiles(D_8011FEAC, arg0, (u8 *)&D_8038AD00 + ((gEndScrollerPlayerIndex ^ 1) * 0x3A980), 0xFA, 0xFA, 0xFA, 0xC0);
     }
-    if ((D_800CFEE8 == 0xD) && (*(s32 *)(*(s32 *)((s8 *)&wonderPauseMenuTextBuffer + 0x1C) + 0) & 0x1000) && !(*(s32 *)(*(s32 *)((s8 *)&wonderPauseMenuTextBuffer + 0x1C) + 4) & 0x1000)) {
+    if ((wonderSceneReady == 0xD) && (*(s32 *)(*(s32 *)((s8 *)&wonderPauseMenuTextBuffer + 0x1C) + 0) & 0x1000) && !(*(s32 *)(*(s32 *)((s8 *)&wonderPauseMenuTextBuffer + 0x1C) + 4) & 0x1000)) {
         D_800D3040 ^= 1;
     }
     func_800A4304(D_8011FE9C, 0.0f, 0.0f, 0xC0A00000, 0.0f, 0.0f, 0.0f);
     arg0 = func_800A724C(arg0, D_8011FE9C);
-    func_8007D510(D_8011FEA8, (f32) (((f64) D_800D315C * 20.0) + 50.0), 0x40E00000, (f32) (((f64) func_800B7B40(D_800D316C) * D_800DDFF0) + D_800DDFF8), (f32) ((f64) D_800D315C * 120.0), 2.0f);
+    buildWonderRippleVertices(D_8011FEA8, (f32) (((f64) D_800D315C * 20.0) + 50.0), 0x40E00000, (f32) (((f64) cosineApproximation(D_800D316C) * D_800DDFF0) + D_800DDFF8), (f32) ((f64) D_800D315C * 120.0), 2.0f);
     sp44 = (f32) ((f64) sineApproximation(D_800D316C) * 5.0);
     sp48 = (f32) ((f64) sineApproximation(D_800D3174) * 6.0);
-    sp4C = (f32) ((f64) func_800B7B40(D_800D316C) * 5.0);
+    sp4C = (f32) ((f64) cosineApproximation(D_800D316C) * 5.0);
     convertHslToRgb(&D_800D3130, &D_801200B0);
     D_800D3130 = (f32) ((f64) D_800D3130 + D_800DE000);
     if ((f64) D_800D3130 > 1.0) {

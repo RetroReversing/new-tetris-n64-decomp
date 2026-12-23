@@ -7,7 +7,7 @@ extern f64 D_800DDF88;
 extern f64 D_800DDF90;
 extern f64 D_800DDF98;
 extern s32 func_8007CAC4(void);
-extern f32 func_800B7B40(f32);
+extern f32 cosineApproximation(f32);
 extern f32 func_800B8340(f32);
 typedef struct { f32 m0, m4, m8, mC, m10, m14, m18; } Rec_8007CAC4;
 extern u8 D_8011FD10[];
@@ -54,7 +54,7 @@ void buildWonderSceneTexture(void)
       sampleSum = 0.0f;
       for (sampleIndex = 0, textureParams = D_8011FE10; sampleIndex < 5; sampleIndex++, textureParams++)
       {
-        sampleSum += func_800B7B40(normalizedX * textureParams->mC + normalizedY * textureParams->m10 + textureParams->m14);
+        sampleSum += cosineApproximation(normalizedX * textureParams->mC + normalizedY * textureParams->m10 + textureParams->m14);
       }
       sampleSum = sampleSum / 5.0f;
       sampleSum = sampleSum * 0.5;
