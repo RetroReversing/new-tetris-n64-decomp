@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK freeHeapBlock(s32);                         /* extern */
 extern s32 overlayResourceReferences[];
-extern s32 D_80129608;
+extern s32 loadedAssetCount;
 
 /**
  * Releases each active allocation recorded in the overlay table and clears its pointer and size
@@ -29,7 +29,7 @@ void releaseOverlayAllocations(void) {
     void *allocationRecord;
 
     allocationIndex = 0;
-    if (D_80129608 > 0) {
+    if (loadedAssetCount > 0) {
         
         do {
             allocationRecord = overlayResourceReferences[0] + allocationIndex * 8;
@@ -40,6 +40,6 @@ void releaseOverlayAllocations(void) {
             }
             allocationIndex += 1;
             
-        } while (allocationIndex < D_80129608);
+        } while (allocationIndex < loadedAssetCount);
     }
 }

@@ -21,7 +21,7 @@ M2C_UNK readAssetDataSynchronously(s32, s32 *, M2C_UNK);         /* extern */
 extern s32 overlayResourceReferences;
 extern s32 pieceRecordTable;
 extern s32 D_80129604;
-extern s32 D_80129608;
+extern s32 loadedAssetCount;
 
 /**
  * Reads the scroller asset entry count, allocates space for eight-byte entries, and clears both words
@@ -38,16 +38,16 @@ int *__repair_home1 = &arg1;
     pieceRecordTable = arg0;
     D_80129604 = (*__repair_home1);
     do { readAssetDataSynchronously(pieceRecordTable, &sp20, 8); } while (0);
-    D_80129608 = sp20;
-    overlayResourceReferences = allocateScrollerAssetBuffer(sp20 * 8, &D_80129608);
+    loadedAssetCount = sp20;
+    overlayResourceReferences = allocateScrollerAssetBuffer(sp20 * 8, &loadedAssetCount);
     var_v1 = 0;
-    if (D_80129608 > 0) {
+    if (loadedAssetCount > 0) {
         var_v0 = 0;
         do {
             var_v1 += 1;
             *(s32 *)(overlayResourceReferences + var_v0) = 0;
             M2C_FIELD((overlayResourceReferences + var_v0), s32 *, 4) = 0;
             var_v0 += 8;
-        } while (var_v1 < D_80129608);
+        } while (var_v1 < loadedAssetCount);
     }
 }
