@@ -405,7 +405,7 @@ extern f32 m2c_fbits;
 #endif
 
                          /* extern */
-s32 func_800B84E0();                                   /* extern */
+s32 getSecretCheatState();                                   /* extern */
 M2C_UNK osSetThreadPri(M2C_UNK *, M2C_UNK);         /* extern */
 extern M2C_UNK D_801203D0;
 extern M2C_UNK D_80120980;
@@ -426,7 +426,7 @@ loop_1:
 loop_3:
         goto loop_3;
     }
-    D_80120A2C = func_800B84E0();
+    D_80120A2C = getSecretCheatState();
     if (D_80120A2C != 0) {
         runFatalErrorScreen(D_80120A2C);
 loop_6:

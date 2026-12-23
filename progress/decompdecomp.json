@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798007108.745877,
- "revision": 14898,
+ "saved_at": 1798007151.220745,
+ "revision": 14902,
  "title": "NEW TETRIS",
  "platform": "n64",
  "game": {
@@ -569,7 +569,7 @@
   },
   "474432:2148195008": {
    "vram": 2148195008,
-   "function": "func_800ADAC0",
+   "function": "setActorAnimationProgress",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -583,7 +583,7 @@
   },
   "477568:2148198144": {
    "vram": 2148198144,
-   "function": "func_800AE700",
+   "function": "setWonderSceneFloatParam",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -4110,21 +4110,6 @@
     "-Xcpluscomm",
     "-Wab,-r4300_mul"
    ]
-  },
-  "460860:2148181436": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O1",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "getControllerPakStatus",
-   "vram": 2148181436
   }
  },
  "instructions": "",
@@ -4628,8 +4613,7 @@
   "local_source_12884903459": "common_local_source_12884903459.h",
   "local_source_12884903461": "common_local_source_12884903461.h",
   "local_source_12884903467": "common_local_source_12884903467.h",
-  "local_source_12884903468": "common_local_source_12884903468.h",
-  "main": "common_main.h"
+  "local_source_12884903468": "common_local_source_12884903468.h"
  },
  "functions": {
   "initializeControllerQueues": {
@@ -10644,7 +10628,7 @@
   "getControllerPakError": {
    "vram": 2148181548,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "releaseResourceHandle": {
    "vram": 2148181560,
@@ -10672,11 +10656,10 @@
    "readable": false,
    "build": "src/main/func_800AA8C8.c"
   },
-  "func_800AA8D0": {
+  "getControllerPakCommandStatus": {
    "vram": 2148182224,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800AA8D0.c"
+   "readable": true
   },
   "releaseResourceBundleEntry": {
    "vram": 2148182236,
@@ -10688,11 +10671,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_800AA934": {
+  "getControllerPakTransferStatus": {
    "vram": 2148182324,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800AA934.c"
+   "readable": true
   },
   "releaseResourceBundleHandle": {
    "vram": 2148182336,
@@ -10915,11 +10897,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_800ADAC0": {
+  "setActorAnimationProgress": {
    "vram": 2148195008,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800ADAC0.c"
+   "readable": true
   },
   "drawFullscreenTiledImage": {
    "vram": 2148195024,
@@ -10946,11 +10927,10 @@
    "matched_by": "",
    "readable": true
   },
-  "func_800AE700": {
+  "setWonderSceneFloatParam": {
    "vram": 2148198144,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800AE700.c"
+   "readable": true
   },
   "buildBackdropViewMatrix": {
    "vram": 2148198156,
@@ -11417,11 +11397,10 @@
    "best_score": 410,
    "best_by": "autopilot"
   },
-  "func_800B84E0": {
+  "getSecretCheatState": {
    "vram": 2148238560,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800B84E0.c"
+   "readable": false
   },
   "configureAudioRate": {
    "vram": 2148238736,
@@ -19423,7 +19402,7 @@
    "status": "open"
   },
   {
-   "name": "func_800AA8D0",
+   "name": "getControllerPakCommandStatus",
    "vram": 2148182224,
    "size": 12,
    "status": "open"
@@ -19441,7 +19420,7 @@
    "status": "open"
   },
   {
-   "name": "func_800AA934",
+   "name": "getControllerPakTransferStatus",
    "vram": 2148182324,
    "size": 12,
    "status": "open"
@@ -19711,7 +19690,7 @@
    "status": "open"
   },
   {
-   "name": "func_800ADAC0",
+   "name": "setActorAnimationProgress",
    "vram": 2148195008,
    "size": 12,
    "status": "open"
@@ -19747,7 +19726,7 @@
    "status": "open"
   },
   {
-   "name": "func_800AE700",
+   "name": "setWonderSceneFloatParam",
    "vram": 2148198144,
    "size": 12,
    "status": "open"
@@ -20623,7 +20602,7 @@
    "status": "asm"
   },
   {
-   "name": "func_800B84E0",
+   "name": "getSecretCheatState",
    "vram": 2148238560,
    "size": 12,
    "status": "open"
@@ -28719,6 +28698,12 @@
    "kind": "func"
   },
   {
+   "name": "getControllerPakCommandStatus",
+   "address": 2148182224,
+   "size": 12,
+   "kind": "func"
+  },
+  {
    "name": "releaseResourceBundleEntry",
    "address": 2148182236,
    "size": 64,
@@ -28728,6 +28713,12 @@
    "name": "relocateAnimationListEntry",
    "address": 2148182300,
    "size": 24,
+   "kind": "func"
+  },
+  {
+   "name": "getControllerPakTransferStatus",
+   "address": 2148182324,
+   "size": 12,
    "kind": "func"
   },
   {
@@ -28989,6 +28980,12 @@
    "kind": "func"
   },
   {
+   "name": "setActorAnimationProgress",
+   "address": 2148195008,
+   "size": 12,
+   "kind": "func"
+  },
+  {
    "name": "drawFullscreenTiledImage",
    "address": 2148195024,
    "size": 908,
@@ -29016,6 +29013,12 @@
    "name": "copyWonderSceneState",
    "address": 2148198116,
    "size": 28,
+   "kind": "func"
+  },
+  {
+   "name": "setWonderSceneFloatParam",
+   "address": 2148198144,
+   "size": 12,
    "kind": "func"
   },
   {
@@ -29880,6 +29883,12 @@
    "name": "osSetTime",
    "address": 2148238512,
    "size": 36,
+   "kind": "func"
+  },
+  {
+   "name": "getSecretCheatState",
+   "address": 2148238560,
+   "size": 12,
    "kind": "func"
   },
   {
