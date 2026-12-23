@@ -14,7 +14,7 @@ typedef struct Arg {
     Node *m260;
 } Arg;
 
-void func_8005EFC0(void *);
+void processControllerInputQueue(void *);
 void handleYieldedGraphicsTask(void *);
 void func_8005F2D0(void *);
 void initializeVideoModeTables(void);
@@ -33,7 +33,7 @@ loop:
     if (D_800D0180 == 0) goto loop;
     switch (msg) {
     case 0x29A:
-        func_8005EFC0(p);
+        processControllerInputQueue(p);
         goto loop;
     case 0x29B:
         handleYieldedGraphicsTask(p);

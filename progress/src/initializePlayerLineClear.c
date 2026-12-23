@@ -1,4 +1,4 @@
-void func_80070860(void *, void *, int);
+void calculatePieceMotionStep(void *, void *, int);
 extern u8 D_800CFFFC[];
 struct Table { s32 state; void *entries[1]; };
 extern struct Table *D_8011FBD0;
@@ -55,7 +55,7 @@ void initializePlayerLineClear(S_func_8006BA24_arg0 *animation, s16 clearedRow, 
     {
       do
       {
-        func_80070860((*((s32 *) (((s8 *) (*boardEntry)) + 0xC))) + 0x28, D_800CFFFC, 8);
+        calculatePieceMotionStep((*((s32 *) (((s8 *) (*boardEntry)) + 0xC))) + 0x28, D_800CFFFC, 8);
         rowIndex++;
         boardEntry++;
       }

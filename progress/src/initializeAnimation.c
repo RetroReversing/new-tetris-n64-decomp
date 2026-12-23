@@ -1,4 +1,4 @@
-void *allocateAssetBuffer(s32);
+void *allocateScrollerAssetBuffer(s32);
 typedef struct { s16 time; s16 flags; f32 *data; } AnimKey;
 typedef struct { s32 unk0; s16 end; s16 step; AnimKey *cur; AnimKey *keys; f32 *out; } AnimChannel;
 typedef struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; s32 unk10; s32 unk14; s32 count; AnimChannel *channels; void *owner; } AnimTrack;
@@ -51,7 +51,7 @@ s32 initializeAnimation(Anim *animation) {
         track[-1].unk4 = 0;
         track[-1].unk8 = 0;
     }
-    out = allocateAssetBuffer(total);
+    out = allocateScrollerAssetBuffer(total);
     track = animation->tracks;
     i = n;
     while (i != 0) {

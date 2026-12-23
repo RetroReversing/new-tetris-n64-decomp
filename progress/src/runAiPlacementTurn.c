@@ -21,7 +21,7 @@ void func_800406B0(u8, s8 *, s8 *);
 s32 func_800408B0(u8, u8, u8);
 s32 func_8004172C(s8, s8, s8);
 s32 func_80041810(u8, u8, u8);
-extern s32 D_800D0110[];
+extern s32 pieceRotationTables[];
 extern u8 *D_8011FB70;
 
 struct __record_0_4 { struct { char b[0x4]; } a[1]; };
@@ -50,7 +50,7 @@ s32 runAiPlacementTurn(s8 *actionHistory, u8 playerIndex) {
     if (func_80041810(pieceType, pieceRotation, pieceX) == 0) {
         return 0;
     }
-    pieceY = *(u8 *)((s8 *) D_800D0110[M2C_FIELD(D_8011FB70, u8 *, 0x13)] + 0x1E);
+    pieceY = *(u8 *)((s8 *) pieceRotationTables[M2C_FIELD(D_8011FB70, u8 *, 0x13)] + 0x1E);
     do {
         inputResult = func_8004172C(0, -1, 0);
     } while (inputResult != 0);

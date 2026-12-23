@@ -10,7 +10,7 @@ typedef struct PiHandleRec {
     u32 baseAddress;
 } PiHandleRec;
 
-extern PiHandleRec *D_800DA780[2];
+extern PiHandleRec *piDomainHandles[2];
 
 #define IO_READ(addr) (*(volatile u32 *) (addr))
 #define IO_WRITE(addr, data) (*(volatile u32 *) (addr) = (u32) (data))
@@ -29,8 +29,8 @@ s32 startPiDmaTransfer(PiHandleRec *pihandle, s32 direction, u32 devAddr, void *
     stat = IO_READ(0xA4600010);
     while (stat & 3) stat = IO_READ(0xA4600010);
     domain = pihandle->domain;
-    if (D_800DA780[domain]->type != pihandle->type) {
-        PiHandleRec *cHandle = D_800DA780[domain];
+    if (piDomainHandles[domain]->type != pihandle->type) {
+        PiHandleRec *cHandle = piDomainHandles[domain];
         if (domain == 0) {
             UPDATE_REG(0xA4600014, latency);
             UPDATE_REG(0xA460001C, pageSize);

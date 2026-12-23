@@ -8,7 +8,7 @@ s32 func_8003BC3C(s32 *, s32);
 s32 setWonderVideoBuffer(s32);
 s32 func_80061124();
 s32 clearWonderImageBuffers(s32, s32);
-s32 func_80084E20(s32, s32 *, s32);
+s32 loadWonderSceneAssets(s32, s32 *, s32);
 s32 func_80087784(s32 *);
 s32 updateControllerInput(void *);
 s32 func_800A3534(void *);
@@ -58,7 +58,7 @@ void updateControllerInputState(void)
     {
       func_80061124();
       setWonderVideoBuffer(1);
-      func_80084E20(8, &gWonderBackdropState, 1);
+      loadWonderSceneAssets(8, &gWonderBackdropState, 1);
       func_80087784(&gWonderBackdropState);
       wonderSceneReady = 0;
       D_800CFE54 = 0;

@@ -60,7 +60,7 @@ extern u8 D_800D3B98[];
 extern u8 D_800D3BA0;
 extern char D_800DF990[];
 extern char D_800DF9B0[];
-extern u16 D_80128AD8[];
+extern u16 audioVolumeTable[];
 extern char D_80128D18[];
 extern char D_80128D50[];
 extern u8 D_80128DE0[];
@@ -233,9 +233,9 @@ s32 func_8008A80C(void *arg0) {
                             if (flags & 0x20) {
                                 vol = *seq->tracks[D_800D3BA0].cur++;
                                 if (seq->tracks[D_800D3BA0].ctl->useVol != 0) {
-                                    voice->vol = D_80128AD8[seq->tracks[D_800D3BA0].ctl->vol];
+                                    voice->vol = audioVolumeTable[seq->tracks[D_800D3BA0].ctl->vol];
                                 } else {
-                                    voice->vol = D_80128AD8[vol];
+                                    voice->vol = audioVolumeTable[vol];
                                 }
                             }
                             if (flags & 0x10) {
@@ -313,7 +313,7 @@ s32 func_8008A80C(void *arg0) {
                                 alSynSetPan(seq->drvr, voice, voice->pan);
                             }
                             if (voice->state != 0 && seq->tracks[D_800D3BA0].ctl->useVol != 0) {
-                                voice->vol = D_80128AD8[seq->tracks[D_800D3BA0].ctl->vol];
+                                voice->vol = audioVolumeTable[seq->tracks[D_800D3BA0].ctl->vol];
                                 func_8008E5A0(seq->drvr, voice, voice->vol, 0x1F4);
                             }
                             if (flags & 1) {

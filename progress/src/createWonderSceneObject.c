@@ -16,7 +16,7 @@ typedef struct Outer8007A738 {
     s32 f10, f14;
 } Outer8007A738;
 
-extern void *allocateAssetBuffer(s32);
+extern void *allocateScrollerAssetBuffer(s32);
 extern u8 func_800A35EC(s32, s32);
 extern s32 func_80079F90(s32, void *);
 extern u64 osGetTime(void);
@@ -29,8 +29,8 @@ void *createWonderSceneObject(s32 sceneId, u8 mode) {
     u64 scaledTime;
     u64 currentTime;
 
-    object = allocateAssetBuffer(0x18);
-    object->f0C = allocateAssetBuffer(0xD8);
+    object = allocateScrollerAssetBuffer(0x18);
+    object->f0C = allocateScrollerAssetBuffer(0xD8);
     state = object->f0C;
 
     currentTime = osGetTime();

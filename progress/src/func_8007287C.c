@@ -18,30 +18,30 @@ extern f32 m2c_fbits;
 
 s32 func_8004A5A0(s32 *, s32 *, s32); /* extern */
 s32 func_80073784(void *, s32);             /* extern */
-s32 func_80073940(void *);                      /* extern */
+s32 initializePlayerIndicators(void *);                      /* extern */
 s32 func_80073B48();                            /* extern */
 s32 func_800743F8(void *);                      /* extern */
-s32 allocateAssetBuffer(s32);                             /* extern */
-extern u8 D_8011EF20;
+s32 allocateScrollerAssetBuffer(s32);                             /* extern */
+extern u8 activePlayerCount;
 
 void func_8007287C(u8 *arg0) {
 
     (*(s8 *)((s8 *)arg0 + 4)) = 0;
-    (*(s32 *)((s8 *)arg0 + 0)) = allocateAssetBuffer(D_8011EF20 * 0x24);
+    (*(s32 *)((s8 *)arg0 + 0)) = allocateScrollerAssetBuffer(activePlayerCount * 0x24);
     switch (((*(u8 *)((s8 *)arg0 + 5)))) {
         case 0:
             func_80073B48();
-            func_80073940(arg0 + 8);
+            initializePlayerIndicators(arg0 + 8);
             func_80073784(arg0 + 8, 0);
             return;
         case 1:
             func_80073B48();
-            func_80073940(arg0 + 8);
+            initializePlayerIndicators(arg0 + 8);
             func_800743F8(arg0 + 0x30);
             return;
         case 2:
             func_80073B48();
-            func_80073940(arg0 + 8);
+            initializePlayerIndicators(arg0 + 8);
             return;
     }
     func_8004A5A0("Invalid Landfill type", "landfill.c", 0x114);

@@ -39,7 +39,7 @@ typedef struct {
 s32 osGbpakReadWrite();
 s32 initializeControllerPak(); s32 transferPfsFileData(); s32 osPfsAllocateFile(); s32 findControllerPakFile(); s32 osPfsDeleteFile();
 s32 func_800B5300(); s32 getControllerPakFileState(); s32 osPfsRepairId(); s32 osPfsFreeBlocks(); s32 initializeGbPak();
-s32 osGbpakPower(); s32 readGameBoyPakIdentity(); s32 func_800B5CF0(); s32 osMotorInit(); s32 __osMotorAccess();
+s32 osGbpakPower(); s32 readGameBoyPakIdentity(); s32 readGameBoyPakStatus(); s32 osMotorInit(); s32 __osMotorAccess();
 s32 osRecvMesg(); s32 osSendMesg(); s32 osEepromRead(); s32 osEepromWrite(); s32 osContStartReadData();
 s32 osContStartQuery(); void osContGetQuery(); void osContGetReadData(); void func_800A3300(); void func_8005ED58();
 void audioDebugPrint();
@@ -311,7 +311,7 @@ osSendMesg(&D_800E1F18->doneQ, 0, 1);
 break;
                     case 2:
 osGbpakPower(&D_800E1F18->pfs[gb->ch], 1);
-gb->ret = func_800B5CF0(&D_800E1F18->pfs[gb->ch], gb->status);
+gb->ret = readGameBoyPakStatus(&D_800E1F18->pfs[gb->ch], gb->status);
 if (gb->ret != 0) {
     gb->ret = ((gb->ret << 4) & 0xF0) | 0xF;
     osSendMesg(&D_800E1F18->doneQ, 0, 1);
@@ -334,7 +334,7 @@ if (gb->ret != 0) {
     osSendMesg(&D_800E1F18->doneQ, 0, 1);
 } else {
 D_800E1F14[gb->ch] = 0xFF;
-gb->ret = func_800B5CF0(&D_800E1F18->pfs[gb->ch], gb->status);
+gb->ret = readGameBoyPakStatus(&D_800E1F18->pfs[gb->ch], gb->status);
 if (gb->ret != 0) {
     gb->ret = ((gb->ret << 4) & 0xF0) | 0xF;
     osSendMesg(&D_800E1F18->doneQ, 0, 1);
@@ -347,7 +347,7 @@ osSendMesg(&D_800E1F18->doneQ, 0, 1);
 break;
                     case 4:
 osGbpakPower(&D_800E1F18->pfs[gb->ch], 1);
-gb->ret = func_800B5CF0(&D_800E1F18->pfs[gb->ch], gb->status);
+gb->ret = readGameBoyPakStatus(&D_800E1F18->pfs[gb->ch], gb->status);
 if (gb->ret != 0) {
     gb->ret = ((gb->ret << 4) & 0xF0) | 0xF;
     osSendMesg(&D_800E1F18->doneQ, 0, 1);
@@ -370,7 +370,7 @@ if (gb->ret != 0) {
     osSendMesg(&D_800E1F18->doneQ, 0, 1);
 } else {
 D_800E1F14[gb->ch] = 0xFF;
-gb->ret = func_800B5CF0(&D_800E1F18->pfs[gb->ch], gb->status);
+gb->ret = readGameBoyPakStatus(&D_800E1F18->pfs[gb->ch], gb->status);
 if (gb->ret != 0) {
     gb->ret = ((gb->ret << 4) & 0xF0) | 0xF;
     osSendMesg(&D_800E1F18->doneQ, 0, 1);
@@ -382,7 +382,7 @@ osSendMesg(&D_800E1F18->doneQ, 0, 1);
 }
 break;
                     case 3:
-i = func_800B5CF0(&D_800E1F18->pfs[gb->ch], gb->status);
+i = readGameBoyPakStatus(&D_800E1F18->pfs[gb->ch], gb->status);
 if (i != 0) {
     gb->ret = ((i << 4) & 0xF0) | 0xF;
     osSendMesg(&D_800E1F18->doneQ, 0, 1);
@@ -433,7 +433,7 @@ while (1) {
         break;
     }
 }
-gb->ret = func_800B5CF0(&D_800E1F18->pfs[gb->ch], gb->status);
+gb->ret = readGameBoyPakStatus(&D_800E1F18->pfs[gb->ch], gb->status);
 if (gb->ret != 0) {
     gb->ret = ((gb->ret << 4) & 0xF0) | 0xF;
     osSendMesg(&D_800E1F18->doneQ, 0, 1);

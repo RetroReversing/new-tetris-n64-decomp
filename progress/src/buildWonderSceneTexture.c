@@ -6,9 +6,9 @@ extern f64 D_800DDF80;
 extern f64 D_800DDF88;
 extern f64 D_800DDF90;
 extern f64 D_800DDF98;
-extern s32 func_8007CAC4(void);
+extern s32 updateWonderSceneMotion(void);
 extern f32 cosineApproximation(f32);
-extern f32 func_800B8340(f32);
+extern f32 audioLevelToLinear(f32);
 typedef struct { f32 m0, m4, m8, mC, m10, m14, m18; } Rec_8007CAC4;
 extern u8 D_8011FD10[];
 extern Rec_8007CAC4 D_8011FE10[];
@@ -35,7 +35,7 @@ void buildWonderSceneTexture(void)
     for (column = 0; column < 16; column++, texturePixel++)
     {
       normalizedX = (f32) (column * 2 - 16) / 16.0f;
-      radialValue = func_800B8340(normalizedX * normalizedX + normalizedY * normalizedY);
+      radialValue = audioLevelToLinear(normalizedX * normalizedX + normalizedY * normalizedY);
       if (radialValue > D_800DDF60)
       {
         radialValue = radialValue - D_800DDF68;
@@ -62,5 +62,5 @@ void buildWonderSceneTexture(void)
       *texturePixel = radialValue * D_800DDF98;
     }
   }
-  func_8007CAC4();
+  updateWonderSceneMotion();
 }

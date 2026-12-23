@@ -24,42 +24,46 @@ s32 audioDebugPrint();
 s32 osRecvMesg();
 extern u32 D_800D3910;
 extern s32 D_800D391C;
-extern char D_800DF5E4[];
+extern char preNmiAudioMessage[];
 extern char audioManagerThreadStack[];
 extern char audioManagerState[];
 extern char audioOutputBuffers[];
 
-void runAudioManagerThread(s32 arg0) {
-    s32 sp34;
-    s32 sp30;
-    void *sp2C;
-    s32 sp24[2];
+/**
+ * Runs the audio manager loop, submitting audio tasks, handling the pre-NMI debug message, and closing
+ * audio when asked to exit.
+ */
+void runAudioManagerThread(s32 unused) {
+    s32 audioTaskSubmitted;
+    s32 shouldExit;
+    void *message;
+    s32 threadMessageQueue[2];
 
-    sp34 = 0;
-    sp30 = 0;
-    sp2C = NULL;
-    func_8005ED58(audioManagerThreadStack, &sp24, audioManagerState + 0x1C8);
-    if (sp30 == 0) {
+    audioTaskSubmitted = 0;
+    shouldExit = 0;
+    message = NULL;
+    func_8005ED58(audioManagerThreadStack, &threadMessageQueue, audioManagerState + 0x1C8);
+    if (shouldExit == 0) {
         do {
-            osRecvMesg(audioManagerState + 0x1C8, &sp2C, 1);
-            switch (M2C_FIELD(sp2C, s16 *, 0)) {
+            osRecvMesg(audioManagerState + 0x1C8, &message, 1);
+            switch (M2C_FIELD(message, s16 *, 0)) {
             case 1:
-                sp34 = submitAudioTask(*(s32 *)(audioOutputBuffers + ((D_800D3910 % 3U) * 4)), D_800D391C);
-                if (sp34 != 0) {
-                    osRecvMesg(audioManagerState + 0x200, &sp2C, 1);
-                    func_80085B9C(M2C_FIELD(sp2C, s32 *, 4));
-                    D_800D391C = M2C_FIELD(sp2C, s32 *, 4);
+                audioTaskSubmitted = submitAudioTask(*(s32 *)(audioOutputBuffers + ((D_800D3910 % 3U) * 4)), D_800D391C);
+                if (audioTaskSubmitted != 0) {
+                    osRecvMesg(audioManagerState + 0x200, &message, 1);
+                    func_80085B9C(M2C_FIELD(message, s32 *, 4));
+                    D_800D391C = M2C_FIELD(message, s32 *, 4);
                 }
                 break;
             case 4:
-                audioDebugPrint(D_800DF5E4);
+                audioDebugPrint(preNmiAudioMessage);
                 initializeVideoModeTables();
                 break;
             case 0xA:
-                sp30 = 1;
+                shouldExit = 1;
                 break;
             }
-        } while (sp30 == 0);
+        } while (shouldExit == 0);
     }
     alClose(audioManagerState + 0x238);
 }

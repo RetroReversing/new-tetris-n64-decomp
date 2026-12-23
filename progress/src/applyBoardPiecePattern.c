@@ -1,7 +1,7 @@
 void connectBoardPieceNodes(void *, void *);
 void refreshBoardPieceAudio(void *);
 void setBoardCellPiece(s32, s32, u8);
-extern u8 *D_800D0110[];
+extern u8 *pieceRotationTables[];
 extern u8 *D_8011FBD0;
 /**
  * Validates a list of board coordinates, updates each listed cell, and connects the resulting piece
@@ -38,7 +38,7 @@ void applyBoardPiecePattern(S_func_8006DF38_arg0 *arg0)
       while (var_s3 > 0);
     }
     var_s3 = var_s2;
-    sp34 = *((s32 *) (((u8 *) D_800D0110[arg0->type]) + 0x18));
+    sp34 = *((s32 *) (((u8 *) pieceRotationTables[arg0->type]) + 0x18));
     var_s1 = arg0->pairs;
     if (var_s3 > 0)
     {

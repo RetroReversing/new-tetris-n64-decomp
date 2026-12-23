@@ -21,7 +21,7 @@ void func_8006DCC0(void *); /* matched callee */
 M2C_UNK func_80050650(void *, s32);                 /* extern */
 M2C_UNK func_8006DA8C(void *);                      /* extern */
 M2C_UNK func_8006DAF0(s32);                         /* extern */
-s32 allocateAssetBuffer(s32);                             /* extern */
+s32 allocateScrollerAssetBuffer(s32);                             /* extern */
 
 void func_8006E724(u8 *arg0) {
     register s32 var_s0;
@@ -34,7 +34,7 @@ void func_8006E724(u8 *arg0) {
     func_8006DCC0(arg0 + 0x344);
     func_80050650(arg0 + 0x1608, M2C_FIELD(arg0, u16 *, 0x1614) + 1);
     func_80050800(arg0 + 0x1608, 0);
-    M2C_FIELD(arg0, s32 *, 0) = allocateAssetBuffer(M2C_FIELD(arg0, u16 *, 0x1614) * 0x10);
+    M2C_FIELD(arg0, s32 *, 0) = allocateScrollerAssetBuffer(M2C_FIELD(arg0, u16 *, 0x1614) * 0x10);
     var_s1 = M2C_FIELD(arg0, u16 *, 0x1614);
     var_s0 = M2C_FIELD(arg0, s32 *, 0);
     if ((s32) var_s1 > 0) {

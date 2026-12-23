@@ -2,14 +2,14 @@
 #define P(a) F(a, s8 *, 0x124)
 
 extern void waitForAssetTransfers(void);
-extern void loadWonderImagePaletteMap(void *, s32);
-extern void *allocateAssetBuffer(s32);
-extern void func_8008F280(void *, s32, s32, s32, s32);
+extern void loadScrollerImagePaletteMap(void *, s32);
+extern void *allocateScrollerAssetBuffer(s32);
+extern void initializeWonderViewerFramebuffer(void *, s32, s32, s32, s32);
 extern void func_8008F360(void *, s32, s32);
 extern void freeModelResources(void *);
 extern void func_8009098C(void *);
-extern void configureMenuTextEntries(void *);
-extern void func_800A8FC8(s32, s32, s32);
+extern void initializeWonderViewerMenuText(void *);
+extern void clearWonderViewerBuffer(s32, s32, s32);
 extern u8 wonderSceneReady;
 extern s32 D_800D3CF4;
 extern s32 D_800D3CF8;
@@ -22,8 +22,8 @@ extern s8 D_800D5D48[];
 extern s8 D_80128EB0[];
 extern s8 D_80128F28[];
 extern s8 D_80128FA0[];
-extern s8 D_801290D0[];
-extern s32 D_801291DC;
+extern s8 gWonderViewerMenuText[];
+extern s32 gWonderViewerRenderBuffer;
 
 /**
  * Reloads the menu model when an update is pending, then selects the active model and emits the
@@ -48,20 +48,20 @@ loop_3:
             }
         }
         waitForAssetTransfers();
-        freeModelResources(&D_801290D0);
-        func_8009098C(&D_801290D0);
-        func_8008F360(&D_801290D0, D_800D3CF8, D_800D3CFC);
-        D_801291DC = (s32)allocateAssetBuffer(0x3A988);
-        func_800A8FC8(D_801291DC, 0x1D4C4, 0);
-        func_8008F280(&D_801290D0, -1, 0x190, 0x12C, D_801291DC);
-        loadWonderImagePaletteMap(&D_80128EB0, 7);
-        loadWonderImagePaletteMap(&D_80128F28, 8);
-        loadWonderImagePaletteMap(&D_80128FA0, 9);
+        freeModelResources(&gWonderViewerMenuText);
+        func_8009098C(&gWonderViewerMenuText);
+        func_8008F360(&gWonderViewerMenuText, D_800D3CF8, D_800D3CFC);
+        gWonderViewerRenderBuffer = (s32)allocateScrollerAssetBuffer(0x3A988);
+        clearWonderViewerBuffer(gWonderViewerRenderBuffer, 0x1D4C4, 0);
+        initializeWonderViewerFramebuffer(&gWonderViewerMenuText, -1, 0x190, 0x12C, gWonderViewerRenderBuffer);
+        loadScrollerImagePaletteMap(&D_80128EB0, 7);
+        loadScrollerImagePaletteMap(&D_80128F28, 8);
+        loadScrollerImagePaletteMap(&D_80128FA0, 9);
         D_800D3CF4 = 0;
         D_800D3CF8 = 0;
         if (D_800D3D90 == 0) {
             if ((wonderSceneReady != 0xB) && (wonderSceneReady != 0xA)) {
-                configureMenuTextEntries(&D_801290D0);
+                initializeWonderViewerMenuText(&gWonderViewerMenuText);
             }
         } else {
             D_800D3D90 = 0;

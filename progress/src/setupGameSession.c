@@ -9,19 +9,19 @@ extern void *func_80053DF8(void *, void *, void *, void *);
 extern void *func_80054760(void *, void *);
 extern void *func_8005FE68(void *, void *);
 extern void *func_80060598(u8);
-extern void *func_80066518(void *, s32 *, s32, s32, s32);
+extern void *initializeGamePiecePair(void *, s32 *, s32, s32, s32);
 extern void *func_80069F68(void);
 extern void *func_8006ADA4(void);
 extern void *func_8006D200(void *, void *, void *);
 extern void func_8006D2C0(u8 *, U4, s16);
-extern void *func_80070D40(void *, s32);
+extern void *initializeTrailSystem(void *, s32);
 extern void *func_800713F0(void *, s32 *);
 extern void *func_800723A0(u8, u8, s32);
 extern void *func_8007240C(u8, s32);
 extern s32 func_8007283C(void);
 extern void *func_80072D38(s32, s32 *);
 extern void *func_80072E2C(s32, s32);
-extern u8 D_8011EF20;
+extern u8 activePlayerCount;
 extern u8 D_8011EF21;
 extern void *gTrailGeometryState;
 extern void *D_8011FC70;
@@ -42,10 +42,10 @@ void setupGameSession(u8 *gameSession, void *gameSettings)
   *((u8 *) (gameSession + 3)) = 0;
   *((u8 *) (gameSession + 4)) = 1;
   func_800713F0(gameSession + 0x6690, &randomSeed);
-  func_80070D40(gameSession + 0x7D0, *((s32 *) (((s8 *) gameSettings) + 4)));
+  initializeTrailSystem(gameSession + 0x7D0, *((s32 *) (((s8 *) gameSettings) + 4)));
   func_80060598(*((u8 *) (((s8 *) gameSettings) + 8)));
   func_8006D200(gameSession + 0x830, gameSession + 0x6690, gameSession + 0x7D0);
-  func_80066518(gameSession + 0x51F0, &randomSeed, 0xA, 0x14, *((u8 *) (((s8 *) gameSettings) + 8)));
+  initializeGamePiecePair(gameSession + 0x51F0, &randomSeed, 0xA, 0x14, *((u8 *) (((s8 *) gameSettings) + 8)));
   func_8006ADA4();
   func_80069F68();
   func_80054760(gameSession, gameSettings);
@@ -65,8 +65,8 @@ void setupGameSession(u8 *gameSession, void *gameSettings)
     func_80072E2C(D_8011FC80, 1);
     playerIndex = D_8011EF21;
     func_800723A0(playerIndex, playerIndex, 0);
-    func_8007240C(playerIndex, ((s32) (playerIndex + 1)) % ((s32) D_8011EF20));
-    if (D_8011EF20 == 2)
+    func_8007240C(playerIndex, ((s32) (playerIndex + 1)) % ((s32) activePlayerCount));
+    if (activePlayerCount == 2)
     {
       if (D_8011EF21 == 0)
       {

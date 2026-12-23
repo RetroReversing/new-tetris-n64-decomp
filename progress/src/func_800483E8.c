@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 waitForAssetTransfers();                            /* extern */
-s32 allocateAssetBuffer(s32);                             /* extern */
+s32 allocateScrollerAssetBuffer(s32);                             /* extern */
 s32 func_8007E328(s32);                         /* extern */
 extern s32 D_800CFD44;
 extern u16 gEndScrollerPlayerIndex;
@@ -33,8 +33,8 @@ void func_800483E8(s32 arg0) {
     func_8007E328((*(s32 *)((s8 *)&D_800E20C8 + 4)));
     if (D_800E20D4 != 0) {
 do {
-        (*(s32 *)((s8 *)&D_800E20C8 + 0)) = allocateAssetBuffer(D_800E20D4);
-        (*(s32 *)((s8 *)&D_800E20C8 + 4)) = allocateAssetBuffer(D_800E20D4);
+        (*(s32 *)((s8 *)&D_800E20C8 + 0)) = allocateScrollerAssetBuffer(D_800E20D4);
+        (*(s32 *)((s8 *)&D_800E20C8 + 4)) = allocateScrollerAssetBuffer(D_800E20D4);
         D_800E20D0 = *(&D_800E20C8 + gEndScrollerPlayerIndex);
 } while (0);
 }

@@ -1,7 +1,7 @@
 void bzero(void *, u16);
 void initializeWonderParticle(s32, u8, u8);
 void func_80075218(void *, s16, s16);
-s32 allocateAssetBuffer(u16);
+s32 allocateScrollerAssetBuffer(u16);
 
 typedef struct {
     u8 f0;
@@ -39,12 +39,12 @@ s32 initializeWonderScene(Dst *arg0, Src *arg1) {
     if ((s32)arg0->f18 >= 0x1000) {
         return 0;
     }
-    arg0->f0C = allocateAssetBuffer(arg0->f18);
-    arg0->f10 = allocateAssetBuffer(arg0->f18);
+    arg0->f0C = allocateScrollerAssetBuffer(arg0->f18);
+    arg0->f10 = allocateScrollerAssetBuffer(arg0->f18);
     bzero((void *)arg0->f0C, arg0->f18);
     bzero((void *)arg0->f10, arg0->f18);
     arg0->f04 = arg1->f6;
-    arg0->f08 = allocateAssetBuffer((u16)(arg0->f04 * 0x14));
+    arg0->f08 = allocateScrollerAssetBuffer((u16)(arg0->f04 * 0x14));
     var_s0 = arg0->f04;
     var_s1 = arg0->f08;
     if (var_s0 > 0) {

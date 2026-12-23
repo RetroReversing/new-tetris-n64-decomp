@@ -7,11 +7,11 @@ s32 func_80057460(void **, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_800722E0();
 s32 loadWonderImage(s32 *, s32, s32);
 s32 getWonderImageLoadSize(s32 *, s32);
-s32 allocateAssetBuffer(s32);
+s32 allocateScrollerAssetBuffer(s32);
 s32 func_8007E328(s32);
 s32 updateLogoFade();
 s32 updateLogoFadeOut();
-extern s32 D_273A00;
+extern s32 gWonderImageAsset;
 extern s8 D_800CFD48;
 extern s8 wonderSceneReady;
 extern s32 D_800D32C0;
@@ -40,12 +40,12 @@ void updateLogoSequence(void)
   {
     case 0:
       waitForAssetTransfers();
-      D_80120210 = allocateAssetBuffer(getWonderImageLoadSize(&D_273A00, *((&D_800D32C0) + D_800D32CC)));
-      loadWonderImage(&D_273A00, D_80120210, *((&D_800D32C0) + D_800D32CC));
+      D_80120210 = allocateScrollerAssetBuffer(getWonderImageLoadSize(&gWonderImageAsset, *((&D_800D32C0) + D_800D32CC)));
+      loadWonderImage(&gWonderImageAsset, D_80120210, *((&D_800D32C0) + D_800D32CC));
       if (*((&D_800D32C4) + D_800D32CC) != 0)
       {
-        D_80120214 = allocateAssetBuffer(getWonderImageLoadSize(&D_273A00, *((&D_800D32C4) + D_800D32CC)));
-        loadWonderImage(&D_273A00, D_80120214, *((&D_800D32C4) + D_800D32CC));
+        D_80120214 = allocateScrollerAssetBuffer(getWonderImageLoadSize(&gWonderImageAsset, *((&D_800D32C4) + D_800D32CC)));
+        loadWonderImage(&gWonderImageAsset, D_80120214, *((&D_800D32C4) + D_800D32CC));
       }
       func_8007ECC8(10.0f);
       D_800D32C8 = 1;

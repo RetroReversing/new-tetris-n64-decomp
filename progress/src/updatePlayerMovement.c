@@ -1,7 +1,7 @@
 #define F(expr, type, off) (*(type *)((s8 *)(expr) + (off)))
 extern void func_80064F54(s32, s32);
 extern void func_800655C4(void *, s32);
-extern void func_80066920(u8 *, s32);
+extern void updatePieceDisplayAndEffects(u8 *, s32);
 extern s32 func_80067020(void *);
 extern void func_8006705C(void *);
 extern s32 func_80067078(void *);
@@ -138,7 +138,7 @@ u8 updatePlayerMovement(u8 *player, volatile int frameCount)
   }
   if ((*((u8 *) (((s8 *) player) + 0))) == 1)
   {
-    func_80066920(player, 1);
+    updatePieceDisplayAndEffects(player, 1);
   }
   return *((u8 *) (((s8 *) player) + 1));
 }

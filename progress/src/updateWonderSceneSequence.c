@@ -27,8 +27,8 @@ M2C_UNK loadWonderImage(M2C_UNK *, void *, M2C_UNK);  /* extern */
 s32 getWonderImageLoadSize(M2C_UNK *, M2C_UNK);              /* extern */
 M2C_UNK initializeBackdropScene(M2C_UNK);                     /* extern */
 s32 updateWonderScene(s32);                             /* extern */
-void *allocateAssetBuffer(s32);                           /* extern */
-extern M2C_UNK D_273A00;
+void *allocateScrollerAssetBuffer(s32);                           /* extern */
+extern M2C_UNK gWonderImageAsset;
 extern s32 D_800CFD50;
 extern s32 D_800CFD54;
 extern u32 gWonderScenePhase;
@@ -55,10 +55,10 @@ void updateWonderSceneSequence(void) {
     case 0:
         waitForAssetTransfers();
         setWonderVideoBuffer(1);
-        gWonderBackgroundImage = allocateAssetBuffer(getWonderImageLoadSize(&D_273A00, 0x4B));
-        loadWonderImage(&D_273A00, gWonderBackgroundImage, 0x4B);
-        gWonderOverlayImage = allocateAssetBuffer(getWonderImageLoadSize(&D_273A00, 0x4C));
-        loadWonderImage(&D_273A00, gWonderOverlayImage, 0x4C);
+        gWonderBackgroundImage = allocateScrollerAssetBuffer(getWonderImageLoadSize(&gWonderImageAsset, 0x4B));
+        loadWonderImage(&gWonderImageAsset, gWonderBackgroundImage, 0x4B);
+        gWonderOverlayImage = allocateScrollerAssetBuffer(getWonderImageLoadSize(&gWonderImageAsset, 0x4C));
+        loadWonderImage(&gWonderImageAsset, gWonderOverlayImage, 0x4C);
         initializeBackdropScene(0);
         func_800875EC(0x6000U, &gWonderBackdropState);
         clearWonderImageBuffers(0x190, 0x12C);

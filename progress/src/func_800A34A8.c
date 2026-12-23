@@ -17,19 +17,19 @@ extern f32 m2c_fbits;
 
 void func_800B1A7C(void *); /* matched callee */
 M2C_UNK bzero();                         /* extern */
-void *allocateAssetBuffer(M2C_UNK);                       /* extern */
+void *allocateScrollerAssetBuffer(M2C_UNK);                       /* extern */
 
 void func_800A34A8(void *arg0) {
     void *temp_v0;
     void *temp_v0_2;
 
     bzero(arg0, 0x18);
-    temp_v0 = allocateAssetBuffer(0x960);
+    temp_v0 = allocateScrollerAssetBuffer(0x960);
     M2C_FIELD(arg0, M2C_UNK **, 0x10) = temp_v0;
     if (temp_v0 != NULL) {
         M2C_FIELD(arg0, s16 *, 4) = 8;
         bzero(M2C_FIELD(arg0, M2C_UNK **, 0x10), M2C_FIELD(arg0, s16 *, 4) * 0x12C);
-        temp_v0_2 = allocateAssetBuffer(0x54);
+        temp_v0_2 = allocateScrollerAssetBuffer(0x54);
         M2C_FIELD(arg0, M2C_UNK **, 0x14) = temp_v0_2;
         if (temp_v0_2 != NULL) {
             func_800B1A7C(M2C_FIELD(arg0, M2C_UNK **, 0x14));

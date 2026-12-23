@@ -14,9 +14,9 @@ extern s32 sprintf();
 extern s8 D_800CF830;
 extern s8 D_800CF838;
 extern char *D_800CF844[];
-extern Panel *D_800CFB5C;
-extern s32 D_800E1F80;
-extern s32 D_800E1F84;
+extern Panel *gWonderViewerState;
+extern s32 gWonderViewerImageMode3;
+extern s32 gWonderViewerImageMode4;
 extern char gDisplayListHead[];
 
 /**
@@ -24,7 +24,7 @@ extern char gDisplayListHead[];
  * It centers each label using the relevant font metrics.
  */
 void drawLevelSelectPanel(void) {
-    register Panel *panel = D_800CFB5C;
+    register Panel *panel = gWonderViewerState;
     register s8 level;
     register s8 index;
     register s32 count;
@@ -38,7 +38,7 @@ void drawLevelSelectPanel(void) {
 
     if (panel != NULL) {
         beginDisplayListBatch(gDisplayListHead);
-        func_80057460(gDisplayListHead, D_800E1F80, D_800E1F84, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
+        func_80057460(gDisplayListHead, gWonderViewerImageMode3, gWonderViewerImageMode4, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
         func_80057338(&panel->back);
         if ((panel->row != D_800CF838) || (getHallOfFamePage(D_800CF830) != panel->row)) {
             level = func_8004624C(panel->row);

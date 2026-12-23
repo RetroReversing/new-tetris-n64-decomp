@@ -142,4 +142,4 @@ typedef struct S_func_8006BA24_arg0 {
     /* 0x13 */ s8 unk_13;
 } S_func_8006BA24_arg0;
 
-extern u8 *D_800DA780[2];
+extern u8 *piDomainHandles[2];

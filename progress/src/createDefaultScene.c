@@ -7,7 +7,7 @@ typedef struct { s32 id; s32 unk4; f32 unk8; f32 unkC; f32 unk10; f32 unk14; GLi
 typedef struct { s32 id; s32 unk4; u8 pad8[8]; f32 unk10; f32 unk14; f32 unk18; f32 unk1C; f32 unk20; f32 unk24; GVp *vp; void *mtx; } GCam;
 typedef struct { s32 id; s32 unk4; void *mem; u8 padC[4]; s32 unk10; s32 unk14; s32 unk18; s32 unk1C; u8 pad20[4]; s32 unk24; GNode *nodes; s32 unk2C; u8 pad30[4]; GCam *cam; GItem **items; u8 pad3C[12]; s32 unk48; } GWorld;
 typedef struct { s32 id; u8 unk4; u8 unk5; s16 unk6; GWorld *world; GMtx m0; GMtx m1; u8 pad8C[0x144]; s32 unk1D0; u8 unk1D4; u8 unk1D5; u8 unk1D6; u8 unk1D7; s32 unk1D8; s32 unk1DC; u8 pad1E0[8]; } GScene;
-void *allocateAssetBuffer(s32);
+void *allocateScrollerAssetBuffer(s32);
 void guMtxIdentF(void *);
 extern f32 D_800E1170;
 
@@ -43,7 +43,7 @@ void *createDefaultScene(void) {
     size += 8 * sizeof(GItem);
     size += 8 * sizeof(GItem *);
     size += 9 * sizeof(GGeom);
-    p = allocateAssetBuffer(size);
+    p = allocateScrollerAssetBuffer(size);
     if (p == NULL) {
         return NULL;
     }

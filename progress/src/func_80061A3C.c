@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 
 M2C_UNK loadWonderImage(M2C_UNK *, void *, s32);      /* extern */
 s32 getWonderImageLoadSize(M2C_UNK *, s32);                  /* extern */
-void *allocateAssetBuffer(s32);                           /* extern */
-extern M2C_UNK D_273A00;
+void *allocateScrollerAssetBuffer(s32);                           /* extern */
+extern M2C_UNK gWonderImageAsset;
 
 void func_80061A3C(void *arg0, void *arg1) {
     if (M2C_FIELD(arg1, s32 *, 0) != 0) {
-        M2C_FIELD(arg0, M2C_UNK **, 0) = allocateAssetBuffer(getWonderImageLoadSize(&D_273A00, M2C_FIELD(arg1, s32 *, 0)));
-        loadWonderImage(&D_273A00, M2C_FIELD(arg0, M2C_UNK **, 0), M2C_FIELD(arg1, s32 *, 0));
+        M2C_FIELD(arg0, M2C_UNK **, 0) = allocateScrollerAssetBuffer(getWonderImageLoadSize(&gWonderImageAsset, M2C_FIELD(arg1, s32 *, 0)));
+        loadWonderImage(&gWonderImageAsset, M2C_FIELD(arg0, M2C_UNK **, 0), M2C_FIELD(arg1, s32 *, 0));
         if (M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), u8 *, 5) == 3) {
-            M2C_FIELD(arg0, M2C_UNK **, 0x1C) = allocateAssetBuffer(getWonderImageLoadSize(&D_273A00, M2C_FIELD(arg1, s32 *, 0x1C)));
-            loadWonderImage(&D_273A00, M2C_FIELD(arg0, M2C_UNK **, 0x1C), M2C_FIELD(arg1, s32 *, 0x1C));
+            M2C_FIELD(arg0, M2C_UNK **, 0x1C) = allocateScrollerAssetBuffer(getWonderImageLoadSize(&gWonderImageAsset, M2C_FIELD(arg1, s32 *, 0x1C)));
+            loadWonderImage(&gWonderImageAsset, M2C_FIELD(arg0, M2C_UNK **, 0x1C), M2C_FIELD(arg1, s32 *, 0x1C));
         }
     }
 }

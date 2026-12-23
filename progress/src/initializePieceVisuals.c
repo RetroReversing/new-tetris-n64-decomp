@@ -26,10 +26,10 @@ typedef struct {
 } Obj;
 
 extern Obj *D_8011FB70;
-extern void *D_800D0110[];
+extern void *pieceRotationTables[];
 extern Rec54DA0 D_800D0014;
 
-s32 findPiecePlacementNearRow(u8, s8, u8);
+s32 hasValidPiecePlacementNearRow(u8, s8, u8);
 u8 hasSidewaysPieceOpening(s32, s8, s32);
 H4 func_80066AA8(u8);
 H4 func_80066B3C(u8);
@@ -37,10 +37,10 @@ u8 func_80066BE8(u8);
 u16 func_80066BB4(u8);
 void func_800653E4(u8 *, void *, H4, H4, u16, u8);
 void func_8006553C(void *, void *);
-void func_80065620(u8 *);
+void startPieceIndicatorAnimation(u8 *);
 void func_800656CC(void *, void *);
 void func_80054DA0(void *, void *, s32);
-void func_800667DC(u8 *, H4, H4, s32);
+void updatePiecePositionDisplay(u8 *, H4, H4, s32);
 void func_800668EC(void *, void *, u8);
 
 /**
@@ -75,21 +75,21 @@ void initializePieceVisuals(u8 pieceType) {
     piece->unk6 = piece->unk8;
     piece->unk0 = 1;
     piece->unk1 = 0;
-    func_800653E4((u8 *) piece + 0x20, D_800D0110[pieceType], func_80066AA8(pieceType), func_80066B3C(pieceType), func_80066BB4(pieceType), 0xFF);
+    func_800653E4((u8 *) piece + 0x20, pieceRotationTables[pieceType], func_80066AA8(pieceType), func_80066B3C(pieceType), func_80066BB4(pieceType), 0xFF);
     func_8006553C((u8 *) piece + 0x518, (u8 *) piece + 0x20);
     previewBlock = *(*(Mid **) ((u8 *) piece + 0x24))->unk18;
     func_80054DA0(&previewBlock, &D_800D0014, 0xC0);
     func_800656CC((u8 *) piece + 0x518, &previewBlock);
-    func_800668EC((u8 *) piece + 0x540, D_800D0110[piece->unk13], piece->unk538);
+    func_800668EC((u8 *) piece + 0x540, pieceRotationTables[piece->unk13], piece->unk538);
     pieceOrigin.a = piece->unk2E;
     pieceOrigin.b = piece->unk12 << 8;
     pieceDestination.a = piece->unk2A;
     pieceDestination.b = (piece->unk10 << 8) + 0x80;
-    func_800667DC((u8 *) piece + 0x540, pieceOrigin, pieceDestination, piece->unkA << 0xE);
+    updatePiecePositionDisplay((u8 *) piece + 0x540, pieceOrigin, pieceDestination, piece->unkA << 0xE);
     gridX = piece->unk556 >> 8;
     gridY = piece->unk558 >> 8;
     gridZ = piece->unk550 >> 0xE;
-    if (findPiecePlacementNearRow(gridX, gridY, gridZ) || hasSidewaysPieceOpening(gridX, gridY, gridZ)) {
-        func_80065620((u8 *) piece + 0xA40);
+    if (hasValidPiecePlacementNearRow(gridX, gridY, gridZ) || hasSidewaysPieceOpening(gridX, gridY, gridZ)) {
+        startPieceIndicatorAnimation((u8 *) piece + 0xA40);
     }
 }

@@ -18,7 +18,7 @@ s32 func_8003B980();
 s32 func_8003BA0C();
 s32 func_8003BB24();
 s32 func_8003BBB0();
-void func_80045E50();
+void updateSaveRecordRanks();
 s32 updatePlayerRank();
 void func_80057460();
 void drawMenuText();
@@ -41,7 +41,7 @@ void func_8007B420();
 void generatePlayerProfile();
 void initializeOrRestoreSaveRecord();
 void func_8007C5CC();
-void *allocateAssetBuffer();
+void *allocateScrollerAssetBuffer();
 void func_8007E328();
 void func_8008A5C8();
 s32 selectNextMenuEntry();
@@ -125,8 +125,8 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                 if (name->state != 0xFB) {
                     for (i = 0; i < 0x20; i++) {
                         if (D_8011FCF0->mask & (1 << i)) {
-                            entry = allocateAssetBuffer(0x18);
-                            save = allocateAssetBuffer(0xD8);
+                            entry = allocateScrollerAssetBuffer(0x18);
+                            save = allocateScrollerAssetBuffer(0xD8);
                             generatePlayerProfile(save, D_8011FCF0->saves, i * 0x78);
                             func_8007A6C4(save, entry, 0xD);
                             if (func_80079F90(name->node, entry)) {
@@ -206,7 +206,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     status = func_8003B8F4(&D_8010DE40, &file, name->color);
                     number = status;
                     if (((status >> 4) & 0xF) == 0) {
-                        buf = allocateAssetBuffer(0x80);
+                        buf = allocateScrollerAssetBuffer(0x80);
                         bzero(buf, 0x80);
                         status = func_8003B6E8(&D_8010DE40, number, 0x80, 0, buf, name->color);
                         if (((status >> 4) & 0xF) || (buf[6] == 0 && buf[7] == 0)) {
@@ -217,8 +217,8 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                             D_800D3DF0 = 1;
                         }
                         if (D_800D3DF0 == 0) {
-                            found = allocateAssetBuffer(0x18);
-                            data = allocateAssetBuffer(0xD8);
+                            found = allocateScrollerAssetBuffer(0x18);
+                            data = allocateScrollerAssetBuffer(0xD8);
                             generatePlayerProfile(data, buf, 0);
                             func_8007A6C4(data, found, (name->color << 4) | 0xC);
                             data->kind = (name->color << 4) | 0xC;
@@ -259,7 +259,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     n = D_800CF838 % 7 + 9;
                 }
                 for (j = 0; j < n; j++) {
-                    made = allocateAssetBuffer(0x18);
+                    made = allocateScrollerAssetBuffer(0x18);
                     for (k = 0; D_800D3D48[j][k] != '.'; k++) {
                         made->name[k] = D_800D3D48[j][k];
                     }
@@ -387,7 +387,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                 file.company = 0x3031;
                                 sprintf(file.name, "%c%c%c%c%c%c%c%c%c", 0x27, 0x1E, 0x30, 0x2D, 0x1E, 0x2D, 0x2B, 0x22, 0x2C);
                                 file.ext[0] = base;
-                                buf = allocateAssetBuffer(0x80);
+                                buf = allocateScrollerAssetBuffer(0x80);
                                 status = func_8003B684(&D_8010DE40, name->color);
                                 if ((status >> 4) & 0xF) {
                                     name->mode = 0xFA;
@@ -528,7 +528,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     if (D_800D3E04 == 0) {
                         D_800D3E04 = 1;
                         wonderPauseMenuTextBuffer[arg2].pressed = 0;
-                        D_80129018 = allocateAssetBuffer(0x14);
+                        D_80129018 = allocateScrollerAssetBuffer(0x14);
                         sprintf(D_80129018, "%d", D_800D3DD0);
                     }
                     func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
@@ -1151,7 +1151,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                 file.company = 0x3031;
                                 sprintf(file.name, "%c%c%c%c%c%c%c%c%c", 0x27, 0x1E, 0x30, 0x2D, 0x1E, 0x2D, 0x2B, 0x22, 0x2C);
                                 file.ext[0] = base;
-                                buf = allocateAssetBuffer(0x80);
+                                buf = allocateScrollerAssetBuffer(0x80);
                                 status = func_8003B684(&D_8010DE40, name->color);
                                 if ((status >> 4) & 0xF) {
                                     name->mode = 0xFA;
@@ -1318,7 +1318,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                         name->mode = 0xF3;
                                         return;
                                     }
-                                    buf = allocateAssetBuffer(0x80);
+                                    buf = allocateScrollerAssetBuffer(0x80);
                                     for (m = 0, done = 0; m < 0x10; m++) {
                                         file.ext[0] = base + m;
                                         status = func_8003B8F4(&D_8010DE40, &file, name->color);
@@ -1617,7 +1617,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                     D_8011FCF0->lines = 0;
                                     D_8011FCF0->score = 0;
                                     func_8007C5CC(D_8011FCF0);
-                                    func_80045E50();
+                                    updateSaveRecordRanks();
                                     D_8011EEF8 = D_800CF838;
                                     guest = 1;
                                 }
@@ -1630,7 +1630,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                     D_800CF838 = 0;
                                     D_800CF83C = 0;
                                     initializeOrRestoreSaveRecord(1);
-                                    func_80045E50();
+                                    updateSaveRecordRanks();
                                     D_8011EEF8 = D_800CF838;
                                     name->node = func_8007868C(name->node);
                                     guest = 1;

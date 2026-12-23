@@ -1,6 +1,6 @@
 extern u8 *gDisplayListHead;
 extern u8 *D_8011EB2C[];
-extern u8 D_8011EF20;
+extern u8 activePlayerCount;
 /**
  * Builds the display list for the piece color swatches, setting render state and emitting one color
  * and texture rectangle per piece.
@@ -37,7 +37,7 @@ void renderPieceColorSwatches(s32 colorEntries)
   *((s32 *) (((char *) renderModeCommand) + 0)) = 0xFCFFFFFF;
   *((s32 *) (((char *) renderModeCommand) + 4)) = 0xFFFDF6FB;
   displayList += 8;
-  for (pieceIndex = 0; pieceIndex < ((s32) D_8011EF20); pieceIndex++)
+  for (pieceIndex = 0; pieceIndex < ((s32) activePlayerCount); pieceIndex++)
   {
     pieceData = D_8011EB2C[pieceIndex];
     textureOriginS = ((s16) (*((s16 *) (((char *) pieceData) + 0x6800)))) >> 2;

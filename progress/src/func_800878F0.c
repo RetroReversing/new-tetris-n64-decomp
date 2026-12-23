@@ -22,7 +22,7 @@ void func_8008756C(VPlayer *);
 void func_8008E5A0(VSynth *, VVoice *, s16, s32);
 VParam *func_8008ED04(void);
 void audioDebugPrint();
-f32 func_800B8340(f32);
+f32 audioLevelToLinear(f32);
 s32 alSynSetPan(VSynth *, VVoice *, s8);
 s32 alSynSetPitch(VSynth *, VVoice *, f32);
 s32 alSynStartVoiceParams(VSynth *, VVoice *, VTable *, f32, s16, s8, u8, s32);
@@ -116,7 +116,7 @@ s32 func_800878F0(VPlayer *arg0) {
                     if (v->unk28 == 0) {
                         v->unk28 = 1;
                     }
-                    v->unk24 = (u16) (func_800B8340((f32) v->unk28) * (f32) p->unk157C / 16.0f);
+                    v->unk24 = (u16) (audioLevelToLinear((f32) v->unk28) * (f32) p->unk157C / 16.0f);
                     func_8008E5A0(p->drvr, v, v->unk24, 1);
                 }
             }
@@ -167,7 +167,7 @@ s32 func_800878F0(VPlayer *arg0) {
                 if (v->unk28 == 0) {
                     v->unk28 = 1;
                 }
-                v->unk24 = (u16) (func_800B8340((f32) v->unk28) * (f32) p->unk157C / 16.0f);
+                v->unk24 = (u16) (audioLevelToLinear((f32) v->unk28) * (f32) p->unk157C / 16.0f);
             }
             if (cmd & 0x10) {
                 v->unk26 = p->buf[(u8) (p->rd & 0xFF)] >> 1;
@@ -259,7 +259,7 @@ s32 func_800878F0(VPlayer *arg0) {
                 alSynSetPitch(p->drvr, v, v->pitch);
             }
             if (v->unk27 != 0 && (cmd & 0x20) && !(cmd & 2)) {
-                v->unk24 = (u16) (func_800B8340((f32) v->unk28) * (f32) p->unk157C / 16.0f);
+                v->unk24 = (u16) (audioLevelToLinear((f32) v->unk28) * (f32) p->unk157C / 16.0f);
                 if (cmd & 4) {
                     func_8008E5A0(p->drvr, v, v->unk24, 0x64);
                 } else {

@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK *allocateAssetBuffer(M2C_UNK);                    /* extern */
+M2C_UNK *allocateScrollerAssetBuffer(M2C_UNK);                    /* extern */
 extern M2C_UNK *D_800E1F40;
 
 void func_80041DD0(void) {
-    D_800E1F40 = allocateAssetBuffer(4);
+    D_800E1F40 = allocateScrollerAssetBuffer(4);
     if (D_800E1F40 != NULL) {
-        *D_800E1F40 = allocateAssetBuffer(0x640);
+        *D_800E1F40 = allocateScrollerAssetBuffer(0x640);
     }
 }

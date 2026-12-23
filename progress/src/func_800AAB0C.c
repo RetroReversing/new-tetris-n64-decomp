@@ -9,7 +9,7 @@ typedef struct {
     s32 id; s32 unk4; u8 *data; s32 unkC; s32 nodeCount; s32 matCount; s32 geoCount; s32 texCount; s32 unk20; s32 unk24;
     Node *nodes; Anim *anim; s32 unk30; void *skel; Geo **mats; Geo **geos; void **texs;
 } Model;
-void *allocateAssetBuffer(s32);
+void *allocateScrollerAssetBuffer(s32);
 void *loadAssetByIndex();
 void func_800ABD64(void *);
 
@@ -86,7 +86,7 @@ s32 func_800AAB0C(Model *m) {
             *tex = loadAssetByIndex((s32) *tex);
         }
     }
-    m->data = allocateAssetBuffer(size);
+    m->data = allocateScrollerAssetBuffer(size);
     node = m->nodes;
     size = (s32) m->data;
     for (i = m->nodeCount; i != 0; i--, node++) {

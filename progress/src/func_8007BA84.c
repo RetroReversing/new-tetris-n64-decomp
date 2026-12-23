@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003B0A8(void *, s32);                 /* extern */
+M2C_UNK updateEepromBuffer(void *, s32);                 /* extern */
 M2C_UNK func_8003B22C(void *, s32);                 /* extern */
 M2C_UNK func_8007BB54(s32, void *);                 /* extern */
 extern s32 eepromSize;
@@ -31,7 +31,7 @@ void func_8007BA84(s32 arg0, void *arg1) {
     if (M2C_FIELD((eepromSize + arg0), u8 *, -2) != 0x69) {
         func_8007BB54(arg0, arg1);
     }
-    func_8003B0A8(arg1, arg0);
+    updateEepromBuffer(arg1, arg0);
     if (M2C_FIELD(arg1, u8 *, 0x25B9) != 0) {
         do {
 

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_8007B964(void *, M2C_UNK);
-void *allocateAssetBuffer(M2C_UNK);
+void *allocateScrollerAssetBuffer(M2C_UNK);
 M2C_UNK func_8007E328(void *);
 
 /**
@@ -27,7 +27,7 @@ void generatePlayerProfile(u8 *profile, s32 seed, s32 stream) {
     s32 index;
     void *randomState;
 
-    randomState = allocateAssetBuffer(0x18);
+    randomState = allocateScrollerAssetBuffer(0x18);
     M2C_FIELD(randomState, s32 *, 0x14) = 0;
     M2C_FIELD(randomState, s32 *, 8) = stream;
     M2C_FIELD(randomState, s32 *, 0xC) = seed;

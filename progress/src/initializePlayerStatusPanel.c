@@ -1,5 +1,5 @@
 void func_800571D4(void *, s32, s32);
-s32 loadWonderImagePaletteMap(s32, s32);
+s32 loadScrollerImagePaletteMap(s32, s32);
 /**
  * Initializes the player status panel's image maps, tile entries and layout fields. It also sets
  * alternate layout coordinates when the panel's mode flag is enabled.
@@ -7,8 +7,8 @@ s32 loadWonderImagePaletteMap(s32, s32);
 void initializePlayerStatusPanel(u8 *panel)
 {
   register u8 row;
-  loadWonderImagePaletteMap(panel + 0xE8, 8);
-  loadWonderImagePaletteMap(panel + 0x160, 9);
+  loadScrollerImagePaletteMap(panel + 0xE8, 8);
+  loadScrollerImagePaletteMap(panel + 0x160, 9);
   func_800571D4(panel + 0xD4, 0x9A, 0x9B);
   if ((*((u8 *) (((char *) panel) + 2))) != 0)
   {

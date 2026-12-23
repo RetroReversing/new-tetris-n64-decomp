@@ -21,7 +21,7 @@ M2C_UNK func_80072508(u8);
 M2C_UNK func_8007257C(u8);
 M2C_UNK func_8008A5C8(M2C_UNK *, M2C_UNK *, M2C_UNK);
 extern M2C_UNK D_800D3A90;
-extern u8 D_8011EF20;
+extern u8 activePlayerCount;
 extern u8 D_8011EF21;
 extern u8 *D_8011F210;
 extern u8 *D_8011F230;
@@ -84,7 +84,7 @@ void updateGameplayPlayerInput(void) {
             func_8008A5C8(&D_801235B0, &D_800D3A90, 0xE);
         }
     }
-    if (((s32) D_8011EF20 >= 3) && (M2C_FIELD(D_8011FC70, u8 *, 5) == 2)) {
+    if (((s32) activePlayerCount >= 3) && (M2C_FIELD(D_8011FC70, u8 *, 5) == 2)) {
         if (M2C_FIELD(controllerInput, s32 *, 0x8C) & 2) {
             func_80072508(playerIndex);
         }

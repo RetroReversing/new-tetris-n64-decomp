@@ -9,7 +9,7 @@ typedef struct { s32 f0; Block_6A050 *b[200]; } Board_6A050;
 typedef struct { u16 f0; u16 f2; } Tick_6A050;
 
 void func_8006E64C(s32, s32);
-void func_80070860(void *, void *, int);
+void calculatePieceMotionStep(void *, void *, int);
 void func_80071100(s16 *, s16 *);
 void func_80083560(u8 *, void *);
 void *func_8008A5C8(s32, s32, u8);
@@ -67,7 +67,7 @@ void *createMultisquare(s32 originX, s32 originY, u8 squareType) {
             block = D_8011FBD0->b[column + row * 10];
             block->square = squareId;
             block->cube->f4A = (0xFF - block->cube->f48) / 16;
-            func_80070860(block->cube->f28, &cubeColors, 0x10);
+            calculatePieceMotionStep(block->cube->f28, &cubeColors, 0x10);
         }
     }
     blockPtr = &D_8011FBD0->b[originX + originY * 10];

@@ -19,12 +19,12 @@ extern f32 m2c_fbits;
 M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK loadWonderImage(M2C_UNK *, s32, M2C_UNK);     /* extern */
 s32 getWonderImageLoadSize(M2C_UNK *, M2C_UNK);              /* extern */
-s32 allocateAssetBuffer(s32);                             /* extern */
-extern M2C_UNK D_273A00;
+s32 allocateScrollerAssetBuffer(s32);                             /* extern */
+extern M2C_UNK gWonderImageAsset;
 extern s32 gStatusIconImage;
 
 void func_80073B48(void) {
     waitForAssetTransfers();
-    gStatusIconImage = allocateAssetBuffer(getWonderImageLoadSize(&D_273A00, 0x50));
-    loadWonderImage(&D_273A00, gStatusIconImage, 0x50);
+    gStatusIconImage = allocateScrollerAssetBuffer(getWonderImageLoadSize(&gWonderImageAsset, 0x50));
+    loadWonderImage(&gWonderImageAsset, gStatusIconImage, 0x50);
 }

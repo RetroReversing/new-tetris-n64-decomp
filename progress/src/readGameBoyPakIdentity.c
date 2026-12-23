@@ -2,7 +2,7 @@ typedef struct { u8 pad0[0x4C]; s32 unk4C; s32 unk50; } GbpakPfs;
 typedef struct { u8 pad0[0x47]; u8 unk47; u8 unk48; u8 unk49; u8 pad4A[6]; } GbpakId;
 s32 bcmp();
 void bcopy();
-s32 func_800B5CF0();
+s32 readGameBoyPakStatus();
 s32 osGbpakPower();
 s32 osGbpakReadWrite();
 extern u8 D_800D9520[];
@@ -18,9 +18,9 @@ s32 readGameBoyPakIdentity(GbpakPfs *pakFileSystem, GbpakId *pakIdentity, u8 *pa
     u8 checksum;
     u8 identityData[0x60];
 
-    result = func_800B5CF0(pakFileSystem, pakStatus);
+    result = readGameBoyPakStatus(pakFileSystem, pakStatus);
     if (result == 0xD) {
-        result = func_800B5CF0(pakFileSystem, pakStatus);
+        result = readGameBoyPakStatus(pakFileSystem, pakStatus);
     }
     if (result == 0xD) {
         return 4;
@@ -36,7 +36,7 @@ s32 readGameBoyPakIdentity(GbpakPfs *pakFileSystem, GbpakId *pakIdentity, u8 *pa
         if (result != 0) {
             return result;
         }
-        result = func_800B5CF0(pakFileSystem, pakStatus);
+        result = readGameBoyPakStatus(pakFileSystem, pakStatus);
         if (result == 0xD) {
             result = 4;
         }

@@ -1,7 +1,7 @@
-s32 func_800472F0(s8 arg0, s32 arg1, u8 arg2);
-void func_80051618(s32 *arg0);
+s32 initializeWonderViewer(s8 arg0, s32 arg1, u8 arg2);
+void resetPauseMenuState(s32 *arg0);
 void updateGameplayPlayers(s32 *arg0);
-void func_80051F30(s32 *arg0);
+void renderAllPlayers(s32 *arg0);
 void updatePlayerResultsAndRecords(void);
 void func_800721A4(void);
 s32 func_800721D8(void);
@@ -21,12 +21,12 @@ void func_8006CC80(void) {
     temp_s0 = func_800721D8();
     gFrameDelta = getGameUpdateDelta();
     updateGameplayPlayers(&D_80110A00);
-    func_80051F30(&D_80110A00);
+    renderAllPlayers(&D_80110A00);
     func_80072248();
     switch (temp_s0) {
     case 1:
         func_800721A4();
-        func_80051618(&D_80110A00);
+        resetPauseMenuState(&D_80110A00);
         wonderSceneReady = 9;
         D_800CFD48 = 1;
         break;
@@ -36,7 +36,7 @@ void func_8006CC80(void) {
         D_801109F0 = 9;
         wonderSceneReady = 8;
         D_800CFD48 = 1;
-        func_800472F0(D_800CF838, 0, temp_s0);
+        initializeWonderViewer(D_800CF838, 0, temp_s0);
         break;
     case 4:
         func_800721A4();

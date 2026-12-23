@@ -153,3 +153,5 @@ typedef struct AudioManagerConfig {
     s32 *heap;
     s32 framesPerBuffer;
 } AudioManagerConfig;
+
+typedef struct { s16 x; s16 y; } PieceScreenPosition;

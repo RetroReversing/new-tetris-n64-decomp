@@ -31,9 +31,9 @@ M2C_UNK func_8007287C(void *);
 M2C_UNK func_80075C98(void *);
 M2C_UNK func_80075EB0(void *);
 M2C_UNK func_8007635C();
-M2C_UNK loadWonderImagePaletteMap(void *, M2C_UNK);
+M2C_UNK loadScrollerImagePaletteMap(void *, M2C_UNK);
 M2C_UNK func_8007C5CC(void *);
-s32 allocateAssetBuffer(M2C_UNK);
+s32 allocateScrollerAssetBuffer(M2C_UNK);
 M2C_UNK audioDebugPrint();
 u64 osGetTime();
 M2C_UNK osWritebackDCacheAll();
@@ -49,7 +49,7 @@ extern char D_800DCCBC[];
 extern char D_800DCCD0[];
 extern char D_800DCCD8[];
 extern u8 D_80110A00[];
-extern u8 D_8011EF20;
+extern u8 activePlayerCount;
 extern u8 *D_8011F210;
 extern s32 *D_8011FCF0;
 
@@ -104,14 +104,14 @@ void initializeGameSession(u8 playerCount, s32 handicapValues) {
     }
     M2C_FIELD(gameState, s8 *, 0) = 0;
     M2C_FIELD(gameState, s8 *, 3) = 0;
-    D_8011EF20 = playerCount;
+    activePlayerCount = playerCount;
     func_80075C98(gameState + 0x80);
     func_80075EB0(gameState + 0xE080);
     func_8007287C(gameState + 0xE0E8);
     func_8007635C();
     func_8006B248(playerCount);
     func_8005344C(playerCount);
-    loadWonderImagePaletteMap(gameState + 8, 9);
+    loadScrollerImagePaletteMap(gameState + 8, 9);
     M2C_FIELD(gameState, f32 *, 0xE4FC) = 0.0f;
     M2C_FIELD(gameState, f32 *, 0xE504) = 255.0f;
     M2C_FIELD(gameState, f32 *, 0xE500) = (f32) ((255.0f - M2C_FIELD(gameState, f32 *, 0xE4FC)) / 16.0f);
@@ -123,7 +123,7 @@ void initializeGameSession(u8 playerCount, s32 handicapValues) {
     params.sp5C = M2C_FIELD(gameState, u8 *, 0xE4F8);
     params.sp5E = M2C_FIELD(gameState, u8 *, 0xE4EC);
     for (setupPlayerIndex = 0; setupPlayerIndex < (s32) playerCount; setupPlayerIndex++) {
-        (((struct __rows_base_4 *)gameState)->e[setupPlayerIndex].m0) = allocateAssetBuffer(0x6848);
+        (((struct __rows_base_4 *)gameState)->e[setupPlayerIndex].m0) = allocateScrollerAssetBuffer(0x6848);
         selectPlayerGameState(setupPlayerIndex);
         func_8005061C(setupPlayerIndex);
         commandBuffer = (s32) (D_8011F210 + 0x28);

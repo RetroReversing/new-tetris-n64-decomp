@@ -6,7 +6,7 @@ typedef struct { u8 pad0[8]; u16 scale; Pair size; Pair pos; } Obj;
 typedef struct { u8 state; u8 pad1[0x12]; u8 kind; u8 pad14[0xC]; Obj obj; } Src;
 typedef struct { Panel panel[2]; Pair target; u8 current; u8 active; u8 time; u8 pad1497; Anim anim; } Swap;
 
-extern Shape *D_800D0110[];
+extern Shape *pieceRotationTables[];
 void func_8006D090(Anim *, u8);
 Pair func_8006D0AC(Anim *);
 Pair func_8006D11C(Anim *);
@@ -27,14 +27,14 @@ void updatePieceSwapAnimation(Swap *swapState, Src *incomingPiece) {
         return;
     }
     activePanel = &swapState->panel[swapState->current];
-    pieceShape = D_800D0110[activePanel->kind];
+    pieceShape = pieceRotationTables[activePanel->kind];
     func_8006D090(&swapState->anim, activePanel->kind);
     setPiecePanelAnimationDeltas(activePanel, func_8006D0AC(&swapState->anim), func_8006D11C(&swapState->anim), swapState->anim.shape->scale << 14, 0x100, swapState->time);
     activePanel->state = 2;
     func_80065720(activePanel->fade, swapState->time);
     activePanel = &swapState->panel[1 - swapState->current];
     pieceObject = &incomingPiece->obj;
-    pieceShape = D_800D0110[incomingPiece->kind];
+    pieceShape = pieceRotationTables[incomingPiece->kind];
     initializePieceAnimation(activePanel, incomingPiece->kind, pieceObject->pos, pieceObject->size, pieceObject->scale, 0x100);
     setPiecePanelAnimationDeltas(activePanel, swapState->target, pieceShape->size, pieceShape->scale << 14, 0xC0, swapState->time);
     activePanel->state = 1;

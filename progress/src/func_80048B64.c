@@ -14,7 +14,7 @@ void *func_80048934();
 void *func_80048A6C();
 s32 updateControllerInputState();
 s32 getAudioManagerBufferCount();
-s32 func_8006CF14();
+s32 dispatchWonderSceneUpdate();
 s32 func_800A3A8C();
 s32 drawScoreProgressBars();
 s32 osGetCount();
@@ -147,7 +147,7 @@ void func_80048B64(void) {
             updateControllerInputState();
         }
     }
-    func_8006CF14();
+    dispatchWonderSceneUpdate();
     D_801295F0 = (*(s64 *)((s8 *)sp6C + 0x60));
     D_801295E4 = osGetCount();
     D_801295EC = D_801295E4;

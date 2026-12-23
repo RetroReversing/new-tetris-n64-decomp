@@ -50,7 +50,7 @@ u8 func_80078300(void *); /* matched callee */
 void * func_8007AA5C(void *, void *); /* matched callee */
 s32 func_8007AADC(void *, u8, u8); /* matched callee */
 void func_8007B420(void *); /* matched callee */
-void * allocateAssetBuffer(s32); /* matched callee */
+void * allocateScrollerAssetBuffer(s32); /* matched callee */
 void func_8007E328(void *); /* matched callee */
 M2C_UNK bzero(void *, M2C_UNK);                     /* extern */
 M2C_UNK deinitializeGame();                            /* extern */
@@ -225,7 +225,7 @@ void func_80055744(void) {
                 note.company = 0x3031;
                 sprintf(note.name, &D_800DD0A0, 0x27, 0x1E, 0x30, 0x2D, 0x1E, 0x2D, 0x2B, 0x22, 0x2C);
                 note.ext[0] = c;
-                mem = allocateAssetBuffer(0x80);
+                mem = allocateScrollerAssetBuffer(0x80);
                 full = 0;
                 for (j = 0, k = 0; j < 16; j++) {
                     note.ext[0] = c + j;

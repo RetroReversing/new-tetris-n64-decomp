@@ -1,5 +1,5 @@
 extern void bzero(void *, s32);
-extern void func_8003B0A8(void *, s32);
+extern void updateEepromBuffer(void *, s32);
 extern s32 eepromSize;
 
 void func_8007BB54(s32 arg0, void *arg1) {
@@ -15,7 +15,7 @@ void func_8007BB54(s32 arg0, void *arg1) {
     *(s8 *)(arg0 + eepromSize - 4) = 0;
     *(s8 *)(arg0 + eepromSize - 5) = 0;
     *(s8 *)(arg0 + eepromSize - 6) = 0;
-    func_8003B0A8(arg1, arg0);
+    updateEepromBuffer(arg1, arg0);
     if (*(u8 *)((u8 *)arg1 + 0x25B9) != 0) {
         do {
         } while (*(u8 *)((u8 *)arg1 + 0x25B9) != 0);

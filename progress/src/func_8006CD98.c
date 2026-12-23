@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK updateGameplayPlayers(M2C_UNK *);                   /* extern */
-M2C_UNK func_80051F30(M2C_UNK *);                   /* extern */
+M2C_UNK renderAllPlayers(M2C_UNK *);                   /* extern */
 M2C_UNK updatePlayerResultsAndRecords();                            /* extern */
 s32 func_80072140(u8);                              /* extern */
 s32 getGameUpdateDelta();                                /* extern */
@@ -31,7 +31,7 @@ extern u8 D_80110A04;
 void func_8006CD98(void) {
     gFrameDelta = getGameUpdateDelta();
     updateGameplayPlayers(&D_80110A00);
-    func_80051F30(&D_80110A00);
+    renderAllPlayers(&D_80110A00);
     switch (D_80110A01) {
         case 2:
             updatePlayerResultsAndRecords();

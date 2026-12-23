@@ -1,0 +1,34 @@
+typedef struct { s16 lo; s16 hi; } Pair;
+
+void func_8006D17C(void *, u8, u8);
+void func_80066048(s16 *, s32, s32, u8);
+void func_80065FF0(s8 *);
+s32 func_8006089C(u32);
+void initializePieceAnimation(u8 *, u8, Pair, Pair, u16, s16);
+void func_8006576C(u8 *, u8, Pair, Pair, u16, s16, s32);
+void func_80066464(s8 *);
+extern char pieceRotationTables[];
+extern u8 activePlayerCount;
+extern u8 D_8011EF21;
+
+/**
+ * Resets the game state and selects a starting piece pair from the updated random seed. It initializes
+ * the pair's animation and associated player state.
+ */
+void initializeGamePiecePair(s8 *gameState, u32 *randomSeed, u8 playerId, u8 opponentId, u8 mode) {
+    register u8 pieceIndex;
+    register void *pieceDefinition;
+
+    func_8006D17C(gameState + 0x1498, playerId, opponentId);
+    *(u8 *)(gameState + 0x1496) = 0x10;
+    func_80066048((s16 *)(gameState + 0x1490), activePlayerCount, D_8011EF21, mode);
+    *(s8 *)(gameState + 0x1494) = 0;
+    func_80065FF0(gameState);
+    func_80065FF0(gameState + 0xA48);
+    *randomSeed = func_8006089C(*randomSeed);
+    pieceIndex = *randomSeed % 7;
+    pieceDefinition = *(void **)(pieceRotationTables + (pieceIndex * 4));
+    initializePieceAnimation(gameState, pieceIndex, *(Pair *)(gameState + 0x1490), *(Pair *)((u8 *)pieceDefinition + 0xA), *(u8 *)((u8 *)pieceDefinition + 0x1E) << 0xE, 0xC0);
+    func_8006576C(gameState + 0x538, pieceIndex, *(Pair *)(gameState + 0x1490), *(Pair *)((u8 *)pieceDefinition + 0xA), *(u8 *)((u8 *)pieceDefinition + 0x1E) << 0xE, 0xC0, *(u8 *)(gameState + 0x1496));
+    func_80066464(gameState);
+}

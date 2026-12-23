@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK processGameplayControllerInput();
 M2C_UNK func_8004A5A0(M2C_UNK *, M2C_UNK *, M2C_UNK);
-void func_80050B54(u8 *, u32);
+void resetAllPlayerVisualStates(u8 *, u32);
 s32 func_80051104(s32);
 void updateGameplayPlayerRecords(u8 *volatile);
 void func_800515F8(s32 *);
@@ -43,7 +43,7 @@ void updateGameplayPlayers(s32 *gameState) {
     M2C_FIELD(gameState, u8 *, 1) = 0U;
     if (M2C_FIELD(gameState, u8 *, 0xE508) != 0) {
         func_80060770((u8 *)gameState + 0xE4FC, (f32) gFrameDelta);
-        func_80050B54((u8 *)gameState, (u32) M2C_FIELD(gameState, f32 *, 0xE4FC));
+        resetAllPlayerVisualStates((u8 *)gameState, (u32) M2C_FIELD(gameState, f32 *, 0xE4FC));
         if (M2C_FIELD(gameState, f32 *, 0xE500) == 0.0f) {
             M2C_FIELD(gameState, u8 *, 0xE508) = 0U;
         }

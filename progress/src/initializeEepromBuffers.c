@@ -1,5 +1,5 @@
 s32 osEepromProbe(void *);
-s32 allocateAssetBuffer(s32);
+s32 allocateScrollerAssetBuffer(s32);
 extern s32 eepromSize;
 
 /**
@@ -19,8 +19,8 @@ s32 initializeEepromBuffers(u8 *saveData) {
                 eepromSize = 0x800;
                 break;
         }
-        *(s32 *)(saveData + 0x25B0) = allocateAssetBuffer(eepromSize);
-        *(s32 *)(saveData + 0x25B4) = allocateAssetBuffer(eepromSize / 8);
+        *(s32 *)(saveData + 0x25B0) = allocateScrollerAssetBuffer(eepromSize);
+        *(s32 *)(saveData + 0x25B4) = allocateScrollerAssetBuffer(eepromSize / 8);
         *(u16 *)(saveData + 0x25AE) |= 0x10;
         for (eepromType = 0; eepromType < eepromSize; eepromType++) {
             *(s8 *)(*(s32 *)(saveData + 0x25B0) + eepromType) = 0;

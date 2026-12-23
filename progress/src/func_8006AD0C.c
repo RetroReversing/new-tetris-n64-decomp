@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 void func_8006A708(void *);
 void func_8006A9BC(void *);
 M2C_UNK findNextClearingRow(u8 *);
-M2C_UNK func_8006A9F4(u8 *);
+M2C_UNK createBoardMultisquares(u8 *);
 extern u8 *D_8011FBA0;
 
 u8 func_8006AD0C(void) {
@@ -26,7 +26,7 @@ u8 func_8006AD0C(void) {
     switch (p[0]) {
         case 1: findNextClearingRow(p); break;
         case 2: func_8006A708(p); break;
-        case 3: func_8006A9F4(p); break;
+        case 3: createBoardMultisquares(p); break;
         case 4: func_8006A9BC(p); break;
     }
     return p[1];

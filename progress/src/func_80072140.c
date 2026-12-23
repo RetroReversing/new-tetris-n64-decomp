@@ -1,9 +1,9 @@
-extern void *allocateAssetBuffer(s32);
+extern void *allocateScrollerAssetBuffer(s32);
 extern void *D_800D05C0;
 
 s32 func_80072140(u8 arg0) {
     register u8 *ptr;
-    D_800D05C0 = allocateAssetBuffer(0x8C);
+    D_800D05C0 = allocateScrollerAssetBuffer(0x8C);
     ptr = D_800D05C0;
     if (ptr == NULL) {
         return 0;

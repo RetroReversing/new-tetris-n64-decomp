@@ -1,5 +1,5 @@
 extern u8 D_80110A00[];
-extern u8 D_8011EF20;
+extern u8 activePlayerCount;
 extern char D_800DCCEC[];
 extern char D_800DCCF4[];
 extern char D_800DCCFC[];
@@ -72,7 +72,7 @@ void deinitializeGame(void) {
     func_80072988(gameState + 0xE0E8);
     func_80075DB4(gameState + 0x80);
     func_80075F5C(gameState + 0xE080);
-    D_8011EF20 = 0;
+    activePlayerCount = 0;
     gameState[0] = 3;
     audioDebugPrint(D_800DCD78);
 }

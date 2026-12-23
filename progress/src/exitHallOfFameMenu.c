@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_80044218(void *);                      /* extern */
 s8 getHallOfFamePage(u8);                               /* extern */
-M2C_UNK func_800472F0(s8, M2C_UNK, M2C_UNK);        /* extern */
+M2C_UNK initializeWonderViewer(s8, M2C_UNK, M2C_UNK);        /* extern */
 M2C_UNK waitForAssetTransfers();                            /* extern */
-M2C_UNK func_80051618(M2C_UNK *);                   /* extern */
+M2C_UNK resetPauseMenuState(M2C_UNK *);                   /* extern */
 M2C_UNK func_800773D0(void *);                      /* extern */
 M2C_UNK func_8007E328(void *);                      /* extern */
 M2C_UNK initializeMenuScene(M2C_UNK *, M2C_UNK *);        /* extern */
@@ -57,7 +57,7 @@ void exitHallOfFameMenu(void) {
     D_800D3CF0 = 0;
     if (temp_s1 == 0xE) {
         wonderSceneReady = 8;
-        func_800472F0(getHallOfFamePage(temp_s2), 1, 0);
+        initializeWonderViewer(getHallOfFamePage(temp_s2), 1, 0);
         return;
     }
     if (D_801109F0 == 5) {
@@ -78,7 +78,7 @@ void exitHallOfFameMenu(void) {
         D_800CFD48 = 1;
         return;
     }
-    func_80051618(&D_80110A00);
+    resetPauseMenuState(&D_80110A00);
     wonderSceneReady = 9;
     D_800CFD48 = 1;
 }

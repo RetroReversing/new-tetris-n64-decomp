@@ -1,4 +1,4 @@
-f64 func_8008D128(f64, s32 *);
+f64 normalizeEnvelopeRate(f64, s32 *);
 f64 func_8008D290(f64, s32);
 
 /**
@@ -28,7 +28,7 @@ s16 calculateEnvelopeRate(f64 currentVolume, f64 targetVolume, s32 rampFrames, u
                          -0.356144, -0.245112, -0.142019, -0.045804 };
 
         i_invn = (s32) func_8008D290(invn, 30);
-        mant = func_8008D128(targetVolume / currentVolume, &ex);
+        mant = normalizeEnvelopeRate(targetVolume / currentVolume, &ex);
         indx = (s32) func_8008D290(mant, 4);
         eps = (logtab[indx - 8] + ex) * 0.69314718055994530942;
         eps /= func_8008D290(1.0, 30);

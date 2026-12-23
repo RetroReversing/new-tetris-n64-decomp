@@ -37,7 +37,7 @@ typedef struct {
     u8 errno;
 } OSContPad;
 
-void func_8007E5D4(void);
+void printHeapWalkStatistics(void);
 void func_80084490(s32 arg0, s32 arg1, u8 *arg2);
 void osContGetReadData(OSContPad *);
 s32 osContStartReadData(OSMesgQueue *);
@@ -82,7 +82,7 @@ extern s32 *D_800D38F4;
 extern char D_800DEDB4[];
 extern char D_800DEDBC[];
 extern s32 D_801209C8;
-extern char D_800D3718[];
+extern char glyphBitmapRows[];
 
 void func_80083560(u8 *arg0, void *arg1) {
   s32 sp1C;
@@ -115,7 +115,7 @@ void func_80083560(u8 *arg0, void *arg1) {
   *D_800D38F4 = 0;
 }
 
-void func_8008369C(u8 arg0, s32 arg1, s32 arg2, u16 *arg3, u8 arg4, u8 arg5, u8 arg6) {
+void drawGlyphBitmap(u8 arg0, s32 arg1, s32 arg2, u16 *arg3, u8 arg4, u8 arg5, u8 arg6) {
     s32 sp24;
     s32 sp20;
     s32 sp1C;
@@ -129,7 +129,7 @@ void func_8008369C(u8 arg0, s32 arg1, s32 arg2, u16 *arg3, u8 arg4, u8 arg5, u8 
     sp18 = arg2 * 0x140 + arg1;
     for (sp20 = 0; sp20 < 8; sp20++) {
         for (sp1C = 0; sp1C < 8; sp1C++) {
-            if ((D_800D3718[sp24] & (1 << (8 - sp1C)) & 0xFFFF) != 0) {
+            if ((glyphBitmapRows[sp24] & (1 << (8 - sp1C)) & 0xFFFF) != 0) {
                 arg3[sp18 + sp1C] = ((arg4 << 8) & 0xF800) | ((arg5 << 3) & 0x7C0) | ((arg6 >> 2) & 0x3E);
             } else {
                 arg3[sp18 + sp1C] = 0xFFFE;
@@ -161,7 +161,7 @@ s32 func_800837FC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, u8 arg5, u8 a
                 arg1 = (s32) sp2C;
             } else {
                 arg1 = sp2C + (sp2D * 8);
-                func_8008369C(sp2F, arg1, arg2, (u16 *) arg3, (s32) arg4, (s32) arg5, (s32) arg6);
+                drawGlyphBitmap(sp2F, arg1, arg2, (u16 *) arg3, (s32) arg4, (s32) arg5, (s32) arg6);
             }
             (sp2E += 1, sp2D += 1);
         } while ((s32) sp2E < strlen(arg0));
@@ -191,7 +191,7 @@ void func_80083910(OSThread *t) {
     ctx = &t->context;
     osCreateMesgQueue(&mq, &msg, 1);
     osSetEventMesg(5, &mq, (OSMesg) 1);
-    func_8007E5D4();
+    printHeapWalkStatistics();
     audioDebugPrint("My God, That Musta Hurt!\n");
     osCreateMesgQueue(&D_801209B0, D_80120A20, 8);
     osSpTaskYield();

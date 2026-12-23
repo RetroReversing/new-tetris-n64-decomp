@@ -19,20 +19,20 @@ extern f32 m2c_fbits;
 void func_800467F8(void *); /* matched callee */
 void func_8009F338(void *); /* matched callee */
 M2C_UNK updateHallOfFamePlayerState(u8 *);                        /* extern */
-M2C_UNK func_80046610(u8 *);                        /* extern */
+M2C_UNK setupHallOfFameEntry(u8 *);                        /* extern */
 M2C_UNK initializePlayerStatusPanel(u8 *);                        /* extern */
 M2C_UNK finishMenuSelection();                            /* extern */
 M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK func_8007E328(s32);                         /* extern */
-extern u8 *D_800CFB5C;
-extern M2C_UNK D_801290D0;
-extern s32 D_801291DC;
+extern u8 *gWonderViewerState;
+extern M2C_UNK gWonderViewerMenuText;
+extern s32 gWonderViewerRenderBuffer;
 extern s32 D_801291E4;
 
 void func_80046A34(void) {
     register u8 *temp_s0;
 
-    temp_s0 = D_800CFB5C;
+    temp_s0 = gWonderViewerState;
     if (temp_s0 == NULL) {
     } else {
         switch (*temp_s0) {
@@ -41,8 +41,8 @@ void func_80046A34(void) {
             return;
         case 1:
             if (D_801291E4 != 0) {
-                func_8007E328(D_801291DC);
-                func_8009F338(&D_801290D0);
+                func_8007E328(gWonderViewerRenderBuffer);
+                func_8009F338(&gWonderViewerMenuText);
                 *temp_s0 = 2;
                 waitForAssetTransfers();
                 return;
@@ -55,7 +55,7 @@ void func_80046A34(void) {
             initializePlayerStatusPanel(temp_s0);
             return;
         case 4:
-            func_80046610(temp_s0);
+            setupHallOfFameEntry(temp_s0);
             return;
         case 5:
             func_800467F8(temp_s0);

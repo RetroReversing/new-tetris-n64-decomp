@@ -17,16 +17,16 @@ s32 func_8004ACB0();
 s32 func_80057460();
 s32 loadWonderImage();
 s32 getWonderImageLoadSize();
-s32 loadWonderImagePaletteMap();
+s32 loadScrollerImagePaletteMap();
 s32 loadWonderImageRowMap();
 s32 func_80077818();
 s32 drawMenuText();
 s32 getMenuTextWidth();
-void *allocateAssetBuffer();
+void *allocateScrollerAssetBuffer();
 s32 func_8007E328();
 s32 osWritebackDCacheAll();
 s32 sprintf();
-extern char D_273A00[];
+extern char gWonderImageAsset[];
 extern s32 D_800CFD50;
 extern s8 D_800CFE24;
 extern u8 D_800CFE50;
@@ -116,20 +116,20 @@ void func_8004AD7C(void) {
         D_801109C4 = func_8003B654((s32) &D_8010DE40, D_80110584);
         if (D_801109C4 & 1) {
             if (D_800CFE50 != 0) {
-                loadWonderImagePaletteMap(&D_80110590, 9);
-                loadWonderImagePaletteMap(&D_80110608, 7);
-                loadWonderImagePaletteMap(&D_80110680, 8);
+                loadScrollerImagePaletteMap(&D_80110590, 9);
+                loadScrollerImagePaletteMap(&D_80110608, 7);
+                loadScrollerImagePaletteMap(&D_80110680, 8);
                 loadWonderImageRowMap(&D_801106F8, 0xA);
-                D_801109C0 = allocateAssetBuffer(getWonderImageLoadSize(D_273A00, 0x9C));
-                loadWonderImage(D_273A00, D_801109C0, 0x9C);
+                D_801109C0 = allocateScrollerAssetBuffer(getWonderImageLoadSize(gWonderImageAsset, 0x9C));
+                loadWonderImage(gWonderImageAsset, D_801109C0, 0x9C);
                 D_800CFEA8 = 5;
             } else {
-            loadWonderImagePaletteMap(&D_80110590, 9);
-            loadWonderImagePaletteMap(&D_80110608, 7);
-            loadWonderImagePaletteMap(&D_80110680, 8);
+            loadScrollerImagePaletteMap(&D_80110590, 9);
+            loadScrollerImagePaletteMap(&D_80110608, 7);
+            loadScrollerImagePaletteMap(&D_80110680, 8);
             loadWonderImageRowMap(&D_801106F8, 0xA);
-            D_801109C0 = allocateAssetBuffer(getWonderImageLoadSize(D_273A00, 0x9C));
-            loadWonderImage(D_273A00, D_801109C0, 0x9C);
+            D_801109C0 = allocateScrollerAssetBuffer(getWonderImageLoadSize(gWonderImageAsset, 0x9C));
+            loadWonderImage(gWonderImageAsset, D_801109C0, 0x9C);
             D_80110580 = func_8003BA0C(&D_8010DE40, D_80110584) & 0xFF;
             if (((func_8003BA0C(&D_8010DE40, D_80110584) & 0xFF) >= 0x10) || (func_8003BBB0(&D_8010DE40, 0, D_80110584) < 0x100)) {
                 if ((D_80110580 == 0x10) || (func_8003BBB0(&D_8010DE40, 0, D_80110584) < 0x100)) {

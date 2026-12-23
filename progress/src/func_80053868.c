@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_80069E84();                            /* extern */
 M2C_UNK func_80069EC0();                            /* extern */
-s32 func_8006CB10(s32, s32);                        /* extern */
+s32 updateMultiplayerPlayerState(s32, s32);                        /* extern */
 extern s8 D_800CFF50;
 extern s32 gFrameDelta;
 extern s8 *D_8011FB90;
@@ -27,7 +27,7 @@ extern s32 D_8011FBC0;
 void func_80053868(void *arg0) {
     register s32 temp_v0;
 
-    temp_v0 = func_8006CB10(D_8011FBC0, gFrameDelta);
+    temp_v0 = updateMultiplayerPlayerState(D_8011FBC0, gFrameDelta);
     switch (temp_v0) {
         case 1:
             M2C_FIELD(arg0, s8 *, 0) = 5;

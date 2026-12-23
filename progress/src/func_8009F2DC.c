@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 allocateAssetBuffer(M2C_UNK);                         /* extern */
+s32 allocateScrollerAssetBuffer(M2C_UNK);                         /* extern */
 M2C_UNK buildPieceBlockIndex(M2C_UNK *, void *);           /* extern */
 M2C_UNK initializeGridGeometry(void *);                      /* extern */
 extern M2C_UNK D_800D3ED0;
 
 void func_8009F2DC(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x12C) = allocateAssetBuffer(0x2000);
-    M2C_FIELD(arg0, s32 *, 0x130) = allocateAssetBuffer(0x1D00);
+    M2C_FIELD(arg0, s32 *, 0x12C) = allocateScrollerAssetBuffer(0x2000);
+    M2C_FIELD(arg0, s32 *, 0x130) = allocateScrollerAssetBuffer(0x1D00);
     initializeGridGeometry(arg0);
     buildPieceBlockIndex(&D_800D3ED0, arg0);
 }

@@ -3,7 +3,7 @@ extern void func_80045BDC(s8);
 extern s32 func_8004624C(s8);
 extern M2C_UNK func_80046798(void *);
 extern void waitForAssetTransfers(void);
-extern void func_80051618(u8 *);
+extern void resetPauseMenuState(u8 *);
 extern M2C_UNK func_800572F8(void *);
 extern M2C_UNK func_800773D0(void *);
 extern M2C_UNK func_8007E328(void *);
@@ -13,7 +13,7 @@ extern M2C_UNK initializeMenuScene(M2C_UNK *, M2C_UNK *);
 extern M2C_UNK initializeVersusMenu(M2C_UNK);
 extern s8 D_800CF830;
 extern s8 D_800CF838;
-extern void *D_800CFB5C;
+extern void *gWonderViewerState;
 extern s8 D_800CFD48;
 extern s8 wonderSceneReady;
 extern M2C_UNK D_800D3A90;
@@ -22,8 +22,8 @@ extern M2C_UNK D_800D5808;
 extern M2C_UNK D_800D5850;
 extern M2C_UNK D_800D5CE8;
 extern M2C_UNK D_800D5D48;
-extern void *D_800E1F80;
-extern void *D_800E1F84;
+extern void *gWonderViewerImageMode3;
+extern void *gWonderViewerImageMode4;
 extern u8 D_801109F0;
 extern u8 D_80110A00[];
 
@@ -36,7 +36,7 @@ void finishMenuSelection(void) {
     register u8 selectedMenuIndex;
     register u8 menuMode;
 
-    menuState = D_800CFB5C;
+    menuState = gWonderViewerState;
     func_80046798(menuState);
     func_800773D0(menuState + 0xE8);
     func_800773D0(menuState + 0x160);
@@ -48,12 +48,12 @@ void finishMenuSelection(void) {
     for (selectedMenuIndex = 0; selectedMenuIndex < 8; selectedMenuIndex++) {
         func_800572F8(menuState + 0x34 + (selectedMenuIndex * 0x14));
     }
-    func_8007E328(D_800E1F80);
-    func_8007E328(D_800E1F84);
+    func_8007E328(gWonderViewerImageMode3);
+    func_8007E328(gWonderViewerImageMode4);
     selectedMenuIndex = *(u8 *)((s8 *)menuState + 3);
     menuMode = *(u8 *)((s8 *)menuState + 0);
-    func_8007E328(D_800CFB5C);
-    D_800CFB5C = NULL;
+    func_8007E328(gWonderViewerState);
+    gWonderViewerState = NULL;
     waitForAssetTransfers();
     D_800D3CF0 = 0;
     if (menuMode == 6) {
@@ -92,7 +92,7 @@ void finishMenuSelection(void) {
         return;
     }
     func_80084F80();
-    func_80051618(&D_80110A00);
+    resetPauseMenuState(&D_80110A00);
     wonderSceneReady = 9;
     D_800CFD48 = 1;
     loadSfxBank(&D_800D3A90);

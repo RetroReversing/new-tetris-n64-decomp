@@ -20,9 +20,9 @@ void waitForAssetTransfers(void);                            /* extern */
 M2C_UNK func_80057460(void **, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
 void beginDisplayListBatch(void **);                     /* extern */
 void finishDisplayListBatch(void **);                     /* extern */
-M2C_UNK loadWonderImagePaletteMap(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK loadScrollerImagePaletteMap(M2C_UNK *, M2C_UNK);          /* extern */
 void func_8007E328(void *);                         /* extern */
-void func_80084E20(s32, void *, u8);     /* extern */
+void loadWonderSceneAssets(s32, void *, u8);     /* extern */
 M2C_UNK func_80087784(M2C_UNK *);                   /* extern */
 M2C_UNK func_8008F360(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK freeModelResources(M2C_UNK *);                   /* extern */
@@ -46,8 +46,8 @@ extern M2C_UNK D_80128EB0;
 extern M2C_UNK D_80128F28;
 extern M2C_UNK D_80128FA0;
 extern M2C_UNK D_8012902C;
-extern M2C_UNK D_801290D0;
-extern s32 D_801291DC;
+extern M2C_UNK gWonderViewerMenuText;
+extern s32 gWonderViewerRenderBuffer;
 extern s32 D_801291E4;
 extern void *D_801291F4;
 extern u8 D_8038AD00;
@@ -65,25 +65,25 @@ void updateLoadingScene(void) {
     modelTransform = D_801291F4;
     if (D_800D3D88 != 0) {
         waitForAssetTransfers();
-        freeModelResources(&D_801290D0);
-        func_8009098C(&D_801290D0);
+        freeModelResources(&gWonderViewerMenuText);
+        func_8009098C(&gWonderViewerMenuText);
         audioDebugPrint(&D_800E0364, M2C_FIELD(D_8011FCF0, s32 *, 0x18EC));
-        func_80084E20(M2C_FIELD(D_8011FCF0, s32 *, 0x18EC), &gWonderBackdropState, 1);
+        loadWonderSceneAssets(M2C_FIELD(D_8011FCF0, s32 *, 0x18EC), &gWonderBackdropState, 1);
         waitForAssetTransfers();
-        func_8008F360(&D_801290D0, &D_800D4E1C, &D_800D4DD4);
-        loadWonderImagePaletteMap(&D_80128EB0, 7);
-        loadWonderImagePaletteMap(&D_80128F28, 8);
-        loadWonderImagePaletteMap(&D_80128FA0, 9);
+        func_8008F360(&gWonderViewerMenuText, &D_800D4E1C, &D_800D4DD4);
+        loadScrollerImagePaletteMap(&D_80128EB0, 7);
+        loadScrollerImagePaletteMap(&D_80128F28, 8);
+        loadScrollerImagePaletteMap(&D_80128FA0, 9);
         waitForAssetTransfers();
         func_80087784(&gWonderBackdropState);
         D_800D3D88 = 0;
     }
     if (D_801291E4 == 0) {
-        updatePlayerSceneRendering(&D_801290D0);
+        updatePlayerSceneRendering(&gWonderViewerMenuText);
     }
     if (D_801291E4 == 1) {
-        func_8007E328((void *)D_801291DC);
-        func_8009F338(&D_801290D0);
+        func_8007E328((void *)gWonderViewerRenderBuffer);
+        func_8009F338(&gWonderViewerMenuText);
         D_801291E4 = 2;
     }
     reloadMenuModel(*(&D_8012902C + D_800D3CF4));
@@ -106,5 +106,5 @@ void updateLoadingScene(void) {
         func_80057460(&gDisplayListHead, M2C_FIELD(modelTransform, s32 *, 0), M2C_FIELD(modelTransform, s32 *, 4), M2C_FIELD(modelTransform, s32 *, 8), M2C_FIELD(modelTransform, s32 *, 0xC), M2C_FIELD(modelTransform, s32 *, 0x10), M2C_FIELD(modelTransform, s32 *, 0x14), M2C_FIELD(modelTransform, s32 *, 0x18), M2C_FIELD(modelTransform, s32 *, 0x1C));
     }
     finishDisplayListBatch(&gDisplayListHead);
-    func_80099674(&D_801290D0);
+    func_80099674(&gWonderViewerMenuText);
 }

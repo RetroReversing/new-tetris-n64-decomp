@@ -12,12 +12,12 @@ typedef struct {
 
 extern s32 bcmp(void *, void *, s32);
 extern void bzero(void *, s32);
-extern void func_80045E50(void);
+extern void updateSaveRecordRanks(void);
 extern u32 func_8007BCC4(void *, u32);
 extern void initializePlayerNameEntries(void *);
-extern void *allocateAssetBuffer(s32);
+extern void *allocateScrollerAssetBuffer(s32);
 extern void func_800875EC(u16, void *);
-extern void func_80087618(u16);
+extern void rebuildAudioVolumeTable(u16);
 extern void func_800AC1A8(void *, u32, u32);
 extern void func_800AC22C(void *, u32, u32);
 extern u64 osGetTime(void);
@@ -39,7 +39,7 @@ void initializeOrRestoreSaveRecord(u8 mode) {
     SaveRecord *save;
 
     if (mode == 0) {
-        D_8011FCF0 = allocateAssetBuffer(0x1900);
+        D_8011FCF0 = allocateScrollerAssetBuffer(0x1900);
         save = D_8011FCF0;
         func_800AC1A8(save, 0x08000000, 0x1900);
     }
@@ -60,7 +60,7 @@ void initializeOrRestoreSaveRecord(u8 mode) {
         func_800AC22C(save, 0x08000000, 0x1900);
         func_800AC22C(save, 0x08001900, 0x1900);
         func_800AC22C(save, 0x08003200, 0x1900);
-        func_80087618(save->unk18E8);
+        rebuildAudioVolumeTable(save->unk18E8);
         func_800875EC(save->unk18E4, &gWonderBackdropState);
         D_800D4914 = save->unk18E4 / 2340;
         D_800D4CD8 = save->unk18E8 / 2340;
@@ -85,7 +85,7 @@ void initializeOrRestoreSaveRecord(u8 mode) {
                     func_800AC22C(save, 0x08000000, 0x1900);
                     func_800AC22C(save, 0x08001900, 0x1900);
                     func_800AC22C(save, 0x08003200, 0x1900);
-                    func_80087618(save->unk18E8);
+                    rebuildAudioVolumeTable(save->unk18E8);
                     func_800875EC(save->unk18E4, &gWonderBackdropState);
                     D_800D4914 = save->unk18E4 / 2340;
                     D_800D4CD8 = save->unk18E8 / 2340;
@@ -93,9 +93,9 @@ void initializeOrRestoreSaveRecord(u8 mode) {
             }
         }
         func_800875EC(save->unk18E4, &gWonderBackdropState);
-        func_80087618(save->unk18E8);
+        rebuildAudioVolumeTable(save->unk18E8);
         D_800D4DD0 = save->unk18F0;
-        func_80045E50();
+        updateSaveRecordRanks();
         D_800D4914 = save->unk18E4 / 2340;
         D_800D4CD8 = save->unk18E8 / 2340;
     }

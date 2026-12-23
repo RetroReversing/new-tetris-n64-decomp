@@ -1,8 +1,8 @@
 extern void waitForAssetTransfers(void);
 extern s32 getWonderImageLoadSize(s32, s32);
-extern void *allocateAssetBuffer(s32);
+extern void *allocateScrollerAssetBuffer(s32);
 extern void loadWonderImage(void *, u16 *, s32);
-extern s32 D_273A00;
+extern s32 gWonderImageAsset;
 
 struct __table_4_s16 { char pad[0x4]; s16 a[1]; };
 typedef struct Rec_func_80077610_arg0 {
@@ -20,8 +20,8 @@ void loadWonderImageRowMap(Rec_func_80077610_arg0 *image, s32 loadMode) {
 
     if (loadMode != 0) {
         waitForAssetTransfers();
-        image->m0 = allocateAssetBuffer(getWonderImageLoadSize((s32)&D_273A00, loadMode));
-        loadWonderImage(&D_273A00, image->m0, loadMode);
+        image->m0 = allocateScrollerAssetBuffer(getWonderImageLoadSize((s32)&gWonderImageAsset, loadMode));
+        loadWonderImage(&gWonderImageAsset, image->m0, loadMode);
         image->m74 = *(u16 *)image->m0;
         image->m76 = (s16)(*(u16 *)((u8 *)image->m0 + 2) / 51);
         row = 0;

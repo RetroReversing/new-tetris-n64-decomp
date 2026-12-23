@@ -20,14 +20,14 @@ void audioDebugPrint(s32, s32, s32, s32); /* matched callee */
 M2C_UNK func_8007E328(s32);                         /* extern */
 s32 func_8007E4A4();                                /* extern */
 M2C_UNK func_80088C14(M2C_UNK *);                   /* extern */
-M2C_UNK func_80089D5C(M2C_UNK *);                   /* extern */
+M2C_UNK resetAudioPlayerVoices(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_801235B0;
 extern void *D_80128AD4;
 static M2C_UNK D_800DF38C;                          /* unable to generate initializer: unknown type; const */
 
 void func_80084F80(void) {
     if ((D_80128AD4 != NULL) && (M2C_FIELD(D_80128AD4, s32 *, 8) != 0)) {
-        func_80089D5C(&D_801235B0);
+        resetAudioPlayerVoices(&D_801235B0);
         func_80088C14(&D_801235B0);
         audioDebugPrint((s32) &D_800DF38C, (s32) "UNLoadSFX Rel SFX", M2C_FIELD(D_80128AD4, s32 *, 8), func_8007E4A4());
         func_8007E328(M2C_FIELD(D_80128AD4, s32 *, 8));

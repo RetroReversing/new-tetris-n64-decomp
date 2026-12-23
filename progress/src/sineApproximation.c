@@ -5,26 +5,27 @@ extern f64 D_800E1568;
 extern f32 D_800E1570;
 extern f32 D_800E1790[];
 
-f32 sineApproximation(f32 arg0) {
-    f64 xd, x2, p, y, r;
-    f32 af;
-    s32 ix, e, n;
+/** Approximates sine with a polynomial after reducing the input angle, with defined results for NaN and very large inputs. */
+f32 sineApproximation(f32 angle) {
+    f64 reducedAngle, angleSquared, polynomial, reduction, sineValue;
+    f32 absoluteAngle;
+    s32 angleBits, exponentBits, quadrant;
 
-    ix = *(s32 *)&arg0; e = (ix >> 22) & 0x1FF;
-    if (e < 0x136) {
-        if (arg0 > 0.0f) { af = arg0; } else { af = -arg0; }
-        xd = (f64) af;
-        y = xd * D_800E1558 + 0.5;
-        if (y >= 0.0) { n = (s32)(y + 0.5); } else { n = (s32)(y - 0.5); }
-        y = (f64) n - 0.5;
-        xd -= y * D_800E1560;
-        xd -= y * D_800E1568;
-        x2 = xd * xd;
-        p = ((D_800E1530[4]*x2 + D_800E1530[3])*x2 + D_800E1530[2])*x2 + D_800E1530[1];
-        r = xd*x2*p + xd;
-        if (!(n & 1)) { return (f32) r; }
-        return -(f32) r;
+    angleBits = *(s32 *)&angle; exponentBits = (angleBits >> 22) & 0x1FF;
+    if (exponentBits < 0x136) {
+        if (angle > 0.0f) { absoluteAngle = angle; } else { absoluteAngle = -angle; }
+        reducedAngle = (f64) absoluteAngle;
+        reduction = reducedAngle * D_800E1558 + 0.5;
+        if (reduction >= 0.0) { quadrant = (s32)(reduction + 0.5); } else { quadrant = (s32)(reduction - 0.5); }
+        reduction = (f64) quadrant - 0.5;
+        reducedAngle -= reduction * D_800E1560;
+        reducedAngle -= reduction * D_800E1568;
+        angleSquared = reducedAngle * reducedAngle;
+        polynomial = ((D_800E1530[4]*angleSquared + D_800E1530[3])*angleSquared + D_800E1530[2])*angleSquared + D_800E1530[1];
+        sineValue = reducedAngle*angleSquared*polynomial + reducedAngle;
+        if (!(quadrant & 1)) { return (f32) sineValue; }
+        return -(f32) sineValue;
     }
-    if (arg0 != arg0) { return D_800E1790[0]; }
+    if (angle != angle) { return D_800E1790[0]; }
     return D_800E1570;
 }

@@ -1,7 +1,7 @@
 typedef struct { f32 x, y, z; } Vec3f;
 typedef struct { u8 pad[0x4C]; f32 m[4][4]; } Frame;
 void func_800AFF34(void *, void *, void *);
-f32 func_800B8340(f32);
+f32 audioLevelToLinear(f32);
 void guNormalize(f32 *, f32 *, f32 *);
 extern Vec3f gPreviousLookAtRightVector;
 
@@ -22,7 +22,7 @@ void buildLookAtMatrix(Frame *matrix, f32 eyeX, f32 eyeY, f32 eyeZ, f32 targetX,
     right.x = upY * forward.z - upZ * forward.y;
     right.y = upZ * forward.x - upX * forward.z;
     right.z = upX * forward.y - upY * forward.x;
-    length = func_800B8340(right.x * right.x + right.y * right.y + right.z * right.z);
+    length = audioLevelToLinear(right.x * right.x + right.y * right.y + right.z * right.z);
     if (length < 0.000001) {
         right = gPreviousLookAtRightVector;
     } else {

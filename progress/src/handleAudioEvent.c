@@ -17,56 +17,60 @@ struct S8008CB88Arg0
   u8 unk_44[4];
   s32 unk_48;
 };
-s32 handleAudioEvent(S8008CB88Arg0 *arg0, s32 arg1, void *arg2)
+/**
+ * Handles an audio event by updating local event state or forwarding it to the attached audio object.
+ * Returns zero after processing the event.
+ */
+s32 handleAudioEvent(S8008CB88Arg0 *eventState, s32 eventType, void *eventData)
 {
-  void **sp2C;
-  S8008CB88Arg0 *sp28;
-  sp2C = (void **) arg0;
-  sp28 = arg0;
-  if (!sp2C || !sp28)
+  void **eventStatePtr;
+  S8008CB88Arg0 *state;
+  eventStatePtr = (void **) eventState;
+  state = eventState;
+  if (!eventStatePtr || !state)
   {
     return 0;
   }
-  switch (arg1)
+  switch (eventType)
   {
     case 3:
-      if (sp28->unk_40 != NULL)
+      if (state->unk_40 != NULL)
     {
-      *((void **) sp28->unk_40) = arg2;
+      *((void **) state->unk_40) = eventData;
     }
     else
     {
-      sp28->unk_3C = arg2;
+      state->unk_3C = eventData;
     }
-      sp28->unk_40 = arg2;
+      state->unk_40 = eventData;
       break;
 
     case 4:
-      sp28->unk_38 = 1;
-      sp28->unk_48 = 0;
-      sp28->unk_1A = 1;
-      if (*sp2C != NULL)
+      state->unk_38 = 1;
+      state->unk_48 = 0;
+      state->unk_1A = 1;
+      if (*eventStatePtr != NULL)
     {
-      ((S8008CB88Inner *) *sp2C)->unk_08((S8008CB88Inner *) *sp2C, 4, arg2);
+      ((S8008CB88Inner *) *eventStatePtr)->unk_08((S8008CB88Inner *) *eventStatePtr, 4, eventData);
     }
       break;
 
     case 9:
-      sp28->unk_48 = 1;
-      if (*sp2C != NULL)
+      state->unk_48 = 1;
+      if (*eventStatePtr != NULL)
     {
-      ((S8008CB88Inner *) *sp2C)->unk_08((S8008CB88Inner *) *sp2C, 9, arg2);
+      ((S8008CB88Inner *) *eventStatePtr)->unk_08((S8008CB88Inner *) *eventStatePtr, 9, eventData);
     }
       break;
 
     case 1:
-      *sp2C = arg2;
+      *eventStatePtr = eventData;
       break;
 
     default:
-      if (*sp2C != NULL)
+      if (*eventStatePtr != NULL)
     {
-      ((S8008CB88Inner *) *sp2C)->unk_08((S8008CB88Inner *) *sp2C, arg1, arg2);
+      ((S8008CB88Inner *) *eventStatePtr)->unk_08((S8008CB88Inner *) *eventStatePtr, eventType, eventData);
     }
       break;
 

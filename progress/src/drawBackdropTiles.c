@@ -7,7 +7,7 @@ typedef struct {
     BgMtx view[2], proj[2];
     s16 vp[8];
 } Backdrop;
-void func_800AE70C(Backdrop *);
+void buildBackdropViewMatrix(Backdrop *);
 void func_800BB464(BgMtx *, f32, f32, f32, f32, f32, f32, f32);
 
 /** Configure the backdrop graphics state and emit textured tile commands for its grid. Returns the end of the appended display list. */
@@ -35,7 +35,7 @@ void *drawBackdropTiles(Backdrop *backdrop, Gfx *displayList, void *image, u8 re
     }
     { Gfx *_g = displayList++; _g->w0 = 0xFA000000; _g->w1 = ((u32) (((u32) (red) & ((1 << 8) - 1)) << 24)) | ((u32) (((u32) (green) & ((1 << 8) - 1)) << 16)) | ((u32) (((u32) (blue) & ((1 << 8) - 1)) << 8)) | ((u32) (((u32) (alpha) & ((1 << 8) - 1)) << 0)); }
     func_800BB464(&backdrop->proj[backdrop->cur], 0, backdrop->width, backdrop->height, 0.0f, 1.0f, -1.0f, 2.0f);
-    func_800AE70C(backdrop);
+    buildBackdropViewMatrix(backdrop);
     { Gfx *_g = displayList++; _g->w0 = 0xDA380007; _g->w1 = (u32) &backdrop->proj[backdrop->cur]; }
     { Gfx *_g = displayList++; _g->w0 = 0xDA380003; _g->w1 = (u32) &backdrop->view[backdrop->cur]; }
     tileVertices = backdrop->vtx;

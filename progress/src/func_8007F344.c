@@ -30,14 +30,14 @@ M2C_UNK clearWonderImageBuffers(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK loadWonderImage(M2C_UNK *, s32, M2C_UNK);     /* extern */
 s32 getWonderImageLoadSize(M2C_UNK *, M2C_UNK);              /* extern */
 M2C_UNK updateHallOfFameTextState(void **);                     /* extern */
-s32 allocateAssetBuffer(s32);                             /* extern */
+s32 allocateScrollerAssetBuffer(s32);                             /* extern */
 M2C_UNK func_8007E328(s32);                         /* extern */
 s32 updateFadeEffect();                                /* extern */
 s32 updateFadeOutEffect();                                /* extern */
 M2C_UNK loadSfxBank(M2C_UNK *);                   /* extern */
 M2C_UNK func_80088C14(M2C_UNK *);                   /* extern */
 M2C_UNK initializeVersusMenu(M2C_UNK);                     /* extern */
-extern M2C_UNK D_273A00;
+extern M2C_UNK gWonderImageAsset;
 extern s8 D_800CFD48;
 extern s8 wonderSceneReady;
 extern void *D_800D31A0;
@@ -165,10 +165,10 @@ void func_8007F344(void) {
 block_41:
     if ((D_800D31D8 == 2) && (D_800D31E0 != 0)) {
         waitForAssetTransfers();
-        D_80120200 = allocateAssetBuffer(getWonderImageLoadSize(&D_273A00, 0));
-        loadWonderImage(&D_273A00, D_80120200, 0);
-        D_80120204 = allocateAssetBuffer(getWonderImageLoadSize(&D_273A00, 1));
-        loadWonderImage(&D_273A00, D_80120204, 1);
+        D_80120200 = allocateScrollerAssetBuffer(getWonderImageLoadSize(&gWonderImageAsset, 0));
+        loadWonderImage(&gWonderImageAsset, D_80120200, 0);
+        D_80120204 = allocateScrollerAssetBuffer(getWonderImageLoadSize(&gWonderImageAsset, 1));
+        loadWonderImage(&gWonderImageAsset, D_80120204, 1);
         D_800D31E0 = 1;
         D_800D31D8 = 3;
         func_8007F288(20.0f);

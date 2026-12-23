@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 void func_800535B8(u8 *);
 void initializeMenuTextEntry(void *, void *, s32, s32, s32);
 void initializePauseMenuSelection(void *);
-void loadWonderImagePaletteMap(s32, s32);
-void *allocateAssetBuffer(s32);
+void loadScrollerImagePaletteMap(s32, s32);
+void *allocateScrollerAssetBuffer(s32);
 void loadSfxBank(void *);
 extern char wonderPauseMenuSoundBank[];
 extern char wonderPauseMenuTextBuffer[];
@@ -46,9 +46,9 @@ typedef struct S_func_80071BF0_arg0 {
  */
 void initializeWonderPauseMenu(S_func_80071BF0_arg0 *menuState) {
     loadSfxBank(&wonderPauseMenuSoundBank);
-    loadWonderImagePaletteMap((u8 *)menuState + 4, 7);
+    loadScrollerImagePaletteMap((u8 *)menuState + 4, 7);
     menuState->unk_7C = 3;
-    menuState->unk_80 = (u8 *)allocateAssetBuffer(menuState->unk_7C * 0x34);
+    menuState->unk_80 = (u8 *)allocateScrollerAssetBuffer(menuState->unk_7C * 0x34);
     initializeMenuTextEntry(menuState->unk_80, (u8 *)menuState + 4, "CONTINUE", 0xC8, 0x82);
     initializeMenuTextEntry(menuState->unk_80 + 0x34, (u8 *)menuState + 4, "PROGRESS", 0xC8, 0x96);
     initializeMenuTextEntry(menuState->unk_80 + 0x68, (u8 *)menuState + 4, "EXIT", 0xC8, 0xAA);

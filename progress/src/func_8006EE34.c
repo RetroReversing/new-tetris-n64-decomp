@@ -1,4 +1,4 @@
-void *allocateAssetBuffer(s32);
+void *allocateScrollerAssetBuffer(s32);
 extern u8 *D_8011FBF0;
 
 void func_8006EE34(s32 arg0, s32 arg1) {
@@ -11,7 +11,7 @@ void func_8006EE34(s32 arg0, s32 arg1) {
     temp_s0[6] = 0xFF;
     temp_s0[5] = 0;
     *((s8 *)(temp_s0 + 4)) = (s8)arg0;
-    *((void **)(temp_s0 + 0)) = allocateAssetBuffer(arg0 * 0x160);
+    *((void **)(temp_s0 + 0)) = allocateScrollerAssetBuffer(arg0 * 0x160);
     var_s2 = *((u8 **)(temp_s0 + 0));
     var_s1 = arg0;
     if (var_s1 > 0) {

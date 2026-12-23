@@ -68,7 +68,7 @@ extern char D_800DF7D0[];
 extern char D_800DF7E4[];
 extern char D_800DF814[];
 extern char D_800DF828[];
-void *allocateAssetBuffer();
+void *allocateScrollerAssetBuffer();
 void func_8007E328();
 s32 func_8007E4A4();
 void func_80087478();
@@ -101,7 +101,7 @@ void func_800864B4(SampleLoader *arg0) {
         seg = 0x80000400;
         i = arg0->current;
         if (arg0->samples[i].flags & 1) {
-            buf = allocateAssetBuffer(arg0->samples[i].len * 2 + 0x20);
+            buf = allocateScrollerAssetBuffer(arg0->samples[i].len * 2 + 0x20);
             audioDebugPrint(D_800DF700, D_800DF73C, arg0->samples[i].len * 2 + 0x20, arg0->samples[i].len * 2 + 0x20, buf, func_8007E4A4());
             func_80087478(buf, arg0->samples[i].id);
             arg0->bank->tables[i].base = arg0->heap;
@@ -163,7 +163,7 @@ void func_800864B4(SampleLoader *arg0) {
             audioDebugPrint(D_800DF750, D_800DF780, buf, func_8007E4A4());
             func_8007E328(buf);
         } else {
-            buf8 = allocateAssetBuffer(arg0->samples[i].len + 0x20);
+            buf8 = allocateScrollerAssetBuffer(arg0->samples[i].len + 0x20);
             audioDebugPrint(D_800DF794, D_800DF7D0, arg0->samples[i].len + 0x20, arg0->samples[i].len + 0x20, buf8, func_8007E4A4());
             func_80087478(buf8, arg0->samples[i].id);
             arg0->bank->tables[i].base = arg0->heap;

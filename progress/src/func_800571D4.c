@@ -1,8 +1,8 @@
 void waitForAssetTransfers(void);
 void loadWonderImage(s32, s32, s32);
 s32 getWonderImageLoadSize(s32, s32);
-s32 allocateAssetBuffer(s32);
-extern u8 D_273A00[];
+s32 allocateScrollerAssetBuffer(s32);
+extern u8 gWonderImageAsset[];
 
 void func_800571D4(void *arg0, s32 arg1, s32 arg2) {
     register s32 temp_s0;
@@ -11,12 +11,12 @@ void func_800571D4(void *arg0, s32 arg1, s32 arg2) {
     register u8 temp_s3;
 
     waitForAssetTransfers();
-    temp_s0 = getWonderImageLoadSize(D_273A00, arg1);
-    temp_s1 = getWonderImageLoadSize(D_273A00, arg2);
-    *(s32 *)((u8 *)arg0 + 0) = allocateAssetBuffer(temp_s0);
-    loadWonderImage(D_273A00, *(s32 *)((u8 *)arg0 + 0), arg1);
-    *(s32 *)((u8 *)arg0 + 4) = allocateAssetBuffer(temp_s1);
-    loadWonderImage(D_273A00, *(s32 *)((u8 *)arg0 + 4), arg2);
+    temp_s0 = getWonderImageLoadSize(gWonderImageAsset, arg1);
+    temp_s1 = getWonderImageLoadSize(gWonderImageAsset, arg2);
+    *(s32 *)((u8 *)arg0 + 0) = allocateScrollerAssetBuffer(temp_s0);
+    loadWonderImage(gWonderImageAsset, *(s32 *)((u8 *)arg0 + 0), arg1);
+    *(s32 *)((u8 *)arg0 + 4) = allocateScrollerAssetBuffer(temp_s1);
+    loadWonderImage(gWonderImageAsset, *(s32 *)((u8 *)arg0 + 4), arg2);
     *(s16 *)((u8 *)arg0 + 8) = 0;
     *(s16 *)((u8 *)arg0 + 0xA) = 0;
     *(s16 *)((u8 *)arg0 + 0xC) = 0x400;

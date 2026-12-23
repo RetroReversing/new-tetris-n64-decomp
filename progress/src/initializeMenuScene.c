@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 void func_80060AD4(s32);
 void func_80060B04(void *, s32, u8, u8);
 s32 getWonderImageLoadSize(s32, s32);
-void * allocateAssetBuffer(s32);
-void func_8008F280(void *, s32, s32, s32, s32);
+void * allocateScrollerAssetBuffer(s32);
+void initializeWonderViewerFramebuffer(void *, s32, s32, s32, s32);
 M2C_UNK loadWonderImage(M2C_UNK *, void *, M2C_UNK);
-M2C_UNK loadWonderImagePaletteMap(M2C_UNK *, M2C_UNK);
+M2C_UNK loadScrollerImagePaletteMap(M2C_UNK *, M2C_UNK);
 M2C_UNK loadSfxBank(M2C_UNK *);
 M2C_UNK func_8008F360(M2C_UNK *, s32, s32);
-M2C_UNK configureMenuTextEntries(M2C_UNK *);
-M2C_UNK func_800A8FC8(void *, M2C_UNK, M2C_UNK);
-extern M2C_UNK D_273A00;
+M2C_UNK initializeWonderViewerMenuText(M2C_UNK *);
+M2C_UNK clearWonderViewerBuffer(void *, M2C_UNK, M2C_UNK);
+extern M2C_UNK gWonderImageAsset;
 extern s16 D_800CFED4;
 extern M2C_UNK wonderPauseMenuSoundBank;
 extern s8 D_800D3CF0;
@@ -41,8 +41,8 @@ extern M2C_UNK D_80128EB0;
 extern M2C_UNK D_80128F28;
 extern M2C_UNK D_80128FA0;
 extern void *D_8012901C;
-extern M2C_UNK D_801290D0;
-extern void *D_801291DC;
+extern M2C_UNK gWonderViewerMenuText;
+extern void *gWonderViewerRenderBuffer;
 
 /**
  * Initializes the four menu player states, loads the menu logo and text, and sets default player
@@ -61,16 +61,16 @@ void initializeMenuScene(s32 menuMode, s32 selectedPlayerCount) {
     }
     D_800CFED4 = 4;
     D_800D3CF0 = 0;
-    func_8008F360(&D_801290D0, menuMode, selectedPlayerCount);
-    D_801291DC = allocateAssetBuffer(0x3A988);
-    func_800A8FC8(D_801291DC, 0x1D4C4, 0);
-    func_8008F280(&D_801290D0, -1, 0x190, 0x12C, (s32)D_801291DC);
-    D_8012901C = allocateAssetBuffer(getWonderImageLoadSize((s32)&D_273A00, 0x99));
-    loadWonderImage(&D_273A00, D_8012901C, 0x99);
-    loadWonderImagePaletteMap(&D_80128EB0, 7);
-    loadWonderImagePaletteMap(&D_80128F28, 8);
-    loadWonderImagePaletteMap(&D_80128FA0, 9);
-    configureMenuTextEntries(&D_801290D0);
+    func_8008F360(&gWonderViewerMenuText, menuMode, selectedPlayerCount);
+    gWonderViewerRenderBuffer = allocateScrollerAssetBuffer(0x3A988);
+    clearWonderViewerBuffer(gWonderViewerRenderBuffer, 0x1D4C4, 0);
+    initializeWonderViewerFramebuffer(&gWonderViewerMenuText, -1, 0x190, 0x12C, (s32)gWonderViewerRenderBuffer);
+    D_8012901C = allocateScrollerAssetBuffer(getWonderImageLoadSize((s32)&gWonderImageAsset, 0x99));
+    loadWonderImage(&gWonderImageAsset, D_8012901C, 0x99);
+    loadScrollerImagePaletteMap(&D_80128EB0, 7);
+    loadScrollerImagePaletteMap(&D_80128F28, 8);
+    loadScrollerImagePaletteMap(&D_80128FA0, 9);
+    initializeWonderViewerMenuText(&gWonderViewerMenuText);
     D_800D3CF8 = 0;
     loadSfxBank(&wonderPauseMenuSoundBank);
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {

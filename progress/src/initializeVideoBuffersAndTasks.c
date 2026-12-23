@@ -1,5 +1,5 @@
 s32 func_80076EA0(s32);
-s32 allocateAssetBuffer(s32);
+s32 allocateScrollerAssetBuffer(s32);
 s32 osViSetSpecialFeatures(s32);
 s32 osViSwapBuffer(s16 *);
 extern u8 D_800C33E0[];
@@ -27,8 +27,8 @@ void initializeVideoBuffersAndTasks(void)
 {
   s32 pixelCount;
   s16 *framebuffer;
-  *((s32 *) (((char *) (&D_800E20B8)) + 0)) = allocateAssetBuffer(0x20000);
-  *((s32 *) (((char *) (&D_800E20B8)) + 4)) = allocateAssetBuffer(0x20000);
+  *((s32 *) (((char *) (&D_800E20B8)) + 0)) = allocateScrollerAssetBuffer(0x20000);
+  *((s32 *) (((char *) (&D_800E20B8)) + 4)) = allocateScrollerAssetBuffer(0x20000);
   D_800CFD40 = 0;
   D_800E20C4 = 0x20000;
   D_800CFD44 = 0;

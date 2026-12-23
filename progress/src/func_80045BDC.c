@@ -1,6 +1,6 @@
 void waitForAssetTransfers(void);
-void loadWonderImagePaletteMap(void *, s32);
-void *allocateAssetBuffer(s32);
+void loadScrollerImagePaletteMap(void *, s32);
+void *allocateScrollerAssetBuffer(s32);
 void func_80083560(u8 *, void *);
 extern void *gHallOfFameMenuState;
 extern u8 D_800E1F6E;
@@ -9,15 +9,15 @@ void func_80045BDC(s8 arg0)
 {
   register u8 *temp_s0;
   waitForAssetTransfers();
-  gHallOfFameMenuState = allocateAssetBuffer(0xFC);
+  gHallOfFameMenuState = allocateScrollerAssetBuffer(0xFC);
   temp_s0 = gHallOfFameMenuState;
   if (temp_s0 == NULL)
   {
     func_80083560("Not enough memory", "for WonderAnim");
   }
   *(s32 *)(temp_s0 + 8) = 0;
-  loadWonderImagePaletteMap(temp_s0 + 0xC, 8);
-  loadWonderImagePaletteMap(temp_s0 + 0x84, 9);
+  loadScrollerImagePaletteMap(temp_s0 + 0xC, 8);
+  loadScrollerImagePaletteMap(temp_s0 + 0x84, 9);
   if (arg0 == -1)
   {
     *(s8 *)(temp_s0 + 0) = 0xE;

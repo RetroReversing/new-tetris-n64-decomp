@@ -1,0 +1,25 @@
+extern char D_800DF324[];
+extern char D_800DF370[];
+static s32 D_800DF2F4;
+static s32 D_800DF340;
+/**
+ * Waits for audio transfers to finish, then releases any active stream and sample handles tracked by
+ * the audio manager.
+ */
+void releaseAudioHandles(void *audioManager) {
+  s32 sampleIndex;
+  func_8008780C(audioManager);
+  waitForAssetTransfers();
+  if (*(s32 *)((char *)audioManager + 0x444) != 0) {
+    audioDebugPrint(&D_800DF2F4, D_800DF324, *(s32 *)((char *)audioManager + 0x444), func_8007E4A4());
+    func_8007E328(*(s32 *)((char *)audioManager + 0x444));
+    *(s32 *)((char *)audioManager + 0x444) = 0;
+  }
+  for (sampleIndex = 0; sampleIndex < (s32)*(u8 *)((char *)audioManager + 0x41D); sampleIndex++) {
+    if (*(s32 *)((char *)(*(s32 **)((char *)audioManager + 0x438)) + sampleIndex * 0x14) != 0) {
+      audioDebugPrint(&D_800DF340, D_800DF370, *(s32 *)((char *)(*(s32 **)((char *)audioManager + 0x438)) + sampleIndex * 0x14), func_8007E4A4());
+      func_8007E328(*(s32 *)((char *)(*(s32 **)((char *)audioManager + 0x438)) + sampleIndex * 0x14));
+      *(s32 *)((char *)(*(s32 **)((char *)audioManager + 0x438)) + sampleIndex * 0x14) = 0;
+    }
+  }
+}

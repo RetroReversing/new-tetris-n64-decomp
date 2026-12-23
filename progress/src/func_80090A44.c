@@ -22,7 +22,7 @@ s32 freeModelResources(s32 *);                   /* extern */
 s32 func_8009098C(s32 *);                   /* extern */
 extern s32 D_800D3CF8;
 extern s32 D_8012901C;
-extern s32 D_801290D0;
+extern s32 gWonderViewerMenuText;
 
 void func_80090A44(void) {
     s32 sp1C;
@@ -37,7 +37,7 @@ void func_80090A44(void) {
         func_8007E328(D_8012901C);
         D_8012901C = 0;
     }
-    freeModelResources(&D_801290D0);
-    func_8009098C(&D_801290D0);
+    freeModelResources(&gWonderViewerMenuText);
+    func_8009098C(&gWonderViewerMenuText);
     D_800D3CF8 = 0;
 }

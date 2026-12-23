@@ -4,7 +4,7 @@ void func_8006ADEC(u8 *, s32);
 void func_8006D1B0(s32, s32);
 void func_8006EC4C(void);
 void func_8006EFEC(void);
-s32 func_80053C70(void *, s32);
+s32 updateWonderSceneObject(void *, s32);
 void updateGameplayPlayerInput(void);
 s32 func_8006CF08(char *, char *);
 extern u8 wonderSceneReady;
@@ -23,7 +23,7 @@ u8 updateGameplayFrame(u8 *gameState) {
     if (gameState[2] != 0 && wonderSceneReady != 0xC) {
         updateGameplayPlayerInput();
     }
-    func_80053C70(gameState + 8, gFrameDelta);
+    updateWonderSceneObject(gameState + 8, gFrameDelta);
     func_8006CF08("Tetris_Update", "FrameAct_ScheduleEvents");
     if (((u8 *)D_8011F220)[1] == 1) {
         gameState[0] = 0;

@@ -3,7 +3,7 @@
 extern s32 func_8007A5D4(void *);
 extern void func_8007A648(void *, s32);
 extern void func_8007C5CC(void *);
-extern void *allocateAssetBuffer(s32);
+extern void *allocateScrollerAssetBuffer(s32);
 extern void func_8007E328(void *);
 extern s32 func_800A35EC(s32, s32);
 extern void copyNameEntryData(u8, void *);
@@ -30,7 +30,7 @@ void updateNameEntry(void *entry, u8 playerIndex) {
 
     if ((D_800D2D98 == entry) || (D_800D2D80 == entry)) {
         nameChoice = 0;
-        nameBuffer = allocateAssetBuffer(0x18);
+        nameBuffer = allocateScrollerAssetBuffer(0x18);
         D_8011FD00 = 0xA;
         nameChoice = func_800A35EC(0, 0xFF) % ((D_8011EEF8 < 7) ? 7 : 9);
         while ((1 << nameChoice) & D_800D2E1C) {

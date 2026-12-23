@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *allocateAssetBuffer(M2C_UNK);                       /* extern */
+void *allocateScrollerAssetBuffer(M2C_UNK);                       /* extern */
 M2C_UNK func_8007E328(void *);                      /* extern */
 M2C_UNK func_800A9D50();                            /* extern */
 M2C_UNK func_800A9D60();                            /* extern */
@@ -26,7 +26,7 @@ M2C_UNK guMtxIdentF(void *);                        /* extern */
 void *func_800A6990(s32 arg0) {
     u8 *temp_v0;
 
-    temp_v0 = allocateAssetBuffer(0x1E8);
+    temp_v0 = allocateScrollerAssetBuffer(0x1E8);
     if (temp_v0 == NULL) {
         return NULL;
     }

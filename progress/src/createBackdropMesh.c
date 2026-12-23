@@ -31,7 +31,7 @@ typedef struct {
     f32 angle;
 } Backdrop;
 
-void *allocateAssetBuffer(s32 size);
+void *allocateScrollerAssetBuffer(s32 size);
 void guMtxIdent(BgMtx *m);
 
 /**
@@ -52,7 +52,7 @@ void *createBackdropMesh(s32 pixelWidth, s32 pixelHeight) {
     cols += (pixelWidth % 64 > 0) ? 1 : 0;
     rows = pixelHeight / 30;
     rows += (pixelHeight % 30 > 0) ? 1 : 0;
-    bg = allocateAssetBuffer(cols * 64 * rows + 0x148);
+    bg = allocateScrollerAssetBuffer(cols * 64 * rows + 0x148);
     v = (BgVtx *) (bg + 1);
     bg->rows = rows;
     bg->unk10 = 0;

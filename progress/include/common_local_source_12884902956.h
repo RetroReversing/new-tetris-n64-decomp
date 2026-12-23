@@ -17,7 +17,7 @@ typedef volatile u32 vu32;
 typedef volatile s32 vs32;
 typedef int s32_bool;
 
-void func_800B036C(s32, f32, f32, f32);
+void buildRotationMatrix(s32, f32, f32, f32);
 
 #define TRUE 1
 #define FALSE 0
