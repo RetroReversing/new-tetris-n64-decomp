@@ -16,21 +16,25 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void finishDisplayListBatch(void **arg0) {
-    void *spC;
-    void *sp8;
-    void *sp4;
+/**
+ * Appends three fixed graphics commands to the display list: pipeline sync, combine mode, and render
+ * mode. It advances the caller's display-list pointer after each command.
+ */
+void finishDisplayListBatch(void **displayList) {
+    void *pipeSyncCommand;
+    void *combineModeCommand;
+    void *renderModeCommand;
 
-    spC = *arg0;
-    *arg0 = (u8 *)*arg0 + 8;
-    M2C_FIELD(spC, s32 *, 0) = 0xE7000000;
-    M2C_FIELD(spC, s32 *, 4) = 0;
-    sp8 = *arg0;
-    *arg0 = (u8 *)*arg0 + 8;
-    M2C_FIELD(sp8, s32 *, 0) = 0xFCFFFFFF;
-    M2C_FIELD(sp8, s32 *, 4) = 0xFFFE793C;
-    sp4 = *arg0;
-    *arg0 = (u8 *)*arg0 + 8;
-    M2C_FIELD(sp4, s32 *, 0) = 0xE3000C00;
-    M2C_FIELD(sp4, s32 *, 4) = 0x80000;
+    pipeSyncCommand = *displayList;
+    *displayList = (u8 *)*displayList + 8;
+    M2C_FIELD(pipeSyncCommand, s32 *, 0) = 0xE7000000;
+    M2C_FIELD(pipeSyncCommand, s32 *, 4) = 0;
+    combineModeCommand = *displayList;
+    *displayList = (u8 *)*displayList + 8;
+    M2C_FIELD(combineModeCommand, s32 *, 0) = 0xFCFFFFFF;
+    M2C_FIELD(combineModeCommand, s32 *, 4) = 0xFFFE793C;
+    renderModeCommand = *displayList;
+    *displayList = (u8 *)*displayList + 8;
+    M2C_FIELD(renderModeCommand, s32 *, 0) = 0xE3000C00;
+    M2C_FIELD(renderModeCommand, s32 *, 4) = 0x80000;
 }

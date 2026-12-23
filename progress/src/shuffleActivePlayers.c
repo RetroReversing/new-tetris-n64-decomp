@@ -1,8 +1,8 @@
 u32 nextRandomValue();
 u32 func_8007232C();
 void func_8007240C(u8, u8);
-void func_80073BD0(u8 *);
-extern u8 activePlayerCount;
+void advanceToNextActiveLandfill(u8 *);
+extern u8 numberOfActivePlayers;
 
 /**
  * Randomly shuffles the active player order, applying one swap for two players or a random number of
@@ -21,15 +21,15 @@ void shuffleActivePlayers(u8 *playerIndices) {
         return;
     }
     if (remainingPlayers == 2) {
-        func_80073BD0(playerIndices);
+        advanceToNextActiveLandfill(playerIndices);
     } else {
         shuffleCount = func_8007232C() - 1;
         randomIndex = nextRandomValue() % shuffleCount;
         for (shuffleIndex = 0; shuffleIndex <= randomIndex; shuffleIndex++) {
-            func_80073BD0(playerIndices);
+            advanceToNextActiveLandfill(playerIndices);
         }
     }
-    for (playerIndex = 0; playerIndex < activePlayerCount; playerIndex++) {
+    for (playerIndex = 0; playerIndex < numberOfActivePlayers; playerIndex++) {
         func_8007240C(playerIndex, *playerIndices);
     }
     playerIndices[1] = 0;

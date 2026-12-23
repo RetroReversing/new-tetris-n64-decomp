@@ -1,5 +1,5 @@
 s32 hasOverlappingPieceBounds(u8 *, u8, u8);
-s32 hasClearPieceRun(u8, u8);
+s32 hasClearBoardRunAtRow(u8, u8);
 s32 validatePiecePlacement(s32, s32, u8 *, u8 *, u8 *);
 
 /**
@@ -19,7 +19,7 @@ s32 findValidAiPlacement(u8 *board, u8 *placementColumn, u8 *placementRow)
     for (column = 0; column < 7; column = column + 1) {
       if ((validatePiecePlacement(column, row, &sp2D, &sp2C, &sp2B) != 0) &&
           (sp2C < 4) &&
-          (hasClearPieceRun(column, row + 4) != 0) &&
+          (hasClearBoardRunAtRow(column, row + 4) != 0) &&
           (hasOverlappingPieceBounds(board, column, row) == 0)) {
         *placementColumn = column;
         *placementRow = row;

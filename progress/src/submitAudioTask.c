@@ -1,6 +1,6 @@
 s32 func_80085D04();
 s32 appendAudioSamples(s32, s32 *, s32, s16);
-s32 func_800B8820(s32, s32);
+s32 startAudioDmaTransfer(s32, s32);
 u32 func_800B88D0();
 s32 osSendMesg(s32, void *, s32);
 s32 osVirtualToPhysical(s32);
@@ -29,7 +29,7 @@ s32 submitAudioTask(u8 *audioState, void *previousTask)
   sp2C = osVirtualToPhysical(*((s32 *) (((char *) audioState) + 0)));
   if (previousTask != NULL)
   {
-    func_800B8820(*((s32 *) (((char *) previousTask) + 0)), (*((s16 *) (((char *) previousTask) + 4))) * 4);
+    startAudioDmaTransfer(*((s32 *) (((char *) previousTask) + 0)), (*((s16 *) (((char *) previousTask) + 4))) * 4);
   }
   sp20 = func_800B88D0() >> 2;
   *((s16 *) (((char *) audioState) + 4)) = (s16) (((audioFramesPerBuffer - sp20) + 0x60) & (~0xF));

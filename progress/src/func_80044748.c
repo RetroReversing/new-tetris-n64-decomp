@@ -1,7 +1,7 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 void func_80044628();
-void func_800446AC();
+void advanceMenuFadeAmount();
 s32 func_8004619C();
 s32 getHallOfFamePage();
 s32 func_80046388();
@@ -103,7 +103,7 @@ void func_80044748(void) {
     temp_v0 = func_80046388(sp57);
     if (temp_v0 == 0) {
         sprintf(&sp58, D_800DB4A0);
-        func_800446AC(temp_s4);
+        advanceMenuFadeAmount(temp_s4);
     } else if (temp_v0 == 1) {
         sprintf(&sp58, D_800DB4B0);
     } else {

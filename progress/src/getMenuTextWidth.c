@@ -1,19 +1,23 @@
 extern u8 D_800D2CD0[];
 
-s32 getMenuTextWidth(s32 *arg0, u8 *arg1) {
-    s32 sp4;
-    s32 sp0;
+/**
+ * Sums the glyph widths for a zero-terminated menu string using the supplied text style. Returns zero
+ * when the style or string is empty.
+ */
+s32 getMenuTextWidth(s32 *textStyle, u8 *text) {
+    s32 characterIndex;
+    s32 textWidth;
 
-    if (*arg0 == 0) {
+    if (*textStyle == 0) {
         return 0;
     }
-    sp4 = 0;
-    sp0 = 0;
-    if (*arg1 != 0) {
+    characterIndex = 0;
+    textWidth = 0;
+    if (*text != 0) {
         do {
-            sp0 += *(s16 *)((u8 *)arg0 + D_800D2CD0[arg1[sp4]] * 2 + 4);
-            sp4 += 1;
-        } while (arg1[sp4] != 0);
+            textWidth += *(s16 *)((u8 *)textStyle + D_800D2CD0[text[characterIndex]] * 2 + 4);
+            characterIndex += 1;
+        } while (text[characterIndex] != 0);
     }
-    return sp0;
+    return textWidth;
 }

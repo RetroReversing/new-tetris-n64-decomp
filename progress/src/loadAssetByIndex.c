@@ -11,7 +11,7 @@ extern s32 D_80129600;
 extern s32 D_80129604;
 extern s32 D_80129608;
 void *allocateScrollerAssetBuffer(s32);
-s32 func_800A9F9C(s32, s32, s32, s32, s32);
+s32 readOrDecompressAsset(s32, s32, s32, s32, s32);
 void readAssetData(s32, s32, s32);
 
 /**
@@ -32,7 +32,7 @@ void *loadAssetByIndex(s32 assetIndex) {
     if (D_800D7B04 != 0) {
         assetData = allocateScrollerAssetBuffer(D_800D7B70[assetInfo.type] + assetInfo.size);
         compressedDataAddress = D_80129604 + assetInfo.offset;
- func_800A9F9C(compressedDataAddress, assetInfo.unk4, (s32) (assetData + D_800D7B70[assetInfo.type]), assetInfo.size, assetInfo.comp);
+ readOrDecompressAsset(compressedDataAddress, assetInfo.unk4, (s32) (assetData + D_800D7B70[assetInfo.type]), assetInfo.size, assetInfo.comp);
         if (D_800D7B08[assetInfo.type] != NULL) {
             D_800D7B08[assetInfo.type](assetData);
         }
@@ -53,7 +53,7 @@ void *loadAssetByIndex(s32 assetIndex) {
     }
     assetData = allocateScrollerAssetBuffer(D_800D7B70[assetInfo.type] + assetInfo.size);
     compressedDataAddress = D_80129604 + assetInfo.offset;
- func_800A9F9C(compressedDataAddress, assetInfo.unk4, (s32) (assetData + D_800D7B70[assetInfo.type]), assetInfo.size, assetInfo.comp);
+ readOrDecompressAsset(compressedDataAddress, assetInfo.unk4, (s32) (assetData + D_800D7B70[assetInfo.type]), assetInfo.size, assetInfo.comp);
     if (D_800D7B08[assetInfo.type] != NULL) {
         D_800D7B08[assetInfo.type](assetData);
     }

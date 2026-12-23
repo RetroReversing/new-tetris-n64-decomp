@@ -5,7 +5,7 @@ typedef struct {
 
 extern u16 spriteMode;
 extern s32 spriteModeState;
-void *func_800B1B64(s32);
+void *getSpriteCommandBufferForMode(s32);
 
 #define SHL(v, s, w) ((u32) (((u32) (v) & ((0x01 << (w)) - 1)) << (s)))
 
@@ -68,14 +68,14 @@ void func_800B1BFC(void **arg0, s32 arg1, void *arg2, u16 arg3, u16 arg4, f32 ar
     for (i = 0; i < rows; i++) {
         y = i * drawH;
         LOAD_TILE(i * size + (u16 *) arg2, spriteModeState, arg3, 0, 0, arg3 - 1, tileH - 1);
-        PKT(SHL(0xDE, 24, 8), func_800B1B64(spriteMode));
+        PKT(SHL(0xDE, 24, 8), getSpriteCommandBufferForMode(spriteMode));
         TEX_RECT(arg7 << 2, (arg8 + y) << 2, ((arg7 + drawW) << 2) - 1, ((arg8 + drawH + y) << 2) - 1, 0, 0, 0, dsdx, dtdy);
     }
     if (rem) {
         y += drawH;
         remH = rem * arg6;
         LOAD_TILE(i * size + (u16 *) arg2, spriteModeState, arg3, 0, 0, arg3 - 1, rem - 1);
-        PKT(SHL(0xDE, 24, 8), func_800B1B64(spriteMode));
+        PKT(SHL(0xDE, 24, 8), getSpriteCommandBufferForMode(spriteMode));
         TEX_RECT(arg7 << 2, (arg8 + y) << 2, ((arg7 + drawW) << 2) - 1, ((arg8 + remH + y) << 2) - 1, 0, 0, 0, dsdx, dtdy);
     }
     *arg0 = gfx;

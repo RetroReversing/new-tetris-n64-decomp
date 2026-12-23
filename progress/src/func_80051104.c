@@ -1,11 +1,11 @@
-extern u8 activePlayerCount;
+extern u8 numberOfActivePlayers;
 s32 func_80051104(s32 arg0)
 {
   register u32 var_a1;
   register s32 var_a2;
   register u32 var_a3;
 
-  var_a3 = activePlayerCount;
+  var_a3 = numberOfActivePlayers;
   var_a2 = 0;
   for (var_a1 = 0; var_a1 < var_a3; var_a1++)
   {

@@ -1,6 +1,6 @@
 void func_80044424(void *); /* matched callee */
 void func_80044464(void *); /* matched callee */
-void func_80043810(u8 *);
+void handleHallOfFameMenuAction(u8 *);
 void releaseHallOfFameAssets(void *);
 void refreshHallOfFameMenu(void *);
 void exitHallOfFameMenu(void);
@@ -20,7 +20,7 @@ void dispatchHallOfFameMenuState(void) {
         switch (*(u8 *)menuState) {
         case 0:
         case 10:
-            func_80043810(menuState);
+            handleHallOfFameMenuAction(menuState);
             return;
         case 1:
             if (*(s8 *)((u8 *)menuState + 1) < 0x31) {

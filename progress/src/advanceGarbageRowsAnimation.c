@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_8006DD64(s32);
-s32 func_8006DDD0(s32);
+s32 hasUnfilledCellsInColumn(s32);
 void shiftBoardRowsAndRefillTop(void *);
 extern u8 *D_8011FC80;
 
@@ -29,7 +29,7 @@ void advanceGarbageRowsAnimation(void) {
 
     animationState = D_8011FC80;
     if (M2C_FIELD(animationState, u8 *, 3) != 0) {
-        if (func_8006DDD0(3) != 0) {
+        if (hasUnfilledCellsInColumn(3) != 0) {
             M2C_FIELD(animationState, s8 *, 2) = 2;
             return;
         }

@@ -4,7 +4,7 @@ extern u8 *D_8011F230;
 extern void *D_8011FC00;
 
 extern s32 func_8004A5A0(char *, char *, s32);
-extern void func_80052AA0(void *, u32);
+extern void updateGameFinishMotion(void *, u32);
 extern void func_80052DA0(u8 *, u32);
 extern void func_80052F3C(u8 *, u32);
 extern void func_80052FC8(u8 *, u32);
@@ -50,6 +50,6 @@ u8 updateGameFinishState(u8 *finishState, u32 frameCount) {
             func_8004A5A0("invalid state", "gamefinish.c", 0x17F);
             break;
     }
-    func_80052AA0(finishState + 0x20, frameCount);
+    updateGameFinishMotion(finishState + 0x20, frameCount);
     return finishState[1];
 }

@@ -11,7 +11,7 @@ typedef struct S_src80041170 {
     u8 unk_3;
 } S_src80041170;
 
-s32 func_8006AB84(u32);
+s32 isWonderPiece(u32);
 extern u8 *boardCellStorage;
 
 /**
@@ -31,7 +31,7 @@ s32 getBoardPieceRowInfo(S_out80041170 *rowInfo, u8 rowIndex) {
         rowInfo->unk_0 = 7;
         rowInfo->unk_1 = 7;
     } else {
-        if (func_8006AB84(rowPiece->unk_3) != 0) {
+        if (isWonderPiece(rowPiece->unk_3) != 0) {
             rowInfo->unk_0 = 0xA;
         } else {
             rowInfo->unk_0 = 9;

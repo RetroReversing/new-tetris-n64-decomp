@@ -22,7 +22,7 @@ s32 initializePlayerIndicators(void *);                      /* extern */
 s32 func_80073B48();                            /* extern */
 s32 initializeLandfillScrollerState(void *);                      /* extern */
 s32 allocateScrollerAssetBuffer(s32);                             /* extern */
-extern u8 activePlayerCount;
+extern u8 numberOfActivePlayers;
 
 /**
  * Initializes the landfill state and allocates scroller assets, then sets up indicators and
@@ -31,7 +31,7 @@ extern u8 activePlayerCount;
 void initializeLandfillScroller(u8 *landfillState) {
 
     (*(s8 *)((s8 *)landfillState + 4)) = 0;
-    (*(s32 *)((s8 *)landfillState + 0)) = allocateScrollerAssetBuffer(activePlayerCount * 0x24);
+    (*(s32 *)((s8 *)landfillState + 0)) = allocateScrollerAssetBuffer(numberOfActivePlayers * 0x24);
     switch (((*(u8 *)((s8 *)landfillState + 5)))) {
         case 0:
             func_80073B48();

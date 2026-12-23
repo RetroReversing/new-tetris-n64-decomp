@@ -8,7 +8,7 @@ void initializePieceAnimation(u8 *, u8, Pair, Pair, u16, s16);
 void initializePieceSwapAnimation(u8 *, u8, Pair, Pair, u16, s16, s32);
 void func_80066464(s8 *);
 extern char gPieceTypeDataPointers[];
-extern u8 activePlayerCount;
+extern u8 numberOfActivePlayers;
 extern u8 D_8011EF21;
 
 /**
@@ -21,7 +21,7 @@ void initializeGamePiecePair(s8 *gameState, u32 *randomSeed, u8 playerId, u8 opp
 
     func_8006D17C(gameState + 0x1498, playerId, opponentId);
     *(u8 *)(gameState + 0x1496) = 0x10;
-    setPiecePairSpawnPosition((s16 *)(gameState + 0x1490), activePlayerCount, D_8011EF21, mode);
+    setPiecePairSpawnPosition((s16 *)(gameState + 0x1490), numberOfActivePlayers, D_8011EF21, mode);
     *(s8 *)(gameState + 0x1494) = 0;
     func_80065FF0(gameState);
     func_80065FF0(gameState + 0xA48);

@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8004A5A0(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-extern u8 activePlayerCount;
+extern u8 numberOfActivePlayers;
 
 /** Appends a player's top out value to the recorded order, reporting an error if the index is outside the active player range. */
 void recordPlayerTopOutOrder(u8 *gameState, u8 topOutValue) {
 
-    if (((s32) M2C_FIELD(gameState, u8 *, 0xE50F) < 0) || ((s32) M2C_FIELD(gameState, u8 *, 0xE50F) >= (s32) activePlayerCount)) {
+    if (((s32) M2C_FIELD(gameState, u8 *, 0xE50F) < 0) || ((s32) M2C_FIELD(gameState, u8 *, 0xE50F) >= (s32) numberOfActivePlayers)) {
         func_8004A5A0("topOutOrderIndex invalid", "game.c", 0x3F);
     }
     M2C_FIELD((gameState + M2C_FIELD(gameState, u8 *, 0xE50F)), u8 *, 0xE50B) = topOutValue;

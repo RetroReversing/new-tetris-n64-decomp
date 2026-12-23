@@ -1,5 +1,5 @@
 void updateWonderSceneSequence(void);
-void func_8006CD98(void);
+void updateWonderSceneFrame(void);
 void updateWonderSceneGameplay(void);
 void func_8006CEDC(void);
 void updateWonderHallOfFameTransition(void);
@@ -66,7 +66,7 @@ void dispatchWonderSceneUpdate(void)
       return;
 
     case 9:
-      func_8006CD98();
+      updateWonderSceneFrame();
       return;
 
     case 12:

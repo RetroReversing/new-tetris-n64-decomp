@@ -1,6 +1,6 @@
 typedef struct { u32 w0; u32 w1; } GfxW;
 typedef struct { u8 pad0[0xF]; u8 mF; u8 pad10[4]; s32 m14; } Rec_arg2;
-s32 func_800B1B64(s32 arg0);
+s32 getSpriteCommandBufferForMode(s32 arg0);
 extern u16 spriteMode;
 extern s32 spriteModeState;
 #define _SHIFTL(v, s, w) ((u32) (((u32) (v) & ((0x01 << (w)) - 1)) << (s)))
@@ -38,7 +38,7 @@ void drawTexturedRectangle(GfxW **arg0, s32 arg1, Rec_arg2 *arg2, u16 arg3, u16 
     line = arg3 * 16 / 64;
     CMD(p++, _SHIFTL(0xE7, 24, 8), 0)
     CMD(p++, _SHIFTL(0xFA, 24, 8), _SHIFTL(arg9, 24, 8) | _SHIFTL(arg10, 16, 8) | _SHIFTL(arg11, 8, 8) | _SHIFTL(arg12, 0, 8))
-    CMD(p++, _SHIFTL(0xDE, 24, 8), func_800B1B64(spriteMode))
+    CMD(p++, _SHIFTL(0xDE, 24, 8), getSpriteCommandBufferForMode(spriteMode))
     CMD(p++, _SHIFTL(0xFD, 24, 8) | _SHIFTL(spriteModeState, 21, 3) | _SHIFTL(2, 19, 2) | _SHIFTL(size - 1, 0, 12), q->m14)
     CMD(p++, SETTILE0(spriteModeState, 2, line), 0)
     CMD(p++, _SHIFTL(0xE6, 24, 8), 0)

@@ -1,5 +1,5 @@
 extern u8 D_80110A00[];
-extern u8 activePlayerCount;
+extern u8 numberOfActivePlayers;
 extern char D_800DCCEC[];
 extern char D_800DCCF4[];
 extern char D_800DCCFC[];
@@ -72,7 +72,7 @@ void deinitializeGame(void) {
     destroyLandfill(gameState + 0xE0E8);
     func_80075DB4(gameState + 0x80);
     func_80075F5C(gameState + 0xE080);
-    activePlayerCount = 0;
+    numberOfActivePlayers = 0;
     gameState[0] = 3;
     debugPrint(D_800DCD78);
 }

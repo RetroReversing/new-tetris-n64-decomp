@@ -1,6 +1,6 @@
-extern u8 *D_8011FBA0;
+extern u8 *gWonderPieceState;
 extern u8 *boardCellStorage;
-s32 func_8006AB84(u32);
+s32 isWonderPiece(u32);
 void func_8006ABF4(void);
 s32 func_8006ABA4(void);
 /**
@@ -20,9 +20,9 @@ void markPlayerResultPieceCells(s32 boardRow, s32 playerIndex)
   {
     pieceCell = *((u8 **) pieceCellAddress);
     pieceId = pieceCell[3];
-    if (func_8006AB84(pieceId) != 0)
+    if (isWonderPiece(pieceId) != 0)
     {
-      pieceRecord = (u8 *) (((u32) D_8011FBA0) + (pieceId * 18));
+      pieceRecord = (u8 *) (((u32) gWonderPieceState) + (pieceId * 18));
       pieceRecord += 4;
       if (pieceRecord[0] == playerIndex)
       {

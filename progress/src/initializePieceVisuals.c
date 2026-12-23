@@ -31,7 +31,7 @@ extern Rec54DA0 D_800D0014;
 
 s32 hasValidPiecePlacementNearRow(u8, s8, u8);
 u8 hasSidewaysPieceOpening(s32, s8, s32);
-H4 func_80066AA8(u8);
+H4 getPieceSpawnOffset(u8);
 H4 func_80066B3C(u8);
 u8 func_80066BE8(u8);
 u16 func_80066BB4(u8);
@@ -59,7 +59,7 @@ void initializePieceVisuals(u8 pieceType) {
 
     piece = gCurrentFallingPiece;
     piece->unk13 = pieceType;
-    pieceBounds = func_80066AA8(pieceType);
+    pieceBounds = getPieceSpawnOffset(pieceType);
     piece->unk11 = pieceBounds.a >> 8;
     piece->unk12 = pieceBounds.b >> 8;
     pieceBounds = func_80066B3C(pieceType);
@@ -75,7 +75,7 @@ void initializePieceVisuals(u8 pieceType) {
     piece->unk6 = piece->unk8;
     piece->unk0 = 1;
     piece->unk1 = 0;
-    initializePieceDisplayState((u8 *) piece + 0x20, gPieceTypeDataPointers[pieceType], func_80066AA8(pieceType), func_80066B3C(pieceType), func_80066BB4(pieceType), 0xFF);
+    initializePieceDisplayState((u8 *) piece + 0x20, gPieceTypeDataPointers[pieceType], getPieceSpawnOffset(pieceType), func_80066B3C(pieceType), func_80066BB4(pieceType), 0xFF);
     copyPieceDisplayData((u8 *) piece + 0x518, (u8 *) piece + 0x20);
     previewBlock = *(*(Mid **) ((u8 *) piece + 0x24))->unk18;
     interpolatePieceVisualState(&previewBlock, &D_800D0014, 0xC0);

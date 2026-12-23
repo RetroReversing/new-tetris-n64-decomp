@@ -1,6 +1,6 @@
 void func_80051164(u8 *, s32, s32);
 s32 func_80051104(u8 *);
-extern u8 activePlayerCount;
+extern u8 numberOfActivePlayers;
 
 /**
  * For multiplayer games, checks each player record and resets records marked inactive. It does nothing
@@ -10,7 +10,7 @@ void resetInactivePlayerRecords(u8 *gameState) {
     register u8 playerCount;
     register s32 playerIndex;
 
-    playerCount = activePlayerCount;
+    playerCount = numberOfActivePlayers;
     if ((playerCount != 1) && (func_80051104(gameState) == 1)) {
         for (playerIndex = 0; playerIndex < (s32)playerCount; playerIndex++) {
             if (((u8 *)((s32 *)(gameState + 0xE12C))[playerIndex])[2] != 0) {

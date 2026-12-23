@@ -1,7 +1,7 @@
 typedef struct { f32 m[4][4]; } Mtx;
 extern void *func_800A4B98(void *, void *);
 extern s32 guMtxF2L(void *, void *);
-extern void func_800AFBBC(void *, void *, void *);
+extern void multiplyVectorByMatrix(void *, void *, void *);
 extern void func_800B04BC(f32 *, f32, f32, f32);
 extern char D_800D3044[];
 extern char D_800D3108[];
@@ -78,7 +78,7 @@ void *drawRotatingTileStrip(u8 *displayList) {
         tileOffset.x = (tileIndex * 16.0) + -64.0;
         tileOffset.y = 0.0f;
         tileOffset.z = -128.0f;
-        func_800AFBBC(&transformedOffset, &rotationMatrix, &tileOffset);
+        multiplyVectorByMatrix(&transformedOffset, &rotationMatrix, &tileOffset);
         tileMatrix.m30 = transformedOffset.x;
         tileMatrix.m31 = transformedOffset.y;
         tileMatrix.m32 = transformedOffset.z;

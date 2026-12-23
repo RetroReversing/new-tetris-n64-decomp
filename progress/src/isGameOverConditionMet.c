@@ -1,5 +1,5 @@
 extern u8 *D_8011EB2C[];
-extern u8 activePlayerCount;
+extern u8 numberOfActivePlayers;
 extern char D_800DCAC0[];
 extern char D_800DCAD0[];
 
@@ -33,7 +33,7 @@ s32 isGameOverConditionMet(GameState *gameState) {
         }
         return 0;
     case 2:
-        playerCount = activePlayerCount;
+        playerCount = numberOfActivePlayers;
         for (playerIndex = 0; playerIndex < playerCount; playerIndex++) {
             if ((u32)getRecordFlags(D_8011EB2C[playerIndex] + 0x681C) < *(u32 *)(D_8011EB2C[playerIndex] + 0x6834)) {
                 continue;

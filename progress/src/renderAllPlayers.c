@@ -4,8 +4,8 @@ s32 func_8005061C(u32);
 s32 renderPlayerScene(s32);
 s32 func_800636C0();
 s32 func_8006CF08(s32 *, s32 *);
-s32 func_80072A84();
-extern void *D_8011FC70;
+s32 renderLandfillMode();
+extern void *playerLandfillRenderStates;
 /**
  * Runs the frame's global render setup, then prepares and renders each active player. It emits timing
  * markers around the game and player rendering stages.
@@ -18,8 +18,8 @@ void renderAllPlayers(u8 *arg0)
   }
   if (arg0[0] != 1) {
     func_800636C0();
-    D_8011FC70 = arg0 + 0xE0E8;
-    func_80072A84();
+    playerLandfillRenderStates = arg0 + 0xE0E8;
+    renderLandfillMode();
     func_8006CF08("BEFORE", "TETBREND");
     for (var_s0 = 0; var_s0 < arg0[5]; var_s0++) {
       func_8006CF08("BEFORE", "GSETGP");

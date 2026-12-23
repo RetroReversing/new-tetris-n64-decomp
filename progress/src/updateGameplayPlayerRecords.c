@@ -2,7 +2,7 @@ s32 isPlayerRecordEligible(s32, s32);
 s32 func_800510A4(u8 *);
 void func_80051164(u8 *, s32, s32);
 s32 isGameOverConditionMet(u8 *);
-void func_80051320(s32, u8);
+void recordPlayerTopOutIfFinished(s32, u8);
 void resetInactivePlayerRecords(u8 *);
 void debugPrint(s32 *);
 extern char D_800DCAD8[];
@@ -11,19 +11,19 @@ extern char D_800DCAD8[];
 void updateGameplayPlayerRecords(u8 *volatile gameState)
 {
   register u32 playerIndex;
-  register u32 activePlayerCount;
+  register u32 numberOfActivePlayers;
   register u8 *playerRecord;
   register s32 recordIndex;
-  activePlayerCount = *(gameState + 5);
+  numberOfActivePlayers = *(gameState + 5);
   playerIndex = 0;
-  while (playerIndex < activePlayerCount)
+  while (playerIndex < numberOfActivePlayers)
   {
     playerRecord = (u8 *) *((s32 **) ((char *) gameState + (playerIndex << 2) + 0xE12C));
     if (playerRecord[2] != 0)
-      func_80051320((s32) gameState, playerIndex);
+      recordPlayerTopOutIfFinished((s32) gameState, playerIndex);
     playerIndex++;
   }
-  if (activePlayerCount >= 2)
+  if (numberOfActivePlayers >= 2)
     resetInactivePlayerRecords(gameState);
   if (isGameOverConditionMet(gameState) != 0)
   {

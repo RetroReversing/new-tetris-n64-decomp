@@ -2,7 +2,7 @@ s32 shuffleActivePlayers(void *);
 s32 drawCharacterPortrait(void *);
 s32 drawWonderSceneOverlay(void *);
 s32 reportGameError();
-extern u8 activePlayerCount;
+extern u8 numberOfActivePlayers;
 
 /**
  * Optionally shuffles active players, then selects the Hot Potato rendering path for the current
@@ -12,7 +12,7 @@ void renderHotPotatoMode(void *modeState) {
     if (*((u8 *)modeState + 1) != 0) {
         shuffleActivePlayers(modeState);
     }
-    switch (activePlayerCount) {
+    switch (numberOfActivePlayers) {
     case 1:
         break;
     case 2:

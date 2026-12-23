@@ -27,11 +27,15 @@ extern M2C_UNK D_80110458;
 extern M2C_UNK D_80110558;
 extern M2C_UNK initializeGameThreads;
 
-void main(s32 arg0) {
+/**
+ * Initializes the N64 hardware, creates the main message queue, clears the Wonder image buffers, and
+ * starts the game thread. This is the program's startup entry point.
+ */
+void main(s32 threadArgument) {
     initializeN64Hardware();
     osCreateMesgQueue(&D_80110558, &D_80110458, 0x40);
     osSetEventMesg(0xE, &D_80110558, 0x309);
     clearWonderImageBuffers(0x190, 0x12C);
-    osCreateThread(&D_80103370, 1, &initializeGameThreads, arg0, (u8 *)&D_801076D0 + 0x2000, 0xA);
+    osCreateThread(&D_80103370, 1, &initializeGameThreads, threadArgument, (u8 *)&D_801076D0 + 0x2000, 0xA);
     osStartThread(&D_80103370);
 }

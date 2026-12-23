@@ -6,7 +6,7 @@ extern u32 func_8004A5A0(s32 *, s32 *, s32);
 extern void *func_80052A28(void *);
 extern void *func_80053670(s32);
 extern void *func_80053DF8(void *, void *, void *, void *);
-extern void *func_80054760(void *, void *);
+extern void *applyGarbageInsertMode(void *, void *);
 extern void *func_8005FE68(void *, void *);
 extern void *initializePlayfieldGraphics(u8);
 extern void *initializeGamePiecePair(void *, s32 *, s32, s32, s32);
@@ -21,10 +21,10 @@ extern void *func_8007240C(u8, s32);
 extern s32 func_8007283C(void);
 extern void *initializePlayerPieceState(s32, s32 *);
 extern void *func_80072E2C(s32, s32);
-extern u8 activePlayerCount;
+extern u8 numberOfActivePlayers;
 extern u8 D_8011EF21;
 extern void *gTrailGeometry;
-extern void *D_8011FC70;
+extern void *playerLandfillRenderStates;
 extern s32 D_8011FC80;
 /**
  * Initializes a game session from its settings, including player state, board graphics, and
@@ -48,7 +48,7 @@ void setupGameSession(u8 *gameSession, void *gameSettings)
   initializeGamePiecePair(gameSession + 0x51F0, &randomSeed, 0xA, 0x14, *((u8 *) (((s8 *) gameSettings) + 8)));
   func_8006ADA4();
   func_80069F68();
-  func_80054760(gameSession, gameSettings);
+  applyGarbageInsertMode(gameSession, gameSettings);
   func_80052A28(gameSession + 0x6808);
   func_8005FE68(&tileSize, gameSession + 0x6750);
   func_8006D2C0(gameSession + 0x6838, tileSize, ((s32) (*((u16 *) (((s8 *) gTrailGeometry) + 2)))) >> 8);
@@ -56,7 +56,7 @@ void setupGameSession(u8 *gameSession, void *gameSettings)
   *((s32 *) (((s8 *) gameSession) + 0x674C)) = func_8007283C();
   D_8011FC80 = *((s32 *) (((s8 *) gameSession) + 0x674C));
   initializePlayerPieceState(*((s32 *) (((s8 *) gameSession) + 0x674C)), &randomSeed);
-  switch (*((u8 *) (((s8 *) D_8011FC70) + 5)))
+  switch (*((u8 *) (((s8 *) playerLandfillRenderStates) + 5)))
   {
   case 0:
     func_80072E2C(D_8011FC80, 0);
@@ -65,8 +65,8 @@ void setupGameSession(u8 *gameSession, void *gameSettings)
     func_80072E2C(D_8011FC80, 1);
     playerIndex = D_8011EF21;
     func_800723A0(playerIndex, playerIndex, 0);
-    func_8007240C(playerIndex, ((s32) (playerIndex + 1)) % ((s32) activePlayerCount));
-    if (activePlayerCount == 2)
+    func_8007240C(playerIndex, ((s32) (playerIndex + 1)) % ((s32) numberOfActivePlayers));
+    if (numberOfActivePlayers == 2)
     {
       if (D_8011EF21 == 0)
       {
@@ -80,7 +80,7 @@ void setupGameSession(u8 *gameSession, void *gameSettings)
     break;
   case 1:
     func_80072E2C(D_8011FC80, 1);
-    opponentCount = *((u8 *) (((s8 *) D_8011FC70) + 0x30));
+    opponentCount = *((u8 *) (((s8 *) playerLandfillRenderStates) + 0x30));
     func_8007240C(D_8011EF21, opponentCount);
     break;
   default:

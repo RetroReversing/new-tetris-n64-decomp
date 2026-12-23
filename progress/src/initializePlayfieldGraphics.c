@@ -4,7 +4,7 @@ s32 drawPieceTrailPreview(u8);                          /* extern */
 s32 setupMultisquareTrail(u8);                          /* extern */
 s32 prepareWonderPlayerTrail(u8);                          /* extern */
 s32 reportGameError(s32 *, s32 *);        /* extern */
-extern u8 activePlayerCount;
+extern u8 numberOfActivePlayers;
 
 /**
  * Sets the Wonder panel position and initializes playfield graphics for the active player count,
@@ -12,7 +12,7 @@ extern u8 activePlayerCount;
  */
 void initializePlayfieldGraphics(u8 playerIndex) {
     setWonderPanelPosition();
-    switch (activePlayerCount) {
+    switch (numberOfActivePlayers) {
         case 1:
             drawMultisquareTrail(playerIndex);
             break;

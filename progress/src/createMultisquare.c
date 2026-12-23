@@ -18,7 +18,7 @@ void relabelConnectedPieceGroup(void *, void *);
 extern V3i_6A050 D_800CFFE4;
 extern V3i_6A050 D_800CFFF0;
 extern s32 D_800D3A90;
-extern Squares_6A050 *D_8011FBA0;
+extern Squares_6A050 *gWonderPieceState;
 extern Board_6A050 *boardCellStorage;
 extern Tick_6A050 *gTrailGeometry;
 extern s32 D_801235B0;
@@ -42,7 +42,7 @@ void *createMultisquare(s32 originX, s32 originY, u8 squareType) {
     s32 blockX;
     s32 blockY;
 
-    square = D_8011FBA0->sq;
+    square = gWonderPieceState->sq;
     for (squareIndex = 0; square->kind != 0 && squareIndex < 0x2C; square++, squareIndex++) {
     }
     if (squareIndex == 0x2C) {
@@ -83,7 +83,7 @@ void *createMultisquare(s32 originX, s32 originY, u8 squareType) {
         blockPtr += 6;
     }
     square->left = 0x10;
-    D_8011FBA0->count++;
+    gWonderPieceState->count++;
     if (squareType == 1) {
         playPieceMoveSound((s32) &D_801235B0, (s32) &D_800D3A90, 3);
     } else if (squareType == 2) {

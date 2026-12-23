@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 s32 func_8004A5A0(s32 *, s32 *, s32);
 void beginDisplayListBatch(void **);
 void finishDisplayListBatch(void **);
-s32 func_8007FE54(s32);
+s32 drawVisibleScrollerText(s32);
 s32 renderEndScrollerTitle(void *);
 extern void *gDisplayListHead;
 
@@ -41,7 +41,7 @@ void renderEndScroller(u8 *scroller) {
     itemData = *(s32 *)((s8 *)scroller + 0xF8) + firstItemIndex * 0x1C;
     beginDisplayListBatch(&gDisplayListHead);
     for (; firstItemIndex <= *(u32 *)((s8 *)scroller + 0x100); firstItemIndex++) {
-        func_8007FE54(itemData);
+        drawVisibleScrollerText(itemData);
         itemData += 0x1C;
     }
     finishDisplayListBatch(&gDisplayListHead);

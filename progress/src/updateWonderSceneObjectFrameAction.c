@@ -1,6 +1,6 @@
-void func_8004376C(void);
+void updateWonderMenuSelection(void);
 void func_800688E0(void);
-u8 func_80072F1C(s32 arg0);
+u8 updateGarbageRowsAnimationState(s32 arg0);
 void func_8004A5A0(s32 arg0, s32 arg1, s32 arg2);
 extern s32 gFrameDelta;
 
@@ -8,7 +8,7 @@ extern s32 gFrameDelta;
 void updateWonderSceneObjectFrameAction(void *sceneObject) {
     register s32 frameAction;
 
-    frameAction = func_80072F1C(gFrameDelta);
+    frameAction = updateGarbageRowsAnimationState(gFrameDelta);
     switch (frameAction) {
         case 0:
             break;
@@ -18,7 +18,7 @@ void updateWonderSceneObjectFrameAction(void *sceneObject) {
             func_800688E0();
             break;
         case 2:
-            func_8004376C();
+            updateWonderMenuSelection();
             *(s8 *)((s8 *)sceneObject + 0) = 7;
             func_800688E0();
             break;

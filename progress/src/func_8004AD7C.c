@@ -4,7 +4,7 @@ void func_8003B5D0();
 u8 func_8003B654();
 s32 func_8003B980();
 s32 func_8003BA0C();
-s32 func_8003BA84();
+s32 initializePlayerIoQueue();
 s32 func_8003BB24();
 s32 func_8003BBB0();
 void beginDisplayListBatch();
@@ -136,7 +136,7 @@ void func_8004AD7C(void) {
                     D_800CFEB0 = 1;
                     if (D_800CFE58 != 0) {
                         for (D_801109CC = 0, D_801109D0 = 0; D_801109CC < 0x10; D_801109CC++) {
-                            D_80110970[D_801109CC] = func_8003BA84(&D_8010DE40, &D_80110770[D_801109CC], D_801109CC, D_80110584);
+                            D_80110970[D_801109CC] = initializePlayerIoQueue(&D_8010DE40, &D_80110770[D_801109CC], D_801109CC, D_80110584);
                             if (D_80110970[D_801109CC] < 0x11) {
                                 if (D_800CFEA4 == 0xFF) {
                                     D_800CFEA4 = D_801109CC;
@@ -160,7 +160,7 @@ void func_8004AD7C(void) {
             }
             D_800CFEA8 = 0;
             for (D_801109CC = 0, D_801109D0 = 0; D_801109CC < 0x10; D_801109CC++) {
-                D_80110970[D_801109CC] = func_8003BA84(&D_8010DE40, &D_80110770[D_801109CC], D_801109CC, D_80110584);
+                D_80110970[D_801109CC] = initializePlayerIoQueue(&D_8010DE40, &D_80110770[D_801109CC], D_801109CC, D_80110584);
                 if (D_80110970[D_801109CC] < 0x11) {
                     if (D_800CFEA4 == 0xFF) {
                         D_800CFEA4 = D_801109CC;
@@ -846,7 +846,7 @@ void func_8004AD7C(void) {
         if ((D_8011EF10[D_80110584].held & 0x8000) && !(D_8011EF10[D_80110584].held & 0x1000)) {
             D_800CFEA4 = 0xFF;
             for (D_801109CC = 0, D_801109D0 = 0; D_801109CC < 0x10; D_801109CC++) {
-                D_80110970[D_801109CC] = func_8003BA84(&D_8010DE40, &D_80110770[D_801109CC], D_801109CC, D_80110584);
+                D_80110970[D_801109CC] = initializePlayerIoQueue(&D_8010DE40, &D_80110770[D_801109CC], D_801109CC, D_80110584);
                 if (D_80110970[D_801109CC] < 0x11) {
                     if (D_800CFEA4 == 0xFF) {
                         D_800CFEA4 = D_801109CC;

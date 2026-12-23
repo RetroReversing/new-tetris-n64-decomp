@@ -49,7 +49,7 @@ extern char D_800DCCBC[];
 extern char D_800DCCD0[];
 extern char D_800DCCD8[];
 extern u8 D_80110A00[];
-extern u8 activePlayerCount;
+extern u8 numberOfActivePlayers;
 extern u8 *D_8011F210;
 extern s32 *D_8011FCF0;
 
@@ -104,7 +104,7 @@ void initializeGameSession(u8 playerCount, s32 handicapValues) {
     }
     M2C_FIELD(gameState, s8 *, 0) = 0;
     M2C_FIELD(gameState, s8 *, 3) = 0;
-    activePlayerCount = playerCount;
+    numberOfActivePlayers = playerCount;
     initializeCubeTileMappings(gameState + 0x80);
     loadWonderSceneImage(gameState + 0xE080);
     initializeLandfillScroller(gameState + 0xE0E8);

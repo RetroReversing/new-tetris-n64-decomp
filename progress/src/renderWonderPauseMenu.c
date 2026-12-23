@@ -4,18 +4,22 @@ extern void beginDisplayListBatch(void **);
 extern void finishDisplayListBatch(void **);
 extern void drawWonderPauseMenuEntry(void *);
 
+/**
+ * Renders each active Wonder pause menu entry inside a display list batch when the pause menu is
+ * enabled.
+ */
 void renderWonderPauseMenu(void) {
-    register u8 *temp_s0;
-    register u8 *var_s1;
-    register s32 var_s2;
+    register u8 *pauseMenuState;
+    register u8 *menuEntry;
+    register s32 entryIndex;
 
-    temp_s0 = gWonderPauseMenuState;
-    if ((temp_s0 != NULL) && (*(u8 *)(temp_s0 + 0x88) != 0)) {
-        var_s1 = *(u8 **)(temp_s0 + 0x80);
+    pauseMenuState = gWonderPauseMenuState;
+    if ((pauseMenuState != NULL) && (*(u8 *)(pauseMenuState + 0x88) != 0)) {
+        menuEntry = *(u8 **)(pauseMenuState + 0x80);
         beginDisplayListBatch(&gDisplayListHead);
-        for (var_s2 = 0; var_s2 < *(u8 *)(temp_s0 + 0x7C); var_s2++) {
-            drawWonderPauseMenuEntry(var_s1);
-            var_s1 += 0x34;
+        for (entryIndex = 0; entryIndex < *(u8 *)(pauseMenuState + 0x7C); entryIndex++) {
+            drawWonderPauseMenuEntry(menuEntry);
+            menuEntry += 0x34;
         }
         finishDisplayListBatch(&gDisplayListHead);
     }

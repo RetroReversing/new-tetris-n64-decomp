@@ -21,7 +21,7 @@ void updateFallingPieceVerticalExtent(void *arg0_in);                  /* extern
 extern s32 gFrameDelta;
 extern void *D_8011EF10;
 extern s32 gCurrentFallingPiece;
-extern s8 *D_8011FBA0;
+extern s8 *gWonderPieceState;
 
 /**
  * Advances the active falling piece for a Wonder scene action. When movement reports a lock or
@@ -36,7 +36,7 @@ void updateWonderMovementAction(void *sceneAction) {
             M2C_FIELD(sceneAction, s8 *, 0) = 3;
             M2C_FIELD(sceneAction, s8 *, 2) = 0;
             updateFallingPieceVerticalExtent(D_8011EF10);
-            *D_8011FBA0 = 1;
+            *gWonderPieceState = 1;
             break;
         case 2:
             M2C_FIELD(sceneAction, s8 *, 3) = 1;

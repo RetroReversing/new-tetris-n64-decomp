@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80069EC0();                            /* extern */
-u8 func_8006AD0C(void);                             /* extern */
+u8 updateWonderPieceTransition(void);                             /* extern */
 M2C_UNK func_80072FC4();                            /* extern */
 extern s32 gCurrentFallingPiece;
 extern s8 *D_8011FB90;
@@ -30,7 +30,7 @@ extern s32 D_8011FBC0;
 void advanceWonderPieceState(void *pieceState) {
     register s32 transition;
 
-    transition = func_8006AD0C();
+    transition = updateWonderPieceTransition();
     switch (transition) {
         case 0:
             M2C_FIELD(pieceState, s8 *, 2) = 1;

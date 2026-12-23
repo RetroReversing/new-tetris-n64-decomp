@@ -11,7 +11,7 @@ typedef struct {
     s32 lines;
     u8 scene;
 } Game;
-s32 func_80050AC4 ( Game * ) ;
+s32 hasPlayerPlacementOpening ( Game * ) ;
 void beginDisplayListBatch ( Packet * * ) ;
 void finishDisplayListBatch ( Packet * * ) ;
 void func_80074EC4 ( u8 * ) ;
@@ -132,7 +132,7 @@ Packet *sp3C;
 spA4 = & D_80110A00 ;
 if ( wonderSceneReady == 9 ) {
 if ( --D_800D02B0 == 0 ) {
-spA3 = func_80050AC4 ( spA4 ) ;
+spA3 = hasPlayerPlacementOpening ( spA4 ) ;
 if ( D_800D02B4 == spA3 ) {
 } else {
 D_800D02B4 = spA3 ;

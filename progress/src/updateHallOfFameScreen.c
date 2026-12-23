@@ -1,5 +1,5 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-void func_800446AC();
+void advanceMenuFadeAmount();
 void beginDisplayListBatch();
 void finishDisplayListBatch();
 void startHallOfFameTransition();
@@ -52,7 +52,7 @@ void updateHallOfFameScreen(void) {
         } while (*(s32 *)(M2C_FIELD(menuState, s32 *, 8) + (entryIndex * 4)) != 0);
     }
     sprintf(&titleText, "WONDER COMPLETE");
-    func_800446AC(frameDelta);
+    advanceMenuFadeAmount(frameDelta);
     beginDisplayListBatch(gDisplayListHead);
     entryIndex = (0xC8 - (getMenuTextWidth(menuState + 0xC, &titleText) / 2)) & 0xFFFF;
     drawMenuText(gDisplayListHead, menuState + 0xC, entryIndex, 0xFA, &titleText, 0xFF, 0xFF, 0xFF, (s32) D_800E1F6E);

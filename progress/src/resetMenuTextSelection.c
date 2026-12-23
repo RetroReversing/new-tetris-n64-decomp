@@ -1,8 +1,8 @@
-void func_80072610(u8);
+void selectNextLandfillMenuItem(u8);
 void func_80072CC8(s32, u8, u8);
 void func_80072E2C(char *, int);
 void updatePlayerIndicatorRows(u8 *, u8, u8);
-extern s32 *D_8011FC70;
+extern s32 *playerLandfillRenderStates;
 /**
  * Clears the selected menu text item, refreshes every row and indicator, then updates the active
  * selection or advances to the next available entry according to the menu mode.
@@ -12,13 +12,13 @@ void resetMenuTextSelection(u8 *menu, u8 selection)
   register s32 var_s0;
   register s32 temp_s1;
   register s32 var_s2;
-  func_80072E2C((char *) (*D_8011FC70 + (selection * 0x24)), 0);
+  func_80072E2C((char *) (*playerLandfillRenderStates + (selection * 0x24)), 0);
   var_s0 = 0;
   if (var_s0 < menu[4])
   {
     do
     {
-      temp_s1 = *D_8011FC70 + var_s0 * 0x24;
+      temp_s1 = *playerLandfillRenderStates + var_s0 * 0x24;
       func_80072CC8(temp_s1, selection, 0);
       var_s0++;
     } while (var_s0 < menu[4]);
@@ -36,8 +36,8 @@ void resetMenuTextSelection(u8 *menu, u8 selection)
     {
       do
       {
-        if (*(u8 *) (*D_8011FC70 + var_s2 * 0x24 + 0x1D) == selection)
-          func_80072610(var_s2);
+        if (*(u8 *) (*playerLandfillRenderStates + var_s2 * 0x24 + 0x1D) == selection)
+          selectNextLandfillMenuItem(var_s2);
         var_s2++;
       } while (var_s2 < menu[4]);
     }

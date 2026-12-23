@@ -1,4 +1,4 @@
-extern u8 activePlayerCount;
+extern u8 numberOfActivePlayers;
 extern u8 D_8011EF21;
 extern u8 *D_8011F260;
 /**
@@ -8,7 +8,7 @@ extern u8 *D_8011F260;
 void setWonderPanelPosition(void)
 {
   register u8 *panel = D_8011F260;
-  switch (activePlayerCount)
+  switch (numberOfActivePlayers)
   {
     case 1:
       do { *((s16 *) (panel + 0xB0)) = 0x14C; *((s16 *) (panel + 0xB2)) = 0x90; } while (0);

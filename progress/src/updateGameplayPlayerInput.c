@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 M2C_UNK updatePieceSwapAnimation(void *, void *);
 M2C_UNK func_800676AC(void *);
 M2C_UNK func_80072508(u8);
-M2C_UNK func_8007257C(u8);
+M2C_UNK advanceLandfillRow(u8);
 M2C_UNK playPieceMoveSound(M2C_UNK *, M2C_UNK *, M2C_UNK);
 extern M2C_UNK D_800D3A90;
-extern u8 activePlayerCount;
+extern u8 numberOfActivePlayers;
 extern u8 D_8011EF21;
 extern u8 *D_8011F210;
 extern u8 *D_8011F230;
-extern void *D_8011FC70;
+extern void *playerLandfillRenderStates;
 extern M2C_UNK D_801235B0;
 
 /** Processes gameplay button input for the current player, updating held actions and triggering mapped responses. */
@@ -84,12 +84,12 @@ void updateGameplayPlayerInput(void) {
             playPieceMoveSound(&D_801235B0, &D_800D3A90, 0xE);
         }
     }
-    if (((s32) activePlayerCount >= 3) && (M2C_FIELD(D_8011FC70, u8 *, 5) == 2)) {
+    if (((s32) numberOfActivePlayers >= 3) && (M2C_FIELD(playerLandfillRenderStates, u8 *, 5) == 2)) {
         if (M2C_FIELD(controllerInput, s32 *, 0x8C) & 2) {
             func_80072508(playerIndex);
         }
         if (M2C_FIELD(controllerInput, s32 *, 0x8C) & 1) {
-            func_8007257C(playerIndex);
+            advanceLandfillRow(playerIndex);
         }
     }
 }

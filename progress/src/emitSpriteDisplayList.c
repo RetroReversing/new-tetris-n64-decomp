@@ -1,8 +1,8 @@
 typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
-void func_8006F260(s32);
-void func_8006F300(s32);
+void initializeSpriteQuadVertices(s32);
+void updateSpriteVertexColors(s32);
 void emitTextureRectangleCommands(s32);
 void setSpriteRenderMode(u8, u8);
 M2C_UNK emitTexturedQuadDisplayList(void *, void *);
@@ -42,10 +42,10 @@ void emitSpriteDisplayList(u8 *sprite, s16 *displayMode) {
         D_8011FC4C((s32)displayMode);
         if ((((__repair_record_arg0*)sprite)->field_1 & 1) || (spriteOpacity > 0)) {
             if (spriteOpacity < 0xFF) {
-                func_8006F260((s32) sprite);
+                initializeSpriteQuadVertices((s32) sprite);
             }
             if (spriteOpacity > 0) {
-                func_8006F300((s32) sprite);
+                updateSpriteVertexColors((s32) sprite);
             }
             ((__repair_record_arg0*)sprite)->field_1 = (u8)(((__repair_record_arg0*)sprite)->field_1 & ~1);
         }

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_800A678C(void *, void *);                 /* extern */
-void *func_800A6990(s32);                            /* extern */
+void *createScrollerAssetInstance(s32);                            /* extern */
 s32 func_800A6A74(s32);                              /* extern */
 void guMtxIdentF(void *);                            /* extern */
 
@@ -27,12 +27,12 @@ void guMtxIdentF(void *);                            /* extern */
  */
 void initializeDisplayObjectMatrices(void *displayObject) {
     if (M2C_FIELD(displayObject, s32 *, 0x28) != 0) {
-        M2C_FIELD(displayObject, s32 *, 0) = (s32) func_800A6990(M2C_FIELD(displayObject, s32 *, 0x28));
+        M2C_FIELD(displayObject, s32 *, 0) = (s32) createScrollerAssetInstance(M2C_FIELD(displayObject, s32 *, 0x28));
     }
     if (M2C_FIELD(displayObject, s32 *, 0x2C) != 0) {
         M2C_FIELD(displayObject, s32 *, 4) = func_800A6A74(M2C_FIELD(displayObject, s32 *, 0x2C));
         if (M2C_FIELD(displayObject, s32 *, 0x28) == 0) {
-            M2C_FIELD(displayObject, s32 *, 0) = (s32) func_800A6990(M2C_FIELD(M2C_FIELD(displayObject, s32 *, 4), s32 *, 0x20));
+            M2C_FIELD(displayObject, s32 *, 0) = (s32) createScrollerAssetInstance(M2C_FIELD(M2C_FIELD(displayObject, s32 *, 4), s32 *, 0x20));
         }
         func_800A678C((void *) M2C_FIELD(displayObject, s32 *, 0), (void *) M2C_FIELD(displayObject, s32 *, 4));
     }

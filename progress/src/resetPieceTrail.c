@@ -1,9 +1,9 @@
 s32 func_8006A410(s32, void *);
-s32 func_8006AB84(u8);
+s32 isWonderPiece(u8);
 s32 removePieceTrailNode(void *);
 s32 func_8006D998(void *);
 s32 clearBoardCellIfOccupied(s8, s8);
-extern s32 D_8011FBA0;
+extern s32 gWonderPieceState;
 /**
  * Resets a piece’s trail state and removes it from the active trail list. If it owns a trail node, the
  * node is cleared first, then the piece’s current coordinates are refreshed.
@@ -14,9 +14,9 @@ void resetPieceTrail(u8 *pieceTrail)
   register s32 addr;
   register s8 b1;
   register s8 b2;
-  if (func_8006AB84(pieceTrail[3]) != 0)
+  if (isWonderPiece(pieceTrail[3]) != 0)
   {
-    addr = (D_8011FBA0 + (pieceTrail[3] * 0x12)) + ((0, 4));
+    addr = (gWonderPieceState + (pieceTrail[3] * 0x12)) + ((0, 4));
     func_8006A410(addr, pieceTrail + 8);
     pieceTrail[3] = 0xFF;
   }

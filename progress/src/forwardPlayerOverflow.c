@@ -1,6 +1,6 @@
 void func_80073014(s32, u32);
 extern u8 D_8011EF21;
-extern s32 *D_8011FC70;
+extern s32 *playerLandfillRenderStates;
 extern void *D_8011FC80;
 
 /**
@@ -22,7 +22,7 @@ void forwardPlayerOverflow(u32 overflowAmount) {
         playerState[0x1C] = 0;
     }
     if (overflowAmount != 0) {
-        targetPlayerState = playerState[0x1D] * 0x24 + *D_8011FC70;
+        targetPlayerState = playerState[0x1D] * 0x24 + *playerLandfillRenderStates;
         func_80073014(targetPlayerState, overflowAmount);
     }
 }

@@ -1,0 +1,19 @@
+extern u8 *gMultisquareTrailVertices;
+s32 func_80071394(s32);
+extern void initializePieceDisplayStateForType(void *, s32);
+extern void updateNextPiecePreviews(void *);
+
+/**
+ * Initializes display data for the next queued piece, advances the four-entry preview index, and
+ * refreshes the preview display.
+ */
+void advanceNextPiecePreview(void) {
+    register u8 *previewState;
+    register s32 pieceType;
+
+    previewState = gMultisquareTrailVertices;
+    pieceType = func_80071394(*(s32 *)(previewState + 0x291C));
+    initializePieceDisplayStateForType(((u8 (*)[0xA28])previewState)[*(u8 *)(previewState + 0x2918)] + 0x78, pieceType);
+    *(u8 *)(previewState + 0x2918) = (*(u8 *)(previewState + 0x2918) + 1) % 4;
+    updateNextPiecePreviews(previewState);
+}

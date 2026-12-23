@@ -8,7 +8,7 @@ s32 func_800BF320(u32, u32);
 s32 osPiRawReadIo(u32, u32 *);
 void osWritebackDCache(void *, s32);
 void osInvalICache(void *, s32);
-void func_800B6DF0(void);
+void configureParallelInterfaceHandles(void);
 void osUnmapTLBAll(void);
 void osMapTLBRdb(void);
 void bzero(void *, s32);
@@ -42,7 +42,7 @@ void initializeN64Hardware(void) {
     *(ExcVec *) 0x80000180 = func_800BB7D0;
     osWritebackDCache((void *) 0x80000000, 0x190);
     osInvalICache((void *) 0x80000000, 0x190);
-    func_800B6DF0();
+    configureParallelInterfaceHandles();
     osUnmapTLBAll();
     osMapTLBRdb();
     osPiRawReadIo(4, &memoryConfig);

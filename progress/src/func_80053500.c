@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80054F5C();                            /* extern */
+M2C_UNK scalePieceCoordinatesForRender();                            /* extern */
 M2C_UNK initializeCosineLookupTable();                            /* extern */
 M2C_UNK initializeTetrominoColorData();                            /* extern */
 extern s16 D_800CFED4;
@@ -25,5 +25,5 @@ void func_80053500(void) {
     D_800CFED4 = 1;
     initializeCosineLookupTable();
     initializeTetrominoColorData();
-    func_80054F5C();
+    scalePieceCoordinatesForRender();
 }

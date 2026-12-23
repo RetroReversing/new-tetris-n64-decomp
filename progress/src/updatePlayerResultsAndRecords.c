@@ -19,7 +19,7 @@ extern s32 D_800D014C;
 extern char D_80110A00[];
 extern char D_8011EB2C[];
 extern u8 D_8011EEEC;
-extern u8 activePlayerCount;
+extern u8 numberOfActivePlayers;
 extern u8 D_8011F254;
 extern s32 *D_8011FCF0;
 /**
@@ -47,7 +47,7 @@ void updatePlayerResultsAndRecords(void)
     }
 
     *((u32 *) (results + 0x38)) = 0;
-    *((u8 *) (results + 5)) = activePlayerCount;
+    *((u8 *) (results + 5)) = numberOfActivePlayers;
     *((u8 *) (results + 0)) = countQualifiedPlayers(D_80110A00);
     for (playerIndex = 0; playerIndex < ((s32) (*((u8 *) (results + 5)))); playerIndex++)
     {
@@ -125,7 +125,7 @@ void updatePlayerResultsAndRecords(void)
   }
   else
   {
-    *((u8 *) (results + 5)) = activePlayerCount;
+    *((u8 *) (results + 5)) = numberOfActivePlayers;
     D_800D0144 = 1;
   }
   wonderSceneReady = 0xA;

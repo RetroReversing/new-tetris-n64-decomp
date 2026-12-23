@@ -17,14 +17,14 @@ extern f32 m2c_fbits;
 #endif
 
 u32 nextRandomValue();                                /* extern */
-extern u8 activePlayerCount;
+extern u8 numberOfActivePlayers;
 
 /**
  * Initializes the landfill scroller state, choosing a random active player and setting its counters
  * and sentinel fields to their starting values.
  */
 void initializeLandfillScrollerState(void *scroller) {
-    M2C_FIELD(scroller, s8 *, 0) = (s8) (nextRandomValue() % (u8) activePlayerCount);
+    M2C_FIELD(scroller, s8 *, 0) = (s8) (nextRandomValue() % (u8) numberOfActivePlayers);
     M2C_FIELD(scroller, s8 *, 1) = 0;
     M2C_FIELD(scroller, s16 *, 2) = 0xFF;
     M2C_FIELD(scroller, s16 *, 4) = 0;

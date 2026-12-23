@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80053B84(s32, s32);                    /* extern */
+s32 startPlayerFinishBanner(s32, s32);                    /* extern */
 s32 resetMenuTextSelection(s32, s32);                    /* extern */
 
 struct __rows_arg0_4 { char pad[0xe12c]; struct { s32 m0; } e[1]; };
 void func_80051164(u8 *arg0, s32 arg1, s32 arg2) {
-    func_80053B84(((((struct __rows_arg0_4 *)arg0)->e[arg1].m0)) + 8, arg2);
+    startPlayerFinishBanner(((((struct __rows_arg0_4 *)arg0)->e[arg1].m0)) + 8, arg2);
     (*(s8 *)((s8 *)(*(s32 **)((s8 *)(arg0 + (arg1 * 4)) + 0xE12C)) + 2)) = 0;
     resetMenuTextSelection(arg0 + 0xE0E8, arg1);
     (*(s8 *)((s8 *)arg0 + 0xE50A)) = (s8) arg1;

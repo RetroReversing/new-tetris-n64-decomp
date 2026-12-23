@@ -3,7 +3,7 @@ void func_80073130(u8 *arg0, u8 arg1);
 void updatePlayerIndicatorRows(u8 *arg0, u8 arg1, u8 arg2);
 void initializePlayerIndicatorVertices(void *arg0);
 s32 allocateScrollerAssetBuffer(s32 arg0);
-extern u8 activePlayerCount;
+extern u8 numberOfActivePlayers;
 extern char D_800DDAA0[];
 extern char D_800DDAB8[];
 extern char D_800DDAC4[];
@@ -18,9 +18,9 @@ void initializePlayerIndicators(u8 *arg0)
   register u8 temp_s0;
   register s32 var_s1;
 
-  temp_s0 = activePlayerCount;
+  temp_s0 = numberOfActivePlayers;
   if ((s32)temp_s0 < 3) {
-    *(u8 *)(arg0 + 4) = activePlayerCount;
+    *(u8 *)(arg0 + 4) = numberOfActivePlayers;
   } else {
     *(u8 *)(arg0 + 4) = 4;
   }
