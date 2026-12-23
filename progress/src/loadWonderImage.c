@@ -1,5 +1,5 @@
 s32 waitForAssetTransfers();
-s32 func_80080EC8(s32 *, s32 *, s32, s32);
+s32 decompressAssetBuffer(s32 *, s32 *, s32, s32);
 s32 readAssetDataSynchronously(s32, s32 *, s32);
 s32 osWritebackDCacheAll();
 extern s8 wonderAssetLoadComplete;
@@ -47,7 +47,7 @@ void loadWonderImage(s32 assetBase, s32 *imageData, unsigned int imageIndex)
   if ((imageMagic & 0xFF) == 0x53)
   {
     readAssetDataSynchronously((*((s32 *) (((char *) imageOffsets) + 0))) + assetBase, (s32 *) 0x80000400, imageSize);
-    func_80080EC8(imageData, &decodedSize, decodeBuffer + 8, imageSize - 8);
+    decompressAssetBuffer(imageData, &decodedSize, decodeBuffer + 8, imageSize - 8);
   }
   else
   {
