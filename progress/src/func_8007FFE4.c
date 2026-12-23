@@ -1,6 +1,6 @@
 typedef struct { u8 b[0x78]; } R78;
 typedef struct { s32 m0; R78 m4[2]; } S0;
-void func_800804F0(void *arg0);
+void initializeVideoBuffers(void *arg0);
 void func_80077408(void *arg0, s32 arg1);
 s32 func_80080B08(u8 *arg0);
 s32 func_8007E03C(s32 arg0);
@@ -19,7 +19,7 @@ void func_8007FFE4(u8 *arg0, u8 *arg1)
   register u8 *var_s0;
   register s32 var_s1;
 
-  func_800804F0(arg0 + 0x104);
+  initializeVideoBuffers(arg0 + 0x104);
   func_80077408(arg0 + 4, 9);
   func_80077408(arg0 + 0x7C, 8);
   *(s32 *)(arg0 + 0xF4) = func_80080B08(arg1);

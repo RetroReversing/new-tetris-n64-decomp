@@ -1,6 +1,6 @@
 s32 func_800472F0(s8 arg0, s32 arg1, u8 arg2);
 void func_80051618(s32 *arg0);
-void func_80051CB0(s32 *arg0);
+void updateGameplayPlayers(s32 *arg0);
 void func_80051F30(s32 *arg0);
 void updatePlayerResultsAndRecords(void);
 void func_800721A4(void);
@@ -20,7 +20,7 @@ void func_8006CC80(void) {
 
     temp_s0 = func_800721D8();
     D_801109F4 = getGameUpdateDelta();
-    func_80051CB0(&D_80110A00);
+    updateGameplayPlayers(&D_80110A00);
     func_80051F30(&D_80110A00);
     func_80072248();
     switch (temp_s0) {

@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 func_8004624C(s8); /* matched callee */
 void func_8007ECC8(f32); /* matched callee */
 M2C_UNK initializeHallOfFameEntries(void *);                      /* extern */
-M2C_UNK func_80043ED8(void *);                      /* extern */
+M2C_UNK loadHallOfFamePageAssets(void *);                      /* extern */
 s32 func_8004619C(s8);                              /* extern */
 extern s8 D_800CF830;
 extern s8 D_800CF834;
@@ -36,12 +36,12 @@ void func_800442F8(void *arg0) {
         D_800CF834 = D_800CF830;
     } else if (D_800CF83C != D_800CF838) {
         M2C_FIELD(arg0, s8 *, 1) = func_8004624C(D_800CF838 - 1);
-        func_80043ED8(arg0);
+        loadHallOfFamePageAssets(arg0);
         D_800CF83C = D_800CF838;
         func_8007ECC8(90.0f);
         var_s0 = 1;
     } else if (func_8004619C(M2C_FIELD(arg0, s8 *, 1)) != 0) {
-        func_80043ED8(arg0);
+        loadHallOfFamePageAssets(arg0);
     } else {
         initializeHallOfFameEntries(arg0);
     }

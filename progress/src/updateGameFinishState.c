@@ -1,0 +1,55 @@
+extern u8 *D_8011FB70;
+extern u8 *gMultisquareTrailVertices;
+extern u8 *D_8011F230;
+extern void *D_8011FC00;
+
+extern s32 func_8004A5A0(char *, char *, s32);
+extern void func_80052AA0(void *, u32);
+extern void func_80052DA0(u8 *, u32);
+extern void func_80052F3C(u8 *, u32);
+extern void func_80052FC8(u8 *, u32);
+extern void func_80060770(void *, f32);
+extern void func_8006F064(void *, s32);
+
+/**
+ * Updates the game-finish state, copies its elapsed frame count to related render data, and runs the
+ * handler for the current state. Returns the state’s completion flag.
+ */
+u8 updateGameFinishState(u8 *finishState, u32 frameCount) {
+    register s32 elapsedFrames;
+
+    if (finishState[0x18] == 0) {
+        return 2;
+    }
+    finishState[1] = 0;
+    func_80060770(finishState + 0xC, (f32)frameCount);
+    elapsedFrames = (u32)*(f32 *)(finishState + 0xC);
+    elapsedFrames = (u8)elapsedFrames;
+    D_8011FB70[0x14] = elapsedFrames;
+    gMultisquareTrailVertices[0x291A] = elapsedFrames;
+    D_8011F230[0x5210] = elapsedFrames;
+    D_8011F230[0x5729] = elapsedFrames;
+    D_8011F230[0x5C58] = elapsedFrames;
+    D_8011F230[0x6171] = elapsedFrames;
+    func_8006F064(D_8011FC00, elapsedFrames);
+
+    switch (finishState[0]) {
+        case 1:
+            func_80052DA0(finishState, frameCount);
+            break;
+        case 2:
+            func_80052F3C(finishState, frameCount);
+            break;
+        case 3:
+            func_80052FC8(finishState, frameCount);
+            break;
+        case 4:
+            finishState[1] = 1;
+            break;
+        default:
+            func_8004A5A0("invalid state", "gamefinish.c", 0x17F);
+            break;
+    }
+    func_80052AA0(finishState + 0x20, frameCount);
+    return finishState[1];
+}

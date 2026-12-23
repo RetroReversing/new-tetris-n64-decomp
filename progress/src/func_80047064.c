@@ -1,7 +1,7 @@
 s32 func_80057460();
 s32 beginDisplayListBatch();
 s32 finishDisplayListBatch();
-s32 func_800A0228();
+s32 updatePlayerSceneRendering();
 extern u8 *D_800CFB5C;
 extern s32 D_800CFD50;
 extern s32 D_800E1F80;
@@ -19,7 +19,7 @@ void func_80047064(void)
   void *sp38;
   if (temp_s0 != NULL)
   {
-    func_800A0228(D_801290D0);
+    updatePlayerSceneRendering(D_801290D0);
     beginDisplayListBatch(&gDisplayListHead);
     sp40 = gDisplayListHead;
     gDisplayListHead += 8;

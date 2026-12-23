@@ -9,7 +9,7 @@ extern M2C_UNK func_800773D0(void *);
 extern M2C_UNK func_8007E328(void *);
 extern M2C_UNK func_80084F80(void);
 extern M2C_UNK loadSfxBank(M2C_UNK *);
-extern M2C_UNK func_8009035C(M2C_UNK *, M2C_UNK *);
+extern M2C_UNK initializeMenuScene(M2C_UNK *, M2C_UNK *);
 extern M2C_UNK initializeVersusMenu(M2C_UNK);
 extern s8 D_800CF830;
 extern s8 D_800CF838;
@@ -74,13 +74,13 @@ void finishMenuSelection(void) {
         return;
     }
     if (D_801109F0 == 5) {
-        func_8009035C(&D_800D5850, &D_800D5808);
+        initializeMenuScene(&D_800D5850, &D_800D5808);
         D_800CFEE8 = 4;
         D_800CFD48 = 1;
         return;
     }
     if (D_801109F0 == 6) {
-        func_8009035C(&D_800D5D48, &D_800D5CE8);
+        initializeMenuScene(&D_800D5D48, &D_800D5CE8);
         D_800CFEE8 = 4;
         D_800CFD48 = 1;
         return;

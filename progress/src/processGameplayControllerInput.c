@@ -5,7 +5,7 @@ void func_800676AC(void *);
 s32 getGameUpdateDelta(void);
 s32 buildAiPlacementPlan();
 s32 updatePieceSwapAnimation(s32, void *);
-s32 func_8006734C(void *, s32);
+s32 checkPieceMoveAndTrigger(void *, s32);
 extern volatile u8 *D_800C5E04;
 extern u8 D_800E1F51;
 extern u8 D_800E1F54;
@@ -171,7 +171,7 @@ void processGameplayControllerInput(void)
       case 3:
         if (((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->mA != ((Rec_func_8004311C_temp_s1 *) temp_s1)->m2)
       {
-        func_8006734C(D_8011FB70, 1);
+        checkPieceMoveAndTrigger(D_8011FB70, 1);
         return;
       }
         ((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 = (s8) (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 - 1);
@@ -180,7 +180,7 @@ void processGameplayControllerInput(void)
       case 4:
         if (((Rec_func_8004311C_D_8011FB70 *) D_8011FB70)->mA != ((Rec_func_8004311C_temp_s1 *) temp_s1)->m2)
       {
-        func_8006734C(D_8011FB70, -1);
+        checkPieceMoveAndTrigger(D_8011FB70, -1);
         return;
       }
         ((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 = (s8) (((Rec_func_8004311C_D_800C5E04 *) D_800C5E04)->m5 - 1);

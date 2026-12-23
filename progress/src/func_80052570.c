@@ -13,7 +13,7 @@ extern char D_800DCD78[];
 void func_8004A5A0(s32, s32, s32);
 void audioDebugPrint();
 s32 func_80050E60();
-void func_800630EC(s32);
+void drawHallOfFamePageEntries(s32);
 void func_80042B3C(void);
 void func_8004129C(void);
 void selectPlayerGameState(s32);
@@ -52,7 +52,7 @@ void func_80052570(void) {
         }
     }
     audioDebugPrint(D_800DCD74);
-    func_800630EC(0);
+    drawHallOfFamePageEntries(0);
     func_80042B3C();
     func_8004129C();
     for (var_s3 = 0; var_s3 < base[5]; var_s3++) {

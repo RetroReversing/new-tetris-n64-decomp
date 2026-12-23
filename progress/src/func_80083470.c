@@ -20,7 +20,7 @@ s32 func_8008023C(u8 *, s32);
 void func_80080400(u8 *);
 void func_80083320(void);
 void func_80083450(void);
-s32 func_8009035C(s32 *, s32 *);
+s32 initializeMenuScene(s32 *, s32 *);
 void updateLoadingScene(void);
 extern s8 D_800CFD48;
 extern u8 D_800CFEE8;
@@ -46,7 +46,7 @@ void func_80083470(void) {
     case 2:
         func_8008015C(D_80120248);
         func_80083450();
-        func_8009035C(D_800D53C8, D_800D5378);
+        initializeMenuScene(D_800D53C8, D_800D5378);
         D_800CFEE8 = 4;
         D_800CFD48 = 1;
         D_800D3330 = 0;

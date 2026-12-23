@@ -2,7 +2,7 @@ s32 func_800412E0(u8 *);
 s32 placePieceOnBoard(u8, u8, u8, s32);
 s32 func_800416CC(u8, u8, u8);
 s32 func_80041810(u8, s8, u8);
-s32 func_80041B48(s8, s8, s32 *, u8 *, s32 *);
+s32 validatePiecePlacement(s8, s8, s32 *, u8 *, s32 *);
 s32 func_8003DDA8(u8 arg0, s8 arg1, u8 arg2)
 {
   register s8 var_s0;
@@ -44,7 +44,7 @@ s32 func_8003DDA8(u8 arg0, s8 arg1, u8 arg2)
         if (((s32) arg0) >= var_s0)
         {
           loop_11:
-          if ((func_80041B48(var_s0, var_s1, (s32 *) (&sp33), &sp32, (s32 *) (&sp31)) != 0) && (sp32 == 4))
+          if ((validatePiecePlacement(var_s0, var_s1, (s32 *) (&sp33), &sp32, (s32 *) (&sp31)) != 0) && (sp32 == 4))
           {
             var_s2 = 1;
           }

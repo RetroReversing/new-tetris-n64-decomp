@@ -1,5 +1,5 @@
 s32 func_80081000();
-s32 func_80081044();
+s32 calculateAdler32();
 s32 func_80081490();
 s32 func_80081530();
 s32 checkStackAlignmentAndMemory();
@@ -30,9 +30,9 @@ s32 func_80081A68(void) {
     } while (++sp40 < 16);
     sp44 &= 1;
     if (sp44 == 1) {
-        sp3C = func_80081044(0, 0, 0);
+        sp3C = calculateAdler32(0, 0, 0);
         var_s1 = func_80081000();
-        sp3C = func_80081044(sp3C, var_s1, 0xC8);
+        sp3C = calculateAdler32(sp3C, var_s1, 0xC8);
         if (sp3C == 0xFC1C43C4) {
             var_s1 = 1;
         } else {

@@ -4,7 +4,7 @@ void func_8006CE30(void);
 void func_8006CEDC(void);
 void func_80083160(void);
 s32 func_800444A4();
-s32 func_80045968();
+s32 updateHallOfFameFlow();
 s32 func_80046A34();
 s32 func_800471F8();
 s32 func_8004AD7C();
@@ -49,7 +49,7 @@ void func_8006CF14(void)
 
     case 7:
       func_800444A4();
-      func_80045968();
+      updateHallOfFameFlow();
       return;
 
     case 8:

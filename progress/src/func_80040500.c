@@ -3,7 +3,7 @@ void func_8003E22C(u8 *, u8, u8);
 void func_8003E2C8(s8 *, u8);
 s32 func_8003E458(u8 *, u8 *, u8 *);
 s32 scoreAiPlacement(u8 *, u8, u8 *, u8, s32);
-s32 func_80041B48(u8, u8, u8 *, u8 *, u8 *);
+s32 validatePiecePlacement(u8, u8, u8 *, u8 *, u8 *);
 void func_80041E88(void);
 void sortDisplayListEntries(u8);
 extern u8 *D_800C5E04;
@@ -22,7 +22,7 @@ s32 func_80040500(u8 arg0, u8 arg1) {
     while (var_s0 < *temp_s1) {
         temp_s2 = (u8 *)(((u8 (*)[3])temp_s1)[(s8)*(s8 *)((s32)temp_s1 + var_s0 + 1)]);
         temp_s2 += 7;
-        if (func_80041B48(temp_s2[0], temp_s2[1], &sp33, &sp32, &sp31) == 0) {
+        if (validatePiecePlacement(temp_s2[0], temp_s2[1], &sp33, &sp32, &sp31) == 0) {
             func_8003E2C8((s8 *)temp_s1, var_s0);
         }
         var_s0 = (var_s0 + 1) & 0xFF;

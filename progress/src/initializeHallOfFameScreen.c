@@ -1,0 +1,54 @@
+typedef struct {
+    /* 0x00 */ s8 unk_00;
+    /* 0x01 */ s8 unk_01;
+    /* 0x02 */ u8 unk_02[2];
+    /* 0x04 */ void *unk_04;
+    /* 0x08 */ void **unk_08;
+} S_func_80043C7C_arg0;
+
+extern void *D_800CF59C[];
+extern void *D_800CF7D0[];
+
+void func_8004A34C(void);
+s32 getHallOfFamePage(s8);
+void func_800476F0(s8, s32);
+void func_80076EC0(void *, s32);
+void clearHallOfFameTransition(void *);
+void func_800A4620(s32 *);
+void func_800A4644(s32 *);
+void func_800A4654(s32);
+
+/**
+ * Initializes the Hall of Fame screen for the selected page, setting up each page object and clearing
+ * its transition state. The final step enables the page's display behavior.
+ */
+void initializeHallOfFameScreen(S_func_80043C7C_arg0 *screen) {
+    register s32 objectIndex;
+    register s8 page;
+
+    func_8004A34C();
+    page = (s8)getHallOfFamePage(screen->unk_01);
+    screen->unk_08 = (void **)D_800CF59C[page];
+    page = (s8)getHallOfFamePage(screen->unk_01);
+    screen->unk_04 = D_800CF7D0[page];
+    objectIndex = 0;
+    while (screen->unk_08[objectIndex] != 0) {
+        func_80076EC0(screen->unk_08[objectIndex], 1);
+        if (objectIndex != 0) {
+            func_800A4620(*(s32 **)screen->unk_08[objectIndex]);
+        }
+        if (objectIndex == 1) {
+            func_800A4654(*(s32 *)screen->unk_08[objectIndex]);
+        } else {
+            func_800A4644(*(s32 **)screen->unk_08[objectIndex]);
+        }
+        if (objectIndex == 2) {
+            ((u8 *)screen->unk_08[objectIndex])[0x20] |= 4;
+            (*(s32 **)((s8 *)*(s32 **)screen->unk_08[objectIndex] + 8))[12] = 0;
+        }
+        clearHallOfFameTransition(screen->unk_08[objectIndex]);
+        objectIndex = (objectIndex + 1) & 0xFF;
+    }
+    page = (s8)getHallOfFamePage(screen->unk_01);
+    func_800476F0(page, 1);
+}

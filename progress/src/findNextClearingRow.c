@@ -13,7 +13,12 @@ s32 createMultisquare(s32, s32, s32);
 void func_8006A6F0(void *);
 extern u8 *D_8011FB70;
 
-void func_8006A740(void *arg0) {
+/**
+ * Searches the piece's board bounds for rows ready to clear, prioritizing status 2 before status 1.
+ * When a row is found, it creates the corresponding multisquare effect and advances the clear
+ * animation; otherwise it marks the clear state complete.
+ */
+void findNextClearingRow(void *clearState) {
     Bounds bounds;
     s16 sp2E, sp2C, sp2A, sp28;
     s32 sp24, sp20;
@@ -49,7 +54,7 @@ void func_8006A740(void *arg0) {
     }
     if (sp1F == 2) {
         createMultisquare(sp24, sp20, 2);
-        func_8006A6F0(arg0);
+        func_8006A6F0(clearState);
         return;
     }
     for (sp20 = sp2A; sp20 <= sp2E; sp20++) {
@@ -65,8 +70,8 @@ void func_8006A740(void *arg0) {
     }
     if (sp1F == 1) {
         createMultisquare(sp24, sp20, 1);
-        func_8006A6F0(arg0);
+        func_8006A6F0(clearState);
         return;
     }
-    *(s8 *)((u8 *)arg0 + 1) = 1;
+    *(s8 *)((u8 *)clearState + 1) = 1;
 }

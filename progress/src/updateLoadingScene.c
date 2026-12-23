@@ -30,7 +30,7 @@ M2C_UNK func_8009098C(M2C_UNK *);                   /* extern */
 void reloadMenuModel(void *);                 /* extern */
 M2C_UNK func_80099674(M2C_UNK *);                   /* extern */
 M2C_UNK func_8009F338(M2C_UNK *);                   /* extern */
-M2C_UNK func_800A0228(M2C_UNK *);                   /* extern */
+M2C_UNK updatePlayerSceneRendering(M2C_UNK *);                   /* extern */
 M2C_UNK audioDebugPrint(M2C_UNK *, s32);              /* extern */
 extern s32 D_800CFD50;
 extern s32 D_800D3CF4;
@@ -79,7 +79,7 @@ void updateLoadingScene(void) {
         D_800D3D88 = 0;
     }
     if (D_801291E4 == 0) {
-        func_800A0228(&D_801290D0);
+        updatePlayerSceneRendering(&D_801290D0);
     }
     if (D_801291E4 == 1) {
         func_8007E328((void *)D_801291DC);

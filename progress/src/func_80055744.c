@@ -58,7 +58,7 @@ M2C_UNK func_80057460(Gfx **, s32, s32, s32, s32, s32, s32, s32, s32); /* extern
 M2C_UNK drawFormattedTimeRightAligned(s32, s32 *, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK drawMenuText(Gfx **, s32 *, s32, s32, void *, s32, s32, s32, s32); /* extern */
 M2C_UNK writeSaveRecord(void *, void *, M2C_UNK);        /* extern */
-M2C_UNK func_8009035C(M2C_UNK *, M2C_UNK *);        /* extern */
+M2C_UNK initializeMenuScene(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK updateLoadingScene();                            /* extern */
 M2C_UNK sprintf(); /* extern */
 extern s8 D_800CF830;
@@ -130,9 +130,9 @@ void func_80055744(void) {
         func_80052570();
         D_800D014C = 0;
         if (g->count >= 2 && players[1].cpu == 0) {
-            func_8009035C(&D_800D5D48, &D_800D5CE8);
+            initializeMenuScene(&D_800D5D48, &D_800D5CE8);
         } else {
-            func_8009035C(&D_800D5850, &D_800D5808);
+            initializeMenuScene(&D_800D5850, &D_800D5808);
         }
         D_800CFEE8 = 4;
         D_800CFD48 = 1;
@@ -181,9 +181,9 @@ void func_80055744(void) {
                 return;
             }
             if (g->count >= 2 && players[1].cpu == 0) {
-                func_8009035C(&D_800D5D48, &D_800D5CE8);
+                initializeMenuScene(&D_800D5D48, &D_800D5CE8);
             } else {
-                func_8009035C(&D_800D5850, &D_800D5808);
+                initializeMenuScene(&D_800D5850, &D_800D5808);
             }
             D_800CFEE8 = 4;
             D_800CFD48 = 1;

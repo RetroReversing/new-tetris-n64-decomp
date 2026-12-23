@@ -44,20 +44,24 @@ extern void *D_8012901C;
 extern M2C_UNK D_801290D0;
 extern void *D_801291DC;
 
-void func_8009035C(s32 arg0, s32 arg1) {
-    s32 i;
-    void *p;
+/**
+ * Initializes the four menu player states, loads the menu logo and text, and sets default player
+ * colors. The arguments select the menu setup passed to the scene and its player count.
+ */
+void initializeMenuScene(s32 menuMode, s32 selectedPlayerCount) {
+    s32 playerIndex;
+    void *playerState;
 
-    for (i = 0; i < 4; i++) {
-        p = (i * 0xB8) + 0x28 + (u8 *)&D_8011EF30;
-        func_80060AD4((s32)p);
-        func_80060B04(p, 0xF00, 0x20, 0xA);
-        func_80060B04(p, 0xC000, 0x10, 0x10);
-        *(s32 *)((u8 *)&D_8011EF30 + 0x20) = (*(s32 *)((u8 *)&D_8011EF54 + i * 0xB8) = 0, *(s32 *)((u8 *)&D_8011EF30 + i * 0xB8 + 0x24));
+    for (playerIndex = 0; playerIndex < 4; playerIndex++) {
+        playerState = (playerIndex * 0xB8) + 0x28 + (u8 *)&D_8011EF30;
+        func_80060AD4((s32)playerState);
+        func_80060B04(playerState, 0xF00, 0x20, 0xA);
+        func_80060B04(playerState, 0xC000, 0x10, 0x10);
+        *(s32 *)((u8 *)&D_8011EF30 + 0x20) = (*(s32 *)((u8 *)&D_8011EF54 + playerIndex * 0xB8) = 0, *(s32 *)((u8 *)&D_8011EF30 + playerIndex * 0xB8 + 0x24));
     }
     D_800CFED4 = 4;
     D_800D3CF0 = 0;
-    func_8008F360(&D_801290D0, arg0, arg1);
+    func_8008F360(&D_801290D0, menuMode, selectedPlayerCount);
     D_801291DC = func_8007E03C(0x3A988);
     func_800A8FC8(D_801291DC, 0x1D4C4, 0);
     func_8008F280(&D_801290D0, -1, 0x190, 0x12C, (s32)D_801291DC);
@@ -69,10 +73,10 @@ void func_8009035C(s32 arg0, s32 arg1) {
     configureMenuTextEntries(&D_801290D0);
     D_800D3CF8 = 0;
     loadSfxBank(&D_800D3988);
-    for (i = 0; i < 4; i++) {
-        *(s32 *)((u8 *)&D_800D40BC + i * 0x38) = 0xA0;
-        *(s32 *)((u8 *)&D_800D40B0 + i * 0x38) = 0xFF;
-        *(s32 *)((u8 *)&D_800D40B4 + i * 0x38) = 0xFF;
-        *(s32 *)((u8 *)&D_800D40B8 + i * 0x38) = 0xFF;
+    for (playerIndex = 0; playerIndex < 4; playerIndex++) {
+        *(s32 *)((u8 *)&D_800D40BC + playerIndex * 0x38) = 0xA0;
+        *(s32 *)((u8 *)&D_800D40B0 + playerIndex * 0x38) = 0xFF;
+        *(s32 *)((u8 *)&D_800D40B4 + playerIndex * 0x38) = 0xFF;
+        *(s32 *)((u8 *)&D_800D40B8 + playerIndex * 0x38) = 0xFF;
     }
 }

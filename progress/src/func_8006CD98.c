@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80051CB0(M2C_UNK *);                   /* extern */
+M2C_UNK updateGameplayPlayers(M2C_UNK *);                   /* extern */
 M2C_UNK func_80051F30(M2C_UNK *);                   /* extern */
 M2C_UNK updatePlayerResultsAndRecords();                            /* extern */
 s32 func_80072140(u8);                              /* extern */
@@ -30,7 +30,7 @@ extern u8 D_80110A04;
 
 void func_8006CD98(void) {
     D_801109F4 = getGameUpdateDelta();
-    func_80051CB0(&D_80110A00);
+    updateGameplayPlayers(&D_80110A00);
     func_80051F30(&D_80110A00);
     switch (D_80110A01) {
         case 2:

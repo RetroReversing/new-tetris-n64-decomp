@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 s32 alClose();
 s32 func_8005ED58();
 s32 initializeVideoModeTables();
-s32 func_80085924();
+s32 submitAudioTask();
 s32 func_80085B9C();
 s32 audioDebugPrint();
 s32 osRecvMesg();
@@ -44,7 +44,7 @@ void runAudioManagerThread(s32 arg0) {
             osRecvMesg(audioManagerState + 0x1C8, &sp2C, 1);
             switch (M2C_FIELD(sp2C, s16 *, 0)) {
             case 1:
-                sp34 = func_80085924(*(s32 *)(audioOutputBuffers + ((D_800D3910 % 3U) * 4)), D_800D391C);
+                sp34 = submitAudioTask(*(s32 *)(audioOutputBuffers + ((D_800D3910 % 3U) * 4)), D_800D391C);
                 if (sp34 != 0) {
                     osRecvMesg(audioManagerState + 0x200, &sp2C, 1);
                     func_80085B9C(M2C_FIELD(sp2C, s32 *, 4));

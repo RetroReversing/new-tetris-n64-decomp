@@ -16,9 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s16 D_800D0164;
+extern s16 displayListBatchState;
 
-void beginDisplayListBatch(void **arg0) {
+/**
+ * Appends the standard render state commands to a display list and resets the batch state marker.
+ */
+void beginDisplayListBatch(void **displayListPointer) {
     void *sp2C;
     void *sp28;
     void *sp24;
@@ -31,49 +34,49 @@ void beginDisplayListBatch(void **arg0) {
     void *sp8;
     void *sp4;
 
-    sp2C = *arg0;
-    *arg0 = (u8 *)*arg0 + 8;
+    sp2C = *displayListPointer;
+    *displayListPointer = (u8 *)*displayListPointer + 8;
     M2C_FIELD(sp2C, s32 *, 0) = 0xE7000000;
     M2C_FIELD(sp2C, s32 *, 4) = 0;
-    sp28 = *arg0;
-    *arg0 = (u8 *)*arg0 + 8;
+    sp28 = *displayListPointer;
+    *displayListPointer = (u8 *)*displayListPointer + 8;
     M2C_FIELD(sp28, s32 *, 0) = 0xE3000A01;
     M2C_FIELD(sp28, s32 *, 4) = 0;
-    sp24 = *arg0;
-    *arg0 = (u8 *)*arg0 + 8;
+    sp24 = *displayListPointer;
+    *displayListPointer = (u8 *)*displayListPointer + 8;
     M2C_FIELD(sp24, s32 *, 0) = 0xD7000002;
     M2C_FIELD(sp24, s32 *, 4) = 0x80008000;
-    sp20 = *arg0;
-    *arg0 = (u8 *)*arg0 + 8;
+    sp20 = *displayListPointer;
+    *displayListPointer = (u8 *)*displayListPointer + 8;
     M2C_FIELD(sp20, s32 *, 0) = 0xE2001E01;
     M2C_FIELD(sp20, s32 *, 4) = 1;
-    sp1C = *arg0;
-    *arg0 = (u8 *)*arg0 + 8;
+    sp1C = *displayListPointer;
+    *displayListPointer = (u8 *)*displayListPointer + 8;
     M2C_FIELD(sp1C, s32 *, 0) = 0xE3000C00;
     M2C_FIELD(sp1C, s32 *, 4) = 0;
-    sp18 = *arg0;
-    *arg0 = (u8 *)*arg0 + 8;
+    sp18 = *displayListPointer;
+    *displayListPointer = (u8 *)*displayListPointer + 8;
     M2C_FIELD(sp18, s32 *, 0) = 0xE3001201;
     M2C_FIELD(sp18, s32 *, 4) = 0x3000;
-    sp14 = *arg0;
-    *arg0 = (u8 *)*arg0 + 8;
+    sp14 = *displayListPointer;
+    *displayListPointer = (u8 *)*displayListPointer + 8;
     M2C_FIELD(sp14, s32 *, 0) = 0xE3001402;
     M2C_FIELD(sp14, s32 *, 4) = 0xC00;
-    sp10 = *arg0;
-    *arg0 = (u8 *)*arg0 + 8;
+    sp10 = *displayListPointer;
+    *displayListPointer = (u8 *)*displayListPointer + 8;
     M2C_FIELD(sp10, s32 *, 0) = 0xE3000D01;
     M2C_FIELD(sp10, s32 *, 4) = 0;
-    spC = *arg0;
-    *arg0 = (u8 *)*arg0 + 8;
+    spC = *displayListPointer;
+    *displayListPointer = (u8 *)*displayListPointer + 8;
     M2C_FIELD(spC, s32 *, 0) = 0xE3000F00;
     M2C_FIELD(spC, s32 *, 4) = 0;
-    sp8 = *arg0;
-    *arg0 = (u8 *)*arg0 + 8;
+    sp8 = *displayListPointer;
+    *displayListPointer = (u8 *)*displayListPointer + 8;
     M2C_FIELD(sp8, s32 *, 0) = 0xD9C0F9FA;
     M2C_FIELD(sp8, s32 *, 4) = 0;
-    sp4 = *arg0;
-    *arg0 = (u8 *)*arg0 + 8;
+    sp4 = *displayListPointer;
+    *displayListPointer = (u8 *)*displayListPointer + 8;
     M2C_FIELD(sp4, s32 *, 0) = 0xE200001C;
     M2C_FIELD(sp4, s32 *, 4) = 0x504240;
-    D_800D0164 = -1;
+    displayListBatchState = -1;
 }

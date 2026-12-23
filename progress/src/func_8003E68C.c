@@ -9,7 +9,7 @@ s32 func_8003F4F4();
 s32 placePieceOnBoard();
 s32 func_8004191C();
 s32 func_8004199C();
-s32 func_80041B48();
+s32 validatePiecePlacement();
 s32 initializePieceVisuals();
 s32 func_8003E68C(AiPos *arg0, u8 arg1, u8 arg2, u8 arg3, s16 *arg4, u8 arg5)
 {
@@ -65,7 +65,7 @@ s32 func_8003E68C(AiPos *arg0, u8 arg1, u8 arg2, u8 arg3, s16 *arg4, u8 arg5)
           while ((func_8004199C(x, &sp57, rot, arg5) != 0) && (sp57 >= arg0->y))
           {
             placePieceOnBoard(x, sp57, rot, 8);
-            if ((func_80041B48(arg0->x, arg0->y, &sp56, &sp55, &sp54) != 0) && (sp56 == arg1) && (arg2 != sp55) && (arg3 != sp54))
+            if ((validatePiecePlacement(arg0->x, arg0->y, &sp56, &sp55, &sp54) != 0) && (sp56 == arg1) && (arg2 != sp55) && (arg3 != sp54))
             {
               for (j = 0; j < 4; j++)
               {

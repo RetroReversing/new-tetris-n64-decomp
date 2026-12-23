@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 selectPlayerGameState(s32);                         /* extern */
 s32 func_8005061C(s32);                         /* extern */
-s32 func_8005423C(s32);                         /* extern */
+s32 updateGameplayFrame(s32);                         /* extern */
 s32 func_8006CF08(s32 *, s32 *);        /* extern */
 extern u8 D_800CFEE8;
 extern s32 D_800D0550;
@@ -39,7 +39,7 @@ void func_80051BA8(u8 *arg0) {
                 D_800D0550 = 0xFA0;
             }
             func_8006CF08("Tetris:Update() enter", "Game:Update()");
-            func_8005423C(((((struct __rows_arg0_4 *)arg0)->e[var_s0].m0)));
+            updateGameplayFrame(((((struct __rows_arg0_4 *)arg0)->e[var_s0].m0)));
             func_8006CF08("Tetris:Update() finished", "Game:Update()");
     }
 }

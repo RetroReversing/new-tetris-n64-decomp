@@ -3,7 +3,7 @@ u8 func_8003F300();
 s32 func_8003F4F4();
 s32 func_80040784();
 s32 placePieceOnBoard();
-s32 func_80041B48();
+s32 validatePiecePlacement();
 s32 func_80083560();
 extern u8 D_800C55A0[];
 typedef struct { u8 b[3]; } AiTri;
@@ -59,7 +59,7 @@ s32 scoreAiPlacement(AiPiece *arg0, u8 arg1, u8 *arg2, u8 arg3, u8 arg4)
     {
       placePieceOnBoard(sp5B, sp5A, sp59, 8);
       sp52 = 0;
-      if (func_80041B48(*(temp_s4 + 0), *(temp_s4 + 1), &sp56, &sp58, &sp57) != 0)
+      if (validatePiecePlacement(*(temp_s4 + 0), *(temp_s4 + 1), &sp56, &sp58, &sp57) != 0)
       {
         if (sp58 == 4)
         {
