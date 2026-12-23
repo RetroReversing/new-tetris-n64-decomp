@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 
 s32 getSineValue(u16);
 s32 getCosineValue(u16);
-extern void *gActiveTrailGeometry;
+extern void *gActiveTrail;
 
 typedef struct { unsigned char pad_0[4]; int field_4; unsigned short field_8; short field_A; short field_C; short field_E; short field_10; } __repair_record_arg0;
 /**
@@ -36,9 +36,9 @@ void projectTrailVertex(void *trail, u8 pointIndex, void *output) {
     point = ((__repair_record_arg0*)trail)->field_4 + (pointIndex * 2);
     localX = ((M2C_FIELD(point, s8 *, 1) << 8) - ((__repair_record_arg0*)trail)->field_A) + 0x80;
     localY = ((M2C_FIELD(point, s8 *, 2) << 8) - ((__repair_record_arg0*)trail)->field_C) + 0x80;
-    localX = M2C_FIELD(gActiveTrailGeometry, u16 *, 6) * localX;
+    localX = M2C_FIELD(gActiveTrail, u16 *, 6) * localX;
     localX = (s32) localX >> 8;
-    localY = M2C_FIELD(gActiveTrailGeometry, u16 *, 6) * localY;
+    localY = M2C_FIELD(gActiveTrail, u16 *, 6) * localY;
     localY = (s32) localY >> 8;
     point = (void *)((s8 *)point + 1);
     M2C_FIELD(output, s16 *, 0) = (s16) (((s32) ((localX * cosine) - (localY * sine)) >> 0xE) + ((__repair_record_arg0*)trail)->field_E);

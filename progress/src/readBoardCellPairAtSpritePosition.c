@@ -19,9 +19,12 @@ extern f32 m2c_fbits;
 s32 getBoardCellPair(s32, s16, s16, s32);          /* extern */
 extern s32 gridMotionTargets;
 
-void func_80076458(void *arg0, s32 arg1) {
-    register s32 reg;
+/**
+ * Reads the two board-cell values at the sprite's row and column for the selected player.
+ */
+void readBoardCellPairAtSpritePosition(void *spritePosition, s32 playerIndex) {
+    register s32 motionTargets;
     register s32 dummy_reg1, dummy_reg2;
-    reg = gridMotionTargets;
-    getBoardCellPair(gridMotionTargets, (*(s16 *)((s8 *)arg0 + 0)), (*((s16 *)((s8 *)arg0 + 2))), arg1);
+    motionTargets = gridMotionTargets;
+    getBoardCellPair(gridMotionTargets, (*(s16 *)((s8 *)spritePosition + 0)), (*((s16 *)((s8 *)spritePosition + 2))), playerIndex);
 }

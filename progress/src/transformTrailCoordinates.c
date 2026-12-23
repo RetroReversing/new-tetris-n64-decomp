@@ -12,14 +12,14 @@ typedef struct {
     s16 off14;
 } UnkStruct;
 
-extern UnkStruct *gActiveTrailGeometry;
+extern UnkStruct *gActiveTrail;
 
 /**
  * Scales an input trail point around the trail origin and writes the transformed x and y coordinates
  * plus a zero depth.
  */
 void transformTrailCoordinates(s16 *output, s16 *input, s32 unused) {
-    register UnkStruct *trailGeometry = gActiveTrailGeometry;
+    register UnkStruct *trailGeometry = gActiveTrail;
     register s32 scaledX = input[0] - trailGeometry->off12;
     register s32 scaledY = input[1] - trailGeometry->off14;
     scaledX = (trailGeometry->scale * scaledX) >> 10;

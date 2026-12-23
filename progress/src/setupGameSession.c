@@ -23,7 +23,7 @@ extern void *initializePlayerPieceState(s32, s32 *);
 extern void *func_80072E2C(s32, s32);
 extern u8 numberOfActivePlayers;
 extern u8 D_8011EF21;
-extern void *gActiveTrailGeometry;
+extern void *gActiveTrail;
 extern void *playerLandfillRenderStates;
 extern s32 D_8011FC80;
 /**
@@ -51,7 +51,7 @@ void setupGameSession(u8 *gameSession, void *gameSettings)
   applyGarbageInsertMode(gameSession, gameSettings);
   initializeFallingPieceVerticalExtent(gameSession + 0x6808);
   func_8005FE68(&tileSize, gameSession + 0x6750);
-  func_8006D2C0(gameSession + 0x6838, tileSize, ((s32) (*((u16 *) (((s8 *) gActiveTrailGeometry) + 2)))) >> 8);
+  func_8006D2C0(gameSession + 0x6838, tileSize, ((s32) (*((u16 *) (((s8 *) gActiveTrail) + 2)))) >> 8);
   initializeGameSessionSettings(gameSession + 8, gameSession + 0x51F0, gameSession + 0x6840, gameSession + 0x6838);
   *((s32 *) (((s8 *) gameSession) + 0x674C)) = func_8007283C();
   D_8011FC80 = *((s32 *) (((s8 *) gameSession) + 0x674C));

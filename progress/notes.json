@@ -1669,12 +1669,20 @@
   "score_after": 975
  },
  {
-  "function": "func_8007D214",
+  "function": "initializeVersusWonderScene",
   "text": "Compiler detection: func_8007D214's saved C scores 12 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O2, 160 under its own settings. Evidence: the judge's scores alone. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1795731803.5181901,
   "score_before": 160,
   "score_after": 12
+ },
+ {
+  "function": "updateBoardRowPieceHeight",
+  "text": "Profile probe: this saved C scores 450 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1145 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795731810.113798,
+  "score_before": 1145,
+  "score_after": 450
  },
  {
   "function": "func_800B9F8C",
@@ -3246,7 +3254,7 @@
   "score_after": 975
  },
  {
-  "function": "func_80076458",
+  "function": "readBoardCellPairAtSpritePosition",
   "text": "Profile probe: this saved C scores 492 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 631 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795792814.108564,
@@ -3260,6 +3268,14 @@
   "created_at": 1795792968.613905,
   "score_before": 336,
   "score_after": 336
+ },
+ {
+  "function": "updateBoardRowPieceHeight",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 450 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1145 under its own settings (the saved C: 245); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795793026.570773,
+  "score_before": 245,
+  "score_after": 450
  },
  {
   "function": "initializeBoardPieceCellAnimation",
@@ -4964,7 +4980,7 @@
   "score_after": 505
  },
  {
-  "function": "func_80076458",
+  "function": "readBoardCellPairAtSpritePosition",
   "text": "Profile probe: this saved C scores 492 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 631 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795822686.811958,
@@ -6286,7 +6302,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:7251fcba5b61ee435ad071f58f94906abc54dae56ba7959709e0a55d10f6d12e"
  },
  {
-  "function": "func_80076458",
+  "function": "readBoardCellPairAtSpritePosition",
   "text": "Low progress after 29 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 10 differing rows (10 stack; advisory).\nTarget: addiu $sp, $sp, -0x38\nCandidate: addiu $sp, $sp, -0x28\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x38 | C: addiu $sp, $sp, -0x28\ns T: sw $a0, 0x38($sp) | C: sw $a0, 0x28($sp)\ns T: lw $t7, 0x38($sp) | C: lw $t7, 0x28($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nMoved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nNear-match (score 4): source with `volatile u64 scratch[2]; s16 *temp; register s32 reg; reg = D_8011FCD4; func_800762EC(D_8011FCD4, ...)`. This produces every target instruction except saved-register slots: candidate saves $s0@0x18, $ra@0x1c; target saves $s0@0x20, $ra@0x24. Frame 0x38 and arg homes 0x38/0x3c already match. Do not reintroduce a plain local stage (score 492) or `register s32 reg` initialized inline (same score 4).\n\nNear-match score 4/0. Candidate source (revision b45ef54c7799c1ae5aaf): `volatile u64 scratch[2]; s16 *temp; register s32 reg; reg = D_8011FCD4; func_800762EC(D_8011FCD4, *(s16*)((s8*)arg0+0), *(s16*)((s8*)arg0+2), arg1);` with `s32 func_800762EC(s32,s16,s16,s32);` and `extern s32 D_8011FCD4;`. Only 4 differing rows remain: target saves $s0@0x20/$ra@0x24, candidate saves $s0@0x18/$ra@0x1c; frame (-0x38), arg homes (0x38/0x3c) and all other instructions match. Failed: plain local stage (492), register stage with initializer (4, same), two-locals/copy chains (248-466), scratch size/type changes ([1]/[3] give frame 0x30 and score 10; s32[4]/u8[16] unchanged), extra dummy volatile/u64/s64 locals (10/467), signature/type changes (unchanged 4), ido-7.1 (4), KMC gcc (1297). Next step: find a source construct that grows the low/outgoing-arg area by exactly 8 bytes without adding instructions, shifting the register save area from 0x18/0x1c to 0x20/0x24 while keeping frame 0x38.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795826952.454705,
@@ -10657,7 +10673,7 @@
   "score_after": 222767
  },
  {
-  "function": "func_80076458",
+  "function": "readBoardCellPairAtSpritePosition",
   "text": "Best 4 (rev b45ef54c7799c1ae5aaf): only 4 stack-offset diffs remain (target sw/lw ra 0x24($sp), s0 0x20($sp); candidate 0x1c/0x18); frame -0x38 and all 14 other instructions byte-identical. Tried this session (12 measured compiles): volatile scratch[3]/[4], extra dummy u64/u32/s16 locals, s16* parameter, plain vs register reg, reg used as call arg, non-volatile scratch \u2014 every variant either equal (4) or regressed (10..637). Saved-register slots did not move; every local/type/shape change either leaves the 8-byte gap or adds spills. No simple C rewrite closes this; needs the original translation-unit compiler context (a matched caller changing IDO's frame layout).",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795998934.3773649,
@@ -10917,7 +10933,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b496faf5251a3d1d4a789aa6f4d92a1768cf129d02d886e7f79207adf38f44aa"
  },
  {
-  "function": "func_80076458",
+  "function": "readBoardCellPairAtSpritePosition",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nConfirmed only 4 stack-offset rows differ (ra 0x1c vs target 0x24, s0 0x18 vs 0x20; frame already -0x38 and incoming arg spills match). Growing locals (u64 extra, scratch[3], s32 extra[2]) raised score to 10 with extra frame mismatches; removing volatile or changing scratch to s32[4] unchanged (4). Callee signature variants (void return, void *arg4, extra arg) all unchanged (4). Saved-best 4 remains. The 8-byte saved-register slot shift is not reachable by local-size or signature edits tried so far.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1796005463.182339,
@@ -48955,21 +48971,5 @@
   "score_before": 520,
   "score_after": 520,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:96d0b349dfc4208070b7f849e24d91a86fd4baa3616d3b89f831ae4ace1ddb1c:86c33676306eae263c7b46b20e4720ecce3115e77c82f5c709dd29c79725d880"
- },
- {
-  "function": "updateBoardRowPieceHeight",
-  "text": "Profile probe: this saved C scores 450 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1145 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795731810.113798,
-  "score_before": 1145,
-  "score_after": 450
- },
- {
-  "function": "updateBoardRowPieceHeight",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 450 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1145 under its own settings (the saved C: 245); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795793026.570773,
-  "score_before": 245,
-  "score_after": 450
  }
 ]

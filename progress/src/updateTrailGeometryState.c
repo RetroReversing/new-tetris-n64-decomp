@@ -19,14 +19,14 @@ typedef struct {
 
 typedef struct { char b[4]; } U4;
 
-extern UnkStruct80070A34 *gActiveTrailGeometry;
+extern UnkStruct80070A34 *gActiveTrail;
 
 /**
  * Applies pending updates to the shared trail geometry state, calculating scaled offsets and
  * reciprocal values before clearing its update flags.
  */
 void updateTrailGeometryState(void) {
-    register UnkStruct80070A34 *geometry = gActiveTrailGeometry;
+    register UnkStruct80070A34 *geometry = gActiveTrail;
     register u32 scaledArea;
 
     if (geometry->flags & 8) {

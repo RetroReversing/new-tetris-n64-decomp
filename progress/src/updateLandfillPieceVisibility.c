@@ -19,6 +19,9 @@ extern f32 m2c_fbits;
 M2C_UNK getLandfillPieceStatus(s32, u8);                     /* extern */
 extern s32 *playerLandfillRenderStates;
 
-void updateLandfillPieceVisibility(u8 arg0, u8 arg1) {
-    getLandfillPieceStatus(*playerLandfillRenderStates + (arg0 * 0x24), arg1);
+/**
+ * Looks up the requested landfill piece for a player and updates its visibility status.
+ */
+void updateLandfillPieceVisibility(u8 pieceIndex, u8 playerIndex) {
+    getLandfillPieceStatus(*playerLandfillRenderStates + (pieceIndex * 0x24), playerIndex);
 }

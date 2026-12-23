@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 getSineValue(u16);                             /* extern */
 s32 getCosineValue(u16);                             /* extern */
-extern void *gActiveTrailGeometry;
+extern void *gActiveTrail;
 
 /**
  * Transforms one trail vertex using the trail's scale and the sine and cosine values for its angle. It
@@ -36,9 +36,9 @@ void transformTrailVertex(void *trail, u8 vertexIndex, void *output) {
     vertex = M2C_FIELD(trail, s32 *, 4) + (vertexIndex * 2);
     scaledX = ((M2C_FIELD(vertex, s8 *, 1) << 8) - M2C_FIELD(trail, s16 *, 0xA)) + 0x80;
     scaledY = ((M2C_FIELD(vertex, s8 *, 2) << 8) - M2C_FIELD(trail, s16 *, 0xC)) + 0x80;
-    scaledX = M2C_FIELD(gActiveTrailGeometry, u16 *, 6) * scaledX;
+    scaledX = M2C_FIELD(gActiveTrail, u16 *, 6) * scaledX;
     scaledX = (s32) scaledX >> 8;
-    scaledY = M2C_FIELD(gActiveTrailGeometry, u16 *, 6) * scaledY;
+    scaledY = M2C_FIELD(gActiveTrail, u16 *, 6) * scaledY;
     scaledY = (s32) scaledY >> 8;
     vertex = (void *)((s8 *)vertex + 1);
     M2C_FIELD(output, s16 *, 0) = (s16) ((s32) ((scaledX * cosine) - (scaledY * sine)) >> 0xE);

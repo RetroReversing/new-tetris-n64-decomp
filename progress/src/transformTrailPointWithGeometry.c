@@ -12,14 +12,14 @@ typedef struct {
     s16 off14;
 } UnkStruct;
 
-extern UnkStruct *gActiveTrailGeometry;
+extern UnkStruct *gActiveTrail;
 
 /**
  * Transforms a point relative to the configured input origin, applying the trail scale and output
  * offset.
  */
 void transformTrailPointWithGeometry(s16 *outputPoint, s16 *inputPoint) {
-    register UnkStruct *geometry = gActiveTrailGeometry;
+    register UnkStruct *geometry = gActiveTrail;
     register s32 relativeX = inputPoint[0] - geometry->offE;
     register s32 relativeY = inputPoint[1] - geometry->off10;
     relativeX = (geometry->scale * relativeX) >> 14;

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798003817.164768,
- "revision": 14398,
+ "saved_at": 1798003848.3186,
+ "revision": 14404,
  "title": "NEW TETRIS",
  "platform": "n64",
  "game": {
@@ -4110,21 +4110,6 @@
     "-Xcpluscomm",
     "-Wab,-r4300_mul"
    ]
-  },
-  "224364:2147944940": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O1",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "updateBoardRowPieceHeight",
-   "vram": 2147944940
   }
  },
  "instructions": "",
@@ -4628,8 +4613,7 @@
   "local_source_12884903459": "common_local_source_12884903459.h",
   "local_source_12884903461": "common_local_source_12884903461.h",
   "local_source_12884903467": "common_local_source_12884903467.h",
-  "local_source_12884903468": "common_local_source_12884903468.h",
-  "main": "common_main.h"
+  "local_source_12884903468": "common_local_source_12884903468.h"
  },
  "functions": {
   "initializeControllerQueues": {
@@ -7741,10 +7725,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80070CB8": {
+  "setTrailSegmentBounds": {
    "vram": 2147945656,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80070D00": {
    "vram": 2147945728,
@@ -7945,7 +7929,7 @@
   "updateLandfillPieceVisibility": {
    "vram": 2147951808,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "refreshNewestLandfillPiece": {
    "vram": 2147951880,
@@ -8399,10 +8383,10 @@
    "readable": false,
    "build": "src/main/func_8007641C.c"
   },
-  "func_80076458": {
+  "readBoardCellPairAtSpritePosition": {
    "vram": 2147968088,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "func_800764A0": {
    "vram": 2147968160,
@@ -8794,11 +8778,10 @@
    "matched_by": "manual-5dc0448956f745d5",
    "readable": true
   },
-  "func_8007D214": {
+  "initializeVersusWonderScene": {
    "vram": 2147996180,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8007D214.c"
+   "readable": true
   },
   "buildRingVertexPositions": {
    "vram": 2147996252,
@@ -8845,10 +8828,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
   },
-  "func_8007E45C": {
+  "getAssetHeapAllocatedSize": {
    "vram": 2148000860,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "getAssetHeapFreeBytes": {
    "vram": 2148000932,
@@ -12074,7 +12057,7 @@
   "resetPieceDisplayState": "local_source_12884902479",
   "func_80070C40": "local_source_12884902489",
   "setActiveTrailDimensions": "local_source_12884902490",
-  "func_80070CB8": "local_source_12884902491",
+  "setTrailSegmentBounds": "local_source_12884902491",
   "initializeTrailSystem": "local_source_12884902494",
   "resetDisplayListState": "local_source_12884902497",
   "synchronizeLinkCableInputQueue": "local_source_12884902505",
@@ -12122,8 +12105,8 @@
   "func_8007AADC": "local_source_12884902671",
   "loadPlayerEepromData": "local_source_12884902681",
   "updateWonderBackdropDisplay": "local_source_12884902689",
-  "func_8007D214": "local_source_12884902695",
-  "func_8007E45C": "local_source_12884902705",
+  "initializeVersusWonderScene": "local_source_12884902695",
+  "getAssetHeapAllocatedSize": "local_source_12884902705",
   "getAvailableAssetHeapSize": "local_source_12884902707",
   "countLinkedHeapAssets": "local_source_12884902708",
   "func_8007E5A4": "local_source_12884902709",
@@ -16005,7 +15988,7 @@
    "status": "open"
   },
   {
-   "name": "func_80070CB8",
+   "name": "setTrailSegmentBounds",
    "vram": 2147945656,
    "size": 72,
    "status": "open"
@@ -16767,7 +16750,7 @@
    "status": "open"
   },
   {
-   "name": "func_80076458",
+   "name": "readBoardCellPairAtSpritePosition",
    "vram": 2147968088,
    "size": 72,
    "status": "open"
@@ -17229,7 +17212,7 @@
    "status": "open"
   },
   {
-   "name": "func_8007D214",
+   "name": "initializeVersusWonderScene",
    "vram": 2147996180,
    "size": 72,
    "status": "open"
@@ -17289,7 +17272,7 @@
    "status": "open"
   },
   {
-   "name": "func_8007E45C",
+   "name": "getAssetHeapAllocatedSize",
    "vram": 2148000860,
    "size": 72,
    "status": "open"
@@ -24821,6 +24804,12 @@
    "kind": "func"
   },
   {
+   "name": "setTrailSegmentBounds",
+   "address": 2147945656,
+   "size": 72,
+   "kind": "func"
+  },
+  {
    "name": "initializeTrailSystem",
    "address": 2147945792,
    "size": 384,
@@ -25391,6 +25380,12 @@
    "kind": "func"
   },
   {
+   "name": "readBoardCellPairAtSpritePosition",
+   "address": 2147968088,
+   "size": 72,
+   "kind": "func"
+  },
+  {
    "name": "loadWonderSceneImages",
    "address": 2147968184,
    "size": 528,
@@ -25745,6 +25740,12 @@
    "kind": "func"
   },
   {
+   "name": "initializeVersusWonderScene",
+   "address": 2147996180,
+   "size": 72,
+   "kind": "func"
+  },
+  {
    "name": "buildRingVertexPositions",
    "address": 2147996252,
    "size": 508,
@@ -25796,6 +25797,12 @@
    "name": "freeHeapBlock",
    "address": 2148000552,
    "size": 308,
+   "kind": "func"
+  },
+  {
+   "name": "getAssetHeapAllocatedSize",
+   "address": 2148000860,
+   "size": 72,
    "kind": "func"
   },
   {
@@ -29753,7 +29760,7 @@
    "kind": "bss"
   },
   {
-   "name": "gActiveTrailGeometry",
+   "name": "gActiveTrail",
    "address": 2148662288,
    "size": 8,
    "kind": "bss"
@@ -30480,7 +30487,7 @@
   },
   {
    "address": 2148335336,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
