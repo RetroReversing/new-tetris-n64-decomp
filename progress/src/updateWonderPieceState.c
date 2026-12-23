@@ -1,5 +1,5 @@
 s32 dispatchWonderPieceState();
-s32 func_80072FC4();
+s32 updateWonderPieceAnimationFlags();
 extern void *g_gameState;
 extern s8 *gWonderPieceState;
 /**
@@ -23,7 +23,7 @@ void updateWonderPieceState(void *piece)
       }
       *((s8 *) (((s8 *) piece) + 0)) = 6;
       *((s8 *) (((s8 *) piece) + 2)) = 0;
-      func_80072FC4();
+      updateWonderPieceAnimationFlags();
     }
       break;
 

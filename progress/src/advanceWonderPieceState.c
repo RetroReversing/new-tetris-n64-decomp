@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK markWonderPieceCells();                            /* extern */
 u8 updateWonderPieceTransition(void);                             /* extern */
-M2C_UNK func_80072FC4();                            /* extern */
+M2C_UNK updateWonderPieceAnimationFlags();                            /* extern */
 extern s32 gCurrentFallingPiece;
 extern s8 *g_gameState;
 extern s32 D_8011FBC0;
@@ -52,7 +52,7 @@ void advanceWonderPieceState(void *pieceState) {
                 M2C_FIELD(pieceState, s8 *, 0) = 8;
             } else {
                 M2C_FIELD(pieceState, s8 *, 0) = 6;
-                func_80072FC4();
+                updateWonderPieceAnimationFlags();
             }
             break;
     }

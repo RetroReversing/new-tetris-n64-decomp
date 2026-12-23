@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798003401.84675,
- "revision": 14329,
+ "saved_at": 1798003411.432538,
+ "revision": 14330,
  "title": "NEW TETRIS",
  "platform": "n64",
  "game": {
@@ -4110,36 +4110,6 @@
     "-Xcpluscomm",
     "-Wab,-r4300_mul"
    ]
-  },
-  "196928:2147917504": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O1",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "markWonderPieceCells",
-   "vram": 2147917504
-  },
-  "200228:2147920804": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O1",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "countActiveWonderPieceCells",
-   "vram": 2147920804
   }
  },
  "instructions": "",
@@ -4643,8 +4613,7 @@
   "local_source_12884903459": "common_local_source_12884903459.h",
   "local_source_12884903461": "common_local_source_12884903461.h",
   "local_source_12884903467": "common_local_source_12884903467.h",
-  "local_source_12884903468": "common_local_source_12884903468.h",
-  "main": "common_main.h"
+  "local_source_12884903468": "common_local_source_12884903468.h"
  },
  "functions": {
   "initializeControllerQueues": {
@@ -7549,7 +7518,7 @@
   "isPieceBoardCellClear": {
    "vram": 2147935384,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "hasClearanceForPiecePosition": {
    "vram": 2147935464,
@@ -7602,13 +7571,12 @@
   "initializeScrollerEntryPayload": {
    "vram": 2147936712,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "func_8006EA18": {
+  "nextScrollerEntryId": {
    "vram": 2147936792,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false,
-   "build": "src/main/func_8006EA18.c"
+   "readable": false
   },
   "approachAiPieceTarget": {
    "vram": 2147936832,
@@ -7633,8 +7601,7 @@
   "func_8006EE10": {
    "vram": 2147937808,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false,
-   "build": "src/main/func_8006EE10.c"
+   "readable": false
   },
   "initializeScrollerAssets": {
    "vram": 2147937844,
@@ -8095,11 +8062,10 @@
    "readable": false,
    "build": "src/main/func_80072FB0.c"
   },
-  "func_80072FC4": {
+  "updateWonderPieceAnimationFlags": {
    "vram": 2147954628,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false,
-   "build": "src/main/func_80072FC4.c"
+   "readable": true
   },
   "func_80073014": {
    "vram": 2147954708,
@@ -12147,7 +12113,7 @@
   "func_8006E86C": "local_source_12884902451",
   "initializeBoardPieceCell": "local_source_12884902454",
   "initializeScrollerEntryPayload": "local_source_12884902455",
-  "func_8006EA18": "local_source_12884902456",
+  "nextScrollerEntryId": "local_source_12884902456",
   "func_8006EE10": "local_source_12884902461",
   "func_8006F21C": "local_source_12884902469",
   "resetPieceDisplayState": "local_source_12884902479",
@@ -15874,7 +15840,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006EA18",
+   "name": "nextScrollerEntryId",
    "vram": 2147936792,
    "size": 40,
    "status": "open"
@@ -16444,7 +16410,7 @@
    "status": "open"
   },
   {
-   "name": "func_80072FC4",
+   "name": "updateWonderPieceAnimationFlags",
    "vram": 2147954628,
    "size": 80,
    "status": "open"
@@ -24582,6 +24548,12 @@
    "kind": "func"
   },
   {
+   "name": "nextScrollerEntryId",
+   "address": 2147936792,
+   "size": 40,
+   "kind": "func"
+  },
+  {
    "name": "approachAiPieceTarget",
    "address": 2147936832,
    "size": 524,
@@ -25029,6 +25001,12 @@
    "name": "updateGarbageRowsAnimationState",
    "address": 2147954460,
    "size": 148,
+   "kind": "func"
+  },
+  {
+   "name": "updateWonderPieceAnimationFlags",
+   "address": 2147954628,
+   "size": 80,
    "kind": "func"
   },
   {
@@ -34656,7 +34634,7 @@
   },
   {
    "address": 2148662176,
-   "type": "s32",
+   "type": "u8 *",
    "source": "match"
   },
   {

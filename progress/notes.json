@@ -1789,7 +1789,7 @@
   "score_after": 120
  },
  {
-  "function": "func_80072FC4",
+  "function": "updateWonderPieceAnimationFlags",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2245 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 2865 under its own settings (the saved C: 1820); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795732352.779893,
@@ -3391,7 +3391,7 @@
   "score_after": 2830
  },
  {
-  "function": "func_80072FC4",
+  "function": "updateWonderPieceAnimationFlags",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2245 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 2865 under its own settings (the saved C: 1150); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795794574.082819,
@@ -5028,7 +5028,7 @@
   "score_after": 160
  },
  {
-  "function": "func_80072FC4",
+  "function": "updateWonderPieceAnimationFlags",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2245 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 2865 under its own settings (the saved C: 1055); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795822707.726437,
@@ -6191,6 +6191,14 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:09d3bf9c82ccf9e03975c40e76436fe1e8b67f3b05e04506506523a06d62996b"
  },
  {
+  "function": "countActiveWonderPieceCells",
+  "text": "Profile probe: this saved C scores 1355 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1570 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795824785.333201,
+  "score_before": 1570,
+  "score_after": 1355
+ },
+ {
   "function": "initializeGameStateBuffers",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3630 under ido-5.3 -g -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 4235 under its own settings (the saved C: 1125); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -6303,6 +6311,15 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:b81c1e16cfaae631c69963a81027d1d4067818d735532c78c151a803b30cedc3"
  },
  {
+  "function": "markWonderPieceCells",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 8; 7 differing rows (1 opcode, 6 register; advisory).\nTarget: lb $t8, 1($a1)\nCandidate: lbu $t6, 1($a1)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = blez $a2, 0x48\n  = addiu $a1, $a1, 0x15\n| T: lb $t8, 1($a1) | C: lbu $t6, 1($a1)\nr T: lui $t7, %hi(D_8011FB90) | C: lui $t8, %hi(D_8011FB90)\nr T: lw $t7, %lo(D_8011FB90)($t7) | C: lw $t8, %lo(D_8011FB90)($t8)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest score 35 (near-match), pure register allocation; all 20 instruction forms and frame (16) agree. Correct C (revision 7db2806840b92b0de14c): extern s8 *D_8011FB70; extern s8 *D_8011FB90; void func_80069EC0(void){ register s8 *temp_t0 = D_8011FB90; register s8 *var_a1 = D_8011FB70 + 0x15; register s32 var_a2 = 4; for (; var_a2 > 0; var_a2--) { temp_t0 = D_8011FB90 + var_a1[1]*2; var_a1 += 2; temp_t0[3] = 1; } }. Declaration order puts dead D_8011FB90 load in $a0, var_a1 in $a1, counter in $a2 (all match target). Only 7 register rows differ: byte idx $t6->$t8, global $t8->$t7, sll $t7->$t9, const1 $t9->$t6, loop pointer $a0->$t0. Target loop: lb $t8,1($a1); lui/lw $t7 D_8011FB90; sll $t9,$t8,1; addiu $t6,$zero,1; addu $t0,$t7,$t9; sb $t6,3($t0). Tried and rejected: expression/operand order (unchanged), non-register temp (700), dead reg var + plain temp (330), 2D-array cast (120), pure-expression pointer (120), pointer-type/cast variants (35/230), prove_chain all families + later_local_reuse (no change), try_local_repairs loop forms (worse or unchanged), compiler_experiments/try_compiler (tool errors). Five distinct sources emitted identical bytes, so spelling of the expression is not the lever. Next step: try named intermediates for each loop temp plus score_permutations over declaration/statement order, or a struct-typed D_8011FB90 pointer with field access; if allocation is compiler-decided, test a per-function ido-5.2/6.0 profile.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795827640.637672,
+  "score_before": 565,
+  "score_after": 35,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:eb9c719540e6b901a29d754aba920dabeaec17b1bad3f20d8f09bda28c976750"
+ },
+ {
   "function": "func_80077D38",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 1; 9 differing rows (3 register, 3 stack, 3 operand; advisory).\nTarget: addiu $sp, $sp, -8\nCandidate: addiu $sp, $sp, -0x18\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lw $t6, ($a0)\ns T: addiu $sp, $sp, -8 | C: addiu $sp, $sp, -0x18\n  = bnez $t6, 0x18\n  = andi $a1, $a1, 0xff\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest C so far (score 27, revision 4bf8a4fde12354d835de):\n```\nextern u8 D_800D2CD0[];\ns16 func_80077D38(s32 *arg0, u8 arg1) {\n    register s16 temp_t0;\n    s32 sp0;\n    s32 sp4;\n    s32 sp2;\n    if (*arg0 == 0) return 0;\n    sp4 = 0; sp2 = 0;\n    temp_t0 = ((s16 *)arg0)[D_800D2CD0[arg1] + 2];\n    sp4 = 1; sp2 = (s32) temp_t0;\n    return temp_t0;\n}\n```\nKey: original m2c draft used s32* pointer arithmetic (idx*8 bytes); correct is s16 array index ([idx+2]) giving byte offset idx*2+4. Removing sp0 costs 21 points (stores move to 4/8($sp)); keeping sp0 puts stores at 4($sp)/0($sp) as target does. Remaining 7 diff rows: only frame size (0x10 vs target 0x8) and register allocation (temp in $a2 vs $t0, constant in $t0 vs $t1). Tried unsuccessfully: s32/plain temp, struct of 2 s32, s32 sp[2] array, register sp0/sp2, s16/u8 sp0, static/volatile sp0, union overlay, return type s32, -O2/-O3 flags, array locals. Need a way to get 4($sp)/0($sp) stores with an 8-byte frame (maybe register variable home slot elimination) and $t0/$t1 allocation.\n\nImproved inherited best from 122 to 27. Score-27 C (revision 4bf8a4fde12354d835de) is in saved_best:\nextern u8 D_800D2CD0[]; s16 func(s32 *arg0,u8 arg1){ register s16 temp_t0; s32 sp0; s32 sp4; s32 sp2; if(*arg0==0)return 0; sp4=0; sp2=0; temp_t0=((s16*)arg0)[D_800D2CD0[arg1]+2]; sp4=1; sp2=(s32)temp_t0; return temp_t0; }\nRemaining 7 diff rows: frame addiu $sp,-0x10 vs target -0x8, and register chain (temp in $a2 vs $t0, constant in $t0 vs $t1).\nFAILED approaches (all judged worse or equal): plain s32/s16 temp (spills), struct of 2 s32, s32 sp[2] array (extra addiu), register sp0/sp2/dummy, s16/u8/static/volatile sp0, union overlays, nested block temp, reordering declarations, extra parameters, return type s32, all IDO flag variants (-O2/-O3/-g/mips2/mips3/G8/KPIC). Note: sp0 is needed for stores at 4($sp)/0($sp) but costs 4 bytes of frame; no spelling found that keeps those offsets with an 8-byte frame. sp0 in a union with sp2 (score 42) fixes sp4->4 but puts sp2 at 8.\nroughly 30 source/flag variants: sp0 type/scope/union, temp type/register, declaration order, struct/array locals, flags, extra params\nbest score improved 122 -> 27; no variant beat 27; stores at 4($sp)/0($sp) and all non-frame instructions match; frame 0x10 vs 0x8 and $a2/$t0 register chain remain",
   "by": "opencode-hy4-flash-free-1",
@@ -6320,7 +6337,7 @@
   "score_after": 1881
  },
  {
-  "function": "func_80072FC4",
+  "function": "updateWonderPieceAnimationFlags",
   "text": "[Released without compiling it once; notes not checked by a compile.] Historical best score 1062 after 3143 reuse trials by 5 agents; very hard and no productive next step. Released to work on func_80077D38, where a score-27 candidate has only frame-size and register-allocation diffs left.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795828384.070631,
@@ -10665,6 +10682,15 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b81c1e16cfaae631c69963a81027d1d4067818d735532c78c151a803b30cedc3"
  },
  {
+  "function": "markWonderPieceCells",
+  "text": "Low progress after 25 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 8; 5 differing rows (5 register; advisory).\nTarget: lb $t8, 1($a1)\nCandidate: lb $a3, 1($a1)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = blez $a2, 0x48\n  = addiu $a1, $a1, 0x15\nr T: lb $t8, 1($a1) | C: lb $a3, 1($a1)\n  = lui $t7, %hi(D_8011FB90)\n  = lw $t7, %lo(D_8011FB90)($t7)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest verified 25 at rev 09bb94d53708cfb670a9: add `register s8 v;` at top and rewrite loop body as `v = var_a1[1]; temp_t0 = D_8011FB90 + v * 2;` (was 35 with in-expression load). That fix made the global load match target exactly (lui/lw $t7). Remaining 5 regalloc diffs: target byte->t8, shift->t9, const1->t6, sum->t0, and addu operand order global+shift; candidate byte->a3, shift->t6, const1->t8, sum->a0, addu shift+global. `register s16 v` and mid-block declaration are equal (25); non-register `s8 v` regresses (235); `register u8 v` regresses. Reversed add operands, `register s32` variants and extra `one` local were tried at the earlier 35 baseline without improvement. Next: find a declaration/type shape that moves the byte pseudo off a3 into a t register while keeping the global in t7.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795999153.4991639,
+  "score_before": 35,
+  "score_after": 25,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eb9c719540e6b901a29d754aba920dabeaec17b1bad3f20d8f09bda28c976750"
+ },
+ {
   "function": "func_80057080",
   "text": "Move on: 20 score is a hard ceiling across ~1780 trials by multiple agents. The 4 remaining diffs are all IDO's constant-register allocation order (t6..t9 created in source-store order vs target's reverse); every tested source shape (ascending/descending stores, locals, casts, flags, CSE tricks) either reproduces 20 or regresses to 40+. No further local edit can close it without original translation-unit compiler context; leave precise handoff and work on tractable functions.",
   "by": "opencode-hy4-flash-free-1",
@@ -10689,6 +10715,15 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4bf2cea6e909c8dd23393e4b76f529c2034beac80c60257bd2856b96202b092f"
+ },
+ {
+  "function": "markWonderPieceCells",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 8; 5 differing rows (5 register; advisory).\nTarget: lb $t8, 1($a1)\nCandidate: lb $a3, 1($a1)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = blez $a2, 0x48\n  = addiu $a1, $a1, 0x15\nr T: lb $t8, 1($a1) | C: lb $a3, 1($a1)\n  = lui $t7, %hi(D_8011FB90)\n  = lw $t7, %lo(D_8011FB90)($t7)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nRegister-only diff (score 25): target lb $t8 / sll $t9 / addu $t0 / addiu $t6,1 / sb $t6; candidate uses $a3/$t6/$a0/$t8. Tested against revision 09bb94d53708cfb670a9, all judged: (1) non-register `s8 v` -> 125; (2) inline `temp_t0 = D_8011FB90 + var_a1[1]*2` (no v) -> 35; (3) reorder `v` declaration before others -> 45; (4) `u8 *temp_t0` -> unchanged 25; (5) swap `var_a1 += 2` before temp_t0 assignment -> unchanged 25; (6) direct `D_8011FB90[v*2+3] = 1` -> 275; (7) `v` inside loop initialized -> 25 (unchanged); (8) `register s8 v = 0` -> 125. Automatic local repairs (temporary_hoist_block, assignment_run_move, arithmetic_operand_order) gave 422/270/25. Next idea: try changing declaration order of the two pointer variables and the counter, or introduce an extra dummy register local to shift IDO's lreg allocation; a fresh claim is needed (previous one expired).",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795999612.2725399,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eb9c719540e6b901a29d754aba920dabeaec17b1bad3f20d8f09bda28c976750"
  },
  {
   "function": "func_80077D38",
@@ -48936,40 +48971,5 @@
   "score_before": 520,
   "score_after": 520,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:96d0b349dfc4208070b7f849e24d91a86fd4baa3616d3b89f831ae4ace1ddb1c:86c33676306eae263c7b46b20e4720ecce3115e77c82f5c709dd29c79725d880"
- },
- {
-  "function": "markWonderPieceCells",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 8; 7 differing rows (1 opcode, 6 register; advisory).\nTarget: lb $t8, 1($a1)\nCandidate: lbu $t6, 1($a1)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = blez $a2, 0x48\n  = addiu $a1, $a1, 0x15\n| T: lb $t8, 1($a1) | C: lbu $t6, 1($a1)\nr T: lui $t7, %hi(D_8011FB90) | C: lui $t8, %hi(D_8011FB90)\nr T: lw $t7, %lo(D_8011FB90)($t7) | C: lw $t8, %lo(D_8011FB90)($t8)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest score 35 (near-match), pure register allocation; all 20 instruction forms and frame (16) agree. Correct C (revision 7db2806840b92b0de14c): extern s8 *D_8011FB70; extern s8 *D_8011FB90; void func_80069EC0(void){ register s8 *temp_t0 = D_8011FB90; register s8 *var_a1 = D_8011FB70 + 0x15; register s32 var_a2 = 4; for (; var_a2 > 0; var_a2--) { temp_t0 = D_8011FB90 + var_a1[1]*2; var_a1 += 2; temp_t0[3] = 1; } }. Declaration order puts dead D_8011FB90 load in $a0, var_a1 in $a1, counter in $a2 (all match target). Only 7 register rows differ: byte idx $t6->$t8, global $t8->$t7, sll $t7->$t9, const1 $t9->$t6, loop pointer $a0->$t0. Target loop: lb $t8,1($a1); lui/lw $t7 D_8011FB90; sll $t9,$t8,1; addiu $t6,$zero,1; addu $t0,$t7,$t9; sb $t6,3($t0). Tried and rejected: expression/operand order (unchanged), non-register temp (700), dead reg var + plain temp (330), 2D-array cast (120), pure-expression pointer (120), pointer-type/cast variants (35/230), prove_chain all families + later_local_reuse (no change), try_local_repairs loop forms (worse or unchanged), compiler_experiments/try_compiler (tool errors). Five distinct sources emitted identical bytes, so spelling of the expression is not the lever. Next step: try named intermediates for each loop temp plus score_permutations over declaration/statement order, or a struct-typed D_8011FB90 pointer with field access; if allocation is compiler-decided, test a per-function ido-5.2/6.0 profile.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795827640.637672,
-  "score_before": 565,
-  "score_after": 35,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:eb9c719540e6b901a29d754aba920dabeaec17b1bad3f20d8f09bda28c976750"
- },
- {
-  "function": "markWonderPieceCells",
-  "text": "Low progress after 25 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 8; 5 differing rows (5 register; advisory).\nTarget: lb $t8, 1($a1)\nCandidate: lb $a3, 1($a1)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = blez $a2, 0x48\n  = addiu $a1, $a1, 0x15\nr T: lb $t8, 1($a1) | C: lb $a3, 1($a1)\n  = lui $t7, %hi(D_8011FB90)\n  = lw $t7, %lo(D_8011FB90)($t7)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest verified 25 at rev 09bb94d53708cfb670a9: add `register s8 v;` at top and rewrite loop body as `v = var_a1[1]; temp_t0 = D_8011FB90 + v * 2;` (was 35 with in-expression load). That fix made the global load match target exactly (lui/lw $t7). Remaining 5 regalloc diffs: target byte->t8, shift->t9, const1->t6, sum->t0, and addu operand order global+shift; candidate byte->a3, shift->t6, const1->t8, sum->a0, addu shift+global. `register s16 v` and mid-block declaration are equal (25); non-register `s8 v` regresses (235); `register u8 v` regresses. Reversed add operands, `register s32` variants and extra `one` local were tried at the earlier 35 baseline without improvement. Next: find a declaration/type shape that moves the byte pseudo off a3 into a t register while keeping the global in t7.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795999153.4991639,
-  "score_before": 35,
-  "score_after": 25,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eb9c719540e6b901a29d754aba920dabeaec17b1bad3f20d8f09bda28c976750"
- },
- {
-  "function": "markWonderPieceCells",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 8; 5 differing rows (5 register; advisory).\nTarget: lb $t8, 1($a1)\nCandidate: lb $a3, 1($a1)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = blez $a2, 0x48\n  = addiu $a1, $a1, 0x15\nr T: lb $t8, 1($a1) | C: lb $a3, 1($a1)\n  = lui $t7, %hi(D_8011FB90)\n  = lw $t7, %lo(D_8011FB90)($t7)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nRegister-only diff (score 25): target lb $t8 / sll $t9 / addu $t0 / addiu $t6,1 / sb $t6; candidate uses $a3/$t6/$a0/$t8. Tested against revision 09bb94d53708cfb670a9, all judged: (1) non-register `s8 v` -> 125; (2) inline `temp_t0 = D_8011FB90 + var_a1[1]*2` (no v) -> 35; (3) reorder `v` declaration before others -> 45; (4) `u8 *temp_t0` -> unchanged 25; (5) swap `var_a1 += 2` before temp_t0 assignment -> unchanged 25; (6) direct `D_8011FB90[v*2+3] = 1` -> 275; (7) `v` inside loop initialized -> 25 (unchanged); (8) `register s8 v = 0` -> 125. Automatic local repairs (temporary_hoist_block, assignment_run_move, arithmetic_operand_order) gave 422/270/25. Next idea: try changing declaration order of the two pointer variables and the counter, or introduce an extra dummy register local to shift IDO's lreg allocation; a fresh claim is needed (previous one expired).",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795999612.2725399,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eb9c719540e6b901a29d754aba920dabeaec17b1bad3f20d8f09bda28c976750"
- },
- {
-  "function": "countActiveWonderPieceCells",
-  "text": "Profile probe: this saved C scores 1355 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1570 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795824785.333201,
-  "score_before": 1570,
-  "score_after": 1355
  }
 ]

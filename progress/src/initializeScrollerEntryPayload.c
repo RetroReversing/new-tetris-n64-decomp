@@ -16,11 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s8 func_8006EA18();                                 /* extern */
+s8 nextScrollerEntryId();                                 /* extern */
 
-void initializeScrollerEntryPayload(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0) = func_8006EA18();
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s8 *, 1) = -1;
-    M2C_FIELD(arg0, s8 *, 2) = -1;
+/**
+ * Initializes a scroller entry with a fresh entry ID, a zeroed word at offset 4, and -1 in the two
+ * byte fields at offsets 1 and 2.
+ */
+void initializeScrollerEntryPayload(void *entry) {
+    M2C_FIELD(entry, s8 *, 0) = nextScrollerEntryId();
+    M2C_FIELD(entry, s32 *, 4) = 0;
+    M2C_FIELD(entry, s8 *, 1) = -1;
+    M2C_FIELD(entry, s8 *, 2) = -1;
 }
