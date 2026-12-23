@@ -10206,7 +10206,7 @@
   "score_after": 120
  },
  {
-  "function": "func_80062788",
+  "function": "loadWonderModeAssets",
   "text": "Large 573-insn function; best 17771 (68.9%). Target frame -0x28 saving only $ra; every candidate variant spills pointer temps or saves s0-s5. The six `register void *` temps were m2c artifacts; likely original used one reused pointer per if-block (or direct expressions), keeping live ranges short so IDO uses only t-regs. Also unresolved: case 0 builds an 8-byte arg for func_8007523C via bzero + five s8/s16 locals; a single 8-byte struct local typed from func_8007523C's Src struct may fix the stack layout there. Compiler is confirmed ido-5.3 -O1 -mips1 (gcc gave 62049). Jump-table offsets track extra instruction count, not a data error.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795986195.249648,
@@ -10271,7 +10271,7 @@
   "score_after": 992
  },
  {
-  "function": "func_8008C2F0",
+  "function": "updateAudioEnvelopeMixer",
   "text": "Best candidate revision bf41ff45d1ade8647e62, score 1780 (96.7%), frame matches (-0x60). Key wins: (1) inline every m2c temp_* - IDO -O1 gives each declared local a 4-byte stack slot; only the 16 spNN locals belong in the original. (2) D_800D3BB0/D_800D3CAE are `extern s16[]`, index directly (target uses lh, not lbu). (3) sp48 needs a plain stack reload at the inner `if (sp48 < 0)`: declare `union { s32 i; volatile s32 v; } sp48;` and check `sp48.v` (plain cast gives addiu;lw, volatile local adds an extra load before the outer comparison). (4) case 13's bit-copy is `union { f32 f; s32 i; } sp2C; sp2C.f = *(f32*)&sp38->0xC; call(..., sp2C.i)` - target is lwc1/swc1 then lw $a2,0x2c($sp), no cvt. Remaining: only register-allocation/scheduling diffs (~232 rows), no opcode diffs. First diff: case 13 callback reloads use $t0/$t1 swapped vs target; multiplication blocks have `lh; lui(other table); multu` in target vs our `lh; nop; multu; lui`. Jump table first entry still 8 bytes off (2 extra insns). Try declaration/statement order changes to shift IDO register allocation.\n\nBest revision bf41ff45d1ade8647e62 scores 1780 (96.7%, 550 target / 552 ours, frame -0x60). Wins: inline all 15 m2c temp_* locals (IDO -O1 slots every local); D_800D3BB0/D_800D3CAE are s16[] indexed directly; sp48 = union { s32 i; volatile s32 v; } gives the target's `lw $t2,0x48($sp); nop; bgez` (plain volatile cast adds addiu; whole volatile adds an early load); case 13 bit-copy = union { f32 f; s32 i; } sp2C; sp2C.f = *(f32*)&sp38->0xC, pass sp2C.i (lwc1/swc1 then lw $a2,0x2c($sp), no cvt). Remaining: ~232 register/scheduling rows, 2 extra insns (jump table entry 8 bytes off), first diff at case 13 callback reloads (target $t0=sp38/$t1=sp58, ours swapped); table mult target `lh; lui; multu` vs ours `lh; nop; multu; lui`. Regressed: register temp, f32 sp2C, pointer-cast copy, local-repair families.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795986652.89827,
@@ -10328,7 +10328,7 @@
   "score_after": 520
  },
  {
-  "function": "func_8003F7AC",
+  "function": "searchFallingPiecePath",
   "text": "Low progress after 31 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 17; 172 differing rows (10 opcode, 145 register, 2 stack, 2 branch target, 11 operand, 2 deleted; advisory).\nTarget: addu $s5, $t6, $t8\nCandidate: addu $s5, $t8, $t6\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $t0, %hi(D_8011FB70)\n  = sll $t8, $t7, 2\nr T: addu $s5, $t6, $t8 | C: addu $s5, $t8, $t6\n  = lbu $t9, 1($s5)\n  = lw $t0, %lo(D_8011FB70)($t0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795987046.28512,
@@ -10361,7 +10361,7 @@
   "score_after": 5219
  },
  {
-  "function": "func_8003F7AC",
+  "function": "searchFallingPiecePath",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 2; 267 differing rows (231 register, 4 stack, 1 branch target, 29 operand, 2 inserted; advisory).\nTarget: lw $t6, 0x50($sp)\nCandidate: lw $t7, 0x50($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $sp, $sp, -0x50\n  = sw $a0, 0x50($sp)\nr T: lw $t6, 0x50($sp) | C: lw $t7, 0x50($sp)\n> T:  | C: addiu $t6, $zero, 4\n> T:  | C: sw $ra, 0x34($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest current candidate revision 94184301cdba6d4e408b = score 892 (596 insns, exact count). Recovery history: 9841 -> 1252 -> 892.\n\nVERIFIED WIN: the second switch (after the duplicate check, on arg1) needs an explicit `case 2:` label in addition to default. Adding `case 2: default: return 0;` recovered the missing `addiu $at,$zero,2; beq $s6,$at,.L8003FB98` pair and improved 1252 -> 892. Do not remove it.\n\nFAILED/NEUTRAL experiments (do not repeat):\n- Correct all three callee prototypes to their matched definitions (func_800406B0 void(u8,s8*,s8*), func_800408B0 s32(u8,u8,u8), func_8004172C s32(s8,s8,s8)) plus s8 stack locals: regressed 1252 -> 3040. Target uses `lbu` on stack slots 0x42/0x43, so sp43/sp42 must stay u8. The original caller evidently used the \"wrong\" prototypes in the best source.\n- Reversing the pointer arithmetic `p = (*arg0*4) + (u8*)arg0` (all three sites) vs `(u8*)arg0 + (*arg0*4)`: score-neutral at 1252, does not fix the first `addu $s5,$t6,$t8` vs swapped diff.\n- Typed global `extern S_8011FB70 *D_8011FB70; #define G D_8011FB70`: neutral at 892.\n- Declaration reorder putting `register u8 *p` first: 892 -> 1122.\n- Dropping `register` from temp_s0: 892 -> 2588.\n- Local repair families: matched_integer_prototype on func_8004172C neutral (892); mA signedness 3117; literal local 1659.\n\nRemaining 167 rows are almost entirely register allocation (152 reg, 12 operand, 2 stack, 1 branch target). First mismatch stays `addu $s5,$t6,$t8` vs `addu $s5,$t8,$t6` at the `p = ...` line; note the C expression-order swap does not affect it. Allocation chains from brief: $s1 -> $t2, $t2 -> $t3, $t4 -> $t5, $t7 -> $t9. Stack slot swaps 0x42 <-> 0x43 for sp42/sp43. Next step: attack the `andi $s1,$v0,0xff` vs `$t2` difference in case 0 (target keeps the do-while condition in saved register $s1) via a local temporary/lifetime change, not a whole-block declaration reorder.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795987359.0818172,
@@ -16409,7 +16409,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d4d63c6f7ca3562eab8a8edb03615777914c5635e0c51a0936a60444bd862873"
  },
  {
-  "function": "func_80062788",
+  "function": "loadWonderModeAssets",
   "text": "Stub reduced to the first if-block with the three func_80061A3C calls, after dropping the m2c draft's undefined symbols and register declarations.\nScore 52558 (8.2%). Only 49 of 573 target instructions emitted. The frame is -0x28 in the target but -0x20 here; the switch on arg0 (8 cases of func_800764A0/B8/EC0 calls), the D_800CFED4 == 2 and >= 3 branches, and the bzero/sp20 setup are all missing.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797301985.553587,
@@ -16418,7 +16418,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6c971c29b5a6e30cf2401eb72a9acc284c421d007eb6c61a090ada633da338f4"
  },
  {
-  "function": "func_8003F7AC",
+  "function": "searchFallingPiecePath",
   "text": "Best 845 (98.5%) remains on revision e79f15e44099b23a0c6a. Still differs: the target keeps the scan counter/pointer in $s5 (`addiu $s5,$s5,1` in the scan loop) and computes `addu $s5,$t6,$t8` directly; ours uses `addu $s5,$t8,$t6` plus an extra `move $s5,$t9`, so the jump table jtbl_800DB440 entries are 4 bytes off. Tried, all worse or equal: swapping operands of the first p= expression (845, no change); deleting the dead `p++;` (1045); rewriting the scan while-loop as `for (var_s1 = 0; ...; var_s1++, p += 4)` (1045, the loop now emits `move $s1,$zero` where the target has `addiu $s5,$s5,1`). try_local_repairs had no untried families left. Next step: make the scan loop index live in $s5 by using a pointer-compare loop, e.g. `for (q = (u8*)arg0 + 1, end = q + 4*(*arg0); q != end; q += 4)`, then recheck the first differing row and the jump table offsets.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797302078.362445,
@@ -17952,7 +17952,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:79837f03dc9ead1a37f53396c48273a08c9a253d8d718a7ba051d8c43d46dafc"
  },
  {
-  "function": "func_8003F7AC",
+  "function": "searchFallingPiecePath",
   "text": "Not matched. Compiled the saved best this session: score 845 (596 target vs 597 insns). The register-allocation difference is the addu $s5 operand order (target `addu $s5,$t6,$t8`, ours `addu $s5,$t8,$t6`), which cascades into lbu/lb register swaps. Also a linker data diagnostic: jtbl_800DB440 entries differ from the ROM (ours 80 03 f9 0c..., ROM 80 03 f9 08...), i.e. the case-table offsets are 4 bytes off, so the case arms' code size is wrong, not just registers. Next step: fix the code-size difference first (the extra `move $s5,$t9` at the scan loop tail), rather than operand order. Operand-order swaps alone were tried and gave no change.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797328681.204716,
@@ -17997,7 +17997,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
  },
  {
-  "function": "func_80062788",
+  "function": "loadWonderModeAssets",
   "text": "Measured this session: the current candidate scores 1912 (96.6%), which is the saved best. The 52558 stub note in the earlier handoff is stale. Remaining mismatch: frame. Target is addiu $sp,-0x28 saving only $ra; ours is -0x38 and also saves $s0 and $a0 (the sw $a0 at 0x38 and sw $s0 at 0x18). The jump table jtbl_800DD37C..3BC differs from the ROM by a fixed offset, so the case label addresses move when the frame changes. The `register` storage-class warnings (lines 99-101) come from the empty `register ` declarations left by m2c; remove them. Next step: remove the empty `register` declarations and the `register void *temp_t7` line, and drop the spills of $a0/$s0 (use direct expressions in the if-blocks) to reach the -0x28 frame, then re-judge; the jump-table offsets should follow.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797329317.667752,
@@ -19729,7 +19729,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
  },
  {
-  "function": "func_8003F7AC",
+  "function": "searchFallingPiecePath",
   "text": "Compiled the saved best this session: 845 (596 target vs 597 insns), unchanged. Remaining diff: the extra `move $s5,$t9` (target has none) and the register cascade it causes (addu $s5,$t6,$t8 vs ours addu $s5,$t8,$t6, then lbu/lb swaps). The jump table jtbl_800DB440 is 4 bytes off the ROM because of that one extra instruction, so fixing the instruction count should fix the table too. Next step: remove the extra move by restructuring the p = (*arg0*4)+arg0 / p++ / p = arg0+1 sequence so that one pointer value survives into the scan loop.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797341879.37336,
@@ -19747,7 +19747,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d4d63c6f7ca3562eab8a8edb03615777914c5635e0c51a0936a60444bd862873"
  },
  {
-  "function": "func_80062788",
+  "function": "loadWonderModeAssets",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. Handoff only: the saved best (1912, 96.6%) has a frame mismatch: target is addiu $sp,-0x28 saving only $ra, ours is -0x38 and also saves $s0 and $a0. The machine draft in the claim is not compilable as-is (undefined D_800D1780/D_800D181C etc. and stray empty `register` declarations); start from the saved best, not the draft. Next step: remove the stray `register` declarations and keep sp20 (8-byte bzero buffer) as the only stack local so the frame shrinks to 0x28.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797341892.566336,
@@ -20142,7 +20142,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:deadf09d790bac68f73823809f16309cc66155642627a133d70eda537e98c54c"
  },
  {
-  "function": "func_80062788",
+  "function": "loadWonderModeAssets",
   "text": "Not matched. Draft was not compilable as given (bare `register` lines, undefined D_800D1780/D_800D181C in the draft header). I removed the bare `register` lines and a junk do-while around sp24/sp26; that gave 3583 (current candidate 0690ed6df43ef8ae57dd), still worse than saved best 1728. Remaining diffs: frame size (target -0x28 saving only $ra; ours -0x30/-0x38 with spilled $a0 and $s0), local layout (target bzero/sp20 at 0x20, sb at 0x20/0x21, sh 0xd0 at 0x24), and register allocation around the three M2C_FIELD copies. Jump tables jtbl_800DD37C/39C/3BC differ from ROM by small fixed amounts, so some of the last-row data mismatch may be linker-side, not C. Next step: restore get_candidate(base=\"saved_best\") and work on the frame first: give the locals an explicit struct for the 0x20-byte blocks, and check whether the 8-byte bzero buffer is a s16 pair array rather than separate sp20/sp21/sp22 variables.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797385280.272896,
@@ -20524,7 +20524,7 @@
   "score_after": 75417
  },
  {
-  "function": "func_80062788",
+  "function": "loadWonderModeAssets",
   "text": "Not matched. My bcopy-based rewrite scored 22700, worse than saved best 1728, so the saved best stays. Target block copies of the 0x60-byte blocks at D_800D0930 + arg0*0x60 are inline lw/sw pairs (not bcopy calls). The frame is addiu $sp,-0x28 saving only $ra, and arg0 is stored at 0x28($sp). A linker diagnostic shows the jtbl_800DD37C data differs from the ROM (0x800DD37E-0x800DD39C), so the switch table layout needs checking. Next step: rewrite the D_800CFED4==1 block copies as struct assignments and check the jump table before tuning registers.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797386485.137863,
@@ -20889,7 +20889,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:517e5cdc3611602df5b5a213ceba0268291d55dd4f531180fd68964710a05534"
  },
  {
-  "function": "func_80062788",
+  "function": "loadWonderModeAssets",
   "text": "[Released without compiling it once; notes not checked by a compile.] Haiku-5.5 session: no compile made on this claim. The saved draft does not compile as given (bare `register` lines, undefined D_800D1780/D_800D181C in the header). Next step: fix the header and the bare register lines first, then start from the existing saved best (1728). Per the earlier handoff, the frame should be -0x28 with only $ra saved.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797387436.121099,
@@ -24734,7 +24734,7 @@
   "score_after": 85161
  },
  {
-  "function": "func_80062788",
+  "function": "loadWonderModeAssets",
   "text": "Not matched. Saved best (1728) is the auto draft, which does not compile as given. My compiling rewrite (char-array globals, per-arg block copies at D_800D0930 + arg0*0x60, switch on arg0 with func_800764A0/B8 calls) scores 22223 at revision 92eda4085c88ede2e53e, worse than saved best. Blockers: (1) the target frame is 0x28 with sw $ra at 0x14 and arg0 at 0x28, ours 0x20; (2) linker reports the jtbl_800DD37C switch table data differs from the ROM at 0x800DD37E-0x800DD39C, so the switch jump table or its extent may be wrong; resolve that before tuning instructions. Next step: check the jtbl_800DD37C extent with get_boundary_evidence, then restore saved_best and fix the frame size.\ncompiling rewrite: char-array globals, inline 0x60-byte block copies, switch on arg0 with func_800764A0/B8 calls\nscore 22223 (worse than saved best 1728); frame 0x20 vs target 0x28; jtbl_800DD37C data differs from ROM",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797417490.0607748,
@@ -24832,7 +24832,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:fb4dd3f1e4f8b63217c71bc1ee3ee83ece159e26398fd843411ed422b14366b5"
  },
  {
-  "function": "func_8003F7AC",
+  "function": "searchFallingPiecePath",
   "text": "Session claude-haiku-5-5-3 (low effort). Saved best 845 (rev e79f15e44099b23a0c6a) is the starting point; no better found. try_local_repairs ran 6 variants, none better: operand-swapped else branch (1080), extern signed-char prototype (845, equal), do-while as goto (1050), mA as s8 (3085), m12 declaration move (1610), literal-multiplier temp (1675). The saved C also compiles. Remaining diff: target `addu $s5,$t6,$t8` vs ours `addu $s5,$t8,$t6` at the `p = (*arg0 * 4) + (u8 *)arg0` path, cascading lbu/lb swaps. The jtbl_800DB440 data is 4 bytes off the ROM because our extra `move $s5,$t9` shifts the case table. Next step: find the one extra instruction (target has no `move $s5,$t9`) and fix it before touching register order; the candidate's pointer arithmetic for p+1/p+2/p+3 is the likely source.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797417642.030838,
@@ -25439,7 +25439,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0d5c1b4a5c646dcfd6ba2a784082964b48fb2e4ea2e54116a7cd1c94cbef4981"
  },
  {
-  "function": "func_80062788",
+  "function": "loadWonderModeAssets",
   "text": "Session haiku-5-5-4 (low effort): the saved best (1728, rev c92fdce610bb00a7772e) is a machine draft that does not compile (undefined D_800D1780/D_800D181C, bare `register` lines). My one compile this claim was a short stub I wrote by hand, not the saved best: 54453, 50 of 573 instructions, so it says nothing about the saved draft. Frame is 0x28 with sw $ra at 0x14 and arg0 at 0x28 (stub had 0x20). Not attempting a full rewrite at this effort. Next step: fix the header declarations and bare `register` lines in the saved draft so it compiles, then recompile it unchanged to get a real baseline before changing anything.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797418532.813507,
@@ -26026,7 +26026,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:517e5cdc3611602df5b5a213ceba0268291d55dd4f531180fd68964710a05534"
  },
  {
-  "function": "func_80062788",
+  "function": "loadWonderModeAssets",
   "text": "Session haiku-5-5-4 (low effort), one compile. A hand-cut stub (no per-arg loops, no switch, 65 of 573 insns) scored 51430, worse than saved best 1728 (rev c92fdce610bb00a7772e, the m2c draft). Stub is not a candidate. Saved draft still fails to compile (bare `register` lines, undefined D_800D1780/D_800D181C until those externs are declared). Frame is 0x28 (sw $ra at 0x14, arg0 at 0x28); draft's frame is 0x38. Next step: start from the saved draft, delete the bare `register` lines and the sp24 do-while, keep the full 8-case switch on arg0 with its func_800764A0/B8 calls, then compile once and fix the frame size before tuning registers.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797419492.26684,
@@ -27954,7 +27954,7 @@
   "score_after": 247
  },
  {
-  "function": "func_8003F7AC",
+  "function": "searchFallingPiecePath",
   "text": "Session claude-haiku-5-5-3 (low effort). Rechecked saved C: 805 (596 vs 596 insns, 152 differing rows, mostly register). Tried swapping the addu operands in `p = (*arg0 * 4) + (u8 *)arg0` to `(u8 *)arg0 + (*arg0 * 4)`: no effect (still 805). Not tried further. Next step: the target's `addu $s5,$t6,$t8` pairs with lbu/lb ordering across the first while-loop compare (rows 39-50); try reordering the three G->m11/m12/mA comparisons in the loop guard, or try_local_repairs with pointer_integer_phase_union before broad rewrites.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797567794.047801,
@@ -28014,7 +28014,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:fb4dd3f1e4f8b63217c71bc1ee3ee83ece159e26398fd843411ed422b14366b5"
  },
  {
-  "function": "func_8003F7AC",
+  "function": "searchFallingPiecePath",
   "text": "claude-haiku-5-5-4 (low effort): saved best 805 (rev 69b6f9ba29975907a8bb, from claude-haiku-5-5-3) is the baseline and still compiles here. Tried removing the dead-looking `p++;` before `p = (u8 *)arg0 + 1;`: 1005, worse. The target keeps an `addiu $s5,$s5,1` at that point, so the `p++` is a real pointer increment and must stay. The remaining diffs are register choices (addu operand order at `p = (*arg0*4)+(u8*)arg0`, lui/lw temp registers for G->m11/m12/mA) plus one branch target `b .L924` vs `b .L3ec`. Next step: work on the branch target first with a restructured do-while case 0 (its condition contains `& 0xFF`), then the addu operand order via try_local_repairs(pointer_integer_phase_union).",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797567931.002302,
@@ -28084,7 +28084,7 @@
   "score_after": 805
  },
  {
-  "function": "func_8003F7AC",
+  "function": "searchFallingPiecePath",
   "text": "claude-haiku-5-5-3 (low effort): saved candidate rev 69b6f9ba29975907a8bb rechecks at 805 (596 vs 596 insns, 152 differing rows, mostly register). Tried: (a) swapping addu operands in `p = (*arg0 * 4) + (u8 *)arg0` -> still 805; (b) splitting into `temp_s0 = *arg0 * 4; p = (u8 *)arg0 + temp_s0;` -> 1130 (worse; the temp's register lifetime collides with the s0 save slot, and the target keeps the lb into $t7). Not kept. Next step: start from the saved 805 baseline; the target computes the offset in $t7 before `sll $t8,$t7,2` (not $s0), so try a dedicated s32 local for `*arg0` that is read once, with try_local_repairs on the pointer_integer_phase_union family, rather than a temp for the product.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797568757.088258,
@@ -28137,7 +28137,7 @@
   "score_after": 1005
  },
  {
-  "function": "func_80062788",
+  "function": "loadWonderModeAssets",
   "text": "Session haiku-5-5-3. Rebuilt the draft into a compiling version: struct copies (__repair_words8/7) before the func_8004A34C call, 8-case switch under D_800CFED4==1, three func_80061A3C calls after the switch, func_8004A34C() at top. Score 49825 -> 25107 -> 6433 -> 5903 (89.6%, 549 of 573 insns). Still differs: (1) the case-0 bzero/sp20 stack-slot layout (bzero target at 0x20, mine 0x22); (2) register allocation for the struct copies (target lui $t1 for D_800D0930, mine $t9); (3) jtbl_800DD37C data differs in entries 0 and 1 (case bodies are laid out differently, so the jump-table targets do not match yet); (4) the ==2 and >=3 blocks were dropped from the last compile and need restoring (draft has empty switches there). Untested next step: restore the ==2/>=3 blocks and the empty switches, then try_local_repairs on the stack layout (sp20 vs sp22 offsets).\ncompile_patch restoring func_8004A34C() before the first if, after struct copies were added\n5903 (89.6%), from 6433; saved best 1689 is still lower",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797569547.020393,
@@ -32914,7 +32914,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d4d63c6f7ca3562eab8a8edb03615777914c5635e0c51a0936a60444bd862873"
  },
  {
-  "function": "func_8003F7AC",
+  "function": "searchFallingPiecePath",
   "text": "claude-haiku-5-5-3: no improvement. Saved best 805 (rev 69b6f9ba29975907a8bb) still the best. Tried: swapping the `p = ...` addu operands (rev 2b23e26e8f790076c95f, 805, no effect). try_local_repairs, 6 variants: branch_orientation 1040 (worse); matched_integer_prototype 805 (no effect); struct_by_value_narrow_param does not compile; independent_statement_swap 1225 (worse); commute_factor 805 (no effect); declaration_order 1565 (worse). Nothing beat 805. Next step: the diff is a register cascade around the first loop's lbu/lb order (`lbu $t9,($s5)` vs ours `$t8`). Try a `register u8 *p` declared with the loop bound variable last, or split the first loop's p[0..2] reads into separate temps, and check whether the 0x11 and 0x12 offsets are read before or after the lbu.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797701103.136093,
@@ -32923,7 +32923,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:cd718c6e1017987dbce8f5bacdb1d7bffc1422d92fbd108b943587bf41d3fa70"
  },
  {
-  "function": "func_80062788",
+  "function": "loadWonderModeAssets",
   "text": "Releasing without more compiles. This 573-instruction function is at 6108 for the compiling version, which is worse than the earlier 5903 and the saved 1689 draft. The 1689 draft does not compile. Remaining diffs: the case-0 bzero stack slot (sp20 at 0x22, target 0x20), the 0x18/0x1c spill slots in the per-arg loops, and the register cascade in the arg0*0x60 address math. Next step (untested): fix the case-0 frame layout first (sp20 at 0x20), then recheck the compiling version.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797701149.767445,
@@ -35373,7 +35373,7 @@
   "score_after": 100
  },
  {
-  "function": "func_80062788",
+  "function": "loadWonderModeAssets",
   "text": "Released as stalled. Current candidate 9de975f93efa6a4c39ac scores 2072 (saved best 1689 is a non-compiling draft). I removed the broken empty `register` lines and the dead `do { s16 sp24 }` block. Still open: (1) frame: target `addiu $sp,-0x28`, saves at 0x14/0x28($sp); mine is -0x30 with an extra `sw $ra,0x1c` and `sw $s0,0x18`. Locals sp20/sp21/sp22/sp26 are one slot too large. (2) Jump table jtbl_800DD37C entry 0 is 0x80062954 in the ROM, mine ends 8 bytes later (case 0 is 2 insns longer than the target). (3) Registers cascade from the frame. Next step: shrink case 0 by two instructions (likely the bzero/sp20 setup or one func_800764A0 call) and confirm the jump-table entry before changing registers.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797708593.61949,
@@ -35391,7 +35391,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:cbad586c63af105a6981e6a88dcc5dbad98e0ab1b5e47151ab08ec74d802c07e"
  },
  {
-  "function": "func_8003F7AC",
+  "function": "searchFallingPiecePath",
   "text": "claude-haiku-5-5-3 (low effort): recompiled saved candidate rev 69b6f9ba29975907a8bb, still 805 (596 vs 596 insns, 152 differing rows, mostly register). First mismatch: target `addu $s5,$t6,$t8` vs candidate `addu $s5,$t8,$t6` after `sll $t8,$t7,2`. Operand swap, split temp, and local repairs did not improve it; this session's budget is limited, so releasing without further compiles. Next step: try pointer_integer_phase_union / paired_integer_lifetimes repairs on the `p = ...` line, or compute the `p` base as a separate statement after the first loop so the `$t6` base is ready before the `sll`.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797708637.434319,
@@ -35693,7 +35693,7 @@
   "score_after": 100
  },
  {
-  "function": "func_80062788",
+  "function": "loadWonderModeAssets",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Inherited draft does not compile: the empty `register` declarations and the stray `__repair_words` typedefs need removing first, and the m2c draft references undefined D_800D* data. Target is a 573-insn switch on arg0 with per-case func_800764A0/B8 call chains. Prior handoff measured 6108 on the compiling version, worse than the saved 1689. Next step: fix the sp20/sp21/sp22/sp26 slot sizes and the case-0 bzero stack slot (target 0x20, candidate 0x22), then recheck the 0x18/0x1c spills in the per-arg loops.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797709556.701685,
@@ -35710,7 +35710,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
  },
  {
-  "function": "func_8003F7AC",
+  "function": "searchFallingPiecePath",
   "text": "Not matched. Best 805 (rev 69b6f9ba29975907a8bb), re-measured unchanged this session. The advisory diff shows 143 register rows, so the register locals (temp_s0, var_s1, save11/12/A, p) are the likely cause rather than the single addu. Local repairs and 32 explicit patches by earlier agents did not improve it. Next step: restructure the locals and measure once before any operand swap.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797709626.208849,
@@ -39296,7 +39296,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
  },
  {
-  "function": "func_80062788",
+  "function": "loadWonderModeAssets",
   "text": "Asking to release now: the stub cannot get closer by local repairs because most of the control flow is missing; the missing switch bodies must be transcribed from the assembly first, and that is a rewrite, not a tweak. Not solved.\nStripped the inherited draft to compile (removed empty register lines, stray __repair_words typedefs, dead do-block) and cut the per-case bodies. Result: compiles, but only 99 of 573 target instructions are emitted, score 48335. Worse than saved best 1689 (non-compiling draft).\nCompiled; 474 target rows missing (the whole switch-on-arg0 body: func_800764A0/B8 chains, jal func_8004A34C x58, lui/addiu D_800D0930 x101/x99). Register and stack differences are downstream of the missing control flow.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797771795.0962932,
@@ -39305,7 +39305,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6c971c29b5a6e30cf2401eb72a9acc284c421d007eb6c61a090ada633da338f4"
  },
  {
-  "function": "func_8003F7AC",
+  "function": "searchFallingPiecePath",
   "text": "Not matched (805, 98.6%). Recursive search; the only mismatch is register allocation of the locals, not control flow. The pasted draft in the claim has a syntax error at the case-0 `do { } while` line; use the saved_best text.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797771818.9769049,
@@ -40552,7 +40552,7 @@
   "score_after": 1572
  },
  {
-  "function": "func_80062788",
+  "function": "loadWonderModeAssets",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth; released without a compile. The inherited draft does not compile: empty `register` declarations, stray __repair_words typedefs, and undefined D_800D* data (add extern declarations for every D_800D* used). Target is a ~573-insn switch on arg0 with per-case func_800764A0/B8 call chains, so the switch bodies must be transcribed from assembly before any scoring is meaningful. Saved best 1689. Next step: strip the draft to compile, add externs for all D_800D* symbols, then fill case bodies one at a time from get_assembly.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797777284.162473,
@@ -40569,7 +40569,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d4d63c6f7ca3562eab8a8edb03615777914c5635e0c51a0936a60444bd862873"
  },
  {
-  "function": "func_8003F7AC",
+  "function": "searchFallingPiecePath",
   "text": "Best kept at 805 (saved best). Compiled once this session: swapping the two register declarations gave 964 (worse), so not kept. Stack finding: target has `addiu $a1,$sp,0x43` / `addiu $a2,$sp,0x42` for the sp43/sp42 pair; ours gives 0x3f/0x3e. So the two u8 stack locals sit 4 bytes higher in the target, which points to a different stack-local layout (e.g. another local declared before them or a larger block) rather than a register issue. Next step: add a dummy/extra stack local ordering test to move sp43/sp42 to 0x43/0x42, then re-check the register rows.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797777334.537238,
@@ -40881,7 +40881,7 @@
   "score_after": 100
  },
  {
-  "function": "func_8003F7AC",
+  "function": "searchFallingPiecePath",
   "text": "Not matched (claude-haiku-5-5-3). Saved best 805 (98.6%) kept. Tried since the last note: (a) pointer order `p = (u8 *)arg0 + (*arg0 * 4);`: no change (805). (b) adding an unused `s32 sp44;` before `u8 sp43, sp42;`: 839, worse; the sp43/sp42 offsets stayed at 0x3f/0x3e (target 0x43/0x42), so an unused local is dropped and does not move the frame. Earlier: 6 try_local_repairs variants, none better. Next step: find the 4-byte stack object the target keeps before the sp43/sp42 pair. It is likely a used temporary (e.g. the save11/save12/saveA triple as stack-resident u8s instead of `register`), since it changes where the two u8 slots land; try that before register-declaration swaps.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797778370.529875,
@@ -40899,7 +40899,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:cbad586c63af105a6981e6a88dcc5dbad98e0ab1b5e47151ab08ec74d802c07e"
  },
  {
-  "function": "func_80062788",
+  "function": "loadWonderModeAssets",
   "text": "Not matched. Compiled a rewrite with the copy prologue removed and the switch on arg0 kept: score 28052, worse than saved best 1689. Diff: the target's switch is a jump table (jtbl_800DD37C, 8 entries) and the frame is 0x28, while the candidate has 0x20 and no table. The first-page copy loop (lw/sw pairs from D_800D0930 into D_8011FAE0) is also missing from the candidate. Next step: restore saved_best (1689), then add the D_800D0930 copy as unrolled lw/sw pairs before the switch, and get the 0x28 frame from the spilled sp28 argument.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797778437.108171,
@@ -42711,7 +42711,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
  },
  {
-  "function": "func_80062788",
+  "function": "loadWonderModeAssets",
   "text": "Not matched (saved best 1689, rechecked this session; local repairs did not improve it). Diff: target frame 0x28 with ra spilled at 0x14($sp), candidate frame 0x38 with ra at 0x1c. The saved C is an m2c draft with empty `register` declarations and a 0x38 frame. Target is a switch on arg0 with a jump table (jtbl_800DD37C, 8 entries) and per-case func_800764A0/B8 call chains; the first-page copy loop (lw/sw pairs from D_800D0930 into D_8011FAE0) is missing from the candidate. A rewrite with the copy prologue removed scored 28052 (worse).\nNext step: rewrite from the assembly with only the locals the target uses (drop the sp20..sp26 temporaries until the frame reads 0x28), keep the 8-way switch as a true switch, then fix the ra spill slot. Do not start from the saved draft's `register` lines; they are invalid C.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797881343.299155,
@@ -42720,7 +42720,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6c971c29b5a6e30cf2401eb72a9acc284c421d007eb6c61a090ada633da338f4"
  },
  {
-  "function": "func_8003F7AC",
+  "function": "searchFallingPiecePath",
   "text": "Still unmatched; saved best 805 (98.6%) is the start point (revision 69b6f9ba29975907a8bb). First mismatch: target `addu $s5,$t6,$t8` vs ours `addu $s5,$t8,$t6` at `p = (*arg0 * 4) + (u8 *)arg0;`. Local repairs (6 families) gave no improvement; moving `register u8 *p` to the top of the declarations gave 1055 (worse). 152 differing rows, mostly register allocation, so the block ordering is wrong rather than one line. Next step: try the other declaration permutations on the 805 base, or rewrite `p` as `(u8 *)arg0 + (*arg0 * 4)` alongside the initial G-> loads.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797881378.68243,
@@ -44612,7 +44612,7 @@
   "score_after": 100
  },
  {
-  "function": "func_80062788",
+  "function": "loadWonderModeAssets",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best is 1689 (historical). The saved draft has invalid C: empty `register` declarations and a duplicated 'do { s16 sp24 ... } while(0)' artifact. A rewrite without the copy prologue scored 28052. I did not compile it again this session. Target: 2292 bytes, frame 0x28, ra spilled, 8-way jump table jtbl_800DD37C, first-page copy loop from D_800D0930 into D_8011FAE0. Next step: rewrite from the assembly with only the locals the target uses, keep the switch as a real switch, then fix the ra spill slot.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797893374.670523,
@@ -44620,7 +44620,7 @@
   "score_after": 1689
  },
  {
-  "function": "func_8003F7AC",
+  "function": "searchFallingPiecePath",
   "text": "Saved best 805 (98.6%) kept; not matched. This session: swapping the declaration order of `temp_s0` and `var_s1` gave 964 (worse, reverted). Open differences: frame layout (target sp43/sp42 at 0x43/0x42, ours at 0x3f/0x3e), and register order in the first pointer-add block. Prior history (42 local repair trials, 27 patches) shows register-only tweaks plateau; the next agent should start from saved best revision 69b6f9ba29975907a8bb, not the 964 candidate.\nSwapped declaration order of register temp_s0 and var_s1 (964, worse); earlier: pointer order, unused extra local, local repairs (none better than 805).\nWorse: 964. Frame offsets stayed at 0x3f/0x3e (target 0x43/0x42); register order in the loops shifted.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797893406.3765912,
@@ -44983,7 +44983,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d4d63c6f7ca3562eab8a8edb03615777914c5635e0c51a0936a60444bd862873"
  },
  {
-  "function": "func_80062788",
+  "function": "loadWonderModeAssets",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; I only read the target prologue. Saved draft is not valid C: empty `register` lines, and a duplicated 'do { s16 sp24 ... } while(0)' artifact. Target is 581 asm lines, frame 0x28, ra at 0x14($sp), arg0 at 0x28($sp). Its first branch is `D_800CFED4 == 1`, and that branch copies 0x20-byte blocks from D_800D0930 (index arg0*3<<5, and arg0*0x60) into D_8011FAE0 using lw/sw pairs. Next step: rewrite from the assembly with only the locals the target uses, keep the 8-way switch as a real switch, and then fix the ra spill slot.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797894786.373983,
@@ -44991,7 +44991,7 @@
   "score_after": 1689
  },
  {
-  "function": "func_8003F7AC",
+  "function": "searchFallingPiecePath",
   "text": "Stalled at saved best 805 (revision 69b6f9ba29975907a8bb); not matched. This session: the saved C compiles as-is (the earlier 'syntax error' did not reproduce). try_local_repairs compare: branch_orientation (arg3 test swapped) 8750, struct-by-value arg2 is a compile error, independent statement swap (G->mA reload moved up) 1225; all worse, baseline kept. Earlier sessions: 42 local repairs and 27 patches, best 805. The remaining 152 differing rows are register allocation of the sp43/sp42 byte reads and the G->m11/m12/mA reload temps, plus the `addu $s5,$t6,$t8` pointer add at line 25. Untested next step: rewrite only the `p = (*arg0 * 4) + (u8 *)arg0;` line as `p = (u8 *)arg0 + *arg0 * 4;` with a compile_patch, to test whether the pointer-add operand order flips the first differing row without disturbing the rest.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797894816.938889,
@@ -47500,7 +47500,7 @@
   "score_after": 13488
  },
  {
-  "function": "func_80062788",
+  "function": "loadWonderModeAssets",
   "text": "Not matched. Saved best (1689) is an m2c repair with empty `register` lines and a duplicated do-while artifact, so it is not valid C. A clean rewrite (small-copy helpers, 8-case switch, 0x60-stride indexing) scored 25505: it dropped the 0x20-byte block copies and the 0x28-frame locals, and the jump table data differs (jtbl_800DD37C). Target is 573 insns, frame 0x28, ra at 0x14($sp), arg0 at 0x28($sp). Next step: start from the m2c draft, delete the empty `register` lines and the do-while artifact, then restore the 8-byte struct copies for the D_800D0930 blocks before touching the switch.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797901295.332054,
@@ -47648,7 +47648,7 @@
   "score_after": 13488
  },
  {
-  "function": "func_80062788",
+  "function": "loadWonderModeAssets",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; released without a new compile. Saved best (1689) is an m2c draft with empty `register` lines and a duplicated do-while artifact, so it is not valid C. Next step: write a clean C version of the 8-way switch on arg0 and the 0x60-stride table copies, with frame locals sp20..sp26 limited to what the target uses so the frame reads 0x28, then compile once.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797909910.663716,
@@ -47901,7 +47901,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:517e5cdc3611602df5b5a213ceba0268291d55dd4f531180fd68964710a05534"
  },
  {
-  "function": "func_80062788",
+  "function": "loadWonderModeAssets",
   "text": "Not matched. Target is 573 insns (2292 bytes): an 8-way switch on arg0 that calls func_800764A0/func_800764B8/func_80076EC0 with D_800D* string-like tables, plus three 0x60-stride table copies into D_8011FAE0 via func_80061A3C. Saved best (1689) is an m2c draft with invalid `register` lines and undefined symbols, so it is not a usable base. Minimal skeleton (one copy call) scored 55217. Next step: write a clean switch with all eight arms and the three copy blocks, using only declared externs; frame 0x28 with ra spilled at 0x24; leave registers last.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797910920.191086,

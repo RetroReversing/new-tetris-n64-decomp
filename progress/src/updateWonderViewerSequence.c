@@ -55,8 +55,13 @@ extern s32 D_80120200;
 extern s32 D_80120204;
 extern M2C_UNK pieceAudioState;
 
+/**
+ * Advances the Wonder Viewer scene through its backdrop, Hall of Fame text, image fade, and menu
+ * handoff. It updates the transition state and draws the loaded images until the viewer is ready to
+ * exit.
+ */
 void updateWonderViewerSequence(void) {
-    s32 var_t3;
+    s32 unusedCounter;
 
     switch (D_800D31DC) {                           /* switch 1 */
     case 1:                                         /* switch 1 */

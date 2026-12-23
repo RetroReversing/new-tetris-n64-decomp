@@ -70,17 +70,21 @@ extern Pal D_8011FAE0[];
 extern char D_8011FB40[];
 extern s8 D_8011FB5C;
 
-void func_80062788(u32 arg0) {
+/**
+ * Loads the image assets and display transforms for the selected Wonder mode. It selects the correct
+ * assets for each render-data stage and records the active mode.
+ */
+void loadWonderModeAssets(u32 wonderMode) {
     Rec sp20;
     s32 i;
 
     waitForAssetTransfers();
     if (pieceRenderDataInitialized == 1) {
-        D_8011FAE0[0] = D_800D0930[arg0 * 3];
-        D_8011FAE0[1] = D_800D0930[arg0 * 3 + 1];
-        D_8011FAE0[2] = D_800D0930[arg0 * 3 + 2];
+        D_8011FAE0[0] = D_800D0930[wonderMode * 3];
+        D_8011FAE0[1] = D_800D0930[wonderMode * 3 + 1];
+        D_8011FAE0[2] = D_800D0930[wonderMode * 3 + 2];
         waitForAssetTransfers();
-        switch (arg0) {
+        switch (wonderMode) {
         case 0:
             loadWonderSceneImages(D_800D1030);
             func_800764A0(D_800D10CC, D_800D1030);
@@ -158,12 +162,12 @@ void func_80062788(u32 arg0) {
             loadWonderSceneImages(D_800D1F6C);
             break;
         }
-        loadScrollerWonderImages(&D_8011FAE0[0], &D_800D0930[arg0 * 3]);
-        loadScrollerWonderImages(&D_8011FAE0[1], &D_800D0930[arg0 * 3 + 1]);
-        loadScrollerWonderImages(&D_8011FAE0[2], &D_800D0930[arg0 * 3 + 2]);
+        loadScrollerWonderImages(&D_8011FAE0[0], &D_800D0930[wonderMode * 3]);
+        loadScrollerWonderImages(&D_8011FAE0[1], &D_800D0930[wonderMode * 3 + 1]);
+        loadScrollerWonderImages(&D_8011FAE0[2], &D_800D0930[wonderMode * 3 + 2]);
     }
     if (pieceRenderDataInitialized == 2) {
-        switch (arg0) {
+        switch (wonderMode) {
         case 0:
         case 1:
         case 2:
@@ -174,13 +178,13 @@ void func_80062788(u32 arg0) {
         case 7:
             break;
         }
-        D_8011FAE0[0] = D_800D0C30[arg0 * 2];
-        loadScrollerWonderImages(&D_8011FAE0[0], &D_800D0C30[arg0 * 2]);
-        D_8011FAE0[1] = D_800D0C30[arg0 * 2 + 1];
-        loadScrollerWonderImages(&D_8011FAE0[1], &D_800D0C30[arg0 * 2 + 1]);
+        D_8011FAE0[0] = D_800D0C30[wonderMode * 2];
+        loadScrollerWonderImages(&D_8011FAE0[0], &D_800D0C30[wonderMode * 2]);
+        D_8011FAE0[1] = D_800D0C30[wonderMode * 2 + 1];
+        loadScrollerWonderImages(&D_8011FAE0[1], &D_800D0C30[wonderMode * 2 + 1]);
     }
     if (pieceRenderDataInitialized >= 3) {
-        switch (arg0) {
+        switch (wonderMode) {
         case 0:
         case 1:
         case 2:
@@ -191,8 +195,8 @@ void func_80062788(u32 arg0) {
         case 7:
             break;
         }
-        D_8011FAE0[0] = D_800D0E30[arg0 * 2];
-        loadScrollerWonderImages(&D_8011FAE0[0], &D_800D0E30[arg0 * 2]);
+        D_8011FAE0[0] = D_800D0E30[wonderMode * 2];
+        loadScrollerWonderImages(&D_8011FAE0[0], &D_800D0E30[wonderMode * 2]);
     }
-    D_8011FB5C = (s8) arg0;
+    D_8011FB5C = (s8) wonderMode;
 }

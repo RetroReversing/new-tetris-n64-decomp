@@ -8,7 +8,7 @@ extern s16 D_800D3BB0[];
 extern s16 D_800D3CAE[];
 extern s32 alGlobals;
 
-s32 func_8008C2F0(void **arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 updateAudioEnvelopeMixer(void **arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 sp5C;
     void **sp58;
     s16 sp56;

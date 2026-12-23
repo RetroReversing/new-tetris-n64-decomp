@@ -25,7 +25,7 @@ void loadFinishBannerTextures(u8);
 M2C_UNK setupGameSession(s32, u32 *);
 void initializePlayerPieceStates(s32);
 void initializeSelectedPieceStates(void *, s32, u8, u8);
-M2C_UNK func_80062788(u8);
+M2C_UNK loadWonderModeAssets(u8);
 M2C_UNK loadWonderImageForPlayerCount(u8);
 M2C_UNK initializeLandfillScroller(void *);
 M2C_UNK initializeCubeTileMappings(void *);
@@ -85,7 +85,7 @@ void initializeGameSession(u8 playerCount, s32 handicapValues) {
         }
     }
     M2C_FIELD(gameState, u8 *, 5) = playerCount;
-    func_80062788(M2C_FIELD(gameState, u8 *, 0xE4F8));
+    loadWonderModeAssets(M2C_FIELD(gameState, u8 *, 0xE4F8));
     M2C_FIELD(gameState, s32 *, 0xE4E8) = 0;
     M2C_FIELD(gameState, s8 *, 0xE50F) = 0;
     M2C_FIELD(gameState, s8 *, 7) = 0x78;
