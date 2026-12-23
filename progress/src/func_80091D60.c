@@ -20,7 +20,7 @@ s32 sendControllerResetAndWait();
 s32 initializeControllerTask();
 void updateSaveRecordRanks();
 s32 updatePlayerRank();
-void func_80057460();
+void drawTiledTextureImage();
 void drawMenuText();
 s32 drawGlyphStrip();
 s32 getMenuTextWidth();
@@ -285,7 +285,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                 ty = y;
                 tx = x;
-                func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                drawTiledTextureImage(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
                 drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "WARNING THERE ARE NOT", 0xFF, 0xFF, 0xFF, 0xFF);
                 ty += 0xF;
                 drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "ENOUGH NOTES OR PAGES", 0xFF, 0xFF, 0xFF, 0xFF);
@@ -314,7 +314,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                 ty = y;
                 tx = x;
-                func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 9, 0xFF, 0xFF, 0xFF, 0xFF);
+                drawTiledTextureImage(&gDisplayListHead, D_80129028, 0, x - 10, y - 9, 0xFF, 0xFF, 0xFF, 0xFF);
                 drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "THERE IS NOT ENOUGH", 0xFF, 0xFF, 0xFF, 0xFF);
                 ty += 0xF;
                 drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "SPACE REMAINING ON THE", 0xFF, 0xFF, 0xFF, 0xFF);
@@ -343,7 +343,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     ty = y;
                     tx = x;
                     old = name->node;
-                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawTiledTextureImage(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "ARE YOU SURE YOU WANT TO", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "DELETE THIS PLAYER?", 0xFF, 0xFF, 0xFF, 0xFF);
@@ -439,7 +439,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                     ty = y + 0xA;
                     tx = x;
-                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawTiledTextureImage(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "DELETE SUCCESSFUL", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0x14;
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "PRESS ", 0xFF, 0xFF, 0, 0xFF);
@@ -467,7 +467,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                     ty = y + 0xA;
                     tx = x;
-                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawTiledTextureImage(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "TRANSFER TO CONTROLLER", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "PAK SUCCESSFUL", 0xFF, 0xFF, 0xFF, 0xFF);
@@ -496,7 +496,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                     ty = y + 0xA;
                     tx = x;
-                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawTiledTextureImage(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "TRANSFER TO GAME", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "PAK SUCCESSFUL", 0xFF, 0xFF, 0xFF, 0xFF);
@@ -531,7 +531,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         D_80129018 = allocateScrollerAssetBuffer(0x14);
                         sprintf(D_80129018, "%d", D_800D3DD0);
                     }
-                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawTiledTextureImage(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "DUMPED ", 0xFF, 0xFF, 0xFF, 0xFF);
                     tx += getMenuTextWidth(&D_80128F28, "DUMPED ");
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, D_80129018, 0xFF, 0xFF, 0xFF, 0xFF);
@@ -564,7 +564,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                     ty = y;
                     tx = x;
-                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawTiledTextureImage(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "ERROR ACCESSING", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "CONTROLLER PAK", 0xFF, 0xFF, 0xFF, 0xFF);
@@ -608,7 +608,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                     ty = y;
                     tx = x;
-                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawTiledTextureImage(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "ERROR", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "CONTROLLER PAK DAMAGED", 0xFF, 0xFF, 0xFF, 0xFF);
@@ -648,7 +648,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                     ty = y;
                     tx = x;
-                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawTiledTextureImage(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "ERROR", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "NEW CONTROLLER PAK INSERTED", 0xFF, 0xFF, 0xFF, 0xFF);
@@ -688,7 +688,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                     ty = y;
                     tx = x;
-                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawTiledTextureImage(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "ERROR", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "DEVICE FAILED", 0xFF, 0xFF, 0xFF, 0xFF);
@@ -729,7 +729,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                     ty = y - 3;
                     tx = x;
-                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawTiledTextureImage(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
                     drawMenuText(&gDisplayListHead, &D_80128FA0, x, ty, "CORRUPTED CONTROLLER PAK. WOULD YOU", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
                     drawMenuText(&gDisplayListHead, &D_80128FA0, x, ty, "LIKE TO REPAIR THE CONTROLLER PAK?", 0xFF, 0xFF, 0xFF, 0xFF);
@@ -812,7 +812,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                     ty = y;
                     tx = x;
-                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawTiledTextureImage(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "CONTROLLER PAK", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "SUCCESSFULLY REPAIRED", 0xFF, 0xFF, 0xFF, 0xFF);
@@ -853,7 +853,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
 
                     ty = y;
                     tx = x;
-                    func_80057460(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawTiledTextureImage(&gDisplayListHead, D_80129028, 0, x - 10, y - 10, 0xFF, 0xFF, 0xFF, 0xFF);
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "NO CONTROLLER PAK", 0xFF, 0xFF, 0xFF, 0xFF);
                     ty += 0xF;
                     drawMenuText(&gDisplayListHead, &D_80128F28, x, ty, "PLEASE INSERT CONTROLLER", 0xFF, 0xFF, 0xFF, 0xFF);

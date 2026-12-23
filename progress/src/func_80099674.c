@@ -10,7 +10,7 @@ typedef struct { u8 pad0[0x24]; s32 pressed; MenuPad rest; } MenuPads;
 s32 initializeControllerMessageQueues(void *);
 s32 func_8003B66C(void *, s32);
 s32 waitForAssetTransfers(void);
-s32 func_80057460(void *, void *, s32, s32, s32, s32, s32, s32, s32);
+s32 drawTiledTextureImage(void *, void *, s32, s32, s32, s32, s32, s32, s32);
 s32 beginDisplayListBatch(void *);
 s32 finishDisplayListBatch(void *);
 s32 drawMenuText(void *, void *, s32, s32, void *, s32, s32, s32, s32);
@@ -193,7 +193,7 @@ void func_80099674(MenuState *arg0) {
                     y = pick->sprites[pick->cur].y;
                     a = items[i].a * D_800D3E2C;
                     if (pick->drawn[pick->cur]) {
-                        func_80057460(&gDisplayListHead, pick->sprites[pick->cur].img, pick->sprites[pick->cur].mode, x, y, pick->sprites[pick->cur].r, pick->sprites[pick->cur].g, pick->sprites[pick->cur].b, a);
+                        drawTiledTextureImage(&gDisplayListHead, pick->sprites[pick->cur].img, pick->sprites[pick->cur].mode, x, y, pick->sprites[pick->cur].r, pick->sprites[pick->cur].g, pick->sprites[pick->cur].b, a);
                     } else {
                         drawMenuText(&gDisplayListHead, D_800D3D3C[items[i].font], x, y, pick->sprites[pick->cur].img, pick->sprites[pick->cur].r, pick->sprites[pick->cur].g, pick->sprites[pick->cur].b, a);
                     }
@@ -209,7 +209,7 @@ void func_80099674(MenuState *arg0) {
                     if (items[i].flags & 0x40) {
                         x = (D_800CFD50 >> 1) - ((u16) ((items[i].text[0] << 8) | items[i].text[1]) >> 1);
                     }
-                    func_80057460(&gDisplayListHead, items[i].text, items[i].mode, x, y, items[i].r, items[i].g, items[i].b, a);
+                    drawTiledTextureImage(&gDisplayListHead, items[i].text, items[i].mode, x, y, items[i].r, items[i].g, items[i].b, a);
                 }
                 if ((items[i].flags & 0x1000) && i != 0 && !(items[i].flags & 8)) {
                     s32 x;
@@ -232,7 +232,7 @@ void func_80099674(MenuState *arg0) {
                     g = slider->back.g;
                     b = slider->back.b;
                     a = slider->back.a * D_800D3E2C;
-                    func_80057460(&gDisplayListHead, slider->back.img, slider->back.mode, x, y, r, g, b, a);
+                    drawTiledTextureImage(&gDisplayListHead, slider->back.img, slider->back.mode, x, y, r, g, b, a);
                     for (k = 0; k < slider->count; k++) {
                         x = slider->marks[k].x;
                         y = slider->marks[k].y;
@@ -248,7 +248,7 @@ void func_80099674(MenuState *arg0) {
                         } else {
                             a = 0xFF;
                         }
-                        func_80057460(&gDisplayListHead, slider->marks[k].img, slider->marks[k].mode, x, y, r, g, b, a);
+                        drawTiledTextureImage(&gDisplayListHead, slider->marks[k].img, slider->marks[k].mode, x, y, r, g, b, a);
                     }
                 }
                 for (j = 3; j >= 0; j--) {
@@ -302,7 +302,7 @@ void func_80099674(MenuState *arg0) {
                             if (name->color != 0xFF) {
                                 other = items[i].data;
                                 if (D_800D3D94 & (1 << name->color)) {
-                                    func_80057460(&gDisplayListHead, wonderViewerMenuHeapBlock, 0, (name->key % 15) * 18 + 0x3B, (name->key / 15) * 23 + base - 6, items[i].r, items[i].g, items[i].b, items[i].a * D_800D3E2C);
+                                    drawTiledTextureImage(&gDisplayListHead, wonderViewerMenuHeapBlock, 0, (name->key % 15) * 18 + 0x3B, (name->key / 15) * 23 + base - 6, items[i].r, items[i].g, items[i].b, items[i].a * D_800D3E2C);
                                 }
                             }
                             if (j == 0) {
@@ -343,7 +343,7 @@ void func_80099674(MenuState *arg0) {
                                         drawMenuText(&gDisplayListHead, &D_80128F28, name->x + 5, name->y + 8, name->stats, 0xFF, 0xFF, 0xFF, items[i].a * D_800D3E2C);
                                     }
                                 } else {
-                                    func_80057460(&gDisplayListHead, (void *) name->image, 0, name->x, name->y, items[i].r, items[i].g, items[i].b, items[i].a * D_800D3E2C);
+                                    drawTiledTextureImage(&gDisplayListHead, (void *) name->image, 0, name->x, name->y, items[i].r, items[i].g, items[i].b, items[i].a * D_800D3E2C);
                                     drawMenuText(&gDisplayListHead, &D_80128F28, name->x + 5, name->y + 8, name->stats, 0xFF, 255.0f * D_800D3E24, 255.0f * D_800D3E24, items[i].a * D_800D3E2C * D_800D3E24);
                                 }
                             }
@@ -355,10 +355,10 @@ void func_80099674(MenuState *arg0) {
                             drawMenuText(&gDisplayListHead, &D_80128F28, name->x + 5, name->y + 8, name->stats, items[i].r, items[i].g, items[i].b, items[i].a * D_800D3E2C);
                         }
                         if (name->state == 0xFF || name->state == 0xFE || name->state == 0xFB || name->state == 0xFA || name->state == 0xF9 || name->state == 0xF8 || name->state == 0xFC) {
-                            func_80057460(&gDisplayListHead, (void *) name->image, 0, name->x, name->y, 0xFF, 0xFF, 0xFF, items[i].a * D_800D3E2C);
+                            drawTiledTextureImage(&gDisplayListHead, (void *) name->image, 0, name->x, name->y, 0xFF, 0xFF, 0xFF, items[i].a * D_800D3E2C);
                         }
                     } else {
-                        func_80057460(&gDisplayListHead, (void *) name->image, 0, name->x, name->y, items[i].r, items[i].g, items[i].b, items[i].a * D_800D3E2C);
+                        drawTiledTextureImage(&gDisplayListHead, (void *) name->image, 0, name->x, name->y, items[i].r, items[i].g, items[i].b, items[i].a * D_800D3E2C);
                         if (name->mode != 1) {
                             drawMenuText(&gDisplayListHead, &D_80128F28, name->x + 5, name->y + 8, name->stats, 0xFF, 255.0f * D_800D3E24, 255.0f * D_800D3E24, items[i].a * D_800D3E2C * D_800D3E24);
                         }
@@ -416,9 +416,9 @@ void func_80099674(MenuState *arg0) {
                     if (q->mode != 1 && q->stats->score != 0 && q->state != 0xFA) {
                         if (&D_800D5D48 == D_801291F4) {
                             if ((q->stats->kind & 0xF) == 0xC) {
-                                func_80057460(&gDisplayListHead, D_80129020, 0, q->x + 0x80, q->y + 3, 0xFF, 0xFF, 0xFF, 255.0f * D_800D3E2C);
+                                drawTiledTextureImage(&gDisplayListHead, D_80129020, 0, q->x + 0x80, q->y + 3, 0xFF, 0xFF, 0xFF, 255.0f * D_800D3E2C);
                             } else {
-                                func_80057460(&gDisplayListHead, D_80129024, 0, q->x + 0x80, q->y + 3, 0xFF, 0xFF, 0xFF, 255.0f * D_800D3E2C);
+                                drawTiledTextureImage(&gDisplayListHead, D_80129024, 0, q->x + 0x80, q->y + 3, 0xFF, 0xFF, 0xFF, 255.0f * D_800D3E2C);
                             }
                             if (getWonderRankFromRate(q->stats->score) + 1 >= 10) {
                                 nx = drawGlyphStrip(&gDisplayListHead, &D_80128F28, q->x + 0x85, q->y + 8, (getWonderRankFromRate(q->stats->score) + 1) / 10 + 0x30, 0xFF, 0xFF, 0, 255.0f * D_800D3E2C);
@@ -428,9 +428,9 @@ void func_80099674(MenuState *arg0) {
                             }
                         } else {
                             if ((q->stats->kind & 0xF) == 0xC) {
-                                func_80057460(&gDisplayListHead, D_80129020, 0, q->x + 0x80, q->y + 3, 0xFF, 0xFF, 0xFF, 255.0f * D_800D3E2C);
+                                drawTiledTextureImage(&gDisplayListHead, D_80129020, 0, q->x + 0x80, q->y + 3, 0xFF, 0xFF, 0xFF, 255.0f * D_800D3E2C);
                             } else {
-                                func_80057460(&gDisplayListHead, D_80129024, 0, q->x + 0x80, q->y + 3, 0xFF, 0xFF, 0xFF, 255.0f * D_800D3E2C);
+                                drawTiledTextureImage(&gDisplayListHead, D_80129024, 0, q->x + 0x80, q->y + 3, 0xFF, 0xFF, 0xFF, 255.0f * D_800D3E2C);
                             }
                             beginDisplayListBatch(&gDisplayListHead);
                             if (getWonderRankFromRate(q->stats->score) + 1 >= 10) {

@@ -1,7 +1,7 @@
 s32 coss(u16);
 s32 sins(u16);
 void initializeTextureScaleParameters(void *, s32, s32, s32);
-void func_80057460(void **, s32, s32, s32, s32, s32, s32, s32, s32);
+void drawTiledTextureImage(void **, s32, s32, s32, s32, s32, s32, s32, s32);
 void beginDisplayListBatch(void **);
 void finishDisplayListBatch(void **);
 extern u16 gEndScrollerPlayerIndex;
@@ -55,6 +55,6 @@ void renderEndScrollerTitle(u8 *scroller) {
     *(s32 *)displayListCommand = 0xED000000;
     *(s32 *)((s8 *)displayListCommand + 4) = 0x63C4AC;
     beginDisplayListBatch(&gDisplayListHead);
-    func_80057460(&gDisplayListHead, *(s32 *)((scroller + 0x14) + (gEndScrollerPlayerIndex * 4)), 0, 0x67, 0x46, 0xFF, 0xFF, 0xFF, 0xFF);
+    drawTiledTextureImage(&gDisplayListHead, *(s32 *)((scroller + 0x14) + (gEndScrollerPlayerIndex * 4)), 0, 0x67, 0x46, 0xFF, 0xFF, 0xFF, 0xFF);
     finishDisplayListBatch(&gDisplayListHead);
 }

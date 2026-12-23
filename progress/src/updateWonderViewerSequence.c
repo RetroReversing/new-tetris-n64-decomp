@@ -25,7 +25,7 @@ void initializeWonderBackdropAssets(void); /* matched callee */
 void releaseHallOfFameTextAssets(void); /* matched callee */
 void * playPieceMoveSound(s32, s32, u8); /* matched callee */
 M2C_UNK waitForAssetTransfers();                            /* extern */
-M2C_UNK func_80057460(void **, s32, s32, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK drawTiledTextureImage(void **, s32, s32, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK clearWonderImageBuffers(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK loadWonderImage(M2C_UNK *, s32, M2C_UNK);     /* extern */
 s32 getWonderImageLoadSize(M2C_UNK *, M2C_UNK);              /* extern */
@@ -182,7 +182,7 @@ block_41:
     }
     if (D_800D31D8 == 3) {
         beginDisplayListBatch(&gDisplayListHead);
-        func_80057460(&gDisplayListHead, D_80120200, D_80120204, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
+        drawTiledTextureImage(&gDisplayListHead, D_80120200, D_80120204, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
         finishDisplayListBatch(&gDisplayListHead);
         if (updateFadeOutEffect() == 1) {
             D_800D31D8 = 4;
@@ -203,7 +203,7 @@ block_41:
             return;
         }
         beginDisplayListBatch(&gDisplayListHead);
-        func_80057460(&gDisplayListHead, D_80120200, D_80120204, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
+        drawTiledTextureImage(&gDisplayListHead, D_80120200, D_80120204, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
         finishDisplayListBatch(&gDisplayListHead);
         D_800D31E4 += 1;
         goto block_55;

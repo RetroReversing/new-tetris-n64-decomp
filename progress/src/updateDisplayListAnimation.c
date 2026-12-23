@@ -1,7 +1,7 @@
 typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
-M2C_UNK func_80057460(M2C_UNK *, s32, s32, u16, s32, s32, s32, s32, s32);
+M2C_UNK drawTiledTextureImage(M2C_UNK *, s32, s32, u16, s32, s32, s32, s32, s32);
 void beginDisplayListBatch(void **);
 void finishDisplayListBatch(void **);
 extern void *gDisplayListHead;
@@ -78,7 +78,7 @@ void updateDisplayListAnimation(void *arg0) {
                 (((Rec_func_800767C0_arg0 *) arg0)->m8B) = (u8)((((Rec_func_800767C0_arg0 *) arg0)->m8B) + 1);
             }
             beginDisplayListBatch(&gDisplayListHead);
-            func_80057460(&gDisplayListHead, *(s32 *)((((Rec_func_800767C0_arg0 *) arg0)->m80) + (((Rec_func_800767C0_arg0 *) arg0)->m79) * 4), *(s32 *)((((Rec_func_800767C0_arg0 *) arg0)->m84) + (((Rec_func_800767C0_arg0 *) arg0)->m79) * 4), (((Rec_func_800767C0_arg0 *) arg0)->m7A), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m7C), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m98), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m99), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m9A), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m9B));
+            drawTiledTextureImage(&gDisplayListHead, *(s32 *)((((Rec_func_800767C0_arg0 *) arg0)->m80) + (((Rec_func_800767C0_arg0 *) arg0)->m79) * 4), *(s32 *)((((Rec_func_800767C0_arg0 *) arg0)->m84) + (((Rec_func_800767C0_arg0 *) arg0)->m79) * 4), (((Rec_func_800767C0_arg0 *) arg0)->m7A), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m7C), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m98), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m99), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m9A), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m9B));
             finishDisplayListBatch(&gDisplayListHead);
             return;
         }
@@ -96,6 +96,6 @@ void updateDisplayListAnimation(void *arg0) {
         (((Rec_func_800767C0_arg0 *) arg0)->m79) = (u8)((s32)((((Rec_func_800767C0_arg0 *) arg0)->m79) + 1) % (s32)(((Rec_func_800767C0_arg0 *) arg0)->m78));
     }
     beginDisplayListBatch(&gDisplayListHead);
-    func_80057460(&gDisplayListHead, *(s32 *)((((Rec_func_800767C0_arg0 *) arg0)->m80) + (((Rec_func_800767C0_arg0 *) arg0)->m79) * 4), *(s32 *)((((Rec_func_800767C0_arg0 *) arg0)->m84) + (((Rec_func_800767C0_arg0 *) arg0)->m79) * 4), (((Rec_func_800767C0_arg0 *) arg0)->m7A), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m7C), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m98), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m99), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m9A), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m9B));
+    drawTiledTextureImage(&gDisplayListHead, *(s32 *)((((Rec_func_800767C0_arg0 *) arg0)->m80) + (((Rec_func_800767C0_arg0 *) arg0)->m79) * 4), *(s32 *)((((Rec_func_800767C0_arg0 *) arg0)->m84) + (((Rec_func_800767C0_arg0 *) arg0)->m79) * 4), (((Rec_func_800767C0_arg0 *) arg0)->m7A), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m7C), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m98), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m99), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m9A), (s32)(((Rec_func_800767C0_arg0 *) arg0)->m9B));
     finishDisplayListBatch(&gDisplayListHead);
 }

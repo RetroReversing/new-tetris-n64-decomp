@@ -5,7 +5,7 @@ extern s32 getHallOfFamePage();
 extern s32 getLastHallOfFameEntry();
 extern s32 getRemainingWonderAssetBytes();
 extern s32 drawImageWithTint();
-extern s32 func_80057460();
+extern s32 drawTiledTextureImage();
 extern s32 beginDisplayListBatch();
 extern s32 finishDisplayListBatch();
 extern s32 drawMenuText();
@@ -38,7 +38,7 @@ void drawLevelSelectPanel(void) {
 
     if (panel != NULL) {
         beginDisplayListBatch(gDisplayListHead);
-        func_80057460(gDisplayListHead, gWonderViewerImageMode3, gWonderViewerImageMode4, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
+        drawTiledTextureImage(gDisplayListHead, gWonderViewerImageMode3, gWonderViewerImageMode4, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
         drawImageWithTint(&panel->back);
         if ((panel->row != gWonderViewerAssets) || (getHallOfFamePage(D_800CF830) != panel->row)) {
             level = getLastHallOfFameEntry(panel->row);

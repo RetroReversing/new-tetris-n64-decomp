@@ -51,10 +51,14 @@ extern s32 eepromBufferSize;
 extern u8 D_800E1F14[];
 extern Ctl *D_800E1F18;
 
-void runControllerManagerThread(Ctl *arg0) {
+/**
+ * Runs the controller manager thread, processing controller input and queued motor, EEPROM, Controller
+ * Pak, and Game Boy Pak requests on each event.
+ */
+void runControllerManagerThread(Ctl *controller) {
     Pad6 *pad;
     s16 exit;
-    s16 *msg;
+    s16 *message;
     MotorMsg *motor;
     EepMsg *eep;
     QueryMsg *query;
@@ -77,18 +81,18 @@ void runControllerManagerThread(Ctl *arg0) {
     u8 bank;
 
     exit = 0;
-    msg = 0;
+    message = 0;
     motor = 0;
     eep = 0;
     query = 0;
     pak = 0;
     gb = 0;
     ready = 1;
-    D_800E1F18 = arg0;
+    D_800E1F18 = controller;
     enqueueAudioCommand(D_800E1F18->sched, D_800E1F18->client, &D_800E1F18->evQ);
     while (1) {
-        osRecvMesg(&D_800E1F18->evQ, &msg, 1);
-        switch (*msg) {
+        osRecvMesg(&D_800E1F18->evQ, &message, 1);
+        switch (*message) {
         case 1:
             if (ready) {
                 ready = 0;

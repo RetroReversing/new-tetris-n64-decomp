@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void waitForAssetTransfers(void);                            /* extern */
-M2C_UNK func_80057460(void **, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK drawTiledTextureImage(void **, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
 void beginDisplayListBatch(void **);                     /* extern */
 void finishDisplayListBatch(void **);                     /* extern */
 M2C_UNK loadScrollerImagePaletteMap(M2C_UNK *, M2C_UNK);          /* extern */
@@ -97,13 +97,13 @@ void updateLoadingScene(void) {
         gDisplayListHead = framebufferCommand + 8;
         M2C_FIELD(framebufferCommand, s32 *, 0) = (s32) (((D_800CFD50 - 1) & 0xFFF) | 0xFF100000);
         M2C_FIELD(framebufferCommand, s32 *, 4) = (s32) (M2C_FIELD(*(&D_8012902C + D_800D3CF4), s32 *, 0x10C) + 0x80000000);
-        func_80057460(&gDisplayListHead, M2C_FIELD(modelTransform, s32 *, 0), M2C_FIELD(modelTransform, s32 *, 4), M2C_FIELD(modelTransform, s32 *, 8), M2C_FIELD(modelTransform, s32 *, 0xC), M2C_FIELD(modelTransform, s32 *, 0x10), M2C_FIELD(modelTransform, s32 *, 0x14), M2C_FIELD(modelTransform, s32 *, 0x18), M2C_FIELD(modelTransform, s32 *, 0x1C));
+        drawTiledTextureImage(&gDisplayListHead, M2C_FIELD(modelTransform, s32 *, 0), M2C_FIELD(modelTransform, s32 *, 4), M2C_FIELD(modelTransform, s32 *, 8), M2C_FIELD(modelTransform, s32 *, 0xC), M2C_FIELD(modelTransform, s32 *, 0x10), M2C_FIELD(modelTransform, s32 *, 0x14), M2C_FIELD(modelTransform, s32 *, 0x18), M2C_FIELD(modelTransform, s32 *, 0x1C));
         depthCommand = gDisplayListHead;
         gDisplayListHead = depthCommand + 8;
         M2C_FIELD(depthCommand, s32 *, 0) = (s32) (((D_800CFD50 - 1) & 0xFFF) | 0xFF100000);
         M2C_FIELD(depthCommand, M2C_UNK **, 4) = (void *) ((gEndScrollerPlayerIndex * 0x3A980) + 0x80000000 + &D_8038AD00);
     } else {
-        func_80057460(&gDisplayListHead, M2C_FIELD(modelTransform, s32 *, 0), M2C_FIELD(modelTransform, s32 *, 4), M2C_FIELD(modelTransform, s32 *, 8), M2C_FIELD(modelTransform, s32 *, 0xC), M2C_FIELD(modelTransform, s32 *, 0x10), M2C_FIELD(modelTransform, s32 *, 0x14), M2C_FIELD(modelTransform, s32 *, 0x18), M2C_FIELD(modelTransform, s32 *, 0x1C));
+        drawTiledTextureImage(&gDisplayListHead, M2C_FIELD(modelTransform, s32 *, 0), M2C_FIELD(modelTransform, s32 *, 4), M2C_FIELD(modelTransform, s32 *, 8), M2C_FIELD(modelTransform, s32 *, 0xC), M2C_FIELD(modelTransform, s32 *, 0x10), M2C_FIELD(modelTransform, s32 *, 0x14), M2C_FIELD(modelTransform, s32 *, 0x18), M2C_FIELD(modelTransform, s32 *, 0x1C));
     }
     finishDisplayListBatch(&gDisplayListHead);
     func_80099674(&gWonderViewerMenuText);

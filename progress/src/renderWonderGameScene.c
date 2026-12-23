@@ -19,7 +19,7 @@ void appendDisplayListSyncPoint ( void ) ;
 void emitDisplayListSyncCommands ( void ) ;
 void setWonderSceneParticleOrigin ( void * , s32 , s32 ) ;
 s32 getGameUpdateDelta ( void ) ;
-void func_80057460 ( Packet * * , s32 , s32 , s32 , s32 , s32 , s32 , s32 , s32 ) ;
+void drawTiledTextureImage ( Packet * * , s32 , s32 , s32 , s32 , s32 , s32 , s32 , s32 ) ;
 void drawFormattedTimeRightAligned ( u32 , u8 * , s32 , s32 , s32 , s32 , s32 , s32 ) ;
 void drawSprite ( u8 * ) ;
 void updateDisplayListAnimation ( s32 * ) ;
@@ -149,12 +149,12 @@ if ( pieceRenderDataInitialized == 1 ) {
 switch ( ( spA4->scene ) ) {
 case 0 : D_800D02CC += D_800D04B4 ;
 beginDisplayListBatch ( & gDisplayListHead ) ;
-func_80057460 ( & gDisplayListHead , D_8011FAE0 , D_8011FAFC , D_8011FAE4 , D_8011FAE8 , D_8011FAEC , D_8011FAF0 , D_8011FAF4 , D_8011FAF8 ) ;
+drawTiledTextureImage ( & gDisplayListHead , D_8011FAE0 , D_8011FAFC , D_8011FAE4 , D_8011FAE8 , D_8011FAEC , D_8011FAF0 , D_8011FAF4 , D_8011FAF8 ) ;
 finishDisplayListBatch ( & gDisplayListHead ) ;
 updateHallOfFameTextState ( & D_800D02B8 ) ;
 beginDisplayListBatch ( & gDisplayListHead ) ;
-func_80057460 ( & gDisplayListHead , D_8011FB00 , D_8011FB1C , D_8011FB04 , D_8011FB08 , D_8011FB0C , D_8011FB10 , D_8011FB14 , D_8011FB18 ) ;
-func_80057460 ( & gDisplayListHead , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
+drawTiledTextureImage ( & gDisplayListHead , D_8011FB00 , D_8011FB1C , D_8011FB04 , D_8011FB08 , D_8011FB0C , D_8011FB10 , D_8011FB14 , D_8011FB18 ) ;
+drawTiledTextureImage ( & gDisplayListHead , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
 sp9C = gDisplayListHead++ ; sp9C->w0 = 0xE7000000 ; sp9C->w1 = 0 ;
 drawMenuText ( & gDisplayListHead , spA4->font , 0x122 , 0xCA , spA4->name[0] , 0xFF , 0xFF , 0xFF , 0xFF ) ;
 updateDisplayListAnimation ( & D_800D1030 ) ;
@@ -177,14 +177,14 @@ break ;
 case 1 : D_800D03BC += D_800D04B4 ;
 updateHallOfFameTextState ( & D_800D03A8 ) ;
 beginDisplayListBatch ( & gDisplayListHead ) ;
-func_80057460 ( & gDisplayListHead , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
+drawTiledTextureImage ( & gDisplayListHead , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
 drawMenuText ( & gDisplayListHead , spA4->font , 0x125 , 0xC9 , spA4->name[0] , 0xFF , 0xFF , 0xFF , 0xFF ) ;
 updateDisplayListAnimation ( & D_800D2890 ) ;
 finishDisplayListBatch ( & gDisplayListHead ) ;
 updateHallOfFameTextState ( & D_800D0468 ) ;
 break ;
 case 2 : beginDisplayListBatch ( & gDisplayListHead ) ;
-func_80057460 ( & gDisplayListHead , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
+drawTiledTextureImage ( & gDisplayListHead , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
 drawMenuText ( & gDisplayListHead , spA4->font , 0x125 , 0xCA , spA4->name[0] , 0xFF , 0xFF , 0xFF , 0xFF ) ;
 updateDisplayListAnimation ( & D_800D292C ) ;
 updateDisplayListAnimation ( & D_800D29C8 ) ;
@@ -193,7 +193,7 @@ finishDisplayListBatch ( & gDisplayListHead ) ;
 break ;
 case 3 : updateHallOfFameTextState ( & D_800D0318 ) ;
 beginDisplayListBatch ( & gDisplayListHead ) ;
-func_80057460 ( & gDisplayListHead , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
+drawTiledTextureImage ( & gDisplayListHead , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
 drawMenuText ( & gDisplayListHead , spA4->font , 0x125 , 0xCA , spA4->name[0] , 0xFF , 0xFF , 0xFF , 0xFF ) ;
 updateDisplayListAnimation ( & D_800D2008 ) ;
 finishDisplayListBatch ( & gDisplayListHead ) ;
@@ -201,7 +201,7 @@ updateHallOfFameTextState ( & D_800D0408 ) ;
 break ;
 case 4 : updateHallOfFameTextState ( & D_800D0378 ) ;
 beginDisplayListBatch ( & gDisplayListHead ) ;
-func_80057460 ( & gDisplayListHead , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
+drawTiledTextureImage ( & gDisplayListHead , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
 drawMenuText ( & gDisplayListHead , spA4->font , 0x125 , 0xCA , spA4->name[0] , 0xFF , 0xFF , 0xFF , 0xFF ) ;
 updateDisplayListAnimation ( & D_800D2C38 ) ;
 finishDisplayListBatch ( & gDisplayListHead ) ;
@@ -209,7 +209,7 @@ break ;
 case 5 : D_800D02FC -= D_800D04B4 ;
 updateHallOfFameTextState ( & D_800D02E8 ) ;
 beginDisplayListBatch ( & gDisplayListHead ) ;
-func_80057460 ( & gDisplayListHead , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
+drawTiledTextureImage ( & gDisplayListHead , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
 drawMenuText ( & gDisplayListHead , spA4->font , 0x125 , 0xCA , spA4->name[0] , 0xFF , 0xFF , 0xFF , 0xFF ) ;
 updateDisplayListAnimation ( & D_800D181C ) ;
 updateDisplayListAnimation ( & D_800D1510 ) ;
@@ -222,7 +222,7 @@ updateHallOfFameTextState ( & D_800D03D8 ) ;
 break ;
 case 6 : updateHallOfFameTextState ( & D_800D0348 ) ;
 beginDisplayListBatch ( & gDisplayListHead ) ;
-func_80057460 ( & gDisplayListHead , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
+drawTiledTextureImage ( & gDisplayListHead , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
 drawMenuText ( & gDisplayListHead , spA4->font , 0x125 , 0xCA , spA4->name[0] , 0xFF , 0xFF , 0xFF , 0xFF ) ;
 updateDisplayListAnimation ( & D_800D20A4 ) ;
 updateDisplayListAnimation ( & D_800D2140 ) ;
@@ -241,7 +241,7 @@ finishDisplayListBatch ( & gDisplayListHead ) ;
 updateHallOfFameTextState ( & D_800D0438 ) ;
 break ;
 case 7 : beginDisplayListBatch ( & gDisplayListHead ) ;
-func_80057460 ( & gDisplayListHead , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
+drawTiledTextureImage ( & gDisplayListHead , D_8011FB20 , D_8011FB3C , D_8011FB24 , D_8011FB28 , D_8011FB2C , D_8011FB30 , D_8011FB34 , D_8011FB38 ) ;
 drawMenuText ( & gDisplayListHead , spA4->font , 0x125 , 0xCA , spA4->name[0] , 0xFF , 0xFF , 0xFF , 0xFF ) ;
 updateDisplayListAnimation ( & D_800D18B8 ) ;
 updateDisplayListAnimation ( & D_800D1954 ) ;
@@ -278,17 +278,17 @@ finishDisplayListBatch ( & gDisplayListHead ) ;
 }
 if ( pieceRenderDataInitialized == 2 ) {
 beginDisplayListBatch ( & gDisplayListHead ) ;
-func_80057460 ( & gDisplayListHead , D_8011FAE0 , D_8011FAFC , D_8011FAE4 , D_8011FAE8 , D_8011FAEC , D_8011FAF0 , D_8011FAF4 , D_8011FAF8 ) ;
+drawTiledTextureImage ( & gDisplayListHead , D_8011FAE0 , D_8011FAFC , D_8011FAE4 , D_8011FAE8 , D_8011FAEC , D_8011FAF0 , D_8011FAF4 , D_8011FAF8 ) ;
 drawMenuText ( & gDisplayListHead , spA4->font , 0xA9 , 0xC8 , spA4->name[0] , 0xFF , 0 , 0 , 0xFF ) ;
 drawMenuText ( & gDisplayListHead , spA4->font , 0xA9 , 0xE7 , spA4->name[1] , 0 , 0xFF , 0 , 0xFF ) ;
 if ( spA4->mode == 1 ) {
-func_80057460 ( & gDisplayListHead , D_8011FB00 , D_8011FB1C , D_8011FB04 , D_8011FB08 , D_8011FB0C , D_8011FB10 , D_8011FB14 , D_8011FB18 ) ;
+drawTiledTextureImage ( & gDisplayListHead , D_8011FB00 , D_8011FB1C , D_8011FB04 , D_8011FB08 , D_8011FB0C , D_8011FB10 , D_8011FB14 , D_8011FB18 ) ;
 drawFormattedTimeRightAligned ( spA4->limit - spA4->elapsed , spA4->font , D_8011FB04 + 0x32 , D_8011FB08 + 0xF , 0xFF , 0xFF , 0xFF , 0xFF ) ;
 }
 if ( spA4->mode == 2 ) {
 sprintf ( sp70 , "%d" , spA4->lines ) ;
 drawMenuText ( & gDisplayListHead , spA4->font , 0xBE , 0x117 , sp70 , 0xFF , 0xFF , 0xFF , 0xFF ) ;
-func_80057460 ( & gDisplayListHead , D_8011FB00 , D_8011FB1C , D_8011FB04 , D_8011FB08 , D_8011FB0C , D_8011FB10 , D_8011FB14 , D_8011FB18 ) ;
+drawTiledTextureImage ( & gDisplayListHead , D_8011FB00 , D_8011FB1C , D_8011FB04 , D_8011FB08 , D_8011FB0C , D_8011FB10 , D_8011FB14 , D_8011FB18 ) ;
 drawFormattedTimeRightAligned ( spA4->elapsed , spA4->font , D_8011FB04 + 0x32 , D_8011FB08 + 0xF , 0xFF , 0xFF , 0xFF , 0xFF ) ;
 }
 finishDisplayListBatch ( & gDisplayListHead ) ;
@@ -296,7 +296,7 @@ sp6C = gDisplayListHead++ ; sp6C->w0 = 0xE7000000 ; sp6C->w1 = 0 ;
 }
 if ( pieceRenderDataInitialized == 3 ) {
 beginDisplayListBatch ( & gDisplayListHead ) ;
-func_80057460 ( & gDisplayListHead , D_8011FAE0 , D_8011FAFC , D_8011FAE4 , D_8011FAE8 , D_8011FAEC , D_8011FAF0 , D_8011FAF4 , D_8011FAF8 ) ;
+drawTiledTextureImage ( & gDisplayListHead , D_8011FAE0 , D_8011FAFC , D_8011FAE4 , D_8011FAE8 , D_8011FAEC , D_8011FAF0 , D_8011FAF4 , D_8011FAF8 ) ;
 drawMenuText ( & gDisplayListHead , spA4->font , 0x27 , 0xEA , spA4->name[0] , 0xFF , 0 , 0 , 0xFF ) ;
 drawMenuText ( & gDisplayListHead , spA4->font , 0x7B , 0xEA , spA4->name[1] , 0 , 0xFF , 0 , 0xFF ) ;
 drawMenuText ( & gDisplayListHead , spA4->font , 0xCF , 0xEA , spA4->name[2] , 0 , 0 , 0xFF , 0xFF ) ;
@@ -313,7 +313,7 @@ sp54 = gDisplayListHead++ ; sp54->w0 = 0xE7000000 ; sp54->w1 = 0 ;
 }
 if ( pieceRenderDataInitialized == 4 ) {
 beginDisplayListBatch ( & gDisplayListHead ) ;
-func_80057460 ( & gDisplayListHead , D_8011FAE0 , D_8011FAFC , D_8011FAE4 , D_8011FAE8 , D_8011FAEC , D_8011FAF0 , D_8011FAF4 , D_8011FAF8 ) ;
+drawTiledTextureImage ( & gDisplayListHead , D_8011FAE0 , D_8011FAFC , D_8011FAE4 , D_8011FAE8 , D_8011FAEC , D_8011FAF0 , D_8011FAF4 , D_8011FAF8 ) ;
 drawMenuText ( & gDisplayListHead , spA4->font , 0x27 , 0xEA , spA4->name[0] , 0xFF , 0 , 0 , 0xFF ) ;
 drawMenuText ( & gDisplayListHead , spA4->font , 0x7B , 0xEA , spA4->name[1] , 0 , 0xFF , 0 , 0xFF ) ;
 drawMenuText ( & gDisplayListHead , spA4->font , 0xCF , 0xEA , spA4->name[2] , 0 , 0 , 0xFF , 0xFF ) ;

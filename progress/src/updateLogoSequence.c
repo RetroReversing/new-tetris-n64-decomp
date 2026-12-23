@@ -3,7 +3,7 @@ void finishDisplayListBatch(void **);
 void startLogoFadeIn(f32);
 void startLogoFadeOut(f32);
 s32 waitForAssetTransfers();
-s32 func_80057460(void **, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 drawTiledTextureImage(void **, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_800722E0();
 s32 loadWonderImage(s32 *, s32, s32);
 s32 getWonderImageLoadSize(s32 *, s32);
@@ -33,7 +33,7 @@ void updateLogoSequence(void)
   if (((D_800D32C8 == 1) || (D_800D32C8 == 2)) || (D_800D32C8 == 3))
   {
     beginDisplayListBatch(&gDisplayListHead);
-    func_80057460(&gDisplayListHead, D_80120210, D_80120214, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
+    drawTiledTextureImage(&gDisplayListHead, D_80120210, D_80120214, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
     finishDisplayListBatch(&gDisplayListHead);
   }
   switch (D_800D32C8)

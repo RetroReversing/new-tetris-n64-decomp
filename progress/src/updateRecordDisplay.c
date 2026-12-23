@@ -54,7 +54,7 @@ void * allocateScrollerAssetBuffer(s32); /* matched callee */
 void freeHeapBlock(void *); /* matched callee */
 M2C_UNK bzero(void *, M2C_UNK);                     /* extern */
 M2C_UNK deinitializeGame();                            /* extern */
-M2C_UNK func_80057460(Gfx **, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK drawTiledTextureImage(Gfx **, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK drawFormattedTimeRightAligned(s32, s32 *, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK drawMenuText(Gfx **, s32 *, s32, s32, void *, s32, s32, s32, s32); /* extern */
 M2C_UNK writeSaveRecord(void *, void *, M2C_UNK);        /* extern */
@@ -194,7 +194,7 @@ void updateRecordDisplay(void) {
             return;
         }
         beginDisplayListBatch(&gDisplayListHead);
-        func_80057460(&gDisplayListHead, D_801291F4->a[0], D_801291F4->a[1], D_801291F4->a[2], D_801291F4->a[3], D_801291F4->a[4], D_801291F4->a[5], D_801291F4->a[6], D_801291F4->a[7]);
+        drawTiledTextureImage(&gDisplayListHead, D_801291F4->a[0], D_801291F4->a[1], D_801291F4->a[2], D_801291F4->a[3], D_801291F4->a[4], D_801291F4->a[5], D_801291F4->a[6], D_801291F4->a[7]);
         finishDisplayListBatch(&gDisplayListHead);
         return;
     }
@@ -265,7 +265,7 @@ void updateRecordDisplay(void) {
             case 1:
                 tx = 0x3C;
                 ty = 0x32;
-                func_80057460(&gDisplayListHead, D_8011F258, 0, 0x32, 0x28, 0xFF, 0xFF, 0xFF, 0xFF);
+                drawTiledTextureImage(&gDisplayListHead, D_8011F258, 0, 0x32, 0x28, 0xFF, 0xFF, 0xFF, 0xFF);
                 sprintf(textBuffer, D_800DD0B4, players[D_800D0154].name);
                 drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, textBuffer, 0xFF, 0xFF, 0xFF, 0xFF);
                 ty += 0xF;
@@ -299,7 +299,7 @@ void updateRecordDisplay(void) {
             case 3:
                 tx = 0x3C;
                 ty = 0x32;
-                func_80057460(&gDisplayListHead, D_8011F258, 0, 0x34, 0x29, 0xFF, 0xFF, 0xFF, 0xFF);
+                drawTiledTextureImage(&gDisplayListHead, D_8011F258, 0, 0x34, 0x29, 0xFF, 0xFF, 0xFF, 0xFF);
                 sprintf(textBuffer, D_800DD148, players[D_800D0154].name);
                 drawMenuText(&gDisplayListHead, &D_80128FA0, tx, ty, textBuffer, 0xFF, 0xFF, 0xFF, 0xFF);
                 ty += 0xF;
@@ -379,7 +379,7 @@ void updateRecordDisplay(void) {
             rowY = 0x5A;
             for (playerIndex = 0; playerIndex < g->count; playerIndex++, rowY += 0x19) {
                 if (g->won[playerIndex] == 1) {
-                    func_80057460(&gDisplayListHead, D_8011F240, 0, 0xC, rowY, 0xFF, 0xFF, 0xFF, 0xFF);
+                    drawTiledTextureImage(&gDisplayListHead, D_8011F240, 0, 0xC, rowY, 0xFF, 0xFF, 0xFF, 0xFF);
                 }
             }
         }

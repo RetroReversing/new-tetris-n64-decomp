@@ -14,7 +14,7 @@ s32 bzero();
 s32 waitForAssetTransfers();
 s32 moveToPreviousControllerPakNote();
 s32 moveToNextControllerPakNote();
-s32 func_80057460();
+s32 drawTiledTextureImage();
 s32 loadWonderImage();
 s32 getWonderImageLoadSize();
 s32 loadScrollerImagePaletteMap();
@@ -331,7 +331,7 @@ void func_8004AD7C(void) {
         D_801109D8 += getMenuTextWidth(&D_80110680, "B ");
         drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, 0x10C, "TO CANCEL ", 0xFF, 0xFF, 0, 0xFF);
         D_801109E0 = (D_800CFD50 >> 1) - ((((D_801109C0[0] << 8) | D_801109C0[1]) & 0xFFFF) >> 1);
-        func_80057460(&gDisplayListHead, D_801109C0, 0, D_801109E0, 0x46, 0xFF, 0xFF, 0xFF, 0xFF);
+        drawTiledTextureImage(&gDisplayListHead, D_801109C0, 0, D_801109E0, 0x46, 0xFF, 0xFF, 0xFF, 0xFF);
         D_801109E0 = (D_800CFD50 >> 1) - (getMenuTextWidth(&D_80110680, "WARNING") >> 1);
         drawMenuText(&gDisplayListHead, &D_80110680, D_801109E0, 0x50, "WARNING", 0xFF, 0, 0, 0xFF);
         D_801109E0 = (D_800CFD50 >> 1) - (getMenuTextWidth(&D_80110680, "YOU ARE ABOUT TO DELETE") >> 1);
@@ -364,7 +364,7 @@ void func_8004AD7C(void) {
         drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, 0x10C, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
         D_801109D8 += getMenuTextWidth(&D_80110680, "TO CONTINUE ");
         D_801109E0 = (D_800CFD50 >> 1) - ((((D_801109C0[0] << 8) | D_801109C0[1]) & 0xFFFF) >> 1);
-        func_80057460(&gDisplayListHead, D_801109C0, 0, D_801109E0, 0x46, 0xFF, 0xFF, 0xFF, 0xFF);
+        drawTiledTextureImage(&gDisplayListHead, D_801109C0, 0, D_801109E0, 0x46, 0xFF, 0xFF, 0xFF, 0xFF);
         D_801109E0 = (D_800CFD50 >> 1) - (getMenuTextWidth(&D_80110680, "ERROR") >> 1);
         drawMenuText(&gDisplayListHead, &D_80110680, D_801109E0, 0x50, "ERROR", 0xFF, 0, 0, 0xFF);
         D_801109E0 = (D_800CFD50 >> 1) - (getMenuTextWidth(&D_80110680, "PLEASE REINSERT THE") >> 1);
