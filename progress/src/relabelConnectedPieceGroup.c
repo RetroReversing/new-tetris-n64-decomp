@@ -1,4 +1,4 @@
-s32 func_80050800(s32, u8);
+s32 incrementBoardCellValue(s32, u8);
 s32 decrementPieceGroupReference(s32, u8);
 extern s32 boardColumnCellPointers;
 /**
@@ -21,7 +21,7 @@ void relabelConnectedPieceGroup(void *sourcePiece, void *pieceGroup)
     {
       decrementPieceGroupReference(boardColumnCellPointers + 0x1608, *((u8 *) (((s8 *) var_s0) + 2)));
       *((u8 *) (((s8 *) var_s0) + 2)) = temp_s0;
-      func_80050800(boardColumnCellPointers + 0x1608, temp_s0);
+      incrementBoardCellValue(boardColumnCellPointers + 0x1608, temp_s0);
       var_s0 = *((s32 **) (((s8 *) var_s0) + 4));
     }
     while (var_s0 != pieceGroup);

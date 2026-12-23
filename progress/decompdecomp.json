@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798005537.529609,
- "revision": 14643,
+ "saved_at": 1798005582.531766,
+ "revision": 14649,
  "title": "NEW TETRIS",
  "platform": "n64",
  "game": {
@@ -1770,8 +1770,7 @@
     "-non_shared",
     "-Xcpluscomm",
     "-Wab,-r4300_mul"
-   ],
-   "timeout": 20
+   ]
   },
   "457464:2148178040": {
    "vram": 2148178040,
@@ -2391,7 +2390,7 @@
   },
   "509232:2148229808": {
    "vram": 2148229808,
-   "function": "func_800B62B0",
+   "function": "copyStringAndReturnEnd",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -4614,8 +4613,7 @@
   "local_source_12884903459": "common_local_source_12884903459.h",
   "local_source_12884903461": "common_local_source_12884903461.h",
   "local_source_12884903467": "common_local_source_12884903467.h",
-  "local_source_12884903468": "common_local_source_12884903468.h",
-  "main": "common_main.h"
+  "local_source_12884903468": "common_local_source_12884903468.h"
  },
  "functions": {
   "initializeControllerQueues": {
@@ -5431,11 +5429,10 @@
    "matched_by": "",
    "readable": false
   },
-  "func_80050800": {
+  "incrementBoardCellValue": {
    "vram": 2147813376,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_80050800.c"
+   "readable": true
   },
   "func_80050820": {
    "vram": 2147813408,
@@ -10742,11 +10739,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_800AA608": {
+  "relocateAnimationFramePointers": {
    "vram": 2148181512,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800AA608.c"
+   "readable": true
   },
   "func_800AA62C": {
    "vram": 2148181548,
@@ -10855,11 +10851,10 @@
    "matched_by": "",
    "readable": true
   },
-  "func_800ABDDC": {
+  "getAssetDataPointer": {
    "vram": 2148187612,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800ABDDC.c"
+   "readable": true
   },
   "runPiDmaWorker": {
    "vram": 2148187648,
@@ -11166,7 +11161,7 @@
   "normalizeVectorLength": {
    "vram": 2148204492,
    "matched_by": "permuter",
-   "readable": false
+   "readable": true
   },
   "normalizeVectorDifference": {
    "vram": 2148204528,
@@ -11445,11 +11440,10 @@
    "best_score": 8688,
    "best_by": "autopilot-named-donors"
   },
-  "func_800B62B0": {
+  "copyStringAndReturnEnd": {
    "vram": 2148229808,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_800B62B0.c"
+   "readable": true
   },
   "osViSwapBuffer": {
    "vram": 2148230384,
@@ -12218,7 +12212,7 @@
   "readGameBoyPakIdentity": "local_source_12884903250",
   "readGameBoyPakStatus": "local_source_12884903251",
   "osStartThread": "local_source_12884903254",
-  "func_800B62B0": "local_source_12884903255",
+  "copyStringAndReturnEnd": "local_source_12884903255",
   "osViSwapBuffer": "local_source_12884903258",
   "prepareSpTaskForDma": "local_source_12884903263",
   "osSpTaskStartGo": "local_source_12884903265",
@@ -13215,7 +13209,7 @@
    "status": "open"
   },
   {
-   "name": "func_80050800",
+   "name": "incrementBoardCellValue",
    "vram": 2147813376,
    "size": 32,
    "status": "open"
@@ -19509,7 +19503,7 @@
    "status": "open"
   },
   {
-   "name": "func_800AA608",
+   "name": "relocateAnimationFramePointers",
    "vram": 2148181512,
    "size": 36,
    "status": "open"
@@ -19635,7 +19629,7 @@
    "status": "open"
   },
   {
-   "name": "func_800ABDDC",
+   "name": "getAssetDataPointer",
    "vram": 2148187612,
    "size": 36,
    "status": "open"
@@ -20445,7 +20439,7 @@
    "status": "asm"
   },
   {
-   "name": "func_800B62B0",
+   "name": "copyStringAndReturnEnd",
    "vram": 2148229808,
    "size": 36,
    "status": "open"
@@ -22694,6 +22688,12 @@
    "name": "clearPieceGroupMarker",
    "address": 2147813348,
    "size": 28,
+   "kind": "func"
+  },
+  {
+   "name": "incrementBoardCellValue",
+   "address": 2147813376,
+   "size": 32,
    "kind": "func"
   },
   {
@@ -27977,6 +27977,12 @@
    "kind": "func"
   },
   {
+   "name": "relocateAnimationFramePointers",
+   "address": 2148181512,
+   "size": 36,
+   "kind": "func"
+  },
+  {
    "name": "releaseResourceHandle",
    "address": 2148181560,
    "size": 64,
@@ -28052,6 +28058,12 @@
    "name": "loadAssetGroups",
    "address": 2148187492,
    "size": 120,
+   "kind": "func"
+  },
+  {
+   "name": "getAssetDataPointer",
+   "address": 2148187612,
+   "size": 36,
    "kind": "func"
   },
   {
@@ -28766,6 +28778,12 @@
    "name": "osStartThread",
    "address": 2148229472,
    "size": 336,
+   "kind": "func"
+  },
+  {
+   "name": "copyStringAndReturnEnd",
+   "address": 2148229808,
+   "size": 36,
    "kind": "func"
   },
   {
