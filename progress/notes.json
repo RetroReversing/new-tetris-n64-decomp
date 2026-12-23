@@ -10132,15 +10132,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:cf40ed973b3db8b48c5707bb8a34b216eb1c480e94f05d90aa00aeecd69ce44e"
  },
  {
-  "function": "renderEndScrollerFrame",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 29; 256 differing rows (1 opcode, 233 register, 9 operand, 6 reordered, 4 inserted, 3 deleted; advisory).\nTarget: lui $at, %hi(D_800E20C0)\nCandidate: lui $t5, %hi(D_800E20C8)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $v1, 0xc($t1)\n  = lhu $t2, %lo(D_800E20B0)($t2)\ni T: lui $at, %hi(D_800E20C0) | C: lui $t5, %hi(D_800E20C8)\n  = sll $t3, $t2, 2\n  = addu $t4, $t4, $t3\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nTried reordering `sp68 = D_800E20C0` to after the D_800E20C8 load (saved_best rev 080ccf143201e0937bdf): score 2815, same as an earlier compile #15, not an improvement over 2745. The `sp68 = *((u8 **)&D_800E20C0);` form compiles to `lui $t6,%hi(D_800E20C0); addiu $t6,$t6,%lo(D_800E20C0); lw $t7,($t6)` whereas target wants `lui $t6,%hi(D_800E20C0); lw $t6,%lo(D_800E20C0)($t6)` after the D_800E20C8 load. Try a plain typed `sp68 = D_800E20C0;` with `extern u8 *D_800E20C0;` instead of the cast.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795985271.571866,
-  "score_before": 2745,
-  "score_after": 2745,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ecd1a65b60e6f1a20697be85a4c17e4a80a57b3d719d02ed36fc57cd51a09c23:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
- },
- {
   "function": "runDisplayListTaskLoop",
   "text": "Best source (score 120, rev 056df3104c69ef628e13) uses: direct s64 osGetTime stores, `sp58 = *(s32*)(D_800E20B8 + D_800E20B0*4); D_800E20C0 = sp58; D_800E20D0 = *(s32*)(D_800E20C8 + ...); D_800E20C0 = sp58 + 8;`, plain `spNN = D_800E20C0; D_800E20C0 += 8;` for every later entry, `osDpSetNextBuffer(D_800E31C0, *(u64 *)((s8*)D_800E31C0 + 8))` (unprototyped `s32 osDpSetNextBuffer();` works; the u64 second arg produces target's a2/a3 loads), and final zero stores in order `offset 4 (s32), offset 0 (s32), s64 at 0x60` (order matters: other orders scored 670-1005). Only 3 instruction rows remain: swapped `lui`s for D_800CFD60 vs D_800E20C0 near the sp44 block, and one extra trailing nop.\n\nScore 120, only 3 instruction rows left: swapped `lui`s for D_800CFD60/D_800E20C0 near sp44 and one missing trailing nop. Winning structural choices in add_note. Expression/cast tweaks, sp44 reordering, flag changes, loop-tail tweaks all tried and regressed or did nothing.",
   "by": "opencode-hy4-flash-free-1",
@@ -16391,15 +16382,6 @@
   "score_after": 2383
  },
  {
-  "function": "renderEndScrollerFrame",
-  "text": "Large display-list builder (1944 bytes, 486 insns). Saved best 1597 (96.7%). Reordering the global loads and the sp68 variant both made it worse; I'm releasing because the remaining local edits did not get closer in 3 trials. Untested: a single local temporary for the D_800E20C0 base.\nSwapped the two global-load statements; replaced sp68 = *((u8**)&D_800E20C0) with sp68 = D_800E20C0.\nSwap: 1597 -> 1742 (worse). sp68 as value: 3890 (much worse). Both discarded; saved best 1597 kept.",
-  "by": "claude-haiku-5-5-4",
-  "created_at": 1797301939.09923,
-  "score_before": 1597,
-  "score_after": 1597,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
- },
- {
   "function": "runDisplayListTaskLoop",
   "text": "Best 120 (99.7%, rev 056df3104c69ef628e13); the saved best is the one to keep. Remaining diff: target emits `lui $t8,%hi(D_800CFD60)` before `lui $t7,%hi(D_800E20C0)` at the `sp44 = D_800E20C0` / D_800CFD60 store pair (ours is reversed), and the target has one extra `nop` at the tail (501 vs 500 insns). Tried: hoisting `fa_60 = (f32)D_800CFD60*4.0f` before `sp44 = D_800E20C0` (needs a declaration at the top) gave 2015, because the extra local shifts every stack slot by 4 (0x5c vs 0x58). Try_local_repairs(target_constant) had no untried repairs. Next step: keep the 120 revision and test the lui order by moving `sp44 = D_800E20C0; D_800E20C0 += 8;` after the first M2C_FIELD store in that block, without adding a local. The tail nop may come from a trailing empty statement or the goto loop_1 layout.",
   "by": "claude-haiku-5-5-3",
@@ -17986,15 +17968,6 @@
   "score_before": 31344,
   "score_after": 31344,
   "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:121ede8e792dc3d01847159ca7dad2ff71c23347a1fdd8c477349471836b340a"
- },
- {
-  "function": "renderEndScrollerFrame",
-  "text": "Stopping: saved best 1597 (96.7%) is kept; no match. Two compiles this session: the baseline (1597) and a swap of the two global-store statements (1742, worse). The next hypothesis is a type change (`extern s32 D_800E20C0` with u8 casts), which needs a broader rewrite of every D_800E20C0 use; I have not tried it. Next step: try that type change on the saved best (get_candidate base=saved_best), not another statement reorder.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797329243.192162,
-  "score_before": 1597,
-  "score_after": 1597,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
  },
  {
   "function": "func_80062788",
@@ -19718,15 +19691,6 @@
   "score_before": 39748,
   "score_after": 32305,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:517e5cdc3611602df5b5a213ceba0268291d55dd4f531180fd68964710a05534"
- },
- {
-  "function": "renderEndScrollerFrame",
-  "text": "Compiled the saved best once this session: 1597 (96.7%), unchanged, no improvement. Diff is mostly the global D_800E20C0 cursor: target loads D_800E20C8 and D_800E20C0 bases in a different order (target `lui $at,%hi(D_800E20C0)` at row 29, yours `lui $t5,%hi(D_800E20C8)`), and the target keeps `sp68`-style cursor in a stack slot (0x68($sp)) where the candidate reloads via `addiu $t6,%lo(D_800E20C0)`. Untested: the type change (extern s32 D_800E20C0 with u8 casts), and a single local `u8 *dl` cursor written back before osSendMesg. Next step: try the local cursor on the saved best.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797341862.789964,
-  "score_before": 1597,
-  "score_after": 1597,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
  },
  {
   "function": "func_8003F7AC",
@@ -24676,14 +24640,6 @@
   "score_after": 13772
  },
  {
-  "function": "renderEndScrollerFrame",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best (rev ee07082b742733f5a9a3) scores 1597 (96.7%), rechecked from the saved candidate with no new compile this session. I did not compile anything new, so the type-change hypothesis below is untested. Diff is mostly the global D_800E20C0 cursor: the target loads the D_800E20C8 and D_800E20C0 bases in a different order, and keeps the sp68 cursor in a stack slot where the candidate reloads via addiu %lo(D_800E20C0). Next step: retype D_800E20C0 as a proper pointer global, and rewrite its uses to match the target load order, starting from saved_best. Do not spend more compiles on the store-statement swap, which scored 1742 (worse).",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797417421.003693,
-  "score_before": 1597,
-  "score_after": 1597
- },
- {
   "function": "renderFontString",
   "text": "[Released without compiling it once; notes not checked by a compile.] A clean pointer-local rewrite at ido-7.1 -O2 -mips2 scored 4995, worse than the saved best 4520 under that profile. Target keeps `move $s2,$a0` as the output pointer and stores the 0xFA header through $v0, and loads D_800D9100 before the shift chain; the saved-register set (s1-s7, fp, ra) is also different. Ours spills the pointer and orders the D_800D90F8 load differently. This family looks like func_800AC4E0 (same display-list text code), so a register-keyword draft may help.",
   "by": "claude-haiku-5-5-4",
@@ -25394,15 +25350,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d92bfe2d5b0beb6e513ad7592a2f2f9230633a1b9156231a9271400a231b9a30"
  },
  {
-  "function": "renderEndScrollerFrame",
-  "text": "Session haiku-5-5-4 (low effort): recompiled saved best (rev 45ee7609031a4399d821, same source as ee07082b742733f5a9a3): 1597, unchanged. try_local_repairs (3 variants): if/else reorder 5167 (worse), address-expression swap in sp64 init 1597 (equal), sp2C->sp30 init 1598 (worse). Remaining diff: target emits `lui $at,%hi(D_800E20C0)` and stores the cursor address to 0x68($sp) before the D_800E20C8 load; ours loads D_800E20C8 first and reloads D_800E20C0 via addiu each time. Next step: try a local `u8 **cur = &D_800E20C0` for the sp68 init and the first stores, so the address LUI and stack slot order match the target.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797418491.699389,
-  "score_before": 1597,
-  "score_after": 1597,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
- },
- {
   "function": "runDisplayListTaskLoop",
   "text": "Not matched. Saved best stays 120 (rev 056df3104c69ef628e13). Tried the handoff's untested step: `v60 = D_800CFD60;` read into a local before `sp44 = D_800E20C0;`. Scored 1015, worse. The load order of the first two lui's now matches the target, but register allocation shifts across the sp44/sp48 block, and the sp44 stack store moves. Why I am releasing now: the 120 baseline has had 23 prior trials with the same residual (lui order plus one trailing nop), and this session's one structural change regressed it. Next step: start from saved_best and try only the sp44 local's lifetime (e.g. a `u8 *t = D_800E20C0;` block scoped to sp44), not the v60 read.",
   "by": "claude-haiku-5-5-4",
@@ -26006,15 +25953,6 @@
   "score_before": 39986,
   "score_after": 39986,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:aa5b65ac72709325156bac255b2bc488432f68cde8aa603968359bb86158f541"
- },
- {
-  "function": "renderEndScrollerFrame",
-  "text": "Not matched. Saved best stays 1597 (rev ee07082b742733f5a9a3, recheck 1597). Two trials, both worse: (1) `sp68 = *((u8 **)&D_800E20C0);` -> `sp68 = D_800E20C0;` (rev b495a8cf0b84dc230879): 3890. (2) Removing that early sp68 copy entirely (rev 5ebc856bad6a0465953a, 3225) leaves sp68 unassigned, so it is not a valid candidate. The target reloads D_800E20C0 from memory after the D_800E20D0 store (`lw $t6,%lo(D_800E20C0)`), then stores that cursor to 0x68($sp) and sp68. Next step: keep the saved source, put `sp68 = D_800E20C0;` after the `D_800E20D0 = ...` line (not before), and compile once to see whether the order of the 0x68($sp) store and the D_800E20C8 load moves toward the target.",
-  "by": "claude-haiku-5-5-4",
-  "created_at": 1797419453.557086,
-  "score_before": 1597,
-  "score_after": 1597,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
  },
  {
   "function": "encodeLz77Block",
@@ -26747,14 +26685,6 @@
   "score_after": 247
  },
  {
-  "function": "renderEndScrollerFrame",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: released unworked to keep the handoff clean. Saved best 1597 (rev ee07082b742733f5a9a3). Prior trials: sp68 plain-copy variant 3890; removing the early sp68 copy leaves it unassigned. Target reloads D_800E20C0 from memory after the D_800E20D0 store. Next step: keep the cursor as a reloaded global load for sp68 instead of copying the pointer value.",
-  "by": "claude-haiku-5-5-4",
-  "created_at": 1797439266.422944,
-  "score_before": 1597,
-  "score_after": 1597
- },
- {
   "function": "loadAudioSequence",
   "text": "Best 2586 at rev 7e485628671724c4764e (the m2c draft as supplied, 223 target insns). Reordering the local declarations (sp28/sp2A/sp2C first, sp3C last) scored 2927 (rev 69e4fba6032a45678335), so it was rejected. Target frame keeps ra at 0x1c, s0 at 0x18, a0/a1/a2 homes at 0x40/0x44/0x48, and locals sh sp28 at 0x28, sh sp2A at 0x2a, sb sp2C at 0x2c, sp3C at 0x3c; our frame is larger (ra at 0x14, s0 not saved) so every local offset shifts. Next step: fix the frame size first (get the spill of s0 for the loop counter sp3C and drop the extra temporaries temp_t0/temp_t6_3/temp_t7) before tuning local order.\nreordering sp28/sp2A/sp2C/sp30/sp34/sp38/sp3C declarations\nscore 2927, worse than 2586",
   "by": "claude-haiku-5-5-3",
@@ -26814,14 +26744,6 @@
   "score_before": 247,
   "score_after": 247,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
- },
- {
-  "function": "renderEndScrollerFrame",
-  "text": "Releasing now: cannot get closer this session. My one compile was invalid (I omitted the M2C_DEFINES preamble, so only macro syntax errors came back). The saved best 1597 (rev ee07082b742733f5a9a3) is unchanged. Earlier agents made about 9 explicit and 6 local-repair trials, and none beat 1597. Next step: compile the saved best with the full preamble from get_candidate, then read the first mismatch around the D_800E20C0 reload after the D_800E20D0 store.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797441136.185943,
-  "score_before": 1597,
-  "score_after": 1597
  },
  {
   "function": "calculateMatrix3x3Determinant",
@@ -27263,15 +27185,6 @@
   "score_after": 85161
  },
  {
-  "function": "renderEndScrollerFrame",
-  "text": "No match this session (claude-haiku-5-5-4). Saved best 1597 (rev ee07082b742733f5a9a3) is the candidate to inherit. Tried: 6 local-repair variants (best 1597, no gain); constant-address cast of the D_800E20C0 init (4290); moving the sp68 load before the D_800E20D0 store (3166). Both explicit edits were worse than saved. Target hoists `lui $at,%hi(D_800E20C0)` ahead of the D_800E20C8 load and keeps `addu $tX,$tX,$t3` for the D_800E20C8 address; the candidate folds that into `addiu ... %lo(D_800E20C0)`. Next step: write a separate `u8 **pc0 = &D_800E20C0;` local at function top and use `*pc0` for the init stores, then check the first 30 target instructions.",
-  "by": "claude-haiku-5-5-4",
-  "created_at": 1797550215.458124,
-  "score_before": 1597,
-  "score_after": 1597,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
- },
- {
   "function": "readGameBoyPakIdentity",
   "text": "Tested straightforward structured rewrite using a 0x60-byte buffer, service calls, comparison, checksum and copy; it compiled but scored 10881 (1% match), worse than the saved best 8932. The compiler creates an oversized frame/stack temporaries and spills arguments rather than target's 0x90 frame and incoming-argument stack homes; loop/checksum also differs. No reusable verified repair. Next step: fresh -O2/-mips2 draft/profile trial and repair exact stack layout, with argument home slots and packed byte locals matching target offsets; inspect target checksum loop's four-byte stride.\nCompiled clean structured rewrite with byte buffer and checksum loop under default profile.\nScore 10881, worse than saved 8932; target 0x90 frame not reproduced, many excess spills and different local layout.",
   "by": "api-route-llm-3",
@@ -27422,15 +27335,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:c05dadf1e3e6f2b92aed504badd5e48896bf69c45378614e5e526fc8142083f6"
  },
  {
-  "function": "renderEndScrollerFrame",
-  "text": "No improvement; releasing at the saved best 1597 (revision 45ee7609031a4399d821, 486 insns both sides, 96.7%). The first real mismatch is in the init block around D_800E20C0/D_800E20C8/D_800E20D0: the target loads `lui $at,%hi(D_800E20C0)` before the D_800E20C8 load, and the candidate computes the D_800E20C8 address first. Source-order rewrites of these statements were tried by earlier agents (4290, 3166) and by me; a constant-address cast experiment (`*(s32 *)0x800E20C0 = *(s32 *)0x800E20C0;` on line 80) made it much worse (4055) because it added a store. Next step: test the cast form only on the first D_800E20C0 read at line 79 (`*(s32 *)0x800E20B8 + ...`), not as an extra statement, and compare against the saved diff before anything else.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797550767.149629,
-  "score_before": 1597,
-  "score_after": 1597,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
- },
- {
   "function": "func_800AAB0C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Recon only, no compile. Structure from target asm: prologue frame 0x58, saves ra/s0; s0=arg0; loop i<count at arg0+0x10 over records stride 0x188 (rec=*(arg0+0x28)); per record, if rec[3]!=0 walks n=rec[3] s32 values at rec[1]. Inner loop is unrolled x4 with alignment peel, and each element is `v!=sentinel($t3) ? (v<<6)+*(arg0+0x28) : 0` (branchy bnel/b form). Second section calls func_800AA14C(a0=*ptr, a1=0) and stores result to *ptr, then reads result+0x28/0x24. Third section uses unaligned lwl/lwr on 0x14-stride records at +0x2C with a bit-test (andi 3) and ori 1 accumulate. Current candidate (score 68551) only covers the first loop. Next step: first confirm the sentinel value by reading where $t3 is set (asm ~lines 52-96), then write the call section separately. Too large for one pass.",
   "by": "claude-haiku-5-5-4",
@@ -27517,14 +27421,6 @@
   "created_at": 1797550968.781123,
   "score_before": 2220,
   "score_after": 2220
- },
- {
-  "function": "renderEndScrollerFrame",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this pass (claude-haiku-5-5-4). Saved candidate sits at 96.7% (score 1597, 486 insns both sides). The first mismatch is the lui placement around D_800E20C0/D_800E20C8/D_800E20D0: the target hoists `lui $at,%hi(D_800E20C0)` ahead of the D_800E20C8 load. Already tried by earlier agents: constant-address cast of the D_800E20C0 init (4290, worse), moving the sp68 load before the D_800E20D0 store (3166, worse), 6 local-repair variants (no gain). Next step: apply the proposal for constant-cast addresses (#12884902352) only to the D_800E20C8 load, not the D_800E20C0 init, then check whether the hoisted lui moves.",
-  "by": "claude-haiku-5-5-4",
-  "created_at": 1797550978.619466,
-  "score_before": 1597,
-  "score_after": 1597
  },
  {
   "function": "convertHslToRgb",
@@ -28111,24 +28007,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a3509512d5f6b085039bb5d99156f30e680d7f8a00c238239360808958ee64cf"
  },
  {
-  "function": "renderEndScrollerFrame",
-  "text": "Candidate rev fa2c532e8c6b3781eba2 scores 1572 (96.7%). First mismatch is the frame size: target addiu $sp,-0x70, candidate -0x78. Target also places the sp68 load and the D_800E20C0 store differently. Untested idea: the `s32 *temp;` local adds a stack slot; the patch that drops it (inline `(*(s32 *)((s8 *)sp64 + 0)) = 0xDB060008;`) was attempted once but compile_patch returned 'Progress changed while this attempt compiled' and was not judged. Next step: retry that exact patch on rev fa2c532e8c6b3781eba2 and check whether the frame drops to 0x70.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797569316.902498,
-  "score_before": 1597,
-  "score_after": 1572,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
- },
- {
-  "function": "renderEndScrollerFrame",
-  "text": "claude-haiku-5-5-4: no match this session. Saved best 1572 (rev fa2c532e8c6b3781eba2) is the candidate to inherit. Frame is the first diff (-0x70 target vs -0x78 saved). Reusing one pointer local shrinks the frame and worsens the score. Untested: an exact local-by-local mapping of target spill slots from get_assembly.",
-  "by": "claude-haiku-5-5-4",
-  "created_at": 1797569401.1384692,
-  "score_before": 1572,
-  "score_after": 1572,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
- },
- {
   "function": "transferPiDma",
   "text": "Profile probe: this saved C scores 1005 under ido-5.3 -O2 -mips3 -32 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (112 functions of this project were built with it), 1930 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -28152,15 +28030,6 @@
   "created_at": 1797569659.082725,
   "score_before": 2010,
   "score_after": 1135
- },
- {
-  "function": "renderEndScrollerFrame",
-  "text": "claude-haiku-5-5-3: no improvement over saved best 1572 (rev fa2c532e8c6b3781eba2). Tried dropping the unused sp2C and the `temp` local, writing the 0xDB060008 store directly through sp64 (rev cb46b19f6aa62a37e287): scored 1752, worse. The target keeps spill slots 0x64/0x68 for pointers live across func_80048A6C/func_80048934 and reloads D_800E20C0 per store, so the local count alone does not fix the frame. Frame -0x70 vs -0x78 remains the first diff. Next step: start from saved best 1572 and map each target spill slot (0x60..0x6c) to a specific local by its lifetime from get_assembly, rather than trimming locals blindly.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797570266.793774,
-  "score_before": 1572,
-  "score_after": 1572,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
  },
  {
   "function": "buildAiPlacementPlan",
@@ -32896,15 +32765,6 @@
   "score_after": 27574
  },
  {
-  "function": "renderEndScrollerFrame",
-  "text": "claude-haiku-5-5-3: no improvement this session; saved best 1572 (rev fa2c532e8c6b3781eba2) restored, no outstanding edits. Why I stopped: the first diff is the stack frame (target -0x70 with spills at 0x60/0x64/0x68/0x6c; candidate -0x78), and every local-count change I tried (dropping sp2C/temp, reordering declarations) either worsened the score or failed to compile. The declaration-reorder patch I sent had a bad anchor (duplicate sp24) and was not measured. Next step: write the local declaration block in the exact order the target spills them (sp6C at 0x6c first, then sp68/sp64 at 0x68/0x64), compile once with compile_and_diff, and only then touch expressions.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797701028.015048,
-  "score_before": 1572,
-  "score_after": 1572,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
- },
- {
   "function": "runDisplayListTaskLoop",
   "text": "claude-haiku-5-5-3: measured saved best rev e77d093a28b63f049947 at score 100 (501 target vs 500 insns). The only diff is one target `nop` after `sw $t5, %lo(D_800CFED8)($at)` and before the dead epilogue `lw $ra,0x14($sp)`, which I did not change. Likely placement (32-byte alignment of the unreachable epilogue after the infinite loop), so it is not reachable by statement edits. I did not try the source variants. Next step: when func_80048B64 (open at 1572) is matched or its size is fixed, recompile this function; if the nop remains, try a `do {} while (1)` loop or an explicit `return` after the loop.",
   "by": "claude-haiku-5-5-3",
@@ -35357,14 +35217,6 @@
   "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:121ede8e792dc3d01847159ca7dad2ff71c23347a1fdd8c477349471836b340a"
  },
  {
-  "function": "renderEndScrollerFrame",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this session. Saved best 1572 (rev fa2c532e8c6b3781eba2). Frame differs: target -0x70 with spills at 0x60-0x6c, candidate -0x78. Target keeps spill slots 0x64/0x68 for pointers live across func_80048A6C and func_80048934, and reloads D_800E20C0 per store. Dropping locals or reordering declarations did not help. Next step: rebuild the frame from the spill set in get_assembly before tuning locals.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797708534.374127,
-  "score_before": 1572,
-  "score_after": 1572
- },
- {
   "function": "runDisplayListTaskLoop",
   "text": "Re-checked at score 100 (501 vs 500 insns). The only residual is one `nop` before the dead epilogue after the `while (1)` loop. IDO pads the unreachable epilogue to a 32-byte boundary, so the nop depends on the function's offset in .text (starts ~0x80048020), not on the C. try_local_repairs on e77d093a28b63f049947: six variants (temp hoisting, statement swap, declaration order, gbi macro, float-literal index, field view) all scored worse (111 to 3689) or failed to compile; baseline retained. Next step: retry after predecessor func_80048B64 is matched, to fix placement.",
   "by": "claude-haiku-5-5-3",
@@ -35699,15 +35551,6 @@
   "created_at": 1797709556.701685,
   "score_before": 1689,
   "score_after": 1689
- },
- {
-  "function": "renderEndScrollerFrame",
-  "text": "Not matched. Best 1572 (rev fa2c532e8c6b3781eba2), re-measured unchanged. First mismatch is the frame: target -0x70 vs candidate -0x78, plus an extra spill (sw $t9,0x74). Local repairs (branch orientation, sp6C multiply/split) all scored worse or failed to compile. Do not repeat the local-declaration reorders; they were already tried by earlier agents. Next step: identify which of the 20 sp locals is spilled to 0x74 and remove or merge it.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797709606.899888,
-  "score_before": 1572,
-  "score_after": 1572,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
  },
  {
   "function": "func_8003F7AC",
@@ -39287,15 +39130,6 @@
   "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:121ede8e792dc3d01847159ca7dad2ff71c23347a1fdd8c477349471836b340a"
  },
  {
-  "function": "renderEndScrollerFrame",
-  "text": "Not matched. Re-measured this session: 1572 (96.7%), unchanged; the candidate matches the target's instruction stream except the frame. Target frame 0x70 (sw $ra at 0x1c); candidate 0x78 with an extra spill (sw $t9,0x74). Target reloads D_800E20C0 through lui/addiu at each store; candidate uses one address for the store base. Earlier agents already tried local reorders and local repairs (best 1597) and explicit patches (best 2745). Next step: remove one of the 20 sp* locals so the frame drops to 0x70, then check the 0x74 spill; the target keeps pointer spills at 0x60-0x6c.\nCompiled the saved C once (unchanged). Score 1572, frame 0x78 vs 0x70.\nNo change; same mismatch as before.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797771754.710517,
-  "score_before": 1572,
-  "score_after": 1572,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
- },
- {
   "function": "func_80062788",
   "text": "Asking to release now: the stub cannot get closer by local repairs because most of the control flow is missing; the missing switch bodies must be transcribed from the assembly first, and that is a rewrite, not a tweak. Not solved.\nStripped the inherited draft to compile (removed empty register lines, stray __repair_words typedefs, dead do-block) and cut the per-case bodies. Result: compiles, but only 99 of 573 target instructions are emitted, score 48335. Worse than saved best 1689 (non-compiling draft).\nCompiled; 474 target rows missing (the whole switch-on-arg0 body: func_800764A0/B8 chains, jal func_8004A34C x58, lui/addiu D_800D0930 x101/x99). Register and stack differences are downstream of the missing control flow.",
   "by": "claude-haiku-5-5-3",
@@ -40544,14 +40378,6 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:3098db1c69155fbf633440ba96c11830a82ad644572dfe55b27c746df0eb6f72"
  },
  {
-  "function": "renderEndScrollerFrame",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released without a compile. Saved best 1572 (96.7%). Per earlier notes, the frame is the first mismatch: target -0x70 vs candidate -0x78, with an extra spill (sw $t9,0x74). The target reloads D_800E20C0 via lui/addiu at each store, while the candidate keeps one base. Local reorders and repairs were already tried and did not help. Next step: find which of the 20 sp locals causes the extra spill; try removing the unused `temp` local and merging sp28/sp24 before anything else.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797777279.689444,
-  "score_before": 1572,
-  "score_after": 1572
- },
- {
   "function": "func_80062788",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth; released without a compile. The inherited draft does not compile: empty `register` declarations, stray __repair_words typedefs, and undefined D_800D* data (add extern declarations for every D_800D* used). Target is a ~573-insn switch on arg0 with per-case func_800764A0/B8 call chains, so the switch bodies must be transcribed from assembly before any scoring is meaningful. Saved best 1689. Next step: strip the draft to compile, add externs for all D_800D* symbols, then fill case bodies one at a time from get_assembly.",
   "by": "claude-haiku-5-5-3",
@@ -40862,15 +40688,6 @@
   "score_before": 26838,
   "score_after": 26838,
   "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:121ede8e792dc3d01847159ca7dad2ff71c23347a1fdd8c477349471836b340a"
- },
- {
-  "function": "renderEndScrollerFrame",
-  "text": "Not matched (claude-haiku-5-5-3). Saved best 1572 (96.7%) rechecked and kept. Two compiles this session did not improve it: six try_local_repairs variants (none better), and a rewrite dropping the sp64..sp24 temporaries (28735, worse). The target keeps the command pointer in stack slot 0x6c (sw $t9,0x6c($sp) x14, lw $t0,0x6c($sp) x30), which the rewrite did not reproduce. Remaining diff: frame 0x70 vs 0x78 with an extra spill (sw $t9,0x74). Next step: start from the saved C (not the rewrite), make the command-pointer local a stack-resident variable so the frame drops to 0x70, then check the spill order against the target's 0x6c/0x68/0x64 stores.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797778291.172659,
-  "score_before": 1572,
-  "score_after": 1572,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
  },
  {
   "function": "runDisplayListTaskLoop",
@@ -42700,15 +42517,6 @@
   "score_before": 13772,
   "score_after": 13772,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:517e5cdc3611602df5b5a213ceba0268291d55dd4f531180fd68964710a05534"
- },
- {
-  "function": "renderEndScrollerFrame",
-  "text": "Not matched (96.7% best, saved 1572, rechecked). Remaining diff: frame 0x70 in target vs 0x78 in candidate. Tried this session: try_local_repairs compare (3 variants: 5295 / 1572 / 1572, none better); removing the unused-looking `s32 sp2C` local and its `sp2C = 0` line gave 1793 (worse: target's D_800E20C0 lui/addiu reloads and the 0x64/0x68 slot assignment shift, `lw $t5,%lo(D_800E20C8)` order changes). Next step: start from saved_best (1572), not the 1793 candidate. Keep sp2C; instead try reducing one pointer local (sp34 or sp24) to shave 8 bytes of frame, then fix the D_800E20C0 reload-per-store pattern (target does lui/addiu of D_800E20C0 for each store) before touching registers.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797881328.044354,
-  "score_before": 1572,
-  "score_after": 1572,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
  },
  {
   "function": "func_80062788",
@@ -44596,14 +44404,6 @@
   "score_after": 13488
  },
  {
-  "function": "renderEndScrollerFrame",
-  "text": "Not matched this session. Saved best is 1572 (historical; frame 0x70 in target vs 0x78 in candidate). I did not run a fresh compile of the saved best. My one full-source compile_and_diff omitted the header externs and failed to build, so it measured nothing. Earlier local repairs (24 trials, best 1572), removing sp2C (1793), and dropping the sp64..sp24 temps (28735) all failed. Next step: resend the saved best verbatim, then try adding one used stack-resident s32 local to move the frame to 0x78 and match the command-pointer slot 0x6c.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797893364.548763,
-  "score_before": 1572,
-  "score_after": 1572
- },
- {
   "function": "runDisplayListTaskLoop",
   "text": "[Released without compiling it once; notes not checked by a compile.] Still score 100 (501 vs 500 insns). The only diff is an extra nop after sw $t5,%lo(D_800CFED8) before the epilogue lw $ra. The previous agent's notes say this is a file-placement/padding issue, not fixable in C. Blocked on func_80048B64 being matched first. I did not run a fresh compile this session. Next step: after func_80048B64 matches, retry this with it as predecessor context, or report the extent (possible padding after the function) via report_boundary.",
   "by": "claude-haiku-5-5-3",
@@ -44955,15 +44755,6 @@
   "created_at": 1797894698.661742,
   "score_before": 13488,
   "score_after": 13488
- },
- {
-  "function": "renderEndScrollerFrame",
-  "text": "Not matched (best 1572, 96.7%; frame 0x70 target vs 0x78 candidate). This session: 2 compiles of the saved candidate, both 1572. try_local_repairs (stack_padding, spill_normalization) had no untried repairs. My second compile was a mistake: I meant to merge sp28/sp24 into sp34 but resubmitted identical source, so it tested nothing. Prior notes: removing sp2C gives 1793; dropping the sp64..sp24 temps gives 28735. Next step: actually reuse one `void *` local for sp34/sp28/sp24 (same statement order), compile, and check whether the frame drops to 0x70.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797894743.66768,
-  "score_before": 1572,
-  "score_after": 1572,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
  },
  {
   "function": "loadAudioSequence",
@@ -48988,5 +48779,214 @@
   "created_at": 1798005768.216383,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "renderEndScrollerFrame",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 29; 256 differing rows (1 opcode, 233 register, 9 operand, 6 reordered, 4 inserted, 3 deleted; advisory).\nTarget: lui $at, %hi(D_800E20C0)\nCandidate: lui $t5, %hi(D_800E20C8)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $v1, 0xc($t1)\n  = lhu $t2, %lo(D_800E20B0)($t2)\ni T: lui $at, %hi(D_800E20C0) | C: lui $t5, %hi(D_800E20C8)\n  = sll $t3, $t2, 2\n  = addu $t4, $t4, $t3\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nTried reordering `sp68 = D_800E20C0` to after the D_800E20C8 load (saved_best rev 080ccf143201e0937bdf): score 2815, same as an earlier compile #15, not an improvement over 2745. The `sp68 = *((u8 **)&D_800E20C0);` form compiles to `lui $t6,%hi(D_800E20C0); addiu $t6,$t6,%lo(D_800E20C0); lw $t7,($t6)` whereas target wants `lui $t6,%hi(D_800E20C0); lw $t6,%lo(D_800E20C0)($t6)` after the D_800E20C8 load. Try a plain typed `sp68 = D_800E20C0;` with `extern u8 *D_800E20C0;` instead of the cast.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795985271.571866,
+  "score_before": 2745,
+  "score_after": 2745,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ecd1a65b60e6f1a20697be85a4c17e4a80a57b3d719d02ed36fc57cd51a09c23:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
+ },
+ {
+  "function": "renderEndScrollerFrame",
+  "text": "Large display-list builder (1944 bytes, 486 insns). Saved best 1597 (96.7%). Reordering the global loads and the sp68 variant both made it worse; I'm releasing because the remaining local edits did not get closer in 3 trials. Untested: a single local temporary for the D_800E20C0 base.\nSwapped the two global-load statements; replaced sp68 = *((u8**)&D_800E20C0) with sp68 = D_800E20C0.\nSwap: 1597 -> 1742 (worse). sp68 as value: 3890 (much worse). Both discarded; saved best 1597 kept.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797301939.09923,
+  "score_before": 1597,
+  "score_after": 1597,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
+ },
+ {
+  "function": "renderEndScrollerFrame",
+  "text": "Stopping: saved best 1597 (96.7%) is kept; no match. Two compiles this session: the baseline (1597) and a swap of the two global-store statements (1742, worse). The next hypothesis is a type change (`extern s32 D_800E20C0` with u8 casts), which needs a broader rewrite of every D_800E20C0 use; I have not tried it. Next step: try that type change on the saved best (get_candidate base=saved_best), not another statement reorder.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797329243.192162,
+  "score_before": 1597,
+  "score_after": 1597,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
+ },
+ {
+  "function": "renderEndScrollerFrame",
+  "text": "Compiled the saved best once this session: 1597 (96.7%), unchanged, no improvement. Diff is mostly the global D_800E20C0 cursor: target loads D_800E20C8 and D_800E20C0 bases in a different order (target `lui $at,%hi(D_800E20C0)` at row 29, yours `lui $t5,%hi(D_800E20C8)`), and the target keeps `sp68`-style cursor in a stack slot (0x68($sp)) where the candidate reloads via `addiu $t6,%lo(D_800E20C0)`. Untested: the type change (extern s32 D_800E20C0 with u8 casts), and a single local `u8 *dl` cursor written back before osSendMesg. Next step: try the local cursor on the saved best.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797341862.789964,
+  "score_before": 1597,
+  "score_after": 1597,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
+ },
+ {
+  "function": "renderEndScrollerFrame",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best (rev ee07082b742733f5a9a3) scores 1597 (96.7%), rechecked from the saved candidate with no new compile this session. I did not compile anything new, so the type-change hypothesis below is untested. Diff is mostly the global D_800E20C0 cursor: the target loads the D_800E20C8 and D_800E20C0 bases in a different order, and keeps the sp68 cursor in a stack slot where the candidate reloads via addiu %lo(D_800E20C0). Next step: retype D_800E20C0 as a proper pointer global, and rewrite its uses to match the target load order, starting from saved_best. Do not spend more compiles on the store-statement swap, which scored 1742 (worse).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797417421.003693,
+  "score_before": 1597,
+  "score_after": 1597
+ },
+ {
+  "function": "renderEndScrollerFrame",
+  "text": "Session haiku-5-5-4 (low effort): recompiled saved best (rev 45ee7609031a4399d821, same source as ee07082b742733f5a9a3): 1597, unchanged. try_local_repairs (3 variants): if/else reorder 5167 (worse), address-expression swap in sp64 init 1597 (equal), sp2C->sp30 init 1598 (worse). Remaining diff: target emits `lui $at,%hi(D_800E20C0)` and stores the cursor address to 0x68($sp) before the D_800E20C8 load; ours loads D_800E20C8 first and reloads D_800E20C0 via addiu each time. Next step: try a local `u8 **cur = &D_800E20C0` for the sp68 init and the first stores, so the address LUI and stack slot order match the target.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797418491.699389,
+  "score_before": 1597,
+  "score_after": 1597,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
+ },
+ {
+  "function": "renderEndScrollerFrame",
+  "text": "Not matched. Saved best stays 1597 (rev ee07082b742733f5a9a3, recheck 1597). Two trials, both worse: (1) `sp68 = *((u8 **)&D_800E20C0);` -> `sp68 = D_800E20C0;` (rev b495a8cf0b84dc230879): 3890. (2) Removing that early sp68 copy entirely (rev 5ebc856bad6a0465953a, 3225) leaves sp68 unassigned, so it is not a valid candidate. The target reloads D_800E20C0 from memory after the D_800E20D0 store (`lw $t6,%lo(D_800E20C0)`), then stores that cursor to 0x68($sp) and sp68. Next step: keep the saved source, put `sp68 = D_800E20C0;` after the `D_800E20D0 = ...` line (not before), and compile once to see whether the order of the 0x68($sp) store and the D_800E20C8 load moves toward the target.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797419453.557086,
+  "score_before": 1597,
+  "score_after": 1597,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
+ },
+ {
+  "function": "renderEndScrollerFrame",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: released unworked to keep the handoff clean. Saved best 1597 (rev ee07082b742733f5a9a3). Prior trials: sp68 plain-copy variant 3890; removing the early sp68 copy leaves it unassigned. Target reloads D_800E20C0 from memory after the D_800E20D0 store. Next step: keep the cursor as a reloaded global load for sp68 instead of copying the pointer value.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797439266.422944,
+  "score_before": 1597,
+  "score_after": 1597
+ },
+ {
+  "function": "renderEndScrollerFrame",
+  "text": "Releasing now: cannot get closer this session. My one compile was invalid (I omitted the M2C_DEFINES preamble, so only macro syntax errors came back). The saved best 1597 (rev ee07082b742733f5a9a3) is unchanged. Earlier agents made about 9 explicit and 6 local-repair trials, and none beat 1597. Next step: compile the saved best with the full preamble from get_candidate, then read the first mismatch around the D_800E20C0 reload after the D_800E20D0 store.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797441136.185943,
+  "score_before": 1597,
+  "score_after": 1597
+ },
+ {
+  "function": "renderEndScrollerFrame",
+  "text": "No match this session (claude-haiku-5-5-4). Saved best 1597 (rev ee07082b742733f5a9a3) is the candidate to inherit. Tried: 6 local-repair variants (best 1597, no gain); constant-address cast of the D_800E20C0 init (4290); moving the sp68 load before the D_800E20D0 store (3166). Both explicit edits were worse than saved. Target hoists `lui $at,%hi(D_800E20C0)` ahead of the D_800E20C8 load and keeps `addu $tX,$tX,$t3` for the D_800E20C8 address; the candidate folds that into `addiu ... %lo(D_800E20C0)`. Next step: write a separate `u8 **pc0 = &D_800E20C0;` local at function top and use `*pc0` for the init stores, then check the first 30 target instructions.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797550215.458124,
+  "score_before": 1597,
+  "score_after": 1597,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
+ },
+ {
+  "function": "renderEndScrollerFrame",
+  "text": "No improvement; releasing at the saved best 1597 (revision 45ee7609031a4399d821, 486 insns both sides, 96.7%). The first real mismatch is in the init block around D_800E20C0/D_800E20C8/D_800E20D0: the target loads `lui $at,%hi(D_800E20C0)` before the D_800E20C8 load, and the candidate computes the D_800E20C8 address first. Source-order rewrites of these statements were tried by earlier agents (4290, 3166) and by me; a constant-address cast experiment (`*(s32 *)0x800E20C0 = *(s32 *)0x800E20C0;` on line 80) made it much worse (4055) because it added a store. Next step: test the cast form only on the first D_800E20C0 read at line 79 (`*(s32 *)0x800E20B8 + ...`), not as an extra statement, and compare against the saved diff before anything else.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797550767.149629,
+  "score_before": 1597,
+  "score_after": 1597,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
+ },
+ {
+  "function": "renderEndScrollerFrame",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this pass (claude-haiku-5-5-4). Saved candidate sits at 96.7% (score 1597, 486 insns both sides). The first mismatch is the lui placement around D_800E20C0/D_800E20C8/D_800E20D0: the target hoists `lui $at,%hi(D_800E20C0)` ahead of the D_800E20C8 load. Already tried by earlier agents: constant-address cast of the D_800E20C0 init (4290, worse), moving the sp68 load before the D_800E20D0 store (3166, worse), 6 local-repair variants (no gain). Next step: apply the proposal for constant-cast addresses (#12884902352) only to the D_800E20C8 load, not the D_800E20C0 init, then check whether the hoisted lui moves.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797550978.619466,
+  "score_before": 1597,
+  "score_after": 1597
+ },
+ {
+  "function": "renderEndScrollerFrame",
+  "text": "Candidate rev fa2c532e8c6b3781eba2 scores 1572 (96.7%). First mismatch is the frame size: target addiu $sp,-0x70, candidate -0x78. Target also places the sp68 load and the D_800E20C0 store differently. Untested idea: the `s32 *temp;` local adds a stack slot; the patch that drops it (inline `(*(s32 *)((s8 *)sp64 + 0)) = 0xDB060008;`) was attempted once but compile_patch returned 'Progress changed while this attempt compiled' and was not judged. Next step: retry that exact patch on rev fa2c532e8c6b3781eba2 and check whether the frame drops to 0x70.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797569316.902498,
+  "score_before": 1597,
+  "score_after": 1572,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
+ },
+ {
+  "function": "renderEndScrollerFrame",
+  "text": "claude-haiku-5-5-4: no match this session. Saved best 1572 (rev fa2c532e8c6b3781eba2) is the candidate to inherit. Frame is the first diff (-0x70 target vs -0x78 saved). Reusing one pointer local shrinks the frame and worsens the score. Untested: an exact local-by-local mapping of target spill slots from get_assembly.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797569401.1384692,
+  "score_before": 1572,
+  "score_after": 1572,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
+ },
+ {
+  "function": "renderEndScrollerFrame",
+  "text": "claude-haiku-5-5-3: no improvement over saved best 1572 (rev fa2c532e8c6b3781eba2). Tried dropping the unused sp2C and the `temp` local, writing the 0xDB060008 store directly through sp64 (rev cb46b19f6aa62a37e287): scored 1752, worse. The target keeps spill slots 0x64/0x68 for pointers live across func_80048A6C/func_80048934 and reloads D_800E20C0 per store, so the local count alone does not fix the frame. Frame -0x70 vs -0x78 remains the first diff. Next step: start from saved best 1572 and map each target spill slot (0x60..0x6c) to a specific local by its lifetime from get_assembly, rather than trimming locals blindly.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797570266.793774,
+  "score_before": 1572,
+  "score_after": 1572,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
+ },
+ {
+  "function": "renderEndScrollerFrame",
+  "text": "claude-haiku-5-5-3: no improvement this session; saved best 1572 (rev fa2c532e8c6b3781eba2) restored, no outstanding edits. Why I stopped: the first diff is the stack frame (target -0x70 with spills at 0x60/0x64/0x68/0x6c; candidate -0x78), and every local-count change I tried (dropping sp2C/temp, reordering declarations) either worsened the score or failed to compile. The declaration-reorder patch I sent had a bad anchor (duplicate sp24) and was not measured. Next step: write the local declaration block in the exact order the target spills them (sp6C at 0x6c first, then sp68/sp64 at 0x68/0x64), compile once with compile_and_diff, and only then touch expressions.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797701028.015048,
+  "score_before": 1572,
+  "score_after": 1572,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
+ },
+ {
+  "function": "renderEndScrollerFrame",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this session. Saved best 1572 (rev fa2c532e8c6b3781eba2). Frame differs: target -0x70 with spills at 0x60-0x6c, candidate -0x78. Target keeps spill slots 0x64/0x68 for pointers live across func_80048A6C and func_80048934, and reloads D_800E20C0 per store. Dropping locals or reordering declarations did not help. Next step: rebuild the frame from the spill set in get_assembly before tuning locals.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797708534.374127,
+  "score_before": 1572,
+  "score_after": 1572
+ },
+ {
+  "function": "renderEndScrollerFrame",
+  "text": "Not matched. Best 1572 (rev fa2c532e8c6b3781eba2), re-measured unchanged. First mismatch is the frame: target -0x70 vs candidate -0x78, plus an extra spill (sw $t9,0x74). Local repairs (branch orientation, sp6C multiply/split) all scored worse or failed to compile. Do not repeat the local-declaration reorders; they were already tried by earlier agents. Next step: identify which of the 20 sp locals is spilled to 0x74 and remove or merge it.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797709606.899888,
+  "score_before": 1572,
+  "score_after": 1572,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
+ },
+ {
+  "function": "renderEndScrollerFrame",
+  "text": "Not matched. Re-measured this session: 1572 (96.7%), unchanged; the candidate matches the target's instruction stream except the frame. Target frame 0x70 (sw $ra at 0x1c); candidate 0x78 with an extra spill (sw $t9,0x74). Target reloads D_800E20C0 through lui/addiu at each store; candidate uses one address for the store base. Earlier agents already tried local reorders and local repairs (best 1597) and explicit patches (best 2745). Next step: remove one of the 20 sp* locals so the frame drops to 0x70, then check the 0x74 spill; the target keeps pointer spills at 0x60-0x6c.\nCompiled the saved C once (unchanged). Score 1572, frame 0x78 vs 0x70.\nNo change; same mismatch as before.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797771754.710517,
+  "score_before": 1572,
+  "score_after": 1572,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
+ },
+ {
+  "function": "renderEndScrollerFrame",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released without a compile. Saved best 1572 (96.7%). Per earlier notes, the frame is the first mismatch: target -0x70 vs candidate -0x78, with an extra spill (sw $t9,0x74). The target reloads D_800E20C0 via lui/addiu at each store, while the candidate keeps one base. Local reorders and repairs were already tried and did not help. Next step: find which of the 20 sp locals causes the extra spill; try removing the unused `temp` local and merging sp28/sp24 before anything else.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797777279.689444,
+  "score_before": 1572,
+  "score_after": 1572
+ },
+ {
+  "function": "renderEndScrollerFrame",
+  "text": "Not matched (claude-haiku-5-5-3). Saved best 1572 (96.7%) rechecked and kept. Two compiles this session did not improve it: six try_local_repairs variants (none better), and a rewrite dropping the sp64..sp24 temporaries (28735, worse). The target keeps the command pointer in stack slot 0x6c (sw $t9,0x6c($sp) x14, lw $t0,0x6c($sp) x30), which the rewrite did not reproduce. Remaining diff: frame 0x70 vs 0x78 with an extra spill (sw $t9,0x74). Next step: start from the saved C (not the rewrite), make the command-pointer local a stack-resident variable so the frame drops to 0x70, then check the spill order against the target's 0x6c/0x68/0x64 stores.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797778291.172659,
+  "score_before": 1572,
+  "score_after": 1572,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
+ },
+ {
+  "function": "renderEndScrollerFrame",
+  "text": "Not matched (96.7% best, saved 1572, rechecked). Remaining diff: frame 0x70 in target vs 0x78 in candidate. Tried this session: try_local_repairs compare (3 variants: 5295 / 1572 / 1572, none better); removing the unused-looking `s32 sp2C` local and its `sp2C = 0` line gave 1793 (worse: target's D_800E20C0 lui/addiu reloads and the 0x64/0x68 slot assignment shift, `lw $t5,%lo(D_800E20C8)` order changes). Next step: start from saved_best (1572), not the 1793 candidate. Keep sp2C; instead try reducing one pointer local (sp34 or sp24) to shave 8 bytes of frame, then fix the D_800E20C0 reload-per-store pattern (target does lui/addiu of D_800E20C0 for each store) before touching registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797881328.044354,
+  "score_before": 1572,
+  "score_after": 1572,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
+ },
+ {
+  "function": "renderEndScrollerFrame",
+  "text": "Not matched this session. Saved best is 1572 (historical; frame 0x70 in target vs 0x78 in candidate). I did not run a fresh compile of the saved best. My one full-source compile_and_diff omitted the header externs and failed to build, so it measured nothing. Earlier local repairs (24 trials, best 1572), removing sp2C (1793), and dropping the sp64..sp24 temps (28735) all failed. Next step: resend the saved best verbatim, then try adding one used stack-resident s32 local to move the frame to 0x78 and match the command-pointer slot 0x6c.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797893364.548763,
+  "score_before": 1572,
+  "score_after": 1572
+ },
+ {
+  "function": "renderEndScrollerFrame",
+  "text": "Not matched (best 1572, 96.7%; frame 0x70 target vs 0x78 candidate). This session: 2 compiles of the saved candidate, both 1572. try_local_repairs (stack_padding, spill_normalization) had no untried repairs. My second compile was a mistake: I meant to merge sp28/sp24 into sp34 but resubmitted identical source, so it tested nothing. Prior notes: removing sp2C gives 1793; dropping the sp64..sp24 temps gives 28735. Next step: actually reuse one `void *` local for sp34/sp28/sp24 (same statement order), compile, and check whether the frame drops to 0x70.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797894743.66768,
+  "score_before": 1572,
+  "score_after": 1572,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a60acaeaad84446f5dad9b3a62a467c26fa2f2d9a4111f5b59c7b44b06388d19"
  }
 ]
