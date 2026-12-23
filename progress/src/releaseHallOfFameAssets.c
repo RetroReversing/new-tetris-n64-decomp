@@ -1,0 +1,31 @@
+typedef struct {
+    s32 pad0[2];
+    s32 **entries;
+} S_func_80044218_arg0;
+
+extern s32 D_800E1F68;
+
+void func_800A6AA8(s32);
+void func_80077028(void *);
+void waitForAssetTransfers(void);
+
+/**
+ * Releases every asset in a hall of fame asset group, clears the group's asset pointer, and waits for
+ * outstanding transfers. It also frees the pending global asset when one is set.
+ */
+void releaseHallOfFameAssets(S_func_80044218_arg0 *assetGroup) {
+    register u8 assetIndex;
+
+    if (assetGroup == 0) return;
+    if (assetGroup->entries == 0) return;
+    if (D_800E1F68 != 0) {
+        func_800A6AA8(D_800E1F68);
+        D_800E1F68 = 0;
+    }
+    assetIndex = 0;
+    for (; assetGroup->entries[assetIndex] != 0; assetIndex++) {
+        func_80077028(assetGroup->entries[assetIndex]);
+    }
+    assetGroup->entries = 0;
+    waitForAssetTransfers();
+}

@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK releaseMemoryBlock();                            /* extern */
+M2C_UNK releaseHeapBlock();                            /* extern */
 
 void func_800AD120(void) {
-    releaseMemoryBlock();
+    releaseHeapBlock();
 }

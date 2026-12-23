@@ -3,7 +3,7 @@
 void func_8008ED58();
 void func_8008EDE8();
 s32 mixEnvelopeAudio();
-f32 func_8008D690(f32, s32, s16, u16);              /* extern */
+f32 scaleByFixedPointPower(f32, s32, s16, u16);              /* extern */
 extern s16 D_800D3BB0[];
 extern s16 D_800D3CAE[];
 extern s32 alGlobals;
@@ -87,8 +87,8 @@ loop_5:
                     M2C_FIELD(sp58, s16 *, 0x1C) = (s16) M2C_FIELD(sp58, s16 *, 0x28);
                     M2C_FIELD(sp58, s16 *, 0x1E) = (s16) M2C_FIELD(sp58, s16 *, 0x2E);
                 } else {
-                    M2C_FIELD(sp58, s16 *, 0x1C) = (s16) (s32) func_8008D690((f32) M2C_FIELD(sp58, s16 *, 0x1C), M2C_FIELD(sp58, s32 *, 0x30), M2C_FIELD(sp58, s16 *, 0x26), M2C_FIELD(sp58, u16 *, 0x24));
-                    M2C_FIELD(sp58, s16 *, 0x1E) = (s16) (s32) func_8008D690((f32) M2C_FIELD(sp58, s16 *, 0x1E), M2C_FIELD(sp58, s32 *, 0x30), M2C_FIELD(sp58, s16 *, 0x2C), M2C_FIELD(sp58, u16 *, 0x2A));
+                    M2C_FIELD(sp58, s16 *, 0x1C) = (s16) (s32) scaleByFixedPointPower((f32) M2C_FIELD(sp58, s16 *, 0x1C), M2C_FIELD(sp58, s32 *, 0x30), M2C_FIELD(sp58, s16 *, 0x26), M2C_FIELD(sp58, u16 *, 0x24));
+                    M2C_FIELD(sp58, s16 *, 0x1E) = (s16) (s32) scaleByFixedPointPower((f32) M2C_FIELD(sp58, s16 *, 0x1E), M2C_FIELD(sp58, s32 *, 0x30), M2C_FIELD(sp58, s16 *, 0x2C), M2C_FIELD(sp58, u16 *, 0x2A));
                 }
                 if (M2C_FIELD(sp58, s16 *, 0x1C) == 0) {
                     M2C_FIELD(sp58, s16 *, 0x1C) = 1;

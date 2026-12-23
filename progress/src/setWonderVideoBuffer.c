@@ -21,11 +21,15 @@ extern s32 gVideoModeSelection;
 extern s32 D_800D0284;
 extern M2C_UNK D_800D9570;
 
-void setWonderVideoBuffer(u8 arg0) {
-    s32 sp1C;
+/**
+ * Temporarily selects a video mode while changing the wonder scene's buffer pointer. It clears the
+ * pointer for the default buffer or restores the configured buffer, then restores the prior mode.
+ */
+void setWonderVideoBuffer(u8 useDefaultBuffer) {
+    s32 previousVideoMode;
 
-    sp1C = func_800B6A90(0x80401);
-    if (arg0 == 1) {
+    previousVideoMode = func_800B6A90(0x80401);
+    if (useDefaultBuffer == 1) {
         if (gVideoModeSelection == 1) {
             M2C_FIELD(&D_800D9570, s32 *, 0xC0) = 0;
         }
@@ -40,5 +44,5 @@ void setWonderVideoBuffer(u8 arg0) {
             M2C_FIELD(&D_800D9570, s32 *, 0x980) = (s32) D_800D0284;
         }
     }
-    func_800B6A90(sp1C);
+    func_800B6A90(previousVideoMode);
 }

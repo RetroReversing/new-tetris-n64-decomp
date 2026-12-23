@@ -13,7 +13,7 @@ void func_800773D0();
 s32 bzero();
 s32 waitForAssetTransfers();
 s32 func_8004ABE8();
-s32 func_8004ACB0();
+s32 moveToNextControllerPakNote();
 s32 func_80057460();
 s32 loadWonderImage();
 s32 getWonderImageLoadSize();
@@ -23,7 +23,7 @@ s32 drawHallOfFameDigits();
 s32 drawMenuText();
 s32 getMenuTextWidth();
 void *allocateScrollerAssetBuffer();
-s32 releaseMemoryBlock();
+s32 releaseHeapBlock();
 s32 osWritebackDCacheAll();
 s32 sprintf();
 extern char gWonderImageAsset[];
@@ -307,7 +307,7 @@ void func_8004AD7C(void) {
         D_801109D8 += getMenuTextWidth(&D_80110680, "B ");
         drawMenuText(&gDisplayListHead, &D_80110680, D_801109D8, 0x10C, "TO EXIT ", 0xFF, 0xFF, 0, 0xFF);
         if (D_8011EF10[D_80110584].held & 0x400) {
-            func_8004ACB0();
+            moveToNextControllerPakNote();
         }
         if (D_8011EF10[D_80110584].held & 0x800) {
             func_8004ABE8();
@@ -351,7 +351,7 @@ void func_8004AD7C(void) {
                 D_80110970[D_801109B0[D_800CFEA4]] = 0x5F;
                 D_801109B0[D_800CFEA4] = 0xFF;
                 D_800CFEA8 = 0;
-                func_8004ACB0();
+                moveToNextControllerPakNote();
             }
         }
         break;
@@ -402,7 +402,7 @@ void func_8004AD7C(void) {
         func_800773D0(&D_80110680);
         func_800773D0(&D_80110608);
         func_800773D0(&D_80110590);
-        releaseMemoryBlock(D_801109C0);
+        releaseHeapBlock(D_801109C0);
         D_800CFE50 = 0;
         D_800CFEB4 = 1;
         return;
@@ -498,7 +498,7 @@ void func_8004AD7C(void) {
             func_800773D0(&D_80110680);
             func_800773D0(&D_80110608);
             func_800773D0(&D_80110590);
-            releaseMemoryBlock(D_801109C0);
+            releaseHeapBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFEB4 = 1;
             return;
@@ -525,7 +525,7 @@ void func_8004AD7C(void) {
             func_800773D0(&D_80110680);
             func_800773D0(&D_80110608);
             func_800773D0(&D_80110590);
-            releaseMemoryBlock(D_801109C0);
+            releaseHeapBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFE24 = 1;
             D_800CFEB4 = 1;
@@ -578,7 +578,7 @@ void func_8004AD7C(void) {
             func_800773D0(&D_80110680);
             func_800773D0(&D_80110608);
             func_800773D0(&D_80110590);
-            releaseMemoryBlock(D_801109C0);
+            releaseHeapBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFEB4 = 1;
             return;
@@ -632,7 +632,7 @@ void func_8004AD7C(void) {
             func_800773D0(&D_80110680);
             func_800773D0(&D_80110608);
             func_800773D0(&D_80110590);
-            releaseMemoryBlock(D_801109C0);
+            releaseHeapBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFEB4 = 1;
             return;
@@ -688,7 +688,7 @@ void func_8004AD7C(void) {
             func_800773D0(&D_80110680);
             func_800773D0(&D_80110608);
             func_800773D0(&D_80110590);
-            releaseMemoryBlock(D_801109C0);
+            releaseHeapBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFEB4 = 1;
             return;
@@ -742,7 +742,7 @@ void func_8004AD7C(void) {
             func_800773D0(&D_80110680);
             func_800773D0(&D_80110608);
             func_800773D0(&D_80110590);
-            releaseMemoryBlock(D_801109C0);
+            releaseHeapBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFEB4 = 1;
             return;
@@ -796,7 +796,7 @@ void func_8004AD7C(void) {
             func_800773D0(&D_80110680);
             func_800773D0(&D_80110608);
             func_800773D0(&D_80110590);
-            releaseMemoryBlock(D_801109C0);
+            releaseHeapBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFEB4 = 1;
             return;
@@ -875,7 +875,7 @@ void func_8004AD7C(void) {
                 func_800773D0(&D_80110680);
                 func_800773D0(&D_80110608);
                 func_800773D0(&D_80110590);
-                releaseMemoryBlock(D_801109C0);
+                releaseHeapBlock(D_801109C0);
                 D_800CFE50 = 0;
                 D_800CFEB4 = 1;
                 D_800CFEB0 = 0;

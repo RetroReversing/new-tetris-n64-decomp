@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK releaseMemoryBlock(s32);                         /* extern */
+M2C_UNK releaseHeapBlock(s32);                         /* extern */
 extern s32 D_800E1F20;
 
 void func_8003E004(void) {
     if (D_800E1F20 != 0) {
-        releaseMemoryBlock(D_800E1F20);
+        releaseHeapBlock(D_800E1F20);
         D_800E1F20 = 0;
     }
 }

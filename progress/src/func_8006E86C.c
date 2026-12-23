@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_800506D0(void *);                      /* extern */
-M2C_UNK releaseMemoryBlock(s32);                         /* extern */
+M2C_UNK releaseHeapBlock(s32);                         /* extern */
 
 void func_8006E86C(s32 *arg0) {
-    releaseMemoryBlock(*arg0);
+    releaseHeapBlock(*arg0);
     *arg0 = 0;
     func_800506D0((s8 *) arg0 + 0x1608);
 }

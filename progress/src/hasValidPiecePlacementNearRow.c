@@ -1,4 +1,4 @@
-s32 func_800412E0(u8 *);
+s32 countValidBoardRows(u8 *);
 s32 placePieceOnBoard(u8, u8, u8, s32);
 s32 func_800416CC(u8, u8, u8);
 s32 hasValidPiecePlacementAt(u8, s8, u8);
@@ -16,7 +16,7 @@ s32 hasValidPiecePlacementNearRow(u8 column, s8 row, u8 pieceType)
   u8 boardState;
   u8 matchedCellCount;
   u8 placementFlags;
-  func_800412E0(&boardState);
+  countValidBoardRows(&boardState);
   foundPlacement = 0;
   candidateRow = row - 1;
   if (candidateRow < (row + 4))

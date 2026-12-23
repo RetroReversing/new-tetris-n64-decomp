@@ -1,4 +1,4 @@
-void func_80041EF0(void *, void *);
+void swapPieceCandidateFields(void *, void *);
 s16 getPieceCandidateMetric(void *, register u8);
 s32 func_800420D8(s16, s16, u8);
 
@@ -23,7 +23,7 @@ loop_1:
         leftIndex += 1;
     } while (func_800420D8(getPieceCandidateMetric(*candidateArray + leftIndex * 8, coordinateAxis), pivotValue, coordinateAxis) > 0);
     if (leftIndex < rightIndex) {
-        func_80041EF0(*candidateArray + leftIndex * 8, *candidateArray + rightIndex * 8);
+        swapPieceCandidateFields(*candidateArray + leftIndex * 8, *candidateArray + rightIndex * 8);
         goto loop_1;
     }
     return rightIndex & 0xFF;

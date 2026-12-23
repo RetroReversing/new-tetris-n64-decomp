@@ -6,7 +6,7 @@ extern void initializeLineEffect(void *, s32, u8);
 extern void func_80072300(u8);
 extern void forwardPlayerOverflow(u32);
 extern void *playPieceMoveSound(s32, s32, u8);
-extern s32 func_8006AC2C(s32, s32);
+extern s32 markPlayerResultPieceCells(s32, s32);
 extern u8 D_800D0540;
 extern s32 D_800D3A90;
 extern s32 D_8011EF10;
@@ -45,10 +45,10 @@ void updatePlayerResults(u8 *gameState) {
         func_80069668((gameState + 0x2C) + (playerIndex * 0x30));
         if (F(playerFlags, u8, 1) != 0) {
             func_800529A8(D_8011EF10 + 0x14, 1);
-            rowCount = func_8006AC2C(playerIndex, 1);
+            rowCount = markPlayerResultPieceCells(playerIndex, 1);
             func_800529A8(D_8011EF10 + 0x14, rowCount * 5);
             clearedRows = rowCount > 0;
-            rowCount = func_8006AC2C(playerIndex, 2);
+            rowCount = markPlayerResultPieceCells(playerIndex, 2);
             func_800529A8(D_8011EF10 + 0x14, rowCount * 0xA);
             bonusRows = rowCount > 0;
             if ((clearedRows != 0) || (bonusRows != 0)) {

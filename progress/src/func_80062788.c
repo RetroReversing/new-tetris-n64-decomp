@@ -3,7 +3,7 @@ typedef struct { u8 b0; u8 b1; s16 h2; s16 h4; s16 h6; } Rec;
 void func_80076EC0();
 s32 bzero();
 s32 waitForAssetTransfers();
-s32 func_80061A3C();
+s32 loadScrollerWonderImages();
 s32 initializeWonderScene();
 s32 func_800764A0();
 s32 loadWonderSceneImages();
@@ -158,9 +158,9 @@ void func_80062788(u32 arg0) {
             loadWonderSceneImages(D_800D1F6C);
             break;
         }
-        func_80061A3C(&D_8011FAE0[0], &D_800D0930[arg0 * 3]);
-        func_80061A3C(&D_8011FAE0[1], &D_800D0930[arg0 * 3 + 1]);
-        func_80061A3C(&D_8011FAE0[2], &D_800D0930[arg0 * 3 + 2]);
+        loadScrollerWonderImages(&D_8011FAE0[0], &D_800D0930[arg0 * 3]);
+        loadScrollerWonderImages(&D_8011FAE0[1], &D_800D0930[arg0 * 3 + 1]);
+        loadScrollerWonderImages(&D_8011FAE0[2], &D_800D0930[arg0 * 3 + 2]);
     }
     if (D_800CFED4 == 2) {
         switch (arg0) {
@@ -175,9 +175,9 @@ void func_80062788(u32 arg0) {
             break;
         }
         D_8011FAE0[0] = D_800D0C30[arg0 * 2];
-        func_80061A3C(&D_8011FAE0[0], &D_800D0C30[arg0 * 2]);
+        loadScrollerWonderImages(&D_8011FAE0[0], &D_800D0C30[arg0 * 2]);
         D_8011FAE0[1] = D_800D0C30[arg0 * 2 + 1];
-        func_80061A3C(&D_8011FAE0[1], &D_800D0C30[arg0 * 2 + 1]);
+        loadScrollerWonderImages(&D_8011FAE0[1], &D_800D0C30[arg0 * 2 + 1]);
     }
     if (D_800CFED4 >= 3) {
         switch (arg0) {
@@ -192,7 +192,7 @@ void func_80062788(u32 arg0) {
             break;
         }
         D_8011FAE0[0] = D_800D0E30[arg0 * 2];
-        func_80061A3C(&D_8011FAE0[0], &D_800D0E30[arg0 * 2]);
+        loadScrollerWonderImages(&D_8011FAE0[0], &D_800D0E30[arg0 * 2]);
     }
     D_8011FB5C = (s8) arg0;
 }

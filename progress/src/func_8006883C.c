@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800684E0(u8 *); /* matched callee */
+void updateWonderObjectMotion(u8 *); /* matched callee */
 extern void *gMultisquareTrailVertices;
 
 void func_8006883C(void) {
@@ -26,7 +26,7 @@ void func_8006883C(void) {
     temp_s0 = gMultisquareTrailVertices;
     var_s1 = 0;
     for (; var_s1 < 4; var_s1++) {
-        func_800684E0(temp_s0 + 0x78 + var_s1 * 0xA28);
+        updateWonderObjectMotion(temp_s0 + 0x78 + var_s1 * 0xA28);
     }
     M2C_FIELD(temp_s0, u8 *, 0x2919) = (u8) (M2C_FIELD(temp_s0, u8 *, 0x2919) - 1);
     if (M2C_FIELD(temp_s0, u8 *, 0x2919) == 0) {

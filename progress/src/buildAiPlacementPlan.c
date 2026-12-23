@@ -15,7 +15,7 @@ void buildAiPlacementCandidates(u8, u8);
 s32 runAiPlacementTurn(Path *, u8);
 s32 prepareAiPlacementCandidates(u8, u8);
 void buildAiDisplayPlacements(u8, u8, s8);
-s32 func_800412E0(u8 *);
+s32 countValidBoardRows(u8 *);
 s32 placePieceOnBoard(u8, u8, u8, u8);
 void initializePieceVisuals(u8);
 extern Ai *gAiPlacementData;
@@ -46,7 +46,7 @@ void buildAiPlacementPlan(void) {
     Step fallbackPlacement;
     Step alternatePlacement;
 
-    currentPiece = func_800412E0(&swapPiece);
+    currentPiece = countValidBoardRows(&swapPiece);
     forceFallback = currentPiece > gAiPlacementData->limit;
     if ((forceFallback == 0) && ((swapPiece < 7) || (D_800E1F55 != -1))) {
         forceFallback = 1;

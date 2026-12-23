@@ -21,7 +21,7 @@ s32 __osCheckId(Pfs *);
 s32 __osPfsSelectBank(Pfs *, u8);
 s32 __osContRamRead(void *, s32, u16, u8 *);
 s32 __osContRamWrite(void *, s32, u16, u8 *, s32);
-s32 func_800B4610(Pfs *pak, u8 *cachedBank, Inode *inode, InodeUnit *page);
+s32 readPfsInodePage(Pfs *pak, u8 *cachedBank, Inode *inode, InodeUnit *page);
 
 /** Transfers aligned blocks between a controller Pak file and memory, validating its directory entry and inode chain. */
 s32 transferPfsFileData(Pfs *pak, s32 fileIndex, u8 write, s32 byteOffset, s32 byteCount, u8 *data)
@@ -70,7 +70,7 @@ s32 transferPfsFileData(Pfs *pak, s32 fileIndex, u8 write, s32 byteOffset, s32 b
     inodePage = directoryEntry.start_page;
     while (blockInPage >= 8)
     {
-        result = func_800B4610(pak, &cachedBank, &inode, &inodePage);
+        result = readPfsInodePage(pak, &cachedBank, &inode, &inodePage);
         if (result != 0)
             return result;
         blockInPage -= 8;
@@ -81,7 +81,7 @@ s32 transferPfsFileData(Pfs *pak, s32 fileIndex, u8 write, s32 byteOffset, s32 b
     {
         if (blockInPage == 8)
         {
-            result = func_800B4610(pak, &cachedBank, &inode, &inodePage);
+            result = readPfsInodePage(pak, &cachedBank, &inode, &inodePage);
             if (result != 0)
                 return result;
             blockInPage = 0;

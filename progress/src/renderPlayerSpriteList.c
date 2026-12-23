@@ -1,0 +1,42 @@
+void emitSpriteDisplayList(void *, void *);
+void updateAudioMorph(void *);
+void func_80070D00(u16);
+void func_80070D30(u8);
+s32 func_80070EC8(s32);
+void func_80070F70(s32);
+void func_8007116C(u8);
+extern void *D_8011FBF0;
+/**
+ * Sets up the player's sprite rendering state, then updates and emits each active sprite in the list.
+ * The list ends when the configured number of active sprites has been processed.
+ */
+void renderPlayerSpriteList(void)
+{
+    register void *playerState;
+    register u8 *sprite;
+    register s32 spritesRemaining;
+
+    playerState = D_8011FBF0;
+    func_80070D00(0x100);
+    func_80070D30(*(u8 *)((char *)playerState + 6));
+    func_80070EC8(*(s32 *)((char *)playerState + 8));
+    func_8007116C(0);
+    spritesRemaining = *(u8 *)((char *)playerState + 5);
+    sprite = *(u8 **)((char *)playerState + 0);
+    if (spritesRemaining != 0) {
+        do {
+            if (*(u8 *)((char *)sprite + 0) == 0) {
+                sprite += 0x160;
+            } else {
+                if (*(u8 *)((char *)sprite + 0x26) != 0) {
+                    *(u8 *)((char *)sprite + 0x29) = (u8)(*(u8 *)((char *)sprite + 0x29) | 1);
+                }
+                updateAudioMorph(sprite + 0x28);
+                emitSpriteDisplayList(sprite + 0x28, sprite + 2);
+                sprite += 0x160;
+                spritesRemaining -= 1;
+            }
+        } while (spritesRemaining != 0);
+    }
+    func_80070F70(*(s32 *)((char *)playerState + 8));
+}

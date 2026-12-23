@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_800756A8(s32);                         /* extern */
 M2C_UNK func_80075870(void *);                      /* extern */
-M2C_UNK releaseMemoryBlock(s32);                         /* extern */
+M2C_UNK releaseHeapBlock(s32);                         /* extern */
 
 void func_8008074C(u8 *arg0) {
     func_800756A8(arg0 + 0x24);
-    releaseMemoryBlock(M2C_FIELD(arg0, s32 *, 8));
-    releaseMemoryBlock(M2C_FIELD(arg0, s32 *, 0x14));
-    releaseMemoryBlock(M2C_FIELD(arg0, s32 *, 0x18));
-    releaseMemoryBlock(M2C_FIELD(arg0, s32 *, 4));
-    releaseMemoryBlock(M2C_FIELD(arg0, s32 *, 0));
-    releaseMemoryBlock(M2C_FIELD(arg0, s32 *, 0xC));
-    releaseMemoryBlock(M2C_FIELD(arg0, s32 *, 0x10));
+    releaseHeapBlock(M2C_FIELD(arg0, s32 *, 8));
+    releaseHeapBlock(M2C_FIELD(arg0, s32 *, 0x14));
+    releaseHeapBlock(M2C_FIELD(arg0, s32 *, 0x18));
+    releaseHeapBlock(M2C_FIELD(arg0, s32 *, 4));
+    releaseHeapBlock(M2C_FIELD(arg0, s32 *, 0));
+    releaseHeapBlock(M2C_FIELD(arg0, s32 *, 0xC));
+    releaseHeapBlock(M2C_FIELD(arg0, s32 *, 0x10));
     func_80075870(arg0 + 0x1C);
 }

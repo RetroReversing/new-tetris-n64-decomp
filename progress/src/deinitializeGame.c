@@ -18,7 +18,7 @@ void func_80042B3C(void);
 void func_8004129C(void);
 void selectPlayerGameState(s32);
 void func_80054AF4(s32);
-void releaseMemoryBlock(s32);
+void releaseHeapBlock(s32);
 void func_800534A4(void);
 void func_8006B384(void);
 void func_800763B4(void);
@@ -62,7 +62,7 @@ void deinitializeGame(void) {
     for (cleanupIndex = 0; cleanupIndex < gameState[5]; cleanupIndex++) {
         selectPlayerGameState(cleanupIndex);
         func_80054AF4(*(s32 *)((gameState + 0xE12C) + (cleanupIndex * 4)));
-        releaseMemoryBlock(*(s32 *)((gameState + 0xE12C) + (cleanupIndex * 4)));
+        releaseHeapBlock(*(s32 *)((gameState + 0xE12C) + (cleanupIndex * 4)));
         *(s32 *)(gameState + cleanupIndex * 4 + 0xE12C) = 0;
     }
     func_800534A4();

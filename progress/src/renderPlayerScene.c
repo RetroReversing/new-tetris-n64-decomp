@@ -24,7 +24,7 @@ M2C_UNK func_80067D50(s32);                         /* extern */
 M2C_UNK renderNextPieceTrails();                            /* extern */
 M2C_UNK func_8006AE58(s32);                         /* extern */
 M2C_UNK func_8006CF08(M2C_UNK *, M2C_UNK *);        /* extern */
-M2C_UNK func_8006ECC0();                            /* extern */
+M2C_UNK renderPlayerSpriteList();                            /* extern */
 
 /**
  * Renders one player's gameplay scene by drawing the camera, mobile cubes, active and held pieces,
@@ -35,7 +35,7 @@ int *__repair_home0 = &playerState;
 
     setupGameplayRenderState();
     func_8006CF08("AFTER", "GameCamera_Render");
-    func_8006ECC0();
+    renderPlayerSpriteList();
     func_8006CF08("AFTER", "MobileCubes_Render");
     func_80067D50((*__repair_home0) + 0x830);
     func_8006CF08("AFTER", "CurrentPiece_Render");

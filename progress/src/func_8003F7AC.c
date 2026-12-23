@@ -12,7 +12,7 @@ extern void *gCurrentFallingPiece;
 
 extern s32 getRotationDistancesToFallingPiece(u8, u8 *, u8 *);
 extern s32 func_800408B0(s8, u8, u8);
-extern s32 func_8004172C(s32, s32, s32);
+extern s32 tryMoveOrRotateFallingPiece(s32, s32, s32);
 
 typedef struct { u8 x; s8 y; u8 r; s8 dir; } Node;
 typedef struct { s8 n; Node e[1]; } Path;
@@ -39,19 +39,19 @@ s32 func_8003F7AC(Path *arg0, u8 arg1, u8 arg2, u8 arg3) {
     switch (arg1) {
     case 0:
         do {
-            var_s1 = func_8004172C(0, -1, 0);
+            var_s1 = tryMoveOrRotateFallingPiece(0, -1, 0);
         } while (var_s1 != 0);
         break;
     case 1:
         do {
             if ((temp_s0 != 0) && (G->m11 == 5)) var_s1 = 0;
-            else var_s1 = func_8004172C(-1, 0, 0);
+            else var_s1 = tryMoveOrRotateFallingPiece(-1, 0, 0);
         } while (var_s1 != 0);
         break;
     case 2:
         do {
             if ((temp_s0 != 0) && (G->m11 == 5)) var_s1 = 0;
-            else var_s1 = func_8004172C(1, 0, 0);
+            else var_s1 = tryMoveOrRotateFallingPiece(1, 0, 0);
         } while (var_s1 != 0);
         break;
     case 3:
@@ -59,7 +59,7 @@ s32 func_8003F7AC(Path *arg0, u8 arg1, u8 arg2, u8 arg3) {
             if ((temp_s0 != 0) && (G->mA == arg2)) {
                 var_s1 = 0;
             } else {
-                var_s1 = func_8004172C(0, 0, 1);
+                var_s1 = tryMoveOrRotateFallingPiece(0, 0, 1);
                 if (G->mA == p->r) var_s1 = 0;
             }
         } while (var_s1 != 0);
@@ -69,7 +69,7 @@ s32 func_8003F7AC(Path *arg0, u8 arg1, u8 arg2, u8 arg3) {
             if ((temp_s0 != 0) && (G->mA == arg2)) {
                 var_s1 = 0;
             } else {
-                var_s1 = func_8004172C(0, 0, -1);
+                var_s1 = tryMoveOrRotateFallingPiece(0, 0, -1);
                 if (G->mA == p->r) var_s1 = 0;
             }
         } while (var_s1 != 0);

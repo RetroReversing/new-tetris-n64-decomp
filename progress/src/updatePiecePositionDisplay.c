@@ -1,5 +1,5 @@
 typedef struct { s16 lo; u16 hi; } Pair800667DC;
-s32 initializePieceDisplayData();
+s32 initializePieceDisplayState();
 s32 copyPieceDisplayData();
 s32 findPieceSpawnHeight();
 
@@ -16,7 +16,7 @@ void updatePiecePositionDisplay(u8 *pieceState, Pair800667DC pieceX, Pair800667D
         *(u16 *)((s8 *)pieceState + 0x528) = pieceType.hi;
         *(s16 *)((s8 *)pieceState + 0x524) = pieceY.lo;
         *(s16 *)((s8 *)pieceState + 0x526) = pieceX.lo;
-        initializePieceDisplayData(pieceState + 8, *(s32 *)((s8 *)pieceState + 0x520), pieceX, pieceY, pieceType.hi, 0xFF);
+        initializePieceDisplayState(pieceState + 8, *(s32 *)((s8 *)pieceState + 0x520), pieceX, pieceY, pieceType.hi, 0xFF);
         copyPieceDisplayData(pieceState + 0x500, pieceState + 8);
         findPieceSpawnHeight(pieceState);
     }

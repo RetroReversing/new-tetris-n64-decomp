@@ -31,7 +31,7 @@ M2C_UNK loadWonderImage(M2C_UNK *, s32, M2C_UNK);     /* extern */
 s32 getWonderImageLoadSize(M2C_UNK *, M2C_UNK);              /* extern */
 M2C_UNK updateHallOfFameTextState(void **);                     /* extern */
 s32 allocateScrollerAssetBuffer(s32);                             /* extern */
-M2C_UNK releaseMemoryBlock(s32);                         /* extern */
+M2C_UNK releaseHeapBlock(s32);                         /* extern */
 s32 updateFadeEffect();                                /* extern */
 s32 updateFadeOutEffect();                                /* extern */
 M2C_UNK loadSfxBank(M2C_UNK *);                   /* extern */
@@ -188,8 +188,8 @@ block_41:
         if (((M2C_FIELD(&wonderPauseMenuTextBuffer, s32 *, 0x24) & 0x8000) && (D_800D31E4 >= 0x3C)) || ((M2C_FIELD(&wonderPauseMenuTextBuffer, s32 *, 0x24) & 0x1000) && (D_800D31E4 >= 0x3C)) || (D_800D31E4 >= 0x12C)) {
             setWonderVideoBuffer(1U);
             waitForAssetTransfers();
-            releaseMemoryBlock(D_80120200);
-            releaseMemoryBlock(D_80120204);
+            releaseHeapBlock(D_80120200);
+            releaseHeapBlock(D_80120204);
             loadSfxBank(&wonderPauseMenuSoundBank);
             initializeVersusMenu(0);
             gWonderViewerConfig = 1;

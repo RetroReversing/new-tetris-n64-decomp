@@ -4,7 +4,7 @@ extern void func_8007B8A8(void *, s32, s32);
 extern void func_8007BA38(void *);
 extern s32 func_8007BD48(u8 *, u32);
 extern void *allocateScrollerAssetBuffer(s32);
-extern void releaseMemoryBlock(void *);
+extern void releaseHeapBlock(void *);
 extern void audioDebugPrint(char *, s32);
 extern char D_800DDE08[];
 extern s32 *D_8011FCF0;
@@ -80,5 +80,5 @@ void writeSaveRecord(u8 *record, s32 recordIndex, s32 recordSize) {
     func_8007B8A8(saveBuffer, F(record, u8, 0xD0), 1);
     func_8007B8A8(saveBuffer, F(record, u16, 0xD2), 0x10);
     func_8007BA38(saveBuffer);
-    releaseMemoryBlock(saveBuffer);
+    releaseHeapBlock(saveBuffer);
 }

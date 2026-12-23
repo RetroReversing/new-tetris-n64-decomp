@@ -4,7 +4,7 @@ s32 waitForAssetTransfers();
 s32 loadWonderImage(s32 *, void *, s32);
 s32 *getWonderImageLoadSize(s32 *, s32);
 s32 *allocateScrollerAssetBuffer(s32 *);
-s32 releaseMemoryBlock(s32 *);
+s32 releaseHeapBlock(s32 *);
 s32 *func_8007E4A4();
 s32 loadSfxBank(s32 *);
 s32 func_80085408(s32 *);
@@ -101,7 +101,7 @@ void initializeAudio(void)
     while (D_80121FF0.unk4 == 0);
   }
   audioDebugPrint(&D_800DF1AC, &D_800DF1DC, D_80126790, func_8007E4A4());
-  releaseMemoryBlock(D_80126790);
+  releaseHeapBlock(D_80126790);
   D_80126788 = D_800D3990;
   audioBufferStart = D_800D3990;
   initializeAudioPlayer(&D_801235B0, 0, 0x10);

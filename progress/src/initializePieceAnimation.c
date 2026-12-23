@@ -2,7 +2,7 @@
 typedef struct { s16 lo; s16 hi; } Pair;
 typedef struct { s16 m0; s16 m2; s16 m4; s16 m6; s16 m8; s16 mA; } Rec;
 
-void initializePieceDisplayData(u8 *, void *, Pair, Pair, u16, u8);
+void initializePieceDisplayState(u8 *, void *, Pair, Pair, u16, u8);
 void copyPieceDisplayData(u8 *, u8 *);
 void interpolatePieceVisualState(Rec *, Rec *, s32);
 void func_800656CC(u8 *, Rec *);
@@ -31,7 +31,7 @@ void initializePieceAnimation(u8 *arg0, u8 arg1, Pair arg2, Pair arg3, u16 arg4,
     *(u8 *)(arg0 + 1) = arg1;
     *(s8 *)(arg0 + 0x1A) = 0;
     *(s8 *)(arg0 + 0) = 1;
-    initializePieceDisplayData(arg0 + 0x20, *(void **)(pieceRotationTables + arg1 * 4), arg2, arg3, arg4, 0xFF);
+    initializePieceDisplayState(arg0 + 0x20, *(void **)(pieceRotationTables + arg1 * 4), arg2, arg3, arg4, 0xFF);
     copyPieceDisplayData(arg0 + 0x518, arg0 + 0x20);
     sp24 = *(Rec *)(*(void **)((u8 *)*(void **)(arg0 + 0x24) + 0x18));
     interpolatePieceVisualState(&sp24, &D_800D0014, 0x80);

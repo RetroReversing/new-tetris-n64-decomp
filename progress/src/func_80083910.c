@@ -38,7 +38,7 @@ typedef struct {
 } OSContPad;
 
 void printHeapWalkStatistics(void);
-void func_80084490(u32, char *, void *);
+void printAudioDebugFlags(u32, char *, void *);
 void osContGetReadData(OSContPad *);
 s32 osContStartReadData(OSMesgQueue *);
 void osCreateMesgQueue(OSMesgQueue *, OSMesg *, s32);
@@ -212,8 +212,8 @@ void func_80083910(OSThread *t) {
     osWritebackDCacheAll();
     audioDebugPrint("\nFault in thread %d:\n\n", t->id);
     audioDebugPrint("epc\t\t0x%08x\n", ctx->pc);
-    func_80084490(ctx->cause, "cause", D_800D3340);
-    func_80084490(ctx->sr, "sr", D_800D3490);
+    printAudioDebugFlags(ctx->cause, "cause", D_800D3340);
+    printAudioDebugFlags(ctx->sr, "sr", D_800D3490);
     audioDebugPrint("badvaddr\t0x%08x\n\n", ctx->badvaddr);
     audioDebugPrint("at 0x%016llx v0 0x%016llx v1 0x%016llx\n", ctx->at, ctx->v0, ctx->v1);
     audioDebugPrint("a0 0x%016llx a1 0x%016llx a2 0x%016llx\n", ctx->a0, ctx->a1, ctx->a2);
@@ -225,7 +225,7 @@ void func_80083910(OSThread *t) {
     audioDebugPrint("s6 0x%016llx s7 0x%016llx t8 0x%016llx\n", ctx->s6, ctx->s7, ctx->t8);
     audioDebugPrint("t9 0x%016llx gp 0x%016llx sp 0x%016llx\n", ctx->t9, ctx->gp, ctx->sp);
     audioDebugPrint("s8 0x%016llx ra 0x%016llx\n\n", ctx->s8, ctx->ra);
-    func_80084490(ctx->fpcsr, "fpcsr", D_800D3604);
+    printAudioDebugFlags(ctx->fpcsr, "fpcsr", D_800D3604);
     sp60 = D_80120A28;
     sp5C = 1;
     sp4A = 0x400;

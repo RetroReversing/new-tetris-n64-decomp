@@ -12,7 +12,7 @@ s32 func_80055744();
 s32 updateGameplayScene();
 s32 func_8007F344();
 s32 updateLogoSequence();
-s32 func_80083470();
+s32 advanceWonderViewerScene();
 s32 initializeVersusMenu(s32);
 s32 updateGameFlowAndControllers();
 extern s8 gWonderViewerConfig;
@@ -74,7 +74,7 @@ void dispatchWonderSceneUpdate(void)
       return;
 
     case 16:
-      func_80083470();
+      advanceWonderViewerScene();
       return;
 
     case 13:

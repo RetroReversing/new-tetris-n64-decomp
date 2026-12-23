@@ -1,4 +1,4 @@
-s32 releaseMemoryBlock(s32);
+s32 releaseHeapBlock(s32);
 extern void *D_8011FBF0;
 void func_8006EED8(void)
 {
@@ -14,7 +14,7 @@ void func_8006EED8(void)
       var_s2 += 0x160;
     } while (var_s1 > 0);
   }
-  releaseMemoryBlock(*(s32 *)((s8 *)temp_s0 + 0));
+  releaseHeapBlock(*(s32 *)((s8 *)temp_s0 + 0));
   *(s32 *)((s8 *)temp_s0 + 0) = 0;
   *(u8 *)((s8 *)temp_s0 + 4) = 0;
   *(u8 *)((s8 *)temp_s0 + 5) = 0;

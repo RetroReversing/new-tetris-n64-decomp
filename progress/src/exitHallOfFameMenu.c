@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80044218(void *);                      /* extern */
+M2C_UNK releaseHallOfFameAssets(void *);                      /* extern */
 s8 getHallOfFamePage(u8);                               /* extern */
 M2C_UNK initializeWonderViewer(s8, M2C_UNK, M2C_UNK);        /* extern */
 M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK resetPauseMenuState(M2C_UNK *);                   /* extern */
 M2C_UNK func_800773D0(void *);                      /* extern */
-M2C_UNK releaseMemoryBlock(void *);                      /* extern */
+M2C_UNK releaseHeapBlock(void *);                      /* extern */
 M2C_UNK initializeMenuScene(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK initializeVersusMenu(M2C_UNK);                     /* extern */
 extern void *gHallOfFameMenuState;
@@ -48,10 +48,10 @@ void exitHallOfFameMenu(void) {
     temp_s0 = gHallOfFameMenuState;
     func_800773D0(temp_s0 + 0xC);
     func_800773D0(temp_s0 + 0x84);
-    func_80044218(temp_s0);
+    releaseHallOfFameAssets(temp_s0);
     temp_s1 = M2C_FIELD(temp_s0, u8 *, 0);
     temp_s2 = M2C_FIELD(temp_s0, u8 *, 1);
-    releaseMemoryBlock(gHallOfFameMenuState);
+    releaseHeapBlock(gHallOfFameMenuState);
     gHallOfFameMenuState = NULL;
     waitForAssetTransfers();
     D_800D3CF0 = 0;

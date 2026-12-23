@@ -5,33 +5,37 @@ typedef struct {
 
 extern S_D_8011FB70 *gCurrentFallingPiece;
 
-void getRotationDistancesToFallingPiece(u8 arg0, s8 *arg1, s8 *arg2) {
-    register s8 var_a3;
-    register u8 var_t0;
-    register u8 var_t1;
+/**
+ * Counts clockwise and counterclockwise quarter turns from a candidate rotation to the falling piece's
+ * current rotation. It writes both distances to the caller's output values.
+ */
+void getRotationDistancesToFallingPiece(u8 startingRotation, s8 *clockwiseDistance, s8 *counterclockwiseDistance) {
+    register s8 rotation;
+    register u8 clockwiseSteps;
+    register u8 counterclockwiseSteps;
 
-    var_a3 = arg0;
-    var_t0 = 0;
-    if (var_a3 != gCurrentFallingPiece->val) {
+    rotation = startingRotation;
+    clockwiseSteps = 0;
+    if (rotation != gCurrentFallingPiece->val) {
         do {
-            var_a3 += 1;
-            if (var_a3 >= 4) {
-                var_a3 = 0;
+            rotation += 1;
+            if (rotation >= 4) {
+                rotation = 0;
             }
-            var_t0 = var_t0 + 1;
-        } while (var_a3 != gCurrentFallingPiece->val);
+            clockwiseSteps = clockwiseSteps + 1;
+        } while (rotation != gCurrentFallingPiece->val);
     }
-    var_a3 = arg0;
-    var_t1 = 0;
-    if (var_a3 != gCurrentFallingPiece->val) {
+    rotation = startingRotation;
+    counterclockwiseSteps = 0;
+    if (rotation != gCurrentFallingPiece->val) {
         do {
-            var_a3 -= 1;
-            if (var_a3 < 0) {
-                var_a3 = 3;
+            rotation -= 1;
+            if (rotation < 0) {
+                rotation = 3;
             }
-            var_t1 = var_t1 + 1;
-        } while (var_a3 != gCurrentFallingPiece->val);
+            counterclockwiseSteps = counterclockwiseSteps + 1;
+        } while (rotation != gCurrentFallingPiece->val);
     }
-    *arg1 = var_t0;
-    *arg2 = var_t1;
+    *clockwiseDistance = clockwiseSteps;
+    *counterclockwiseDistance = counterclockwiseSteps;
 }

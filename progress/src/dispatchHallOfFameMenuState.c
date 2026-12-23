@@ -1,7 +1,7 @@
 void func_80044424(void *); /* matched callee */
 void func_80044464(void *); /* matched callee */
 void func_80043810(u8 *);
-void func_80044218(void *);
+void releaseHallOfFameAssets(void *);
 void refreshHallOfFameMenu(void *);
 void exitHallOfFameMenu(void);
 extern void *gHallOfFameMenuState;
@@ -30,23 +30,23 @@ void dispatchHallOfFameMenuState(void) {
             func_80044464(menuState);
             return;
         case 9:
-            func_80044218(menuState);
+            releaseHallOfFameAssets(menuState);
             refreshHallOfFameMenu(menuState);
             return;
         case 5:
-            func_80044218(menuState);
+            releaseHallOfFameAssets(menuState);
             func_80044424(menuState);
             return;
         case 13:
             if (D_800CF840 == 0) {
                 *(s8 *)((u8 *)menuState + 1) = (s8) (*(s8 *)((u8 *)menuState + 1) + 1);
                 D_800CF840 = 1;
-                func_80044218(menuState);
+                releaseHallOfFameAssets(menuState);
                 func_80044464(menuState);
                 *(u8 *)menuState = 0xC;
                 return;
             }
-            func_80044218(menuState);
+            releaseHallOfFameAssets(menuState);
             func_80044464(menuState);
             return;
         case 14:

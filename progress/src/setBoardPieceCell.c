@@ -1,4 +1,4 @@
-u8 func_80050714(void *);
+u8 getNextAvailableId(void *);
 void func_80050800(s32 *, s32);
 void func_8006E64C(s32, s32);
 void func_8006E940(void *, s32, s32, s32);
@@ -15,7 +15,7 @@ void setBoardPieceCell(s32 column, s32 row, u8 pieceType) {
     }
     cell = *(u8 **)((u8 *)boardPieceRows + (column + row * 0xA) * 4 + 4);
     cell[1] = pieceType;
-    cell[2] = func_80050714(boardPieceRows + 0x1608);
+    cell[2] = getNextAvailableId(boardPieceRows + 0x1608);
     func_80050800((s32 *)(boardPieceRows + 0x1608), cell[2]);
     cell[0] &= ~2;
     func_8006E940(cell + 8, column, row, *(s32 *)((u8 *)pieceRotationTables[pieceType] + 0x18));

@@ -13,7 +13,7 @@ typedef struct S_D_8011FB70 {
     u8 unk_13;
 } S_D_8011FB70;
 
-s32 func_8004172C(s8, s8, s8);                       /* extern */
+s32 tryMoveOrRotateFallingPiece(s8, s8, s8);                       /* extern */
 extern S_D_8011FB70 *gCurrentFallingPiece;
 
 /**
@@ -34,7 +34,7 @@ s32 hasValidPiecePlacementAt(u8 boardX, u8 boardY, u8 pieceType) {
     gCurrentFallingPiece->unk_12 = boardY;
     isValid = 0;
     gCurrentFallingPiece->unk_A = pieceType;
-    if ((func_8004172C(-1, 0, 0) != 0) || (func_8004172C(1, 0, 0) != 0) || (func_8004172C(0, -1, 0) != 0) || (func_8004172C(0, 1, 0) != 0)) {
+    if ((tryMoveOrRotateFallingPiece(-1, 0, 0) != 0) || (tryMoveOrRotateFallingPiece(1, 0, 0) != 0) || (tryMoveOrRotateFallingPiece(0, -1, 0) != 0) || (tryMoveOrRotateFallingPiece(0, 1, 0) != 0)) {
         isValid = 1;
     }
     gCurrentFallingPiece->unk_11 = previousX;

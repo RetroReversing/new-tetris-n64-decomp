@@ -8,7 +8,7 @@ void initializeAiPlayer(s32, s32, s32);
 void func_80045BDC(s8);
 void waitForAssetTransfers(void);
 void initializeGameSession(s32, void *);
-void func_80060BD4(void *, s32, s32);
+void updateControllerStates(void *, s32, s32);
 void func_80061B18(s32);
 void func_8006CF08(s32, s32);
 void updateNameEntry(char *, s32);
@@ -195,7 +195,7 @@ void updateGameFlowAndControllers(void)
       *((s32 *) (((s8 *) sp24) + 0x88)) = *((s32 *) *((s32 **) ((((s8 *) wonderPauseMenuTextBuffer) + (sp4C * 0xB8)) + 0x1C)));
       *((s32 *) (((s8 *) sp24) + 0x8C)) = D_8011EF54[sp4C][0];
       func_8006CF08((s32) D_800DFC34, (s32) D_800DFC4C);
-      func_80060BD4(sp24, *((s32 *) (((s8 *) sp24) + 0x88)), getGameUpdateDelta()); }
+      updateControllerStates(sp24, *((s32 *) (((s8 *) sp24) + 0x88)), getGameUpdateDelta()); }
     }
     while ((++sp4C) < 4);
     updateLoadingScene();

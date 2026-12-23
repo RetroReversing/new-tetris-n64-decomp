@@ -21,7 +21,7 @@ typedef struct S_sub800683E4 {
     s16 unk_10;
 } S_sub800683E4;
 
-void func_80068248(u8 *, u8);
+void renderNextPieceShadow(u8 *, u8);
 void func_80070D00(u16);
 void renderPieceAnimation(void *);
 void func_8006CF08(void *, void *);
@@ -33,7 +33,7 @@ void func_8006CF08(void *, void *);
 void renderScaledPieceAnimation(u8 *piece, u8 scale) {
     register S_sub800683E4 *sub;
 
-    func_80068248(piece + 0x518, scale);
+    renderNextPieceShadow(piece + 0x518, scale);
     sub = (S_sub800683E4 *)(piece + 0x20);
     *(FourB800683E4 *)&sub->unk_E = *(FourB800683E4 *)&piece[2];
     *(FourB800683E4 *)&sub->unk_A = *(FourB800683E4 *)&piece[0xA];

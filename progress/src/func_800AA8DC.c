@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK releaseMemoryBlock(void);                         /* extern */
+M2C_UNK releaseHeapBlock(void);                         /* extern */
 M2C_UNK func_800AA3F4(s32);                    /* extern */
 
 void func_800AA8DC(s32 *arg0) {
@@ -24,7 +24,7 @@ void func_800AA8DC(s32 *arg0) {
 
     temp_a1 = *arg0;
     if (temp_a1 == -1) {
-        releaseMemoryBlock();
+        releaseHeapBlock();
         return;
     }
     func_800AA3F4(temp_a1);

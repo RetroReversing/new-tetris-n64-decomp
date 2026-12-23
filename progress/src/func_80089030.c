@@ -59,7 +59,7 @@ typedef struct {
 
 void func_80087478(s32, u16);
 void func_8008BF58(u8 *, void *);
-void func_8008C014(u8 *, void *);
+void decodeAudioCommandParameters(u8 *, void *);
 s32 func_8008C0E0(void *);
 void audioDebugPrint(char *, ...);
 void osWritebackDCacheAll(void);
@@ -103,7 +103,7 @@ s32 func_80089030(SoundState *arg0, u8 *arg1, s32 arg2, s32 arg3) {
         audioDebugPrint(D_800DF8D8);
     }
     for (sp4C = 0; sp4C < sp60.samples; sp4C++) {
-        func_8008C014(arg1, &sp50);
+        decodeAudioCommandParameters(arg1, &sp50);
         osWritebackDCacheAll();
         sp28 = 1;
         for (sp2C = 0; sp2C < 0xFF; sp2C++) {

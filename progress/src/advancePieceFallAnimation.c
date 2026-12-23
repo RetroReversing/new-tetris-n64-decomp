@@ -1,4 +1,4 @@
-void func_8006B53C(void *, s8);
+void refreshPieceSpinVelocity(void *, s8);
 void func_8006B608(void *, s32);
 
 /**
@@ -24,7 +24,7 @@ void advancePieceFallAnimation(void *animation, s32 fallDistance)
         }
         if ((*((s8 *) (((s8 *) animation) + 1))) >= 0)
         {
-            func_8006B53C(animation, *((s8 *) (((s8 *) animation) + 1)));
+            refreshPieceSpinVelocity(animation, *((s8 *) (((s8 *) animation) + 1)));
         }
         do { } while (0);
         if ((*((u8 *) (((s8 *) animation) + 7))) >= ((*((s8 *) (((s8 *) animation) + 1))) + 2))

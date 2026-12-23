@@ -1,4 +1,4 @@
-void *func_8007868C(void *);
+void *releaseMenuTextBlocks(void *);
 s32 resetNameEntryInputState();
 extern char D_800D2D80[];
 extern char D_800D2DB0[];
@@ -50,14 +50,14 @@ void resetMenuTextOnSelection(void *menuState) {
         D_800D3CFC = *(s32 *)((s8 *)selectedEntry + 0x30);
     }
     if (D_800D5850 == selectedEntry) {
-        func_8007868C(D_800D57AC);
+        releaseMenuTextBlocks(D_800D57AC);
         D_800D57AC = (s32 *)D_800D2D80;
         D_800D5801 = 0xFE;
         D_800D5804 = 0xFD;
         D_800D5806 = 0;
     }
     if (D_800D5D48 == selectedEntry) {
-        func_8007868C(D_800D5ACC);
+        releaseMenuTextBlocks(D_800D5ACC);
         D_800D5ACC = (s32 *)D_800D2D80;
         D_800D5B21 = 0xFE;
         D_800D5B24 = 0xFD;
@@ -67,13 +67,13 @@ void resetMenuTextOnSelection(void *menuState) {
         resetNameEntryInputState();
     }
     if (D_800D5180 == selectedEntry) {
-        D_800D501C = func_8007868C(D_800D501C);
+        D_800D501C = releaseMenuTextBlocks(D_800D501C);
         D_800D501C = (s32 *)D_800D2DB0;
         D_800D5071 = 0xFE;
         D_800D5074 = 0xFC;
     }
     if (D_800D4E1C == selectedEntry) {
-        D_800D4CE4 = func_8007868C(D_800D4CE4);
+        D_800D4CE4 = releaseMenuTextBlocks(D_800D4CE4);
         D_800D4CE4 = (s32 *)D_800D2DC8;
         D_800D4D39 = 0xF7;
         D_800D4D3C = 0xF9;

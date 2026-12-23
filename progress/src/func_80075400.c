@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK releaseMemoryBlock(s32);                         /* extern */
+M2C_UNK releaseHeapBlock(s32);                         /* extern */
 
 void func_80075400(void *arg0) {
-    releaseMemoryBlock(M2C_FIELD(arg0, s32 *, 8));
+    releaseHeapBlock(M2C_FIELD(arg0, s32 *, 8));
     M2C_FIELD(arg0, s32 *, 8) = 0;
-    releaseMemoryBlock(M2C_FIELD(arg0, s32 *, 0xC));
-    releaseMemoryBlock(M2C_FIELD(arg0, s32 *, 0x10));
+    releaseHeapBlock(M2C_FIELD(arg0, s32 *, 0xC));
+    releaseHeapBlock(M2C_FIELD(arg0, s32 *, 0x10));
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
 }

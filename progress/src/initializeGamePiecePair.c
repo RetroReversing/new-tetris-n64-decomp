@@ -3,7 +3,7 @@ typedef struct { s16 lo; s16 hi; } Pair;
 void func_8006D17C(void *, u8, u8);
 void setPiecePairSpawnPosition(s16 *, s32, s32, u8);
 void func_80065FF0(s8 *);
-s32 func_8006089C(u32);
+s32 generateNextPieceSeed(u32);
 void initializePieceAnimation(u8 *, u8, Pair, Pair, u16, s16);
 void initializePieceSwapAnimation(u8 *, u8, Pair, Pair, u16, s16, s32);
 void func_80066464(s8 *);
@@ -25,7 +25,7 @@ void initializeGamePiecePair(s8 *gameState, u32 *randomSeed, u8 playerId, u8 opp
     *(s8 *)(gameState + 0x1494) = 0;
     func_80065FF0(gameState);
     func_80065FF0(gameState + 0xA48);
-    *randomSeed = func_8006089C(*randomSeed);
+    *randomSeed = generateNextPieceSeed(*randomSeed);
     pieceIndex = *randomSeed % 7;
     pieceDefinition = *(void **)(pieceRotationTables + (pieceIndex * 4));
     initializePieceAnimation(gameState, pieceIndex, *(Pair *)(gameState + 0x1490), *(Pair *)((u8 *)pieceDefinition + 0xA), *(u8 *)((u8 *)pieceDefinition + 0x1E) << 0xE, 0xC0);

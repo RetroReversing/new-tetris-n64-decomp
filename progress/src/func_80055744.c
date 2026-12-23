@@ -51,7 +51,7 @@ void * func_8007AA5C(void *, void *); /* matched callee */
 s32 func_8007AADC(void *, u8, u8); /* matched callee */
 void func_8007B420(void *); /* matched callee */
 void * allocateScrollerAssetBuffer(s32); /* matched callee */
-void releaseMemoryBlock(void *); /* matched callee */
+void releaseHeapBlock(void *); /* matched callee */
 M2C_UNK bzero(void *, M2C_UNK);                     /* extern */
 M2C_UNK deinitializeGame();                            /* extern */
 M2C_UNK func_80057460(Gfx **, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
@@ -240,7 +240,7 @@ void func_80055744(void) {
                             err = func_8003B7A8(&D_8010DE40, file, 0x80, 0, mem, D_800D0154);
                             if ((err >> 4) & 0xF) {
                                 D_800D0148 = 2;
-                                releaseMemoryBlock(mem);
+                                releaseHeapBlock(mem);
                                 return;
                             }
                             full = 0;
@@ -252,10 +252,10 @@ void func_80055744(void) {
                 }
                 if (full) {
                     D_800D0148 = 3;
-                    releaseMemoryBlock(mem);
+                    releaseHeapBlock(mem);
                     return;
                 }
-                releaseMemoryBlock(mem);
+                releaseHeapBlock(mem);
                 D_8011F254 = ~(1 << D_800D0154) & D_8011F254;
                 break;
             case 1:

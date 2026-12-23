@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK waitForAssetTransfers();                            /* extern */
-s32 allocateScrollerAssetBuffer(s32);                             M2C_UNK releaseMemoryBlock();                         /* extern */
+s32 allocateScrollerAssetBuffer(s32);                             M2C_UNK releaseHeapBlock();                         /* extern */
 extern s32 D_800CFD40;
 extern s32 D_800CFD44;
 extern u16 gEndScrollerPlayerIndex;
@@ -35,10 +35,10 @@ void initializeScrollerAssetBuffers(s32 arg0, s32 arg1) {
     D_800E20C4 = arg0 * 8;
     D_800E20D4 = arg1 * 0x10;
     waitForAssetTransfers();
-    releaseMemoryBlock(M2C_FIELD(&D_800E20B8, s32 *, 0));
-    releaseMemoryBlock(M2C_FIELD(&D_800E20B8, s32 *, 4));
-    releaseMemoryBlock(M2C_FIELD(&D_800E20C8, s32 *, 0));
-    releaseMemoryBlock(M2C_FIELD(&D_800E20C8, s32 *, 4));
+    releaseHeapBlock(M2C_FIELD(&D_800E20B8, s32 *, 0));
+    releaseHeapBlock(M2C_FIELD(&D_800E20B8, s32 *, 4));
+    releaseHeapBlock(M2C_FIELD(&D_800E20C8, s32 *, 0));
+    releaseHeapBlock(M2C_FIELD(&D_800E20C8, s32 *, 4));
     if (D_800E20C4 != 0) {
         M2C_FIELD(&D_800E20B8, s32 *, 0) = allocateScrollerAssetBuffer(D_800E20C4);
         M2C_FIELD(&D_800E20B8, s32 *, 4) = allocateScrollerAssetBuffer(D_800E20C4);
@@ -78,12 +78,12 @@ extern M2C_UNK D_800E20B8;
 extern s32 gDisplayListHead;
 extern s32 D_800E20C4;
 
-void func_8004831C(s32 arg0) {
+void resizeScrollerPlayerBuffers(s32 arg0) {
     D_800CFD40 = 0;
     D_800E20C4 = arg0 * 8;
     waitForAssetTransfers();
-    releaseMemoryBlock(M2C_FIELD(&D_800E20B8, s32 *, 0));
-    releaseMemoryBlock(M2C_FIELD(&D_800E20B8, s32 *, 4));
+    releaseHeapBlock(M2C_FIELD(&D_800E20B8, s32 *, 0));
+    releaseHeapBlock(M2C_FIELD(&D_800E20B8, s32 *, 4));
     if (D_800E20C4 == 0) {
         return;
     }
@@ -119,12 +119,12 @@ extern M2C_UNK D_800E20C8;
 extern s32 D_800E20D0;
 extern s32 D_800E20D4;
 
-void func_800483E8(s32 arg0) {
+void resizeScrollerDisplayBuffers(s32 arg0) {
     D_800CFD44 = 0;
     do { D_800E20D4 = arg0 * 0x10; } while (0);
     waitForAssetTransfers();
-    releaseMemoryBlock((*(s32 *)((s8 *)((s32 (*)) &D_800E20C8) + 0)));
-    releaseMemoryBlock((*(s32 *)((s8 *)((s32 (*)) &D_800E20C8) + 4)));
+    releaseHeapBlock((*(s32 *)((s8 *)((s32 (*)) &D_800E20C8) + 0)));
+    releaseHeapBlock((*(s32 *)((s8 *)((s32 (*)) &D_800E20C8) + 4)));
     if (D_800E20D4 != 0) {
 do {
         (*(s32 *)((s8 *)((s32 (*)) &D_800E20C8) + 0)) = allocateScrollerAssetBuffer(D_800E20D4);

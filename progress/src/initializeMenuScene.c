@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80060AD4(s32);
-void func_80060B04(void *, s32, u8, u8);
+void initializeSelectedPieceStates(void *, s32, u8, u8);
 s32 getWonderImageLoadSize(s32, s32);
 void * allocateScrollerAssetBuffer(s32);
 void initializeWonderViewerFramebuffer(void *, s32, s32, s32, s32);
@@ -55,8 +55,8 @@ void initializeMenuScene(s32 menuMode, s32 selectedPlayerCount) {
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
         playerState = (playerIndex * 0xB8) + 0x28 + (u8 *)&wonderPauseMenuTextBuffer;
         func_80060AD4((s32)playerState);
-        func_80060B04(playerState, 0xF00, 0x20, 0xA);
-        func_80060B04(playerState, 0xC000, 0x10, 0x10);
+        initializeSelectedPieceStates(playerState, 0xF00, 0x20, 0xA);
+        initializeSelectedPieceStates(playerState, 0xC000, 0x10, 0x10);
         *(s32 *)((u8 *)&wonderPauseMenuTextBuffer + 0x20) = (*(s32 *)((u8 *)&D_8011EF54 + playerIndex * 0xB8) = 0, *(s32 *)((u8 *)&wonderPauseMenuTextBuffer + playerIndex * 0xB8 + 0x24));
     }
     D_800CFED4 = 4;

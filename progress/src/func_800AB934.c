@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK releaseMemoryBlock();                 /* extern */
+M2C_UNK releaseHeapBlock();                 /* extern */
 s32 func_800AA3DC(s32);                        /* extern */
 M2C_UNK func_800AA3F4(s32);                         /* extern */
 
@@ -25,12 +25,12 @@ void func_800AB934(void *arg0) {
 
     temp_a1 = M2C_FIELD(arg0, s32 *, 0);
     if (temp_a1 == -1) {
-        releaseMemoryBlock(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x28), M2C_UNK **, 0x1C), M2C_UNK **, 0x10), temp_a1);
-        releaseMemoryBlock(arg0);
+        releaseHeapBlock(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x28), M2C_UNK **, 0x1C), M2C_UNK **, 0x10), temp_a1);
+        releaseHeapBlock(arg0);
         return;
     }
     if (func_800AA3DC(temp_a1) == 1) {
-        releaseMemoryBlock(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x28), M2C_UNK **, 0x1C), M2C_UNK **, 0x10));
+        releaseHeapBlock(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x28), M2C_UNK **, 0x1C), M2C_UNK **, 0x10));
     }
     func_800AA3F4(M2C_FIELD(arg0, s32 *, 0));
 }

@@ -1,4 +1,4 @@
-void func_8006B53C(void *, s8);
+void refreshPieceSpinVelocity(void *, s8);
 void func_8006B608(void *, s32);
 
 /**
@@ -24,7 +24,7 @@ void advancePieceLockAnimation(void *animationState, s32 elapsedFrames)
         }
         if ((*((s8 *) (((s8 *) animationState) + 2))) < 0x14)
         {
-            func_8006B53C(animationState, *((s8 *) (((s8 *) animationState) + 2)));
+            refreshPieceSpinVelocity(animationState, *((s8 *) (((s8 *) animationState) + 2)));
         }
         do { } while (0);
         if (((*((s8 *) (((s8 *) animationState) + 2))) - 2) >= ((*((u8 *) (((s8 *) animationState) + 8)))))

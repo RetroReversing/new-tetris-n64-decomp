@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK releaseMemoryBlock(s32);                         /* extern */
+M2C_UNK releaseHeapBlock(s32);                         /* extern */
 extern s32 D_800D7B00[];
 extern s32 D_80129608;
 
@@ -30,7 +30,7 @@ void func_800AA514(void) {
         do {
             temp_v0 = D_800D7B00[0] + var_s2 * 8;
             if (M2C_FIELD(temp_v0, s32 *, 0) != 0) {
-                releaseMemoryBlock(M2C_FIELD(temp_v0, s32 *, 4));
+                releaseHeapBlock(M2C_FIELD(temp_v0, s32 *, 4));
                 *(s32 *)(D_800D7B00[0] + var_s2 * 8) = 0;
                 M2C_FIELD((D_800D7B00[0] + var_s2 * 8), s32 *, 4) = 0;
             }

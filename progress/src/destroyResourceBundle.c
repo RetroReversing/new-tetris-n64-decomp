@@ -19,7 +19,7 @@ s32 func_800AA3DC(s32); /* matched callee */
 void func_800AA638(s32 *); /* matched callee */
 void func_800AA8DC(s32 *); /* matched callee */
 void func_800AA940(s32 *); /* matched callee */
-M2C_UNK releaseMemoryBlock(void *);                      /* extern */
+M2C_UNK releaseHeapBlock(void *);                      /* extern */
 M2C_UNK func_800AA3F4(s32);                         /* extern */
 M2C_UNK func_800AA874(s32);                         /* extern */
 
@@ -83,12 +83,12 @@ void destroyResourceBundle(void *arg0) {
     }
     temp_a0 = M2C_FIELD(arg0, s32 *, 0);
     if (temp_a0 == -1) {
-        releaseMemoryBlock(M2C_FIELD(arg0, M2C_UNK **, 8));
-        releaseMemoryBlock(arg0);
+        releaseHeapBlock(M2C_FIELD(arg0, M2C_UNK **, 8));
+        releaseHeapBlock(arg0);
         return;
     }
     if (func_800AA3DC(temp_a0) == 1) {
-        releaseMemoryBlock(M2C_FIELD(arg0, M2C_UNK **, 8));
+        releaseHeapBlock(M2C_FIELD(arg0, M2C_UNK **, 8));
     }
     func_800AA3F4(M2C_FIELD(arg0, s32 *, 0));
 }

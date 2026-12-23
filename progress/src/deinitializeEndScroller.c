@@ -1,0 +1,33 @@
+s32 func_8004A5A0(s32 *, s32 *, s32);
+s32 func_800773D0(void *);
+s32 releaseHeapBlock(s32);
+s32 func_8007FFB0(s32);
+s32 func_8008074C(void *);
+s32 audioDebugPrint(s32 *);
+extern s32 D_800DE994;
+/**
+ * Releases the end scroller's allocated line storage and graphics state, then clears its active flag.
+ * It also reports the completed deinitialization through the audio debug logger.
+ */
+void deinitializeEndScroller(u8 *scroller)
+{
+  register u32 lineIndex;
+  register s32 line;
+  if (scroller[0] == 0)
+  {
+    func_8004A5A0("deinit when not active", "endscroller.c", 0x1A0);
+  }
+  line = *((s32 *) (((s8 *) scroller) + 0xF8));
+  for (lineIndex = 0; lineIndex < ((u32) (*((u32 *) (((s8 *) scroller) + 0xF4)))); lineIndex++)
+  {
+    func_8007FFB0(line);
+    line += 0x1C;
+  }
+  releaseHeapBlock(*((s32 *) (((s8 *) scroller) + 0xF8)));
+  func_800773D0(scroller + 0x7C);
+  func_800773D0(scroller + 4);
+  func_8008074C(scroller + 0x104);
+  *scroller = 0;
+  audioDebugPrint(&D_800DE994);
+}
+

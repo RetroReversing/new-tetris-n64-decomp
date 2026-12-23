@@ -19,8 +19,8 @@ typedef struct VMsg { s16 type; VPlayer *player; } VMsg;
 
 void func_800874AC(VPlayer *);
 void func_8008756C(VPlayer *);
-void func_8008E5A0(VSynth *, VVoice *, s16, s32);
-VParam *func_8008ED04(void);
+void queuePieceVoiceEvent(VSynth *, VVoice *, s16, s32);
+VParam *allocateVoiceEvent(void);
 void audioDebugPrint();
 f32 audioLevelToLinear(f32);
 s32 alSynSetPan(VSynth *, VVoice *, s8);
@@ -117,7 +117,7 @@ s32 func_800878F0(VPlayer *arg0) {
                         v->unk28 = 1;
                     }
                     v->unk24 = (u16) (audioLevelToLinear((f32) v->unk28) * (f32) p->unk157C / 16.0f);
-                    func_8008E5A0(p->drvr, v, v->unk24, 1);
+                    queuePieceVoiceEvent(p->drvr, v, v->unk24, 1);
                 }
             }
             p->unk1587 = 0;
@@ -183,7 +183,7 @@ s32 func_800878F0(VPlayer *arg0) {
                 if (v->unk27 == 1 && v->pvoice != NULL) {
                     knob = v->pvoice->knob;
                     v->pvoice->offset = 0x140;
-                    param = func_8008ED04();
+                    param = allocateVoiceEvent();
                     if (param != NULL) {
                         param->delta = p->drvr->paramSamples;
                         param->type = 0xB;
@@ -191,7 +191,7 @@ s32 func_800878F0(VPlayer *arg0) {
                         param->moredata = v->pvoice->offset - 0x40;
                         knob->setParam(knob, 3, param);
                     }
-                    param = func_8008ED04();
+                    param = allocateVoiceEvent();
                     if (param != NULL) {
                         param->delta = p->drvr->paramSamples + v->pvoice->offset;
                         param->type = 0xF;
@@ -209,7 +209,7 @@ s32 func_800878F0(VPlayer *arg0) {
                 if (v->unk27 == 1 && v->pvoice != NULL) {
                     knob = v->pvoice->knob;
                     v->pvoice->offset = 0x140;
-                    param = func_8008ED04();
+                    param = allocateVoiceEvent();
                     if (param != NULL) {
                         param->delta = p->drvr->paramSamples;
                         param->type = 0xB;
@@ -217,7 +217,7 @@ s32 func_800878F0(VPlayer *arg0) {
                         param->moredata = v->pvoice->offset - 0x40;
                         knob->setParam(knob, 3, param);
                     }
-                    param = func_8008ED04();
+                    param = allocateVoiceEvent();
                     if (param != NULL) {
                         param->delta = p->drvr->paramSamples + v->pvoice->offset;
                         param->type = 0xF;
@@ -230,7 +230,7 @@ s32 func_800878F0(VPlayer *arg0) {
                 if (v->unk27 == 1 && v->pvoice != NULL) {
                     knob = v->pvoice->knob;
                     v->pvoice->offset = 0x140;
-                    param = func_8008ED04();
+                    param = allocateVoiceEvent();
                     if (param != NULL) {
                         param->delta = p->drvr->paramSamples;
                         param->type = 0xB;
@@ -238,7 +238,7 @@ s32 func_800878F0(VPlayer *arg0) {
                         param->moredata = v->pvoice->offset - 0x40;
                         knob->setParam(knob, 3, param);
                     }
-                    param = func_8008ED04();
+                    param = allocateVoiceEvent();
                     if (param != NULL) {
                         param->delta = p->drvr->paramSamples + v->pvoice->offset;
                         param->type = 0xF;
@@ -261,9 +261,9 @@ s32 func_800878F0(VPlayer *arg0) {
             if (v->unk27 != 0 && (cmd & 0x20) && !(cmd & 2)) {
                 v->unk24 = (u16) (audioLevelToLinear((f32) v->unk28) * (f32) p->unk157C / 16.0f);
                 if (cmd & 4) {
-                    func_8008E5A0(p->drvr, v, v->unk24, 0x64);
+                    queuePieceVoiceEvent(p->drvr, v, v->unk24, 0x64);
                 } else {
-                    func_8008E5A0(p->drvr, v, v->unk24, 1);
+                    queuePieceVoiceEvent(p->drvr, v, v->unk24, 1);
                 }
             }
             if (v->unk27 != 0 && (cmd & 0x10) && !(cmd & 2)) {

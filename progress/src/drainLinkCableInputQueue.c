@@ -1,4 +1,4 @@
-u32 func_8006089C(u32);
+u32 generateNextPieceSeed(u32);
 void func_800711E0(u8 *);
 
 /**
@@ -14,7 +14,7 @@ void drainLinkCableInputQueue(u8 *arg0) {
 
     if (*(u32 *)(arg0 + 4) != *(s32 *)arg0) {
         do {
-            *(u32 *)(arg0 + 0xB8) = func_8006089C(*(u32 *)(arg0 + 0xB8));
+            *(u32 *)(arg0 + 0xB8) = generateNextPieceSeed(*(u32 *)(arg0 + 0xB8));
             temp_hi = *(u32 *)(arg0 + 0xB8) % *(u16 *)(arg0 + 0x74);
             var_s2 = temp_hi;
             temp_s4 = *(arg0 + temp_hi + 0x76);

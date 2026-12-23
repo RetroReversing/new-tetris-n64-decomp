@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK func_800773D0(s32 *);                       /* extern */
-M2C_UNK releaseMemoryBlock(s32);                         /* extern */
+M2C_UNK releaseHeapBlock(s32);                         /* extern */
 M2C_UNK func_8009F338(void *);                      /* extern */
 extern s32 D_80128EB0;
 extern s32 D_80128F28;
@@ -37,7 +37,7 @@ void func_8009098C(void *arg0) {
         func_800773D0(&D_80128FA0);
     }
     if ((M2C_FIELD(arg0, s32 *, 0x10C)) != 0) {
-        releaseMemoryBlock((M2C_FIELD(arg0, s32 *, 0x10C)));
+        releaseHeapBlock((M2C_FIELD(arg0, s32 *, 0x10C)));
         M2C_FIELD(arg0, s32 *, 0x10C) = 0;
     }
     func_8009F338(arg0);

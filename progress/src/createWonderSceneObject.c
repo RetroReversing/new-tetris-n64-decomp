@@ -18,7 +18,7 @@ typedef struct Outer8007A738 {
 
 extern void *allocateScrollerAssetBuffer(s32);
 extern u8 func_800A35EC(s32, s32);
-extern s32 func_80079F90(s32, void *);
+extern s32 insertWonderObjectOrActivateExisting(s32, void *);
 extern u64 osGetTime(void);
 
 /** Allocates and initializes the two state records for a Wonder scene object. */
@@ -82,6 +82,6 @@ void *createWonderSceneObject(s32 sceneId, u8 mode) {
     state->fCC = 0;
     state->fD0 = 0;
 
-    func_80079F90(sceneId, object);
+    insertWonderObjectOrActivateExisting(sceneId, object);
     return object;
 }

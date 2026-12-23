@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_800506D0(s32);                         /* extern */
-M2C_UNK releaseMemoryBlock(s32);                         /* extern */
+M2C_UNK releaseHeapBlock(s32);                         /* extern */
 extern s32 boardCells;
 
 void func_8004129C(void) {
     if (boardCells != 0) {
         func_800506D0(boardCells + 0x258);
-        releaseMemoryBlock(boardCells);
+        releaseHeapBlock(boardCells);
         boardCells = 0;
     }
 }

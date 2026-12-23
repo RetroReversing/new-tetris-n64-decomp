@@ -5,7 +5,7 @@ extern s32 func_8007E4A4(void);
 extern u32 func_8007E4F4(void);
 extern s32 getWonderImageLoadSize(s32, s32);
 extern void *allocateScrollerAssetBuffer(s32);
-extern void releaseMemoryBlock(void *);
+extern void releaseHeapBlock(void *);
 extern void loadWonderImage(s32 *, void *, s32);
 extern void *func_80089030(s32 *, void *, s32, s32);
 extern void reportGameError(char *, char *);
@@ -59,7 +59,7 @@ void loadSfxBank(s32 *bankHeader) {
     func_80088C14(&D_801235B0);
     if (D_80128AD4 != NULL && D_80128AD4[2] != 0) {
         audioDebugPrint(D_800DF3E8, D_800DF418, D_80128AD4[2], func_8007E4A4());
-        releaseMemoryBlock((void *)D_80128AD4[2]);
+        releaseHeapBlock((void *)D_80128AD4[2]);
         D_80128AD4[2] = 0;
     }
     D_80128AD4 = NULL;
@@ -87,7 +87,7 @@ void loadSfxBank(s32 *bankHeader) {
             firstSampleId += 1;
             D_80126788 = (s32)func_80089030(&D_801235B0, (void *)sampleData, D_80126788, 3);
             audioDebugPrint(D_800DF53C, D_800DF56C, sampleData, func_8007E4A4());
-            releaseMemoryBlock((void *)sampleData);
+            releaseHeapBlock((void *)sampleData);
 }
     audioDebugPrint(D_800DF574, D_80126788, D_80126788 - *(s32 *)((u8 *)bankHeader + 8));
     if ((u32)D_80126788 >= 0x8038AD01U) {

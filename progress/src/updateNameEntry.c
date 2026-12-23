@@ -4,7 +4,7 @@ extern s32 func_8007A5D4(void *);
 extern void func_8007A648(void *, s32);
 extern void func_8007C5CC(void *);
 extern void *allocateScrollerAssetBuffer(s32);
-extern void releaseMemoryBlock(void *);
+extern void releaseHeapBlock(void *);
 extern s32 func_800A35EC(s32, s32);
 extern void copyNameEntryData(u8, void *);
 extern void writeSaveRecord(void *, void *, s32);
@@ -49,7 +49,7 @@ void updateNameEntry(void *entry, u8 playerIndex) {
         F(nameBuffer, s32, 0x14) = 0;
         F(nameBuffer, s32, 0xC) = 0;
         copyNameEntryData(playerIndex, nameBuffer);
-        releaseMemoryBlock(nameBuffer);
+        releaseHeapBlock(nameBuffer);
         return;
     }
     recordType = ((s32)F(entry, u8, 0xB) >> 4) & 0xF;

@@ -16,17 +16,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 releaseMemoryBlock(s32);                         /* extern */
+s32 releaseHeapBlock(s32);                         /* extern */
 
 void func_8009F338(void *arg0) {
   if (((*(s32 *)((s8 *)arg0 + 0x12C))) != 0)
   {
-    releaseMemoryBlock(((*(s32 *)((s8 *)arg0 + 0x12C))));
+    releaseHeapBlock(((*(s32 *)((s8 *)arg0 + 0x12C))));
     (*(s32 *)((s8 *)arg0 + 0x12C)) = 0;
   }
   if (((*(s32 *)((s8 *)arg0 + 0x130))) != 0)
   {
-    releaseMemoryBlock(((*(s32 *)((s8 *)arg0 + 0x130))));
+    releaseHeapBlock(((*(s32 *)((s8 *)arg0 + 0x130))));
     (*(s32 *)((s8 *)arg0 + 0x130)) = 0;
   }
 }

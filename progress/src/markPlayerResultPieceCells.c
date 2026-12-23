@@ -1,0 +1,36 @@
+extern u8 *D_8011FBA0;
+extern u8 *boardPieceRows;
+s32 func_8006AB84(u32);
+void func_8006ABF4(void);
+s32 func_8006ABA4(void);
+/**
+ * Marks matching piece records for one board row as included in a player's results. It brackets the
+ * scan with result setup and finalization helpers.
+ */
+void markPlayerResultPieceCells(s32 boardRow, s32 playerIndex)
+{
+  register u8 *pieceCellAddress;
+  register u8 *pieceCell;
+  register u8 *pieceRecord;
+  register s32 cellIndex;
+  register u8 pieceId;
+  func_8006ABF4();
+  pieceCellAddress = (u8 *) ((((u32) boardPieceRows) + ((boardRow * 0xA) * 4)) + 4);
+  for (cellIndex = 0; cellIndex < 0xA; cellIndex++)
+  {
+    pieceCell = *((u8 **) pieceCellAddress);
+    pieceId = pieceCell[3];
+    if (func_8006AB84(pieceId) != 0)
+    {
+      pieceRecord = (u8 *) (((u32) D_8011FBA0) + (pieceId * 18));
+      pieceRecord += 4;
+      if (pieceRecord[0] == playerIndex)
+      {
+        pieceRecord[3] = 1;
+      }
+    }
+    pieceCellAddress += 4;
+  }
+
+  func_8006ABA4();
+}

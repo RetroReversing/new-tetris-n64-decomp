@@ -16,16 +16,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK releaseMemoryBlock(s32);                         /* extern */
+M2C_UNK releaseHeapBlock(s32);                         /* extern */
 extern s32 finishBannerTextureType0;
 extern s32 finishBannerTextureType1;
 extern s32 finishBannerTextureType2;
 
 void func_800534A4(void) {
-    releaseMemoryBlock(finishBannerTextureType2);
+    releaseHeapBlock(finishBannerTextureType2);
     finishBannerTextureType2 = 0;
-    releaseMemoryBlock(finishBannerTextureType0);
+    releaseHeapBlock(finishBannerTextureType0);
     finishBannerTextureType0 = 0;
-    releaseMemoryBlock(finishBannerTextureType1);
+    releaseHeapBlock(finishBannerTextureType1);
     finishBannerTextureType1 = 0;
 }

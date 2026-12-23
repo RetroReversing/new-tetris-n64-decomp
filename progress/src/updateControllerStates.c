@@ -1,0 +1,32 @@
+void func_80060A1C(void *arg0);
+s32 func_80060A28(void *arg0, s32 arg1);
+
+/**
+ * Updates the state for each of 32 controllers. Active controllers advance by the frame delta and set
+ * their result bit when the update succeeds; inactive controllers have their state cleared.
+ */
+void updateControllerStates(void *arg0, s32 arg1, s32 arg2) {
+    register u8 *controllerState;
+    register s32 controllerMask;
+    register u32 controllerIndex;
+
+    controllerState = (u8 *)arg0;
+    *(s32 *)((s8 *)arg0 + 0x84) = 0;
+    controllerIndex = 0;
+    controllerMask = 1;
+    arg1 &= *(s32 *)((s8 *)arg0 + 0x80);
+    if (controllerIndex < 0x20U) {
+        do {
+            if (arg1 & controllerMask) {
+                if (func_80060A28(controllerState, arg2) != 0) {
+                    *(s32 *)((s8 *)arg0 + 0x84) |= controllerMask;
+                }
+            } else {
+                func_80060A1C(controllerState);
+            }
+            controllerIndex += 1;
+            controllerState += 4;
+            controllerMask *= 2;
+        } while (controllerIndex < 0x20U);
+    }
+}

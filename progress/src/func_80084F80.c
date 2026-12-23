@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void audioDebugPrint(s32, s32, s32, s32); /* matched callee */
-M2C_UNK releaseMemoryBlock(s32);                         /* extern */
+M2C_UNK releaseHeapBlock(s32);                         /* extern */
 s32 func_8007E4A4();                                /* extern */
 M2C_UNK func_80088C14(M2C_UNK *);                   /* extern */
 M2C_UNK resetAudioPlayerVoices(M2C_UNK *);                   /* extern */
@@ -30,7 +30,7 @@ void func_80084F80(void) {
         resetAudioPlayerVoices(&D_801235B0);
         func_80088C14(&D_801235B0);
         audioDebugPrint((s32) &D_800DF38C, (s32) "UNLoadSFX Rel SFX", M2C_FIELD(D_80128AD4, s32 *, 8), func_8007E4A4());
-        releaseMemoryBlock(M2C_FIELD(D_80128AD4, s32 *, 8));
+        releaseHeapBlock(M2C_FIELD(D_80128AD4, s32 *, 8));
         M2C_FIELD(D_80128AD4, s32 *, 8) = 0;
     }
     D_80128AD4 = NULL;

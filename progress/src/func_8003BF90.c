@@ -41,7 +41,7 @@ s32 initializeControllerPak(); s32 transferPfsFileData(); s32 osPfsAllocateFile(
 s32 countControllerPakFiles(); s32 getControllerPakFileState(); s32 osPfsRepairId(); s32 osPfsFreeBlocks(); s32 initializeGbPak();
 s32 osGbpakPower(); s32 readGameBoyPakIdentity(); s32 readGameBoyPakStatus(); s32 osMotorInit(); s32 __osMotorAccess();
 s32 osRecvMesg(); s32 osSendMesg(); s32 osEepromRead(); s32 osEepromWrite(); s32 osContStartReadData();
-s32 osContStartQuery(); void osContGetQuery(); void osContGetReadData(); void func_800A3300(); void func_8005ED58();
+s32 osContStartQuery(); void osContGetQuery(); void osContGetReadData(); void appendRecentGameEvent(); void func_8005ED58();
 void audioDebugPrint();
 extern u8 D_800C5590;
 extern u8 D_800C5594;
@@ -98,7 +98,7 @@ void func_8003BF90(Ctl *arg0) {
                         osContGetReadData(D_800E1F18->pads);
                         pad = &D_800E1F18->pads[n];
                         if (&D_800E1F18->players[n] != 0) {
-                            func_800A3300(D_800E1F18->players[n], pad);
+                            appendRecentGameEvent(D_800E1F18->players[n], pad);
                         }
                     }
                 }

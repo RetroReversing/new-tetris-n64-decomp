@@ -19,7 +19,7 @@ extern void *func_800713F0(void *, s32 *);
 extern void *func_800723A0(u8, u8, s32);
 extern void *func_8007240C(u8, s32);
 extern s32 func_8007283C(void);
-extern void *func_80072D38(s32, s32 *);
+extern void *initializePlayerPieceState(s32, s32 *);
 extern void *func_80072E2C(s32, s32);
 extern u8 activePlayerCount;
 extern u8 D_8011EF21;
@@ -55,7 +55,7 @@ void setupGameSession(u8 *gameSession, void *gameSettings)
   func_80053DF8(gameSession + 8, gameSession + 0x51F0, gameSession + 0x6840, gameSession + 0x6838);
   *((s32 *) (((s8 *) gameSession) + 0x674C)) = func_8007283C();
   D_8011FC80 = *((s32 *) (((s8 *) gameSession) + 0x674C));
-  func_80072D38(*((s32 *) (((s8 *) gameSession) + 0x674C)), &randomSeed);
+  initializePlayerPieceState(*((s32 *) (((s8 *) gameSession) + 0x674C)), &randomSeed);
   switch (*((u8 *) (((s8 *) D_8011FC70) + 5)))
   {
   case 0:

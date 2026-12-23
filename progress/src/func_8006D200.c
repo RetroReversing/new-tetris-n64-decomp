@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80068090(void *); /* matched callee */
-M2C_UNK func_80068F10(s32);                         /* extern */
+M2C_UNK initializeMultisquareTrail(s32);                         /* extern */
 M2C_UNK initializeScrollerState(s32);                         /* extern */
 M2C_UNK func_8006EE34(M2C_UNK, s32);                /* extern */
 M2C_UNK func_8006F198(M2C_UNK);                     /* extern */
@@ -28,7 +28,7 @@ void func_8006D200(s8 *arg0, s32 arg1, s32 arg2) {
     func_8006F198(0xC8);
     *D_8011FBE0 = 0;
     initializeScrollerState(arg0 + 0x33A8);
-    func_80068F10(arg1);
+    initializeMultisquareTrail(arg1);
     func_80068090(arg0);
     *arg0 = 0;
 }

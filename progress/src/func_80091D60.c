@@ -24,9 +24,9 @@ void func_80057460();
 void drawMenuText();
 s32 drawGlyphStrip();
 s32 getMenuTextWidth();
-MenuNode *func_8007868C();
+MenuNode *releaseMenuTextBlocks();
 void func_800798F0();
-s32 func_80079F90();
+s32 insertWonderObjectOrActivateExisting();
 void updateNameEntry();
 s32 func_8007A5D4();
 void func_8007A62C();
@@ -35,14 +35,14 @@ u32 func_8007A660();
 void func_8007A6C4();
 MenuNode *createWonderSceneObject();
 s32 func_8007AADC();
-MenuNode *func_8007AEB0();
+MenuNode *releaseAllocationBlock();
 void writeSaveRecord();
 void func_8007B420();
 void generatePlayerProfile();
 void initializeOrRestoreSaveRecord();
 void func_8007C5CC();
 void *allocateScrollerAssetBuffer();
-void releaseMemoryBlock();
+void releaseHeapBlock();
 void playPieceMoveSound();
 s32 selectNextMenuEntry();
 s32 updateMenuEntrySelection();
@@ -121,7 +121,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
     if (name->delay == 2) {
         if (name->mode == 0xFE) {
             if (arg2 == 0) {
-                name->node = func_8007868C(name->node);
+                name->node = releaseMenuTextBlocks(name->node);
                 if (name->state != 0xFB) {
                     for (i = 0; i < 0x20; i++) {
                         if (D_8011FCF0->mask & (1 << i)) {
@@ -129,9 +129,9 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                             save = allocateScrollerAssetBuffer(0xD8);
                             generatePlayerProfile(save, D_8011FCF0->saves, i * 0x78);
                             func_8007A6C4(save, entry, 0xD);
-                            if (func_80079F90(name->node, entry)) {
-                                releaseMemoryBlock(entry);
-                                releaseMemoryBlock(save);
+                            if (insertWonderObjectOrActivateExisting(name->node, entry)) {
+                                releaseHeapBlock(entry);
+                                releaseHeapBlock(save);
                             } else {
                                 func_8007B420(save);
                             }
@@ -211,9 +211,9 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         status = func_8003B6E8(&D_8010DE40, number, 0x80, 0, buf, name->color);
                         if (((status >> 4) & 0xF) || (buf[6] == 0 && buf[7] == 0)) {
                             status = func_8003B980(&D_8010DE40, &file, name->color);
-                            releaseMemoryBlock(found);
-                            releaseMemoryBlock(data);
-                            releaseMemoryBlock(buf);
+                            releaseHeapBlock(found);
+                            releaseHeapBlock(data);
+                            releaseHeapBlock(buf);
                             D_800D3DF0 = 1;
                         }
                         if (D_800D3DF0 == 0) {
@@ -222,11 +222,11 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                             generatePlayerProfile(data, buf, 0);
                             func_8007A6C4(data, found, (name->color << 4) | 0xC);
                             data->kind = (name->color << 4) | 0xC;
-                            if (func_80079F90(name->node, found)) {
-                                releaseMemoryBlock(found);
-                                releaseMemoryBlock(data);
+                            if (insertWonderObjectOrActivateExisting(name->node, found)) {
+                                releaseHeapBlock(found);
+                                releaseHeapBlock(data);
                             }
-                            releaseMemoryBlock(buf);
+                            releaseHeapBlock(buf);
                         }
                     }
                 }
@@ -267,8 +267,8 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     made->kind = 3;
                     made->id = j + 1;
                     made->save = 0;
-                    if (func_80079F90(name->node, made)) {
-                        releaseMemoryBlock(made);
+                    if (insertWonderObjectOrActivateExisting(name->node, made)) {
+                        releaseHeapBlock(made);
                     }
                 }
                 name->mode = 0;
@@ -277,7 +277,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     name->node = name->node->prev;
                 }
             } else if (name->mode == 0xF6) {
-                name->node = func_8007868C(name->node);
+                name->node = releaseMenuTextBlocks(name->node);
                 name->mode = 0;
             } else if (name->mode == 0xEF) {
                 s32 ty;
@@ -301,7 +301,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                 drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
                 if (wonderPauseMenuTextBuffer[arg2].pressed & 0x8000) {
                     name->cursor = 0;
-                    name->node = func_8007868C(name->node);
+                    name->node = releaseMenuTextBlocks(name->node);
                     name->mode = 0xF6;
                     D_800D42B4[8].flags = 8;
                     D_800D3D10[0] = D_800D3D00[0];
@@ -363,7 +363,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                 if (func_8007AADC(D_8011FCF0->saves[j], name->node->id, name->node->slot)) {
                                     func_8007A62C(D_8011FCF0, j);
                                     bzero(D_8011FCF0->saves[j], 0x78);
-                                    name->node = func_8007AEB0(name->node);
+                                    name->node = releaseAllocationBlock(name->node);
                                     break;
                                 }
                             }
@@ -391,7 +391,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                 status = func_8003B684(&D_8010DE40, name->color);
                                 if ((status >> 4) & 0xF) {
                                     name->mode = 0xFA;
-                                    releaseMemoryBlock(buf);
+                                    releaseHeapBlock(buf);
                                     return;
                                 }
                                 for (m = 0; m < 0x10; m++) {
@@ -404,15 +404,15 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                             status = func_8003B980(&D_8010DE40, &file, name->color);
                                             if ((status >> 4) & 0xF) {
                                                 name->mode = 0xFA;
-                                                releaseMemoryBlock(buf);
+                                                releaseHeapBlock(buf);
                                                 return;
                                             }
-                                            name->node = func_8007AEB0(name->node);
+                                            name->node = releaseAllocationBlock(name->node);
                                             break;
                                         }
                                     }
                                 }
-                                releaseMemoryBlock(buf);
+                                releaseHeapBlock(buf);
                                 name->mode = 0xF1;
                                 return;
                             }
@@ -421,7 +421,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     if (wonderPauseMenuTextBuffer[arg2].pressed & 0x4000) {
                         D_800D3D00[name->color] = 5;
                         D_800D3D10[name->color] = 7;
-                        name->node = func_8007868C(name->node);
+                        name->node = releaseMenuTextBlocks(name->node);
                         name->color = 0xFF;
                         name->mode = 0xF6;
                         name->cursor = 0;
@@ -450,7 +450,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     if (wonderPauseMenuTextBuffer[arg2].pressed & 0x8000) {
                         D_800D3DF8 = 0;
                         playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 4);
-                        name->node = func_8007868C(name->node);
+                        name->node = releaseMenuTextBlocks(name->node);
                         name->mode = 0xF6;
                         name->state = 0xF8;
                         name->color = 0xFF;
@@ -545,9 +545,9 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     tx += getMenuTextWidth(&D_80128F28, "A ");
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
                     if (wonderPauseMenuTextBuffer[arg2].pressed & 0x8000) {
-                        releaseMemoryBlock(D_80129018);
+                        releaseHeapBlock(D_80129018);
                         D_800D3E04 = 0;
-                        name->node = func_8007868C(name->node);
+                        name->node = releaseMenuTextBlocks(name->node);
                         name->color = 0xFF;
                         name->mode = 0xF6;
                         name->cursor = 0;
@@ -582,7 +582,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         D_800D3E08 = 0;
                         playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 3);
                         name->cursor = 0;
-                        name->node = func_8007868C(name->node);
+                        name->node = releaseMenuTextBlocks(name->node);
                         name->mode = 0xF6;
                         name->color = 0xFF;
                         D_800D42B4[8].flags = 8;
@@ -622,7 +622,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         D_800D3E0C = 0;
                         playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 3);
                         name->cursor = 0;
-                        name->node = func_8007868C(name->node);
+                        name->node = releaseMenuTextBlocks(name->node);
                         name->mode = 0xF6;
                         name->color = 0xFF;
                         D_800D42B4[8].flags = 8;
@@ -662,7 +662,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         D_800D3E10 = 0;
                         playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 3);
                         name->cursor = 0;
-                        name->node = func_8007868C(name->node);
+                        name->node = releaseMenuTextBlocks(name->node);
                         name->mode = 0xF6;
                         name->color = 0xFF;
                         D_800D42B4[8].flags = 8;
@@ -702,7 +702,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         D_800D3E14 = 0;
                         playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 3);
                         name->cursor = 0;
-                        name->node = func_8007868C(name->node);
+                        name->node = releaseMenuTextBlocks(name->node);
                         name->mode = 0xF6;
                         name->color = 0xFF;
                         D_800D42B4[8].flags = 8;
@@ -786,7 +786,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         D_800D3E18 = 0;
                         playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 3);
                         name->cursor = 0;
-                        name->node = func_8007868C(name->node);
+                        name->node = releaseMenuTextBlocks(name->node);
                         name->mode = 0xF6;
                         name->color = 0xFF;
                         D_800D42B4[8].flags = 8;
@@ -827,7 +827,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         D_800D3E1C = 0;
                         playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 3);
                         name->cursor = 0;
-                        name->node = func_8007868C(name->node);
+                        name->node = releaseMenuTextBlocks(name->node);
                         name->mode = 0xF6;
                         name->color = 0xFF;
                         D_800D42B4[8].flags = 8;
@@ -869,7 +869,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         D_800D3E20 = 0;
                         playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 3);
                         name->cursor = 0;
-                        name->node = func_8007868C(name->node);
+                        name->node = releaseMenuTextBlocks(name->node);
                         name->mode = 0xF6;
                         name->color = 0xFF;
                         D_800D42B4[8].flags = 8;
@@ -925,7 +925,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     if (name->state == 0xF9) {
                         return;
                     }
-                    name->node = func_8007868C(name->node);
+                    name->node = releaseMenuTextBlocks(name->node);
                     if (name->state == 0xFF || name->state == 0xFE || name->state == 0xFB || name->state == 0xFA) {
                         name->mode = 0xF6;
                         name->state = 0xF8;
@@ -973,7 +973,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     if ((pad->pressed & 0x4000) && name->color == 0) {
                         name->node->kind = ((((name->node->kind >> 4) & 0xF) & ~((1 << name->color) & 0xF)) << 4) | (name->node->kind & 0xF);
                         if (name->state == 0xFF || name->state == 0xFE || name->state == 0xFB || name->state == 0xFA) {
-                            name->node = func_8007868C(name->node);
+                            name->node = releaseMenuTextBlocks(name->node);
                             name->mode = 0xF6;
                             name->color = 0xFF;
                             D_800D42B4[8].flags = 8;
@@ -1018,7 +1018,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                 D_800D5BF8 = name->node;
                                 resetNameEntryInputState();
                             }
-                            name->node = func_8007868C(name->node);
+                            name->node = releaseMenuTextBlocks(name->node);
                             name->active = 0;
                             return;
                         }
@@ -1155,7 +1155,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                 status = func_8003B684(&D_8010DE40, name->color);
                                 if ((status >> 4) & 0xF) {
                                     name->mode = 0xFA;
-                                    releaseMemoryBlock(buf);
+                                    releaseHeapBlock(buf);
                                     return;
                                 }
                                 D_800D3DD0 = name->node->save->lines;
@@ -1169,20 +1169,20 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                         status = func_8003B6E8(&D_8010DE40, number, 0x20, 0, buf, name->color);
                                         if ((status >> 4) & 0xF) {
                                             name->mode = 0xFA;
-                                            releaseMemoryBlock(buf);
+                                            releaseHeapBlock(buf);
                                             return;
                                         }
                                         if (func_8007AADC(buf, name->node->save->id, name->node->save->slot)) {
                                             status = func_8003B980(&D_8010DE40, &file, name->color);
                                             if ((status >> 4) & 0xF) {
                                                 name->mode = 0xFA;
-                                                releaseMemoryBlock(buf);
+                                                releaseHeapBlock(buf);
                                                 return;
                                             }
                                             status = func_8003B868(&D_8010DE40, &file, name->color);
                                             if ((status >> 4) & 0xF) {
                                                 name->mode = 0xFA;
-                                                releaseMemoryBlock(buf);
+                                                releaseHeapBlock(buf);
                                                 return;
                                             }
                                             number = status;
@@ -1192,7 +1192,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                             status = func_8003B7A8(&D_8010DE40, number, 0x80, 0, buf, name->color);
                                             if ((status >> 4) & 0xF) {
                                                 name->mode = 0xFA;
-                                                releaseMemoryBlock(buf);
+                                                releaseHeapBlock(buf);
                                                 return;
                                             }
                                             updatePlayerRank();
@@ -1202,7 +1202,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                     }
                                 }
                                 name->mode = 0xF2;
-                                releaseMemoryBlock(buf);
+                                releaseHeapBlock(buf);
                                 return;
                             }
                             break;
@@ -1327,14 +1327,14 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                             status = func_8003B6E8(&D_8010DE40, number, 0x20, 0, buf, name->color);
                                             if ((status >> 4) & 0xF) {
                                                 name->mode = 0xFA;
-                                                releaseMemoryBlock(buf);
+                                                releaseHeapBlock(buf);
                                                 return;
                                             }
                                             if (func_8007AADC(buf, name->node->save->id, name->node->save->slot)) {
                                                 status = func_8003B980(&D_8010DE40, &file, name->color);
                                                 if ((status >> 4) & 0xF) {
                                                     name->mode = 0xFA;
-                                                    releaseMemoryBlock(buf);
+                                                    releaseHeapBlock(buf);
                                                     return;
                                                 }
                                                 name->node->kind = (name->node->kind & 0xF0) | 0xD;
@@ -1344,12 +1344,12 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                                 done = 1;
                                             } else if (((status >> 4) & 0xF) == 5) {
                                                 name->mode = 0xFA;
-                                                releaseMemoryBlock(buf);
+                                                releaseHeapBlock(buf);
                                                 return;
                                             }
                                             if (done == 1) {
                                                 name->mode = 0xEE;
-                                                releaseMemoryBlock(buf);
+                                                releaseHeapBlock(buf);
                                                 break;
                                             }
                                         }
@@ -1358,7 +1358,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                         name->color = 0xFF;
                                         name->mode = 0xFA;
                                         playPieceMoveSound(&D_801235B0, &wonderPauseMenuSoundBank, 3);
-                                        releaseMemoryBlock(buf);
+                                        releaseHeapBlock(buf);
                                     }
                                     break;
                                 }
@@ -1632,7 +1632,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                     initializeOrRestoreSaveRecord(1);
                                     updateSaveRecordRanks();
                                     D_8011EEF8 = gWonderViewerAssets;
-                                    name->node = func_8007868C(name->node);
+                                    name->node = releaseMenuTextBlocks(name->node);
                                     guest = 1;
                                 }
                                 D_800E1F50 = 0;
@@ -1675,7 +1675,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                 }
                             }
                             if (guest) {
-                                name->node = func_8007AEB0(name->node);
+                                name->node = releaseAllocationBlock(name->node);
                                 name->node = &D_800D2D80;
                                 return;
                             }
@@ -1718,7 +1718,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                     items[8].flags = 0x405;
                                 }
                             }
-                            name->node = func_8007AEB0(name->node);
+                            name->node = releaseAllocationBlock(name->node);
                             name->node = &D_800D2D80;
                             name->mode = 0;
                         }
