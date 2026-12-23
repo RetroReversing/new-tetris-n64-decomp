@@ -40,26 +40,30 @@ typedef struct S_func_80071BF0_arg0 {
     /* 0x89 */ u8 unk_89;
 } S_func_80071BF0_arg0;
 
-void initializeWonderPauseMenu(S_func_80071BF0_arg0 *arg0) {
+/**
+ * Loads the Wonder pause menu sound and image assets, allocates and links its three options, then
+ * initializes the selection and text state.
+ */
+void initializeWonderPauseMenu(S_func_80071BF0_arg0 *menuState) {
     loadSfxBank(&wonderPauseMenuSoundBank);
-    loadWonderImagePaletteMap((u8 *)arg0 + 4, 7);
-    arg0->unk_7C = 3;
-    arg0->unk_80 = (u8 *)allocateAssetBuffer(arg0->unk_7C * 0x34);
-    initializeMenuTextEntry(arg0->unk_80, (u8 *)arg0 + 4, "CONTINUE", 0xC8, 0x82);
-    initializeMenuTextEntry(arg0->unk_80 + 0x34, (u8 *)arg0 + 4, "PROGRESS", 0xC8, 0x96);
-    initializeMenuTextEntry(arg0->unk_80 + 0x68, (u8 *)arg0 + 4, "EXIT", 0xC8, 0xAA);
-    *(void **)(arg0->unk_80 + 0x28) = arg0->unk_80 + 0x34;
-    *(void **)(arg0->unk_80 + 0x5C) = arg0->unk_80 + 0x68;
-    *(void **)(arg0->unk_80 + 0x90) = arg0->unk_80;
-    *(void **)(arg0->unk_80 + 0x24) = arg0->unk_80 + 0x68;
-    *(void **)(arg0->unk_80 + 0x58) = arg0->unk_80;
-    *(void **)(arg0->unk_80 + 0x8C) = arg0->unk_80 + 0x34;
-    *(void **)(arg0->unk_80 + 0x20) = &selectPauseMenuContinue;
-    *(void **)(arg0->unk_80 + 0x54) = &selectPauseMenuProgress;
-    *(void **)(arg0->unk_80 + 0x88) = &selectPauseMenuExit;
-    arg0->unk_84 = arg0->unk_80;
-    initializePauseMenuSelection(arg0->unk_84);
+    loadWonderImagePaletteMap((u8 *)menuState + 4, 7);
+    menuState->unk_7C = 3;
+    menuState->unk_80 = (u8 *)allocateAssetBuffer(menuState->unk_7C * 0x34);
+    initializeMenuTextEntry(menuState->unk_80, (u8 *)menuState + 4, "CONTINUE", 0xC8, 0x82);
+    initializeMenuTextEntry(menuState->unk_80 + 0x34, (u8 *)menuState + 4, "PROGRESS", 0xC8, 0x96);
+    initializeMenuTextEntry(menuState->unk_80 + 0x68, (u8 *)menuState + 4, "EXIT", 0xC8, 0xAA);
+    *(void **)(menuState->unk_80 + 0x28) = menuState->unk_80 + 0x34;
+    *(void **)(menuState->unk_80 + 0x5C) = menuState->unk_80 + 0x68;
+    *(void **)(menuState->unk_80 + 0x90) = menuState->unk_80;
+    *(void **)(menuState->unk_80 + 0x24) = menuState->unk_80 + 0x68;
+    *(void **)(menuState->unk_80 + 0x58) = menuState->unk_80;
+    *(void **)(menuState->unk_80 + 0x8C) = menuState->unk_80 + 0x34;
+    *(void **)(menuState->unk_80 + 0x20) = &selectPauseMenuContinue;
+    *(void **)(menuState->unk_80 + 0x54) = &selectPauseMenuProgress;
+    *(void **)(menuState->unk_80 + 0x88) = &selectPauseMenuExit;
+    menuState->unk_84 = menuState->unk_80;
+    initializePauseMenuSelection(menuState->unk_84);
     func_800535B8(&wonderPauseMenuTextBuffer);
-    arg0->unk_88 = 0;
-    arg0->unk_00 = 0;
+    menuState->unk_88 = 0;
+    menuState->unk_00 = 0;
 }

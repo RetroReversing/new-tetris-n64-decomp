@@ -145,5 +145,38 @@ typedef struct S_func_8006BA24_arg0 {
     /* 0x13 */ s8 unk_13;
 } S_func_8006BA24_arg0;
 
+typedef struct Vector3f {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vector3f;
+
+typedef struct Matrix4x4f {
+    f32 m[4][4];
+} Matrix4x4f;
+
+typedef struct ModelNodeMatrices {
+    Matrix4x4f matrices[4];
+} ModelNodeMatrices;
+
+typedef struct ModelNode {
+    u16 flags;
+    u8 pad_02[0xA];
+    ModelNodeMatrices *matrices;
+    u8 pad_10[0x30];
+} ModelNode;
+
+typedef struct ModelData {
+    u8 pad_00[0x10];
+    s32 nodeCount;
+    u8 pad_14[0x14];
+    ModelNode *nodes;
+} ModelData;
+
+typedef struct ModelObject {
+    u8 pad_00[8];
+    ModelData *model;
+} ModelObject;
+
 extern s32 *D_800E1F40;
 

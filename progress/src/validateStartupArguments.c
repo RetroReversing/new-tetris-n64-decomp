@@ -1,10 +1,10 @@
-extern s32 D_800D32D4;
+extern s32 startupValidationEnabled;
 extern s32 runStartupSelfTests(void);
 
-s32 func_80081D1C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
+s32 validateStartupArguments(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
     s32 var_s0;
 
-    D_800D32D4 = 1;
+    startupValidationEnabled = 1;
     if (arg0 == 0) {
         return -1;
     }

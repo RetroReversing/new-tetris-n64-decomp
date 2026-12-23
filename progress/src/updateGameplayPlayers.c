@@ -22,7 +22,7 @@ s32 func_80051104(s32);
 void func_80051464(u8 *volatile);
 void func_800515F8(s32 *);
 void func_800518F0(s32 *);
-void func_800519B4(s32 *);
+void updatePauseMenuSelection(s32 *);
 void func_80051BA8(s32 *);
 M2C_UNK func_80060770(void *, f32);
 M2C_UNK func_800763EC(u32);
@@ -58,7 +58,7 @@ void updateGameplayPlayers(s32 *gameState) {
             processGameplayControllerInput();
         }
         if (D_800CFEE8 != 0xC) {
-            func_800519B4(gameState);
+            updatePauseMenuSelection(gameState);
         }
         func_800515F8(gameState);
         if (M2C_FIELD(gameState, u8 *, 1) == 1) {

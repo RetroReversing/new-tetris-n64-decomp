@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_80050650(s32, M2C_UNK);                /* extern */
 s32 allocateAssetBuffer(M2C_UNK);                         /* extern */
-extern s32 D_800E1F30;
+extern s32 boardCells;
 
 void func_80041260(void) {
-    D_800E1F30 = allocateAssetBuffer(0x264);
-    func_80050650(D_800E1F30 + 0x258, 1);
+    boardCells = allocateAssetBuffer(0x264);
+    func_80050650(boardCells + 0x258, 1);
 }

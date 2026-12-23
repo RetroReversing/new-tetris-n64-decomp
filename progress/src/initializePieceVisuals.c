@@ -29,7 +29,7 @@ extern Obj *D_8011FB70;
 extern void *D_800D0110[];
 extern Rec54DA0 D_800D0014;
 
-s32 func_8003DDA8(u8, s8, u8);
+s32 findPiecePlacementNearRow(u8, s8, u8);
 u8 func_8003DBC0(s32, s8, s32);
 H4 func_80066AA8(u8);
 H4 func_80066B3C(u8);
@@ -89,7 +89,7 @@ void initializePieceVisuals(u8 pieceType) {
     gridX = piece->unk556 >> 8;
     gridY = piece->unk558 >> 8;
     gridZ = piece->unk550 >> 0xE;
-    if (func_8003DDA8(gridX, gridY, gridZ) || func_8003DBC0(gridX, gridY, gridZ)) {
+    if (findPiecePlacementNearRow(gridX, gridY, gridZ) || func_8003DBC0(gridX, gridY, gridZ)) {
         func_80065620((u8 *) piece + 0xA40);
     }
 }

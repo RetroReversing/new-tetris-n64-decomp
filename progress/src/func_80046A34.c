@@ -20,7 +20,7 @@ void func_800467F8(void *); /* matched callee */
 void func_8009F338(void *); /* matched callee */
 M2C_UNK updateHallOfFamePlayerState(u8 *);                        /* extern */
 M2C_UNK func_80046610(u8 *);                        /* extern */
-M2C_UNK func_80046840(u8 *);                        /* extern */
+M2C_UNK initializePlayerStatusPanel(u8 *);                        /* extern */
 M2C_UNK finishMenuSelection();                            /* extern */
 M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK func_8007E328(s32);                         /* extern */
@@ -52,7 +52,7 @@ void func_80046A34(void) {
             *temp_s0 = 3;
             return;
         case 3:
-            func_80046840(temp_s0);
+            initializePlayerStatusPanel(temp_s0);
             return;
         case 4:
             func_80046610(temp_s0);

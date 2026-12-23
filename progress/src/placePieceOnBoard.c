@@ -6,7 +6,7 @@ extern u32 func_80050714(void *);
 extern void func_80050800(void *, s32);
 extern void func_80050840(void *, s32);
 extern Shape D_800C5CF0[][4];
-extern Board *D_800E1F30;
+extern Board *boardCells;
 extern Cur *D_8011FB70;
 /**
  * Checks whether the selected piece fits at the board position, updates its cell IDs, then writes the
@@ -33,29 +33,29 @@ s32 placePieceOnBoard(u8 boardX, u8 boardY, u8 rotation, u8 cellKind)
     {
       return 0;
     }
-    if ((cellKind == 8) && (D_800E1F30->e[x + y * 10].kind != 7))
+    if ((cellKind == 8) && (boardCells->e[x + y * 10].kind != 7))
     {
       return 0;
     }
   }
   if (cellKind == 8)
   {
-    id = func_80050714(D_800E1F30->ids);
-    func_80050800(D_800E1F30->ids, id);
+    id = func_80050714(boardCells->ids);
+    func_80050800(boardCells->ids, id);
   }
   else if (cellKind == 7)
   {
     x = s0->x[0] + boardX;
     y = s0->y[0] + boardY;
-    c = &D_800E1F30->e[x + y * 10];
-    func_80050840(D_800E1F30->ids, c->c);
+    c = &boardCells->e[x + y * 10];
+    func_80050840(boardCells->ids, c->c);
     id = 0;
   }
   for (i = 0; i < 4; i++)
   {
     x = s0->x[i] + boardX;
     y = s0->y[i] + boardY;
-    c = &D_800E1F30->e[x + y * 10];
+    c = &boardCells->e[x + y * 10];
     c->kind = cellKind;
     if (cellKind == 8)
     {

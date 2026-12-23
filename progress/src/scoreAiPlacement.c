@@ -1,5 +1,5 @@
 s32 func_8003E68C();
-u8 func_8003F300();
+u8 countConnectedBoardCells();
 s32 countMatchingPiecePatterns();
 s32 func_80040784();
 s32 placePieceOnBoard();
@@ -14,7 +14,7 @@ extern AiList *D_800E1F20;
 typedef struct { AiTri c[200]; } AiGrid;
 typedef struct { AiTri c[20][10]; } AiGrid2;
 typedef struct { u8 x, y, z; } AiPos;
-extern AiTri *D_800E1F30;
+extern AiTri *boardCells;
 extern s32 *D_800E1F40;
 /**
  * Evaluates candidate AI piece placements against the board, scores the valid positions and appends
@@ -83,13 +83,13 @@ s32 scoreAiPlacement(AiPiece *arg0, u8 arg1, u8 *arg2, u8 arg3, u8 arg4)
 
         }
 
-        if (!(func_8003F300(sp40, *(temp_s4 + 0), *(temp_s4 + 1), *(temp_s4 + 0), *(temp_s4 + 1)) % 4))
+        if (!(countConnectedBoardCells(sp40, *(temp_s4 + 0), *(temp_s4 + 1), *(temp_s4 + 0), *(temp_s4 + 1)) % 4))
         {
           for (var_s3 = 0; var_s3 < 4; var_s3++)
           {
             for (var_s2 = 0; var_s2 < 4; var_s2++)
             {
-              temp_s6 = (u8 *) &((AiPos *) D_800E1F30)[(var_s2 + ((AiPos *) temp_s4)->x) + (var_s3 + ((AiPos *) temp_s4)->y) * 10];
+              temp_s6 = (u8 *) &((AiPos *) boardCells)[(var_s2 + ((AiPos *) temp_s4)->x) + (var_s3 + ((AiPos *) temp_s4)->y) * 10];
               if ((*(temp_s6 + 0)) == 7)
               {
                 sp40[(var_s2 * 4) + var_s3] = -1;

@@ -13,7 +13,7 @@ void func_80070860(void *, void *, int);
 void func_80071100(s16 *, s16 *);
 void func_80083560(u8 *, void *);
 void *func_8008A5C8(s32, s32, u8);
-void func_8006B050(void *, P2_6A050, u8);
+void initializeMultisquareGlow(void *, P2_6A050, u8);
 void func_8006D450(void *, void *);
 extern V3i_6A050 D_800CFFE4;
 extern V3i_6A050 D_800CFFF0;
@@ -60,7 +60,7 @@ void *createMultisquare(s32 originX, s32 originY, u8 squareType) {
     worldOrigin.x = (originX << 8) - 0x80; worldOrigin.y = (originY << 8) - 0x80;
     worldOrigin.z = 0;
     func_80071100((s16 *) &screenOrigin, (s16 *) &worldOrigin);
-    func_8006B050(square->anim, screenOrigin, gTrailGeometryState->f2 >> 8);
+    initializeMultisquareGlow(square->anim, screenOrigin, gTrailGeometryState->f2 >> 8);
     squareId = square->id;
     for (row = originY; row < originY + 4; row++) {
         for (column = originX; column < originX + 4; column++) {

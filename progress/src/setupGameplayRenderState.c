@@ -16,7 +16,7 @@ extern s32 D_800CFD6C;
 extern void *gDisplayListHead;
 extern void *D_8011F260;
 
-void func_8005FC78(void) {
+void setupGameplayRenderState(void) {
     register u8 *temp_s0;
     register u8 *p;
     u8 *sp2C, *sp28, *sp24, *sp20;

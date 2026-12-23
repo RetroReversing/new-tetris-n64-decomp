@@ -19,7 +19,7 @@ s32 func_800412E0(u8 *);
 s32 placePieceOnBoard(u8, u8, u8, u8);
 void initializePieceVisuals(u8);
 extern Ai *D_800C5E04;
-extern Board *D_800E1F30;
+extern Board *boardCells;
 extern s32 *D_800E1F40;
 extern u8 D_800E1F53;
 extern u8 D_800E1F54;
@@ -123,7 +123,7 @@ void buildAiPlacementPlan(void) {
         placePieceOnBoard(placementStep->x, placementStep->y, placementStep->rot, 8);
         for (candidateIndex = 0; candidateIndex < 20; candidateIndex++) {
             for (fallbackMode = 0; fallbackMode < 10; fallbackMode++) {
-                if (D_800E1F30->e[fallbackMode + candidateIndex * 10].kind == 7) {
+                if (boardCells->e[fallbackMode + candidateIndex * 10].kind == 7) {
                     break;
                 }
             }

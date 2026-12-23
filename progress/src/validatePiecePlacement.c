@@ -1,5 +1,5 @@
 typedef struct { u8 type; u8 color; u8 id; } Cell;
-extern Cell *D_800E1F30;
+extern Cell *boardCells;
 
 /**
  * Checks a 4-by-4 board region for a valid placed piece. It rejects blocked cells or incomplete piece
@@ -26,7 +26,7 @@ s32 validatePiecePlacement(u8 column, u8 row, u8 *mixedColor, u8 *pieceCount, u8
     *mixedColor = 0;
     uniquePieceCount = 0;
     foundColorMask = 0;
-    cell = (Cell *)((u8 *)D_800E1F30 + (column + row * 10) * 3);
+    cell = (Cell *)((u8 *)boardCells + (column + row * 10) * 3);
     for (scanRow = row; scanRow < row + 4; scanRow++) {
         for (scanColumn = column; scanColumn < column + 4; scanColumn++, cell++) {
             if (cell->type == 0xA) {
