@@ -1,10 +1,14 @@
 typedef struct { u8 a, b, c, d; } Bytes;
-void writeAiPlacementRecord(s8 *arg0, u8 arg1, s8 arg2, u8 arg3, Bytes arg4) {
-    register u8 *p;
-    p = (u8 *)((u8 (*)[4])arg0)[*arg0];
-    *(s8 *)(p + 1) = arg1;
-    *(s8 *)(p + 2) = arg2;
-    *(s8 *)(p + 3) = arg3;
-    p++;
-    p[3] = arg4.d;
+/**
+ * Stores a piece type, orientation and placement flags in the AI placement record selected by the
+ * record table. The final byte comes from recordBytes.
+ */
+void writeAiPlacementRecord(s8 *recordTable, u8 pieceType, s8 orientation, u8 placementFlags, Bytes recordBytes) {
+    register u8 *record;
+    record = (u8 *)((u8 (*)[4])recordTable)[*recordTable];
+    *(s8 *)(record + 1) = pieceType;
+    *(s8 *)(record + 2) = orientation;
+    *(s8 *)(record + 3) = placementFlags;
+    record++;
+    record[3] = recordBytes.d;
 }

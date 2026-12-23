@@ -18,14 +18,17 @@ extern f32 m2c_fbits;
 
 M2C_UNK initializePiAccessQueue();                            /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
-extern s32 __osPiAccessQueueEnabled;
-extern M2C_UNK __osPiAccessQueue;
+extern s32 piAccessQueueInitialized;
+extern M2C_UNK piAccessMessageQueue;
 
-void func_800BF550(void) {
-    M2C_UNK sp1C;
+/**
+ * Initializes the PI access queue on first use, then waits for a message from it.
+ */
+void waitForPiAccess(void) {
+    M2C_UNK receivedMessage;
 
-    if (__osPiAccessQueueEnabled == 0) {
+    if (piAccessQueueInitialized == 0) {
         initializePiAccessQueue();
     }
-    osRecvMesg(&__osPiAccessQueue, &sp1C, 1);
+    osRecvMesg(&piAccessMessageQueue, &receivedMessage, 1);
 }

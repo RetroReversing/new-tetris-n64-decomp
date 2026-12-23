@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798003990.503119,
- "revision": 14429,
+ "saved_at": 1798004005.087362,
+ "revision": 14432,
  "title": "NEW TETRIS",
  "platform": "n64",
  "game": {
@@ -4110,21 +4110,6 @@
     "-Xcpluscomm",
     "-Wab,-r4300_mul"
    ]
-  },
-  "215788:2147936364": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O1",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "freePlayerBoardState",
-   "vram": 2147936364
   }
  },
  "instructions": "",
@@ -4873,7 +4858,7 @@
   "writeAiPlacementRecord": {
    "vram": 2147743520,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "initializeAiPlacementRecord": {
    "vram": 2147743584,
@@ -11745,7 +11730,7 @@
   "waitForControllerCommand": {
    "vram": 2148251488,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_800BB7A4": {
    "vram": 2148251556,
@@ -11789,16 +11774,15 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_800BF550": {
+  "waitForPiAccess": {
    "vram": 2148267344,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_800BF594": {
    "vram": 2148267412,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800BF594.c"
+   "readable": false
   },
   "func_800BF5C0": {
    "vram": 2148267456,
@@ -21613,7 +21597,7 @@
    "status": "open"
   },
   {
-   "name": "func_800BF550",
+   "name": "waitForPiAccess",
    "vram": 2148267344,
    "size": 68,
    "status": "open"
@@ -28971,6 +28955,12 @@
    "kind": "func"
   },
   {
+   "name": "waitForPiAccess",
+   "address": 2148267344,
+   "size": 68,
+   "kind": "func"
+  },
+  {
    "name": "osPiRawStartDma",
    "address": 2148267488,
    "size": 224,
@@ -29535,7 +29525,7 @@
    "kind": "data"
   },
   {
-   "name": "__osPiAccessQueueEnabled",
+   "name": "piAccessQueueInitialized",
    "address": 2148381536,
    "size": 16,
    "kind": "data"
@@ -30195,7 +30185,7 @@
    "kind": "bss"
   },
   {
-   "name": "__osPiAccessQueue",
+   "name": "piAccessMessageQueue",
    "address": 2148726216,
    "size": 24,
    "kind": "bss"

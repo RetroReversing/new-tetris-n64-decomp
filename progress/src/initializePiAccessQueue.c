@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern s32 __osPiAccessQueueEnabled;
+extern s32 piAccessQueueInitialized;
 extern M2C_UNK piAccessMessageBuffer;
-extern M2C_UNK __osPiAccessQueue;
+extern M2C_UNK piAccessMessageQueue;
 
 /**
  * Enables the PI access queue, initializes its message queue and posts an initial message so the queue
  * is ready for use.
  */
 void initializePiAccessQueue(void) {
-    __osPiAccessQueueEnabled = 1;
-    osCreateMesgQueue(&__osPiAccessQueue, &piAccessMessageBuffer, 1);
-    osSendMesg(&__osPiAccessQueue, 0, 0);
+    piAccessQueueInitialized = 1;
+    osCreateMesgQueue(&piAccessMessageQueue, &piAccessMessageBuffer, 1);
+    osSendMesg(&piAccessMessageQueue, 0, 0);
 }

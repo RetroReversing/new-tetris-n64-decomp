@@ -21,11 +21,14 @@ M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
 extern s32 controllerCommandQueueInitialized;
 extern M2C_UNK controllerCommandMessageQueue;
 
+/**
+ * Initializes the controller command queue on first use, then waits for a message from it.
+ */
 void waitForControllerCommand(void) {
-    M2C_UNK sp1C;
+    M2C_UNK receivedMessage;
 
     if (controllerCommandQueueInitialized == 0) {
         initializeControllerCommandQueue();
     }
-    osRecvMesg(&controllerCommandMessageQueue, &sp1C, 1);
+    osRecvMesg(&controllerCommandMessageQueue, &receivedMessage, 1);
 }
