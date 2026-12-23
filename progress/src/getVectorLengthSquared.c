@@ -16,10 +16,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK releaseControllerPakRequestLists();                            /* extern */
+/**
+ * Returns the squared length of a three component vector by summing each component multiplied by
+ * itself.
+ */
+f32 getVectorLengthSquared(void *vector) {
+    f32 y;
+    f32 z;
+    f32 x;
 
-void func_800A4698(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 6) = 1;
-    M2C_FIELD(arg0, s8 *, 5) = 0;
-    releaseControllerPakRequestLists();
+    x = M2C_FIELD(vector, f32 *, 0);
+    y = M2C_FIELD(vector, f32 *, 4);
+    z = M2C_FIELD(vector, f32 *, 8);
+    return (x * x) + (y * y) + (z * z);
 }

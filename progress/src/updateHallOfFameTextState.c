@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 extern s32 getGameUpdateDelta(void);
 extern void func_800A3B00(void *, f32, f32, f32);
 extern void buildObjectRotationMatrix(s32, f32, f32, f32);
-extern void func_800A4698(void *);
+extern void clearControllerPakRequestState(void *);
 extern void func_800A46C0(char *, int);
 extern s32 updateModelAnimation(s32, s32);
 extern u8 *gDisplayListHead;
@@ -41,7 +41,7 @@ void updateHallOfFameTextState(void *textObject) {
     }
     if (M2C_FIELD(textObject, s32 *, 0x2C) != 0) {
         if (M2C_FIELD(textObject, u8 *, 0x20) & 2) {
-            func_800A4698(M2C_FIELD(textObject, s8 **, 0));
+            clearControllerPakRequestState(M2C_FIELD(textObject, s8 **, 0));
             func_800A46C0(M2C_FIELD(textObject, s8 **, 0), 0);
             M2C_FIELD(textObject, u8 *, 0x20) = (u8) (M2C_FIELD(textObject, u8 *, 0x20) & ~2);
         }

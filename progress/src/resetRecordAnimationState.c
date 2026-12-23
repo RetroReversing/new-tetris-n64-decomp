@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 getRecordFlags(void *);
-M2C_UNK func_8005283C(void *, s32);
+M2C_UNK splitRecordAnimationFlags(void *, s32);
 
 typedef struct {
     char pad0[0xC];
@@ -27,7 +27,7 @@ typedef struct {
 
 void resetRecordAnimationState(void *record) {
     if (((RecordAnimationState *)record)->animationPending != 0) {
-        do { func_8005283C(record, getRecordFlags(record) + (((RecordAnimationState *)record)->animationPending * ((RecordAnimationState *)record)->frameCount)); } while (0);
+        do { splitRecordAnimationFlags(record, getRecordFlags(record) + (((RecordAnimationState *)record)->animationPending * ((RecordAnimationState *)record)->frameCount)); } while (0);
         ((RecordAnimationState *)record)->frameCount = 1;
         ((RecordAnimationState *)record)->animationPending = 0;
     }

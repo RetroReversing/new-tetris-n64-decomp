@@ -16,8 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void copyPieceCell(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, u8 *, 0) = (u8) M2C_FIELD(arg1, u8 *, 0);
-    M2C_FIELD(arg0, s8 *, 1) = (s8) M2C_FIELD(arg1, s8 *, 1);
-    M2C_FIELD(arg0, u8 *, 2) = (u8) M2C_FIELD(arg1, u8 *, 2);
+/**
+ * Copies the three byte-sized piece attributes from one cell record to another.
+ */
+void copyPieceCell(void *destinationCell, void *sourceCell) {
+    M2C_FIELD(destinationCell, u8 *, 0) = (u8) M2C_FIELD(sourceCell, u8 *, 0);
+    M2C_FIELD(destinationCell, s8 *, 1) = (s8) M2C_FIELD(sourceCell, s8 *, 1);
+    M2C_FIELD(destinationCell, u8 *, 2) = (u8) M2C_FIELD(sourceCell, u8 *, 2);
 }
