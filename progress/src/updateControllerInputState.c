@@ -5,9 +5,9 @@ u8 func_8003B684(s32 *, s32);
 s32 func_8003BA0C(s32 *, s32);
 s32 func_8003BBB0(s32 *, s32, s32);
 s32 func_8003BC3C(s32 *, s32);
-s32 func_80060D58(s32);
+s32 setWonderVideoBuffer(s32);
 s32 func_80061124();
-s32 func_80061134(s32, s32);
+s32 clearWonderImageBuffers(s32, s32);
 s32 func_80084E20(s32, s32 *, s32);
 s32 func_80087784(s32 *);
 s32 updateControllerInput(void *);
@@ -26,7 +26,7 @@ extern s32 D_80110584;
 extern s32 D_80110588;
 extern s32 D_8011EF54;
 extern u8 *D_8011F210;
-extern s32 D_80120A70;
+extern s32 gWonderBackdropState;
 /**
  * Updates controller input state and handles button events, including transitions into and out of
  * controller configuration actions.
@@ -57,13 +57,13 @@ void updateControllerInputState(void)
     if (!(D_801101A0 & 1))
     {
       func_80061124();
-      func_80060D58(1);
-      func_80084E20(8, &D_80120A70, 1);
-      func_80087784(&D_80120A70);
+      setWonderVideoBuffer(1);
+      func_80084E20(8, &gWonderBackdropState, 1);
+      func_80087784(&gWonderBackdropState);
       D_800CFEE8 = 0;
       D_800CFE54 = 0;
-      func_80061134(0x190, 0x12C);
-      func_80060D58(0);
+      clearWonderImageBuffers(0x190, 0x12C);
+      setWonderVideoBuffer(0);
       return;
     }
     if (D_800CFE5C & (1 << ((Rec_D_8011F210 *) D_8011F210)->m0))

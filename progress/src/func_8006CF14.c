@@ -1,4 +1,4 @@
-void func_80061740(void);
+void updateWonderSceneSequence(void);
 void func_8006CD98(void);
 void func_8006CE30(void);
 void func_8006CEDC(void);
@@ -24,7 +24,7 @@ void func_8006CF14(void)
   switch (D_800CFEE8)
   {
     case 0:
-      func_80061740();
+      updateWonderSceneSequence();
       return;
 
     case 14:

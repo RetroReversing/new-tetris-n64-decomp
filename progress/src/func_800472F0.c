@@ -1,5 +1,5 @@
-void func_8004A34C(void);
-s32 func_800746C0(s32 *, void *, s32);
+void waitForAssetTransfers(void);
+s32 loadWonderImage(s32 *, void *, s32);
 s32 func_80074888(s32, s32);
 void *func_8007E03C(s32);
 void func_80083560(u8 *, void *);
@@ -16,7 +16,7 @@ void func_800472F0(s8 arg0, u8 arg1, u8 arg2)
 {
   register u8 *temp_s0;
   register s32 temp_s1;
-  func_8004A34C();
+  waitForAssetTransfers();
   D_800CFB5C = func_8007E03C(0x1D8);
   temp_s0 = D_800CFB5C;
   if (temp_s0 == NULL)
@@ -31,10 +31,10 @@ void func_800472F0(s8 arg0, u8 arg1, u8 arg2)
   func_8008F280(&D_801290D0, -1, 0x190, 0x12C, D_801291DC);
   temp_s1 = func_80074888(D_273A00, 3);
   D_800E1F80 = func_8007E03C(temp_s1);
-  func_800746C0(D_273A00, D_800E1F80, 3);
+  loadWonderImage(D_273A00, D_800E1F80, 3);
   temp_s1 = func_80074888(D_273A00, 4);
   D_800E1F84 = func_8007E03C(temp_s1);
-  func_800746C0(D_273A00, D_800E1F84, 4);
+  loadWonderImage(D_273A00, D_800E1F84, 4);
   configureMenuTextEntries(&D_801290D0);
   *temp_s0 = 1;
   temp_s0[2] = arg1;

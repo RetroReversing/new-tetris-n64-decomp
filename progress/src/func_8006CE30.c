@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 getGameUpdateDelta(void); /* matched callee */
-M2C_UNK func_8004A34C();                            /* extern */
+M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK updateGameplayPlayers(M2C_UNK *);                   /* extern */
 M2C_UNK func_80051F30(M2C_UNK *);                   /* extern */
 M2C_UNK func_80052570();                            /* extern */
@@ -36,7 +36,7 @@ void func_8006CE30(void) {
         D_800D0550 = 0xFA0;
     }
     if (D_800D0550 >= 0xFA0) {
-        func_8004A34C();
+        waitForAssetTransfers();
         func_80052570();
         D_800CFEE8 = 0x11;
         D_800D0550 = 0;

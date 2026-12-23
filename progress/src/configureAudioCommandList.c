@@ -18,15 +18,16 @@ extern f32 m2c_fbits;
 extern M2C_UNK emitTextureLoadCommands;
 extern M2C_UNK func_8008DD18;
 
-void func_8008E368(void *arg0, s32 arg1, s32 *arg2) {
+/** Sets up audio command list state for the selected load mode and source data. */
+void configureAudioCommandList(void *audioState, s32 mode, s32 *commandData) {
   void *spC;
   void *sp8;
-  spC = arg0;
-  sp8 = arg0;
-  switch (arg1)
+  spC = audioState;
+  sp8 = audioState;
+  switch (mode)
   {
     case 5:
-      M2C_FIELD(spC, s32 **, 0x28) = arg2;
+      M2C_FIELD(spC, s32 **, 0x28) = commandData;
       M2C_FIELD(spC, s32 *, 0x44) = (s32) *M2C_FIELD(spC, s32 **, 0x28);
       M2C_FIELD(spC, s32 *, 0x38) = 0;
       switch (M2C_FIELD(M2C_FIELD(spC, s32 **, 0x28), u8 *, 8))

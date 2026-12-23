@@ -1,7 +1,7 @@
 #define F(expr, type, off) (*(type *)((s8 *)(expr) + (off)))
 #define P(a) F(a, s8 *, 0x124)
 
-extern void func_8004A34C(void);
+extern void waitForAssetTransfers(void);
 extern void func_80077408(void *, s32);
 extern void *func_8007E03C(s32);
 extern void func_8008F280(void *, s32, s32, s32, s32);
@@ -47,7 +47,7 @@ loop_3:
                 }
             }
         }
-        func_8004A34C();
+        waitForAssetTransfers();
         freeModelResources(&D_801290D0);
         func_8009098C(&D_801290D0);
         func_8008F360(&D_801290D0, D_800D3CF8, D_800D3CFC);

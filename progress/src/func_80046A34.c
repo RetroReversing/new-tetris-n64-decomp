@@ -22,7 +22,7 @@ M2C_UNK func_80046400(u8 *);                        /* extern */
 M2C_UNK func_80046610(u8 *);                        /* extern */
 M2C_UNK func_80046840(u8 *);                        /* extern */
 M2C_UNK finishMenuSelection();                            /* extern */
-M2C_UNK func_8004A34C();                            /* extern */
+M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK func_8007E328(s32);                         /* extern */
 extern u8 *D_800CFB5C;
 extern M2C_UNK D_801290D0;
@@ -44,7 +44,7 @@ void func_80046A34(void) {
                 func_8007E328(D_801291DC);
                 func_8009F338(&D_801290D0);
                 *temp_s0 = 2;
-                func_8004A34C();
+                waitForAssetTransfers();
                 return;
             }
             break;

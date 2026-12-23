@@ -2,7 +2,7 @@ typedef s32 M2C_UNK;
 extern void func_80045BDC(s8);
 extern s32 func_8004624C(s8);
 extern M2C_UNK func_80046798(void *);
-extern void func_8004A34C(void);
+extern void waitForAssetTransfers(void);
 extern void func_80051618(u8 *);
 extern M2C_UNK func_800572F8(void *);
 extern M2C_UNK func_800773D0(void *);
@@ -54,7 +54,7 @@ void finishMenuSelection(void) {
     menuMode = *(u8 *)((s8 *)menuState + 0);
     func_8007E328(D_800CFB5C);
     D_800CFB5C = NULL;
-    func_8004A34C();
+    waitForAssetTransfers();
     D_800D3CF0 = 0;
     if (menuMode == 6) {
         if ((s32)selectedMenuIndex < D_800CF838) {

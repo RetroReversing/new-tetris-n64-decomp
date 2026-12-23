@@ -23,7 +23,7 @@ void * func_8007E03C(s32);
 void func_8008F280(void *, s32, s32, s32, s32);
 void func_800A3550(void);
 f32 func_800A36F0(f32, f32);
-M2C_UNK func_800746C0(M2C_UNK *, void *, M2C_UNK);
+M2C_UNK loadWonderImage(M2C_UNK *, void *, M2C_UNK);
 M2C_UNK func_80077408(M2C_UNK *, M2C_UNK);
 M2C_UNK loadSfxBank(M2C_UNK *);
 M2C_UNK func_8008F360(M2C_UNK *, M2C_UNK *, M2C_UNK *);
@@ -100,7 +100,7 @@ void initializeVersusMenu(u8 preservePlayerSettings) {
     }
     D_800D3CF4 = 0;
     D_8012901C = func_8007E03C(func_80074888((s32)&D_273A00, 0x99));
-    func_800746C0(&D_273A00, D_8012901C, 0x99);
+    loadWonderImage(&D_273A00, D_8012901C, 0x99);
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
         *(s32 *)((u8 *)&D_800D40BC + playerIndex * 0x38) = 0xA0;
         *(s32 *)((u8 *)&D_800D40B0 + playerIndex * 0x38) = 0xFF;

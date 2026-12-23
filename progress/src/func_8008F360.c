@@ -1,0 +1,172 @@
+#define F(expr, type, off) (*(type *)((s8 *)(expr) + (off)))
+#define P(a) F(a, s8 *, 0x124)
+
+extern void func_8003B5D0(void *);
+extern s32 func_8003B654();
+extern s32 func_8003B684();
+extern void waitForAssetTransfers(void);
+extern void loadWonderImage();
+extern s32 func_80074888();
+extern s32 func_8007E03C();
+extern s8 D_273A00[];
+extern s8 D_800D2DC8[];
+extern s32 D_800D3D00[];
+extern s32 D_800D3D10[];
+extern s32 D_800D3D38;
+extern u8 *D_800D3D48[];
+extern u8 D_800D3D88;
+extern s8 D_800D42B4[];
+extern s8 D_800D4E1C[];
+extern s8 D_800D517C;
+extern s8 D_800D5180[];
+extern s8 D_800D5850[];
+extern s8 D_800D5D48[];
+extern s8 D_8010DE40[];
+extern void *D_8011FCF0;
+extern s32 D_80129020;
+extern s32 D_80129024;
+extern s32 D_80129028;
+
+void func_8008F360(void *arg0, void *arg1, s32 arg2) {
+    u8 sp37;
+    u8 sp36;
+    s8 *sp30;
+    u8 *sp2C;
+    s8 *sp28;
+    s32 sp24;
+
+    P(arg0) = arg1;
+    sp37 = 0;
+    waitForAssetTransfers();
+    for (sp37 = 0; (F(P(arg0) + (sp37 * 0x38), u16, 0x24) & 0x8000) != 0x8000; sp37++) {
+        if ((F(P(arg0) + (sp37 * 0x38), u16, 0x24) & 8) != 8) {
+            F(P(arg0) + (sp37 * 0x38), s32, 0x1C) = 0xA0;
+        }
+        if (F(P(arg0) + (sp37 * 0x38), u16, 0x24) & 0x1000) {
+            sp30 = F(P(arg0) + (sp37 * 0x38), s8 *, 0x30);
+            if (F(sp30, s32 *, 0x3AC)[0] != 0) {
+                F(sp30, s32, 4) = func_8007E03C(func_80074888(D_273A00, F(sp30, s32 *, 0x3AC)[0]));
+                loadWonderImage(D_273A00, F(sp30, s32, 4), F(sp30, s32 *, 0x3AC)[0]);
+                F(sp30, s32, 0x28) = func_8007E03C(func_80074888(D_273A00, F(sp30, s32 *, 0x3AC)[2]));
+                loadWonderImage(D_273A00, F(sp30, s32, 0x28), F(sp30, s32 *, 0x3AC)[2]);
+            }
+            for (sp36 = 0; sp36 < F(sp30, u8, 0); sp36++) {
+                F(sp30 + (sp36 * 0x24), s32, 0x28) = F(sp30, s32, 0x28);
+            }
+        }
+        if (F(P(arg0) + (sp37 * 0x38), u16, 0x24) & 0x400) {
+            sp2C = F(P(arg0) + (sp37 * 0x38), u8 *, 0x30);
+            for (sp36 = 0; sp36 < *sp2C; sp36++) {
+                if (F(F(sp2C, s32 *, 8) + (sp36 * 2), s32, 0) != 0) {
+                    F(F(sp2C, u8 *, 4) + (sp36 * 0x24), s32, 0) = func_8007E03C(func_80074888(D_273A00, F(F(sp2C, s32 *, 8) + (sp36 * 2), s32, 0)));
+                    loadWonderImage(D_273A00, F(F(sp2C, u8 *, 4) + (sp36 * 0x24), s32, 0), F(F(sp2C, s32 *, 8) + (sp36 * 2), s32, 0));
+                    if (F(F(sp2C, s32 *, 8) + (sp36 * 2), s32, 4) != 0) {
+                        F(F(sp2C, u8 *, 4) + (sp36 * 0x24), s32, 4) = func_8007E03C(func_80074888(D_273A00, F(F(sp2C, s32 *, 8) + (sp36 * 2), s32, 4)));
+                        loadWonderImage(D_273A00, F(F(sp2C, u8 *, 4) + (sp36 * 0x24), s32, 4), F(F(sp2C, s32 *, 8) + (sp36 * 2), s32, 4));
+                    }
+                }
+            }
+        }
+        if (F(P(arg0) + (sp37 * 0x38), u16, 0x24) & 0x200) {
+            sp28 = F(P(arg0) + (sp37 * 0x38), s8 *, 0x30);
+            F(sp28, s32, 0x14) = func_8007E03C(func_80074888(D_273A00, F(sp28, s32, 0)));
+            loadWonderImage(D_273A00, F(sp28, s32, 0x14), F(sp28, s32, 0));
+        }
+        if (F(P(arg0) + (sp37 * 0x38), u16, 0x24) & 2) {
+            if (F((s32 *)arg2 + (sp37 * 2), s32, 0) != 0) {
+                F(P(arg0) + (sp37 * 0x38), s32, 0) = func_8007E03C(func_80074888(D_273A00, F((s32 *)arg2 + (sp37 * 2), s32, 0)));
+                loadWonderImage(D_273A00, F(P(arg0) + (sp37 * 0x38), s32, 0), F((s32 *)arg2 + (sp37 * 2), s32, 0));
+                if (F((s32 *)arg2 + (sp37 * 2), s32, 4) != 0) {
+                    F(P(arg0) + (sp37 * 0x38), s32, 4) = func_8007E03C(func_80074888(D_273A00, F((s32 *)arg2 + (sp37 * 2), s32, 4)));
+                    loadWonderImage(D_273A00, F(P(arg0) + (sp37 * 0x38), s32, 4), F((s32 *)arg2 + (sp37 * 2), s32, 4));
+                }
+            }
+        }
+    }
+    if (arg1 == D_800D5D48) {
+        D_800D3D00[0] = 3;
+        F(D_800D3D00, s32, 4) = 4;
+        F(D_800D3D00, s32, 8) = 5;
+        F(D_800D3D00, s32, 0xC) = 6;
+        D_800D3D10[0] = 3;
+        F(D_800D3D10, s32, 4) = 4;
+        F(D_800D3D10, s32, 8) = 5;
+        F(D_800D3D10, s32, 0xC) = 6;
+    }
+    if (arg1 == D_800D5850) {
+        D_800D3D00[0] = 3;
+        F(D_800D3D00, s32, 4) = 0;
+        F(D_800D3D00, s32, 8) = 0;
+        F(D_800D3D00, s32, 0xC) = 0;
+        D_800D3D10[0] = 3;
+        F(D_800D3D10, s32, 4) = 0;
+        F(D_800D3D10, s32, 8) = 0;
+        F(D_800D3D10, s32, 0xC) = 0;
+    }
+    if (arg1 == D_800D5180) {
+        D_800D3D00[0] = 5;
+        D_800D3D10[0] = 5;
+        D_800D517C = 0;
+        F(D_800D5180, s32, 0x1C8) = 5;
+    }
+    if (arg1 == D_800D42B4) {
+        func_8003B5D0(D_8010DE40);
+        sp24 = func_8003B654(D_8010DE40, 0);
+        if (sp24 & 1) {
+            sp24 = func_8003B684(D_8010DE40, 0);
+        } else {
+            for (sp37 = 0; (F(P(arg0) + (sp37 * 0x38), u16, 0x24) & 0x8000) != 0x8000; sp37++) {
+                if (F(P(arg0) + (sp37 * 0x38), u16, 0x5C) & 0x8000) {
+                    F(P(arg0) + (sp37 * 0x38), s32, 0x40) = 5;
+                    D_800D3D10[0] = D_800D3D00[0];
+                    break;
+                }
+            }
+            F(D_800D42B4, s16, 0xCC) = 8;
+            F(D_800D42B4, s16, 0x104) = 8;
+        }
+        for (sp37 = 0; (F(P(arg0) + (sp37 * 0x38), u16, 0x24) & 0x8000) != 0x8000; sp37++) {
+            if (F(P(arg0) + (sp37 * 0x38), u16, 0x5C) & 0x8000) {
+                if (F(P(arg0) + (sp37 * 0x38), s32, 0x40) == 8) {
+                    F(P(arg0) + (sp37 * 0x38), s32, 0x40) = 5;
+                }
+                D_800D3D10[0] = D_800D3D00[0];
+                break;
+            }
+        }
+        F(D_800D42B4, s16, 0x1E4) = 8;
+    }
+    if ((D_800D3D88 == 0) && (arg1 == D_800D4E1C)) {
+        for (sp37 = 0; (F(P(arg0) + (sp37 * 0x38), u16, 0x24) & 0x8000) != 0x8000; sp37++) {
+            if (F(P(arg0) + (sp37 * 0x38), u16, 0x5C) & 0x8000) {
+                F(P(arg0) + (sp37 * 0x38), s32, 0x40) = 3;
+                D_800D3D10[0] = D_800D3D00[0];
+                break;
+            }
+        }
+        if (F(D_8011FCF0, s32, 0x18EC) == 0) {
+            sp36 = 0xF;
+        } else {
+            sp36 = F(D_8011FCF0, s32, 0x18EC) - 1;
+        }
+        for (sp37 = 0; D_800D3D48[sp36][sp37] != 0x2E; sp37++) {
+            D_800D2DC8[sp37] = D_800D3D48[sp36][sp37];
+        }
+        D_800D2DC8[sp37] = 0;
+    }
+    if ((P(arg0) == D_800D5850) || (P(arg0) == D_800D5D48) || (P(arg0) == D_800D42B4) || (P(arg0) == D_800D5180)) {
+        if (D_80129024 == 0) {
+            D_80129024 = func_8007E03C(func_80074888(D_273A00, 0x9D));
+            loadWonderImage(D_273A00, D_80129024, 0x9D);
+        }
+        if (D_80129020 == 0) {
+            D_80129020 = func_8007E03C(func_80074888(D_273A00, 0x9E));
+            loadWonderImage(D_273A00, D_80129020, 0x9E);
+        }
+        if (D_80129028 == 0) {
+            D_80129028 = func_8007E03C(func_80074888(D_273A00, 0x9C));
+            loadWonderImage(D_273A00, D_80129028, 0x9C);
+        }
+    }
+    D_800D3D38 = 1;
+}

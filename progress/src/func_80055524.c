@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8004A34C();
+s32 waitForAssetTransfers();
 s32 func_80052570();
-s32 func_800746C0();
+s32 loadWonderImage();
 s32 func_80074888();
 s32 func_80077408();
 void *func_8007E03C();
@@ -44,7 +44,7 @@ extern char D_801290D0[];
 extern s32 D_801291E4;
 
 void func_80055524(void) {
-    func_8004A34C();
+    waitForAssetTransfers();
     func_80084F80();
     func_80052570();
     loadSfxBank(D_800D3988);
@@ -65,9 +65,9 @@ void func_80055524(void) {
     D_800D3CFC = 0;
     D_801291E4 = 0;
     D_8011F240 = func_8007E03C(func_80074888(D_273A00, 0x55));
-    func_800746C0(D_273A00, D_8011F240, 0x55);
+    loadWonderImage(D_273A00, D_8011F240, 0x55);
     D_8011F258 = func_8007E03C(func_80074888(D_273A00, 0x9C));
-    func_800746C0(D_273A00, D_8011F258, 0x9C);
+    loadWonderImage(D_273A00, D_8011F258, 0x9C);
     func_80077408(D_80128EB0, 7);
     func_80077408(D_80128F28, 8);
     func_80077408(D_80128FA0, 9);

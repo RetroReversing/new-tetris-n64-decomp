@@ -2,10 +2,10 @@ void beginDisplayListBatch(void **);
 void finishDisplayListBatch(void **);
 void func_8007E9F8(f32);
 void func_8007ECC8(f32);
-s32 func_8004A34C();
+s32 waitForAssetTransfers();
 s32 func_80057460(void **, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_800722E0();
-s32 func_800746C0(s32 *, s32, s32);
+s32 loadWonderImage(s32 *, s32, s32);
 s32 func_80074888(s32 *, s32);
 s32 func_8007E03C(s32);
 s32 func_8007E328(s32);
@@ -39,13 +39,13 @@ void updateLogoSequence(void)
   switch (D_800D32C8)
   {
     case 0:
-      func_8004A34C();
+      waitForAssetTransfers();
       D_80120210 = func_8007E03C(func_80074888(&D_273A00, *((&D_800D32C0) + D_800D32CC)));
-      func_800746C0(&D_273A00, D_80120210, *((&D_800D32C0) + D_800D32CC));
+      loadWonderImage(&D_273A00, D_80120210, *((&D_800D32C0) + D_800D32CC));
       if (*((&D_800D32C4) + D_800D32CC) != 0)
       {
         D_80120214 = func_8007E03C(func_80074888(&D_273A00, *((&D_800D32C4) + D_800D32CC)));
-        func_800746C0(&D_273A00, D_80120214, *((&D_800D32C4) + D_800D32CC));
+        loadWonderImage(&D_273A00, D_80120214, *((&D_800D32C4) + D_800D32CC));
       }
       func_8007ECC8(10.0f);
       D_800D32C8 = 1;
@@ -71,7 +71,7 @@ void updateLogoSequence(void)
     case 3:
       if (updateLogoFade() == 1)
       {
-        func_8004A34C();
+        waitForAssetTransfers();
         func_8007E328(D_80120214);
         func_8007E328(D_80120210);
         D_800D32CC = D_800D32CC + 1;

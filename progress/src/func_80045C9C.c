@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK func_80044218(void *);                      /* extern */
 s8 getHallOfFamePage(u8);                               /* extern */
 M2C_UNK func_800472F0(s8, M2C_UNK, M2C_UNK);        /* extern */
-M2C_UNK func_8004A34C();                            /* extern */
+M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK func_80051618(M2C_UNK *);                   /* extern */
 M2C_UNK func_800773D0(void *);                      /* extern */
 M2C_UNK func_8007E328(void *);                      /* extern */
@@ -49,7 +49,7 @@ void func_80045C9C(void) {
     temp_s2 = M2C_FIELD(temp_s0, u8 *, 1);
     func_8007E328(gHallOfFameMenuState);
     gHallOfFameMenuState = NULL;
-    func_8004A34C();
+    waitForAssetTransfers();
     D_800D3CF0 = 0;
     if (temp_s1 == 0xE) {
         D_800CFEE8 = 8;

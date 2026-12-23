@@ -6,7 +6,7 @@ extern u32 func_8007E4F4(void);
 extern s32 func_80074888(s32, s32);
 extern void *func_8007E03C(s32);
 extern void func_8007E328(void *);
-extern void func_800746C0(s32 *, void *, s32);
+extern void loadWonderImage(s32 *, void *, s32);
 extern void *func_80089030(s32 *, void *, s32, s32);
 extern void func_80083560(char *, char *);
 extern void func_80088BA4(s32 *);
@@ -83,7 +83,7 @@ void loadSfxBank(s32 *bankHeader) {
 
             sampleData = func_8007E03C(func_80074888((s32)&D_5B9AB0, firstSampleId));
             audioDebugPrint(D_800DF4F8, D_800DF534, func_80074888((s32)&D_5B9AB0, firstSampleId), func_80074888((s32)&D_5B9AB0, firstSampleId), sampleData, func_8007E4A4());
-            func_800746C0(&D_5B9AB0, (void *)sampleData, firstSampleId);
+            loadWonderImage(&D_5B9AB0, (void *)sampleData, firstSampleId);
             firstSampleId += 1;
             D_80126788 = (s32)func_80089030(&D_801235B0, (void *)sampleData, D_80126788, 3);
             audioDebugPrint(D_800DF53C, D_800DF56C, sampleData, func_8007E4A4());

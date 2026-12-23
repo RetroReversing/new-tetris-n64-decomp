@@ -1,7 +1,7 @@
 #define F(expr, type, off) (*(type *)((s8 *)(expr) + (off)))
 #define P(a) F(a, s8 *, 0x124)
 
-extern void func_8004A34C(void);
+extern void waitForAssetTransfers(void);
 extern void func_8007E328(void *);
 extern s8 D_800D42B4[];
 extern s8 D_800D5180[];
@@ -21,7 +21,7 @@ void freeModelResources(void *scene) {
     u8 *animationData;
     s8 *modelData;
 
-    func_8004A34C();
+    waitForAssetTransfers();
     if ((P(scene) == D_800D5850) || (P(scene) == D_800D5D48) || (P(scene) == D_800D42B4) || (P(scene) == D_800D5180)) {
         if (D_80129028 != 0) {
             func_8007E328((void *)D_80129028);

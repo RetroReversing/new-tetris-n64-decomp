@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8004A34C(void);                            /* extern */
+void waitForAssetTransfers(void);                            /* extern */
 M2C_UNK func_80057460(void **, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
 void beginDisplayListBatch(void **);                     /* extern */
 void finishDisplayListBatch(void **);                     /* extern */
@@ -41,7 +41,7 @@ extern M2C_UNK D_800E0364;
 extern u16 D_800E20B0;
 extern u8 *gDisplayListHead;
 extern void *D_8011FCF0;
-extern M2C_UNK D_80120A70;
+extern M2C_UNK gWonderBackdropState;
 extern M2C_UNK D_80128EB0;
 extern M2C_UNK D_80128F28;
 extern M2C_UNK D_80128FA0;
@@ -64,18 +64,18 @@ void updateLoadingScene(void) {
 
     modelTransform = D_801291F4;
     if (D_800D3D88 != 0) {
-        func_8004A34C();
+        waitForAssetTransfers();
         freeModelResources(&D_801290D0);
         func_8009098C(&D_801290D0);
         audioDebugPrint(&D_800E0364, M2C_FIELD(D_8011FCF0, s32 *, 0x18EC));
-        func_80084E20(M2C_FIELD(D_8011FCF0, s32 *, 0x18EC), &D_80120A70, 1);
-        func_8004A34C();
+        func_80084E20(M2C_FIELD(D_8011FCF0, s32 *, 0x18EC), &gWonderBackdropState, 1);
+        waitForAssetTransfers();
         func_8008F360(&D_801290D0, &D_800D4E1C, &D_800D4DD4);
         func_80077408(&D_80128EB0, 7);
         func_80077408(&D_80128F28, 8);
         func_80077408(&D_80128FA0, 9);
-        func_8004A34C();
-        func_80087784(&D_80120A70);
+        waitForAssetTransfers();
+        func_80087784(&gWonderBackdropState);
         D_800D3D88 = 0;
     }
     if (D_801291E4 == 0) {

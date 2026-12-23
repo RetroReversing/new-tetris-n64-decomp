@@ -29,7 +29,7 @@ extern s8 D_800D4CD8;
 extern s8 D_800D4DD0;
 extern s8 D_8011EEF8;
 extern SaveRecord *D_8011FCF0;
-extern s32 D_80120A70;
+extern s32 gWonderBackdropState;
 
 /**
  * Initializes the save record when requested or when its format marker is invalid, and restores from
@@ -61,7 +61,7 @@ void initializeOrRestoreSaveRecord(u8 mode) {
         func_800AC22C(save, 0x08001900, 0x1900);
         func_800AC22C(save, 0x08003200, 0x1900);
         func_80087618(save->unk18E8);
-        func_800875EC(save->unk18E4, &D_80120A70);
+        func_800875EC(save->unk18E4, &gWonderBackdropState);
         D_800D4914 = save->unk18E4 / 2340;
         D_800D4CD8 = save->unk18E8 / 2340;
     } else {
@@ -86,13 +86,13 @@ void initializeOrRestoreSaveRecord(u8 mode) {
                     func_800AC22C(save, 0x08001900, 0x1900);
                     func_800AC22C(save, 0x08003200, 0x1900);
                     func_80087618(save->unk18E8);
-                    func_800875EC(save->unk18E4, &D_80120A70);
+                    func_800875EC(save->unk18E4, &gWonderBackdropState);
                     D_800D4914 = save->unk18E4 / 2340;
                     D_800D4CD8 = save->unk18E8 / 2340;
                 }
             }
         }
-        func_800875EC(save->unk18E4, &D_80120A70);
+        func_800875EC(save->unk18E4, &gWonderBackdropState);
         func_80087618(save->unk18E8);
         D_800D4DD0 = save->unk18F0;
         func_80045E50();

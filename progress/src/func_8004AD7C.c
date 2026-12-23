@@ -11,11 +11,11 @@ void beginDisplayListBatch();
 void finishDisplayListBatch();
 void func_800773D0();
 s32 bzero();
-s32 func_8004A34C();
+s32 waitForAssetTransfers();
 s32 func_8004ABE8();
 s32 func_8004ACB0();
 s32 func_80057460();
-s32 func_800746C0();
+s32 loadWonderImage();
 s32 func_80074888();
 s32 func_80077408();
 s32 func_80077610();
@@ -121,7 +121,7 @@ void func_8004AD7C(void) {
                 func_80077408(&D_80110680, 8);
                 func_80077610(&D_801106F8, 0xA);
                 D_801109C0 = func_8007E03C(func_80074888(D_273A00, 0x9C));
-                func_800746C0(D_273A00, D_801109C0, 0x9C);
+                loadWonderImage(D_273A00, D_801109C0, 0x9C);
                 D_800CFEA8 = 5;
             } else {
             func_80077408(&D_80110590, 9);
@@ -129,7 +129,7 @@ void func_8004AD7C(void) {
             func_80077408(&D_80110680, 8);
             func_80077610(&D_801106F8, 0xA);
             D_801109C0 = func_8007E03C(func_80074888(D_273A00, 0x9C));
-            func_800746C0(D_273A00, D_801109C0, 0x9C);
+            loadWonderImage(D_273A00, D_801109C0, 0x9C);
             D_80110580 = func_8003BA0C(&D_8010DE40, D_80110584) & 0xFF;
             if (((func_8003BA0C(&D_8010DE40, D_80110584) & 0xFF) >= 0x10) || (func_8003BBB0(&D_8010DE40, 0, D_80110584) < 0x100)) {
                 if ((D_80110580 == 0x10) || (func_8003BBB0(&D_8010DE40, 0, D_80110584) < 0x100)) {
@@ -397,7 +397,7 @@ void func_8004AD7C(void) {
             D_800CFE54 = 5;
         }
         finishDisplayListBatch(&gDisplayListHead);
-        func_8004A34C();
+        waitForAssetTransfers();
         func_800773D0(&D_801106F8);
         func_800773D0(&D_80110680);
         func_800773D0(&D_80110608);
@@ -493,7 +493,7 @@ void func_8004AD7C(void) {
                 D_800CFE54 = 5;
             }
             finishDisplayListBatch(&gDisplayListHead);
-            func_8004A34C();
+            waitForAssetTransfers();
             func_800773D0(&D_801106F8);
             func_800773D0(&D_80110680);
             func_800773D0(&D_80110608);
@@ -520,7 +520,7 @@ void func_8004AD7C(void) {
                 D_800CFE54 = 5;
             }
             finishDisplayListBatch(&gDisplayListHead);
-            func_8004A34C();
+            waitForAssetTransfers();
             func_800773D0(&D_801106F8);
             func_800773D0(&D_80110680);
             func_800773D0(&D_80110608);
@@ -573,7 +573,7 @@ void func_8004AD7C(void) {
                 D_800CFE54 = 5;
             }
             finishDisplayListBatch(&gDisplayListHead);
-            func_8004A34C();
+            waitForAssetTransfers();
             func_800773D0(&D_801106F8);
             func_800773D0(&D_80110680);
             func_800773D0(&D_80110608);
@@ -627,7 +627,7 @@ void func_8004AD7C(void) {
                 D_800CFE54 = 5;
             }
             finishDisplayListBatch(&gDisplayListHead);
-            func_8004A34C();
+            waitForAssetTransfers();
             func_800773D0(&D_801106F8);
             func_800773D0(&D_80110680);
             func_800773D0(&D_80110608);
@@ -683,7 +683,7 @@ void func_8004AD7C(void) {
                 D_800CFE54 = 5;
             }
             finishDisplayListBatch(&gDisplayListHead);
-            func_8004A34C();
+            waitForAssetTransfers();
             func_800773D0(&D_801106F8);
             func_800773D0(&D_80110680);
             func_800773D0(&D_80110608);
@@ -737,7 +737,7 @@ void func_8004AD7C(void) {
                 D_800CFE54 = 5;
             }
             finishDisplayListBatch(&gDisplayListHead);
-            func_8004A34C();
+            waitForAssetTransfers();
             func_800773D0(&D_801106F8);
             func_800773D0(&D_80110680);
             func_800773D0(&D_80110608);
@@ -791,7 +791,7 @@ void func_8004AD7C(void) {
                 D_800CFE54 = 5;
             }
             finishDisplayListBatch(&gDisplayListHead);
-            func_8004A34C();
+            waitForAssetTransfers();
             func_800773D0(&D_801106F8);
             func_800773D0(&D_80110680);
             func_800773D0(&D_80110608);
@@ -870,7 +870,7 @@ void func_8004AD7C(void) {
                     D_800CFE54 = 5;
                 }
                 finishDisplayListBatch(&gDisplayListHead);
-                func_8004A34C();
+                waitForAssetTransfers();
                 func_800773D0(&D_801106F8);
                 func_800773D0(&D_80110680);
                 func_800773D0(&D_80110608);

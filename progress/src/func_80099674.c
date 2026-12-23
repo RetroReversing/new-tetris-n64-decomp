@@ -9,7 +9,7 @@ typedef struct { u8 pad0[0x84]; s32 pressed; } MenuPad;
 typedef struct { u8 pad0[0x24]; s32 pressed; MenuPad rest; } MenuPads;
 s32 func_8003B5D0(void *);
 s32 func_8003B66C(void *, s32);
-s32 func_8004A34C(void);
+s32 waitForAssetTransfers(void);
 s32 func_80057460(void *, void *, s32, s32, s32, s32, s32, s32, s32);
 s32 beginDisplayListBatch(void *);
 s32 finishDisplayListBatch(void *);
@@ -118,7 +118,7 @@ void func_80099674(MenuState *arg0) {
         func_8003B5D0(&D_8010DE40);
         D_800D3E40 = 8;
         if (func_8003B66C(&D_8010DE40, 0)) {
-            func_8004A34C();
+            waitForAssetTransfers();
             func_80090A44();
             D_800CFEE8 = 0;
             D_800CFD48 = 1;

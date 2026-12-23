@@ -21,7 +21,7 @@ void osCreatePiManager(s32 pri, void *cmdQ, void *cmdBuf, s32 cmdMsgCnt);
 void osCreateViManager(s32 pri);
 void cacheSelectedVideoMode(void);
 void setVideoModeParameters(ViMode mode);
-void func_80061134(s32 arg0, s32 arg1);
+void clearWonderImageBuffers(s32 arg0, s32 arg1);
 void func_8005EC10(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_80084630(s32 arg0, void *arg1, s32 arg2, s32 arg3);
 
@@ -57,7 +57,7 @@ void main(void *arg0) {
     initializeN64Hardware();
     osCreateMesgQueue(D_80110558, D_80110458, 0x40);
     osSetEventMesg(0xE, D_80110558, 0x309);
-    func_80061134(0x190, 0x12C);
+    clearWonderImageBuffers(0x190, 0x12C);
     osCreateThread(D_80103370, 1, initializeGameThreads, arg0, &D_801076D0 + 1, 0xA);
     osStartThread(D_80103370);
 }
@@ -81,7 +81,7 @@ void initializeGameThreads(void *arg0) {
         setVideoModeParameters(D_800DA7E0);
     }
     osCreateViManager(0xFE);
-    func_80061134(0x190, 0x12C);
+    clearWonderImageBuffers(0x190, 0x12C);
     if (gVideoModeSelection == 1) {
         func_8005EC10(audioManagerThreadStack, &D_8010BE28 + 1, 0xD, 2, 1);
     }

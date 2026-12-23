@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8004A34C();                            /* extern */
+s32 waitForAssetTransfers();                            /* extern */
 s32 func_8007E328(s32);                         /* extern */
 s32 freeModelResources(s32 *);                   /* extern */
 s32 func_8009098C(s32 *);                   /* extern */
@@ -28,7 +28,7 @@ void func_80090A44(void) {
     s32 sp1C;
     s32 temp_t7;
 
-    func_8004A34C();
+    waitForAssetTransfers();
     sp1C = 0;
     loop_0: {
         sp1C += 1;

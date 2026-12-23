@@ -9,7 +9,7 @@ typedef struct {
 extern void *D_800CF59C[];
 extern void *D_800CF7D0[];
 
-void func_8004A34C(void);
+void waitForAssetTransfers(void);
 s32 getHallOfFamePage(s8);
 void func_800476F0(s8, s32);
 void func_80076EC0(void *, s32);
@@ -26,7 +26,7 @@ void initializeHallOfFameScreen(S_func_80043C7C_arg0 *screen) {
     register s32 objectIndex;
     register s8 page;
 
-    func_8004A34C();
+    waitForAssetTransfers();
     page = (s8)getHallOfFamePage(screen->unk_01);
     screen->unk_08 = (void **)D_800CF59C[page];
     page = (s8)getHallOfFamePage(screen->unk_01);

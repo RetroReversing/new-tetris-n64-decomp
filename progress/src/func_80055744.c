@@ -40,7 +40,7 @@ s32 func_8003B7A8(u8 *, s32, s32, s32, void *, u8); /* matched callee */
 s32 func_8003B8F4(u8 *, void *, u8); /* matched callee */
 void func_80045BDC(s8); /* matched callee */
 s32 func_80045FDC(void); /* matched callee */
-void func_8004A34C(void); /* matched callee */
+void waitForAssetTransfers(void); /* matched callee */
 void func_80055524(void); /* matched callee */
 void func_80055704(void); /* matched callee */
 void beginDisplayListBatch(Gfx **); /* matched callee */
@@ -126,7 +126,7 @@ void func_80055744(void) {
     s32 i;
 
     if (D_800D0144 != 0 && D_800D0140 != 0) {
-        func_8004A34C();
+        waitForAssetTransfers();
         func_80052570();
         D_800D014C = 0;
         if (g->count >= 2 && players[1].cpu == 0) {
@@ -141,7 +141,7 @@ void func_80055744(void) {
         return;
     }
     if (D_800D0140 != 0 && D_800D0144 == 0) {
-        func_8004A34C();
+        waitForAssetTransfers();
         func_80055524();
         D_800D0140 = 0;
         D_800D0150 = 0;
@@ -174,7 +174,7 @@ void func_80055744(void) {
                 } else {
                     D_801109F0 = 5;
                 }
-                func_8004A34C();
+                waitForAssetTransfers();
                 D_800D3CF0 = 0;
                 D_800CFEE8 = 7;
                 func_80045BDC(D_800CF830);

@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80061134(M2C_UNK, M2C_UNK);
+M2C_UNK clearWonderImageBuffers(M2C_UNK, M2C_UNK);
 M2C_UNK initializeN64Hardware();
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK);
 M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, s32, void *, s32);
@@ -31,7 +31,7 @@ void main(s32 arg0) {
     initializeN64Hardware();
     osCreateMesgQueue(&D_80110558, &D_80110458, 0x40);
     osSetEventMesg(0xE, &D_80110558, 0x309);
-    func_80061134(0x190, 0x12C);
+    clearWonderImageBuffers(0x190, 0x12C);
     osCreateThread(&D_80103370, 1, &initializeGameThreads, arg0, (u8 *)&D_801076D0 + 0x2000, 0xA);
     osStartThread(&D_80103370);
 }

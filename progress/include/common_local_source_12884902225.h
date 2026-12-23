@@ -21,3 +21,15 @@ typedef int s32_bool;
 #define TRUE 1
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+typedef struct {
+    u16 width;
+    u16 height;
+    u16 format;
+    u16 reserved;
+    u8 data[1];
+} WonderImage;
+
+/* Wonder artwork is centered against these screen dimensions. */
+extern s32 D_800CFD50;
+extern s32 D_800CFD54;

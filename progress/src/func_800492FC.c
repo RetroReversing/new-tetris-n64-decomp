@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004A34C();                            /* extern */
+M2C_UNK waitForAssetTransfers();                            /* extern */
 s32 func_8007E03C(s32);                             M2C_UNK func_8007E328();                         /* extern */
 extern s32 D_800CFD40;
 extern s32 D_800CFD44;
@@ -34,7 +34,7 @@ void func_800481C0(s32 arg0, s32 arg1) {
     D_800CFD44 = 0;
     D_800E20C4 = arg0 * 8;
     D_800E20D4 = arg1 * 0x10;
-    func_8004A34C();
+    waitForAssetTransfers();
     func_8007E328(M2C_FIELD(&D_800E20B8, s32 *, 0));
     func_8007E328(M2C_FIELD(&D_800E20B8, s32 *, 4));
     func_8007E328(M2C_FIELD(&D_800E20C8, s32 *, 0));
@@ -81,7 +81,7 @@ extern s32 D_800E20C4;
 void func_8004831C(s32 arg0) {
     D_800CFD40 = 0;
     D_800E20C4 = arg0 * 8;
-    func_8004A34C();
+    waitForAssetTransfers();
     func_8007E328(M2C_FIELD(&D_800E20B8, s32 *, 0));
     func_8007E328(M2C_FIELD(&D_800E20B8, s32 *, 4));
     if (D_800E20C4 == 0) {
@@ -122,7 +122,7 @@ extern s32 D_800E20D4;
 void func_800483E8(s32 arg0) {
     D_800CFD44 = 0;
     do { D_800E20D4 = arg0 * 0x10; } while (0);
-    func_8004A34C();
+    waitForAssetTransfers();
     func_8007E328((*(s32 *)((s8 *)((s32 (*)) &D_800E20C8) + 0)));
     func_8007E328((*(s32 *)((s8 *)((s32 (*)) &D_800E20C8) + 4)));
     if (D_800E20D4 != 0) {

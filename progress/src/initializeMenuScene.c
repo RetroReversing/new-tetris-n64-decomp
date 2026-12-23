@@ -20,7 +20,7 @@ void func_80060B04(void *, s32, u8, u8);
 s32 func_80074888(s32, s32);
 void * func_8007E03C(s32);
 void func_8008F280(void *, s32, s32, s32, s32);
-M2C_UNK func_800746C0(M2C_UNK *, void *, M2C_UNK);
+M2C_UNK loadWonderImage(M2C_UNK *, void *, M2C_UNK);
 M2C_UNK func_80077408(M2C_UNK *, M2C_UNK);
 M2C_UNK loadSfxBank(M2C_UNK *);
 M2C_UNK func_8008F360(M2C_UNK *, s32, s32);
@@ -66,7 +66,7 @@ void initializeMenuScene(s32 menuMode, s32 selectedPlayerCount) {
     func_800A8FC8(D_801291DC, 0x1D4C4, 0);
     func_8008F280(&D_801290D0, -1, 0x190, 0x12C, (s32)D_801291DC);
     D_8012901C = func_8007E03C(func_80074888((s32)&D_273A00, 0x99));
-    func_800746C0(&D_273A00, D_8012901C, 0x99);
+    loadWonderImage(&D_273A00, D_8012901C, 0x99);
     func_80077408(&D_80128EB0, 7);
     func_80077408(&D_80128F28, 8);
     func_80077408(&D_80128FA0, 9);

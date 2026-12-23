@@ -5,7 +5,7 @@ typedef struct { AiPos e[200]; } AiBoard; extern AiBoard *D_800E1F30;
 extern u8 *D_8011FB70;
 extern AiPlayer *gMultisquareTrailVertices;
 u8 func_8003F300();
-s32 func_8003F4F4();
+s32 countMatchingPiecePatterns();
 s32 placePieceOnBoard();
 s32 func_8004191C();
 s32 func_8004199C();
@@ -95,7 +95,7 @@ s32 func_8003E68C(AiPos *arg0, u8 arg1, u8 arg2, u8 arg3, s16 *arg4, u8 arg5)
                 {
                   for (i = 0; i < 5; i++)
                   {
-                    if ((func_8003F4F4(sp44, 0, sp54, i) != 0) && (func_8003E68C(arg0, sp56, sp55, sp54, arg4, arg5) != 0))
+                    if ((countMatchingPiecePatterns(sp44, 0, sp54, i) != 0) && (func_8003E68C(arg0, sp56, sp55, sp54, arg4, arg5) != 0))
                     {
                       for (j = 0; j < 4; j++)
                       {
@@ -113,7 +113,7 @@ s32 func_8003E68C(AiPos *arg0, u8 arg1, u8 arg2, u8 arg3, s16 *arg4, u8 arg5)
                 }
                 for (i = 0; i < 0x13; i++)
                 {
-                  if ((func_8003F4F4(sp44, 1, sp54, i) != 0) && (func_8003E68C(arg0, sp56, sp55, sp54, arg4, arg5) != 0))
+                  if ((countMatchingPiecePatterns(sp44, 1, sp54, i) != 0) && (func_8003E68C(arg0, sp56, sp55, sp54, arg4, arg5) != 0))
                   {
                     for (j = 0; j < 4; j++)
                     {

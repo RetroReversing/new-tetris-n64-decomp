@@ -5,7 +5,7 @@ static s32 D_800DF340;
 void func_80084C98(void *arg0) {
   s32 i;
   func_8008780C(arg0);
-  func_8004A34C();
+  waitForAssetTransfers();
   if (*(s32 *)((char *)arg0 + 0x444) != 0) {
     audioDebugPrint(&D_800DF2F4, D_800DF324, *(s32 *)((char *)arg0 + 0x444), func_8007E4A4());
     func_8007E328(*(s32 *)((char *)arg0 + 0x444));

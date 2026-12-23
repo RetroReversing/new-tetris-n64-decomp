@@ -5,7 +5,7 @@ void func_800446AC();
 s32 func_8004619C();
 s32 getHallOfFamePage();
 s32 func_80046388();
-void func_8004A34C();
+void waitForAssetTransfers();
 void beginDisplayListBatch();
 void finishDisplayListBatch();
 void updateHallOfFameTextState();
@@ -83,7 +83,7 @@ void func_80044748(void) {
                         D_800E1F64 = 0;
                         func_800A6A2C(D_800E1F60);
                         D_800E1F60 = 0;
-                        func_8004A34C();
+                        waitForAssetTransfers();
                     }
                     if ((*(D_800CF5F0 + M2C_FIELD(temp_s0, s8 *, 1)) == var_s1) && (func_8004619C(M2C_FIELD(temp_s0, s8 *, 1)) != 0)) {
                         if (getHallOfFamePage(M2C_FIELD(temp_s0, s8 *, 1)) >= 3) {

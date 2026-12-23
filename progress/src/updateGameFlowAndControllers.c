@@ -6,7 +6,7 @@ s32 func_800A35EC(s32, s32);
 s32 getGameUpdateDelta(void);
 void initializeAiPlayer(s32, s32, s32);
 void func_80045BDC(s8);
-void func_8004A34C(void);
+void waitForAssetTransfers(void);
 void initializeGameSession(s32, void *);
 void func_80060BD4(void *, s32, s32);
 void func_80061B18(s32);
@@ -57,7 +57,7 @@ void updateGameFlowAndControllers(void)
   register s8 *base = D_80110A00;
   if (D_800D3CF0 == 1)
   {
-    func_8004A34C();
+    waitForAssetTransfers();
     func_80090A44();
     D_800CFEE8 = 9;
     if (D_800CF838 >= 7)
@@ -76,12 +76,12 @@ void updateGameFlowAndControllers(void)
       D_800D3D20 = 0;
     }
     D_800D3CF0 = 0;
-    func_8004A34C();
+    waitForAssetTransfers();
     return;
   }
   if (D_800D3CF0 == 3)
   {
-    func_8004A34C();
+    waitForAssetTransfers();
     func_80090A44();
     if (func_800A35EC(0, 0xA) < 8)
     {
@@ -115,7 +115,7 @@ void updateGameFlowAndControllers(void)
   {
     if (D_800D3D9C == 5)
     {
-      func_8004A34C();
+      waitForAssetTransfers();
       func_80090A44();
     }
     if ((D_800D3D9C--) == 0)
@@ -131,7 +131,7 @@ void updateGameFlowAndControllers(void)
   {
     if (D_800D3CF0 == 4)
     {
-      func_8004A34C();
+      waitForAssetTransfers();
       func_80090A44();
       D_800CFEE8 = 0xD;
       initializeBackdropScene(1);
@@ -140,7 +140,7 @@ void updateGameFlowAndControllers(void)
     }
     if (D_800D3CF0 == 5)
     {
-      func_8004A34C();
+      waitForAssetTransfers();
       func_80090A44();
       D_800CFEE8 = 0x10;
       D_800D3CF0 = 0;

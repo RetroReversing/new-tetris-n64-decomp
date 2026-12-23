@@ -28,7 +28,7 @@ M2C_UNK alSaveNew(s32);                             /* extern */
 M2C_UNK alSaveParam(s32, M2C_UNK, s32);             /* extern */
 M2C_UNK alSynAllocFX(void *, M2C_UNK, void *, s32); /* extern */
 M2C_UNK func_8008CB88(void *, M2C_UNK, void *);     /* extern */
-M2C_UNK func_8008E368(void *, M2C_UNK, M2C_UNK);    /* extern */
+M2C_UNK configureAudioCommandList(void *, M2C_UNK, M2C_UNK);    /* extern */
 M2C_UNK func_800B9780(s32, M2C_UNK, s32);           /* extern */
 M2C_UNK func_800B9BD0(s32, M2C_UNK, void *);        /* extern */
 
@@ -83,7 +83,7 @@ void initializeAudioSynthesizer(u8 *synthesizer, void *config) {
             alLink(voiceState, synthesizer + 4);
             M2C_FIELD(voiceState, s32 *, 8) = 0;
             alLoadNew(voiceState + 0x10, M2C_FIELD(synthesizer, s32 *, 0x24), heapSize);
-            func_8008E368(voiceState + 0x10, 1, 0);
+            configureAudioCommandList(voiceState + 0x10, 1, 0);
             alResampleNew(voiceState + 0x58, heapSize);
             alResampleParam(voiceState + 0x58, 1, voiceState + 0x10);
             alEnvmixerNew(voiceState + 0x8C, heapSize);

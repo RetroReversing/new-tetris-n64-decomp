@@ -23,7 +23,7 @@ M2C_UNK osRecvMesg(M2C_UNK *, s16 **, M2C_UNK);     /* extern */
 extern s32 D_800CFE38;
 extern s32 D_800CFEEC;
 extern M2C_UNK D_8010BB08;
-extern M2C_UNK D_80120A70;
+extern M2C_UNK gWonderBackdropState;
 extern M2C_UNK D_80122010;
 extern M2C_UNK D_801235B0;
 
@@ -43,7 +43,7 @@ void func_8004A280(void) {
             initializeVideoModeTables();
             func_80088C14(&D_801235B0);
             func_8008780C(&D_80122010);
-            func_8008780C(&D_80120A70);
+            func_8008780C(&gWonderBackdropState);
             return;
     }
     return;

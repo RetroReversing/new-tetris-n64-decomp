@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80060D58(M2C_UNK);                     /* extern */
+M2C_UNK setWonderVideoBuffer(M2C_UNK);                     /* extern */
 M2C_UNK cacheSelectedVideoMode();                            /* extern */
 M2C_UNK copyVideoModeSettings();                            /* extern */
 extern s32 D_8000030C;
@@ -25,7 +25,7 @@ extern u8 D_800CFE34;
 void initializeVideoModeTables(void) {
     if (D_800CFE34 != 0) {
         copyVideoModeSettings();
-        func_80060D58(1);
+        setWonderVideoBuffer(1);
         return;
     }
     D_8000030C = 0;

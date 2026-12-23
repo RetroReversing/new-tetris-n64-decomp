@@ -19,7 +19,7 @@ void func_8007E9F8(f32); /* matched callee */
 void func_8007ECC8(f32); /* matched callee */
 void func_80083100(void); /* matched callee */
 void func_8008313C(void); /* matched callee */
-M2C_UNK func_8004A34C();                            /* extern */
+M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK updateHallOfFameTextState(void **);                     /* extern */
 s32 updateLogoFade();                                /* extern */
 s32 updateLogoFadeOut();                                /* extern */
@@ -64,7 +64,7 @@ block_10:
             updateHallOfFameTextState(&D_800D32E0);
         }
         if (updateLogoFade() == 1) {
-            func_8004A34C();
+            waitForAssetTransfers();
             func_8008313C();
             D_800D331C = 1;
             D_800CFEE8 = 1;

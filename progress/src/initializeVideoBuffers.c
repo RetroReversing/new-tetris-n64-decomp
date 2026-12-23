@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 
 void func_80075760(void *, u8); /* matched callee */
 void func_80075830(s32); /* matched callee */
-M2C_UNK func_8004A34C();                            /* extern */
-M2C_UNK func_800746C0(M2C_UNK *, void *, M2C_UNK);  /* extern */
-M2C_UNK func_80075480(void *, M2C_UNK **, void **);    /* extern */
+M2C_UNK waitForAssetTransfers();                            /* extern */
+M2C_UNK loadWonderImage(M2C_UNK *, void *, M2C_UNK);  /* extern */
+M2C_UNK blendRgbPixelsToRgba16(void *, M2C_UNK **, void **);    /* extern */
 M2C_UNK func_800757BC(void *, void *, M2C_UNK, M2C_UNK); /* extern */
 void *func_8007E03C(M2C_UNK);                       /* extern */
 M2C_UNK func_8007E328(void *);                      /* extern */
@@ -53,12 +53,12 @@ void initializeVideoBuffers(u8 *videoState) {
     M2C_FIELD(videoState, M2C_UNK **, 0x10) = func_8007E03C(0x300);
     M2C_FIELD(videoState, M2C_UNK **, 0x14) = func_8007E03C(0xEA68);
     M2C_FIELD(videoState, M2C_UNK **, 0x18) = func_8007E03C(0xEA68);
-    func_8004A34C();
-    func_800746C0(&D_273A00, M2C_FIELD(videoState, M2C_UNK **, 0), 0x43);
-    func_800746C0(&D_273A00, M2C_FIELD(videoState, M2C_UNK **, 4), 0x44);
-    func_800746C0(&D_273A00, sourceBuffer, 0x45);
-    func_800746C0(&D_273A00, M2C_FIELD(videoState, M2C_UNK **, 0xC), 0x46);
-    func_800746C0(&D_273A00, M2C_FIELD(videoState, M2C_UNK **, 0x10), 0x47);
+    waitForAssetTransfers();
+    loadWonderImage(&D_273A00, M2C_FIELD(videoState, M2C_UNK **, 0), 0x43);
+    loadWonderImage(&D_273A00, M2C_FIELD(videoState, M2C_UNK **, 4), 0x44);
+    loadWonderImage(&D_273A00, sourceBuffer, 0x45);
+    loadWonderImage(&D_273A00, M2C_FIELD(videoState, M2C_UNK **, 0xC), 0x46);
+    loadWonderImage(&D_273A00, M2C_FIELD(videoState, M2C_UNK **, 0x10), 0x47);
     sourcePixels = sourceBuffer;
     derivedPixels = M2C_FIELD(videoState, M2C_UNK **, 8);
     for (row = 0; row < 0x95; row++) {
@@ -82,7 +82,7 @@ void initializeVideoBuffers(u8 *videoState) {
     depthBuffer = M2C_FIELD(videoState, M2C_UNK **, 0x10);
     M2C_FIELD(videoState, s8 *, 0x2C) = 0;
     M2C_FIELD(videoState, s8 *, 0x2D) = 2;
-    func_80075480(videoState + 0x24, &colorBuffer, &depthBuffer);
+    blendRgbPixelsToRgba16(videoState + 0x24, &colorBuffer, &depthBuffer);
     func_80075830((s32) (videoState + 0x1C));
     func_80075760(videoState + 0x1C, 1U);
     func_800757BC(videoState + 0x1C, M2C_FIELD(videoState, M2C_UNK **, 0xC), 0x80, 0x80);

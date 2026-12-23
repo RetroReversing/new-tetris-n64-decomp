@@ -1,5 +1,5 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_8004A34C();
+s32 waitForAssetTransfers();
 s32 func_8006307C();
 s32 func_80075400();
 s32 func_800766C8();
@@ -32,8 +32,9 @@ extern char D_8011FAE0[];
 extern char D_8011FB40[];
 extern u8 D_8011FB5C;
 
+/** Draws the content groups for the selected Hall of Fame page and its active entry rows. */
 void drawHallOfFamePageEntries(s32 arg0) {
-    func_8004A34C();
+    waitForAssetTransfers();
     if (D_800CFED4 == 1) {
         switch (D_8011FB5C) {
         case 0:

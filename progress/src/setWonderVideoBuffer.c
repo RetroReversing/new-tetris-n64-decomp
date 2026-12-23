@@ -21,7 +21,7 @@ extern s32 gVideoModeSelection;
 extern s32 D_800D0284;
 extern M2C_UNK D_800D9570;
 
-void func_80060D58(u8 arg0) {
+void setWonderVideoBuffer(u8 arg0) {
     s32 sp1C;
 
     sp1C = func_800B6A90(0x80401);

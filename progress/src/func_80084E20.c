@@ -1,5 +1,5 @@
-s32 func_8004A34C();
-s32 func_800746C0();
+s32 waitForAssetTransfers();
+s32 loadWonderImage();
 s32 func_80085408();
 s32 loadAudioSequence();
 s32 func_8008777C();
@@ -22,11 +22,11 @@ void func_80084E20(s32 arg0, void *arg1, u8 arg2) {
         }
         *(s16 *)((s8 *)arg1 + 0x1580) = (s16) arg0;
         *(s16 *)((s8 *)arg1 + 0x1582) = (s16) arg0;
-        func_8004A34C();
+        waitForAssetTransfers();
         *(s8 *)((s8 *)arg1 + 0x1598) = 0;
-        func_8004A34C();
+        waitForAssetTransfers();
         sp18 = (D_800E20B0 * 0x3A980) + D_8038AD00;
-        func_800746C0(D_5B9AB0, sp18, arg0);
+        loadWonderImage(D_5B9AB0, sp18, arg0);
         D_80126788 = loadAudioSequence(arg1, sp18, 0, 2);
         *(s16 *)((s8 *)arg1 + 0x157E) = 0;
         *(u8 *)((s8 *)arg1 + 0x1584) = 0;
