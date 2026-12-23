@@ -1,6 +1,6 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
-void func_8008ED58();
+void replaceAudioListNode();
 void relinkAudioListNode();
 s32 mixEnvelopeAudio();
 f32 scaleByFixedPointPower(f32, s32, s16, u16);              /* extern */
@@ -143,7 +143,7 @@ loop_5:
             if (M2C_FIELD(sp58, s32 **, 0x3C) == NULL) {
                 M2C_FIELD(sp58, s32 *, 0x40) = 0;
             }
-            func_8008ED58(sp3C);
+            replaceAudioListNode(sp3C);
             if (M2C_FIELD(sp58, s32 **, 0x3C) == NULL) {
                 goto block_42;
             }
