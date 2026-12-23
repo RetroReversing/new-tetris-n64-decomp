@@ -26,7 +26,7 @@ M2C_UNK func_80061134(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_800746C0(M2C_UNK *, void *, M2C_UNK);  /* extern */
 s32 func_80074888(M2C_UNK *, M2C_UNK);              /* extern */
 M2C_UNK func_8007CF40(M2C_UNK);                     /* extern */
-s32 func_8007DA00(s32);                             /* extern */
+s32 updateWonderScene(s32);                             /* extern */
 void *func_8007E03C(s32);                           /* extern */
 extern M2C_UNK D_273A00;
 extern s32 D_800CFD50;
@@ -73,7 +73,7 @@ void func_80061740(void) {
         D_800D02A0 += 1;
         return;
     case 8:
-        D_800E20C0 = func_8007DA00(D_800E20C0);
+        D_800E20C0 = updateWonderScene(D_800E20C0);
         D_8011FAD8 = ((s32) D_800CFD50 >> 1) - ((s32) (((((Rec_func_80061740_D_8011FAD0 *) D_8011FAD0)->m1) | ((((Rec_func_80061740_D_8011FAD0 *) D_8011FAD0)->m0) << 8)) & 0xFFFF) >> 1);
         D_8011FADC = ((s32) D_800CFD54 >> 1) - ((s32) (((((Rec_func_80061740_D_8011FAD0 *) D_8011FAD0)->m3) | ((((Rec_func_80061740_D_8011FAD0 *) D_8011FAD0)->m2) << 8)) & 0xFFFF) >> 1);
         func_8005BBFC(&D_800E20C0);

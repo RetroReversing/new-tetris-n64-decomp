@@ -12,7 +12,7 @@ s32 func_800480E0();
 s32 func_80048150();
 void *func_80048934();
 void *func_80048A6C();
-s32 func_8004A5F0();
+s32 updateControllerInputState();
 s32 func_8005EE84();
 s32 func_8006CF14();
 s32 func_800A3A8C();
@@ -138,13 +138,13 @@ void func_80048B64(void) {
     if (D_800CFE5C != 0) {
         for (sp30 = 0; sp30 < 4; sp30++) {
             D_8011F210 = (sp30 * 0xB8) + D_8011EF30;
-            func_8004A5F0();
+            updateControllerInputState();
         }
         D_800CFE24 = 0;
     } else {
         for (sp30 = 0; sp30 < D_800CFED4; sp30++) {
             D_8011F210 = (sp30 * 0xB8) + D_8011EF30;
-            func_8004A5F0();
+            updateControllerInputState();
         }
     }
     func_8006CF14();

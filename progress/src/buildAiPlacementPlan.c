@@ -1,0 +1,149 @@
+typedef struct { u8 x; s8 y; u8 rot; u8 op; } Step;
+typedef struct { s8 n; Step e[10]; } Path;
+typedef struct { u8 m0; u8 flags; u8 limit; u8 m3; u8 m4; Path path; u8 lines[4]; } Ai;
+typedef struct { u8 kind; u8 b; u8 c; } Cell;
+typedef struct { Cell e[200]; } Board;
+typedef struct { s16 score; u8 pad[6]; } Move;
+typedef struct { u8 pad0[0xA]; u8 rot; u8 padB[6]; s8 x; s8 y; u8 shape; } Cur;
+typedef struct { u8 m0; u8 next; u8 pad[0xA46]; } Player;
+typedef struct { u8 pad[0x51F0]; Player p[2]; u8 pad2[4]; u8 who; } Game;
+void func_8003E608(u8 *, u8);
+void func_8003F760(Path *, u8, s8, u8, u8);
+void func_80041DA0(Step *, Step *);
+void func_800427B8(u8, Step *);
+void func_8003E038(u8, u8);
+s32 func_800400FC(Path *, u8);
+s32 func_80040500(u8, u8);
+void func_80040F9C(u8, u8, s8);
+s32 func_800412E0(u8 *);
+s32 func_800413C0(u8, u8, u8, u8);
+void func_80067DD8(u8);
+extern Ai *D_800C5E04;
+extern Board *D_800E1F30;
+extern s32 *D_800E1F40;
+extern u8 D_800E1F53;
+extern u8 D_800E1F54;
+extern s8 D_800E1F55;
+extern Game *D_8011F230;
+extern Cur *D_8011FB70;
+
+/**
+ * Chooses the AI's placement path, optionally compares moves using the next piece, and builds the
+ * steps that place and clear the selected move. It also preserves the current piece state while
+ * evaluating placements and appends a piece swap when that scores better.
+ */
+void buildAiPlacementPlan(void) {
+    register u8 forceFallback;
+    register u8 useAlternatePiece;
+    register u8 nextPiece;
+    register s8 fallbackMode;
+    register s8 candidateIndex;
+    register s16 candidateScore;
+    register Path *plannedPath;
+    register Step *placementStep;
+    u8 swapPiece;
+    u8 currentPiece;
+    Step fallbackPlacement;
+    Step alternatePlacement;
+
+    currentPiece = func_800412E0(&swapPiece);
+    forceFallback = currentPiece > D_800C5E04->limit;
+    if ((forceFallback == 0) && ((swapPiece < 7) || (D_800E1F55 != -1))) {
+        forceFallback = 1;
+    }
+    D_800E1F53 = swapPiece < 4;
+    D_800E1F54 = (currentPiece > 0x5A) || (D_800E1F53 != 0);
+    if (D_800C5E04->flags & 1) {
+        fallbackMode = 0;
+    } else if (D_800C5E04->flags & 2) {
+        fallbackMode = 1;
+    } else {
+        fallbackMode = 2;
+    }
+    candidateIndex = 0;
+    if (forceFallback != 0) {
+        fallbackMode = 0;
+    }
+    swapPiece = 0;
+    currentPiece = D_8011FB70->shape;
+    nextPiece = D_8011F230->p[D_8011F230->who].next;
+    useAlternatePiece = 0;
+    func_8003E038(0, D_800E1F53);
+    func_80067DD8(nextPiece);
+    func_8003E038(1, D_800E1F53);
+    func_80067DD8(currentPiece);
+    if ((D_800C5E04->flags & 8) && (forceFallback == 0)) {
+        useAlternatePiece = func_80040500(0, D_800E1F53);
+        candidateScore = 0;
+        if (useAlternatePiece != 0) {
+            func_800427B8(candidateIndex, &alternatePlacement);
+            candidateScore = ((Move *) *D_800E1F40)[candidateIndex].score;
+        }
+        if ((candidateScore != 0x7FFF) && (currentPiece != nextPiece)) {
+            func_80067DD8(nextPiece);
+            if (func_80040500(1, D_800E1F53) != 0) {
+                if (candidateScore < ((Move *) *D_800E1F40)[candidateIndex].score) {
+                    func_800427B8(candidateIndex, &alternatePlacement);
+                    swapPiece = 1;
+                    useAlternatePiece = 1;
+                } else {
+                    func_80067DD8(currentPiece);
+                }
+            } else {
+                func_80067DD8(currentPiece);
+            }
+        }
+    }
+    if ((forceFallback != 0) || (useAlternatePiece == 0)) {
+        func_80040F9C(forceFallback, 0, D_800E1F55);
+        func_800427B8(fallbackMode, &fallbackPlacement);
+        candidateScore = ((Move *) *D_800E1F40)[fallbackMode].score;
+        if (currentPiece != nextPiece) {
+            func_80067DD8(nextPiece);
+            func_80040F9C(forceFallback, 1, D_800E1F55);
+            if (candidateScore < ((Move *) *D_800E1F40)[fallbackMode].score) {
+                func_800427B8(fallbackMode, &fallbackPlacement);
+                swapPiece = 1;
+            } else {
+                func_80067DD8(currentPiece);
+            }
+        }
+    }
+    plannedPath = &D_800C5E04->path;
+    func_8003F760(plannedPath, 0, -1, 4, 6);
+    plannedPath->n = 1;
+    plannedPath->e[1].op = 0;
+    placementStep = &plannedPath->e[1];
+    if (useAlternatePiece != 0) {
+        func_80041DA0(placementStep, &alternatePlacement);
+    } else {
+        func_80041DA0(placementStep, &fallbackPlacement);
+    }
+    if (D_800C5E04->flags & 8) {
+        func_800413C0(placementStep->x, placementStep->y, placementStep->rot, 8);
+        for (candidateIndex = 0; candidateIndex < 20; candidateIndex++) {
+            for (fallbackMode = 0; fallbackMode < 10; fallbackMode++) {
+                if (D_800E1F30->e[fallbackMode + candidateIndex * 10].kind == 7) {
+                    break;
+                }
+            }
+            if (fallbackMode == 10) {
+                func_8003E608(D_800C5E04->lines, candidateIndex);
+            }
+        }
+        func_800413C0(placementStep->x, placementStep->y, placementStep->rot, 7);
+    }
+    fallbackMode = D_8011FB70->x;
+    candidateIndex = D_8011FB70->y;
+    candidateScore = D_8011FB70->rot;
+    func_800400FC(plannedPath, D_800E1F53);
+    D_8011FB70->x = fallbackMode;
+    D_8011FB70->y = candidateIndex;
+    D_8011FB70->rot = candidateScore;
+    if (swapPiece != 0) {
+        func_80067DD8(currentPiece);
+        plannedPath->n++;
+        plannedPath->e[plannedPath->n].op = 5;
+        plannedPath->e[plannedPath->n].x = currentPiece;
+    }
+}

@@ -2,7 +2,7 @@
 void func_8003E22C(u8 *, u8, u8);
 void func_8003E2C8(s8 *, u8);
 s32 func_8003E458(u8 *, u8 *, u8 *);
-s32 func_8003ED40(u8 *, u8, u8 *, u8, s32);
+s32 scoreAiPlacement(u8 *, u8, u8 *, u8, s32);
 s32 func_80041B48(u8, u8, u8 *, u8 *, u8 *);
 void func_80041E88(void);
 void func_800423F0(u8);
@@ -30,7 +30,7 @@ s32 func_80040500(u8 arg0, u8 arg1) {
     sp31 = 0;
     var_s0 = 0;
     while (var_s0 < *temp_s1) {
-        if (func_8003ED40(temp_s1, var_s0, &sp31, arg0, arg1) != 0) {
+        if (scoreAiPlacement(temp_s1, var_s0, &sp31, arg0, arg1) != 0) {
             func_8003E2C8((s8 *)temp_s1, var_s0);
             break;
         }
@@ -39,7 +39,7 @@ s32 func_80040500(u8 arg0, u8 arg1) {
     if (sp31 == 0) {
         if (func_8003E458(temp_s1, &sp33, &sp32) != 0) {
             func_8003E22C(temp_s1, sp33, sp32);
-            func_8003ED40(temp_s1, var_s0, &sp31, arg0, arg1);
+            scoreAiPlacement(temp_s1, var_s0, &sp31, arg0, arg1);
             if (sp31 == 0) {
                 return 0;
             }

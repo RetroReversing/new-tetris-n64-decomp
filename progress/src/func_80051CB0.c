@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004311C();
+M2C_UNK processGameplayControllerInput();
 M2C_UNK func_8004A5A0(M2C_UNK *, M2C_UNK *, M2C_UNK);
 void func_80050B54(u8 *, u32);
 s32 func_80051104(s32);
@@ -51,7 +51,7 @@ void func_80051CB0(s32 *arg0) {
         func_800763EC(D_801109F4);
         func_800518F0(arg0);
         if (M2C_FIELD(arg0, u8 *, 0) == 0) {
-            func_8004311C();
+            processGameplayControllerInput();
         }
         if (D_800CFEE8 != 0xC) {
             func_800519B4(arg0);

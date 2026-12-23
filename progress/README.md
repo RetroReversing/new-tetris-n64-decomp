@@ -9,13 +9,13 @@ Want to start your own decompilation? Follow [RetroReversing's AI-assisted N64 d
 ## Project details
 
 <!-- decompdecomp:details:start -->
-- **Game:** NEWTETRIS
+- **Game:** NEW TETRIS
 - **Platform:** n64
 - **Compiler:** ido-5.3
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 1177 matching function(s), 212 best attempt(s)
-- **Completion:** 1,177 / 1,373 functions (85.7%). 214 set aside, excluded from completion.
+- **Progress:** 1372 matching function(s), 18 best attempt(s)
+- **Completion:** 1,372 / 1,372 functions (100.0%). 215 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 
 ## What's in this folder

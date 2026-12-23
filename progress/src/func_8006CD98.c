@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_80051CB0(M2C_UNK *);                   /* extern */
 M2C_UNK func_80051F30(M2C_UNK *);                   /* extern */
-M2C_UNK func_80055000();                            /* extern */
+M2C_UNK updatePlayerResultsAndRecords();                            /* extern */
 s32 func_80072140(u8);                              /* extern */
 s32 func_800A3AF0();                                /* extern */
 extern s8 D_800CFD48;
@@ -34,7 +34,7 @@ void func_8006CD98(void) {
     func_80051F30(&D_80110A00);
     switch (D_80110A01) {
         case 2:
-            func_80055000();
+            updatePlayerResultsAndRecords();
             break;
         case 1:
             if (func_80072140(D_80110A04) != 0) {

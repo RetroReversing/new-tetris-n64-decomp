@@ -319,7 +319,7 @@ s32 func_800480E0();
 s32 func_80048150();
 
 
-s32 func_8004A5F0();
+s32 updateControllerInputState();
 s32 func_8005EE84();
 s32 func_8006CF14();
 s32 func_800A3A8C();
@@ -445,13 +445,13 @@ void func_80048B64(void) {
     if (D_800CFE5C != 0) {
         for (sp30 = 0; sp30 < 4; sp30++) {
             D_8011F210 = (sp30 * 0xB8) + D_8011EF30;
-            func_8004A5F0();
+            updateControllerInputState();
         }
         D_800CFE24 = 0;
     } else {
         for (sp30 = 0; sp30 < D_800CFED4; sp30++) {
             D_8011F210 = (sp30 * 0xB8) + D_8011EF30;
-            func_8004A5F0();
+            updateControllerInputState();
         }
     }
     func_8006CF14();
@@ -499,7 +499,7 @@ void func_80048B64(void) {
 
 s32 func_80048A6C(u8 *arg0, s32 arg1);
 
-void *func_8007DA00(void *arg0);
+void *updateWonderScene(void *arg0);
 s32 osCreateMesgQueue();
 s32 osDpSetNextBuffer();
 s64 osGetTime();
@@ -627,7 +627,7 @@ void func_800492FC(void) {
     D_800E20C0 += 8;
     M2C_FIELD(sp24, s32 *, 0) = 0xDE000000;
     M2C_FIELD(sp24, s32 **, 4) = D_800CFD70;
-    D_800E20C0 = (u8 *) func_8007DA00(((u8 *) D_800E20C0));
+    D_800E20C0 = (u8 *) updateWonderScene(((u8 *) D_800E20C0));
     sp20 = ((u8 *) D_800E20C0);
     D_800E20C0 += 8;
     M2C_FIELD(sp20, s32 *, 0) = 0xE9000000;
