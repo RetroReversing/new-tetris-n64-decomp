@@ -21,7 +21,7 @@ void finishDisplayListBatch(void **); /* matched callee */
 void setWonderVideoBuffer(u8); /* matched callee */
 void func_8007EFB0(f32); /* matched callee */
 void func_8007F288(f32); /* matched callee */
-void func_8007F2C0(void); /* matched callee */
+void initializeWonderBackdropAssets(void); /* matched callee */
 void func_8007F320(void); /* matched callee */
 void * playPieceMoveSound(s32, s32, u8); /* matched callee */
 M2C_UNK waitForAssetTransfers();                            /* extern */
@@ -134,7 +134,7 @@ void func_8007F344(void) {
     }
     if (D_800D31D8 == 0) {
         if (D_800D31E0 != 0) {
-            func_8007F2C0();
+            initializeWonderBackdropAssets();
             D_800D31DC = 1;
             D_800D31E0 = 0;
         }

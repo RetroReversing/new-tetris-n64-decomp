@@ -26,7 +26,11 @@ extern s32 D_800D31D8;
 extern M2C_UNK D_800D3B28;
 extern M2C_UNK gWonderBackdropState;
 
-void func_8007F2C0(void) {
+/**
+ * Marks Wonder assets ready, initializes the backdrop display transforms, waits for graphics setup,
+ * loads the sound bank, and clears related state.
+ */
+void initializeWonderBackdropAssets(void) {
     wonderAssetLoadComplete = 1;
     initializeOptionalDisplayTransforms(&D_800D31A0, 1);
     func_800A4654(D_800D31A0);
