@@ -68,7 +68,7 @@ extern s32 D_801109DC;
 extern s32 D_801109E0;
 extern PadState D_8011EF10[];
 
-void func_8004AD7C(void) {
+void updateControllerPakNotesScreen(void) {
     char sp68[0x15];
     char sp60[6];
     char sp5C[4];

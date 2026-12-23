@@ -85,6 +85,10 @@ extern void *D_80129020;
 extern void *D_80129024;
 extern MenuItem *D_801291F4;
 
+/**
+ * Updates the Wonder Viewer menu's fades, controller selection, and highlighted record state, then
+ * draws the visible menu items. It also handles periodic controller and asset checks and menu actions.
+ */
 void updateWonderViewerMenu(MenuState *arg0) {
     register MenuItem *items;
     register s32 i;

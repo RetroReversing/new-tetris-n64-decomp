@@ -7,7 +7,7 @@ s32 dispatchHallOfFameMenuState();
 s32 updateHallOfFameFlow();
 s32 updateWonderViewerScene();
 s32 renderWonderViewerScene();
-s32 func_8004AD7C();
+s32 updateControllerPakNotesScreen();
 s32 updateRecordDisplay();
 s32 updateGameplayScene();
 s32 updateWonderViewerSequence();
@@ -32,7 +32,7 @@ void dispatchWonderSceneUpdate(void)
       return;
 
     case 14:
-      func_8004AD7C();
+      updateControllerPakNotesScreen();
       return;
 
     case 1:
