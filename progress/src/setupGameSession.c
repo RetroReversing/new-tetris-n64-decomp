@@ -18,7 +18,7 @@ extern void *initializeTrailSystem(void *, s32);
 extern void *synchronizeLinkCableInputQueue(void *, s32 *);
 extern void *initializePlayerLandfillRenderState(u8, u8, s32);
 extern void *updateLandfillPieceRenderState(u8, s32);
-extern s32 func_8007283C(void);
+extern s32 allocateLandfillRenderState(void);
 extern void *initializePlayerPieceState(s32, s32 *);
 extern void *func_80072E2C(s32, s32);
 extern u8 numberOfActivePlayers;
@@ -53,7 +53,7 @@ void setupGameSession(u8 *gameSession, void *gameSettings)
   func_8005FE68(&tileSize, gameSession + 0x6750);
   func_8006D2C0(gameSession + 0x6838, tileSize, ((s32) (*((u16 *) (((s8 *) gActiveTrail) + 2)))) >> 8);
   initializeGameSessionSettings(gameSession + 8, gameSession + 0x51F0, gameSession + 0x6840, gameSession + 0x6838);
-  *((s32 *) (((s8 *) gameSession) + 0x674C)) = func_8007283C();
+  *((s32 *) (((s8 *) gameSession) + 0x674C)) = allocateLandfillRenderState();
   D_8011FC80 = *((s32 *) (((s8 *) gameSession) + 0x674C));
   initializePlayerPieceState(*((s32 *) (((s8 *) gameSession) + 0x674C)), &randomSeed);
   switch (*((u8 *) (((s8 *) playerLandfillRenderStates) + 5)))

@@ -1,5 +1,5 @@
 void reportAssertionFailure(s32 arg0, s32 arg1, s32 arg2);
-void func_80073130(u8 *arg0, u8 arg1);
+void initializePlayerIndicator(u8 *arg0, u8 arg1);
 void updatePlayerIndicatorRows(u8 *arg0, u8 arg1, u8 arg2);
 void initializePlayerIndicatorVertices(void *arg0);
 s32 allocateScrollerAssetBuffer(s32 arg0);
@@ -28,7 +28,7 @@ void initializePlayerIndicators(u8 *arg0)
   var_s1 = 0;
   while (var_s1 < (s32)*(u8 *)(arg0 + 4))
   {
-    func_80073130((u8 *)(*(s32 *)arg0 + var_s1 * 0xC), (u8)var_s1);
+    initializePlayerIndicator((u8 *)(*(s32 *)arg0 + var_s1 * 0xC), (u8)var_s1);
     var_s1++;
   }
   switch (*(u8 *)(arg0 + 4)) {
