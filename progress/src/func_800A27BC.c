@@ -19,14 +19,14 @@ extern f32 m2c_fbits;
 s32 drawScoreTable(s32 *, s32);              /* extern */
 s32 drawTotalScoreTable(s32 *, s32);              /* extern */
 s32 drawScoreHistoryTable(s32 *, s32);              /* extern */
-s32 func_800A1C98(s32 *, s32);              /* extern */
+s32 drawWonderResultsSummary(s32 *, s32);              /* extern */
 extern s32 D_800D5014;
 
 void func_800A27BC(void *arg0, s32 arg1) {
 
     switch (((*(u8 *)((s8 *)arg0 + 0xC)))) {
         case 0:
-            func_800A1C98(&D_800D5014, arg1);
+            drawWonderResultsSummary(&D_800D5014, arg1);
             break;
         case 1:
             drawScoreTable(&D_800D5014, arg1);

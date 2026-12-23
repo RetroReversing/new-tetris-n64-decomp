@@ -7,7 +7,7 @@ s32 func_8007CC14();
 s32 func_8007D510(void *, f32, s32, f32, f32, f32);
 s32 func_800A4304(s32, f32, f32, s32, f32, f32, f32);
 s32 func_800AD970(s32, void *, s32);
-s32 func_800AE220(void *, s32, void *, s32, s32, s32, s32);
+s32 drawBackdropTiles(void *, s32, void *, s32, s32, s32, s32);
 s32 func_800B11C4(f32 *, s32 *);
 f32 func_800B7B40(f32);
 f32 func_800B81D0(f32);
@@ -57,7 +57,7 @@ s32 updateWonderScene(s32 arg0) {
         sp38 = D_800D3150;
         func_800AE6E4(D_8011FEAC, &sp38);
         func_800AE700(D_8011FEAC, D_800D3180);
-        arg0 = func_800AE220(D_8011FEAC, arg0, (u8 *)&D_8038AD00 + ((D_800E20B0 ^ 1) * 0x3A980), 0xFA, 0xFA, 0xFA, 0xC0);
+        arg0 = drawBackdropTiles(D_8011FEAC, arg0, (u8 *)&D_8038AD00 + ((D_800E20B0 ^ 1) * 0x3A980), 0xFA, 0xFA, 0xFA, 0xC0);
     }
     if ((D_800CFEE8 == 0xD) && (*(s32 *)(*(s32 *)((s8 *)&D_8011EF30 + 0x1C) + 0) & 0x1000) && !(*(s32 *)(*(s32 *)((s8 *)&D_8011EF30 + 0x1C) + 4) & 0x1000)) {
         D_800D3040 ^= 1;

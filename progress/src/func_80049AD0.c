@@ -156,7 +156,7 @@ extern s32 D_800E31C0;
 extern s32 D_8010BB08;
 extern s16 D_8038AD00;
 extern s32 func_800C3310;
-void func_800484B4(void)
+void initializeVideoBuffersAndTasks(void)
 {
   s32 sp1C;
   s16 *sp18;

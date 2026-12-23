@@ -1,0 +1,103 @@
+typedef struct {
+    s32 unk0;
+    u8 pad4[0x18E0];
+    u32 unk18E4;
+    u32 unk18E8;
+    s32 unk18EC;
+    s32 unk18F0;
+    u32 unk18F4;
+    u8 magic[4];
+    u32 checksum;
+} SaveRecord;
+
+extern s32 bcmp(void *, void *, s32);
+extern void bzero(void *, s32);
+extern void func_80045E50(void);
+extern u32 func_8007BCC4(void *, u32);
+extern void func_8007BDD8(void *);
+extern void *func_8007E03C(s32);
+extern void func_800875EC(u16, void *);
+extern void func_80087618(u16);
+extern void func_800AC1A8(void *, u32, u32);
+extern void func_800AC22C(void *, u32, u32);
+extern u64 osGetTime(void);
+extern s32 D_80000300;
+extern s32 D_8000030C;
+extern s8 D_800CF838;
+extern s8 D_800D4914;
+extern s8 D_800D4CD8;
+extern s8 D_800D4DD0;
+extern s8 D_8011EEF8;
+extern SaveRecord *D_8011FCF0;
+extern s32 D_80120A70;
+
+/**
+ * Initializes the save record when requested or when its format marker is invalid, and restores from
+ * redundant storage copies when its checksum fails. It then reloads the saved gameplay settings.
+ */
+void initializeOrRestoreSaveRecord(u8 mode) {
+    SaveRecord *save;
+
+    if (mode == 0) {
+        D_8011FCF0 = func_8007E03C(0x1900);
+        save = D_8011FCF0;
+        func_800AC1A8(save, 0x08000000, 0x1900);
+    }
+    save = D_8011FCF0;
+    if (bcmp(save->magic, "0.0b", 4) != 0 || mode == 1) {
+        bzero(save, 0x1900);
+        save->unk0 = 0;
+        save->magic[0] = '0';
+        save->magic[1] = '.';
+        save->magic[2] = '0';
+        save->magic[3] = 'b';
+        save->unk18E4 = 0x5B68;
+        save->unk18E8 = 0x7000;
+        save->unk18EC = 0;
+        save->unk18F4 = (u64)(osGetTime()) * 64LL / 3LL;
+        func_8007BDD8(D_8011FCF0);
+        save->checksum = func_8007BCC4(save, 0x18FC);
+        func_800AC22C(save, 0x08000000, 0x1900);
+        func_800AC22C(save, 0x08001900, 0x1900);
+        func_800AC22C(save, 0x08003200, 0x1900);
+        func_80087618(save->unk18E8);
+        func_800875EC(save->unk18E4, &D_80120A70);
+        D_800D4914 = save->unk18E4 / 2340;
+        D_800D4CD8 = save->unk18E8 / 2340;
+    } else {
+        if (func_8007BCC4(save, 0x18FC) != save->checksum) {
+            func_800AC1A8(save, 0x08001900, 0x1900);
+            if (func_8007BCC4(save, 0x18FC) != save->checksum) {
+                func_800AC1A8(save, 0x08003200, 0x1900);
+                if (func_8007BCC4(save, 0x18FC) != save->checksum) {
+                    save->unk0 = 0;
+                    bzero(save, 0x1900);
+                    save->magic[0] = '0';
+                    save->magic[1] = '.';
+                    save->magic[2] = '0';
+                    save->magic[3] = 'b';
+                    save->unk18E4 = 0x5B68;
+                    save->unk18E8 = 0x7000;
+                    save->unk18EC = 0;
+                    save->unk18F4 = (u64)(osGetTime() + D_80000300 + D_8000030C + save->checksum) * 64LL / 3LL;
+                    func_8007BDD8(D_8011FCF0);
+                    save->checksum = func_8007BCC4(save, 0x18FC);
+                    func_800AC22C(save, 0x08000000, 0x1900);
+                    func_800AC22C(save, 0x08001900, 0x1900);
+                    func_800AC22C(save, 0x08003200, 0x1900);
+                    func_80087618(save->unk18E8);
+                    func_800875EC(save->unk18E4, &D_80120A70);
+                    D_800D4914 = save->unk18E4 / 2340;
+                    D_800D4CD8 = save->unk18E8 / 2340;
+                }
+            }
+        }
+        func_800875EC(save->unk18E4, &D_80120A70);
+        func_80087618(save->unk18E8);
+        D_800D4DD0 = save->unk18F0;
+        func_80045E50();
+        D_800D4914 = save->unk18E4 / 2340;
+        D_800D4CD8 = save->unk18E8 / 2340;
+    }
+    D_8011EEF8 = D_800CF838;
+}

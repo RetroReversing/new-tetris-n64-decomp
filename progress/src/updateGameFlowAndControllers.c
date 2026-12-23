@@ -7,7 +7,7 @@ s32 func_800A3AF0(void);
 void func_80042800(s32, s32, s32);
 void func_80045BDC(s8);
 void func_8004A34C(void);
-void func_80052114(s32, void *);
+void initializeGameSession(s32, void *);
 void func_80060BD4(void *, s32, s32);
 void func_80061B18(s32);
 void func_8006CF08(s32, s32);
@@ -70,7 +70,7 @@ void updateGameFlowAndControllers(void)
     }
     func_80061B18(BYTE(base + 0x7FFF, 0x64F9));
     func_80085030(D_800D3A90);
-    func_80052114(D_800CFED4, D_800D3D98);
+    initializeGameSession(D_800CFED4, D_800D3D98);
     if (D_800D3D20 != 0)
     {
       D_800D3D20 = 0;
@@ -102,7 +102,7 @@ void updateGameFlowAndControllers(void)
       func_8007A078(D_800D2D80, 0);
       func_80042800(1, 0, 6);
       D_800CFED4 = 1;
-      func_80052114(1, D_800D3D98);
+      initializeGameSession(1, D_800D3D98);
       D_800D3CF0 = 0;
       return;
     }

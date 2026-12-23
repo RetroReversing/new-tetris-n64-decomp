@@ -98,7 +98,7 @@ void func_80049D78(void *arg0) {
 void func_80048B64(void);
 void func_8004A3A4(void);
 void func_80060E30(void);
-void func_8007C0EC(s32 arg0);
+void initializeOrRestoreSaveRecord(s32 arg0);
 void func_8008780C(void *arg0);
 void func_80088C14(void *arg0);
 void func_800AC06C(s32 arg0, s32 arg1);
@@ -124,7 +124,7 @@ void func_8004A0A0(void *arg0) {
     func_800AC06C(0x14, 5);
     func_8004A3A4();
     func_800AC0F8();
-    func_8007C0EC(0);
+    initializeOrRestoreSaveRecord(0);
     for (sp28 = 0; sp28 < (u32)&D_800C5590 - (u32)func_8003ADD0; sp28++) {
         D_800CFE3C += func_8003ADD0[sp28];
     }
