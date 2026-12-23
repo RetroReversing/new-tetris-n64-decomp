@@ -3,7 +3,7 @@ typedef struct { u8 m0; s8 m1[4]; u8 m5; u8 pad6[2]; u32 m8[4]; s32 m18[4]; s32 
 s32 countQualifiedPlayers();
 s32 getRecordFlags();
 void *findPlayerRecordEntry();
-s32 func_8007AADC();
+s32 recordEntryMatchesValues();
 void func_8007B420();
 void updateWonderBackdropDisplay();
 s8 isPlayerRecordEligible();
@@ -100,7 +100,7 @@ void updatePlayerResultsAndRecords(void)
               {
                 if ((1 << recordIndex) & ((P78 *) wonderBackdropState)->m0)
                 {
-                  if (func_8007AADC(&((P78 *) wonderBackdropState)->e[recordIndex], *((u8 *) (((char *) (*((s32 *) (((char *) profile) + 0xC)))) + 9)), *((u8 *) (((char *) (*((s32 *) (((char *) profile) + 0xC)))) + 0xA))) != 0)
+                  if (recordEntryMatchesValues(&((P78 *) wonderBackdropState)->e[recordIndex], *((u8 *) (((char *) (*((s32 *) (((char *) profile) + 0xC)))) + 9)), *((u8 *) (((char *) (*((s32 *) (((char *) profile) + 0xC)))) + 0xA))) != 0)
                   {
                     writeSaveRecord(*((s32 *) (((char *) profile) + 0xC)), ((P78 *) wonderBackdropState)->e, recordIndex * 0x78);
                   }

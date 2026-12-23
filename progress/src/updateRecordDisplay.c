@@ -48,7 +48,7 @@ void finishDisplayListBatch(Gfx **); /* matched callee */
 s32 getMenuTextWidth(s32 *, void *); /* matched callee */
 u8 getWonderRankFromRate(void *); /* matched callee */
 void * findPlayerRecordEntry(void *, void *); /* matched callee */
-s32 func_8007AADC(void *, u8, u8); /* matched callee */
+s32 recordEntryMatchesValues(void *, u8, u8); /* matched callee */
 void func_8007B420(void *); /* matched callee */
 void * allocateScrollerAssetBuffer(s32); /* matched callee */
 void freeHeapBlock(void *); /* matched callee */
@@ -233,7 +233,7 @@ void updateRecordDisplay(void) {
                     if (((err >> 4) & 0xF) == 0) {
                         file = err;
                         err = submitNameEntryCommand(&D_8010DE40, file, 0x20, 0, mem, D_800D0154);
-                        if (func_8007AADC(mem, g->pak[D_800D0154]->x9, g->pak[D_800D0154]->xA)) {
+                        if (recordEntryMatchesValues(mem, g->pak[D_800D0154]->x9, g->pak[D_800D0154]->xA)) {
                             bzero(mem, 0x80);
                             func_8007B420(g->pak[D_800D0154]);
                             writeSaveRecord(g->pak[D_800D0154], mem, 0);

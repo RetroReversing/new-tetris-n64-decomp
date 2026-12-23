@@ -20,6 +20,10 @@ M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK freeHeapBlock(s32);                         /* extern */
 extern s32 wonderPauseMenuState;
 
+/**
+ * Waits for asset transfers to finish, frees the Wonder pause menu allocation, and clears its stored
+ * pointer.
+ */
 void clearWonderPauseMenu(void) {
     waitForAssetTransfers();
     freeHeapBlock(wonderPauseMenuState);

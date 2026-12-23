@@ -34,7 +34,7 @@ void func_8007A648();
 u32 countSetBits();
 void initializePieceRenderState();
 MenuNode *createWonderSceneObject();
-s32 func_8007AADC();
+s32 recordEntryMatchesValues();
 MenuNode *releaseAllocationBlock();
 void writeSaveRecord();
 void func_8007B420();
@@ -360,7 +360,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         switch (old->kind & 0xF) {
                         case 0xD:
                             for (j = 0; j < 0x20; j++) {
-                                if (func_8007AADC(wonderBackdropState->saves[j], name->node->id, name->node->slot)) {
+                                if (recordEntryMatchesValues(wonderBackdropState->saves[j], name->node->id, name->node->slot)) {
                                     func_8007A62C(wonderBackdropState, j);
                                     bzero(wonderBackdropState->saves[j], 0x78);
                                     name->node = releaseAllocationBlock(name->node);
@@ -400,7 +400,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                     if (((status >> 4) & 0xF) == 0) {
                                         number = status;
                                         status = submitNameEntryCommand(&D_8010DE40, number, 0x20, 0, buf, name->color);
-                                        if (func_8007AADC(buf, name->node->save->id, name->node->save->slot)) {
+                                        if (recordEntryMatchesValues(buf, name->node->save->id, name->node->save->slot)) {
                                             status = initializeAudioTask(&D_8010DE40, &file, name->color);
                                             if ((status >> 4) & 0xF) {
                                                 name->mode = 0xFA;
@@ -1172,7 +1172,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                             freeHeapBlock(buf);
                                             return;
                                         }
-                                        if (func_8007AADC(buf, name->node->save->id, name->node->save->slot)) {
+                                        if (recordEntryMatchesValues(buf, name->node->save->id, name->node->save->slot)) {
                                             status = initializeAudioTask(&D_8010DE40, &file, name->color);
                                             if ((status >> 4) & 0xF) {
                                                 name->mode = 0xFA;
@@ -1254,7 +1254,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                                 }
                                                 if (((status >> 4) & 0xF) == 0) {
                                                     for (j = 0; j < 0x20; j++) {
-                                                        if (func_8007AADC(wonderBackdropState->saves[j], name->node->id, name->node->slot)) {
+                                                        if (recordEntryMatchesValues(wonderBackdropState->saves[j], name->node->id, name->node->slot)) {
                                                             status = sendMessageAndWait(&D_8010DE40, status, 0x80, 0, wonderBackdropState->saves[j], name->color);
                                                             if ((status >> 4) & 0xF) {
                                                                 initializeAudioTask(&D_8010DE40, &file, name->color);
@@ -1330,7 +1330,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                                 freeHeapBlock(buf);
                                                 return;
                                             }
-                                            if (func_8007AADC(buf, name->node->save->id, name->node->save->slot)) {
+                                            if (recordEntryMatchesValues(buf, name->node->save->id, name->node->save->slot)) {
                                                 status = initializeAudioTask(&D_8010DE40, &file, name->color);
                                                 if ((status >> 4) & 0xF) {
                                                     name->mode = 0xFA;
