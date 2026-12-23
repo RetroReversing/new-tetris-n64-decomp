@@ -16,11 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void initializePieceVisualState(void *arg0, s32 arg1, u8 arg2) {
-    (*(volatile s32 *)((s8 *)arg0 + 0x520)) = arg1;
-    (*(u16 *)((s8 *)arg0 + 0x528)) = 0xFFFF;
-    (*(s16 *)((s8 *)arg0 + 0x524)) = -1;
-    (*(s16 *)((s8 *)arg0 + 0x526)) = -1;
-    (*(s8 *)((s8 *)arg0 + 0)) = (s8) (arg2);
-    (*(s8 *)((s8 *)arg0 + 0x52A)) = 0;
+/**
+ * Initializes a piece visual state with its identifier and default sentinel values. The final byte
+ * records whether the state is enabled.
+ */
+void initializePieceVisualState(void *visualState, s32 stateId, u8 enabled) {
+    (*(volatile s32 *)((s8 *)visualState + 0x520)) = stateId;
+    (*(u16 *)((s8 *)visualState + 0x528)) = 0xFFFF;
+    (*(s16 *)((s8 *)visualState + 0x524)) = -1;
+    (*(s16 *)((s8 *)visualState + 0x526)) = -1;
+    (*(s8 *)((s8 *)visualState + 0)) = (s8) (enabled);
+    (*(s8 *)((s8 *)visualState + 0x52A)) = 0;
 }

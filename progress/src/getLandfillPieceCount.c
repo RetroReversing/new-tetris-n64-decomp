@@ -18,6 +18,10 @@ extern f32 m2c_fbits;
 
 extern s32 *playerLandfillRenderStates;
 
-u8 getLandfillPieceCount(u8 arg0) {
-    return M2C_FIELD((*playerLandfillRenderStates + ((arg0) * 0x24)), u8 *, 0x1D);
+/**
+ * Returns the piece count stored in the selected player's landfill render state. Each player state
+ * occupies 0x24 bytes in the render state array.
+ */
+u8 getLandfillPieceCount(u8 playerIndex) {
+    return M2C_FIELD((*playerLandfillRenderStates + ((playerIndex) * 0x24)), u8 *, 0x1D);
 }

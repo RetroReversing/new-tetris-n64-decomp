@@ -3,7 +3,7 @@
 extern void func_800529A8(void *, s32);
 extern void func_80069668(void *);
 extern void initializeLineEffect(void *, s32, u8);
-extern void func_80072300(u8);
+extern void markLandfillRenderStateComplete(u8);
 extern void forwardPlayerOverflow(u32);
 extern void *playPieceMoveSound(s32, s32, u8);
 extern s32 markPlayerResultPieceCells(s32, s32);
@@ -89,7 +89,7 @@ void updatePlayerResults(u8 *gameState) {
         }
         D_800D0540 = 0;
     }
-    func_80072300(D_8011EF21);
+    markLandfillRenderStateComplete(D_8011EF21);
     F(gameState, s8, 0) = 3;
     F(gameState, s8, 2) = 0;
 }
