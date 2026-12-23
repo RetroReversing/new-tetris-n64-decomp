@@ -1,5 +1,5 @@
 s32 osSendMesg(void *, void *, s32);
-extern s32 eepromSize;
+extern s32 eepromBufferSize;
 
 typedef struct S_arg0 {
     u8 pad_0[0x2560];
@@ -22,7 +22,7 @@ void updateEepromBuffer(S_arg0 *eepromManager, u8 *newContents) {
     s32 blockIndex;
     s32 byteIndex;
 
-    for (blockIndex = 0; blockIndex < eepromSize / 8; blockIndex++) {
+    for (blockIndex = 0; blockIndex < eepromBufferSize / 8; blockIndex++) {
         for (byteIndex = 0; byteIndex < 8; byteIndex++) {
             if (newContents[blockIndex * 8 + byteIndex] != eepromManager->f_25B0[blockIndex * 8 + byteIndex]) {
                 eepromManager->f_25B4[blockIndex] = 1;
@@ -30,7 +30,7 @@ void updateEepromBuffer(S_arg0 *eepromManager, u8 *newContents) {
             }
         }
     }
-    for (blockIndex = 0; blockIndex < eepromSize; blockIndex++) {
+    for (blockIndex = 0; blockIndex < eepromBufferSize; blockIndex++) {
         eepromManager->f_25B0[blockIndex] = newContents[blockIndex];
     }
     if (eepromManager->f_25AE & 0x10) {

@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 eepromSize;
+extern s32 eepromBufferSize;
 
 void func_8007A508(s32 arg0, u8 arg1) {
-    M2C_FIELD((arg0 + eepromSize), s8 *, -1) = (s8) (M2C_FIELD((eepromSize + arg0), u8 *, -1) & ~(1 << (arg1)));
+    M2C_FIELD((arg0 + eepromBufferSize), s8 *, -1) = (s8) (M2C_FIELD((eepromBufferSize + arg0), u8 *, -1) & ~(1 << (arg1)));
 }

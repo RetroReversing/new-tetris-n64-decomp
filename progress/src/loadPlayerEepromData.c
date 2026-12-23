@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK updateEepromBuffer(void *, s32);                 /* extern */
 M2C_UNK queuePlayerEepromLoad(void *, s32);                 /* extern */
 M2C_UNK initializeEepromData(s32, void *);                 /* extern */
-extern s32 eepromSize;
+extern s32 eepromBufferSize;
 
 /**
  * Selects a player's EEPROM bank, initializes it when its marker is invalid, updates the buffer, and
@@ -32,7 +32,7 @@ void loadPlayerEepromData(s32 playerIndex, void *eepromState) {
 
         } while (M2C_FIELD(eepromState, u8 *, 0x25B8) != 0);
     }
-    if (M2C_FIELD((eepromSize + playerIndex), u8 *, -2) != 0x69) {
+    if (M2C_FIELD((eepromBufferSize + playerIndex), u8 *, -2) != 0x69) {
         initializeEepromData(playerIndex, eepromState);
     }
     updateEepromBuffer(eepromState, playerIndex);

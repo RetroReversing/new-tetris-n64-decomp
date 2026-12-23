@@ -1,6 +1,6 @@
 s32 osEepromProbe(void *);
 s32 allocateScrollerAssetBuffer(s32);
-extern s32 eepromSize;
+extern s32 eepromBufferSize;
 
 /**
  * Probes the EEPROM attached to the save data, allocates buffers sized for the detected device, and
@@ -13,19 +13,19 @@ s32 initializeEepromBuffers(u8 *saveData) {
     if (eepromType != 0) {
         switch (eepromType) {
             case 1:
-                eepromSize = 0x200;
+                eepromBufferSize = 0x200;
                 break;
             case 2:
-                eepromSize = 0x800;
+                eepromBufferSize = 0x800;
                 break;
         }
-        *(s32 *)(saveData + 0x25B0) = allocateScrollerAssetBuffer(eepromSize);
-        *(s32 *)(saveData + 0x25B4) = allocateScrollerAssetBuffer(eepromSize / 8);
+        *(s32 *)(saveData + 0x25B0) = allocateScrollerAssetBuffer(eepromBufferSize);
+        *(s32 *)(saveData + 0x25B4) = allocateScrollerAssetBuffer(eepromBufferSize / 8);
         *(u16 *)(saveData + 0x25AE) |= 0x10;
-        for (eepromType = 0; eepromType < eepromSize; eepromType++) {
+        for (eepromType = 0; eepromType < eepromBufferSize; eepromType++) {
             *(s8 *)(*(s32 *)(saveData + 0x25B0) + eepromType) = 0;
         }
-        for (eepromType = 0; eepromType < eepromSize / 8; eepromType++) {
+        for (eepromType = 0; eepromType < eepromBufferSize / 8; eepromType++) {
             *(s8 *)(*(s32 *)(saveData + 0x25B4) + eepromType) = 0;
         }
     }

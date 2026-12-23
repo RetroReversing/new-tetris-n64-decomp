@@ -8,7 +8,7 @@ static s32 D_800DF340;
  */
 void releaseAudioHandles(void *audioManager) {
   s32 sampleIndex;
-  func_8008780C(audioManager);
+  sendGameMessageAndWait(audioManager);
   waitForAssetTransfers();
   if (*(s32 *)((char *)audioManager + 0x444) != 0) {
     debugPrint(&D_800DF2F4, D_800DF324, *(s32 *)((char *)audioManager + 0x444), func_8007E4A4());

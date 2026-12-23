@@ -1,10 +1,10 @@
-extern s32 eepromSize;
+extern s32 eepromBufferSize;
 
 s8 func_8007A4A0(s32 arg0) {
     u8 sp7;
     s32 sp0;
 
-    sp7 = (*(u8 *)((s8 *)(eepromSize + arg0) + (-1)));
+    sp7 = (*(u8 *)((s8 *)(eepromBufferSize + arg0) + (-1)));
     sp0 = 0;
 loop_1:
     if (!(sp7 & (1 << sp0))) {

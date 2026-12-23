@@ -3,7 +3,7 @@ s32 waitForAssetTransfers();
 s32 freeHallOfFameEntryBuffers();
 s32 freeHallOfFamePageBuffers();
 s32 freeHallOfFameEntries();
-s32 func_80077028();
+s32 releaseHallOfFamePageAssets();
 extern s16 D_800CFED4;
 extern char D_800D02B8[];
 extern char D_800D02E8[];
@@ -38,13 +38,13 @@ void drawHallOfFamePageEntries(s32 arg0) {
     if (D_800CFED4 == 1) {
         switch (D_8011FB5C) {
         case 0:
-            func_80077028(D_800D02B8);
+            releaseHallOfFamePageAssets(D_800D02B8);
             freeHallOfFameEntries(D_800D1030);
             freeHallOfFamePageBuffers(D_8011FB40);
             break;
         case 1:
-            func_80077028(D_800D0468);
-            func_80077028(D_800D03A8);
+            releaseHallOfFamePageAssets(D_800D0468);
+            releaseHallOfFamePageAssets(D_800D03A8);
             freeHallOfFameEntries(D_800D2890);
             break;
         case 2:
@@ -53,23 +53,23 @@ void drawHallOfFamePageEntries(s32 arg0) {
             freeHallOfFameEntries(D_800D292C);
             break;
         case 3:
-            func_80077028(D_800D0408);
-            func_80077028(D_800D0318);
+            releaseHallOfFamePageAssets(D_800D0408);
+            releaseHallOfFamePageAssets(D_800D0318);
             freeHallOfFameEntries(D_800D2008);
             break;
         case 4:
-            func_80077028(D_800D0378);
+            releaseHallOfFamePageAssets(D_800D0378);
             freeHallOfFameEntries(D_800D2C38);
             break;
         case 5:
-            func_80077028(D_800D03D8);
-            func_80077028(D_800D02E8);
+            releaseHallOfFamePageAssets(D_800D03D8);
+            releaseHallOfFamePageAssets(D_800D02E8);
             freeHallOfFameEntries(D_800D181C);
             freeHallOfFameEntries(D_800D1510);
             break;
         case 6:
-            func_80077028(D_800D0438);
-            func_80077028(D_800D0348);
+            releaseHallOfFamePageAssets(D_800D0438);
+            releaseHallOfFamePageAssets(D_800D0348);
             freeHallOfFameEntries(D_800D20A4);
             break;
         case 7:

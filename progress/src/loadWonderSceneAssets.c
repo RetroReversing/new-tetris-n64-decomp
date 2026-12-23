@@ -3,7 +3,7 @@ s32 loadWonderImage();
 s32 func_80085408();
 s32 loadAudioSequence();
 s32 func_8008777C();
-s32 func_8008780C();
+s32 sendGameMessageAndWait();
 extern char D_5B9AB0[];
 extern u8 wonderSceneReady;
 extern u16 gEndScrollerPlayerIndex;
@@ -19,7 +19,7 @@ void loadWonderSceneAssets(s32 sceneIndex, void *sceneState, u8 loadMode) {
     void *imageBuffer;
 
     if (wonderSceneReady != 0xC) {
-        func_8008780C(sceneState);
+        sendGameMessageAndWait(sceneState);
         if (loadMode != 2) {
             *(s32 *)((s8 *)D_8011FCF0 + 0x18EC) = sceneIndex;
         }

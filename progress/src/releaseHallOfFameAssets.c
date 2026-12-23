@@ -6,7 +6,7 @@ typedef struct {
 extern s32 D_800E1F68;
 
 void func_800A6AA8(s32);
-void func_80077028(void *);
+void releaseHallOfFamePageAssets(void *);
 void waitForAssetTransfers(void);
 
 /**
@@ -24,7 +24,7 @@ void releaseHallOfFameAssets(S_func_80044218_arg0 *assetGroup) {
     }
     assetIndex = 0;
     for (; assetGroup->entries[assetIndex] != 0; assetIndex++) {
-        func_80077028(assetGroup->entries[assetIndex]);
+        releaseHallOfFamePageAssets(assetGroup->entries[assetIndex]);
     }
     assetGroup->entries = 0;
     waitForAssetTransfers();

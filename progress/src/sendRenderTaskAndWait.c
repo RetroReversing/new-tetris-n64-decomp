@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8008777C(s32);                         /* extern */
-M2C_UNK func_8008780C(s32);                         /* extern */
+M2C_UNK sendGameMessageAndWait(s32);                         /* extern */
 M2C_UNK osJamMesg(M2C_UNK *, s16 *, M2C_UNK);       /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
 extern M2C_UNK D_80128CE0;
@@ -31,7 +31,7 @@ Dc0 D_80128DC0;
 void sendRenderTaskAndWait(s32 taskId) {
     M2C_UNK messageResult;
 
-    func_8008780C(taskId);
+    sendGameMessageAndWait(taskId);
     func_8008777C(taskId);
     D_80128DC0.m0 = 4;
     D_80128DC0.m4 = taskId;

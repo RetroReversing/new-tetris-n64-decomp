@@ -1,6 +1,6 @@
 extern void bzero(void *, s32);
 extern void updateEepromBuffer(void *, s32);
-extern s32 eepromSize;
+extern s32 eepromBufferSize;
 
 /**
  * Clears an EEPROM data image, marks each block initialized, and writes the trailing signature bytes.
@@ -9,16 +9,16 @@ extern s32 eepromSize;
 void initializeEepromData(s32 eepromData, void *controllerState) {
     s32 offset;
 
-    bzero((void *)eepromData, eepromSize);
-    for (offset = 0; offset < eepromSize; offset++) {
+    bzero((void *)eepromData, eepromBufferSize);
+    for (offset = 0; offset < eepromBufferSize; offset++) {
         *(u8 *)(*(u8 **)((u8 *)controllerState + 0x25B0) + offset) = 1;
     }
-    *(s8 *)(eepromData + eepromSize - 2) = 0x69;
-    *(s8 *)(eepromData + eepromSize - 1) = 0;
-    *(s8 *)(eepromData + eepromSize - 3) = 0;
-    *(s8 *)(eepromData + eepromSize - 4) = 0;
-    *(s8 *)(eepromData + eepromSize - 5) = 0;
-    *(s8 *)(eepromData + eepromSize - 6) = 0;
+    *(s8 *)(eepromData + eepromBufferSize - 2) = 0x69;
+    *(s8 *)(eepromData + eepromBufferSize - 1) = 0;
+    *(s8 *)(eepromData + eepromBufferSize - 3) = 0;
+    *(s8 *)(eepromData + eepromBufferSize - 4) = 0;
+    *(s8 *)(eepromData + eepromBufferSize - 5) = 0;
+    *(s8 *)(eepromData + eepromBufferSize - 6) = 0;
     updateEepromBuffer(controllerState, eepromData);
     if (*(u8 *)((u8 *)controllerState + 0x25B9) != 0) {
         do {

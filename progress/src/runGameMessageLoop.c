@@ -99,7 +99,7 @@ void func_80048B64(void);
 void initializeGameSubsystems(void);
 void applyPendingVideoMode(void);
 void initializeOrRestoreSaveRecord(s32 arg0);
-void func_8008780C(void *arg0);
+void sendGameMessageAndWait(void *arg0);
 void func_80088C14(void *arg0);
 void startPiDmaWorker(s32 arg0, s32 arg1);
 void initializeSramPiHandle(void);
@@ -151,8 +151,8 @@ void runGameMessageLoop(void *arg0) {
         case 4:
             initializeVideoModeTables();
             func_80088C14(&pieceAudioState);
-            func_8008780C(&D_80122010);
-            func_8008780C(&gWonderBackdropState);
+            sendGameMessageAndWait(&D_80122010);
+            sendGameMessageAndWait(&gWonderBackdropState);
             D_800CFE38 += 0xF423F;
             break;
         }

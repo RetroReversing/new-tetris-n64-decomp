@@ -47,7 +47,7 @@ extern u8 D_800C5590;
 extern u8 D_800C5594;
 extern u8 D_800C5598;
 extern char D_800DB3BC[];
-extern s32 eepromSize;
+extern s32 eepromBufferSize;
 extern u8 D_800E1F14[];
 extern Ctl *D_800E1F18;
 
@@ -171,7 +171,7 @@ void func_8003BF90(Ctl *arg0) {
                 if (osRecvMesg(&D_800E1F18->eepQ, &eep, 0) == 0) {
                     switch (eep->type) {
                     case 1:
-                        for (j = 0; j < eepromSize / 8; j++) {
+                        for (j = 0; j < eepromBufferSize / 8; j++) {
                             if (D_800E1F18->eepDirty[j] == 1) {
                                 D_800E1F18->eepDirty[j] = 0;
                                 if (osEepromWrite(&D_800E1F18->siQ, j, &D_800E1F18->eepBuf[j * 8]) != 0) {
@@ -183,13 +183,13 @@ void func_8003BF90(Ctl *arg0) {
                         D_800E1F18->writing = 0;
                         break;
                     case 2:
-                        for (j = 0; j < eepromSize / 8; j++) {
+                        for (j = 0; j < eepromBufferSize / 8; j++) {
                             if (osEepromRead(&D_800E1F18->siQ, j, &D_800E1F18->eepBuf[j * 8]) != 0) {
                                 break;
                             }
                             osRecvMesg(&D_800E1F18->siQ, &eep, 1);
                         }
-                        for (j = 0; j < eepromSize; j++) {
+                        for (j = 0; j < eepromBufferSize; j++) {
                             D_800E1F18->eepOut[j] = D_800E1F18->eepBuf[j];
                         }
                         D_800E1F18->reading = 0;
