@@ -1,7 +1,7 @@
 s32 beginDisplayListBatch(s32 *);
 s32 finishDisplayListBatch(s32 *);
 s32 drawStatusIcons(s32);
-s32 func_800733F0(void *);
+s32 renderPieceColorSwatches(void *);
 extern s32 gDisplayListHead;
 void func_800735D8(void *arg0)
 {
@@ -10,7 +10,7 @@ register s32 var_s0;
   {
     do
     {
-      func_800733F0(arg0);
+      renderPieceColorSwatches(arg0);
     }
     while (0);
     beginDisplayListBatch(&gDisplayListHead);

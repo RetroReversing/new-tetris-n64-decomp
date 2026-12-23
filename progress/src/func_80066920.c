@@ -1,7 +1,7 @@
 typedef struct { s16 lo; u16 hi; } Pair80066920;
 void func_800667DC(u8 *arg0, Pair80066920 arg1, Pair80066920 arg2, s32 arg3);
 s32 findPiecePlacementNearRow(s32 arg0, s32 arg1, s32 arg2);
-u8 func_8003DBC0(s32 arg0, s8 arg1, s32 arg2);
+u8 hasSidewaysPieceOpening(s32 arg0, s8 arg1, s32 arg2);
 s32 func_80065154(s32 arg0, s32 arg1);
 void func_80065620(u8 *arg0);
 void func_8006567C(u8 *arg0);
@@ -26,7 +26,7 @@ void func_80066920(u8 *arg0, s32 arg1) {
     temp_t4 = (u8)(*(u16 *)((s8 *)arg0 + 0x550) >> 14);
     if (*(u8 *)((s8 *)arg0 + 0xA6A) != 0) {
         if (findPiecePlacementNearRow(subroutine_arg1, temp_t2, temp_t4) != 0 ||
-            func_8003DBC0(subroutine_arg1, (s8)temp_t2, temp_t4) != 0) {
+            hasSidewaysPieceOpening(subroutine_arg1, (s8)temp_t2, temp_t4) != 0) {
             func_80065620(arg0 + 0xA40);
         } else {
             func_8006567C(arg0 + 0xA40);

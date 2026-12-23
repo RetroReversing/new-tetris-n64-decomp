@@ -37,7 +37,7 @@ typedef struct {
     void **players; /* 2610 */
 } Ctl;
 s32 osGbpakReadWrite();
-s32 func_800B3620(); s32 transferPfsFileData(); s32 osPfsAllocateFile(); s32 func_800B4EE0(); s32 osPfsDeleteFile();
+s32 initializeControllerPak(); s32 transferPfsFileData(); s32 osPfsAllocateFile(); s32 func_800B4EE0(); s32 osPfsDeleteFile();
 s32 func_800B5300(); s32 func_800B5420(); s32 osPfsRepairId(); s32 osPfsFreeBlocks(); s32 initializeGbPak();
 s32 osGbpakPower(); s32 func_800B5B30(); s32 func_800B5CF0(); s32 osMotorInit(); s32 __osMotorAccess();
 s32 osRecvMesg(); s32 osSendMesg(); s32 osEepromRead(); s32 osEepromWrite(); s32 osContStartReadData();
@@ -199,7 +199,7 @@ void func_8003BF90(Ctl *arg0) {
                 if (osRecvMesg(&D_800E1F18->pakQ, &pak, 0) == 0) {
                     switch (pak->type) {
         case 0:
-            pak->ret = func_800B3620(&D_800E1F18->siQ, &D_800E1F18->pfs[pak->ch], pak->ch);
+            pak->ret = initializeControllerPak(&D_800E1F18->siQ, &D_800E1F18->pfs[pak->ch], pak->ch);
             if (pak->ret != 0) {
                 pak->ret = ((pak->ret << 4) & 0xF0) | 0xF;
             }
