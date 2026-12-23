@@ -16,6 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void preserveGameplayCallArguments(s32 arg0, M2C_UNK arg1) {
+/**
+ * Preserves two incoming gameplay arguments in the caller's stack argument area before returning.
+ */
+void preserveGameplayCallArguments(s32 gameplayContext, M2C_UNK frameOptions) {
 
 }
