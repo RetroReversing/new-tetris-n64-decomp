@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800A39B0(void); /* matched callee */
+void updateGameClock(void); /* matched callee */
 M2C_UNK osCreateMesgQueue(void *, void *, M2C_UNK); /* extern */
 M2C_UNK osCreateThread(void *, M2C_UNK, M2C_UNK *, void *, s32, s32); /* extern */
 M2C_UNK osSetEventMesg(M2C_UNK, void *, M2C_UNK);   /* extern */
@@ -48,6 +48,6 @@ void initializeControllerInputThread(u8 *arg0, s32 arg1, s32 arg2, M2C_UNK arg3,
     osViSetEvent(arg0 + 0x40, 0x29A, arg4);
     osCreateThread(arg0 + 0xB0, 4, &runControllerInputThread, arg0, arg1, arg2);
     osStartThread(arg0 + 0xB0);
-    func_800A39B0();
+    updateGameClock();
     D_800D0180 = 1;
 }

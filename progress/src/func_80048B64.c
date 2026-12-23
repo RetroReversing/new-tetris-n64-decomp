@@ -15,7 +15,7 @@ void *appendWonderViewerRenderCommands();
 s32 updateControllerInputState();
 s32 getAudioManagerBufferCount();
 s32 dispatchWonderSceneUpdate();
-s32 func_800A3A8C();
+s32 advanceGameClockToTime();
 s32 drawScoreProgressBars();
 s32 osGetCount();
 s64 osGetTime();
@@ -71,7 +71,7 @@ void func_80048B64(void) {
     void *sp28;
     void *sp24;
 
-    func_800A3A8C(D_8010BE1C);
+    advanceGameClockToTime(D_8010BE1C);
     D_801295E8 = osGetCount();
     sp6C = (gEndScrollerPlayerIndex * 0x68) + D_800E1FA0;
     (*(s64 *)((s8 *)(*(s32 **)((s8 *)sp6C + 0x54)) + 8)) = osGetTime();

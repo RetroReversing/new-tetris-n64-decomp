@@ -16,12 +16,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800A39B0();                            /* extern */
+M2C_UNK updateGameClock();                            /* extern */
 extern s32 elapsedGameTimeSeconds;
 
-void setElapsedGameTimeSeconds(s32 arg0) {
-int *__repair_home0 = &arg0;
+/**
+ * Refreshes the game clock, then stores the supplied elapsed time in seconds. The caller provides the
+ * value recorded for the current game-time update.
+ */
+void setElapsedGameTimeSeconds(s32 elapsedSeconds) {
+int *__repair_home0 = &elapsedSeconds;
 
-    func_800A39B0();
+    updateGameClock();
     elapsedGameTimeSeconds = (*__repair_home0);
 }

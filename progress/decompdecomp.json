@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798005224.039069,
- "revision": 14615,
+ "saved_at": 1798005266.626586,
+ "revision": 14618,
  "title": "NEW TETRIS",
  "platform": "n64",
  "game": {
@@ -555,7 +555,7 @@
   },
   "433420:2148153996": {
    "vram": 2148153996,
-   "function": "func_800A3A8C",
+   "function": "advanceGameClockToTime",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -1325,7 +1325,7 @@
   },
   "433200:2148153776": {
    "vram": 2148153776,
-   "function": "func_800A39B0",
+   "function": "updateGameClock",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -2698,7 +2698,7 @@
   },
   "433972:2148154548": {
    "vram": 2148154548,
-   "function": "func_800A3CB4",
+   "function": "buildOffsetQuaternionMatrix",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -9948,27 +9948,25 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
   },
-  "func_800A39B0": {
+  "updateGameClock": {
    "vram": 2148153776,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_800A39B0.c"
+   "readable": false
   },
   "setElapsedGameTimeSeconds": {
    "vram": 2148153812,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "advanceGameClock": {
    "vram": 2148153852,
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
   },
-  "func_800A3A8C": {
+  "advanceGameClockToTime": {
    "vram": 2148153996,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800A3A8C.c"
+   "readable": true
   },
   "func_800A3AB4": {
    "vram": 2148154036,
@@ -10031,11 +10029,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
   },
-  "func_800A3CB4": {
+  "buildOffsetQuaternionMatrix": {
    "vram": 2148154548,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false,
-   "build": "src/main/func_800A3CB4.c"
+   "readable": true
   },
   "rotateModelMatrixAroundAxis": {
    "vram": 2148154588,
@@ -12078,12 +12075,12 @@
   "randomInRange": "local_source_12884902940",
   "getRandomNormalizedValue": "local_source_12884902941",
   "randomFloatBetweenBounds": "local_source_12884902942",
-  "func_800A39B0": "local_source_12884902943",
+  "updateGameClock": "local_source_12884902943",
   "advanceGameClock": "local_source_12884902945",
   "translateMatrix3D": "local_source_12884902955",
   "buildObjectRotationMatrix": "local_source_12884902956",
   "applyRotationToMatrix": "local_source_12884902957",
-  "func_800A3CB4": "local_source_12884902958",
+  "buildOffsetQuaternionMatrix": "local_source_12884902958",
   "rotateModelMatrixAroundAxis": "local_source_12884902959",
   "normalizeAndScaleMatrix": "local_source_12884902960",
   "setMatrixAlignment": "local_source_12884902962",
@@ -18587,7 +18584,7 @@
    "status": "open"
   },
   {
-   "name": "func_800A39B0",
+   "name": "updateGameClock",
    "vram": 2148153776,
    "size": 36,
    "status": "open"
@@ -18605,7 +18602,7 @@
    "status": "open"
   },
   {
-   "name": "func_800A3A8C",
+   "name": "advanceGameClockToTime",
    "vram": 2148153996,
    "size": 40,
    "status": "open"
@@ -18677,7 +18674,7 @@
    "status": "open"
   },
   {
-   "name": "func_800A3CB4",
+   "name": "buildOffsetQuaternionMatrix",
    "vram": 2148154548,
    "size": 40,
    "status": "open"
@@ -27289,6 +27286,12 @@
    "kind": "func"
   },
   {
+   "name": "updateGameClock",
+   "address": 2148153776,
+   "size": 36,
+   "kind": "func"
+  },
+  {
    "name": "setElapsedGameTimeSeconds",
    "address": 2148153812,
    "size": 40,
@@ -27298,6 +27301,12 @@
    "name": "advanceGameClock",
    "address": 2148153852,
    "size": 144,
+   "kind": "func"
+  },
+  {
+   "name": "advanceGameClockToTime",
+   "address": 2148153996,
+   "size": 40,
    "kind": "func"
   },
   {
@@ -27328,6 +27337,12 @@
    "name": "applyRotationToMatrix",
    "address": 2148154416,
    "size": 132,
+   "kind": "func"
+  },
+  {
+   "name": "buildOffsetQuaternionMatrix",
+   "address": 2148154548,
+   "size": 40,
    "kind": "func"
   },
   {
