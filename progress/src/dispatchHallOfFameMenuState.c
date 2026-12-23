@@ -1,5 +1,5 @@
-void func_80044424(void *); /* matched callee */
-void func_80044464(void *); /* matched callee */
+void openHallOfFameScreen(void *); /* matched callee */
+void resetHallOfFameCharacter(void *); /* matched callee */
 void handleHallOfFameMenuAction(u8 *);
 void releaseHallOfFameAssets(void *);
 void refreshHallOfFameMenu(void *);
@@ -27,7 +27,7 @@ void dispatchHallOfFameMenuState(void) {
                 refreshHallOfFameMenu(menuState);
                 return;
             }
-            func_80044464(menuState);
+            resetHallOfFameCharacter(menuState);
             return;
         case 9:
             releaseHallOfFameAssets(menuState);
@@ -35,19 +35,19 @@ void dispatchHallOfFameMenuState(void) {
             return;
         case 5:
             releaseHallOfFameAssets(menuState);
-            func_80044424(menuState);
+            openHallOfFameScreen(menuState);
             return;
         case 13:
             if (D_800CF840 == 0) {
                 *(s8 *)((u8 *)menuState + 1) = (s8) (*(s8 *)((u8 *)menuState + 1) + 1);
                 D_800CF840 = 1;
                 releaseHallOfFameAssets(menuState);
-                func_80044464(menuState);
+                resetHallOfFameCharacter(menuState);
                 *(u8 *)menuState = 0xC;
                 return;
             }
             releaseHallOfFameAssets(menuState);
-            func_80044464(menuState);
+            resetHallOfFameCharacter(menuState);
             return;
         case 14:
         case 15:
