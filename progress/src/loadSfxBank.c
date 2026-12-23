@@ -7,7 +7,7 @@ extern s32 getWonderImageLoadSize(s32, s32);
 extern void *allocateScrollerAssetBuffer(s32);
 extern void freeHeapBlock(void *);
 extern void loadWonderImage(s32 *, void *, s32);
-extern void *func_80089030(s32 *, void *, s32, s32);
+extern void *loadSoundBankSamples(s32 *, void *, s32, s32);
 extern void reportGameError(char *, char *);
 extern void queueAudioTaskAndWait(s32 *);
 extern void sendGraphicsStopMessageAndWait(s32 *);
@@ -85,7 +85,7 @@ void loadSfxBank(s32 *bankHeader) {
             debugPrint(D_800DF4F8, D_800DF534, getWonderImageLoadSize((s32)&D_5B9AB0, firstSampleId), getWonderImageLoadSize((s32)&D_5B9AB0, firstSampleId), sampleData, getAssetHeapFreeBytes());
             loadWonderImage(&D_5B9AB0, (void *)sampleData, firstSampleId);
             firstSampleId += 1;
-            D_80126788 = (s32)func_80089030(&pieceAudioState, (void *)sampleData, D_80126788, 3);
+            D_80126788 = (s32)loadSoundBankSamples(&pieceAudioState, (void *)sampleData, D_80126788, 3);
             debugPrint(D_800DF53C, D_800DF56C, sampleData, getAssetHeapFreeBytes());
             freeHeapBlock((void *)sampleData);
 }

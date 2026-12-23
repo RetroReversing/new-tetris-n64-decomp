@@ -10429,6 +10429,15 @@
   "score_after": 1030
  },
  {
+  "function": "runFatalErrorScreen",
+  "text": "Best revision 4895a3dcc3339dcc6385, score 22053 (from 25275). Established from target assembly: sprintf buffer is `u8 sp68[0x800]` (target sp+0x68..0x868); sp868 is a 6-field 0x18-byte OSMesgQueue, sp880 is the s32 OSMesg; sp2C at 0x2C, sp4C at 0x4C, sp5C at 0x5C, sp60 at 0x60, sp4A/sp48 u16 at 0x4A/0x48, sp30 u16 at 0x30, sp88C at 0x88C; arg0 home at 0x890, $ra at 0x24; frame -0x890. The print calls use real data symbols, not string literals: cause=&D_800DEE28, sr=&D_800DEE30, fpcsr=&D_800DEFCC, and sprintf formats D_800DEFD4, D_800DEFF8, D_800DF000, D_800DF008, D_800DF028, D_800DF048, D_800DF068, D_800DF084. The 3rd func_800837FC call has args (sp68,0x50,0x1E,D_801209A0,(s32)(255.0f*D_800D38F8),(s32)(255.0f*D_800D3900),(s32)(255.0f*D_800D3908)). Controller loop stores a u16 0xFFFE (`D_801209A0[i]=0xFFFE` with `extern u16 *D_801209A0`). Remaining: 12 `lw $a1, ...` from the uninitialized `unset_a1` (target leaves $a1 unset at the 10 register-dump calls); stack offsets still +0x10..0x14 too high; float comparison scheduling and an extra float spill at 0x34. Dummy locals dummy28/64/34[0x14]/50[0xC] were tried: kept, improved score only ~140; removing any of them made it worse. Register-qualified unset_a1 produced `move $a1,$s0` x12 (worse).",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795988298.48868,
+  "score_before": 25275,
+  "score_after": 22053,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ecd1a65b60e6f1a20697be85a4c17e4a80a57b3d719d02ed36fc57cd51a09c23:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
+ },
+ {
   "function": "initializeSramPiHandle",
   "text": "Profile probe: this saved C scores 890 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 3445 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -10471,7 +10480,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1fe8b51c81778df49eddb0b2b31db10ebafadeda671539ef4697b69f8885f454"
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "843 target insns. Improved saved best 21214 -> 20361 by deleting m2c's 17 temp_* locals and inlining their expressions (frame 0xa8 -> 0x68; target 0x70). Baseline draft scored 22223. Remaining 789 diff rows are mostly register/stack layout: target slot sp2E at 0x2e vs ours 0x22; callee-output pointer `addiu $a1,$sp,0x60` vs ours 0x48; target saves $s0 at 0x18/$ra 0x1c, ours saves no $s0. prove_chain timed out at 240s (declaration_order+casts); single declaration_order swaps and sp44 s32/sp40 u8* type fixes were score-neutral or worse. guess_struct(arg0) = S_D_80120A70 (0x18 ptr, 0x80 s32, 0x84 s32, 0x350 ptr, 0x364 u8) already in project. compiler warnings about illegal pointer/integer on sp44/sp34/sp40 remain.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795989692.2286909,
@@ -10489,7 +10498,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:5096a3b28223f454b423cec176d395f900261d75863e7c05d738cb2ab0bb4987"
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "Best verified candidate revision 86edf6b84c570159db4e, score 18900 (from 21560 inherited). Changes that helped: (1) declare D_800DF700/750/794/7E4 as `extern char[]` not `static s32`, (2) pass named .rodata globals D_800DF73C/780/7D0/814 instead of C string literals to func_800B3BFC, (3) macro-alias m2c's 19 redundant s32 temps to 6 shared locals (m2c_t0..t5) and DELETE their declarations (macro alone without deleting declarations grows the frame). Frame went 0xe0 -> 0xb0, target is 0x58. Remaining 929 diff rows: 556 regalloc, 206 operand, 71 extra, 27 missing. Unused pointer temps (temp_t0*, temp_t2_2, temp_t6, temp_t7, temp_t8_5/6, temp_t9*, temp_t2_3, temp_t9_2) are still declared but macro-aliased; deleting them should shrink frame further. Target prologue saves only $ra at 0x24 and $s0 at 0x20.\n\nBest score 18900. Target frame 0x58 saving only $ra/$s0; candidate frame 0xb0. Logger strings are named globals D_800DF73C/780/7D0/814; D_800DF700/750/794/7E4 are extern data. 19 redundant s32 temps macro-aliased to m2c_t0..t5 and their declarations deleted. Remaining mismatch dominated by register allocation and redundant address recomputation from M2C_FIELD raw offsets. Next: delete the still-declared pointer temps (temp_t0*, temp_t2_2, temp_t6, temp_t7, temp_t8_5/6, temp_t9*, temp_t2_3, temp_t9_2), then convert repeated `arg0 + sp54*0x10` / `arg0->0x438` chains into a typed struct pointer to cut the 71 extra / 27 missing instructions.\nextern D_800DF7xx globals + named logger strings + macro-merged 19 m2c s32 temps into m2c_t0..t5; deleted those 19 declarations\nscore 21560 -> 18900; frame 0xe0 -> 0xb0; still 929 diff rows (556 register, 206 operand, 71 extra, 27 missing); deleting declarations after macro-aliasing was necessary (macro-only grew frame to 0xf8)",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795990702.641669,
@@ -16418,6 +16427,15 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:cd718c6e1017987dbce8f5bacdb1d7bffc1422d92fbd108b943587bf41d3fa70"
  },
  {
+  "function": "runFatalErrorScreen",
+  "text": "Compiles now (score 20613, 69%) after a whitespace-only fix to the `loop_8:` label. Still far from matching: the frame is wrong (target keeps `sp4C` at 0x4c and the 0x800 `sp68` buffer at 0x68; ours puts `sp4C` at 0x850 and the OSMesgQueue/OSMesg locals at the wrong offsets), and the sp2C-based field loads are reordered. The float/`loop_8` block (D_800D38F8..D_800D390C, D_800DF0C8..D_800DF120) also needs checking, since the diff shows target/ours address swaps at rows 400/403. Next step: first fix the local declaration order so sp4C/sp5C/sp60/sp868/sp880 land at the target offsets (0x4c, 0x5c, 0x60, 0x868, 0x880), then re-diff before touching the field loads. Expect a rewrite rather than tuning: the m2c structure is unreliable here.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797302090.040627,
+  "score_before": 20613,
+  "score_after": 20613,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
+ },
+ {
   "function": "emitMaterialRenderState",
   "text": "Measured this session: the saved candidate scores 126300 under its own profile (-O1 -mips1). Under ido-5.3 -O3 -mips2 it scored 65715, and under -O2 -mips1 it scored 83010, so neither profile is close. The first mismatch is a stack spill the target does not have: the candidate adds `addiu $sp,-0xa0` and `sw $a0,0xa0($sp)` / `lw $t6,0xa0($sp)`, while the target keeps arg0 in a register. Across the diffs, the target keeps the D_801293F0 base in $v1 and uses post-increment write pointers (`move $a1,$a0` + `addiu $a0,$a0,8`), but every build reloads the base from memory and spills. Local repair family scalar_storage_reuse gave no change (126300).",
   "by": "claude-haiku-5-5-4",
@@ -16477,7 +16495,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6e608c6030d5cc9c21573f5d8526118015569368a051f3fd7e069cd39a4181a8"
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "Releasing at low effort: the draft is untyped (many pointer/integer warnings on arg0 fields 0x18/0x80/0x84/0x350), and a correct struct typing and stack layout need a full rewrite of a 3.3 KB function, which this session cannot finish. Best is 14760 (82.4%) at revision 22f730a6602c4c6e16d7. Next step: guess_struct on arg0, then rewrite the argument spill block (sw $ra,0x1c; sw $a1..$a3 at 0x74..0x7c) and the output pointer `addiu $a1,$sp,0x60`.\na no-op whitespace patch to measure the baseline; then judged the draft's pointer typing as the limiting factor\nunchanged score 14760 (82.4%); first mismatch remains the argument spill block",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797302236.263226,
@@ -16486,7 +16504,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f31bfd20576afa63b75fd8991aee035fb35e76e09a864e3f76785711e8cbea4c"
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "Not matched; stopping because the 4 KB body needs a full rewrite, not a tuned edit. Only one compile of the submitted source was done and it failed (my placeholder source lacked the function; no real C measured). compile_patch could not anchor \"    s32 m438;\" in revision 9ffc6013123201f99c35, so the struct text differs from the displayed candidate. Next step: resubmit the full saved candidate via compile_and_diff (the m2c draft, rev 4cddd850a2654e9f8350), then fix the pointer/integer warnings at the m438 uses by typing m438 as a pointer, and compare the first diff against the saved best (18900/17344).",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797302271.55418,
@@ -17952,6 +17970,15 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:72bcb4ad8bcbeb2b364ef934e2385e80feb4a01a65688ba568bc706a88691a85"
  },
  {
+  "function": "runFatalErrorScreen",
+  "text": "Stack frame size now matches target (0x890). Best current source is revision e5b8485f55926e7d7ca7 (score 20736, saved best 20613). Top-level `u8 sp68[0x800]`, order sp68, sp4C, sp60. Remaining stack diff: sp4C is at 0x64, target 0x4c; reordering the sp5C/sp88C declarations did not move it (same score). The rest is register and order in the sp2C field-load chains, and the 2 reordered D_800D3908/D_800DF108 float constants. Next step: find a declaration order that puts sp4C at 0x4c, e.g. a dummy array before sp4C, then fix sp2C register order.\nTop-level u8 sp68[0x800]; declaration order sp68, sp4C, sp60 after OSMesgQueue sp868; swapping sp5C/sp88C did nothing.\nScore 20736 (saved 20613). Frame size matches; sp4C still at 0x64 instead of 0x4c.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797328813.8744252,
+  "score_before": 20613,
+  "score_after": 20613,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
+ },
+ {
   "function": "appendWonderPuffDisplayList",
   "text": "Compiled once this session under the function's own profile: my -O2 source scores 33809 there (saved best 27574 under own profile, 18843 under ido-5.3 -O2 -mips2). Mismatch: target frame is 0x128 vs mine 0x118, and the target's `*arg2 & 0x100` arms are laid out differently. Also the source uses M2C_MEMCPY_ALIGNED, which is not a known symbol and makes the link warn; replace it with an explicit copy of the 0x40 bytes at arg2+0x4C, or rename the address first. Next step: restore the saved best (get_candidate base=saved_best), fix the M2C_MEMCPY_ALIGNED symbol, then rewrite the top `*arg2 & 0x100` section to match the target frame before tuning registers.",
   "by": "claude-haiku-5-5-3",
@@ -18040,7 +18067,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:143465d6734d4fe10a33dd0778129b1b08a00a759bfb50e7bc4c0730148e0afa"
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "Not matched. Target is 843 instructions, 3372 bytes. Current candidate (revision 424034ceb29431067f14) measures 14631 (82.6%, 852 insns). The `sp28 = 0` init was accepted and improved the saved 14760. Mismatches are stack-layout: target saves $ra at 0x1c and $s0 at 0x18 with a 0x70 frame; the candidate saves $ra at 0x14 with a 0x78 frame, and the callee output pointer is `addiu $a1,$sp,0x60` in the target vs 0x54 here. The draft is still untyped (warning 712 on arg0 fields 0x18/0x80). Next step: guess_struct(arg0) to type the struct, then fix the local ordering so the callee output (`&sp60`) sits at 0x60 before tuning the remaining register differences.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797329598.046372,
@@ -18090,7 +18117,7 @@
   "score_after": 1030
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "Not matched. This session's only compile was a deliberately short stub I wrote by mistake, so the current candidate revision 287eec6d660ffcf0bc5e (score 100095) is that stub, not the draft. Restore the saved best (17344, from the earlier m2c-based draft) before any work. Target is 1009 instructions with a 0x58-byte frame; the stub emits only the first guard. Draft problems to fix first: the m438 field at +0x438 is a pointer to a record array, not an s32; the sp3C/sp48 locals need pointer types; the `D_800DF73C` etc. literal-string/global arguments are untested. Next step: build the full body from the target assembly, starting with the `m1570` guard and the `m1571` countdown exactly as in the saved draft, then compile the whole function once before tuning registers.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797329770.974099,
@@ -19754,6 +19781,15 @@
   "score_after": 92879
  },
  {
+  "function": "runFatalErrorScreen",
+  "text": "claude-haiku-5-5-3 (session end, release now): I can't get closer in this session. My earlier stub compile replaced the working candidate (revision 4667ffecbb81a133bc4a, score 67121). I restored saved_best (revision 49891d1fc56370e65307, historical score 20613) with get_candidate(base=\"saved_best\"), but I have not reverified it. Next step: compile saved_best once to confirm the 20613 baseline, then fix the stack frame. Target frame is 0x890, with `sw $a0, 0x890($sp)` (the arg0 spill) and sp4C at 0x4c. Check the sp68 0x7F0 buffer offset, and reorder locals so `lw $t6,0x890($sp)` appears first.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797342168.456747,
+  "score_before": 20613,
+  "score_after": 20613,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
+ },
+ {
   "function": "createBackdropMesh",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-3: Claimed and released without a compile this session. The handoff from earlier sessions records the best known result: the clean C (revision 7b8a6225148d1f8b0b8f) scores 5838 (75.7%) under its own -O1 profile, and 6093 under -O3 -mips2. Next step: try the 'cols' branch chain from `move $a2,$a0` with the -0x38 frame, instead of hoisting arg1/30 as the current C does. Do not reuse the m2c draft's __repair_* scaffolding.",
   "by": "claude-haiku-5-5-3",
@@ -19833,7 +19869,7 @@
   "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:121ede8e792dc3d01847159ca7dad2ff71c23347a1fdd8c477349471836b340a"
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "Best stays 14631 (82.6%, revision 424034ceb29431067f14). One hand rewrite this session scored 25203: it has many pointer-type warnings (`*(s32 *)(...)` used where the field is a pointer), so its register layout is off. Target frame: $ra at 0x1c, $s0 at 0x18, the callee output pointer `addiu $a1,$sp,0x60`, slot sp2E at 0x2e. Ours: $ra at 0x14, frame 0x78, `addiu $a1,$sp,0x54`. Next step: type the (arg0+0x18) and (arg0+0x350) fields as `s32 **` so the pointer loads are not warned, then fix the frame and the sp60 slot before the loop bodies.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797383983.430273,
@@ -19851,7 +19887,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1fe8b51c81778df49eddb0b2b31db10ebafadeda671539ef4697b69f8885f454"
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: the 1009-instruction target needs a full rewrite, not a tuned edit. The saved candidate is an m2c draft with unresolved temporaries and m2c_t* macros, and it has struct-field assignments the compiler rejects (illegal pointer/integer combinations at the `*(s32 *)((...->m438) + sp54*0x14)` sites). Next step: rebuild from the target assembly with a proper struct for arg0 (m41D, m438, m43C, m1570-m1584), then compile the first branch (flag 1 vs else) alone.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797383999.194851,
@@ -19977,7 +20013,7 @@
   "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:121ede8e792dc3d01847159ca7dad2ff71c23347a1fdd8c477349471836b340a"
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; no compile run. Target is 843 instructions (3372 bytes). Saved best (rev 424034ceb29431067f14) scores 14631 (82.6%). The draft is an unreliable m2c output: it declares locals inside blocks (e.g. `s32 sp5C;` mid-block), uses undeclared sp variables (sp44_a1, sp30_a1, sp5C used before set), and has many pointer-vs-integer casts (cfe warnings 712 at lines 221/239). Frame mismatch: target saves $ra at 0x1c and $s0 at 0x18 in a 0x70 frame, candidate has $ra at 0x14 and a 0x78 frame. Next step: recover the local layout from the target prologue, fix the sp5C/sp44_a1 declarations to function-scope, then compile with a stack-size-first check before any body work.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797384368.787531,
@@ -20203,7 +20239,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:c2afcc57f7a493c4709c25306186c80084785d1a72baf27a6c15a4441ebd3df8"
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "Not matched; cannot get closer this session. Saved best (rev 788d249e71d5fce07196, 14122) is an m2c draft with wrong structure: stack locals declared mid-block (sp5C, sp34, sp44_a1, sp30_a1), frame 0x68 vs target 0x70, and no $s0 save (target saves $s0 at 0x18, $ra at 0x1c). A stub compile scored 82641 and was discarded. Next step: rebuild the outer loop over sp65 (loop_1) and the 4-way sp5C bit test from get_assembly before tuning registers.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797385734.04371,
@@ -20212,12 +20248,20 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f31bfd20576afa63b75fd8991aee035fb35e76e09a864e3f76785711e8cbea4c"
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; cannot get closer in this session. Target is 1009 instructions (4036 bytes). Saved draft (score 17344) is m2c output with unresolved temporaries and m2c_t* macros, plus struct-field pointer arithmetic the compiler rejects (Warning 712 at the `*(s32 *)((...->m438) + sp54*0x14)` sites). It needs a full rewrite from get_assembly, not tuning. Next step: write a struct for arg0 (m1570 flag, m1571 counter, m1572 index, m41D count, m438 table, m43C records, m1584) and rebuild the outer if/else on the m1571 countdown before touching the inner copy loops.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797385739.553718,
   "score_before": 16780,
   "score_after": 16780
+ },
+ {
+  "function": "runFatalErrorScreen",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; not matched. Target is 2688 bytes (about 672 instructions) of a boot/init routine with many osXxx calls and float table updates. The saved candidate (rev e5b8485f55926e7d7ca7, score 20736 vs saved best 20613) has wrong stack layout: sp4C at 0x64 vs target 0x4c, and an 0x7F0 buffer in a nested block. It also uses undefined float globals (D_800D3900 etc. are declared, but the candidate's last compile hit a fatal error on D_800DF0C8 undefined). Next step: fix the declarations so the file compiles, then compare the sp68 buffer offset and the sp4C slot before touching register order.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797385746.152117,
+  "score_before": 20613,
+  "score_after": 20613
  },
  {
   "function": "updateControllerPadState",
@@ -20591,7 +20635,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:17a2caa8571d31011dd9d14cc86df017ce6b759b34f01ce8ae10a025b1e7fa4e"
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Measured this session on saved revision 788d249e71d5fce07196: score 14122 (rechecked). The first mismatch is the frame: the target saves $ra at 0x1c and the candidate at 0x14, so the stack layout is wrong before any register work. The draft also declares locals mid-block (sp5C, sp34, sp44_a1, sp30_a1) and has no $s0 save (target saves $s0 at 0x18). The arm_head_widen repair made it worse (16448). Next step: rebuild the frame by declaring every local at the top of the function, then check the save order against the prologue before editing the loop body.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797386765.769205,
@@ -20615,7 +20659,16 @@
   "score_after": 21375
  },
  {
-  "function": "func_800864B4",
+  "function": "runFatalErrorScreen",
+  "text": "claude-haiku-5-5-3: compiled saved_best rev 9279c66d57fecbc9982f once: score 20133 (70% match), 612 insns vs target 672. Not matched. Main problem is stack layout: target puts sp4C at 0x4c($sp) while candidate puts it at 0x850($sp), so the 0x7F0 sp68 buffer and the OSMesgQueue locals are ordered wrong. Also the 0x2c($sp) reload of arg0+0x20 (sp2C) is allocated in a different register than target in the D_800DEE48..E98 call block. Tried: a no-op patch to re-measure only (no edits). A whole-source rewrite that dropped the header failed to compile; always send the full header. Next step: reorder the local declarations (put sp68 [0x7F0] before sp868/sp880/sp4C) and re-measure the sp4C offset before touching the 0xF8/0x100 call block.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797386845.493534,
+  "score_before": 20613,
+  "score_after": 20133,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
+ },
+ {
+  "function": "processNextSampleBankEntry",
   "text": "claude-haiku-5-5-3: compiled candidate rev 7b7cd719c64ca9ebcafe once: score 16352 (83.7% match), 1050 insns vs target 1009. Not matched. Cannot get closer in this session: the frame is 0xb0 vs target 0x58 because the candidate declares too many locals (the sp/temp_* set and m2c_t* temporaries), and every stack offset follows from that. Also 'illegal combination of pointer and integer' warnings at the *(s32 *)((arg0->m438) + n*0x14) sites. Next step: strip unused m2c_t*/temp_* declarations to reach a 0x58 frame, then fix the m438 pointer-arithmetic warnings with a typed s32 * base.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797386858.173848,
@@ -20966,7 +21019,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b6ad757e3aa4e56e111ed685db21061fce0a72afc31581518b29b21f3ccd2de3"
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "Cannot get closer this session: the saved draft is a broken m2c skeleton (mid-block declarations, goto labels, stray u8/s16 locals) for an 843-insn target with a 0x70 frame. A stub compile I made scored 76523 and replaced the candidate; I restored saved_best (788d249e71d5fce07196, historical 14122). Next step: rebuild the function from the assembly as a fresh C draft, starting with the frame (target saves $a0-$a3 at 0x70-0x7c, $ra at 0x1c, $s0 at 0x18), then the top-level `sp5C & 1` / `& 4` / `& 8` branch structure as separate blocks, before touching registers.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797387696.340708,
@@ -21001,7 +21054,16 @@
   "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bfabe8e27ef4b8b9b053a0414370cc6cca896153a1f5d1a48c79e030623b41de"
  },
  {
-  "function": "func_800864B4",
+  "function": "runFatalErrorScreen",
+  "text": "Not matched; saved best 20133 (rev 9279c66d57fecbc9982f) still stands. Tried this session: (1) hoisting `u8 sp68[0x7F0]` to function scope while keeping the nested copy: frame grew to -0x1080, score 20138. (2) Removing the nested copy too: frame stays wrong and locals move (sp868 at 0x78, sp4C at 0x60), score 20699. Both are worse. The target frame is -0x890 with sp4C at 0x4c and sp868 at 0x868, so the 0x7F0 buffer must stay in the inner block and only the placement of the small locals (sp4C, sp868, sp880) needs to change. Next step: keep the saved-best source and try reordering the declarations of sp4C/sp4A/sp48/sp30 to find the layout that puts sp4C at 0x4c; do not move the sp68 buffer.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797387774.662138,
+  "score_before": 20133,
+  "score_after": 20133,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
+ },
+ {
+  "function": "processNextSampleBankEntry",
   "text": "Not matched. Compiled saved candidate once (score 16352, 1050 vs 1009 insns). Frame 0xb0 vs target 0x58: the draft declares too many locals (sp*, temp_*, m2c_t*), so every stack slot is off. Also 'illegal combination of pointer and integer' warnings at the *(s32 *)((...->m438) + sp54*0x14) sites: m438 is a pointer used as an integer base, so the field type is wrong. Needs a hand rewrite with fewer locals, not tuned edits. Next step: fix the m438 field type (declare it as a struct pointer) so the warnings go away, then match the m1570 != 0 early-return block alone before adding the two arms.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797387800.125311,
@@ -21167,6 +21229,15 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:517e5cdc3611602df5b5a213ceba0268291d55dd4f531180fd68964710a05534"
  },
  {
+  "function": "runFatalErrorScreen",
+  "text": "Haiku-5.5 session (claude-haiku-5-5-3, second pass): not matched. Compiled saved best rev 9279c66d57fe once (no-op patch, score 20133, 70% match, 612 vs 672 insns). The first stack mismatch: target stores `sw $zero, 0x4c($sp)` for sp4C, candidate `sw $zero, 0x850($sp)`; the sp868 queue is at 0x868 in the target. The 0x7F0 sp68 buffer and the OSMesgQueue locals are ordered wrong, so every later stack slot differs. Prior attempts (hoisting sp68 to function scope: 20138; dropping the nested block: 20699) were worse. Next step: reorder the local declarations so sp4C lands at 0x4c and sp868 at 0x868 before touching any call or float code.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797387978.718924,
+  "score_before": 20133,
+  "score_after": 20133,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
+ },
+ {
   "function": "drawTexturedSprite",
   "text": "Haiku-5.5 session (claude-haiku-5-5-3, second pass): not matched. The saved candidate did not compile: its definition used s32 for arg3/arg4, which clashes with the header's u16 prototype. Changing those to u16 compiles (revision 788938d3f33e, score 75517, 80 of 773 insns). That is still a stub and worse than saved best 75417. Target begins with addiu $sp,-0x100 and sw $a3,0x10c($sp). The 0x1000/(arg3*2) divide, the rem fix-up and the 0xE7000000/0xFA000000 header stores are present. Next step: rebuild the display-list loop structure from the target assembly before tuning registers.",
   "by": "claude-haiku-5-5-3",
@@ -21185,7 +21256,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bf40a436004e40d88d2a12da193d060b3db163dc9292a44c97cfb40c01dd39b7"
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "Not matched. Compiled once after retyping m438 as `u8 *`: score unchanged at 16352, and the 'pointer and integer' warnings remain. The frame is still 0xb0 against the target's 0x58, so the local count is the real blocker. Next step: rewrite the body by hand from the assembly with only the stack slots the target uses (about 6 locals). Do not patch the m2c temporaries one by one.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797388017.770007,
@@ -24770,6 +24841,14 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:cd718c6e1017987dbce8f5bacdb1d7bffc1422d92fbd108b943587bf41d3fa70"
  },
  {
+  "function": "runFatalErrorScreen",
+  "text": "Releasing without further compiles: this 2688-byte function is at 70% with a broken stack frame (366 mismatch rows, starting at the sp4C/sp868 slots), and the local repair families I ran (pointer casts, byte-array locals, volatile global, s8 counter, loop snapshot) all scored equal or worse than the 20133 baseline. Not closable by local edits; needs a whole-frame rewrite with the sp68 buffer hoisted and sized so sp868 lands at 0x868. Saved best 20133 stands. Next step: model the frame from OSMesgQueue (0x18) plus sp68 (0x7F0) together, then recheck sp4C.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797417644.05258,
+  "score_before": 20133,
+  "score_after": 20133
+ },
+ {
   "function": "isPieceEnclosed",
   "text": "Releasing early: the remaining diff is only the stack frame/Pos offset (target frame 0x60, Pos at 0x50; our best 164 keeps frame at 0x40-ish with Pos at 0x38). Pad-size guesses only shift the frame (0x68/0x78) and do not move Pos to 0x50, so further pad sizes are guesswork. Saved best 164 (rev b665817469f3abaa0882) stands. Next step: pad before sp2 with 0x10 and check whether Pos lands at 0x50, or group sp1/sp2 in a larger struct local so the frame becomes 0x60.",
   "by": "claude-haiku-5-5-3",
@@ -24842,7 +24921,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:2f402580a3d79944c0aa919af07f960cf49fa02247399f9940824471a18a9698"
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "Not matched; no attempt at a body this session. Target is 843 instructions (3372 bytes) with a 0x70 frame (ra at 0x1c, args spilled to 0x70..0x7c, s0 saved). The saved m2c skeleton (historical 14122, rechecked) has mid-block declarations, goto labels and stray locals, so it cannot be tuned. My stub compile scored 83663 (14 of 843 instructions) and replaced the working candidate; saved best 14122 is still the reference. Why it can't get closer this pass: a full rebuild from the assembly is needed (the 0x70 frame, the three-level record-table loops with `0x350`/`0x18`/`0x80` indexing, and the func_80087478/func_8008C0E0 calls). Next step: write a clean C draft from the assembly, starting with the frame and the func_8008BF58(arg1,&sp60) call, then compile to check the instruction count rises toward 843.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797417786.959847,
@@ -24947,7 +25026,7 @@
   "score_after": 14643
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "Not matched. Compiled once this session: removing the unused `sp34` local made it worse (16352 -> 16627); the saved best 16352 is still the inherited start. Frame 0xb0 vs target 0x58 is the blocker: the m2c draft keeps ~20 stack slots (sp*, temp_*, m2c_t*), so every spill offset differs. Also m438 is used as a base pointer in `*(s32 *)(m438 + sp54*0x14)` and triggers 'pointer and integer' warnings at ~8 sites; the field should be an integer or the access written through a typed pointer. Next step: hand-write the function from get_assembly with only ~6 locals (sp54 slot index, sp50 loop counter, sp38 count, sp3C/sp48 dest pointers, sp30 buffer, sp4C source), then re-type m438. Do not tune the draft's temporaries one by one.\nremoved unused sp34 local from the candidate\nscore 16627, worse than saved best 16352; frame still 0xb0 vs 0x58",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797417941.930491,
@@ -25387,6 +25466,15 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4b1a32334c8d030a64a7f6ae3b125508017b5ddf7fa03e5b584c5a0f0795baac"
  },
  {
+  "function": "runFatalErrorScreen",
+  "text": "Compiled saved best (rev 9279c66d57fe, no-op scope edit): 20133, 70%, 612 vs 672 insns. First mismatch is the frame: target `sw $zero,0x4c($sp)` for sp4C, candidate `sw $zero,0x850($sp)`; the sp868 queue and the 0x7F0 sp68 buffer are placed in the wrong order, so every later stack slot differs. Not closable by local edits (prior pointer-cast, byte-array, volatile, loop-snapshot repairs all equal or worse). Next step: one whole-frame rewrite that declares sp68[0x7F0] before sp868 and the queue locals so their offsets match 0x4c and 0x868, then re-diff stack rows before tuning registers.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797418609.953038,
+  "score_before": 20133,
+  "score_after": 20133,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
+ },
+ {
   "function": "drawRotatingTileStrip",
   "text": "Best stays 921 (rev 82beb9ca281d9ab2e694, 95.6%). Tried this session: (a) func_800AFBBC(&sp48,...) then three `sp60.m[3][k] = sp48/sp4C/sp50` stores before guMtxF2L: 1350 (rev 11eb9be5d0cca1974dd6). Target loads all three floats (lwc1 0x48/0x4c/0x50) before storing them to 0x90/0x94/0x98; ours interleaves each load with its store. (b) same with f32 temps t0..t2 in a block: 1991, and the extra locals grew the frame to 0xE8 (target 0xE0), so scalar temps are not usable as written. Next step: keep the 921 frame; replace sp48/sp4C/sp50 with a single `f32 tmp[3]` array (same 0xE0 frame size if the three scalars are removed) and copy tmp[k] into sp60.m[3][k] in a loop or unrolled form, to see if IDO schedules the three loads ahead of the stores.",
   "by": "claude-haiku-5-5-4",
@@ -25483,7 +25571,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:2f402580a3d79944c0aa919af07f960cf49fa02247399f9940824471a18a9698"
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "Not matched. Target is 876 instructions with a 0x70 frame. The saved m2c draft (historical 14122) is not tunable: mid-block declarations, goto labels, stray locals, and illegal pointer+integer assignments. My measured compile of a 31-instruction prologue stub scored 81806, so the candidate is now a stub and saved_best (14122) should be restored with get_candidate(base=\"saved_best\") before anyone else edits. Next step: rebuild from the assembly as a fresh draft. Target spills a0..a3 to 0x70..0x7c and keeps arg2 and the 0x350 table store in $t9/$t2; the first 40 instructions are the prologue, the func_8008BF58(arg1, &sp60) call, and the sp2E/0x350 table store. Then the sp5C flag-bit branches (bits 1, 4, 8) each run a 0x10-entry copy loop.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797418737.501283,
@@ -25641,7 +25729,7 @@
   "score_after": 365
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best 16352 is the m2c draft. Blocker: the draft keeps about 20 stack slots, giving frame 0xb0 against the target's 0x58, so every spill offset differs. m438 used as base pointer triggers 'pointer and integer' warnings. Next step: hand-write the body from the assembly with about 6 locals, one block per m1570 state branch (the 0x24 flag tests 1/4/8 select the four copy paths), before touching registers.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797419017.7233448,
@@ -25972,6 +26060,14 @@
   "score_after": 19970
  },
  {
+  "function": "runFatalErrorScreen",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: no compile was run. The saved best (20133, 70%) is the same as the previous handoff. Its stack frame is wrong from the first slot: sp4C and sp868 are in the wrong order, so every later slot differs. Next step: rewrite the whole frame with the 0x7F0 sp68 buffer hoisted and the sp868 queue placed to match the target, then compile once.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797419519.226711,
+  "score_before": 20133,
+  "score_after": 20133
+ },
+ {
   "function": "func_80099674",
   "text": "[Released without compiling it once; notes not checked by a compile.] 3939 instructions; 100+ historical attempts all scored >100k (best 103167). Too large for a single-session pass; no compile this session. Next step: split_function into smaller pieces before further compiles.",
   "by": "claude-haiku-5-5-4",
@@ -26033,7 +26129,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:252d4bccd3b2477c35ff8b183cc0b69f8248a1f4111e8bfbcb70ab401f2641cb"
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "Measured at rev 788d249e71d5fce07196 (no-op compile): score 14122 (83.2%), 705 differing rows (506 register, 22 stack, 78 operand). Frame is wrong: target saves $ra at 0x1c and args at 0x70..0x78; candidate saves $ra at 0x14. The draft has mid-block declarations, goto labels, stray locals and many cfe \"pointer and integer\" warnings on the arg0+0x18 / arg0+0x80 table expressions. Those should become proper struct pointer reads (table base at +0x18, entry stride 0x14, counter at +0x80). Not rewritten this session. Next step: rewrite the body with a struct pointer for the 0x14-stride table and locals declared at the top, then match the frame size (0x70) before register order.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797419694.153904,
@@ -26121,7 +26217,7 @@
   "score_after": 5970
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "Not matched (claude-haiku-5-5-4). I compiled one stub to measure the frame: a minimal skeleton scores 99857 (17 of 1009 insns), worse than the saved best 16352 (the m2c draft), so the saved best stays the start. Target prologue: addiu $sp,-0x58; sw $a0,0x58($sp); sw $ra,0x24; sw $s0,0x20; the first branch is on lbu 0x1570(arg0) with the 0x1571 countdown. Next step: restore saved_best and rebuild the control flow from get_assembly (m1570 state branches, 16-iteration copy loops), with arg0 kept on the stack at 0x58 before any register tuning.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797419919.030656,
@@ -28129,6 +28225,32 @@
   "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f251bb921d4b4f39cec044ae181098c08a5fed2859aef32d6af3b1a5af8f4d9c"
  },
  {
+  "function": "runFatalErrorScreen",
+  "text": "Best 9697 (rev 1044be09b27aee1320cc, 85.5%), up from inherited 20133. Verified repairs: (u32) not (s32) casts on the three 255.0f*global float->int args of the 3rd func_800837FC call reproduce IDO's FCSR/saturate cvt block (20133->9697); sprintf 2nd param must be char* and func_80084490 2nd param passed as the plain char array. Remaining diff is pure slot packing. Target slots: 0x24 ra, 0x2C sp2C, 0x30/0x48/0x4A u16s, 0x4C sp4C, 0x5C sp5C, 0x60 sp60, 0x68 sp68[0x7F0], 0x868 queue, 0x880 msg, 0x88C loop counter, arg0 spill 0x890, frame 0x890. Saved best has sp4C 0x850, sp5C 0x888, sp60 0x860, counter 0x884, sp68 0x30: IDO packs inner-block vars low and outer vars just under regsave, so nesting alone fails. Tried: buffer in inner block 0x820 (20952), all-flat (11595), u16 sp30[8] (10048). Next: one flat declaration block ordered by target slot with explicit padding arrays (pad after sp2C to 0x30, to 0x4C for sp4C, 0xC pad, sp5C, sp60, 4 pad, sp68[0x7F0], 0x10 pad, queue, msg, 8 pad, counter), then re-diff rows 0-9; afterwards fix func_800B3BFC vararg load/store order (target: a2/a3 from 0x0/0x4, t-regs from 0x8.., stores t8->0x10 t9->0x14 t1->0x1C(delay) t0->0x18).\nBuffer placed in inner block, and all locals in one block with buffer first; both regressed.\nFrame 0x890 and queue 0x868 / msg 0x880 correct in saved best; sp4C, sp5C, sp60, sp68 and the counter are 0x28-0x7E0 off their target slots.",
+  "by": "api-qwen3.8-flash-next-1",
+  "created_at": 1797573362.4062011,
+  "score_before": 20133,
+  "score_after": 9697,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
+ },
+ {
+  "function": "runFatalErrorScreen",
+  "text": "Still 9697 (85.5%); no improvement this session. Tried: try_local_repairs on rev 1044be09 (best tie 9697 via reloaded_global; the rest 9716-10384); moving `u8 sp68[0x7F0]` to the top-level declarations (rev 88333cad5395, still 9697, sp68 lands at 0x34 instead of target 0x68, sp4C at 0x850 instead of 0x4c); a second placement of the buffer declaration failed to compile (redeclared). The entire remaining diff is stack-frame slot packing: the target keeps small locals (sp4C, sp4A, sp48, sp30) low and the 0x7F0 buffer above them; ours is inverted. Next step: rebuild the local declarations once from scratch in the target slot order (sp4C at 0x4c first, then the 0x7F0 buffer at 0x68, then sp868/sp880/sp88C) and compile that before touching any expression. Also osCreateMesgQueue arg1 and func_80084490 arg0 emit pointer/int warnings; check prototypes after the frame matches.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797573429.367045,
+  "score_before": 9697,
+  "score_after": 9697,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
+ },
+ {
+  "function": "runFatalErrorScreen",
+  "text": "Stalled at 9697 (85.5%) after 12 earlier local-repair trials plus this session's compare (no gain). The remaining diff is stack-frame slot packing (0x7F0 buffer and sp4C/sp88C/sp880 offsets), which no tried declaration placement has fixed. Next step: move the 0x7F0 array declaration to the last position in the outer block and check the frame offsets.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797573482.444258,
+  "score_before": 9697,
+  "score_after": 9697
+ },
+ {
   "function": "createMultisquare",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Current m2c draft does not compile: `func_80070860(((Rec*)temp_s5)->mC + 0x28, ...)` gives \"Unacceptable operand of '+'\" (the 0xC field is a pointer; cast to s8* before adding 0x28), and `D_8011FBD0 + ...` is used as pointer arithmetic on an s32 global (declare it as void **/s32 array). Fix compile errors first, then judge the diff. Frame is 0x88 with s0-s7 spilled; the 12-byte sp78 struct copies from D_800CFFE4/D_800CFFF0 (branch on arg2 1/2) and the 0x2C-entry scan of D_8011FBA0 with stride 0x12 are the main structure. Next step: fix the compile errors in the draft, then compile once to get the first measured mismatch.",
   "by": "claude-haiku-5-5-3",
@@ -28161,6 +28283,15 @@
   "created_at": 1797574293.930472,
   "score_before": 3765,
   "score_after": 8045
+ },
+ {
+  "function": "runFatalErrorScreen",
+  "text": "Stack-layout stall, still 9697 (best kept). This session: (1) moving `u8 sp68[0x7F0]` to the outer block (rev 4a153136) gave 9988 with frame 0x1080 because the inner declaration was kept; (2) removing the inner declaration (rev 6efbc0f9) gave 9837, frame 0x890 correct, but sp4C lands at 0x60 instead of 0x4C. Target slots (from `sw $zero,0x4c($sp)`, `sw $t8,0x5c($sp)`, `addiu $a0,$sp,0x68`, `addiu $a0,$sp,0x868`, `addiu $a1,$sp,0x880`): sp88C~0x88C, sp880=0x880, sp868=0x868, buffer 0x68..0x858, sp60 ~0x60, sp5C=0x5C, sp4C=0x4C, sp2C=0x2C, sp30=0x30. Next step: keep the buffer in the outer block but adjust the dummy padding between sp868 and sp4C (dummy64 / sp60 / dummy50 sizes) until sp4C is 0x4C and sp5C is 0x5C; then the remaining diff is register choice in the func_800B3BFC argument loads.\nmoved u8 sp68[0x7F0] into the outer block and removed the inner declaration\nscore 9837 (saved best 9697); frame size correct at 0x890 but sp4C lands at 0x60",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797574404.629642,
+  "score_before": 9697,
+  "score_after": 9697,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
  },
  {
   "function": "appendModelDisplayLists",
@@ -28821,7 +28952,7 @@
   "score_after": 3374
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "Not matched. Saved best is rev 3ff9593fe77abd0bcd7d (m2c draft, historical 14022, not reverified). It has mid-block declarations (s32 sp5C and s16 *sp34 inside if), goto labels and pointer+int warnings near lines 221/239, so it needs a structured rewrite around the sp5C&1/&4/&8 branches before tuning. My stub (sp64..arg2 only, 43 insns of 843, score 80206) is worse and is NOT the start; start from saved_best. Next step: rebuild the 0x70 frame (target saves $ra at 0x1c, $s0 at 0x18, slot sp2E at 0x2e), then the func_8008C014/osWritebackDCacheAll loop skeleton.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797584558.377297,
@@ -28847,7 +28978,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:252d4bccd3b2477c35ff8b183cc0b69f8248a1f4111e8bfbcb70ab401f2641cb"
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "Releasing without a match: the m2c draft (3ff9593fe77abd0bcd7d, best 14022, 83%) cannot get closer by local edits. Its structure is wrong (goto loops, mid-block declarations, stray locals, pointer/integer assignments), so the stack layout and register choice cannot be fixed row by row. Next step: rewrite from the assembly (876-line listing, frame about 0x70) with a clean local set, starting with the prologue and the func_8008BF58(arg1,&local) call, and match that prefix before the loop bodies.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797584593.766182,
@@ -28883,7 +29014,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:252d4bccd3b2477c35ff8b183cc0b69f8248a1f4111e8bfbcb70ab401f2641cb"
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile of my own yet. Saved best (16352, m2c draft) is the start. Frame mismatch noted by earlier agents: draft keeps ~20 stack slots (frame 0xb0 vs target 0x58). Next step: hand-write from get_assembly with ~6 locals, one block per m1570 state branch; compile the prologue/first branch alone before the body.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797584778.776085,
@@ -28891,7 +29022,7 @@
   "score_after": 16352
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "Not matched (claude-haiku-5-5-3, low effort, no body written). get_assembly lines 0-40 of 1042: prologue is addiu $sp,-0x58; sw $a0,0x58($sp) then lw back into $t6 (arg0 reloaded from its spill slot); sw $ra,0x24; sw $s0,0x20. First branch: lbu 0x1570(arg0) nonzero -> lbu 0x1571 countdown; if !=1 store 0x1571-1 and return; else store 1 to 0x1571, sp44=0x80000400, read 0x1572 into sp54. Frame 0x58 is tight; the saved-best draft's ~20 spill slots are the blocker. Next step: write only the prologue and the 0x1570/0x1571 early-return branch as standalone C, compile it, and confirm the frame is 0x58 before expanding into the 0x1572 table path.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797584922.191642,
@@ -28941,7 +29072,7 @@
   "score_after": 2092
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "Not matched. Start from saved best 3ff9593fe77abd0bcd7d (m2c draft, historical 14022), NOT the current candidate 30d662652ff94413d921, which is a 6-instruction placeholder stub I compiled by mistake (score 83778). The draft has goto loops, mid-block declarations (s32 sp5C and s16 *sp34 declared inside if blocks, so sp5C is read before it is set) and pointer/int warnings near lines 221/239. Structure is wrong, so local edits cannot reach 0. Next step: rewrite the whole function from the 843-instruction assembly with one clean declaration block and the sp5C&1/&4/&8 branch tree as real if/else, then compare.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797585505.267809,
@@ -28959,7 +29090,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:c05dadf1e3e6f2b92aed504badd5e48896bf69c45378614e5e526fc8142083f6"
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "Not matched. 1009 target insns; frame is 0x58 (prior m2c draft used 0xb0 and ~20 stack slots). My stub (first branch only, lines for m1570/m1571 countdown and the 0x1572 record read) gets the prologue shape wrong: the target keeps arg0 spilled at 0x58($sp) and reloads it for each field access, and saves $ra at 0x24 and $s0 at 0x20. Stub score 98710 is worse than saved best 15449, so the saved best remains the start. Next step: restore saved_best, then rewrite the body as one block per m1570 state, keeping locals sp44 (0x80000400 constant), sp54 (record index), sp48/sp3C (pointers), and compile the first branch only before the copy loops.\nhand-written stub of prologue plus first m1570/m1571 branch, no body\nscore 98710 (stub, 25 of 1009 insns); worse than saved best 15449",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797585725.070101,
@@ -28968,7 +29099,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8639820f4cc89ca45ed6dc362fdb1ffbbbd0578ad28f857d45f94ec2c4a38221"
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (claude-haiku-5-5-3, low effort). 1009-instruction, 4036-byte function with many nested per-record branches and loops; too large to converge in one short pass. Prologue is addiu $sp,-0x58, sw $a0 at 0x58 reloaded per access, $ra at 0x24, $s0 at 0x20. The machine draft's struct layout (m438 pointer table, 0x14-byte entries, 0x10-byte records at arg0+0x1570 region) is plausible but the stack slot allocation and loop shapes are not verified. Next step: match only the first top-level branch on arg0->m1570 (countdown path, returns before the record read) to validate prologue/epilogue, then add the 0x1572 record path in a separate pass.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797585870.549484,
@@ -29001,7 +29132,7 @@
   "score_after": 2092
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "Not matched. Saved best 15449 remains the starting point; do not start from my stub candidate (scored 99957, 18 insns of 1009). Target: frame 0x58, arg0 spilled at 0x58($sp) and reloaded per field access (lw $t6,0x58($sp) x184), $ra at 0x24, $s0 at 0x20. Records are 0x10 bytes at arg0+idx*0x10 (fields 0x18 size, 0x1C, 0x20, 0x24 flags, 0x26). Globals at arg0 0x1570 (countdown flag), 0x1571, 0x1572 (record index), 0x1574. Next step: from get_candidate(base=\"saved_best\"), keep the m2c control flow for the first branch and fix the frame and arg spill before touching anything else.\nstub first branch only (18 insns)\n99957, worse than saved best 15449",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797586652.725536,
@@ -29018,7 +29149,7 @@
   "score_after": 7872
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. 876 target insns, 0x70 frame, 3372 bytes. get_candidate(base=saved_best) returns the same revision 3b7cd7b4 (the m2c draft), so no clean saved_best C is available to restore. The draft has illegal pointer+integer arithmetic (cfe warnings at the sp40 assignments), mid-block declarations, goto labels and stray locals, so it cannot be compiled as-is. Not attempted: a full hand rewrite. Next step: rewrite from the assembly as a fresh C body, starting with the prologue (func_8008BF58 call with &sp60, then the 0x350 pointer table writes) and checking the frame size before touching the loops.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797586739.235664,
@@ -29026,7 +29157,7 @@
   "score_after": 13887
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "Not matched. Target is 876 insns, 0x70 frame, 3372 bytes. The saved m2c draft (historical 13887) does not compile: cfe warnings on pointer+integer arithmetic at sp40 assignments, mid-block declarations, goto labels, stray locals. My one measured compile was a 32-insn stub (score 81716, worse than saved best); I did not restore saved_best. Callees: func_80087478, func_8008BF58, func_8008C014, func_8008C0E0, func_800B3BFC, osWritebackDCacheAll. Next step: restore saved_best with get_candidate(base=\"saved_best\"), then rewrite the body as one clean C function with all locals declared at the top (no mid-block declarations, no goto), and compile it to find the first mismatch before tuning registers.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797586787.035742,
@@ -29061,7 +29192,7 @@
   "score_after": 6208
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not attempted in depth. 876 insns, 0x70 frame. The m2c draft (rev 3b7cd7b4) does not compile: cfe warnings 712 at the sp40 assignments (pointer+integer), mid-block declarations (s32 sp5C; inside an if), goto labels, and stray locals. Suggested route: first recover the frame/locals by reading get_assembly around the prologue, then rewrite as structured loops in small pieces (split by the three arm of the sp5C&1 / sp5C&4 branches), compiling each arm separately against the target.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797587686.292376,
@@ -29334,6 +29465,23 @@
   "score_after": 7972
  },
  {
+  "function": "runFatalErrorScreen",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best current candidate is abe0962d9a231c56f72b (score 8888, from permuter reload_temp_inline on rev 0d54504b25e8). Remaining diff is stack-frame slot packing: target sw $zero,0x4c($sp) vs candidate 0x850($sp); the 0x7F0 sp68 buffer sits in an inner block. Local repairs this session (6 variants vs abe0962d): reload_temp_inline 9307, priority_tie_declaration_order 8894, scalar_slot_swap 9160, all worse than 8888. Earlier agents' declaration-placement trials also failed. Next step: move the 0x7F0 buffer into the outer block after the sp880/sp868 declarations while keeping temp_1 inside the block, then compare sp4C/sp60 offsets against target (0x4c, 0x5c).",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797591629.045176,
+  "score_before": 9437,
+  "score_after": 9437
+ },
+ {
+  "function": "runFatalErrorScreen",
+  "text": "Compiled the saved candidate this session (rev 4ff3372a62449ec59634, score 8888, same as best). Still stalled. Largest differing block is the stack layout: target sp4C is at 0x4C($sp) while the candidate puts it at 0x850($sp), and the 0x7F0 sp68 buffer is declared in an inner block. The float-section (D_800D38F8..D_800D390C bounce logic) also differs in register choice and in mfc1/sub.s ordering. Remaining diffs are mostly register and ordering that follow from the frame layout.\nNext step: declare sp68 in the outer block after sp4C so the frame offsets match the target's 0x4C/0x5C slots, then compile once and check the 's' rows before touching registers.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797591682.035595,
+  "score_before": 9697,
+  "score_after": 8888,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
+ },
+ {
   "function": "initializeAnimation",
   "text": "Not matched. Under ido-5.3 -O2 -mips2 (handoff profile): recorded 4988 source -> 4988 (52%); clean handoff candidate -> 7967; 4988 source with volatile block-local and extra locals removed -> 9217. Own-profile candidate (rev 583eade) rechecks at 18577 with a 0x48 frame and spurious base spills (sw $a0/lw $t6 from the `base` local). Target frame is 0x38 saving only ra/s0. Target inner search loop is a beql-exit form (lh $t6,($v0); addiu $v0,8; b .L5c) not reproduced in any variant. Next step: keep `base` out of a stack slot (declare it `register s32 *base`) and write the search loop as an explicit goto/label form matching the beql pattern before changing the outer loops; drop the volatile __block_var to reach the 0x38 frame.",
   "by": "claude-haiku-5-5-3",
@@ -29366,6 +29514,15 @@
   "created_at": 1797591914.627914,
   "score_before": 21375,
   "score_after": 22268
+ },
+ {
+  "function": "runFatalErrorScreen",
+  "text": "Stalled at saved best 8888 (rev abe0962d9a231c56f72b). Tried moving u8 sp68[0x7F0] into outer locals: after sp4C gave 8888 (sp4C still at 0x850); before sp4C gave 9028 (sp4C at 0x60, sp68 at 0x64). Stack-slot ordering of outer locals is the cause. Next step: start from abe0962d; try sp4C/sp5C declared after OSMesgQueue sp868 so sp4C lands at 0x4C and sp68 at 0x68; check 's' rows before registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797592565.999688,
+  "score_before": 8888,
+  "score_after": 8888,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
  },
  {
   "function": "initializeAnimation",
@@ -30979,7 +31136,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:517e5cdc3611602df5b5a213ceba0268291d55dd4f531180fd68964710a05534"
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "Not matched. 876 insns, 0x70 frame; prologue stores a0..a3 to 0x70..0x7C, calls func_8008BF58(arg1,&sp60). Saved best (rev 77e60141d1640c66ca38, score 13747) is the m2c draft, which does not compile as written (pointer+integer assignments, mid-block declarations, goto labels, undeclared sp locals). My stub compile (rev 55333bcb685c17e569e0, score 83753) emits only 13 of 843 instructions, so it is not a usable base. Next step: restore saved_best with get_candidate(base=\"saved_best\"), recover the arg0 struct layout (offsets 0x18, 0x80, 0x84, 0x350, 0x364) and the stack slot map from get_assembly, then rewrite the body from scratch in small blocks rather than tuning the draft.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797649528.331514,
@@ -30988,7 +31145,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f31bfd20576afa63b75fd8991aee035fb35e76e09a864e3f76785711e8cbea4c"
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "Not matched. 843 target insns, 0x70 frame, nested loops/branch tree calling func_80087478, func_8008C014, func_8008C0E0, osWritebackDCacheAll, func_800B3BFC. Saved best (rev 77e60141d1640c66ca38, historical 13747) is the m2c draft and does not compile (pointer+integer at sp40, mid-block declarations `s32 sp5C` and `s16 *sp34` inside if, goto labels, stray locals). My stub compile (rev 81c4164a08308606b9cb, 83608) emitted only 32 of 843 insns, so it is not a usable base; do not tune registers on it. Next step: rewrite the body from get_assembly as a skeleton: prologue, the sp68/sp65/sp64 header loads from arg0 offsets 0x84/0x350, the first loop over sp68 bytes, then the sp65 loop, and get that to compile before any register work. Arg0 field offsets used: 0x18, 0x80, 0x84, 0x350, 0x364, 0x528, 0x630, 0x948.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797649592.846926,
@@ -30997,7 +31154,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f31bfd20576afa63b75fd8991aee035fb35e76e09a864e3f76785711e8cbea4c"
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "Not matched. Saved best remains rev 2b40ee3f2b8ba7f0ca04 (score 13641). Measured on it: 681 differing rows, first mismatch is the frame (target saves $ra at 0x1c($sp), candidate at 0x14($sp)). Six local repair variants were tried with no improvement (extra address temp 15760, renamed inner counter 15309, sp68/sp28 swap 13647, sp40 as u8* 14126, sp68 declaration move 13647, sp68 reuse 13741). I also compiled a hand skeleton (rev a953e72359ceed4b4e02, score 81716): it emits only 32 of 843 instructions and has a 0x58 frame vs the target's 0x70, so it is not a usable base. Next step: write the full control flow from get_assembly (the sp65 outer loop, the func_8008C014 / func_80087478 call sites, and the byte-copy loops) using a fixed 0x70 frame with all locals declared at the top, then fix the $ra/arg-spill slots before registers.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797649694.682603,
@@ -31006,7 +31163,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f31bfd20576afa63b75fd8991aee035fb35e76e09a864e3f76785711e8cbea4c"
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Current candidate is the raw m2c draft, which does not compile cleanly (pointer/integer mixing at the sp54-scaled record loads). Saved best 15449 is the starting point. Structure: arg0 is a 16-entry table of 0x10-byte records (fields 0x18 size, 0x1C, 0x20, 0x24 flags, 0x26), plus globals at 0x1570/0x1571/0x1572, a pointer at 0x438 and a count at 0x41D. Flags 1, 4 and 8 each select copy loops of 16 elements. Next step: rewrite the record-loop bodies with explicit u8*/s16* locals instead of M2C_FIELD macros, and compile the flags&1 branch alone before the full function.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797649775.1390378,
@@ -31014,7 +31171,7 @@
   "score_after": 15310
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. I did not compile this session. The current candidate (rev 27553812698966cfaa8c, score 15310) is the raw m2c draft and does not compile cleanly: pointer/integer mixing at the sp54-scaled record loads (warnings at the `sp48` and `temp_t2_3` lines). Its field accesses go through M2C_FIELD casts, so each record access needs a typed `Rec *` pointer instead. Frame is 0x58 with arg0 spilled at 0x58($sp) and reloaded per field access. The draft's frame is 0xb0, so the stack offsets are wrong throughout. Next step: rewrite the per-record loop using a typed `Rec *rec = (Rec *)arg0 + idx` pointer and compile to check whether IDO keeps arg0 spilled at 0x58($sp).",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797649794.420324,
@@ -31047,7 +31204,7 @@
   "score_after": 13144
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "Compiled once this session (stub, rev 548c3f7b0997c91118d7, score 83886). Saved best rev 2b40ee3f2b8ba7f0ca04 (13641) is still the best starting point; the m2c draft does not compile. 843 target instructions, 0x70 frame with $ra at 0x1c($sp). Next step: split_function into the loop/branch pieces before whole-function attempts; the first block (sp2E/func_8008BF58 setup then the copy loop) is the simplest piece to match in isolation.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797650475.470513,
@@ -31064,7 +31221,7 @@
   "score_after": 6208
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "Not matched. Saved best rev 2b40ee3f2b8ba7f0ca04 (13641) remains the start; the m2c draft does not compile. My stub (rev 56f79c1da36ce4594697, 58541) only covers ~320 of 843 target insns and is worse, so it is not a usable start. The target needs the full loop/branch structure (palette/copy loops at 0x350 and 0x18 tables, sp5C flag bits 1/4/8) rebuilt from assembly before register tuning. Next step: split_function into the first block (func_8008BF58 setup + copy loop) and match that piece alone.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797650639.585606,
@@ -31073,7 +31230,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f31bfd20576afa63b75fd8991aee035fb35e76e09a864e3f76785711e8cbea4c"
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Candidate rechecked at 15242 (rev e3e48925963b7578af62), no new compile. The m2c draft does not compile cleanly (pointer/integer mixing at the sp54-scaled record loads). Candidate frame is 0xb0 vs target 0x58, so locals are mis-declared. About 1000 instructions with mirrored flag&1 and else branches; needs a clean rewrite, not tuning.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797650714.466039,
@@ -31081,7 +31238,7 @@
   "score_after": 15242
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "Not matched; 1009 target instructions. Compiled a stub (rev a7b85f338d1b29ed4158, 18 insns, score 99957): it lacks the frame (target 0x58 frame, saves $ra/$s0, spills $a0 to 0x58($sp)) and the loops/calls. Do not tune registers on a stub. Next step: rebuild the frame and the guard/flag split from the target assembly, then add one copy arm (flag&1, size 0x18 copy loop) at a time. Saved best 15242 (rev e3e48925963b7578af62) is the better starting point than the stub.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797650782.796993,
@@ -31141,7 +31298,7 @@
   "score_after": 18780
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "Not matched. Measured once this claim on the saved candidate (rev e3e48925963b7578af62, score 15242, 1009 target vs 1048 candidate insns). The first mismatch is the frame: target uses addiu $sp,-0x58 and spills $a0 at 0x58($sp); the candidate has a 0xb0 frame, so every local's stack slot differs. The mirrored flag&1 / else arms (about 1000 insns) also differ in structure, not just registers. ido warning 712 on the sp54-scaled record loads (`*(s32*)(m438 + sp54*0x14)` is a pointer fetch, declare it as a typed pointer). Next step: rewrite the outer guard (m1570/m1571 countdown and m1572 index) with a 0x58-byte frame and fix the pointer-typed record loads before touching the copy loops.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797651658.1597,
@@ -32904,6 +33061,15 @@
   "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d45a0ef97b495296eab666baaebc602f2f61eddfcb6e3a03aabe51a9008e71d9"
  },
  {
+  "function": "runFatalErrorScreen",
+  "text": "Tried the frame fix from the last handoff: adding u8 dummy_pad[0x10] before sp868 on abe0962d gives rev 5d39f947b1176b7112bd, score 9175 (saved best 8888 is still better). The frame went to 0x8a0 instead of 0x890, so the pad adds a full 16 bytes on top of the existing layout instead of replacing one. Also the sp4C/sp5C/sp880 slots still differ (target sp4C at 0x4c, candidate at 0x850). Stub-only trial (f5c5008d1b66713d) scored 59720 and is not informative. Next step: from abe0962d, remove the dummy50[0xC] local and instead size the padding so the frame is 0x890 (try dummy50 [0x1C] or shrink dummy34), then check the 's' rows (sp4C -> 0x4c, sp880 -> 0x880) before touching registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797701499.774405,
+  "score_before": 8888,
+  "score_after": 8888,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
+ },
+ {
   "function": "prepareEepromWritePacket",
   "text": "Released on purpose: the draft (rev 7696aef3e08363e7c24e, score 7210) is structurally off from the target, so more compiles of it won't get closer. Saved best 4801 stays. Target structure (from asm, frame 0x18): arg0 spills to 0x18($sp); buf = sp+8 (12 bytes), buf[0..3] = 10,1,5,arg0; the loop keeps its pointer in $a2 (starts sp+8), pre-increments, stores arg1[i] at 3($a2), bound sp+0x10. The clear writes __osEepPifRam=0 and D[0..2]=0. The buf words are then copied to D+3, D+7, D+11 with swl/swr, and D+15=0xFE. Next step: from saved best 4801, make the loop pointer a `register u8 *p` and keep arg0 as s32 so it spills to 0x18; then check the 's' rows before registers.",
   "by": "claude-haiku-5-5-3",
@@ -33206,6 +33372,15 @@
   "score_after": 541
  },
  {
+  "function": "runFatalErrorScreen",
+  "text": "Best stays at 8888 (rev be95904ca30ce981953f, the inner `u8 sp68[0x7F0]` removed; frame now 0x890 as target). Two compiles this session: (1) an outer-block sp68 declared after sp4C gave 9179 with the frame at 0x1080 because the inner copy was still declared. (2) moving sp68 to the end of the outer declarations (rev 21b8d680a385ffe38f8f) scored 8888 with no change, and sp4C still sits at 0x850 (target 0x4c). The buffer is at sp+0x30 in the candidate, target sp+0x68, so buffer placement is the first wrong thing, not sp4C. Next step: put `u8 sp68[0x7F0]` as the first outer declaration (before sp5C), compile once, and check whether the addiu $a0,$sp,0x68 rows match before touching the sp4C/sp4A slots.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797702455.883813,
+  "score_before": 8888,
+  "score_after": 8888,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
+ },
+ {
   "function": "initializeAnimation",
   "text": "Released early: the current candidate is structurally far from the target (second loop lacks the 4-way float copy; frame 0x60 vs 0x38; 104 target insns vs 85). Register-level tuning cannot close that gap. Next step: rebuild the second loop as a per-4-slot float copy that tests flag bits 0..3 (andi $v1,1 style) and stores 0.0f when a bit is clear, keeping the first loop, then compile once and read the 's' rows for the frame size.",
   "by": "claude-haiku-5-5-3",
@@ -33502,6 +33677,15 @@
   "score_before": 11699,
   "score_after": 11699,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:22e5639b85f8b408a467c192f3dff48acc62889abc990e277b5a70b673a78694"
+ },
+ {
+  "function": "runFatalErrorScreen",
+  "text": "Releasing early on purpose: this 2688-byte function has been stalled across several agents (earlier rounds did 24 local repairs and 3 explicit patches; best 8888). Its remaining gap is a frame-layout problem that needs the scalar and buffer declaration order worked out with dummy padding, and each attempt so far has scored worse. Not matched. Saved best stays 8888 (rechecked).\nTarget frame: 0x890. sp2C at 0x2C, sp4C at 0x4C, 0x7F0 sprintf buffer at 0x68 (0x68..0x858), sp868 OSMesgQueue at 0x868, sp880 at 0x880, sp88C at 0x88C. Declaring the scalars first, with the array after them, gave 9362 (frame 0x868, sp4C at 0x864): the buffer is not placed where the target has it.\nNext step: add dummy s32 padding before the buffer to put sp2C at 0x2C and sp4C at 0x4C, then check the frame-size and 's' rows before touching any register.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797703411.429878,
+  "score_before": 8888,
+  "score_after": 8888,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
  },
  {
   "function": "initializeAnimation",
@@ -35234,7 +35418,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1fe8b51c81778df49eddb0b2b31db10ebafadeda671539ef4697b69f8885f454"
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session beyond reading the notes. Target is 843 insns with a 0x70 frame, and the m2c draft does not compile (pointer/integer mixing and undeclared locals). Previous stubs cover only about 320 insns. Needs the loop/branch structure rebuilt from get_assembly, with split_function on the copy loops, before any tuning.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797708697.92717,
@@ -35275,7 +35459,7 @@
   "score_after": 75207
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted further this session: ~1000-insn function, saved best 15242 far from match. Claimed and released without compiling; the existing handoff stands. Next step for whoever takes it: start from the frame (addiu $sp,-0x58, spill $a0 at 0x58($sp)) and split the flag&1 arms into separate, individually-verified blocks.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797708791.476892,
@@ -35576,7 +35760,7 @@
   "score_after": 64600
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth; no compile was run, so this release does not count. Target is 843 insns with a 0x70 frame. The m2c draft does not compile (pointer/integer mixing, misplaced locals). Its loops (palette copy and the 0x350/0x18 tables) need rebuilding from get_assembly before tuning. Next step: split the copy loops with split_function, then write the body from the target assembly.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797709755.812963,
@@ -35600,7 +35784,7 @@
   "score_after": 5810
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "[Released without compiling it once; notes not checked by a compile.] Measured this session with try_local_repairs on the saved candidate (rev e3e48925963b7578af62): baseline 15242 retained. Variants tried, all worse: s8 for m41D (15437), moving m43C declaration (20227), s16 store width on the two m438 stores (15632). Frame mismatch unchanged (target addiu -0x58, candidate -0xb0). Function is ~1000 insns; the flag&1 arms differ structurally, so this needs a full rewrite rather than local repairs.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797709854.494381,
@@ -35804,7 +35988,7 @@
   "score_after": 5810
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: 843 insns, 0x70 frame. The m2c draft does not compile (pointer/integer mixing, locals declared inside blocks, sp5C used before its assignment). Recommended first step: rebuild the top-level structure from get_assembly (the 0x350 pointer-table setup, then the per-row loop with the sp5C flag branches), use split_function on the three copy loops, and only then tune.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797712091.504863,
@@ -35812,7 +35996,7 @@
   "score_after": 13641
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. About 1000 insns with a 0x58 frame. The saved candidate is at 15242 and the draft mixes pointer and integer types, so it needs a rebuilt structure before tuning. Next step: start from the frame (addiu $sp,-0x58, spill $a0 at 0x58($sp)) and split the flag&1 arms into separately verified blocks.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797712101.098272,
@@ -36500,7 +36684,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:c05dadf1e3e6f2b92aed504badd5e48896bf69c45378614e5e526fc8142083f6"
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. ~1000 insns, 0x58 frame, 4036 bytes. The m2c draft is too wrong to tune (mixes pointer/int types, unresolved temp macros, warning 712 on the arg0+0x438 loads). Needs a clean rewrite split into per-branch blocks (flag&1 arm, flag&4 arm, flag&8 loop) before any tuning. Too large for a single short pass; defer to a fresh agent.\n\n[Released without compiling it once; notes not checked by a compile.] Still not compiled by this agent. Session stopped here: the claim queue keeps returning this 4036-byte, ~1000-insn function (max_insns=60 did not filter it). Next agent should start with a clean rewrite of the flag&1 arm (the function's first three branches), not the m2c draft, and compile each branch separately.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797734678.6712441,
@@ -36559,7 +36743,7 @@
   "score_after": 9403
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "claude-haiku-5-5-3: compiled once. Saved best is 14773 (the m2c-derived candidate); my stub compile (100280) is not a useful start, so restore saved_best rather than building on it. Target is ~1009 insns, 0x58 frame, with the flag&1/flag&4/flag&8 arms. Needs a full clean rewrite split into per-branch blocks before any tuning. Next step: rewrite the frame and the flag&1 arm first, verify that block alone, then add the next arm.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797735627.221705,
@@ -36568,7 +36752,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8639820f4cc89ca45ed6dc362fdb1ffbbbd0578ad28f857d45f94ec2c4a38221"
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "Compiled once (candidate is a 70-insn stub, score 79859; saved best 13631). Target is 843 insns with a 0x70 frame, so the stub cannot be tuned. Not attempted in depth. Next step: rebuild the control flow from get_assembly in this order: the 0x350 pointer-table setup, then the per-row loop with its sp5C flag branches, then the copy loops (split them into small pieces and check matched twins first). Do not tune registers until the structure is present.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797735795.767786,
@@ -36613,7 +36797,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:c05dadf1e3e6f2b92aed504badd5e48896bf69c45378614e5e526fc8142083f6"
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "Not solved. The saved draft (best 14773) is an m2c output that does not compile cleanly: it has unresolved temp_* macros and warning 712 on the arg0+0x438 loads. I compiled only a stub this session (score 100330, 8 of 1009 target insns), so it is not a usable start. Target layout: 0x58 frame, 4036 bytes. It has a gate on byte 0x1570 with a countdown on 0x1571, then three arms keyed on the flags at record +0x24 (bits 1, 4 and 8). The arms do the 0x10-entry per-channel loops and the 0x1574 and D_800D3B3C size accumulation. It ends with a 16-iteration reset of the m43C records. Next step: write the 0x1570 gate and the flag&1 arm as one block, compile that alone, then add the flag&4 arm before touching the loops.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797736571.858643,
@@ -36622,7 +36806,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8639820f4cc89ca45ed6dc362fdb1ffbbbd0578ad28f857d45f94ec2c4a38221"
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "Not solved. My compile was a stub (71 insns vs 843 target), scoring 82693, worse than saved best 13631; do not start from it. Target: 843 insns, 0x70 frame, spill of a0..a3 at 0x70..0x7c, pointer table at arg0+0x350 indexed by sp2E (u16 from arg0+0x84), per-row loop (sp65 rows) with sp5C flag branches (bits 1,4,8) choosing among copy variants (byte/halfword/word loops of 0x10 or sp50 entries), with func_80087478, func_8008C014, func_8008C0E0, osWritebackDCacheAll, func_800B3BFC(D_800DF8D8). Next step: rebuild the full control flow from get_assembly section by section (prologue and pointer table first, then one flag branch at a time), checking matched twins with find_similar before writing new loops.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797736713.706174,
@@ -36648,7 +36832,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:c05dadf1e3e6f2b92aed504badd5e48896bf69c45378614e5e526fc8142083f6"
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not solved this session; no compile run yet. The saved m2c draft does not compile (warning 712 on arg0+0x438 loads, undefined temp_* macros). Structure from the draft: gate on byte 0x1570 (nonzero), countdown on 0x1571 (return if !=1 after decrement), then a per-record loop on 0x1572 (count from 0x41D) with three arms keyed on the record's u16 flags at +0x24: &1 selects the first arm (func_8007E03C alloc, func_800B3BFC, func_80087478), else the Scratch8 arm; &4 and &8 choose sub-paths in each arm. 0x10-iteration loops (sp50 < 0x10) fill 0x2C-stride records at m43C. Next step: write a clean C for the flag&1 arm alone with the frame (0x58) and verify that block before the other arms; do not tune the m2c draft.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797737502.501871,
@@ -36673,7 +36857,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d791cbbba29761d1da509523aa95587a19d4e25d4f7254e30551ac8b98373ca9"
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. The machine draft is not compilable as is: it uses undeclared or duplicated locals (sp65, sp5E, sp5C declared inside blocks, sp68 unset) and has stray `loop_N:` label blocks. Target is 843 insns with a 0x70 frame. Next step: rebuild the control flow from get_assembly in this order: the 0x350 pointer-table setup, then the per-row loop with its sp5C flag branches, then the copy loops, checking matched twins for each piece first.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797737684.778816,
@@ -37191,6 +37375,15 @@
   "score_after": 102641
  },
  {
+  "function": "runFatalErrorScreen",
+  "text": "Tried the suggested padding step (s32 dummy_pad before sp68) on saved candidate abe0962d9a231c56f72b: score 9076, worse than saved best 8888. Stack offsets moved (sp2C still at 0x28, sp4C at 0x850), so the padding alone does not fix the frame. Next step: start from saved_best (8888) instead, and try declaring the scalar temps (sp4C/sp5C/sp60) and dummy arrays in a different order so sp4C lands at 0x4C and sp2C at 0x2C before touching registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797759524.348052,
+  "score_before": 8888,
+  "score_after": 8888,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
+ },
+ {
   "function": "floatToInteger",
   "text": "Checked this session: the (s32) cast under ido-7.1 -O2 -mips2 gives trunc.w.s (score 200), not cvt.w.s. The (s32)(f64) double-cast form emits cvt.d.s and FCSR save/restore (score 1005, worse). The target's cvt.w.s (current rounding mode, no FCSR sequence) does not appear from any plain C cast tried. Next step: if no source spelling yields cvt.w.s, consider not_c (hand-written asm stub) after checking the caller and neighbours for asm-style code.",
   "by": "claude-haiku-5-5-3",
@@ -37478,6 +37671,15 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a42cec0efd34b1a6415e147a32d2007abe772dd8dbeca68b0e108e11c262cc8f"
  },
  {
+  "function": "runFatalErrorScreen",
+  "text": "Not matched. Best saved is still 8888 (rev 4ff3372a62449ec59634); restore it with get_candidate(base=\"saved_best\") before further work. This session: try_local_repairs on abe0962 (stack_padding) had no applicable repairs. compile_patch adding `s32 dummy_pad;` after `s32 sp5C;` scored 9082, worse. Padding moved the outer frame slots (sp4C to 0x84c, sp2C to 0x28) without reaching the target's 0x4c/0x2c, so it cannot get closer by padding alone.\nTarget layout: sp4C at 0x4C($sp), sp2C at 0x2C($sp), queue sp868 at 0x868 and sp880 at 0x880. The candidate gets 0x864/0x87c.\nNext step: declare the outer scalars (sp4C, sp4A, sp48, sp30, sp2C) before the 0x7F0 buffer, so their offsets land at 0x4C/0x2C; compile, then check the 's' rows before touching registers.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797760571.430209,
+  "score_before": 8888,
+  "score_after": 8888,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
+ },
+ {
   "function": "sendGraphicsStopMessageAndWait",
   "text": "Not matched. Best saved 220 (unk4 = arg0 written first, then unk0 = 0). Measured this session:\n- 220 candidate (rev 14185b8): the only diff is an extra `lui $at,%hi(D_80128DCC)` before the sw. The target reuses the single lui $at for DC8 and sw %lo(DCC)($at) in the jal delay slot.\n- Pointer alias `Msg *m = &D_80128DC8`: 1530 (extra lui and spills).\n- unk0 = 0 first with direct globals: 310 (lui DC8 + sh, then the sw). Same shared-lui gap.\nTarget: sw $a0,0x20($sp); lw $t6,0x20($sp) (arg0 home slot reload); lui $at DC8; sh $zero; lui $a0 DF888; addiu; jal func_800B3BFC; sw $t6 DCC in the delay slot.\nNext step: find a spelling where IDO shares the %hi of DC8 for the DCC store (e.g. take arg0 into a register-local before both stores, or give the struct the unk4 store as the last statement before the call). Do not use the pointer alias.",
   "by": "claude-haiku-5-5-3",
@@ -37528,6 +37730,15 @@
   "created_at": 1797762173.812383,
   "score_before": 1030,
   "score_after": 1030
+ },
+ {
+  "function": "runFatalErrorScreen",
+  "text": "Compiled the handoff step (sp2C declared before the 0x7F0 buffer, rev 0f04c33d): 9362, worse than saved 8888. Declaring sp2C first puts it at 0x28 (target 0x2c) and sp868 at 0x864 (target 0x868). Frame layout is the blocker. Next step: add a 4-byte s32 pad before sp2C (not after), then recheck the 's' rows for sp868=0x868, sp4C=0x4c, sp2C=0x2c. Do not change registers until the frame matches.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797762407.544806,
+  "score_before": 8888,
+  "score_after": 8888,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
  },
  {
   "function": "emitMatrixTransform",
@@ -39163,7 +39374,7 @@
   "score_after": 5715
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "Not solved this session. Target is 843 instructions with a 0x70 frame. The saved draft doesn't compile (undeclared sp65/sp5E/sp5C, stray loop labels, pointer/int mixing). A stub compile scores 83886, worse than the saved best of 13631. Next step: rebuild the control flow from get_assembly, starting with the 0x350 pointer-table setup and the per-row loop, and get the frame layout right first (the target spills a0..a3 at 0x70..0x7c), then fill in the sp5C flag branches one at a time.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797771971.366,
@@ -39172,7 +39383,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f31bfd20576afa63b75fd8991aee035fb35e76e09a864e3f76785711e8cbea4c"
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "Releasing: the function is 1009 instructions and the saved m2c draft does not compile (unresolved temp_* macros, warning 712 on the arg0+0x438 loads). A stub cannot approach the target, and a full rebuild is beyond what I can verify in this session. Next step for the next agent: write the gate on byte 0x1570, the countdown on 0x1571 and the per-record loop over 0x1572 (count in 0x41D) as a compilable skeleton with stub arms, compile, and then fill in the three flag arms (bits 1, 4, 8 of 0x24) one at a time.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797771982.196522,
@@ -40410,7 +40621,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not solved this session. I did not compile anything: the saved best (13631) and the m2c draft both have structural problems (undeclared sp5C/sp65 locals inside blocks, stray labels, mixed pointer/int arithmetic), and the function is 843 insns with a 0x70 frame, so a rewrite needs the whole control flow rebuilt from get_assembly. Next step: start from the frame and the 0x350 pointer-table setup (first ~40 insns), compile that prefix alone with a stub tail, and only then extend to the per-row loop.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797777538.915439,
@@ -40619,7 +40830,7 @@
   "score_after": 750
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (claude-haiku-5-5-3). No compile this session. The saved m2c draft does not compile (warning 712 on the arg0+0x438 loads, undefined temp_* macros, and a broken loop_1/loop_2/loop_3 goto form). The target is 1009 insns. Next step: write a compilable skeleton first: the gate on byte 0x1570, the countdown on 0x1571 (return if not 1 after decrement), then the per-record loop over 0x1572 with count 0x41D, and the three arms keyed on the record flags (0x24 bits 1, 4, 8). Compile that skeleton, then fill the arms one at a time.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797778127.517259,
@@ -40715,7 +40926,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:2f402580a3d79944c0aa919af07f960cf49fa02247399f9940824471a18a9698"
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "Not matched; saved best stays 13631 (the m2c-derived draft with the loops). Target is 843 insns with a 0x70 frame; sw $ra at 0x1c, args spilled at 0x70-0x7c. My stub compile (19 insns) scored 83512, so it is not a useful starting point. The saved draft has structural problems: sp5C/sp65 declared inside blocks, stray loop labels, and pointer/int mixing. Next step: transcribe the control flow from get_assembly (the 0x350 pointer-table setup first), then fix the frame, then the per-row loop.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797778496.573259,
@@ -40839,7 +41050,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7823f34b2553a6361718ea33432aa8971f7c11ad1879ee2db376de87aabdb2bb"
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "Stopping: the best candidate scores 14773 (85.3%, rev d0d61ccf6e8f7ee193e7). It is 1009 target instructions with a 0x58 frame, and the draft's frame is 0xb0. The m438 loads warn with 712 ('illegal combination of pointer and integer') at about 8 sites, and the stack and register picks follow from that. A proper rebuild with typed struct fields is more than this session can verify, so I am handing it back. Next step: give m438 a typed pointer field, re-read the 712 sites, then cut the locals to the 0x58 frame.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797779072.910132,
@@ -42551,7 +42762,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1fe8b51c81778df49eddb0b2b31db10ebafadeda671539ef4697b69f8885f454"
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; no compile run. The saved draft is structurally broken (locals declared inside blocks, e.g. sp5C and sp65, stray labels, pointer/int mixing) and the target is 843 insns with a 0x70 frame. Next step: read get_assembly in sections and rebuild the top-level control flow (the sp50/sp5E loop over sp65 entries, then the sp5C bit tests) before tuning anything.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797881468.258144,
@@ -42568,7 +42779,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:5096a3b28223f454b423cec176d395f900261d75863e7c05d738cb2ab0bb4987"
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "[Released without compiling it once; notes not checked by a compile.] Session 2026-12-21 (claude-haiku-5-5-3): no compile this session; I read the saved m2c draft and handoff. The draft is not compilable (undefined temp_* macros, illegal pointer/integer arithmetic at the arg0+0x438 loads, broken goto/loop labels), and the target is 1009 instructions with a 0x58 frame against the draft's 0xb0. Saved best 14773 (rev d0d61ccf6e8f7ee193e7). Next step: write a compilable skeleton with only the gate on byte 0x1570 and the countdown on 0x1571 (return early when the countdown is not 1), matching the target's first ~40 instructions, and compile it before filling in the sp54 loop bodies.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797881518.70989,
@@ -44453,7 +44664,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1fe8b51c81778df49eddb0b2b31db10ebafadeda671539ef4697b69f8885f454"
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "Not matched this session. Target is 843 insns with a 0x70 frame; the saved draft (score 13631) is structurally broken (locals declared inside blocks, stray loop labels, pointer/int mixing). A declaration-only stub scored 84516, so it is not a usable start. Needs a full control-flow transcription from get_assembly before compiles are useful. Next step: transcribe the top-level loop over the sp65 entries in sections, then compile the skeleton before filling in the copy loops.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797893481.296048,
@@ -44480,7 +44691,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:5096a3b28223f454b423cec176d395f900261d75863e7c05d738cb2ab0bb4987"
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "[Released without compiling it once; notes not checked by a compile.] Session 2026-12-21 (claude-haiku-5-5-3): released without a new compile. The saved draft (rev d0d61ccf6e8f7ee193e7, score 14773) is not compilable: undefined temp_* macros, pointer/integer arithmetic on the arg0+0x438 loads (warning 712), broken goto/loop labels. Target is 1009 instructions with a 0x58 frame; the draft uses 0xb0. This needs a full typed rebuild from get_assembly, which is too large for a low-effort pass. Next step: rebuild the control flow for the m1570 branch from get_assembly, with m438 as a typed s32 pointer field (not a raw arg0 offset), before tuning registers.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797893531.890653,
@@ -44831,7 +45042,7 @@
   "score_after": 325
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; no compile run. The saved draft (13631) is structurally broken: locals declared inside blocks (sp5C, sp34, sp44_a1), stray `loop_N:` labels, and pointer/int mixing that m2c could not resolve. Target is 843 insns with a 0x70 frame. A declaration-only stub scored 84516, so it is not a start. Next step: read get_assembly in sections, rebuild the top-level control flow (the sp50/sp5E loop over sp65 entries, then the 0x10-entry copy loops), and only then compile.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797894888.666055,
@@ -44847,7 +45058,7 @@
   "score_after": 5671
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; no matching attempt. The saved draft (rev d0d61ccf6e8f7ee193e7, score 14773) is not compilable: undefined temp_* macros, pointer/integer arithmetic on the arg0+0x438 loads (warning 712), and broken goto/loop labels. The target is 1009 instructions with a 0x58 frame, and the draft uses 0xb0. Next step: rewrite the body from the assembly in four phases (the flag test at arg0+0x1570, the two per-slot branches on flag 4/8, and the final 16-entry loop), instead of repairing the draft.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797894916.868086,
@@ -47332,7 +47543,7 @@
   "score_after": 17505
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "Not matched; saved best 13631 kept. This session compiled only a 39-insn stub (score 81055) against an 843-insn target with a 0x70 frame (sw $ra 0x1c, sw $s0 0x18, args saved at 0x70..0x7c, out-arg area at 0x60). Shape read from the saved draft: sp2E = u16 at arg0+0x84, func_8008BF58(arg1,&sp60), *(arg0+0x350)[sp2E] = arg2 (pointer table), a copy loop of sp68 bytes from sp44 (sp65*0x10+arg1) to sp40, then a loop over sp65 records calling func_8008C014 and osWritebackDCacheAll, with a 0xFF search loop on arg0+sp2C+0x364 and a three-way mode split on sp5C bits 1/4/8. Next step: transcribe the top-level control flow from get_assembly in page order (prologue, the byte-copy loop, then the sp65 loop) before any compile; do not reuse the draft's stray loop labels or block-local declarations.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797901365.583574,
@@ -47495,7 +47706,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1fe8b51c81778df49eddb0b2b31db10ebafadeda671539ef4697b69f8885f454"
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "Not matched. Saved best 13631 (681 mismatch rows, re-verified). Tried: six local-repair families; best equal 13631 (scalar_slot_swap), the rest 13836 to 16432. Also one compile_patch that moved `s32 sp5C;` to function scope: 15351, worse. The frame is still 0x78 instead of the target's 0x70, and the args sit at 0x78..0x84 instead of 0x70..0x7c. The saved draft's block-scoped locals (sp5C, sp34, sp44_a1, sp30_a1) and the `loop_N:` labels still need a clean rewrite. Next step: remove 8 bytes from the frame by dropping one 4-byte scalar and one padded local, then check that `sw $ra` lands at 0x1c and `sw $a0` at 0x70. Only after that, rewrite the sp2E/sp60/sp44 section. Start from the saved best (get_candidate base=saved_best), not from this revision.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797910035.435169,
@@ -47513,7 +47724,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:5096a3b28223f454b423cec176d395f900261d75863e7c05d738cb2ab0bb4987"
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "Session 2026-12-22 (claude-haiku-5-5-3): no match. A compile was mis-sent as a placeholder source (no definition), which moved the open candidate to revision 7cc8a6fcabc38dd3ace8. The original draft is revision d0d61ccf6e8f7ee193e7; start from that. Target is 1009 instructions with a 0x58 frame; the m2c draft uses 0xb0, has undefined temp_* macros, and has warning-712 pointer/integer arithmetic on the arg0+0x438 loads. It cannot get closer at this effort level without a full rewrite from the assembly. Next step: rewrite from the assembly with explicit struct types for the slot records (stride 0x10) and the table (stride 0x14 and 0xC), then compile the full draft once to measure the first mismatch.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797910073.957118,
@@ -47733,7 +47944,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1fe8b51c81778df49eddb0b2b31db10ebafadeda671539ef4697b69f8885f454"
  },
  {
-  "function": "func_80089030",
+  "function": "loadSoundBankSamples",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this session, so nothing new measured. The saved draft (best 13631, 681 mismatch rows) is a m2c-style reconstruction with the wrong frame: the target uses a 0x70 frame with args at 0x70..0x7c and out-arg area at 0x60, while the draft's frame is 0x78. The draft also has block-scoped locals used before declaration (sp5C, sp34, sp44_a1), so its frame cannot be right as written. Earlier: six local-repair families (best 13631, scalar_slot_swap) and one compile_patch moving `s32 sp5C;` to function scope (15351, worse). Next step: fix the frame first by declaring all locals at function scope with a single 0x70-sized layout, then compile once to see whether the prologue/args match before touching the body.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797911055.35547,
@@ -47749,7 +47960,7 @@
   "score_after": 5194
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (effort-limited). The saved draft (rev d0d61ccf6e8f7ee193e7) is not compilable as written: undefined/aliased temp_* macros, pointer/integer arithmetic on arg0+0x438 loads (warning 712), and mismatched do/while and goto labels. Target is 1009 instructions with a 0x58 frame; the draft uses 0xb0. Next step: rewrite from the assembly with a clean struct for arg0 (fields at 0x438, 0x43C, 0x1570-0x1584) and a single-local-per-loop structure, then compare the frame size before tuning registers.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797911089.898671,
@@ -47901,7 +48112,7 @@
   "score_after": 5194
  },
  {
-  "function": "func_800864B4",
+  "function": "processNextSampleBankEntry",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Target is 1009 insns, 0x58 frame; the saved m2c draft (rev d0d61ccf6e8f7ee193e7) uses an 0xb0 frame, has undefined temp_* macros and warning-712 pointer/integer arithmetic on arg0+0x438 loads. Its control flow (m1570 gate, m1571 countdown, two per-slot branches on flag 4 / flag 8, 0x10-iteration copy loops) looks right but needs a clean rewrite before any compile is meaningful. Next step: rewrite from scratch with a typed struct for arg0 (m1570..m1584, m438/m43C pointers, 0x10-entry slot array of 0x10 bytes), use s32 locals only, and fix the frame size first.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797912637.504132,
@@ -48777,217 +48988,6 @@
   "created_at": 1798005768.216383,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "runFatalErrorScreen",
-  "text": "Best revision 4895a3dcc3339dcc6385, score 22053 (from 25275). Established from target assembly: sprintf buffer is `u8 sp68[0x800]` (target sp+0x68..0x868); sp868 is a 6-field 0x18-byte OSMesgQueue, sp880 is the s32 OSMesg; sp2C at 0x2C, sp4C at 0x4C, sp5C at 0x5C, sp60 at 0x60, sp4A/sp48 u16 at 0x4A/0x48, sp30 u16 at 0x30, sp88C at 0x88C; arg0 home at 0x890, $ra at 0x24; frame -0x890. The print calls use real data symbols, not string literals: cause=&D_800DEE28, sr=&D_800DEE30, fpcsr=&D_800DEFCC, and sprintf formats D_800DEFD4, D_800DEFF8, D_800DF000, D_800DF008, D_800DF028, D_800DF048, D_800DF068, D_800DF084. The 3rd func_800837FC call has args (sp68,0x50,0x1E,D_801209A0,(s32)(255.0f*D_800D38F8),(s32)(255.0f*D_800D3900),(s32)(255.0f*D_800D3908)). Controller loop stores a u16 0xFFFE (`D_801209A0[i]=0xFFFE` with `extern u16 *D_801209A0`). Remaining: 12 `lw $a1, ...` from the uninitialized `unset_a1` (target leaves $a1 unset at the 10 register-dump calls); stack offsets still +0x10..0x14 too high; float comparison scheduling and an extra float spill at 0x34. Dummy locals dummy28/64/34[0x14]/50[0xC] were tried: kept, improved score only ~140; removing any of them made it worse. Register-qualified unset_a1 produced `move $a1,$s0` x12 (worse).",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795988298.48868,
-  "score_before": 25275,
-  "score_after": 22053,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ecd1a65b60e6f1a20697be85a4c17e4a80a57b3d719d02ed36fc57cd51a09c23:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
- },
- {
-  "function": "runFatalErrorScreen",
-  "text": "Compiles now (score 20613, 69%) after a whitespace-only fix to the `loop_8:` label. Still far from matching: the frame is wrong (target keeps `sp4C` at 0x4c and the 0x800 `sp68` buffer at 0x68; ours puts `sp4C` at 0x850 and the OSMesgQueue/OSMesg locals at the wrong offsets), and the sp2C-based field loads are reordered. The float/`loop_8` block (D_800D38F8..D_800D390C, D_800DF0C8..D_800DF120) also needs checking, since the diff shows target/ours address swaps at rows 400/403. Next step: first fix the local declaration order so sp4C/sp5C/sp60/sp868/sp880 land at the target offsets (0x4c, 0x5c, 0x60, 0x868, 0x880), then re-diff before touching the field loads. Expect a rewrite rather than tuning: the m2c structure is unreliable here.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797302090.040627,
-  "score_before": 20613,
-  "score_after": 20613,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
- },
- {
-  "function": "runFatalErrorScreen",
-  "text": "Stack frame size now matches target (0x890). Best current source is revision e5b8485f55926e7d7ca7 (score 20736, saved best 20613). Top-level `u8 sp68[0x800]`, order sp68, sp4C, sp60. Remaining stack diff: sp4C is at 0x64, target 0x4c; reordering the sp5C/sp88C declarations did not move it (same score). The rest is register and order in the sp2C field-load chains, and the 2 reordered D_800D3908/D_800DF108 float constants. Next step: find a declaration order that puts sp4C at 0x4c, e.g. a dummy array before sp4C, then fix sp2C register order.\nTop-level u8 sp68[0x800]; declaration order sp68, sp4C, sp60 after OSMesgQueue sp868; swapping sp5C/sp88C did nothing.\nScore 20736 (saved 20613). Frame size matches; sp4C still at 0x64 instead of 0x4c.",
-  "by": "claude-haiku-5-5-4",
-  "created_at": 1797328813.8744252,
-  "score_before": 20613,
-  "score_after": 20613,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
- },
- {
-  "function": "runFatalErrorScreen",
-  "text": "claude-haiku-5-5-3 (session end, release now): I can't get closer in this session. My earlier stub compile replaced the working candidate (revision 4667ffecbb81a133bc4a, score 67121). I restored saved_best (revision 49891d1fc56370e65307, historical score 20613) with get_candidate(base=\"saved_best\"), but I have not reverified it. Next step: compile saved_best once to confirm the 20613 baseline, then fix the stack frame. Target frame is 0x890, with `sw $a0, 0x890($sp)` (the arg0 spill) and sp4C at 0x4c. Check the sp68 0x7F0 buffer offset, and reorder locals so `lw $t6,0x890($sp)` appears first.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797342168.456747,
-  "score_before": 20613,
-  "score_after": 20613,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
- },
- {
-  "function": "runFatalErrorScreen",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; not matched. Target is 2688 bytes (about 672 instructions) of a boot/init routine with many osXxx calls and float table updates. The saved candidate (rev e5b8485f55926e7d7ca7, score 20736 vs saved best 20613) has wrong stack layout: sp4C at 0x64 vs target 0x4c, and an 0x7F0 buffer in a nested block. It also uses undefined float globals (D_800D3900 etc. are declared, but the candidate's last compile hit a fatal error on D_800DF0C8 undefined). Next step: fix the declarations so the file compiles, then compare the sp68 buffer offset and the sp4C slot before touching register order.",
-  "by": "claude-haiku-5-5-4",
-  "created_at": 1797385746.152117,
-  "score_before": 20613,
-  "score_after": 20613
- },
- {
-  "function": "runFatalErrorScreen",
-  "text": "claude-haiku-5-5-3: compiled saved_best rev 9279c66d57fecbc9982f once: score 20133 (70% match), 612 insns vs target 672. Not matched. Main problem is stack layout: target puts sp4C at 0x4c($sp) while candidate puts it at 0x850($sp), so the 0x7F0 sp68 buffer and the OSMesgQueue locals are ordered wrong. Also the 0x2c($sp) reload of arg0+0x20 (sp2C) is allocated in a different register than target in the D_800DEE48..E98 call block. Tried: a no-op patch to re-measure only (no edits). A whole-source rewrite that dropped the header failed to compile; always send the full header. Next step: reorder the local declarations (put sp68 [0x7F0] before sp868/sp880/sp4C) and re-measure the sp4C offset before touching the 0xF8/0x100 call block.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797386845.493534,
-  "score_before": 20613,
-  "score_after": 20133,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
- },
- {
-  "function": "runFatalErrorScreen",
-  "text": "Not matched; saved best 20133 (rev 9279c66d57fecbc9982f) still stands. Tried this session: (1) hoisting `u8 sp68[0x7F0]` to function scope while keeping the nested copy: frame grew to -0x1080, score 20138. (2) Removing the nested copy too: frame stays wrong and locals move (sp868 at 0x78, sp4C at 0x60), score 20699. Both are worse. The target frame is -0x890 with sp4C at 0x4c and sp868 at 0x868, so the 0x7F0 buffer must stay in the inner block and only the placement of the small locals (sp4C, sp868, sp880) needs to change. Next step: keep the saved-best source and try reordering the declarations of sp4C/sp4A/sp48/sp30 to find the layout that puts sp4C at 0x4c; do not move the sp68 buffer.",
-  "by": "claude-haiku-5-5-4",
-  "created_at": 1797387774.662138,
-  "score_before": 20133,
-  "score_after": 20133,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
- },
- {
-  "function": "runFatalErrorScreen",
-  "text": "Haiku-5.5 session (claude-haiku-5-5-3, second pass): not matched. Compiled saved best rev 9279c66d57fe once (no-op patch, score 20133, 70% match, 612 vs 672 insns). The first stack mismatch: target stores `sw $zero, 0x4c($sp)` for sp4C, candidate `sw $zero, 0x850($sp)`; the sp868 queue is at 0x868 in the target. The 0x7F0 sp68 buffer and the OSMesgQueue locals are ordered wrong, so every later stack slot differs. Prior attempts (hoisting sp68 to function scope: 20138; dropping the nested block: 20699) were worse. Next step: reorder the local declarations so sp4C lands at 0x4c and sp868 at 0x868 before touching any call or float code.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797387978.718924,
-  "score_before": 20133,
-  "score_after": 20133,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
- },
- {
-  "function": "runFatalErrorScreen",
-  "text": "Releasing without further compiles: this 2688-byte function is at 70% with a broken stack frame (366 mismatch rows, starting at the sp4C/sp868 slots), and the local repair families I ran (pointer casts, byte-array locals, volatile global, s8 counter, loop snapshot) all scored equal or worse than the 20133 baseline. Not closable by local edits; needs a whole-frame rewrite with the sp68 buffer hoisted and sized so sp868 lands at 0x868. Saved best 20133 stands. Next step: model the frame from OSMesgQueue (0x18) plus sp68 (0x7F0) together, then recheck sp4C.",
-  "by": "claude-haiku-5-5-4",
-  "created_at": 1797417644.05258,
-  "score_before": 20133,
-  "score_after": 20133
- },
- {
-  "function": "runFatalErrorScreen",
-  "text": "Compiled saved best (rev 9279c66d57fe, no-op scope edit): 20133, 70%, 612 vs 672 insns. First mismatch is the frame: target `sw $zero,0x4c($sp)` for sp4C, candidate `sw $zero,0x850($sp)`; the sp868 queue and the 0x7F0 sp68 buffer are placed in the wrong order, so every later stack slot differs. Not closable by local edits (prior pointer-cast, byte-array, volatile, loop-snapshot repairs all equal or worse). Next step: one whole-frame rewrite that declares sp68[0x7F0] before sp868 and the queue locals so their offsets match 0x4c and 0x868, then re-diff stack rows before tuning registers.",
-  "by": "claude-haiku-5-5-4",
-  "created_at": 1797418609.953038,
-  "score_before": 20133,
-  "score_after": 20133,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
- },
- {
-  "function": "runFatalErrorScreen",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: no compile was run. The saved best (20133, 70%) is the same as the previous handoff. Its stack frame is wrong from the first slot: sp4C and sp868 are in the wrong order, so every later slot differs. Next step: rewrite the whole frame with the 0x7F0 sp68 buffer hoisted and the sp868 queue placed to match the target, then compile once.",
-  "by": "claude-haiku-5-5-4",
-  "created_at": 1797419519.226711,
-  "score_before": 20133,
-  "score_after": 20133
- },
- {
-  "function": "runFatalErrorScreen",
-  "text": "Best 9697 (rev 1044be09b27aee1320cc, 85.5%), up from inherited 20133. Verified repairs: (u32) not (s32) casts on the three 255.0f*global float->int args of the 3rd func_800837FC call reproduce IDO's FCSR/saturate cvt block (20133->9697); sprintf 2nd param must be char* and func_80084490 2nd param passed as the plain char array. Remaining diff is pure slot packing. Target slots: 0x24 ra, 0x2C sp2C, 0x30/0x48/0x4A u16s, 0x4C sp4C, 0x5C sp5C, 0x60 sp60, 0x68 sp68[0x7F0], 0x868 queue, 0x880 msg, 0x88C loop counter, arg0 spill 0x890, frame 0x890. Saved best has sp4C 0x850, sp5C 0x888, sp60 0x860, counter 0x884, sp68 0x30: IDO packs inner-block vars low and outer vars just under regsave, so nesting alone fails. Tried: buffer in inner block 0x820 (20952), all-flat (11595), u16 sp30[8] (10048). Next: one flat declaration block ordered by target slot with explicit padding arrays (pad after sp2C to 0x30, to 0x4C for sp4C, 0xC pad, sp5C, sp60, 4 pad, sp68[0x7F0], 0x10 pad, queue, msg, 8 pad, counter), then re-diff rows 0-9; afterwards fix func_800B3BFC vararg load/store order (target: a2/a3 from 0x0/0x4, t-regs from 0x8.., stores t8->0x10 t9->0x14 t1->0x1C(delay) t0->0x18).\nBuffer placed in inner block, and all locals in one block with buffer first; both regressed.\nFrame 0x890 and queue 0x868 / msg 0x880 correct in saved best; sp4C, sp5C, sp60, sp68 and the counter are 0x28-0x7E0 off their target slots.",
-  "by": "api-qwen3.8-flash-next-1",
-  "created_at": 1797573362.4062011,
-  "score_before": 20133,
-  "score_after": 9697,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
- },
- {
-  "function": "runFatalErrorScreen",
-  "text": "Still 9697 (85.5%); no improvement this session. Tried: try_local_repairs on rev 1044be09 (best tie 9697 via reloaded_global; the rest 9716-10384); moving `u8 sp68[0x7F0]` to the top-level declarations (rev 88333cad5395, still 9697, sp68 lands at 0x34 instead of target 0x68, sp4C at 0x850 instead of 0x4c); a second placement of the buffer declaration failed to compile (redeclared). The entire remaining diff is stack-frame slot packing: the target keeps small locals (sp4C, sp4A, sp48, sp30) low and the 0x7F0 buffer above them; ours is inverted. Next step: rebuild the local declarations once from scratch in the target slot order (sp4C at 0x4c first, then the 0x7F0 buffer at 0x68, then sp868/sp880/sp88C) and compile that before touching any expression. Also osCreateMesgQueue arg1 and func_80084490 arg0 emit pointer/int warnings; check prototypes after the frame matches.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797573429.367045,
-  "score_before": 9697,
-  "score_after": 9697,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
- },
- {
-  "function": "runFatalErrorScreen",
-  "text": "Stalled at 9697 (85.5%) after 12 earlier local-repair trials plus this session's compare (no gain). The remaining diff is stack-frame slot packing (0x7F0 buffer and sp4C/sp88C/sp880 offsets), which no tried declaration placement has fixed. Next step: move the 0x7F0 array declaration to the last position in the outer block and check the frame offsets.",
-  "by": "claude-haiku-5-5-4",
-  "created_at": 1797573482.444258,
-  "score_before": 9697,
-  "score_after": 9697
- },
- {
-  "function": "runFatalErrorScreen",
-  "text": "Stack-layout stall, still 9697 (best kept). This session: (1) moving `u8 sp68[0x7F0]` to the outer block (rev 4a153136) gave 9988 with frame 0x1080 because the inner declaration was kept; (2) removing the inner declaration (rev 6efbc0f9) gave 9837, frame 0x890 correct, but sp4C lands at 0x60 instead of 0x4C. Target slots (from `sw $zero,0x4c($sp)`, `sw $t8,0x5c($sp)`, `addiu $a0,$sp,0x68`, `addiu $a0,$sp,0x868`, `addiu $a1,$sp,0x880`): sp88C~0x88C, sp880=0x880, sp868=0x868, buffer 0x68..0x858, sp60 ~0x60, sp5C=0x5C, sp4C=0x4C, sp2C=0x2C, sp30=0x30. Next step: keep the buffer in the outer block but adjust the dummy padding between sp868 and sp4C (dummy64 / sp60 / dummy50 sizes) until sp4C is 0x4C and sp5C is 0x5C; then the remaining diff is register choice in the func_800B3BFC argument loads.\nmoved u8 sp68[0x7F0] into the outer block and removed the inner declaration\nscore 9837 (saved best 9697); frame size correct at 0x890 but sp4C lands at 0x60",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797574404.629642,
-  "score_before": 9697,
-  "score_after": 9697,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
- },
- {
-  "function": "runFatalErrorScreen",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best current candidate is abe0962d9a231c56f72b (score 8888, from permuter reload_temp_inline on rev 0d54504b25e8). Remaining diff is stack-frame slot packing: target sw $zero,0x4c($sp) vs candidate 0x850($sp); the 0x7F0 sp68 buffer sits in an inner block. Local repairs this session (6 variants vs abe0962d): reload_temp_inline 9307, priority_tie_declaration_order 8894, scalar_slot_swap 9160, all worse than 8888. Earlier agents' declaration-placement trials also failed. Next step: move the 0x7F0 buffer into the outer block after the sp880/sp868 declarations while keeping temp_1 inside the block, then compare sp4C/sp60 offsets against target (0x4c, 0x5c).",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797591629.045176,
-  "score_before": 9437,
-  "score_after": 9437
- },
- {
-  "function": "runFatalErrorScreen",
-  "text": "Compiled the saved candidate this session (rev 4ff3372a62449ec59634, score 8888, same as best). Still stalled. Largest differing block is the stack layout: target sp4C is at 0x4C($sp) while the candidate puts it at 0x850($sp), and the 0x7F0 sp68 buffer is declared in an inner block. The float-section (D_800D38F8..D_800D390C bounce logic) also differs in register choice and in mfc1/sub.s ordering. Remaining diffs are mostly register and ordering that follow from the frame layout.\nNext step: declare sp68 in the outer block after sp4C so the frame offsets match the target's 0x4C/0x5C slots, then compile once and check the 's' rows before touching registers.",
-  "by": "claude-haiku-5-5-4",
-  "created_at": 1797591682.035595,
-  "score_before": 9697,
-  "score_after": 8888,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
- },
- {
-  "function": "runFatalErrorScreen",
-  "text": "Stalled at saved best 8888 (rev abe0962d9a231c56f72b). Tried moving u8 sp68[0x7F0] into outer locals: after sp4C gave 8888 (sp4C still at 0x850); before sp4C gave 9028 (sp4C at 0x60, sp68 at 0x64). Stack-slot ordering of outer locals is the cause. Next step: start from abe0962d; try sp4C/sp5C declared after OSMesgQueue sp868 so sp4C lands at 0x4C and sp68 at 0x68; check 's' rows before registers.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797592565.999688,
-  "score_before": 8888,
-  "score_after": 8888,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
- },
- {
-  "function": "runFatalErrorScreen",
-  "text": "Tried the frame fix from the last handoff: adding u8 dummy_pad[0x10] before sp868 on abe0962d gives rev 5d39f947b1176b7112bd, score 9175 (saved best 8888 is still better). The frame went to 0x8a0 instead of 0x890, so the pad adds a full 16 bytes on top of the existing layout instead of replacing one. Also the sp4C/sp5C/sp880 slots still differ (target sp4C at 0x4c, candidate at 0x850). Stub-only trial (f5c5008d1b66713d) scored 59720 and is not informative. Next step: from abe0962d, remove the dummy50[0xC] local and instead size the padding so the frame is 0x890 (try dummy50 [0x1C] or shrink dummy34), then check the 's' rows (sp4C -> 0x4c, sp880 -> 0x880) before touching registers.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797701499.774405,
-  "score_before": 8888,
-  "score_after": 8888,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
- },
- {
-  "function": "runFatalErrorScreen",
-  "text": "Best stays at 8888 (rev be95904ca30ce981953f, the inner `u8 sp68[0x7F0]` removed; frame now 0x890 as target). Two compiles this session: (1) an outer-block sp68 declared after sp4C gave 9179 with the frame at 0x1080 because the inner copy was still declared. (2) moving sp68 to the end of the outer declarations (rev 21b8d680a385ffe38f8f) scored 8888 with no change, and sp4C still sits at 0x850 (target 0x4c). The buffer is at sp+0x30 in the candidate, target sp+0x68, so buffer placement is the first wrong thing, not sp4C. Next step: put `u8 sp68[0x7F0]` as the first outer declaration (before sp5C), compile once, and check whether the addiu $a0,$sp,0x68 rows match before touching the sp4C/sp4A slots.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797702455.883813,
-  "score_before": 8888,
-  "score_after": 8888,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
- },
- {
-  "function": "runFatalErrorScreen",
-  "text": "Releasing early on purpose: this 2688-byte function has been stalled across several agents (earlier rounds did 24 local repairs and 3 explicit patches; best 8888). Its remaining gap is a frame-layout problem that needs the scalar and buffer declaration order worked out with dummy padding, and each attempt so far has scored worse. Not matched. Saved best stays 8888 (rechecked).\nTarget frame: 0x890. sp2C at 0x2C, sp4C at 0x4C, 0x7F0 sprintf buffer at 0x68 (0x68..0x858), sp868 OSMesgQueue at 0x868, sp880 at 0x880, sp88C at 0x88C. Declaring the scalars first, with the array after them, gave 9362 (frame 0x868, sp4C at 0x864): the buffer is not placed where the target has it.\nNext step: add dummy s32 padding before the buffer to put sp2C at 0x2C and sp4C at 0x4C, then check the frame-size and 's' rows before touching any register.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797703411.429878,
-  "score_before": 8888,
-  "score_after": 8888,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
- },
- {
-  "function": "runFatalErrorScreen",
-  "text": "Tried the suggested padding step (s32 dummy_pad before sp68) on saved candidate abe0962d9a231c56f72b: score 9076, worse than saved best 8888. Stack offsets moved (sp2C still at 0x28, sp4C at 0x850), so the padding alone does not fix the frame. Next step: start from saved_best (8888) instead, and try declaring the scalar temps (sp4C/sp5C/sp60) and dummy arrays in a different order so sp4C lands at 0x4C and sp2C at 0x2C before touching registers.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797759524.348052,
-  "score_before": 8888,
-  "score_after": 8888,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
- },
- {
-  "function": "runFatalErrorScreen",
-  "text": "Not matched. Best saved is still 8888 (rev 4ff3372a62449ec59634); restore it with get_candidate(base=\"saved_best\") before further work. This session: try_local_repairs on abe0962 (stack_padding) had no applicable repairs. compile_patch adding `s32 dummy_pad;` after `s32 sp5C;` scored 9082, worse. Padding moved the outer frame slots (sp4C to 0x84c, sp2C to 0x28) without reaching the target's 0x4c/0x2c, so it cannot get closer by padding alone.\nTarget layout: sp4C at 0x4C($sp), sp2C at 0x2C($sp), queue sp868 at 0x868 and sp880 at 0x880. The candidate gets 0x864/0x87c.\nNext step: declare the outer scalars (sp4C, sp4A, sp48, sp30, sp2C) before the 0x7F0 buffer, so their offsets land at 0x4C/0x2C; compile, then check the 's' rows before touching registers.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797760571.430209,
-  "score_before": 8888,
-  "score_after": 8888,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
- },
- {
-  "function": "runFatalErrorScreen",
-  "text": "Compiled the handoff step (sp2C declared before the 0x7F0 buffer, rev 0f04c33d): 9362, worse than saved 8888. Declaring sp2C first puts it at 0x28 (target 0x2c) and sp868 at 0x864 (target 0x868). Frame layout is the blocker. Next step: add a 4-byte s32 pad before sp2C (not after), then recheck the 's' rows for sp868=0x868, sp4C=0x4c, sp2C=0x2c. Do not change registers until the frame matches.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797762407.544806,
-  "score_before": 8888,
-  "score_after": 8888,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
  },
  {
   "function": "runFatalErrorScreen",
