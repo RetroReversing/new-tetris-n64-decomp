@@ -1,5 +1,9 @@
 extern char cosineLookupTable[];
 
-s16 getSineValue(u16 arg0) {
-    return *(s16 *)(cosineLookupTable + ((arg0 >> 6) * 2));
+/**
+ * Returns the signed sine sample for an angle by indexing the game's cosine table at a quarter-cycle
+ * offset.
+ */
+s16 getSineValue(u16 angle) {
+    return *(s16 *)(cosineLookupTable + ((angle >> 6) * 2));
 }

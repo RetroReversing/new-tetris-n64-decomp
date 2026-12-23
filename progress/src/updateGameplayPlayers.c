@@ -20,7 +20,7 @@ M2C_UNK reportAssertionFailure(M2C_UNK *, M2C_UNK *, M2C_UNK);
 void resetAllPlayerVisualStates(u8 *, u32);
 s32 countPlayersWithActiveRecords(s32);
 void updateGameplayPlayerRecords(u8 *volatile);
-void func_800515F8(s32 *);
+void markPlayerStatusIfActive(s32 *);
 void updatePlayerControllerRepeats(s32 *);
 void updatePauseMenuSelection(s32 *);
 void updateEachGameplayPlayer(s32 *);
@@ -60,7 +60,7 @@ void updateGameplayPlayers(s32 *gameState) {
         if (wonderSceneReady != 0xC) {
             updatePauseMenuSelection(gameState);
         }
-        func_800515F8(gameState);
+        markPlayerStatusIfActive(gameState);
         if (M2C_FIELD(gameState, u8 *, 1) == 1) {
             return;
         }
