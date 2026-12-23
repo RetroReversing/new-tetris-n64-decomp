@@ -32,7 +32,7 @@ extern u8 D_800CFE5C;
 extern s16 D_800CFED4;
 extern s32 D_800CFED8;
 extern u8 D_800CFEE0;
-extern s32 D_800CFEF0;
+extern s32 gAssetTransferWriteCount;
 extern char D_800E1FA0[];
 extern u16 gEndScrollerPlayerIndex;
 extern char displayListReservedEntries[];
@@ -171,7 +171,7 @@ void func_80048B64(void) {
     (*(s32 *)((s8 *)sp6C + 0)) = 0;
     (*(s64 *)((s8 *)sp6C + 96)) = 0;
     osSendMesg(getAudioManagerBufferCount(audioManagerThreadStack), sp6C, 1);
-    D_800CFEF0 += 1;
+    gAssetTransferWriteCount += 1;
     (*(s64 *)((s8 *)(*(s32 **)((s8 *)sp6C + 0x54)) + 0x10)) = osGetTime();
     D_800CFED8 += 1;
 }

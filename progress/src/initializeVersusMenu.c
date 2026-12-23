@@ -21,7 +21,7 @@ void initializeSelectedPieceStates(void *, s32, u8, u8);
 s32 getWonderImageLoadSize(s32, s32);
 void * allocateScrollerAssetBuffer(s32);
 void initializeWonderViewerFramebuffer(void *, s32, s32, s32, s32);
-void func_800A3550(void);
+void seedVersusMenuRandomValue(void);
 f32 randomFloatInRange(f32, f32);
 M2C_UNK loadWonderImage(M2C_UNK *, void *, M2C_UNK);
 M2C_UNK loadScrollerImagePaletteMap(M2C_UNK *, M2C_UNK);
@@ -72,7 +72,7 @@ void initializeVersusMenu(u8 preservePlayerSettings) {
         initializeSelectedPieceStates(playerState, 0xC000, 0x10, 0x10);
         *(s32 *)((u8 *)&wonderPauseMenuTextBuffers + 0x20) = (*(s32 *)((u8 *)&D_8011EF54 + playerIndex * 0xB8) = 0, *(s32 *)((u8 *)&wonderPauseMenuTextBuffers + playerIndex * 0xB8 + 0x24));
     }
-    func_800A3550();
+    seedVersusMenuRandomValue();
     D_800CFED4 = 4;
     D_800D3CF0 = 0;
     D_80129030 = 0x190;

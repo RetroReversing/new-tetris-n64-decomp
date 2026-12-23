@@ -1861,7 +1861,7 @@
   "score_after": 280
  },
  {
-  "function": "func_800A3550",
+  "function": "seedVersusMenuRandomValue",
   "text": "Profile probe: this saved C scores 525 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 807 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795732708.060818,
@@ -3472,7 +3472,7 @@
   "score_after": 10
  },
  {
-  "function": "func_800A3550",
+  "function": "seedVersusMenuRandomValue",
   "text": "Under ido-5.3 -O2, C that is instruction-identical except 6 register rows has been found (score 30): `u64 osGetTime(void); extern volatile u32 D_80129340; extern f32 D_80129358; void func_800A3550(void){u32 t=(u32)osGetTime(); D_80129340=t; D_80129358=(f32)(t/100001U);}`. `volatile` on D_80129340 is essential: without it IDO emits direct `lui $at + sw %lo($at)` (score 525). Target uses `lui $a0, %hi(D_80129340); addiu $a0,$a0,%lo; sw $v1,($a0)` and quotient in $t8; ours uses $t6 for the address and $t7 for the quotient. -O1 always spills $v1 and grows the frame to 0x20, so target is -O2. osGetTime returns u64; on big-endian O32 $v1 is the LOW word, so `(u32)osGetTime()` is $v1. Never use `extern u8` for D_80129340.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795796037.490614,
