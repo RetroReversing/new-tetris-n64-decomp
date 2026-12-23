@@ -16,19 +16,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 *findNextLineBreak(u8 *arg0, u8 arg1) {
+/**
+ * Scans from the current text byte until it finds the requested line break byte or the string
+ * terminator, then returns that position.
+ */
+u8 *findNextLineBreak(u8 *text, u8 lineBreak) {
     
-    if (((*arg0) != arg1) && (*arg0 != 0)) {
+    if (((*text) != lineBreak) && (*text != 0)) {
 for (;;)
 {
-        arg0 += 1;
-        if (arg1 != *arg0) {
-            if (*arg0 != 0) {
+        text += 1;
+        if (lineBreak != *text) {
+            if (*text != 0) {
                 continue;
             }
         }
 break;
 }
     }
-    return arg0;
+    return text;
 }
