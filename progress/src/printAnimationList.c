@@ -18,17 +18,21 @@ extern f32 m2c_fbits;
 
 M2C_UNK debugPrint();           /* extern */
 extern M2C_UNK gAnimationListHeaderFormat;
-extern M2C_UNK D_800E0940;
+extern M2C_UNK gAnimationListEntryFormat;
 
-void printAnimationList(void *arg0) {
-    void *var_s0;
+/**
+ * Prints the animation list header, then walks the manager's linked animation nodes and prints each
+ * node address.
+ */
+void printAnimationList(void *animationManager) {
+    void *animationNode;
 
-    var_s0 = M2C_FIELD(arg0, M2C_UNK **, 0x1D0);
+    animationNode = M2C_FIELD(animationManager, M2C_UNK **, 0x1D0);
     debugPrint(&gAnimationListHeaderFormat);
-    if (var_s0 != NULL) {
+    if (animationNode != NULL) {
         do {
-            debugPrint(&D_800E0940, var_s0);
-            var_s0 = M2C_FIELD(var_s0, M2C_UNK **, 0xC);
-        } while (var_s0 != NULL);
+            debugPrint(&gAnimationListEntryFormat, animationNode);
+            animationNode = M2C_FIELD(animationNode, M2C_UNK **, 0xC);
+        } while (animationNode != NULL);
     }
 }

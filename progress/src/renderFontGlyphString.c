@@ -1,6 +1,6 @@
 typedef struct { u32 w0, w1; } Packet;
 typedef struct { s16 w, pad2, s, t, pad8, padA, h, padE; } Glyph;
-s32 find_char_index(u8 *str, u8 ch);
+s32 findStringCharacterIndex(u8 *str, u8 ch);
 extern Glyph D_800D8BEC[];
 extern u8 D_800D8B98[];
 extern s32 D_800D90F8, D_800D90FC, D_800D9100;
@@ -13,7 +13,7 @@ void *renderFontGlyphString(Packet *displayList, u8 *text) {
     { Packet *g = displayList++; g->w0 = 0xFA000000; g->w1 = ((D_800D90F8 & 0xFF) << 24) | ((D_800D90FC & 0xFF) << 16) | ((D_800D9100 & 0xFF) << 8) | 0xFF; }
     { Packet *g = displayList++; g->w0 = 0xD7000002; g->w1 = 0x80008000; }
     while (*text != 0) {
-        glyphIndex = find_char_index(D_800D8B98, *text);
+        glyphIndex = findStringCharacterIndex(D_800D8B98, *text);
         if (glyphIndex != -1) {
             { Packet *g = displayList++; g->w0 = 0xE4000000 | ((((D_8012CAE8 + D_800D8BEC[glyphIndex].w) * 4) & 0xFFF) << 12) | (((D_8012CAEC + D_800D8BEC[glyphIndex].h) * 4) & 0xFFF); g->w1 = (((D_8012CAE8 * 4) & 0xFFF) << 12) | ((D_8012CAEC * 4) & 0xFFF); }
             { Packet *g = displayList++; g->w0 = 0xE1000000; g->w1 = (((D_800D8BEC[glyphIndex].s << 5) & 0xFFFF) << 16) | ((D_800D8BEC[glyphIndex].t << 5) & 0xFFFF); }
