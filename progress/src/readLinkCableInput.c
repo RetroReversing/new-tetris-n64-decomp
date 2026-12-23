@@ -1,9 +1,13 @@
 s32 drainLinkCableInputQueue(u32 *);
-s32 readLinkCableInput(u32 *arg0)
+/**
+ * Drains the link cable input queue before returning the next buffered input value. It advances the
+ * circular read index after fetching the entry.
+ */
+s32 readLinkCableInput(u32 *inputQueue)
 {
-  register s32 temp_v0;
-  drainLinkCableInputQueue(arg0);
-  temp_v0 = *(((s32 *)arg0) + *arg0 + 2);
-  *arg0 = (*arg0 + 1) % 25U;
-  return temp_v0;
+  register s32 inputValue;
+  drainLinkCableInputQueue(inputQueue);
+  inputValue = *(((s32 *)inputQueue) + *inputQueue + 2);
+  *inputQueue = (*inputQueue + 1) % 25U;
+  return inputValue;
 }

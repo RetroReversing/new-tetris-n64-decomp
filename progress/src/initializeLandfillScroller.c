@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 func_8004A5A0(s32 *, s32 *, s32); /* extern */
 s32 initializeLandfillEntries(void *, s32);             /* extern */
 s32 initializePlayerIndicators(void *);                      /* extern */
-s32 func_80073B48();                            /* extern */
+s32 loadLandfillScrollerStatusIcon();                            /* extern */
 s32 initializeLandfillScrollerState(void *);                      /* extern */
 s32 allocateScrollerAssetBuffer(s32);                             /* extern */
 extern u8 numberOfActivePlayers;
@@ -34,17 +34,17 @@ void initializeLandfillScroller(u8 *landfillState) {
     (*(s32 *)((s8 *)landfillState + 0)) = allocateScrollerAssetBuffer(numberOfActivePlayers * 0x24);
     switch (((*(u8 *)((s8 *)landfillState + 5)))) {
         case 0:
-            func_80073B48();
+            loadLandfillScrollerStatusIcon();
             initializePlayerIndicators(landfillState + 8);
             initializeLandfillEntries(landfillState + 8, 0);
             return;
         case 1:
-            func_80073B48();
+            loadLandfillScrollerStatusIcon();
             initializePlayerIndicators(landfillState + 8);
             initializeLandfillScrollerState(landfillState + 0x30);
             return;
         case 2:
-            func_80073B48();
+            loadLandfillScrollerStatusIcon();
             initializePlayerIndicators(landfillState + 8);
             return;
     }

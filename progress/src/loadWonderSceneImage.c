@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80075760(void *, u8); /* matched callee */
+void setScrollerVideoMode(void *, u8); /* matched callee */
 void func_80075830(s32); /* matched callee */
 M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK loadWonderImage(M2C_UNK *, s32, M2C_UNK);     /* extern */
@@ -36,6 +36,6 @@ void loadWonderSceneImage(u8 *scene) {
     M2C_FIELD(scene, s32 *, 0x64) = allocateScrollerAssetBuffer(getWonderImageLoadSize(&gWonderImageAsset, 6));
     loadWonderImage(&gWonderImageAsset, M2C_FIELD(scene, s32 *, 0x64), 6);
     func_80075830((s32) scene);
-    func_80075760(scene, 2U);
+    setScrollerVideoMode(scene, 2U);
     setSceneImageParameters(scene, M2C_FIELD(scene, s32 *, 0x64), 0x80, 0x80);
 }
