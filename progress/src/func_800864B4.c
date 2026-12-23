@@ -72,7 +72,7 @@ void *allocateScrollerAssetBuffer();
 void freeHeapBlock();
 s32 getAssetHeapFreeBytes();
 void loadWonderImageFromAsset();
-s32 func_8008C0E0();
+s32 decodeSignedBigEndian16();
 void debugPrint();
 s32 osWritebackDCacheAll();
 
@@ -148,7 +148,7 @@ void func_800864B4(SampleLoader *arg0) {
                 dst8 = (s8 *) arg0->bank->tables[i].base;
                 n = arg0->samples[i].len;
                 while (n--) {
-                    *dst8 = func_8008C0E0(src) >> 8;
+                    *dst8 = decodeSignedBigEndian16(src) >> 8;
                     dst8++;
                     src += 2;
                 }

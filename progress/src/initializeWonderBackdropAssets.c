@@ -21,7 +21,7 @@ M2C_UNK initializeOptionalDisplayTransforms(s32 **, M2C_UNK);             /* ext
 M2C_UNK loadSfxBank(M2C_UNK *);                   /* extern */
 M2C_UNK waitForGraphicsTaskCompletion(M2C_UNK *);                   /* extern */
 extern s8 wonderAssetLoadComplete;
-extern s32 *D_800D31A0;
+extern s32 *gHallOfFameTextState;
 extern s32 D_800D31D8;
 extern M2C_UNK D_800D3B28;
 extern M2C_UNK gWonderBackdropState;
@@ -32,8 +32,8 @@ extern M2C_UNK gWonderBackdropState;
  */
 void initializeWonderBackdropAssets(void) {
     wonderAssetLoadComplete = 1;
-    initializeOptionalDisplayTransforms(&D_800D31A0, 1);
-    func_800A4654(D_800D31A0);
+    initializeOptionalDisplayTransforms(&gHallOfFameTextState, 1);
+    func_800A4654(gHallOfFameTextState);
     waitForGraphicsTaskCompletion(&gWonderBackdropState);
     loadSfxBank(&D_800D3B28);
     D_800D31D8 = 0;

@@ -22,7 +22,7 @@ void setWonderVideoBuffer(u8); /* matched callee */
 void initializeLogoFadeIn(f32); /* matched callee */
 void initializeLogoFadeOut(f32); /* matched callee */
 void initializeWonderBackdropAssets(void); /* matched callee */
-void func_8007F320(void); /* matched callee */
+void releaseHallOfFameTextAssets(void); /* matched callee */
 void * playPieceMoveSound(s32, s32, u8); /* matched callee */
 M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK func_80057460(void **, s32, s32, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
@@ -40,7 +40,7 @@ M2C_UNK initializeVersusMenu(M2C_UNK);                     /* extern */
 extern M2C_UNK gWonderImageAsset;
 extern s8 gWonderViewerConfig;
 extern s8 wonderSceneReady;
-extern void *D_800D31A0;
+extern void *gHallOfFameTextState;
 extern s32 D_800D31D0;
 extern s32 D_800D31D4;
 extern s32 D_800D31D8;
@@ -60,73 +60,73 @@ void func_8007F344(void) {
 
     switch (D_800D31DC) {                           /* switch 1 */
     case 1:                                         /* switch 1 */
-        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 4) {
+        if ((s32) M2C_FIELD(gHallOfFameTextState, u16 *, 6) >= 4) {
             playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 0U);
             D_800D31DC = 2;
         }
         break;
     case 2:                                         /* switch 1 */
-        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0x330) {
+        if ((s32) M2C_FIELD(gHallOfFameTextState, u16 *, 6) >= 0x330) {
             playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 1U);
             D_800D31DC = 3;
         }
         break;
     case 3:                                         /* switch 1 */
-        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0x42B) {
+        if ((s32) M2C_FIELD(gHallOfFameTextState, u16 *, 6) >= 0x42B) {
             playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 2U);
             D_800D31DC = 4;
         }
         break;
     case 4:                                         /* switch 1 */
-        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0x4F8) {
+        if ((s32) M2C_FIELD(gHallOfFameTextState, u16 *, 6) >= 0x4F8) {
             playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 3U);
             D_800D31DC = 5;
         }
         break;
     case 5:                                         /* switch 1 */
-        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0x645) {
+        if ((s32) M2C_FIELD(gHallOfFameTextState, u16 *, 6) >= 0x645) {
             playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 4U);
             D_800D31DC = 6;
         }
         break;
     case 6:                                         /* switch 1 */
-        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0x75D) {
+        if ((s32) M2C_FIELD(gHallOfFameTextState, u16 *, 6) >= 0x75D) {
             playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 5U);
             D_800D31DC = 7;
         }
         break;
     case 7:                                         /* switch 1 */
-        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0x80C) {
+        if ((s32) M2C_FIELD(gHallOfFameTextState, u16 *, 6) >= 0x80C) {
             playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 6U);
             D_800D31DC = 8;
         }
         break;
     case 8:                                         /* switch 1 */
-        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0xAAD) {
+        if ((s32) M2C_FIELD(gHallOfFameTextState, u16 *, 6) >= 0xAAD) {
             playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 7U);
             D_800D31DC = 9;
         }
         break;
     case 9:                                         /* switch 1 */
-        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0xAE5) {
+        if ((s32) M2C_FIELD(gHallOfFameTextState, u16 *, 6) >= 0xAE5) {
             playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 8U);
             D_800D31DC = 0xA;
         }
         break;
     case 10:                                        /* switch 1 */
-        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0xBAB) {
+        if ((s32) M2C_FIELD(gHallOfFameTextState, u16 *, 6) >= 0xBAB) {
             playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 9U);
             D_800D31DC = 0xB;
         }
         break;
     case 11:                                        /* switch 1 */
-        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0xD0C) {
+        if ((s32) M2C_FIELD(gHallOfFameTextState, u16 *, 6) >= 0xD0C) {
             playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 0xAU);
             D_800D31DC = 0xC;
         }
         break;
     case 12:                                        /* switch 1 */
-        if ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= 0xEA6) {
+        if ((s32) M2C_FIELD(gHallOfFameTextState, u16 *, 6) >= 0xEA6) {
             playPieceMoveSound((s32) &pieceAudioState, (s32) &D_800D3B28, 0xBU);
             D_800D31DC = 0xD;
         }
@@ -138,24 +138,24 @@ void func_8007F344(void) {
             D_800D31DC = 1;
             D_800D31E0 = 0;
         }
-        if ((M2C_FIELD(&aiPlacementTextBuffers, s32 *, 0x24) & 0x8000) || (M2C_FIELD(&aiPlacementTextBuffers, s32 *, 0x24) & 0x1000) || ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= D_800D31D0)) {
+        if ((M2C_FIELD(&aiPlacementTextBuffers, s32 *, 0x24) & 0x8000) || (M2C_FIELD(&aiPlacementTextBuffers, s32 *, 0x24) & 0x1000) || ((s32) M2C_FIELD(gHallOfFameTextState, u16 *, 6) >= D_800D31D0)) {
             initializeLogoFadeIn(20.0f);
             D_800D31DC = 0xD;
             sendGraphicsStopMessageAndWait(&pieceAudioState);
             D_800D31E0 = 1;
             D_800D31D8 = 1;
         }
-        updateHallOfFameTextState(&D_800D31A0);
+        updateHallOfFameTextState(&gHallOfFameTextState);
     }
     if (D_800D31D8 == 1) {
         if (D_800D31E0 != 0) {
             D_800D31E0 = 0;
         } else {
-            updateHallOfFameTextState(&D_800D31A0);
+            updateHallOfFameTextState(&gHallOfFameTextState);
         }
         if (updateFadeEffect() == 1) {
             waitForAssetTransfers();
-            func_8007F320();
+            releaseHallOfFameTextAssets();
             D_800D31E0 = 1;
             D_800D31D8 = 2;
             return;

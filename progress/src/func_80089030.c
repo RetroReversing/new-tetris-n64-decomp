@@ -60,7 +60,7 @@ typedef struct {
 void loadWonderImageFromAsset(s32, u16);
 void readAudioStreamHeader(u8 *, void *);
 void decodeAudioCommandParameters(u8 *, void *);
-s32 func_8008C0E0(void *);
+s32 decodeSignedBigEndian16(void *);
 void debugPrint(char *, ...);
 void osWritebackDCacheAll(void);
 extern u16 D_800D3B50;
@@ -181,7 +181,7 @@ s32 func_80089030(SoundState *arg0, u8 *arg1, s32 arg2, s32 arg3) {
                     sp40 = (s8 *) arg0->tables->waves[arg0->sampleCount].base;
                     sp30 = sp50.length;
                     while (sp30--) {
-                        *sp40++ = (s16) (func_8008C0E0(sp44) >> 8);
+                        *sp40++ = (s16) (decodeSignedBigEndian16(sp44) >> 8);
                         sp44 += 2;
                     }
                     arg2 += sp50.length * 2;
