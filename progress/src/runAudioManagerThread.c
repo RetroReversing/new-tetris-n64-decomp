@@ -22,7 +22,7 @@ s32 submitAudioTask();
 s32 checkAudioManagerIdle();
 s32 debugPrint();
 s32 osRecvMesg();
-extern u32 D_800D3910;
+extern u32 audioWrapCounter;
 extern s32 D_800D391C;
 extern char preNmiAudioMessage[];
 extern char audioManagerThreadStack[];
@@ -48,7 +48,7 @@ void runAudioManagerThread(s32 unused) {
             osRecvMesg(audioManagerState + 0x1C8, &message, 1);
             switch (M2C_FIELD(message, s16 *, 0)) {
             case 1:
-                audioTaskSubmitted = submitAudioTask(*(s32 *)(audioOutputBuffers + ((D_800D3910 % 3U) * 4)), D_800D391C);
+                audioTaskSubmitted = submitAudioTask(*(s32 *)(audioOutputBuffers + ((audioWrapCounter % 3U) * 4)), D_800D391C);
                 if (audioTaskSubmitted != 0) {
                     osRecvMesg(audioManagerState + 0x200, &message, 1);
                     checkAudioManagerIdle(M2C_FIELD(message, s32 *, 4));

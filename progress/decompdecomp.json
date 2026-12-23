@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798003853.477549,
- "revision": 14405,
+ "saved_at": 1798003866.024647,
+ "revision": 14406,
  "title": "NEW TETRIS",
  "platform": "n64",
  "game": {
@@ -4110,36 +4110,6 @@
     "-Xcpluscomm",
     "-Wab,-r4300_mul"
    ]
-  },
-  "231232:2147951808": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O1",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "updateLandfillPieceVisibility",
-   "vram": 2147951808
-  },
-  "290032:2148010608": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O1",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "findNextLineBreak",
-   "vram": 2148010608
   }
  },
  "instructions": "",
@@ -4643,8 +4613,7 @@
   "local_source_12884903459": "common_local_source_12884903459.h",
   "local_source_12884903461": "common_local_source_12884903461.h",
   "local_source_12884903467": "common_local_source_12884903467.h",
-  "local_source_12884903468": "common_local_source_12884903468.h",
-  "main": "common_main.h"
+  "local_source_12884903468": "common_local_source_12884903468.h"
  },
  "functions": {
   "initializeControllerQueues": {
@@ -9385,11 +9354,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "func_80085D04": {
+  "resetAudioHeapAfterTask": {
    "vram": 2148031748,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false,
-   "build": "src/main/func_80085D04.c"
+   "readable": true
   },
   "initializeAudioVoicePlayer": {
    "vram": 2148031824,
@@ -12178,7 +12146,7 @@
   "unloadSoundEffects": "local_source_12884902797",
   "func_80085408": "local_source_12884902799",
   "checkAudioManagerIdle": "local_source_12884902803",
-  "func_80085D04": "local_source_12884902806",
+  "resetAudioHeapAfterTask": "local_source_12884902806",
   "func_80087478": "local_source_12884902811",
   "decodeRleTileRows": "local_source_12884902812",
   "resetWonderAudioBuffer": "local_source_12884902813",
@@ -17909,7 +17877,7 @@
    "status": "open"
   },
   {
-   "name": "func_80085D04",
+   "name": "resetAudioHeapAfterTask",
    "vram": 2148031748,
    "size": 72,
    "status": "open"
@@ -26245,6 +26213,12 @@
    "kind": "func"
   },
   {
+   "name": "resetAudioHeapAfterTask",
+   "address": 2148031748,
+   "size": 72,
+   "kind": "func"
+  },
+  {
    "name": "initializeAudioVoicePlayer",
    "address": 2148031824,
    "size": 572,
@@ -29335,6 +29309,12 @@
    "kind": "data"
   },
   {
+   "name": "audioWrapCounter",
+   "address": 2148350224,
+   "size": 8,
+   "kind": "data"
+  },
+  {
    "name": "wonderPauseMenuSoundBank",
    "address": 2148350344,
    "size": 8,
@@ -29512,6 +29492,12 @@
    "name": "preNmiAudioMessage",
    "address": 2148398564,
    "size": 75,
+   "kind": "string"
+  },
+  {
+   "name": "audioWrapMessage",
+   "address": 2148398640,
+   "size": 13,
    "kind": "string"
   },
   {
@@ -31628,7 +31614,7 @@
   },
   {
    "address": 2148350224,
-   "type": "u32",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -35493,7 +35479,7 @@
   },
   {
    "address": 2148698780,
-   "type": "u32",
+   "type": "s32",
    "source": "match"
   },
   {

@@ -40,7 +40,7 @@ typedef struct {
 
 u8 selectVoiceSampleVariant(void *, s32);
 void debugPrint(u8 *);
-extern s32 D_800D3910;
+extern s32 audioWrapCounter;
 extern u8 D_800DF908[];
 extern u8 D_800DF97C[];
 extern u8 gSoundEffectVoiceState[];
@@ -119,7 +119,7 @@ u8 *loadVoiceSample(VoicePool *voicePool, VoiceTable *voiceTable, u8 voiceId, u8
             voicePool->unk110[channel].unk1C[byteIndex] = voicePool->unk350[sampleIndices[sampleIndex]]->unk10[byteIndex];
         }
         voicePool->unk20[channel] = sampleStart - sampleIndex;
-        voicePool->unk60[channel] = D_800D3910 - sampleIndex;
+        voicePool->unk60[channel] = audioWrapCounter - sampleIndex;
     }
     return (u8 *) &voicePool->unk110[firstChannel];
 }
