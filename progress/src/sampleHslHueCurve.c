@@ -1,4 +1,4 @@
-f32 func_800B10C0(void);
+f32 randomFloatRange(void);
 extern f64 D_800E12E0;
 
 /**
@@ -6,7 +6,7 @@ extern f64 D_800E12E0;
  * conversion. It returns zero outside the central half-cycle and a linear peak within it.
  */
 f32 sampleHslHueCurve(f32 huePosition) {
-    huePosition = fabs(func_800B10C0() * D_800E12E0 + huePosition);
+    huePosition = fabs(randomFloatRange() * D_800E12E0 + huePosition);
     if (huePosition > 1.0) {
         return 0.0f;
     }

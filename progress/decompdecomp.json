@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798003651.917866,
- "revision": 14375,
+ "saved_at": 1798003671.842588,
+ "revision": 14380,
  "title": "NEW TETRIS",
  "platform": "n64",
  "game": {
@@ -681,7 +681,7 @@
   },
   "488256:2148208832": {
    "vram": 2148208832,
-   "function": "func_800B10C0",
+   "function": "randomFloatRange",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -1858,7 +1858,7 @@
   },
   "445844:2148166420": {
    "vram": 2148166420,
-   "function": "func_800A6B14",
+   "function": "applyJointMotionByMode",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -4110,36 +4110,6 @@
     "-Xcpluscomm",
     "-Wab,-r4300_mul"
    ]
-  },
-  "420640:2148141216": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O1",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "initializeRenderTaskState",
-   "vram": 2148141216
-  },
-  "419624:2148140200": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O1",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "initializeControllerInputState",
-   "vram": 2148140200
   }
  },
  "instructions": "",
@@ -4643,8 +4613,7 @@
   "local_source_12884903459": "common_local_source_12884903459.h",
   "local_source_12884903461": "common_local_source_12884903461.h",
   "local_source_12884903467": "common_local_source_12884903467.h",
-  "local_source_12884903468": "common_local_source_12884903468.h",
-  "main": "common_main.h"
+  "local_source_12884903468": "common_local_source_12884903468.h"
  },
  "functions": {
   "initializeControllerQueues": {
@@ -10639,10 +10608,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
   },
-  "func_800A6B14": {
+  "applyJointMotionByMode": {
    "vram": 2148166420,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "applyEnabledJointMotion": {
    "vram": 2148166496,
@@ -11423,11 +11392,10 @@
    "readable": false,
    "build": "src/main/func_800B1078.c"
   },
-  "func_800B10C0": {
+  "randomFloatRange": {
    "vram": 2148208832,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800B10C0.c"
+   "readable": true
   },
   "sampleHslHueCurve": {
    "vram": 2148208908,
@@ -11763,7 +11731,7 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
   },
-  "guRandom": {
+  "getRandomInteger": {
    "vram": 2148250832,
    "best_score": 295,
    "best_by": "autopilot"
@@ -12271,7 +12239,7 @@
   "unlinkAnimation": "local_source_12884903040",
   "func_800A6A74": "local_source_12884903045",
   "copySparseAnimationValues": "local_source_12884903047",
-  "func_800A6B14": "local_source_12884903048",
+  "applyJointMotionByMode": "local_source_12884903048",
   "applyEnabledJointMotion": "local_source_12884903049",
   "applySelectedJointMotion": "local_source_12884903050",
   "clearAnimationGroupValues": "local_source_12884903051",
@@ -19370,7 +19338,7 @@
    "status": "open"
   },
   {
-   "name": "func_800A6B14",
+   "name": "applyJointMotionByMode",
    "vram": 2148166420,
    "size": 76,
    "status": "open"
@@ -20282,7 +20250,7 @@
    "status": "open"
   },
   {
-   "name": "func_800B10C0",
+   "name": "randomFloatRange",
    "vram": 2148208832,
    "size": 76,
    "status": "open"
@@ -21314,7 +21282,7 @@
    "status": "open"
   },
   {
-   "name": "guRandom",
+   "name": "getRandomInteger",
    "vram": 2148250832,
    "size": 44,
    "status": "asm"
@@ -27010,6 +26978,12 @@
    "kind": "func"
   },
   {
+   "name": "applyJointMotionByMode",
+   "address": 2148166420,
+   "size": 76,
+   "kind": "func"
+  },
+  {
    "name": "applyEnabledJointMotion",
    "address": 2148166496,
    "size": 80,
@@ -27631,6 +27605,12 @@
    "name": "transformVectorByMatrix",
    "address": 2148208500,
    "size": 260,
+   "kind": "func"
+  },
+  {
+   "name": "randomFloatRange",
+   "address": 2148208832,
+   "size": 76,
    "kind": "func"
   },
   {
@@ -28534,7 +28514,7 @@
    "kind": "func"
   },
   {
-   "name": "guRandom",
+   "name": "getRandomInteger",
    "address": 2148250832,
    "size": 44,
    "kind": "func"
@@ -39125,7 +39105,7 @@
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
   {
-   "name": "guRandom",
+   "name": "getRandomInteger",
    "vram": 2148250832,
    "verified_assembly": {
     "verified": true,
