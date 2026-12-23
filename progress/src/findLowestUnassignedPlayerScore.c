@@ -1,4 +1,4 @@
-s32 findPlayerRecordIndex();
+s32 getPlayerRecordIndexById();
 extern s32 D_8011EB2C[];
 
 /**
@@ -14,7 +14,7 @@ u32 findLowestUnassignedPlayerScore(void *playerState) {
     playerIndex = 0;
     if (playerIndex < (s32) (*(u8 *)((s8 *)playerState + 5))) {
         do {
-            if (findPlayerRecordIndex(playerState, playerIndex) == 0xFF) {
+            if (getPlayerRecordIndexById(playerState, playerIndex) == 0xFF) {
                 playerScore = (*(u32 *)((s8 *)D_8011EB2C[playerIndex] + 0x6818));
                 if (playerScore < lowestScore) {
                     lowestScore = playerScore;

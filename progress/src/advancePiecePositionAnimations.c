@@ -1,15 +1,18 @@
 void updateHeldPieceAudioMorphs(s32, s32);
 void func_800655C4(s32, s32);
 
-void advancePiecePositionAnimations(s32 arg0, s32 arg1) {
-    register s32 var_s0;
+/**
+ * Updates a piece position and applies its held-piece audio morph update once per requested step.
+ */
+void advancePiecePositionAnimations(s32 pieceState, s32 stepCount) {
+    register s32 remainingSteps;
 
-    func_800655C4(arg0 + 0x500, arg1);
-    var_s0 = arg1;
-    if (var_s0 > 0) {
+    func_800655C4(pieceState + 0x500, stepCount);
+    remainingSteps = stepCount;
+    if (remainingSteps > 0) {
         do {
-            updateHeldPieceAudioMorphs(arg0 + 8, arg1);
-            var_s0 -= 1;
-        } while (var_s0 > 0);
+            updateHeldPieceAudioMorphs(pieceState + 8, stepCount);
+            remainingSteps -= 1;
+        } while (remainingSteps > 0);
     }
 }

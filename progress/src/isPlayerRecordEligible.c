@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_8004A5A0(s32, s32, s32);
-s32 findPlayerRecordIndex(void *, u8);
+s32 getPlayerRecordIndexById(void *, u8);
 u32 getHighestPlayerRecordFlags(void *);
 u32 findLowestUnassignedPlayerScore(void *);
 u32 getRecordFlags(void *);
@@ -38,7 +38,7 @@ s32 isPlayerRecordEligible(void *arg0, u8 arg1) {
     register u32 temp_s3;
     register u32 temp_s4;
                          
-    temp_s0 = findPlayerRecordIndex(arg0, arg1);
+    temp_s0 = getPlayerRecordIndexById(arg0, arg1);
     if ((temp_s0 + 1) == (((Rec_func_80050E60_arg0 *) arg0)->m5)) {
         return 1;
     }
