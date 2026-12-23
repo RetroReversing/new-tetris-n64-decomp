@@ -402,6 +402,11 @@ RPacket *emitMaterialRenderState(RPacket *gfx) {
 }
 
 
+/**
+ * Builds the model's display list by setting camera and light state, then processing scene commands
+ * for textures, joints, objects, and materials. It updates per-frame matrices and returns the
+ * completed display list.
+ */
 RPacket *updateModelAnimationState(RPacket *gfx, RInstance *inst) {
     RCamera *cam;
     static s32 D_80129580;

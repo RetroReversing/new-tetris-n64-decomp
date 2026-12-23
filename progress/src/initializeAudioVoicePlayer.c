@@ -21,7 +21,7 @@ M2C_UNK alSynAllocVoice(s32, s32, s16 *);           /* extern */
 M2C_UNK debugPrint(M2C_UNK *);                   /* extern */
 extern s32 alGlobals;
 extern M2C_UNK D_800DF640;
-extern M2C_UNK func_800878F0;
+extern M2C_UNK processVoiceSequenceCommands;
 
 /**
  * Initializes an audio player structure, clears its voice state array, and allocates the requested
@@ -56,7 +56,7 @@ void initializeAudioVoicePlayer(void *player, s32 voiceState, s32 voiceParameter
     M2C_FIELD(player, s32 *, 0x43C) = voiceParameters;
     M2C_FIELD(player, u8 *, 0x158E) = voiceMode;
     M2C_FIELD(player, s32 *, 0) = 0;
-    M2C_FIELD(player, M2C_UNK **, 8) = &func_800878F0;
+    M2C_FIELD(player, M2C_UNK **, 8) = &processVoiceSequenceCommands;
     M2C_FIELD(player, M2C_UNK **, 4) = player;
     M2C_FIELD(player, s32 *, 0xC) = 0;
     alSynAddPlayer(alGlobals, player);
