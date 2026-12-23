@@ -1,6 +1,9 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 isWonderPiece(u32 arg0) {
-    if (arg0 < 0x2CU) {
+/**
+ * Returns whether a piece ID is in the wonder-piece range, used by board and piece-motion logic.
+ */
+s32 isWonderPiece(u32 pieceId) {
+    if (pieceId < 0x2CU) {
         return 1;
     }
     return 0;

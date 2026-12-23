@@ -11,7 +11,7 @@ typedef struct LineEffect {
 
 void func_80069684(void *);
 void func_8006969C(void *, s32);
-void func_800696B8(void *, s32);
+void initializeLineEffectFields(void *, s32);
 void func_800696D8(void *, s32);
 void reportGameError(char *, char *);
 
@@ -36,7 +36,7 @@ void initializeLineEffect(LineEffect *lineEffect, s32 rowIndex, u8 effectType) {
         func_8006969C(lineEffect, rowIndex);
         return;
     case 4:
-        func_800696B8(lineEffect, rowIndex);
+        initializeLineEffectFields(lineEffect, rowIndex);
         return;
     case 2:
     case 3:
