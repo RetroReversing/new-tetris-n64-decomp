@@ -23,7 +23,7 @@ s32 drawHallOfFameDigits();
 s32 drawMenuText();
 s32 getMenuTextWidth();
 void *allocateScrollerAssetBuffer();
-s32 releaseHeapBlock();
+s32 freeHeapBlock();
 s32 osWritebackDCacheAll();
 s32 sprintf();
 extern char gWonderImageAsset[];
@@ -402,7 +402,7 @@ void func_8004AD7C(void) {
         func_800773D0(&D_80110680);
         func_800773D0(&D_80110608);
         func_800773D0(&D_80110590);
-        releaseHeapBlock(D_801109C0);
+        freeHeapBlock(D_801109C0);
         D_800CFE50 = 0;
         D_800CFEB4 = 1;
         return;
@@ -498,7 +498,7 @@ void func_8004AD7C(void) {
             func_800773D0(&D_80110680);
             func_800773D0(&D_80110608);
             func_800773D0(&D_80110590);
-            releaseHeapBlock(D_801109C0);
+            freeHeapBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFEB4 = 1;
             return;
@@ -525,7 +525,7 @@ void func_8004AD7C(void) {
             func_800773D0(&D_80110680);
             func_800773D0(&D_80110608);
             func_800773D0(&D_80110590);
-            releaseHeapBlock(D_801109C0);
+            freeHeapBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFE24 = 1;
             D_800CFEB4 = 1;
@@ -578,7 +578,7 @@ void func_8004AD7C(void) {
             func_800773D0(&D_80110680);
             func_800773D0(&D_80110608);
             func_800773D0(&D_80110590);
-            releaseHeapBlock(D_801109C0);
+            freeHeapBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFEB4 = 1;
             return;
@@ -632,7 +632,7 @@ void func_8004AD7C(void) {
             func_800773D0(&D_80110680);
             func_800773D0(&D_80110608);
             func_800773D0(&D_80110590);
-            releaseHeapBlock(D_801109C0);
+            freeHeapBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFEB4 = 1;
             return;
@@ -688,7 +688,7 @@ void func_8004AD7C(void) {
             func_800773D0(&D_80110680);
             func_800773D0(&D_80110608);
             func_800773D0(&D_80110590);
-            releaseHeapBlock(D_801109C0);
+            freeHeapBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFEB4 = 1;
             return;
@@ -742,7 +742,7 @@ void func_8004AD7C(void) {
             func_800773D0(&D_80110680);
             func_800773D0(&D_80110608);
             func_800773D0(&D_80110590);
-            releaseHeapBlock(D_801109C0);
+            freeHeapBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFEB4 = 1;
             return;
@@ -796,7 +796,7 @@ void func_8004AD7C(void) {
             func_800773D0(&D_80110680);
             func_800773D0(&D_80110608);
             func_800773D0(&D_80110590);
-            releaseHeapBlock(D_801109C0);
+            freeHeapBlock(D_801109C0);
             D_800CFE50 = 0;
             D_800CFEB4 = 1;
             return;
@@ -875,7 +875,7 @@ void func_8004AD7C(void) {
                 func_800773D0(&D_80110680);
                 func_800773D0(&D_80110608);
                 func_800773D0(&D_80110590);
-                releaseHeapBlock(D_801109C0);
+                freeHeapBlock(D_801109C0);
                 D_800CFE50 = 0;
                 D_800CFEB4 = 1;
                 D_800CFEB0 = 0;

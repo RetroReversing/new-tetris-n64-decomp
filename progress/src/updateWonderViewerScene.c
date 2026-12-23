@@ -23,7 +23,7 @@ M2C_UNK setupHallOfFameEntry(u8 *);                        /* extern */
 M2C_UNK initializePlayerStatusPanel(u8 *);                        /* extern */
 M2C_UNK finishMenuSelection();                            /* extern */
 M2C_UNK waitForAssetTransfers();                            /* extern */
-M2C_UNK releaseHeapBlock(s32);                         /* extern */
+M2C_UNK freeHeapBlock(s32);                         /* extern */
 extern u8 *gWonderViewerState;
 extern M2C_UNK gWonderViewerMenuText;
 extern s32 gWonderViewerRenderBuffer;
@@ -44,7 +44,7 @@ void updateWonderViewerScene(void) {
             return;
         case 1:
             if (D_801291E4 != 0) {
-                releaseHeapBlock(gWonderViewerRenderBuffer);
+                freeHeapBlock(gWonderViewerRenderBuffer);
                 releaseSceneAssetBlocks(&gWonderViewerMenuText);
                 *sceneState = 2;
                 waitForAssetTransfers();

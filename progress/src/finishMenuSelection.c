@@ -6,7 +6,7 @@ extern void waitForAssetTransfers(void);
 extern void resetPauseMenuState(u8 *);
 extern M2C_UNK func_800572F8(void *);
 extern M2C_UNK func_800773D0(void *);
-extern M2C_UNK releaseHeapBlock(void *);
+extern M2C_UNK freeHeapBlock(void *);
 extern M2C_UNK unloadSoundEffects(void);
 extern M2C_UNK loadSfxBank(M2C_UNK *);
 extern M2C_UNK initializeMenuScene(M2C_UNK *, M2C_UNK *);
@@ -48,11 +48,11 @@ void finishMenuSelection(void) {
     for (selectedMenuIndex = 0; selectedMenuIndex < 8; selectedMenuIndex++) {
         func_800572F8(menuState + 0x34 + (selectedMenuIndex * 0x14));
     }
-    releaseHeapBlock(gWonderViewerImageMode3);
-    releaseHeapBlock(gWonderViewerImageMode4);
+    freeHeapBlock(gWonderViewerImageMode3);
+    freeHeapBlock(gWonderViewerImageMode4);
     selectedMenuIndex = *(u8 *)((s8 *)menuState + 3);
     menuMode = *(u8 *)((s8 *)menuState + 0);
-    releaseHeapBlock(gWonderViewerState);
+    freeHeapBlock(gWonderViewerState);
     gWonderViewerState = NULL;
     waitForAssetTransfers();
     D_800D3CF0 = 0;

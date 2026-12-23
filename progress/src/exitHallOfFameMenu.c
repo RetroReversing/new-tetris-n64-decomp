@@ -22,7 +22,7 @@ M2C_UNK initializeWonderViewer(s8, M2C_UNK, M2C_UNK);        /* extern */
 M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK resetPauseMenuState(M2C_UNK *);                   /* extern */
 M2C_UNK func_800773D0(void *);                      /* extern */
-M2C_UNK releaseHeapBlock(void *);                      /* extern */
+M2C_UNK freeHeapBlock(void *);                      /* extern */
 M2C_UNK initializeMenuScene(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK initializeVersusMenu(M2C_UNK);                     /* extern */
 extern void *gHallOfFameMenuState;
@@ -51,7 +51,7 @@ void exitHallOfFameMenu(void) {
     releaseHallOfFameAssets(temp_s0);
     temp_s1 = M2C_FIELD(temp_s0, u8 *, 0);
     temp_s2 = M2C_FIELD(temp_s0, u8 *, 1);
-    releaseHeapBlock(gHallOfFameMenuState);
+    freeHeapBlock(gHallOfFameMenuState);
     gHallOfFameMenuState = NULL;
     waitForAssetTransfers();
     D_800D3CF0 = 0;

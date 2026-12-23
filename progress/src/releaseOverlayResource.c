@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK releaseHeapBlock();                 /* extern */
+M2C_UNK freeHeapBlock();                 /* extern */
 s32 getOverlayResourceReferenceCount(s32);                        /* extern */
 M2C_UNK releaseOverlayResourceReference(s32);                         /* extern */
 
@@ -29,12 +29,12 @@ void releaseOverlayResource(void *overlayResource) {
 
     resourceIndex = M2C_FIELD(overlayResource, s32 *, 0);
     if (resourceIndex == -1) {
-        releaseHeapBlock(M2C_FIELD(M2C_FIELD(M2C_FIELD(overlayResource, M2C_UNK **, 0x28), M2C_UNK **, 0x1C), M2C_UNK **, 0x10), resourceIndex);
-        releaseHeapBlock(overlayResource);
+        freeHeapBlock(M2C_FIELD(M2C_FIELD(M2C_FIELD(overlayResource, M2C_UNK **, 0x28), M2C_UNK **, 0x1C), M2C_UNK **, 0x10), resourceIndex);
+        freeHeapBlock(overlayResource);
         return;
     }
     if (getOverlayResourceReferenceCount(resourceIndex) == 1) {
-        releaseHeapBlock(M2C_FIELD(M2C_FIELD(M2C_FIELD(overlayResource, M2C_UNK **, 0x28), M2C_UNK **, 0x1C), M2C_UNK **, 0x10));
+        freeHeapBlock(M2C_FIELD(M2C_FIELD(M2C_FIELD(overlayResource, M2C_UNK **, 0x28), M2C_UNK **, 0x1C), M2C_UNK **, 0x10));
     }
     releaseOverlayResourceReference(M2C_FIELD(overlayResource, s32 *, 0));
 }

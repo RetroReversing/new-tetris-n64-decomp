@@ -23,5 +23,5 @@ void initializeScrollerDisplay(void *display) {
     } else {
         M2C_FIELD(display, M2C_UNK **, 0) = createScrollerAssetInstance(0x42A);
     }
-    func_800445DC(M2C_FIELD(display, M2C_UNK **, 0));
+    initializeScrollerDisplayParts(M2C_FIELD(display, M2C_UNK **, 0));
 }

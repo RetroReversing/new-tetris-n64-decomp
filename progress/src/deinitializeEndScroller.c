@@ -1,6 +1,6 @@
 s32 reportAssertionFailure(s32 *, s32 *, s32);
 s32 func_800773D0(void *);
-s32 releaseHeapBlock(s32);
+s32 freeHeapBlock(s32);
 s32 func_8007FFB0(s32);
 s32 freeEndScrollerResources(void *);
 s32 debugPrint(s32 *);
@@ -23,7 +23,7 @@ void deinitializeEndScroller(u8 *scroller)
     func_8007FFB0(line);
     line += 0x1C;
   }
-  releaseHeapBlock(*((s32 *) (((s8 *) scroller) + 0xF8)));
+  freeHeapBlock(*((s32 *) (((s8 *) scroller) + 0xF8)));
   func_800773D0(scroller + 0x7C);
   func_800773D0(scroller + 4);
   freeEndScrollerResources(scroller + 0x104);

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK releaseHeapBlock(void *);                      /* extern */
+M2C_UNK freeHeapBlock(void *);                      /* extern */
 
 /**
  * Unlinks an allocation record from the doubly linked list, frees its payload and record, and returns
@@ -32,10 +32,10 @@ void *releaseAllocationBlock(void *allocationRecord) {
         }
         previousRecord = M2C_FIELD(allocationRecord, M2C_UNK **, 0x14);
         if (M2C_FIELD(allocationRecord, M2C_UNK **, 0xC) != NULL) {
-            releaseHeapBlock(M2C_FIELD(allocationRecord, M2C_UNK **, 0xC));
+            freeHeapBlock(M2C_FIELD(allocationRecord, M2C_UNK **, 0xC));
             M2C_FIELD(allocationRecord, M2C_UNK **, 0xC) = NULL;
         }
-        releaseHeapBlock(allocationRecord);
+        freeHeapBlock(allocationRecord);
         return previousRecord;
     }
     return allocationRecord;

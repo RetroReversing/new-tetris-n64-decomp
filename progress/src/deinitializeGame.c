@@ -14,11 +14,11 @@ void reportAssertionFailure(s32, s32, s32);
 void debugPrint();
 s32 isPlayerRecordEligible();
 void drawHallOfFamePageEntries(s32);
-void func_80042B3C(void);
+void deinitializeAiPlacementData(void);
 void func_8004129C(void);
 void selectPlayerGameState(s32);
 void deinitializeGameSystems(s32);
-void releaseHeapBlock(s32);
+void freeHeapBlock(s32);
 void freeFinishBannerTextures(void);
 void func_8006B384(void);
 void func_800763B4(void);
@@ -57,12 +57,12 @@ void deinitializeGame(void) {
     }
     debugPrint(D_800DCD74);
     drawHallOfFamePageEntries(0);
-    func_80042B3C();
+    deinitializeAiPlacementData();
     func_8004129C();
     for (cleanupIndex = 0; cleanupIndex < gameState[5]; cleanupIndex++) {
         selectPlayerGameState(cleanupIndex);
         deinitializeGameSystems(*(s32 *)((gameState + 0xE12C) + (cleanupIndex * 4)));
-        releaseHeapBlock(*(s32 *)((gameState + 0xE12C) + (cleanupIndex * 4)));
+        freeHeapBlock(*(s32 *)((gameState + 0xE12C) + (cleanupIndex * 4)));
         *(s32 *)(gameState + cleanupIndex * 4 + 0xE12C) = 0;
     }
     freeFinishBannerTextures();

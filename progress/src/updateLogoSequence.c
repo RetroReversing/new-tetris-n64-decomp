@@ -8,7 +8,7 @@ s32 func_800722E0();
 s32 loadWonderImage(s32 *, s32, s32);
 s32 getWonderImageLoadSize(s32 *, s32);
 s32 allocateScrollerAssetBuffer(s32);
-s32 releaseHeapBlock(s32);
+s32 freeHeapBlock(s32);
 s32 updateLogoFade();
 s32 updateLogoFadeOut();
 extern s32 gWonderImageAsset;
@@ -72,8 +72,8 @@ void updateLogoSequence(void)
       if (updateLogoFade() == 1)
       {
         waitForAssetTransfers();
-        releaseHeapBlock(D_80120214);
-        releaseHeapBlock(D_80120210);
+        freeHeapBlock(D_80120214);
+        freeHeapBlock(D_80120210);
         D_800D32CC = D_800D32CC + 1;
         if (D_800D32CC == 1)
         {

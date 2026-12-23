@@ -1,4 +1,4 @@
-extern void releaseHeapBlock(void *);
+extern void freeHeapBlock(void *);
 extern s32 *gSidewaysPiecePreviewAllocation;
 
 /**
@@ -8,10 +8,10 @@ extern s32 *gSidewaysPiecePreviewAllocation;
 void freeSidewaysPiecePreview(void) {
     if (gSidewaysPiecePreviewAllocation != 0) {
         if (*gSidewaysPiecePreviewAllocation != 0) {
-            releaseHeapBlock((void *)*gSidewaysPiecePreviewAllocation);
+            freeHeapBlock((void *)*gSidewaysPiecePreviewAllocation);
             *gSidewaysPiecePreviewAllocation = 0;
         }
-        releaseHeapBlock(gSidewaysPiecePreviewAllocation);
+        freeHeapBlock(gSidewaysPiecePreviewAllocation);
         gSidewaysPiecePreviewAllocation = 0;
     }
 }

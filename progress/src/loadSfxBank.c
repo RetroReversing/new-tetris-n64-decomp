@@ -5,7 +5,7 @@ extern s32 getAssetHeapFreeBytes(void);
 extern u32 getAvailableAssetHeapSize(void);
 extern s32 getWonderImageLoadSize(s32, s32);
 extern void *allocateScrollerAssetBuffer(s32);
-extern void releaseHeapBlock(void *);
+extern void freeHeapBlock(void *);
 extern void loadWonderImage(s32 *, void *, s32);
 extern void *func_80089030(s32 *, void *, s32, s32);
 extern void reportGameError(char *, char *);
@@ -59,7 +59,7 @@ void loadSfxBank(s32 *bankHeader) {
     sendGraphicsStopMessageAndWait(&pieceAudioState);
     if (soundEffectsBankHandle != NULL && soundEffectsBankHandle[2] != 0) {
         debugPrint(D_800DF3E8, D_800DF418, soundEffectsBankHandle[2], getAssetHeapFreeBytes());
-        releaseHeapBlock((void *)soundEffectsBankHandle[2]);
+        freeHeapBlock((void *)soundEffectsBankHandle[2]);
         soundEffectsBankHandle[2] = 0;
     }
     soundEffectsBankHandle = NULL;
@@ -87,7 +87,7 @@ void loadSfxBank(s32 *bankHeader) {
             firstSampleId += 1;
             D_80126788 = (s32)func_80089030(&pieceAudioState, (void *)sampleData, D_80126788, 3);
             debugPrint(D_800DF53C, D_800DF56C, sampleData, getAssetHeapFreeBytes());
-            releaseHeapBlock((void *)sampleData);
+            freeHeapBlock((void *)sampleData);
 }
     debugPrint(D_800DF574, D_80126788, D_80126788 - *(s32 *)((u8 *)bankHeader + 8));
     if ((u32)D_80126788 >= 0x8038AD01U) {

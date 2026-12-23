@@ -1,5 +1,5 @@
 void *allocateScrollerAssetBuffer(s32);
-void releaseHeapBlock(void *);
+void freeHeapBlock(void *);
 
 typedef struct {
     u8 *ptr;
@@ -22,7 +22,7 @@ void copyScrollerAssetData(A *destination, B *source) {
     register s32 bytesRemaining;
 
     if (destination->size != source->size) {
-        releaseHeapBlock(destination->ptr);
+        freeHeapBlock(destination->ptr);
         destination->size = source->size;
         destination->unk8 = 0;
         destination->ptr = allocateScrollerAssetBuffer(destination->size);

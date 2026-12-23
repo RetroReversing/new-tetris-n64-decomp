@@ -1,4 +1,4 @@
-void releaseHeapBlock(s32 *);
+void freeHeapBlock(s32 *);
 void getOverlayResourceReferenceCount(s32);
 void releaseOverlayResourceReference(s32);
 
@@ -11,7 +11,7 @@ void releaseOverlayResourceHandle(s32 *resourceHandle) {
 
     resourceIndex = *resourceHandle;
     if (resourceIndex == -1) {
-        releaseHeapBlock(resourceHandle);
+        freeHeapBlock(resourceHandle);
         return;
     }
     getOverlayResourceReferenceCount(resourceIndex);

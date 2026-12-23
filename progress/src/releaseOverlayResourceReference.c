@@ -1,4 +1,4 @@
-s32 releaseHeapBlock(s32, s32 *);
+s32 freeHeapBlock(s32, s32 *);
 extern s32 overlayResourceReferences;
 
 /**
@@ -10,7 +10,7 @@ s32 releaseOverlayResourceReference(s32 resourceIndex) {
     if (*(s32 *)((u8 *)overlayResourceReferences + (resourceIndex * 8)) != 0) {
         return 0;
     }
-    releaseHeapBlock(*(s32 *)((u8 *)overlayResourceReferences + (resourceIndex * 8) + 4), &overlayResourceReferences);
+    freeHeapBlock(*(s32 *)((u8 *)overlayResourceReferences + (resourceIndex * 8) + 4), &overlayResourceReferences);
     *(s32 *)((u8 *)overlayResourceReferences + (resourceIndex * 8) + 4) = 0;
     return 1;
 }

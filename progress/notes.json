@@ -1749,7 +1749,7 @@
   "score_after": 160
  },
  {
-  "function": "func_80042B3C",
+  "function": "deinitializeAiPlacementData",
   "text": "Compiler detection: func_80042B3C's saved C scores 17 under sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float, 180 under its own settings. Evidence: its code habits agree with that compiler better (+0 against -1). Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1795732021.303835,
@@ -1757,7 +1757,7 @@
   "score_after": 17
  },
  {
-  "function": "func_800445DC",
+  "function": "initializeScrollerDisplayParts",
   "text": "Profile probe: this saved C scores 220 under ido-5.3 -O0 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 650 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795732129.499487,
@@ -3165,7 +3165,7 @@
   "score_after": 1275
  },
  {
-  "function": "func_8003F720",
+  "function": "writeAiPlacementRecord",
   "text": "Near-match C (score 5, ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul): typedef struct { u8 a,b,c,d; } Bytes; void func_8003F720(s8 *arg0,u8 arg1,s8 arg2,u8 arg3,Bytes arg4){ register u8 *p; p=arg0+(*arg0*4); p[1]=arg1; p[2]=arg2; p[3]=arg3; p++; p[3]=arg4.d; } The 5th arg must be a 4-byte value whose byte 3 is read (target lbu $t8,0x1B($sp)). Project -mips2 gives 65 (also sra early). On a 0 under -mips1, save with suggest(); 10/12 neighbours use that profile.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795791154.375826,
@@ -3198,7 +3198,7 @@
   "score_after": 1595
  },
  {
-  "function": "func_8003F720",
+  "function": "writeAiPlacementRecord",
   "text": "Compiler detection: func_8003F720's saved C scores 5 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, 65 under its own settings. Evidence: 10 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1795791930.2984939,
@@ -3206,7 +3206,7 @@
   "score_after": 5
  },
  {
-  "function": "func_8003F720",
+  "function": "writeAiPlacementRecord",
   "text": "Profile probe: this saved C scores 5 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 65 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795791934.175005,
@@ -4162,7 +4162,7 @@
   "score_after": 475
  },
  {
-  "function": "func_8003F720",
+  "function": "writeAiPlacementRecord",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best C is the current revision (score 65 under the project's -mips2; score 5 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul \u2014 the profile of ~10/12 matched neighbours). Under -mips1 every instruction matches except one operand swap: target `addu $t0,$a0,$t7`, compiled `addu $t0,$t7,$a0`. Under -mips2 the s8 parameter is emitted as a single `sra $a2,$a2,24` instead of target's `sll $a2,$a2,24 ... sra $a2,$a2,24`, so -mips2 cannot reach 0 with this C. Tried 25+ source rewrites (both operand orders of `+`, `<< 2`, `sizeof(u32)`, u32/s16/s8 casts, `&arg0[...]`, struct-pointer scaling `((Cell*)arg0)[*arg0]`, initializer form, `register` on arg0, volatile p, named index temp with/without register, `t *= 4`, `p +=`, extra register locals, `arg0 +=`, plain s32 temp): all inline forms stay at 5 with the wrong addu order; named temps flip the addu to base-first but add a `move` and shift registers (scores 25/125/132/145/231), plain temp spills to stack (240). Other profiles: ido-7.1 -mips1 (5, same), ido-7.1 -mips2 (65), ido-5.3 -O2 -mips1 (1050), -g -O1 -mips1 (1035), gcc-2.7.2-kmc -O2 -mips3 (1035). ido-5.2/5.3-cxx/6.0 unavailable in this CLI. Need a compiler/profile whose inline pointer + scaled-index addu puts the base first, or accept 5.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795806700.395464,
@@ -6802,7 +6802,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:d34b424452403e3b04660cf0232fafa648d71fff2d19024e5fa85b9beaf1fd0b"
  },
  {
-  "function": "func_8003F720",
+  "function": "writeAiPlacementRecord",
   "text": "Near-match score 5 on revision 153b08be234dc0ddea91 (16/16 instructions). Only difference: target `addu $t0, $a0, $t7`, candidate `addu $t0, $t7, $a0` for `p = arg0 + (*arg0*4)`. Tried operand order swaps, shift forms, casting to u32/s32/int, `&((Bytes*)arg0)[*arg0]`, `register s8 *p`, all p types, local-repair families, search_flags (only -O1 is close). IDO 5.3 -O1 pins this operand order regardless of source spelling; may need a different source construct that gives a0 as the first `addu` operand.\narithmetic rewrites, casts, pointer indexing, flags and compilers\noperand order unchanged at score 5",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795837892.37086,
@@ -7625,7 +7625,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:6114c43c80445a7764991ad48156f15c689150310d921951076d989385246e9f:4f72995d7eed19af67f9f63de07f05bf941e522d54b690f81b33d8964b5c2c1e"
  },
  {
-  "function": "releaseHeapBlock",
+  "function": "freeHeapBlock",
   "text": "Matched. Key steps: (1) replace m2c raw-offset M2C_FIELD with a real struct `typedef struct Block { void *m0; s32 m4; struct Block *m8; struct Block *mC; } Block;` \u2014 m0 is a pointer (callers pass pointers), m4 size, m8 prev, mC next; D_800D3190 is `Block *` (head). (2) Declare `register Block *a1 = D_800D3190; register Block *a2;` \u2014 without `register`, IDO spilled them and scored ~7040; with it, score 210 (only branch polarity differed). (3) Final fix: at the tail of the second (prev-chasing) merge loop write `if (a2 == NULL) goto end; goto loop_8;` instead of `if (a2 != NULL) goto loop_8;` \u2014 this makes IDO emit `bnez $a2, loop` with the fallthrough to the epilogue, matching the target's branch polarity. Loop 1 searches by comparing a1->m0 to arg0 and advances via a1->m8 at an out-of-line label; loop 3 merges next blocks, loop 8 merges prev blocks. Traversal loops: loop_3 follows mC, loop_8 follows m8.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795869046.47827,

@@ -1,5 +1,5 @@
 void func_80073170(s32);
-void releaseHeapBlock(s32);
+void freeHeapBlock(s32);
 
 /**
  * Calls the landfill entry destructor for every 12-byte entry, then releases the array's heap block.
@@ -13,5 +13,5 @@ void destroyLandfillEntries(u8 *landfill) {
             entryIndex += 1;
         } while (entryIndex < *(u8 *)(landfill + 4));
     }
-    releaseHeapBlock(*(s32 *)(landfill + 0));
+    freeHeapBlock(*(s32 *)(landfill + 0));
 }

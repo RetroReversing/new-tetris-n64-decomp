@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK waitForAssetTransfers();                            /* extern */
-s32 allocateScrollerAssetBuffer(s32);                             M2C_UNK releaseHeapBlock();                         /* extern */
+s32 allocateScrollerAssetBuffer(s32);                             M2C_UNK freeHeapBlock();                         /* extern */
 extern s32 D_800CFD40;
 extern s32 D_800CFD44;
 extern u16 gEndScrollerPlayerIndex;
@@ -35,10 +35,10 @@ void initializeScrollerAssetBuffers(s32 arg0, s32 arg1) {
     displayListEntryCount = arg0 * 8;
     vertexListEntryCount = arg1 * 0x10;
     waitForAssetTransfers();
-    releaseHeapBlock(M2C_FIELD(&displayListReservedEntries, s32 *, 0));
-    releaseHeapBlock(M2C_FIELD(&displayListReservedEntries, s32 *, 4));
-    releaseHeapBlock(M2C_FIELD(&vertexListReservedEntries, s32 *, 0));
-    releaseHeapBlock(M2C_FIELD(&vertexListReservedEntries, s32 *, 4));
+    freeHeapBlock(M2C_FIELD(&displayListReservedEntries, s32 *, 0));
+    freeHeapBlock(M2C_FIELD(&displayListReservedEntries, s32 *, 4));
+    freeHeapBlock(M2C_FIELD(&vertexListReservedEntries, s32 *, 0));
+    freeHeapBlock(M2C_FIELD(&vertexListReservedEntries, s32 *, 4));
     if (displayListEntryCount != 0) {
         M2C_FIELD(&displayListReservedEntries, s32 *, 0) = allocateScrollerAssetBuffer(displayListEntryCount);
         M2C_FIELD(&displayListReservedEntries, s32 *, 4) = allocateScrollerAssetBuffer(displayListEntryCount);
@@ -82,8 +82,8 @@ void resizeScrollerPlayerBuffers(s32 arg0) {
     D_800CFD40 = 0;
     displayListEntryCount = arg0 * 8;
     waitForAssetTransfers();
-    releaseHeapBlock(M2C_FIELD(&displayListReservedEntries, s32 *, 0));
-    releaseHeapBlock(M2C_FIELD(&displayListReservedEntries, s32 *, 4));
+    freeHeapBlock(M2C_FIELD(&displayListReservedEntries, s32 *, 0));
+    freeHeapBlock(M2C_FIELD(&displayListReservedEntries, s32 *, 4));
     if (displayListEntryCount == 0) {
         return;
     }
@@ -123,8 +123,8 @@ void resizeScrollerDisplayBuffers(s32 arg0) {
     D_800CFD44 = 0;
     do { vertexListEntryCount = arg0 * 0x10; } while (0);
     waitForAssetTransfers();
-    releaseHeapBlock((*(s32 *)((s8 *)((s32 (*)) &vertexListReservedEntries) + 0)));
-    releaseHeapBlock((*(s32 *)((s8 *)((s32 (*)) &vertexListReservedEntries) + 4)));
+    freeHeapBlock((*(s32 *)((s8 *)((s32 (*)) &vertexListReservedEntries) + 0)));
+    freeHeapBlock((*(s32 *)((s8 *)((s32 (*)) &vertexListReservedEntries) + 4)));
     if (vertexListEntryCount != 0) {
 do {
         (*(s32 *)((s8 *)((s32 (*)) &vertexListReservedEntries) + 0)) = allocateScrollerAssetBuffer(vertexListEntryCount);

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK func_800773D0(s32 *);                       /* extern */
-M2C_UNK releaseHeapBlock(s32);                         /* extern */
+M2C_UNK freeHeapBlock(s32);                         /* extern */
 M2C_UNK releaseSceneAssetBlocks(void *);                      /* extern */
 extern s32 D_80128EB0;
 extern s32 D_80128F28;
@@ -41,7 +41,7 @@ void releaseSceneObjectAssets(void *sceneObject) {
         func_800773D0(&D_80128FA0);
     }
     if ((M2C_FIELD(sceneObject, s32 *, 0x10C)) != 0) {
-        releaseHeapBlock((M2C_FIELD(sceneObject, s32 *, 0x10C)));
+        freeHeapBlock((M2C_FIELD(sceneObject, s32 *, 0x10C)));
         M2C_FIELD(sceneObject, s32 *, 0x10C) = 0;
     }
     releaseSceneAssetBlocks(sceneObject);

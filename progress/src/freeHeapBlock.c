@@ -11,7 +11,7 @@ extern Block *assetHeapFreeList;
  * Finds the block that owns an allocation, clears its allocation marker, and merges adjacent free
  * blocks in both directions. It updates neighboring links so the free list remains connected.
  */
-void releaseHeapBlock(void *allocation) {
+void freeHeapBlock(void *allocation) {
     register Block *block = assetHeapFreeList;
     register Block *neighbor;
 

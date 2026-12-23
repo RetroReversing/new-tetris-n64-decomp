@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void debugPrint(s32, s32, s32, s32); /* matched callee */
-M2C_UNK releaseHeapBlock(s32);                         /* extern */
+M2C_UNK freeHeapBlock(s32);                         /* extern */
 s32 getAssetHeapFreeBytes();                                /* extern */
 M2C_UNK sendGraphicsStopMessageAndWait(M2C_UNK *);                   /* extern */
 M2C_UNK resetAudioPlayerVoices(M2C_UNK *);                   /* extern */
@@ -34,7 +34,7 @@ void unloadSoundEffects(void) {
         resetAudioPlayerVoices(&pieceAudioState);
         sendGraphicsStopMessageAndWait(&pieceAudioState);
         debugPrint((s32) &D_800DF38C, (s32) "UNLoadSFX Rel SFX", M2C_FIELD(soundEffectsBankHandle, s32 *, 8), getAssetHeapFreeBytes());
-        releaseHeapBlock(M2C_FIELD(soundEffectsBankHandle, s32 *, 8));
+        freeHeapBlock(M2C_FIELD(soundEffectsBankHandle, s32 *, 8));
         M2C_FIELD(soundEffectsBankHandle, s32 *, 8) = 0;
     }
     soundEffectsBankHandle = NULL;

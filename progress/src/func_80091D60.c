@@ -42,7 +42,7 @@ void generatePlayerProfile();
 void initializeOrRestoreSaveRecord();
 void updateWonderBackdropDisplay();
 void *allocateScrollerAssetBuffer();
-void releaseHeapBlock();
+void freeHeapBlock();
 void playPieceMoveSound();
 s32 selectNextMenuEntry();
 s32 updateMenuEntrySelection();
@@ -130,8 +130,8 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                             generatePlayerProfile(save, D_8011FCF0->saves, i * 0x78);
                             initializePieceRenderState(save, entry, 0xD);
                             if (insertWonderObjectOrActivateExisting(name->node, entry)) {
-                                releaseHeapBlock(entry);
-                                releaseHeapBlock(save);
+                                freeHeapBlock(entry);
+                                freeHeapBlock(save);
                             } else {
                                 func_8007B420(save);
                             }
@@ -211,9 +211,9 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         status = submitNameEntryCommand(&D_8010DE40, number, 0x80, 0, buf, name->color);
                         if (((status >> 4) & 0xF) || (buf[6] == 0 && buf[7] == 0)) {
                             status = initializeAudioTask(&D_8010DE40, &file, name->color);
-                            releaseHeapBlock(found);
-                            releaseHeapBlock(data);
-                            releaseHeapBlock(buf);
+                            freeHeapBlock(found);
+                            freeHeapBlock(data);
+                            freeHeapBlock(buf);
                             D_800D3DF0 = 1;
                         }
                         if (D_800D3DF0 == 0) {
@@ -223,10 +223,10 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                             initializePieceRenderState(data, found, (name->color << 4) | 0xC);
                             data->kind = (name->color << 4) | 0xC;
                             if (insertWonderObjectOrActivateExisting(name->node, found)) {
-                                releaseHeapBlock(found);
-                                releaseHeapBlock(data);
+                                freeHeapBlock(found);
+                                freeHeapBlock(data);
                             }
-                            releaseHeapBlock(buf);
+                            freeHeapBlock(buf);
                         }
                     }
                 }
@@ -268,7 +268,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     made->id = j + 1;
                     made->save = 0;
                     if (insertWonderObjectOrActivateExisting(name->node, made)) {
-                        releaseHeapBlock(made);
+                        freeHeapBlock(made);
                     }
                 }
                 name->mode = 0;
@@ -391,7 +391,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                 status = runControllerIoRequest(&D_8010DE40, name->color);
                                 if ((status >> 4) & 0xF) {
                                     name->mode = 0xFA;
-                                    releaseHeapBlock(buf);
+                                    freeHeapBlock(buf);
                                     return;
                                 }
                                 for (m = 0; m < 0x10; m++) {
@@ -404,7 +404,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                             status = initializeAudioTask(&D_8010DE40, &file, name->color);
                                             if ((status >> 4) & 0xF) {
                                                 name->mode = 0xFA;
-                                                releaseHeapBlock(buf);
+                                                freeHeapBlock(buf);
                                                 return;
                                             }
                                             name->node = releaseAllocationBlock(name->node);
@@ -412,7 +412,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                         }
                                     }
                                 }
-                                releaseHeapBlock(buf);
+                                freeHeapBlock(buf);
                                 name->mode = 0xF1;
                                 return;
                             }
@@ -545,7 +545,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                     tx += getMenuTextWidth(&D_80128F28, "A ");
                     drawMenuText(&gDisplayListHead, &D_80128F28, tx, ty, "TO CONTINUE ", 0xFF, 0xFF, 0, 0xFF);
                     if (wonderPauseMenuTextBuffers[arg2].pressed & 0x8000) {
-                        releaseHeapBlock(D_80129018);
+                        freeHeapBlock(D_80129018);
                         D_800D3E04 = 0;
                         name->node = releaseMenuTextBlocks(name->node);
                         name->color = 0xFF;
@@ -1155,7 +1155,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                 status = runControllerIoRequest(&D_8010DE40, name->color);
                                 if ((status >> 4) & 0xF) {
                                     name->mode = 0xFA;
-                                    releaseHeapBlock(buf);
+                                    freeHeapBlock(buf);
                                     return;
                                 }
                                 D_800D3DD0 = name->node->save->lines;
@@ -1169,20 +1169,20 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                         status = submitNameEntryCommand(&D_8010DE40, number, 0x20, 0, buf, name->color);
                                         if ((status >> 4) & 0xF) {
                                             name->mode = 0xFA;
-                                            releaseHeapBlock(buf);
+                                            freeHeapBlock(buf);
                                             return;
                                         }
                                         if (func_8007AADC(buf, name->node->save->id, name->node->save->slot)) {
                                             status = initializeAudioTask(&D_8010DE40, &file, name->color);
                                             if ((status >> 4) & 0xF) {
                                                 name->mode = 0xFA;
-                                                releaseHeapBlock(buf);
+                                                freeHeapBlock(buf);
                                                 return;
                                             }
                                             status = initializeGraphicsTask(&D_8010DE40, &file, name->color);
                                             if ((status >> 4) & 0xF) {
                                                 name->mode = 0xFA;
-                                                releaseHeapBlock(buf);
+                                                freeHeapBlock(buf);
                                                 return;
                                             }
                                             number = status;
@@ -1192,7 +1192,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                             status = sendMessageAndWait(&D_8010DE40, number, 0x80, 0, buf, name->color);
                                             if ((status >> 4) & 0xF) {
                                                 name->mode = 0xFA;
-                                                releaseHeapBlock(buf);
+                                                freeHeapBlock(buf);
                                                 return;
                                             }
                                             updatePlayerRank();
@@ -1202,7 +1202,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                     }
                                 }
                                 name->mode = 0xF2;
-                                releaseHeapBlock(buf);
+                                freeHeapBlock(buf);
                                 return;
                             }
                             break;
@@ -1327,14 +1327,14 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                             status = submitNameEntryCommand(&D_8010DE40, number, 0x20, 0, buf, name->color);
                                             if ((status >> 4) & 0xF) {
                                                 name->mode = 0xFA;
-                                                releaseHeapBlock(buf);
+                                                freeHeapBlock(buf);
                                                 return;
                                             }
                                             if (func_8007AADC(buf, name->node->save->id, name->node->save->slot)) {
                                                 status = initializeAudioTask(&D_8010DE40, &file, name->color);
                                                 if ((status >> 4) & 0xF) {
                                                     name->mode = 0xFA;
-                                                    releaseHeapBlock(buf);
+                                                    freeHeapBlock(buf);
                                                     return;
                                                 }
                                                 name->node->kind = (name->node->kind & 0xF0) | 0xD;
@@ -1344,12 +1344,12 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                                 done = 1;
                                             } else if (((status >> 4) & 0xF) == 5) {
                                                 name->mode = 0xFA;
-                                                releaseHeapBlock(buf);
+                                                freeHeapBlock(buf);
                                                 return;
                                             }
                                             if (done == 1) {
                                                 name->mode = 0xEE;
-                                                releaseHeapBlock(buf);
+                                                freeHeapBlock(buf);
                                                 break;
                                             }
                                         }
@@ -1358,7 +1358,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                         name->color = 0xFF;
                                         name->mode = 0xFA;
                                         playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 3);
-                                        releaseHeapBlock(buf);
+                                        freeHeapBlock(buf);
                                     }
                                     break;
                                 }

@@ -4,7 +4,7 @@ extern void writeBitstreamValue(void *, s32, s32);
 extern void func_8007BA38(void *);
 extern s32 calculateSaveRecordChecksum(u8 *, u32);
 extern void *allocateScrollerAssetBuffer(s32);
-extern void releaseHeapBlock(void *);
+extern void freeHeapBlock(void *);
 extern void debugPrint(char *, s32);
 extern char D_800DDE08[];
 extern s32 *D_8011FCF0;
@@ -80,5 +80,5 @@ void writeSaveRecord(u8 *record, s32 recordIndex, s32 recordSize) {
     writeBitstreamValue(saveBuffer, F(record, u8, 0xD0), 1);
     writeBitstreamValue(saveBuffer, F(record, u16, 0xD2), 0x10);
     func_8007BA38(saveBuffer);
-    releaseHeapBlock(saveBuffer);
+    freeHeapBlock(saveBuffer);
 }

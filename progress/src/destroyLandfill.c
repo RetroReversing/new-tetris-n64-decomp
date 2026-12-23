@@ -20,7 +20,7 @@ s32 reportAssertionFailure(s32 *, s32 *, s32); /* extern */
 s32 destroyLandfillEntries(void *);                      /* extern */
 s32 func_80073BA4();                            /* extern */
 s32 func_800744C0(void *);                      /* extern */
-s32 releaseHeapBlock(s32);                         /* extern */
+s32 freeHeapBlock(s32);                         /* extern */
 
 /**
  * Releases the resources owned by a landfill of the selected type, then frees and clears its record.
@@ -45,7 +45,7 @@ void destroyLandfill(u8 *landfill) {
             reportAssertionFailure("Invalid Landfill type", "landfill.c", 0x133);
             break;
     }
-    releaseHeapBlock((*(s32 *)((s8 *)landfill + 0)));
+    freeHeapBlock((*(s32 *)((s8 *)landfill + 0)));
     (*(s32 *)((s8 *)landfill + 0)) = 0;
     (*(s8 *)((s8 *)landfill + 4)) = 0;
     (*(u8 *)((s8 *)landfill + 5)) = 0U;

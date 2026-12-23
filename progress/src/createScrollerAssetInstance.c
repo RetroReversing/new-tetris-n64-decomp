@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void *allocateScrollerAssetBuffer(M2C_UNK);                       /* extern */
-M2C_UNK releaseHeapBlock(void *);                      /* extern */
+M2C_UNK freeHeapBlock(void *);                      /* extern */
 M2C_UNK func_800A9D50();                            /* extern */
 M2C_UNK func_800A9D60();                            /* extern */
 s32 loadAssetByIndex(s32);                             /* extern */
@@ -38,7 +38,7 @@ void *createScrollerAssetInstance(s32 assetIndex) {
     M2C_FIELD(instance, s32 *, 8) = loadAssetByIndex(assetIndex);
     func_800A9D60();
     if (M2C_FIELD(instance, s32 *, 8) == 0) {
-        releaseHeapBlock(instance);
+        freeHeapBlock(instance);
         return NULL;
     }
     M2C_FIELD(instance, s32 *, 0) = 0;

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 allocateScrollerAssetBuffer(s32);                             /* extern */
-M2C_UNK releaseHeapBlock(s32);                         /* extern */
+M2C_UNK freeHeapBlock(s32);                         /* extern */
 M2C_UNK func_80080EC8(s32, s32 *, s32, s32);        /* extern */
 M2C_UNK readAssetDataSynchronously(s32, s32, s32);               /* extern */
 
@@ -44,7 +44,7 @@ int *__repair_home0 = &asset;
             readAssetDataSynchronously((*__repair_home0), compressedData, (*__repair_home1));
             decompressedSize = compressionMode;
             func_80080EC8(destination, &decompressedSize, compressedBuffer, (*__repair_home1));
-            releaseHeapBlock(compressedBuffer);
+            freeHeapBlock(compressedBuffer);
             return;
     }
     return;

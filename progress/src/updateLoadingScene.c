@@ -21,7 +21,7 @@ M2C_UNK func_80057460(void **, s32, s32, s32, s32, s32, s32, s32, s32); /* exter
 void beginDisplayListBatch(void **);                     /* extern */
 void finishDisplayListBatch(void **);                     /* extern */
 M2C_UNK loadScrollerImagePaletteMap(M2C_UNK *, M2C_UNK);          /* extern */
-void releaseHeapBlock(void *);                         /* extern */
+void freeHeapBlock(void *);                         /* extern */
 void loadWonderSceneAssets(s32, void *, u8);     /* extern */
 M2C_UNK waitForGraphicsTaskCompletion(M2C_UNK *);                   /* extern */
 M2C_UNK func_8008F360(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
@@ -82,7 +82,7 @@ void updateLoadingScene(void) {
         updatePlayerSceneRendering(&gWonderViewerMenuText);
     }
     if (D_801291E4 == 1) {
-        releaseHeapBlock((void *)gWonderViewerRenderBuffer);
+        freeHeapBlock((void *)gWonderViewerRenderBuffer);
         releaseSceneAssetBlocks(&gWonderViewerMenuText);
         D_801291E4 = 2;
     }

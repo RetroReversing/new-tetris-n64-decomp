@@ -8,7 +8,7 @@ typedef struct { u8 pad0[0xA]; u8 rot; u8 padB[6]; s8 x; s8 y; u8 shape; } Cur;
 typedef struct { u8 m0; u8 next; u8 pad[0xA46]; } Player;
 typedef struct { u8 pad[0x51F0]; Player p[2]; u8 pad2[4]; u8 who; } Game;
 void advanceAiPlacementRows(u8 *, u8);
-void func_8003F760(Path *, u8, s8, u8, u8);
+void initializeAiPlacementRecord(Path *, u8, s8, u8, u8);
 void copyPieceCell(Step *, Step *);
 void func_800427B8(u8, Step *);
 void buildAiPlacementCandidates(u8, u8);
@@ -110,7 +110,7 @@ void buildAiPlacementPlan(void) {
         }
     }
     plannedPath = &gAiPlacementData->path;
-    func_8003F760(plannedPath, 0, -1, 4, 6);
+    initializeAiPlacementRecord(plannedPath, 0, -1, 4, 6);
     plannedPath->n = 1;
     plannedPath->e[1].op = 0;
     placementStep = &plannedPath->e[1];

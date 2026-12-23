@@ -19,7 +19,7 @@ s32 getOverlayResourceReferenceCount(s32); /* matched callee */
 void func_800AA638(s32 *); /* matched callee */
 void func_800AA8DC(s32 *); /* matched callee */
 void func_800AA940(s32 *); /* matched callee */
-M2C_UNK releaseHeapBlock(void *);                      /* extern */
+M2C_UNK freeHeapBlock(void *);                      /* extern */
 M2C_UNK releaseOverlayResourceReference(s32);                         /* extern */
 M2C_UNK releaseOverlayResourceHandle(s32);                         /* extern */
 
@@ -83,12 +83,12 @@ void destroyResourceBundle(void *arg0) {
     }
     temp_a0 = M2C_FIELD(arg0, s32 *, 0);
     if (temp_a0 == -1) {
-        releaseHeapBlock(M2C_FIELD(arg0, M2C_UNK **, 8));
-        releaseHeapBlock(arg0);
+        freeHeapBlock(M2C_FIELD(arg0, M2C_UNK **, 8));
+        freeHeapBlock(arg0);
         return;
     }
     if (getOverlayResourceReferenceCount(temp_a0) == 1) {
-        releaseHeapBlock(M2C_FIELD(arg0, M2C_UNK **, 8));
+        freeHeapBlock(M2C_FIELD(arg0, M2C_UNK **, 8));
     }
     releaseOverlayResourceReference(M2C_FIELD(arg0, s32 *, 0));
 }
