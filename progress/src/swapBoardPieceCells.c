@@ -1,4 +1,4 @@
-void func_8006E8F8(s32, s32, s32);
+void initializeBoardPieceCellAnimationSecondary(s32, s32, s32);
 void reportGameError(u8 *, void *);
 extern s32 boardColumnCellPointers;
 
@@ -26,7 +26,7 @@ void swapBoardPieceCells(s32 sourceX, s32 sourceY, s32 destinationX, s32 destina
     pieceAddress = ((s32 *)boardColumnCellPointers + (sourceX + (sourceY * 0xA)))[1];
     sourceCell++;
     destinationCell++;
-    func_8006E8F8(pieceAddress + 8, sourceX, sourceY);
+    initializeBoardPieceCellAnimationSecondary(pieceAddress + 8, sourceX, sourceY);
     pieceAddress = ((s32 *)boardColumnCellPointers + (destinationX + (destinationY * 0xA)))[1];
-    func_8006E8F8(pieceAddress + 8, destinationX, destinationY);
+    initializeBoardPieceCellAnimationSecondary(pieceAddress + 8, destinationX, destinationY);
 }
