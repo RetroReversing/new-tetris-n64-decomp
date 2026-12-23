@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798003866.024647,
- "revision": 14406,
+ "saved_at": 1798003886.279184,
+ "revision": 14411,
  "title": "NEW TETRIS",
  "platform": "n64",
  "game": {
@@ -919,7 +919,7 @@
   },
   "445612:2148166188": {
    "vram": 2148166188,
-   "function": "func_800A6A2C",
+   "function": "freeAnimationScene",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -1115,7 +1115,7 @@
   },
   "431840:2148152416": {
    "vram": 2148152416,
-   "function": "clearAnimationListState",
+   "function": "resetAnimationListState",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -1353,7 +1353,7 @@
   },
   "490748:2148211324": {
    "vram": 2148211324,
-   "function": "func_800B1A7C",
+   "function": "initializeAnimationListBuffer",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -1816,7 +1816,7 @@
   },
   "470988:2148191564": {
    "vram": 2148191564,
-   "function": "func_800ACD4C",
+   "function": "updatePlayerAnimationPosition",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -1844,7 +1844,7 @@
   },
   "445768:2148166344": {
    "vram": 2148166344,
-   "function": "copySparseAnimationValues",
+   "function": "copyControllerPakAnimationValues",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -4110,21 +4110,6 @@
     "-Xcpluscomm",
     "-Wab,-r4300_mul"
    ]
-  },
-  "311172:2148031748": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O1",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "resetAudioHeapAfterTask",
-   "vram": 2148031748
   }
  },
  "instructions": "",
@@ -5148,8 +5133,7 @@
   "func_80044748": {
    "vram": 2147764040,
    "matched_by": "manual-328581cdd5214e96",
-   "readable": false,
-   "build": "src/main/func_80044748.c"
+   "readable": false
   },
   "updateHallOfFameScreen": {
    "vram": 2147765968,
@@ -9963,10 +9947,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
   },
-  "clearAnimationListState": {
+  "resetAnimationListState": {
    "vram": 2148152416,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "initializeScrollerAssetTables": {
    "vram": 2148152488,
@@ -10593,10 +10577,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_800A6A2C": {
+  "freeAnimationScene": {
    "vram": 2148166188,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_800A6A74": {
    "vram": 2148166260,
@@ -10610,7 +10594,7 @@
    "readable": false,
    "build": "src/main/func_800A6AA8.c"
   },
-  "copySparseAnimationValues": {
+  "copyControllerPakAnimationValues": {
    "vram": 2148166344,
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
@@ -10638,7 +10622,7 @@
   "releaseControllerPakRequests": {
    "vram": 2148167056,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "releaseControllerPakRequestLists": {
    "vram": 2148167128,
@@ -11068,11 +11052,10 @@
    "readable": false,
    "build": "src/main/func_800ACD10.c"
   },
-  "func_800ACD4C": {
+  "updatePlayerAnimationPosition": {
    "vram": 2148191564,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false,
-   "build": "src/main/func_800ACD4C.c"
+   "readable": false
   },
   "updatePieceTransform": {
    "vram": 2148191636,
@@ -11429,11 +11412,10 @@
    "matched_by": "manual-32667c06b39e4bcf",
    "readable": true
   },
-  "func_800B1A7C": {
+  "initializeAnimationListBuffer": {
    "vram": 2148211324,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_800B1A7C.c"
+   "readable": false
   },
   "setSpriteMode": {
    "vram": 2148211376,
@@ -12244,7 +12226,7 @@
   "appendAnimationListEntry": "local_source_12884903039",
   "unlinkAnimation": "local_source_12884903040",
   "func_800A6A74": "local_source_12884903045",
-  "copySparseAnimationValues": "local_source_12884903047",
+  "copyControllerPakAnimationValues": "local_source_12884903047",
   "applyJointMotionByMode": "local_source_12884903048",
   "applyEnabledJointMotion": "local_source_12884903049",
   "applySelectedJointMotion": "local_source_12884903050",
@@ -12294,7 +12276,7 @@
   "renderUnsignedNumber": "local_source_12884903133",
   "createDefaultScene": "local_source_12884903134",
   "func_800ACD10": "local_source_12884903136",
-  "func_800ACD4C": "local_source_12884903137",
+  "updatePlayerAnimationPosition": "local_source_12884903137",
   "updatePieceTransform": "local_source_12884903138",
   "createSceneObject": "local_source_12884903140",
   "appendAnimationKeyframe": "local_source_12884903142",
@@ -12334,7 +12316,7 @@
   "convertRgbToHlsa": "local_source_12884903203",
   "interpolateFourComponentVector": "local_source_12884903204",
   "updateControllerPadState": "local_source_12884903205",
-  "func_800B1A7C": "local_source_12884903206",
+  "initializeAnimationListBuffer": "local_source_12884903206",
   "setSpriteMode": "local_source_12884903207",
   "getSpriteCommandBufferForMode": "local_source_12884903208",
   "func_800B1BFC": "local_source_12884903209",
@@ -18624,7 +18606,7 @@
    "status": "open"
   },
   {
-   "name": "clearAnimationListState",
+   "name": "resetAnimationListState",
    "vram": 2148152416,
    "size": 72,
    "status": "open"
@@ -19320,7 +19302,7 @@
    "status": "open"
   },
   {
-   "name": "func_800A6A2C",
+   "name": "freeAnimationScene",
    "vram": 2148166188,
    "size": 72,
    "status": "open"
@@ -19338,7 +19320,7 @@
    "status": "open"
   },
   {
-   "name": "copySparseAnimationValues",
+   "name": "copyControllerPakAnimationValues",
    "vram": 2148166344,
    "size": 76,
    "status": "open"
@@ -19878,7 +19860,7 @@
    "status": "open"
   },
   {
-   "name": "func_800ACD4C",
+   "name": "updatePlayerAnimationPosition",
    "vram": 2148191564,
    "size": 72,
    "status": "open"
@@ -20292,7 +20274,7 @@
    "status": "open"
   },
   {
-   "name": "func_800B1A7C",
+   "name": "initializeAnimationListBuffer",
    "vram": 2148211324,
    "size": 52,
    "status": "open"
@@ -26750,7 +26732,7 @@
    "kind": "func"
   },
   {
-   "name": "clearAnimationListState",
+   "name": "resetAnimationListState",
    "address": 2148152416,
    "size": 72,
    "kind": "func"
@@ -27068,7 +27050,13 @@
    "kind": "func"
   },
   {
-   "name": "copySparseAnimationValues",
+   "name": "freeAnimationScene",
+   "address": 2148166188,
+   "size": 72,
+   "kind": "func"
+  },
+  {
+   "name": "copyControllerPakAnimationValues",
    "address": 2148166344,
    "size": 76,
    "kind": "func"
@@ -27428,6 +27416,12 @@
    "kind": "func"
   },
   {
+   "name": "updatePlayerAnimationPosition",
+   "address": 2148191564,
+   "size": 72,
+   "kind": "func"
+  },
+  {
    "name": "updatePieceTransform",
    "address": 2148191636,
    "size": 80,
@@ -27737,6 +27731,12 @@
    "name": "updateControllerPadState",
    "address": 2148210544,
    "size": 780,
+   "kind": "func"
+  },
+  {
+   "name": "initializeAnimationListBuffer",
+   "address": 2148211324,
+   "size": 52,
    "kind": "func"
   },
   {
@@ -29567,6 +29567,12 @@
    "name": "gAnimationListEntryFormat",
    "address": 2148403520,
    "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "gNullBorgAnimationSceneMessage",
+   "address": 2148403604,
+   "size": 33,
    "kind": "string"
   },
   {

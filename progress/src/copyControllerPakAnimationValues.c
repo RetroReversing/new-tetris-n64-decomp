@@ -2,7 +2,7 @@
  * Copies the animation values selected by the channel mask into the output buffer, reserving a slot
  * for every channel.
  */
-void copySparseAnimationValues(u8 *channel) {
+void copyControllerPakAnimationValues(u8 *channel) {
     void *animationData;
     s32 channelMask;
     f32 *output;

@@ -19,13 +19,17 @@ extern f32 m2c_fbits;
 M2C_UNK freeHeapBlock(void *);                      /* extern */
 M2C_UNK destroyResourceBundle(s32, void *);                 /* extern */
 M2C_UNK debugPrint(M2C_UNK *, void *);           /* extern */
-extern M2C_UNK D_800E0994;
+extern M2C_UNK gNullBorgAnimationSceneMessage;
 
-void func_800A6A2C(void *arg0) {
-    if (arg0 == NULL) {
-        debugPrint(&D_800E0994, arg0);
+/**
+ * Releases a Borg animation scene and its resource bundle, then frees the scene allocation. A null
+ * scene triggers the game's diagnostic message and returns.
+ */
+void freeAnimationScene(void *scene) {
+    if (scene == NULL) {
+        debugPrint(&gNullBorgAnimationSceneMessage, scene);
         return;
     }
-    destroyResourceBundle(M2C_FIELD(arg0, s32 *, 8), arg0);
-    freeHeapBlock(arg0);
+    destroyResourceBundle(M2C_FIELD(scene, s32 *, 8), scene);
+    freeHeapBlock(scene);
 }

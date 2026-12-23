@@ -1,6 +1,6 @@
 void func_80054220(void *, u8);
 void resetControllerInputStates(void *);
-void clearAnimationListState(void *);
+void resetAnimationListState(void *);
 extern u8 wonderPauseMenuTextBuffers[];
 
 /**
@@ -30,7 +30,7 @@ void resetPauseMenuState(u8 *menuState) {
             *(s32 *)((s8 *)playerMenu + 0x88) = 0;
             *(s32 *)((s8 *)playerMenu + 0x8C) = 0;
             resetControllerInputStates(playerMenu);
-            clearAnimationListState(playerText + 4);
+            resetAnimationListState(playerText + 4);
             playerIndex++;
         } while (playerIndex < (s32)*(u8 *)(menuState + 5));
     }

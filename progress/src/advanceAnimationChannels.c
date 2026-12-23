@@ -19,7 +19,7 @@ typedef struct {
     AnimChannel *channels;
 } AnimSet;
 
-void copySparseAnimationValues(AnimChannel *);
+void copyControllerPakAnimationValues(AnimChannel *);
 
 /**
  * Advances every animation channel by one frame, loading new keyframe components when the channel
@@ -41,13 +41,13 @@ void advanceAnimationChannels(AnimSet *animationSet) {
         if (chan->time == chan->length) {
             switch (chan->mode) {
                 case 0:
-                    copySparseAnimationValues(chan);
+                    copyControllerPakAnimationValues(chan);
                     break;
                 case 1:
-                    copySparseAnimationValues(chan);
+                    copyControllerPakAnimationValues(chan);
                     break;
                 case 2:
-                    copySparseAnimationValues(chan);
+                    copyControllerPakAnimationValues(chan);
                     break;
             }
         } else {

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800A6A2C(s32);                         /* extern */
+s32 freeAnimationScene(s32);                         /* extern */
 s32 func_800A6AA8(s32);                         /* extern */
 
 /**
@@ -30,7 +30,7 @@ void releaseHallOfFamePageAssets(void *page) {
   }
   if (((*(s32 *)((s8 *)page + 0))) != 0)
   {
-    func_800A6A2C(((*(s32 *)((s8 *)page + 0))));
+    freeAnimationScene(((*(s32 *)((s8 *)page + 0))));
     (*(s32 *)((s8 *)page + 0)) = 0;
   }
 }

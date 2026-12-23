@@ -16,19 +16,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK copySparseAnimationValues(s32);                         /* extern */
+M2C_UNK copyControllerPakAnimationValues(s32);                         /* extern */
 
-void releaseControllerPakRequests(void *arg0) {
-    s32 var_s0;
-    s32 var_s1;
+/**
+ * Copies each queued controller pak animation request, advancing through the fixed-size request
+ * records until the list is exhausted.
+ */
+void releaseControllerPakRequests(void *requestList) {
+    s32 requestCount;
+    s32 request;
 
-    var_s0 = M2C_FIELD(arg0, s32 *, 0x18);
-    var_s1 = M2C_FIELD(arg0, s32 *, 0x1C);
-    if (var_s0 != 0) {
+    requestCount = M2C_FIELD(requestList, s32 *, 0x18);
+    request = M2C_FIELD(requestList, s32 *, 0x1C);
+    if (requestCount != 0) {
         do {
-            copySparseAnimationValues(var_s1);
-            var_s0 -= 1;
-            var_s1 += 0x14;
-        } while (var_s0 != 0);
+            copyControllerPakAnimationValues(request);
+            requestCount -= 1;
+            request += 0x14;
+        } while (requestCount != 0);
     }
 }
