@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 
 u64 __ll_mul(s32, u32, M2C_UNK, M2C_UNK);
 u64 __ull_div(s32, u32, M2C_UNK, M2C_UNK);
-void func_80041260(void);
+void initializeBoardCells(void);
 void reportAssertionFailure(char *, char *, s32);
 M2C_UNK selectPlayerGameState(s32);
 void func_8005061C(u8);
@@ -135,7 +135,7 @@ void initializeGameSession(u8 playerCount, s32 handicapValues) {
         params.sp5D = *(u8 *)(handicapValues + setupPlayerIndex);
         setupGameSession((((struct __rows_base_4 *)gameState)->e[setupPlayerIndex].m0), &params.sp54);
     }
-    func_80041260();
+    initializeBoardCells();
     osWritebackDCacheAll();
     debugPrint(D_800DCCD8);
 }

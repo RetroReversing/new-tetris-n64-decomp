@@ -1,5 +1,5 @@
 extern s32 readInputQueueStatePrimary(void);
-extern s32 func_800B7870(void);
+extern s32 getInputQueueState(void);
 
 /**
  * Returns the supplied value when nonzero and two queue-state reads agree; otherwise returns zero.
@@ -11,7 +11,7 @@ s32 confirmInputQueueState(s32 value) {
         register s32 firstQueueState;
         firstQueueState = readInputQueueStatePrimary();
         sp2C = firstQueueState;
-        secondQueueState = func_800B7870();
+        secondQueueState = getInputQueueState();
         if (secondQueueState != firstQueueState) {
             return 0;
         }
