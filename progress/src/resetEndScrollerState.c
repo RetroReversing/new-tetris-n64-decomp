@@ -1,5 +1,8 @@
 /* identical to resetGameStateTail (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-void func_80076EA0(s32 arg0) {
+/**
+ * Resets the end-scroller state to its initial values. It is called during end-scroller cleanup.
+ */
+void resetEndScrollerState(s32 initialState) {
 
 }

@@ -135,7 +135,7 @@ do {
 }
 
 
-s32 func_80076EA0(s32);
+s32 finishVideoBufferInitialization(s32);
 s32 allocateScrollerAssetBuffer(s32);
 s32 osViSetSpecialFeatures(s32);
 s32 osViSwapBuffer();
@@ -224,7 +224,7 @@ void initializeVideoBuffersAndTasks(void)
   *((s32 *) (((char *) (&D_800E1FA0)) + 0xB4)) = 0xC00;
   *((s32 *) (((char *) (&D_800E1FA0)) + 0xA8)) = (s32) (*((s32 *) (((char *) (((s32 (*)) &displayListReservedEntries))) + 4)));
   *((s32 *) (((char *) (&D_800E1FA0)) + 0xAC)) = 0;
-  func_80076EA0(0);
+  finishVideoBufferInitialization(0);
 }
 
 extern s16 D_8038AD00;
