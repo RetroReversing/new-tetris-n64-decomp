@@ -16,8 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setHallOfFameTextPosition(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
-    M2C_FIELD(arg0, f32 *, 0x3C) = arg1;
-    M2C_FIELD(arg0, f32 *, 0x40) = arg2;
-    M2C_FIELD(arg0, f32 *, 0x44) = arg3;
+/**
+ * Stores the three-dimensional position of a hall-of-fame text object in its position fields.
+ */
+void setHallOfFameTextPosition(void *textObject, f32 x, f32 y, f32 z) {
+    M2C_FIELD(textObject, f32 *, 0x3C) = x;
+    M2C_FIELD(textObject, f32 *, 0x40) = y;
+    M2C_FIELD(textObject, f32 *, 0x44) = z;
 }

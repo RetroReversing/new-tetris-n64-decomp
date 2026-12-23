@@ -15,6 +15,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK unloadWonderViewerMenuAssets();                            /* extern */
 
+/**
+ * Releases Wonder Viewer menu assets by calling unloadWonderViewerMenuAssets during the scene
+ * transition.
+ */
 void releaseWonderViewerMenuResources(void) {
     unloadWonderViewerMenuAssets();
 }
