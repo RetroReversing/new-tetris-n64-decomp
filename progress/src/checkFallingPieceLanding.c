@@ -1,5 +1,5 @@
 void *playPieceMoveSound(s32, s32, u8);
-void func_800675A8(void);
+void checkFallingPieceCells(void);
 void func_80066CC8(void);
 extern u8 *gCurrentFallingPiece;
 extern s32 pieceAudioState;
@@ -15,7 +15,7 @@ void checkFallingPieceLanding(void) {
 
     pieceState = gCurrentFallingPiece;
     playPieceMoveSound((s32)&pieceAudioState, (s32)&pieceMoveAudioParameters, 2);
-    func_800675A8();
+    checkFallingPieceCells();
     func_80066CC8();
     cellIndex = 0;
     pieceState[1] = 1;

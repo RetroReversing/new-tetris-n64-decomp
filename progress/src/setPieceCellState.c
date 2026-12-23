@@ -1,6 +1,9 @@
-void func_80066020(void *);
+void clearPieceCell(void *);
 
-void setPieceCellState(u8 *arg0) {
-    *(s8 *)(arg0 + 0x1495) = 1;
-    func_80066020(((u8 (*)[0xA48]) arg0)[*(u8 *)(arg0 + 0x1494)]);
+/**
+ * Marks a piece cell state as active, then clears the selected cell in the piece's cell array.
+ */
+void setPieceCellState(u8 *pieceState) {
+    *(s8 *)(pieceState + 0x1495) = 1;
+    clearPieceCell(((u8 (*)[0xA48]) pieceState)[*(u8 *)(pieceState + 0x1494)]);
 }

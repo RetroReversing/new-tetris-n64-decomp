@@ -18,10 +18,14 @@ extern f32 m2c_fbits;
 
 M2C_UNK calculatePieceMotionStepsForFourFrames(s32, void *, M2C_UNK);        /* extern */
 
-void startPieceIndicatorAnimation(u8 *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0) == 0) {
-        do { M2C_FIELD(arg0, u8 *, 0) = 1U;
-        M2C_FIELD(arg0, s8 *, 1) = 1;
-        calculatePieceMotionStepsForFourFrames(M2C_FIELD(arg0, s32 *, 0x1C), arg0 + 2, 0xC); } while (0);
+/**
+ * Starts the piece indicator animation if it is not already active. It sets the animation flags and
+ * initializes a 12 frame motion sequence from the piece's motion data.
+ */
+void startPieceIndicatorAnimation(u8 *piece) {
+    if (M2C_FIELD(piece, u8 *, 0) == 0) {
+        do { M2C_FIELD(piece, u8 *, 0) = 1U;
+        M2C_FIELD(piece, s8 *, 1) = 1;
+        calculatePieceMotionStepsForFourFrames(M2C_FIELD(piece, s32 *, 0x1C), piece + 2, 0xC); } while (0);
     }
 }
