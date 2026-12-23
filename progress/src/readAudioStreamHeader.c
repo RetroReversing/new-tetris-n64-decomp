@@ -1,4 +1,4 @@
-s32 func_8008C104(void *);
+s32 readBigEndianAudioWord(void *);
 s32 func_8008C130(void *);
 
 /**
@@ -10,8 +10,8 @@ void readAudioStreamHeader(u8 *headerBytes, void *streamHeader) {
     headerBytes += 4;
     *(u8 *)((s8 *)streamHeader + 4) = *headerBytes++;
     *(u8 *)((s8 *)streamHeader + 5) = *headerBytes++;
-    *(s32 *)((s8 *)streamHeader + 8) = func_8008C104(headerBytes);
+    *(s32 *)((s8 *)streamHeader + 8) = readBigEndianAudioWord(headerBytes);
     headerBytes += 4;
-    *(s32 *)((s8 *)streamHeader + 0xC) = func_8008C104(headerBytes);
+    *(s32 *)((s8 *)streamHeader + 0xC) = readBigEndianAudioWord(headerBytes);
     headerBytes += 4;
 }

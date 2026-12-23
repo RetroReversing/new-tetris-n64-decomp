@@ -23,4 +23,4 @@ typedef int s32_bool;
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
 
 s32 func_8008C0E0(void *);
-s32 func_8008C104(void *);
+s32 readBigEndianAudioWord(void *);

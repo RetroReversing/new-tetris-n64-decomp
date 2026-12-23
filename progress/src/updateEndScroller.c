@@ -2,7 +2,7 @@ extern char D_800DE9B4[];
 extern char D_800DE9CC[];
 void reportAssertionFailure(s32, s32, s32);
 s32 advanceScrollerEntry(void *, s32);
-void func_8007FFB8(u8 *);
+void setEndScrollerFlagFromPlacementText(u8 *);
 s32 func_8008080C(void *, s32);
 
 /**
@@ -19,7 +19,7 @@ s32 updateEndScroller(u8 *scroller, s32 frameLimit) {
     if (scroller[0] == 0) {
         reportAssertionFailure((s32)D_800DE9B4, (s32)D_800DE9CC, 0x1C4);
     }
-    func_8007FFB8(scroller);
+    setEndScrollerFlagFromPlacementText(scroller);
     if (scroller[1] != 0) {
         return 1;
     }
