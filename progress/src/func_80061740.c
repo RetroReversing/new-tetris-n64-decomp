@@ -25,7 +25,7 @@ M2C_UNK func_80060D58(M2C_UNK);                     /* extern */
 M2C_UNK func_80061134(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_800746C0(M2C_UNK *, void *, M2C_UNK);  /* extern */
 s32 func_80074888(M2C_UNK *, M2C_UNK);              /* extern */
-M2C_UNK func_8007CF40(M2C_UNK);                     /* extern */
+M2C_UNK initializeBackdropScene(M2C_UNK);                     /* extern */
 s32 updateWonderScene(s32);                             /* extern */
 void *func_8007E03C(s32);                           /* extern */
 extern M2C_UNK D_273A00;
@@ -55,7 +55,7 @@ void func_80061740(void) {
         func_800746C0(&D_273A00, D_8011FAD0, 0x4B);
         D_8011FAD4 = func_8007E03C(func_80074888(&D_273A00, 0x4C));
         func_800746C0(&D_273A00, D_8011FAD4, 0x4C);
-        func_8007CF40(0);
+        initializeBackdropScene(0);
         func_800875EC(0x6000U, &D_80120A70);
         func_80061134(0x190, 0x12C);
         D_800D02A0 += 1;

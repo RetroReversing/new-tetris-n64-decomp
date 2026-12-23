@@ -21,7 +21,7 @@ extern void func_80087618(u16);
 extern void func_800AC1A8(void *, u32, u32);
 extern void func_800AC22C(void *, u32, u32);
 extern u64 osGetTime(void);
-extern s32 D_80000300;
+extern s32 gVideoModeSelection;
 extern s32 D_8000030C;
 extern s8 D_800CF838;
 extern s8 D_800D4914;
@@ -79,7 +79,7 @@ void initializeOrRestoreSaveRecord(u8 mode) {
                     save->unk18E4 = 0x5B68;
                     save->unk18E8 = 0x7000;
                     save->unk18EC = 0;
-                    save->unk18F4 = (u64)(osGetTime() + D_80000300 + D_8000030C + save->checksum) * 64LL / 3LL;
+                    save->unk18F4 = (u64)(osGetTime() + gVideoModeSelection + D_8000030C + save->checksum) * 64LL / 3LL;
                     initializePlayerNameEntries(D_8011FCF0);
                     save->checksum = func_8007BCC4(save, 0x18FC);
                     func_800AC22C(save, 0x08000000, 0x1900);

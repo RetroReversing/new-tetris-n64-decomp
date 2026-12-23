@@ -665,17 +665,17 @@ typedef struct {
     s32 f[20];
 } S_Copy80;
 
-s32 func_80060E30();
+s32 applyPendingVideoMode();
 s32 func_8006110C();
 s32 func_80061124();
 s32 func_800614A8();
-s32 func_8007CF40();
+s32 initializeBackdropScene();
 s32 func_8007DFC0();
 s32 func_800A9E44();
 s32 audioDebugPrint();
 s32 osRecvMesg();
 s32 osViSetMode();
-void func_80060D10(S_Copy80 arg);
+void setVideoModeParameters(S_Copy80 arg);
 extern s32 D_800CFD50;
 extern s32 D_800CFD54;
 extern s32 D_800CFD60;
@@ -709,10 +709,10 @@ void func_80049AD0(void) {
     audioDebugPrint(D_800DC070);
     func_8007DFC0(D_8012F7D0, D_80120EB4 - (s32) &D_8012F7D0);
     func_800A9E44(D_A8190, D_ADAE0);
-    func_8007CF40(1);
+    initializeBackdropScene(1);
     audioDebugPrint(D_800DC078);
     func_80061124();
-    func_80060D10(*(S_Copy80 *)D_800DA6F0);
+    setVideoModeParameters(*(S_Copy80 *)D_800DA6F0);
     D_800CFD50 = 0x190;
     D_800CFD54 = 0x12C;
     D_800CFD60 = 0;
@@ -721,7 +721,7 @@ void func_80049AD0(void) {
     D_800CFD6C = 0x12C;
     audioDebugPrint(D_800DC080);
     func_8006110C(0x190, 0x12C);
-    func_80060E30();
+    applyPendingVideoMode();
 loop_1:
     osRecvMesg(((char (*)) &D_8010BB08), &sp5C, 1);
     audioDebugPrint(D_800DC088);

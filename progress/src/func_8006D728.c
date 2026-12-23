@@ -1,5 +1,5 @@
 s32 getBoardCell(s32, s32);
-void func_80070818(char *, int);
+void setAudioMorphDebugState(char *, int);
 extern char *D_8011FCB0;
 void func_8006D728(void *arg0)
 {
@@ -47,6 +47,6 @@ void func_8006D728(void *arg0)
     {
       var_s3 = (var_s3 | 0x20) & 0xFF;
     }
-    func_80070818((*((s32 *) (((char *) arg0) + 0xC))) + 0x28, *(s32 *)((char *)((char *)D_8011FCB0 + (var_s3 * 4)) + 0xDC00));
+    setAudioMorphDebugState((*((s32 *) (((char *) arg0) + 0xC))) + 0x28, *(s32 *)((char *)((char *)D_8011FCB0 + (var_s3 * 4)) + 0xDC00));
   }
 }

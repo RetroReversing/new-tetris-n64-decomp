@@ -13,7 +13,7 @@ void func_800A56E4(JM *, JM *);
 void func_800A57A4(JM *, JM *);
 void func_800A57FC(JNode *, JM *);
 void func_800AE880(JM *, JM *);
-void func_800AF0C4(JM *, JM *, JM *);
+void multiplyAffineTransforms(JM *, JM *, JM *);
 void guMtxF2L(JM *, JL *);
 void guPerspectiveF(JM *, u16 *, f32, f32, f32, f32, f32);
 
@@ -54,14 +54,14 @@ void updateSkeletonTransforms(JInst *arg0, JM *arg1) {
                 } else {
                     func_800A5660(node, &sp160);
                     func_800A57A4(&arg0->m4C, &sp1A0);
-                    func_800AF0C4(&spE0, &sp160, &sp1A0);
+                    multiplyAffineTransforms(&spE0, &sp160, &sp1A0);
                 }
             } else {
                 if (arg0->flags & 0x10) {
                     func_800A5660(node, &spE0);
                 } else {
                     func_800A5660(node, &sp160);
-                    func_800AF0C4(&spE0, &sp1E0, &sp160);
+                    multiplyAffineTransforms(&spE0, &sp1E0, &sp160);
                 }
             }
             func_800A56E4(&spE0, &node->data->prev);
@@ -104,7 +104,7 @@ void updateSkeletonTransforms(JInst *arg0, JM *arg1) {
                 func_800A5660(node, &sp120);
             } else {
                 func_800A5660(node, &sp160);
-                func_800AF0C4(&sp120, &sp1E0, &sp160);
+                multiplyAffineTransforms(&sp120, &sp1E0, &sp160);
             }
             func_800A56E4(&sp120, &node->data->cur);
             node->data->prev = node->data->cur;

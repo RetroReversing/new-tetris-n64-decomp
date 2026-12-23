@@ -10,13 +10,17 @@ extern s16 D_800D04A4;
 extern s16 D_8011FB60;
 extern s16 D_8011FB64;
 
-void func_8006332C(void) {
-    s32 sp2C;
-    s32 sp28;
-    register s16 var_s0;
+/**
+ * Updates the two camera sway timers, computes target offsets from the current angle, and eases the
+ * live offsets toward those targets using the game update delta.
+ */
+void updateCameraSway(void) {
+    s32 timerIndex;
+    s32 approachStep;
+    register s16 trigValue;
 
-    sp2C = 0;
-    if (sp2C < getGameUpdateDelta()) {
+    timerIndex = 0;
+    if (timerIndex < getGameUpdateDelta()) {
         do {
             if (*(s16 *)&D_800D04A0 != 0) {
                 *(s16 *)&D_800D04A0 -= 1;
@@ -24,13 +28,13 @@ void func_8006332C(void) {
             if (*(s16 *)&D_800D04A4 != 0) {
                 *(s16 *)&D_800D04A4 -= 1;
             }
-            sp2C += 1;
-        } while (sp2C < getGameUpdateDelta());
+            timerIndex += 1;
+        } while (timerIndex < getGameUpdateDelta());
     }
-    var_s0 = sins(D_800CFED8 << 0xB); *(s16 *)&D_8011FB60 = ((s32)(*(s16 *)&D_800D04A0 * var_s0) >> 0xD) + 0x400;
-    var_s0 = coss(D_800CFED8 << 0xB); *(s16 *)&D_8011FB64 = ((s32)(*(s16 *)&D_800D04A4 * var_s0) >> 0xD) + 0x400;
-    sp28 = 0;
-    if (sp28 < getGameUpdateDelta()) {
+    trigValue = sins(D_800CFED8 << 0xB); *(s16 *)&D_8011FB60 = ((s32)(*(s16 *)&D_800D04A0 * trigValue) >> 0xD) + 0x400;
+    trigValue = coss(D_800CFED8 << 0xB); *(s16 *)&D_8011FB64 = ((s32)(*(s16 *)&D_800D04A4 * trigValue) >> 0xD) + 0x400;
+    approachStep = 0;
+    if (approachStep < getGameUpdateDelta()) {
         do {
             if (*(s16 *)&D_800D0498 > *(s16 *)&D_8011FB60) {
                 *(s16 *)&D_800D0498 -= 0x40;
@@ -56,7 +60,7 @@ void func_8006332C(void) {
                     *(s16 *)&D_800D049C = *(s16 *)&D_8011FB64;
                 }
             }
-            sp28 += 1;
-        } while (sp28 < getGameUpdateDelta());
+            approachStep += 1;
+        } while (approachStep < getGameUpdateDelta());
     }
 }

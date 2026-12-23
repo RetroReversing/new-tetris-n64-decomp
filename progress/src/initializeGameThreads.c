@@ -9,7 +9,7 @@ extern u8 D_8010B6D0[];
 extern u8 audioManagerThreadStack[];
 extern u8 D_801031C0[];
 extern u8 D_8038AD00[];
-extern s32 D_80000300;
+extern s32 gVideoModeSelection;
 extern ViMode D_800DA6F0;
 extern ViMode D_800DA790;
 extern ViMode D_800DA7E0;
@@ -20,7 +20,7 @@ void osSetThreadPri(void *t, s32 pri);
 void osCreatePiManager(s32 pri, void *cmdQ, void *cmdBuf, s32 cmdMsgCnt);
 void osCreateViManager(s32 pri);
 void func_800611E0(void);
-void func_80060D10(ViMode mode);
+void setVideoModeParameters(ViMode mode);
 void func_80061134(s32 arg0, s32 arg1);
 void func_8005EC10(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_80084630(s32 arg0, void *arg1, s32 arg2, s32 arg3);
@@ -71,24 +71,24 @@ void initializeGameThreads(void *arg0) {
     osStartThread(D_80103520);
     osCreatePiManager(0x96, D_8010BAD0, D_8010B6D0, 0x100);
     func_800611E0();
-    if (D_80000300 == 1) {
-        func_80060D10(D_800DA6F0);
+    if (gVideoModeSelection == 1) {
+        setVideoModeParameters(D_800DA6F0);
     }
-    if (D_80000300 == 2) {
-        func_80060D10(D_800DA790);
+    if (gVideoModeSelection == 2) {
+        setVideoModeParameters(D_800DA790);
     }
-    if (D_80000300 == 0) {
-        func_80060D10(D_800DA7E0);
+    if (gVideoModeSelection == 0) {
+        setVideoModeParameters(D_800DA7E0);
     }
     osCreateViManager(0xFE);
     func_80061134(0x190, 0x12C);
-    if (D_80000300 == 1) {
+    if (gVideoModeSelection == 1) {
         func_8005EC10(audioManagerThreadStack, &D_8010BE28 + 1, 0xD, 2, 1);
     }
-    if (D_80000300 == 2) {
+    if (gVideoModeSelection == 2) {
         func_8005EC10(audioManagerThreadStack, &D_8010BE28 + 1, 0xD, 0x1E, 1);
     }
-    if (D_80000300 == 0) {
+    if (gVideoModeSelection == 0) {
         func_8005EC10(audioManagerThreadStack, &D_8010BE28 + 1, 0xD, 0x10, 1);
     }
     func_80084630(0, D_8038AD00, 0, 0);

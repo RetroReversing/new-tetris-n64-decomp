@@ -25,7 +25,7 @@ s32 func_8008A5C8(void *, void *, s32);
 s32 func_80090A44(void);
 s32 selectNextMenuEntry(MenuState *, s32, s32 *);
 s32 updateMenuEntrySelection(MenuState *, s32, s32 *);
-s32 func_80091A8C(MenuState *);
+s32 resetMenuTextOnSelection(MenuState *);
 s32 func_80091D60(void *, MenuState *, s32, f32);
 s32 func_8009DDF4(MenuState *);
 s32 getGameUpdateDelta(void);
@@ -155,7 +155,7 @@ void func_80099674(MenuState *arg0) {
                         items[0].a = 0xFF;
                         items[D_800D3D00[0]].a = 0xA0;
                         items[D_800D3D10[0]].a = 0xA0;
-                        func_80091A8C(arg0);
+                        resetMenuTextOnSelection(arg0);
                         D_800D3E2C = 0.0f;
                         D_800D3E34 = 0;
                         finishDisplayListBatch(&D_800E20C0);

@@ -53,7 +53,7 @@ void osViSetMode(void *);
 void osViSetSpecialFeatures(u32);
 void osViSwapBuffer(void *);
 
-extern s32 D_80000300;
+extern s32 gVideoModeSelection;
 extern u8 D_800D3340[];
 extern u8 D_800D3490[];
 extern u8 D_800D3604[];
@@ -197,13 +197,13 @@ void func_80083910(OSThread *t) {
     osSpTaskYield();
     osStopThread((OSThread *) (audioManagerThreadStack + 0xB0));
     osCreateViManager(0xFE);
-    if (D_80000300 == 0) {
+    if (gVideoModeSelection == 0) {
         osViSetMode(D_800D9570 + 0x460);
     }
-    if (D_80000300 == 1) {
+    if (gVideoModeSelection == 1) {
         osViSetMode(D_800D9570);
     }
-    if (D_80000300 == 2) {
+    if (gVideoModeSelection == 2) {
         osViSetMode(D_800D9570 + 0x8C0);
     }
     osViSetSpecialFeatures(0x42);

@@ -12,7 +12,7 @@ void func_80060BD4(void *, s32, s32);
 void func_80061B18(s32);
 void func_8006CF08(s32, s32);
 void updateNameEntry(char *, s32);
-void func_8007CF40(s32);
+void initializeBackdropScene(s32);
 void loadSfxBank(s32 *);
 void updateLoadingScene(void);
 extern s8 D_800CF830;
@@ -134,7 +134,7 @@ void updateGameFlowAndControllers(void)
       func_8004A34C();
       func_80090A44();
       D_800CFEE8 = 0xD;
-      func_8007CF40(1);
+      initializeBackdropScene(1);
       D_800D3CF0 = 0;
       return;
     }

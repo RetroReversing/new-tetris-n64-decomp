@@ -46,7 +46,7 @@ void func_8007E328();
 void func_8008A5C8();
 s32 selectNextMenuEntry();
 s32 updateMenuEntrySelection();
-void func_80091A8C();
+void resetMenuTextOnSelection();
 void resetNameEntryInputState();
 s32 func_800A35EC();
 s32 bzero();
@@ -920,7 +920,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         }
                         return;
                     }
-                    func_80091A8C(state);
+                    resetMenuTextOnSelection(state);
                     func_8008A5C8(&D_801235B0, &D_800D3988, 5);
                     if (name->state == 0xF9) {
                         return;
@@ -1010,7 +1010,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                 func_8008A5C8(&D_801235B0, &D_800D3988, 3);
                                 return;
                             }
-                            func_80091A8C(state);
+                            resetMenuTextOnSelection(state);
                             func_8008A5C8(&D_801235B0, &D_800D3988, 5);
                             if (&D_800D5D48 == items) {
                                 D_800D5B30 = name->node;
