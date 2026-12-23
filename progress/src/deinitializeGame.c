@@ -20,7 +20,7 @@ void selectPlayerGameState(s32);
 void deinitializeGameSystems(s32);
 void freeHeapBlock(s32);
 void freeFinishBannerTextures(void);
-void func_8006B384(void);
+void freeWonderImageBuffer(void);
 void freeGridMotionBuffers(void);
 void releaseAndClearHeapBlock(void *);
 void destroyLandfill(void *);
@@ -66,7 +66,7 @@ void deinitializeGame(void) {
         *(s32 *)(gameState + cleanupIndex * 4 + 0xE12C) = 0;
     }
     freeFinishBannerTextures();
-    func_8006B384();
+    freeWonderImageBuffer();
     freeGridMotionBuffers();
     releaseAndClearHeapBlock(gameState + 8);
     destroyLandfill(gameState + 0xE0E8);

@@ -33,7 +33,7 @@ s32 hasValidPiecePlacementNearRow(u8, s8, u8);
 u8 hasSidewaysPieceOpening(s32, s8, s32);
 H4 getPieceSpawnOffset(u8);
 H4 getPieceTypeDimensions(u8);
-u8 func_80066BE8(u8);
+u8 getPieceTypeAttribute(u8);
 u16 getPieceVisualFlags(u8);
 void initializePieceDisplayState(u8 *, void *, H4, H4, u16, u8);
 void copyPieceDisplayData(void *, void *);
@@ -66,7 +66,7 @@ void initializePieceVisuals(u8 pieceType) {
     piece->unkF = pieceBounds.a >> 8;
     piece->unk10 = pieceBounds.b >> 8;
     piece->unk14 = 0xFF;
-    piece->unkA = func_80066BE8(pieceType);
+    piece->unkA = getPieceTypeAttribute(pieceType);
     piece->unkC = 0;
     piece->unkE = 0;
     piece->unk4 = 0x14;
