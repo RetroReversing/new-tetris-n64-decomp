@@ -1,7 +1,7 @@
 void initializeAiScrollerAssetBuffer(void);
 void func_8003E1E0(s8 *);
 void func_8003F760(s8 *, u8, s8, u8, u8);
-void func_80041DD0(void);
+void initializeSidewaysPiecePreview(void);
 void *allocateScrollerAssetBuffer(s32);
 void reportGameError(u8 *, u8 *);
 s32 chooseRandomPieceVariant(s32, s32);
@@ -82,7 +82,7 @@ void initializeAiPlayer(u8 playerMask, u8 gameMode, u8 aiRank) {
         if (gAiPlacementData[1] & 8) {
             func_8003E1E0(gAiPlacementData + 0x2E);
         }
-        func_80041DD0();
+        initializeSidewaysPiecePreview();
         initializeAiScrollerAssetBuffer();
         D_800E1F52 = 0;
         D_800E1F51 = 0;

@@ -152,5 +152,5 @@ typedef struct Matrix4x4 {
     /* 0x30 */ f32 m30; f32 m31; f32 m32; f32 m33;
 } Matrix4x4;
 
-extern s32 *gSidewaysPiecePreview;
+extern s32 *gSidewaysPiecePreviewAllocation;
 

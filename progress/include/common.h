@@ -145,7 +145,7 @@ typedef struct S_func_8006BA24_arg0 {
     /* 0x13 */ s8 unk_13;
 } S_func_8006BA24_arg0;
 
-extern s32 *gSidewaysPiecePreview;
+extern s32 *gSidewaysPiecePreviewAllocation;
 
 typedef struct AudioManagerConfig {
     u8 pad_00[0x10];

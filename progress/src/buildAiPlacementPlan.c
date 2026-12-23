@@ -20,7 +20,7 @@ s32 placePieceOnBoard(u8, u8, u8, u8);
 void initializePieceVisuals(u8);
 extern Ai *gAiPlacementData;
 extern Board *gBoardCells;
-extern s32 *gSidewaysPiecePreview;
+extern s32 *gSidewaysPiecePreviewAllocation;
 extern u8 D_800E1F53;
 extern u8 D_800E1F54;
 extern s8 D_800E1F55;
@@ -77,12 +77,12 @@ void buildAiPlacementPlan(void) {
         candidateScore = 0;
         if (useAlternatePiece != 0) {
             func_800427B8(candidateIndex, &alternatePlacement);
-            candidateScore = ((Move *) *gSidewaysPiecePreview)[candidateIndex].score;
+            candidateScore = ((Move *) *gSidewaysPiecePreviewAllocation)[candidateIndex].score;
         }
         if ((candidateScore != 0x7FFF) && (currentPiece != nextPiece)) {
             initializePieceVisuals(nextPiece);
             if (prepareAiPlacementCandidates(1, D_800E1F53) != 0) {
-                if (candidateScore < ((Move *) *gSidewaysPiecePreview)[candidateIndex].score) {
+                if (candidateScore < ((Move *) *gSidewaysPiecePreviewAllocation)[candidateIndex].score) {
                     func_800427B8(candidateIndex, &alternatePlacement);
                     swapPiece = 1;
                     useAlternatePiece = 1;
@@ -97,11 +97,11 @@ void buildAiPlacementPlan(void) {
     if ((forceFallback != 0) || (useAlternatePiece == 0)) {
         buildAiDisplayPlacements(forceFallback, 0, D_800E1F55);
         func_800427B8(fallbackMode, &fallbackPlacement);
-        candidateScore = ((Move *) *gSidewaysPiecePreview)[fallbackMode].score;
+        candidateScore = ((Move *) *gSidewaysPiecePreviewAllocation)[fallbackMode].score;
         if (currentPiece != nextPiece) {
             initializePieceVisuals(nextPiece);
             buildAiDisplayPlacements(forceFallback, 1, D_800E1F55);
-            if (candidateScore < ((Move *) *gSidewaysPiecePreview)[fallbackMode].score) {
+            if (candidateScore < ((Move *) *gSidewaysPiecePreviewAllocation)[fallbackMode].score) {
                 func_800427B8(fallbackMode, &fallbackPlacement);
                 swapPiece = 1;
             } else {

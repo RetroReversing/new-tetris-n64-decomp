@@ -16,12 +16,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800A3460(void *); /* matched callee */
+void clearAnimationListState(void *); /* matched callee */
 M2C_UNK resetControllerInputStates(s32);                         /* extern */
 
-void resetPauseMenuControllerState(u8 *arg0) {
-    resetControllerInputStates(arg0 + 0x28);
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    *M2C_FIELD(arg0, s32 **, 0x1C) = 0;
-    func_800A3460(arg0 + 4);
+/**
+ * Resets the controller input state and clears pause-menu selection fields, then clears its animation
+ * list.
+ */
+void resetPauseMenuControllerState(u8 *pauseMenuState) {
+    resetControllerInputStates(pauseMenuState + 0x28);
+    M2C_FIELD(pauseMenuState, s32 *, 0x24) = 0;
+    *M2C_FIELD(pauseMenuState, s32 **, 0x1C) = 0;
+    clearAnimationListState(pauseMenuState + 4);
 }

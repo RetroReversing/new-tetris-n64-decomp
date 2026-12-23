@@ -19,7 +19,7 @@ void func_8004129C(void);
 void selectPlayerGameState(s32);
 void deinitializeGameSystems(s32);
 void releaseHeapBlock(s32);
-void func_800534A4(void);
+void freeFinishBannerTextures(void);
 void func_8006B384(void);
 void func_800763B4(void);
 void func_800773D0(void *);
@@ -65,7 +65,7 @@ void deinitializeGame(void) {
         releaseHeapBlock(*(s32 *)((gameState + 0xE12C) + (cleanupIndex * 4)));
         *(s32 *)(gameState + cleanupIndex * 4 + 0xE12C) = 0;
     }
-    func_800534A4();
+    freeFinishBannerTextures();
     func_8006B384();
     func_800763B4();
     func_800773D0(gameState + 8);

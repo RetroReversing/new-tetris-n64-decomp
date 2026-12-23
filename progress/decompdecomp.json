@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798003268.312435,
- "revision": 14305,
+ "saved_at": 1798003313.444627,
+ "revision": 14308,
  "title": "NEW TETRIS",
  "platform": "n64",
  "game": {
@@ -1115,7 +1115,7 @@
   },
   "431840:2148152416": {
    "vram": 2148152416,
-   "function": "func_800A3460",
+   "function": "clearAnimationListState",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -1139,8 +1139,7 @@
     "-non_shared",
     "-Xcpluscomm",
     "-Wab,-r4300_mul"
-   ],
-   "timeout": 20
+   ]
   },
   "485276:2148205852": {
    "vram": 2148205852,
@@ -4614,8 +4613,7 @@
   "local_source_12884903459": "common_local_source_12884903459.h",
   "local_source_12884903461": "common_local_source_12884903461.h",
   "local_source_12884903467": "common_local_source_12884903467.h",
-  "local_source_12884903468": "common_local_source_12884903468.h",
-  "main": "common_main.h"
+  "local_source_12884903468": "common_local_source_12884903468.h"
  },
  "functions": {
   "initializeControllerQueues": {
@@ -4979,11 +4977,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80041DD0": {
+  "initializeSidewaysPiecePreview": {
    "vram": 2147753424,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80041DD0.c"
+   "readable": true
   },
   "freeSidewaysPiecePreview": {
    "vram": 2147753508,
@@ -5038,8 +5035,7 @@
   "func_800427B8": {
    "vram": 2147755960,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800427B8.c"
+   "readable": false
   },
   "initializeAiPlayer": {
    "vram": 2147756032,
@@ -5789,11 +5785,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_800534A4": {
+  "freeFinishBannerTextures": {
    "vram": 2147824804,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800534A4.c"
+   "readable": true
   },
   "func_80053500": {
    "vram": 2147824896,
@@ -5814,7 +5809,7 @@
   "resetPauseMenuControllerState": {
    "vram": 2147825080,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "validatePlayerVarsPointer": {
    "vram": 2147825164,
@@ -10002,11 +9997,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
   },
-  "func_800A3460": {
+  "clearAnimationListState": {
    "vram": 2148152416,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800A3460.c"
+   "readable": false
   },
   "initializeScrollerAssetTables": {
    "vram": 2148152488,
@@ -11991,7 +11985,7 @@
   "func_8004129C": "local_source_12884901948",
   "placePieceAndClear": "local_source_12884901951",
   "copyPieceCell": "local_source_12884901958",
-  "func_80041DD0": "local_source_12884901959",
+  "initializeSidewaysPiecePreview": "local_source_12884901959",
   "func_800427B8": "local_source_12884901970",
   "func_80042B3C": "local_source_12884901972",
   "markAiPlacementForTrail": "local_source_12884901975",
@@ -12031,7 +12025,7 @@
   "drawPieceSpriteIfVisible": "local_source_12884902109",
   "startFinishBannerAnimation": "local_source_12884902111",
   "func_80053400": "local_source_12884902113",
-  "func_800534A4": "local_source_12884902115",
+  "freeFinishBannerTextures": "local_source_12884902115",
   "resetPauseMenuControllerState": "local_source_12884902119",
   "func_80053684": "local_source_12884902122",
   "handleMultiplayerTurnResult": "local_source_12884902125",
@@ -12874,7 +12868,7 @@
    "status": "open"
   },
   {
-   "name": "func_80041DD0",
+   "name": "initializeSidewaysPiecePreview",
    "vram": 2147753424,
    "size": 84,
    "status": "open"
@@ -13810,7 +13804,7 @@
    "status": "open"
   },
   {
-   "name": "func_800534A4",
+   "name": "freeFinishBannerTextures",
    "vram": 2147824804,
    "size": 84,
    "status": "open"
@@ -18688,7 +18682,7 @@
    "status": "open"
   },
   {
-   "name": "func_800A3460",
+   "name": "clearAnimationListState",
    "vram": 2148152416,
    "size": 72,
    "status": "open"
@@ -22344,6 +22338,12 @@
    "kind": "func"
   },
   {
+   "name": "initializeSidewaysPiecePreview",
+   "address": 2147753424,
+   "size": 84,
+   "kind": "func"
+  },
+  {
    "name": "freeSidewaysPiecePreview",
    "address": 2147753508,
    "size": 100,
@@ -23067,6 +23067,12 @@
    "name": "loadFinishBannerTextures",
    "address": 2147824716,
    "size": 88,
+   "kind": "func"
+  },
+  {
+   "name": "freeFinishBannerTextures",
+   "address": 2147824804,
+   "size": 84,
    "kind": "func"
   },
   {
@@ -26508,6 +26514,12 @@
    "kind": "func"
   },
   {
+   "name": "clearAnimationListState",
+   "address": 2148152416,
+   "size": 72,
+   "kind": "func"
+  },
+  {
    "name": "initializeScrollerAssetTables",
    "address": 2148152488,
    "size": 132,
@@ -29250,7 +29262,7 @@
    "kind": "bss"
   },
   {
-   "name": "gSidewaysPiecePreview",
+   "name": "gSidewaysPiecePreviewAllocation",
    "address": 2148409152,
    "size": 16,
    "kind": "bss"
@@ -30144,17 +30156,17 @@
   },
   {
    "address": 2148335488,
-   "type": "u16 *",
+   "type": "s32",
    "source": "match"
   },
   {
    "address": 2148335492,
-   "type": "u16 *",
+   "type": "s32",
    "source": "match"
   },
   {
    "address": 2148335496,
-   "type": "u16 *",
+   "type": "s32",
    "source": "match"
   },
   {
