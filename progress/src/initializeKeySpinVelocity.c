@@ -1,4 +1,4 @@
-extern s32 func_80067D1C(s32);
+extern s32 getPieceBoundingHeight(s32);
 extern s32 findTopmostPieceRow(s32);
 extern void initializePieceSpinVelocity(void *, s32, s32, s32, s32);
 extern void reportGameError(u8 *, void *);
@@ -17,7 +17,7 @@ void initializeKeySpinVelocity(u8 *keySpin) {
     register s32 leftPulsePlayer;
     register s32 rightPulsePlayer;
 
-    playerCount = func_80067D1C(*(s32 *)&keySpin[4]);
+    playerCount = getPieceBoundingHeight(*(s32 *)&keySpin[4]);
     playerIndex = findTopmostPieceRow(*(s32 *)&keySpin[4]);
     leftPulseEnabled = 0;
     rightPulseEnabled = 0;

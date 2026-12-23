@@ -30242,7 +30242,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_80067D1C": {
+  "getPieceBoundingHeight": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -30252,10 +30252,10 @@
     "platform": "n64",
     "rom_sha1": "83fff25e82181a6993f28c91b9eeb8430396838b"
    },
-   "symbols_sha256": "5f17e266dd65383bdd9571e95184ce62d631e47cb180780b102d701696718101",
-   "recorded_at": 1797269323.888223,
-   "attempt_id": 12884950179,
-   "source_sha256": "f4c6556a9e7244a9f5d3e8fec06fd0fd36aa4114332e636c659a036be3b81ab9",
+   "symbols_sha256": "2d00bbb836f729e2a51a6e295c90baf2a06f5b5a0d91267a36141327accaa0ed",
+   "recorded_at": 1798004545.2770061,
+   "attempt_id": 12884958267,
+   "source_sha256": "607e6ebd3b537021bb1e2ce99af2c4e5c683f75c1996dcf8bc505867e8512734",
    "header_sha256": "3213dd259bd854e8eb284193b287a40631e9c629859488795d49588082380d8b",
    "context_version": 376,
    "compiler": {
@@ -30273,7 +30273,7 @@
    },
    "compiler_identity": {
     "toolchain": "ido-5.3",
-    "registry_sha256": "37a81152e50ee780a690732116de67687192d4b6b15e0dc9a5b58ab372286d9c",
+    "registry_sha256": "2b59e1c633fcfbfeed32867335b3aa65d29ecb9c831d083121b02a84b92db78d",
     "install_sha256": "5ea70e77f87b16375b5cc08c3b0626a0d784a6402fe28fe15af1e7ae2dbb8723",
     "executables": {}
    },
@@ -30293,7 +30293,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -30302,22 +30302,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Volumes/Data/Toolchains/decompnet/ido-5.3/cc",
-     "-c",
-     "-O1",
-     "-mips1",
-     "-G",
-     "0",
-     "-non_shared",
-     "-Xcpluscomm",
-     "-Wab,-r4300_mul",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "local_source_12884902305",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "3213dd259bd854e8eb284193b287a40631e9c629859488795d49588082380d8b"
@@ -33902,7 +33886,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_8006A6BC": {
+  "testBoardRegionForPieceTypes": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -101884,7 +101868,7 @@
   "f9a31234ccb85171dd708c1cadfdce9f93443859b11c9522af680987d3bb59df": "#define F(expr, type, off) (*(type *)((s8 *)(expr) + (off)))\nextern void func_80064F54(s32, s32);\nextern void func_800655C4(void *, s32);\nextern void func_80066920(u8 *, s32);\nextern s32 func_80067020(void *);\nextern void func_8006705C(void *);\nextern s32 func_80067078(void *);\nextern void func_80067604(void);\nextern void func_80067708(void *);\n/**\n * Advances a player\u2019s movement and eases its position and orientation toward target values for each\n * requested frame, then updates movement effects and returns the player's status byte.\n */\nu8 updatePlayerMovement(u8 *player, volatile int frameCount)\n{\n  register void *positionState;\n  register s16 targetX;\n  register s16 targetY;\n  register s16 targetAngle;\n  register s16 targetHeight;\n  positionState = player + 0x20;\n  func_800655C4(player + 0x518, frameCount);\n  func_80064F54((s32)(player + 0x20), frameCount);\n  if (frameCount != 0)\n  {\n    loop_1:\n    if ((*((u8 *) (((s8 *) player) + 0))) == 1)\n    {\n      goto dummy_label_408170;\n      dummy_label_408170: ;\n      *((u8 *) (((s8 *) player) + 1)) = 0U;\n      *((u8 *) (((s8 *) player) + 3)) = (u8) ((*((s16 *) (((s8 *) positionState) + 0x10))) >= (((*((s8 *) (((s8 *) player) + 0x12))) << 8) - (*((s16 *) (((s8 *) player) + 6)))));\n      func_80067708(player);\n      targetX = ((*((s8 *) (((s8 *) player) + 0xF))) << 8) + 0x80;\n      targetY = ((*((s8 *) (((s8 *) player) + 0x10))) << 8) + 0x80;\n      if ((*((s16 *) (((s8 *) positionState) + 0xA))) < targetX)\n      {\n        if ((*((s16 *) (((s8 *) positionState) + 0xA))) < (targetX - 0x40))\n        {\n          *((s16 *) (((s8 *) positionState) + 0xA)) = (s16) ((*((s16 *) (((s8 *) positionState) + 0xA))) + 0x40);\n        }\n        else\n        {\n          *((s16 *) (((s8 *) positionState) + 0xA)) = targetX;\n        }\n      }\n      if ((*((s16 *) (((s8 *) positionState) + 0xC))) < targetY)\n      {\n        if ((*((s16 *) (((s8 *) positionState) + 0xC))) < (targetY - 0x40))\n        {\n          *((s16 *) (((s8 *) positionState) + 0xC)) = (s16) ((*((s16 *) (((s8 *) positionState) + 0xC))) + 0x40);\n        }\n        else\n        {\n          *((s16 *) (((s8 *) positionState) + 0xC)) = targetY;\n        }\n      }\n      if (targetX < (*((s16 *) (((s8 *) positionState) + 0xA))))\n      {\n        if ((targetX + 0x40) < (*((s16 *) (((s8 *) positionState) + 0xA))))\n        {\n          *((s16 *) (((s8 *) positionState) + 0xA)) = (s16) ((*((s16 *) (((s8 *) positionState) + 0xA))) - 0x40);\n        }\n        else\n        {\n          *((s16 *) (((s8 *) positionState) + 0xA)) = targetX;\n        }\n      }\n      if (targetY < (*((s16 *) (((s8 *) positionState) + 0xC))))\n      {\n        if ((targetY + 0x40) < (*((s16 *) (((s8 *) positionState) + 0xC))))\n        {\n          *((s16 *) (((s8 *) positionState) + 0xC)) = (s16) ((*((s16 *) (((s8 *) positionState) + 0xC))) - 0x40);\n        }\n        else\n        {\n          *((s16 *) (((s8 *) positionState) + 0xC)) = targetY;\n        }\n      }\n      targetAngle = (*((s8 *) (((s8 *) player) + 0x11))) << 8;\n      targetHeight = (*((s8 *) (((s8 *) player) + 0x12))) << 8;\n      if (targetAngle < (*((s16 *) (((s8 *) positionState) + 0xE))))\n      {\n        if ((targetAngle + 0x40) < (*((s16 *) (((s8 *) positionState) + 0xE))))\n        {\n          *((s16 *) (((s8 *) positionState) + 0xE)) = (s16) ((*((s16 *) (((s8 *) positionState) + 0xE))) - 0x40);\n        }\n        else\n        {\n          *((s16 *) (((s8 *) positionState) + 0xE)) = targetAngle;\n        }\n      }\n      if ((*((s16 *) (((s8 *) positionState) + 0xE))) < targetAngle)\n      {\n        if ((*((s16 *) (((s8 *) positionState) + 0xE))) < (targetAngle - 0x40))\n        {\n          *((s16 *) (((s8 *) positionState) + 0xE)) = (s16) ((*((s16 *) (((s8 *) positionState) + 0xE))) + 0x40);\n        }\n        else\n        {\n          *((s16 *) (((s8 *) positionState) + 0xE)) = targetAngle;\n        }\n      }\n      if (((s32) (*((u8 *) (((s8 *) player) + 0xE)))) > 0)\n      {\n        *((u16 *) (((s8 *) positionState) + 8)) = (u16) ((*((s16 *) (((s8 *) player) + 0xC))) + (*((u16 *) (((s8 *) positionState) + 8))));\n        *((u8 *) (((s8 *) player) + 0xE)) = (u8) ((*((u8 *) (((s8 *) player) + 0xE))) - 1);\n      }\n      if ((*((u8 *) (((s8 *) player) + 3))) == 0)\n      {\n        func_8006705C(player);\n      }\n      else if (func_80067078(player) != 0)\n      {\n        func_8006705C(player);\n      }\n      else\n      {\n        *((s16 *) (((s8 *) player) + 0x30)) = (s16) ((*((s8 *) (((s8 *) player) + 0x12))) << 8);\n      }\n      if (func_80067020(player) != 0)\n      {\n        if ((*((u8 *) (((s8 *) player) + 4))) == 0)\n        {\n          func_80067604();\n        }\n        else\n        {\n          *((u8 *) (((s8 *) player) + 4)) = (u8) ((*((u8 *) (((s8 *) player) + 4))) - 1);\n        }\n      }\n      frameCount -= 1;\n      if (frameCount != 0)\n      {\n        goto loop_1;\n      }\n    }\n  }\n  if ((*((u8 *) (((s8 *) player) + 0))) == 1)\n  {\n    func_80066920(player, 1);\n  }\n  return *((u8 *) (((s8 *) player) + 1));\n}\n",
   "0688f236034ce8155f207fde85d8593fa736816cdc7a9889855f079e98965197": "struct __rows_arg0_2\n{\n  char pad[0x16];\n  struct \n  {\n    s8 m0;\n    char p1[0x1];\n  } e[1];\n};\n/**\n * Returns the smallest row coordinate among the four cells in a piece. It starts at row 20, so pieces\n * entirely below that bound keep the initialized result.\n */\ns8 findTopmostPieceRow(s32 piece)\n{\n  register s8 topmostRow;\n  register s32 cellIndex;\n  cellIndex = 0;\n  topmostRow = 0x14;\n  if (0 < 4)\n  {\n    for (; cellIndex < 4; cellIndex++)\n    {\n      if (((struct __rows_arg0_2 *) piece)->e[cellIndex].m0 < topmostRow)\n      {\n        topmostRow = ((struct __rows_arg0_2 *) piece)->e[cellIndex].m0;\n      }\n    }\n\n  }\n  return topmostRow;\n}\n\n",
   "17f9f8141c447d5caa5475e643e41c418e10a935cc9af019c09f02a1cf9260ff": "s32 func_8006073C(void *, s8, s8);\n\nstruct __rows_arg0_2 { char pad[0x14]; struct { char p0[0x1]; s8 m1; } e[1]; };\nstruct __rows_arg0_3 { char pad[0x16]; struct { s8 m2; char p1[0x1]; } e[1]; };\n/**\n * Initializes the bounds from the piece's first block, then expands the rectangle to include its\n * remaining three blocks.\n */\nvoid expandPieceBounds(u8 *pieceOffsets, void *bounds) {\n    register u32 blockIndex;\n    register s32 columnOffset;\n    register s8 rowOffset;\n\n    func_8006073C(bounds, *(s8 *)(pieceOffsets + 0x15), *(s8 *)(pieceOffsets + 0x16));\n    for (blockIndex = 1; blockIndex < 4; blockIndex++) {\n        columnOffset = (((struct __rows_arg0_2 *)pieceOffsets)->e[blockIndex].m1);\n        rowOffset = ((struct __rows_arg0_3 *)pieceOffsets)->e[blockIndex].m2;\n        if (columnOffset < *(s16 *)bounds) {\n            *(s16 *)bounds = columnOffset;\n        }\n        if (*(s16 *)((u8 *)bounds + 4) < columnOffset) {\n            *(s16 *)((u8 *)bounds + 4) = columnOffset;\n        }\n        if (rowOffset < *(s16 *)((u8 *)bounds + 2)) {\n            *(s16 *)((u8 *)bounds + 2) = rowOffset;\n        }\n        if (*(s16 *)((u8 *)bounds + 6) < rowOffset) {\n            *(s16 *)((u8 *)bounds + 6) = rowOffset;\n        }\n    }\n}\n",
-  "f4c6556a9e7244a9f5d3e8fec06fd0fd36aa4114332e636c659a036be3b81ab9": "typedef struct {\n    s16 f0;\n    s16 f2;\n    s16 f4;\n    s16 f6;\n} S67;\n\ns32 func_80067C1C(s32, S67 *);\n\ns32 func_80067D1C(s32 arg0)\n{\n    S67 sp18;\n    func_80067C1C(arg0, &sp18);\n    return sp18.f6 - sp18.f2 + 1;\n}\n",
+  "607e6ebd3b537021bb1e2ce99af2c4e5c683f75c1996dcf8bc505867e8512734": "typedef struct {\n    s16 f0;\n    s16 f2;\n    s16 f4;\n    s16 f6;\n} S67;\n\ns32 expandPieceBounds(s32, S67 *);\n\n/**\n * Returns the vertical height of a piece's bounding box. It expands the piece bounds, then computes\n * the inclusive row span from minimum to maximum.\n */\ns32 getPieceBoundingHeight(s32 pieceOffsets)\n{\n    S67 sp18;\n    expandPieceBounds(pieceOffsets, &sp18);\n    return sp18.f6 - sp18.f2 + 1;\n}\n",
   "759ec2e81b327617c1724cfd9aae31e74cead2a1d93ad0f3d35b06685052f914": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK renderPieceAnimation(void *);                      /* extern */\nM2C_UNK func_80066730(void *);                      /* extern */\nM2C_UNK func_80070D00(M2C_UNK);                     /* extern */\n\n/**\n * When the player's scene is active, prepares the current piece's render state and renders its\n * animation.\n */\nvoid renderActivePlayerPiece(u8 *playerRenderState) {\n    if (M2C_FIELD(playerRenderState, u8 *, 0) == 1) {\n        func_80070D00(0x100);\n        M2C_FIELD(playerRenderState, s8 *, 0x548) = (s8) ((s32) (M2C_FIELD(playerRenderState, u8 *, 0x14) * 0x60) >> 8);\n        func_80066730(playerRenderState + 0x540);\n        M2C_FIELD(playerRenderState, u8 *, 0x20) = (u8) M2C_FIELD(playerRenderState, u8 *, 0x14);\n        renderPieceAnimation(playerRenderState + 0x20);\n    }\n}",
   "b04fa8e8d27fd8180d0e1f2c39201872cc3b03deb5e9a0519782c48d71f54cee": "typedef struct { s16 a, b; } H4;\ntypedef struct { char b[4]; } U4;\ntypedef struct { U4 a, b, c; } Block;\ntypedef struct { s16 m0, m2, m4, m6, m8, mA; } Rec54DA0;\ntypedef struct { u8 pad[0x18]; Block *unk18; } Mid;\n\ntypedef struct {\n    s8 unk0, unk1, unk2, unk3, unk4, pad5;\n    s16 unk6;\n    s16 unk8;\n    u8 unkA, padB;\n    s16 unkC;\n    s8 unkE, unkF, unk10, unk11, unk12;\n    u8 unk13, unk14;\n    u8 pad15[0x15];\n    s16 unk2A;\n    s16 pad2C;\n    s16 unk2E;\n    u8 pad30[0x508];\n    u8 unk538;\n    u8 pad539[0x17];\n    u16 unk550;\n    u8 pad552[4];\n    s16 unk556;\n    s16 unk558;\n} Obj;\n\nextern Obj *D_8011FB70;\nextern void *D_800D0110[];\nextern Rec54DA0 D_800D0014;\n\ns32 func_8003DDA8(u8, s8, u8);\nu8 func_8003DBC0(s32, s8, s32);\nH4 func_80066AA8(u8);\nH4 func_80066B3C(u8);\nu8 func_80066BE8(u8);\nu16 func_80066BB4(u8);\nvoid func_800653E4(u8 *, void *, H4, H4, u16, u8);\nvoid func_8006553C(void *, void *);\nvoid func_80065620(u8 *);\nvoid func_800656CC(void *, void *);\nvoid func_80054DA0(void *, void *, s32);\nvoid func_800667DC(u8 *, H4, H4, s32);\nvoid func_800668EC(void *, void *, u8);\n\n/**\n * Initializes the current piece's timing and sprite state, builds its preview and placement graphics,\n * then starts an effect when the piece is in a valid grid location.\n */\nvoid initializePieceVisuals(u8 pieceType) {\n    register Obj *piece;\n    H4 pieceBounds;\n    Block previewBlock;\n    H4 pieceOrigin;\n    H4 pieceDestination;\n    register u8 gridX;\n    register u8 gridY;\n    register u8 gridZ;\n\n    piece = D_8011FB70;\n    piece->unk13 = pieceType;\n    pieceBounds = func_80066AA8(pieceType);\n    piece->unk11 = pieceBounds.a >> 8;\n    piece->unk12 = pieceBounds.b >> 8;\n    pieceBounds = func_80066B3C(pieceType);\n    piece->unkF = pieceBounds.a >> 8;\n    piece->unk10 = pieceBounds.b >> 8;\n    piece->unk14 = 0xFF;\n    piece->unkA = func_80066BE8(pieceType);\n    piece->unkC = 0;\n    piece->unkE = 0;\n    piece->unk4 = 0x14;\n    piece->unk2 = 0;\n    piece->unk3 = 0;\n    piece->unk6 = piece->unk8;\n    piece->unk0 = 1;\n    piece->unk1 = 0;\n    func_800653E4((u8 *) piece + 0x20, D_800D0110[pieceType], func_80066AA8(pieceType), func_80066B3C(pieceType), func_80066BB4(pieceType), 0xFF);\n    func_8006553C((u8 *) piece + 0x518, (u8 *) piece + 0x20);\n    previewBlock = *(*(Mid **) ((u8 *) piece + 0x24))->unk18;\n    func_80054DA0(&previewBlock, &D_800D0014, 0xC0);\n    func_800656CC((u8 *) piece + 0x518, &previewBlock);\n    func_800668EC((u8 *) piece + 0x540, D_800D0110[piece->unk13], piece->unk538);\n    pieceOrigin.a = piece->unk2E;\n    pieceOrigin.b = piece->unk12 << 8;\n    pieceDestination.a = piece->unk2A;\n    pieceDestination.b = (piece->unk10 << 8) + 0x80;\n    func_800667DC((u8 *) piece + 0x540, pieceOrigin, pieceDestination, piece->unkA << 0xE);\n    gridX = piece->unk556 >> 8;\n    gridY = piece->unk558 >> 8;\n    gridZ = piece->unk550 >> 0xE;\n    if (func_8003DDA8(gridX, gridY, gridZ) || func_8003DBC0(gridX, gridY, gridZ)) {\n        func_80065620((u8 *) piece + 0xA40);\n    }\n}\n",
   "ca67d50a0726bb64714921112d270bd2592bc1e3790e4d7a9158496a5679b9a2": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_80068090(void *arg0) {\n    M2C_FIELD(arg0, s8 *, 0x538) = 1;\n}\n",
