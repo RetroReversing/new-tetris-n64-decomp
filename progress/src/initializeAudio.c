@@ -7,7 +7,7 @@ s32 *allocateScrollerAssetBuffer(s32 *);
 s32 freeHeapBlock(s32 *);
 s32 *getAssetHeapFreeBytes();
 s32 loadSfxBank(s32 *);
-s32 func_80085408(s32 *);
+s32 loadSampleBankAsset(s32 *);
 s32 initializeAudioManager(s32 *, s32, s32 *);
 s32 initializeAudioVoicePlayer(s32 *, s32 *, s32 *, s32, s32, s32);
 s32 *loadAudioSequence(s32 *, void *, s32, s32);
@@ -96,7 +96,7 @@ void initializeAudio(void)
   {
     do
     {
-      func_80085408(&gWonderBackdropState);
+      loadSampleBankAsset(&gWonderBackdropState);
     }
     while (D_80121FF0.unk4 == 0);
   }
