@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 u32 getPieceRecordValue();
 s32 releaseOverlayResourceReference();
-s32 func_800AA874();
+s32 releaseOverlayResourceHandle();
 s32 destroyResourceBundle();
 s32 releaseOverlayResource();
 extern s32 overlayResourceReferences[];
@@ -45,7 +45,7 @@ void dispatchOverlayResourceUpdate(s32 resourceIndex) {
             releaseOverlayResourceReference(resourceIndex, temp_a1);
             return;
         case 2:
-            func_800AA874(temp_a1);
+            releaseOverlayResourceHandle(temp_a1);
             return;
         case 5:
             destroyResourceBundle(temp_a1);

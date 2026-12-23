@@ -1,5 +1,5 @@
 void drawLevelSelectPanel(void);
-void func_80047014(void);
+void updateWonderViewerLevelPanel(void);
 void renderEndScrollerOverlay(void);
 void func_80057460(void *, s32, s32, s32, s32, s32, s32, s32, s32);
 void beginDisplayListBatch(void **);
@@ -18,7 +18,7 @@ void renderWonderViewerScene(void) {
 
     if (viewerState != NULL) {
         if (*viewerState == 0) {
-            func_80047014();
+            updateWonderViewerLevelPanel();
             return;
         }
         if (*viewerState == 1) {

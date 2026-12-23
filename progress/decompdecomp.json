@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798003358.526989,
- "revision": 14317,
+ "saved_at": 1798003372.434615,
+ "revision": 14321,
  "title": "NEW TETRIS",
  "platform": "n64",
  "game": {
@@ -1928,7 +1928,7 @@
   },
   "461556:2148182132": {
    "vram": 2148182132,
-   "function": "func_800AA874",
+   "function": "releaseOverlayResourceHandle",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -4110,51 +4110,6 @@
     "-Xcpluscomm",
     "-Wab,-r4300_mul"
    ]
-  },
-  "110984:2147831560": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O1",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "readPieceTypeDimensions",
-   "vram": 2147831560
-  },
-  "329800:2148050376": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O1",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "playPieceMoveSound",
-   "vram": 2148050376
-  },
-  "348036:2148068612": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O1",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "allocateVoiceEvent",
-   "vram": 2148068612
   }
  },
  "instructions": "",
@@ -4658,8 +4613,7 @@
   "local_source_12884903459": "common_local_source_12884903459.h",
   "local_source_12884903461": "common_local_source_12884903461.h",
   "local_source_12884903467": "common_local_source_12884903467.h",
-  "local_source_12884903468": "common_local_source_12884903468.h",
-  "main": "common_main.h"
+  "local_source_12884903468": "common_local_source_12884903468.h"
  },
  "functions": {
   "initializeControllerQueues": {
@@ -5288,11 +5242,10 @@
    "matched_by": "manual-520332a2fe8c46cf",
    "readable": true
   },
-  "func_80047014": {
+  "updateWonderViewerLevelPanel": {
    "vram": 2147774484,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false,
-   "build": "src/main/func_80047014.c"
+   "readable": false
   },
   "renderEndScrollerOverlay": {
    "vram": 2147774564,
@@ -10911,11 +10864,10 @@
    "matched_by": "manual-0161bb40104e4719",
    "readable": true
   },
-  "func_800AA3DC": {
+  "getOverlayResourceReferenceCount": {
    "vram": 2148180956,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_800AA3DC.c"
+   "readable": false
   },
   "releaseOverlayResourceReference": {
    "vram": 2148180980,
@@ -10979,11 +10931,10 @@
    "readable": false,
    "build": "src/main/func_800AA864.c"
   },
-  "func_800AA874": {
+  "releaseOverlayResourceHandle": {
    "vram": 2148182132,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false,
-   "build": "src/main/func_800AA874.c"
+   "readable": true
   },
   "func_800AA8C8": {
    "vram": 2148182216,
@@ -12376,7 +12327,7 @@
   "dispatchOverlayResourceUpdate": "local_source_12884903094",
   "releaseOverlayAllocations": "local_source_12884903095",
   "relocateOverlayReferences": "local_source_12884903102",
-  "func_800AA874": "local_source_12884903104",
+  "releaseOverlayResourceHandle": "local_source_12884903104",
   "func_800AA8DC": "local_source_12884903107",
   "relocateAudioHeader": "local_source_12884903111",
   "func_800AAB0C": "local_source_12884903112",
@@ -13224,7 +13175,7 @@
    "status": "open"
   },
   {
-   "name": "func_80047014",
+   "name": "updateWonderViewerLevelPanel",
    "vram": 2147774484,
    "size": 80,
    "status": "open"
@@ -19710,7 +19661,7 @@
    "status": "open"
   },
   {
-   "name": "func_800AA3DC",
+   "name": "getOverlayResourceReferenceCount",
    "vram": 2148180956,
    "size": 24,
    "status": "open"
@@ -19782,7 +19733,7 @@
    "status": "open"
   },
   {
-   "name": "func_800AA874",
+   "name": "releaseOverlayResourceHandle",
    "vram": 2148182132,
    "size": 84,
    "status": "open"
@@ -22643,6 +22594,12 @@
    "name": "drawLevelSelectPanel",
    "address": 2147773224,
    "size": 1260,
+   "kind": "func"
+  },
+  {
+   "name": "updateWonderViewerLevelPanel",
+   "address": 2147774484,
+   "size": 80,
    "kind": "func"
   },
   {
@@ -27080,6 +27037,12 @@
    "kind": "func"
   },
   {
+   "name": "getOverlayResourceReferenceCount",
+   "address": 2148180956,
+   "size": 24,
+   "kind": "func"
+  },
+  {
    "name": "releaseOverlayResourceReference",
    "address": 2148180980,
    "size": 124,
@@ -27101,6 +27064,12 @@
    "name": "relocateOverlayReferences",
    "address": 2148181624,
    "size": 492,
+   "kind": "func"
+  },
+  {
+   "name": "releaseOverlayResourceHandle",
+   "address": 2148182132,
+   "size": 84,
    "kind": "func"
   },
   {

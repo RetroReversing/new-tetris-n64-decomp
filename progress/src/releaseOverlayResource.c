@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK releaseHeapBlock();                 /* extern */
-s32 func_800AA3DC(s32);                        /* extern */
+s32 getOverlayResourceReferenceCount(s32);                        /* extern */
 M2C_UNK releaseOverlayResourceReference(s32);                         /* extern */
 
 /**
@@ -33,7 +33,7 @@ void releaseOverlayResource(void *overlayResource) {
         releaseHeapBlock(overlayResource);
         return;
     }
-    if (func_800AA3DC(resourceIndex) == 1) {
+    if (getOverlayResourceReferenceCount(resourceIndex) == 1) {
         releaseHeapBlock(M2C_FIELD(M2C_FIELD(M2C_FIELD(overlayResource, M2C_UNK **, 0x28), M2C_UNK **, 0x1C), M2C_UNK **, 0x10));
     }
     releaseOverlayResourceReference(M2C_FIELD(overlayResource, s32 *, 0));

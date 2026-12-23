@@ -43,7 +43,7 @@ void debugPrint(u8 *);
 extern s32 D_800D3910;
 extern u8 D_800DF908[];
 extern u8 D_800DF97C[];
-extern u8 D_80128AB0[];
+extern u8 gSoundEffectVoiceState[];
 extern VoiceTable *soundEffectsBankHandle;
 extern u8 D_80128DE0[];
 
@@ -64,7 +64,7 @@ u8 *loadVoiceSample(VoicePool *voicePool, VoiceTable *voiceTable, u8 voiceId, u8
 
     if (soundEffectsBankHandle != voiceTable) {
         debugPrint(D_800DF908);
-        return D_80128AB0;
+        return gSoundEffectVoiceState;
     }
     existingChannel = 0xFF;
     for (sampleIndex = 0; sampleIndex < 8; sampleIndex++) {
@@ -90,7 +90,7 @@ u8 *loadVoiceSample(VoicePool *voicePool, VoiceTable *voiceTable, u8 voiceId, u8
             channel = selectVoiceSampleVariant(voicePool, 0xF0);
             if (channel == 0xFF) {
                 debugPrint(D_800DF97C);
-                return D_80128AB0;
+                return gSoundEffectVoiceState;
             }
         }
         voicePool->unk110[channel].unk0 = &voicePool->unk110[firstChannel].unk4;

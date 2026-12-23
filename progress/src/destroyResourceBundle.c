@@ -15,13 +15,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800AA3DC(s32); /* matched callee */
+s32 getOverlayResourceReferenceCount(s32); /* matched callee */
 void func_800AA638(s32 *); /* matched callee */
 void func_800AA8DC(s32 *); /* matched callee */
 void func_800AA940(s32 *); /* matched callee */
 M2C_UNK releaseHeapBlock(void *);                      /* extern */
 M2C_UNK releaseOverlayResourceReference(s32);                         /* extern */
-M2C_UNK func_800AA874(s32);                         /* extern */
+M2C_UNK releaseOverlayResourceHandle(s32);                         /* extern */
 
 /**
  * Releases the bundle's single resource and each entry in its three resource lists. It then frees the
@@ -63,7 +63,7 @@ void destroyResourceBundle(void *arg0) {
         var_s1_2 = temp_v0_2;
         if (var_s0_2 != 0) {
             do {
-                func_800AA874(*var_s1_2);
+                releaseOverlayResourceHandle(*var_s1_2);
                 var_s0_2 -= 1;
                 var_s1_2 += 1;
             } while (var_s0_2 != 0);
@@ -87,7 +87,7 @@ void destroyResourceBundle(void *arg0) {
         releaseHeapBlock(arg0);
         return;
     }
-    if (func_800AA3DC(temp_a0) == 1) {
+    if (getOverlayResourceReferenceCount(temp_a0) == 1) {
         releaseHeapBlock(M2C_FIELD(arg0, M2C_UNK **, 8));
     }
     releaseOverlayResourceReference(M2C_FIELD(arg0, s32 *, 0));
