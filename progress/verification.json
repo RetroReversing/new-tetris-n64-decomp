@@ -26714,7 +26714,7 @@
    "unit": "local_source_12884902244",
    "mode": "rom"
   },
-  "func_8006531C": {
+  "initializeFourPieceDisplayBlocks": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -26724,12 +26724,12 @@
     "platform": "n64",
     "rom_sha1": "83fff25e82181a6993f28c91b9eeb8430396838b"
    },
-   "symbols_sha256": "5f17e266dd65383bdd9571e95184ce62d631e47cb180780b102d701696718101",
-   "recorded_at": 1797269309.685152,
-   "attempt_id": 12884950123,
-   "source_sha256": "9271863517e27e9fdca49dd2b3f868493e3dd96d8ed9a0dc1d1d45975d54e6c6",
-   "header_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa",
-   "context_version": 418,
+   "symbols_sha256": "affdc9c000bb7b424f50f7915be86d0fb2d945c5a454a01e703559f75f2aefd2",
+   "recorded_at": 1798002915.627476,
+   "attempt_id": 12884958049,
+   "source_sha256": "d4a5ff72d97b9d78a2573c58ed2196dcea655cedc932674a79ba2a90ff6e9fa6",
+   "header_sha256": "cc8b1366f70d9c7c49573cd880fda8ae7fd81feb7141c8071e51d6c2ce163c3b",
+   "context_version": 530,
    "compiler": {
     "toolchain": "ido-5.3",
     "flags": [
@@ -26745,7 +26745,7 @@
    },
    "compiler_identity": {
     "toolchain": "ido-5.3",
-    "registry_sha256": "37a81152e50ee780a690732116de67687192d4b6b15e0dc9a5b58ab372286d9c",
+    "registry_sha256": "2b59e1c633fcfbfeed32867335b3aa65d29ecb9c831d083121b02a84b92db78d",
     "install_sha256": "5ea70e77f87b16375b5cc08c3b0626a0d784a6402fe28fe15af1e7ae2dbb8723",
     "executables": {}
    },
@@ -26765,7 +26765,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -26774,25 +26774,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Volumes/Data/Toolchains/decompnet/ido-5.3/cc",
-     "-c",
-     "-O1",
-     "-mips1",
-     "-G",
-     "0",
-     "-non_shared",
-     "-Xcpluscomm",
-     "-Wab,-r4300_mul",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
-    "context_sha256": "ca19dc124bd081d784fc3db5419966d060f910e3b4830476ef536553e2c4a3fa"
+    "context_sha256": "cc8b1366f70d9c7c49573cd880fda8ae7fd81feb7141c8071e51d6c2ce163c3b"
    },
    "target_sha256": "d7d4e1fbcd8d2a8aee6422c60990f333b0fbe50c93d24a896ccf1852ec70683c",
    "relocations_sha256": "feb3647509bcadeee71e485edc115e970c7df47417da4c0cd6f3f3a4e3572b34",
@@ -44887,7 +44871,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_80070820": {
+  "copyPieceDisplayBlock": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -105279,7 +105263,7 @@
   "1257f42aee797db8aefe5e9c3762a624cf44009f6e49d029d69edd3f436f90de": "typedef struct { s16 a, b; } H4;\n\nextern void projectTrailVertex(s32, s32, H4 *);\nextern s32 hasClearanceForPiecePosition(s16, s16);\n\n/**\n * Checks the four vertices projected from a piece position for board clearance. Returns 1 when every\n * vertex is clear and 0 as soon as one is blocked.\n */\ns32 hasPiecePositionClearance(s32 piecePosition) {\n    register s32 vertexIndex;\n    H4 projectedVertex;\n\n    for (vertexIndex = 0; vertexIndex < 4; vertexIndex++) {\n        projectTrailVertex(piecePosition, vertexIndex, &projectedVertex);\n        if (hasClearanceForPiecePosition(projectedVertex.a, projectedVertex.b) == 0) {\n            return 0;\n        }\n    }\n    return 1;\n}\n",
   "43264bf6d45683ac8b9166c3df9e4470f10146c084e297518afe432aa09ad6cf": "s32 copyPlayerRecordHeader();\ns32 copyPlayerState();\n/**\n * Copies the shared player record fields, then copies each of the four player state blocks from source\n * to destination.\n */\nvoid copyPlayerData(u8 *destination, u8 *source)\n{\n  int pad;\n  register s32 playerIndex;\n  copyPlayerRecordHeader(destination, source);\n  playerIndex = 0;\n  *((s32 *) (((s8 *) destination) + 4)) = (s32) (*((s32 *) (((s8 *) source) + 4)));\n  *((u8 *) (((s8 *) destination) + 0)) = (u8) (*((u8 *) (((s8 *) source) + 0)));\n  do\n  {\n    copyPlayerState(destination + 0x18 + playerIndex * 0x138, source + 0x18 + playerIndex * 0x138);\n    playerIndex += 1;\n  }\n  while (playerIndex < 4);\n}\n",
   "87cf08e626fb317efb9c975dc030651d7a92db1b1970f2b484ca263ed0f04687": "typedef struct { char b[4]; } U4;\ntypedef struct { char pad[8]; u16 a; U4 b; U4 c; } Outer;\nvoid func_800652E4(Outer *arg0, Outer *arg1) {\n    arg0->a = arg1->a;\n    arg0->b = arg1->b;\n    arg0->c = arg1->c;\n}\n",
-  "9271863517e27e9fdca49dd2b3f868493e3dd96d8ed9a0dc1d1d45975d54e6c6": "s32 func_80070820(s32, s32);\nvoid func_8006531C(volatile unsigned int arg0, s32 arg1)\n{\n  register s32 var_s0;\n  var_s0 = 0;\n  ;\n  do\n  {\n    func_80070820((arg0 + (((unsigned long) var_s0) * 0x138)) + 0x18, arg1);\n    var_s0 += 1;\n  }\n  while (var_s0 < 4);\n}\n\n",
+  "d4a5ff72d97b9d78a2573c58ed2196dcea655cedc932674a79ba2a90ff6e9fa6": "s32 copyPieceDisplayBlock(s32, s32);\n/**\n * Copies the source display block into four consecutive piece records, starting at offset 0x18 in each\n * 0x138-byte record.\n */\nvoid initializeFourPieceDisplayBlocks(volatile unsigned int pieceRecords, s32 sourceBlock)\n{\n  register s32 pieceIndex;\n  pieceIndex = 0;\n  ;\n  do\n  {\n    copyPieceDisplayBlock((pieceRecords + (((unsigned long) pieceIndex) * 0x138)) + 0x18, sourceBlock);\n    pieceIndex += 1;\n  }\n  while (pieceIndex < 4);\n}\n\n",
   "627764c8f2ead78d78359902591319e99dfb41471f294571860dfa00a4d37e4d": "s32 calculatePieceMotionStep(s32, s32, s32);\n/**\n * Calculates motion steps toward the target coordinates for four consecutive piece records. Each\n * record is 0x138 bytes apart, and the helper stores its per-frame coordinate deltas and frame count.\n */\nvoid calculatePieceMotionStepsForFourFrames(volatile unsigned int pieceMotionRecords, s32 targetCoordinates, s32 frameCount)\n{\n  register s32 recordIndex;\n  recordIndex = 0;\n  ;\n  do\n  {\n    calculatePieceMotionStep((pieceMotionRecords + (((unsigned long) recordIndex) * 0x138)) + 0x18, targetCoordinates, frameCount);\n    recordIndex += 1;\n  }\n  while (recordIndex < 4);\n}\n",
   "b9be5883546ae8db22c96c2f638eade619e23e2182e86d03527f673064a4f5dd": "void func_800702E4(s8 *);\ns32 func_8006531C(volatile unsigned int, s32);\n\ntypedef struct { char b[4]; } U4_800653E4;\n/**\n * Initializes a piece display state from its piece data and display settings. It resets the four\n * per-piece display records, then refreshes the graphics state using the piece data.\n */\nvoid initializePieceDisplayState(u8 *displayState, void *pieceData, U4_800653E4 displayMode, U4_800653E4 displayFlags, u16 pieceId, u8 playerIndex) {\n    register s32 pieceIndex;\n\n    *(s32 *)((s8 *)displayState + 4) = (s32)pieceData;\n    *(U4_800653E4 *)((s8 *)displayState + 0xE) = displayMode;\n    pieceIndex = 0;\n    *(U4_800653E4 *)((s8 *)displayState + 0xA) = displayFlags;\n    *(u16 *)((s8 *)displayState + 8) = pieceId;\n    *(u8 *)((s8 *)displayState + 0) = playerIndex;\n    do {\n        func_800702E4((s8 *)((s8 *)displayState + pieceIndex * 0x138 + 0x18));\n        pieceIndex += 1;\n    } while (pieceIndex < 4);\n    func_8006531C((volatile unsigned int)displayState, *(s32 *)((s8 *)pieceData + 0x18));\n}",
   "f7cc87371e5d39d0b1ab5f3da76cd91443321ad865301beb2ac9414c9f7c8d74": "/* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_8006537C(s32, void *, s32);        /* extern */\n\n/**\n * Toggles between the two piece motion buffers and processes the newly selected buffer.\n */\nvoid togglePieceMotionBuffer(u8 *pieceMotionState) {\n\n    switch ((*(u8 *)((s8 *)pieceMotionState + 1))) {\n        case 0:\n            (*(u8 *)((s8 *)pieceMotionState + 1)) = 1U;\n            func_8006537C((*(s32 *)((s8 *)pieceMotionState + 0x1C)), pieceMotionState + 2, 0xC);\n            break;\n        case 1:\n            (*(u8 *)((s8 *)pieceMotionState + 1)) = 0U;\n            func_8006537C((*(s32 *)((s8 *)pieceMotionState + 0x1C)), pieceMotionState + 0xE, 0xC);\n            return;\n    }\n    return;\n}\n",

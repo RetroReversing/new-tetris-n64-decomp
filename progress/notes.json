@@ -3608,7 +3608,7 @@
   "score_after": 440
  },
  {
-  "function": "func_8006531C",
+  "function": "initializeFourPieceDisplayBlocks",
   "text": "Profile probe: this saved C scores 100 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (270 functions of this project were built with it), 320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795797999.028953,
@@ -5108,7 +5108,7 @@
   "score_after": 440
  },
  {
-  "function": "func_8006531C",
+  "function": "initializeFourPieceDisplayBlocks",
   "text": "Profile probe: this saved C scores 100 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795822799.22854,
@@ -6215,7 +6215,7 @@
   "score_after": 20
  },
  {
-  "function": "func_80070820",
+  "function": "copyPieceDisplayBlock",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 2; 6 differing rows (3 opcode, 1 inserted, 2 deleted; advisory).\nTarget: nop\nCandidate: addiu $sp, $sp, -8\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lwl $at, ($a1)\n  = lwr $at, 3($a1)\n| T: nop | C: addiu $sp, $sp, -8\n  = swl $at, 4($a0)\n  = swr $at, 7($a0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 20 (98.7%): only remaining diff is middle copy using $at vs target's $t8. Best C: `typedef struct { char b[4]; } U4; typedef struct { U4 a,b,c; } Src; typedef struct { char pad[4]; U4 a,b,c; } Dst; void f(Dst *arg0, Src *arg1){ arg0->a=arg1->a; arg0->b=arg1->b; arg0->c=arg1->c; *(s8 *)((char *)arg0+2)=0; }` \u2014 note byte store must be LAST (placing it between copies gives score 930 due to instruction misalignment). Target: lwl/lwr $at at src+0, lwl/lwr $t8 at src+4, lwl/lwr $at at src+8, with `sb $zero,2($a0)` in the third copy's load-delay slot. Tried and failed to produce $t8: u16[2]/float/int/u32 middle fields, register temporaries, array fields, unions, volatile, memcpy/bcopy, explicit u32 casts through byte pointers, all flags -O1/-O2/-O3, IDO 7.1 (uses $t7/$t9/$t1). This is the SAME unresolved $t8 issue as func_800656CC. The pattern $at/$t8/$at appears for 3 consecutive 4-byte struct copies; 2 copies (matched func_800652E4) both use $at.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795824949.598007,
@@ -6399,7 +6399,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:2d37f4d2559131483f22b132053d75c4a3a154ce3531148f8229d78e16da63a1"
  },
  {
-  "function": "func_8006531C",
+  "function": "initializeFourPieceDisplayBlocks",
   "text": "Matched: `func_80070820` takes TWO args (dest pointer in $a0, source pointer in $a1) \u2014 pass `arg1` as the second argument. Missing second arg was the sole remaining diff (`lw $a1,0x2c($sp)` absent, branch displacement off by one word). Keep the `(((unsigned long) var_s0) * 0x138)` spelling: IDO decomposes it into the target's sll/addu/subu chain.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795829992.613267,
@@ -9506,7 +9506,7 @@
   "score_after": 18464
  },
  {
-  "function": "func_80070820",
+  "function": "copyPieceDisplayBlock",
   "text": "Score-20 ceiling: only 4 register diffs remain \u2014 target uses $t8 for the middle 4-byte struct copy (lwl/lwr+swl/swr at arg1+4 -> arg0+8) but IDO uses $at. Tried statement reorder, temps, register temp, distinct typedefs, pointer staging: no change or worse. Next: compiler_experiments / try_local_repairs on register allocation.}",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795955888.137377,
@@ -9874,7 +9874,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:09d3bf9c82ccf9e03975c40e76436fe1e8b67f3b05e04506506523a06d62996b"
  },
  {
-  "function": "func_80070820",
+  "function": "copyPieceDisplayBlock",
   "text": "MATCH revision b9ef71d4bdfcde779382. Same fix as func_800656CC: copy the 12-byte block as ONE struct assignment `arg0->blk = *arg1;` with dst {char pad[4]; Block blk;} and Block = 3\u00d74-byte fields; keeps lwl/lwr registers $at/$t8/$at. Separate member assignments stall at score 20 with $at/$at/$at.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795975049.8563762,
