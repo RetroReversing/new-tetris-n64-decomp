@@ -1,14 +1,18 @@
 extern s16 D_8038AD00[];
 extern s16 D_803C5680[];
 
-void clearWonderImageBuffers(s32 arg0, s32 arg1) {
-    s32 sp4;
+/**
+ * Clears both Wonder image buffers for the specified image dimensions. Each buffer stores one signed
+ * 16-bit value per pixel.
+ */
+void clearWonderImageBuffers(s32 width, s32 height) {
+    s32 pixelIndex;
 
-    sp4 = 0;
-    if ((arg0 * arg1) > 0) {
+    pixelIndex = 0;
+    if ((width * height) > 0) {
         do {
-            D_8038AD00[sp4] = 0;
-            D_803C5680[sp4] = 0;
-        } while (++sp4 < (arg0 * arg1));
+            D_8038AD00[pixelIndex] = 0;
+            D_803C5680[pixelIndex] = 0;
+        } while (++pixelIndex < (width * height));
     }
 }

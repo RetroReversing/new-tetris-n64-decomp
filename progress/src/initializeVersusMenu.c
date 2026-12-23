@@ -22,7 +22,7 @@ s32 getWonderImageLoadSize(s32, s32);
 void * allocateScrollerAssetBuffer(s32);
 void initializeWonderViewerFramebuffer(void *, s32, s32, s32, s32);
 void func_800A3550(void);
-f32 func_800A36F0(f32, f32);
+f32 randomFloatInRange(f32, f32);
 M2C_UNK loadWonderImage(M2C_UNK *, void *, M2C_UNK);
 M2C_UNK loadScrollerImagePaletteMap(M2C_UNK *, M2C_UNK);
 M2C_UNK loadSfxBank(M2C_UNK *);
@@ -43,7 +43,7 @@ extern M2C_UNK D_800D40B0;
 extern M2C_UNK D_800D40B4;
 extern M2C_UNK D_800D40B8;
 extern M2C_UNK D_800D40BC;
-extern M2C_UNK wonderPauseMenuTextBuffer;
+extern M2C_UNK wonderPauseMenuTextBuffers;
 extern M2C_UNK D_8011EF54;
 extern M2C_UNK D_80128EB0;
 extern M2C_UNK D_80128F28;
@@ -66,11 +66,11 @@ void initializeVersusMenu(u8 preservePlayerSettings) {
     void *playerState;
 
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
-        playerState = (playerIndex * 0xB8) + 0x28 + (u8 *)&wonderPauseMenuTextBuffer;
+        playerState = (playerIndex * 0xB8) + 0x28 + (u8 *)&wonderPauseMenuTextBuffers;
         func_80060AD4((s32)playerState);
         initializeSelectedPieceStates(playerState, 0xF00, 0x20, 0xA);
         initializeSelectedPieceStates(playerState, 0xC000, 0x10, 0x10);
-        *(s32 *)((u8 *)&wonderPauseMenuTextBuffer + 0x20) = (*(s32 *)((u8 *)&D_8011EF54 + playerIndex * 0xB8) = 0, *(s32 *)((u8 *)&wonderPauseMenuTextBuffer + playerIndex * 0xB8 + 0x24));
+        *(s32 *)((u8 *)&wonderPauseMenuTextBuffers + 0x20) = (*(s32 *)((u8 *)&D_8011EF54 + playerIndex * 0xB8) = 0, *(s32 *)((u8 *)&wonderPauseMenuTextBuffers + playerIndex * 0xB8 + 0x24));
     }
     func_800A3550();
     D_800CFED4 = 4;
@@ -79,14 +79,14 @@ void initializeVersusMenu(u8 preservePlayerSettings) {
     D_80129034 = 0x12C;
     D_80129038 = 0x32;
     D_8012903C = 0x25;
-    func_800A36F0(-50.0f, 50.0f);
+    randomFloatInRange(-50.0f, 50.0f);
     func_8008F360(&gWonderViewerMenuText, &D_800D3FF8, &D_800D3FB0);
     gWonderViewerRenderBuffer = allocateScrollerAssetBuffer(0x3A988);
     clearWonderViewerBuffer(gWonderViewerRenderBuffer, 0x1D4C4, 0);
     initializeWonderViewerFramebuffer(&gWonderViewerMenuText, -1, 0x190, 0x12C, (s32)gWonderViewerRenderBuffer);
     loadSfxBank(&wonderPauseMenuSoundBank);
-    func_800A36F0(-50.0f, 50.0f);
-    func_800A36F0(-50.0f, 50.0f);
+    randomFloatInRange(-50.0f, 50.0f);
+    randomFloatInRange(-50.0f, 50.0f);
     *(void **)&D_8012902C = &gWonderViewerMenuText;
     if (preservePlayerSettings == 0) {
         *(s32 *)((u8 *)&D_800D3D00 + 0x0) = 3;

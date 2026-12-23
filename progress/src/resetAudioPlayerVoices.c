@@ -5,7 +5,7 @@ extern char D_80128DE0[];
 void resetAudioPlayerVoices(u8 *audioPlayer) {
     u32 voiceIndex;
     voiceIndex = 0;
-    func_80088C14(audioPlayer);
+    sendGraphicsStopMessageAndWait(audioPlayer);
     func_8008A7C0();
     for (voiceIndex = 0; voiceIndex < *(u32 *)(audioPlayer + 0x8C); voiceIndex++) {
         u8 *voice = *(u8 **)(audioPlayer + 0x1C) + voiceIndex * 0x2C;

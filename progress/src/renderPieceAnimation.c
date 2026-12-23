@@ -3,9 +3,9 @@ void func_8006CF08(u8 *, u8 *);
 void emitSpriteDisplayList(void *, s16 *);
 void func_80070D30(u8);
 void loadSpriteTextureTile(void *);
-void func_80070F70(void *);
+void resetDisplayListState(void *);
 void setTrailRenderMode(u8);
-extern void *gTrailGeometry;
+extern void *gActiveTrailGeometry;
 
 typedef struct { s16 lo; s16 hi; } UnkPair;
 
@@ -21,7 +21,7 @@ void renderPieceAnimation(u8 *arg0) {
 
     func_80070D30(*arg0);
     func_8006CF08("AFTER", "Minos_SetAlpha");
-    loadSpriteTextureTile(gTrailGeometry);
+    loadSpriteTextureTile(gActiveTrailGeometry);
     func_8006CF08("AFTER", "Minos_BeginRender");
     setTrailRenderMode(1);
     func_8006CF08("AFTER", "Minos_SetVtxTransform");
@@ -52,6 +52,6 @@ void renderPieceAnimation(u8 *arg0) {
     }
 
     *(u16 *)(arg0 + 8) = temp_s0;
-    func_80070F70(gTrailGeometry);
+    resetDisplayListState(gActiveTrailGeometry);
     func_8006CF08("AFTER", "Minos_EndRender");
 }

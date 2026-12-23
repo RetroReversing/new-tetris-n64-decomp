@@ -1,4 +1,4 @@
-void func_8003DFA0(void);
+void initializeAiScrollerAssetBuffer(void);
 void func_8003E1E0(s8 *);
 void func_8003F760(s8 *, u8, s8, u8, u8);
 void func_80041DD0(void);
@@ -83,7 +83,7 @@ void initializeAiPlayer(u8 playerMask, u8 gameMode, u8 aiRank) {
             func_8003E1E0(gAiPlacementData + 0x2E);
         }
         func_80041DD0();
-        func_8003DFA0();
+        initializeAiScrollerAssetBuffer();
         D_800E1F52 = 0;
         D_800E1F51 = 0;
         D_800E1F55 = -1;

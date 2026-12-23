@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK initializeVideoModeTables();                            /* extern */
 M2C_UNK sendGameMessageAndWait(M2C_UNK *);                   /* extern */
-M2C_UNK func_80088C14(M2C_UNK *);                   /* extern */
+M2C_UNK sendGraphicsStopMessageAndWait(M2C_UNK *);                   /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, s16 **, M2C_UNK);     /* extern */
 extern s32 D_800CFE38;
 extern s32 D_800CFEEC;
@@ -45,7 +45,7 @@ void processAssetTransferMessage(void) {
         case 4:
             D_800CFE38 += 0xF423F;
             initializeVideoModeTables();
-            func_80088C14(&pieceAudioState);
+            sendGraphicsStopMessageAndWait(&pieceAudioState);
             sendGameMessageAndWait(&D_80122010);
             sendGameMessageAndWait(&gWonderBackdropState);
             return;

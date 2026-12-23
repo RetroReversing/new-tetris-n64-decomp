@@ -1,6 +1,6 @@
 typedef struct { u32 size; u32 game; u16 company; u8 ext[4]; u8 name[16]; u8 pad[2]; } NoteState;
 typedef struct { u8 pad0[0x44]; s32 held; u8 pad48[0x70]; } PadState;
-void func_8003B5D0();
+void initializeControllerMessageQueues();
 u8 func_8003B654();
 s32 initializeAudioTask();
 s32 submitControllerPakCommand();
@@ -106,7 +106,7 @@ void func_8004AD7C(void) {
     if (D_800CFEB4 != 0) {
         D_800CFEA4 = 0xFF;
         D_800CFEB4 = 0;
-        func_8003B5D0(&D_8010DE40);
+        initializeControllerMessageQueues(&D_8010DE40);
         D_800CFEB8 = 0.5f;
         D_800CFEBC = 0.04f;
         D_800CFEC0 = 0.6f;

@@ -1,9 +1,9 @@
 #define F(expr, type, off) (*(type *)((s8 *)(expr) + (off)))
 #define P(a) F(a, s8 *, 0x124)
 
-extern void func_8003B5D0(void *);
+extern void initializeControllerMessageQueues(void *);
 extern s32 func_8003B654();
-extern s32 func_8003B684();
+extern s32 runControllerIoRequest();
 extern void waitForAssetTransfers(void);
 extern void loadWonderImage();
 extern s32 getWonderImageLoadSize();
@@ -110,10 +110,10 @@ void func_8008F360(void *arg0, void *arg1, s32 arg2) {
         F(D_800D5180, s32, 0x1C8) = 5;
     }
     if (arg1 == D_800D42B4) {
-        func_8003B5D0(D_8010DE40);
+        initializeControllerMessageQueues(D_8010DE40);
         sp24 = func_8003B654(D_8010DE40, 0);
         if (sp24 & 1) {
-            sp24 = func_8003B684(D_8010DE40, 0);
+            sp24 = runControllerIoRequest(D_8010DE40, 0);
         } else {
             for (sp37 = 0; (F(P(arg0) + (sp37 * 0x38), u16, 0x24) & 0x8000) != 0x8000; sp37++) {
                 if (F(P(arg0) + (sp37 * 0x38), u16, 0x5C) & 0x8000) {

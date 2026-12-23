@@ -3,9 +3,9 @@ s32 initializeRumblePakControllers();
 s32 func_8003DB60();
 s32 initializeVideoBuffersAndTasks();
 s32 func_80053500();
-s32 func_80053538();
+s32 clearWonderPauseMenuBuffers();
 s32 func_800535A0();
-s32 func_8005ED58();
+s32 enqueueAudioCommand();
 s32 func_8006110C();
 s32 configureVideoHeapBounds();
 s32 initializeAudio();
@@ -26,7 +26,7 @@ extern u8 audioManagerThreadStack[];
 extern char D_8010DE28[];
 extern s32 D_8010DE30[];
 extern u8 D_8010DE40[];
-extern char wonderPauseMenuTextBuffer[];
+extern char wonderPauseMenuTextBuffers[];
 extern s16 *D_8011F210;
 extern char D_8012F7D0[];
 extern char D_8034AD00[];
@@ -43,7 +43,7 @@ void initializeGameSubsystems(void) {
 
     osCreateMesgQueue(D_8010BAE8, D_8010BB00, 1);
     osCreateMesgQueue(D_8010BB08, D_8010BB20, 0x20);
-    func_8005ED58(audioManagerThreadStack, D_8010DE28, D_8010BB08);
+    enqueueAudioCommand(audioManagerThreadStack, D_8010DE28, D_8010BB08);
     D_800CFD50 = 0x190;
     D_800CFD54 = 0x12C;
     D_800CFD60 = 0;
@@ -53,16 +53,16 @@ void initializeGameSubsystems(void) {
     func_8006110C(0x190, 0x12C);
     configureVideoHeapBounds(D_8012F7D0, D_8034AD00 - (s32) &D_8012F7D0);
     initializeScrollerAssetEntries(D_A8190, D_ADAE0);
-    func_80053538();
+    clearWonderPauseMenuBuffers();
     func_80053500();
     initializeVideoBuffersAndTasks();
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
-        D_8011F210 = (s16 *)((playerIndex * 0xB8) + wonderPauseMenuTextBuffer);
-        initializeScrollerAssetTables((playerIndex * 0xB8) + wonderPauseMenuTextBuffer + 4);
+        D_8011F210 = (s16 *)((playerIndex * 0xB8) + wonderPauseMenuTextBuffers);
+        initializeScrollerAssetTables((playerIndex * 0xB8) + wonderPauseMenuTextBuffers + 4);
         func_800535A0(playerIndex);
     }
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
-        D_8010DE30[playerIndex] = (s32)((playerIndex * 0xB8) + 4 + wonderPauseMenuTextBuffer);
+        D_8010DE30[playerIndex] = (s32)((playerIndex * 0xB8) + 4 + wonderPauseMenuTextBuffers);
     }
     initializeControllerQueues(D_8010DE40, audioManagerThreadStack, D_8010DE30, 4);
     initializeRumblePakControllers(D_8010DE40);

@@ -1,4 +1,4 @@
-s32 func_80080F74(s32, u32);
+s32 calculateAlignmentPadding(s32, u32);
 s8 *fillBytes(s8 *, s32, s32);
 typedef union { s32 w; u16 h; } U_sp3C;
 
@@ -29,7 +29,7 @@ s32 checkStackAlignmentAndMemory(void) {
     do {
         alignmentBytes[index] = (s8) index;
     } while (++index < 16);
-    alignedBase = (u8 *) ((s32) func_80080F74((s32) &alignedBuffer, 4) + (s32) &alignedBuffer);
+    alignedBase = (u8 *) ((s32) calculateAlignmentPadding((s32) &alignedBuffer, 4) + (s32) &alignedBuffer);
     testTable = alignedBase;
     alignmentOffset = (s32) alignedBase - (s32) &alignedBuffer;
     if (alignmentOffset >= 0) {
@@ -123,7 +123,7 @@ s32 checkStackAlignmentAndMemory(void) {
     if (checksPassed == 1) {
         alignedOffset = 1;
         alignment = 4;
-        var_s0 = func_80080F74((s32) &alignmentBytes[1], 4);
+        var_s0 = calculateAlignmentPadding((s32) &alignmentBytes[1], 4);
         alignedOffset += var_s0;
         alignedPointer = &alignmentBytes[alignedOffset];
         if (((u32) alignedPointer & (alignment - 1)) == 0) {

@@ -4,7 +4,7 @@ void removeAiPlacementCandidate(s8 *, u8);
 s32 findValidAiPlacement(u8 *, u8 *, u8 *);
 s32 scoreAiPlacement(u8 *, u8, u8 *, u8, s32);
 s32 validatePiecePlacement(u8, u8, u8 *, u8 *, u8 *);
-void func_80041E88(void);
+void clearSidewaysPiecePreview(void);
 void sortDisplayListEntries(u8);
 extern u8 *gAiPlacementData;
 
@@ -21,7 +21,7 @@ s32 prepareAiPlacementCandidates(u8 playerIndex, u8 difficulty) {
     u8 fallbackY;
     u8 selectedPlacement;
 
-    func_80041E88();
+    clearSidewaysPiecePreview();
     candidateIndex = 0;
     placementList = gAiPlacementData + 0x2E;
     while (candidateIndex < *placementList) {

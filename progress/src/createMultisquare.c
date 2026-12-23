@@ -10,7 +10,7 @@ typedef struct { u16 f0; u16 f2; } Tick_6A050;
 
 void clearBoardCellIfOccupied(s32, s32);
 void calculatePieceMotionStep(void *, void *, int);
-void func_80071100(s16 *, s16 *);
+void transformTrailPointWithGeometry(s16 *, s16 *);
 void reportGameError(u8 *, void *);
 void *playPieceMoveSound(s32, s32, u8);
 void initializeMultisquareGlow(void *, P2_6A050, u8);
@@ -20,7 +20,7 @@ extern V3i_6A050 D_800CFFF0;
 extern s32 pieceMoveAudioParameters;
 extern Squares_6A050 *gWonderPieceState;
 extern Board_6A050 *boardColumnCellPointers;
-extern Tick_6A050 *gTrailGeometry;
+extern Tick_6A050 *gActiveTrailGeometry;
 extern s32 pieceAudioState;
 
 /** Allocates a multisquare, assigns its four-by-four board blocks, and initializes its visual state.
@@ -59,8 +59,8 @@ void *createMultisquare(s32 originX, s32 originY, u8 squareType) {
     }
     worldOrigin.x = (originX << 8) - 0x80; worldOrigin.y = (originY << 8) - 0x80;
     worldOrigin.z = 0;
-    func_80071100((s16 *) &screenOrigin, (s16 *) &worldOrigin);
-    initializeMultisquareGlow(square->anim, screenOrigin, gTrailGeometry->f2 >> 8);
+    transformTrailPointWithGeometry((s16 *) &screenOrigin, (s16 *) &worldOrigin);
+    initializeMultisquareGlow(square->anim, screenOrigin, gActiveTrailGeometry->f2 >> 8);
     squareId = square->id;
     for (row = originY; row < originY + 4; row++) {
         for (column = originX; column < originX + 4; column++) {

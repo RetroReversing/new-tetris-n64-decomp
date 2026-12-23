@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 alClose();
-s32 func_8005ED58();
+s32 enqueueAudioCommand();
 s32 initializeVideoModeTables();
 s32 submitAudioTask();
 s32 func_80085B9C();
@@ -42,7 +42,7 @@ void runAudioManagerThread(s32 unused) {
     audioTaskSubmitted = 0;
     shouldExit = 0;
     message = NULL;
-    func_8005ED58(audioManagerThreadStack, &threadMessageQueue, audioManagerState + 0x1C8);
+    enqueueAudioCommand(audioManagerThreadStack, &threadMessageQueue, audioManagerState + 0x1C8);
     if (shouldExit == 0) {
         do {
             osRecvMesg(audioManagerState + 0x1C8, &message, 1);

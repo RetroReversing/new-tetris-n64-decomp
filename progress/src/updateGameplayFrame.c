@@ -1,6 +1,6 @@
 void func_800529BC(u8 *, s32);
 void func_80066160(s32, s32);
-void func_8006ADEC(u8 *, s32);
+void updateActiveGameplayTimers(u8 *, s32);
 void func_8006D1B0(s32, s32);
 void updateAiPieceTargets(void);
 void updateActivePiecePreviews(void);
@@ -45,7 +45,7 @@ u8 updateGameplayFrame(u8 *gameState) {
                 remainingFrames -= 1;
             } while (remainingFrames > 0);
         }
-        func_8006ADEC(gameState + 0x44C, gFrameDelta);
+        updateActiveGameplayTimers(gameState + 0x44C, gFrameDelta);
         func_8006CF08("Tetris_Update", "Multisquares_UpdateGlows");
     }
     if (gameState[3] != 0) {

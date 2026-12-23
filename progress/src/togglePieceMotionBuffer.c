@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006537C(s32, void *, s32);        /* extern */
+s32 calculatePieceMotionStepsForFourFrames(s32, void *, s32);        /* extern */
 
 /**
  * Toggles between the two piece motion buffers and processes the newly selected buffer.
@@ -26,11 +26,11 @@ void togglePieceMotionBuffer(u8 *pieceMotionState) {
     switch ((*(u8 *)((s8 *)pieceMotionState + 1))) {
         case 0:
             (*(u8 *)((s8 *)pieceMotionState + 1)) = 1U;
-            func_8006537C((*(s32 *)((s8 *)pieceMotionState + 0x1C)), pieceMotionState + 2, 0xC);
+            calculatePieceMotionStepsForFourFrames((*(s32 *)((s8 *)pieceMotionState + 0x1C)), pieceMotionState + 2, 0xC);
             break;
         case 1:
             (*(u8 *)((s8 *)pieceMotionState + 1)) = 0U;
-            func_8006537C((*(s32 *)((s8 *)pieceMotionState + 0x1C)), pieceMotionState + 0xE, 0xC);
+            calculatePieceMotionStepsForFourFrames((*(s32 *)((s8 *)pieceMotionState + 0x1C)), pieceMotionState + 0xE, 0xC);
             return;
     }
     return;

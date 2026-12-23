@@ -1,0 +1,25 @@
+s32 releaseHeapBlock(s32);
+extern void *gAiPieceList;
+/**
+ * Releases the AI piece-list allocation and clears its pointer and counters. The list length and
+ * cursor are reset after the allocation is returned to the heap.
+ */
+void clearAiPieceList(void)
+{
+  register void *pieceList;
+  register s32 pieceCount;
+  register s32 pieceData;
+  pieceList = gAiPieceList;
+  pieceCount = *(u8 *)((s8 *)pieceList + 4);
+  pieceData = *(s32 *)((s8 *)pieceList + 0);
+  if (pieceCount > 0) {
+    do {
+      pieceCount -= 1;
+      pieceData += 0x160;
+    } while (pieceCount > 0);
+  }
+  releaseHeapBlock(*(s32 *)((s8 *)pieceList + 0));
+  *(s32 *)((s8 *)pieceList + 0) = 0;
+  *(u8 *)((s8 *)pieceList + 4) = 0;
+  *(u8 *)((s8 *)pieceList + 5) = 0;
+}

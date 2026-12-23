@@ -1,4 +1,4 @@
-extern u8 D_800D2CD0[];
+extern u8 glyphAdvanceIndexByCharacter[];
 extern s16 D_800D2D70;
 
 /**
@@ -16,7 +16,7 @@ s32 calculatePieceWeightFromLetters(s32 *pieceWeights, u8 *encodedLetters) {
     totalWeight = 0;
     if (*encodedLetters != 0) {
         do {
-            totalWeight += (*(s16 *)((u8 *)pieceWeights + D_800D2CD0[encodedLetters[letterIndex]] * 2 + 4) << 0xC) / (s16)D_800D2D70;
+            totalWeight += (*(s16 *)((u8 *)pieceWeights + glyphAdvanceIndexByCharacter[encodedLetters[letterIndex]] * 2 + 4) << 0xC) / (s16)D_800D2D70;
             letterIndex += 1;
         } while (encodedLetters[letterIndex] != 0);
     }

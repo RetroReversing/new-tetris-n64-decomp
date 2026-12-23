@@ -10,7 +10,7 @@ extern volatile u8 *gAiPlacementData;
 extern u8 D_800E1F51;
 extern u8 D_800E1F54;
 extern u8 **D_8011EB2C;
-extern s32 wonderPauseMenuTextBuffer;
+extern s32 wonderPauseMenuTextBuffers;
 extern s32 D_8011F210;
 extern s32 D_8011F230;
 extern void *gCurrentFallingPiece;
@@ -62,7 +62,7 @@ void processGameplayControllerInput(void)
   u8 temp_t8;
   u8 temp_t8_2;
   temp_s3 = (void *) (D_8011F210 + 0x28);
-  if (!((((((s32) gAiPlacementData) != ((s32) NULL)) && (((s32) (((u8 *) (&wonderPauseMenuTextBuffer)) + (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m0 * 0xB8))) == ((s32) D_8011F210))) && ((*((u8 *) (((char *) (*((&D_8011EB2C) + ((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m0))) + 2))) != 0)) && (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m4 != 0)))
+  if (!((((((s32) gAiPlacementData) != ((s32) NULL)) && (((s32) (((u8 *) (&wonderPauseMenuTextBuffers)) + (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m0 * 0xB8))) == ((s32) D_8011F210))) && ((*((u8 *) (((char *) (*((&D_8011EB2C) + ((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m0))) + 2))) != 0)) && (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m4 != 0)))
   {
   }
   else

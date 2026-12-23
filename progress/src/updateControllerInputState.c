@@ -1,7 +1,7 @@
 typedef struct { s16 m0; } Rec_D_8011F210;
-s32 func_8003B5D0(s32 *);
+s32 initializeControllerMessageQueues(s32 *);
 s32 func_8003B654(s32 *, s32);
-u8 func_8003B684(s32 *, s32);
+u8 runControllerIoRequest(s32 *, s32);
 s32 submitControllerPakCommand(s32 *, s32);
 s32 initializeControllerTask(s32 *, s32, s32);
 s32 sendControllerRequestAndWait(s32 *, s32);
@@ -75,12 +75,12 @@ void updateControllerInputState(void)
       {
         D_800CFE54 = 5;
       }
-      if ((!(D_80110588 & 2)) || ((func_8003B5D0(&D_8010DE40), func_8003B5D0(&D_8010DE40), func_8003B5D0(&D_8010DE40), D_80110588 = func_8003B654(&D_8010DE40, D_80110584), 0 == (D_80110588 & 2))))
+      if ((!(D_80110588 & 2)) || ((initializeControllerMessageQueues(&D_8010DE40), initializeControllerMessageQueues(&D_8010DE40), initializeControllerMessageQueues(&D_8010DE40), D_80110588 = func_8003B654(&D_8010DE40, D_80110584), 0 == (D_80110588 & 2))))
       {
         if ((D_80110588 & 1) && (!(D_80110588 & 2)))
         {
           D_800CFE50 = 0;
-          D_800CFE50 = func_8003B684(&D_8010DE40, D_80110584);
+          D_800CFE50 = runControllerIoRequest(&D_8010DE40, D_80110584);
           if (((((((s32) D_800CFE50) >> 4) & 0xF) == 0xA) || (((((s32) D_800CFE50) >> 4) & 0xF) == 3)) || (((((s32) D_800CFE50) >> 4) & 0xF) == 4))
           {
             if (D_801103EE & (1 << D_80110584))
@@ -94,7 +94,7 @@ void updateControllerInputState(void)
               D_800CFE50 = 0;
               goto block_30;
             }
-            D_800CFE50 = func_8003B684(&D_8010DE40, D_80110584);
+            D_800CFE50 = runControllerIoRequest(&D_8010DE40, D_80110584);
             wonderSceneReady = 0xE;
             D_800CFE54 = 0;
             D_800CFED4 = 4;
@@ -132,7 +132,7 @@ void updateControllerInputState(void)
           }
           if (D_80110588 & 1)
           {
-            D_80110588 = func_8003B684(&D_8010DE40, D_80110584) >> 4;
+            D_80110588 = runControllerIoRequest(&D_8010DE40, D_80110584) >> 4;
             if (D_80110588 & 0xF)
             {
               if (sendControllerRequestAndWait(&D_8010DE40, D_80110584) == 0)

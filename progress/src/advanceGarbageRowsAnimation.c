@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006DD64(s32);
+s32 hasGarbageRowSettled(s32);
 s32 hasUnfilledCellsInColumn(s32);
 void shiftBoardRowsAndRefillTop(void *);
 extern u8 *D_8011FC80;
@@ -35,7 +35,7 @@ void advanceGarbageRowsAnimation(void) {
         }
         goto block_5;
     }
-    if (func_8006DD64(0) != 0) {
+    if (hasGarbageRowSettled(0) != 0) {
         M2C_FIELD(animationState, s8 *, 4) = 1;
         return;
     }

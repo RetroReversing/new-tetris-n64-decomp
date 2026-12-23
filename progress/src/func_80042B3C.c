@@ -17,14 +17,14 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8003E004();                            /* extern */
-M2C_UNK func_80041E24();                            /* extern */
+M2C_UNK freeSidewaysPiecePreview();                            /* extern */
 M2C_UNK releaseHeapBlock(s32);                         /* extern */
 extern s32 gAiPlacementData;
 
 void func_80042B3C(void) {
     if (gAiPlacementData != 0) {
         func_8003E004();
-        func_80041E24();
+        freeSidewaysPiecePreview();
         releaseHeapBlock(gAiPlacementData);
         gAiPlacementData = 0;
     }

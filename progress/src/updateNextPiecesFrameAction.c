@@ -2,7 +2,7 @@ s32 func_8004370C();
 s32 func_80066464(s32);
 s32 initializePieceVisuals(s32);
 s32 func_80068904();
-s32 func_80068B18();
+s32 getQueuedPieceAndAdvancePreview();
 s32 reportGameError();
 extern s32 gFrameDelta;
 extern void *gMultisquareTrailVertices;
@@ -32,7 +32,7 @@ void updateNextPiecesFrameAction(void *nextPieceState)
       *((s8 *) (((char *) nextPieceState) + 0)) = 2;
       *((s8 *) (((char *) nextPieceState) + 1)) = 0;
       *((s8 *) (((char *) nextPieceState) + 2)) = 0;
-      trailState = func_80068B18();
+      trailState = getQueuedPieceAndAdvancePreview();
       initializePieceVisuals(trailState);
       func_80066464(*((s32 *) (((char *) nextPieceState) + 4)));
       func_8004370C();

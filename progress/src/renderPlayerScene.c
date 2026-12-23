@@ -22,7 +22,7 @@ M2C_UNK setupGameplayRenderState();                            /* extern */
 M2C_UNK func_800661A0(s32);                         /* extern */
 M2C_UNK renderActivePlayerPiece(s32);                         /* extern */
 M2C_UNK renderNextPieceTrails();                            /* extern */
-M2C_UNK func_8006AE58(s32);                         /* extern */
+M2C_UNK renderActiveWonderImages(s32);                         /* extern */
 M2C_UNK func_8006CF08(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK renderPlayerSpriteList();                            /* extern */
 
@@ -45,7 +45,7 @@ int *__repair_home0 = &playerState;
     func_8006CF08("AFTER", "NextPieces_Render");
     func_80052A00((*__repair_home0) + 0x6808);
     func_8006CF08("AFTER", "GameStats_Render");
-    func_8006AE58((*__repair_home0) + 0x44C);
+    renderActiveWonderImages((*__repair_home0) + 0x44C);
     func_8006CF08("AFTER", "Multisquares_RenderGlows");
     func_80053DC0((*__repair_home0) + 8);
     func_8006CF08("AFTER", "FrameAct_Render");

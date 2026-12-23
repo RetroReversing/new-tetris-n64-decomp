@@ -1,12 +1,16 @@
-extern s32 func_800A35AC(void);
+extern s32 nextRandomNumber(void);
 
-s32 chooseRandomPieceVariant(s32 arg0, s32 arg1) {
-    s32 tmp;
-    if (arg0 == arg1) return arg0;
-    if (arg1 < arg0) {
-        tmp = arg0;
-        arg0 = arg1;
-        arg1 = tmp;
+/**
+ * Chooses a uniformly distributed piece variant from the inclusive range between the two supplied
+ * endpoints.
+ */
+s32 chooseRandomPieceVariant(s32 firstVariant, s32 lastVariant) {
+    s32 swap;
+    if (firstVariant == lastVariant) return firstVariant;
+    if (lastVariant < firstVariant) {
+        swap = firstVariant;
+        firstVariant = lastVariant;
+        lastVariant = swap;
     }
-    return (func_800A35AC() % (u32)(arg1 - arg0 + 1)) + arg0;
+    return (nextRandomNumber() % (u32)(lastVariant - firstVariant + 1)) + firstVariant;
 }

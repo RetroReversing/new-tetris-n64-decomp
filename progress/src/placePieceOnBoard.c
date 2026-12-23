@@ -4,7 +4,7 @@ typedef struct { Cell e[200]; s32 ids[3]; } Board;
 typedef struct { u8 pad[0x13]; u8 shape; } Cur;
 extern u32 getNextAvailableId(void *);
 extern void func_80050800(void *, s32);
-extern void func_80050840(void *, s32);
+extern void decrementPieceGroupReference(void *, s32);
 extern Shape D_800C5CF0[][4];
 extern Board *gBoardCells;
 extern Cur *gCurrentFallingPiece;
@@ -48,7 +48,7 @@ s32 placePieceOnBoard(u8 boardX, u8 boardY, u8 rotation, u8 cellKind)
     x = s0->x[0] + boardX;
     y = s0->y[0] + boardY;
     c = &gBoardCells->e[x + y * 10];
-    func_80050840(gBoardCells->ids, c->c);
+    decrementPieceGroupReference(gBoardCells->ids, c->c);
     id = 0;
   }
   for (i = 0; i < 4; i++)

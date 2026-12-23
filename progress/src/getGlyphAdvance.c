@@ -1,11 +1,15 @@
-extern u8 D_800D2CD0[];
+extern u8 glyphAdvanceIndexByCharacter[];
 
-s16 getGlyphAdvance(s32 arg0, u8 arg1) {
-    if (arg1 >= 0x61 && arg1 < 0x7B) {
-        arg1 = arg1 - 0x20;
+/**
+ * Returns the horizontal advance for a character using the font's glyph index map and metric table.
+ * Lowercase ASCII letters are converted to uppercase, while unsupported characters have zero advance.
+ */
+s16 getGlyphAdvance(s32 fontMetrics, u8 character) {
+    if (character >= 0x61 && character < 0x7B) {
+        character = character - 0x20;
     }
-    if (arg1 < 0x20 || arg1 >= 0x60) {
+    if (character < 0x20 || character >= 0x60) {
         return 0;
     }
-    return ((s16 *)((s8 *)arg0 + 4))[D_800D2CD0[arg1]];
+    return ((s16 *)((s8 *)fontMetrics + 4))[glyphAdvanceIndexByCharacter[character]];
 }

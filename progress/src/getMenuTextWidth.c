@@ -1,4 +1,4 @@
-extern u8 D_800D2CD0[];
+extern u8 glyphAdvanceIndexByCharacter[];
 
 /**
  * Sums the glyph widths for a zero-terminated menu string using the supplied text style. Returns zero
@@ -15,7 +15,7 @@ s32 getMenuTextWidth(s32 *textStyle, u8 *text) {
     textWidth = 0;
     if (*text != 0) {
         do {
-            textWidth += *(s16 *)((u8 *)textStyle + D_800D2CD0[text[characterIndex]] * 2 + 4);
+            textWidth += *(s16 *)((u8 *)textStyle + glyphAdvanceIndexByCharacter[text[characterIndex]] * 2 + 4);
             characterIndex += 1;
         } while (text[characterIndex] != 0);
     }

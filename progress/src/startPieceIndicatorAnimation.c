@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006537C(s32, void *, M2C_UNK);        /* extern */
+M2C_UNK calculatePieceMotionStepsForFourFrames(s32, void *, M2C_UNK);        /* extern */
 
 void startPieceIndicatorAnimation(u8 *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0) == 0) {
         do { M2C_FIELD(arg0, u8 *, 0) = 1U;
         M2C_FIELD(arg0, s8 *, 1) = 1;
-        func_8006537C(M2C_FIELD(arg0, s32 *, 0x1C), arg0 + 2, 0xC); } while (0);
+        calculatePieceMotionStepsForFourFrames(M2C_FIELD(arg0, s32 *, 0x1C), arg0 + 2, 0xC); } while (0);
     }
 }

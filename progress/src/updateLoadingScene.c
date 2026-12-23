@@ -29,7 +29,7 @@ M2C_UNK freeModelResources(M2C_UNK *);                   /* extern */
 M2C_UNK releaseSceneObjectAssets(M2C_UNK *);                   /* extern */
 void reloadMenuModel(void *);                 /* extern */
 M2C_UNK func_80099674(M2C_UNK *);                   /* extern */
-M2C_UNK func_8009F338(M2C_UNK *);                   /* extern */
+M2C_UNK releaseSceneAssetBlocks(M2C_UNK *);                   /* extern */
 M2C_UNK updatePlayerSceneRendering(M2C_UNK *);                   /* extern */
 M2C_UNK debugPrint(M2C_UNK *, s32);              /* extern */
 extern s32 D_800CFD50;
@@ -83,7 +83,7 @@ void updateLoadingScene(void) {
     }
     if (D_801291E4 == 1) {
         releaseHeapBlock((void *)gWonderViewerRenderBuffer);
-        func_8009F338(&gWonderViewerMenuText);
+        releaseSceneAssetBlocks(&gWonderViewerMenuText);
         D_801291E4 = 2;
     }
     reloadMenuModel(*(&D_8012902C + D_800D3CF4));

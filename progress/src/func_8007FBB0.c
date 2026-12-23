@@ -1,4 +1,4 @@
-/* identical to func_800570B0 (matched), with its names changed by decompdecomp */
+/* identical to loadWonderImageAsset (matched), with its names changed by decompdecomp */
 s32 waitForAssetTransfers();
 s32 getWonderImageLoadSize(s32 *, s32);
 s32 allocateScrollerAssetBuffer(s32);

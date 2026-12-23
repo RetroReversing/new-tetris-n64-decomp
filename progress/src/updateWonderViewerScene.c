@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_800467F8(void *); /* matched callee */
-void func_8009F338(void *); /* matched callee */
+void releaseSceneAssetBlocks(void *); /* matched callee */
 M2C_UNK updateHallOfFamePlayerState(u8 *);                        /* extern */
 M2C_UNK setupHallOfFameEntry(u8 *);                        /* extern */
 M2C_UNK initializePlayerStatusPanel(u8 *);                        /* extern */
@@ -45,7 +45,7 @@ void updateWonderViewerScene(void) {
         case 1:
             if (D_801291E4 != 0) {
                 releaseHeapBlock(gWonderViewerRenderBuffer);
-                func_8009F338(&gWonderViewerMenuText);
+                releaseSceneAssetBlocks(&gWonderViewerMenuText);
                 *sceneState = 2;
                 waitForAssetTransfers();
                 return;

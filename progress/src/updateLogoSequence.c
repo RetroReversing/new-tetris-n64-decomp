@@ -19,7 +19,7 @@ extern s32 D_800D32C4;
 extern u32 D_800D32C8;
 extern s32 D_800D32CC;
 extern void *gDisplayListHead;
-extern s32 wonderPauseMenuTextBuffer;
+extern s32 wonderPauseMenuTextBuffers;
 extern s32 D_80120210;
 extern s32 D_80120214;
 extern s32 D_80120218;
@@ -61,7 +61,7 @@ void updateLogoSequence(void)
 
     case 2:
       D_80120218 = D_80120218 - 1;
-      if ((D_80120218 == 0) || (((*((s32 *) (((char *) (&wonderPauseMenuTextBuffer)) + 0x24))) & 0x8000) && (D_80120218 < 0xF0)))
+      if ((D_80120218 == 0) || (((*((s32 *) (((char *) (&wonderPauseMenuTextBuffers)) + 0x24))) & 0x8000) && (D_80120218 < 0xF0)))
       {
         func_8007E9F8(10.0f);
         D_800D32C8 = 3;

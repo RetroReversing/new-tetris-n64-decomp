@@ -1,6 +1,6 @@
 s32 hasNoBlockedCellsInColumn(u8, u8);
 s32 findAiPlacementForPiece(s8, u8 *, s8, u8);
-extern u8 *D_800E1F20;
+extern u8 *aiScrollerAssetBuffer;
 typedef struct 
 {
   struct 
@@ -20,7 +20,7 @@ void buildAiPlacementCandidates(u8 arg0, u8 arg1)
   register u8 var_s0;
   register u8 var_s1;
   register u8 *p;
-  D_800E1F20[arg0] = 0;
+  aiScrollerAssetBuffer[arg0] = 0;
   for (var_s0 = 0; var_s0 < 0xA; var_s0++)
   {
     for (var_s1 = 0; var_s1 < 4; var_s1++)
@@ -32,16 +32,16 @@ void buildAiPlacementCandidates(u8 arg0, u8 arg1)
       {
         do
         {
-          if (D_800E1F20[arg0] >= ((0, 0x190)))
+          if (aiScrollerAssetBuffer[arg0] >= ((0, 0x190)))
           {
             return;
           }
-          p = &((func_8003E038_view1 *) D_800E1F20)->r[arg0].r[*((u8 *)D_800E1F20 + arg0)];
+          p = &((func_8003E038_view1 *) aiScrollerAssetBuffer)->r[arg0].r[*((u8 *)aiScrollerAssetBuffer + arg0)];
           p[2] = var_s0;
           p[3] = sp2F;
           p[4] = var_s1;
           p += 2;
-          D_800E1F20[arg0]++;
+          aiScrollerAssetBuffer[arg0]++;
           if ((sp2F == 0) || (hasNoBlockedCellsInColumn(var_s0, sp2F) != 0))
           {
             break;

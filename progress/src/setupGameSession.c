@@ -3,7 +3,7 @@ typedef struct
   char b[4];
 } U4;
 extern u32 func_8004A5A0(s32 *, s32 *, s32);
-extern void *func_80052A28(void *);
+extern void *initializeFallingPieceVerticalExtent(void *);
 extern void *func_80053670(s32);
 extern void *initializeGameSessionSettings(void *, void *, void *, void *);
 extern void *applyGarbageInsertMode(void *, void *);
@@ -16,14 +16,14 @@ extern void *initializeGameSessionScroller(void *, void *, void *);
 extern void func_8006D2C0(u8 *, U4, s16);
 extern void *initializeTrailSystem(void *, s32);
 extern void *synchronizeLinkCableInputQueue(void *, s32 *);
-extern void *func_800723A0(u8, u8, s32);
+extern void *initializePlayerLandfillRenderState(u8, u8, s32);
 extern void *updateLandfillPieceRenderState(u8, s32);
 extern s32 func_8007283C(void);
 extern void *initializePlayerPieceState(s32, s32 *);
 extern void *func_80072E2C(s32, s32);
 extern u8 numberOfActivePlayers;
 extern u8 D_8011EF21;
-extern void *gTrailGeometry;
+extern void *gActiveTrailGeometry;
 extern void *playerLandfillRenderStates;
 extern s32 D_8011FC80;
 /**
@@ -49,9 +49,9 @@ void setupGameSession(u8 *gameSession, void *gameSettings)
   func_8006ADA4();
   func_80069F68();
   applyGarbageInsertMode(gameSession, gameSettings);
-  func_80052A28(gameSession + 0x6808);
+  initializeFallingPieceVerticalExtent(gameSession + 0x6808);
   func_8005FE68(&tileSize, gameSession + 0x6750);
-  func_8006D2C0(gameSession + 0x6838, tileSize, ((s32) (*((u16 *) (((s8 *) gTrailGeometry) + 2)))) >> 8);
+  func_8006D2C0(gameSession + 0x6838, tileSize, ((s32) (*((u16 *) (((s8 *) gActiveTrailGeometry) + 2)))) >> 8);
   initializeGameSessionSettings(gameSession + 8, gameSession + 0x51F0, gameSession + 0x6840, gameSession + 0x6838);
   *((s32 *) (((s8 *) gameSession) + 0x674C)) = func_8007283C();
   D_8011FC80 = *((s32 *) (((s8 *) gameSession) + 0x674C));
@@ -64,7 +64,7 @@ void setupGameSession(u8 *gameSession, void *gameSettings)
   case 2:
     func_80072E2C(D_8011FC80, 1);
     playerIndex = D_8011EF21;
-    func_800723A0(playerIndex, playerIndex, 0);
+    initializePlayerLandfillRenderState(playerIndex, playerIndex, 0);
     updateLandfillPieceRenderState(playerIndex, ((s32) (playerIndex + 1)) % ((s32) numberOfActivePlayers));
     if (numberOfActivePlayers == 2)
     {

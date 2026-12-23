@@ -13,7 +13,7 @@ extern u8 *boardColumnCellPointers;
 extern u8 *gScrollerTextResetFlag;
 extern u8 *gAiPieceList;
 extern s32 *D_8011FC00;
-extern u8 *gTrailGeometry;
+extern u8 *gActiveTrailGeometry;
 extern u8 *playerLandfillRenderStates;
 extern s32 D_8011FC80;
 extern u8 *D_8011FCB0;
@@ -31,7 +31,7 @@ void selectPlayerGameState(u8 playerIndex) {
     playerLandfillRenderStates = gameStateBase + 0xE0E8;
     D_8011FC80 = *(s32 *)(D_8011F230 + 0x674C);
     D_8011F220 = D_8011F230 + 8;
-    gTrailGeometry = D_8011F230 + 0x7D0;
+    gActiveTrailGeometry = D_8011F230 + 0x7D0;
     D_8011FB90 = D_8011F230 + 0x54;
     gWonderPieceState = D_8011F230 + 0x44C;
     D_8011FBC0 = D_8011F230 + 0x768;

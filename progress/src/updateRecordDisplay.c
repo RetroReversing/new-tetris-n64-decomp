@@ -34,7 +34,7 @@ typedef struct { s32 a[8]; } Sprite;
 typedef struct { s32 pad[3]; void *c; } Entry;
 #define Gfx Packet
 
-s32 func_8003B684(u8 *, s32); /* matched callee */
+s32 runControllerIoRequest(u8 *, s32); /* matched callee */
 s32 submitNameEntryCommand(u8 *, s32, s32, s32, void *, u8); /* matched callee */
 s32 sendMessageAndWait(u8 *, s32, s32, s32, void *, u8); /* matched callee */
 s32 sendControllerCommandAndWait(u8 *, void *, u8); /* matched callee */
@@ -105,7 +105,7 @@ extern u8 D_8010DE40;
 extern s8 D_801109F0;
 extern u8 D_80110A00;
 extern s8 D_8011EEF8;
-extern M2C_UNK wonderPauseMenuTextBuffer;
+extern M2C_UNK wonderPauseMenuTextBuffers;
 typedef struct { s32 held; s32 pad[45]; } PadRow;
 extern PadRow D_8011EF54[];
 extern s32 D_8011F240;
@@ -148,7 +148,7 @@ void updateRecordDisplay(void) {
         D_800D0154 = 0;
         return;
     }
-    if (D_800D0150 < 0x78 && (M2C_FIELD(&wonderPauseMenuTextBuffer, s32 *, 0x24) & 0x8000)) {
+    if (D_800D0150 < 0x78 && (M2C_FIELD(&wonderPauseMenuTextBuffers, s32 *, 0x24) & 0x8000)) {
         if (D_800D0150 < 0x1E) {
             D_800D0150 = 0x1E;
         } else if (D_800D0150 < 0x3C) {
@@ -162,7 +162,7 @@ void updateRecordDisplay(void) {
     if (D_8011F254 == 0) {
         D_800D014C++;
     }
-    if (D_800D014C >= 0xBB8 || ((M2C_FIELD(&wonderPauseMenuTextBuffer, s32 *, 0x24) & 0x8000) && D_800D0150 > 0x78)) {
+    if (D_800D014C >= 0xBB8 || ((M2C_FIELD(&wonderPauseMenuTextBuffers, s32 *, 0x24) & 0x8000) && D_800D0150 > 0x78)) {
         D_800D014C = 0xBB8;
         if (D_800D0158-- == 0) {
             D_800D0158 = 2;
@@ -213,7 +213,7 @@ void updateRecordDisplay(void) {
 
             switch (D_800D0148) {
             case 0:
-                err = func_8003B684(&D_8010DE40, D_800D0154);
+                err = runControllerIoRequest(&D_8010DE40, D_800D0154);
                 if ((err >> 4) & 0xF) {
                     D_800D0148 = 1;
                     return;

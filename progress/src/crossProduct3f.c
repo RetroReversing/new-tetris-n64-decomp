@@ -1,22 +1,12 @@
-/* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 typedef struct {
     f32 m0;
     f32 m4;
     f32 m8;
-} Rec_func_800AFF34_arg0;
-typedef struct {
-    f32 m0;
-    f32 m4;
-    f32 m8;
-} Rec_func_800AFF34_arg1;
-typedef struct {
-    f32 m0;
-    f32 m4;
-    f32 m8;
-} Rec_func_800AFF34_arg2;
+} Vector3f;
 
-void crossProduct3f(void *arg0, void *arg1, void *arg2) {
-    (((Rec_func_800AFF34_arg0 *) arg0)->m0) = (f32) (((((Rec_func_800AFF34_arg1 *) arg1)->m4) * (((Rec_func_800AFF34_arg2 *) arg2)->m8)) - ((((Rec_func_800AFF34_arg2 *) arg2)->m4) * (((Rec_func_800AFF34_arg1 *) arg1)->m8)));
-    (((Rec_func_800AFF34_arg0 *) arg0)->m4) = (f32) (((((Rec_func_800AFF34_arg1 *) arg1)->m8) * (((Rec_func_800AFF34_arg2 *) arg2)->m0)) - ((((Rec_func_800AFF34_arg2 *) arg2)->m8) * (((Rec_func_800AFF34_arg1 *) arg1)->m0)));
-    (((Rec_func_800AFF34_arg0 *) arg0)->m8) = (f32) (((((Rec_func_800AFF34_arg1 *) arg1)->m0) * (((Rec_func_800AFF34_arg2 *) arg2)->m4)) - ((((Rec_func_800AFF34_arg2 *) arg2)->m0) * (((Rec_func_800AFF34_arg1 *) arg1)->m4)));
+/** Writes the cross product of the two input vectors to the output vector. */
+void crossProduct3f(Vector3f *result, Vector3f *left, Vector3f *right) {
+    result->m0 = (f32)((left->m4 * right->m8) - (right->m4 * left->m8));
+    result->m4 = (f32)((left->m8 * right->m0) - (right->m8 * left->m0));
+    result->m8 = (f32)((left->m0 * right->m4) - (right->m0 * left->m4));
 }

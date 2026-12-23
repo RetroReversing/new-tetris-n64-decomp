@@ -1,16 +1,20 @@
 extern s32 boardColumnCellPointers;
-s32 getBoardCell(s32 arg0, s32 arg1)
+/**
+ * Returns the board cell address for a column and row, or the appropriate boundary cell when the
+ * coordinates are outside the board.
+ */
+s32 getBoardCell(s32 column, s32 row)
 {
   register s32 temp2;
   temp2 = boardColumnCellPointers;
-  if (((arg0 < 0) || (arg0 >= 0xA)) || (arg1 >= 0x14))
+  if (((column < 0) || (column >= 0xA)) || (row >= 0x14))
   {
     return temp2 + 0x334;
   }
-  if (arg1 < 0)
+  if (row < 0)
   {
     return temp2 + 0x324;
   }
   ;
-  return *((s32 *) (((s8 *) (boardColumnCellPointers + ((((unsigned long) arg0) + (arg1 * 0xA)) * 4))) + 4));
+  return *((s32 *) (((s8 *) (boardColumnCellPointers + ((((unsigned long) column) + (row * 0xA)) * 4))) + 4));
 }

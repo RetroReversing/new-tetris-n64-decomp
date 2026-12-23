@@ -1,4 +1,4 @@
-s32 func_8006A410(s32, void *);
+s32 decrementTrailTimer(s32, void *);
 s32 isWonderPiece(u8);
 s32 removePieceTrailNode(void *);
 s32 func_8006D998(void *);
@@ -17,7 +17,7 @@ void resetPieceTrail(u8 *pieceTrail)
   if (isWonderPiece(pieceTrail[3]) != 0)
   {
     addr = (gWonderPieceState + (pieceTrail[3] * 0x12)) + ((0, 4));
-    func_8006A410(addr, pieceTrail + 8);
+    decrementTrailTimer(addr, pieceTrail + 8);
     pieceTrail[3] = 0xFF;
   }
   func_8006D998(pieceTrail);

@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800535B8(u8 *);
+void resetPauseMenuControllerState(u8 *);
 void initializeMenuTextEntry(void *, void *, s32, s32, s32);
 void initializePauseMenuSelection(void *);
 void loadScrollerImagePaletteMap(s32, s32);
 void *allocateScrollerAssetBuffer(s32);
 void loadSfxBank(void *);
 extern char wonderPauseMenuSoundBank[];
-extern char wonderPauseMenuTextBuffer[];
+extern char wonderPauseMenuTextBuffers[];
 extern s32 selectPauseMenuContinue;
 extern s32 selectPauseMenuProgress;
 extern s32 selectPauseMenuExit;
@@ -63,7 +63,7 @@ void initializeWonderPauseMenu(S_func_80071BF0_arg0 *menuState) {
     *(void **)(menuState->unk_80 + 0x88) = &selectPauseMenuExit;
     menuState->unk_84 = menuState->unk_80;
     initializePauseMenuSelection(menuState->unk_84);
-    func_800535B8(&wonderPauseMenuTextBuffer);
+    resetPauseMenuControllerState(&wonderPauseMenuTextBuffers);
     menuState->unk_88 = 0;
     menuState->unk_00 = 0;
 }

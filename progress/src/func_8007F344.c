@@ -35,7 +35,7 @@ M2C_UNK releaseHeapBlock(s32);                         /* extern */
 s32 updateFadeEffect();                                /* extern */
 s32 updateFadeOutEffect();                                /* extern */
 M2C_UNK loadSfxBank(M2C_UNK *);                   /* extern */
-M2C_UNK func_80088C14(M2C_UNK *);                   /* extern */
+M2C_UNK sendGraphicsStopMessageAndWait(M2C_UNK *);                   /* extern */
 M2C_UNK initializeVersusMenu(M2C_UNK);                     /* extern */
 extern M2C_UNK gWonderImageAsset;
 extern s8 gWonderViewerConfig;
@@ -50,7 +50,7 @@ extern s32 D_800D31E4;
 extern M2C_UNK wonderPauseMenuSoundBank;
 extern M2C_UNK D_800D3B28;
 extern void *gDisplayListHead;
-extern M2C_UNK wonderPauseMenuTextBuffer;
+extern M2C_UNK wonderPauseMenuTextBuffers;
 extern s32 D_80120200;
 extern s32 D_80120204;
 extern M2C_UNK pieceAudioState;
@@ -138,10 +138,10 @@ void func_8007F344(void) {
             D_800D31DC = 1;
             D_800D31E0 = 0;
         }
-        if ((M2C_FIELD(&wonderPauseMenuTextBuffer, s32 *, 0x24) & 0x8000) || (M2C_FIELD(&wonderPauseMenuTextBuffer, s32 *, 0x24) & 0x1000) || ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= D_800D31D0)) {
+        if ((M2C_FIELD(&wonderPauseMenuTextBuffers, s32 *, 0x24) & 0x8000) || (M2C_FIELD(&wonderPauseMenuTextBuffers, s32 *, 0x24) & 0x1000) || ((s32) M2C_FIELD(D_800D31A0, u16 *, 6) >= D_800D31D0)) {
             func_8007EFB0(20.0f);
             D_800D31DC = 0xD;
-            func_80088C14(&pieceAudioState);
+            sendGraphicsStopMessageAndWait(&pieceAudioState);
             D_800D31E0 = 1;
             D_800D31D8 = 1;
         }
@@ -185,7 +185,7 @@ block_41:
         }
     }
     if (D_800D31D8 == 4) {
-        if (((M2C_FIELD(&wonderPauseMenuTextBuffer, s32 *, 0x24) & 0x8000) && (D_800D31E4 >= 0x3C)) || ((M2C_FIELD(&wonderPauseMenuTextBuffer, s32 *, 0x24) & 0x1000) && (D_800D31E4 >= 0x3C)) || (D_800D31E4 >= 0x12C)) {
+        if (((M2C_FIELD(&wonderPauseMenuTextBuffers, s32 *, 0x24) & 0x8000) && (D_800D31E4 >= 0x3C)) || ((M2C_FIELD(&wonderPauseMenuTextBuffers, s32 *, 0x24) & 0x1000) && (D_800D31E4 >= 0x3C)) || (D_800D31E4 >= 0x12C)) {
             setWonderVideoBuffer(1U);
             waitForAssetTransfers();
             releaseHeapBlock(D_80120200);

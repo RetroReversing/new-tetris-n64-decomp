@@ -10,7 +10,7 @@ typedef struct { u8 b[3]; } AiTri;
 typedef struct { u8 count[2]; AiTri list[2][400]; } AiList;
 typedef struct { s16 score; u8 b[6]; } AiScore;
 typedef struct { u8 pad0; s8 sel[6]; AiTri pos[1]; } AiPiece;
-extern AiList *D_800E1F20;
+extern AiList *aiScrollerAssetBuffer;
 typedef struct { AiTri c[200]; } AiGrid;
 typedef struct { AiTri c[20][10]; } AiGrid2;
 typedef struct { u8 x, y, z; } AiPos;
@@ -43,7 +43,7 @@ s32 scoreAiPlacement(AiPiece *arg0, u8 arg1, u8 *arg2, u8 arg3, u8 arg4)
   var_s1 = 0;
   var_s0 = *arg2;
   temp_s4 = arg0->pos[arg0->sel[arg1]].b;
-  while (var_s1 < D_800E1F20->count[arg3])
+  while (var_s1 < aiScrollerAssetBuffer->count[arg3])
   {
     if (var_s0 >= 0xC8)
     {
@@ -51,7 +51,7 @@ s32 scoreAiPlacement(AiPiece *arg0, u8 arg1, u8 *arg2, u8 arg3, u8 arg4)
       *arg2 = var_s0 = 0xC8;
       return 0;
     }
-    base = D_800E1F20->list[arg3][var_s1].b;
+    base = aiScrollerAssetBuffer->list[arg3][var_s1].b;
     sp5B = base[0];
     sp5A = *((s8 *) (base + 1));
     sp59 = base[2];

@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK releaseHeapBlock(s32);                         /* extern */
-extern s32 D_800E1F20;
+extern s32 aiScrollerAssetBuffer;
 
 void func_8003E004(void) {
-    if (D_800E1F20 != 0) {
-        releaseHeapBlock(D_800E1F20);
-        D_800E1F20 = 0;
+    if (aiScrollerAssetBuffer != 0) {
+        releaseHeapBlock(aiScrollerAssetBuffer);
+        aiScrollerAssetBuffer = 0;
     }
 }

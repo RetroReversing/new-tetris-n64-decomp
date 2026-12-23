@@ -1,7 +1,7 @@
 extern u8 *gAiPlacementData;
 extern s8 D_800E1F55;
 extern s32 D_8011EB2C[];
-extern u8 wonderPauseMenuTextBuffer[];
+extern u8 wonderPauseMenuTextBuffers[];
 extern s32 D_8011F210;
 /**
  * Checks that the selected wonder menu item's text buffer is the expected one. If it is, the function
@@ -11,7 +11,7 @@ void updateWonderMenuSelection(void)
 {
   if (gAiPlacementData != NULL)
   {
-    if (((s32) D_8011F210) != ((s32) (((*gAiPlacementData * 0xB8) + wonderPauseMenuTextBuffer))))
+    if (((s32) D_8011F210) != ((s32) (((*gAiPlacementData * 0xB8) + wonderPauseMenuTextBuffers))))
     {
       D_800E1F55 = -1;
       return;
