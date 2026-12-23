@@ -9,7 +9,7 @@ typedef struct LineEffect {
     s32 data[10];
 } LineEffect;
 
-void func_80069684(void *);
+void setupLineEffectState(void *);
 void initializeLineEffectState(void *, s32);
 void initializeLineEffectFields(void *, s32);
 void clearLineEffectCounters(void *, s32);
@@ -30,7 +30,7 @@ void initializeLineEffect(LineEffect *lineEffect, s32 rowIndex, u8 effectType) {
     }
     switch (effectType) {
     case 0:
-        func_80069684(lineEffect);
+        setupLineEffectState(lineEffect);
         return;
     case 1:
         initializeLineEffectState(lineEffect, rowIndex);

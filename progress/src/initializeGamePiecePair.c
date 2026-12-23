@@ -1,6 +1,6 @@
 typedef struct { s16 lo; s16 hi; } Pair;
 
-void func_8006D17C(void *, u8, u8);
+void initializeGamePiecePairFields(void *, u8, u8);
 void setPiecePairSpawnPosition(s16 *, s32, s32, u8);
 void func_80065FF0(s8 *);
 s32 generateNextPieceSeed(u32);
@@ -19,7 +19,7 @@ void initializeGamePiecePair(s8 *gameState, u32 *randomSeed, u8 playerId, u8 opp
     register u8 pieceIndex;
     register void *pieceDefinition;
 
-    func_8006D17C(gameState + 0x1498, playerId, opponentId);
+    initializeGamePiecePairFields(gameState + 0x1498, playerId, opponentId);
     *(u8 *)(gameState + 0x1496) = 0x10;
     setPiecePairSpawnPosition((s16 *)(gameState + 0x1490), numberOfActivePlayers, D_8011EF21, mode);
     *(s8 *)(gameState + 0x1494) = 0;
