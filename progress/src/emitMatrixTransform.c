@@ -1,4 +1,4 @@
-s32 appendWonderSceneDisplayList(s32 *, void *, s32 *);
+s32 appendWonderPuffDisplayList(s32 *, void *, s32 *);
 s32 guMtxF2L(f32 *, s32);
 
 typedef struct { s32 w0; s32 w1; } GfxW;
@@ -19,5 +19,5 @@ void emitMatrixTransform(GfxW *displayList, void *object, s32 *transformState, v
     guMtxF2L(matrix, (s32)((s8 *)object + (matrixBufferIndex << 6)));
     command = displayList++;
     command->w0 = 0xDA380003; command->w1 = (s32)((s8 *)object + (matrixBufferIndex * 0x40));
-    appendWonderSceneDisplayList((s32 *)displayList, object, transformState);
+    appendWonderPuffDisplayList((s32 *)displayList, object, transformState);
 }

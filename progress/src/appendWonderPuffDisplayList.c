@@ -44,7 +44,11 @@ void guMtxF2L(MtxF4 *, MtxT *);
 extern GfxT D_800D9208[];
 extern GfxT D_800D9248[];
 
-GfxT *appendWonderSceneDisplayList(GfxT *gfx, PuffSys *sys, Cam *cam) {
+/**
+ * Appends graphics commands for each active Wonder Viewer puff. It builds each puff's scaled camera
+ * transform, interpolates its color and alpha, and returns the updated display-list pointer.
+ */
+GfxT *appendWonderPuffDisplayList(GfxT *gfx, PuffSys *sys, Cam *cam) {
     s32 i;
     Puff *p;
     s32 which;

@@ -1,4 +1,8 @@
-s32 encodeLzBlock(u8 *arg0, u32 arg1, u8 *arg2, u32 *arg3, void *arg4) {
+/**
+ * Compresses an input block with LZ style literal and back reference tokens. It writes the encoded
+ * byte count through the output parameter and returns the number of input bytes left for the caller.
+ */
+s32 encodeLz77Block(u8 *arg0, u32 arg1, u8 *arg2, u32 *arg3, void *arg4) {
     register u8 *ip;
     u8 *op;
     u8 *in_end = arg0 + arg1;
