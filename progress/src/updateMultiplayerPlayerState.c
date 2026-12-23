@@ -2,7 +2,7 @@ void initializeLineClearAnimations(u8 *);
 void updateMultiPlayerTurnState(u8 *, s32);
 void initializeKeySpinVelocity(u8 *);
 void updateMultiplayerPieceState(u8 *, s32);
-void func_8006C644(u8 *);
+void initializeMultiplayerPlayerState(u8 *);
 void updateMultiplayerFallingPieceRow(u8 *, s32);
 void updateMultiplayerEnclosureState(void *);
 void playPieceMoveSound(s32 *, s32 *, s32);
@@ -36,7 +36,7 @@ u8 updateMultiplayerPlayerState(u8 *playerState, s32 turnMode) {
             updateMultiplayerPieceState(playerState, turnMode);
             break;
         case 7:
-            func_8006C644(playerState);
+            initializeMultiplayerPlayerState(playerState);
             break;
         case 8:
             updateMultiplayerFallingPieceRow(playerState, turnMode);
