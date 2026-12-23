@@ -31,7 +31,7 @@ void updateNameEntry();
 s32 func_8007A5D4();
 void func_8007A62C();
 void func_8007A648();
-u32 func_8007A660();
+u32 countSetBits();
 void initializePieceRenderState();
 MenuNode *createWonderSceneObject();
 s32 func_8007AADC();
@@ -1314,7 +1314,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                         name->mode = 0xFA;
                                         return;
                                     }
-                                    if (func_8007A660(D_8011FCF0) >= 0x10) {
+                                    if (countSetBits(D_8011FCF0) >= 0x10) {
                                         name->mode = 0xF3;
                                         return;
                                     }
@@ -1372,11 +1372,11 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                 }
                                 name->key = 0;
                                 name->cursor = 0;
-                                if (&D_800D5850 == items && func_8007A660(D_8011FCF0) >= 0x10) {
+                                if (&D_800D5850 == items && countSetBits(D_8011FCF0) >= 0x10) {
                                     name->mode = 0xF3;
                                     return;
                                 }
-                                if (&D_800D5D48 == items && func_8007A660(D_8011FCF0) >= 0xE) {
+                                if (&D_800D5D48 == items && countSetBits(D_8011FCF0) >= 0xE) {
                                     name->mode = 0xF3;
                                     D_800D3DD4 = 1;
                                     return;

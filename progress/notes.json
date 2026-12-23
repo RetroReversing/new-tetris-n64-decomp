@@ -1933,7 +1933,7 @@
   "score_after": 930
  },
  {
-  "function": "func_80072140",
+  "function": "initializeWonderPauseMenuState",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1726 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), the saved C scores 1932 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795733841.444543,
@@ -1957,7 +1957,7 @@
   "score_after": 410
  },
  {
-  "function": "func_8006DBB8",
+  "function": "updateBoardPieceQueue",
   "text": "Profile probe: this saved C scores 897 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 2011 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795733993.5337799,
@@ -3656,7 +3656,7 @@
   "score_after": 489
  },
  {
-  "function": "func_8006DBB8",
+  "function": "updateBoardPieceQueue",
   "text": "Profile probe: this saved C scores 897 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1582 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795799149.199115,
@@ -3688,7 +3688,7 @@
   "score_after": 340
  },
  {
-  "function": "func_80072140",
+  "function": "initializeWonderPauseMenuState",
   "text": "Profile probe: this saved C scores 1135 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 1315 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795799400.538223,
@@ -5068,7 +5068,7 @@
   "score_after": 505
  },
  {
-  "function": "func_80072140",
+  "function": "initializeWonderPauseMenuState",
   "text": "Profile probe: this saved C scores 1135 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 1315 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795822779.521565,
@@ -5124,7 +5124,7 @@
   "score_after": 2157
  },
  {
-  "function": "func_8006DBB8",
+  "function": "updateBoardPieceQueue",
   "text": "Profile probe: this saved C scores 897 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1560 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795822803.31484,
@@ -6435,7 +6435,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:7f979c41dbcd099a149f2bad1eddb1d2372b2ed1bb9885387f44ae1c5956c2f8"
  },
  {
-  "function": "func_80072140",
+  "function": "initializeWonderPauseMenuState",
   "text": "MATCHED (score 0) with: D_800D05C0 = func_8007E03C(0x8C); ptr = D_800D05C0; if (!ptr) return 0; ptr[0x88]=0 (s8); ptr[0x89]=arg0 (u8); ptr[0]=1 (s8); return 1; \u2014 the source store order is 0x88, 0x89, 0x0, and IDO -O1 schedules the arg0 lbu early and emits stores 0x88, 0x0, 0x89. Using a `register u8 tmp` local instead puts it in $s1 and adds save/restore; plain `u8 tmp` spills to stack. Store-order permutation was the fix.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795831188.315296,
@@ -6444,7 +6444,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:ee1e9c2c2b214596d65c72094c53ba04fce49c39c716a1d95773e1c8fcf40d4b:9c295f0cf5afa828f45de7238abb1a84db2c19b2794a6bde701ad7ff4b44f170"
  },
  {
-  "function": "func_8006DBB8",
+  "function": "updateBoardPieceQueue",
   "text": "MATCHED: loop counter must be `register s32 var_s0` (loaded from u16 field via lhu), NOT u16 \u2014 a u16 local makes IDO emit `andi $t7,$s0,0xffff; move $s0,$t7` after the decrement. Final store stays `*(u16 *)((s8 *)arg0 + 0x12C2) = 0;`. Clean rewrite from score 1672 \u2192 210 with register locals, then 0 with s32 counter.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795831226.186923,

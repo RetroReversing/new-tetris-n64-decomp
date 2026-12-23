@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK updateGameplayPlayers(M2C_UNK *);                   /* extern */
 M2C_UNK renderAllPlayers(M2C_UNK *);                   /* extern */
 M2C_UNK updatePlayerResultsAndRecords();                            /* extern */
-s32 func_80072140(u8);                              /* extern */
+s32 initializeWonderPauseMenuState(u8);                              /* extern */
 s32 getGameUpdateDelta();                                /* extern */
 extern s8 gWonderViewerConfig;
 extern s8 wonderSceneReady;
@@ -41,7 +41,7 @@ void updateWonderSceneFrame(void) {
             updatePlayerResultsAndRecords();
             break;
         case 1:
-            if (func_80072140(D_80110A04) != 0) {
+            if (initializeWonderPauseMenuState(D_80110A04) != 0) {
                 wonderSceneReady = 0xB;
                 gWonderViewerConfig = 0;
             }
