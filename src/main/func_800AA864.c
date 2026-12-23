@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,9 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800AA864(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+/**
+ * Clears the command and result fields at offsets 8 and 12 in a controller pak command record. Returns
+ * zero after resetting both fields.
+ */
+s32 func_800AA864(void *command) {
+    M2C_FIELD(command, s32 *, 8) = 0;
+    M2C_FIELD(command, s32 *, 0xC) = 0;
     return 0;
 }
 

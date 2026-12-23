@@ -18,8 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80060A1C(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0) = 0;
-    M2C_FIELD(arg0, s8 *, 1) = 0;
+/**
+ * Clears the two leading input state bytes in a controller record.
+ */
+void func_80060A1C(void *controllerState) {
+    M2C_FIELD(controllerState, s8 *, 0) = 0;
+    M2C_FIELD(controllerState, s8 *, 1) = 0;
 }
 

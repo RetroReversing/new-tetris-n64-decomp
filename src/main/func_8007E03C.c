@@ -4,7 +4,7 @@ void printHeapWalkStatistics(void);
 void reportGameError(u8 *, void *);
 void debugPrint(s32 *);
 extern void *assetHeapFreeList;
-extern u32 D_800D3198;
+extern u32 gPlayerState;
 extern char D_800DE040[];
 
 /**
@@ -19,7 +19,7 @@ void *func_8007E03C(s32 requestedSize) {
 
     block = assetHeapFreeList;
     alignedSize = (requestedSize + 0xF) & ~0xF;
-    D_800D3198 += alignedSize;
+    gPlayerState += alignedSize;
     if (block != NULL) {
         do {
             if ((*(void **)block == NULL) && (*(u32 *)(block + 4) >= alignedSize)) {

@@ -30,7 +30,7 @@ M2C_UNK initializeVersusMenu(M2C_UNK);                     /* extern */
 extern void *gHallOfFameMenuState;
 extern s8 gWonderViewerConfig;
 extern s8 wonderSceneReady;
-extern s8 D_800D3CF0;
+extern s8 eepromOperationState;
 extern M2C_UNK D_800D5808;
 extern M2C_UNK D_800D5850;
 extern M2C_UNK D_800D5CE8;
@@ -56,7 +56,7 @@ void func_80045C9C(void) {
     freeHeapBlock(gHallOfFameMenuState);
     gHallOfFameMenuState = NULL;
     waitForAssetTransfers();
-    D_800D3CF0 = 0;
+    eepromOperationState = 0;
     if (temp_s1 == 0xE) {
         wonderSceneReady = 8;
         initializeWonderViewer(getHallOfFamePage(temp_s2), 1, 0);

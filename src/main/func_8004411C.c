@@ -9,7 +9,7 @@ typedef struct {
 extern s32 *D_800CF510[];
 extern s32 *D_800CF744[];
 void initializeOptionalDisplayTransforms();
-void func_800A4654();
+void clearHallOfFameEntryFlag();
 
 /**
  * Selects animation tables for a character and initializes each animation entry until the table's null
@@ -23,7 +23,7 @@ void func_8004411C(S_func_8004411C_arg0 *character) {
     if (character->entries[animationIndex]) {
         do {
             initializeOptionalDisplayTransforms(character->entries[animationIndex], 1);
-            func_800A4654(*character->entries[animationIndex]);
+            clearHallOfFameEntryFlag(*character->entries[animationIndex]);
             animationIndex++;
         } while (character->entries[animationIndex]);
     }

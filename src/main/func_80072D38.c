@@ -3,7 +3,7 @@
 s32 generateNextPieceSeed(u32);
 void initializePlayerPieceStateRecord(void *, u32);
 void setPlayerIndicatorValue(s32, u8, u8);
-void func_80072E2C(char *, s32);
+void storeByteAtOffsetZero(char *, s32);
 extern u8 D_8011EF21;
 
 /**
@@ -14,7 +14,7 @@ void func_80072D38(u8 *pieceState, s32 *seed) {
     register s32 pieceIndex;
 
     *(s8 *)(pieceState + 1) = 0;
-    func_80072E2C((char *)pieceState, 0);
+    storeByteAtOffsetZero((char *)pieceState, 0);
     *(s8 *)(pieceState + 0x1C) = 0;
     *(s32 *)(pieceState + 8) = 0;
     *(s32 *)(pieceState + 0xC) = 0;

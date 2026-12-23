@@ -2,8 +2,11 @@
 #line 1 "func.c"
 extern s32 loadAudioDataToHeap;
 
-s32 *func_80085CF4(s32 arg0) {
-    arg0 = 0;
+/**
+ * Returns the address of the audio data loader for the audio task system. The task message is ignored.
+ */
+s32 *func_80085CF4(s32 taskMessage) {
+    taskMessage = 0;
     return &loadAudioDataToHeap;
 }
 

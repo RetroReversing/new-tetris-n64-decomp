@@ -18,7 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80084C90(s32 arg0, void *arg1) {
-    M2C_FIELD(arg1, s16 *, 0x1582) = arg0;
+/**
+ * Stores a signed 16-bit state value at byte offset 0x1582 in the supplied controller pak state block.
+ */
+void func_80084C90(s32 stateValue, void *controllerState) {
+    M2C_FIELD(controllerState, s16 *, 0x1582) = stateValue;
 }
 

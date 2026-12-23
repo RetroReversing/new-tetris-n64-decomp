@@ -36,7 +36,7 @@ extern s32 D_800CFD50;
 extern u8 D_800CFEE4;
 extern u8 wonderSceneReady;
 extern s32 wonderPauseMenuSoundBank;
-extern u8 D_800D3CF0;
+extern u8 eepromOperationState;
 extern s32 D_800D3CF8;
 extern s32 D_800D3CFC;
 extern s32 controllerInputState[];
@@ -113,7 +113,7 @@ void func_80099674(MenuState *arg0) {
         D_800D3D30 = 1;
         D_800D3D2C++;
         if (D_800D3D2C == 1000) {
-            D_800D3CF0 = 3;
+            eepromOperationState = 3;
             D_800D3D2C = 0;
         }
     } else {

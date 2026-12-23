@@ -16,8 +16,8 @@ void clearHallOfFameTransition();
 s32 getMenuTextWidth();
 void initializeLogoFadeIn(f32);
 s32 getGameUpdateDelta();
-void func_800A4620();
-void func_800A4630();
+void enableHallOfFameDisplayFlag();
+void clearHallOfFameCommandFlag();
 void freeAnimationScene();
 void releaseHallOfFameOverlay();
 s32 drawMenuText();
@@ -74,8 +74,8 @@ void func_80044748(void) {
                     startHallOfFameTransition(*(s32 *)(M2C_FIELD(temp_s0, s32 *, 8) + (var_s1 * 4)));
                     M2C_FIELD(*(s32 *)(M2C_FIELD(temp_s0, s32 *, 8) + (var_s1 * 4)), f32 *, 0x24) = (f32) (M2C_FIELD(temp_s0, u16 *, 2) - temp_s4);
                     if ((getHallOfFamePage(M2C_FIELD(temp_s0, s8 *, 1)) >= 3) && (var_s1 == 0)) {
-                        func_800A4620(*M2C_FIELD(M2C_FIELD(temp_s0, s32 **, 8), s32 **, 4));
-                        func_800A4630(*M2C_FIELD(M2C_FIELD(temp_s0, s32 **, 8), s32 **, 0));
+                        enableHallOfFameDisplayFlag(*M2C_FIELD(M2C_FIELD(temp_s0, s32 **, 8), s32 **, 4));
+                        clearHallOfFameCommandFlag(*M2C_FIELD(M2C_FIELD(temp_s0, s32 **, 8), s32 **, 0));
                         clearHallOfFameTransition(M2C_FIELD(M2C_FIELD(temp_s0, s32 **, 8), s32 **, 4));
                     }
                 }

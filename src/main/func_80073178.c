@@ -1,6 +1,9 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-void func_80073178(void *arg0, u8 arg1, u8 arg2) {
-    (*(s8 *)((s8 *)arg0 + arg1 + 1)) = (s8) (arg2);
+/**
+ * Stores a signed cell value at the requested offset in a landfill row.
+ */
+void func_80073178(void *landfillRow, u8 cellIndex, u8 value) {
+    (*(s8 *)((s8 *)landfillRow + cellIndex + 1)) = (s8) (value);
 }
 

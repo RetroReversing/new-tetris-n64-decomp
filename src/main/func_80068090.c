@@ -18,7 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80068090(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x538) = 1;
+/**
+ * Marks the game session's scroller as ready by setting its ready byte. initializeGameSessionScroller
+ * calls this after preparing the scroller.
+ */
+void func_80068090(void *session) {
+    M2C_FIELD(session, s8 *, 0x538) = 1;
 }
 

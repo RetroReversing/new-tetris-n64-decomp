@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800ADA34(void *arg0, f32 arg1, f32 arg2) {
-    M2C_FIELD(arg0, f32 *, 0x10C) = arg1;
-    M2C_FIELD(arg0, f32 *, 0x110) = arg2;
+/** Stores the two supplied velocity components in the player state. */
+void func_800ADA34(void *player, f32 velocityX, f32 velocityY) {
+    M2C_FIELD(player, f32 *, 0x10C) = velocityX;
+    M2C_FIELD(player, f32 *, 0x110) = velocityY;
 }
-

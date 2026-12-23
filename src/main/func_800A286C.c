@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,9 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u8 D_8011EEEC;
+extern u8 gControllerStatusByte;
 
-void func_800A286C(void *arg0) {
-    D_8011EEEC = M2C_FIELD(arg0, u8 *, 0xC);
+/**
+ * Copies the status byte at offset 0xC in a controller record to the shared controller status byte.
+ */
+void func_800A286C(void *controllerRecord) {
+    gControllerStatusByte = M2C_FIELD(controllerRecord, u8 *, 0xC);
 }
 

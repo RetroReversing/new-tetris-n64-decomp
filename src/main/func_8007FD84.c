@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK resetGameStateFields(s32);                         /* extern */
+M2C_UNK clearGameStateRecordFields(s32);                         /* extern */
 
 /**
- * Passes the game-state record to resetGameStateFields, which clears three fields used by the game.
+ * Passes the game-state record to clearGameStateRecordFields, which clears three fields used by the game.
  * This wrapper preserves the caller-facing entry point.
  */
 void func_8007FD84(s32 gameState) {
-    resetGameStateFields(gameState);
+    clearGameStateRecordFields(gameState);
 }
 

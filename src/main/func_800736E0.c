@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80073178(void *, u8, u8); /* matched callee */
+void setLandfillCellValue(void *, u8, u8); /* matched callee */
 void initializeIndicatorRow(u8 *, u8);      /* matched callee */
 
 /**
@@ -31,7 +31,7 @@ void func_800736E0(u8 *indicatorState, u8 selectedRow, u8 indicatorValue) {
     rowIndex = 0;
     if (rowIndex < *(u8 *)(indicatorState + 4)) {
         do {
-            func_80073178((void *)(*(s32 *)(indicatorState + 0) + rowIndex * 0xC), selectedRow, indicatorValue);
+            setLandfillCellValue((void *)(*(s32 *)(indicatorState + 0) + rowIndex * 0xC), selectedRow, indicatorValue);
             rowIndex += 1;
         } while (rowIndex < *(u8 *)(indicatorState + 4));
     }

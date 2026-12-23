@@ -1,3 +1,7 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-void func_80072E2C(char *p, int value) { *(char *)(p + (0)) = value; }
+/**
+ * Stores the supplied byte value at the start of a buffer. It is shared by game setup, menu selection
+ * reset, and player piece initialization.
+ */
+void func_80072E2C(char *destination, int byteValue) { *(char *)(destination + (0)) = byteValue; }

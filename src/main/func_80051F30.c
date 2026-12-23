@@ -5,7 +5,7 @@ s32 selectPlayerGameState(u32);
 s32 selectAiPlacementTargetText(u32);
 s32 renderPlayerScene(s32);
 s32 renderWonderGameScene();
-s32 func_8006CF08(s32 *, s32 *);
+s32 preserveRenderCallArguments(s32 *, s32 *);
 s32 renderLandfillMode();
 extern void *playerLandfillRenderStates;
 /**
@@ -22,17 +22,17 @@ void func_80051F30(u8 *arg0)
     renderWonderGameScene();
     playerLandfillRenderStates = arg0 + 0xE0E8;
     renderLandfillMode();
-    func_8006CF08("BEFORE", "TETBREND");
+    preserveRenderCallArguments("BEFORE", "TETBREND");
     for (var_s0 = 0; var_s0 < arg0[5]; var_s0++) {
-      func_8006CF08("BEFORE", "GSETGP");
+      preserveRenderCallArguments("BEFORE", "GSETGP");
       selectPlayerGameState(var_s0);
-      func_8006CF08("BEFORE", "PSETGP");
+      preserveRenderCallArguments("BEFORE", "PSETGP");
       selectAiPlacementTargetText(var_s0);
-      func_8006CF08("BEFORE", "TRENDER");
+      preserveRenderCallArguments("BEFORE", "TRENDER");
       renderPlayerScene(*(s32 *)(arg0 + 0xE12C + var_s0 * 4));
     }
-    func_8006CF08("BEFORE", "TAREND");
-    func_8006CF08("BEFORE", "TAFTEREND");
+    preserveRenderCallArguments("BEFORE", "TAREND");
+    preserveRenderCallArguments("BEFORE", "TAFTEREND");
   }
 }
 

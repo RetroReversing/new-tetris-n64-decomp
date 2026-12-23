@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-void func_8008777C();
+void finishGameMessage();
 void debugPrint();
 void loadWonderImage();
 s32 getWonderImageLoadSize(s32, s32);
@@ -39,7 +39,7 @@ void func_80084AB0(s32 songId, void *audioState) {
     *(s16 *)((char *)audioState + 0x1580) = (s16)songId;
     *(s16 *)((char *)audioState + 0x1582) = (s16)songId;
     *(u8 *)((char *)audioState + 0x1584) = 1;
-    func_8008777C(audioState);
+    finishGameMessage(audioState);
     waitForGraphicsTaskCompletion(audioState);
 }
 

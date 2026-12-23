@@ -18,9 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8007FD74(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0) = 0;
+/**
+ * Clears three fields in the game-state record. The caller uses this helper to reset that part of the
+ * saved state.
+ */
+void func_8007FD74(void *gameState) {
+    M2C_FIELD(gameState, s32 *, 8) = 0;
+    M2C_FIELD(gameState, s32 *, 0xC) = 0;
+    M2C_FIELD(gameState, s32 *, 0) = 0;
 }
 

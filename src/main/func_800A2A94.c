@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,7 +20,10 @@ extern f32 m2c_fbits;
 
 extern u8 D_8011EAED;
 
-void func_800A2A94(void *arg0) {
-    D_8011EAED = M2C_FIELD(arg0, u8 *, 0xC);
+/**
+ * Copies the task's byte at offset 0xC into shared audio-related state.
+ */
+void func_800A2A94(void *audioTask) {
+    D_8011EAED = M2C_FIELD(audioTask, u8 *, 0xC);
 }
 

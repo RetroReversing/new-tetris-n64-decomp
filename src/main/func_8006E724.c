@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 void incrementBoardCellValue(s32 *, s32); /* matched callee */
-void func_8006DCC0(void *); /* matched callee */
+void initializeScrollerBounds(void *); /* matched callee */
 M2C_UNK clearScrollerAssetBuffer(void *, s32);                 /* extern */
 M2C_UNK setupScrollerSlot(void *);                      /* extern */
 M2C_UNK initializeScrollerEntry(s32);                         /* extern */
@@ -37,7 +37,7 @@ void func_8006E724(u8 *scroller) {
     register s32 remainingRecords;
 
     M2C_FIELD(scroller, u16 *, 0x1614) = 0xC8U;
-    func_8006DCC0(scroller + 0x344);
+    initializeScrollerBounds(scroller + 0x344);
     clearScrollerAssetBuffer(scroller + 0x1608, M2C_FIELD(scroller, u16 *, 0x1614) + 1);
     incrementBoardCellValue(scroller + 0x1608, 0);
     M2C_FIELD(scroller, s32 *, 0) = allocateScrollerAssetBuffer(M2C_FIELD(scroller, u16 *, 0x1614) * 0x10);

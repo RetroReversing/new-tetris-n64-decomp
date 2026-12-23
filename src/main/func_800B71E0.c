@@ -25,7 +25,7 @@ typedef struct IoMesg {
     IoMesgHdr hdr;
 } IoMesg;
 
-ViContext *func_800BFD30(void);
+ViContext *getViContext(void);
 void __osTimerInterrupt(void);
 void applyVideoInterfaceMode(void);
 u32 osGetCount(void);
@@ -49,7 +49,7 @@ void func_800B71E0(void *deviceManager) {
 
     message = NULL;
     hasInitialCount = 0;
-    viContext = func_800BFD30();
+    viContext = getViContext();
     D_8012F430 = viContext->retraceCount;
     if (D_8012F430 == 0) {
         D_8012F430 = 1;
@@ -62,7 +62,7 @@ void func_800B71E0(void *deviceManager) {
             applyVideoInterfaceMode();
             D_8012F430--;
             if (D_8012F430 == 0) {
-                viContext = func_800BFD30();
+                viContext = getViContext();
                 if (viContext->msgq != NULL) {
                     osSendMesg(viContext->msgq, viContext->msg, 0);
                 }

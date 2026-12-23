@@ -21,7 +21,7 @@ M2C_UNK updateNameEntry(void *, M2C_UNK);             /* extern */
 M2C_UNK resetNameEntryInputState();                            /* extern */
 extern s16 pieceRenderDataInitialized;
 extern s16 D_800D2E1C;
-extern s8 D_800D3CF0;
+extern s8 eepromOperationState;
 extern u8 D_800D3D34;
 extern u8 D_800D5AC0;
 extern void *D_800D5ACC;
@@ -31,7 +31,7 @@ extern void *D_800D5B94;
 extern void *D_800D5BF8;
 extern u8 D_800D5CE4;
 extern u8 D_8011EAED;
-extern u8 D_8011EEEC;
+extern u8 gControllerStatusByte;
 
 /**
  * Checks the four player name-entry records for pending input and applies each active player's edit.
@@ -85,9 +85,9 @@ void func_800A2AA4(void) {
         }
         D_800D5B21 = 0xFE;
         resetNameEntryInputState();
-        D_8011EEEC = D_800D5AC0;
+        gControllerStatusByte = D_800D5AC0;
         D_8011EAED = D_800D5CE4;
-        D_800D3CF0 = 1;
+        eepromOperationState = 1;
     }
 }
 

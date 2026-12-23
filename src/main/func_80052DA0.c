@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,7 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80052DA0(void *arg0, M2C_UNK arg1) {
-    M2C_FIELD(arg0, s8 *, 1) = 0;
+/**
+ * Clears the game-finish transition flag stored at byte offset 1.
+ */
+void func_80052DA0(void *finishState, M2C_UNK frameCount) {
+    M2C_FIELD(finishState, s8 *, 1) = 0;
 }
 

@@ -6,7 +6,7 @@ s32 countQualifiedPlayers();
 s32 getRecordFlags();
 void *findPlayerRecordEntry();
 s32 recordEntryMatchesValues();
-void func_8007B420();
+void preserveRecordArgumentHome();
 void updateWonderBackdropDisplay();
 s8 isPlayerRecordEligible();
 s32 recordWonderStageResult();
@@ -20,7 +20,7 @@ extern s8 D_800D0148;
 extern s32 D_800D014C;
 extern char gWonderImageBuffer[];
 extern char D_8011EB2C[];
-extern u8 D_8011EEEC;
+extern u8 gControllerStatusByte;
 extern u8 numberOfActivePlayers;
 extern u8 D_8011F254;
 extern s32 *wonderBackdropState;
@@ -57,7 +57,7 @@ void func_80055000(void)
       *((s32 *) ((results + (playerIndex * 4)) + 0x18)) = getRecordFlags((*((s32 *) (D_8011EB2C + (playerIndex * 4)))) + 0x681C);
       *((u32 *) (results + 0x38)) += *((u32 *) ((results + (playerIndex * 4)) + 0x18));
       *((s32 *) ((results + (playerIndex * 4)) + 0x28)) = *((s32 *) ((*((s32 *) (D_8011EB2C + (playerIndex * 4)))) + 0x440));
-      if (D_8011EEEC == 1)
+      if (gControllerStatusByte == 1)
       {
         if (((Rec55000 *) results)->m8[playerIndex] >= 0xB3U)
         {
@@ -94,7 +94,7 @@ void func_80055000(void)
         {
           *((s32 *) ((results + (playerIndex * 4)) + 0x3C)) = *((s32 *) (((char *) profile) + 0xC));
           recordWonderStageResult(*((s32 *) (((char *) profile) + 0xC)), results, playerIndex);
-          func_8007B420(*((s32 *) (((char *) profile) + 0xC)));
+          preserveRecordArgumentHome(*((s32 *) (((char *) profile) + 0xC)));
           switch ((*((u8 *) (((char *) profile) + 0xB))) & 0xF)
           {
             case 0xD:

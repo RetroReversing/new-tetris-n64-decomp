@@ -2,7 +2,7 @@
 #line 1 "func.c"
 #define F(expr, type, off) (*(type *)((s8 *)(expr) + (off)))
 
-extern void func_800529A8(void *, s32);
+extern void addPlayerResultScore(void *, s32);
 extern void initializePlayerResultFlags(void *);
 extern void initializeLineEffect(void *, s32, u8);
 extern void markLandfillRenderStateComplete(u8);
@@ -30,7 +30,7 @@ void func_800698E0(u8 *gameState) {
 
     if ((F(gameState, u32, 0x3F0) == 4) && (F(gCurrentFallingPiece, u8, 0x13) == 5)) {
         isSpecialMode = 1;
-        func_800529A8(D_8011EF10 + 0x14, 1);
+        addPlayerResultScore(D_8011EF10 + 0x14, 1);
     } else {
         isSpecialMode = 0;
     }
@@ -46,12 +46,12 @@ void func_800698E0(u8 *gameState) {
     for (; (u32)playerIndex < 0x14U; playerIndex++, playerFlags += 2) {
         initializePlayerResultFlags((gameState + 0x2C) + (playerIndex * 0x30));
         if (F(playerFlags, u8, 1) != 0) {
-            func_800529A8(D_8011EF10 + 0x14, 1);
+            addPlayerResultScore(D_8011EF10 + 0x14, 1);
             rowCount = markPlayerResultPieceCells(playerIndex, 1);
-            func_800529A8(D_8011EF10 + 0x14, rowCount * 5);
+            addPlayerResultScore(D_8011EF10 + 0x14, rowCount * 5);
             clearedRows = rowCount > 0;
             rowCount = markPlayerResultPieceCells(playerIndex, 2);
-            func_800529A8(D_8011EF10 + 0x14, rowCount * 0xA);
+            addPlayerResultScore(D_8011EF10 + 0x14, rowCount * 0xA);
             bonusRows = rowCount > 0;
             if ((clearedRows != 0) || (bonusRows != 0)) {
                 D_800D0540 += 1;

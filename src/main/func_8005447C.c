@@ -25,7 +25,7 @@ M2C_UNK updateBothPlayerPieceAnimations(s32);                         /* extern 
 M2C_UNK renderActivePlayerPiece(s32);                         /* extern */
 M2C_UNK renderNextPieceTrails();                            /* extern */
 M2C_UNK renderActiveWonderImages(s32);                         /* extern */
-M2C_UNK func_8006CF08(M2C_UNK *, M2C_UNK *);        /* extern */
+M2C_UNK preserveRenderCallArguments(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK renderPlayerSpriteList();                            /* extern */
 
 /**
@@ -36,20 +36,20 @@ void func_8005447C(s32 playerState) {
 int *__repair_home0 = &playerState;
 
     setupGameplayRenderState();
-    func_8006CF08("AFTER", "GameCamera_Render");
+    preserveRenderCallArguments("AFTER", "GameCamera_Render");
     renderPlayerSpriteList();
-    func_8006CF08("AFTER", "MobileCubes_Render");
+    preserveRenderCallArguments("AFTER", "MobileCubes_Render");
     renderActivePlayerPiece((*__repair_home0) + 0x830);
-    func_8006CF08("AFTER", "CurrentPiece_Render");
+    preserveRenderCallArguments("AFTER", "CurrentPiece_Render");
     updateBothPlayerPieceAnimations((*__repair_home0) + 0x51F0);
-    func_8006CF08("AFTER", "PieceHold_Render");
+    preserveRenderCallArguments("AFTER", "PieceHold_Render");
     renderNextPieceTrails();
-    func_8006CF08("AFTER", "NextPieces_Render");
+    preserveRenderCallArguments("AFTER", "NextPieces_Render");
     drawPlayerRecordFlags((*__repair_home0) + 0x6808);
-    func_8006CF08("AFTER", "GameStats_Render");
+    preserveRenderCallArguments("AFTER", "GameStats_Render");
     renderActiveWonderImages((*__repair_home0) + 0x44C);
-    func_8006CF08("AFTER", "Multisquares_RenderGlows");
+    preserveRenderCallArguments("AFTER", "Multisquares_RenderGlows");
     drawVisiblePieceSprite((*__repair_home0) + 8);
-    func_8006CF08("AFTER", "FrameAct_Render");
+    preserveRenderCallArguments("AFTER", "FrameAct_Render");
 }
 

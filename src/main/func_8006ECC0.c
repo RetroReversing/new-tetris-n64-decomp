@@ -3,7 +3,7 @@
 void emitSpriteDisplayList(void *, void *);
 void updateAudioMorph(void *);
 void setTrailPieceCount(u16);
-void func_80070D30(u8);
+void setTrailSystemMode(u8);
 s32 loadSpriteTextureTile(s32);
 void resetDisplayListState(s32);
 void setTrailRenderMode(u8);
@@ -20,7 +20,7 @@ void func_8006ECC0(void)
 
     playerState = gAiPieceAnimationState;
     setTrailPieceCount(0x100);
-    func_80070D30(*(u8 *)((char *)playerState + 6));
+    setTrailSystemMode(*(u8 *)((char *)playerState + 6));
     loadSpriteTextureTile(*(s32 *)((char *)playerState + 8));
     setTrailRenderMode(0);
     spritesRemaining = *(u8 *)((char *)playerState + 5);

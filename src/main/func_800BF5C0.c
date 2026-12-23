@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,13 +20,16 @@ extern f32 m2c_fbits;
 
 extern void *__osRunningThread;
 
-s32 func_800BF5C0(void *arg0) {
-    void *var_a0;
+/**
+ * Returns a thread's priority, using the currently running thread when the argument is NULL.
+ */
+s32 func_800BF5C0(void *thread) {
+    void *targetThread;
 
-    var_a0 = arg0;
-    if (var_a0 == NULL) {
-        var_a0 = __osRunningThread;
+    targetThread = thread;
+    if (targetThread == NULL) {
+        targetThread = __osRunningThread;
     }
-    return M2C_FIELD(var_a0, s32 *, 4);
+    return M2C_FIELD(targetThread, s32 *, 4);
 }
 

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80070D30(u8); /* matched callee */
+void setTrailSystemMode(u8); /* matched callee */
 M2C_UNK updateTrailGeometryState();                            /* extern */
 M2C_UNK setActiveTrailPieceCount(M2C_UNK);                     /* extern */
 M2C_UNK setActiveTrailDimensions(M2C_UNK, M2C_UNK);            /* extern */
@@ -62,6 +62,6 @@ void func_80070D40(void *arg0, s32 arg1) {
     setTrailSegmentBounds(0, 0);
     setTrailPieceCount(0x100);
     setTrailRenderMode(0);
-    func_80070D30(0xFFU);
+    setTrailSystemMode(0xFFU);
     updateTrailGeometryState();
 }

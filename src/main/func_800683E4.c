@@ -26,7 +26,7 @@ typedef struct S_sub800683E4 {
 void renderNextPieceShadow(u8 *, u8);
 void setTrailPieceCount(u16);
 void renderPieceAnimation(void *);
-void func_8006CF08(void *, void *);
+void preserveRenderCallArguments(void *, void *);
 
 /**
  * Copies piece geometry into a temporary animation record, applies the requested scale, and renders
@@ -45,8 +45,8 @@ void func_800683E4(u8 *piece, u8 scale) {
         sub->unk_0 = (s8)(((u32)((S_arg800683E4 *)piece)->unk_16 * scale) >> 0xC);
     }
     setTrailPieceCount(((S_arg800683E4 *)piece)->unk_12);
-    func_8006CF08("AFTER", "Minos_SetScale");
+    preserveRenderCallArguments("AFTER", "Minos_SetScale");
     renderPieceAnimation(sub);
-    func_8006CF08("AFTER", "MobilePiece_Render");
+    preserveRenderCallArguments("AFTER", "MobilePiece_Render");
 }
 

@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800A4590(s32 *); /* matched callee */
-void func_800A45D8(s32 *); /* matched callee */
+void enableDisplayTransformFlag(s32 *); /* matched callee */
+void enableOptionalDisplayTransformFlag(s32 *); /* matched callee */
 M2C_UNK initializeDisplayObjectMatrices(s32 **);                      /* extern */
 
 /**
@@ -29,7 +29,7 @@ M2C_UNK initializeDisplayObjectMatrices(s32 **);                      /* extern 
 void func_80076EC0(s32 **matrixPointer, u8 applyExtraTransforms) {
     initializeDisplayObjectMatrices(matrixPointer);
     if (applyExtraTransforms != 0) {
-        func_800A4590(*matrixPointer);
-        func_800A45D8(*matrixPointer);
+        enableDisplayTransformFlag(*matrixPointer);
+        enableOptionalDisplayTransformFlag(*matrixPointer);
     }
 }

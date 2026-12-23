@@ -8,10 +8,10 @@ void updateAiPieceTargets(void);
 void updateActivePiecePreviews(void);
 s32 updateWonderSceneObject(void *, s32);
 void updateGameplayPlayerInput(void);
-s32 func_8006CF08(char *, char *);
+s32 preserveRenderCallArguments(char *, char *);
 extern u8 wonderSceneReady;
 extern s32 gFrameDelta;
-extern void *D_8011F220;
+extern void *gameSessionStatus;
 
 /** Runs scheduled gameplay updates for the current frame and returns the resulting gameplay status. */
 u8 func_8005423C(u8 *gameState) {
@@ -26,29 +26,29 @@ u8 func_8005423C(u8 *gameState) {
         updateGameplayPlayerInput();
     }
     updateWonderSceneObject(gameState + 8, gFrameDelta);
-    func_8006CF08("Tetris_Update", "FrameAct_ScheduleEvents");
-    if (((u8 *)D_8011F220)[1] == 1) {
+    preserveRenderCallArguments("Tetris_Update", "FrameAct_ScheduleEvents");
+    if (((u8 *)gameSessionStatus)[1] == 1) {
         gameState[0] = 0;
     }
     if (gameState[2] != 0 && gameState[3] == 0) {
         updateBothHeldPieces((s32)(gameState + 0x51F0), gFrameDelta);
-        func_8006CF08("Tetris_Update", "PieceHold_Update");
+        preserveRenderCallArguments("Tetris_Update", "PieceHold_Update");
         updatePlayerBoardPieceQueue((s32)(gameState + 0x830), gFrameDelta);
-        func_8006CF08("Tetris_Update", "Board_Update");
+        preserveRenderCallArguments("Tetris_Update", "Board_Update");
         advanceRecordAnimation(gameState + 0x6808, gFrameDelta);
-        func_8006CF08("Tetris_Update", "GameStats_Update");
+        preserveRenderCallArguments("Tetris_Update", "GameStats_Update");
         remainingFrames = gFrameDelta;
         if (remainingFrames > 0) {
             do {
                 updateActivePiecePreviews();
-                func_8006CF08("Tetris_Update", "FallingCubes_Update");
+                preserveRenderCallArguments("Tetris_Update", "FallingCubes_Update");
                 updateAiPieceTargets();
-                func_8006CF08("Tetris_Update", "MobileCubes_Update");
+                preserveRenderCallArguments("Tetris_Update", "MobileCubes_Update");
                 remainingFrames -= 1;
             } while (remainingFrames > 0);
         }
         updateActiveGameplayTimers(gameState + 0x44C, gFrameDelta);
-        func_8006CF08("Tetris_Update", "Multisquares_UpdateGlows");
+        preserveRenderCallArguments("Tetris_Update", "Multisquares_UpdateGlows");
     }
     if (gameState[3] != 0) {
         gameState[1] = 2;

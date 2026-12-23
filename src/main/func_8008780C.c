@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cc8b1366f70d9c7c4957.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80087770(s32);                         /* extern */
-M2C_UNK func_8008777C(s32);                         /* extern */
+M2C_UNK prepareGameMessage(s32);                         /* extern */
+M2C_UNK finishGameMessage(s32);                         /* extern */
 M2C_UNK osJamMesg(M2C_UNK *, s16 *, M2C_UNK);       /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
 extern M2C_UNK D_80128CE0;
@@ -34,11 +34,11 @@ void func_8008780C(s32 messageArgument) {
     char sp20[0x8];
     s32 pad[2];
 
-    func_80087770(messageArgument);
+    prepareGameMessage(messageArgument);
     D_80128DC0.type = 0;
     D_80128DC0.arg = messageArgument;
     osJamMesg(&D_80128CE0, &D_80128DC0, 0);
     osRecvMesg(&D_80128D18, sp20, 1);
-    func_8008777C(messageArgument);
+    finishGameMessage(messageArgument);
 }
 

@@ -7,7 +7,7 @@ extern void *D_8011FC00;
 
 extern s32 reportAssertionFailure(char *, char *, s32);
 extern void updateGameFinishMotion(void *, u32);
-extern void func_80052DA0(u8 *, u32);
+extern void clearGameFinishTransitionFlag(u8 *, u32);
 extern void advanceGameFinishEffectTimer(u8 *, u32);
 extern void updateFinishTimer(u8 *, u32);
 extern void advanceClampedValue(void *, f32);
@@ -37,7 +37,7 @@ u8 func_80053040(u8 *finishState, u32 frameCount) {
 
     switch (finishState[0]) {
         case 1:
-            func_80052DA0(finishState, frameCount);
+            clearGameFinishTransitionFlag(finishState, frameCount);
             break;
         case 2:
             advanceGameFinishEffectTimer(finishState, frameCount);

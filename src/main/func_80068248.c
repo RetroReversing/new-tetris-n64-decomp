@@ -22,7 +22,7 @@ typedef struct S_sub80068248 {
 } S_sub80068248;
 
 s32 renderPieceAnimation(void *);
-void func_8006CF08(char *, char *);
+void preserveRenderCallArguments(char *, char *);
 void setTrailPieceCount(u16);
 
 /**
@@ -42,8 +42,8 @@ void func_80068248(u8 *pieceShadow, u8 scale) {
         renderPiece->unk_0 = (s8)(((u32)((S_arg80068248 *)pieceShadow)->unk_0E * scale) >> 0xC);
     }
     setTrailPieceCount(((S_arg80068248 *)pieceShadow)->unk_0A);
-    func_8006CF08("NextPieceShadow:Render()", "Minos_SetScale");
+    preserveRenderCallArguments("NextPieceShadow:Render()", "Minos_SetScale");
     renderPieceAnimation(renderPiece);
-    func_8006CF08("NextPieceShadow:Render()", "MobilePiece_Render");
+    preserveRenderCallArguments("NextPieceShadow:Render()", "MobilePiece_Render");
 }
 

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800A4654(s32 *); /* matched callee */
+void clearHallOfFameEntryFlag(s32 *); /* matched callee */
 M2C_UNK initializeOptionalDisplayTransforms(s32 **, M2C_UNK);             /* extern */
 extern s32 *wonderHallDisplayTransforms;
 extern s32 wonderHallTransitionState;
@@ -29,6 +29,6 @@ extern s32 wonderHallTransitionState;
  */
 void func_80083100(void) {
     initializeOptionalDisplayTransforms(&wonderHallDisplayTransforms, 1);
-    func_800A4654(wonderHallDisplayTransforms);
+    clearHallOfFameEntryFlag(wonderHallDisplayTransforms);
     wonderHallTransitionState = 0;
 }

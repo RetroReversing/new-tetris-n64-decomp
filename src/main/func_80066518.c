@@ -4,7 +4,7 @@ typedef struct { s16 lo; s16 hi; } Pair;
 
 void initializeGamePiecePairFields(void *, u8, u8);
 void setPiecePairSpawnPosition(s16 *, s32, s32, u8);
-void func_80065FF0(s8 *);
+void clearPieceStateFlag(s8 *);
 s32 generateNextPieceSeed(u32);
 void initializePieceAnimation(u8 *, u8, Pair, Pair, u16, s16);
 void initializePieceSwapAnimation(u8 *, u8, Pair, Pair, u16, s16, s32);
@@ -25,8 +25,8 @@ void func_80066518(s8 *gameState, u32 *randomSeed, u8 playerId, u8 opponentId, u
     *(u8 *)(gameState + 0x1496) = 0x10;
     setPiecePairSpawnPosition((s16 *)(gameState + 0x1490), numberOfActivePlayers, D_8011EF21, mode);
     *(s8 *)(gameState + 0x1494) = 0;
-    func_80065FF0(gameState);
-    func_80065FF0(gameState + 0xA48);
+    clearPieceStateFlag(gameState);
+    clearPieceStateFlag(gameState + 0xA48);
     *randomSeed = generateNextPieceSeed(*randomSeed);
     pieceIndex = *randomSeed % 7;
     pieceDefinition = *(void **)(gPieceTypeDataPointers + (pieceIndex * 4));

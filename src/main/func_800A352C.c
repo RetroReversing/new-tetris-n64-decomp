@@ -1,3 +1,6 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-int func_800A352C(char *p) { return *(int *)(p + (20)); }
+/**
+ * Reads and returns the 32-bit command field at byte offset 20 in a controller pak command.
+ */
+int func_800A352C(char *command) { return *(int *)(command + (20)); }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,8 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80052D5C(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0) = 3;
-    M2C_FIELD(arg0, s32 *, 8) = 0xB4;
+/**
+ * Sets the board row piece effect type and initializes its duration.
+ */
+void func_80052D5C(void *pieceEffect) {
+    M2C_FIELD(pieceEffect, s8 *, 0) = 3;
+    M2C_FIELD(pieceEffect, s32 *, 8) = 0xB4;
 }
 

@@ -26,7 +26,7 @@ void freeWonderImageBuffer(void);
 void freeGridMotionBuffers(void);
 void releaseAndClearHeapBlock(void *);
 void destroyLandfill(void *);
-void func_80075DB4(void *);
+void deinitializeWonderImageBuffers(void *);
 void freeScrollerImageBuffer(void *);
 
 /**
@@ -72,7 +72,7 @@ void func_80052570(void) {
     freeGridMotionBuffers();
     releaseAndClearHeapBlock(gameState + 8);
     destroyLandfill(gameState + 0xE0E8);
-    func_80075DB4(gameState + 0x80);
+    deinitializeWonderImageBuffers(gameState + 0x80);
     freeScrollerImageBuffer(gameState + 0xE080);
     numberOfActivePlayers = 0;
     gameState[0] = 3;

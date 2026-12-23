@@ -19,7 +19,7 @@ extern void *gWonderViewerState;
 extern s8 gWonderViewerConfig;
 extern s8 wonderSceneReady;
 extern M2C_UNK pieceMoveSfxBankParameters;
-extern s8 D_800D3CF0;
+extern s8 eepromOperationState;
 extern M2C_UNK D_800D5808;
 extern M2C_UNK D_800D5850;
 extern M2C_UNK D_800D5CE8;
@@ -57,7 +57,7 @@ void func_8004745C(void) {
     freeHeapBlock(gWonderViewerState);
     gWonderViewerState = NULL;
     waitForAssetTransfers();
-    D_800D3CF0 = 0;
+    eepromOperationState = 0;
     if (menuMode == 6) {
         if ((s32)selectedMenuIndex < gWonderViewerAssets) {
             {

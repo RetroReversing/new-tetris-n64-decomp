@@ -3,7 +3,7 @@
 s32 reportAssertionFailure(s32 *, s32 *, s32);
 s32 releaseAndClearHeapBlock(void *);
 s32 freeHeapBlock(s32);
-s32 func_8007FFB0(s32);
+s32 resetEndScrollerState(s32);
 s32 freeEndScrollerResources(void *);
 s32 debugPrint(s32 *);
 extern s32 D_800DE994;
@@ -22,7 +22,7 @@ void func_8008015C(u8 *scroller)
   line = *((s32 *) (((s8 *) scroller) + 0xF8));
   for (lineIndex = 0; lineIndex < ((u32) (*((u32 *) (((s8 *) scroller) + 0xF4)))); lineIndex++)
   {
-    func_8007FFB0(line);
+    resetEndScrollerState(line);
     line += 0x1C;
   }
   freeHeapBlock(*((s32 *) (((s8 *) scroller) + 0xF8)));

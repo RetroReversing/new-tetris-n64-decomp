@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-s32 func_80081000();
+s32 getGameVersionInfo();
 s32 calculateAdler32();
 s32 initializeStartupCheckOne();
 s32 initializeStartupCheckTwo();
@@ -37,7 +37,7 @@ s32 func_80081A68(void) {
     checksPassed &= 1;
     if (checksPassed == 1) {
         expectedChecksum = calculateAdler32(0, 0, 0);
-        checkResult = func_80081000();
+        checkResult = getGameVersionInfo();
         expectedChecksum = calculateAdler32(expectedChecksum, checkResult, 0xC8);
         if (expectedChecksum == 0xFC1C43C4) {
             checkResult = 1;

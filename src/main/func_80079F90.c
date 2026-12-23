@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8007B420(s32);                         /* extern */
+s32 preserveRecordArgumentHome(s32);                         /* extern */
 
 typedef struct { unsigned char pad_0[9]; unsigned char field_9; unsigned char field_A; unsigned char pad_B[1]; int field_C; int field_10; } __repair_record_sp1C;
 /**
@@ -33,7 +33,7 @@ s32 func_80079F90(void *objectList, void *newObject) {
     if ((*(s32 **)((s8 *)objectList + 0x10)) != objectList) {
 loop_1:
         if (((*(u8 *)((s8 *)newObject + 9)) == (((__repair_record_sp1C*)currentObject)->field_9)) && ((*(u8 *)((s8 *)newObject + 0xA)) == (((__repair_record_sp1C*)currentObject)->field_A))) {
-            func_8007B420((((__repair_record_sp1C*)currentObject)->field_C));
+            preserveRecordArgumentHome((((__repair_record_sp1C*)currentObject)->field_C));
             return 1;
         }
         currentObject = ((*(s32 **)((s8 *)currentObject + 0x10)));

@@ -6,7 +6,7 @@ extern s8 D_800CF830;
 extern s8 gWonderViewerAssets;
 extern M2C_UNK D_800CFB30[];
 void initializeOptionalDisplayTransforms(s32 **arg0, u8 arg1);
-void func_800A4654(s32 *arg0);
+void clearHallOfFameEntryFlag(s32 *arg0);
 void startHallOfFameTransition(void *arg0);
 
 /** Selects the appropriate hall-of-fame entry panel, initializes it, and starts its transition. */
@@ -24,7 +24,7 @@ void func_80046610(void *arg0) {
         M2C_FIELD(arg0, s32 **, 8) = (s32 **) M2C_FIELD(&D_800CFB30, s32 *, 0x20);
     }
     initializeOptionalDisplayTransforms(M2C_FIELD(arg0, s32 **, 8), 1);
-    func_800A4654(*M2C_FIELD(arg0, s32 **, 8));
+    clearHallOfFameEntryFlag(*M2C_FIELD(arg0, s32 **, 8));
     M2C_FIELD(M2C_FIELD(*M2C_FIELD(arg0, s32 **, 8), s32 **, 8), s32 *, 0x30) = 0;
     startHallOfFameTransition((void *) M2C_FIELD(arg0, s32 **, 8));
     M2C_FIELD(arg0, s8 *, 0) = 0;

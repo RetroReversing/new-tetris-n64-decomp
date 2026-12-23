@@ -31,7 +31,7 @@ M2C_UNK clearWonderViewerBuffer(void *, M2C_UNK, M2C_UNK);
 extern M2C_UNK gWonderImageAsset;
 extern s16 pieceRenderDataInitialized;
 extern M2C_UNK wonderPauseMenuSoundBank;
-extern s8 D_800D3CF0;
+extern s8 eepromOperationState;
 extern s32 D_800D3CF8;
 extern M2C_UNK D_800D40B0;
 extern M2C_UNK D_800D40B4;
@@ -62,7 +62,7 @@ void func_8009035C(s32 menuMode, s32 selectedPlayerCount) {
         *(s32 *)((u8 *)&aiPlacementTextBuffers + 0x20) = (*(s32 *)((u8 *)&D_8011EF54 + playerIndex * 0xB8) = 0, *(s32 *)((u8 *)&aiPlacementTextBuffers + playerIndex * 0xB8 + 0x24));
     }
     pieceRenderDataInitialized = 4;
-    D_800D3CF0 = 0;
+    eepromOperationState = 0;
     initializeSceneAndControllerAssets(&gWonderViewerMenuText, menuMode, selectedPlayerCount);
     gWonderViewerRenderBuffer = allocateScrollerAssetBuffer(0x3A988);
     clearWonderViewerBuffer(gWonderViewerRenderBuffer, 0x1D4C4, 0);

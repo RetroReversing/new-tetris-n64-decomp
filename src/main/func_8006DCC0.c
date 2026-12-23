@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,8 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8006DCC0(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x12C0) = 0x258;
-    M2C_FIELD(arg0, s16 *, 0x12C2) = 0;
+/**
+ * Initializes the scroller's 16-bit bound at offset 0x12C0 to 600 and clears the adjacent field.
+ * initializeScrollerState calls this during setup.
+ */
+void func_8006DCC0(void *scroller) {
+    M2C_FIELD(scroller, s16 *, 0x12C0) = 0x258;
+    M2C_FIELD(scroller, s16 *, 0x12C2) = 0;
 }
 

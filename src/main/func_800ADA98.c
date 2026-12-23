@@ -1,3 +1,6 @@
-#include "decompdecomp_sync_ca19dc124bd081d784fc.h"
+#include "decompdecomp_sync_900c37162cc647dff62b.h"
 #line 1 "func.c"
-void func_800ADA98(char *p, int value) { *(int *)(p + (212)) = value; }
+/**
+ * Stores a 32-bit state value at byte offset 212 in the supplied game state block.
+ */
+void func_800ADA98(char *gameState, int stateValue) { *(int *)(gameState + (212)) = stateValue; }
