@@ -1,7 +1,7 @@
 s32 resetAudioHeapAfterTask();
 s32 appendAudioSamples(s32, s32 *, s32, s16);
 s32 startAudioDmaTransfer(s32, s32);
-u32 func_800B88D0();
+u32 getAudioHardwareStatus();
 s32 osSendMesg(s32, void *, s32);
 s32 osVirtualToPhysical(s32);
 extern s32 D_800C33E0;
@@ -31,7 +31,7 @@ s32 submitAudioTask(u8 *audioState, void *previousTask)
   {
     startAudioDmaTransfer(*((s32 *) (((char *) previousTask) + 0)), (*((s16 *) (((char *) previousTask) + 4))) * 4);
   }
-  sp20 = func_800B88D0() >> 2;
+  sp20 = getAudioHardwareStatus() >> 2;
   *((s16 *) (((char *) audioState) + 4)) = (s16) (((audioFramesPerBuffer - sp20) + 0x60) & (~0xF));
   if (((u32) (*((s16 *) (((char *) audioState) + 4)))) < ((u32) audioBufferThresholdLow))
   {

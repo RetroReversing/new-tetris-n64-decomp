@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798007151.220745,
- "revision": 14902,
+ "saved_at": 1798007193.965261,
+ "revision": 14907,
  "title": "NEW TETRIS",
  "platform": "n64",
  "game": {
@@ -11400,7 +11400,7 @@
   "getSecretCheatState": {
    "vram": 2148238560,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "configureAudioRate": {
    "vram": 2148238736,
@@ -11422,11 +11422,10 @@
    "matched_by": "",
    "readable": true
   },
-  "func_800B88D0": {
+  "getAudioHardwareStatus": {
    "vram": 2148239568,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false,
-   "build": "src/main/func_800B88D0.c"
+   "readable": true
   },
   "appendAudioCommandIfRequested": {
    "vram": 2148243328,
@@ -11493,11 +11492,10 @@
    "matched_by": "manual-7c51cc40946e4c32",
    "readable": true
   },
-  "func_800BF160": {
+  "writeSpStatusCommand": {
    "vram": 2148266336,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_800BF160.c"
+   "readable": true
   },
   "readPhysicalAddressWord": {
    "vram": 2148266704,
@@ -11534,22 +11532,20 @@
    "matched_by": "manual-435973a2c2214984",
    "readable": true
   },
-  "func_800BFD30": {
+  "getViContext": {
    "vram": 2148269360,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800BFD30.c"
+   "readable": true
   },
   "applyVideoInterfaceMode": {
    "vram": 2148269376,
    "matched_by": "manual-6b84f5ae49024890",
    "readable": true
   },
-  "func_800C0040": {
+  "readSpTaskStatus": {
    "vram": 2148270144,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false,
-   "build": "src/main/func_800C0040.c"
+   "readable": true
   },
   "func_800C0050": {
    "vram": 2148270160,
@@ -20662,7 +20658,7 @@
    "status": "open"
   },
   {
-   "name": "func_800B88D0",
+   "name": "getAudioHardwareStatus",
    "vram": 2148239568,
    "size": 12,
    "status": "open"
@@ -21244,7 +21240,7 @@
    "status": "asm"
   },
   {
-   "name": "func_800BF160",
+   "name": "writeSpStatusCommand",
    "vram": 2148266336,
    "size": 12,
    "status": "open"
@@ -21370,7 +21366,7 @@
    "status": "asm"
   },
   {
-   "name": "func_800BFD30",
+   "name": "getViContext",
    "vram": 2148269360,
    "size": 12,
    "status": "open"
@@ -21382,7 +21378,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C0040",
+   "name": "readSpTaskStatus",
    "vram": 2148270144,
    "size": 12,
    "status": "open"
@@ -29946,6 +29942,12 @@
    "kind": "func"
   },
   {
+   "name": "getAudioHardwareStatus",
+   "address": 2148239568,
+   "size": 12,
+   "kind": "func"
+  },
+  {
    "name": "alSynAddPlayer",
    "address": 2148239584,
    "size": 80,
@@ -30462,6 +30464,12 @@
    "kind": "func"
   },
   {
+   "name": "writeSpStatusCommand",
+   "address": 2148266336,
+   "size": 12,
+   "kind": "func"
+  },
+  {
    "name": "__osSpSetPc",
    "address": 2148266352,
    "size": 52,
@@ -30582,9 +30590,21 @@
    "kind": "func"
   },
   {
+   "name": "getViContext",
+   "address": 2148269360,
+   "size": 12,
+   "kind": "func"
+  },
+  {
    "name": "applyVideoInterfaceMode",
    "address": 2148269376,
    "size": 760,
+   "kind": "func"
+  },
+  {
+   "name": "readSpTaskStatus",
+   "address": 2148270144,
+   "size": 12,
    "kind": "func"
   },
   {
@@ -31215,6 +31235,12 @@
    "name": "__osRunningThread",
    "address": 2148381216,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "secretCheatState",
+   "address": 2148381220,
+   "size": 12,
    "kind": "data"
   },
   {
@@ -34454,7 +34480,7 @@
   },
   {
    "address": 2148381504,
-   "type": "ViCtx *",
+   "type": "s32",
    "source": "match"
   },
   {
