@@ -1,4 +1,4 @@
-void func_80060CA0(void *);
+void resetControllerInputStates(void *);
 void movePieceLeftWithWallKick(void *);
 void tryMovePieceDown(void *);
 void func_800676AC(void *);
@@ -74,7 +74,7 @@ void processGameplayControllerInput(void)
     }
     if ((((Rec_func_8004311C_temp_s3 *) temp_s3)->m88 != 0x1000) && (((Rec_func_8004311C_temp_s3 *) temp_s3)->m8C != 0x1000))
     {
-      func_80060CA0(temp_s3);
+      resetControllerInputStates(temp_s3);
     }
     temp_s1 = (gAiPlacementData + 6) + (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m5 * 4);
     if (((s32) D_800E1F51) < ((s32) ((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m3))

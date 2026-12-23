@@ -10,7 +10,7 @@ s32 getGameUpdateDelta(void);
 extern s8 gWonderViewerAssets;
 extern s8 gWonderViewerConfig;
 extern u8 wonderSceneReady;
-extern u8 *gWonderPauseMenuState;
+extern u8 *wonderPauseMenuState;
 extern s8 D_801109F0;
 extern s32 gFrameDelta;
 extern s32 D_80110A00;
@@ -35,7 +35,7 @@ void updateGameplayScene(void) {
         gWonderViewerConfig = 1;
         break;
     case 2:
-        pauseAction = gWonderPauseMenuState[0x89];
+        pauseAction = wonderPauseMenuState[0x89];
         clearWonderPauseMenu();
         D_801109F0 = 9;
         wonderSceneReady = 8;

@@ -16,17 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 releaseHeapBlock(s32);                         /* extern */
+void func_800A3460(void *); /* matched callee */
+M2C_UNK resetControllerInputStates(s32);                         /* extern */
 
-void func_8006307C(void *arg0) {
-  if (((*(s32 *)((s8 *)arg0 + 0))) != 0)
-  {
-    releaseHeapBlock(((*(s32 *)((s8 *)arg0 + 0))));
-    (*(s32 *)((s8 *)arg0 + 0)) = 0;
-  }
-  if (((*(s32 *)((s8 *)arg0 + 0x1C))) != 0)
-  {
-    releaseHeapBlock(((*(s32 *)((s8 *)arg0 + 0x1C))));
-    (*(s32 *)((s8 *)arg0 + 0x1C)) = 0;
-  }
+void func_800535B8(u8 *arg0) {
+    resetControllerInputStates(arg0 + 0x28);
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    *M2C_FIELD(arg0, s32 **, 0x1C) = 0;
+    func_800A3460(arg0 + 4);
 }

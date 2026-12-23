@@ -1,4 +1,4 @@
-extern void *boardCellStorage;
+extern void *boardColumnCellPointers;
 extern char invalidLineEffectTypeMessage[];
 extern char lineEffectInitSourceMessage[];
 
@@ -24,7 +24,7 @@ void initializeLineEffect(LineEffect *lineEffect, s32 rowIndex, u8 effectType) {
     register s32 *rowData;
 
     lineEffect->type = effectType;
-    rowData = (s32 *)((u8 *)boardCellStorage + rowIndex * 0xA * 4 + 4);
+    rowData = (s32 *)((u8 *)boardColumnCellPointers + rowIndex * 0xA * 4 + 4);
     for (wordIndex = 0; wordIndex < 0xA; wordIndex++) {
         lineEffect->data[wordIndex] = *rowData++;
     }

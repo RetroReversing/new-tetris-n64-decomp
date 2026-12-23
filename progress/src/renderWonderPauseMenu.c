@@ -1,4 +1,4 @@
-extern void *gWonderPauseMenuState;
+extern void *wonderPauseMenuState;
 extern void *gDisplayListHead;
 extern void beginDisplayListBatch(void **);
 extern void finishDisplayListBatch(void **);
@@ -13,7 +13,7 @@ void renderWonderPauseMenu(void) {
     register u8 *menuEntry;
     register s32 entryIndex;
 
-    pauseMenuState = gWonderPauseMenuState;
+    pauseMenuState = wonderPauseMenuState;
     if ((pauseMenuState != NULL) && (*(u8 *)(pauseMenuState + 0x88) != 0)) {
         menuEntry = *(u8 **)(pauseMenuState + 0x80);
         beginDisplayListBatch(&gDisplayListHead);

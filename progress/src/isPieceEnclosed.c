@@ -1,13 +1,13 @@
 s32 getBoardCell(s32, s32);
 s32 hasPieceClearance(void *, s32, s32);
-extern s32 boardCellStorage;
+extern s32 boardColumnCellPointers;
 
 typedef struct Pos {
     s8 x;
     s8 y;
 } Pos;
 
-#define BOARD_CELL(p) (((void **)boardCellStorage)[((u32)(*(s8 *)((char *)(p) + 0x15)) + (*(s8 *)((char *)(p) + 0x16)) * 10) + 1])
+#define BOARD_CELL(p) (((void **)boardColumnCellPointers)[((u32)(*(s8 *)((char *)(p) + 0x15)) + (*(s8 *)((char *)(p) + 0x16)) * 10) + 1])
 
 /**
  * Checks whether a placed four-cell piece is enclosed by neighboring cells. It counts distinct

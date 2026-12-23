@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #endif
 
 s32 renderPieceAnimation(void *);                      /* extern */
-s32 func_800651C8(void *);                          /* extern */
+s32 hasPiecePositionClearance(void *);                          /* extern */
 
 void func_80066730(u8 *arg0) {
     register void *temp_s0 = arg0 + 8;
 
-    if ((*arg0 != 0) && (func_800651C8(temp_s0) != 0)) {
+    if ((*arg0 != 0) && (hasPiecePositionClearance(temp_s0) != 0)) {
         renderPieceAnimation(temp_s0);
     }
 }

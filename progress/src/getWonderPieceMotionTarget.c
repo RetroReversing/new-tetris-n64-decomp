@@ -20,9 +20,13 @@ s32 *reportGameError();       /* extern */
 extern u16 D_800CFFE4;
 extern s32 D_800CFFF0;
 
-s32 *getWonderPieceMotionTarget(u8 *arg0) {
+/**
+ * Returns the motion data address for either supported wonder piece type, or reports a game error for
+ * an invalid type.
+ */
+s32 *getWonderPieceMotionTarget(u8 *pieceType) {
 
-    switch ((*arg0)) {
+    switch ((*pieceType)) {
         case 1:
             return &D_800CFFE4;
     case 2:

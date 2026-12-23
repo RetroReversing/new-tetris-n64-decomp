@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80053390(void *, s32);                 /* extern */
+M2C_UNK initializeFallingPiece(void *, s32);                 /* extern */
 
 /**
  * Clears the session state flags, stores the selected mode and player count, then initializes the
@@ -28,5 +28,5 @@ void initializeGameSessionSettings(u8 *sessionState, s32 mode, s32 playerCount, 
     M2C_FIELD(sessionState, s8 *, 0xC) = 0;
     M2C_FIELD(sessionState, s32 *, 4) = mode;
     M2C_FIELD(sessionState, s32 *, 8) = playerCount;
-    func_80053390(sessionState + 0x10, settings);
+    initializeFallingPiece(sessionState + 0x10, settings);
 }

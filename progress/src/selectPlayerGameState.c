@@ -9,7 +9,7 @@ extern u8 *gMultisquareTrailVertices;
 extern u8 *D_8011FB90;
 extern u8 *gWonderPieceState;
 extern u8 *D_8011FBC0;
-extern u8 *boardCellStorage;
+extern u8 *boardColumnCellPointers;
 extern u8 *gScrollerTextResetFlag;
 extern u8 *gAiPieceList;
 extern s32 *D_8011FC00;
@@ -40,7 +40,7 @@ void selectPlayerGameState(u8 playerIndex) {
     gAiPieceList = D_8011F230 + 0x3BC0;
     D_8011FC00 = D_8011F230 + 0x3BCC;
     gScrollerTextResetFlag = D_8011F230 + 0x3BD4;
-    boardCellStorage = D_8011F230 + 0x3BD8;
+    boardColumnCellPointers = D_8011F230 + 0x3BD8;
     gCurrentFallingPiece = D_8011F230 + 0x830;
     gMultisquareTrailVertices = D_8011F230 + 0x12A0;
 }

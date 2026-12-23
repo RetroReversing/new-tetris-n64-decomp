@@ -1,6 +1,6 @@
 s32 getPieceMotionTarget(void *);
 s32 calculatePieceMotionStep(s32, s32, s32);
-extern s32 boardCellStorage;
+extern s32 boardColumnCellPointers;
 
 /**
  * Walks the ten piece pointers in a board column, skips empty cells, and schedules motion for each
@@ -13,7 +13,7 @@ void updatePieceColumnMotion(s32 unused, s32 boardColumn) {
     register s32 piecesRemaining;
 
     piecesRemaining = 0xA;
-    piecePointer = (s32 *)((s8 *)boardCellStorage + (boardColumn * 0xA) * 4 + 4);
+    piecePointer = (s32 *)((s8 *)boardColumnCellPointers + (boardColumn * 0xA) * 4 + 4);
     for (; piecesRemaining > 0; piecesRemaining--) {
         piece = (void *)*piecePointer;
         if ((*(u8 *)((s8 *)piece + 1)) != 7) {

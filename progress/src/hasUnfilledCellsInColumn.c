@@ -1,19 +1,23 @@
-extern u8 *boardCellStorage;
+extern u8 *boardColumnCellPointers;
 
-s32 hasUnfilledCellsInColumn(s32 arg0) {
-    register u8 **var_a1;
-    register s32 var_a2;
+/**
+ * Checks the cells in a board column and returns 1 if any cell is not marked filled. Returns 0 for an
+ * empty or fully filled column.
+ */
+s32 hasUnfilledCellsInColumn(s32 columnIndex) {
+    register u8 **cellPointers;
+    register s32 cellCount;
 
-    if (arg0 <= 0) {
+    if (columnIndex <= 0) {
         return 0;
     }
-    var_a1 = (u8 **)(0 + boardCellStorage + arg0 * 0xA * 4);
-    var_a2 = arg0 * 0xA;
+    cellPointers = (u8 **)(0 + boardColumnCellPointers + columnIndex * 0xA * 4);
+    cellCount = columnIndex * 0xA;
     do {
-        if ((*var_a1)[1] != 7) {
+        if ((*cellPointers)[1] != 7) {
             return 1;
         }
-        var_a1--;
-    } while (--var_a2 != 0);
+        cellPointers--;
+    } while (--cellCount != 0);
     return 0;
 }

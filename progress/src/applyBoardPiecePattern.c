@@ -2,7 +2,7 @@ void relabelConnectedPieceGroup(void *, void *);
 void refreshBoardPieceAudio(void *);
 void setBoardPieceCell(s32, s32, u8);
 extern u8 *gPieceTypeDataPointers[];
-extern u8 *boardCellStorage;
+extern u8 *boardColumnCellPointers;
 /**
  * Validates a list of board coordinates, updates each listed cell, and connects the resulting piece
  * nodes. It also refreshes the linked piece audio when the pattern contains at least two cells.
@@ -53,14 +53,14 @@ void applyBoardPiecePattern(S_func_8006DF38_arg0 *arg0)
     if (var_s2 >= 2)
     {
       var_s1 = arg0->pairs;
-      var_s4 = *((s32 *) ((((u8 *) boardCellStorage) + ((var_s1[0] + (var_s1[1] * 0xA)) * 4)) + ((0, 4))));
+      var_s4 = *((s32 *) ((((u8 *) boardColumnCellPointers) + ((var_s1[0] + (var_s1[1] * 0xA)) * 4)) + ((0, 4))));
       var_s3 = var_s2 - 1;
       var_s1 += 2;
       if (var_s3 > 0)
       {
         do
         {
-          var_s0 = *((s32 *) ((((u8 *) boardCellStorage) + ((var_s1[0] + (var_s1[1] * 0xA)) * 4)) + ((0, 4))));
+          var_s0 = *((s32 *) ((((u8 *) boardColumnCellPointers) + ((var_s1[0] + (var_s1[1] * 0xA)) * 4)) + ((0, 4))));
           relabelConnectedPieceGroup((void *) var_s4, (void *) var_s0);
           var_s3 -= 1;
           var_s1 += 2;

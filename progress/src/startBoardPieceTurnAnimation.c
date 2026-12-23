@@ -1,6 +1,6 @@
 s32 getPieceMotionTarget(void *);
 s32 calculatePieceMotionStep(s32, s32, s32);
-extern s32 boardCellStorage;
+extern s32 boardColumnCellPointers;
 /**
  * Initializes the player's turn animation and starts motion for each occupied cell in the row selected
  * by the player's state.
@@ -18,7 +18,7 @@ void startBoardPieceTurnAnimation(s8 *playerState)
   playerState[0x12] = 0;
   playerState[0x11] = 0;
   playerState[0x13] = 0;
-  boardCell = (s32 *) ((((s8 *) boardCellStorage) + ((playerState[2] * 0xA) * 4)) + ((0, 4)));
+  boardCell = (s32 *) ((((s8 *) boardColumnCellPointers) + ((playerState[2] * 0xA) * 4)) + ((0, 4)));
   for (; column < 0xA; column++)
   {
     piece = (void *) (*boardCell);

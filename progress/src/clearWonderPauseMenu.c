@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 
 M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK releaseHeapBlock(s32);                         /* extern */
-extern s32 gWonderPauseMenuState;
+extern s32 wonderPauseMenuState;
 
 void clearWonderPauseMenu(void) {
     waitForAssetTransfers();
-    releaseHeapBlock(gWonderPauseMenuState);
-    gWonderPauseMenuState = 0;
+    releaseHeapBlock(wonderPauseMenuState);
+    wonderPauseMenuState = 0;
 }

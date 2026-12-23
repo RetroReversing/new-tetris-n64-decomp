@@ -1,10 +1,10 @@
 extern void *allocateScrollerAssetBuffer(s32);
-extern void *gWonderPauseMenuState;
+extern void *wonderPauseMenuState;
 
 s32 func_80072140(u8 arg0) {
     register u8 *ptr;
-    gWonderPauseMenuState = allocateScrollerAssetBuffer(0x8C);
-    ptr = gWonderPauseMenuState;
+    wonderPauseMenuState = allocateScrollerAssetBuffer(0x8C);
+    ptr = wonderPauseMenuState;
     if (ptr == NULL) {
         return 0;
     }

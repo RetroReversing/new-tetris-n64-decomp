@@ -1,5 +1,5 @@
 void reportGameError(u8 *, void *);
-extern s32 boardCellStorage;
+extern s32 boardColumnCellPointers;
 
 typedef struct {
     u8 a;
@@ -35,7 +35,7 @@ s32 testFourByFourBoardRegion(s32 arg0, s32 arg1, u8 arg2) {
         } while (i > 0);
     }
     match = 1;
-    p = (Cell **)((u8 *)boardCellStorage + (arg0 + arg1 * 0xA) * 4 + 4);
+    p = (Cell **)((u8 *)boardColumnCellPointers + (arg0 + arg1 * 0xA) * 4 + 4);
     arg1 = 4;
 loop_8:
     arg0 = 4;

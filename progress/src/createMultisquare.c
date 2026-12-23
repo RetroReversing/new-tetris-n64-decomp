@@ -19,7 +19,7 @@ extern V3i_6A050 D_800CFFE4;
 extern V3i_6A050 D_800CFFF0;
 extern s32 pieceMoveAudioParameters;
 extern Squares_6A050 *gWonderPieceState;
-extern Board_6A050 *boardCellStorage;
+extern Board_6A050 *boardColumnCellPointers;
 extern Tick_6A050 *gTrailGeometry;
 extern s32 pieceAudioState;
 
@@ -64,13 +64,13 @@ void *createMultisquare(s32 originX, s32 originY, u8 squareType) {
     squareId = square->id;
     for (row = originY; row < originY + 4; row++) {
         for (column = originX; column < originX + 4; column++) {
-            block = boardCellStorage->b[column + row * 10];
+            block = boardColumnCellPointers->b[column + row * 10];
             block->square = squareId;
             block->cube->f4A = (0xFF - block->cube->f48) / 16;
             calculatePieceMotionStep(block->cube->f28, &cubeColors, 0x10);
         }
     }
-    blockPtr = &boardCellStorage->b[originX + originY * 10];
+    blockPtr = &boardColumnCellPointers->b[originX + originY * 10];
     firstBlock = *blockPtr;
     for (rowIndex = 4; rowIndex > 0; rowIndex--) {
         for (columnIndex = 4; columnIndex > 0; columnIndex--) {

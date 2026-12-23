@@ -1,6 +1,6 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 waitForAssetTransfers();
-s32 func_8006307C();
+s32 freeHallOfFameEntryBuffers();
 s32 freeHallOfFamePageBuffers();
 s32 freeHallOfFameEntries();
 s32 func_80077028();
@@ -78,15 +78,15 @@ void drawHallOfFamePageEntries(s32 arg0) {
             freeHallOfFameEntries(D_800D18B8);
             break;
         }
-        func_8006307C(D_8011FAE0);
-        func_8006307C(D_8011FAE0 + 0x20);
-        func_8006307C(D_8011FAE0 + 0x40);
+        freeHallOfFameEntryBuffers(D_8011FAE0);
+        freeHallOfFameEntryBuffers(D_8011FAE0 + 0x20);
+        freeHallOfFameEntryBuffers(D_8011FAE0 + 0x40);
     }
     if (D_800CFED4 == 2) {
-        func_8006307C(D_8011FAE0);
-        func_8006307C(D_8011FAE0 + 0x20);
+        freeHallOfFameEntryBuffers(D_8011FAE0);
+        freeHallOfFameEntryBuffers(D_8011FAE0 + 0x20);
     }
     if (D_800CFED4 >= 3) {
-        func_8006307C(D_8011FAE0);
+        freeHallOfFameEntryBuffers(D_8011FAE0);
     }
 }

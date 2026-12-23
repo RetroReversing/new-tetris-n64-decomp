@@ -1,4 +1,4 @@
-s32 func_80069CF0(void *, s32);
+s32 hasGarbageRowOpening(void *, s32);
 /** Checks the active garbage row slots, marks cleared rows, and updates the object's row counters. */
 void updateGarbageRows(u8 *object)
 {
@@ -17,7 +17,7 @@ void updateGarbageRows(u8 *object)
       {
         if (((s32) (*((u8 *) (object + 0x3F4)))) >= rowIndex)
         {
- do { if (func_80069CF0(object, rowIndex) != 0) { *((u8 *) (rowState + 1)) = 1; clearedRowCount += 1; } } while (0);
+ do { if (hasGarbageRowOpening(object, rowIndex) != 0) { *((u8 *) (rowState + 1)) = 1; clearedRowCount += 1; } } while (0);
           *rowState = 0;
         }
       }

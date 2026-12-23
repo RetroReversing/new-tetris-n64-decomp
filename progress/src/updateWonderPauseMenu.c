@@ -1,23 +1,27 @@
 s32 initializeWonderPauseMenu(void *);
 s32 updateWonderPauseMenuFrame(void *);
-extern void *gWonderPauseMenuState;
+extern void *wonderPauseMenuState;
 
+/**
+ * Runs the Wonder pause menu state machine. It initializes mode 1, updates mode 0 each frame, and
+ * returns the menu's current result, or -1 when no menu state is available.
+ */
 s32 updateWonderPauseMenu(void) {
-    register u8 *temp_s0;
-    register s32 temp_s1;
+    register u8 *menuState;
+    register s32 menuMode;
 
-    temp_s0 = gWonderPauseMenuState;
-    if (temp_s0 == NULL) {
+    menuState = wonderPauseMenuState;
+    if (menuState == NULL) {
         return -1;
     }
-    temp_s1 = temp_s0[0];
-    temp_s0[1] = 0;
-    if (temp_s1 != 0) {
-        if (temp_s1 == 1) {
-            initializeWonderPauseMenu(temp_s0);
+    menuMode = menuState[0];
+    menuState[1] = 0;
+    if (menuMode != 0) {
+        if (menuMode == 1) {
+            initializeWonderPauseMenu(menuState);
         }
     } else {
-        updateWonderPauseMenuFrame(temp_s0);
+        updateWonderPauseMenuFrame(menuState);
     }
-    return temp_s0[1];
+    return menuState[1];
 }

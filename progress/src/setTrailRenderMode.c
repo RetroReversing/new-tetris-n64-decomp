@@ -4,9 +4,13 @@ extern s32 buildTrailQuadVertices(void);
 extern s32 transformTileStripVertices(void);
 extern s32 func_8006F7E8(void);
 
-void func_8007116C(u8 arg0) {
-    *(s8 *)((s8 *)gTrailGeometry + 0x1E) = arg0;
-    switch (arg0) {
+/**
+ * Stores the trail render mode and selects the matching vertex processing routine for subsequent trail
+ * rendering.
+ */
+void setTrailRenderMode(u8 renderMode) {
+    *(s8 *)((s8 *)gTrailGeometry + 0x1E) = renderMode;
+    switch (renderMode) {
         case 0:
             D_8011FC4C = &buildTrailQuadVertices;
             return;

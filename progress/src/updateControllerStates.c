@@ -1,4 +1,4 @@
-void func_80060A1C(void *arg0);
+void clearControllerInputState(void *arg0);
 s32 advanceControllerRepeatState(void *arg0, s32 arg1);
 
 /**
@@ -22,7 +22,7 @@ void updateControllerStates(void *arg0, s32 arg1, s32 arg2) {
                     *(s32 *)((s8 *)arg0 + 0x84) |= controllerMask;
                 }
             } else {
-                func_80060A1C(controllerState);
+                clearControllerInputState(controllerState);
             }
             controllerIndex += 1;
             controllerState += 4;

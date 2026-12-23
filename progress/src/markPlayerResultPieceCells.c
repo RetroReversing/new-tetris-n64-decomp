@@ -1,5 +1,5 @@
 extern u8 *gWonderPieceState;
-extern u8 *boardCellStorage;
+extern u8 *boardColumnCellPointers;
 s32 isWonderPiece(u32);
 void func_8006ABF4(void);
 s32 func_8006ABA4(void);
@@ -15,7 +15,7 @@ void markPlayerResultPieceCells(s32 boardRow, s32 playerIndex)
   register s32 cellIndex;
   register u8 pieceId;
   func_8006ABF4();
-  pieceCellAddress = (u8 *) ((((u32) boardCellStorage) + ((boardRow * 0xA) * 4)) + 4);
+  pieceCellAddress = (u8 *) ((((u32) boardColumnCellPointers) + ((boardRow * 0xA) * 4)) + 4);
   for (cellIndex = 0; cellIndex < 0xA; cellIndex++)
   {
     pieceCell = *((u8 **) pieceCellAddress);

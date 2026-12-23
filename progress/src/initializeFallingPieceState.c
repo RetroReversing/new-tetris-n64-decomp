@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 func_80050840();
 s32 resetPieceTrail();
 s32 *allocateFallingCubeSlot();
-extern s32 boardCellStorage;
+extern s32 boardColumnCellPointers;
 
 /**
  * Initializes a falling piece when it is not already in the active state. It clears the trail, updates
@@ -28,7 +28,7 @@ extern s32 boardCellStorage;
 void initializeFallingPieceState(void *piece) {
     if ((*(u8 *)((s8 *)piece + 1)) != 7) {
         do { resetPieceTrail(piece); } while (0);
-        func_80050840(boardCellStorage + 0x1608, (*(u8 *)(((s8 *)piece) + 2)));
+        func_80050840(boardColumnCellPointers + 0x1608, (*(u8 *)(((s8 *)piece) + 2)));
         (*(s8 *)((s8 *)piece + 0)) = 2;
         (*(u8 *)((s8 *)piece + 1)) = 7U;
         (*(u8 *)((s8 *)piece + 2)) = 0U;

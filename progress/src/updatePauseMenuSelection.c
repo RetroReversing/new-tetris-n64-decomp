@@ -10,7 +10,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_80051104();
 s32 beginPauseMenuTransition();
-s32 func_80051880();
+s32 markActiveFinishTimersElapsed();
 extern u8 D_800CFF50;
 extern u32 gFrameDelta;
 extern char wonderPauseMenuTextBuffer[];
@@ -55,7 +55,7 @@ void updatePauseMenuSelection(u8 *menuState) {
             }
         }
         if (hasActiveSelection != 0) {
-            func_80051880(menuState);
+            markActiveFinishTimersElapsed(menuState);
         }
         M2C_FIELD(menuState, u8 *, 7) = 0U;
     }
