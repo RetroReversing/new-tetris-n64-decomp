@@ -117,7 +117,12 @@ extern s32 D_8011FB34 ;
 extern s32 D_8011FB38 ;
 extern s32 D_8011FB3C ;
 extern u8 D_8011FB40 ;
-void func_800636C0 ( void ) {
+/**
+ * Renders the Wonder scene for each game state, including player names, animations, timers, and line
+ * counts. It also updates end-scroller particles and displays the blinking start prompt when the scene
+ * is ready.
+ */
+void renderWonderGameScene ( void ) {
 Game *spA4;
 u8 spA3;
 Packet *sp9C;

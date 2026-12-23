@@ -65,7 +65,11 @@ extern char D_80128D18[];
 extern char D_80128D50[];
 extern u8 D_80128DE0[];
 
-s32 func_8008A80C(void *arg0) {
+/**
+ * Handles sequence player messages and decodes active tracks into voice pitch, volume, pan, sample,
+ * start, and stop updates. Returns the current audio rate.
+ */
+s32 processSequenceTrackEvents(void *arg0) {
     Voice_8A80C *voice;
     u32 value;
     u8 shift;

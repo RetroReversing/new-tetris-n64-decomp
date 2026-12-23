@@ -2,7 +2,7 @@ s32 reportAssertionFailure(s32 *, s32 *, s32);
 s32 selectPlayerGameState(u32);
 s32 selectAiPlacementTargetText(u32);
 s32 renderPlayerScene(s32);
-s32 func_800636C0();
+s32 renderWonderGameScene();
 s32 func_8006CF08(s32 *, s32 *);
 s32 renderLandfillMode();
 extern void *playerLandfillRenderStates;
@@ -17,7 +17,7 @@ void renderAllPlayers(u8 *arg0)
     reportAssertionFailure("oops", "game.c", 0x352);
   }
   if (arg0[0] != 1) {
-    func_800636C0();
+    renderWonderGameScene();
     playerLandfillRenderStates = arg0 + 0xE0E8;
     renderLandfillMode();
     func_8006CF08("BEFORE", "TETBREND");

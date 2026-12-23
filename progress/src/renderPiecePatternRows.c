@@ -1,4 +1,4 @@
-s32 func_8005AA9C();
+s32 drawClippedTexturedImage();
 extern u8 glyphMetricIndexByCharacter[];
 typedef struct { int field_0; unsigned char pad_4[114]; short field_76; } __repair_record_arg1;
 /**
@@ -17,7 +17,7 @@ void renderPiecePatternRows(s32 renderer, u8 *arg1, s32 xOffset, s32 yOffset, u8
     {
       do
       {
-        func_8005AA9C(renderer, ((__repair_record_arg1*)arg1)->field_0, 0, 0,
+        drawClippedTexturedImage(renderer, ((__repair_record_arg1*)arg1)->field_0, 0, 0,
           (*(glyphMetricIndexByCharacter + (*(rowCodes + sp4C)))) * (((__repair_record_arg1*)arg1)->field_76),
           ((s16 *)((s8 *) arg1 + 4))[*(glyphMetricIndexByCharacter + (*(rowCodes + sp4C)))] - 1,
           ((*(glyphMetricIndexByCharacter + (*(rowCodes + sp4C)))) * (((__repair_record_arg1*)arg1)->field_76)) + (((__repair_record_arg1*)arg1)->field_76) - 1,

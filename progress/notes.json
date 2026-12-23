@@ -10507,7 +10507,15 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8639820f4cc89ca45ed6dc362fdb1ffbbbd0578ad28f857d45f94ec2c4a38221"
  },
  {
-  "function": "func_8005AA9C",
+  "function": "updateModelAnimationState",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 1065-instruction (4260-byte) display-list builder. The inherited candidate is a raw, unedited m2c draft that does NOT compile: IDO 5.3 emits warnings 709/712 (incompatible pointer type / illegal pointer+integer) at func.c lines ~237,239,245,267,273,277,293,563,585. Root cause: m2c typed many temporaries as u8*/M2C_UNK* that hold integer address expressions (e.g. temp_v0 = *(s32*)(...) + temp_t6*0x10; temp_t4 = var_t9 + temp_a2; temp_v1 = M2C_FIELD(var_a3, M2C_UNK**, 0xC); var_s2 = var_s2_3 + 8). Fix by adding explicit casts / retyping these to s32 with casts at pointer-use sites. Also uses undefined helper macros M2C_MEMCPY_ALIGNED and M2C_UNALIGNED32 (define locally or inline). No look-alike function exists. Even once compiling, expect hundreds of register/spill diffs \u2014 a full byte-exact match needs a ground-up typed reconstruction, not just type fixes.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795991042.913944,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "drawClippedTexturedImage",
   "text": "[Released without compiling it once; notes not checked by a compile.] 1112-instruction (4448-byte) display-list builder with two irregular switches and 15 args. Saved best score 79619; an alternate-profile attempt reached 17556 \u2014 both far from a match. The inherited m2c draft also fails to build cleanly (undefined D_800D016C/D_800D0170/D_800D0174 unless declared extern; switch cases lost their labels in the autopilot copy). Not worth spending a session on while near-match functions (scores 4-40, e.g. func_80052114, func_80045190, func_800455BC, func_80066464) remain. Needs ground-up typed reconstruction with helper macros for the display-list writes.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795991061.357665,
@@ -10523,7 +10531,7 @@
   "score_after": 30643
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "[Released without compiling it once; notes not checked by a compile.] Deprioritized before compiling: 1331-insn audio command processor, m2c draft has ~60 locals/50 temps and undefined-symbol diagnostics (D_800DF9B0, D_800D3940); the structurally identical func_800878F0 stalled at 30643 after ~100 attempts. Many other open functions have scores 4-20 and offer far better yield.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795991525.4537501,
@@ -10540,7 +10548,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:38f7f900df36172f12f244ea6741e8dbe5b6afc582ee10c646cda03c9b7b05cc"
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "[Released without compiling it once; notes not checked by a compile.] Giant 1414 insns, best score 10377; machine draft is structurally complete (big switch over D_800CFED4 with cases 0-7 and repeated func_80077960/func_800767C0/func_80057460 calls) but far from byte-match. Not worth spending this session on: much higher-yield near-matches exist (func_80052114 score 4, func_80045190 score 5, func_800455BC score 5, func_80042800 score 14). No work performed beyond inspecting draft; no candidate changes.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795991649.481077,
@@ -13339,7 +13347,7 @@
   "score_after": 46441
  },
  {
-  "function": "func_8005AA9C",
+  "function": "drawClippedTexturedImage",
   "text": "Profile probe: this saved C scores 68427 under ido-5.3 -g -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 79619 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796494016.116609,
@@ -14587,7 +14595,7 @@
   "score_after": 19491
  },
  {
-  "function": "func_8005AA9C",
+  "function": "drawClippedTexturedImage",
   "text": "Profile probe: this saved C scores 67227 under ido-5.3 -g -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 79453 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797254368.487027,
@@ -16129,7 +16137,7 @@
   "score_after": 19481
  },
  {
-  "function": "func_8005AA9C",
+  "function": "drawClippedTexturedImage",
   "text": "Profile probe: this saved C scores 67776 under ido-5.3 -g -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 78757 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1797301327.47938,
@@ -16513,6 +16521,15 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d588bc8d608fd28ec8e76b8d2086f10857a935dc47ff2e80bff624a07e055281"
  },
  {
+  "function": "updateModelAnimationState",
+  "text": "Released unmatched. Measured: the saved candidate (rev aee5dc55b27ba3535f71) does not compile, so no real C was scored; my measurement used a 1-line stub (score 106375, 5 of 1065 target insns). The inherited m2c draft has IDO warnings 709/712 near func.c lines 563/585 and many u8*/M2C_UNK temporaries used as integer addresses. Next step: retype the display-list writes as u32 words and judge at -O2 (9 of 12 neighbours use -O2): try_compiler(function=func_800A7EFC, compiler=ido-5.3, flags=\"-O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\", source=<retyped C>).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797302286.280946,
+  "score_before": 106375,
+  "score_after": 106375,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
+ },
+ {
   "function": "processVoiceSequenceCommands",
   "text": "Cannot get closer this session: the target is a 1197-insn audio command processor, and the saved draft cannot be compiled to a body. Measured stub only (119475), so no real diff exists. Two prior agents reached 20248-30643 after ~100 attempts. Releasing with the saved best intact. Next step: compile the saved best (get_candidate base=saved_best), then fix the IDO 712 at func.c:393 by typing m438 as a pointer to the 0x528/0x630 table structs.",
   "by": "claude-haiku-5-5-4",
@@ -16549,7 +16566,7 @@
   "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a005542e1119c510781d8aa0ece4f3f0d1a51907bcaabc2c248a88dafa8ec803"
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (claude-haiku-5-5-3): 5324-byte audio command processor; the draft has undefined symbols (D_800DF9B0, D_800D3940) and ~60 locals. Not a single-session target. Next step for whoever takes it: get the assembly by 200-insn block and match one switch arm at a time (sp55 bit-tests in the inner loop look like the natural split points).",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797302341.511984,
@@ -16557,7 +16574,7 @@
   "score_after": 14383
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (claude-haiku-5-5-3): 5656-byte HUD/draw routine (1414 insns) with a 14-case switch over D_800CFED4 and many extern display-list helpers. Too large for one claim; the previous best (10377) is far off. Next step: split by the top-level `if (D_800CFED4 == n)` blocks (split_function) and match the smallest block first, e.g. the `== 3` or `== 4` block, which is a fixed sequence of func_80057460/func_80077960 calls.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797302348.797467,
@@ -16565,7 +16582,7 @@
   "score_after": 6656
  },
  {
-  "function": "func_8005AA9C",
+  "function": "drawClippedTexturedImage",
   "text": "No match this session. Best score 78757 (29.1% match; 391 of 1112 target instructions emitted). The saved draft has both switch(spDC) blocks with their case labels deleted, so the arms run as straight-line code. The -O1 variant at 17556 has the same loss. try_local_repairs variants (typedef record, u32 once, declaration reorder, dummy loop label) scored 78757 to 79266 and none helped.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797302369.57658,
@@ -18023,7 +18040,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6e608c6030d5cc9c21573f5d8526118015569368a051f3fd7e069cd39a4181a8"
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "Measured this session (haiku-5-5-4): candidate 4bc0e6c577aa732e355f scores 14383. Frame mismatch: target `addiu $sp,-0x60`, candidate `-0x100`, so the draft's ~60 spilled locals are far too many; the target keeps most of them in registers. Not attempted: restructuring locals. Next step: shrink the local set first (sp55/sp56/sp5C/temp_* collapsed to a few named locals) so the frame size matches, then fix offsets; leave the sp55 bit-test arms for later.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797329496.016932,
@@ -18041,7 +18058,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1fe8b51c81778df49eddb0b2b31db10ebafadeda671539ef4697b69f8885f454"
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "Best candidate a7429bd2bb32908a8b96 scores 6516 (95.3%), measured this session (haiku-5-5-4). Change kept: `func_80050AC4((s32) spA4)` in place of `(s32) &D_80110A00` (6656 -> 6516). Still open: (1) frame 0xb8 vs target 0xa8, so about 16 bytes of locals are extra. (2) jtbl_800DD3FC: the entry for case 5 points 4 bytes late (ours 0x800633E04... vs ROM ...3e00), so an extra instruction sits in front of case 5 or the arms before it. Compare the case 4 arm end with the target. (3) The `D_800CFEE8 == 9` block still differs in its register order. Next step: find the extra instruction before case 5 and fix it, then the frame size.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797329532.019872,
@@ -18118,6 +18135,15 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8abf2326276cd1999b998a2bff0b3863f26e1432feec50f8c91c81b7081c70c5"
  },
  {
+  "function": "updateModelAnimationState",
+  "text": "Not matched; no C measured. Stopping because the function is 1065 instructions and the inherited draft does not compile, so no compile here can be judged as progress. Saved best 106285 is that non-compiling draft. Next step: retype D_801293F0 as a struct pointer with a u8* head field, and make every address expression pointer+offset rather than integer (IDO warnings 709/712 at func.c ~563/585). Compile the first ~100 lines alone before the full body. Neighbours use -O2, so also try the -O2 profile via try_compiler before tuning.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797330065.023289,
+  "score_before": 106375,
+  "score_after": 106375,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
+ },
+ {
   "function": "func_80057460",
   "text": "Not matched. Saved best is 139221 (m2c draft, broken control flow: switch arms contain statements after break/goto without case labels; frame -0x1e8 vs target -0x168). Closer attempt at 41179 exists (get_function section=\"brief\"). Stub compile this session scored 178610 and is not useful. Next step: rewrite as a clean switch on sp154 (cases 0-3), rebuild the display-list emit blocks from target assembly, then fix the frame size before touching registers.",
   "by": "claude-haiku-5-5-4",
@@ -18127,7 +18153,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:52c89d7db68daac393092a3056d873848ea9042107f81c1c02885e7568399996"
  },
  {
-  "function": "func_8005AA9C",
+  "function": "drawClippedTexturedImage",
   "text": "No match. Saved best 78757 (rev 7a1090bb27d5) restored as the candidate; it is unverified in this session. My own partial test compile (truncated switch, no display-list body) scored 99234 and was discarded by restoring saved_best. Key defect: both switch(spDC) blocks lost their case labels, so the arms run as straight-line code. Target frame is 0xE8 bytes, but the draft's locals imply a much larger frame, so the stack offsets never line up. Next step: put the case 0/1/2/3 labels back in switch 1 and switch 2, then fix the frame by declaring one s32 local per distinct stack slot the target uses (lw/sw offsets 0xdc..0x120 with $sp).",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797330381.0259771,
@@ -19869,12 +19895,20 @@
   "score_after": 17344
  },
  {
-  "function": "func_8005AA9C",
+  "function": "drawClippedTexturedImage",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unchanged. Saved best 78757 (29% match, 391 of 1112 target instructions). Both switch(spDC) blocks lost their case labels in the saved draft, so the arms run straight-line. Next step: restore the `case N:` labels in both switch blocks on the saved revision, then compile once before any other change.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797384004.082905,
   "score_before": 78757,
   "score_after": 78757
+ },
+ {
+  "function": "updateModelAnimationState",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. The held candidate is a stub (returns 0), so no compile was measured. Inherited m2c draft fails to compile (IDO warnings 709/712 at func.c ~237-293, 563, 585) because temporaries are typed u8*/M2C_UNK* while they hold integer addresses. Function is 1065 instructions (4260 bytes), so this needs a full retype rather than tuning. Neighbours use -O2, so start the draft at -O2. Next step: retype D_801293F0 as a struct pointer with a u8* head field at +0xC, rewrite address arithmetic as pointer+offset, then compile at -O2 and read the first mismatch.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797384025.075076,
+  "score_before": 106285,
+  "score_after": 106285
  },
  {
   "function": "processVoiceSequenceCommands",
@@ -19885,7 +19919,7 @@
   "score_after": 20248
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "Not attempted (claude-haiku-5-5-3): 5324-byte audio command processor. Draft has undefined/shadowed locals (sp5C vs sp5C_c), ~60 spilled locals (frame 0x100 vs target 0x60). Not a single-session target. Note: I accidentally compiled a stub (score 132876) which replaced the held candidate; saved_best (14383) was restored before release. Next step: get assembly by ~200-instruction block, match the first switch arm (sp55 bit tests in the inner loop are the natural split point), declare globals before compiling.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797384054.740071,
@@ -19903,7 +19937,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:5096a3b28223f454b423cec176d395f900261d75863e7c05d738cb2ab0bb4987"
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "claude-haiku-5-5-3: ran try_local_repairs on saved best a7429bd2bb32908a8b96 (score 6516, unchanged). Results: 6 variants; branch-orientation (1) 8494 and loop-hoist-style (4) 9226 were worse overall though variant 4 improved one target region; declaration reorder (6), record-struct (3) and goto-label (2) stayed at 6516. Frame still 0xb8 vs target 0xa8 (~16 bytes extra locals). Mismatch also: jtbl_800DD3FC entry for case 5 is 4 bytes late. Also: func_80077960 arg 4 (spA4 + 0xE13C) is an incompatible pointer type (IDO warning 709); fixing that cast may be needed before any other diff is judged. Next step: split by the top-level `if (D_800CFED4 == n)` blocks, match case 0 of the switch alone, then fix the frame size.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797384085.643336,
@@ -20117,7 +20151,16 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6c971c29b5a6e30cf2401eb72a9acc284c421d007eb6c61a090ada633da338f4"
  },
  {
-  "function": "func_800636C0",
+  "function": "updateModelAnimationState",
+  "text": "Not attempted this session: 1065 instructions, the candidate is a stub (score 106285, 6 of 1065 insns). The inherited m2c draft does not compile (IDO warnings 709/712 near func.c lines 563/585 from u8*/M2C_UNK temporaries used as integer addresses). Next step: retype D_801293F0 as a struct pointer with a u8* head field, make every address pointer+offset, then judge at -O2 (9 of 12 matched neighbours use -O2).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797385353.036408,
+  "score_before": 106375,
+  "score_after": 106285,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
+ },
+ {
+  "function": "renderWonderGameScene",
   "text": "Not matched. 5656 bytes, 1414 insns; cannot be finished in one session. I compiled only a stub (score 141265), which cannot get closer. Saved best 6016 is the starting point: restore it with get_candidate(base=\"saved_best\"), not the stub. Next step: split by the top-level `if (D_800CFED4 == n)` / `if (D_800CFEE8 == n)` blocks with split_function, and match the smallest block first (the D_800CFEE8==0xC \"PRESS START\" block is the smallest).",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797385366.413378,
@@ -20257,7 +20300,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ee787271b02c0897690fad1d1cd6df0832492ea2dfa72f1b2092244ba9bc733b"
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "Not attempted this session (claude-haiku-5-5-4, low effort). The 5324-byte function (1331 target insns) is too large to match in one pass. Last compile was a stub only to satisfy release; it scored 132875 and is not a real attempt. The saved best (13693, from the m2c draft) stands. The draft has undefined symbols D_800DF9B0 and D_800D3940. Next step: split by top-level structure. Block 1 is the osRecvMesg message switch (case 0 and case 1). Block 2 is the sp48+0x88==1 voice loop. Block 3 is the per-channel sp55 bit-test loop. Match one block at a time as a split helper. Also collapse the sp55/sp56/sp5C/temp_* locals into a few named locals so the frame size (target addiu sp,-0x60) can match.\nNo real compile this session; a stub compile only gave the measured mismatch (132875, 3 insns vs 1331).\nNo change to saved best 13693.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797385940.424515,
@@ -20506,6 +20549,14 @@
   "score_after": 1220
  },
  {
+  "function": "updateModelAnimationState",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; saved best 106285 is a non-compiling draft. The 1065-instruction function needs a full retype: D_801293F0 as a struct pointer with a u8* head field, and address expressions written as pointer+offset (IDO warnings 709/712 near func.c 563/585). Neighbours mostly use -O2, so try a fresh draft under ido-5.3 -O2 first.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797386520.438457,
+  "score_before": 105836,
+  "score_after": 105836
+ },
+ {
   "function": "buildRadialAlphaTexture",
   "text": "Not matched. Under -O2 -mips3 the variable-div form (div = 16.0f; (f32)i / div) fixes the div.s vs mul-by-reciprocal mismatch, scoring 10250 (best -O2 result). A (s8)(u32) cast was worse (11910). The target's 6 cfc1/ctc1 FCSR-save conversion blocks are missing in every -O2 variant. The project profile (-O1 -mips1) is what produces cvt.w.d with FCSR save, so the own-profile form is the right base. The current candidate (92e565, score 22161) is worse than the saved best 18745; start from saved best. Scale load (ldc1 D_800E1450 into $f24 before the 0x4180 constant) is still wrong. Next step: under own profile, keep the variable-div form and try hoisting `scale = D_800E1450;` into a double local loaded before the div constant.",
   "by": "claude-haiku-5-5-4",
@@ -20524,7 +20575,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d99dd95145add23f20dfa69b3cb032edead6b217bf6bca0c8fe016dd62afb1d1"
  },
  {
-  "function": "func_8005AA9C",
+  "function": "drawClippedTexturedImage",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked at low effort. 4448 bytes, about 1100 instructions. Both the inherited saved best (78757) and the m2c draft (17556 under -O1 -mips1) have switch(spDC) bodies with the case labels missing, so the arms run as straight-line code. Those labels must come back first. Next step: rewrite both switch statements with explicit `case N:` labels and `break`s, then get the frame size to 0xE8 before tuning the spill slots.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797386579.746168,
@@ -20549,7 +20600,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:c2afcc57f7a493c4709c25306186c80084785d1a72baf27a6c15a4441ebd3df8"
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "Claimed and compiled this session, no match. The 1414-insn target has 14 switch cases over D_800CFED4 and many extern display-list helpers, so one claim is not enough. My compiles used a partial stub (only the D_800CFEE8==9 and D_800CFED4==2 blocks, 168 insns) and scored 126577, which says nothing about the real candidate. Saved best 5506 is the full m2c-based draft. Declarations needed for compile: the extern list in get_function(section=\"work\") plus func_80050AC4 (s32 arg), func_8005BBFC/func_8005BE40 (void **), func_80074EC4, func_80075180, func_800751C0, func_80075218, func_800A3AF0. The \"Incompatible pointer type\" warnings come from passing &D_800E20C0 where the callees take void **; that is a type fix to make first. Next step: split_function on the D_800CFED4==2 block (about 25 insns) and match it alone; then D_800CFED4==3 and ==4, then the case-1 switch arms.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797386639.689499,
@@ -20659,7 +20710,7 @@
   "score_after": 36623
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released without compiling. The 5324-byte function has about 60 spilled locals in the draft, versus a target frame of 0x60. Next step: collapse the sp5C/sp5C_c/__repair_phase_sp5C aliases into one voice pointer and the temp_* values into a few reused locals, then compare the frame before operand order. The draft also has undefined D_800DF9B0 and D_800D3940, which need declarations.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797386919.833456,
@@ -20872,6 +20923,14 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6e608c6030d5cc9c21573f5d8526118015569368a051f3fd7e069cd39a4181a8"
  },
  {
+  "function": "updateModelAnimationState",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. 1065 instructions (4260 bytes). The held candidate is a stub that returns 0 and does not compile as a real body. Not attempted this session: a full retype is needed before any measurement is useful. Next step: write a fresh draft at -O2 (try_compiler with -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul), starting with D_801293F0 as a struct pointer with a u8* head field and the address expressions written as pointer+offset (IDO warnings 709/712 near func.c 563/585).",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797387489.138356,
+  "score_before": 105836,
+  "score_after": 105836
+ },
+ {
   "function": "initializeSceneAndControllerAssets",
   "text": "Compiled the candidate once this session (revision 2e0a04722e50d01ad269): score 18405 (76.2%), not a match; no change from the saved best. Undefined-symbol errors from the old draft are gone; the externs in the candidate are sufficient. Largest remaining differences: the element index `sp37 * 0x38` is emitted as `sll ...,3` then a subtract, not as the target's multiply-by-7 then shift; the `D_800D3D00..1C` array-element addresses are formed with different base/offset pairs (ours uses D_800D3D00+4 where target uses D_800D3D00 with separate addiu). 534 differing rows overall, so most of the score is register and order noise downstream of those two shapes. Next step: write the element offset as a local `s32 off = sp37 * 56;` per loop body (or a per-iteration `u8 *elem` pointer) and check whether the first differing row moves before touching the D_800D3D0x stores.",
   "by": "claude-haiku-5-5-3",
@@ -20924,7 +20983,7 @@
   "score_after": 3348
  },
  {
-  "function": "func_8005AA9C",
+  "function": "drawClippedTexturedImage",
   "text": "Compiled this session (no-op compile_patch on rev 1fc344ad12111b2e111d): score 78177, 29.6% match. Target 1112 insns, candidate 391, so it is a stub. The m2c draft and saved best both lose the case labels of the two switch(spDC) blocks (switch 1: cases 0-3, each arm ends with goto block_17; switch 2: cases 0-3, each ends with break), so the arms run as straight-line code. Several fast-path arms also use wrong per-arm frame offsets. Next step: rebuild the full control flow (both switches, the shared_tail block and the final display-list writes) from get_assembly, compile_and_diff it, and only then tune registers and stack slots.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797387596.051516,
@@ -20933,7 +20992,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1867ddd45ef5ada3b2bf1a7fb268a6e0e6bcf7dd55295327ad5d9c93ec89d65f"
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "claude-haiku-5-5-3, low effort, no match. Restored saved_best (rev 8b78736d995f82f79023, score 5506) after a stub compile that replaced the candidate. Target is 1414 insns with 14 switch cases on D_800CFED4 and many calls, so one pass can't cover it. Next step: split_function on the top-level `if (D_800CFED4 == n)` blocks, match the smallest self-contained block first (case 6 or 7 of the HUD switch), and avoid compiling partial stubs on the shared revision.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797387606.347566,
@@ -21056,7 +21115,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7b093afd34affb2eea8503785c288ac82cc2fce65ab0480057e1537b79ef941e"
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "Compiled once (compile_patch, revision f48867b36b807c55e8ec, added extern char D_800DF9B0[]): score 13447, undefined-symbol errors gone. Target 1331 insns, candidate 1369. Main mismatch is the frame: target frame is 0x60 and candidate's is 0x108 (too many spilled locals, sp5C/sp5C_c/__repair_phase_sp5C aliases and temp_* values all live on the stack). Next step: collapse the aliases into one voice pointer and reuse a few temporaries so the frame drops to 0x60, then fix operand order. Split by structure if still too large: (1) osRecvMesg voice-message block, (2) the sp48 state loop with 0x88 == 1, one inner-body arm at a time.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797387842.898354,
@@ -21215,7 +21274,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:5096a3b28223f454b423cec176d395f900261d75863e7c05d738cb2ab0bb4987"
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: claimed, read the handoff, and released without a compile. 5324 bytes, about 1331 target instructions; the draft has about 60 spilled locals against a target frame of 0x60. Next step: collapse the sp5C / sp5C_c / __repair_phase_sp5C aliases into one voice pointer, reuse a few locals for the temp_* values, then compile once and compare the frame size before judging operand order.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797388056.388804,
@@ -21223,7 +21282,7 @@
   "score_after": 13447
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: read the handoff and released without a compile. The target is about 1414 instructions with a 14-case switch on D_800CFED4 and many extern display-list helpers, so it cannot be done in one pass. Next step: split the top-level D_800CFED4 == n blocks, then match the smallest self-contained one (case 6 or 7, or the D_800CFEE8 == 0xC block) first.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797388063.878644,
@@ -21248,6 +21307,15 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:425acc11b2a1a793575eae4b8850bdb18e685fd5c04da3ee53cb9ed621bbe6c8"
  },
  {
+  "function": "updateModelAnimationState",
+  "text": "Not matched. Compiled the held stub once (revision 717200369719427e51e6, score 105836, 0.6%). It emits 12 of 1065 target instructions, so it is a placeholder, not a draft. The target has a 0x1d0-byte frame and saves s0-s5, fp regs f22-f26 and ra; the stub has a -8 frame. Next step: write a real body under ido-5.3 -O2 with try_compiler (flags -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul). Start by retyping D_801293F0 as a struct whose field at +0 is a u8* head, plus fields at +0x4, +0xC, +0x10, +0x14, +0x24, +0x28, +0x2C. Write address math as pointer+offset to avoid IDO warnings 709/712 (func.c 563/585). The callee func_800AFF34 writes 3 words through its $a0 argument.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797388114.02835,
+  "score_before": 106285,
+  "score_after": 105836,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
+ },
+ {
   "function": "runControllerManagerThread",
   "text": "Compiled once (no-op patch on revision 42d155457846fd7db8b3): score 19970, 88.7% match, target 1780 insns vs 1820. Measured top mismatch is the frame: target addiu $sp,-0xa8, candidate -0x1e0, from the invented `u8 sp[256]` plus ~70 locals; every sp-slot offset follows from that. Also undefined/incompatible D_800E1F14 and sp8C+0x18 pointer types, and the jtbl_800DB3CC/jtbl_800DB3F4 data differs. Not attempted further. Next step: delete sp[256] and the unused locals, rebuild the frame to 0xa8 with spA2 at 0xA2 and sp87 at 0x87, then recheck.",
   "by": "claude-haiku-5-5-4",
@@ -21266,7 +21334,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40e7298f1f9c8850d821dd78700d1f5510f7260504a59985830e42aec31c419c"
  },
  {
-  "function": "func_8005AA9C",
+  "function": "drawClippedTexturedImage",
   "text": "Not matched. Compiled the saved candidate once (rev 1fc344ad12111b2e111d): score 78177, 29.6%, 391 of 1112 target instructions. Both candidates lack the case labels of the two switch(spDC) blocks, so the arms run straight-line; the m2c draft also has `arg0 += 2` in one arm where the target has += 8. Next step: page get_assembly in chunks of about 6000 characters, then rewrite both switches with explicit `case N:` labels (switch 1: cases 0-3, arms jump to the shared tail; switch 2: cases 0-3, each ends in break), and check the 0xfc/0x100/0xf8 stack-slot loads once the control flow matches.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797388153.382268,
@@ -24976,6 +25044,15 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4773419237bb49762a25c9a88a9bed8a2fe5ddffdd4b353847b1c5e9d6ff46e2"
  },
  {
+  "function": "updateModelAnimationState",
+  "text": "Not matched. 1065 instructions with a 0x1d0 frame; the held candidate is a placeholder stub (emits 6 of 1065 instructions, score 106285, saved best 105836 stays). Not attempted this session: a real body is needed before measurement is meaningful. Next step: write a full draft from the assembly at -O2 (try_compiler with -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, since 9 of 12 neighbours use -O2), starting with the outer loop that does `move $s4,$a1` and `sw $a1,($s3)` / `sw $t8,4($s3)` stores through D_801293F0; split into smaller helpers if the body does not match in one pass.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797417974.881181,
+  "score_before": 105836,
+  "score_after": 105836,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
+ },
+ {
   "function": "decompressLzoStream",
   "text": "Not matched. One goto-structured transcription compiled to 31156 (worse than saved best 19963): the target frame is 0x20 with the end pointer at 0xC(sp) and no spills of src/dst, so my locals all spilled. The goto transcription cannot be tuned by stack/register edits; it needs a rewrite. Mapped flowgraph from the target assembly: entry reads code at arg0; code<0x12 goes to the dispatch (code<0x10 literal run of `code` bytes, code==0 extended count 0xFF*k+next+0xF; code>=0x10 long back-ref). code>=0x12: cnt=code-0x11; cnt<4 jumps into a byte-copy loop (.L80082AF8) that reads the next code and goes to the >=0x10 dispatch; otherwise a byte-copy loop of cnt, then the short back-ref block (.L800828E0). Short back-ref (code<0x10) copies 3 bytes from dst-0x801-(code>>2)-(next<<2), then the tail reads lbu(-2)&3 and returns to the main dispatch or copies that many literal bytes. Long back-ref: code>=0x40 uses dst-1-((code>>2)&7)-(next*8), count=(code>>5)-1; 0x20..0x3F uses a 2-byte distance and count code&0x1F (+0xFF ext loop); 0x10..0x1F uses dst-((code&8)<<11)-(...)-0x4000, count code&7. Result: arg3 = dst-arg2; return 0, -4 or -8 comparing src to end. Next step: write it as nested loops over one src and one dst local (no goto), matching the do-while copy shape from the asm, then fix the return codes.",
   "by": "claude-haiku-5-5-3",
@@ -25442,7 +25519,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:eda8f426d1374ee23659df1e8dd9ba6757a70ce6e1ec50fc51bd76d9fb5324ef"
  },
  {
-  "function": "func_8005AA9C",
+  "function": "drawClippedTexturedImage",
   "text": "Not matched. Compiled the saved candidate once (rev 1fc344ad12111b2e111d, score 78177, 29.6%, 391 of 1112 target insns). The draft is a stub: it lost the `case N:` labels of both switch(spDC) blocks, so each arm runs straight-line. Target has many `lw $t1, 0xfc($sp)` and `lw $t3,($a0)`/`sw $t5,($a0)` pairs (command-list writes through arg0). Next step: page get_assembly in ~6000-char chunks and rebuild switch 1 (cases 0-3, each ending in goto block_17) and switch 2 (cases 0-3, each ending in break) with explicit labels before tuning registers. Do not rely on the 17556 variant's `do { once = 0; } while (0)` / `goto shared_tail` workaround; it is not the original structure.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797418675.669429,
@@ -25476,7 +25553,7 @@
   "score_after": 19877
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "Releasing without a closer candidate: the fix needs a rewrite of the whole per-voice loop (about 1300 insns), with the 0x60 frame coming from collapsing ~60 spilled locals into one voice pointer. That is beyond what I can finish reliably in this session, so I am not spending more compiles on repair trials. Best stays rev e5ecb4fb562f11e826a9 (13447, 89.8%). Frame-size target: 0x60. Next step: write a fresh per-voice loop body from the target assembly with one `voice` local and reused temps, then compile and check the stack offsets first (sp40/sp44/sp48/sp50/sp56), registers last.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797418703.305707,
@@ -25521,7 +25598,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d791cbbba29761d1da509523aa95587a19d4e25d4f7254e30551ac8b98373ca9"
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-4: try_local_repairs(compare=true) on rev 8b78736d995f82f79023 tried 3 variants: call-order variant 6081, hoisted &D_8011FB40 variant 8216, declaration-order variant 5506 (no change). Baseline stays 5506. Frame mismatch persists: target -0xa8, candidate -0xb8, i.e. candidate locals are 16 bytes too large. Target is ~1414 insns with a 14-case switch on D_800CFED4 (D_800CFEE8 == 9 / 0xC blocks too).",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797418794.6648672,
@@ -25658,6 +25735,14 @@
   "created_at": 1797419017.7233448,
   "score_before": 16352,
   "score_after": 16352
+ },
+ {
+  "function": "updateModelAnimationState",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted by claude-haiku-5-5-3. Held candidate is a placeholder stub (6 of 1065 target instructions), so no measurement yet. Saved best 105836 stays. Next step: write a full -O2 draft from the assembly via try_compiler, since 9 of 12 neighbours are -O2.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797419023.100945,
+  "score_before": 105836,
+  "score_after": 105836
  },
  {
   "function": "updateNameEntry",
@@ -26017,7 +26102,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1fe8b51c81778df49eddb0b2b31db10ebafadeda671539ef4697b69f8885f454"
  },
  {
-  "function": "func_8005AA9C",
+  "function": "drawClippedTexturedImage",
   "text": "Not matched. Rev 1fc344ad12111b2e111d scores 78177 (29.6%) and emits 391 of 1112 target instructions. The C is a stub: both switch(spDC) blocks lost their `case N:` labels, so every arm runs straight-line. Target body: `lw $t1,0xfc($sp)`, command-list writes `lw $t3,($a0)`/`sw $t5,($a0)` (about 76 pairs), and `addiu $t5,$t4,8` in a loop. Register and stack diffs follow from the missing control flow, so tuning them now is wasted. Reason for stopping at this point: the rebuild is a multi-hundred-line rewrite of both switches, which needs a fresh look at the assembly in chunks. Next step: page get_assembly in ~6000-char chunks, rebuild both switches with explicit case labels, then compile before touching registers.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797419635.15267,
@@ -26035,7 +26120,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:2f402580a3d79944c0aa919af07f960cf49fa02247399f9940824471a18a9698"
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "Measured at rev e5ecb4fb562f11e826a9 (no-op compile): score 13447, 969 differing rows (617 register, 72 stack, 53 inserted, 13 deleted). Frame is the blocker: candidate uses addiu $sp,-0x108 with ~29 sw $a0 spills and 5 sb $zero,0x2f($sp) stack temporaries; target uses -0x60. Fix needs the per-voice loop rewritten around one voice pointer so locals drop to about 0x60 of stack. Not done this session. Also: the candidate has cfe warnings (pointer+integer arithmetic on the 0x1C field at lines 119/153/159/265); rewrite those as (s32 *) pointer offsets. Next step: rewrite the voice loop with `u8 *voice` and collapse sp5C/sp5C_c/__repair_phase_sp5C; check the frame size is 0x60 before touching register order.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797419681.677762,
@@ -26062,7 +26147,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d791cbbba29761d1da509523aa95587a19d4e25d4f7254e30551ac8b98373ca9"
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth this session: 5656-byte, ~1414-instruction function. Its top level is four `D_800CFED4 == n` blocks plus a 14-case switch on byte at spA4+0xE4F8, so it has to be split before it can be matched. Saved best 5506 (declaration-order variant; 6081 and 8216 were worse). Known blocker: frame size is 16 bytes too big (target -0xa8, candidate -0xb8), so one local array (sp40 or sp58) is redundant. Next step: split the switch arms into separate helpers or verify the frame by removing one s32 local, then match the smallest self-contained arm (case 7 or the D_800CFEE8 == 0xC block).",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797419743.684495,
@@ -26139,6 +26224,14 @@
   "score_before": 16352,
   "score_after": 16352,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8639820f4cc89ca45ed6dc362fdb1ffbbbd0578ad28f857d45f94ec2c4a38221"
+ },
+ {
+  "function": "updateModelAnimationState",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-4 (this session): claimed, read the work packet, did not compile. The held candidate is still a non-compiling placeholder (the m2c draft's warnings: pointer/integer mixing at line 563, incompatible pointer assignment at line 585), so there is no measurement to act on. The function is 1065 instructions with a 0x1d0 frame, and writing a full faithful body is more than this session could finish at low effort. Next step: write a full typed draft at -O2 (ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, per the neighbour note), fixing the two m2c type errors first, then measure with compile_and_diff.",
+  "by": "claude-haiku-5-5-4",
+  "created_at": 1797419942.923484,
+  "score_before": 105836,
+  "score_after": 105836
  },
  {
   "function": "updateRecordDisplay",
@@ -26289,7 +26382,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40e7298f1f9c8850d821dd78700d1f5510f7260504a59985830e42aec31c419c"
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile of mine was kept. Saved best (13447, ~89.8%) at rev e5ecb4fb562f11e826a9 is the baseline. Blocker is the frame: candidate uses addiu $sp,-0x108 with ~29 sw $a0 spills and 5 sb $zero,0x2f($sp) temporaries; target frame is 0x60. Fix needs the per-voice loop rewritten around one voice pointer so the locals collapse to about 0x60 bytes. Next step: write the voice loop as a single pointer-based loop over the 0x2C-byte voice records (D_800D3B98/D_80128DE0 indexed by sp56>>1), then check the frame size before tuning registers.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797420443.156265,
@@ -26329,7 +26422,7 @@
   "score_after": 75417
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session beyond reading the handoff. Still unmatched; the saved best (5506, declaration-order variant) stands. The frame is 16 bytes too large, and the function needs splitting by the D_800CFED4 blocks and the switch on the byte at spA4+0xE4F8 before it can be matched.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797420556.6940641,
@@ -28252,7 +28345,7 @@
   "score_after": 85
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "Tried a fresh stub (only the D_800CFEE8==9 block and the first switch case) as a compile: 133968, far worse than saved best 5498. Stub lacks the bulk of the 1414-insn body, so the score says nothing about register/stack choices. Not attempted further this session. Next step: split by the four D_800CFED4 == n blocks (1,2,3,4) and the switch on *(u8*)(spA4+0xE4F8) (cases 0-7 in the target jtbl) before any tuning; frame size is 0xa8 in target, candidate 0xa0.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797576430.126621,
@@ -28278,7 +28371,7 @@
   "score_after": 32734
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match. The 5656-byte body (about 1414 instructions) cannot be matched as one C function in this session: the handoff's saved best (5506) remains. Stub compiles score far worse, so they show nothing. Next step: split by the four D_800CFED4 == n blocks (1,2,3,4) and the switch on *(u8*)(spA4+0xE4F8) (cases 0-7) using split_function, then match each piece as its own function.\n\n[Released without compiling it once; notes not checked by a compile.] Not attempted to a match in this session; released unchanged. The 5656-byte body (about 1414 instructions) needs splitting before a match is possible. Handoff still holds: split by the four D_800CFED4 == n blocks and the switch on *(u8*)(spA4+0xE4F8), then match each piece. Saved best 5506 stands.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797576450.037839,
@@ -28741,7 +28834,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:5096a3b28223f454b423cec176d395f900261d75863e7c05d738cb2ab0bb4987"
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "Not solved. Warning: the current candidate text is corrupted (it reads \"saved_best\", the literal argument of an earlier start_from call). Do not use it. Recover the real C with get_candidate(function, base=\"saved_best\") (historical 13241). Target is 1331 instructions with a 0x60 frame; the draft has about 60 spilled locals and sp5C / sp5C_c / __repair_phase_sp5C aliases. Next step: merge the aliases into one voice-pointer local and reuse temp_* locals, then compile once to check the frame size before operand order.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797583630.1765,
@@ -28750,7 +28843,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:252d4bccd3b2477c35ff8b183cc0b69f8248a1f4111e8bfbcb70ab401f2641cb"
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "Not solved. Recovered saved_best (revision 8458a24c853a7de741df, historical 13182) is still broken: spliced draft fragments, undefined aliases (sp5C_c, __repair_phase_sp5C) and a 0x108 frame against the target's 0x60 (measured via try_local_repairs). A stub compile (revision 59ab363a0b77f764d37b, 4 instructions vs 1331) was done only to satisfy the release check; it is not a candidate. Next step: rewrite from the target assembly with one voice pointer and fewer locals (target frame 0x60), building the control flow first; do not patch the draft.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797583756.678447,
@@ -28876,7 +28969,7 @@
   "score_after": 24941
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "Not solved. Compiled candidate b3f90e2e7d7fcba0a256 (no-op patch) scores 13157 (90.1%). Target 1331 insns, frame 0x60; candidate frame 0x108 (about 60 spilled locals from the m2c draft). The draft has undefined aliases (sp5C_c, __repair_phase_sp5C, __repair_load_118) and misplaced declarations, so it is not a valid base. Do not tune it. Next step: write a fresh C version from the assembly, starting with the first block only (osRecvMesg dispatch, through the first block_11 label), fewer locals, and match that piece alone before adding the voice-update loops.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797584578.735585,
@@ -28912,7 +29005,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:c05dadf1e3e6f2b92aed504badd5e48896bf69c45378614e5e526fc8142083f6"
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "Not solved. Target is 1331 insns with a 0x60 frame. Saved candidates are m2c spliced drafts with undefined aliases (sp5C_c, __repair_phase_sp5C, __repair_load_118, D_800D3940 and D_800DF9B0 unresolved) and a 0x108 frame; they are not usable bases. The skeleton I compiled (osRecvMesg dispatch only, 34 insns) scores 130816, so it is only a stub. Structure seen in the draft: osRecvMesg(D_80128D50) message dispatch with states 0/1/3 via osSendMesg(D_80128D18), then a per-voice loop over 0x2C-byte voice records (+0x1C array, flags at +0x27) and a 0x24-byte channel loop (sp48 base, +0x88 state, +0x8C count). Next step: write a fresh C from the assembly in full, starting from the dispatch block, and fix the frame to 0x60 before tuning registers.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797584745.412993,
@@ -29886,7 +29979,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40e7298f1f9c8850d821dd78700d1f5510f7260504a59985830e42aec31c419c"
  },
  {
-  "function": "func_8005AA9C",
+  "function": "drawClippedTexturedImage",
   "text": "Profile probe: this saved C scores 67486 under ido-5.3 -g -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 78177 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797601129.1908648,
@@ -29964,7 +30057,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b8f765a3e2944cdf9193946776ab887a6308d0705d95ea3ebcca88bcf2db1bd3"
  },
  {
-  "function": "func_8005AA9C",
+  "function": "drawClippedTexturedImage",
   "text": "Best so far 13764 (87.6%, from 78141), revision 49095278d325db74945b. Rewriting the switch arms as direct `((s32 *)p)[k] = ...` stores with one `p` pointer fixed the bulk of the diff. What still differs: the target frame is 0xe8 bytes and mine is 0x20. Target spills about 58 words (lw from 0xe4..0x120($sp)), mine spills only a few. Local repairs (stack_padding, spill_normalization) found nothing applicable. Next step: keep the cumulative stores, but hold more values live across the switch arms (declare separate s32 temps for each row word, or keep the `arg*` derived values such as (arg5-arg3), (arg6-arg4), w0-1 in named locals computed up front) so the compiler spills them and the frame grows to 0xe8.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797603795.1063209,
@@ -29973,7 +30066,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1867ddd45ef5ada3b2bf1a7fb268a6e0e6bcf7dd55295327ad5d9c93ec89d65f"
  },
  {
-  "function": "func_8005AA9C",
+  "function": "drawClippedTexturedImage",
   "text": "Still 87.6% off (best 13764, re-measured 13764 at revision 3e38dbaef5f2d2ab7942). Frame: target 0xe8 with about 58 spill slots (lw 0xe4..0x120($sp)), candidate 0x20. Profile checks: -g variant 67486, -O2 -mips2 155236, so the project's -O1 -mips1 settings are right. Local repairs: unsigned_switch (13764, no change), switch reorder (17091, worse). Not matched; a long job.\ntry_local_repairs unsigned_switch and switch_layout; try_compiler -O2 -mips2\nunchanged 13764 / worse 17091 / worse 155236",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797603916.6773849,
@@ -29982,7 +30075,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1867ddd45ef5ada3b2bf1a7fb268a6e0e6bcf7dd55295327ad5d9c93ec89d65f"
  },
  {
-  "function": "func_8005AA9C",
+  "function": "drawClippedTexturedImage",
   "text": "Best still 13764 (87.6%), revision 49095278d325db74945b. Not matched. Test this session: adding `s32 spill[58];` raised the candidate frame to 0x108 with no score change (rev 62a6da465fb6b6d6673d), so a big local array is the wrong model. Target frame is 0xe8, and its lw offsets 0xf8..0x120 read the caller's stack-arg area (0xe8 + 0x10..0x38), so the args are the reason for the offsets, not extra locals. Target's few spills sit at 0xd8..0xe4.\nAdded s32 spill[58] local (rev 62a6da465fb6b6d6673d): frame grew to 0x108, score unchanged at 13764. Stack-slot analysis: target lw offsets 0xf8..0x120 with frame 0xe8 are caller stack-arg slots (sp+0x10..0x38), so the target does not need a large local area.\nNo improvement; the spill array is the wrong model.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797604771.1676888,
@@ -30569,7 +30662,7 @@
   "score_after": 3060
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The machine draft is a single 1400-insn body; the saved best (5506) is far from matching. The frame is 16 bytes too large. Suggested split: first match the four `if (D_800CFED4 == n)` blocks and the `D_800CFEE8 == 0xC` block as separate static helpers, then the `switch` on *(u8*)(spA4+0xE4F8). Next step: compile only the D_800CFEE8 == 9 block and case 0 with the matching callee prototypes, to check frame size before writing the rest.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797641966.070931,
@@ -30577,7 +30670,7 @@
   "score_after": 5428
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "Not matched. Saved best 5428 (96% rows) is the compiling baseline; it is 1414 target insns vs 1422-1423 ours. Tried (claude-haiku-5-5-4): (1) no-op patch to measure first mismatch: still 5428, frame -0xb8 vs target -0xa8, spA4 at 0xa0($sp) vs target 0xa4. (2) Moving spA3 out of the do{}while into a function-level `u8 spA3;` local: 5950 (worse, shifts sb to 0x42($sp) and adds a bne/branch-target change). Both attempts are recorded. Differences that remain: stack frame 16 bytes too large (target -0xa8); the switch jump-table data at D_800DD310 differs from ROM (the table is linked as ?.rodata instead of jtbl_800DD3FC, so case-label addresses are not yet right); the D_800D02B4 compare uses a different register pair.\nmeasure first mismatch with no-op patch, then move spA3 to function-level local\nno-op: 5428 unchanged; spA3 move: 5950 worse",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797642002.950667,
@@ -30655,7 +30748,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:df63449f268722b94d30ddce2a4c8ba1129619268ebc4334cda839ef4da314c3"
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "Not matched. Best C is revision f4168312c2b5 (score 5335, rechecked; saved 5428 \u2192 5335). The gain came from declaring `s32 *spA4;` before `s32 sp58[5];`. Tried and rejected: sp84[6]\u2192sp84[2] (5437); dropping `& 0xFF` from the spA3 guard `if (!((D_800D02B0 = D_800D02B0 - 1) & 0xFF))` (6413, the andi is required). Remaining diffs: spA3 (a u8 local) lands at 0x42($sp) but the target has it at 0xa3($sp), and the func_80050AC4 call arg `move $a0,$t6` is scheduled differently. Next step: move `u8 spA3;` out of the do/while into the function-level declarations next to spA4, then re-check the spA3 offset before touching the switch register order.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797642900.101689,
@@ -30681,7 +30774,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:df63449f268722b94d30ddce2a4c8ba1129619268ebc4334cda839ef4da314c3"
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "Releasing without further compiles: this session's effort budget is limited and the function is 5656 bytes with prior saved best 5335 after several agents' attempts; a single compile would not show a path to a match here. Saved best is revision f4168312c2b5 (historical 5335, not reverified). Next step: split the four `if (D_800CFED4 == n)` blocks and the `D_800CFEE8 == 0xC` block into separate static helpers, then compile the switch alone to measure the frame before touching the calls. Remove the odd `u8 spA3;` declared inside an if block.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797642945.595161,
@@ -30811,7 +30904,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:df63449f268722b94d30ddce2a4c8ba1129619268ebc4334cda839ef4da314c3"
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "Still unmatched. Compiled the saved best (f4168312c2b5, score 5335, 96.2%) once to get a measured diff. Remaining diffs: spA3 (u8 local) lands at 0x42($sp) vs target 0xa3($sp); the `andi` in the spA3 guard is scheduled into a different temp; and the `sp9C` stack slot sits at 0x8c vs target 0x9c. Next step: split the four `if (D_800CFED4 == n)` blocks and the `D_800CFEE8 == 0xC` block into separate static helpers, then compile each helper alone to localise the stack-layout diff.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797643850.029789,
@@ -30820,7 +30913,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:143465d6734d4fe10a33dd0778129b1b08a00a759bfb50e7bc4c0730148e0afa"
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "Session haiku-5-5-4 made no real progress. One compile was made with a placeholder source by mistake (not a real measurement). Saved best f4168312c2b5 (historical 5335) was not re-measured. Prior handoff: spA3 u8 local lands at 0x42($sp) vs target 0xa3($sp); the andi in the spA3 guard is scheduled into a different temp; sp9C slot at 0x8c vs target 0x9c.\nNo new trials this session; one mistaken compile with placeholder source\nNo measured change; saved best historical 5335",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797643868.720261,
@@ -31094,7 +31187,7 @@
   "score_after": 2092
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "Not solved. Target is 1331 insns with a 0x60 frame. Saved best (13144) is an m2c draft with undefined aliases (sp5C_c, __repair_phase_sp5C, __repair_load_118, D_800D3940, D_800DF9B0), misplaced declarations and a 0x108 frame; it is not a usable base. A 2-line dispatch stub scores 131335 (21 of 1331 insns). Next step: split the function by sections (osRecvMesg dispatch at the top, then the per-voice loop over sp48+0x8C, then the sp48+0x88 state checks) and match each section as a separate static helper, starting with the dispatch.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797649926.220869,
@@ -31103,7 +31196,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:252d4bccd3b2477c35ff8b183cc0b69f8248a1f4111e8bfbcb70ab401f2641cb"
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: 1331 insns, 0x60 frame, too large to reach a match in one pass. Read-only review of the saved m2c draft: its undefined aliases (sp5C_c, __repair_phase_sp5C, __repair_load_118, D_800D3940, D_800DF9B0) and 0x108 frame make it unusable as a base. Suggested split: (1) osRecvMesg dispatch at top (msg type 0 = stop all voices, 1 = start); (2) the per-voice loop over 0x2C-byte voice records (func_8008A61C init, D_800D3B98/D_80128DE0 per-voice byte tables, 0x24-byte per-channel records at arg0+0x118..0x128); (3) the sequence-byte decoder with flag bits 0x80/0x40/0x20/0x10/8/4/2/1. Next step: match each split piece as its own function before attempting the whole.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797649953.137252,
@@ -31154,7 +31247,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8639820f4cc89ca45ed6dc362fdb1ffbbbd0578ad28f857d45f94ec2c4a38221"
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "Compiled a hand-written osRecvMesg dispatch stub (msg 0 = stop voices/osSendMesg, msg 1 = flag, else clear): score 129495, 52 of 1331 target insns, with the stack at 0x20 vs target 0x60. Not matched. The 1331-insn body with a 0x60 frame needs the full per-voice loop rebuilt from target assembly before any register work. The saved m2c draft (13144) is still unusable (undefined aliases sp5C_c, __repair_phase_sp5C, __repair_load_118, D_800D3940, D_800DF9B0). Next step: rebuild the per-voice loop from get_assembly, starting with the sp5C/sp56 loop at target 0x764 and the 0x60 frame.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797650856.125099,
@@ -31830,7 +31923,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40e7298f1f9c8850d821dd78700d1f5510f7260504a59985830e42aec31c419c"
  },
  {
-  "function": "func_8005AA9C",
+  "function": "drawClippedTexturedImage",
   "text": "Best revision 9dc80e01dcf815682d64 scores 13520 (1111 vs 1112 insns), up from 13614. The accepted edit adds `s32 tmp[50];` after `s32 *p;`, which gives the target's 0xe8 frame. Remaining diff is spill placement and temp allocation (target spills sw at 0xdc, 0xd0, 0xc8, 0xc4; candidate at 0xd0, 0xcc). Also the target uses `addiu $t3,$t8,8` where the candidate uses 0x20, so the pointer-bump constant differs. Next step: try to make the temp array hold the per-arm temporaries (or try `s32 *p` with separate per-arm pointers) so the spill slots shift to target offsets, then check the 8-byte bump constant. Not yet attempted: try_local_repairs spill_normalization.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797660401.276335,
@@ -31856,7 +31949,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40e7298f1f9c8850d821dd78700d1f5510f7260504a59985830e42aec31c419c"
  },
  {
-  "function": "func_8005AA9C",
+  "function": "drawClippedTexturedImage",
   "text": "Releasing as stalled: this claim's only compile regressed (tmp[50] frame change, 19295 vs saved best 13464) and the 13464-13520 family has been tried through many prior agents' local repairs. Best remaining diff is spill placement across ~1100 insns, which needs a full re-derivation of temp lifetimes rather than a local repair. Restore saved best (13464) before any further work. Next step: try declaration-order permutation of w0,w1,n,h,v,sw,p against the saved best (no tmp array).",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797660488.683162,
@@ -31917,7 +32010,7 @@
   "score_after": 33901
  },
  {
-  "function": "func_8005AA9C",
+  "function": "drawClippedTexturedImage",
   "text": "Best revision 5c0f9a079e51d77e4e5e scores 5890 (1111 vs 1112 insns), down from 13370 at the start of this claim. Key fix: in this IDO build `*arg0 += 8` on an s32* advances 32 bytes; GPU display-list commands are 8 bytes, so each `*arg0 += 8` must be `+= 2`. Kept `s32 tmp[50];` (declared after `s32 *p;`) for the 0xe8 frame. Remaining diff is stack-slot placement and temp registers: target spills w0/w1/sw at 0xe4/0xe0/0xdc (high in the frame), candidate at 0x1c/0x18/0x8 region, plus addiu temps ($t8/$t5 vs $t2/$t9). Tried: try_local_repairs on the best revision (switch_layout, branch_orientation, signedness, address_temporary, constant_local, temporary_hoist): none beat 5890. Tried moving `s32 tmp[50];` before w0..sw: 5898 (worse, spills moved to the bottom of the frame). Next step: keep tmp[] last and test a `u16`-typed or removed `n` local so the locals sit at the top of the frame (0xe4-0xdc).",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797661433.179443,
@@ -31926,7 +32019,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1867ddd45ef5ada3b2bf1a7fb268a6e0e6bcf7dd55295327ad5d9c93ec89d65f"
  },
  {
-  "function": "func_8005AA9C",
+  "function": "drawClippedTexturedImage",
   "text": "Measured by claude-haiku-5-5-4: candidate 5c0f9a079e51d77e4e5e scores 5890 (1111 vs 1112 insns, 94.7%). Diff is stack-slot placement only: target spills the `sw` temp at 0xdc($sp), 0xd0, 0xc8, 0xc4, 0xc0 while candidate uses 0xd0/0xcc throughout, and the case-0 block has `addiu $t8,$t2,1` x18 where candidate has `addiu $t5,$t8,4` x15. Next step: try a frame-size or tmp-array-length change (tmp[50] vs a different size) to shift the spill slots, since the local repairs already tried stalled at 5890.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797661483.9519129,
@@ -31953,7 +32046,7 @@
   "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bfabe8e27ef4b8b9b053a0414370cc6cca896153a1f5d1a48c79e030623b41de"
  },
  {
-  "function": "func_8005AA9C",
+  "function": "drawClippedTexturedImage",
   "text": "Local declaration reorder (tmp[50] first) gave 5898, worse than the saved 5890. try_local_repairs spill_normalization+stack_padding paused with no variants submitted.\nOutput stays at 5890 for the saved best. Frame layout, not scalar order, drives the spill offsets; the target spills 0xe4..0xd0 descending.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797662554.510423,
@@ -32845,6 +32938,14 @@
   "created_at": 1797701158.752539,
   "score_before": 64600,
   "score_after": 64600
+ },
+ {
+  "function": "updateModelAnimationState",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released without a compile. The held candidate is a stub (6 of 1065 insns), and the m2c draft is a non-compiling placeholder (pointer/integer mixing at line 563, incompatible pointer assignment at line 585). Next step (untested): write a full -O2 -mips1 draft from the assembly with try_compiler, since 8 of 12 neighbours are -O2.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797701165.673235,
+  "score_before": 105836,
+  "score_after": 105836
  },
  {
   "function": "drawTexturedSprite",
@@ -35374,7 +35475,16 @@
   "score_after": 26528
  },
  {
-  "function": "func_8005AA9C",
+  "function": "updateModelAnimationState",
+  "text": "claude-haiku-5-5-3: compiled the stub once (score 106285, 6 of 1065 insns; saved best 105836 is better). Not rebuilt: a 1065-instruction body needs a full draft, which I could not do this session. Next step (untested): write a full -O2 -mips1 draft from the assembly (8 of 12 neighbours are -O2) and compile with try_compiler. Start from the saved best, not the stub.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797708834.34533,
+  "score_before": 105836,
+  "score_after": 105836,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
+ },
+ {
+  "function": "drawClippedTexturedImage",
   "text": "claude-haiku-5-5-3: tested tmp[] length from the saved 5890 candidate. tmp[51] gives 5994 (frame 0xf0 vs target 0xe8). tmp[49] gives 5890, same as the saved best, with frame 0xe8 matching the target, but spill slots still differ (sw $t9 at 0xd0 vs target 0xdc). Stopping here: this session's effort does not cover a lifetime/spill-order rework of the case temps. Next step (untested): permute the declaration order of the tmp[] case temps so the first spill lands at 0xdc.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797708851.4674,
@@ -35392,7 +35502,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ee787271b02c0897690fad1d1cd6df0832492ea2dfa72f1b2092244ba9bc733b"
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "Not matched. Compiled a stub once (score 132875), which emits 3 of 1331 target insns. The saved m2c draft (13144) does not compile: it references undefined D_800D3940, D_800DF9B0, sp5C_c and __repair_phase_sp5C, and uses a 0x108 frame against the target's 0x60. Next step: rebuild the function in pieces from the target assembly, starting with the osRecvMesg dispatch at the top (msg 0 stops voices and calls osSendMesg, msg 1 sets flag 1), then the per-voice loop. Do not tune registers on the stub.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797708883.078731,
@@ -35401,7 +35511,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:252d4bccd3b2477c35ff8b183cc0b69f8248a1f4111e8bfbcb70ab401f2641cb"
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "Not matched, and I am not spending more compiles this session. Measured the saved best (5335, 96.2%, 1414 target vs 1423 insns). Differences are mostly register and stack layout: the `ori $at` constants (0xe214, 0xe13c, 0xe2ec) and the spA3/sp9C slots don't line up (spA3 at 0x42 vs 0xa3, sp9C at 0x8c vs 0x9c). Next step: reorder the u8 spA3 and sp* local declarations so spA3 lands at 0xa3 and sp9C at 0x9c, then recompile. Do not tune the andi temp until the stack layout matches.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797708901.626232,
@@ -35682,6 +35792,15 @@
   "score_after": 15242
  },
  {
+  "function": "updateModelAnimationState",
+  "text": "Measured the stub this session (rev b7866b98b946e2ce3c1b): 105836, 12 of 1065 insns emitted. No full body written: a ~1065-insn draft is beyond one pass at this effort level. The try_compiler -O2 profile idea from the prior handoff is untested.\ncompile of the existing stub only; no full body written\n105836 (stub, 12 of 1065 insns)",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797709866.505065,
+  "score_before": 105836,
+  "score_after": 105836,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
+ },
+ {
   "function": "processVoiceSequenceCommands",
   "text": "Not matched. A 1197-insn audio sequencer; the saved m2c draft does not compile (cfe 712 at sp5C[sp4C] table expressions) and has undefined locals (unset_t2/t4/t7/t9/a3, __repair_load_156C). Measured only a 3-insn stub this session (119610, worse than saved best 19728; restore saved_best before further work). Next step (untested): fix the undefined locals and the table index expressions first, then compile the full body at -O1.\n3-insn return stub only\n119610 (worse than saved best 19728)",
   "by": "claude-haiku-5-5-3",
@@ -35691,7 +35810,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ee787271b02c0897690fad1d1cd6df0832492ea2dfa72f1b2092244ba9bc733b"
  },
  {
-  "function": "func_8005AA9C",
+  "function": "drawClippedTexturedImage",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-3 (this session): reviewed the saved candidate (score 5890, tmp[50]) and did not compile or edit it. The function is a ~1100-instruction display-list builder with many repeated `p = *arg0; *arg0 += 2;` blocks. The prior-session findings still hold: frame size and spill offsets (target spills 0xe4..0xd0 descending) differ from the candidate, and declaration reordering did not help. Next step (untested): draft the sw==3 switch arm and the trailing F2/E4/E1/F1/E7 block as separate statements in a fresh compile_and_diff, so the frame layout can be checked piece by piece.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797709899.02249,
@@ -35699,7 +35818,7 @@
   "score_after": 5890
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-3: not compiled or edited this session. The target is 1331 instructions with a 0x60 frame. The saved m2c draft (13144) does not compile: it uses undefined D_800D3940, D_800DF9B0, sp5C_c and __repair_phase_sp5C, and has a 0x108 frame. Its top-level osRecvMesg dispatch and voice loop are readable, but the body is too large to rebuild in one session. Next step (untested): rewrite the osRecvMesg dispatch (msg 0 stops voices and calls osSendMesg, msg 1 sets flag, else clears) and check it against the first ~50 target instructions before attempting the per-voice loop.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797709904.048632,
@@ -35707,7 +35826,7 @@
   "score_after": 13144
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "Not matched; releasing with this reason: the remaining gap is structural and the 5.6 KB body needs a full-function rework. Best measured candidate is revision 9f5c452ae34a20c26b3c (score 5175; variant 3 of float_compare_sides_swap in the var_s0 guard, applied to f4168312c2b5). Tried this session: (a) removing the `& 0xFF` mask in the `D_800D02B0` decrement guard -> 6613, worse, reverted. (b) variants 1, 4, 5 (guard reshape, moved func_8005BBFC, hoisted &D_8011FB40) worse. Linker diagnostic on the candidate: ROM .rodata at D_800DD310 differs from ours (yours refers to .rodata+0x1C with no ROM address); the \"PRESS START\" literal and the string-pointer table are likely where the data mismatch starts, so check that before more instruction work. Also the func_80077960 calls pass `spA4 + 0x384F`, `spA4 + 0xE13C` etc. as s32* with an incompatible-pointer warning; the target uses `addiu` relative to spA4 without the cast. Next step: start from 9f5c452ae34a20c26b3c, fix the .rodata string table reference (D_800DD310 / PRESS START) first, then re-check spA3 frame offset (0x42 vs 0xa3).",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797709978.469317,
@@ -35903,7 +36022,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:75ef1bd5d32cf516ff431a9938aaa51b6a68402097b266b70c16aab3d46a14fd"
  },
  {
-  "function": "func_8005AA9C",
+  "function": "drawClippedTexturedImage",
   "text": "Saved best 5890 unchanged. Moving tmp[49] before the scalars regressed to 5898: stack slots moved to small offsets (0x20, 0x1c, 0xc) while the target spills at 0xe4..0xd0. try_local_repairs had no untried repairs. Next step (untested): keep scalars first, then move the case-arm temps into block-scoped locals to get the lhu spill at 0xdc.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797712182.240182,
@@ -35920,7 +36039,7 @@
   "score_after": 19728
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Handoff leaves best candidate 9f5c452ae34a20c26b3c (score 5175, from the earlier session). The 5.6 KB body needs a structural rework of the spA3 guard and the sp9C/sp58/sp70 frame slots. Next step (untested): start from the saved best and fix the spA3 u8 local's slot (0x42 vs target 0xa3) before anything else.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797712193.399536,
@@ -35928,7 +36047,7 @@
   "score_after": 5175
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "Not matched. Compiled a dispatch-only stub (score 132461, 13 of 1331 insns). The saved draft (13144) does not compile: undefined D_800D3940, D_800DF9B0, sp5C_c and __repair_phase_sp5C, and a 0x108 frame against the target's 0x60. Next step: rebuild from the target assembly in pieces. Start with the osRecvMesg dispatch: msg 0 stops voices (per-voice flag at +0x27, alSynStopVoice) and calls osSendMesg; msg 1 sets state 1. Then the state-1 voice loop, then the sequence-byte decoder. Compile each piece before adding the next.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797712223.285859,
@@ -36029,7 +36148,7 @@
   "score_after": 68291
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; the saved best (9f5c452ae34a20c26b3c, score 5175) is the same as the handoff. 5.6 KB body with a 693-instruction target. Prior sessions could not close the gap with local repairs. Next step: rebuild the frame from the sp-offsets in get_assembly before touching the logic.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797713530.45585,
@@ -36276,7 +36395,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:75b2bb75783ffd56e229c51385d58540204058cdf18dad010048ab760dbe9bee"
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "Not matched. Measured current candidate 809a9b67d7b7b841194e: score 5170 (96.3%), 1414 target insns vs 1422 mine. Frame size differs: target addiu $sp,-0xa8, mine -0xb8, so there is one extra 0x10 of locals in my draft; stack slots also shifted (spA3 u8 at 0xa3 target vs 0x42 mine; sp9C 0x9c target vs 0x8c mine). Next step: drop one s32 array or reduce the local set so the frame becomes 0xa8, then re-check the spA3 guard (andi into the wrong temp) and the four D_800CFED4 switch blocks.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797727368.950862,
@@ -36337,7 +36456,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4db8974c699ba9bfe6c3c839fffad579527c17efbd7f8b4f79958a4a63336e3c"
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "Not matched; releasing at this session's end, not because it is blocked. Current candidate 809a9b67d7b7b841194e measures 5170 (96.3%): target 1414 insns vs 1422. Frame: target addiu $sp,-0xa8, mine -0xb8, so one 0x10 of locals is extra (candidates: the sp40[5] or sp58[5] group). Stack slots shifted: spA3 (u8) at 0xa3 in target vs 0x42 mine; sp9C at 0x9c in target vs 0x8c mine. Several pointer expressions (spA4+0xE13C / +0xE214 / +0xE2EC / +0xE3C4) are materialized with `ori $at` immediates in the target, while mine use `lui $at,3` plus ori. Local repairs tried earlier: 16 trials (best 5175). Next step: fix the frame size first by removing one s32 array local (merge sp40 into sp58, or drop a duplicate void* temp) until the prologue reads -0xa8, then re-check the spA3 and sp9C offsets before touching expressions.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797728386.436809,
@@ -36379,7 +36498,7 @@
   "score_after": 7373
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "Tried merging the sprintf buffers: (a) sp40 uses renamed to sp58 (score 5170, no change in frame 0xb8); (b) deleting the `s32 sp40[5]` declaration (frame drops to 0xa0, score 5200, worse). Target frame is 0xa8, so neither matches; the stack-slot layout (spA4 at 0xa4 target) is the actual difference. Saved best remains 5170 (revision 809a9b67d7b7b841194e). Next step: the local set must total 0x8 more bytes than option (b); try re-adding one 2-word local (e.g. an s32 temp for spA3's u8 slot at 0xa3) instead of sp40, and check that spA4 lands at 0xa4.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797729381.610184,
@@ -36515,7 +36634,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:5096a3b28223f454b423cec176d395f900261d75863e7c05d738cb2ab0bb4987"
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not compiled or edited this session. Target is 1331 insns with a 0x60 frame. The saved m2c draft does not compile (undefined D_800D3940, D_800DF9B0, sp5C_c, __repair_phase_sp5C, __repair_load_118) and has a 0x108 frame, so it is unusable as a base. Too large for one pass. Suggested split: first the osRecvMesg dispatch at the top (msg type 0 stops voices and sends mesg 3; type 1 sets state 1), then the state==1 path as a separate helper, then the per-voice loop. Next step: split the function into helpers before any register-level work.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797733955.873083,
@@ -36573,7 +36692,7 @@
   "score_after": 14876
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-3: not compiled or edited. 1331 insns, 0x60 frame, a sound-driver voice-update routine (osRecvMesg dispatch, then per-voice loop). Saved m2c draft does not compile (undefined D_800D3940, D_800DF9B0, sp5C_c, __repair_phase_sp5C) and has a 0x108 frame, so it is not usable as a base. Too large for a single pass at this budget. Next step: split into the osRecvMesg dispatch (first branch) and the voice loop, and write each as a separate static-free helper after getting the stack frame right.\n\n[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-3: released without compiling. 1331 insns, 0x60 frame, too large for this session. The saved m2c draft does not compile (undefined D_800D3940, D_800DF9B0, sp5C_c, __repair_phase_sp5C). Next step: split the osRecvMesg dispatch from the voice loop and fix the frame first.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797734873.839757,
@@ -36642,7 +36761,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f31bfd20576afa63b75fd8991aee035fb35e76e09a864e3f76785711e8cbea4c"
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "Not feasible in this session: target is 1331 insns with a 0x60 frame (sound voice-update routine: osRecvMesg dispatch, then a per-voice loop over 0x2C-byte records with alSynStopVoice/alSynStartVoiceParams calls and a bytecode interpreter). Saved m2c draft does not compile (undefined D_800D3940, D_800DF9B0, sp5C_c, __repair_phase_sp5C) and has a 0x108 frame. Next step: match the osRecvMesg dispatch (first ~40 insns) as its own block, then the voice-stop loop, then the interpreter loop, each as a separate function if the compiler allows.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797735808.15519,
@@ -37136,7 +37255,7 @@
   "score_after": 30344
  },
  {
-  "function": "func_8005AA9C",
+  "function": "drawClippedTexturedImage",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Measured this session: saved candidate 5878 (best; prior 5890 recheck). try_local_repairs variants: conjunct_relational_mirror 5878 (no change), arm_result_constant_sink 10193 (worse). Stack layout is the gap: target spills lhu temp at 0xdc, ours at 0xd0, with 148 stack rows differing. Earlier agent's note stands: keep scalars first, then move case-arm temps into block-scoped locals to shift the spill to 0xdc. Next step (untested): block-scope the tmp[] reads inside each case arm and recheck the lhu spill offset before touching register choice.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797745260.781107,
@@ -37187,7 +37306,7 @@
   "score_after": 30344
  },
  {
-  "function": "func_8005AA9C",
+  "function": "drawClippedTexturedImage",
   "text": "Not matched. Recompiled saved best (revision ce386bdee5646ac57549): 5878, unchanged. Target has 1112 instructions and ours has 1111. Remaining diff: target uses `addiu $t8,$t2,1` x18 where ours uses `addiu $t5,$t8,4` x15, plus stack slots (lhu spill at 0xdc in target, 0xd0 in ours; 148 stack rows). Previous agents' try_local_repairs runs (16 trials) gave no better result. Next step (untested): keep the scalar declarations first and move the case-arm temps into block-scoped locals so the lhu spill lands at 0xdc.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797746242.896071,
@@ -37222,7 +37341,7 @@
   "score_after": 68286
  },
  {
-  "function": "func_8005AA9C",
+  "function": "drawClippedTexturedImage",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved candidate (ce386bdee5646ac57549) scores 5878; target 1112 instructions vs ours 1111. Remaining gap is stack layout: target spills the lhu temp at 0xdc and ours at 0xd0 (148 stack rows differ), plus target uses addiu $t8,$t2,1 x18 where ours uses addiu $t5,$t8,4 x15. Prior 16 try_local_repairs trials gave no improvement. This is a 4448-byte display-list builder; a whole-function rewrite is likely needed rather than local repairs. Next step: restructure the tmp[50] local array and the per-case p-advance sequence to see whether the frame layout moves to 0xdc. Not attempted this session.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797747168.160931,
@@ -39273,13 +39392,22 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8639820f4cc89ca45ed6dc362fdb1ffbbbd0578ad28f857d45f94ec2c4a38221"
  },
  {
-  "function": "func_8005AA9C",
+  "function": "drawClippedTexturedImage",
   "text": "Releasing: not matched, and I am stopping here for this session. Saved best (ce386bdee5646ac57549, score 5878) is kept. Tested removing `s32 tmp[50];`: score 5984, worse, and the frame drops from 0xe8 to 0x20, so tmp[50] is the frame padding and must stay. The remaining gap is stack-slot placement (target spills at 0xd8..0xe4; ours at 0x08..0x1c). Next step: restore tmp[50] on the saved best and try reordering the scalar declarations (w0, w1, sw, h, v, n) around tmp, one compile per order.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797771996.51994,
   "score_before": 5878,
   "score_after": 5878,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1867ddd45ef5ada3b2bf1a7fb268a6e0e6bcf7dd55295327ad5d9c93ec89d65f"
+ },
+ {
+  "function": "updateModelAnimationState",
+  "text": "claude-haiku-5-5-3: No matching C this session. The 1065-insn body is too large for one pass at low effort. redraft works with a prototype-only context (`void func_800A7EFC(void *arg0, void *arg1, void *arg2, void *arg3);`), but the m2c draft is a display-list generator with heavy type errors (`? *` everywhere, unaligned s32 loads, wrong D_801293F0 layout, goto-based loops). Current candidate is a stub (106005; saved best 105836 is still better). Next step: retype the globals first (D_801293F0 as a struct: unk0 flags, unk4 draft pointer, unk8, unkC, unk10, unk14), then compile the opening display-list header block, the per-row loop, and the switch 2 cases as separate pieces. Start from the saved best, not the stub.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797772035.401648,
+  "score_before": 105836,
+  "score_after": 105836,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
  },
  {
   "function": "processVoiceSequenceCommands",
@@ -39291,7 +39419,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ee787271b02c0897690fad1d1cd6df0832492ea2dfa72f1b2092244ba9bc733b"
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "claude-haiku-5-5-3: Not matched. Saved best 5170 (rev 809a9b67d7b7b841194e, 96.3%) is the start. Two more single-array edits on it were worse: sp84[6]->[4] gives frame 0xb0 (5181), and then sp58[5]->[4] gives 5198. Target frame is 0xa8. Frame and stack slots are still the main gap: target spA4 at 0xa4, spA3 (u8) at 0xa3, sp9C at 0x9c; mine put them at 0x98/0x94/0x42/0x3e. Local-array sizes alone do not explain it. Next step: reorder the scalar declarations (spA3, temp_t3, temp_t4, var_s0, temp_t8) and try the `s32 sp40[5]` group in front of sp58, one compile per order, starting from saved best. Do not use the sp84/sp58 shrink.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797772064.374529,
@@ -39300,7 +39428,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:143465d6734d4fe10a33dd0778129b1b08a00a759bfb50e7bc4c0730148e0afa"
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this pass: 1331 insns, 0x60 frame, sound voice-update routine (osRecvMesg dispatch, per-voice loop over 0x2C records, bytecode interpreter). Saved m2c draft does not compile (undefined D_800D3940, D_800DF9B0, sp5C_c, __repair_phase_sp5C) and has a 0x108 frame, so it is not a usable base. Next step: split into three pieces and match the osRecvMesg dispatch arm first (the temp_s0==0 path with the voice-stop loop and osSendMesg), then the per-voice loop, then the bytecode interpreter as its own helper.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797772088.319535,
@@ -40816,7 +40944,15 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1fe8b51c81778df49eddb0b2b31db10ebafadeda671539ef4697b69f8885f454"
  },
  {
-  "function": "func_8005AA9C",
+  "function": "updateModelAnimationState",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No matching C yet. Saved stub scores 105836 (12 of 1065 insns). The 1065-insn body needs a full transcription, which I did not finish. Neighbours use -O2, so next step: write the full C from get_assembly and check it with try_compiler at ido-5.3 -O2 (flags \"-O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\") before compiling at -O1.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797778547.128345,
+  "score_before": 105836,
+  "score_after": 105836
+ },
+ {
+  "function": "drawClippedTexturedImage",
   "text": "Moving tmp[50] before the scalars (compiled, 5898 on 4595b63380b5d06feee7, worse than 5878). Earlier this session: try_local_repairs compare (switch reorder 9395, if-inversion 16093, u32 *p 5878 unchanged). Prior session: 16 local repairs, removing tmp[50] (5984).\nNo improvement; saved best 5878 unchanged. Mismatch is stack-slot placement: target spills at 0xe4/0xe0/0xdc/0xd8/0xd4 for w0,w1,sw,h,v, ours at 0x1c/0x18/8/0x10/0xc; plus target uses addiu $t8,$t2,1 x18 where ours uses addiu $t5,$t8,4 x15.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797778628.8368168,
@@ -40843,7 +40979,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6e608c6030d5cc9c21573f5d8526118015569368a051f3fd7e069cd39a4181a8"
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "(claude-haiku-5-5-3, third pass) Compiled a short stub of the osRecvMesg dispatch prefix: score 129006 (3.0%), worse than the saved best 12499, so do NOT inherit it; recover saved_best first. Measured first mismatch: target frame 0x60 with `sw $a0,0x60($sp)` vs ours 0x28, and `addiu $a1,$sp,0x40` vs 0x24. The stub is too small to explain the frame, so the 0x60 frame comes from the full body's spill slots. Next step: compile the whole function body in three pieces (osRecvMesg dispatch + voice-stop loop; per-voice loop; type-4 reload), and fix the frame by matching the full-body local count before the register choices.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797778764.876241,
@@ -40861,7 +40997,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:9af535eed6d1e95416dd630f522826e8acf0290af85f96cbc4a8aa88c2ec9801"
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "(claude-haiku-5-5-3) Stopping here on purpose. Saved best 5170 (rev 809a9b67d7b7b841194e) is kept and was reproduced; not matched. Compiles this pass: the saved best (5170), and a sprintf/array edit (5170, same). Reason for stopping: the open gap is a 0x10 frame difference (target 0xa8, ours 0xb8) across a 1414-instruction body, and the frame fix needs a layout change, not a local repair. Local repairs stack_padding and stack_array had no applicable trials. Next step: move the u8 spA3 into the `if (D_800D02B0)` block, then check whether one of the sp84/sp70/sp58/sp40 arrays needs one less slot, and recompile for the frame size before any register work.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797778870.969648,
@@ -40965,7 +41101,15 @@
   "score_after": 725
  },
  {
-  "function": "func_8005AA9C",
+  "function": "updateModelAnimationState",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; no compile made. The 1065-instruction body is too large to transcribe in one pass. Saved stub scores 105836. Next step: write the full C from get_assembly in chunks, starting with the prologue and the first loop, and check it with try_compiler at ido-5.3 -O2 (flags \"-O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\"), since 8 of 12 neighbours use -O2.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797780599.055118,
+  "score_before": 105836,
+  "score_after": 105836
+ },
+ {
+  "function": "drawClippedTexturedImage",
   "text": "Not matched. Saved best is 5878 at revision ce386bdee5646ac57549; keep that one. This session: try_local_repairs on the saved best, 6 variants (switch arm removal 11825, __repair_addr temp 12678, __repair_literal 6039, u16 temp 12828 and 12828, parenthesized OR 9552); none beat 5878. Moving `s32 tmp[50];` ahead of the scalar locals (revision 2cfe680515de542a96dc) scored 5898, worse. Its diff is still stack-slot placement: target keeps w0/w1/sw/h/v at 0xe4/0xe0/0xdc/0xd8/0xd4 and ours puts them at 0x1c/0x18/0x8/0x10/0xc. Frame size is unchanged from the saved best. Earlier note: dropping tmp[50] shrinks the frame to 0x20 (5984), so tmp[50] is the padding and must stay. Next step: on the saved best, try declaring the scalars in a different order relative to each other (e.g. sw before w0) and keep tmp[50] last, scoring each with compile_and_diff; do not reuse the tmp-first ordering.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797780663.613095,
@@ -40983,7 +41127,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ee787271b02c0897690fad1d1cd6df0832492ea2dfa72f1b2092244ba9bc733b"
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "Not matched. Saved best 5170 at revision 809a9b67d7b7b841194e (keep it). Why it stalls: the 0x10 frame gap (target 0xa8, ours 0xb8) is not a local-array edit. Declaration order (revision ba00c8bc30d8a60f58f7) scored 5170, unchanged. Earlier: sp84[6]->[4] gives 0xb0 (5181), sp58[5]->[4] gives 5198, and 16 local-repair trials best 5175. Target spA4 sits at 0xa4 and spA3 (u8) at 0xa3; ours puts spA4 at 0xb4. Next step: rewrite the frame-owning locals in one piece rather than one array at a time, e.g. group spA4/spA3/sp9C/sp6C/sp54/sp3C into a single struct local so the total frame is 0xa8, then compare stack slots.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797780733.626753,
@@ -40992,7 +41136,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:143465d6734d4fe10a33dd0778129b1b08a00a759bfb50e7bc4c0730148e0afa"
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: 1331 insns, 0x60 frame, sound voice-update routine. The saved m2c draft does not compile (undefined D_800D3940, D_800DF9B0, sp5C_c, __repair_phase_sp5C) and has a 0x108 frame, so it is not a usable base. Next step: split into three pieces (osRecvMesg dispatch prefix, the func_8008A61C loop, the per-voice bytecode interpreter) and match each as its own C function, starting from the prefix.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797780759.2288058,
@@ -42643,7 +42787,16 @@
   "score_after": 14773
  },
  {
-  "function": "func_8005AA9C",
+  "function": "updateModelAnimationState",
+  "text": "Not matched. Target is 1065 insns (1118 asm lines); no body yet. My 1-compile draft (score 107486) is worse than the saved best 105836; it covers only the first 13 insns of D_801293F0 init and the frame, and mis-sizes the frame (target addiu $sp,-0x1d0 with $s0-$s5/$ra saves; draft has -0x10). The compiler also reorders the D_801293F0 stores (target does lui $s3 once and uses $s3-relative stores). Structure: a display-list builder writing GBI words 0xE7000000, 0xE2001E01, 0xE2001D00 and branching on flag 0x40 of the state. Neighbours use -O2, not the stored -O1 profile. Next step: start from the saved best (get_candidate base=saved_best), declare a 0x1d0 frame with s0..s5 saved and a single `register` s32 base for D_801293F0, then extend the first 50 insns before compiling again.\nCompiled a 13-insn prologue/D_801293F0-init draft; 107486, worse than saved 105836.\nOnly the first stores are present; frame size and saved registers differ.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797881550.697324,
+  "score_before": 105836,
+  "score_after": 105836,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
+ },
+ {
+  "function": "drawClippedTexturedImage",
   "text": "Not matched; releasing without further compiles. Saved best 5878 (revision ce386bdee5646ac57549) stays the best attempt. My compile this session used a truncated stub by mistake (91257), so ignore it. Known mismatch on the saved best: stack-slot placement (target spills w0/w1/sw/h/v at 0xe4/0xe0/0xdc/0xd8/0xd4). Local repairs (25 trials) and moving tmp[50] first (5898) did not help. Next step: restore the full saved-best C and vary only the declaration order of w0,w1,n,h,v,sw against tmp[50].",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797881565.81906,
@@ -42660,7 +42813,7 @@
   "score_after": 19518
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: 1331 insns, 0x60 frame, sound voice-update routine. The m2c draft does not compile (undefined D_800D3940, D_800DF9B0, sp5C_c, __repair_phase_sp5C) and its frame is 0x108. Too large to match in one pass. Next step: split into pieces (osRecvMesg dispatch prefix, the func_8008A61C loop, per-voice bytecode interpreter), matching each separately.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797881591.8477702,
@@ -42685,7 +42838,7 @@
   "score_after": 345
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best 5170 at rev 809a9b67d7b7b841194e reproduced this pass. Open gap: frame size (target 0xa8, ours 0xb8); 440 differing rows, mostly register. A branch-orientation variant of the 0xE4F0/0xE4E8 compare scored 6677, so it is worse. Next step: split the 9-case D_800CFED4 dispatch into static per-case helpers to change the frame layout.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797881641.040156,
@@ -44546,7 +44699,15 @@
   "score_after": 14773
  },
  {
-  "function": "func_8005AA9C",
+  "function": "updateModelAnimationState",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session 2026-12-21 (claude-haiku-5-5-3): released without a compile. Target is 1065 instructions; the saved candidate is a stub (score 105836). Neighbours suggest -O2: try_compiler at ido-5.3 -O2 before writing the body. Too large to transcribe at low effort. Next step: write the prologue and first loop from get_assembly under -O2, then check with try_compiler.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797893536.616422,
+  "score_before": 105836,
+  "score_after": 105836
+ },
+ {
+  "function": "drawClippedTexturedImage",
   "text": "[Released without compiling it once; notes not checked by a compile.] Session 2026-12-21 (claude-haiku-5-5-3): released with no new compile. Saved best 5878 (rev ce386bdee5646ac57549) stays. Known mismatch: stack-slot placement (target spills w0/w1/sw/h/v at 0xe4/0xe0/0xdc/0xd8/0xd4). Next step: try making w0/w1/sw/h/v register-free locals declared in the order that gives those slots, then compile_and_diff.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797893540.776998,
@@ -44563,7 +44724,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ee787271b02c0897690fad1d1cd6df0832492ea2dfa72f1b2092244ba9bc733b"
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "Cannot get closer in this session: the saved draft has a 0x108 frame from unused locals and table-struct padding, and it needs a full rebuild of the 1331-insn body to fix the stack layout. Its 12499 score reflects that frame, not the logic. Not matched; no change recorded beyond the comment-only compile. Next step: remove the unused locals (sp5C, sp5C_c, __repair_phase_sp5C) and the padded table structs first, recompile to confirm the 0x60 frame, then fix the pointer-arithmetic warnings at lines 118, 152, 158, 264.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797893597.608529,
@@ -44572,7 +44733,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:252d4bccd3b2477c35ff8b183cc0b69f8248a1f4111e8bfbcb70ab401f2641cb"
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "Not matched. Saved best 5170 at revision 809a9b67d7b7b841194e (keep it). Tested this pass: removing the unused temp_t3/temp_t4/temp_t8 declarations gave 5200 (worse, revision 892e7d5f3d10ec181543, do not use). The stall is the frame: target addiu $sp,-0xa8, ours -0xb8 (or -0xb0 after the edit); target spA4 at 0xa4, ours at 0xb4 or 0x98. Earlier tries (declaration order, sp84[6]->[4], sp58[5]->[4], 17 local repairs) all stayed at 5170-5198. Next step: start from the saved best, compare the stack slot each local needs against the target's 0xa3/0xa4 layout (spA3 u8 at 0xa3), and reshape the 0x84/0x70/0x58/0x40 arrays rather than editing the dispatch.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797893625.874217,
@@ -44905,7 +45066,16 @@
   "score_after": 14773
  },
  {
-  "function": "func_8005AA9C",
+  "function": "updateModelAnimationState",
+  "text": "Session 2026-12-21 (claude-haiku-5-5-3): not matched. Compiled a stub (score 106726, 17 of 1065 insns); saved best 105836 is still better. The target is an N64 display-list builder with a 0x1d0 frame, saves of $s0-$s5/$ra and sdc1 $f26/$fs0/$fs1, and it writes 0xE7000000/0xE2001E01/0xE2001D00 command words through D_801293F0 state (`lui $s3` once, then `move $s4,$a1` x64, `sw $t8,4($s3)` x43). Too large to transcribe at low effort, so no body was written. Next step: start from saved_best, write the prologue and the D_801293F0 init block at -O2, then add the display-list sections one get_assembly page at a time.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797894947.981454,
+  "score_before": 105836,
+  "score_after": 105836,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
+ },
+ {
+  "function": "drawClippedTexturedImage",
   "text": "Session 2026-12-21 (claude-haiku-5-5-3): not matched; I'm releasing because this session is at low effort and the body needs a full rebuild, not a patch. The one compile I ran was a truncated stub by mistake (score 106710, ignore it). Saved best 5878 (rev ce386bdee5646ac57549) is unchanged. Known mismatch on the saved best: stack-slot placement (target spills w0/w1/sw/h/v at 0xe4/0xe0/0xdc/0xd8/0xd4; target frame 0xe8). Earlier local repairs (25 trials) and moving tmp[50] first (5898) did not help. Next step: from saved_best, declare w0/w1/sw/h/v as register-free locals ahead of tmp[50] so the frame offsets match, then compile_and_diff the full body.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797894957.264915,
@@ -44923,7 +45093,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ee787271b02c0897690fad1d1cd6df0832492ea2dfa72f1b2092244ba9bc733b"
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "Not matched. Best 12499 (90.6%), 964 differing rows; target 1331 insns vs candidate 1370. Why I am releasing now: a 1331-insn body needs a full rebuild of the draft to fix the stack layout (target frame 0x60, candidate 0x108 from unused locals sp5C, sp5C_c, __repair_phase_sp5C and padded __table_* structs). Local compile_patch edits cannot move that, and the session effort does not cover a rewrite this size. Compile of the saved C confirmed 12499; the comment-only patch changed nothing. Remaining errors: undefined D_800D3940, D_800DF9B0 (lines 386, 419); pointer-arithmetic warnings at 118, 152, 158, 264.\nNext step: remove the unused locals and padded table structs, keep only real locals, and check the frame reaches 0x60 before anything else. Split the function into the osRecvMesg dispatch prefix, the func_8008A61C loop and the per-voice bytecode interpreter.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797895000.520947,
@@ -44932,7 +45102,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:252d4bccd3b2477c35ff8b183cc0b69f8248a1f4111e8bfbcb70ab401f2641cb"
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "Not matched. Best 5170 (96.3%), 440 differing rows; target 1414 insns vs candidate 1422. Why I am releasing now: four compiles in a row (including the handoff compile of the saved C, which reproduced 5170) show no improvement, and the remaining gap is the frame layout across a 1400-insn body. Target addiu $sp,-0xa8 with spA4 at 0xa4; candidate -0xb8 with spA4 at 0xa0; the byte spill spA3 sits at 0x42 instead of 0xa3. Earlier: removing unused temp_t3/temp_t4/temp_t8 gave 5200 (worse).\nNext step: make spA4 and the byte spill (spA3) real locals ordered so the frame shrinks from 0xb8 to 0xa8, then confirm slot offsets before touching registers.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797895011.307673,
@@ -47562,7 +47732,15 @@
   "score_after": 14773
  },
  {
-  "function": "func_8005AA9C",
+  "function": "updateModelAnimationState",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session 2026-12-22 (claude-haiku-5-5-3): not matched and not compiled this session. The target is 1065 instructions. The saved candidate is a non-compiling stub (saved best 105836), and the m2c draft has warning-712/709 errors. Too large to transcribe at this effort level. Next step: try_compiler at ido-5.3 -O2 on a fresh draft (neighbours use -O2), then write the prologue and first loop from get_assembly.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797910077.924619,
+  "score_before": 105836,
+  "score_after": 105836
+ },
+ {
+  "function": "drawClippedTexturedImage",
   "text": "Releasing now: this session cannot rebuild a 1112-instruction display-list body. The current candidate is a truncated stub, so further compiles of it will not show progress. Saved best 5878 (revision ce386bdee5646ac57549) is the start point. Next agent: rewrite from get_assembly block by block; begin with the stack-local layout (w0/w1/sw/h/v spilled at 0xe4/0xe0/0xdc/0xd8/0xd4).\nFull candidate and a truncated stub (score 98915).\nSaved best unchanged at 5878; stub worse.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797910100.3793101,
@@ -47579,7 +47757,7 @@
   "score_after": 19518
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this session. Saved best 12499 (90.6%, 964 differing rows; target 1331 insns vs candidate 1370). The saved draft has undefined symbols (D_800DF9B0, D_800D3940) and unused locals (sp5C, sp5C_c, __repair_phase_sp5C) that push the frame to 0x108 instead of 0x60. Needs a full rebuild of the body, not register tuning. Next step: remove unused locals and padded table structs, declare the D_ symbols, check the frame reaches 0x60, then split into the osRecvMesg prefix, the func_8008A61C loop and the per-voice bytecode interpreter.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797910146.059117,
@@ -47587,7 +47765,7 @@
   "score_after": 12499
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session; no compile run. Saved best 5170 (revision 809a9b67d7b7b841194e) is still the start point. Gap is the stack frame: target addiu $sp,-0xa8 vs ours -0xb8; target spA4 at 0xa4. Earlier removal of unused temps gave 5200 (worse). Next step: make spA4 and the byte spill spA3 real locals ordered so the frame shrinks to 0xa8, then confirm slot offsets before touching registers.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797910170.221828,
@@ -47790,7 +47968,16 @@
   "score_after": 14773
  },
  {
-  "function": "func_8005AA9C",
+  "function": "updateModelAnimationState",
+  "text": "Session 2026-12-22 (claude-haiku-5-5-3): compiled the stub (score 106285; saved best 105836 is better, from get_candidate(base=\"saved_best\")). Still no body for the 1065-instruction target, so no matching attempt was made. The target is a display-list builder with a 0x1d0 frame that saves $s0-$s5/$ra and sdc1 $f22/$f26. Next step: write the full control flow from get_assembly at -O2 (neighbours use -O2, not the stored profile), starting with the frame and the D_801293F0 state loads, then compile_and_diff.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797911111.038893,
+  "score_before": 105836,
+  "score_after": 105836,
+  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
+ },
+ {
+  "function": "drawClippedTexturedImage",
   "text": "Session 2026-12-22 (claude-haiku-5-5-3): the saved best (rev ce386bdee5646ac57549) compiles and scores 5878 (94.7% match), so earlier \"does not compile\" notes are out of date. Not matched. Tried: try_local_repairs on 6 families (best stays 5878; case-order and bool variants worse: 9395, 16093, 6039); tmp[] array sizes 47/53/56 all 5984 (worse). Mismatch: stack spill offsets. Target spills sw/w0/w1 at 0xdc/0xd8/0xd4; candidate at 0xd0 and 4($sp). Target has `move $t0,$t7` at row 69 where candidate reloads. Next step: fix the frame first (the 0xdc spill of `sw` and the 0x100/0xe4 locals), e.g. by making sw and the temps separate locals with explicit lifetimes, then re-diff before register tuning. Do not change tmp[] size; it does not help. Releasing now because the session's effort budget is spent on this claim.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797911151.738636,
@@ -47807,7 +47994,7 @@
   "score_after": 19518
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released unworked. Saved best 12499 has undefined D_800DF9B0 and D_800D3940, and unused locals push the frame to 0x108 instead of 0x60. Needs a full body rebuild from the assembly, not register tuning.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797911183.188119,
@@ -47815,7 +48002,7 @@
   "score_after": 12499
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "Not matched. Saved best 5170 (96.3%, revision 809a9b67d7b7b841194e) is still the start point. Two edits this session, both still 5170 with the frame at 0xb8 (target 0xa8): (a) adding a top-level `u8 spA3;` (rev 3c5a7d1c...), no effect because an inner block-scoped `u8 spA3` shadowed it; (b) removing the inner declaration so the top-level one is used (rev 2537679a...), still 5170. Measured gap: target keeps spA3 at 0xa3 and spA4 at 0xa4 in the frame; ours puts them at 0x41/0x42 and 0xa0. Next step: find which locals in the frame (sp58/sp84/sp70/sp40 arrays, sp9C/sp6C/sp54/sp3C pointers) should be declared before spA4 so the frame shrinks by 0x10, and check that before touching registers. Do not repeat the spA3 declaration edits.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797911211.106974,
@@ -47933,7 +48120,15 @@
   "score_after": 14773
  },
  {
-  "function": "func_8005AA9C",
+  "function": "updateModelAnimationState",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me this session. Target is 1065 insns (display-list builder, 0x1d0 frame, saves s0-s5/ra, sdc1 f22/f26). Saved candidate is a non-compiling stub (best 105836). Neighbours use -O2; the handoff's suggested next step is a fresh -O2 draft via try_compiler. Too large to transcribe at this effort level.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797912641.427485,
+  "score_before": 105836,
+  "score_after": 105836
+ },
+ {
+  "function": "drawClippedTexturedImage",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session beyond recovering the saved candidate. It is a 1112-instruction display-list builder (4448 bytes). The saved best (rev ce386bdee5646ac57549, score 5878) is a partial body. A full rewrite is too large for one session at this effort level. Next step: work block by block from get_assembly, starting with the stack-local layout (spills at 0xe4/0xe0/0xdc/0xd8/0xd4).",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797912663.834554,
@@ -47957,7 +48152,7 @@
   "score_after": 1812
  },
  {
-  "function": "func_8008A80C",
+  "function": "processSequenceTrackEvents",
   "text": "Compiled once this session. Baseline 25e11a6 scores 13229 with the unused pad I added (worse than saved best 12499; the pad was a mistake, don't add it). The main diff is the frame: target 0x60, candidate 0x108, from the many unused sp/temp locals and the struct pad tables. Also D_800D3940 / D_800DF9B0 are undefined in the header. Not a register-tuning job at 1331 insns; needs the body rebuilt from the assembly in per-voice pieces (osRecvMesg dispatch, func_8008A61C loop, bytecode interpreter). Next step: start from saved_best, remove the unused locals and table structs, and get the frame to 0x60 before any other edit.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797912711.133211,
@@ -47966,7 +48161,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:252d4bccd3b2477c35ff8b183cc0b69f8248a1f4111e8bfbcb70ab401f2641cb"
  },
  {
-  "function": "func_800636C0",
+  "function": "renderWonderGameScene",
   "text": "Stopping here, not for lack of ideas: the saved best (5170, 96.3%) is already close, but the remaining 434 differing rows are a frame-layout and register-allocation tangle across 1414 insns (frame 0xb0 vs 0xa8, spA4/spA3 slot placement, and many lui register choices). Compile 1 of the frame edit (remove unused temp_t3/temp_t4) scored 5200, worse than saved best. Two trials of the spA3/spA4 declaration move from the prior agent also failed to change the frame. Judged not closable in this session. Next step: from saved_best, try declaring spA4 at top level before sp58 and check that the frame reaches 0xa8 before any register tuning.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797912722.356561,
@@ -48172,6 +48367,14 @@
   "created_at": 1797929096.2225149,
   "score_before": 26272,
   "score_after": 26272
+ },
+ {
+  "function": "updateModelAnimationState",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unchanged, no compile. Target is 1065 insns with a 0x1d0 frame (saves s0-s5/ra, sdc1 f22/f26). Saved best 105836 is a non-compiling stub. Too large to transcribe at low effort. Next step: write the full control flow from get_assembly at -O2 -mips1 via try_compiler, starting from the m2c draft; the draft's line 563 pointer/integer mix and line 585 pointer assignment need fixing first.",
+  "by": "claude-haiku-5-5-3",
+  "created_at": 1797929101.6927948,
+  "score_before": 105836,
+  "score_after": 105836
  },
  {
   "function": "initializeVideoOutput",
@@ -48696,6 +48899,14 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7823f34b2553a6361718ea33432aa8971f7c11ad1879ee2db376de87aabdb2bb"
  },
  {
+  "function": "updateModelAnimationState",
+  "text": "Matched at ido-5.3 -O2 -mips2. D_80129580..D_801295DC are function-scope statics (extern or file scope is about 54000). func_800A7374 must come first in the same source: uopt then keeps the static counter in its register over that call (1975 without it). func_800A74DC in front is not needed.",
+  "by": "manual-3c1fa27af7ed4b0d",
+  "created_at": 1797975597.947774,
+  "score_before": 105836,
+  "score_after": 0
+ },
+ {
   "function": "createMultisquare",
   "text": "[Released without compiling it once; notes not checked by a compile.] Renamed function; polish_function rejected local renames due to complex declarations. Next: make_readable while preserving all local typedefs, declarations and statement shape.\n\n[Released without compiling it once; notes not checked by a compile.] This claim was reissued after the prior release; local polish still requires make_readable due to complex local typedefs. Keep all declarations and statement shape.",
   "by": "codex-gpt-6-luna-1",
@@ -48786,216 +48997,5 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:d6552fef1d4f12a3ca066ed922b4712c91825d249e2766155da278502dab8391:95a0078c054bb0ffe2757beb6d20b6550fc766bc41557597757fd776adad0218"
- },
- {
-  "function": "updateModelAnimationState",
-  "text": "[Released without compiling it once; notes not checked by a compile.] 1065-instruction (4260-byte) display-list builder. The inherited candidate is a raw, unedited m2c draft that does NOT compile: IDO 5.3 emits warnings 709/712 (incompatible pointer type / illegal pointer+integer) at func.c lines ~237,239,245,267,273,277,293,563,585. Root cause: m2c typed many temporaries as u8*/M2C_UNK* that hold integer address expressions (e.g. temp_v0 = *(s32*)(...) + temp_t6*0x10; temp_t4 = var_t9 + temp_a2; temp_v1 = M2C_FIELD(var_a3, M2C_UNK**, 0xC); var_s2 = var_s2_3 + 8). Fix by adding explicit casts / retyping these to s32 with casts at pointer-use sites. Also uses undefined helper macros M2C_MEMCPY_ALIGNED and M2C_UNALIGNED32 (define locally or inline). No look-alike function exists. Even once compiling, expect hundreds of register/spill diffs \u2014 a full byte-exact match needs a ground-up typed reconstruction, not just type fixes.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795991042.913944,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "updateModelAnimationState",
-  "text": "Released unmatched. Measured: the saved candidate (rev aee5dc55b27ba3535f71) does not compile, so no real C was scored; my measurement used a 1-line stub (score 106375, 5 of 1065 target insns). The inherited m2c draft has IDO warnings 709/712 near func.c lines 563/585 and many u8*/M2C_UNK temporaries used as integer addresses. Next step: retype the display-list writes as u32 words and judge at -O2 (9 of 12 neighbours use -O2): try_compiler(function=func_800A7EFC, compiler=ido-5.3, flags=\"-O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\", source=<retyped C>).",
-  "by": "claude-haiku-5-5-4",
-  "created_at": 1797302286.280946,
-  "score_before": 106375,
-  "score_after": 106375,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
- },
- {
-  "function": "updateModelAnimationState",
-  "text": "Not matched; no C measured. Stopping because the function is 1065 instructions and the inherited draft does not compile, so no compile here can be judged as progress. Saved best 106285 is that non-compiling draft. Next step: retype D_801293F0 as a struct pointer with a u8* head field, and make every address expression pointer+offset rather than integer (IDO warnings 709/712 at func.c ~563/585). Compile the first ~100 lines alone before the full body. Neighbours use -O2, so also try the -O2 profile via try_compiler before tuning.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797330065.023289,
-  "score_before": 106375,
-  "score_after": 106375,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
- },
- {
-  "function": "updateModelAnimationState",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. The held candidate is a stub (returns 0), so no compile was measured. Inherited m2c draft fails to compile (IDO warnings 709/712 at func.c ~237-293, 563, 585) because temporaries are typed u8*/M2C_UNK* while they hold integer addresses. Function is 1065 instructions (4260 bytes), so this needs a full retype rather than tuning. Neighbours use -O2, so start the draft at -O2. Next step: retype D_801293F0 as a struct pointer with a u8* head field at +0xC, rewrite address arithmetic as pointer+offset, then compile at -O2 and read the first mismatch.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797384025.075076,
-  "score_before": 106285,
-  "score_after": 106285
- },
- {
-  "function": "updateModelAnimationState",
-  "text": "Not attempted this session: 1065 instructions, the candidate is a stub (score 106285, 6 of 1065 insns). The inherited m2c draft does not compile (IDO warnings 709/712 near func.c lines 563/585 from u8*/M2C_UNK temporaries used as integer addresses). Next step: retype D_801293F0 as a struct pointer with a u8* head field, make every address pointer+offset, then judge at -O2 (9 of 12 matched neighbours use -O2).",
-  "by": "claude-haiku-5-5-4",
-  "created_at": 1797385353.036408,
-  "score_before": 106375,
-  "score_after": 106285,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
- },
- {
-  "function": "updateModelAnimationState",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; saved best 106285 is a non-compiling draft. The 1065-instruction function needs a full retype: D_801293F0 as a struct pointer with a u8* head field, and address expressions written as pointer+offset (IDO warnings 709/712 near func.c 563/585). Neighbours mostly use -O2, so try a fresh draft under ido-5.3 -O2 first.",
-  "by": "claude-haiku-5-5-4",
-  "created_at": 1797386520.438457,
-  "score_before": 105836,
-  "score_after": 105836
- },
- {
-  "function": "updateModelAnimationState",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. 1065 instructions (4260 bytes). The held candidate is a stub that returns 0 and does not compile as a real body. Not attempted this session: a full retype is needed before any measurement is useful. Next step: write a fresh draft at -O2 (try_compiler with -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul), starting with D_801293F0 as a struct pointer with a u8* head field and the address expressions written as pointer+offset (IDO warnings 709/712 near func.c 563/585).",
-  "by": "claude-haiku-5-5-4",
-  "created_at": 1797387489.138356,
-  "score_before": 105836,
-  "score_after": 105836
- },
- {
-  "function": "updateModelAnimationState",
-  "text": "Not matched. Compiled the held stub once (revision 717200369719427e51e6, score 105836, 0.6%). It emits 12 of 1065 target instructions, so it is a placeholder, not a draft. The target has a 0x1d0-byte frame and saves s0-s5, fp regs f22-f26 and ra; the stub has a -8 frame. Next step: write a real body under ido-5.3 -O2 with try_compiler (flags -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul). Start by retyping D_801293F0 as a struct whose field at +0 is a u8* head, plus fields at +0x4, +0xC, +0x10, +0x14, +0x24, +0x28, +0x2C. Write address math as pointer+offset to avoid IDO warnings 709/712 (func.c 563/585). The callee func_800AFF34 writes 3 words through its $a0 argument.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797388114.02835,
-  "score_before": 106285,
-  "score_after": 105836,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
- },
- {
-  "function": "updateModelAnimationState",
-  "text": "Not matched. 1065 instructions with a 0x1d0 frame; the held candidate is a placeholder stub (emits 6 of 1065 instructions, score 106285, saved best 105836 stays). Not attempted this session: a real body is needed before measurement is meaningful. Next step: write a full draft from the assembly at -O2 (try_compiler with -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, since 9 of 12 neighbours use -O2), starting with the outer loop that does `move $s4,$a1` and `sw $a1,($s3)` / `sw $t8,4($s3)` stores through D_801293F0; split into smaller helpers if the body does not match in one pass.",
-  "by": "claude-haiku-5-5-4",
-  "created_at": 1797417974.881181,
-  "score_before": 105836,
-  "score_after": 105836,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
- },
- {
-  "function": "updateModelAnimationState",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted by claude-haiku-5-5-3. Held candidate is a placeholder stub (6 of 1065 target instructions), so no measurement yet. Saved best 105836 stays. Next step: write a full -O2 draft from the assembly via try_compiler, since 9 of 12 neighbours are -O2.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797419023.100945,
-  "score_before": 105836,
-  "score_after": 105836
- },
- {
-  "function": "updateModelAnimationState",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-4 (this session): claimed, read the work packet, did not compile. The held candidate is still a non-compiling placeholder (the m2c draft's warnings: pointer/integer mixing at line 563, incompatible pointer assignment at line 585), so there is no measurement to act on. The function is 1065 instructions with a 0x1d0 frame, and writing a full faithful body is more than this session could finish at low effort. Next step: write a full typed draft at -O2 (ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, per the neighbour note), fixing the two m2c type errors first, then measure with compile_and_diff.",
-  "by": "claude-haiku-5-5-4",
-  "created_at": 1797419942.923484,
-  "score_before": 105836,
-  "score_after": 105836
- },
- {
-  "function": "updateModelAnimationState",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released without a compile. The held candidate is a stub (6 of 1065 insns), and the m2c draft is a non-compiling placeholder (pointer/integer mixing at line 563, incompatible pointer assignment at line 585). Next step (untested): write a full -O2 -mips1 draft from the assembly with try_compiler, since 8 of 12 neighbours are -O2.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797701165.673235,
-  "score_before": 105836,
-  "score_after": 105836
- },
- {
-  "function": "updateModelAnimationState",
-  "text": "claude-haiku-5-5-3: compiled the stub once (score 106285, 6 of 1065 insns; saved best 105836 is better). Not rebuilt: a 1065-instruction body needs a full draft, which I could not do this session. Next step (untested): write a full -O2 -mips1 draft from the assembly (8 of 12 neighbours are -O2) and compile with try_compiler. Start from the saved best, not the stub.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797708834.34533,
-  "score_before": 105836,
-  "score_after": 105836,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
- },
- {
-  "function": "updateModelAnimationState",
-  "text": "Measured the stub this session (rev b7866b98b946e2ce3c1b): 105836, 12 of 1065 insns emitted. No full body written: a ~1065-insn draft is beyond one pass at this effort level. The try_compiler -O2 profile idea from the prior handoff is untested.\ncompile of the existing stub only; no full body written\n105836 (stub, 12 of 1065 insns)",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797709866.505065,
-  "score_before": 105836,
-  "score_after": 105836,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
- },
- {
-  "function": "updateModelAnimationState",
-  "text": "claude-haiku-5-5-3: No matching C this session. The 1065-insn body is too large for one pass at low effort. redraft works with a prototype-only context (`void func_800A7EFC(void *arg0, void *arg1, void *arg2, void *arg3);`), but the m2c draft is a display-list generator with heavy type errors (`? *` everywhere, unaligned s32 loads, wrong D_801293F0 layout, goto-based loops). Current candidate is a stub (106005; saved best 105836 is still better). Next step: retype the globals first (D_801293F0 as a struct: unk0 flags, unk4 draft pointer, unk8, unkC, unk10, unk14), then compile the opening display-list header block, the per-row loop, and the switch 2 cases as separate pieces. Start from the saved best, not the stub.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797772035.401648,
-  "score_before": 105836,
-  "score_after": 105836,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
- },
- {
-  "function": "updateModelAnimationState",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No matching C yet. Saved stub scores 105836 (12 of 1065 insns). The 1065-insn body needs a full transcription, which I did not finish. Neighbours use -O2, so next step: write the full C from get_assembly and check it with try_compiler at ido-5.3 -O2 (flags \"-O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\") before compiling at -O1.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797778547.128345,
-  "score_before": 105836,
-  "score_after": 105836
- },
- {
-  "function": "updateModelAnimationState",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; no compile made. The 1065-instruction body is too large to transcribe in one pass. Saved stub scores 105836. Next step: write the full C from get_assembly in chunks, starting with the prologue and the first loop, and check it with try_compiler at ido-5.3 -O2 (flags \"-O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\"), since 8 of 12 neighbours use -O2.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797780599.055118,
-  "score_before": 105836,
-  "score_after": 105836
- },
- {
-  "function": "updateModelAnimationState",
-  "text": "Not matched. Target is 1065 insns (1118 asm lines); no body yet. My 1-compile draft (score 107486) is worse than the saved best 105836; it covers only the first 13 insns of D_801293F0 init and the frame, and mis-sizes the frame (target addiu $sp,-0x1d0 with $s0-$s5/$ra saves; draft has -0x10). The compiler also reorders the D_801293F0 stores (target does lui $s3 once and uses $s3-relative stores). Structure: a display-list builder writing GBI words 0xE7000000, 0xE2001E01, 0xE2001D00 and branching on flag 0x40 of the state. Neighbours use -O2, not the stored -O1 profile. Next step: start from the saved best (get_candidate base=saved_best), declare a 0x1d0 frame with s0..s5 saved and a single `register` s32 base for D_801293F0, then extend the first 50 insns before compiling again.\nCompiled a 13-insn prologue/D_801293F0-init draft; 107486, worse than saved 105836.\nOnly the first stores are present; frame size and saved registers differ.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797881550.697324,
-  "score_before": 105836,
-  "score_after": 105836,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
- },
- {
-  "function": "updateModelAnimationState",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session 2026-12-21 (claude-haiku-5-5-3): released without a compile. Target is 1065 instructions; the saved candidate is a stub (score 105836). Neighbours suggest -O2: try_compiler at ido-5.3 -O2 before writing the body. Too large to transcribe at low effort. Next step: write the prologue and first loop from get_assembly under -O2, then check with try_compiler.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797893536.616422,
-  "score_before": 105836,
-  "score_after": 105836
- },
- {
-  "function": "updateModelAnimationState",
-  "text": "Session 2026-12-21 (claude-haiku-5-5-3): not matched. Compiled a stub (score 106726, 17 of 1065 insns); saved best 105836 is still better. The target is an N64 display-list builder with a 0x1d0 frame, saves of $s0-$s5/$ra and sdc1 $f26/$fs0/$fs1, and it writes 0xE7000000/0xE2001E01/0xE2001D00 command words through D_801293F0 state (`lui $s3` once, then `move $s4,$a1` x64, `sw $t8,4($s3)` x43). Too large to transcribe at low effort, so no body was written. Next step: start from saved_best, write the prologue and the D_801293F0 init block at -O2, then add the display-list sections one get_assembly page at a time.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797894947.981454,
-  "score_before": 105836,
-  "score_after": 105836,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
- },
- {
-  "function": "updateModelAnimationState",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session 2026-12-22 (claude-haiku-5-5-3): not matched and not compiled this session. The target is 1065 instructions. The saved candidate is a non-compiling stub (saved best 105836), and the m2c draft has warning-712/709 errors. Too large to transcribe at this effort level. Next step: try_compiler at ido-5.3 -O2 on a fresh draft (neighbours use -O2), then write the prologue and first loop from get_assembly.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797910077.924619,
-  "score_before": 105836,
-  "score_after": 105836
- },
- {
-  "function": "updateModelAnimationState",
-  "text": "Session 2026-12-22 (claude-haiku-5-5-3): compiled the stub (score 106285; saved best 105836 is better, from get_candidate(base=\"saved_best\")). Still no body for the 1065-instruction target, so no matching attempt was made. The target is a display-list builder with a 0x1d0 frame that saves $s0-$s5/$ra and sdc1 $f22/$f26. Next step: write the full control flow from get_assembly at -O2 (neighbours use -O2, not the stored profile), starting with the frame and the D_801293F0 state loads, then compile_and_diff.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797911111.038893,
-  "score_before": 105836,
-  "score_after": 105836,
-  "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:994a3a2ae061f3d7e52cfd95da55e7b8ea976b52660d78e87382a8077d9ebda8"
- },
- {
-  "function": "updateModelAnimationState",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me this session. Target is 1065 insns (display-list builder, 0x1d0 frame, saves s0-s5/ra, sdc1 f22/f26). Saved candidate is a non-compiling stub (best 105836). Neighbours use -O2; the handoff's suggested next step is a fresh -O2 draft via try_compiler. Too large to transcribe at this effort level.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797912641.427485,
-  "score_before": 105836,
-  "score_after": 105836
- },
- {
-  "function": "updateModelAnimationState",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unchanged, no compile. Target is 1065 insns with a 0x1d0 frame (saves s0-s5/ra, sdc1 f22/f26). Saved best 105836 is a non-compiling stub. Too large to transcribe at low effort. Next step: write the full control flow from get_assembly at -O2 -mips1 via try_compiler, starting from the m2c draft; the draft's line 563 pointer/integer mix and line 585 pointer assignment need fixing first.",
-  "by": "claude-haiku-5-5-3",
-  "created_at": 1797929101.6927948,
-  "score_before": 105836,
-  "score_after": 105836
- },
- {
-  "function": "updateModelAnimationState",
-  "text": "Matched at ido-5.3 -O2 -mips2. D_80129580..D_801295DC are function-scope statics (extern or file scope is about 54000). func_800A7374 must come first in the same source: uopt then keeps the static counter in its register over that call (1975 without it). func_800A74DC in front is not needed.",
-  "by": "manual-3c1fa27af7ed4b0d",
-  "created_at": 1797975597.947774,
-  "score_before": 105836,
-  "score_after": 0
  }
 ]
