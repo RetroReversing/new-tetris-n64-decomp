@@ -1,4 +1,4 @@
-void func_800529BC(u8 *, s32);
+void advanceRecordAnimation(u8 *, s32);
 void func_80066160(s32, s32);
 void updateActiveGameplayTimers(u8 *, s32);
 void func_8006D1B0(s32, s32);
@@ -33,7 +33,7 @@ u8 updateGameplayFrame(u8 *gameState) {
         func_8006CF08("Tetris_Update", "PieceHold_Update");
         func_8006D1B0((s32)(gameState + 0x830), gFrameDelta);
         func_8006CF08("Tetris_Update", "Board_Update");
-        func_800529BC(gameState + 0x6808, gFrameDelta);
+        advanceRecordAnimation(gameState + 0x6808, gFrameDelta);
         func_8006CF08("Tetris_Update", "GameStats_Update");
         remainingFrames = gFrameDelta;
         if (remainingFrames > 0) {

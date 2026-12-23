@@ -25,7 +25,7 @@ extern M2C_UNK D_800D5D48;
 extern void *gWonderViewerImageMode3;
 extern void *gWonderViewerImageMode4;
 extern u8 D_801109F0;
-extern u8 D_80110A00[];
+extern u8 gWonderImageBuffer[];
 
 /**
  * Releases the active menu's objects and shared state, then routes to the selected entry, versus
@@ -92,7 +92,7 @@ void finishMenuSelection(void) {
         return;
     }
     unloadSoundEffects();
-    resetPauseMenuState(&D_80110A00);
+    resetPauseMenuState(&gWonderImageBuffer);
     wonderSceneReady = 9;
     gWonderViewerConfig = 1;
     loadSfxBank(&pieceMoveAudioParameters);

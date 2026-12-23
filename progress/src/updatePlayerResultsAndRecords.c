@@ -16,7 +16,7 @@ extern s32 D_800D0140;
 extern s32 D_800D0144;
 extern s8 D_800D0148;
 extern s32 D_800D014C;
-extern char D_80110A00[];
+extern char gWonderImageBuffer[];
 extern char D_8011EB2C[];
 extern u8 D_8011EEEC;
 extern u8 numberOfActivePlayers;
@@ -32,7 +32,7 @@ void updatePlayerResultsAndRecords(void)
   s32 recordIndex;
   void *profile;
   u8 *results;
-  results = D_80110A00 + 0xE49C;
+  results = gWonderImageBuffer + 0xE49C;
   D_800D014C = 0;
   D_8011F254 = 0;
   D_800D0148 = 0;
@@ -48,7 +48,7 @@ void updatePlayerResultsAndRecords(void)
 
     *((u32 *) (results + 0x38)) = 0;
     *((u8 *) (results + 5)) = numberOfActivePlayers;
-    *((u8 *) (results + 0)) = countQualifiedPlayers(D_80110A00);
+    *((u8 *) (results + 0)) = countQualifiedPlayers(gWonderImageBuffer);
     for (playerIndex = 0; playerIndex < ((s32) (*((u8 *) (results + 5)))); playerIndex++)
     {
       *((u32 *) ((results + (playerIndex * 4)) + 8)) = (u32) ((*((u32 *) ((*((s32 *) (D_8011EB2C + (playerIndex * 4)))) + 0x6818))) / 60U);
@@ -73,7 +73,7 @@ void updatePlayerResultsAndRecords(void)
     {
       for (playerIndex = 0; playerIndex < ((s32) (*((u8 *) (results + 5)))); playerIndex++)
       {
-        *((s8 *) ((results + playerIndex) + 1)) = isPlayerRecordEligible(D_80110A00, playerIndex);
+        *((s8 *) ((results + playerIndex) + 1)) = isPlayerRecordEligible(gWonderImageBuffer, playerIndex);
       }
 
     }
@@ -84,7 +84,7 @@ void updatePlayerResultsAndRecords(void)
     for (playerIndex = 0; playerIndex < ((s32) (*((u8 *) (results + 5)))); playerIndex++)
     {
       {
-        profile = findPlayerRecordEntry("GUEST\0\0\0\0  \016\0\0\0", ((playerIndex * 0xD8) + 0xE13C) + D_80110A00);
+        profile = findPlayerRecordEntry("GUEST\0\0\0\0  \016\0\0\0", ((playerIndex * 0xD8) + 0xE13C) + gWonderImageBuffer);
       }
       if (profile != NULL)
       {

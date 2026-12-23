@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800B9F8C(s32, f32, f32, f32); /* matched callee */
+void buildRotationMatrixAtAddress(s32, f32, f32, f32); /* matched callee */
 M2C_UNK func_8009E44C(void *, u8, M2C_UNK);         /* extern */
 M2C_UNK guTranslate(void *, f32, f32, f32);         /* extern */
 extern u16 gEndScrollerPlayerIndex;
@@ -79,7 +79,7 @@ void buildPlayerRenderMatrices(u8 *player, u8 playerIndex) {
 
     playerState = (((Rec_func_8009EED4_arg0 *) player)->m130) + (playerIndex * 0x1D0);
     guTranslate((u8 *) ((s32) playerState + (gEndScrollerPlayerIndex << 6)) + 0x28, (((Rec_func_8009EED4_temp_s0 *) playerState)->m4), (((Rec_func_8009EED4_temp_s0 *) playerState)->m8), (((Rec_func_8009EED4_temp_s0 *) playerState)->mC));
-    func_800B9F8C((s32) ((u8 *) ((s32) playerState + (gEndScrollerPlayerIndex << 6)) + 0xA8), (((Rec_func_8009EED4_temp_s0 *) playerState)->m1C), (((Rec_func_8009EED4_temp_s0 *) playerState)->m20), (((Rec_func_8009EED4_temp_s0 *) playerState)->m24));
+    buildRotationMatrixAtAddress((s32) ((u8 *) ((s32) playerState + (gEndScrollerPlayerIndex << 6)) + 0xA8), (((Rec_func_8009EED4_temp_s0 *) playerState)->m1C), (((Rec_func_8009EED4_temp_s0 *) playerState)->m20), (((Rec_func_8009EED4_temp_s0 *) playerState)->m24));
     if ((((Rec_func_8009EED4_temp_s0 *) playerState)->m1C8) == 2) {
         guTranslate((u8 *) ((s32) playerState + (gEndScrollerPlayerIndex << 6)) + 0x128, (((Rec_func_8009EED4_temp_s0 *) playerState)->m4) * -1.0f, ((((Rec_func_8009EED4_temp_s0 *) playerState)->m8) * -1.0f) + (((Rec_func_8009EED4_temp_s0 *) playerState)->m1B8), (((Rec_func_8009EED4_temp_s0 *) playerState)->mC));
     } else if ((((Rec_func_8009EED4_temp_s0 *) playerState)->m1C8) == 1) {
@@ -90,7 +90,7 @@ void buildPlayerRenderMatrices(u8 *player, u8 playerIndex) {
         guTranslate((u8 *) ((s32) playerState + (gEndScrollerPlayerIndex << 6)) + 0x128, (((Rec_func_8009EED4_temp_s0 *) playerState)->m4) * -1.0f, (((Rec_func_8009EED4_temp_s0 *) playerState)->m8) * -1.0f, (((Rec_func_8009EED4_temp_s0 *) playerState)->mC));
     }
     guTranslate((u8 *) ((s32) player + (gEndScrollerPlayerIndex << 6)), 8.0f, -5.0f, 0.0f);
-    func_800B9F8C((s32) ((u8 *) ((s32) player + (gEndScrollerPlayerIndex << 6)) + 0x80), 0.0f, 0.0f, 0.0f);
+    buildRotationMatrixAtAddress((s32) ((u8 *) ((s32) player + (gEndScrollerPlayerIndex << 6)) + 0x80), 0.0f, 0.0f, 0.0f);
     playerTranslationCommand = gDisplayListHead;
     gDisplayListHead += 8;
     (((Rec_func_8009EED4_sp30 *) playerTranslationCommand)->m0) = 0xDA380003;

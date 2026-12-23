@@ -48,7 +48,7 @@ extern char D_800DCCB4[];
 extern char D_800DCCBC[];
 extern char D_800DCCD0[];
 extern char D_800DCCD8[];
-extern u8 D_80110A00[];
+extern u8 gWonderImageBuffer[];
 extern u8 numberOfActivePlayers;
 extern u8 *gAiPlacementTargetText;
 extern s32 *D_8011FCF0;
@@ -67,7 +67,7 @@ void initializeGameSession(u8 playerCount, s32 handicapValues) {
     register s32 setupPlayerIndex;
     register s32 commandBuffer;
 
-    gameState = D_80110A00;
+    gameState = gWonderImageBuffer;
     M2C_FIELD(gameState, s8 *, 2) = 1;
     D_800CFF50 = 1;
     debugPrint(D_800DCC44, playerCount);

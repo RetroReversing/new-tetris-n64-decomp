@@ -103,7 +103,7 @@ extern u8 D_800DD144[], D_800DD148[], D_800DD14C[];
 extern Gfx *gDisplayListHead;
 extern u8 D_8010DE40;
 extern s8 D_801109F0;
-extern u8 D_80110A00;
+extern u8 gWonderImageBuffer;
 extern s8 D_8011EEF8;
 extern M2C_UNK wonderPauseMenuTextBuffers;
 typedef struct { s32 held; s32 pad[45]; } PadRow;
@@ -117,8 +117,8 @@ extern Sprite *D_801291F4;
 
 #define SYNC(p) { Gfx *_g = (Gfx *)(p); _g->w0 = 0xE7000000; _g->w1 = 0; }
 void updateRecordDisplay(void) {
-    Game *g = (Game *)(&D_80110A00 + 0xE49C);
-    Player *players = (Player *)(&D_80110A00 + 0xE13C);
+    Game *g = (Game *)(&gWonderImageBuffer + 0xE49C);
+    Player *players = (Player *)(&gWonderImageBuffer + 0xE13C);
     Entry *entry;
     u8 buf[0x3C];
     s32 y;

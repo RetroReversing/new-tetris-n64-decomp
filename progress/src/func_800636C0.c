@@ -91,7 +91,7 @@ extern s32 D_800D29C8 ;
 extern s32 D_800D2A64 ;
 extern s32 D_800D2C38 ;
 extern Packet * gDisplayListHead ;
-extern Game D_80110A00 ;
+extern Game gWonderImageBuffer ;
 extern s32 D_8011FAE0 ;
 extern s32 D_8011FAE4 ;
 extern s32 D_8011FAE8 ;
@@ -129,7 +129,7 @@ u8 sp58[20];
 Packet *sp54;
 u8 sp40[20];
 Packet *sp3C;
-spA4 = & D_80110A00 ;
+spA4 = & gWonderImageBuffer ;
 if ( wonderSceneReady == 9 ) {
 if ( --D_800D02B0 == 0 ) {
 spA3 = hasPlayerPlacementOpening ( spA4 ) ;

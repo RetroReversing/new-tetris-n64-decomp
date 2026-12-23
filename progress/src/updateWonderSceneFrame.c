@@ -24,7 +24,7 @@ s32 getGameUpdateDelta();                                /* extern */
 extern s8 gWonderViewerConfig;
 extern s8 wonderSceneReady;
 extern s32 gFrameDelta;
-extern M2C_UNK D_80110A00;
+extern M2C_UNK gWonderImageBuffer;
 extern u8 D_80110A01;
 extern u8 D_80110A04;
 
@@ -34,8 +34,8 @@ extern u8 D_80110A04;
  */
 void updateWonderSceneFrame(void) {
     gFrameDelta = getGameUpdateDelta();
-    updateGameplayPlayers(&D_80110A00);
-    renderAllPlayers(&D_80110A00);
+    updateGameplayPlayers(&gWonderImageBuffer);
+    renderAllPlayers(&gWonderImageBuffer);
     switch (D_80110A01) {
         case 2:
             updatePlayerResultsAndRecords();

@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800506D0(void *);                      /* extern */
+M2C_UNK destroyBoardResource(void *);                      /* extern */
 M2C_UNK freeHeapBlock(s32);                         /* extern */
 
 void func_8006E86C(s32 *arg0) {
     freeHeapBlock(*arg0);
     *arg0 = 0;
-    func_800506D0((s8 *) arg0 + 0x1608);
+    destroyBoardResource((s8 *) arg0 + 0x1608);
 }

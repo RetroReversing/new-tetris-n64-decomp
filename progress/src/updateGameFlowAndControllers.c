@@ -34,7 +34,7 @@ extern char D_800D5D48[];
 extern char D_800DFC34[];
 extern char D_800DFC4C[];
 extern u8 D_801109F0;
-extern char D_80110A00[];
+extern char gWonderImageBuffer[];
 extern u8 D_8011EAED;
 extern u8 D_8011EEEC;
 extern char wonderPauseMenuTextBuffers[];
@@ -54,7 +54,7 @@ void updateGameFlowAndControllers(void)
   void *sp38;
   void *sp34;
   
-  register s8 *base = D_80110A00;
+  register s8 *base = gWonderImageBuffer;
   if (D_800D3CF0 == 1)
   {
     waitForAssetTransfers();

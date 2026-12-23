@@ -13,7 +13,7 @@ extern u8 wonderSceneReady;
 extern u8 *wonderPauseMenuState;
 extern s8 D_801109F0;
 extern s32 gFrameDelta;
-extern s32 D_80110A00;
+extern s32 gWonderImageBuffer;
 
 /**
  * Updates gameplay each frame, then handles pause menu requests to resume, open the Wonder viewer, or
@@ -24,13 +24,13 @@ void updateGameplayScene(void) {
 
     pauseAction = updateWonderPauseMenu();
     gFrameDelta = getGameUpdateDelta();
-    updateGameplayPlayers(&D_80110A00);
-    renderAllPlayers(&D_80110A00);
+    updateGameplayPlayers(&gWonderImageBuffer);
+    renderAllPlayers(&gWonderImageBuffer);
     renderWonderPauseMenu();
     switch (pauseAction) {
     case 1:
         clearWonderPauseMenu();
-        resetPauseMenuState(&D_80110A00);
+        resetPauseMenuState(&gWonderImageBuffer);
         wonderSceneReady = 9;
         gWonderViewerConfig = 1;
         break;

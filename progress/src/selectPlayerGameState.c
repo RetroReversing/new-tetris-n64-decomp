@@ -1,4 +1,4 @@
-extern u8 D_80110A00[];
+extern u8 gWonderImageBuffer[];
 extern u8 *D_8011EF10;
 extern u8 D_8011EF21;
 extern u8 *D_8011F220;
@@ -25,7 +25,7 @@ extern u8 *D_8011FCB0;
 void selectPlayerGameState(u8 playerIndex) {
     register u8 *gameStateBase;
     D_8011EF21 = playerIndex;
-    gameStateBase = D_80110A00;
+    gameStateBase = gWonderImageBuffer;
     D_8011F230 = ((u8 **)(gameStateBase + 0xE12C))[playerIndex];
     D_8011FCB0 = gameStateBase + 0x80;
     playerLandfillRenderStates = gameStateBase + 0xE0E8;

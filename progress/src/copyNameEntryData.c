@@ -1,4 +1,4 @@
-extern char D_80110A00[];
+extern char gWonderImageBuffer[];
 
 /**
  * Copies a name entry into the selected player's record, including its associated settings when
@@ -8,7 +8,7 @@ void copyNameEntryData(u8 playerIndex, u8 *sourceEntry) {
     s32 fieldIndex;
     u8 *destinationEntry;
 
-    destinationEntry = (u8 *)(D_80110A00 + 0xE13C + playerIndex * 0xD8);
+    destinationEntry = (u8 *)(gWonderImageBuffer + 0xE13C + playerIndex * 0xD8);
     for (fieldIndex = 0; fieldIndex < 8; fieldIndex++) {
         destinationEntry[fieldIndex] = sourceEntry[fieldIndex];
     }

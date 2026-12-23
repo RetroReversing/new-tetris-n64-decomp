@@ -8,7 +8,7 @@ extern s8 D_800D3CF0;
 extern u8 D_800D5688;
 extern u8 D_800D57A0;
 extern s32 gDisplayListHead;
-extern u8 D_80110A00[];
+extern u8 gWonderImageBuffer[];
 extern s8 D_8011EAED;
 extern u8 D_8011EB45[];
 extern u8 D_8011EB46[];
@@ -47,7 +47,7 @@ void startNewGameFromNameEntry(void *nameEntryState) {
             initializeAiPlayer(2, D_800D5688, D_800D57A0 - 1);
             D_800CFED4 = 2;
             D_8011EAED = 2;
-            D_80110A00[0xE2E4] = 1;
+            gWonderImageBuffer[0xE2E4] = 1;
         } else {
             D_800CFED4 = 1;
             D_8011EAED = 0;

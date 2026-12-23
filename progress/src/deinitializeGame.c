@@ -1,4 +1,4 @@
-extern u8 D_80110A00[];
+extern u8 gWonderImageBuffer[];
 extern u8 numberOfActivePlayers;
 extern char D_800DCCEC[];
 extern char D_800DCCF4[];
@@ -32,7 +32,7 @@ void func_80075F5C(void *);
  * resetting the scene state.
  */
 void deinitializeGame(void) {
-    register u8 *gameState = D_80110A00;
+    register u8 *gameState = gWonderImageBuffer;
     register s32 playerIndex;
     register s32 winnerIndex;
     register s32 cleanupIndex;

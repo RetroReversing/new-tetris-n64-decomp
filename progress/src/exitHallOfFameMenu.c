@@ -34,7 +34,7 @@ extern M2C_UNK D_800D5850;
 extern M2C_UNK D_800D5CE8;
 extern M2C_UNK D_800D5D48;
 extern u8 D_801109F0;
-extern M2C_UNK D_80110A00;
+extern M2C_UNK gWonderImageBuffer;
 
 /**
  * Releases the Hall of Fame menu resources and waits for pending asset transfers. It then returns to
@@ -78,7 +78,7 @@ void exitHallOfFameMenu(void) {
         gWonderViewerConfig = 1;
         return;
     }
-    resetPauseMenuState(&D_80110A00);
+    resetPauseMenuState(&gWonderImageBuffer);
     wonderSceneReady = 9;
     gWonderViewerConfig = 1;
 }

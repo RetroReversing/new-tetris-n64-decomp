@@ -16,13 +16,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800506D0(s32);                         /* extern */
+M2C_UNK destroyBoardResource(s32);                         /* extern */
 M2C_UNK freeHeapBlock(s32);                         /* extern */
 extern s32 gBoardCells;
 
+/**
+ * Releases the board cell storage after cleaning up the associated board data, then clears the global
+ * pointer.
+ */
 void freeBoardCells(void) {
     if (gBoardCells != 0) {
-        func_800506D0(gBoardCells + 0x258);
+        destroyBoardResource(gBoardCells + 0x258);
         freeHeapBlock(gBoardCells);
         gBoardCells = 0;
     }
