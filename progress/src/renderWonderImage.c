@@ -3,7 +3,7 @@ void beginDisplayListBatch(void **);
 void finishDisplayListBatch(void **);
 s32 sins(u16);
 extern u32 gDisplayListHead;
-extern s32 wonderImageBuffer;
+extern s32 gWonderImageAllocation;
 
 /**
  * Renders the active wonder image effect. It derives the image's scale or opacity and position from
@@ -19,6 +19,6 @@ void renderWonderImage(void *effect) {
         var_s0 = (s32)((u32)*(u8 *)((s8 *)effect + 0xC) * var_s0) >> 8;
     }
     beginDisplayListBatch(&gDisplayListHead);
-    func_80057460(&gDisplayListHead, wonderImageBuffer, 0, *(s16 *)((s8 *)effect + 8), (s32)*(s16 *)((s8 *)effect + 0xA), 0xFF, 0xFF, 0xFF, var_s0);
+    func_80057460(&gDisplayListHead, gWonderImageAllocation, 0, *(s16 *)((s8 *)effect + 8), (s32)*(s16 *)((s8 *)effect + 0xA), 0xFF, 0xFF, 0xFF, var_s0);
     finishDisplayListBatch(&gDisplayListHead);
 }

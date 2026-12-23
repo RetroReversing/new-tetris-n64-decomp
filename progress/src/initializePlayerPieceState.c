@@ -1,5 +1,5 @@
 s32 generateNextPieceSeed(u32);
-void func_80072B30(void *, u32);
+void initializePlayerPieceStateRecord(void *, u32);
 void setPlayerIndicatorValue(s32, u8, u8);
 void func_80072E2C(char *, s32);
 extern u8 D_8011EF21;
@@ -20,7 +20,7 @@ void initializePlayerPieceState(u8 *pieceState, s32 *seed) {
     *(u8 *)(pieceState + 0x1D) = D_8011EF21;
     *(s8 *)(pieceState + 3) = 0;
     *(s8 *)(pieceState + 4) = 0;
-    func_80072B30(pieceState + 0x14, *seed);
+    initializePlayerPieceStateRecord(pieceState + 0x14, *seed);
     *seed = generateNextPieceSeed(*seed);
     for (pieceIndex = 0; pieceIndex < 4; pieceIndex++) {
         setPlayerIndicatorValue((s32)pieceState, pieceIndex, 1);

@@ -17,8 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK freeHeapBlock(s32);                         /* extern */
-extern s32 wonderImageBuffer;
+extern s32 gWonderImageAllocation;
 
+/**
+ * Releases the heap allocation referenced by the wonder image buffer during cleanup.
+ */
 void freeWonderImageBuffer(void) {
-    freeHeapBlock(wonderImageBuffer);
+    freeHeapBlock(gWonderImageAllocation);
 }
