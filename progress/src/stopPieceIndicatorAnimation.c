@@ -1,10 +1,14 @@
 s32 calculatePieceMotionStepsForFourFrames(s32, void *, s32);
-void stopPieceIndicatorAnimation(u8 *arg0)
+/**
+ * Stops a running piece indicator animation and advances its associated piece motion records through
+ * the four-frame stop sequence.
+ */
+void stopPieceIndicatorAnimation(u8 *pieceIndicator)
 {
-  if ((*((u8 *) (((char *) arg0) + 0))) != 0)
+  if ((*((u8 *) (((char *) pieceIndicator) + 0))) != 0)
   {
  dummy_label_134333: ;
-    *((u8 *) (((char *) arg0) + 0)) = 0U;
-    calculatePieceMotionStepsForFourFrames(*((s32 *) (((char *) arg0) + 0x1C)), arg0 - -0xE, 4);
+    *((u8 *) (((char *) pieceIndicator) + 0)) = 0U;
+    calculatePieceMotionStepsForFourFrames(*((s32 *) (((char *) pieceIndicator) + 0x1C)), pieceIndicator - -0xE, 4);
   }
 }

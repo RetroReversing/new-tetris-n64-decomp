@@ -16,8 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80053F40(s32 *, s32); /* matched callee */
-void insertGarbageRows(u8 *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 *, 0x6834) = (s32) ((M2C_FIELD(arg1, u8 *, 9) * 0xA) + 0x96);
-    func_80053F40(arg0 + 0x6840, 0);
+void setGarbageRowCount(s32 *, s32); /* matched callee */
+/**
+ * Calculates the number of garbage rows from the incoming row value, stores it in the player state,
+ * then clears the associated row field.
+ */
+void insertGarbageRows(u8 *playerState, void *garbageRowInfo) {
+    M2C_FIELD(playerState, s32 *, 0x6834) = (s32) ((M2C_FIELD(garbageRowInfo, u8 *, 9) * 0xA) + 0x96);
+    setGarbageRowCount(playerState + 0x6840, 0);
 }
