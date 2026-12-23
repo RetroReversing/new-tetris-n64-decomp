@@ -5,7 +5,7 @@ s32 exchangeControllerMessage(u8 *, s32);
 void func_8003B5D0(u8 *);
 u8 func_8003B654(s32, u8);
 s32 func_8003B684(u8 *, s32);
-s32 func_8003BC3C(u8 *, s32);
+s32 sendControllerRequestAndWait(u8 *, s32);
 
 /**
  * Reads the controller pak status and updates the supplied pak state and rendering parameters. It
@@ -27,7 +27,7 @@ void checkControllerPakState(void *pakState) {
                 *(u8 *)((char *)pakState + 0x5D) = 0xF0;
                 return;
             }
-            if (func_8003BC3C(D_8010DE40, 0) == 0) {
+            if (sendControllerRequestAndWait(D_8010DE40, 0) == 0) {
                 *(u8 *)((char *)pakState + 0x5D) = 0xF0;
                 return;
             }

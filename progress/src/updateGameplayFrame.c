@@ -2,8 +2,8 @@ void func_800529BC(u8 *, s32);
 void func_80066160(s32, s32);
 void func_8006ADEC(u8 *, s32);
 void func_8006D1B0(s32, s32);
-void func_8006EC4C(void);
-void func_8006EFEC(void);
+void updateAiPieceTargets(void);
+void updateActivePiecePreviews(void);
 s32 updateWonderSceneObject(void *, s32);
 void updateGameplayPlayerInput(void);
 s32 func_8006CF08(char *, char *);
@@ -38,9 +38,9 @@ u8 updateGameplayFrame(u8 *gameState) {
         remainingFrames = gFrameDelta;
         if (remainingFrames > 0) {
             do {
-                func_8006EFEC();
+                updateActivePiecePreviews();
                 func_8006CF08("Tetris_Update", "FallingCubes_Update");
-                func_8006EC4C();
+                updateAiPieceTargets();
                 func_8006CF08("Tetris_Update", "MobileCubes_Update");
                 remainingFrames -= 1;
             } while (remainingFrames > 0);

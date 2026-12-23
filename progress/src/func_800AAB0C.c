@@ -11,7 +11,7 @@ typedef struct {
 } Model;
 void *allocateScrollerAssetBuffer(s32);
 void *loadAssetByIndex();
-void func_800ABD64(void *);
+void loadAssetGroups(void *);
 
 s32 func_800AAB0C(Model *m) {
     s32 i;
@@ -141,7 +141,7 @@ s32 func_800AAB0C(Model *m) {
         }
     }
     if (m->anim != NULL) {
-        func_800ABD64(m->anim);
+        loadAssetGroups(m->anim);
         track = m->anim->tracks;
         for (i = m->anim->count; i != 0; i--, track++) {
             if ((s32) track->node == -1) {

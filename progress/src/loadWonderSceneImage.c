@@ -22,7 +22,7 @@ M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK loadWonderImage(M2C_UNK *, s32, M2C_UNK);     /* extern */
 s32 getWonderImageLoadSize(M2C_UNK *, M2C_UNK);              /* extern */
 M2C_UNK func_80075700(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_800757BC(void *, s32, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK setSceneImageParameters(void *, s32, M2C_UNK, M2C_UNK); /* extern */
 s32 allocateScrollerAssetBuffer(s32);                             /* extern */
 extern M2C_UNK gWonderImageAsset;
 
@@ -37,5 +37,5 @@ void loadWonderSceneImage(u8 *scene) {
     loadWonderImage(&gWonderImageAsset, M2C_FIELD(scene, s32 *, 0x64), 6);
     func_80075830((s32) scene);
     func_80075760(scene, 2U);
-    func_800757BC(scene, M2C_FIELD(scene, s32 *, 0x64), 0x80, 0x80);
+    setSceneImageParameters(scene, M2C_FIELD(scene, s32 *, 0x64), 0x80, 0x80);
 }

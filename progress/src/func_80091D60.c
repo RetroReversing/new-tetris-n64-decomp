@@ -15,7 +15,7 @@ s32 sendMessageAndWait();
 s32 initializeGraphicsTask();
 s32 sendControllerCommandAndWait();
 s32 initializeAudioTask();
-s32 func_8003BA0C();
+s32 submitControllerPakCommand();
 s32 sendControllerResetAndWait();
 s32 initializeControllerTask();
 void updateSaveRecordRanks();
@@ -32,7 +32,7 @@ s32 func_8007A5D4();
 void func_8007A62C();
 void func_8007A648();
 u32 func_8007A660();
-void func_8007A6C4();
+void initializePieceRenderState();
 MenuNode *createWonderSceneObject();
 s32 func_8007AADC();
 MenuNode *releaseAllocationBlock();
@@ -128,7 +128,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                             entry = allocateScrollerAssetBuffer(0x18);
                             save = allocateScrollerAssetBuffer(0xD8);
                             generatePlayerProfile(save, D_8011FCF0->saves, i * 0x78);
-                            func_8007A6C4(save, entry, 0xD);
+                            initializePieceRenderState(save, entry, 0xD);
                             if (insertWonderObjectOrActivateExisting(name->node, entry)) {
                                 releaseHeapBlock(entry);
                                 releaseHeapBlock(save);
@@ -220,7 +220,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                             found = allocateScrollerAssetBuffer(0x18);
                             data = allocateScrollerAssetBuffer(0xD8);
                             generatePlayerProfile(data, buf, 0);
-                            func_8007A6C4(data, found, (name->color << 4) | 0xC);
+                            initializePieceRenderState(data, found, (name->color << 4) | 0xC);
                             data->kind = (name->color << 4) | 0xC;
                             if (insertWonderObjectOrActivateExisting(name->node, found)) {
                                 releaseHeapBlock(found);
@@ -1229,7 +1229,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                         name->mode = 0xFA;
                                         return;
                                     }
-                                    if ((func_8003BA0C(&D_8010DE40, name->color) & 0xFF) >= 0x10 || initializeControllerTask(&D_8010DE40, 0, name->color) < 0x100) {
+                                    if ((submitControllerPakCommand(&D_8010DE40, name->color) & 0xFF) >= 0x10 || initializeControllerTask(&D_8010DE40, 0, name->color) < 0x100) {
                                         name->mode = 0xEF;
                                         return;
                                     }

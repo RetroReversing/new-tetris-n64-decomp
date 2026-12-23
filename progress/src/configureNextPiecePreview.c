@@ -3,7 +3,7 @@ typedef struct { s16 a, b; } H4;
 extern void *gPieceTypeDataPointers[];
 extern void func_8004A5A0(void *, void *, s32);
 extern U4 *getPieceSpawnOffset(U4 *, u8);
-extern U4 *func_80066B3C(U4 *, u8);
+extern U4 *getPieceTypeDimensions(U4 *, u8);
 extern void buildPiecePreviewVertexSteps(void *, void *);
 
 /**
@@ -20,7 +20,7 @@ void configureNextPiecePreview(u8 *previewState, void *targetPosition, void *pre
     switch (animationMode) {
     case 0:
         getPieceSpawnOffset((U4 *)&sp28, *(u8 *)((s8 *)previewState + 0));
-        func_80066B3C((U4 *)&sp24, *(u8 *)((s8 *)previewState + 0));
+        getPieceTypeDimensions((U4 *)&sp24, *(u8 *)((s8 *)previewState + 0));
         *(U4 *)((s8 *)previewState + 2) = *(U4 *)((s8 *)targetPosition + 0);
         *(s16 *)((s8 *)previewState + 6) = (s16)(((s32)sp28.a - (s32)*(s16 *)((s8 *)previewState + 2)) / 20);
         *(s16 *)((s8 *)previewState + 8) = (s16)(((s32)sp28.b - (s32)*(s16 *)((s8 *)previewState + 4)) / 20);

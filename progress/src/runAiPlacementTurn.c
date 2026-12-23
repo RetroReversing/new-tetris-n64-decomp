@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 func_8003F7AC(s8 *, s32, u8, u8);
 void getRotationDistancesToFallingPiece(u8, s8 *, s8 *);
-s32 func_800408B0(u8, u8, u8);
+s32 hasPieceOpeningAtOffset(u8, u8, u8);
 s32 tryMoveOrRotateFallingPiece(s8, s8, s8);
 s32 hasValidPiecePlacementAt(u8, u8, u8);
 extern s32 gPieceTypeDataPointers[];
@@ -54,7 +54,7 @@ s32 runAiPlacementTurn(s8 *actionHistory, u8 playerIndex) {
     do {
         inputResult = tryMoveOrRotateFallingPiece(0, -1, 0);
     } while (inputResult != 0);
-    if (func_800408B0(M2C_FIELD(gCurrentFallingPiece, s8 *, 0x12), pieceX, M2C_FIELD(gCurrentFallingPiece, u8 *, 0x13)) == 0) {
+    if (hasPieceOpeningAtOffset(M2C_FIELD(gCurrentFallingPiece, s8 *, 0x12), pieceX, M2C_FIELD(gCurrentFallingPiece, u8 *, 0x13)) == 0) {
         if (func_8003F7AC(actionHistory, 0, pieceY, playerIndex) != 0) {
             return 1;
         }

@@ -18,17 +18,21 @@ extern f32 m2c_fbits;
 
 s32 isPlayerRecordEligible(void *, s32);                     /* extern */
 
-s32 countQualifiedPlayers(const void *arg0_in) {
-    register s32 var_s0;
-    register s32 scratch;
+/**
+ * Counts player records that pass the eligibility check, using the record count stored at byte offset
+ * 5. Returns the number of eligible players.
+ */
+s32 countQualifiedPlayers(const void *playerRecords) {
+    register s32 qualifiedCount;
+    register s32 playerIndex;
 
-    var_s0 = 0;
+    qualifiedCount = 0;
     
-    for (scratch = 0; scratch < (s32) (*(u8 *)((s8 *)arg0_in + 5)); scratch++)
+    for (playerIndex = 0; playerIndex < (s32) (*(u8 *)((s8 *)playerRecords + 5)); playerIndex++)
     {
-            do { if (isPlayerRecordEligible(arg0_in, scratch) != 0) {
-                var_s0 += 1;
+            do { if (isPlayerRecordEligible(playerRecords, playerIndex) != 0) {
+                qualifiedCount += 1;
             } } while (0);
     }
-    return var_s0;
+    return qualifiedCount;
 }

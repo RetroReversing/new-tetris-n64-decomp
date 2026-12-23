@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_8004A5A0(s32 *, s32 *, s32); /* extern */
-s32 func_80073784(void *, s32);             /* extern */
+s32 initializeLandfillEntries(void *, s32);             /* extern */
 s32 initializePlayerIndicators(void *);                      /* extern */
 s32 func_80073B48();                            /* extern */
 s32 initializeLandfillScrollerState(void *);                      /* extern */
@@ -36,7 +36,7 @@ void initializeLandfillScroller(u8 *landfillState) {
         case 0:
             func_80073B48();
             initializePlayerIndicators(landfillState + 8);
-            func_80073784(landfillState + 8, 0);
+            initializeLandfillEntries(landfillState + 8, 0);
             return;
         case 1:
             func_80073B48();

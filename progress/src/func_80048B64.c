@@ -8,8 +8,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 updateEndScrollerDisplayListHighWaterMarks();
-s32 func_800480E0();
-s32 func_80048150();
+s32 checkDisplayListCapacity();
+s32 checkVertexListCapacity();
 void *appendWonderHallBackgroundCommands();
 void *appendWonderViewerRenderCommands();
 s32 updateControllerInputState();
@@ -35,10 +35,10 @@ extern u8 D_800CFEE0;
 extern s32 D_800CFEF0;
 extern char D_800E1FA0[];
 extern u16 gEndScrollerPlayerIndex;
-extern char D_800E20B8[];
+extern char displayListReservedEntries[];
 extern s32 *gDisplayListHead;
-extern char D_800E20C8[];
-extern s32 D_800E20D0;
+extern char vertexListReservedEntries[];
+extern s32 gVertexListHead;
 extern char audioManagerThreadStack[];
 extern s32 D_8010BE1C;
 extern char wonderPauseMenuTextBuffer[];
@@ -76,8 +76,8 @@ void func_80048B64(void) {
     sp6C = (gEndScrollerPlayerIndex * 0x68) + D_800E1FA0;
     (*(s64 *)((s8 *)(*(s32 **)((s8 *)sp6C + 0x54)) + 8)) = osGetTime();
     do {
-    gDisplayListHead = *((s32 *)((s8 *)D_800E20B8 + (gEndScrollerPlayerIndex * 4)));
-    D_800E20D0 = *((s32 *)((s8 *)D_800E20C8 + (gEndScrollerPlayerIndex * 4)));
+    gDisplayListHead = *((s32 *)((s8 *)displayListReservedEntries + (gEndScrollerPlayerIndex * 4)));
+    gVertexListHead = *((s32 *)((s8 *)vertexListReservedEntries + (gEndScrollerPlayerIndex * 4)));
     } while (0);
     sp68 = gDisplayListHead;
     gDisplayListHead += 2;
@@ -164,9 +164,9 @@ void func_80048B64(void) {
     (*(s32 *)((s8 *)sp24 + 0)) = 0xDF000000;
     (*(s32 *)((s8 *)sp24 + 4)) = 0;
     updateEndScrollerDisplayListHighWaterMarks();
-    func_800480E0();
-    func_80048150();
-    (*(s32 *)((s8 *)sp6C + 0x44)) = (s32) ((s32) gDisplayListHead - *((s32 *)((s8 *)D_800E20B8 + (gEndScrollerPlayerIndex * 4))));
+    checkDisplayListCapacity();
+    checkVertexListCapacity();
+    (*(s32 *)((s8 *)sp6C + 0x44)) = (s32) ((s32) gDisplayListHead - *((s32 *)((s8 *)displayListReservedEntries + (gEndScrollerPlayerIndex * 4))));
     (*(s32 *)((s8 *)sp6C + 4)) = 0;
     (*(s32 *)((s8 *)sp6C + 0)) = 0;
     (*(s64 *)((s8 *)sp6C + 96)) = 0;

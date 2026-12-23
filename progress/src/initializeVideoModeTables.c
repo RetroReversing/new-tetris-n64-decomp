@@ -20,10 +20,10 @@ M2C_UNK setWonderVideoBuffer(M2C_UNK);                     /* extern */
 M2C_UNK cacheSelectedVideoMode();                            /* extern */
 M2C_UNK copyVideoModeSettings();                            /* extern */
 extern s32 D_8000030C;
-extern u8 D_800CFE34;
+extern u8 gVideoInitComplete;
 
 void initializeVideoModeTables(void) {
-    if (D_800CFE34 != 0) {
+    if (gVideoInitComplete != 0) {
         copyVideoModeSettings();
         setWonderVideoBuffer(1);
         return;

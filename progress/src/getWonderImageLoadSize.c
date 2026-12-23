@@ -1,6 +1,6 @@
 typedef s32 M2C_UNK;
 
-void readAssetData(s32, s32 *, s32);
+void readAssetDataSynchronously(s32, s32 *, s32);
 void osWritebackDCacheAll(void);
 extern s32 wonderAssetLoadBusy;
 extern volatile s32 D_8011FCAC;
@@ -28,11 +28,11 @@ loop_1:
     }
     wonderAssetLoadBusy = 1;
     osWritebackDCacheAll();
-    readAssetData(assetBase, headerWords, 2);
-    readAssetData((assetBase + 2) + (imageIndex << 2), imageOffsets, 4);
-    readAssetData((assetBase + 2) + ((imageIndex + 1) << 2), imageOffsets + 2, 4);
-    readAssetData(imageOffsets[0] + assetBase + 4, &imageLoadSize, 4);
-    readAssetData(imageOffsets[0] + assetBase, imageMetadata, 4);
+    readAssetDataSynchronously(assetBase, headerWords, 2);
+    readAssetDataSynchronously((assetBase + 2) + (imageIndex << 2), imageOffsets, 4);
+    readAssetDataSynchronously((assetBase + 2) + ((imageIndex + 1) << 2), imageOffsets + 2, 4);
+    readAssetDataSynchronously(imageOffsets[0] + assetBase + 4, &imageLoadSize, 4);
+    readAssetDataSynchronously(imageOffsets[0] + assetBase, imageMetadata, 4);
     wonderAssetLoadBusy = 0;
     return imageLoadSize;
 }

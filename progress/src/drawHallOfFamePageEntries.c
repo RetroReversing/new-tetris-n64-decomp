@@ -1,7 +1,7 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 waitForAssetTransfers();
 s32 func_8006307C();
-s32 func_80075400();
+s32 freeHallOfFamePageBuffers();
 s32 freeHallOfFameEntries();
 s32 func_80077028();
 extern s16 D_800CFED4;
@@ -40,7 +40,7 @@ void drawHallOfFamePageEntries(s32 arg0) {
         case 0:
             func_80077028(D_800D02B8);
             freeHallOfFameEntries(D_800D1030);
-            func_80075400(D_8011FB40);
+            freeHallOfFamePageBuffers(D_8011FB40);
             break;
         case 1:
             func_80077028(D_800D0468);

@@ -1,5 +1,5 @@
 u32 nextRandomValue();
-u32 func_8007232C();
+u32 countPlayersWithLandfillState();
 void updateLandfillPieceRenderState(u8, u8);
 void advanceToNextActiveLandfill(u8 *);
 extern u8 numberOfActivePlayers;
@@ -16,14 +16,14 @@ void shuffleActivePlayers(u8 *playerIndices) {
     register s32 shuffleIndex;
     register s32 playerIndex;
 
-    remainingPlayers = func_8007232C();
+    remainingPlayers = countPlayersWithLandfillState();
     if ((u32)remainingPlayers < 2U) {
         return;
     }
     if (remainingPlayers == 2) {
         advanceToNextActiveLandfill(playerIndices);
     } else {
-        shuffleCount = func_8007232C() - 1;
+        shuffleCount = countPlayersWithLandfillState() - 1;
         randomIndex = nextRandomValue() % shuffleCount;
         for (shuffleIndex = 0; shuffleIndex <= randomIndex; shuffleIndex++) {
             advanceToNextActiveLandfill(playerIndices);

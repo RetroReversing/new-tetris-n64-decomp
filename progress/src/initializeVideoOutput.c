@@ -21,34 +21,34 @@ s32 allocateScrollerAssetBuffer(s32);                             M2C_UNK releas
 extern s32 D_800CFD40;
 extern s32 D_800CFD44;
 extern u16 gEndScrollerPlayerIndex;
-extern M2C_UNK D_800E20B8;
+extern M2C_UNK displayListReservedEntries;
 extern s32 gDisplayListHead;
-extern s32 D_800E20C4;
-extern M2C_UNK D_800E20C8;
-extern s32 D_800E20D0;
-extern s32 D_800E20D4;
+extern s32 displayListEntryCount;
+extern M2C_UNK vertexListReservedEntries;
+extern s32 gVertexListHead;
+extern s32 vertexListEntryCount;
 
 void initializeScrollerAssetBuffers(s32 arg0, s32 arg1) {
 
     D_800CFD40 = 0;
     D_800CFD44 = 0;
-    D_800E20C4 = arg0 * 8;
-    D_800E20D4 = arg1 * 0x10;
+    displayListEntryCount = arg0 * 8;
+    vertexListEntryCount = arg1 * 0x10;
     waitForAssetTransfers();
-    releaseHeapBlock(M2C_FIELD(&D_800E20B8, s32 *, 0));
-    releaseHeapBlock(M2C_FIELD(&D_800E20B8, s32 *, 4));
-    releaseHeapBlock(M2C_FIELD(&D_800E20C8, s32 *, 0));
-    releaseHeapBlock(M2C_FIELD(&D_800E20C8, s32 *, 4));
-    if (D_800E20C4 != 0) {
-        M2C_FIELD(&D_800E20B8, s32 *, 0) = allocateScrollerAssetBuffer(D_800E20C4);
-        M2C_FIELD(&D_800E20B8, s32 *, 4) = allocateScrollerAssetBuffer(D_800E20C4);
+    releaseHeapBlock(M2C_FIELD(&displayListReservedEntries, s32 *, 0));
+    releaseHeapBlock(M2C_FIELD(&displayListReservedEntries, s32 *, 4));
+    releaseHeapBlock(M2C_FIELD(&vertexListReservedEntries, s32 *, 0));
+    releaseHeapBlock(M2C_FIELD(&vertexListReservedEntries, s32 *, 4));
+    if (displayListEntryCount != 0) {
+        M2C_FIELD(&displayListReservedEntries, s32 *, 0) = allocateScrollerAssetBuffer(displayListEntryCount);
+        M2C_FIELD(&displayListReservedEntries, s32 *, 4) = allocateScrollerAssetBuffer(displayListEntryCount);
     }
-    if (D_800E20D4 != 0) {
-        M2C_FIELD(&D_800E20C8, s32 *, 0) = allocateScrollerAssetBuffer(D_800E20D4);
-        M2C_FIELD(&D_800E20C8, s32 *, 4) = allocateScrollerAssetBuffer(D_800E20D4);
+    if (vertexListEntryCount != 0) {
+        M2C_FIELD(&vertexListReservedEntries, s32 *, 0) = allocateScrollerAssetBuffer(vertexListEntryCount);
+        M2C_FIELD(&vertexListReservedEntries, s32 *, 4) = allocateScrollerAssetBuffer(vertexListEntryCount);
     }
-    gDisplayListHead = *(&D_800E20B8 + gEndScrollerPlayerIndex);
-    D_800E20D0 = *(&D_800E20C8 + gEndScrollerPlayerIndex);
+    gDisplayListHead = *(&displayListReservedEntries + gEndScrollerPlayerIndex);
+    gVertexListHead = *(&vertexListReservedEntries + gEndScrollerPlayerIndex);
 }
 
 
@@ -74,22 +74,22 @@ extern f32 m2c_fbits;
 s32 allocateScrollerAssetBuffer(s32);                                                      /* extern */
 extern s32 D_800CFD40;
 extern u16 gEndScrollerPlayerIndex;
-extern M2C_UNK D_800E20B8;
+extern M2C_UNK displayListReservedEntries;
 extern s32 gDisplayListHead;
-extern s32 D_800E20C4;
+extern s32 displayListEntryCount;
 
 void resizeScrollerPlayerBuffers(s32 arg0) {
     D_800CFD40 = 0;
-    D_800E20C4 = arg0 * 8;
+    displayListEntryCount = arg0 * 8;
     waitForAssetTransfers();
-    releaseHeapBlock(M2C_FIELD(&D_800E20B8, s32 *, 0));
-    releaseHeapBlock(M2C_FIELD(&D_800E20B8, s32 *, 4));
-    if (D_800E20C4 == 0) {
+    releaseHeapBlock(M2C_FIELD(&displayListReservedEntries, s32 *, 0));
+    releaseHeapBlock(M2C_FIELD(&displayListReservedEntries, s32 *, 4));
+    if (displayListEntryCount == 0) {
         return;
     }
-        M2C_FIELD(&D_800E20B8, s32 *, 0) = allocateScrollerAssetBuffer(D_800E20C4);
-        M2C_FIELD(&D_800E20B8, s32 *, 4) = allocateScrollerAssetBuffer(D_800E20C4);
-        gDisplayListHead = *(&D_800E20B8 + gEndScrollerPlayerIndex);
+        M2C_FIELD(&displayListReservedEntries, s32 *, 0) = allocateScrollerAssetBuffer(displayListEntryCount);
+        M2C_FIELD(&displayListReservedEntries, s32 *, 4) = allocateScrollerAssetBuffer(displayListEntryCount);
+        gDisplayListHead = *(&displayListReservedEntries + gEndScrollerPlayerIndex);
 }
 
 
@@ -115,21 +115,21 @@ extern f32 m2c_fbits;
 s32 allocateScrollerAssetBuffer(s32);                                                      /* extern */
 extern s32 D_800CFD44;
 extern u16 gEndScrollerPlayerIndex;
-extern M2C_UNK D_800E20C8;
-extern s32 D_800E20D0;
-extern s32 D_800E20D4;
+extern M2C_UNK vertexListReservedEntries;
+extern s32 gVertexListHead;
+extern s32 vertexListEntryCount;
 
 void resizeScrollerDisplayBuffers(s32 arg0) {
     D_800CFD44 = 0;
-    do { D_800E20D4 = arg0 * 0x10; } while (0);
+    do { vertexListEntryCount = arg0 * 0x10; } while (0);
     waitForAssetTransfers();
-    releaseHeapBlock((*(s32 *)((s8 *)((s32 (*)) &D_800E20C8) + 0)));
-    releaseHeapBlock((*(s32 *)((s8 *)((s32 (*)) &D_800E20C8) + 4)));
-    if (D_800E20D4 != 0) {
+    releaseHeapBlock((*(s32 *)((s8 *)((s32 (*)) &vertexListReservedEntries) + 0)));
+    releaseHeapBlock((*(s32 *)((s8 *)((s32 (*)) &vertexListReservedEntries) + 4)));
+    if (vertexListEntryCount != 0) {
 do {
-        (*(s32 *)((s8 *)((s32 (*)) &D_800E20C8) + 0)) = allocateScrollerAssetBuffer(D_800E20D4);
-        (*(s32 *)((s8 *)((s32 (*)) &D_800E20C8) + 4)) = allocateScrollerAssetBuffer(D_800E20D4);
-        D_800E20D0 = *(((s32 (*)) &D_800E20C8) + gEndScrollerPlayerIndex);
+        (*(s32 *)((s8 *)((s32 (*)) &vertexListReservedEntries) + 0)) = allocateScrollerAssetBuffer(vertexListEntryCount);
+        (*(s32 *)((s8 *)((s32 (*)) &vertexListReservedEntries) + 4)) = allocateScrollerAssetBuffer(vertexListEntryCount);
+        gVertexListHead = *(((s32 (*)) &vertexListReservedEntries) + gEndScrollerPlayerIndex);
 } while (0);
 }
 }
@@ -147,9 +147,9 @@ extern s32 D_800CFD54;
 extern s32 D_800E1830;
 extern s32 D_800E1FA0;
 extern s32 D_800E2070;
-extern M2C_UNK D_800E20B8;
-extern s32 D_800E20C4;
-extern s32 D_800E20D4;
+extern M2C_UNK displayListReservedEntries;
+extern s32 displayListEntryCount;
+extern s32 vertexListEntryCount;
 extern s32 D_800E21C0;
 extern s32 D_800E25C0;
 extern s32 D_800E31C0;
@@ -160,12 +160,12 @@ void initializeVideoBuffersAndTasks(void)
 {
   s32 sp1C;
   s16 *sp18;
-  *((s32 *) (((char *) (((s32 (*)) &D_800E20B8))) + 0)) = allocateScrollerAssetBuffer(0x20000);
-  *((s32 *) (((char *) (((s32 (*)) &D_800E20B8))) + 4)) = allocateScrollerAssetBuffer(0x20000);
+  *((s32 *) (((char *) (((s32 (*)) &displayListReservedEntries))) + 0)) = allocateScrollerAssetBuffer(0x20000);
+  *((s32 *) (((char *) (((s32 (*)) &displayListReservedEntries))) + 4)) = allocateScrollerAssetBuffer(0x20000);
   D_800CFD40 = 0;
-  D_800E20C4 = 0x20000;
+  displayListEntryCount = 0x20000;
   D_800CFD44 = 0;
-  D_800E20D4 = 0;
+  vertexListEntryCount = 0;
   sp18 = &D_8038AD00;
   sp1C = D_800CFD54 * D_800CFD50;
   for (; sp1C != 0; sp1C--)
@@ -200,7 +200,7 @@ void initializeVideoBuffersAndTasks(void)
   *((s32 **) (((char *) (&D_800E1FA0)) + 0x3C)) = (void *) (((s8 *) (&D_800E31C0)) + 0x20000);
   *((s32 **) (((char *) (&D_800E1FA0)) + 0x48)) = &D_800E25C0;
   *((s32 *) (((char *) (&D_800E1FA0)) + 0x4C)) = 0xC00;
-  *((s32 *) (((char *) (&D_800E1FA0)) + 0x40)) = (s32) (*((s32 *) (((char *) (((s32 (*)) &D_800E20B8))) + 0)));
+  *((s32 *) (((char *) (&D_800E1FA0)) + 0x40)) = (s32) (*((s32 *) (((char *) (((s32 (*)) &displayListReservedEntries))) + 0)));
   *((s32 *) (((char *) (&D_800E1FA0)) + 0x44)) = 0;
   *((s32 *) (((char *) (&D_800E1FA0)) + 0x68)) = 0;
   *((s32 *) (((char *) (&D_800E1FA0)) + 0x6C)) = 0;
@@ -222,7 +222,7 @@ void initializeVideoBuffersAndTasks(void)
   *((s32 **) (((char *) (&D_800E1FA0)) + 0xA4)) = (void *) (((s8 *) (&D_800E31C0)) + 0x20000);
   *((s32 **) (((char *) (&D_800E1FA0)) + 0xB0)) = &D_800E25C0;
   *((s32 *) (((char *) (&D_800E1FA0)) + 0xB4)) = 0xC00;
-  *((s32 *) (((char *) (&D_800E1FA0)) + 0xA8)) = (s32) (*((s32 *) (((char *) (((s32 (*)) &D_800E20B8))) + 4)));
+  *((s32 *) (((char *) (&D_800E1FA0)) + 0xA8)) = (s32) (*((s32 *) (((char *) (((s32 (*)) &displayListReservedEntries))) + 4)));
   *((s32 *) (((char *) (&D_800E1FA0)) + 0xAC)) = 0;
   func_80076EA0(0);
 }
@@ -315,8 +315,8 @@ s32 appendWonderViewerRenderCommands(u8 *arg0, s32 arg1) {
 #endif
 
 s32 updateEndScrollerDisplayListHighWaterMarks();
-s32 func_800480E0();
-s32 func_80048150();
+s32 checkDisplayListCapacity();
+s32 checkVertexListCapacity();
 
 
 s32 updateControllerInputState();
@@ -342,10 +342,10 @@ extern u8 D_800CFEE0;
 extern s32 D_800CFEF0;
 extern s32 D_800E1FA0;
 extern u16 gEndScrollerPlayerIndex;
-extern M2C_UNK D_800E20B8;
+extern M2C_UNK displayListReservedEntries;
 extern s32 gDisplayListHead;
-extern M2C_UNK D_800E20C8;
-extern s32 D_800E20D0;
+extern M2C_UNK vertexListReservedEntries;
+extern s32 gVertexListHead;
 extern char audioManagerThreadStack[];
 extern s32 D_8010BE1C;
 extern char wonderPauseMenuTextBuffer[];
@@ -383,8 +383,8 @@ void func_80048B64(void) {
     sp6C = (gEndScrollerPlayerIndex * 0x68) + ((char (*)) &D_800E1FA0);
     (*(s64 *)((s8 *)(*(s32 **)((s8 *)sp6C + 0x54)) + 8)) = osGetTime();
     do {
-    gDisplayListHead = *((s32 *)((s8 *)((char (*)) &D_800E20B8) + (gEndScrollerPlayerIndex * 4)));
-    D_800E20D0 = *((s32 *)((s8 *)((char (*)) &D_800E20C8) + (gEndScrollerPlayerIndex * 4)));
+    gDisplayListHead = *((s32 *)((s8 *)((char (*)) &displayListReservedEntries) + (gEndScrollerPlayerIndex * 4)));
+    gVertexListHead = *((s32 *)((s8 *)((char (*)) &vertexListReservedEntries) + (gEndScrollerPlayerIndex * 4)));
     } while (0);
     sp68 = ((s32 *) gDisplayListHead);
     gDisplayListHead += 2;
@@ -471,9 +471,9 @@ void func_80048B64(void) {
     (*(s32 *)((s8 *)sp24 + 0)) = 0xDF000000;
     (*(s32 *)((s8 *)sp24 + 4)) = 0;
     updateEndScrollerDisplayListHighWaterMarks();
-    func_800480E0();
-    func_80048150();
-    (*(s32 *)((s8 *)sp6C + 0x44)) = (s32) ((s32) ((s32 *) gDisplayListHead) - *((s32 *)((s8 *)((char (*)) &D_800E20B8) + (gEndScrollerPlayerIndex * 4))));
+    checkDisplayListCapacity();
+    checkVertexListCapacity();
+    (*(s32 *)((s8 *)sp6C + 0x44)) = (s32) ((s32) ((s32 *) gDisplayListHead) - *((s32 *)((s8 *)((char (*)) &displayListReservedEntries) + (gEndScrollerPlayerIndex * 4))));
     (*(s32 *)((s8 *)sp6C + 4)) = 0;
     (*(s32 *)((s8 *)sp6C + 0)) = 0;
     (*(s64 *)((s8 *)sp6C + 96)) = 0;
@@ -522,10 +522,10 @@ extern char D_800CFD70[];
 extern s32 D_800CFED8;
 extern s32 D_800E1FA0;
 extern u16 gEndScrollerPlayerIndex;
-extern M2C_UNK D_800E20B8;
+extern M2C_UNK displayListReservedEntries;
 extern s32 gDisplayListHead;
-extern M2C_UNK D_800E20C8;
-extern s32 D_800E20D0;
+extern M2C_UNK vertexListReservedEntries;
+extern s32 gVertexListHead;
 extern char D_800E20D8[];
 extern char D_800E20F0[];
 extern char D_800E2108[];
@@ -565,9 +565,9 @@ void func_800492FC(void) {
     while (1) {
     sp5C = (gEndScrollerPlayerIndex * 0x68) + ((char (*)) &D_800E1FA0);
     M2C_FIELD(M2C_FIELD(sp5C, s32 **, 0x54), s64 *, 8) = osGetTime();
-    sp58 = (u8 *) *((s32 *)((s8 *)((char (*)) &D_800E20B8) + (gEndScrollerPlayerIndex * 4)));
+    sp58 = (u8 *) *((s32 *)((s8 *)((char (*)) &displayListReservedEntries) + (gEndScrollerPlayerIndex * 4)));
     gDisplayListHead = sp58;
-    D_800E20D0 = *((s32 *)((s8 *)((char (*)) &D_800E20C8) + (gEndScrollerPlayerIndex * 4)));
+    gVertexListHead = *((s32 *)((s8 *)((char (*)) &vertexListReservedEntries) + (gEndScrollerPlayerIndex * 4)));
     gDisplayListHead = sp58 + 8;
     M2C_FIELD(sp58, s32 *, 0) = 0xDB060000;
     M2C_FIELD(sp58, s32 *, 4) = 0;
@@ -637,9 +637,9 @@ void func_800492FC(void) {
     M2C_FIELD(sp1C, s32 *, 0) = 0xDF000000;
     M2C_FIELD(sp1C, s32 *, 4) = 0;
     updateEndScrollerDisplayListHighWaterMarks();
-    func_800480E0();
-    func_80048150();
-    M2C_FIELD(sp5C, s32 *, 0x44) = (s32) (((u8 *) gDisplayListHead) - *((s32 *)((s8 *)((char (*)) &D_800E20B8) + (gEndScrollerPlayerIndex * 4))));
+    checkDisplayListCapacity();
+    checkVertexListCapacity();
+    M2C_FIELD(sp5C, s32 *, 0x44) = (s32) (((u8 *) gDisplayListHead) - *((s32 *)((s8 *)((char (*)) &displayListReservedEntries) + (gEndScrollerPlayerIndex * 4))));
     M2C_FIELD(sp5C, s32 *, 4) = 0;
     M2C_FIELD(sp5C, s32 *, 0) = 0;
     M2C_FIELD(sp5C, s64 *, 0x60) = 0;

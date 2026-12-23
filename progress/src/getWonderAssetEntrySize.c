@@ -1,6 +1,6 @@
 typedef s32 M2C_UNK;
 
-void readAssetData(s32, s32 *, s32);
+void readAssetDataSynchronously(s32, s32 *, s32);
 void osWritebackDCacheAll(void);
 extern s32 wonderAssetLoadBusy;
 extern volatile s32 D_8011FCA4;
@@ -26,9 +26,9 @@ loop_1:
     }
     wonderAssetLoadBusy = 1;
     osWritebackDCacheAll();
-    readAssetData(assetTable, tableHeader, 2);
-    readAssetData((assetTable + 2) + (entryIndex << 2), entryBounds, 4);
-    readAssetData((assetTable + 2) + ((entryIndex + 1) << 2), entryBounds + 2, 4);
+    readAssetDataSynchronously(assetTable, tableHeader, 2);
+    readAssetDataSynchronously((assetTable + 2) + (entryIndex << 2), entryBounds, 4);
+    readAssetDataSynchronously((assetTable + 2) + ((entryIndex + 1) << 2), entryBounds + 2, 4);
     wonderAssetLoadBusy = 0;
     return entryBounds[2] - entryBounds[0];
 }

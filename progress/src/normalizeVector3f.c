@@ -1,15 +1,19 @@
 f32 dotProduct3(void *, void *);
 f32 sqrtf(f32);
-extern f64 D_800E12C0;
+extern f64 vectorNormalizeEpsilon;
 
-f32 normalizeVector3f(void *arg0) {
-    f32 temp_fv0;
-    temp_fv0 = sqrtf(dotProduct3(arg0, arg0));
-    if (D_800E12C0 < (f64) temp_fv0) {
-        *(f32 *)((s8 *)arg0 + 0) = *(f32 *)((s8 *)arg0 + 0) / temp_fv0;
-        *(f32 *)((s8 *)arg0 + 4) = *(f32 *)((s8 *)arg0 + 4) / temp_fv0;
-        *(f32 *)((s8 *)arg0 + 8) = *(f32 *)((s8 *)arg0 + 8) / temp_fv0;
-        return temp_fv0;
+/**
+ * Computes a vector's length and divides each component by it when the length exceeds the
+ * normalization threshold. Returns the original length, or zero for a near-zero vector.
+ */
+f32 normalizeVector3f(void *vector) {
+    f32 length;
+    length = sqrtf(dotProduct3(vector, vector));
+    if (vectorNormalizeEpsilon < (f64) length) {
+        *(f32 *)((s8 *)vector + 0) = *(f32 *)((s8 *)vector + 0) / length;
+        *(f32 *)((s8 *)vector + 4) = *(f32 *)((s8 *)vector + 4) / length;
+        *(f32 *)((s8 *)vector + 8) = *(f32 *)((s8 *)vector + 8) / length;
+        return length;
     }
     return 0.0f;
 }

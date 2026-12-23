@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_8008ED84(u8 *); /* matched callee */
-s32 func_8008EE24(void *, s32); /* matched callee */
+s32 scaleAudioSampleCount(void *, s32); /* matched callee */
 s32 findNearestAudioSampleNode(void *, void **); /* matched callee */
 extern s32 *alGlobals;
 
@@ -65,7 +65,7 @@ s32 *appendAudioSamples(s32 *displayList, s32 *commandCount, s32 sampleBuffer, s
     (((Rec_func_8008EAAC_sp44 *) audioGlobals)->m1C) = findNearestAudioSampleNode(audioGlobals, &audioCommand);
     if (((((Rec_func_8008EAAC_sp44 *) audioGlobals)->m1C) - (((Rec_func_8008EAAC_sp44 *) audioGlobals)->m20)) < sampleCount) {
         do {
-            (((Rec_func_8008EAAC_sp4C *) audioCommand)->m10) = (s32) (func_8008EE24(audioGlobals, M2C_FIELD(audioCommand, s32 (**)(void *), 8)(audioCommand)) + (((Rec_func_8008EAAC_sp44 *) audioGlobals)->m1C));
+            (((Rec_func_8008EAAC_sp4C *) audioCommand)->m10) = (s32) (scaleAudioSampleCount(audioGlobals, M2C_FIELD(audioCommand, s32 (**)(void *), 8)(audioCommand)) + (((Rec_func_8008EAAC_sp44 *) audioGlobals)->m1C));
             (((Rec_func_8008EAAC_sp44 *) audioGlobals)->m1C) = findNearestAudioSampleNode(audioGlobals, &audioCommand);
         } while (((((Rec_func_8008EAAC_sp44 *) audioGlobals)->m1C) - (((Rec_func_8008EAAC_sp44 *) audioGlobals)->m20)) < sampleCount);
     }

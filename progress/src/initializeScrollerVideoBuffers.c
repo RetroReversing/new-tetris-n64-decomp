@@ -21,7 +21,7 @@ void func_80075830(s32); /* matched callee */
 M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK loadWonderImage(M2C_UNK *, void *, M2C_UNK);  /* extern */
 M2C_UNK blendRgbPixelsToRgba16(void *, M2C_UNK **, void **);    /* extern */
-M2C_UNK func_800757BC(void *, void *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK setSceneImageParameters(void *, void *, M2C_UNK, M2C_UNK); /* extern */
 void *allocateScrollerAssetBuffer(M2C_UNK);                       /* extern */
 M2C_UNK releaseHeapBlock(void *);                      /* extern */
 extern M2C_UNK gWonderImageAsset;
@@ -85,7 +85,7 @@ void initializeScrollerVideoBuffers(u8 *videoState) {
     blendRgbPixelsToRgba16(videoState + 0x24, &colorBuffer, &depthBuffer);
     func_80075830((s32) (videoState + 0x1C));
     func_80075760(videoState + 0x1C, 1U);
-    func_800757BC(videoState + 0x1C, M2C_FIELD(videoState, M2C_UNK **, 0xC), 0x80, 0x80);
+    setSceneImageParameters(videoState + 0x1C, M2C_FIELD(videoState, M2C_UNK **, 0xC), 0x80, 0x80);
     M2C_FIELD(videoState, s16 *, 0x7C) = 0;
     M2C_FIELD(videoState, s16 *, 0x7E) = 0;
     M2C_FIELD(videoState, s16 *, 0x80) = 0;

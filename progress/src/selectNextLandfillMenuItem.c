@@ -1,6 +1,6 @@
 s32 updateLandfillPieceRenderState(u8, s32);
-s32 func_80072494(u8);
-s32 func_800724C0(u8, s32);
+s32 getLandfillPieceCount(u8);
+s32 updateLandfillPieceVisibility(u8, s32);
 extern void *playerLandfillRenderStates;
 
 /**
@@ -13,13 +13,13 @@ void selectNextLandfillMenuItem(u8 menuId) {
     register s32 candidateIndex;
 
     lastItemIndex = *(u8 *)((u8 *)playerLandfillRenderStates + 4) - 1;
-    currentSelection = func_80072494(menuId);
+    currentSelection = getLandfillPieceCount(menuId);
     candidateIndex = currentSelection;
     do {
         candidateIndex++;
         if (lastItemIndex < candidateIndex)
             candidateIndex = 0;
-    } while ((func_800724C0(menuId, candidateIndex) == 0) && (candidateIndex != currentSelection));
+    } while ((updateLandfillPieceVisibility(menuId, candidateIndex) == 0) && (candidateIndex != currentSelection));
     if (candidateIndex != currentSelection)
         updateLandfillPieceRenderState(menuId, candidateIndex);
 }

@@ -1,6 +1,6 @@
 s32 waitForAssetTransfers();
 s32 func_80080EC8(s32 *, s32 *, s32, s32);
-s32 readAssetData(s32, s32 *, s32);
+s32 readAssetDataSynchronously(s32, s32 *, s32);
 s32 osWritebackDCacheAll();
 extern s8 wonderAssetLoadComplete;
 extern s32 wonderAssetLoadBusy;
@@ -37,21 +37,21 @@ void loadWonderImage(s32 assetBase, s32 *imageData, unsigned int imageIndex)
   }
   wonderAssetLoadBusy = 1;
   osWritebackDCacheAll();
-  readAssetData(assetBase, assetHeader, 2);
-  readAssetData((assetBase + (imageIndex << 2)) + 2, imageOffsets, 4);
-  readAssetData((assetBase + ((imageIndex + 1) << 2)) + 2, imageOffsets + 8, 4);
-  readAssetData(((*((s32 *) (((char *) imageOffsets) + 0))) + assetBase) + 4, imageSignature, 4);
-  readAssetData((*((s32 *) (((char *) imageOffsets) + 0))) + assetBase, &imageMagic, 4);
+  readAssetDataSynchronously(assetBase, assetHeader, 2);
+  readAssetDataSynchronously((assetBase + (imageIndex << 2)) + 2, imageOffsets, 4);
+  readAssetDataSynchronously((assetBase + ((imageIndex + 1) << 2)) + 2, imageOffsets + 8, 4);
+  readAssetDataSynchronously(((*((s32 *) (((char *) imageOffsets) + 0))) + assetBase) + 4, imageSignature, 4);
+  readAssetDataSynchronously((*((s32 *) (((char *) imageOffsets) + 0))) + assetBase, &imageMagic, 4);
   imageSize = (*((s32 *) (((char *) imageOffsets) + 8))) - (*((s32 *) (((char *) imageOffsets) + 0)));
   decodeBuffer = 0x80000400;
   if ((imageMagic & 0xFF) == 0x53)
   {
-    readAssetData((*((s32 *) (((char *) imageOffsets) + 0))) + assetBase, (s32 *) 0x80000400, imageSize);
+    readAssetDataSynchronously((*((s32 *) (((char *) imageOffsets) + 0))) + assetBase, (s32 *) 0x80000400, imageSize);
     func_80080EC8(imageData, &decodedSize, decodeBuffer + 8, imageSize - 8);
   }
   else
   {
-    readAssetData(((*((s32 *) (((char *) imageOffsets) + 0))) + assetBase) + 8, imageData, imageSize - 8);
+    readAssetDataSynchronously(((*((s32 *) (((char *) imageOffsets) + 0))) + assetBase) + 8, imageData, imageSize - 8);
   }
   wonderAssetLoadBusy = 0;
   osWritebackDCacheAll();

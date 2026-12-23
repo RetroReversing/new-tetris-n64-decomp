@@ -11,7 +11,7 @@ extern void *gCurrentFallingPiece;
 #define G ((S_8011FB70 *)gCurrentFallingPiece)
 
 extern s32 getRotationDistancesToFallingPiece(u8, u8 *, u8 *);
-extern s32 func_800408B0(s8, u8, u8);
+extern s32 hasPieceOpeningAtOffset(s8, u8, u8);
 extern s32 tryMoveOrRotateFallingPiece(s32, s32, s32);
 
 typedef struct { u8 x; s8 y; u8 r; s8 dir; } Node;
@@ -35,7 +35,7 @@ s32 func_8003F7AC(Path *arg0, u8 arg1, u8 arg2, u8 arg3) {
         p++;
     }
     p = &arg0->e[arg0->n];
-    temp_s0 = func_800408B0(G->m12, G->mA, G->m13) & 0xFF;
+    temp_s0 = hasPieceOpeningAtOffset(G->m12, G->mA, G->m13) & 0xFF;
     switch (arg1) {
     case 0:
         do {
@@ -94,7 +94,7 @@ s32 func_8003F7AC(Path *arg0, u8 arg1, u8 arg2, u8 arg3) {
         p->x = G->m11;
         p->y = G->m12;
         p->r = G->mA;
-        if (func_800408B0(G->m12, G->mA, G->m13) != 0) {
+        if (hasPieceOpeningAtOffset(G->m12, G->mA, G->m13) != 0) {
             getRotationDistancesToFallingPiece(arg2, &sp43, &sp42);
             if (arg3 == 0) {
                 if (G->m11 < 5) { p->dir = 2; return func_8003F7AC(arg0, 2, arg2, arg3); }

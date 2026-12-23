@@ -47,7 +47,7 @@ typedef struct S_Voice_8E5A0 {
 } S_Voice_8E5A0;
 
 s32 *allocateVoiceEvent(void);
-s32 func_8008EE24(void *, s32);
+s32 scaleAudioSampleCount(void *, s32);
 
 /**
  * Creates a voice event for a piece when its voice state and an event slot are available. It fills the
@@ -63,7 +63,7 @@ void queuePieceVoiceEvent(S_Arg0_8E5A0 *piece, S_Arg1_8E5A0 *voiceState, s16 voi
             sp1C->unk_4 = piece->unk_1C + voiceState->unk_8->unk_D8;
             sp1C->unk_8 = 0xB;
             sp1C->unk_C = voiceType;
-            sp1C->unk_10 = func_8008EE24(piece, voiceParameter);
+            sp1C->unk_10 = scaleAudioSampleCount(piece, voiceParameter);
             sp1C->unk_0 = 0;
             sp18 = voiceState->unk_8->unk_C;
             sp18->unk_8(sp18, 3, sp1C);

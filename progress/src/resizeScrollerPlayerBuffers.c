@@ -21,9 +21,9 @@ s32 allocateScrollerAssetBuffer(s32);                             /* extern */
 M2C_UNK releaseHeapBlock(s32);                         /* extern */
 extern s32 D_800CFD40;
 extern u16 gEndScrollerPlayerIndex;
-extern M2C_UNK D_800E20B8;
+extern M2C_UNK displayListReservedEntries;
 extern s32 gDisplayListHead;
-extern volatile s32 D_800E20C4;
+extern volatile s32 displayListEntryCount;
 
 /**
  * Waits for asset transfers, releases both existing scroller buffers, and allocates replacements sized
@@ -32,13 +32,13 @@ extern volatile s32 D_800E20C4;
  */
 void resizeScrollerPlayerBuffers(s32 elementCount) {
     D_800CFD40 = 0;
-    D_800E20C4 = elementCount * 8;
+    displayListEntryCount = elementCount * 8;
     waitForAssetTransfers();
-    releaseHeapBlock(M2C_FIELD(&D_800E20B8, s32 *, 0));
-    releaseHeapBlock(M2C_FIELD(&D_800E20B8, s32 *, 4));
-    if (D_800E20C4 != 0) {
-        M2C_FIELD(&D_800E20B8, s32 *, 0) = allocateScrollerAssetBuffer(D_800E20C4);
-        M2C_FIELD(&D_800E20B8, s32 *, 4) = allocateScrollerAssetBuffer(D_800E20C4);
-        gDisplayListHead = *(&D_800E20B8 + gEndScrollerPlayerIndex);
+    releaseHeapBlock(M2C_FIELD(&displayListReservedEntries, s32 *, 0));
+    releaseHeapBlock(M2C_FIELD(&displayListReservedEntries, s32 *, 4));
+    if (displayListEntryCount != 0) {
+        M2C_FIELD(&displayListReservedEntries, s32 *, 0) = allocateScrollerAssetBuffer(displayListEntryCount);
+        M2C_FIELD(&displayListReservedEntries, s32 *, 4) = allocateScrollerAssetBuffer(displayListEntryCount);
+        gDisplayListHead = *(&displayListReservedEntries + gEndScrollerPlayerIndex);
     }
 }

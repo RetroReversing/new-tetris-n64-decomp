@@ -18,7 +18,7 @@ typedef struct VPlayer {
 typedef struct VMsg { s16 type; VPlayer *player; } VMsg;
 
 void decodeRleTileRows(VPlayer *);
-void func_8008756C(VPlayer *);
+void resetWonderAudioBuffer(VPlayer *);
 void queuePieceVoiceEvent(VSynth *, VVoice *, s16, s32);
 VParam *allocateVoiceEvent(void);
 void debugPrint();
@@ -76,7 +76,7 @@ s32 func_800878F0(VPlayer *arg0) {
         case 4:
             q->wait = 0;
             initializeAudioBank(q->unk444, q->unk458);
-            func_8008756C(q);
+            resetWonderAudioBuffer(q);
             msg->type = 0;
             osSendMesg(&D_80128D18, 0, 0);
             return q->rate;
@@ -102,7 +102,7 @@ s32 func_800878F0(VPlayer *arg0) {
                 }
                 p->unk444 = p->unk448;
                 initializeAudioBank(p->unk444, p->unk458);
-                func_8008756C(p);
+                resetWonderAudioBuffer(p);
                 return p->rate;
             }
             p->state = 0;

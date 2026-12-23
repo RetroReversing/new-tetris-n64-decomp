@@ -20,10 +20,14 @@ s32 computeSaveRecordChecksum(void *, M2C_UNK);                 /* extern */
 M2C_UNK writeEepromBlockSynchronously(void *, M2C_UNK, M2C_UNK);    /* extern */
 u64 osGetTime();                                    /* extern */
 
-void updateWonderBackdropDisplay(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x18F4) = (u32) osGetTime();
-    M2C_FIELD(arg0, s32 *, 0x18FC) = computeSaveRecordChecksum(arg0, 0x18FC);
-    writeEepromBlockSynchronously(arg0, 0x08000000, 0x1900);
-    writeEepromBlockSynchronously(arg0, 0x08001900, 0x1900);
-    writeEepromBlockSynchronously(arg0, 0x08003200, 0x1900);
+/**
+ * Updates the save record timestamp and checksum, then writes the three EEPROM blocks used by the
+ * Wonder backdrop save data.
+ */
+void updateWonderBackdropDisplay(void *saveData) {
+    M2C_FIELD(saveData, u32 *, 0x18F4) = (u32) osGetTime();
+    M2C_FIELD(saveData, s32 *, 0x18FC) = computeSaveRecordChecksum(saveData, 0x18FC);
+    writeEepromBlockSynchronously(saveData, 0x08000000, 0x1900);
+    writeEepromBlockSynchronously(saveData, 0x08001900, 0x1900);
+    writeEepromBlockSynchronously(saveData, 0x08003200, 0x1900);
 }

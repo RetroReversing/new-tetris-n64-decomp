@@ -4,7 +4,7 @@ void initializeScrollerDisplay();
 void advanceMenuFadeAmount();
 s32 isHallOfFameInitialsCharacter();
 s32 getHallOfFamePage();
-s32 func_80046388();
+s32 getRemainingWonderAssetBytes();
 void waitForAssetTransfers();
 void beginDisplayListBatch();
 void finishDisplayListBatch();
@@ -100,7 +100,7 @@ void func_80044748(void) {
         } while (*(s32 *)(M2C_FIELD(temp_s0, s32 *, 8) + (var_s1 * 4)) != 0);
     }
     sp57 = getHallOfFamePage(M2C_FIELD(temp_s0, s8 *, 1));
-    temp_v0 = func_80046388(sp57);
+    temp_v0 = getRemainingWonderAssetBytes(sp57);
     if (temp_v0 == 0) {
         sprintf(&sp58, D_800DB4A0);
         advanceMenuFadeAmount(temp_s4);

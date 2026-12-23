@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK readAssetData(s32, M2C_UNK *, s32);         /* extern */
+M2C_UNK readAssetDataSynchronously(s32, M2C_UNK *, s32);         /* extern */
 M2C_UNK osWritebackDCacheAll();                     /* extern */
 extern s32 wonderAssetLoadBusy;
 extern s32 D_8011FCA0;
@@ -41,11 +41,11 @@ void loadWonderAssetChunk(s32 assetBase, M2C_UNK *destination, s32 chunkIndex) {
     }
     wonderAssetLoadBusy = 1;
     osWritebackDCacheAll();
-    readAssetData(assetBase, assetHeader, 2);
-    readAssetData(assetBase + 2 + (chunkIndex * 4), chunkOffsets, 4);
-    readAssetData(assetBase + 2 + ((chunkIndex + 1) << 2), chunkOffsets + 8, 4);
+    readAssetDataSynchronously(assetBase, assetHeader, 2);
+    readAssetDataSynchronously(assetBase + 2 + (chunkIndex * 4), chunkOffsets, 4);
+    readAssetDataSynchronously(assetBase + 2 + ((chunkIndex + 1) << 2), chunkOffsets + 8, 4);
     chunkSize = M2C_FIELD(chunkOffsets, s32 *, 8) - M2C_FIELD(chunkOffsets, s32 *, 0);
-    readAssetData(M2C_FIELD(chunkOffsets, s32 *, 0) + assetBase, destination, chunkSize);
+    readAssetDataSynchronously(M2C_FIELD(chunkOffsets, s32 *, 0) + assetBase, destination, chunkSize);
     osWritebackDCacheAll();
     wonderAssetLoadBusy = 0;
 }

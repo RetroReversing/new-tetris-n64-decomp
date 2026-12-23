@@ -1,7 +1,7 @@
 typedef struct { u8 a, b, c, d; } Be32;
 typedef struct { u8 pad[0x18]; struct { s32 w[4]; } e[1]; } Bank;
 typedef struct { s16 a; s16 b; u8 c; } VCfg;
-void func_8008756C(u8 *);
+void resetWonderAudioBuffer(u8 *);
 void readAudioStreamHeader(u8 *, void *);
 void decodeAudioCommandParameters(u8 *, void *);
 void initializeAudioBank(s32, u8 *);
@@ -62,7 +62,7 @@ s32 loadAudioSequence(u8 *audioManager, u8 *sequenceData, s32 returnValue, u8 lo
         *(s8 *)audioBuffer++ = *(s8 *)streamData++;
     }
     initializeAudioBank(*(s32 *)(audioManager + 0x444), audioManager + 0x458);
-    func_8008756C(audioManager);
+    resetWonderAudioBuffer(audioManager);
     for (index = 0; index < audioManager[0x41D]; index++) {
         decodeAudioCommandParameters(sequenceData, &((Bank *)audioManager)->e[index]);
         sequenceData += 0x10;

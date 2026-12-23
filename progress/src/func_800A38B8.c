@@ -1,4 +1,4 @@
-extern u32 func_800A37F0(u8);
+extern u32 advanceRandomSeed(u8);
 extern f32 D_800E0914;
 extern f32 D_80129358[];
 extern u64 osGetTime(void);
@@ -25,7 +25,7 @@ typedef struct S95F8 {
 } S95F8;
 
 f32 func_800A38B8(u8 arg0) {
-    u32 h = func_800A37F0(arg0) % 100001U;
+    u32 h = advanceRandomSeed(arg0) % 100001U;
     f32 v = (f32)h;
     f32 r = v / D_800E0914;
     D_80129358[arg0] = r;

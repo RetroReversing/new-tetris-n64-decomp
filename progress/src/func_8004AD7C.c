@@ -3,7 +3,7 @@ typedef struct { u8 pad0[0x44]; s32 held; u8 pad48[0x70]; } PadState;
 void func_8003B5D0();
 u8 func_8003B654();
 s32 initializeAudioTask();
-s32 func_8003BA0C();
+s32 submitControllerPakCommand();
 s32 initializePlayerIoQueue();
 s32 sendControllerResetAndWait();
 s32 initializeControllerTask();
@@ -130,8 +130,8 @@ void func_8004AD7C(void) {
             loadWonderImageRowMap(&D_801106F8, 0xA);
             D_801109C0 = allocateScrollerAssetBuffer(getWonderImageLoadSize(gWonderImageAsset, 0x9C));
             loadWonderImage(gWonderImageAsset, D_801109C0, 0x9C);
-            D_80110580 = func_8003BA0C(&D_8010DE40, D_80110584) & 0xFF;
-            if (((func_8003BA0C(&D_8010DE40, D_80110584) & 0xFF) >= 0x10) || (initializeControllerTask(&D_8010DE40, 0, D_80110584) < 0x100)) {
+            D_80110580 = submitControllerPakCommand(&D_8010DE40, D_80110584) & 0xFF;
+            if (((submitControllerPakCommand(&D_8010DE40, D_80110584) & 0xFF) >= 0x10) || (initializeControllerTask(&D_8010DE40, 0, D_80110584) < 0x100)) {
                 if ((D_80110580 == 0x10) || (initializeControllerTask(&D_8010DE40, 0, D_80110584) < 0x100)) {
                     D_800CFEB0 = 1;
                     if (D_800CFE58 != 0) {
@@ -378,7 +378,7 @@ void func_8004AD7C(void) {
         }
         break;
     case 3:                                         /* switch 1 */
-        if (((func_8003BA0C(&D_8010DE40, D_80110584) & 0xFF) >= 0x10) || (initializeControllerTask(&D_8010DE40, 0, D_80110584) < 0x100)) {
+        if (((submitControllerPakCommand(&D_8010DE40, D_80110584) & 0xFF) >= 0x10) || (initializeControllerTask(&D_8010DE40, 0, D_80110584) < 0x100)) {
             D_800CFEB0 = 1;
             if (D_80110580 == 0x10) {
                 D_800CFEA8 = 0xC;

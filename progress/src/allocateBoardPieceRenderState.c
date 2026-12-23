@@ -1,4 +1,4 @@
-extern void *D_8011FBF0;
+extern void *gAiPieceList;
 /**
  * Finds the next board cell render-state slot, marks it allocated, and returns its address. It
  * advances the pool's allocation count for board piece initialization.
@@ -8,7 +8,7 @@ u8 *allocateBoardPieceRenderState(void)
     register u8 *poolState;
     register s32 slotIndex;
     register u8 *cellState;
-    poolState = (u8 *)D_8011FBF0;
+    poolState = (u8 *)gAiPieceList;
     cellState = *(u8 **)poolState;
     slotIndex = 0;
     if ((*cellState != 0) && (slotIndex < (s32)*(poolState + 4))) {

@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #endif
 
 s32 allocateScrollerAssetBuffer(s32, s32 *);                      /* extern */
-M2C_UNK readAssetData(s32, s32 *, M2C_UNK);         /* extern */
-extern s32 D_800D7B00;
+M2C_UNK readAssetDataSynchronously(s32, s32 *, M2C_UNK);         /* extern */
+extern s32 overlayResourceReferences;
 extern s32 pieceRecordTable;
 extern s32 D_80129604;
 extern s32 D_80129608;
@@ -37,16 +37,16 @@ int *__repair_home1 = &entryCountAddress;
 
     pieceRecordTable = assetId;
     D_80129604 = (*__repair_home1);
-    do { readAssetData(pieceRecordTable, &entryCount, 8); } while (0);
+    do { readAssetDataSynchronously(pieceRecordTable, &entryCount, 8); } while (0);
     D_80129608 = entryCount;
-    D_800D7B00 = allocateScrollerAssetBuffer(entryCount * 8, &D_80129608);
+    overlayResourceReferences = allocateScrollerAssetBuffer(entryCount * 8, &D_80129608);
     entryIndex = 0;
     if (D_80129608 > 0) {
         entryOffset = 0;
         do {
             entryIndex += 1;
-            *(s32 *)(D_800D7B00 + entryOffset) = 0;
-            M2C_FIELD((D_800D7B00 + entryOffset), s32 *, 4) = 0;
+            *(s32 *)(overlayResourceReferences + entryOffset) = 0;
+            M2C_FIELD((overlayResourceReferences + entryOffset), s32 *, 4) = 0;
             entryOffset += 8;
         } while (entryIndex < D_80129608);
     }

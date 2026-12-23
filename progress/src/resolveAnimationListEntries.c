@@ -2,7 +2,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 s32 func_800AA134(unsigned int);
-s16 func_800AA038(s32);
+s16 getPieceRecordValue(s32);
 
 /**
  * Resolves each animation-list entry to its runtime address using the entry type and animation
@@ -30,7 +30,7 @@ void resolveAnimationListEntries(void *model, void *animationList) {
                     entryType = M2C_FIELD(entry, s32 *, 0xC);
                     switch (entryType) {
                     case 0:
-                        animationType = func_800AA038((s32) M2C_FIELD(entry, u32 *, 0));
+                        animationType = getPieceRecordValue((s32) M2C_FIELD(entry, u32 *, 0));
                         switch (animationType) {
                         case 0: M2C_FIELD(entry, s32 *, 0x10) = (s32)(M2C_FIELD(entry, s32 *, 0x10) + resolvedAddress + 8); break;
                         case 1: M2C_FIELD(entry, s32 *, 0x10) = (s32)(M2C_FIELD(entry, s32 *, 0x10) + resolvedAddress + 8); break;

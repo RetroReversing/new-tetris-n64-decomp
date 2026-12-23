@@ -21,9 +21,9 @@ s32 allocateScrollerAssetBuffer(s32);                             /* extern */
 s32 releaseHeapBlock(s32);                         /* extern */
 extern s32 D_800CFD44;
 extern u16 gEndScrollerPlayerIndex;
-extern s32 D_800E20C8;
-extern s32 D_800E20D0;
-extern s32 D_800E20D4;
+extern s32 vertexListReservedEntries;
+extern s32 gVertexListHead;
+extern s32 vertexListEntryCount;
 
 /**
  * Waits for asset transfers, releases both existing display buffers, and allocates replacements sized
@@ -32,15 +32,15 @@ extern s32 D_800E20D4;
  */
 void resizeScrollerDisplayBuffers(s32 elementCount) {
     D_800CFD44 = 0;
-    do { D_800E20D4 = elementCount * 0x10; } while (0);
+    do { vertexListEntryCount = elementCount * 0x10; } while (0);
     waitForAssetTransfers();
-    releaseHeapBlock((*(s32 *)((s8 *)&D_800E20C8 + 0)));
-    releaseHeapBlock((*(s32 *)((s8 *)&D_800E20C8 + 4)));
-    if (D_800E20D4 != 0) {
+    releaseHeapBlock((*(s32 *)((s8 *)&vertexListReservedEntries + 0)));
+    releaseHeapBlock((*(s32 *)((s8 *)&vertexListReservedEntries + 4)));
+    if (vertexListEntryCount != 0) {
 do {
-        (*(s32 *)((s8 *)&D_800E20C8 + 0)) = allocateScrollerAssetBuffer(D_800E20D4);
-        (*(s32 *)((s8 *)&D_800E20C8 + 4)) = allocateScrollerAssetBuffer(D_800E20D4);
-        D_800E20D0 = *(&D_800E20C8 + gEndScrollerPlayerIndex);
+        (*(s32 *)((s8 *)&vertexListReservedEntries + 0)) = allocateScrollerAssetBuffer(vertexListEntryCount);
+        (*(s32 *)((s8 *)&vertexListReservedEntries + 4)) = allocateScrollerAssetBuffer(vertexListEntryCount);
+        gVertexListHead = *(&vertexListReservedEntries + gEndScrollerPlayerIndex);
 } while (0);
 }
 }

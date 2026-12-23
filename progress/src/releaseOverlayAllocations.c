@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK releaseHeapBlock(s32);                         /* extern */
-extern s32 D_800D7B00[];
+extern s32 overlayResourceReferences[];
 extern s32 D_80129608;
 
 /**
@@ -32,11 +32,11 @@ void releaseOverlayAllocations(void) {
     if (D_80129608 > 0) {
         
         do {
-            allocationRecord = D_800D7B00[0] + allocationIndex * 8;
+            allocationRecord = overlayResourceReferences[0] + allocationIndex * 8;
             if (M2C_FIELD(allocationRecord, s32 *, 0) != 0) {
                 releaseHeapBlock(M2C_FIELD(allocationRecord, s32 *, 4));
-                *(s32 *)(D_800D7B00[0] + allocationIndex * 8) = 0;
-                M2C_FIELD((D_800D7B00[0] + allocationIndex * 8), s32 *, 4) = 0;
+                *(s32 *)(overlayResourceReferences[0] + allocationIndex * 8) = 0;
+                M2C_FIELD((overlayResourceReferences[0] + allocationIndex * 8), s32 *, 4) = 0;
             }
             allocationIndex += 1;
             

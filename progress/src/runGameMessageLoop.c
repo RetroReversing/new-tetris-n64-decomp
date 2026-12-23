@@ -25,7 +25,7 @@ void clearWonderImageBuffers(s32 arg0, s32 arg1);
 void initializeControllerInputThread(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
 void initializeSecretCheatThread(s32 arg0, void *arg1, s32 arg2, s32 arg3);
 
-extern s8 D_800CFE34;
+extern s8 gVideoInitComplete;
 extern u8 D_80110558[];
 extern u8 D_80110458[];
 extern u8 D_80103370[];
@@ -38,15 +38,15 @@ void osCreateMesgQueue(void *queue, void *buf, s32 count);
 void osSetEventMesg(s32 event, void *queue, s32 msg);
 void initializeGameThreads(void *arg0);
 
-void func_80049C70(void *arg0) {
+void initializeVideoModeAndHalt(void *arg0) {
     s32 sp1C;
     s32 sp18;
 
     sp1C = 0;
-    D_800CFE34 = 0;
+    gVideoInitComplete = 0;
     osRecvMesg(D_80110558, &sp1C, 1);
     sp18 = func_800B6A90(0x80401);
-    D_800CFE34 = 1;
+    gVideoInitComplete = 1;
     initializeVideoModeTables();
     func_800B6A90(sp18);
     while (1) {
@@ -63,7 +63,7 @@ void main(void *arg0) {
 }
 
 void initializeGameThreads(void *arg0) {
-    osCreateThread(D_80103520, 0x32, func_80049C70, 0, &D_801096D0 + 1, 0x7F);
+    osCreateThread(D_80103520, 0x32, initializeVideoModeAndHalt, 0, &D_801096D0 + 1, 0x7F);
     osStartThread(D_80103520);
     osCreatePiManager(0x96, D_8010BAD0, D_8010B6D0, 0x100);
     cacheSelectedVideoMode();

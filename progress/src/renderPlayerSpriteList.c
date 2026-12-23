@@ -5,7 +5,7 @@ void func_80070D30(u8);
 s32 loadSpriteTextureTile(s32);
 void func_80070F70(s32);
 void func_8007116C(u8);
-extern void *D_8011FBF0;
+extern void *gAiPieceList;
 /**
  * Sets up the player's sprite rendering state, then updates and emits each active sprite in the list.
  * The list ends when the configured number of active sprites has been processed.
@@ -16,7 +16,7 @@ void renderPlayerSpriteList(void)
     register u8 *sprite;
     register s32 spritesRemaining;
 
-    playerState = D_8011FBF0;
+    playerState = gAiPieceList;
     func_80070D00(0x100);
     func_80070D30(*(u8 *)((char *)playerState + 6));
     loadSpriteTextureTile(*(s32 *)((char *)playerState + 8));

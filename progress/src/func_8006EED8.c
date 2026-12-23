@@ -1,11 +1,11 @@
 s32 releaseHeapBlock(s32);
-extern void *D_8011FBF0;
+extern void *gAiPieceList;
 void func_8006EED8(void)
 {
   register void *temp_s0;
   register s32 var_s1;
   register s32 var_s2;
-  temp_s0 = D_8011FBF0;
+  temp_s0 = gAiPieceList;
   var_s1 = *(u8 *)((s8 *)temp_s0 + 4);
   var_s2 = *(s32 *)((s8 *)temp_s0 + 0);
   if (var_s1 > 0) {

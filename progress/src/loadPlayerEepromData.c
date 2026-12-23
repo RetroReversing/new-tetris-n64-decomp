@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK updateEepromBuffer(void *, s32);                 /* extern */
-M2C_UNK func_8003B22C(void *, s32);                 /* extern */
+M2C_UNK queuePlayerEepromLoad(void *, s32);                 /* extern */
 M2C_UNK initializeEepromData(s32, void *);                 /* extern */
 extern s32 eepromSize;
 
@@ -26,7 +26,7 @@ extern s32 eepromSize;
  * waits for writes to finish.
  */
 void loadPlayerEepromData(s32 playerIndex, void *eepromState) {
-    func_8003B22C(eepromState, playerIndex);
+    queuePlayerEepromLoad(eepromState, playerIndex);
     if (M2C_FIELD(eepromState, u8 *, 0x25B8) != 0) {
         do {
 

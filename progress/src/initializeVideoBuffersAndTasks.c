@@ -10,9 +10,9 @@ extern s32 D_800CFD54;
 extern s32 D_800E1830;
 extern s32 D_800E1FA0;
 extern s32 D_800E2070;
-extern s32 D_800E20B8;
-extern s32 D_800E20C4;
-extern s32 D_800E20D4;
+extern s32 displayListReservedEntries;
+extern s32 displayListEntryCount;
+extern s32 vertexListEntryCount;
 extern s32 D_800E21C0;
 extern s32 D_800E25C0;
 extern s32 D_800E31C0;
@@ -27,12 +27,12 @@ void initializeVideoBuffersAndTasks(void)
 {
   s32 pixelCount;
   s16 *framebuffer;
-  *((s32 *) (((char *) (&D_800E20B8)) + 0)) = allocateScrollerAssetBuffer(0x20000);
-  *((s32 *) (((char *) (&D_800E20B8)) + 4)) = allocateScrollerAssetBuffer(0x20000);
+  *((s32 *) (((char *) (&displayListReservedEntries)) + 0)) = allocateScrollerAssetBuffer(0x20000);
+  *((s32 *) (((char *) (&displayListReservedEntries)) + 4)) = allocateScrollerAssetBuffer(0x20000);
   D_800CFD40 = 0;
-  D_800E20C4 = 0x20000;
+  displayListEntryCount = 0x20000;
   D_800CFD44 = 0;
-  D_800E20D4 = 0;
+  vertexListEntryCount = 0;
   framebuffer = &D_8038AD00;
   pixelCount = D_800CFD54 * D_800CFD50;
   for (; pixelCount != 0; pixelCount--)
@@ -67,7 +67,7 @@ void initializeVideoBuffersAndTasks(void)
   *((s32 **) (((char *) (&D_800E1FA0)) + 0x3C)) = (void *) (((s8 *) (&D_800E31C0)) + 0x20000);
   *((s32 **) (((char *) (&D_800E1FA0)) + 0x48)) = &D_800E25C0;
   *((s32 *) (((char *) (&D_800E1FA0)) + 0x4C)) = 0xC00;
-  *((s32 *) (((char *) (&D_800E1FA0)) + 0x40)) = (s32) (*((s32 *) (((char *) (&D_800E20B8)) + 0)));
+  *((s32 *) (((char *) (&D_800E1FA0)) + 0x40)) = (s32) (*((s32 *) (((char *) (&displayListReservedEntries)) + 0)));
   *((s32 *) (((char *) (&D_800E1FA0)) + 0x44)) = 0;
   *((s32 *) (((char *) (&D_800E1FA0)) + 0x68)) = 0;
   *((s32 *) (((char *) (&D_800E1FA0)) + 0x6C)) = 0;
@@ -89,7 +89,7 @@ void initializeVideoBuffersAndTasks(void)
   *((s32 **) (((char *) (&D_800E1FA0)) + 0xA4)) = (void *) (((s8 *) (&D_800E31C0)) + 0x20000);
   *((s32 **) (((char *) (&D_800E1FA0)) + 0xB0)) = &D_800E25C0;
   *((s32 *) (((char *) (&D_800E1FA0)) + 0xB4)) = 0xC00;
-  *((s32 *) (((char *) (&D_800E1FA0)) + 0xA8)) = (s32) (*((s32 *) (((char *) (&D_800E20B8)) + 4)));
+  *((s32 *) (((char *) (&D_800E1FA0)) + 0xA8)) = (s32) (*((s32 *) (((char *) (&displayListReservedEntries)) + 4)));
   *((s32 *) (((char *) (&D_800E1FA0)) + 0xAC)) = 0;
   func_80076EA0(0);
 }

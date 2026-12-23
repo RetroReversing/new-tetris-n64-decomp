@@ -3,7 +3,7 @@ typedef struct { u8 pad[0x74]; u16 width; u8 pad76[2]; } Font;
 typedef struct { u8 type; u8 unk1; u8 buttons; s8 row; u8 pad4[8]; Sprite icon[2]; Sprite count[8]; Sprite back; Font font[2]; } Panel;
 extern s32 getHallOfFamePage();
 extern s32 func_8004624C();
-extern s32 func_80046388();
+extern s32 getRemainingWonderAssetBytes();
 extern s32 drawImageWithTint();
 extern s32 func_80057460();
 extern s32 beginDisplayListBatch();
@@ -47,7 +47,7 @@ void drawLevelSelectPanel(void) {
         }
         if ((D_800CF830 != 0x30) && (level < 0x31)) {
             row = getHallOfFamePage(level);
-            count = func_80046388(row);
+            count = getRemainingWonderAssetBytes(row);
             if (D_800CF830 >= level) {
                 index = level - getHallOfFamePage(level) * 7 + 1;
             } else {

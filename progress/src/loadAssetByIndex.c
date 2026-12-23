@@ -2,7 +2,7 @@ typedef struct { s16 type; s16 comp; s32 unk4; s32 size; s32 offset; } AssetInfo
 typedef struct { s32 count; void *data; } AssetSlot;
 typedef struct { s32 count; s32 unk4; } AssetHead;
 typedef void (*AssetFn)(void *);
-extern AssetSlot *D_800D7B00;
+extern AssetSlot *overlayResourceReferences;
 extern s32 D_800D7B04;
 extern AssetFn D_800D7B08[];
 extern AssetFn D_800D7B3C[];
@@ -12,7 +12,7 @@ extern s32 D_80129604;
 extern s32 D_80129608;
 void *allocateScrollerAssetBuffer(s32);
 s32 readOrDecompressAsset(s32, s32, s32, s32, s32);
-void readAssetData(s32, s32, s32);
+void readAssetDataSynchronously(s32, s32, s32);
 
 /**
  * Loads an asset by index, decompresses it, runs its registered setup callbacks, and returns its data.
@@ -28,7 +28,7 @@ void *loadAssetByIndex(s32 assetIndex) {
     if ((assetIndex < 0) || (assetIndex >= D_80129608)) {
         return NULL;
     }
-    readAssetData(pieceRecordTable + assetIndex * 16 + 8, (s32) &assetInfo, 0x10);
+    readAssetDataSynchronously(pieceRecordTable + assetIndex * 16 + 8, (s32) &assetInfo, 0x10);
     if (D_800D7B04 != 0) {
         assetData = allocateScrollerAssetBuffer(D_800D7B70[assetInfo.type] + assetInfo.size);
         compressedDataAddress = D_80129604 + assetInfo.offset;
@@ -41,15 +41,15 @@ void *loadAssetByIndex(s32 assetIndex) {
         }
         ((AssetHead *) assetData)->count = -1;
         ((AssetHead *) assetData)->unk4 = 0;
-        D_800D7B00[assetIndex].data = assetData;
+        overlayResourceReferences[assetIndex].data = assetData;
         return assetData;
     }
-    if (D_800D7B00[assetIndex].count != 0) {
-        D_800D7B00[assetIndex].count++;
+    if (overlayResourceReferences[assetIndex].count != 0) {
+        overlayResourceReferences[assetIndex].count++;
         if (D_800D7B3C[assetInfo.type] != NULL) {
             D_800D7B3C[assetInfo.type](assetData);
         }
-        return D_800D7B00[assetIndex].data;
+        return overlayResourceReferences[assetIndex].data;
     }
     assetData = allocateScrollerAssetBuffer(D_800D7B70[assetInfo.type] + assetInfo.size);
     compressedDataAddress = D_80129604 + assetInfo.offset;
@@ -62,7 +62,7 @@ void *loadAssetByIndex(s32 assetIndex) {
     }
     ((AssetHead *) assetData)->count = assetIndex;
     ((AssetHead *) assetData)->unk4 = 0;
-    D_800D7B00[assetIndex].count = 1;
-    D_800D7B00[assetIndex].data = assetData;
+    overlayResourceReferences[assetIndex].count = 1;
+    overlayResourceReferences[assetIndex].data = assetData;
     return assetData;
 }

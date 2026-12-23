@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 M2C_UNK updatePieceSwapAnimation(void *, void *);
 M2C_UNK func_800676AC(void *);
-M2C_UNK func_80072508(u8);
+M2C_UNK refreshNewestLandfillPiece(u8);
 M2C_UNK advanceLandfillRow(u8);
 M2C_UNK playPieceMoveSound(M2C_UNK *, M2C_UNK *, M2C_UNK);
 extern M2C_UNK pieceMoveAudioParameters;
@@ -86,7 +86,7 @@ void updateGameplayPlayerInput(void) {
     }
     if (((s32) numberOfActivePlayers >= 3) && (M2C_FIELD(playerLandfillRenderStates, u8 *, 5) == 2)) {
         if (M2C_FIELD(controllerInput, s32 *, 0x8C) & 2) {
-            func_80072508(playerIndex);
+            refreshNewestLandfillPiece(playerIndex);
         }
         if (M2C_FIELD(controllerInput, s32 *, 0x8C) & 1) {
             advanceLandfillRow(playerIndex);

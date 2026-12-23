@@ -1,6 +1,6 @@
 s32 updateLandfillPieceRenderState(u8, s32);
-s32 func_80072494(u8);
-s32 func_800724C0(u8, s32);
+s32 getLandfillPieceCount(u8);
+s32 updateLandfillPieceVisibility(u8, s32);
 extern void *playerLandfillRenderStates;
 
 /**
@@ -13,12 +13,12 @@ void advanceLandfillRow(u8 playerIndex) {
     register s32 candidateRow;
 
     lastRow = *(u8 *)((u8 *)playerLandfillRenderStates + 4) - 1;
-    currentRow = func_80072494(playerIndex);
+    currentRow = getLandfillPieceCount(playerIndex);
     if (currentRow < lastRow) {
         candidateRow = currentRow;
         while (1) {
             candidateRow++;
-            if (func_800724C0(playerIndex, candidateRow) != 0)
+            if (updateLandfillPieceVisibility(playerIndex, candidateRow) != 0)
                 break;
             if (lastRow < candidateRow)
                 break;

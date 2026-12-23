@@ -1,4 +1,4 @@
-extern u32 func_800A37F0(u8);
+extern u32 advanceRandomSeed(u8);
 extern f32 D_800E0914;
 extern f32 D_80129358[];
 extern u64 osGetTime(void);

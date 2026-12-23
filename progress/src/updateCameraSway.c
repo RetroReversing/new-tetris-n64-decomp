@@ -3,10 +3,10 @@ s16 coss(s32);                                      /* extern */
 s32 getGameUpdateDelta();                                /* extern */
 s16 sins(s32);                                      /* extern */
 extern s32 D_800CFED8;
-extern s16 D_800D0498;
-extern s16 D_800D049C;
-extern s16 D_800D04A0;
-extern s16 D_800D04A4;
+extern s16 screenBoundsTopLeft;
+extern s16 screenBoundsTopRight;
+extern s16 screenBoundsBottomLeft;
+extern s16 screenBoundsBottomRight;
 extern s16 D_8011FB60;
 extern s16 D_8011FB64;
 
@@ -22,42 +22,42 @@ void updateCameraSway(void) {
     timerIndex = 0;
     if (timerIndex < getGameUpdateDelta()) {
         do {
-            if (*(s16 *)&D_800D04A0 != 0) {
-                *(s16 *)&D_800D04A0 -= 1;
+            if (*(s16 *)&screenBoundsBottomLeft != 0) {
+                *(s16 *)&screenBoundsBottomLeft -= 1;
             }
-            if (*(s16 *)&D_800D04A4 != 0) {
-                *(s16 *)&D_800D04A4 -= 1;
+            if (*(s16 *)&screenBoundsBottomRight != 0) {
+                *(s16 *)&screenBoundsBottomRight -= 1;
             }
             timerIndex += 1;
         } while (timerIndex < getGameUpdateDelta());
     }
-    trigValue = sins(D_800CFED8 << 0xB); *(s16 *)&D_8011FB60 = ((s32)(*(s16 *)&D_800D04A0 * trigValue) >> 0xD) + 0x400;
-    trigValue = coss(D_800CFED8 << 0xB); *(s16 *)&D_8011FB64 = ((s32)(*(s16 *)&D_800D04A4 * trigValue) >> 0xD) + 0x400;
+    trigValue = sins(D_800CFED8 << 0xB); *(s16 *)&D_8011FB60 = ((s32)(*(s16 *)&screenBoundsBottomLeft * trigValue) >> 0xD) + 0x400;
+    trigValue = coss(D_800CFED8 << 0xB); *(s16 *)&D_8011FB64 = ((s32)(*(s16 *)&screenBoundsBottomRight * trigValue) >> 0xD) + 0x400;
     approachStep = 0;
     if (approachStep < getGameUpdateDelta()) {
         do {
-            if (*(s16 *)&D_800D0498 > *(s16 *)&D_8011FB60) {
-                *(s16 *)&D_800D0498 -= 0x40;
-                if (*(s16 *)&D_800D0498 < *(s16 *)&D_8011FB60) {
-                    *(s16 *)&D_800D0498 = *(s16 *)&D_8011FB60;
+            if (*(s16 *)&screenBoundsTopLeft > *(s16 *)&D_8011FB60) {
+                *(s16 *)&screenBoundsTopLeft -= 0x40;
+                if (*(s16 *)&screenBoundsTopLeft < *(s16 *)&D_8011FB60) {
+                    *(s16 *)&screenBoundsTopLeft = *(s16 *)&D_8011FB60;
                 }
             }
-            if (*(s16 *)&D_800D0498 < *(s16 *)&D_8011FB60) {
-                *(s16 *)&D_800D0498 += 0x40;
-                if (*(s16 *)&D_800D0498 > *(s16 *)&D_8011FB60) {
-                    *(s16 *)&D_800D0498 = *(s16 *)&D_8011FB60;
+            if (*(s16 *)&screenBoundsTopLeft < *(s16 *)&D_8011FB60) {
+                *(s16 *)&screenBoundsTopLeft += 0x40;
+                if (*(s16 *)&screenBoundsTopLeft > *(s16 *)&D_8011FB60) {
+                    *(s16 *)&screenBoundsTopLeft = *(s16 *)&D_8011FB60;
                 }
             }
-            if (*(s16 *)&D_800D049C > *(s16 *)&D_8011FB64) {
-                *(s16 *)&D_800D049C -= 0x40;
-                if (*(s16 *)&D_800D049C < *(s16 *)&D_8011FB64) {
-                    *(s16 *)&D_800D049C = *(s16 *)&D_8011FB64;
+            if (*(s16 *)&screenBoundsTopRight > *(s16 *)&D_8011FB64) {
+                *(s16 *)&screenBoundsTopRight -= 0x40;
+                if (*(s16 *)&screenBoundsTopRight < *(s16 *)&D_8011FB64) {
+                    *(s16 *)&screenBoundsTopRight = *(s16 *)&D_8011FB64;
                 }
             }
-            if (*(s16 *)&D_800D049C < *(s16 *)&D_8011FB64) {
-                *(s16 *)&D_800D049C += 0x40;
-                if (*(s16 *)&D_800D049C > *(s16 *)&D_8011FB64) {
-                    *(s16 *)&D_800D049C = *(s16 *)&D_8011FB64;
+            if (*(s16 *)&screenBoundsTopRight < *(s16 *)&D_8011FB64) {
+                *(s16 *)&screenBoundsTopRight += 0x40;
+                if (*(s16 *)&screenBoundsTopRight > *(s16 *)&D_8011FB64) {
+                    *(s16 *)&screenBoundsTopRight = *(s16 *)&D_8011FB64;
                 }
             }
             approachStep += 1;

@@ -7,7 +7,7 @@ extern s32 func_8004A5A0(char *, char *, s32);
 extern void updateGameFinishMotion(void *, u32);
 extern void func_80052DA0(u8 *, u32);
 extern void advanceGameFinishEffectTimer(u8 *, u32);
-extern void func_80052FC8(u8 *, u32);
+extern void updateFinishTimer(u8 *, u32);
 extern void advanceClampedValue(void *, f32);
 extern void setVisualStateForActivePlayers(void *, s32);
 
@@ -41,7 +41,7 @@ u8 updateGameFinishState(u8 *finishState, u32 frameCount) {
             advanceGameFinishEffectTimer(finishState, frameCount);
             break;
         case 3:
-            func_80052FC8(finishState, frameCount);
+            updateFinishTimer(finishState, frameCount);
             break;
         case 4:
             finishState[1] = 1;

@@ -5,14 +5,14 @@ typedef struct
 extern u32 func_8004A5A0(s32 *, s32 *, s32);
 extern void *func_80052A28(void *);
 extern void *func_80053670(s32);
-extern void *func_80053DF8(void *, void *, void *, void *);
+extern void *initializeGameSessionSettings(void *, void *, void *, void *);
 extern void *applyGarbageInsertMode(void *, void *);
 extern void *func_8005FE68(void *, void *);
 extern void *initializePlayfieldGraphics(u8);
 extern void *initializeGamePiecePair(void *, s32 *, s32, s32, s32);
 extern void *func_80069F68(void);
 extern void *func_8006ADA4(void);
-extern void *func_8006D200(void *, void *, void *);
+extern void *initializeGameSessionScroller(void *, void *, void *);
 extern void func_8006D2C0(u8 *, U4, s16);
 extern void *initializeTrailSystem(void *, s32);
 extern void *synchronizeLinkCableInputQueue(void *, s32 *);
@@ -44,7 +44,7 @@ void setupGameSession(u8 *gameSession, void *gameSettings)
   synchronizeLinkCableInputQueue(gameSession + 0x6690, &randomSeed);
   initializeTrailSystem(gameSession + 0x7D0, *((s32 *) (((s8 *) gameSettings) + 4)));
   initializePlayfieldGraphics(*((u8 *) (((s8 *) gameSettings) + 8)));
-  func_8006D200(gameSession + 0x830, gameSession + 0x6690, gameSession + 0x7D0);
+  initializeGameSessionScroller(gameSession + 0x830, gameSession + 0x6690, gameSession + 0x7D0);
   initializeGamePiecePair(gameSession + 0x51F0, &randomSeed, 0xA, 0x14, *((u8 *) (((s8 *) gameSettings) + 8)));
   func_8006ADA4();
   func_80069F68();
@@ -52,7 +52,7 @@ void setupGameSession(u8 *gameSession, void *gameSettings)
   func_80052A28(gameSession + 0x6808);
   func_8005FE68(&tileSize, gameSession + 0x6750);
   func_8006D2C0(gameSession + 0x6838, tileSize, ((s32) (*((u16 *) (((s8 *) gTrailGeometry) + 2)))) >> 8);
-  func_80053DF8(gameSession + 8, gameSession + 0x51F0, gameSession + 0x6840, gameSession + 0x6838);
+  initializeGameSessionSettings(gameSession + 8, gameSession + 0x51F0, gameSession + 0x6840, gameSession + 0x6838);
   *((s32 *) (((s8 *) gameSession) + 0x674C)) = func_8007283C();
   D_8011FC80 = *((s32 *) (((s8 *) gameSession) + 0x674C));
   initializePlayerPieceState(*((s32 *) (((s8 *) gameSession) + 0x674C)), &randomSeed);

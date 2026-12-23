@@ -5,7 +5,7 @@ u8 exchangeControllerMessage(u8 *, s32);
 void func_8003B5D0(u8 *);
 u8 func_8003B654(s32, u8);
 s32 func_8003B684(u8 *, s32);
-s32 func_8003BC3C(u8 *, s32);
+s32 sendControllerRequestAndWait(u8 *, s32);
 
 /**
  * Polls controller status and updates Wonder scene input flags and related menu state.
@@ -21,7 +21,7 @@ void updateWonderControllerStatus(void *wonderState) {
             controllerStatus = exchangeControllerMessage(D_8010DE40, 0);
             if (controllerStatus == 0) {
                 *(u8 *)((char *)wonderState + 0x5D) = 0xF0;
-            } else if (func_8003BC3C(D_8010DE40, 0) == 0) {
+            } else if (sendControllerRequestAndWait(D_8010DE40, 0) == 0) {
                 *(u8 *)((char *)wonderState + 0x5D) = 0xF0;
             } else {
                 *(u8 *)((char *)wonderState + 0x5D) = 0xED;

@@ -2,9 +2,9 @@ typedef struct { s16 m0; } Rec_D_8011F210;
 s32 func_8003B5D0(s32 *);
 s32 func_8003B654(s32 *, s32);
 u8 func_8003B684(s32 *, s32);
-s32 func_8003BA0C(s32 *, s32);
+s32 submitControllerPakCommand(s32 *, s32);
 s32 initializeControllerTask(s32 *, s32, s32);
-s32 func_8003BC3C(s32 *, s32);
+s32 sendControllerRequestAndWait(s32 *, s32);
 s32 setWonderVideoBuffer(s32);
 s32 func_80061124();
 s32 clearWonderImageBuffers(s32, s32);
@@ -88,7 +88,7 @@ void updateControllerInputState(void)
               D_800CFE50 = 0;
               goto block_30;
             }
-            sp1C = func_8003BC3C(&D_8010DE40, D_80110584);
+            sp1C = sendControllerRequestAndWait(&D_8010DE40, D_80110584);
             if (sp1C == 0)
             {
               D_800CFE50 = 0;
@@ -100,7 +100,7 @@ void updateControllerInputState(void)
             D_800CFED4 = 4;
             return;
           }
-          if (((func_8003BA0C(&D_8010DE40, D_80110584) & 0xFF) >= 0x10) || (initializeControllerTask(&D_8010DE40, 0, D_80110584) < 0x100))
+          if (((submitControllerPakCommand(&D_8010DE40, D_80110584) & 0xFF) >= 0x10) || (initializeControllerTask(&D_8010DE40, 0, D_80110584) < 0x100))
           {
             if ((*((s32 *) (((s8 *) (&D_8011EF54)) + (D_80110584 * 0xB8)))) & 0x1000)
             {
@@ -135,7 +135,7 @@ void updateControllerInputState(void)
             D_80110588 = func_8003B684(&D_8010DE40, D_80110584) >> 4;
             if (D_80110588 & 0xF)
             {
-              if (func_8003BC3C(&D_8010DE40, D_80110584) == 0)
+              if (sendControllerRequestAndWait(&D_8010DE40, D_80110584) == 0)
               {
                 D_800CFE54 -= 1;
                 return;

@@ -14,7 +14,7 @@ typedef struct {
 s32 hasPlayerPlacementOpening ( Game * ) ;
 void beginDisplayListBatch ( Packet * * ) ;
 void finishDisplayListBatch ( Packet * * ) ;
-void func_80074EC4 ( u8 * ) ;
+void updateEndScrollerParticles ( u8 * ) ;
 void func_80075180 ( void ) ;
 void func_800751C0 ( void ) ;
 void func_80075218 ( void * , s32 , s32 ) ;
@@ -161,7 +161,7 @@ func_800767C0 ( & D_800D133C ) ;
 func_800767C0 ( & D_800D13D8 ) ;
 func_800767C0 ( & D_800D1474 ) ;
 finishDisplayListBatch ( & gDisplayListHead ) ;
-func_80074EC4 ( & D_8011FB40 ) ;
+updateEndScrollerParticles ( & D_8011FB40 ) ;
 func_80075180 ( ) ;
 func_80075218 ( & D_8011FB40 , 0x4A , 0xD0 ) ;
 drawSprite ( & D_8011FB40 ) ;
