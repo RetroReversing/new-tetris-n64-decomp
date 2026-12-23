@@ -1,14 +1,17 @@
 void func_80073178(void *, u8, u8);
 
-void initializeIndicatorRow(u8 *arg0, u8 arg1) {
-    register s32 var_s0;
+/**
+ * Writes the supplied value into each of four row entries and stores it at the start of the row.
+ */
+void initializeIndicatorRow(u8 *row, u8 value) {
+    register s32 column;
 
-    var_s0 = 0;
+    column = 0;
     if (0 < 4) {
-        while (var_s0 < 4) {
-            func_80073178(arg0, var_s0, arg1);
-            var_s0 += 1;
+        while (column < 4) {
+            func_80073178(row, column, value);
+            column += 1;
         }
     }
-    *arg0 = arg1;
+    *row = value;
 }

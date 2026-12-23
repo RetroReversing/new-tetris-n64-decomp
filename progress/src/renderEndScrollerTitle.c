@@ -1,6 +1,6 @@
 s32 coss(u16);
 s32 sins(u16);
-void func_80075700(void *, s32, s32, s32);
+void initializeTextureScaleParameters(void *, s32, s32, s32);
 void func_80057460(void **, s32, s32, s32, s32, s32, s32, s32, s32);
 void beginDisplayListBatch(void **);
 void finishDisplayListBatch(void **);
@@ -45,7 +45,7 @@ void renderEndScrollerTitle(u8 *scroller) {
     *(s32 *)((s8 *)titlePanel + 0x3C) = (leftX + depthOffset) >> 1;
     *(s32 *)((s8 *)titlePanel + 0x40) = (depthOffset / 2) + topY;
 
-    func_80075700(titlePanel, 0xC8, 0x96, 2);
+    initializeTextureScaleParameters(titlePanel, 0xC8, 0x96, 2);
     *(s32 *)((s8 *)titlePanel + 8) = *(s32 *)(scroller + 0);
     *(s32 *)titlePanel = *(s32 *)(scroller + 8);
     ((void (*)(u8 *))(*(u32 *)(scroller + 0x74)))(scroller + 0x1C);

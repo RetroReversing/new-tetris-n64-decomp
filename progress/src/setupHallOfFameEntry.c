@@ -3,7 +3,7 @@ typedef s32 M2C_UNK;
 extern s8 D_800CF830;
 extern s8 gWonderViewerAssets;
 extern M2C_UNK D_800CFB30[];
-void func_80076EC0(s32 **arg0, u8 arg1);
+void initializeOptionalDisplayTransforms(s32 **arg0, u8 arg1);
 void func_800A4654(s32 *arg0);
 void startHallOfFameTransition(void *arg0);
 
@@ -21,7 +21,7 @@ void setupHallOfFameEntry(void *arg0) {
     } else {
         M2C_FIELD(arg0, s32 **, 8) = (s32 **) M2C_FIELD(&D_800CFB30, s32 *, 0x20);
     }
-    func_80076EC0(M2C_FIELD(arg0, s32 **, 8), 1);
+    initializeOptionalDisplayTransforms(M2C_FIELD(arg0, s32 **, 8), 1);
     func_800A4654(*M2C_FIELD(arg0, s32 **, 8));
     M2C_FIELD(M2C_FIELD(*M2C_FIELD(arg0, s32 **, 8), s32 **, 8), s32 *, 0x30) = 0;
     startHallOfFameTransition((void *) M2C_FIELD(arg0, s32 **, 8));

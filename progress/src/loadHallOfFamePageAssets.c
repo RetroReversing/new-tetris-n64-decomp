@@ -21,7 +21,7 @@ extern void *D_800CF7EC[];
 extern void *D_800E1F68;
 
 s32 getHallOfFamePage(s8);
-void func_80076EC0(void *, s32);
+void initializeOptionalDisplayTransforms(void *, s32);
 void func_800A4654(s32);
 void func_800A678C(void *, void *);
 void *func_800A6A74(s32);
@@ -38,7 +38,7 @@ void loadHallOfFamePageAssets(S_func_80043ED8_arg0 *pageState) {
     pageState->pageAssetTable = D_800CF7EC[page];
     assetIndex = 0;
     while (pageState->pageObjects[assetIndex] != 0) {
-        func_80076EC0(pageState->pageObjects[assetIndex], 1);
+        initializeOptionalDisplayTransforms(pageState->pageObjects[assetIndex], 1);
         func_800A4654(*(s32 *)pageState->pageObjects[assetIndex]);
         if (page == 0) {
             ((S_func_80043ED8_obj *)*(void **)pageState->pageObjects[assetIndex])->unk_1D0->unk_18 = 1.0f;

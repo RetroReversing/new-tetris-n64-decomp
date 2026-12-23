@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 getHallOfFamePage(s8);
-void func_80076EC0(s32 **, u8);
+void initializeOptionalDisplayTransforms(s32 **, u8);
 void clearHallOfFameTransition(void *);
 s32 chooseRandomPieceVariant(s32, s32);
 void func_800A4620(s32 *);
@@ -39,7 +39,7 @@ void initializeHallOfFameEntries(void *menuState) {
     D_800E1F70 = 0;
     if (*M2C_FIELD(menuState, s32 **, 8) != 0) {
         do {
-            func_80076EC0(M2C_FIELD(menuState, s32 **, 8)[D_800E1F70], 1);
+            initializeOptionalDisplayTransforms(M2C_FIELD(menuState, s32 **, 8)[D_800E1F70], 1);
             if (getHallOfFamePage(M2C_FIELD(menuState, s8 *, 1)) >= 3) {
                 if (D_800E1F70 != 1) {
                     func_800A4620(*(s32 *) M2C_FIELD(menuState, s32 **, 8)[D_800E1F70]);
