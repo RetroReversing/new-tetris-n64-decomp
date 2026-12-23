@@ -1,5 +1,5 @@
 void *allocateScrollerAssetBuffer(s32);
-extern u8 *gAiPieceList;
+extern u8 *gAiPieceAnimationState;
 
 /**
  * Allocates storage for the requested scroller assets and clears each 0x160-byte record. It also
@@ -10,7 +10,7 @@ void initializeScrollerAssets(s32 assetCount, s32 initialState) {
     register s32 remainingAssets;
     register u8 *assetData;
 
-    scroller = gAiPieceList;
+    scroller = gAiPieceAnimationState;
     *((s32 *)(scroller + 8)) = initialState;
     scroller[6] = 0xFF;
     scroller[5] = 0;

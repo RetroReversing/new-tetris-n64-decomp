@@ -19,6 +19,10 @@ extern f32 m2c_fbits;
 M2C_UNK releaseHallOfFamePageAssets(M2C_UNK *);                   /* extern */
 extern M2C_UNK wonderHallDisplayTransforms;
 
-void func_8008313C(void) {
+/**
+ * Releases the display transform assets used by the Wonder Hall of Fame screen. This wrapper passes
+ * the shared transform state to the page asset cleanup routine.
+ */
+void releaseWonderHallDisplayAssets(void) {
     releaseHallOfFamePageAssets(&wonderHallDisplayTransforms);
 }

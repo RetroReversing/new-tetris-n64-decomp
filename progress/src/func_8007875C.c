@@ -31,7 +31,7 @@ typedef struct {
 } Result;
 
 u8 getWonderRankFromRate(Player *arg0);
-void func_800798F0(Player *arg0, Board *arg1, u32 arg2);
+void loadWonderViewerAssets(Player *arg0, Board *arg1, u32 arg2);
 void updateWonderBackdropDisplay(Board *arg0);
 extern u8 D_8011EEEC;
 extern Board *wonderBackdropState;
@@ -210,7 +210,7 @@ void func_8007875C(Player *arg0, Result *arg1, u8 arg2) {
     if (arg1->done[arg2] == 1) {
         switch (arg0->state & 0xF) {
         case 0xD:
-            func_800798F0(arg0, wonderBackdropState, arg1->add);
+            loadWonderViewerAssets(arg0, wonderBackdropState, arg1->add);
             updateWonderBackdropDisplay(wonderBackdropState);
             break;
         case 0xC:

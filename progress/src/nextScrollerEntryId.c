@@ -18,7 +18,7 @@ s32 nextScrollerEntryId(void) {
     return entryId;
 }
 
-extern u8 *gAiPieceList;
+extern u8 *gAiPieceAnimationState;
 
 void clearPiecePreviewCellAndTick(s8 *arg0) ;
                                 

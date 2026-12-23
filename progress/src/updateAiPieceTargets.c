@@ -1,4 +1,4 @@
-extern u8 *gAiPieceList;
+extern u8 *gAiPieceAnimationState;
 s32 approachAiPieceTarget(u8 *);
 
 /**
@@ -10,7 +10,7 @@ void updateAiPieceTargets(void) {
     register u8 *piece;
     register s32 remainingActivePieces;
 
-    aiPieceList = gAiPieceList;
+    aiPieceList = gAiPieceAnimationState;
     remainingActivePieces = aiPieceList[5];
     piece = *(u8 **)aiPieceList;
     if (remainingActivePieces != 0) {

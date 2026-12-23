@@ -11,7 +11,7 @@ extern u8 *gWonderPieceState;
 extern u8 *D_8011FBC0;
 extern u8 *boardColumnCellPointers;
 extern u8 *gScrollerTextResetFlag;
-extern u8 *gAiPieceList;
+extern u8 *gAiPieceAnimationState;
 extern s32 *D_8011FC00;
 extern u8 *gCurrentTrail;
 extern u8 *playerLandfillRenderStates;
@@ -37,7 +37,7 @@ void selectPlayerGameState(u8 playerIndex) {
     D_8011FBC0 = D_8011F230 + 0x768;
     gPieceTransformMatrix = D_8011F230 + 0x6750;
     D_8011EF10 = D_8011F230 + 0x6808;
-    gAiPieceList = D_8011F230 + 0x3BC0;
+    gAiPieceAnimationState = D_8011F230 + 0x3BC0;
     D_8011FC00 = D_8011F230 + 0x3BCC;
     gScrollerTextResetFlag = D_8011F230 + 0x3BD4;
     boardColumnCellPointers = D_8011F230 + 0x3BD8;

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 void startLogoFadeIn(f32); /* matched callee */
 void startLogoFadeOut(f32); /* matched callee */
 void initializeWonderHallTransition(void); /* matched callee */
-void func_8008313C(void); /* matched callee */
+void releaseWonderHallDisplayAssets(void); /* matched callee */
 M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK updateHallOfFameTextState(void **);                     /* extern */
 s32 updateLogoFade();                                /* extern */
@@ -69,7 +69,7 @@ block_10:
         }
         if (updateLogoFade() == 1) {
             waitForAssetTransfers();
-            func_8008313C();
+            releaseWonderHallDisplayAssets();
             wonderHallTransitionPending = 1;
             wonderSceneReady = 1;
         }
