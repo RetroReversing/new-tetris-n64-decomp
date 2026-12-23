@@ -20,8 +20,12 @@ M2C_UNK func_800756E0();                            /* extern */
 M2C_UNK setScrollerVideoMode(s32, M2C_UNK);                /* extern */
 M2C_UNK setSceneImageParameters(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
-void func_80075830(s32 arg0) {
+/**
+ * Clears temporary scroller state, sets the requested video mode, and resets the scene image
+ * parameters. This prepares scroller buffers before scene rendering begins.
+ */
+void initializeScrollerVideoMode(s32 videoMode) {
     func_800756E0();
-    setScrollerVideoMode(arg0, 0);
-    setSceneImageParameters(arg0, 0, 0, 0);
+    setScrollerVideoMode(videoMode, 0);
+    setSceneImageParameters(videoMode, 0, 0, 0);
 }

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void setScrollerVideoMode(void *, u8); /* matched callee */
-void func_80075830(s32); /* matched callee */
+void initializeScrollerVideoMode(s32); /* matched callee */
 M2C_UNK waitForAssetTransfers();                            /* extern */
 M2C_UNK loadWonderImage(M2C_UNK *, void *, M2C_UNK);  /* extern */
 M2C_UNK blendRgbPixelsToRgba16(void *, M2C_UNK **, void **);    /* extern */
@@ -83,7 +83,7 @@ void initializeScrollerVideoBuffers(u8 *videoState) {
     M2C_FIELD(videoState, s8 *, 0x2C) = 0;
     M2C_FIELD(videoState, s8 *, 0x2D) = 2;
     blendRgbPixelsToRgba16(videoState + 0x24, &colorBuffer, &depthBuffer);
-    func_80075830((s32) (videoState + 0x1C));
+    initializeScrollerVideoMode((s32) (videoState + 0x1C));
     setScrollerVideoMode(videoState + 0x1C, 1U);
     setSceneImageParameters(videoState + 0x1C, M2C_FIELD(videoState, M2C_UNK **, 0xC), 0x80, 0x80);
     M2C_FIELD(videoState, s16 *, 0x7C) = 0;
