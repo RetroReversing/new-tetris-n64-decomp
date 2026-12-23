@@ -30,7 +30,7 @@ M2C_UNK func_8008F360(M2C_UNK *, M2C_UNK *, M2C_UNK *);
 M2C_UNK initializeWonderViewerMenuText(M2C_UNK *);
 M2C_UNK clearWonderViewerBuffer(void *, M2C_UNK, M2C_UNK);
 extern M2C_UNK gWonderImageAsset;
-extern s16 D_800CFED4;
+extern s16 pieceRenderDataInitialized;
 extern M2C_UNK wonderPauseMenuSoundBank;
 extern s8 D_800D3CF0;
 extern s32 D_800D3CF4;
@@ -73,7 +73,7 @@ void initializeVersusMenu(u8 preservePlayerSettings) {
         *(s32 *)((u8 *)&wonderPauseMenuTextBuffers + 0x20) = (*(s32 *)((u8 *)&D_8011EF54 + playerIndex * 0xB8) = 0, *(s32 *)((u8 *)&wonderPauseMenuTextBuffers + playerIndex * 0xB8 + 0x24));
     }
     seedVersusMenuRandomValue();
-    D_800CFED4 = 4;
+    pieceRenderDataInitialized = 4;
     D_800D3CF0 = 0;
     D_80129030 = 0x190;
     D_80129034 = 0x12C;

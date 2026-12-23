@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK updateNameEntry(void *, M2C_UNK);             /* extern */
 M2C_UNK resetNameEntryInputState();                            /* extern */
-extern s16 D_800CFED4;
+extern s16 pieceRenderDataInitialized;
 extern s16 D_800D2E1C;
 extern s8 D_800D3CF0;
 extern u8 D_800D3D34;
@@ -38,47 +38,47 @@ extern u8 D_8011EEEC;
  */
 void processNameEntryInput(void) {
     if (D_800D3D34 != 0) {
-        D_800CFED4 = 0;
+        pieceRenderDataInitialized = 0;
         D_800D2E1C = 0;
         if (((M2C_FIELD(D_800D5ACC, u8 *, 0xB) & 0xF) == 0xE) || ((M2C_FIELD(D_800D5ACC, u8 *, 0xB) & 0xF) == 0xF)) {
             if (((s32) M2C_FIELD(D_800D5ACC, u8 *, 0xB) >> 4) & 0xF & 1) {
                 updateNameEntry(D_800D5ACC, 0);
-                D_800CFED4 += 1;
+                pieceRenderDataInitialized += 1;
             }
         } else if (((s32) M2C_FIELD(D_800D5ACC, u8 *, 0xB) >> 4) & 0xF & 1) {
             updateNameEntry(D_800D5ACC, 0);
-            D_800CFED4 += 1;
+            pieceRenderDataInitialized += 1;
         }
         if (((M2C_FIELD(D_800D5B30, u8 *, 0xB) & 0xF) == 0xE) || ((M2C_FIELD(D_800D5B30, u8 *, 0xB) & 0xF) == 0xF)) {
             if (((s32) M2C_FIELD(D_800D5B30, u8 *, 0xB) >> 4) & 0xF & 2) {
                 updateNameEntry(D_800D5B30, 1);
-                D_800CFED4 += 1;
+                pieceRenderDataInitialized += 1;
             }
         } else if (((s32) M2C_FIELD(D_800D5B30, u8 *, 0xB) >> 4) & 0xF & 2) {
             updateNameEntry(D_800D5B30, 1);
-            D_800CFED4 += 1;
+            pieceRenderDataInitialized += 1;
         }
         if (((M2C_FIELD(D_800D5B94, u8 *, 0xB) & 0xF) == 0xE) || ((M2C_FIELD(D_800D5B94, u8 *, 0xB) & 0xF) == 0xF)) {
             if (((s32) M2C_FIELD(D_800D5B94, u8 *, 0xB) >> 4) & 0xF & 4) {
                 updateNameEntry(D_800D5B94, 2);
-                D_800CFED4 += 1;
+                pieceRenderDataInitialized += 1;
             }
         } else if (((s32) M2C_FIELD(D_800D5B94, u8 *, 0xB) >> 4) & 0xF & 4) {
             updateNameEntry(D_800D5B94, 2);
-            D_800CFED4 += 1;
+            pieceRenderDataInitialized += 1;
         }
         if (((M2C_FIELD(D_800D5BF8, u8 *, 0xB) & 0xF) == 0xE) || ((M2C_FIELD(D_800D5BF8, u8 *, 0xB) & 0xF) == 0xF)) {
             if (((s32) M2C_FIELD(D_800D5BF8, u8 *, 0xB) >> 4) & 0xF & 8) {
                 updateNameEntry(D_800D5BF8, 3);
-                D_800CFED4 += 1;
+                pieceRenderDataInitialized += 1;
             }
         } else if (((s32) M2C_FIELD(D_800D5BF8, u8 *, 0xB) >> 4) & 0xF & 8) {
             updateNameEntry(D_800D5BF8, 3);
-            D_800CFED4 += 1;
+            pieceRenderDataInitialized += 1;
         }
-        if (D_800CFED4 < 2) {
+        if (pieceRenderDataInitialized < 2) {
             D_800D3D34 = 0;
-            D_800CFED4 = 4;
+            pieceRenderDataInitialized = 4;
             return;
         }
         D_800D5B21 = 0xFE;

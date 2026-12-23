@@ -26,7 +26,7 @@ void func_800767C0 ( s32 * ) ;
 void updateHallOfFameTextState ( s32 * ) ;
 void drawMenuText ( Packet * * , u8 * , s32 , s32 , u8 * , s32 , s32 , s32 , s32 ) ;
 s32 sprintf ( u8 * , u8 * , s32 ) ;
-extern s16 D_800CFED4 ;
+extern s16 pieceRenderDataInitialized ;
 extern u8 wonderSceneReady ;
 extern u8 D_800D02B0 ;
 extern u8 D_800D02B4 ;
@@ -140,7 +140,7 @@ D_800D02B4 = spA3 ;
 D_800D02B0 = 0xA ;
 }
 }
-if ( D_800CFED4 == 1 ) {
+if ( pieceRenderDataInitialized == 1 ) {
 switch ( ( spA4->scene ) ) {
 case 0 : D_800D02CC += D_800D04B4 ;
 beginDisplayListBatch ( & gDisplayListHead ) ;
@@ -271,7 +271,7 @@ drawMenuText ( & gDisplayListHead , spA4->font , 0x118 , 0x104 , sp84 , 0xFF , 0
 finishDisplayListBatch ( & gDisplayListHead ) ;
 }
 }
-if ( D_800CFED4 == 2 ) {
+if ( pieceRenderDataInitialized == 2 ) {
 beginDisplayListBatch ( & gDisplayListHead ) ;
 func_80057460 ( & gDisplayListHead , D_8011FAE0 , D_8011FAFC , D_8011FAE4 , D_8011FAE8 , D_8011FAEC , D_8011FAF0 , D_8011FAF4 , D_8011FAF8 ) ;
 drawMenuText ( & gDisplayListHead , spA4->font , 0xA9 , 0xC8 , spA4->name[0] , 0xFF , 0 , 0 , 0xFF ) ;
@@ -289,7 +289,7 @@ drawFormattedTimeRightAligned ( spA4->elapsed , spA4->font , D_8011FB04 + 0x32 ,
 finishDisplayListBatch ( & gDisplayListHead ) ;
 sp6C = gDisplayListHead++ ; sp6C->w0 = 0xE7000000 ; sp6C->w1 = 0 ;
 }
-if ( D_800CFED4 == 3 ) {
+if ( pieceRenderDataInitialized == 3 ) {
 beginDisplayListBatch ( & gDisplayListHead ) ;
 func_80057460 ( & gDisplayListHead , D_8011FAE0 , D_8011FAFC , D_8011FAE4 , D_8011FAE8 , D_8011FAEC , D_8011FAF0 , D_8011FAF4 , D_8011FAF8 ) ;
 drawMenuText ( & gDisplayListHead , spA4->font , 0x27 , 0xEA , spA4->name[0] , 0xFF , 0 , 0 , 0xFF ) ;
@@ -306,7 +306,7 @@ drawFormattedTimeRightAligned ( spA4->elapsed , spA4->font , 0xD9 , 0x116 , 0xFF
 finishDisplayListBatch ( & gDisplayListHead ) ;
 sp54 = gDisplayListHead++ ; sp54->w0 = 0xE7000000 ; sp54->w1 = 0 ;
 }
-if ( D_800CFED4 == 4 ) {
+if ( pieceRenderDataInitialized == 4 ) {
 beginDisplayListBatch ( & gDisplayListHead ) ;
 func_80057460 ( & gDisplayListHead , D_8011FAE0 , D_8011FAFC , D_8011FAE4 , D_8011FAE8 , D_8011FAEC , D_8011FAF0 , D_8011FAF4 , D_8011FAF8 ) ;
 drawMenuText ( & gDisplayListHead , spA4->font , 0x27 , 0xEA , spA4->name[0] , 0xFF , 0 , 0 , 0xFF ) ;

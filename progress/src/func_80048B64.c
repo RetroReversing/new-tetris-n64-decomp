@@ -29,7 +29,7 @@ extern s32 D_800CFD6C;
 extern char D_800CFD70[];
 extern s8 D_800CFE24;
 extern u8 D_800CFE5C;
-extern s16 D_800CFED4;
+extern s16 pieceRenderDataInitialized;
 extern s32 D_800CFED8;
 extern u8 D_800CFEE0;
 extern s32 gAssetTransferWriteCount;
@@ -142,7 +142,7 @@ void func_80048B64(void) {
         }
         D_800CFE24 = 0;
     } else {
-        for (sp30 = 0; sp30 < D_800CFED4; sp30++) {
+        for (sp30 = 0; sp30 < pieceRenderDataInitialized; sp30++) {
             gAiPlacementTargetText = (sp30 * 0xB8) + wonderPauseMenuTextBuffers;
             updateControllerInputState();
         }

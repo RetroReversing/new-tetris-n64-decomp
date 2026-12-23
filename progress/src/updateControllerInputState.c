@@ -17,7 +17,7 @@ extern u8 D_800CFE50;
 extern s32 D_800CFE54;
 extern s8 D_800CFE58;
 extern u8 D_800CFE5C;
-extern s16 D_800CFED4;
+extern s16 pieceRenderDataInitialized;
 extern s8 wonderSceneReady;
 extern s32 D_8010DE40;
 extern u8 D_801101A0;
@@ -37,7 +37,7 @@ void updateControllerInputState(void)
   if (gVideoModeSelection == 0)
   {
     wonderSceneReady = 0xF;
-    D_800CFED4 = 0;
+    pieceRenderDataInitialized = 0;
     D_800CFE54 = 0;
     return;
   }
@@ -97,7 +97,7 @@ void updateControllerInputState(void)
             D_800CFE50 = runControllerIoRequest(&D_8010DE40, D_80110584);
             wonderSceneReady = 0xE;
             D_800CFE54 = 0;
-            D_800CFED4 = 4;
+            pieceRenderDataInitialized = 4;
             return;
           }
           if (((submitControllerPakCommand(&D_8010DE40, D_80110584) & 0xFF) >= 0x10) || (initializeControllerTask(&D_8010DE40, 0, D_80110584) < 0x100))
@@ -112,7 +112,7 @@ void updateControllerInputState(void)
             }
             wonderSceneReady = 0xE;
             D_800CFE54 = 0;
-            D_800CFED4 = 4;
+            pieceRenderDataInitialized = 4;
             return;
           }
           D_800CFE50 = 0;
@@ -127,7 +127,7 @@ void updateControllerInputState(void)
           if (gVideoModeSelection == 0)
           {
             wonderSceneReady = 0xF;
-            D_800CFED4 = 0;
+            pieceRenderDataInitialized = 0;
             return;
           }
           if (D_80110588 & 1)
@@ -149,7 +149,7 @@ void updateControllerInputState(void)
             wonderSceneReady = 0xE;
             D_800CFE54 = 0;
           }
-          D_800CFED4 = 4;
+          pieceRenderDataInitialized = 4;
         }
       }
     }

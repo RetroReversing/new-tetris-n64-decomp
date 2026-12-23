@@ -2,7 +2,7 @@ s32 initializeControllerQueues();
 s32 initializeRumblePakControllers();
 s32 startControllerManagerThread();
 s32 initializeVideoBuffersAndTasks();
-s32 func_80053500();
+s32 initializePieceRenderingData();
 s32 clearWonderPauseMenuBuffers();
 s32 func_800535A0();
 s32 enqueueAudioCommand();
@@ -54,7 +54,7 @@ void initializeGameSubsystems(void) {
     configureVideoHeapBounds(D_8012F7D0, D_8034AD00 - (s32) &D_8012F7D0);
     initializeScrollerAssetEntries(D_A8190, D_ADAE0);
     clearWonderPauseMenuBuffers();
-    func_80053500();
+    initializePieceRenderingData();
     initializeVideoBuffersAndTasks();
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
         gAiPlacementTargetText = (s16 *)((playerIndex * 0xB8) + wonderPauseMenuTextBuffers);

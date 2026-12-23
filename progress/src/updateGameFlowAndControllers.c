@@ -19,7 +19,7 @@ extern s8 D_800CF830;
 extern s8 gWonderViewerAssets;
 extern s8 gWonderViewerConfig;
 extern s8 wonderAssetLoadComplete;
-extern s16 D_800CFED4;
+extern s16 pieceRenderDataInitialized;
 extern u8 wonderSceneReady;
 extern char D_800D2D80[];
 extern s32 pieceMoveSfxBankParameters[];
@@ -70,7 +70,7 @@ void updateGameFlowAndControllers(void)
     }
     func_80061B18(BYTE(base + 0x7FFF, 0x64F9));
     loadSfxBank(pieceMoveSfxBankParameters);
-    initializeGameSession(D_800CFED4, D_800D3D98);
+    initializeGameSession(pieceRenderDataInitialized, D_800D3D98);
     if (D_800D3D20 != 0)
     {
       D_800D3D20 = 0;
@@ -101,7 +101,7 @@ void updateGameFlowAndControllers(void)
       loadSfxBank(pieceMoveSfxBankParameters);
       updateNameEntry(D_800D2D80, 0);
       initializeAiPlayer(1, 0, 6);
-      D_800CFED4 = 1;
+      pieceRenderDataInitialized = 1;
       initializeGameSession(1, D_800D3D98);
       D_800D3CF0 = 0;
       return;

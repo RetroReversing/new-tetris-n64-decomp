@@ -2,7 +2,7 @@ extern u8 D_800D2D80[];
 extern u32 D_800D2D98;
 extern u8 D_800D2D8B;
 extern u8 D_800D2DA3;
-extern s16 D_800CFED4;
+extern s16 pieceRenderDataInitialized;
 extern s16 D_800D2E1C;
 extern s8 D_800D3CF0;
 extern u8 D_800D5688;
@@ -45,11 +45,11 @@ void startNewGameFromNameEntry(void *nameEntryState) {
         if (D_800D57A0 != 0) {
             updateNameEntry(&D_800D2D80, 1);
             initializeAiPlayer(2, D_800D5688, D_800D57A0 - 1);
-            D_800CFED4 = 2;
+            pieceRenderDataInitialized = 2;
             D_8011EAED = 2;
             gWonderImageBuffer[0xE2E4] = 1;
         } else {
-            D_800CFED4 = 1;
+            pieceRenderDataInitialized = 1;
             D_8011EAED = 0;
         }
         releaseUnusedPlayerAllocations(&D_800D2D80);

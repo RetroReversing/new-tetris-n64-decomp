@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798004257.635304,
- "revision": 14488,
+ "saved_at": 1798004277.018857,
+ "revision": 14493,
  "title": "NEW TETRIS",
  "platform": "n64",
  "game": {
@@ -1702,7 +1702,7 @@
   },
   "513948:2148234524": {
    "vram": 2148234524,
-   "function": "func_800B751C",
+   "function": "unsignedRemainder64",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -1716,7 +1716,7 @@
    ]
   },
   "514112:2148234688": {
-   "function": "func_800B75C0",
+   "function": "divideUnsigned64Remainder",
    "vram": 2148234688,
    "toolchain": "ido-5.3",
    "flags": [
@@ -5773,11 +5773,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80053500": {
+  "initializePieceRenderingData": {
    "vram": 2147824896,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80053500.c"
+   "readable": true
   },
   "clearWonderPauseMenuBuffers": {
    "vram": 2147824952,
@@ -11566,17 +11565,15 @@
    "best_score": 4477,
    "best_by": "autopilot-named-donors"
   },
-  "func_800B751C": {
+  "unsignedRemainder64": {
    "vram": 2148234524,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false,
-   "build": "src/main/func_800B751C.c"
+   "readable": true
   },
-  "func_800B75C0": {
+  "divideUnsigned64Remainder": {
    "vram": 2148234688,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800B75C0.c"
+   "readable": true
   },
   "readInputQueueStatePrimary": {
    "vram": 2148235312,
@@ -12310,7 +12307,7 @@
   "configureParallelInterfaceHandles": "local_source_12884903270",
   "viManagerThread": "local_source_12884903273",
   "osSetThreadPri": "local_source_12884903274",
-  "func_800B751C": "local_source_12884903277",
+  "unsignedRemainder64": "local_source_12884903277",
   "cosineApproximation": "local_source_12884903294",
   "sineApproximation": "local_source_12884903299",
   "audioLevelToLinear": "local_source_12884903300",
@@ -13695,7 +13692,7 @@
    "status": "open"
   },
   {
-   "name": "func_80053500",
+   "name": "initializePieceRenderingData",
    "vram": 2147824896,
    "size": 56,
    "status": "open"
@@ -20661,7 +20658,7 @@
    "status": "asm"
   },
   {
-   "name": "func_800B751C",
+   "name": "unsignedRemainder64",
    "vram": 2148234524,
    "size": 60,
    "status": "open"
@@ -20679,7 +20676,7 @@
    "status": "asm"
   },
   {
-   "name": "func_800B75C0",
+   "name": "divideUnsigned64Remainder",
    "vram": 2148234688,
    "size": 60,
    "status": "open"
@@ -23084,6 +23081,12 @@
    "name": "freeFinishBannerTextures",
    "address": 2147824804,
    "size": 84,
+   "kind": "func"
+  },
+  {
+   "name": "initializePieceRenderingData",
+   "address": 2147824896,
+   "size": 56,
    "kind": "func"
   },
   {
@@ -28367,6 +28370,12 @@
    "kind": "func"
   },
   {
+   "name": "unsignedRemainder64",
+   "address": 2148234524,
+   "size": 60,
+   "kind": "func"
+  },
+  {
    "name": "__ull_div",
    "address": 2148234584,
    "size": 60,
@@ -28376,6 +28385,12 @@
    "name": "__ll_lshift",
    "address": 2148234644,
    "size": 44,
+   "kind": "func"
+  },
+  {
+   "name": "divideUnsigned64Remainder",
+   "address": 2148234688,
+   "size": 60,
    "kind": "func"
   },
   {
@@ -29395,6 +29410,12 @@
   {
    "name": "videoInitComplete",
    "address": 2148335156,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "pieceRenderDataInitialized",
+   "address": 2148335316,
    "size": 4,
    "kind": "data"
   },

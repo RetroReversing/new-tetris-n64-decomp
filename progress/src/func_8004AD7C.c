@@ -45,7 +45,7 @@ extern f32 D_800CFEC0;
 extern f32 D_800CFEC4;
 extern f32 D_800CFEC8;
 extern f32 D_800CFECC;
-extern s16 D_800CFED4;
+extern s16 pieceRenderDataInitialized;
 extern s8 wonderSceneReady;
 extern void *gDisplayListHead;
 extern u8 D_8010DE40;
@@ -392,7 +392,7 @@ void func_8004AD7C(void) {
             D_800CFE54 = 1;
             wonderSceneReady = 0xF;
         } else {
-            D_800CFED4 = 1;
+            pieceRenderDataInitialized = 1;
             wonderSceneReady = 2;
             D_800CFE54 = 5;
         }
@@ -488,7 +488,7 @@ void func_8004AD7C(void) {
                 D_800CFE54 = 1;
                 wonderSceneReady = 0xF;
             } else {
-                D_800CFED4 = 1;
+                pieceRenderDataInitialized = 1;
                 wonderSceneReady = 2;
                 D_800CFE54 = 5;
             }
@@ -515,7 +515,7 @@ void func_8004AD7C(void) {
                 D_800CFE54 = 1;
                 wonderSceneReady = 0xF;
             } else {
-                D_800CFED4 = 1;
+                pieceRenderDataInitialized = 1;
                 wonderSceneReady = 2;
                 D_800CFE54 = 5;
             }
@@ -568,7 +568,7 @@ void func_8004AD7C(void) {
                 D_800CFE54 = 1;
                 wonderSceneReady = 0xF;
             } else {
-                D_800CFED4 = 1;
+                pieceRenderDataInitialized = 1;
                 wonderSceneReady = 2;
                 D_800CFE54 = 5;
             }
@@ -622,7 +622,7 @@ void func_8004AD7C(void) {
                 D_800CFE54 = 1;
                 wonderSceneReady = 0xF;
             } else {
-                D_800CFED4 = 1;
+                pieceRenderDataInitialized = 1;
                 wonderSceneReady = 2;
                 D_800CFE54 = 5;
             }
@@ -678,7 +678,7 @@ void func_8004AD7C(void) {
                 D_800CFE54 = 1;
                 wonderSceneReady = 0xF;
             } else {
-                D_800CFED4 = 1;
+                pieceRenderDataInitialized = 1;
                 wonderSceneReady = 2;
                 D_800CFE54 = 5;
             }
@@ -732,7 +732,7 @@ void func_8004AD7C(void) {
                 D_800CFE54 = 1;
                 wonderSceneReady = 0xF;
             } else {
-                D_800CFED4 = 1;
+                pieceRenderDataInitialized = 1;
                 wonderSceneReady = 2;
                 D_800CFE54 = 5;
             }
@@ -786,7 +786,7 @@ void func_8004AD7C(void) {
                 D_800CFE54 = 1;
                 wonderSceneReady = 0xF;
             } else {
-                D_800CFED4 = 1;
+                pieceRenderDataInitialized = 1;
                 wonderSceneReady = 2;
                 D_800CFE54 = 5;
             }

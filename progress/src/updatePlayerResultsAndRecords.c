@@ -10,7 +10,7 @@ s8 isPlayerRecordEligible();
 s32 func_8007875C();
 void writeSaveRecord();
 extern s8 gWonderViewerConfig;
-extern s16 D_800CFED4;
+extern s16 pieceRenderDataInitialized;
 extern u8 wonderSceneReady;
 extern s32 D_800D0140;
 extern s32 D_800D0144;
@@ -69,7 +69,7 @@ void updatePlayerResultsAndRecords(void)
       *((u8 *) (results + 0)) = 1U;
     }
     *((u32 *) (results + 0x38)) = (*((u32 *) (results + 0x38))) / (*((u8 *) (results + 0)));
-    if (D_800CFED4 >= 2)
+    if (pieceRenderDataInitialized >= 2)
     {
       for (playerIndex = 0; playerIndex < ((s32) (*((u8 *) (results + 5)))); playerIndex++)
       {

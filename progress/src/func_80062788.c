@@ -7,7 +7,7 @@ s32 loadScrollerWonderImages();
 s32 initializeWonderScene();
 s32 func_800764A0();
 s32 loadWonderSceneImages();
-extern s16 D_800CFED4;
+extern s16 pieceRenderDataInitialized;
 extern s32 *D_800D02B8;
 extern s32 *D_800D02E8;
 extern s32 *D_800D0318;
@@ -75,7 +75,7 @@ void func_80062788(u32 arg0) {
     s32 i;
 
     waitForAssetTransfers();
-    if (D_800CFED4 == 1) {
+    if (pieceRenderDataInitialized == 1) {
         D_8011FAE0[0] = D_800D0930[arg0 * 3];
         D_8011FAE0[1] = D_800D0930[arg0 * 3 + 1];
         D_8011FAE0[2] = D_800D0930[arg0 * 3 + 2];
@@ -162,7 +162,7 @@ void func_80062788(u32 arg0) {
         loadScrollerWonderImages(&D_8011FAE0[1], &D_800D0930[arg0 * 3 + 1]);
         loadScrollerWonderImages(&D_8011FAE0[2], &D_800D0930[arg0 * 3 + 2]);
     }
-    if (D_800CFED4 == 2) {
+    if (pieceRenderDataInitialized == 2) {
         switch (arg0) {
         case 0:
         case 1:
@@ -179,7 +179,7 @@ void func_80062788(u32 arg0) {
         D_8011FAE0[1] = D_800D0C30[arg0 * 2 + 1];
         loadScrollerWonderImages(&D_8011FAE0[1], &D_800D0C30[arg0 * 2 + 1]);
     }
-    if (D_800CFED4 >= 3) {
+    if (pieceRenderDataInitialized >= 3) {
         switch (arg0) {
         case 0:
         case 1:

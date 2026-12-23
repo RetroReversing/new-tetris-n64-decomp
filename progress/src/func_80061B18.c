@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 chooseRandomPieceVariant(s32, s32); /* matched callee */
 M2C_UNK loadWonderSceneAssets(s32, M2C_UNK *, M2C_UNK);     /* extern */
 M2C_UNK waitForGraphicsTaskCompletion(M2C_UNK *);                   /* extern */
-extern s16 D_800CFED4;
+extern s16 pieceRenderDataInitialized;
 extern u8 wonderSceneReady;
 extern void *wonderBackdropState;
 extern M2C_UNK gWonderBackdropState;
@@ -45,7 +45,7 @@ void func_80061B18(u32 arg0) {
             sp1C = chooseRandomPieceVariant(1, arg0 + 9);
         }
     }
-    if (D_800CFED4 == 1) {
+    if (pieceRenderDataInitialized == 1) {
         switch (arg0) {                             /* switch 1 */
         case 0:                                     /* switch 1 */
             if (sp1C == 0xFE) {
@@ -121,7 +121,7 @@ void func_80061B18(u32 arg0) {
             break;
         }
     }
-    if (D_800CFED4 == 2) {
+    if (pieceRenderDataInitialized == 2) {
         switch (arg0) {                             /* switch 2 */
         case 0:                                     /* switch 2 */
             if (sp1C == 0xFE) {
@@ -197,7 +197,7 @@ void func_80061B18(u32 arg0) {
             break;
         }
     }
-    if (D_800CFED4 >= 3) {
+    if (pieceRenderDataInitialized >= 3) {
         switch (arg0) {                             /* switch 3 */
         case 0:                                     /* switch 3 */
             if (sp1C == 0xFE) {
