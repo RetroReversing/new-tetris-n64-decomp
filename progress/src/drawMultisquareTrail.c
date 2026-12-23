@@ -1,7 +1,7 @@
 void buildMultisquareTrail(u8 *);
 void updateTrailGeometryState(void);
 void func_80070C40(u16);
-void func_80070C70(s16, s16);
+void setActiveTrailDimensions(s16, s16);
 void func_80070CB8(s16, s16);
 void transformTrailPoint(s16 *, s16, s16);
 extern u8 D_800D01A0[];
@@ -18,7 +18,7 @@ void drawMultisquareTrail(u8 arg0) {
     u8 sp1C[0xC];
 
     func_80070C40(0xB00);
-    func_80070C70(0x500, 0xA00);
+    setActiveTrailDimensions(0x500, 0xA00);
     func_80070CB8(*(s16 *)((u8 *)D_8011F260 + 0xB0), *(s16 *)((u8 *)D_8011F260 + 0xB2));
     updateTrailGeometryState();
 

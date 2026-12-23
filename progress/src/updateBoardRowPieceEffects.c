@@ -1,7 +1,7 @@
 void func_80052D5C(void *arg0);
 void resetPieceTrail(void *arg0);
 void calculatePieceMotionStep(void *arg0, void *arg1, s32 arg2);
-void func_800709EC(void *arg0, u8 arg1, s32 arg2);
+void updateBoardRowPieceHeight(void *arg0, u8 arg1, s32 arg2);
 extern s8 D_800CFF70[];
 extern s32 boardColumnCellPointers;
 
@@ -31,7 +31,7 @@ void updateBoardRowPieceEffects(void *rowEffect) {
         nextRowPieceSlot = (void **)((s8 *)boardColumnCellPointers + rowIndex * 0xA * 4 + 4);
         while (nextRowRemainingSlots > 0) {
             if (*(u8 *)((s8 *)*nextRowPieceSlot + 1) != 7) {
-                func_800709EC((void *)(*(s32 *)((s8 *)*nextRowPieceSlot + 0xC) + 0x28), 0, 0x10);
+                updateBoardRowPieceHeight((void *)(*(s32 *)((s8 *)*nextRowPieceSlot + 0xC) + 0x28), 0, 0x10);
                 resetPieceTrail(*nextRowPieceSlot);
             }
             nextRowRemainingSlots--;

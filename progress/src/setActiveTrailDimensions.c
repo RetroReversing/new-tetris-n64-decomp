@@ -18,8 +18,11 @@ extern f32 m2c_fbits;
 
 extern void *gActiveTrailGeometry;
 
-void func_80070C70(s16 arg0, s16 arg1) {
-    M2C_FIELD(gActiveTrailGeometry, s16 *, 0x16) = arg0;
-    M2C_FIELD(gActiveTrailGeometry, s16 *, 0x18) = arg1;
+/**
+ * Stores the active trail's width and height and sets its initialized flag.
+ */
+void setActiveTrailDimensions(s16 trailWidth, s16 trailHeight) {
+    M2C_FIELD(gActiveTrailGeometry, s16 *, 0x16) = trailWidth;
+    M2C_FIELD(gActiveTrailGeometry, s16 *, 0x18) = trailHeight;
     M2C_FIELD(gActiveTrailGeometry, u8 *, 0) = (u8) (M2C_FIELD(gActiveTrailGeometry, u8 *, 0) | 8);
 }
