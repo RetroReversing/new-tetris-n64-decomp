@@ -4417,15 +4417,6 @@
   "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:2dcf693997d560011db6fc6096731261e77b55642754e9ac01c27c8d403e4b7e"
  },
  {
-  "function": "updateLogoSequenceNoop",
-  "text": "Matched: `void func_800722E0(void) { if (0) func_800722E0(); }`. A dead call inside `if (0)` preserves the standard 0x18 MIPS call frame and `sw/lw $ra` even though the jal is removed. An empty body or a local array alone does not emit the $ra save.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795811602.692852,
-  "score_before": 400,
-  "score_after": 0,
-  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:424106965dfca3b385d497968ddfcfefb5a5c6f0ff69a4534873076d5c9f123e"
- },
- {
   "function": "copyFourBytePieceOffset",
   "text": "Matched: typedef struct { char b[4]; } U4; U4 *func_8006D32C(U4 *arg0, U4 *arg1) { *arg0 = *arg1; return arg0; }. A struct of four chars is copied with the exact lwl/lwr/swl/swr sequence using $at. Plain s32* copy gives lw/sw; an undefined M2C_UNALIGNED32 macro becomes a jal.",
   "by": "opencode-hy4-flash-free-1",
@@ -49013,5 +49004,14 @@
   "created_at": 1798006137.501044,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "updateLogoSequenceNoop",
+  "text": "Matched: `void func_800722E0(void) { if (0) func_800722E0(); }`. A dead call inside `if (0)` preserves the standard 0x18 MIPS call frame and `sw/lw $ra` even though the jal is removed. An empty body or a local array alone does not emit the $ra save.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795811602.692852,
+  "score_before": 400,
+  "score_after": 0,
+  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:424106965dfca3b385d497968ddfcfefb5a5c6f0ff69a4534873076d5c9f123e"
  }
 ]
