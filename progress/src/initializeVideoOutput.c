@@ -670,7 +670,7 @@ s32 func_8006110C();
 s32 func_80061124();
 s32 copyVideoModeSettings();
 s32 initializeBackdropScene();
-s32 func_8007DFC0();
+s32 configureVideoHeapBounds();
 s32 initializeScrollerAssetEntries();
 s32 debugPrint();
 s32 osRecvMesg();
@@ -710,7 +710,7 @@ void initializeVideoOutput(void) {
     debugPrint(D_800DC068);
     D_800CFE20 = 1;
     debugPrint(D_800DC070);
-    func_8007DFC0(D_8012F7D0, D_80120EB4 - (s32) &D_8012F7D0);
+    configureVideoHeapBounds(D_8012F7D0, D_80120EB4 - (s32) &D_8012F7D0);
     initializeScrollerAssetEntries(D_A8190, D_ADAE0);
     initializeBackdropScene(1);
     debugPrint(D_800DC078);

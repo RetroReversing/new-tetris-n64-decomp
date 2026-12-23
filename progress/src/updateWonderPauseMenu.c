@@ -1,5 +1,5 @@
 s32 initializeWonderPauseMenu(void *);
-s32 func_800720C0(void *);
+s32 updateWonderPauseMenuFrame(void *);
 extern void *gWonderPauseMenuState;
 
 s32 updateWonderPauseMenu(void) {
@@ -17,7 +17,7 @@ s32 updateWonderPauseMenu(void) {
             initializeWonderPauseMenu(temp_s0);
         }
     } else {
-        func_800720C0(temp_s0);
+        updateWonderPauseMenuFrame(temp_s0);
     }
     return temp_s0[1];
 }

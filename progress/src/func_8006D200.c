@@ -20,12 +20,12 @@ void func_80068090(void *); /* matched callee */
 M2C_UNK initializeMultisquareTrail(s32);                         /* extern */
 M2C_UNK initializeScrollerState(s32);                         /* extern */
 M2C_UNK initializeScrollerAssets(M2C_UNK, s32);                /* extern */
-M2C_UNK func_8006F198(M2C_UNK);                     /* extern */
+M2C_UNK initializeScrollerAssetBuffer(M2C_UNK);                     /* extern */
 extern s8 *D_8011FBE0;
 
 void func_8006D200(s8 *arg0, s32 arg1, s32 arg2) {
     initializeScrollerAssets(0xDC, arg2);
-    func_8006F198(0xC8);
+    initializeScrollerAssetBuffer(0xC8);
     *D_8011FBE0 = 0;
     initializeScrollerState(arg0 + 0x33A8);
     initializeMultisquareTrail(arg1);

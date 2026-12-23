@@ -7,7 +7,7 @@ typedef struct { s32 n; s32 nFixed; u8 pad8[0x10]; JNode *nodes; u8 pad1C[8]; JC
 typedef struct { u8 pad0[0x10]; JSkel skel; } JModel;
 typedef struct { s32 flags; u8 frame; u8 pad5[3]; JModel *model; JM mC; JM m4C; JM m8C; JM mCC; JM m10C; } JInst;
 
-void func_800A5660(JNode *, JM *);
+void buildNodeTransformMatrix(JNode *, JM *);
 void multiplyMatrix4x4(JM *, JM *, JM *);
 void scaleRotationMatrixAxes(JM *, JM *);
 void func_800A57A4(JM *, JM *);
@@ -52,15 +52,15 @@ void updateSkeletonTransforms(JInst *arg0, JM *arg1) {
                 if (arg0->flags & 0x10) {
                     func_800A57A4(&arg0->m4C, &spE0);
                 } else {
-                    func_800A5660(node, &sp160);
+                    buildNodeTransformMatrix(node, &sp160);
                     func_800A57A4(&arg0->m4C, &sp1A0);
                     multiplyAffineTransforms(&spE0, &sp160, &sp1A0);
                 }
             } else {
                 if (arg0->flags & 0x10) {
-                    func_800A5660(node, &spE0);
+                    buildNodeTransformMatrix(node, &spE0);
                 } else {
-                    func_800A5660(node, &sp160);
+                    buildNodeTransformMatrix(node, &sp160);
                     multiplyAffineTransforms(&spE0, &sp1E0, &sp160);
                 }
             }
@@ -101,9 +101,9 @@ void updateSkeletonTransforms(JInst *arg0, JM *arg1) {
     if (skel->nFixed != 0) {
         for (i = skel->nFixed - 1; i != 0; i--) {
             if (arg0->flags & 0x20) {
-                func_800A5660(node, &sp120);
+                buildNodeTransformMatrix(node, &sp120);
             } else {
-                func_800A5660(node, &sp160);
+                buildNodeTransformMatrix(node, &sp160);
                 multiplyAffineTransforms(&sp120, &sp1E0, &sp160);
             }
             scaleRotationMatrixAxes(&sp120, &node->data->cur);

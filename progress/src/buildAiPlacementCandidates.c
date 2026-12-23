@@ -1,4 +1,4 @@
-s32 func_8004191C(u8, u8);
+s32 hasNoBlockedCellsInColumn(u8, u8);
 s32 findAiPlacementForPiece(s8, u8 *, s8, u8);
 extern u8 *D_800E1F20;
 typedef struct 
@@ -42,7 +42,7 @@ void buildAiPlacementCandidates(u8 arg0, u8 arg1)
           p[4] = var_s1;
           p += 2;
           D_800E1F20[arg0]++;
-          if ((sp2F == 0) || (func_8004191C(var_s0, sp2F) != 0))
+          if ((sp2F == 0) || (hasNoBlockedCellsInColumn(var_s0, sp2F) != 0))
           {
             break;
           }

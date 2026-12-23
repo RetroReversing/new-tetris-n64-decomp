@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK releaseHeapBlock(s32);                         /* extern */
-M2C_UNK func_80090A44();                            /* extern */
+M2C_UNK unloadWonderViewerMenuAssets();                            /* extern */
 extern s32 D_8011F240;
 extern s32 D_8011F258;
 
@@ -25,5 +25,5 @@ void func_80055704(void) {
     volatile s32 scratch;
     releaseHeapBlock(D_8011F258);
     releaseHeapBlock(D_8011F240);
-    func_80090A44();
+    unloadWonderViewerMenuAssets();
 }

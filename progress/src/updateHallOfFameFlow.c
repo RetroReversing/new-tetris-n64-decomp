@@ -23,7 +23,7 @@ s32 func_80044748();
 s32 updateHallOfFameScreen();
 s32 updateHallOfFameMenu();
 s32 drawHallOfFameMenu();
-s32 func_8004619C(s8);
+s32 isHallOfFameInitialsCharacter(s8);
 s8 getHallOfFamePage(s8);
 s32 updateLogoFade();
 s32 updateLogoFadeOut();
@@ -115,7 +115,7 @@ void updateHallOfFameFlow(void) {
                 drawHallOfFameMenu();
                 return;
             }
-            if ((D_800CF83C == gWonderViewerAssets) && (func_8004619C(M2C_FIELD(menuState, s8 *, 1)) != 0)) {
+            if ((D_800CF83C == gWonderViewerAssets) && (isHallOfFameInitialsCharacter(M2C_FIELD(menuState, s8 *, 1)) != 0)) {
                 updateHallOfFameMenu();
                 return;
             }

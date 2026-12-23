@@ -1,5 +1,5 @@
 void func_8006AEBC(u8 *arg0, u8 arg1);
-void func_8006F064(void *arg0, u8 arg1);
+void setVisualStateForActivePlayers(void *arg0, u8 arg1);
 extern u8 numberOfActivePlayers;
 
 /**
@@ -14,7 +14,7 @@ void resetAllPlayerVisualStates(u8 *arg0, u8 arg1) {
             *(u8 *)(*(u8 **)(arg0 + var_s0 * 4 + 0xE12C) + 0x844) = arg1;
             *(u8 *)(*(u8 **)(arg0 + var_s0 * 4 + 0xE12C) + 0x3BC6) = arg1;
             *(u8 *)(*(u8 **)(arg0 + var_s0 * 4 + 0xE12C) + 0x3BBA) = arg1;
-            func_8006F064(*(u8 **)(arg0 + 0xE12C + var_s0 * 4) + 0x3BCC, arg1);
+            setVisualStateForActivePlayers(*(u8 **)(arg0 + 0xE12C + var_s0 * 4) + 0x3BCC, arg1);
             *(u8 *)(*(u8 **)(arg0 + var_s0 * 4 + 0xE12C) + 0x5210) = arg1;
             *(u8 *)(*(u8 **)(arg0 + var_s0 * 4 + 0xE12C) + 0x5729) = arg1;
             *(u8 *)(*(u8 **)(arg0 + var_s0 * 4 + 0xE12C) + 0x5C58) = arg1;

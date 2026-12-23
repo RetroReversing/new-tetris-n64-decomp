@@ -8,7 +8,7 @@ s32 updateHallOfFameFlow();
 s32 updateWonderViewerScene();
 s32 renderWonderViewerScene();
 s32 func_8004AD7C();
-s32 func_80055744();
+s32 updateRecordDisplay();
 s32 updateGameplayScene();
 s32 func_8007F344();
 s32 updateLogoSequence();
@@ -82,7 +82,7 @@ void dispatchWonderSceneUpdate(void)
       return;
 
     case 10:
-      func_80055744();
+      updateRecordDisplay();
       return;
 
     case 17:

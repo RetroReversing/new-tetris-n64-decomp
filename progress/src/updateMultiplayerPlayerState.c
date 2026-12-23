@@ -1,10 +1,10 @@
 void initializeLineClearAnimations(u8 *);
 void updateMultiPlayerTurnState(u8 *, s32);
 void initializeKeySpinVelocity(u8 *);
-void func_8006C5C4(u8 *, s32);
+void updateMultiplayerPieceState(u8 *, s32);
 void func_8006C644(u8 *);
-void func_8006C690(u8 *, s32);
-void func_8006CA90(void *);
+void updateMultiplayerFallingPieceRow(u8 *, s32);
+void updateMultiplayerEnclosureState(void *);
 void playPieceMoveSound(s32 *, s32 *, s32);
 extern s32 pieceMoveAudioParameters;
 extern s32 pieceAudioState;
@@ -17,7 +17,7 @@ u8 updateMultiplayerPlayerState(u8 *playerState, s32 turnMode) {
     do {
         switch (playerState[0]) {
         case 2:
-            func_8006CA90(playerState);
+            updateMultiplayerEnclosureState(playerState);
             break;
         case 3:
             initializeLineClearAnimations(playerState);
@@ -33,13 +33,13 @@ u8 updateMultiplayerPlayerState(u8 *playerState, s32 turnMode) {
             initializeKeySpinVelocity(playerState);
             break;
         case 6:
-            func_8006C5C4(playerState, turnMode);
+            updateMultiplayerPieceState(playerState, turnMode);
             break;
         case 7:
             func_8006C644(playerState);
             break;
         case 8:
-            func_8006C690(playerState, turnMode);
+            updateMultiplayerFallingPieceRow(playerState, turnMode);
             break;
         }
     } while (playerState[2] == 0);

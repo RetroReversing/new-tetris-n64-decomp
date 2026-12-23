@@ -22,7 +22,7 @@ s32 updateLogoFade(void);
 s32 func_8007E9F8(f32);
 s32 reportGameError(char *, char *);
 s32 playPieceMoveSound(void *, void *, s32);
-s32 func_80090A44(void);
+s32 unloadWonderViewerMenuAssets(void);
 s32 selectNextMenuEntry(MenuState *, s32, s32 *);
 s32 updateMenuEntrySelection(MenuState *, s32, s32 *);
 s32 resetMenuTextOnSelection(MenuState *);
@@ -80,7 +80,7 @@ extern MenuPads wonderPauseMenuTextBuffer[];
 extern s32 pieceAudioState;
 extern s32 D_80128EB0;
 extern s32 D_80128F28;
-extern void *D_8012901C;
+extern void *wonderViewerMenuHeapBlock;
 extern void *D_80129020;
 extern void *D_80129024;
 extern MenuItem *D_801291F4;
@@ -119,7 +119,7 @@ void func_80099674(MenuState *arg0) {
         D_800D3E40 = 8;
         if (func_8003B66C(&D_8010DE40, 0)) {
             waitForAssetTransfers();
-            func_80090A44();
+            unloadWonderViewerMenuAssets();
             wonderSceneReady = 0;
             gWonderViewerConfig = 1;
             return;
@@ -302,7 +302,7 @@ void func_80099674(MenuState *arg0) {
                             if (name->color != 0xFF) {
                                 other = items[i].data;
                                 if (D_800D3D94 & (1 << name->color)) {
-                                    func_80057460(&gDisplayListHead, D_8012901C, 0, (name->key % 15) * 18 + 0x3B, (name->key / 15) * 23 + base - 6, items[i].r, items[i].g, items[i].b, items[i].a * D_800D3E2C);
+                                    func_80057460(&gDisplayListHead, wonderViewerMenuHeapBlock, 0, (name->key % 15) * 18 + 0x3B, (name->key / 15) * 23 + base - 6, items[i].r, items[i].g, items[i].b, items[i].a * D_800D3E2C);
                                 }
                             }
                             if (j == 0) {

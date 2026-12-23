@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void func_80050800(s32 *, s32); /* matched callee */
 void func_8006DCC0(void *); /* matched callee */
-M2C_UNK func_80050650(void *, s32);                 /* extern */
+M2C_UNK clearScrollerAssetBuffer(void *, s32);                 /* extern */
 M2C_UNK func_8006DA8C(void *);                      /* extern */
 M2C_UNK func_8006DAF0(s32);                         /* extern */
 s32 allocateScrollerAssetBuffer(s32);                             /* extern */
@@ -36,7 +36,7 @@ void initializeScrollerState(u8 *scroller) {
 
     M2C_FIELD(scroller, u16 *, 0x1614) = 0xC8U;
     func_8006DCC0(scroller + 0x344);
-    func_80050650(scroller + 0x1608, M2C_FIELD(scroller, u16 *, 0x1614) + 1);
+    clearScrollerAssetBuffer(scroller + 0x1608, M2C_FIELD(scroller, u16 *, 0x1614) + 1);
     func_80050800(scroller + 0x1608, 0);
     M2C_FIELD(scroller, s32 *, 0) = allocateScrollerAssetBuffer(M2C_FIELD(scroller, u16 *, 0x1614) * 0x10);
     recordCount = M2C_FIELD(scroller, u16 *, 0x1614);

@@ -1,15 +1,19 @@
-extern u32 D_8011FA70;
+extern u32 randomGeneratorState;
 
+/**
+ * Advances the shared pseudorandom generator state and assembles the generated bits into a 32-bit
+ * value. Returns that value for callers needing randomized game behavior.
+ */
 u32 nextRandomValue(void) {
-    register s32 var_a0;
-    register s32 var_a1;
+    register s32 randomBits;
+    register s32 bitIndex;
 
-    D_8011FA70 = D_8011FA70 + 1;
-    var_a0 = 0;
-    for (var_a1 = 0; var_a1 < 0x20; var_a1++) {
-        D_8011FA70 = ((D_8011FA70 << 3) | ((D_8011FA70 >> 29) & 7)) ^ 0x80500000;
-        var_a0 |= (D_8011FA70 & 1) << var_a1;
+    randomGeneratorState = randomGeneratorState + 1;
+    randomBits = 0;
+    for (bitIndex = 0; bitIndex < 0x20; bitIndex++) {
+        randomGeneratorState = ((randomGeneratorState << 3) | ((randomGeneratorState >> 29) & 7)) ^ 0x80500000;
+        randomBits |= (randomGeneratorState & 1) << bitIndex;
     }
-    D_8011FA70 = var_a0;
-    return var_a0;
+    randomGeneratorState = randomBits;
+    return randomBits;
 }

@@ -1,5 +1,5 @@
 typedef struct { f32 x, y, z; } Vec;
-f32 func_800AFF04(void *, void *);
+f32 dotProduct3(void *, void *);
 
 /**
  * Builds a 4x4 reflection matrix for a plane defined by its normal and a point. The matrix reflects
@@ -13,8 +13,8 @@ void buildReflectionMatrix(void *matrix, void *planeNormal, void *planePoint, vo
     pointDelta.x = ((Vec *)planePoint)->x - ((Vec *)referencePoint)->x;
     pointDelta.y = ((Vec *)planePoint)->y - ((Vec *)referencePoint)->y;
     pointDelta.z = ((Vec *)planePoint)->z - ((Vec *)referencePoint)->z;
-    offsetProjection = func_800AFF04(&pointDelta, planeNormal);
-    referenceProjection = func_800AFF04(referencePoint, planeNormal);
+    offsetProjection = dotProduct3(&pointDelta, planeNormal);
+    referenceProjection = dotProduct3(referencePoint, planeNormal);
     *(f32 *)((s8 *)matrix + 0) = -((Vec *)referencePoint)->x * ((Vec *)planeNormal)->x - offsetProjection;
     *(f32 *)((s8 *)matrix + 0x10) = -((Vec *)referencePoint)->x * ((Vec *)planeNormal)->y;
     *(f32 *)((s8 *)matrix + 0x20) = -((Vec *)referencePoint)->x * ((Vec *)planeNormal)->z;

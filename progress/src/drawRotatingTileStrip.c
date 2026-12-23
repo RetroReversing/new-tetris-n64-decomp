@@ -2,7 +2,7 @@ typedef struct { f32 m[4][4]; } Mtx;
 extern void *appendTextureDisplayListCommands(void *, void *);
 extern s32 guMtxF2L(void *, void *);
 extern void multiplyVectorByMatrix(void *, void *, void *);
-extern void func_800B04BC(f32 *, f32, f32, f32);
+extern void buildRotationMatrixForObject(f32 *, f32, f32, f32);
 extern char D_800D3044[];
 extern char D_800D3108[];
 extern s32 D_800D3128;
@@ -72,7 +72,7 @@ void *drawRotatingTileStrip(u8 *displayList) {
         g->w0 = 0xFA000000;
         g->w1 = -0x80;
     }
-    func_800B04BC((f32 *)&rotationMatrix, 0.0f, 0.0f, (f32)D_800D312C);
+    buildRotationMatrixForObject((f32 *)&rotationMatrix, 0.0f, 0.0f, (f32)D_800D312C);
     tileMatrix = rotationMatrix;
     for (tileIndex = 0; tileIndex < 8; tileIndex++) {
         tileOffset.x = (tileIndex * 16.0) + -64.0;

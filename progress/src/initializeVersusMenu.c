@@ -48,7 +48,7 @@ extern M2C_UNK D_8011EF54;
 extern M2C_UNK D_80128EB0;
 extern M2C_UNK D_80128F28;
 extern M2C_UNK D_80128FA0;
-extern void *D_8012901C;
+extern void *wonderViewerMenuHeapBlock;
 extern M2C_UNK *D_8012902C;
 extern s32 D_80129030;
 extern s32 D_80129034;
@@ -99,8 +99,8 @@ void initializeVersusMenu(u8 preservePlayerSettings) {
         *(s32 *)((u8 *)&D_800D3D10 + 0xC) = 0;
     }
     D_800D3CF4 = 0;
-    D_8012901C = allocateScrollerAssetBuffer(getWonderImageLoadSize((s32)&gWonderImageAsset, 0x99));
-    loadWonderImage(&gWonderImageAsset, D_8012901C, 0x99);
+    wonderViewerMenuHeapBlock = allocateScrollerAssetBuffer(getWonderImageLoadSize((s32)&gWonderImageAsset, 0x99));
+    loadWonderImage(&gWonderImageAsset, wonderViewerMenuHeapBlock, 0x99);
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
         *(s32 *)((u8 *)&D_800D40BC + playerIndex * 0x38) = 0xA0;
         *(s32 *)((u8 *)&D_800D40B0 + playerIndex * 0x38) = 0xFF;

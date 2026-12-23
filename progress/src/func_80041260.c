@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80050650(s32, M2C_UNK);                /* extern */
+M2C_UNK clearScrollerAssetBuffer(s32, M2C_UNK);                /* extern */
 s32 allocateScrollerAssetBuffer(M2C_UNK);                         /* extern */
-extern s32 boardCells;
+extern s32 gBoardCells;
 
 void func_80041260(void) {
-    boardCells = allocateScrollerAssetBuffer(0x264);
-    func_80050650(boardCells + 0x258, 1);
+    gBoardCells = allocateScrollerAssetBuffer(0x264);
+    clearScrollerAssetBuffer(gBoardCells + 0x258, 1);
 }

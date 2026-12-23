@@ -1,13 +1,13 @@
 typedef struct { u8 x, y, z; } AiPos;
 typedef struct { u8 pad[0x78]; u8 bits; u8 rest[0xA28 - 0x79]; } AiPlayer;
 extern u8 D_800C55B0[];
-typedef struct { AiPos e[200]; } AiBoard; extern AiBoard *boardCells;
+typedef struct { AiPos e[200]; } AiBoard; extern AiBoard *gBoardCells;
 extern u8 *gCurrentFallingPiece;
 extern AiPlayer *gMultisquareTrailVertices;
 u8 countConnectedBoardCells();
 s32 countMatchingPiecePatterns();
 s32 placePieceOnBoard();
-s32 func_8004191C();
+s32 hasNoBlockedCellsInColumn();
 s32 findAiPlacementForPiece();
 s32 validatePiecePlacement();
 s32 initializePieceVisuals();
@@ -80,7 +80,7 @@ s32 func_8003E68C(AiPos *arg0, u8 arg1, u8 arg2, u8 arg3, s16 *arg4, u8 arg5)
                 {
                   for (i = 0; i < 4; i++)
                   {
-                    cell = (u8 *) &boardCells->e[(i + arg0->x) + (j + arg0->y) * 10];
+                    cell = (u8 *) &gBoardCells->e[(i + arg0->x) + (j + arg0->y) * 10];
                     if (cell[0] == 7)
                     {
                       sp44[(i * 4) + j] = -1;
@@ -131,7 +131,7 @@ s32 func_8003E68C(AiPos *arg0, u8 arg1, u8 arg2, u8 arg3, s16 *arg4, u8 arg5)
               }
             }
             placePieceOnBoard(x, sp57, rot, 7);
-            if ((sp57 == 0) || (func_8004191C(x, sp57) != 0))
+            if ((sp57 == 0) || (hasNoBlockedCellsInColumn(x, sp57) != 0))
             {
               break;
             }

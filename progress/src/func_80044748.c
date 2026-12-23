@@ -1,8 +1,8 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
-void func_80044628();
+void initializeScrollerDisplay();
 void advanceMenuFadeAmount();
-s32 func_8004619C();
+s32 isHallOfFameInitialsCharacter();
 s32 getHallOfFamePage();
 s32 func_80046388();
 void waitForAssetTransfers();
@@ -78,14 +78,14 @@ void func_80044748(void) {
                     if (((getHallOfFamePage(M2C_FIELD(temp_s0, s8 *, 1)) >= 3) && (var_s1 >= 4)) || ((getHallOfFamePage(M2C_FIELD(temp_s0, s8 *, 1)) < 3) && (var_s1 >= 3))) {
                         D_800E1F64 = M2C_FIELD(*(s32 *)(M2C_FIELD(temp_s0, s32 *, 8) + (var_s1 * 4)), s32 *, 4);
                         D_800E1F60 = *(s32 *)*(s32 *)(M2C_FIELD(temp_s0, s32 *, 8) + (var_s1 * 4));
-                        func_80044628(*(s32 *)(M2C_FIELD(temp_s0, s32 *, 8) + (var_s1 * 4)));
+                        initializeScrollerDisplay(*(s32 *)(M2C_FIELD(temp_s0, s32 *, 8) + (var_s1 * 4)));
                         func_800A6AA8(D_800E1F64);
                         D_800E1F64 = 0;
                         func_800A6A2C(D_800E1F60);
                         D_800E1F60 = 0;
                         waitForAssetTransfers();
                     }
-                    if ((*(D_800CF5F0 + M2C_FIELD(temp_s0, s8 *, 1)) == var_s1) && (func_8004619C(M2C_FIELD(temp_s0, s8 *, 1)) != 0)) {
+                    if ((*(D_800CF5F0 + M2C_FIELD(temp_s0, s8 *, 1)) == var_s1) && (isHallOfFameInitialsCharacter(M2C_FIELD(temp_s0, s8 *, 1)) != 0)) {
                         if (getHallOfFamePage(M2C_FIELD(temp_s0, s8 *, 1)) >= 3) {
                             M2C_FIELD(temp_s0, u8 *, 0) = 2U;
                         } else {

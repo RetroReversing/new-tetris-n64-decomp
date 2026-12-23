@@ -6,7 +6,7 @@ void func_80041E88(void);
 void sortDisplayListEntries(s32);
 extern s32 gAiPlacementData;
 extern u8 *D_800E1F20;
-extern s32 *D_800E1F40;
+extern s32 *gSidewaysPiecePreview;
 typedef struct { u8 b[3]; } Ent;
 typedef struct { Ent e[400]; } Tbl;
 
@@ -39,7 +39,7 @@ void buildAiDisplayPlacements(u8 player, u8 board, s8 mode)
       temp_s2 = temp_s7[4];
       temp_s7 += 2;
       placePieceOnBoard(temp_s0, temp_s1, temp_s2, 8);
-      temp_s6 = ((u8 *) (*D_800E1F40)) + (var_s4 * 8);
+      temp_s6 = ((u8 *) (*gSidewaysPiecePreview)) + (var_s4 * 8);
       temp_s6[2] = temp_s0;
       temp_s6[3] = temp_s1;
       temp_s6[4] = temp_s2;

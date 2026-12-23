@@ -20,7 +20,7 @@ u32 func_800AA038();
 s32 func_800AA3F4();
 s32 func_800AA874();
 s32 destroyResourceBundle();
-s32 func_800AB934();
+s32 releaseOverlayResource();
 extern s32 D_800D7B00[];
 
 /** Dispatches the overlay resource update to the handler selected by its current state. */
@@ -51,7 +51,7 @@ void dispatchOverlayResourceUpdate(s32 resourceIndex) {
             destroyResourceBundle(temp_a1);
             return;
         case 6:
-            func_800AB934(temp_a1);
+            releaseOverlayResource(temp_a1);
             break;
         }
     }

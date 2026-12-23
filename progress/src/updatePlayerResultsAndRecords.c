@@ -2,7 +2,7 @@ typedef struct { u8 b[0x78]; } E78; typedef struct { s32 m0; E78 e[32]; } P78;
 typedef struct { u8 m0; s8 m1[4]; u8 m5; u8 pad6[2]; u32 m8[4]; s32 m18[4]; s32 m28[4]; u32 m38; s32 m3C[4]; } Rec55000;
 s32 countQualifiedPlayers();
 s32 getRecordFlags();
-void *func_8007AA5C();
+void *findPlayerRecordEntry();
 s32 func_8007AADC();
 void func_8007B420();
 void updateWonderBackdropDisplay();
@@ -84,7 +84,7 @@ void updatePlayerResultsAndRecords(void)
     for (playerIndex = 0; playerIndex < ((s32) (*((u8 *) (results + 5)))); playerIndex++)
     {
       {
-        profile = func_8007AA5C("GUEST\0\0\0\0  \016\0\0\0", ((playerIndex * 0xD8) + 0xE13C) + D_80110A00);
+        profile = findPlayerRecordEntry("GUEST\0\0\0\0  \016\0\0\0", ((playerIndex * 0xD8) + 0xE13C) + D_80110A00);
       }
       if (profile != NULL)
       {

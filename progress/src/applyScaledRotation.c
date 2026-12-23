@@ -1,7 +1,7 @@
 typedef struct { f32 m00, m01, m02, m10, m11, m12, m20, m21, m22; } M3x3;
 typedef struct { f32 x, y, z; } Vec3_;
 typedef struct { f32 m00, m01, m02, m03, m10, m11, m12, m13, m20, m21, m22, m23, m30, m31, m32, m33; } M4x4;
-void func_800B0890(f32 *, f32 *, f32 *);
+void multiplyRotationMatrices(f32 *, f32 *, f32 *);
 
 /**
  * Builds a 3x3 basis from the supplied axis vectors and scale, then multiplies it into the matrix. The
@@ -31,7 +31,7 @@ void applyScaledRotation(M4x4 *matrix, Vec3_ *scale, Vec3_ *xAxis, Vec3_ *yAxis,
     basis.m02 = zAxis->x;
     basis.m12 = zAxis->y;
     basis.m22 = zAxis->z;
-    func_800B0890((f32 *) &rotation, (f32 *) &basis, (f32 *) &scaledBasis);
+    multiplyRotationMatrices((f32 *) &rotation, (f32 *) &basis, (f32 *) &scaledBasis);
     originalMatrix = *matrix;
     matrix->m00 = rotation.m00 * originalMatrix.m00 + rotation.m01 * originalMatrix.m01 + rotation.m02 * originalMatrix.m02;
     matrix->m10 = rotation.m00 * originalMatrix.m10 + rotation.m01 * originalMatrix.m11 + rotation.m02 * originalMatrix.m12;

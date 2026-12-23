@@ -9,7 +9,7 @@ typedef struct { u8 m0; u8 next; u8 pad[0xA46]; } Player;
 typedef struct { u8 pad[0x51F0]; Player p[2]; u8 pad2[4]; u8 who; } Game;
 void advanceAiPlacementRows(u8 *, u8);
 void func_8003F760(Path *, u8, s8, u8, u8);
-void func_80041DA0(Step *, Step *);
+void copyPieceCell(Step *, Step *);
 void func_800427B8(u8, Step *);
 void buildAiPlacementCandidates(u8, u8);
 s32 runAiPlacementTurn(Path *, u8);
@@ -19,8 +19,8 @@ s32 countValidBoardRows(u8 *);
 s32 placePieceOnBoard(u8, u8, u8, u8);
 void initializePieceVisuals(u8);
 extern Ai *gAiPlacementData;
-extern Board *boardCells;
-extern s32 *D_800E1F40;
+extern Board *gBoardCells;
+extern s32 *gSidewaysPiecePreview;
 extern u8 D_800E1F53;
 extern u8 D_800E1F54;
 extern s8 D_800E1F55;
@@ -77,12 +77,12 @@ void buildAiPlacementPlan(void) {
         candidateScore = 0;
         if (useAlternatePiece != 0) {
             func_800427B8(candidateIndex, &alternatePlacement);
-            candidateScore = ((Move *) *D_800E1F40)[candidateIndex].score;
+            candidateScore = ((Move *) *gSidewaysPiecePreview)[candidateIndex].score;
         }
         if ((candidateScore != 0x7FFF) && (currentPiece != nextPiece)) {
             initializePieceVisuals(nextPiece);
             if (prepareAiPlacementCandidates(1, D_800E1F53) != 0) {
-                if (candidateScore < ((Move *) *D_800E1F40)[candidateIndex].score) {
+                if (candidateScore < ((Move *) *gSidewaysPiecePreview)[candidateIndex].score) {
                     func_800427B8(candidateIndex, &alternatePlacement);
                     swapPiece = 1;
                     useAlternatePiece = 1;
@@ -97,11 +97,11 @@ void buildAiPlacementPlan(void) {
     if ((forceFallback != 0) || (useAlternatePiece == 0)) {
         buildAiDisplayPlacements(forceFallback, 0, D_800E1F55);
         func_800427B8(fallbackMode, &fallbackPlacement);
-        candidateScore = ((Move *) *D_800E1F40)[fallbackMode].score;
+        candidateScore = ((Move *) *gSidewaysPiecePreview)[fallbackMode].score;
         if (currentPiece != nextPiece) {
             initializePieceVisuals(nextPiece);
             buildAiDisplayPlacements(forceFallback, 1, D_800E1F55);
-            if (candidateScore < ((Move *) *D_800E1F40)[fallbackMode].score) {
+            if (candidateScore < ((Move *) *gSidewaysPiecePreview)[fallbackMode].score) {
                 func_800427B8(fallbackMode, &fallbackPlacement);
                 swapPiece = 1;
             } else {
@@ -115,15 +115,15 @@ void buildAiPlacementPlan(void) {
     plannedPath->e[1].op = 0;
     placementStep = &plannedPath->e[1];
     if (useAlternatePiece != 0) {
-        func_80041DA0(placementStep, &alternatePlacement);
+        copyPieceCell(placementStep, &alternatePlacement);
     } else {
-        func_80041DA0(placementStep, &fallbackPlacement);
+        copyPieceCell(placementStep, &fallbackPlacement);
     }
     if (gAiPlacementData->flags & 8) {
         placePieceOnBoard(placementStep->x, placementStep->y, placementStep->rot, 8);
         for (candidateIndex = 0; candidateIndex < 20; candidateIndex++) {
             for (fallbackMode = 0; fallbackMode < 10; fallbackMode++) {
-                if (boardCells->e[fallbackMode + candidateIndex * 10].kind == 7) {
+                if (gBoardCells->e[fallbackMode + candidateIndex * 10].kind == 7) {
                     break;
                 }
             }

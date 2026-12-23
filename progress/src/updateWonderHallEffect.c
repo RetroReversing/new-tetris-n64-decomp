@@ -1,9 +1,9 @@
 extern void advanceWonderHallEffect(void *, u8);
-extern void func_800690E4(void *, u8);
+extern void resetWonderHallEffectPieces(void *, u8);
 extern void advanceWonderHallAnimation(void *, u8);
 extern void prepareWonderHallPieces(void *, u8);
-extern void func_8006942C(void *, u8);
-extern void func_800694B0(void *, u8);
+extern void updatePieceMoveSoundTimer(void *, u8);
+extern void resetWonderHallEffectPiecesAlternate(void *, u8);
 extern void reportGameError(char *, char *);
 extern char D_800DD5A0[];
 extern char D_800DD5B0[];
@@ -25,7 +25,7 @@ u8 updateWonderHallEffect(u8 *effect, u8 playerIndex) {
             advanceWonderHallEffect(effect, playerIndex);
             break;
         case 3:
-            func_800690E4(effect, playerIndex);
+            resetWonderHallEffectPieces(effect, playerIndex);
             break;
         case 4:
             advanceWonderHallAnimation(effect, playerIndex);
@@ -34,10 +34,10 @@ u8 updateWonderHallEffect(u8 *effect, u8 playerIndex) {
             prepareWonderHallPieces(effect, playerIndex);
             break;
         case 6:
-            func_8006942C(effect, playerIndex);
+            updatePieceMoveSoundTimer(effect, playerIndex);
             break;
         case 7:
-            func_800694B0(effect, playerIndex);
+            resetWonderHallEffectPiecesAlternate(effect, playerIndex);
             break;
         default:
             reportGameError(D_800DD5A0, D_800DD5B0);

@@ -15,7 +15,7 @@ extern void *func_8006ADA4(void);
 extern void *func_8006D200(void *, void *, void *);
 extern void func_8006D2C0(u8 *, U4, s16);
 extern void *initializeTrailSystem(void *, s32);
-extern void *func_800713F0(void *, s32 *);
+extern void *synchronizeLinkCableInputQueue(void *, s32 *);
 extern void *func_800723A0(u8, u8, s32);
 extern void *updateLandfillPieceRenderState(u8, s32);
 extern s32 func_8007283C(void);
@@ -41,7 +41,7 @@ void setupGameSession(u8 *gameSession, void *gameSettings)
   *((u8 *) (gameSession + 2)) = 1;
   *((u8 *) (gameSession + 3)) = 0;
   *((u8 *) (gameSession + 4)) = 1;
-  func_800713F0(gameSession + 0x6690, &randomSeed);
+  synchronizeLinkCableInputQueue(gameSession + 0x6690, &randomSeed);
   initializeTrailSystem(gameSession + 0x7D0, *((s32 *) (((s8 *) gameSettings) + 4)));
   initializePlayfieldGraphics(*((u8 *) (((s8 *) gameSettings) + 8)));
   func_8006D200(gameSession + 0x830, gameSession + 0x6690, gameSession + 0x7D0);

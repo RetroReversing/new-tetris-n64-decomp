@@ -40,7 +40,7 @@ extern M2C_UNK D_8011EF54;
 extern M2C_UNK D_80128EB0;
 extern M2C_UNK D_80128F28;
 extern M2C_UNK D_80128FA0;
-extern void *D_8012901C;
+extern void *wonderViewerMenuHeapBlock;
 extern M2C_UNK gWonderViewerMenuText;
 extern void *gWonderViewerRenderBuffer;
 
@@ -65,8 +65,8 @@ void initializeMenuScene(s32 menuMode, s32 selectedPlayerCount) {
     gWonderViewerRenderBuffer = allocateScrollerAssetBuffer(0x3A988);
     clearWonderViewerBuffer(gWonderViewerRenderBuffer, 0x1D4C4, 0);
     initializeWonderViewerFramebuffer(&gWonderViewerMenuText, -1, 0x190, 0x12C, (s32)gWonderViewerRenderBuffer);
-    D_8012901C = allocateScrollerAssetBuffer(getWonderImageLoadSize((s32)&gWonderImageAsset, 0x99));
-    loadWonderImage(&gWonderImageAsset, D_8012901C, 0x99);
+    wonderViewerMenuHeapBlock = allocateScrollerAssetBuffer(getWonderImageLoadSize((s32)&gWonderImageAsset, 0x99));
+    loadWonderImage(&gWonderImageAsset, wonderViewerMenuHeapBlock, 0x99);
     loadScrollerImagePaletteMap(&D_80128EB0, 7);
     loadScrollerImagePaletteMap(&D_80128F28, 8);
     loadScrollerImagePaletteMap(&D_80128FA0, 9);

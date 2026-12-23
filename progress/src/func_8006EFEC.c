@@ -1,5 +1,5 @@
 s32 advancePiecePreviewAnimation(s32 *arg0);
-void func_800709D8(void *arg0, u8 arg1);
+void setPlayerVisualState(void *arg0, u8 arg1);
 extern void *D_8011FC00;
 
 void func_8006EFEC(void) {
@@ -12,7 +12,7 @@ void func_8006EFEC(void) {
     if (var_s2 != 0) {
         do {
             if (*var_s1 != 0) {
-                func_800709D8((void *)((s32)*var_s1 + 0x28), *((u8 *)temp_s0 + 6));
+                setPlayerVisualState((void *)((s32)*var_s1 + 0x28), *((u8 *)temp_s0 + 6));
                 advancePiecePreviewAnimation(var_s1);
                 var_s2--;
             }

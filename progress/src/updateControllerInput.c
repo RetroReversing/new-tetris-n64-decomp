@@ -1,12 +1,12 @@
 typedef struct { s16 m0; s8 m2; s8 m3; s32 m4, m8, mC; } B;
 typedef struct { s32 m0; s16 m4; s16 m6; } Rec;
-s16 func_800A3534(void *arg0);
+s16 readControllerSample(void *arg0);
 s32 updateControllerPadState(s32, B *, void *);
 
 void updateControllerInput(void *arg0) {
     B sp20;
     s16 idx;
-    if (func_800A3534(arg0) > 0) {
+    if (readControllerSample(arg0) > 0) {
         Rec *rec;
         idx = *(s16 *)((s8 *)arg0 + 2);
         rec = *(Rec **)((s8 *)arg0 + 0x10);

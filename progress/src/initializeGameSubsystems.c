@@ -7,9 +7,9 @@ s32 func_80053538();
 s32 func_800535A0();
 s32 func_8005ED58();
 s32 func_8006110C();
-s32 func_8007DFC0();
+s32 configureVideoHeapBounds();
 s32 initializeAudio();
-s32 func_800A34A8();
+s32 initializeScrollerAssetTables();
 s32 initializeScrollerAssetEntries();
 s32 osCreateMesgQueue();
 extern s32 D_800CFD50;
@@ -51,14 +51,14 @@ void initializeGameSubsystems(void) {
     D_800CFD68 = 0x190;
     D_800CFD6C = 0x12C;
     func_8006110C(0x190, 0x12C);
-    func_8007DFC0(D_8012F7D0, D_8034AD00 - (s32) &D_8012F7D0);
+    configureVideoHeapBounds(D_8012F7D0, D_8034AD00 - (s32) &D_8012F7D0);
     initializeScrollerAssetEntries(D_A8190, D_ADAE0);
     func_80053538();
     func_80053500();
     initializeVideoBuffersAndTasks();
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
         D_8011F210 = (s16 *)((playerIndex * 0xB8) + wonderPauseMenuTextBuffer);
-        func_800A34A8((playerIndex * 0xB8) + wonderPauseMenuTextBuffer + 4);
+        initializeScrollerAssetTables((playerIndex * 0xB8) + wonderPauseMenuTextBuffer + 4);
         func_800535A0(playerIndex);
     }
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {

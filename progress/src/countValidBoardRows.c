@@ -1,4 +1,4 @@
-extern u8 *boardCells;
+extern u8 *gBoardCells;
 extern u8 *boardCellStorage;
 
 s32 getBoardPieceRowInfo(u8 *, s32);
@@ -13,9 +13,9 @@ s32 countValidBoardRows(u8 *firstOccupiedRow) {
     register u8 cellIndex;
 
     validRowCount = 0;
-    if (boardCells != 0) {
+    if (gBoardCells != 0) {
         for (cellIndex = 0; cellIndex < 200; cellIndex++) {
-            if (getBoardPieceRowInfo((u8 *)((u32)boardCells + cellIndex * 3), cellIndex) != 0) {
+            if (getBoardPieceRowInfo((u8 *)((u32)gBoardCells + cellIndex * 3), cellIndex) != 0) {
                 if (validRowCount == 0) {
                     *firstOccupiedRow = cellIndex / 10;
                 }
@@ -25,7 +25,7 @@ s32 countValidBoardRows(u8 *firstOccupiedRow) {
         if (validRowCount == 0) {
             *firstOccupiedRow = 20;
         }
-        copyScrollerAssetData(boardCells + 0x258, boardCellStorage + 0x1608);
+        copyScrollerAssetData(gBoardCells + 0x258, boardCellStorage + 0x1608);
     }
     return validRowCount;
 }

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_8006E8B0(void *, s32, s32);            /* extern */
 M2C_UNK func_8006E8F8(void *, s32, s32);            /* extern */
-s32 func_8006ED94();                                /* extern */
+s32 allocateBoardPieceRenderState();                                /* extern */
 M2C_UNK resetPieceDisplayState(s32);                         /* extern */
 M2C_UNK func_80070820(s32, s32);                    /* extern */
 
@@ -27,7 +27,7 @@ M2C_UNK func_80070820(s32, s32);                    /* extern */
  * resets its display state.
  */
 void initializeBoardPieceCell(void *pieceCell, s32 column, s32 row, s32 pieceType) {
-    M2C_FIELD(pieceCell, s32 *, 4) = func_8006ED94();
+    M2C_FIELD(pieceCell, s32 *, 4) = allocateBoardPieceRenderState();
     func_80070820(M2C_FIELD(pieceCell, s32 *, 4) + 0x28, pieceType);
     func_8006E8B0(pieceCell, column, row);
     func_8006E8F8(pieceCell, column, row);

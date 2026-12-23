@@ -1,7 +1,7 @@
 #define BYTE(p, o) (*(u8 *)((s8 *)(p) + (o)))
 #define PTR(p, o) (*(s32 **)((s8 *)(p) + (o)))
 #define STOREB(v) (*(s8 *)((s8 *)(base + 0x7FFF) + 0x64F9) = (s8)(v))
-void func_80090A44(void);
+void unloadWonderViewerMenuAssets(void);
 s32 chooseRandomPieceVariant(s32, s32);
 s32 getGameUpdateDelta(void);
 void initializeAiPlayer(s32, s32, s32);
@@ -58,7 +58,7 @@ void updateGameFlowAndControllers(void)
   if (D_800D3CF0 == 1)
   {
     waitForAssetTransfers();
-    func_80090A44();
+    unloadWonderViewerMenuAssets();
     wonderSceneReady = 9;
     if (gWonderViewerAssets >= 7)
     {
@@ -82,7 +82,7 @@ void updateGameFlowAndControllers(void)
   if (D_800D3CF0 == 3)
   {
     waitForAssetTransfers();
-    func_80090A44();
+    unloadWonderViewerMenuAssets();
     if (chooseRandomPieceVariant(0, 0xA) < 8)
     {
       s32 sp30;
@@ -116,7 +116,7 @@ void updateGameFlowAndControllers(void)
     if (D_800D3D9C == 5)
     {
       waitForAssetTransfers();
-      func_80090A44();
+      unloadWonderViewerMenuAssets();
     }
     if ((D_800D3D9C--) == 0)
     {
@@ -132,7 +132,7 @@ void updateGameFlowAndControllers(void)
     if (D_800D3CF0 == 4)
     {
       waitForAssetTransfers();
-      func_80090A44();
+      unloadWonderViewerMenuAssets();
       wonderSceneReady = 0xD;
       initializeBackdropScene(1);
       D_800D3CF0 = 0;
@@ -141,7 +141,7 @@ void updateGameFlowAndControllers(void)
     if (D_800D3CF0 == 5)
     {
       waitForAssetTransfers();
-      func_80090A44();
+      unloadWonderViewerMenuAssets();
       wonderSceneReady = 0x10;
       D_800D3CF0 = 0;
       return;

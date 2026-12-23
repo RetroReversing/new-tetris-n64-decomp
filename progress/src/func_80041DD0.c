@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK *allocateScrollerAssetBuffer(M2C_UNK);                    /* extern */
-extern M2C_UNK *D_800E1F40;
+extern M2C_UNK *gSidewaysPiecePreview;
 
 void func_80041DD0(void) {
-    D_800E1F40 = allocateScrollerAssetBuffer(4);
-    if (D_800E1F40 != NULL) {
-        *D_800E1F40 = allocateScrollerAssetBuffer(0x640);
+    gSidewaysPiecePreview = allocateScrollerAssetBuffer(4);
+    if (gSidewaysPiecePreview != NULL) {
+        *gSidewaysPiecePreview = allocateScrollerAssetBuffer(0x640);
     }
 }

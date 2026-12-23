@@ -1,4 +1,4 @@
-extern s32 *boardCells;
+extern s32 *gBoardCells;
 
 /**
  * Scans the board for occupied cells and writes the minimum and maximum row and column bounds. The
@@ -18,7 +18,7 @@ void getPieceBounds(u8 *minRow, u8 *maxRow, u8 *minColumn, u8 *maxColumn) {
     *maxColumn = 0;
     for (row = 0; row < 0xA; row = (row + 1) & 0xFF) {
         for (column = 0; column < 0x14; column = (column + 1) & 0xFF) {
-            if (*(u8 *)((u8 *)boardCells + ((row + column * 0xA) * 3)) == 8) {
+            if (*(u8 *)((u8 *)gBoardCells + ((row + column * 0xA) * 3)) == 8) {
                 if (row < *minRow) {
                     *minRow = row;
                 }

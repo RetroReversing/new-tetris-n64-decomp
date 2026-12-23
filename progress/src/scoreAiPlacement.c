@@ -14,8 +14,8 @@ extern AiList *D_800E1F20;
 typedef struct { AiTri c[200]; } AiGrid;
 typedef struct { AiTri c[20][10]; } AiGrid2;
 typedef struct { u8 x, y, z; } AiPos;
-extern AiTri *boardCells;
-extern s32 *D_800E1F40;
+extern AiTri *gBoardCells;
+extern s32 *gSidewaysPiecePreview;
 /**
  * Evaluates candidate AI piece placements against the board, scores the valid positions and appends
  * them to the score list. It returns early with a maximum-score entry when a placement completes the
@@ -63,7 +63,7 @@ s32 scoreAiPlacement(AiPiece *arg0, u8 arg1, u8 *arg2, u8 arg3, u8 arg4)
       {
         if (sp58 == 4)
         {
-          temp_s5 = (u8 *) &((AiScore *) *D_800E1F40)[var_s0];
+          temp_s5 = (u8 *) &((AiScore *) *gSidewaysPiecePreview)[var_s0];
           *(temp_s5 + 2) = sp5B;
           *(temp_s5 + 3) = sp5A;
           *(temp_s5 + 4) = sp59;
@@ -89,7 +89,7 @@ s32 scoreAiPlacement(AiPiece *arg0, u8 arg1, u8 *arg2, u8 arg3, u8 arg4)
           {
             for (var_s2 = 0; var_s2 < 4; var_s2++)
             {
-              temp_s6 = (u8 *) &((AiPos *) boardCells)[(var_s2 + ((AiPos *) temp_s4)->x) + (var_s3 + ((AiPos *) temp_s4)->y) * 10];
+              temp_s6 = (u8 *) &((AiPos *) gBoardCells)[(var_s2 + ((AiPos *) temp_s4)->x) + (var_s3 + ((AiPos *) temp_s4)->y) * 10];
               if ((*(temp_s6 + 0)) == 7)
               {
                 sp40[(var_s2 * 4) + var_s3] = -1;
@@ -130,7 +130,7 @@ s32 scoreAiPlacement(AiPiece *arg0, u8 arg1, u8 *arg2, u8 arg3, u8 arg4)
       }
         if (sp52 != 0)
         {
-          temp_s5 = (u8 *) &((AiScore *) *D_800E1F40)[var_s0];
+          temp_s5 = (u8 *) &((AiScore *) *gSidewaysPiecePreview)[var_s0];
           *(temp_s5 + 2) = sp5B;
           *(temp_s5 + 3) = sp5A;
           *(temp_s5 + 4) = sp59;

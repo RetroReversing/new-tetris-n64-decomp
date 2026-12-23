@@ -11,7 +11,7 @@ s32 clearWonderImageBuffers(s32, s32);
 s32 loadWonderSceneAssets(s32, s32 *, s32);
 s32 waitForGraphicsTaskCompletion(s32 *);
 s32 updateControllerInput(void *);
-s32 func_800A3534(void *);
+s32 readControllerSample(void *);
 extern s32 gVideoModeSelection;
 extern u8 D_800CFE50;
 extern s32 D_800CFE54;
@@ -41,13 +41,13 @@ void updateControllerInputState(void)
     D_800CFE54 = 0;
     return;
   }
-  if (func_800A3534(D_8011F210 + 4) != 0)
+  if (readControllerSample(D_8011F210 + 4) != 0)
   {
     do
     {
       updateControllerInput(D_8011F210 + 4);
     }
-    while (func_800A3534(D_8011F210 + 4) != 0);
+    while (readControllerSample(D_8011F210 + 4) != 0);
   }
   *((s32 **) (((char *) D_8011F210) + 0x1C)) = (s32 *) (*((s32 **) (((char *) D_8011F210) + 0x18)));
   *((s32 *) (((char *) D_8011F210) + 0x24)) = (s32) ((*(*((s32 **) (((char *) D_8011F210) + 0x1C)))) & ((*((s32 *) (((char *) D_8011F210) + 0x20))) ^ (-1)));

@@ -20,7 +20,7 @@ s32 func_8004624C(s8); /* matched callee */
 void func_8007ECC8(f32); /* matched callee */
 M2C_UNK initializeHallOfFameEntries(void *);                      /* extern */
 M2C_UNK loadHallOfFamePageAssets(void *);                      /* extern */
-s32 func_8004619C(s8);                              /* extern */
+s32 isHallOfFameInitialsCharacter(s8);                              /* extern */
 extern s8 D_800CF830;
 extern s8 D_800CF834;
 extern s8 gWonderViewerAssets;
@@ -44,7 +44,7 @@ void refreshHallOfFameMenu(void *menuState) {
         D_800CF83C = gWonderViewerAssets;
         func_8007ECC8(90.0f);
         pageChanged = 1;
-    } else if (func_8004619C(M2C_FIELD(menuState, s8 *, 1)) != 0) {
+    } else if (isHallOfFameInitialsCharacter(M2C_FIELD(menuState, s8 *, 1)) != 0) {
         loadHallOfFamePageAssets(menuState);
     } else {
         initializeHallOfFameEntries(menuState);

@@ -1,4 +1,4 @@
-void func_8006593C(void *, s32);
+void advancePieceMotion(void *, s32);
 void func_800655C4(void *, s32);
 void updateHeldPieceAudioMorphs(s32, s32);
 void advanceHeldPieceMotion(void *, u32);
@@ -10,7 +10,7 @@ void reportGameError(u8 *, void *);
  * hold states, updates its display, audio morphs, and movement.
  */
 void updateHeldPiece(u8 *pieceHold, s32 frames) {
-    func_8006593C(pieceHold + 0x538, frames);
+    advancePieceMotion(pieceHold + 0x538, frames);
     switch (*pieceHold) {
         case 0:
             break;

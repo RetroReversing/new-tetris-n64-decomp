@@ -16,7 +16,7 @@ M2C_UNK osPiStartDma(OSIoBlock *, M2C_UNK, M2C_UNK, s32, s32, s32, M2C_UNK *);
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK **, M2C_UNK);
 M2C_UNK osSendMesg(s32, void *, M2C_UNK);
 M2C_UNK osWritebackDCache(s32, s32);
-extern M2C_UNK D_8012CA10;
+extern M2C_UNK gEepromRequestQueue;
 extern M2C_UNK D_8012CA48;
 extern s32 D_8012CADC;
 
@@ -31,7 +31,7 @@ void runPiDmaWorker(void) {
     OSIoBlock deviceIoBlock;
 
 loop_1:
-    osRecvMesg(&D_8012CA10, &request, 1);
+    osRecvMesg(&gEepromRequestQueue, &request, 1);
     switch (M2C_FIELD(request, u8 *, 0xC)) {
         case 0:
             osInvalDCache(M2C_FIELD(request, s32 *, 4), M2C_FIELD(request, s32 *, 8));

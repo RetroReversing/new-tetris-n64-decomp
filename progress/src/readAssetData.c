@@ -30,7 +30,7 @@ typedef struct {
     s32 *ptr;
 } LocalStruct;
 
-extern s32 D_8012CA10;
+extern s32 gEepromRequestQueue;
 s32 osCreateMesgQueue(OSMesgQueue *, s32 *, s32);
 s32 osSendMesg(s32 *, s32 *, s32);
 s32 osRecvMesg(OSMesgQueue *, s32 *, s32);
@@ -50,6 +50,6 @@ void readAssetData(s32 arg0, s32 arg1, s32 arg2) {
     sp24 = arg2;
     sp28.ptr = &sp38;
     sp28.flag = 0;
-    osSendMesg(&D_8012CA10, &sp1C, 1);
+    osSendMesg(&gEepromRequestQueue, &sp1C, 1);
     osRecvMesg(&sp38, &sp1C, 1);
 }

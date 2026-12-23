@@ -9,7 +9,7 @@ extern void func_80052DA0(u8 *, u32);
 extern void advanceGameFinishEffectTimer(u8 *, u32);
 extern void func_80052FC8(u8 *, u32);
 extern void advanceClampedValue(void *, f32);
-extern void func_8006F064(void *, s32);
+extern void setVisualStateForActivePlayers(void *, s32);
 
 /**
  * Updates the game-finish state, copies its elapsed frame count to related render data, and runs the
@@ -31,7 +31,7 @@ u8 updateGameFinishState(u8 *finishState, u32 frameCount) {
     D_8011F230[0x5729] = elapsedFrames;
     D_8011F230[0x5C58] = elapsedFrames;
     D_8011F230[0x6171] = elapsedFrames;
-    func_8006F064(D_8011FC00, elapsedFrames);
+    setVisualStateForActivePlayers(D_8011FC00, elapsedFrames);
 
     switch (finishState[0]) {
         case 1:

@@ -178,5 +178,5 @@ typedef struct ModelObject {
     ModelData *model;
 } ModelObject;
 
-extern s32 *D_800E1F40;
+extern s32 *gSidewaysPiecePreview;
 

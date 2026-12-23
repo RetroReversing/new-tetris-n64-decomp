@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_8004A5A0(s32 *, s32 *, s32); /* extern */
-s32 func_80073AC4(void *);                      /* extern */
+s32 destroyLandfillEntries(void *);                      /* extern */
 s32 func_80073BA4();                            /* extern */
 s32 func_800744C0(void *);                      /* extern */
 s32 releaseHeapBlock(s32);                         /* extern */
@@ -29,16 +29,16 @@ void destroyLandfill(u8 *landfill) {
 
     switch (((*(u8 *)((s8 *)landfill + 5)))) {
         case 0:
-            func_80073AC4(landfill + 8);
+            destroyLandfillEntries(landfill + 8);
             func_80073BA4();
             break;
         case 1:
-            func_80073AC4(landfill + 8);
+            destroyLandfillEntries(landfill + 8);
             func_80073BA4();
             func_800744C0(landfill + 0x30);
             break;
         case 2:
-            func_80073AC4(landfill + 8);
+            destroyLandfillEntries(landfill + 8);
             func_80073BA4();
             break;
         default:

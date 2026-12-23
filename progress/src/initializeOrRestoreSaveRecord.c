@@ -13,13 +13,13 @@ typedef struct {
 extern s32 bcmp(void *, void *, s32);
 extern void bzero(void *, s32);
 extern void updateSaveRecordRanks(void);
-extern u32 func_8007BCC4(void *, u32);
+extern u32 computeSaveRecordChecksum(void *, u32);
 extern void initializePlayerNameEntries(void *);
 extern void *allocateScrollerAssetBuffer(s32);
 extern void setWonderBackdropFrame(u16, void *);
 extern void rebuildAudioVolumeTable(u16);
-extern void func_800AC1A8(void *, u32, u32);
-extern void func_800AC22C(void *, u32, u32);
+extern void sendSynchronousRequest(void *, u32, u32);
+extern void writeEepromBlockSynchronously(void *, u32, u32);
 extern u64 osGetTime(void);
 extern s32 gVideoModeSelection;
 extern s32 D_8000030C;
@@ -41,7 +41,7 @@ void initializeOrRestoreSaveRecord(u8 mode) {
     if (mode == 0) {
         D_8011FCF0 = allocateScrollerAssetBuffer(0x1900);
         save = D_8011FCF0;
-        func_800AC1A8(save, 0x08000000, 0x1900);
+        sendSynchronousRequest(save, 0x08000000, 0x1900);
     }
     save = D_8011FCF0;
     if (bcmp(save->magic, "0.0b", 4) != 0 || mode == 1) {
@@ -56,20 +56,20 @@ void initializeOrRestoreSaveRecord(u8 mode) {
         save->unk18EC = 0;
         save->unk18F4 = (u64)(osGetTime()) * 64LL / 3LL;
         initializePlayerNameEntries(D_8011FCF0);
-        save->checksum = func_8007BCC4(save, 0x18FC);
-        func_800AC22C(save, 0x08000000, 0x1900);
-        func_800AC22C(save, 0x08001900, 0x1900);
-        func_800AC22C(save, 0x08003200, 0x1900);
+        save->checksum = computeSaveRecordChecksum(save, 0x18FC);
+        writeEepromBlockSynchronously(save, 0x08000000, 0x1900);
+        writeEepromBlockSynchronously(save, 0x08001900, 0x1900);
+        writeEepromBlockSynchronously(save, 0x08003200, 0x1900);
         rebuildAudioVolumeTable(save->unk18E8);
         setWonderBackdropFrame(save->unk18E4, &gWonderBackdropState);
         D_800D4914 = save->unk18E4 / 2340;
         D_800D4CD8 = save->unk18E8 / 2340;
     } else {
-        if (func_8007BCC4(save, 0x18FC) != save->checksum) {
-            func_800AC1A8(save, 0x08001900, 0x1900);
-            if (func_8007BCC4(save, 0x18FC) != save->checksum) {
-                func_800AC1A8(save, 0x08003200, 0x1900);
-                if (func_8007BCC4(save, 0x18FC) != save->checksum) {
+        if (computeSaveRecordChecksum(save, 0x18FC) != save->checksum) {
+            sendSynchronousRequest(save, 0x08001900, 0x1900);
+            if (computeSaveRecordChecksum(save, 0x18FC) != save->checksum) {
+                sendSynchronousRequest(save, 0x08003200, 0x1900);
+                if (computeSaveRecordChecksum(save, 0x18FC) != save->checksum) {
                     save->unk0 = 0;
                     bzero(save, 0x1900);
                     save->magic[0] = '0';
@@ -81,10 +81,10 @@ void initializeOrRestoreSaveRecord(u8 mode) {
                     save->unk18EC = 0;
                     save->unk18F4 = (u64)(osGetTime() + gVideoModeSelection + D_8000030C + save->checksum) * 64LL / 3LL;
                     initializePlayerNameEntries(D_8011FCF0);
-                    save->checksum = func_8007BCC4(save, 0x18FC);
-                    func_800AC22C(save, 0x08000000, 0x1900);
-                    func_800AC22C(save, 0x08001900, 0x1900);
-                    func_800AC22C(save, 0x08003200, 0x1900);
+                    save->checksum = computeSaveRecordChecksum(save, 0x18FC);
+                    writeEepromBlockSynchronously(save, 0x08000000, 0x1900);
+                    writeEepromBlockSynchronously(save, 0x08001900, 0x1900);
+                    writeEepromBlockSynchronously(save, 0x08003200, 0x1900);
                     rebuildAudioVolumeTable(save->unk18E8);
                     setWonderBackdropFrame(save->unk18E4, &gWonderBackdropState);
                     D_800D4914 = save->unk18E4 / 2340;
