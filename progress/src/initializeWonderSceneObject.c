@@ -16,10 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK drawPieceSpriteIfVisible(void *);                      /* extern */
+M2C_UNK initializeWonderSceneObjectDefaults();                            /* extern */
 
-void func_80053DC0(u8 *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0xC) != 0) {
-        drawPieceSpriteIfVisible(arg0 + 0x10);
-    }
+/**
+ * Initializes shared Wonder scene object defaults, then sets the object's type and state bytes.
+ */
+void initializeWonderSceneObject(void *sceneObject) {
+    initializeWonderSceneObjectDefaults();
+    M2C_FIELD(sceneObject, s8 *, 0) = 7;
+    M2C_FIELD(sceneObject, s8 *, 2) = 1;
 }

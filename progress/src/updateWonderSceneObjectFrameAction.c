@@ -1,5 +1,5 @@
 void updateWonderMenuSelection(void);
-void func_800688E0(void);
+void initializeWonderSceneObjectDefaults(void);
 u8 updateGarbageRowsAnimationState(s32 arg0);
 void reportAssertionFailure(s32 arg0, s32 arg1, s32 arg2);
 extern s32 gFrameDelta;
@@ -15,12 +15,12 @@ void updateWonderSceneObjectFrameAction(void *sceneObject) {
         case 1:
             *(s8 *)((s8 *)sceneObject + 0) = 7;
             *(s8 *)((s8 *)sceneObject + 2) = 0;
-            func_800688E0();
+            initializeWonderSceneObjectDefaults();
             break;
         case 2:
             updateWonderMenuSelection();
             *(s8 *)((s8 *)sceneObject + 0) = 7;
-            func_800688E0();
+            initializeWonderSceneObjectDefaults();
             break;
         case 3:
             *(s8 *)((s8 *)sceneObject + 3) = 1;

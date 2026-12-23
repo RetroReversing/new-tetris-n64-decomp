@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80053684(void *); /* matched callee */
+void initializeWonderSceneObject(void *); /* matched callee */
 void handleMultiplayerTurnResult(void *); /* matched callee */
 void updateWonderPieceState(void *); /* matched callee */
 M2C_UNK updateWonderMovementAction(void *);                      /* extern */
@@ -38,7 +38,7 @@ void updateWonderSceneObject(void *arg0, M2C_UNK arg1) {
         M2C_FIELD(arg0, u8 *, 2) = 1U;
         switch (M2C_FIELD(arg0, u8 *, 0)) {
         case 1:
-            func_80053684(arg0);
+            initializeWonderSceneObject(arg0);
             break;
         case 2:
             updateWonderMovementAction(arg0);

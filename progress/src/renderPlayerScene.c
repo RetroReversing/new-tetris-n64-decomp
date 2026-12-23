@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80052A00(s32);                         /* extern */
-M2C_UNK func_80053DC0(s32);                         /* extern */
+M2C_UNK drawVisiblePieceSprite(s32);                         /* extern */
 M2C_UNK setupGameplayRenderState();                            /* extern */
 M2C_UNK func_800661A0(s32);                         /* extern */
 M2C_UNK renderActivePlayerPiece(s32);                         /* extern */
@@ -47,6 +47,6 @@ int *__repair_home0 = &playerState;
     func_8006CF08("AFTER", "GameStats_Render");
     renderActiveWonderImages((*__repair_home0) + 0x44C);
     func_8006CF08("AFTER", "Multisquares_RenderGlows");
-    func_80053DC0((*__repair_home0) + 8);
+    drawVisiblePieceSprite((*__repair_home0) + 8);
     func_8006CF08("AFTER", "FrameAct_Render");
 }
