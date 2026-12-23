@@ -68,6 +68,11 @@ extern s32 D_801109DC;
 extern s32 D_801109E0;
 extern PadState D_8011EF10[];
 
+/**
+ * Scans the selected Controller Pak, displays note names and free pages, and handles note navigation,
+ * deletion, repair, and error prompts. It loads the screen assets and transitions back to the Wonder
+ * scene when finished.
+ */
 void updateControllerPakNotesScreen(void) {
     char sp68[0x15];
     char sp60[6];
