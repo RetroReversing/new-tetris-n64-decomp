@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 freeAnimationScene(s32);                         /* extern */
-s32 func_800A6AA8(s32);                         /* extern */
+s32 releaseHallOfFameOverlay(s32);                         /* extern */
 
 /**
  * Releases the two allocated resources held by a hall-of-fame page and clears their stored fields.
@@ -25,7 +25,7 @@ s32 func_800A6AA8(s32);                         /* extern */
 void releaseHallOfFamePageAssets(void *page) {
   if (((*(s32 *)((s8 *)page + 4))) != 0)
   {
-    func_800A6AA8(((*(s32 *)((s8 *)page + 4))));
+    releaseHallOfFameOverlay(((*(s32 *)((s8 *)page + 4))));
     (*(s32 *)((s8 *)page + 4)) = 0;
   }
   if (((*(s32 *)((s8 *)page + 0))) != 0)

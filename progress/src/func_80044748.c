@@ -17,7 +17,7 @@ s32 getGameUpdateDelta();
 void func_800A4620();
 void func_800A4630();
 void freeAnimationScene();
-void func_800A6AA8();
+void releaseHallOfFameOverlay();
 s32 drawMenuText();
 s32 sprintf();
 extern u8 *gHallOfFameMenuState;
@@ -79,7 +79,7 @@ void func_80044748(void) {
                         D_800E1F64 = M2C_FIELD(*(s32 *)(M2C_FIELD(temp_s0, s32 *, 8) + (var_s1 * 4)), s32 *, 4);
                         D_800E1F60 = *(s32 *)*(s32 *)(M2C_FIELD(temp_s0, s32 *, 8) + (var_s1 * 4));
                         initializeScrollerDisplay(*(s32 *)(M2C_FIELD(temp_s0, s32 *, 8) + (var_s1 * 4)));
-                        func_800A6AA8(D_800E1F64);
+                        releaseHallOfFameOverlay(D_800E1F64);
                         D_800E1F64 = 0;
                         freeAnimationScene(D_800E1F60);
                         D_800E1F60 = 0;

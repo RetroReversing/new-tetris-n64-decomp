@@ -16,6 +16,6 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK freeHeapBlock();                            /* extern */
 
-void func_800AD120(void) {
+void freeVersusWonderSceneAllocation(void) {
     freeHeapBlock();
 }

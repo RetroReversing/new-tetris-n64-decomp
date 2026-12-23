@@ -16,6 +16,9 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK releaseOverlayResource();                            /* extern */
 
-void func_800A6AA8(void) {
+/**
+ * Releases the overlay resource used by the hall-of-fame screen.
+ */
+void releaseHallOfFameOverlay(void) {
     releaseOverlayResource();
 }
