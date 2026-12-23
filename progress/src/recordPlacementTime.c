@@ -9,12 +9,13 @@ typedef struct S96F4 {
 
 void advancePlacementIndex(void *arg0);
 
-void recordPlacementTime(S96F4 *arg0, u32 arg1) {
-    u64 t;
-    if (arg0->unk0 == 0) {
-        t = arg1;
-        ((S96F4 *)((u8 *)arg0 + arg0->idx * 0x18))->time = t;
-        ((S96F4 *)((u8 *)arg0 + arg0->idx * 0x18))->flags |= 3;
-        advancePlacementIndex(arg0);
+/* Stores the active placement timestamp, marks its record, and advances the two-entry log index. */
+void recordPlacementTime(S96F4 *placementLog, u32 timestamp) {
+    u64 recordedTime;
+    if (placementLog->unk0 == 0) {
+        recordedTime = timestamp;
+        ((S96F4 *)((u8 *)placementLog + placementLog->idx * 0x18))->time = recordedTime;
+        ((S96F4 *)((u8 *)placementLog + placementLog->idx * 0x18))->flags |= 3;
+        advancePlacementIndex(placementLog);
     }
 }

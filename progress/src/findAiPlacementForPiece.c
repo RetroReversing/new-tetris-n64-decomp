@@ -2,7 +2,7 @@ typedef s32 M2C_UNK;
 
 void func_8003F760(s8 *arg0, u8 arg1, s8 arg2, u8 arg3, u8 arg4);
 s32 runAiPlacementTurn(s8 *arg0, u8 arg1);
-s32 func_800416CC(u8 arg0, u8 arg1, u8 arg2);
+s32 placePieceAndClear(u8 arg0, u8 arg1, u8 arg2);
 extern s8 *gCurrentFallingPiece;
 
 /**
@@ -27,7 +27,7 @@ s32 findAiPlacementForPiece(u8 arg0, s8 *arg1, u8 arg2, u8 arg3) {
     if (var_s1 >= 0) {
 loop_1:
         func_8003F760(sp40, arg0, var_s1, arg2, 0);
-        var_s5 = func_800416CC(arg0, var_s1, arg2) != 0;
+        var_s5 = placePieceAndClear(arg0, var_s1, arg2) != 0;
         if (var_s5 != 0) {
             var_s5 = runAiPlacementTurn(sp40, arg3) != 0;
         }

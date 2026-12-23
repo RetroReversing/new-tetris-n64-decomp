@@ -15,7 +15,7 @@ typedef struct S_D_8011FB70 {
 extern S_D_8011FB70 *gCurrentFallingPiece;
 
 s32 hasPieceOpeningAtOffset(u8, u8, u8);
-s32 func_800416CC(u8, u8, u8);
+s32 placePieceAndClear(u8, u8, u8);
 
 /**
  * Applies a movement and rotation to the current falling piece, then checks whether it fits. It keeps
@@ -32,7 +32,7 @@ s32 tryMoveOrRotateFallingPiece(s8 deltaX, s8 deltaY, s8 rotationDelta) {
     if (hasPieceOpeningAtOffset(piece->unk_12, piece->unk_A, piece->unk_13) != 0) {
         return 1;
     }
-    if (func_800416CC(piece->unk_11, piece->unk_12, piece->unk_A) == 0) {
+    if (placePieceAndClear(piece->unk_11, piece->unk_12, piece->unk_A) == 0) {
         piece->unk_11 -= deltaX;
         piece->unk_12 -= deltaY;
         piece->unk_A = (piece->unk_A - rotationDelta) & 3;
