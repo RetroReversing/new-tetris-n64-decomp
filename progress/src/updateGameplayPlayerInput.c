@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 M2C_UNK updatePieceSwapAnimation(void *, void *);
-M2C_UNK func_800676AC(void *);
+M2C_UNK raisePieceUntilBlocked(void *);
 M2C_UNK refreshNewestLandfillPiece(u8);
 M2C_UNK advanceLandfillRow(u8);
 M2C_UNK playPieceMoveSound(M2C_UNK *, M2C_UNK *, M2C_UNK);
@@ -80,7 +80,7 @@ void updateGameplayPlayerInput(void) {
             M2C_FIELD(playerRuntime, s16 *, 6) = (s16) M2C_FIELD(playerRuntime, s16 *, 8);
         }
         if (M2C_FIELD(controllerInput, s32 *, 0x8C) & 0x800) {
-            func_800676AC(playerRuntime);
+            raisePieceUntilBlocked(playerRuntime);
             playPieceMoveSound(&pieceAudioState, &pieceMoveAudioParameters, 0xE);
         }
     }

@@ -1,4 +1,4 @@
-s8 func_80067BC0(s32);
+s8 findTopmostPieceRow(s32);
 s32 initializePlayerLineClear(void *, s32, s32);
 
 /**
@@ -9,7 +9,7 @@ void initializeLineClearAnimations(u8 *playerState) {
     register s32 animationIndex;
     register s32 firstClearedRow;
 
-    firstClearedRow = func_80067BC0(*(s32 *)(playerState + 4));
+    firstClearedRow = findTopmostPieceRow(*(s32 *)(playerState + 4));
     *(u8 *)(playerState + 0x58) = 4;
     animationIndex = 0;
     if (animationIndex < (s32)*(u8 *)(playerState + 0x58)) {

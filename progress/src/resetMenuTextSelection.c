@@ -1,5 +1,5 @@
 void selectNextLandfillMenuItem(u8);
-void func_80072CC8(s32, u8, u8);
+void setPlayerIndicatorValue(s32, u8, u8);
 void func_80072E2C(char *, int);
 void updatePlayerIndicatorRows(u8 *, u8, u8);
 extern s32 *playerLandfillRenderStates;
@@ -19,7 +19,7 @@ void resetMenuTextSelection(u8 *menu, u8 selection)
     do
     {
       temp_s1 = *playerLandfillRenderStates + var_s0 * 0x24;
-      func_80072CC8(temp_s1, selection, 0);
+      setPlayerIndicatorValue(temp_s1, selection, 0);
       var_s0++;
     } while (var_s0 < menu[4]);
   }

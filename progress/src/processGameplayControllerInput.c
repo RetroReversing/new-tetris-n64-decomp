@@ -1,7 +1,7 @@
 void resetControllerInputStates(void *);
 void movePieceLeftWithWallKick(void *);
 void tryMovePieceDown(void *);
-void func_800676AC(void *);
+void raisePieceUntilBlocked(void *);
 s32 getGameUpdateDelta(void);
 s32 buildAiPlacementPlan();
 s32 updatePieceSwapAnimation(s32, void *);
@@ -103,7 +103,7 @@ void processGameplayControllerInput(void)
       case 6:
         if ((D_800E1F54 != 0) || (((Rec_func_8004311C_D_800C5E04 *) gAiPlacementData)->m1 & 0x10))
       {
-        func_800676AC(gCurrentFallingPiece);
+        raisePieceUntilBlocked(gCurrentFallingPiece);
         return;
       }
         if ((temp_s2 < 0x3C) && (((Rec_func_8004311C_D_8011FB70 *) gCurrentFallingPiece)->m12 < ((Rec_func_8004311C_temp_s1 *) temp_s1)->m1))
