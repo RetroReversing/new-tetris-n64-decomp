@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80068FDC();                            /* extern */
+M2C_UNK resetPlayerControllerPakState();                            /* extern */
 M2C_UNK freePlayerBoardState(s32);                         /* extern */
 M2C_UNK clearAiPieceList();                            /* extern */
 M2C_UNK clearPlayerHeapState();                            /* extern */
@@ -28,7 +28,7 @@ M2C_UNK clearPlayerHeapState();                            /* extern */
 void resetPlayerGameState(s32 playerIndex) {
 int *__repair_home0 = &playerIndex;
 
-    func_80068FDC();
+    resetPlayerControllerPakState();
     freePlayerBoardState((*__repair_home0) + 0x33A8);
     clearPlayerHeapState();
     clearAiPieceList();

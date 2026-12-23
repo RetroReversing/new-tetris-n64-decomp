@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 reportAssertionFailure(s32 *, s32 *, s32); /* extern */
 s32 destroyLandfillEntries(void *);                      /* extern */
 s32 freeStatusIconImage();                            /* extern */
-s32 func_800744C0(void *);                      /* extern */
+s32 finishLandfillDestruction(void *);                      /* extern */
 s32 freeHeapBlock(s32);                         /* extern */
 
 /**
@@ -35,7 +35,7 @@ void destroyLandfill(u8 *landfill) {
         case 1:
             destroyLandfillEntries(landfill + 8);
             freeStatusIconImage();
-            func_800744C0(landfill + 0x30);
+            finishLandfillDestruction(landfill + 0x30);
             break;
         case 2:
             destroyLandfillEntries(landfill + 8);

@@ -20,7 +20,7 @@ extern void *initializePlayerLandfillRenderState(u8, u8, s32);
 extern void *updateLandfillPieceRenderState(u8, s32);
 extern s32 allocateLandfillRenderState(void);
 extern void *initializePlayerPieceState(s32, s32 *);
-extern void *func_80072E2C(s32, s32);
+extern void *storeByteAtOffsetZero(s32, s32);
 extern u8 numberOfActivePlayers;
 extern u8 D_8011EF21;
 extern void *gCurrentTrail;
@@ -59,10 +59,10 @@ void setupGameSession(u8 *gameSession, void *gameSettings)
   switch (*((u8 *) (((s8 *) playerLandfillRenderStates) + 5)))
   {
   case 0:
-    func_80072E2C(D_8011FC80, 0);
+    storeByteAtOffsetZero(D_8011FC80, 0);
     break;
   case 2:
-    func_80072E2C(D_8011FC80, 1);
+    storeByteAtOffsetZero(D_8011FC80, 1);
     playerIndex = D_8011EF21;
     initializePlayerLandfillRenderState(playerIndex, playerIndex, 0);
     updateLandfillPieceRenderState(playerIndex, ((s32) (playerIndex + 1)) % ((s32) numberOfActivePlayers));
@@ -79,7 +79,7 @@ void setupGameSession(u8 *gameSession, void *gameSettings)
     }
     break;
   case 1:
-    func_80072E2C(D_8011FC80, 1);
+    storeByteAtOffsetZero(D_8011FC80, 1);
     opponentCount = *((u8 *) (((s8 *) playerLandfillRenderStates) + 0x30));
     updateLandfillPieceRenderState(D_8011EF21, opponentCount);
     break;

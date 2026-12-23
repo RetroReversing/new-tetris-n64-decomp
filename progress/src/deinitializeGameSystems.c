@@ -20,11 +20,11 @@ void resetGameStateTail(s32); /* matched callee */
 void resetScrollerEntryHeader(s8 *); /* matched callee */
 void cleanupScrollerAnimation(s32); /* matched callee */
 void resetPieceAnimationState(s32); /* matched callee */
-void func_8006ADE4(void); /* matched callee */
+void deinitializeControllerPakState(void); /* matched callee */
 void resetPlayerGameState(s32); /* matched callee */
-void func_80070EC0(s32); /* matched callee */
-void func_80071470(s32); /* matched callee */
-void func_80072E24(void *); /* matched callee */
+void deinitializeGameStateTail(s32); /* matched callee */
+void finishGameSystemsDeinitialization(s32); /* matched callee */
+void clearGameStateFlagByte(void *); /* matched callee */
 /**
  * Releases the game state resources by calling each subsystem's cleanup routine with its state block.
  */
@@ -33,9 +33,9 @@ void deinitializeGameSystems(u8 *gameState) {
     resetScrollerEntryHeader(gameState + 8);
     resetPieceAnimationState(gameState + 0x51F0);
     resetPlayerGameState(gameState + 0x830);
-    func_80070EC0(gameState + 0x7D0);
-    func_80072E24(M2C_FIELD(gameState, M2C_UNK **, 0x674C));
-    func_8006ADE4();
-    func_80071470((s32) (gameState + 0x6690));
+    deinitializeGameStateTail(gameState + 0x7D0);
+    clearGameStateFlagByte(M2C_FIELD(gameState, M2C_UNK **, 0x674C));
+    deinitializeControllerPakState();
+    finishGameSystemsDeinitialization((s32) (gameState + 0x6690));
     resetGameStateTail((s32) (gameState + 0x6808));
 }

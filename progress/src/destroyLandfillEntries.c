@@ -1,4 +1,4 @@
-void func_80073170(s32);
+void finishLandfillEntryDestruction(s32);
 void freeHeapBlock(s32);
 
 /**
@@ -9,7 +9,7 @@ void destroyLandfillEntries(u8 *landfill) {
     entryIndex = 0;
     if (entryIndex < *(u8 *)(landfill + 4)) {
         do {
-            func_80073170(*(s32 *)(landfill + 0) + entryIndex * 0xC);
+            finishLandfillEntryDestruction(*(s32 *)(landfill + 0) + entryIndex * 0xC);
             entryIndex += 1;
         } while (entryIndex < *(u8 *)(landfill + 4));
     }
