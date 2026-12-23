@@ -20,7 +20,7 @@ s32 drawFormattedTimeRightAligned();
 s32 drawMenuText();
 extern s32 sprintf(char *, char *, ...);
 extern u8 gDisplayListHead[];
-extern u8 *D_8011FCF0;
+extern u8 *wonderBackdropState;
 extern s32 D_80128FA0;
 
 
@@ -54,8 +54,8 @@ void drawScoreTable(s32 *arg0, f32 arg1) {
     sp40 = 0x38;
     if ((*(u8 *)(*(u8 **)((u8 *)arg0 + 8) + 0xB) & 0xF) == 9) {
         for (sp3C = 0; sp3C < 5; sp3C++) {
-            sp44 = &((Big *)D_8011FCF0)->entries[sp3C];
-            if ((((Big *)D_8011FCF0)->entries[sp3C].unkC != 0) && (((Big *)D_8011FCF0)->entries[sp3C].unk10 != 0)) {
+            sp44 = &((Big *)wonderBackdropState)->entries[sp3C];
+            if ((((Big *)wonderBackdropState)->entries[sp3C].unkC != 0) && (((Big *)wonderBackdropState)->entries[sp3C].unk10 != 0)) {
                 sprintf(sp48, "%s", sp44);
                 drawMenuText(gDisplayListHead, &D_80128FA0, sp40, sp42, sp48, 0xFF, 0xFF, 0xFF, (s32)(255.0f * arg1));
                 sp40 += 0x50;

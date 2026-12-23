@@ -23,7 +23,7 @@ extern u32 D_800DB6F0;
 extern u32 D_800DB6F4;
 extern u8 D_800E1F96;
 extern u8 *gDisplayListHead;
-extern s32 D_8011FCF0;
+extern s32 wonderBackdropState;
 
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
@@ -40,7 +40,7 @@ void drawHallOfFameCategory(s32 *textContext, u8 category, u16 yPosition, u16 te
     u8 sp5C[0x8];
     u8 sp48[0x14];
 
-    hallOfFameEntries = func_80079F74(D_8011FCF0, D_800E1F96);
+    hallOfFameEntries = func_80079F74(wonderBackdropState, D_800E1F96);
     if (category == 0) {
         sprintf(&sp70, &D_800DB690);
         sprintf(&sp5C, &D_800DB694);

@@ -1,4 +1,4 @@
-void func_8007641C(void *, void *);
+void setSpriteQuadVertexOffsets(void *, void *);
 extern u8 D_8011FC18[];
 extern u8 *D_8011FC40;
 
@@ -15,9 +15,9 @@ void initializeSpriteQuadVertices(s32 spriteBufferOffset) {
     spriteState = spriteState + 0x14;
     *(s32 *)((s8 *)spriteState + 4) = spriteBufferOffset + 0xB0;
     spriteVertexData = D_8011FC18;
-    func_8007641C(spriteVertexData, spriteState + 0x24);
-    func_8007641C(spriteVertexData + 0xA, spriteState + 0x2C);
-    func_8007641C(spriteVertexData + 0x14, spriteState + 0x34);
-    func_8007641C(spriteVertexData + 0x1E, spriteState + 0x3C);
+    setSpriteQuadVertexOffsets(spriteVertexData, spriteState + 0x24);
+    setSpriteQuadVertexOffsets(spriteVertexData + 0xA, spriteState + 0x2C);
+    setSpriteQuadVertexOffsets(spriteVertexData + 0x14, spriteState + 0x34);
+    setSpriteQuadVertexOffsets(spriteVertexData + 0x1E, spriteState + 0x3C);
     (*(s32 (**)(void *))((s8 *)D_8011FC40 + 0x58))(D_8011FC40);
 }

@@ -6,7 +6,7 @@ extern s8 D_800CF83C;
 extern u8 D_800CF840;
 extern u32 D_800CF868[];
 extern u32 D_800CF928[];
-extern void *D_8011FCF0;
+extern void *wonderBackdropState;
 
 /**
  * Computes the score and grade ranks for the current save record by comparing its score against the
@@ -17,7 +17,7 @@ void updateSaveRecordRanks(void) {
     register u8 gradeRank;
     register u32 recordScore;
 
-    recordScore = getWonderAssetLoadProgress(D_8011FCF0);
+    recordScore = getWonderAssetLoadProgress(wonderBackdropState);
     scoreRank = -1;
     while (scoreRank < 0x30 && recordScore >= D_800CF868[scoreRank]) {
         scoreRank++;

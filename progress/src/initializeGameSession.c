@@ -51,7 +51,7 @@ extern char D_800DCCD8[];
 extern u8 gWonderImageBuffer[];
 extern u8 numberOfActivePlayers;
 extern u8 *gAiPlacementTargetText;
-extern s32 *D_8011FCF0;
+extern s32 *wonderBackdropState;
 
 struct __rows_base_4 { char pad[0xe12c]; struct { s32 m0; } e[1]; };
 /**
@@ -116,9 +116,9 @@ void initializeGameSession(u8 playerCount, s32 handicapValues) {
     M2C_FIELD(gameState, f32 *, 0xE504) = 255.0f;
     M2C_FIELD(gameState, f32 *, 0xE500) = (f32) ((255.0f - M2C_FIELD(gameState, f32 *, 0xE4FC)) / 16.0f);
     M2C_FIELD(gameState, s8 *, 0xE508) = 1;
-    params.sp54 = (u32)(((u64) M2C_FIELD(D_8011FCF0, u32 *, 0x18F4) * 0x40) / 3);
-    M2C_FIELD(D_8011FCF0, u32 *, 0x18F4) = (u32)((osGetTime() * 0x40) / 3);
-    updateWonderBackdropDisplay(D_8011FCF0);
+    params.sp54 = (u32)(((u64) M2C_FIELD(wonderBackdropState, u32 *, 0x18F4) * 0x40) / 3);
+    M2C_FIELD(wonderBackdropState, u32 *, 0x18F4) = (u32)((osGetTime() * 0x40) / 3);
+    updateWonderBackdropDisplay(wonderBackdropState);
     params.sp58 = gameState + 0xE080;
     params.sp5C = M2C_FIELD(gameState, u8 *, 0xE4F8);
     params.sp5E = M2C_FIELD(gameState, u8 *, 0xE4EC);

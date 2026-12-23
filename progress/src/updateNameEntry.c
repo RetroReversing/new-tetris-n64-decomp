@@ -16,7 +16,7 @@ extern char *D_800D2E20[][9];
 extern char D_800DDE04[];
 extern char gWonderImageBuffer[];
 extern u8 D_8011EEF8;
-extern u8 *D_8011FCF0;
+extern u8 *wonderBackdropState;
 extern u8 D_8011FD00;
 
 /**
@@ -65,9 +65,9 @@ void updateNameEntry(void *entry, u8 playerIndex) {
         F(F(entry, s32 *, 0xC), u8, 9) = F(entry, u8, 9);
         F(F(entry, s32 *, 0xC), u8, 0xA) = F(entry, u8, 0xA);
         copyNameEntryData(playerIndex, entry);
-        writeSaveRecord((playerIndex * 0xD8) + 0xE13C + gWonderImageBuffer, D_8011FCF0 + 4, findFirstClearBit(D_8011FCF0) * 0x78);
-        func_8007A648(D_8011FCF0, findFirstClearBit(D_8011FCF0));
-        updateWonderBackdropDisplay(D_8011FCF0);
+        writeSaveRecord((playerIndex * 0xD8) + 0xE13C + gWonderImageBuffer, wonderBackdropState + 4, findFirstClearBit(wonderBackdropState) * 0x78);
+        func_8007A648(wonderBackdropState, findFirstClearBit(wonderBackdropState));
+        updateWonderBackdropDisplay(wonderBackdropState);
         break;
     case 0xC:
         copyNameEntryData(playerIndex, entry);

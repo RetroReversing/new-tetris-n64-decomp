@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void setWonderBackdropFrame(u16, void *); /* matched callee */
 M2C_UNK updateWonderBackdropDisplay(void *);                      /* extern */
-extern void *D_8011FCF0;
+extern void *wonderBackdropState;
 extern M2C_UNK gWonderBackdropState;
 
 /**
@@ -27,6 +27,6 @@ extern M2C_UNK gWonderBackdropState;
  */
 void updateWonderBackdrop(void *wonderSceneState) {
     setWonderBackdropFrame(M2C_FIELD(wonderSceneState, u8 *, 0x3B0) * 0x924, &gWonderBackdropState);
-    M2C_FIELD(D_8011FCF0, s32 *, 0x18E4) = (s32) (M2C_FIELD(wonderSceneState, u8 *, 0x3B0) * 0x924);
-    updateWonderBackdropDisplay(D_8011FCF0);
+    M2C_FIELD(wonderBackdropState, s32 *, 0x18E4) = (s32) (M2C_FIELD(wonderSceneState, u8 *, 0x3B0) * 0x924);
+    updateWonderBackdropDisplay(wonderBackdropState);
 }

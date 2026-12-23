@@ -102,7 +102,7 @@ extern s32 gDisplayListHead;
 extern s32 D_8010DE40;
 extern s8 D_8011EEF8;
 extern MenuPads wonderPauseMenuTextBuffers[];
-extern MenuPakData *D_8011FCF0;
+extern MenuPakData *wonderBackdropState;
 extern s32 pieceAudioState;
 extern s32 D_80128F28;
 extern s32 D_80128FA0;
@@ -124,10 +124,10 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                 name->node = releaseMenuTextBlocks(name->node);
                 if (name->state != 0xFB) {
                     for (i = 0; i < 0x20; i++) {
-                        if (D_8011FCF0->mask & (1 << i)) {
+                        if (wonderBackdropState->mask & (1 << i)) {
                             entry = allocateScrollerAssetBuffer(0x18);
                             save = allocateScrollerAssetBuffer(0xD8);
-                            generatePlayerProfile(save, D_8011FCF0->saves, i * 0x78);
+                            generatePlayerProfile(save, wonderBackdropState->saves, i * 0x78);
                             initializePieceRenderState(save, entry, 0xD);
                             if (insertWonderObjectOrActivateExisting(name->node, entry)) {
                                 freeHeapBlock(entry);
@@ -273,7 +273,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                 }
                 name->mode = 0;
                 name->node = &D_800D2DC8;
-                for (j = 0; j < D_8011FCF0->last; j++) {
+                for (j = 0; j < wonderBackdropState->last; j++) {
                     name->node = name->node->prev;
                 }
             } else if (name->mode == 0xF6) {
@@ -360,14 +360,14 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         switch (old->kind & 0xF) {
                         case 0xD:
                             for (j = 0; j < 0x20; j++) {
-                                if (func_8007AADC(D_8011FCF0->saves[j], name->node->id, name->node->slot)) {
-                                    func_8007A62C(D_8011FCF0, j);
-                                    bzero(D_8011FCF0->saves[j], 0x78);
+                                if (func_8007AADC(wonderBackdropState->saves[j], name->node->id, name->node->slot)) {
+                                    func_8007A62C(wonderBackdropState, j);
+                                    bzero(wonderBackdropState->saves[j], 0x78);
                                     name->node = releaseAllocationBlock(name->node);
                                     break;
                                 }
                             }
-                            updateWonderBackdropDisplay(D_8011FCF0);
+                            updateWonderBackdropDisplay(wonderBackdropState);
                             name->mode = 0xF1;
                             return;
                         case 0xC: {
@@ -1115,12 +1115,12 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         switch (name->state) {
                         case 0xF9:
                             if (cur->id != 0xFF) {
-                                if (D_8011FCF0->keep == 1) {
-                                    D_8011FCF0->last = cur->id;
-                                    updateWonderBackdropDisplay(D_8011FCF0);
+                                if (wonderBackdropState->keep == 1) {
+                                    wonderBackdropState->last = cur->id;
+                                    updateWonderBackdropDisplay(wonderBackdropState);
                                 } else {
-                                    D_8011FCF0->last = cur->id;
-                                    updateWonderBackdropDisplay(D_8011FCF0);
+                                    wonderBackdropState->last = cur->id;
+                                    updateWonderBackdropDisplay(wonderBackdropState);
                                 }
                                 D_800D3D88 = 1;
                                 return;
@@ -1159,7 +1159,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                     return;
                                 }
                                 D_800D3DD0 = name->node->save->lines;
-                                func_800798F0(name->node->save, D_8011FCF0, name->node->save->lines);
+                                func_800798F0(name->node->save, wonderBackdropState, name->node->save->lines);
                                 name->node->save->lines = 0;
                                 for (m = 0; m < 0x10; m++) {
                                     file.ext[0] = base + m;
@@ -1196,7 +1196,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                                 return;
                                             }
                                             updatePlayerRank();
-                                            updateWonderBackdropDisplay(D_8011FCF0);
+                                            updateWonderBackdropDisplay(wonderBackdropState);
                                             break;
                                         }
                                     }
@@ -1254,8 +1254,8 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                                 }
                                                 if (((status >> 4) & 0xF) == 0) {
                                                     for (j = 0; j < 0x20; j++) {
-                                                        if (func_8007AADC(D_8011FCF0->saves[j], name->node->id, name->node->slot)) {
-                                                            status = sendMessageAndWait(&D_8010DE40, status, 0x80, 0, D_8011FCF0->saves[j], name->color);
+                                                        if (func_8007AADC(wonderBackdropState->saves[j], name->node->id, name->node->slot)) {
+                                                            status = sendMessageAndWait(&D_8010DE40, status, 0x80, 0, wonderBackdropState->saves[j], name->color);
                                                             if ((status >> 4) & 0xF) {
                                                                 initializeAudioTask(&D_8010DE40, &file, name->color);
                                                                 name->mode = 0xFA;
@@ -1264,9 +1264,9 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                                             status = sendControllerCommandAndWait(&D_8010DE40, &file, name->color);
                                                             if (((status >> 4) & 0xF) == 0) {
                                                                 done = 1;
-                                                                func_8007A62C(D_8011FCF0, j);
-                                                                bzero(D_8011FCF0->saves[j], 0x78);
-                                                                updateWonderBackdropDisplay(D_8011FCF0);
+                                                                func_8007A62C(wonderBackdropState, j);
+                                                                bzero(wonderBackdropState->saves[j], 0x78);
+                                                                updateWonderBackdropDisplay(wonderBackdropState);
                                                                 name->node->save->kind = 0xC;
                                                                 name->node->kind = (name->color << 4) | 0xC;
                                                                 break;
@@ -1314,7 +1314,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                         name->mode = 0xFA;
                                         return;
                                     }
-                                    if (countSetBits(D_8011FCF0) >= 0x10) {
+                                    if (countSetBits(wonderBackdropState) >= 0x10) {
                                         name->mode = 0xF3;
                                         return;
                                     }
@@ -1338,9 +1338,9 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                                     return;
                                                 }
                                                 name->node->kind = (name->node->kind & 0xF0) | 0xD;
-                                                writeSaveRecord(name->node->save, D_8011FCF0->saves, findFirstClearBit(D_8011FCF0) * 0x78);
-                                                func_8007A648(D_8011FCF0, findFirstClearBit(D_8011FCF0));
-                                                updateWonderBackdropDisplay(D_8011FCF0);
+                                                writeSaveRecord(name->node->save, wonderBackdropState->saves, findFirstClearBit(wonderBackdropState) * 0x78);
+                                                func_8007A648(wonderBackdropState, findFirstClearBit(wonderBackdropState));
+                                                updateWonderBackdropDisplay(wonderBackdropState);
                                                 done = 1;
                                             } else if (((status >> 4) & 0xF) == 5) {
                                                 name->mode = 0xFA;
@@ -1372,11 +1372,11 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                 }
                                 name->key = 0;
                                 name->cursor = 0;
-                                if (&D_800D5850 == items && countSetBits(D_8011FCF0) >= 0x10) {
+                                if (&D_800D5850 == items && countSetBits(wonderBackdropState) >= 0x10) {
                                     name->mode = 0xF3;
                                     return;
                                 }
-                                if (&D_800D5D48 == items && countSetBits(D_8011FCF0) >= 0xE) {
+                                if (&D_800D5D48 == items && countSetBits(wonderBackdropState) >= 0xE) {
                                     name->mode = 0xF3;
                                     D_800D3DD4 = 1;
                                     return;
@@ -1614,9 +1614,9 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                     D_800CF834 = 0;
                                     gWonderViewerAssets = 0;
                                     D_800CF83C = 0;
-                                    D_8011FCF0->lines = 0;
-                                    D_8011FCF0->score = 0;
-                                    updateWonderBackdropDisplay(D_8011FCF0);
+                                    wonderBackdropState->lines = 0;
+                                    wonderBackdropState->score = 0;
+                                    updateWonderBackdropDisplay(wonderBackdropState);
                                     updateSaveRecordRanks();
                                     D_8011EEF8 = gWonderViewerAssets;
                                     guest = 1;

@@ -20,7 +20,7 @@ extern void func_800A3B00(void *, f32, f32, f32);
 extern void func_800A3BF8(s32, f32, f32, f32);
 extern void func_800A4698(void *);
 extern void func_800A46C0(char *, int);
-extern s32 func_800A724C(s32, s32);
+extern s32 updateModelAnimation(s32, s32);
 extern u8 *gDisplayListHead;
 
 /**
@@ -88,7 +88,7 @@ void updateHallOfFameTextState(void *textObject) {
     gDisplayListHead += 8;
     M2C_FIELD(sp24, s32 *, 0) = 0xDB04001C;
     M2C_FIELD(sp24, s32 *, 4) = 0xFFFF;
-    gDisplayListHead = (u8 *) func_800A724C((s32) gDisplayListHead, (s32) M2C_FIELD(textObject, s8 **, 0));
+    gDisplayListHead = (u8 *) updateModelAnimation((s32) gDisplayListHead, (s32) M2C_FIELD(textObject, s8 **, 0));
     if (M2C_FIELD(textObject, s32 *, 0x2C) != 0) {
         if (M2C_FIELD(textObject, u8 *, 0x20) & 4) {
             M2C_FIELD(textObject, u8 *, 0x20) = (u8) (M2C_FIELD(textObject, u8 *, 0x20) & ~1);

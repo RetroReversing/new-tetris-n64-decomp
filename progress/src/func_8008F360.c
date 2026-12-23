@@ -22,7 +22,7 @@ extern s8 D_800D5180[];
 extern s8 D_800D5850[];
 extern s8 D_800D5D48[];
 extern s8 D_8010DE40[];
-extern void *D_8011FCF0;
+extern void *wonderBackdropState;
 extern s32 D_80129020;
 extern s32 D_80129024;
 extern s32 D_80129028;
@@ -144,10 +144,10 @@ void func_8008F360(void *arg0, void *arg1, s32 arg2) {
                 break;
             }
         }
-        if (F(D_8011FCF0, s32, 0x18EC) == 0) {
+        if (F(wonderBackdropState, s32, 0x18EC) == 0) {
             sp36 = 0xF;
         } else {
-            sp36 = F(D_8011FCF0, s32, 0x18EC) - 1;
+            sp36 = F(wonderBackdropState, s32, 0x18EC) - 1;
         }
         for (sp37 = 0; D_800D3D48[sp36][sp37] != 0x2E; sp37++) {
             D_800D2DC8[sp37] = D_800D3D48[sp36][sp37];

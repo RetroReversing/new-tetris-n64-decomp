@@ -9,7 +9,7 @@ extern u8 D_800E1F95;
 extern u8 D_800E1F96;
 extern u8 D_800E1F97;
 extern u8 D_800E1F98;
-extern s32 D_8011FCF0;
+extern s32 wonderBackdropState;
 /**
  * Sets hall-of-fame layout values for the selected page mode. For the records mode, it scans up to ten
  * entries to find the first empty slot.
@@ -34,7 +34,7 @@ void configureHallOfFamePageLayout(u8 pageIndex, u8 pageMode)
   {
     D_800E1F95 = 0x32;
     D_800E1F97 = 0xF;
-    records = func_80079F74(D_8011FCF0, D_800E1F96);
+    records = func_80079F74(wonderBackdropState, D_800E1F96);
     recordIndex = 0;
     if (recordIndex < 10)
     {

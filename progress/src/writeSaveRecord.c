@@ -7,7 +7,7 @@ extern void *allocateScrollerAssetBuffer(s32);
 extern void freeHeapBlock(void *);
 extern void debugPrint(char *, s32);
 extern char D_800DDE08[];
-extern s32 *D_8011FCF0;
+extern s32 *wonderBackdropState;
 
 /**
  * Writes the name and gameplay fields from a player record into the save data stream.
@@ -23,7 +23,7 @@ void writeSaveRecord(u8 *record, s32 recordIndex, s32 recordSize) {
     F(saveBuffer, s32, 8) = recordSize;
     F(saveBuffer, s32, 0xC) = recordIndex;
     F(record, u16, 0xD2) = (u16)(calculateSaveRecordChecksum(record, 0xB) & 0xFFFF);
-    debugPrint(D_800DDE08, *D_8011FCF0);
+    debugPrint(D_800DDE08, *wonderBackdropState);
     fieldIndex = 0;
     do {
         if (record[fieldIndex] != 0) {

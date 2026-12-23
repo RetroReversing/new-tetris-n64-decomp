@@ -5,7 +5,7 @@ extern s8 gWonderViewerAssets;
 extern s8 D_800CF83C;
 extern u32 D_800CF868[];
 extern u32 D_800CF928[];
-extern s32 D_8011FCF0;
+extern s32 wonderBackdropState;
 
 /**
  * Compares the player's score with rank and grade thresholds and updates the current values when they
@@ -19,7 +19,7 @@ s32 updatePlayerRank(void) {
     if (D_800CF830 == 0x30) {
         return 0;
     }
-    playerScore = getWonderAssetLoadProgress(D_8011FCF0);
+    playerScore = getWonderAssetLoadProgress(wonderBackdropState);
     rank = -1;
     D_800CF834 = D_800CF830;
     for (; rank < 0x30 && playerScore >= D_800CF868[rank]; rank++) {

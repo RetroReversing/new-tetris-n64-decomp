@@ -16,13 +16,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800A4654(s32 *); /* matched callee */
-M2C_UNK initializeOptionalDisplayTransforms(s32 **, M2C_UNK);             /* extern */
-extern s32 *D_800D32E0;
-extern s32 wonderHallTransitionState;
+/**
+ * Stores a motor level for a controller port when the index is within the manager's port count. The
+ * per-port entry is selected from the controller state table.
+ */
+void setControllerPortMotorLevel(void *controllerManager, s32 portIndex, f32 motorLevel) {
+    void *controllerState;
 
-void func_80083100(void) {
-    initializeOptionalDisplayTransforms(&D_800D32E0, 1);
-    func_800A4654(D_800D32E0);
-    wonderHallTransitionState = 0;
+    if (portIndex >= 0) {
+        controllerState = M2C_FIELD(controllerManager, M2C_UNK **, 8);
+        if (portIndex < M2C_FIELD(controllerState, s32 *, 0x18)) {
+            M2C_FIELD(*(s32 *)(M2C_FIELD(controllerState, s32 *, 0x3C) + (portIndex * 4)), f32 *, 0x10) = motorLevel;
+        }
+    }
 }

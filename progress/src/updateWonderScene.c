@@ -1,6 +1,6 @@
 typedef struct { s32 w[3]; } S_words3;
 
-s32 func_800A724C(s32, s32);
+s32 updateModelAnimation(s32, s32);
 void func_800AE6E4(void *, void *);
 void func_800AE700(void *, f32);
 s32 buildWonderSceneTexture();
@@ -63,7 +63,7 @@ s32 updateWonderScene(s32 arg0) {
         D_800D3040 ^= 1;
     }
     buildVerticalLookAtMatrix(D_8011FE9C, 0.0f, 0.0f, 0xC0A00000, 0.0f, 0.0f, 0.0f);
-    arg0 = func_800A724C(arg0, D_8011FE9C);
+    arg0 = updateModelAnimation(arg0, D_8011FE9C);
     buildWonderRippleVertices(D_8011FEA8, (f32) (((f64) D_800D315C * 20.0) + 50.0), 0x40E00000, (f32) (((f64) cosineApproximation(D_800D316C) * D_800DDFF0) + D_800DDFF8), (f32) ((f64) D_800D315C * 120.0), 2.0f);
     sp44 = (f32) ((f64) sineApproximation(D_800D316C) * 5.0);
     sp48 = (f32) ((f64) sineApproximation(D_800D3174) * 6.0);

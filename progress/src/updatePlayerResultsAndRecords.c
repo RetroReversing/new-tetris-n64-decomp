@@ -21,7 +21,7 @@ extern char D_8011EB2C[];
 extern u8 D_8011EEEC;
 extern u8 numberOfActivePlayers;
 extern u8 D_8011F254;
-extern s32 *D_8011FCF0;
+extern s32 *wonderBackdropState;
 /**
  * Rebuilds each player's match totals, checks saved profile records, and updates record tables and
  * refresh flags for the results screen.
@@ -98,16 +98,16 @@ void updatePlayerResultsAndRecords(void)
             case 0xD:
               for (recordIndex = 0; recordIndex < 0x20; recordIndex++)
               {
-                if ((1 << recordIndex) & ((P78 *) D_8011FCF0)->m0)
+                if ((1 << recordIndex) & ((P78 *) wonderBackdropState)->m0)
                 {
-                  if (func_8007AADC(&((P78 *) D_8011FCF0)->e[recordIndex], *((u8 *) (((char *) (*((s32 *) (((char *) profile) + 0xC)))) + 9)), *((u8 *) (((char *) (*((s32 *) (((char *) profile) + 0xC)))) + 0xA))) != 0)
+                  if (func_8007AADC(&((P78 *) wonderBackdropState)->e[recordIndex], *((u8 *) (((char *) (*((s32 *) (((char *) profile) + 0xC)))) + 9)), *((u8 *) (((char *) (*((s32 *) (((char *) profile) + 0xC)))) + 0xA))) != 0)
                   {
-                    writeSaveRecord(*((s32 *) (((char *) profile) + 0xC)), ((P78 *) D_8011FCF0)->e, recordIndex * 0x78);
+                    writeSaveRecord(*((s32 *) (((char *) profile) + 0xC)), ((P78 *) wonderBackdropState)->e, recordIndex * 0x78);
                   }
                 }
               }
 
-              updateWonderBackdropDisplay(D_8011FCF0);
+              updateWonderBackdropDisplay(wonderBackdropState);
               break;
             case 0xC:
               D_8011F254 = D_8011F254 | (1 << playerIndex);
