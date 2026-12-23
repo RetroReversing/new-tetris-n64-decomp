@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798005905.485387,
- "revision": 14699,
+ "saved_at": 1798005915.170252,
+ "revision": 14701,
  "title": "NEW TETRIS",
  "platform": "n64",
  "game": {
@@ -4057,7 +4057,7 @@
   },
   "448348:2148168924": {
    "vram": 2148168924,
-   "function": "func_800A74DC",
+   "function": "emitMaterialRenderState",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -4110,51 +4110,6 @@
     "-Xcpluscomm",
     "-Wab,-r4300_mul"
    ]
-  },
-  "284100:2148004676": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O1",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "updateWonderViewerSequence",
-   "vram": 2148004676
-  },
-  "23084:2147743660": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O1",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "searchFallingPiecePath",
-   "vram": 2147743660
-  },
-  "337264:2148057840": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O1",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "updateAudioEnvelopeMixer",
-   "vram": 2148057840
   }
  },
  "instructions": "",
@@ -4658,8 +4613,7 @@
   "local_source_12884903459": "common_local_source_12884903459.h",
   "local_source_12884903461": "common_local_source_12884903461.h",
   "local_source_12884903467": "common_local_source_12884903467.h",
-  "local_source_12884903468": "common_local_source_12884903468.h",
-  "main": "common_main.h"
+  "local_source_12884903468": "common_local_source_12884903468.h"
  },
  "functions": {
   "initializeControllerQueues": {
@@ -10585,11 +10539,10 @@
    "matched_by": "manual-0c8f1ae85e744c53",
    "readable": true
   },
-  "func_800A74DC": {
+  "emitMaterialRenderState": {
    "vram": 2148168924,
    "matched_by": "manual-3bef64e7a664465c",
-   "readable": false,
-   "build": "src/main/func_800A74DC.c"
+   "readable": true
   },
   "updateModelAnimationState": {
    "vram": 2148171516,
@@ -12131,7 +12084,7 @@
   "updateAnimationState": "local_source_12884903058",
   "debugPrintMatrix": "local_source_12884903059",
   "buildRenderModeCommands": "local_source_12884903060",
-  "func_800A74DC": "local_source_12884903061",
+  "emitMaterialRenderState": "local_source_12884903061",
   "updateModelAnimationState": "local_source_12884903062",
   "createScrollerAssetEntry": "local_source_12884903067",
   "recordPlacementTiming": "local_source_12884903068",
@@ -19299,7 +19252,7 @@
    "status": "open"
   },
   {
-   "name": "func_800A74DC",
+   "name": "emitMaterialRenderState",
    "vram": 2148168924,
    "size": 2592,
    "status": "open"
@@ -27968,6 +27921,12 @@
    "name": "buildRenderModeCommands",
    "address": 2148168564,
    "size": 360,
+   "kind": "func"
+  },
+  {
+   "name": "emitMaterialRenderState",
+   "address": 2148168924,
+   "size": 2592,
    "kind": "func"
   },
   {
@@ -36891,12 +36850,12 @@
   },
   {
    "address": 2148701072,
-   "type": "RenderModeState",
+   "type": "RState",
    "source": "match"
   },
   {
    "address": 2148701168,
-   "type": "s32",
+   "type": "RState",
    "source": "match"
   },
   {
