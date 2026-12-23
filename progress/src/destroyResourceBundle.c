@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 s32 getOverlayResourceReferenceCount(s32); /* matched callee */
 void releaseResourceHandle(s32 *); /* matched callee */
 void releaseResourceBundleEntry(s32 *); /* matched callee */
-void func_800AA940(s32 *); /* matched callee */
+void releaseResourceBundleHandle(s32 *); /* matched callee */
 M2C_UNK freeHeapBlock(void *);                      /* extern */
 M2C_UNK releaseOverlayResourceReference(s32);                         /* extern */
 M2C_UNK releaseOverlayResourceHandle(s32);                         /* extern */
@@ -43,7 +43,7 @@ void destroyResourceBundle(void *arg0) {
 
     temp_a1 = M2C_FIELD(arg0, s32 **, 0x34);
     if (temp_a1 != NULL) {
-        func_800AA940(temp_a1);
+        releaseResourceBundleHandle(temp_a1);
     }
     temp_v0 = M2C_FIELD(arg0, s32 ***, 0x38);
     if (temp_v0 != NULL) {

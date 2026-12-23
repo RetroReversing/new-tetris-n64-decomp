@@ -20,13 +20,17 @@ extern f32 m2c_fbits;
 M2C_UNK freeHeapBlock(void);                         /* extern */
 M2C_UNK releaseOverlayResourceReference(s32);                    /* extern */
 
-void func_800AA940(s32 *arg0) {
-    s32 temp_a1;
+/**
+ * Releases a resource handle by freeing the heap block when the handle is -1, or dropping its overlay
+ * resource reference otherwise. Called while destroying a resource bundle.
+ */
+void releaseResourceBundleHandle(s32 *resourceHandle) {
+    s32 handle;
 
-    temp_a1 = *arg0;
-    if (temp_a1 == -1) {
+    handle = *resourceHandle;
+    if (handle == -1) {
         freeHeapBlock();
         return;
     }
-    releaseOverlayResourceReference(temp_a1);
+    releaseOverlayResourceReference(handle);
 }
