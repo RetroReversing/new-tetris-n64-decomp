@@ -4,7 +4,7 @@ extern s32 func_8004624C(s8);
 extern M2C_UNK releaseHallOfFamePageHandle(void *);
 extern void waitForAssetTransfers(void);
 extern void resetPauseMenuState(u8 *);
-extern M2C_UNK func_800572F8(void *);
+extern M2C_UNK freeMenuObjectPair(void *);
 extern M2C_UNK func_800773D0(void *);
 extern M2C_UNK freeHeapBlock(void *);
 extern M2C_UNK unloadSoundEffects(void);
@@ -40,13 +40,13 @@ void finishMenuSelection(void) {
     releaseHallOfFamePageHandle(menuState);
     func_800773D0(menuState + 0xE8);
     func_800773D0(menuState + 0x160);
-    func_800572F8(menuState + 0xD4);
+    freeMenuObjectPair(menuState + 0xD4);
     if (*(u8 *)((s8 *)menuState + 2) != 0) {
-        func_800572F8(menuState + 0xC);
-        func_800572F8(menuState + 0x20);
+        freeMenuObjectPair(menuState + 0xC);
+        freeMenuObjectPair(menuState + 0x20);
     }
     for (selectedMenuIndex = 0; selectedMenuIndex < 8; selectedMenuIndex++) {
-        func_800572F8(menuState + 0x34 + (selectedMenuIndex * 0x14));
+        freeMenuObjectPair(menuState + 0x34 + (selectedMenuIndex * 0x14));
     }
     freeHeapBlock(gWonderViewerImageMode3);
     freeHeapBlock(gWonderViewerImageMode4);

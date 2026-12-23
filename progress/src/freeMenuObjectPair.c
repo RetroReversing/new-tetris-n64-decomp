@@ -18,7 +18,10 @@ extern f32 m2c_fbits;
 
 M2C_UNK freeHeapBlock(s32);                         /* extern */
 
-void func_800572F8(void *arg0) {
-    freeHeapBlock(M2C_FIELD(arg0, s32 *, 0));
-    freeHeapBlock(M2C_FIELD(arg0, s32 *, 4));
+/**
+ * Frees both heap allocations referenced by a menu object pair.
+ */
+void freeMenuObjectPair(void *objectPair) {
+    freeHeapBlock(M2C_FIELD(objectPair, s32 *, 0));
+    freeHeapBlock(M2C_FIELD(objectPair, s32 *, 4));
 }

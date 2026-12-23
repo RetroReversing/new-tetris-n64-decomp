@@ -1629,7 +1629,7 @@
   "score_after": 280
  },
  {
-  "function": "func_800572F8",
+  "function": "freeMenuObjectPair",
   "text": "Profile probe: this saved C scores 370 under ido-5.3 -O0 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 580 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795731644.44143,
@@ -6150,7 +6150,7 @@
   "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:3205264fbe77f1166bf7abf86ebd6ce7fc71840b45bd16b57f74a6341c0f68c0"
  },
  {
-  "function": "func_800656CC",
+  "function": "copyPieceAnimationBlock",
   "text": "Profile probe: this saved C scores 930 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 1230 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795824159.743487,
@@ -6182,7 +6182,7 @@
   "score_after": 120
  },
  {
-  "function": "func_800656CC",
+  "function": "copyPieceAnimationBlock",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 2; 8 differing rows (1 opcode, 4 register, 2 reordered, 1 inserted; advisory).\nTarget: nop\nCandidate: addiu $sp, $sp, -8\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lwl $at, ($a1)\n  = lwr $at, 3($a1)\n| T: nop | C: addiu $sp, $sp, -8\n  = swl $at, 2($a0)\n  = swr $at, 5($a0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match at score 20 (98.7%). Best C: `typedef struct { char b[4]; } U4; typedef struct { U4 a,b,c; } Src; typedef struct { char pad[2]; U4 a,b,c; } Dst; void f(Dst *arg0, Src *arg1){ arg0->a=arg1->a; arg0->b=arg1->b; arg0->c=arg1->c; }`. Only remaining diff: middle copy (src +4 -> dst +6) uses $t8 in target but $at in all tried variants. Addresses/sizes/nops all exact. Tried and failed to produce $t8: all-U4 vs mixed U4/V4 struct fields, int/u32/float fields, char-array vs union fields, pointer casts, temporaries, reversed statement order, extra dummy local, volatile, loops, bcopy/memcpy, all flag variants (-O1/O2/O3 -mips1), all IDO compilers. Related target func_80070820 has the identical $at/$t8/$at pattern for its 3 copies; finding its C source may reveal the trick. Note: matched donor func_800652E4 (find_similar) uses char[4] struct fields with $at for 2 copies.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795824572.417836,
@@ -9523,7 +9523,7 @@
   "score_after": 20
  },
  {
-  "function": "func_800656CC",
+  "function": "copyPieceAnimationBlock",
   "text": "[Released without compiling it once; notes not checked by a compile.] Score 20, mismatch first differing row 2, 8 rows (1 opcode, 4 register, 2 reordered, 1 inserted). Target starts with nop while candidate has addiu $sp,-8. 31 distinct local repair proposals remain (const_read, entry_parameter_copy/clobber, run_weight_scope) \u2014 try_local_repairs can run up to six.}",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795955894.234016,
@@ -9865,7 +9865,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:7e8b91093d0c4c976a2336fbf70f69eccb8c109a8d689aeaad88ba3e9fba4809:02fcbc1fa765a568bb647196a98fab7b2d300bb6157f9b46e9e990742653781e"
  },
  {
-  "function": "func_800656CC",
+  "function": "copyPieceAnimationBlock",
   "text": "MATCH revision 5e2a0d4520079164b8f4. The whole 12-byte block must be assigned as ONE struct assignment: `typedef struct { char b[4]; } U4; typedef struct { U4 a,b,c; } Block; typedef struct { char pad[2]; Block blk; } Dst; void f(Dst *arg0, Block *arg1){ arg0->blk = *arg1; }`. Three separate member assignments (`arg0->a=arg1->a; ...`) get $at/$at/$at for the three lwl/lwr copies; whole-struct copy gets the target's $at/$t8/$at. A plain s32-cast copy uses lw instead of lwl/lwr and scores 930.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795975029.407826,

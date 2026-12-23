@@ -5,7 +5,7 @@ typedef struct { s16 m0; s16 m2; s16 m4; s16 m6; s16 m8; s16 mA; } Rec;
 void initializePieceDisplayState(u8 *, void *, Pair, Pair, u16, u8);
 void copyPieceDisplayData(u8 *, u8 *);
 void interpolatePieceVisualState(Rec *, Rec *, s32);
-void func_800656CC(u8 *, Rec *);
+void copyPieceAnimationBlock(u8 *, Rec *);
 void func_80065710(u8 *);
 extern char gPieceTypeDataPointers[];
 extern Rec D_800D0014;
@@ -35,6 +35,6 @@ void initializePieceAnimation(u8 *arg0, u8 arg1, Pair arg2, Pair arg3, u16 arg4,
     copyPieceDisplayData(arg0 + 0x518, arg0 + 0x20);
     sp24 = *(Rec *)(*(void **)((u8 *)*(void **)(arg0 + 0x24) + 0x18));
     interpolatePieceVisualState(&sp24, &D_800D0014, 0x80);
-    func_800656CC(arg0 + 0x518, &sp24);
+    copyPieceAnimationBlock(arg0 + 0x518, &sp24);
     func_80065710(arg0 + 0x538);
 }

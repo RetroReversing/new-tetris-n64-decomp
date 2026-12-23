@@ -38,7 +38,7 @@ u16 func_80066BB4(u8);
 void initializePieceDisplayState(u8 *, void *, H4, H4, u16, u8);
 void copyPieceDisplayData(void *, void *);
 void startPieceIndicatorAnimation(u8 *);
-void func_800656CC(void *, void *);
+void copyPieceAnimationBlock(void *, void *);
 void interpolatePieceVisualState(void *, void *, s32);
 void updatePiecePositionDisplay(u8 *, H4, H4, s32);
 void func_800668EC(void *, void *, u8);
@@ -79,7 +79,7 @@ void initializePieceVisuals(u8 pieceType) {
     copyPieceDisplayData((u8 *) piece + 0x518, (u8 *) piece + 0x20);
     previewBlock = *(*(Mid **) ((u8 *) piece + 0x24))->unk18;
     interpolatePieceVisualState(&previewBlock, &D_800D0014, 0xC0);
-    func_800656CC((u8 *) piece + 0x518, &previewBlock);
+    copyPieceAnimationBlock((u8 *) piece + 0x518, &previewBlock);
     func_800668EC((u8 *) piece + 0x540, gPieceTypeDataPointers[piece->unk13], piece->unk538);
     pieceOrigin.a = piece->unk2E;
     pieceOrigin.b = piece->unk12 << 8;
