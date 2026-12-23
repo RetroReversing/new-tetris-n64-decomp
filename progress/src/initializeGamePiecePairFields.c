@@ -16,10 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void initializeGamePiecePairFields(void *arg0, u8 arg1, u8 arg2) {
+/**
+ * Sets the two piece type bytes in a game piece pair and clears its initial state field. The pair
+ * initializer calls this helper when preparing a new piece pair.
+ */
+void initializeGamePiecePairFields(void *piecePair, u8 firstPieceType, u8 secondPieceType) {
     do {
-    M2C_FIELD(arg0, s8 *, 4) = (s8) (arg1);
-    M2C_FIELD(arg0, s8 *, 5) = (s8) (arg2);
-    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(piecePair, s8 *, 4) = (s8) (firstPieceType);
+    M2C_FIELD(piecePair, s8 *, 5) = (s8) (secondPieceType);
+    M2C_FIELD(piecePair, s32 *, 0) = 0;
     } while (0);
 }
