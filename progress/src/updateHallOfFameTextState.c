@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern s32 getGameUpdateDelta(void);
-extern void func_800A3B00(void *, f32, f32, f32);
+extern void setHallOfFameTextPosition(void *, f32, f32, f32);
 extern void buildObjectRotationMatrix(s32, f32, f32, f32);
 extern void clearControllerPakRequestState(void *);
 extern void func_800A46C0(char *, int);
@@ -62,7 +62,7 @@ void updateHallOfFameTextState(void *textObject) {
         buildObjectRotationMatrix((s32) M2C_FIELD(textObject, s8 **, 0), M2C_FIELD(textObject, f32 *, 0x14), M2C_FIELD(textObject, f32 *, 0x18), M2C_FIELD(textObject, f32 *, 0x1C));
     }
     if (M2C_FIELD(textObject, u8 *, 0x20) & 8) {
-        func_800A3B00(M2C_FIELD(textObject, s8 **, 0), M2C_FIELD(textObject, f32 *, 8), M2C_FIELD(textObject, f32 *, 0xC), M2C_FIELD(textObject, f32 *, 0x10));
+        setHallOfFameTextPosition(M2C_FIELD(textObject, s8 **, 0), M2C_FIELD(textObject, f32 *, 8), M2C_FIELD(textObject, f32 *, 0xC), M2C_FIELD(textObject, f32 *, 0x10));
     }
     sp38 = gDisplayListHead;
     gDisplayListHead += 8;

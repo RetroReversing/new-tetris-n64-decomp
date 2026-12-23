@@ -15,6 +15,6 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK unloadWonderViewerMenuAssets();                            /* extern */
 
-void finishWonderViewerTransition(void) {
+void releaseWonderViewerMenuResources(void) {
     unloadWonderViewerMenuAssets();
 }

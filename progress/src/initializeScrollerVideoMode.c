@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800756E0();                            /* extern */
+M2C_UNK prepareScrollerVideoModeBuffers();                            /* extern */
 M2C_UNK setScrollerVideoMode(s32, M2C_UNK);                /* extern */
 M2C_UNK setSceneImageParameters(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
@@ -25,7 +25,7 @@ M2C_UNK setSceneImageParameters(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
  * parameters. This prepares scroller buffers before scene rendering begins.
  */
 void initializeScrollerVideoMode(s32 videoMode) {
-    func_800756E0();
+    prepareScrollerVideoModeBuffers();
     setScrollerVideoMode(videoMode, 0);
     setSceneImageParameters(videoMode, 0, 0, 0);
 }
