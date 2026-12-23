@@ -34,7 +34,7 @@ u8 hasSidewaysPieceOpening(s32, s8, s32);
 H4 getPieceSpawnOffset(u8);
 H4 getPieceTypeDimensions(u8);
 u8 func_80066BE8(u8);
-u16 func_80066BB4(u8);
+u16 getPieceVisualFlags(u8);
 void initializePieceDisplayState(u8 *, void *, H4, H4, u16, u8);
 void copyPieceDisplayData(void *, void *);
 void startPieceIndicatorAnimation(u8 *);
@@ -75,7 +75,7 @@ void initializePieceVisuals(u8 pieceType) {
     piece->unk6 = piece->unk8;
     piece->unk0 = 1;
     piece->unk1 = 0;
-    initializePieceDisplayState((u8 *) piece + 0x20, gPieceTypeDataPointers[pieceType], getPieceSpawnOffset(pieceType), getPieceTypeDimensions(pieceType), func_80066BB4(pieceType), 0xFF);
+    initializePieceDisplayState((u8 *) piece + 0x20, gPieceTypeDataPointers[pieceType], getPieceSpawnOffset(pieceType), getPieceTypeDimensions(pieceType), getPieceVisualFlags(pieceType), 0xFF);
     copyPieceDisplayData((u8 *) piece + 0x518, (u8 *) piece + 0x20);
     previewBlock = *(*(Mid **) ((u8 *) piece + 0x24))->unk18;
     interpolatePieceVisualState(&previewBlock, &D_800D0014, 0xC0);

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798004512.559039,
- "revision": 14527,
+ "saved_at": 1798004534.598181,
+ "revision": 14531,
  "title": "NEW TETRIS",
  "platform": "n64",
  "game": {
@@ -4110,21 +4110,6 @@
     "-Xcpluscomm",
     "-Wab,-r4300_mul"
    ]
-  },
-  "50328:2147770904": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O1",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "getHallOfFamePage",
-   "vram": 2147770904
   }
  },
  "instructions": "",
@@ -6546,11 +6531,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
   },
-  "func_80065FBC": {
+  "copyPlayerDataWithHeaderOffset": {
    "vram": 2147901372,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80065FBC.c"
+   "readable": true
   },
   "func_80065FF0": {
    "vram": 2147901424,
@@ -6578,11 +6562,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_800661A0": {
+  "updateBothPlayerPieceAnimations": {
    "vram": 2147901856,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800661A0.c"
+   "readable": true
   },
   "updatePieceSwapAnimation": {
    "vram": 2147901908,
@@ -6651,11 +6634,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
   },
-  "func_80066BB4": {
+  "getPieceVisualFlags": {
    "vram": 2147904436,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false,
-   "build": "src/main/func_80066BB4.c"
+   "readable": true
   },
   "func_80066BE8": {
    "vram": 2147904488,
@@ -11953,7 +11935,7 @@
   "advancePieceMotion": "local_source_12884902258",
   "initializePieceVisualsIfNeeded": "local_source_12884902259",
   "updateBothHeldPieces": "local_source_12884902270",
-  "func_800661A0": "local_source_12884902271",
+  "updateBothPlayerPieceAnimations": "local_source_12884902271",
   "adjustPieceToSpawnHeight": "local_source_12884902279",
   "func_8006705C": "local_source_12884902293",
   "movePieceUpWithWallKick": "local_source_12884902294",
@@ -14579,7 +14561,7 @@
    "status": "open"
   },
   {
-   "name": "func_80065FBC",
+   "name": "copyPlayerDataWithHeaderOffset",
    "vram": 2147901372,
    "size": 52,
    "status": "open"
@@ -14615,7 +14597,7 @@
    "status": "open"
   },
   {
-   "name": "func_800661A0",
+   "name": "updateBothPlayerPieceAnimations",
    "vram": 2147901856,
    "size": 52,
    "status": "open"
@@ -14699,7 +14681,7 @@
    "status": "open"
   },
   {
-   "name": "func_80066BB4",
+   "name": "getPieceVisualFlags",
    "vram": 2147904436,
    "size": 52,
    "status": "open"
@@ -23839,6 +23821,12 @@
    "kind": "func"
   },
   {
+   "name": "copyPlayerDataWithHeaderOffset",
+   "address": 2147901372,
+   "size": 52,
+   "kind": "func"
+  },
+  {
    "name": "startPieceSwapIndicatorAnimation",
    "address": 2147901432,
    "size": 40,
@@ -23860,6 +23848,12 @@
    "name": "updateBothHeldPieces",
    "address": 2147901792,
    "size": 64,
+   "kind": "func"
+  },
+  {
+   "name": "updateBothPlayerPieceAnimations",
+   "address": 2147901856,
+   "size": 52,
    "kind": "func"
   },
   {
@@ -23926,6 +23920,12 @@
    "name": "getPieceTypeDimensions",
    "address": 2147904316,
    "size": 120,
+   "kind": "func"
+  },
+  {
+   "name": "getPieceVisualFlags",
+   "address": 2147904436,
+   "size": 52,
    "kind": "func"
   },
   {
@@ -31095,7 +31095,7 @@
   },
   {
    "address": 2148335888,
-   "type": "s32",
+   "type": "u16",
    "source": "match"
   },
   {

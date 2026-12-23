@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK func_80052A00(s32);                         /* extern */
 M2C_UNK drawVisiblePieceSprite(s32);                         /* extern */
 M2C_UNK setupGameplayRenderState();                            /* extern */
-M2C_UNK func_800661A0(s32);                         /* extern */
+M2C_UNK updateBothPlayerPieceAnimations(s32);                         /* extern */
 M2C_UNK renderActivePlayerPiece(s32);                         /* extern */
 M2C_UNK renderNextPieceTrails();                            /* extern */
 M2C_UNK renderActiveWonderImages(s32);                         /* extern */
@@ -39,7 +39,7 @@ int *__repair_home0 = &playerState;
     func_8006CF08("AFTER", "MobileCubes_Render");
     renderActivePlayerPiece((*__repair_home0) + 0x830);
     func_8006CF08("AFTER", "CurrentPiece_Render");
-    func_800661A0((*__repair_home0) + 0x51F0);
+    updateBothPlayerPieceAnimations((*__repair_home0) + 0x51F0);
     func_8006CF08("AFTER", "PieceHold_Render");
     renderNextPieceTrails();
     func_8006CF08("AFTER", "NextPieces_Render");
