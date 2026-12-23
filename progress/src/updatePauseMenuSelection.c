@@ -8,7 +8,7 @@ typedef s32 M2C_UNK32;
 #define M2C_ERROR(desc) (0)
 #endif
 
-s32 func_80051104();
+s32 countPlayersWithActiveRecords();
 s32 beginPauseMenuTransition();
 s32 markActiveFinishTimersElapsed();
 extern u8 D_800CFF50;
@@ -41,7 +41,7 @@ void updatePauseMenuSelection(u8 *menuState) {
         beginPauseMenuTransition(menuState, selectedPlayerIndex);
         return;
     }
-    if (func_80051104(menuState) == 0) {
+    if (countPlayersWithActiveRecords(menuState) == 0) {
         if (M2C_FIELD(menuState, u8 *, 7) > (u32) gFrameDelta) {
             M2C_FIELD(menuState, u8 *, 7) = M2C_FIELD(menuState, u8 *, 7) - gFrameDelta;
             return;
