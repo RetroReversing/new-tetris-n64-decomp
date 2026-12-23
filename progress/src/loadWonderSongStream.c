@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 s8 *allocateScrollerAssetBuffer(s8 *);
-s32 func_8007E4A4();
+s32 getAssetHeapFreeBytes();
 M2C_UNK resetWonderAudioBuffer(void *);
 M2C_UNK readAudioStreamHeader(s32, s32);
 M2C_UNK initializeAudioBank(s8 *, void *);
@@ -37,7 +37,7 @@ void loadWonderSongStream(u8 *song, s32 streamIndex) {
     streamIndex += 0xE;
     M2C_FIELD(song, s32 *, 0x440) = (s32) M2C_FIELD(song, u8 *, 0x41C);
     M2C_FIELD(song, s8 **, 0x44C) = allocateScrollerAssetBuffer(M2C_FIELD(song, s8 **, 0x420));
-    debugPrint(&D_800DF650, "allocDcmHeader", M2C_FIELD(song, s8 **, 0x420), M2C_FIELD(song, s8 **, 0x420), M2C_FIELD(song, s8 **, 0x44C), func_8007E4A4());
+    debugPrint(&D_800DF650, "allocDcmHeader", M2C_FIELD(song, s8 **, 0x420), M2C_FIELD(song, s8 **, 0x420), M2C_FIELD(song, s8 **, 0x44C), getAssetHeapFreeBytes());
     M2C_FIELD(song, s8 **, 0x448) = M2C_FIELD(song, s8 **, 0x44C);
     streamData = (M2C_FIELD(song, u8 *, 0x41D) * 0x10) + streamIndex;
     M2C_FIELD(song, s32 *, 0x450) = (s32) ((M2C_FIELD(streamData, u8 *, 3) + (M2C_FIELD(streamData, u8 *, 2) << 8) + (M2C_FIELD(streamData, u8 *, 1) << 0x10)) + ((u8) M2C_FIELD(streamData, s8 *, 0) << 0x18));

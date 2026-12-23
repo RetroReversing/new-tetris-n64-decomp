@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK setPlayerIndicatorValue(s32, u8, u8);                 /* extern */
-M2C_UNK func_80073690(s32 *, u8, u8, u8);           /* extern */
+M2C_UNK setLandfillRenderCell(s32 *, u8, u8, u8);           /* extern */
 extern s32 *playerLandfillRenderStates;
 
 /**
@@ -25,5 +25,5 @@ extern s32 *playerLandfillRenderStates;
  */
 void initializePlayerLandfillRenderState(u8 playerIndex, u8 renderMode, u8 palette) {
     setPlayerIndicatorValue(*playerLandfillRenderStates + (playerIndex * 0x24), renderMode, palette);
-    func_80073690((s8 *) playerLandfillRenderStates + 8, playerIndex, renderMode, palette);
+    setLandfillRenderCell((s8 *) playerLandfillRenderStates + 8, playerIndex, renderMode, palette);
 }
