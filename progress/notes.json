@@ -3238,7 +3238,7 @@
   "score_after": 1190
  },
  {
-  "function": "func_8006AEBC",
+  "function": "setActivePlayerVisualState",
   "text": "Profile probe: this saved C scores 650 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (259 functions of this project were built with it), 750 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795792468.206303,
@@ -4940,7 +4940,7 @@
   "score_after": 300
  },
  {
-  "function": "func_8006AEBC",
+  "function": "setActivePlayerVisualState",
   "text": "Profile probe: this saved C scores 650 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (299 functions of this project were built with it), 750 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795822602.0863721,
@@ -6248,7 +6248,7 @@
   "score_after": 855
  },
  {
-  "function": "func_80066CC8",
+  "function": "applyFallingPiecePattern",
   "text": "MATCHED (byte-identical, 17 insns) with:\nvoid func_8006DF38(void *);\nextern u8 *D_8011FB70;\nvoid func_80066CC8(void) {\n    register u8 *__base_D_8011FB70;\n    struct { u8 *ptr; u8 count; u8 type; } sp24;\n    __base_D_8011FB70 = D_8011FB70;\n    sp24.count = __base_D_8011FB70[0x13];\n    sp24.type = 4;\n    sp24.ptr = __base_D_8011FB70 + 0x15;\n    func_8006DF38(&sp24);\n}\nKey: `register u8 *__base_D_...` forces the global base into $s0; the packed struct makes fields land at sp+0x24 (ptr), 0x28 (count), 0x29 (type=4), frame 0x30. func_8006DF38's arg struct is {u8 *pairs; u8 type; u8 count;} (pairs are (x,y) s8 bytes).",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795825742.324394,
@@ -6257,7 +6257,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:4f8c9d8bd6f32c00bd6dedf385180e80de7e8331ce25da96a237b266ad92db2a"
  },
  {
-  "function": "func_8006AEBC",
+  "function": "setActivePlayerVisualState",
   "text": "MATCHED byte-identically (17 insns):\nvoid func_8006AEBC(u8 *arg0, u8 arg1) {\n    register u8 *p;\n    register u32 i;\n    i = 0;\n    p = arg0 + 4;\n    if (i < 0x2CU) {\n        do {\n            if (*p != 0) { *(s8 *)(p + 0x10) = arg1; }\n            i += 1;\n            p += 0x12;\n        } while (i < 0x2CU);\n    }\n}\nDeclaring p before i is essential: IDO allocates register locals in declaration order into free argument registers ($a2, $a3). Reversing declarations gives i->$a2,p->$a3 and score 40 (all 8 diffs register-only).",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795825798.1485891,
