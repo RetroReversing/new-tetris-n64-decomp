@@ -19,12 +19,15 @@ extern f32 m2c_fbits;
 s32 osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);      /* extern */
 extern M2C_UNK D_80129848;
 
-void timingThreadEntry(s32 arg0) {
-    M2C_UNK sp24;
+/**
+ * Waits until the timing thread receives a message from its queue.
+ */
+void timingThreadEntry(s32 threadArgument) {
+    M2C_UNK receivedMessage;
 
-    if (osRecvMesg(&D_80129848, &sp24, 1) != 0) {
+    if (osRecvMesg(&D_80129848, &receivedMessage, 1) != 0) {
         do {
 
-        } while (osRecvMesg(&D_80129848, &sp24, 1) != 0);
+        } while (osRecvMesg(&D_80129848, &receivedMessage, 1) != 0);
     }
 }

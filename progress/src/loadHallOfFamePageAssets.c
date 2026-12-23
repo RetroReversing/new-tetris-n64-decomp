@@ -23,7 +23,7 @@ extern void *D_800E1F68;
 s32 getHallOfFamePage(s8);
 void initializeOptionalDisplayTransforms(void *, s32);
 void func_800A4654(s32);
-void func_800A678C(void *, void *);
+void appendAnimationListEntry(void *, void *);
 void *func_800A6A74(s32);
 void configureHallOfFamePageLayout(s8, s32);
 
@@ -50,7 +50,7 @@ void loadHallOfFamePageAssets(S_func_80043ED8_arg0 *pageState) {
             D_800E1F68 = 0;
         }
         if (D_800E1F68 != 0) {
-            func_800A678C(*(void **)pageState->pageObjects[assetIndex], D_800E1F68);
+            appendAnimationListEntry(*(void **)pageState->pageObjects[assetIndex], D_800E1F68);
             ((S_func_80043ED8_obj *)*(void **)pageState->pageObjects[assetIndex])->unk_1D0->unk_18 = 0.0f;
         }
         assetIndex = (assetIndex + 1) & 0xFF;

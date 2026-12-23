@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800A678C(void *, void *);                 /* extern */
+void appendAnimationListEntry(void *, void *);                 /* extern */
 void *createScrollerAssetInstance(s32);                            /* extern */
 s32 func_800A6A74(s32);                              /* extern */
 void guMtxIdentF(void *);                            /* extern */
@@ -34,7 +34,7 @@ void initializeDisplayObjectMatrices(void *displayObject) {
         if (M2C_FIELD(displayObject, s32 *, 0x28) == 0) {
             M2C_FIELD(displayObject, s32 *, 0) = (s32) createScrollerAssetInstance(M2C_FIELD(M2C_FIELD(displayObject, s32 *, 4), s32 *, 0x20));
         }
-        func_800A678C((void *) M2C_FIELD(displayObject, s32 *, 0), (void *) M2C_FIELD(displayObject, s32 *, 4));
+        appendAnimationListEntry((void *) M2C_FIELD(displayObject, s32 *, 0), (void *) M2C_FIELD(displayObject, s32 *, 4));
     }
     if (M2C_FIELD(displayObject, u8 *, 0x20) == 0) {
         M2C_FIELD(displayObject, u8 *, 0x20) |= 0x1B;
