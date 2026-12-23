@@ -60082,7 +60082,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_8007E9F8": {
+  "startLogoFadeIn": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -60092,10 +60092,10 @@
     "platform": "n64",
     "rom_sha1": "83fff25e82181a6993f28c91b9eeb8430396838b"
    },
-   "symbols_sha256": "5f17e266dd65383bdd9571e95184ce62d631e47cb180780b102d701696718101",
-   "recorded_at": 1797269384.097051,
-   "attempt_id": 12884950558,
-   "source_sha256": "4b6a8f81c9f6365617688658601b3c792a95ba82c67b2ab530e2b1a86049bf33",
+   "symbols_sha256": "746c52f25fd4fe1d6e41e66ce687fdbea0c01835062ab659325c0858e2f42ae6",
+   "recorded_at": 1798004570.8845959,
+   "attempt_id": 12884958273,
+   "source_sha256": "92371f5196427cdac11a58572e97d71aa4cfe87136ea28c22ae49bf01dbb5e46",
    "header_sha256": "3213dd259bd854e8eb284193b287a40631e9c629859488795d49588082380d8b",
    "context_version": 81,
    "compiler": {
@@ -60113,7 +60113,7 @@
    },
    "compiler_identity": {
     "toolchain": "ido-5.3",
-    "registry_sha256": "37a81152e50ee780a690732116de67687192d4b6b15e0dc9a5b58ab372286d9c",
+    "registry_sha256": "2b59e1c633fcfbfeed32867335b3aa65d29ecb9c831d083121b02a84b92db78d",
     "install_sha256": "5ea70e77f87b16375b5cc08c3b0626a0d784a6402fe28fe15af1e7ae2dbb8723",
     "executables": {}
    },
@@ -60133,7 +60133,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -60142,22 +60142,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Volumes/Data/Toolchains/decompnet/ido-5.3/cc",
-     "-c",
-     "-O1",
-     "-mips1",
-     "-G",
-     "0",
-     "-non_shared",
-     "-Xcpluscomm",
-     "-Wab,-r4300_mul",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "local_source_12884902714",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "3213dd259bd854e8eb284193b287a40631e9c629859488795d49588082380d8b"
@@ -102196,7 +102180,7 @@
   "7ff03c32113d150a59eb1f87b2d2be9c2d6db69fdd5f76a7c17a4d90c9bc262f": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nextern s32 D_800D3198;\n\nvoid func_8007E734(void) {\n    D_800D3198 = 0;\n}\n",
   "569ec253841e995812dc17dfd64bc9bfefc9b9fddf8ed36b09bd64b5211f844e": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nextern s32 D_800D3198;\n\ns32 func_8007E740(void) {\n    return D_800D3198;\n}\n",
   "6e1b5b198e58a5711c6e8e984adfbeb3692a5030fedfd93a4d60b838f6ee9181": "extern s32 getGameUpdateDelta(void);\nextern u8 *gDisplayListHead;\nextern f32 logoFadeRate;\nextern f32 logoFadeAlpha;\n\n/**\n * Queues the display-list commands for one logo fade step and advances its alpha by the game update\n * delta. Returns 1 when the fade has reached full opacity; otherwise returns 0.\n */\ns32 updateLogoFade(void) {\n    s32 *pipeSyncCommand;\n    s32 *renderModeCommand;\n    s32 *combinerCommand;\n    s32 *primitiveColorCommand;\n    s32 *environmentColorCommand;\n    s32 *blendColorCommand;\n    s32 *fillRectangleCommand;\n    s32 *restoreSyncCommand;\n    register s32 updateDelta;\n\n    if ((f64)logoFadeAlpha <= 1.0) {\n        pipeSyncCommand = (s32 *)gDisplayListHead;\n        gDisplayListHead += 8;\n        pipeSyncCommand[0] = 0xE7000000;\n        pipeSyncCommand[1] = 0;\n        renderModeCommand = (s32 *)gDisplayListHead;\n        gDisplayListHead += 8;\n        renderModeCommand[0] = 0xE3000A01;\n        renderModeCommand[1] = 0;\n        combinerCommand = (s32 *)gDisplayListHead;\n        gDisplayListHead += 8;\n        combinerCommand[0] = 0xD9C0F9FA;\n        combinerCommand[1] = 0;\n        primitiveColorCommand = (s32 *)gDisplayListHead;\n        gDisplayListHead += 8;\n        primitiveColorCommand[0] = 0xE200001C;\n        primitiveColorCommand[1] = 0x504240;\n        environmentColorCommand = (s32 *)gDisplayListHead;\n        gDisplayListHead += 8;\n        environmentColorCommand[0] = 0xFCFFFFFF;\n        environmentColorCommand[1] = 0xFFFDF6FB;\n        blendColorCommand = (s32 *)gDisplayListHead;\n        gDisplayListHead += 8;\n        blendColorCommand[0] = 0xFA000000;\n        blendColorCommand[1] = (u8)(logoFadeAlpha * 255.0f);\n        fillRectangleCommand = (s32 *)gDisplayListHead;\n        gDisplayListHead += 8;\n        fillRectangleCommand[0] = 0xF66404B0;\n        fillRectangleCommand[1] = 0;\n        restoreSyncCommand = (s32 *)gDisplayListHead;\n        gDisplayListHead += 8;\n        restoreSyncCommand[0] = 0xE7000000;\n        restoreSyncCommand[1] = 0;\n        updateDelta = getGameUpdateDelta();\n        logoFadeAlpha += (logoFadeRate * (f32)updateDelta);\n        if ((f64)logoFadeAlpha >= 1.0) {\n            return 1;\n        }\n        return 0;\n    }\n    return 1;\n}\n",
-  "4b6a8f81c9f6365617688658601b3c792a95ba82c67b2ab530e2b1a86049bf33": "extern f32 D_801201E0;\nextern f32 D_801201E4;\n\nvoid func_8007E9F8(f32 arg0) {\n    D_801201E0 = (f32) (1.0 / (f64) arg0);\n    D_801201E4 = 0.0f;\n}\n",
+  "92371f5196427cdac11a58572e97d71aa4cfe87136ea28c22ae49bf01dbb5e46": "extern f32 logoFadeRate;\nextern f32 logoFadeAlpha;\n\n/**\n * Sets the logo fade rate to the reciprocal of the requested duration and resets the fade alpha to\n * zero.\n */\nvoid startLogoFadeIn(f32 fadeDuration) {\n    logoFadeRate = (f32) (1.0 / (f64) fadeDuration);\n    logoFadeAlpha = 0.0f;\n}\n",
   "368a0da9d5c284abb99ec0e283e132191ce9bee7c3b5480e84309aeb81bfd0a3": "extern s32 getGameUpdateDelta(void);\nextern u8 *gDisplayListHead;\nextern f32 logoFadeOutRate;\nextern f32 logoFadeOutAlpha;\n\n/**\n * Queues the display-list commands for one logo fade-out step and reduces its alpha by the game update\n * delta. Returns 1 when the alpha reaches zero; otherwise returns 0.\n */\ns32 updateLogoFadeOut(void) {\n    s32 *pipeSyncCommand;\n    s32 *renderModeCommand;\n    s32 *combinerCommand;\n    s32 *primitiveColorCommand;\n    s32 *environmentColorCommand;\n    s32 *blendColorCommand;\n    s32 *fillRectangleCommand;\n    s32 *restoreSyncCommand;\n    register s32 updateDelta;\n\n    if ((f64)logoFadeOutAlpha >= 0.0) {\n        pipeSyncCommand = (s32 *)gDisplayListHead;\n        gDisplayListHead += 8;\n        pipeSyncCommand[0] = 0xE7000000;\n        pipeSyncCommand[1] = 0;\n        renderModeCommand = (s32 *)gDisplayListHead;\n        gDisplayListHead += 8;\n        renderModeCommand[0] = 0xE3000A01;\n        renderModeCommand[1] = 0;\n        combinerCommand = (s32 *)gDisplayListHead;\n        gDisplayListHead += 8;\n        combinerCommand[0] = 0xD9C0F9FA;\n        combinerCommand[1] = 0;\n        primitiveColorCommand = (s32 *)gDisplayListHead;\n        gDisplayListHead += 8;\n        primitiveColorCommand[0] = 0xE200001C;\n        primitiveColorCommand[1] = 0x504240;\n        environmentColorCommand = (s32 *)gDisplayListHead;\n        gDisplayListHead += 8;\n        environmentColorCommand[0] = 0xFCFFFFFF;\n        environmentColorCommand[1] = 0xFFFDF6FB;\n        blendColorCommand = (s32 *)gDisplayListHead;\n        gDisplayListHead += 8;\n        blendColorCommand[0] = 0xFA000000;\n        blendColorCommand[1] = (u8)(logoFadeOutAlpha * 255.0f);\n        fillRectangleCommand = (s32 *)gDisplayListHead;\n        gDisplayListHead += 8;\n        fillRectangleCommand[0] = 0xF66404B0;\n        fillRectangleCommand[1] = 0;\n        restoreSyncCommand = (s32 *)gDisplayListHead;\n        gDisplayListHead += 8;\n        restoreSyncCommand[0] = 0xE7000000;\n        restoreSyncCommand[1] = 0;\n        updateDelta = getGameUpdateDelta();\n        logoFadeOutAlpha -= logoFadeOutRate * updateDelta;\n        if ((f64)logoFadeOutAlpha <= 0.0) {\n            return 1;\n        }\n        return 0;\n    }\n    return 1;\n}\n",
   "5376c7ef98f07050729a9a7c1ee241d425d81f7ca15cdc0eb4787f5df2495018": "extern f32 logoFadeOutRate;\nextern f32 logoFadeOutAlpha;\n\n/**\n * Starts a logo fade out by setting the fade rate to the reciprocal of its duration and resetting the\n * alpha to 1.0.\n */\nvoid startLogoFadeOut(f32 fadeDuration) {\n    logoFadeOutRate = (f32) (1.0 / (f64) fadeDuration);\n    logoFadeOutAlpha = 1.0f;\n}\n",
   "76bcc8ddea2424888b17a2e9cd064b5c2c25b4c6118f7ead32f536615481827e": "extern s32 getGameUpdateDelta(void);\nextern u8 *D_800E20C0;\nextern f32 D_801201F0;\nextern f32 D_801201F4;\n\n/**\n * Writes the display-list commands for a translucent fade, then advances its progress using the frame\n * delta. Returns 1 when the fade has reached its endpoint and 0 while it is still advancing.\n */\ns32 updateFadeEffect(void) {\n    s32 *pipeSyncCommand;\n    s32 *renderModeCommand;\n    s32 *combineModeCommand;\n    s32 *blendColorCommand;\n    s32 *combineColorCommand;\n    s32 *primitiveColorCommand;\n    s32 *fillRectangleCommand;\n    s32 *endSyncCommand;\n    register s32 frameDelta;\n\n    if ((f64)D_801201F4 <= 1.0) {\n        pipeSyncCommand = (s32 *)D_800E20C0;\n        D_800E20C0 += 8;\n        pipeSyncCommand[0] = 0xE7000000;\n        pipeSyncCommand[1] = 0;\n        renderModeCommand = (s32 *)D_800E20C0;\n        D_800E20C0 += 8;\n        renderModeCommand[0] = 0xE3000A01;\n        renderModeCommand[1] = 0;\n        combineModeCommand = (s32 *)D_800E20C0;\n        D_800E20C0 += 8;\n        combineModeCommand[0] = 0xD9C0F9FA;\n        combineModeCommand[1] = 0;\n        blendColorCommand = (s32 *)D_800E20C0;\n        D_800E20C0 += 8;\n        blendColorCommand[0] = 0xE200001C;\n        blendColorCommand[1] = 0x504240;\n        combineColorCommand = (s32 *)D_800E20C0;\n        D_800E20C0 += 8;\n        combineColorCommand[0] = 0xFCFFFFFF;\n        combineColorCommand[1] = 0xFFFDF6FB;\n        primitiveColorCommand = (s32 *)D_800E20C0;\n        D_800E20C0 += 8;\n        primitiveColorCommand[0] = 0xFA000000;\n        primitiveColorCommand[1] = (u8)(D_801201F4 * 255.0f) | -256;\n        fillRectangleCommand = (s32 *)D_800E20C0;\n        D_800E20C0 += 8;\n        fillRectangleCommand[0] = 0xF66404B0;\n        fillRectangleCommand[1] = 0;\n        endSyncCommand = (s32 *)D_800E20C0;\n        D_800E20C0 += 8;\n        endSyncCommand[0] = 0xE7000000;\n        endSyncCommand[1] = 0;\n        frameDelta = getGameUpdateDelta();\n        D_801201F4 += (D_801201F0 * (f32)frameDelta);\n        if ((f64)D_801201F4 >= 1.0) {\n            return 1;\n        }\n        return 0;\n    }\n    return 1;\n}\n",

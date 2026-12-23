@@ -1,6 +1,6 @@
 void beginDisplayListBatch(void **);
 void finishDisplayListBatch(void **);
-void func_8007E9F8(f32);
+void startLogoFadeIn(f32);
 void startLogoFadeOut(f32);
 s32 waitForAssetTransfers();
 s32 func_80057460(void **, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -63,7 +63,7 @@ void updateLogoSequence(void)
       D_80120218 = D_80120218 - 1;
       if ((D_80120218 == 0) || (((*((s32 *) (((char *) (&wonderPauseMenuTextBuffers)) + 0x24))) & 0x8000) && (D_80120218 < 0xF0)))
       {
-        func_8007E9F8(10.0f);
+        startLogoFadeIn(10.0f);
         D_800D32C8 = 3;
       }
       break;

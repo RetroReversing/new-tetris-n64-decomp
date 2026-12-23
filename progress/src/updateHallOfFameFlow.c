@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8007E9F8(f32);
+void startLogoFadeIn(f32);
 void startLogoFadeOut(f32);
 void func_8007EFB0(f32);
 void initializeLogoFadeOut(f32);
@@ -75,7 +75,7 @@ void updateHallOfFameFlow(void) {
         case 6:
             updateHallOfFameScreen();
             if ((s32) M2C_FIELD(menuState, u16 *, 2) >= (s32) D_800E1F6C) {
-                func_8007E9F8(90.0f);
+                startLogoFadeIn(90.0f);
                 M2C_FIELD(menuState, u8 *, 0) = 7;
                 return;
             }

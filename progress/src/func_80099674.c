@@ -19,7 +19,7 @@ s32 getGlyphCharacterAdvance(void *, s32);
 s32 getMenuTextWidth(void *, void *);
 u8 getWonderRankFromRate(s32);
 s32 updateLogoFade(void);
-s32 func_8007E9F8(f32);
+s32 startLogoFadeIn(f32);
 s32 reportGameError(char *, char *);
 s32 playPieceMoveSound(void *, void *, s32);
 s32 unloadWonderViewerMenuAssets(void);
@@ -561,7 +561,7 @@ void func_80099674(MenuState *arg0) {
                 }
                 if ((items[controllerInputState[0]].flags & 0x10) && arg0->active && (wonderPauseMenuTextBuffers[0].pressed & 0x8000) && D_800D3CF8 == 0) {
                     D_800D3E34 = 2;
-                    func_8007E9F8(9.0f);
+                    startLogoFadeIn(9.0f);
                     playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 4);
                 }
                 if (D_800D3E34 == 0 && (wonderPauseMenuTextBuffers[0].pressed & 0x8000)) {
@@ -597,7 +597,7 @@ void func_80099674(MenuState *arg0) {
                         controllerInputState[0] = 3;
                         return;
                     }
-                    func_8007E9F8(9.0f);
+                    startLogoFadeIn(9.0f);
                     D_800D3E34 = 1;
                     playPieceMoveSound(&pieceAudioState, &wonderPauseMenuSoundBank, 5);
                     return;

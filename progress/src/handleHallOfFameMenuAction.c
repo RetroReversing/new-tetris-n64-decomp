@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8007E9F8(f32);
+void startLogoFadeIn(f32);
 extern M2C_UNK wonderPauseMenuTextBuffers;
 
 /**
@@ -27,7 +27,7 @@ void handleHallOfFameMenuAction(u8 *menuAction) {
     register s32 menuFlags = M2C_FIELD(&wonderPauseMenuTextBuffers, s32 *, 0x24);
     if (menuFlags & 0x8000) {
         if (*menuAction == 0xA) {
-            func_8007E9F8(90.0f);
+            startLogoFadeIn(90.0f);
             *menuAction = 0xB;
             return;
         }

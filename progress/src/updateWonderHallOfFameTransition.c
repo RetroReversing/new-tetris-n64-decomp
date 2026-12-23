@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8007E9F8(f32); /* matched callee */
+void startLogoFadeIn(f32); /* matched callee */
 void startLogoFadeOut(f32); /* matched callee */
 void initializeWonderHallTransition(void); /* matched callee */
 void func_8008313C(void); /* matched callee */
@@ -48,7 +48,7 @@ void updateWonderHallOfFameTransition(void) {
             return;
         }
         if (((M2C_FIELD(&wonderPauseMenuTextBuffers, s32 *, 0x24) & 0x8000) || ((s32) M2C_FIELD(wonderHallDisplayTransforms, u16 *, 6) >= wonderHallRevealThreshold)) && (wonderHallRevealFrames >= 0x3D)) {
-            func_8007E9F8(20.0f);
+            startLogoFadeIn(20.0f);
             wonderHallTransitionPending = 1;
             wonderHallTransitionState = 1;
             wonderHallFadeOutActive = 0;
