@@ -4,7 +4,7 @@ typedef struct {
     u16 unk4;
 } Unk6;
 
-void func_8006EE10(s8 *arg0);
+void clearPiecePreviewCellAndTick(s8 *arg0);
 extern void *D_8011FC00;
 
 /** Advances a piece preview animation and retires it when it reaches its endpoint.
@@ -17,7 +17,7 @@ void advancePiecePreviewAnimation(s8 **previewPointer) {
     *(s16 *)((s8 *)preview + 0xA) = (s16)(*(s16 *)((s8 *)preview + 0xA) + 0x80);
     *(Unk6 *)((s8 *)preview + 0x1A) = *(Unk6 *)((s8 *)preview + 8);
     if (*(s16 *)((s8 *)preview + 0xA) >= 0x1601) {
-        func_8006EE10(*previewPointer);
+        clearPiecePreviewCellAndTick(*previewPointer);
         *previewPointer = NULL;
         *previewPointer = NULL;
         *(u8 *)((s8 *)D_8011FC00 + 5) = (u8)(*(u8 *)((s8 *)D_8011FC00 + 5) - 1);

@@ -4802,7 +4802,7 @@
   "score_after": 2917
  },
  {
-  "function": "func_8006D2C0",
+  "function": "writeGameSessionFields",
   "text": "Score 300 (from 1920) with `typedef struct { u8 w[4]; } UW; void func_8006D2C0(u8 *arg0, s32 arg1, s16 arg2) { *(UW *)arg0 = *(UW *)&arg1; *(s16 *)(arg0 + 4) = arg2; }`. Every instruction matches except: target `lw $at,0($t6); nop` vs ours `lwl $at,0($t6); lwr $at,3($t6)`. Same unresolved 2-row diff as func_80052D24 (best 400 there). Both targets use IDO's unaligned-store sequence with an aligned `lw` source from a stack slot. Tried: union temp (500/861), memcpy/builtin (1670), u32-member struct (300 but 8 rows changed), register/direct forms, -O2/-O3 (675), -mips1 (300). Need a C form with an aligned (u32-typed) source read feeding an alignment-1 byte-array-struct destination write.\n\nScore 300 (down from 1920). Best C: `typedef struct { u8 w[4]; } UW; void func_8006D2C0(u8 *arg0, s32 arg1, s16 arg2) { *(UW *)arg0 = *(UW *)&arg1; *(s16 *)(arg0 + 4) = arg2; }`. Only remaining diff: target `lw $at,0($t6); nop` vs ours `lwl $at,0($t6); lwr $at,3($t6)`; all 7 other instructions (sw $a1,4($sp); addiu $t6,$sp,4; sll/sra $a2; swl $at,0($a0); sh $a2,4($a0); jr; swr $at,3($a0)) match. Same unresolved pattern as func_80052D24. Tried unions, memcpy/builtin, u32 struct, flags \u2014 none improved. Next step: find a C form that loads the 4-byte source as an aligned u32 (`lw $at`) while storing through an alignment-1 UW destination (`swl/swr`), e.g. a packed-struct SDK type if one exists in context.h.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795820076.1028779,
@@ -4964,7 +4964,7 @@
   "score_after": 415
  },
  {
-  "function": "func_8006D2C0",
+  "function": "writeGameSessionFields",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1720 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1920 under its own settings (the saved C: 300); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795822612.527931,

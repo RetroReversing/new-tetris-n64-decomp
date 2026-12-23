@@ -20,7 +20,7 @@ s32 nextScrollerEntryId(void) {
 
 extern u8 *gAiPieceList;
 
-void func_8006EE10(s8 *arg0) ;
+void clearPiecePreviewCellAndTick(s8 *arg0) ;
                                 
               
                     

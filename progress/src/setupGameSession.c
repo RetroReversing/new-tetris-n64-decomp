@@ -13,7 +13,7 @@ extern void *initializeGamePiecePair(void *, s32 *, s32, s32, s32);
 extern void *initializeGameStateBuffers(void);
 extern void *initializeWonderPieceState(void);
 extern void *initializeGameSessionScroller(void *, void *, void *);
-extern void func_8006D2C0(u8 *, U4, s16);
+extern void writeGameSessionFields(u8 *, U4, s16);
 extern void *initializeTrailSystem(void *, s32);
 extern void *synchronizeLinkCableInputQueue(void *, s32 *);
 extern void *initializePlayerLandfillRenderState(u8, u8, s32);
@@ -51,7 +51,7 @@ void setupGameSession(u8 *gameSession, void *gameSettings)
   applyGarbageInsertMode(gameSession, gameSettings);
   initializeFallingPieceVerticalExtent(gameSession + 0x6808);
   scaleSessionPosition(&tileSize, gameSession + 0x6750);
-  func_8006D2C0(gameSession + 0x6838, tileSize, ((s32) (*((u16 *) (((s8 *) gCurrentTrail) + 2)))) >> 8);
+  writeGameSessionFields(gameSession + 0x6838, tileSize, ((s32) (*((u16 *) (((s8 *) gCurrentTrail) + 2)))) >> 8);
   initializeGameSessionSettings(gameSession + 8, gameSession + 0x51F0, gameSession + 0x6840, gameSession + 0x6838);
   *((s32 *) (((s8 *) gameSession) + 0x674C)) = allocateLandfillRenderState();
   D_8011FC80 = *((s32 *) (((s8 *) gameSession) + 0x674C));

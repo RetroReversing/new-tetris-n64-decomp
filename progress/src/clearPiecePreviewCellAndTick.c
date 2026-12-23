@@ -15,8 +15,9 @@ s32 nextScrollerEntryId(void) ;
 
 extern u8 *gAiPieceList;
 
-void func_8006EE10(s8 *arg0) {
-    register u8 *p = gAiPieceList;
-    *arg0 = 0;
-    p[5] = p[5] - 1;
+/** Clears the preview output cell and decrements the AI piece list animation timer. */
+void clearPiecePreviewCellAndTick(s8 *previewCell) {
+    register u8 *pieceList = gAiPieceList;
+    *previewCell = 0;
+    pieceList[5] = pieceList[5] - 1;
 }

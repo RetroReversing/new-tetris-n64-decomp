@@ -16,9 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void resetMultiplayerPlayerSubstate(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0) = 1;
-    M2C_FIELD(arg0, s8 *, 1) = (s8) M2C_FIELD(arg0, s8 *, 5);
-    M2C_FIELD(arg0, s8 *, 2) = (s8) M2C_FIELD(arg0, s8 *, 5);
-    M2C_FIELD(arg0, s8 *, 3) = 4;
+/**
+ * Resets the multiplayer player substate fields, copying the stored player value into two state bytes.
+ */
+void resetMultiplayerPlayerSubstate(void *playerState) {
+    M2C_FIELD(playerState, s8 *, 0) = 1;
+    M2C_FIELD(playerState, s8 *, 1) = (s8) M2C_FIELD(playerState, s8 *, 5);
+    M2C_FIELD(playerState, s8 *, 2) = (s8) M2C_FIELD(playerState, s8 *, 5);
+    M2C_FIELD(playerState, s8 *, 3) = 4;
 }
