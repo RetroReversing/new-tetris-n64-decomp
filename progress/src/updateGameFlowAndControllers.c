@@ -9,7 +9,7 @@ void initializeHallOfFameAnimation(s8);
 void waitForAssetTransfers(void);
 void initializeGameSession(s32, void *);
 void updateControllerStates(void *, s32, s32);
-void func_80061B18(s32);
+void loadWonderPieceBackdrop(s32);
 void func_8006CF08(s32, s32);
 void updateNameEntry(char *, s32);
 void initializeBackdropScene(s32);
@@ -68,7 +68,7 @@ void updateGameFlowAndControllers(void)
     {
       STOREB(chooseRandomPieceVariant(0, gWonderViewerAssets));
     }
-    func_80061B18(BYTE(base + 0x7FFF, 0x64F9));
+    loadWonderPieceBackdrop(BYTE(base + 0x7FFF, 0x64F9));
     loadSfxBank(pieceMoveSfxBankParameters);
     initializeGameSession(pieceRenderDataInitialized, D_800D3D98);
     if (D_800D3D20 != 0)
@@ -97,7 +97,7 @@ void updateGameFlowAndControllers(void)
       {
         STOREB(chooseRandomPieceVariant(0, gWonderViewerAssets));
       }
-      func_80061B18(BYTE(base + 0x7FFF, 0x64F9));
+      loadWonderPieceBackdrop(BYTE(base + 0x7FFF, 0x64F9));
       loadSfxBank(pieceMoveSfxBankParameters);
       updateNameEntry(D_800D2D80, 0);
       initializeAiPlayer(1, 0, 6);
