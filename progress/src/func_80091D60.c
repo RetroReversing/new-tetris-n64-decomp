@@ -47,7 +47,7 @@ void func_8008A5C8();
 s32 func_80091440();
 s32 func_80091744();
 void func_80091A8C();
-void func_800A2E2C();
+void resetNameEntryInputState();
 s32 func_800A35EC();
 s32 bzero();
 s32 sprintf();
@@ -938,7 +938,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                         D_800D5B30 = name->node;
                         D_800D5B94 = name->node;
                         D_800D5BF8 = name->node;
-                        func_800A2E2C();
+                        resetNameEntryInputState();
                     }
                 }
                 if (arg2 == 0 && name->color != 0) {
@@ -1016,7 +1016,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                 D_800D5B30 = name->node;
                                 D_800D5B94 = name->node;
                                 D_800D5BF8 = name->node;
-                                func_800A2E2C();
+                                resetNameEntryInputState();
                             }
                             name->node = func_8007868C(name->node);
                             name->active = 0;

@@ -34,7 +34,7 @@ M2C_UNK func_8007635C();
 M2C_UNK func_80077408(void *, M2C_UNK);
 M2C_UNK func_8007C5CC(void *);
 s32 func_8007E03C(M2C_UNK);
-M2C_UNK func_800B3BFC();
+M2C_UNK audioDebugPrint();
 u64 osGetTime();
 M2C_UNK osWritebackDCacheAll();
 extern s8 D_800CFF50;
@@ -70,11 +70,11 @@ void initializeGameSession(u8 playerCount, s32 handicapValues) {
     gameState = D_80110A00;
     M2C_FIELD(gameState, s8 *, 2) = 1;
     D_800CFF50 = 1;
-    func_800B3BFC(D_800DCC44, playerCount);
+    audioDebugPrint(D_800DCC44, playerCount);
     for (logPlayerIndex = 0; logPlayerIndex < (s32) playerCount; logPlayerIndex++) {
-        func_800B3BFC(D_800DCC68, logPlayerIndex, *(u8 *)(handicapValues + logPlayerIndex));
+        audioDebugPrint(D_800DCC68, logPlayerIndex, *(u8 *)(handicapValues + logPlayerIndex));
     }
-    func_800B3BFC(D_800DCC78);
+    audioDebugPrint(D_800DCC78);
     for (validationPlayerIndex = 0; validationPlayerIndex < (s32) playerCount; validationPlayerIndex++) {
         handicap = *(u8 *)(handicapValues + validationPlayerIndex);
         if ((s32) handicap < 0) {
@@ -137,5 +137,5 @@ void initializeGameSession(u8 playerCount, s32 handicapValues) {
     }
     func_80041260();
     osWritebackDCacheAll();
-    func_800B3BFC(D_800DCCD8);
+    audioDebugPrint(D_800DCCD8);
 }

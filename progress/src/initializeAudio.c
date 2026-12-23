@@ -10,9 +10,9 @@ s32 loadSfxBank(s32 *);
 s32 func_80085408(s32 *);
 s32 initializeAudioManager(s32 *, s32, s32 *);
 s32 func_80085D50(s32 *, s32 *, s32 *, s32, s32, s32);
-s32 *func_80086138(s32 *, void *, s32, s32);
+s32 *loadAudioSequence(s32 *, void *, s32, s32);
 s32 initializeAudioPlayer(s32 *, s32, s32);
-s32 func_800B3BFC();
+s32 audioDebugPrint();
 s32 osWritebackDCacheAll();
 extern s32 D_5B9AB0;
 extern s32 *D_800D3990;
@@ -65,9 +65,9 @@ void initializeAudio(void)
   s32 audioMemorySize;
   s32 audioBufferStart;
   D_80128DD8 = 0x4000;
-  func_800B3BFC(&D_800DF130, D_80126778, &D_8034AD00, 0x40000);
+  audioDebugPrint(&D_800DF130, D_80126778, &D_8034AD00, 0x40000);
   alHeapInit(&D_80126778, &D_8034AD00, 0x40000);
-  func_800B3BFC(&D_800DF13C, &D_8034AD00);
+  audioDebugPrint(&D_800DF13C, &D_8034AD00);
   D_80126798 = &D_8034AD00;
   audioConfig.unk0 = 0;
   audioConfig.unk4 = 0x30;
@@ -80,7 +80,7 @@ void initializeAudio(void)
   soundConfig.unk4 = 1;
   soundConfig.unk8 = 0x1400;
   initializeAudioManager((s32 *) &audioConfig, 0xC, (s32 *) &soundConfig);
-  func_800B3BFC(&D_800DF150, ((s32) (&D_8034AD00)) - ((s32) D_80126798));
+  audioDebugPrint(&D_800DF150, ((s32) (&D_8034AD00)) - ((s32) D_80126798));
   D_80126788 = alHeapDBAlloc(0, 0, &D_80126778, 1, 0x10);
   D_8012678C = D_80126788;
   D_80122000 = D_80126788;
@@ -88,9 +88,9 @@ void initializeAudio(void)
   func_80085D50(&D_80122010, &D_80125858, &D_801264B8, 0x10, 0x7FFF, 0);
   D_80122000 = func_8007E03C((s32 *) 0xBCF20);
   D_80126790 = func_8007E03C(func_80074888(&D_5B9AB0, 0));
-  func_800B3BFC(&D_800DF164, &D_800DF1A0, func_80074888(&D_5B9AB0, 0), func_80074888(&D_5B9AB0, 0), D_80126790, func_8007E4A4());
+  audioDebugPrint(&D_800DF164, &D_800DF1A0, func_80074888(&D_5B9AB0, 0), func_80074888(&D_5B9AB0, 0), D_80126790, func_8007E4A4());
   func_800746C0(&D_5B9AB0, D_80126790, 0);
-  D_80126788 = func_80086138(&D_80120A70, D_80126790, D_80126794, 1); D_80121FF0.unk0 = 0; D_80121FF0.unk2 = 0; D_80121FF0.unk4 = 0; D_80128DDC = 5;
+  D_80126788 = loadAudioSequence(&D_80120A70, D_80126790, D_80126794, 1); D_80121FF0.unk0 = 0; D_80121FF0.unk2 = 0; D_80121FF0.unk4 = 0; D_80128DDC = 5;
   func_8004A34C();
   if (D_80121FF0.unk4 == 0)
   {
@@ -100,13 +100,13 @@ void initializeAudio(void)
     }
     while (D_80121FF0.unk4 == 0);
   }
-  func_800B3BFC(&D_800DF1AC, &D_800DF1DC, D_80126790, func_8007E4A4());
+  audioDebugPrint(&D_800DF1AC, &D_800DF1DC, D_80126790, func_8007E4A4());
   func_8007E328(D_80126790);
   D_80126788 = D_800D3990;
   audioBufferStart = D_800D3990;
   initializeAudioPlayer(&D_801235B0, 0, 0x10);
   D_80128AD4 = 0;
   loadSfxBank(&D_800D3B28);
-  func_800B3BFC(&D_800DF1E8, (s32) D_80126788 - audioBufferStart, (s32) D_80126788 - audioBufferStart, audioBufferStart);
+  audioDebugPrint(&D_800DF1E8, (s32) D_80126788 - audioBufferStart, (s32) D_80126788 - audioBufferStart, audioBufferStart);
   osWritebackDCacheAll();
 }

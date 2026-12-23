@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK updateNameEntry(void *, M2C_UNK);             /* extern */
-M2C_UNK func_800A2E2C();                            /* extern */
+M2C_UNK resetNameEntryInputState();                            /* extern */
 extern s16 D_800CFED4;
 extern s16 D_800D2E1C;
 extern s8 D_800D3CF0;
@@ -31,7 +31,12 @@ extern u8 D_800D5CE4;
 extern u8 D_8011EAED;
 extern u8 D_8011EEEC;
 
-void func_800A2AA4(void) {
+/**
+ * Checks the four player name-entry records for pending input and applies each active player's edit.
+ * If fewer than two players remain active, it clears the input mode; otherwise it resets the shared
+ * entry state and marks the name-entry update complete.
+ */
+void processNameEntryInput(void) {
     if (D_800D3D34 != 0) {
         D_800CFED4 = 0;
         D_800D2E1C = 0;
@@ -77,7 +82,7 @@ void func_800A2AA4(void) {
             return;
         }
         D_800D5B21 = 0xFE;
-        func_800A2E2C();
+        resetNameEntryInputState();
         D_8011EEEC = D_800D5AC0;
         D_8011EAED = D_800D5CE4;
         D_800D3CF0 = 1;

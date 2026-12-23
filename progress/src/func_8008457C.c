@@ -64,7 +64,7 @@ extern f32 D_800D3904;
 extern f32 D_800D3908;
 extern f32 D_800D390C;
 extern u8 D_800D9570[];
-extern u8 D_8010BBA0[];
+extern u8 audioManagerThreadStack[];
 extern u16 *D_801209A0;
 extern OSMesgQueue D_801209B0;
 extern OSMesg *D_80120A20;
@@ -75,7 +75,7 @@ extern f32 D_800DF0D0, D_800DF0E0, D_800DF0F0, D_800DF100, D_800DF110, D_800DF12
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 s32 strlen();
 s32 sprintf();
-void func_800B3BFC();
+void audioDebugPrint();
 void osWritebackDCacheAll();
 extern s32 D_800D38F0;
 extern s32 *D_800D38F4;
@@ -110,7 +110,7 @@ void func_80083560(u8 *arg0, void *arg1) {
   }
   sprintf(((char (*)) &D_801209C8), D_800DEDB4, arg0, arg1);
   D_800D38F0 = 1;
-  func_800B3BFC(D_800DEDBC, arg0, arg1, ((char (*)) &D_801209C8));
+  audioDebugPrint(D_800DEDBC, arg0, arg1, ((char (*)) &D_801209C8));
   osWritebackDCacheAll();
   *D_800D38F4 = 0;
 }
@@ -192,10 +192,10 @@ void func_80083910(OSThread *t) {
     osCreateMesgQueue(&mq, &msg, 1);
     osSetEventMesg(5, &mq, (OSMesg) 1);
     func_8007E5D4();
-    func_800B3BFC("My God, That Musta Hurt!\n");
+    audioDebugPrint("My God, That Musta Hurt!\n");
     osCreateMesgQueue(&D_801209B0, D_80120A20, 8);
     osSpTaskYield();
-    osStopThread((OSThread *) (D_8010BBA0 + 0xB0));
+    osStopThread((OSThread *) (audioManagerThreadStack + 0xB0));
     osCreateViManager(0xFE);
     if (D_80000300 == 0) {
         osViSetMode(D_800D9570 + 0x460);
@@ -210,21 +210,21 @@ void func_80083910(OSThread *t) {
     osViSwapBuffer(D_801209A0);
     osViSetEvent(&D_801209B0, (OSMesg) 0x29A, 1);
     osWritebackDCacheAll();
-    func_800B3BFC("\nFault in thread %d:\n\n", t->id);
-    func_800B3BFC("epc\t\t0x%08x\n", ctx->pc);
+    audioDebugPrint("\nFault in thread %d:\n\n", t->id);
+    audioDebugPrint("epc\t\t0x%08x\n", ctx->pc);
     func_80084490(ctx->cause, "cause", D_800D3340);
     func_80084490(ctx->sr, "sr", D_800D3490);
-    func_800B3BFC("badvaddr\t0x%08x\n\n", ctx->badvaddr);
-    func_800B3BFC("at 0x%016llx v0 0x%016llx v1 0x%016llx\n", ctx->at, ctx->v0, ctx->v1);
-    func_800B3BFC("a0 0x%016llx a1 0x%016llx a2 0x%016llx\n", ctx->a0, ctx->a1, ctx->a2);
-    func_800B3BFC("a3 0x%016llx t0 0x%016llx t1 0x%016llx\n", ctx->a3, ctx->t0, ctx->t1);
-    func_800B3BFC("t2 0x%016llx t3 0x%016llx t4 0x%016llx\n", ctx->t2, ctx->t3, ctx->t4);
-    func_800B3BFC("t5 0x%016llx t6 0x%016llx t7 0x%016llx\n", ctx->t5, ctx->t6, ctx->t7);
-    func_800B3BFC("s0 0x%016llx s1 0x%016llx s2 0x%016llx\n", ctx->s0, ctx->s1, ctx->s2);
-    func_800B3BFC("s3 0x%016llx s4 0x%016llx s5 0x%016llx\n", ctx->s3, ctx->s4, ctx->s5);
-    func_800B3BFC("s6 0x%016llx s7 0x%016llx t8 0x%016llx\n", ctx->s6, ctx->s7, ctx->t8);
-    func_800B3BFC("t9 0x%016llx gp 0x%016llx sp 0x%016llx\n", ctx->t9, ctx->gp, ctx->sp);
-    func_800B3BFC("s8 0x%016llx ra 0x%016llx\n\n", ctx->s8, ctx->ra);
+    audioDebugPrint("badvaddr\t0x%08x\n\n", ctx->badvaddr);
+    audioDebugPrint("at 0x%016llx v0 0x%016llx v1 0x%016llx\n", ctx->at, ctx->v0, ctx->v1);
+    audioDebugPrint("a0 0x%016llx a1 0x%016llx a2 0x%016llx\n", ctx->a0, ctx->a1, ctx->a2);
+    audioDebugPrint("a3 0x%016llx t0 0x%016llx t1 0x%016llx\n", ctx->a3, ctx->t0, ctx->t1);
+    audioDebugPrint("t2 0x%016llx t3 0x%016llx t4 0x%016llx\n", ctx->t2, ctx->t3, ctx->t4);
+    audioDebugPrint("t5 0x%016llx t6 0x%016llx t7 0x%016llx\n", ctx->t5, ctx->t6, ctx->t7);
+    audioDebugPrint("s0 0x%016llx s1 0x%016llx s2 0x%016llx\n", ctx->s0, ctx->s1, ctx->s2);
+    audioDebugPrint("s3 0x%016llx s4 0x%016llx s5 0x%016llx\n", ctx->s3, ctx->s4, ctx->s5);
+    audioDebugPrint("s6 0x%016llx s7 0x%016llx t8 0x%016llx\n", ctx->s6, ctx->s7, ctx->t8);
+    audioDebugPrint("t9 0x%016llx gp 0x%016llx sp 0x%016llx\n", ctx->t9, ctx->gp, ctx->sp);
+    audioDebugPrint("s8 0x%016llx ra 0x%016llx\n\n", ctx->s8, ctx->ra);
     func_80084490(ctx->fpcsr, "fpcsr", D_800D3604);
     sp60 = D_80120A28;
     sp5C = 1;
@@ -367,22 +367,22 @@ void func_80084490(s32 arg0, s32 arg1, u8 *arg2) {
     s32 sp1C;
 
     sp1C = 1;
-    func_800B3BFC(&D_800DF0A8, arg1, arg0);
-    func_800B3BFC("<");
+    audioDebugPrint(&D_800DF0A8, arg1, arg0);
+    audioDebugPrint("<");
     if ((((Rec_func_80084490_arg2 *) arg2)->m0) != 0) {
         do {
             if (((((Rec_func_80084490_arg2 *) arg2)->m0) & arg0) == (((Rec_func_80084490_arg2 *) arg2)->m4)) {
                 if (sp1C != 0) {
                     sp1C = 0;
                 } else {
-                    func_800B3BFC(",");
+                    audioDebugPrint(",");
                 }
-                func_800B3BFC("%s", (((Rec_func_80084490_arg2 *) arg2)->m8));
+                audioDebugPrint("%s", (((Rec_func_80084490_arg2 *) arg2)->m8));
             }
             arg2 += 0xC;
         } while ((((Rec_func_80084490_arg2 *) arg2)->m0) != 0);
     }
-    func_800B3BFC(&D_800DF0C0);
+    audioDebugPrint(&D_800DF0C0);
 }
 
 

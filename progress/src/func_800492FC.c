@@ -320,7 +320,7 @@ s32 func_80048150();
 
 
 s32 updateControllerInputState();
-s32 func_8005EE84();
+s32 getAudioManagerBufferCount();
 s32 func_8006CF14();
 s32 func_800A3A8C();
 s32 drawScoreProgressBars();
@@ -346,7 +346,7 @@ extern M2C_UNK D_800E20B8;
 extern s32 D_800E20C0;
 extern M2C_UNK D_800E20C8;
 extern s32 D_800E20D0;
-extern char D_8010BBA0[];
+extern char audioManagerThreadStack[];
 extern s32 D_8010BE1C;
 extern char D_8011EF30[];
 extern void *D_8011F210;
@@ -477,7 +477,7 @@ void func_80048B64(void) {
     (*(s32 *)((s8 *)sp6C + 4)) = 0;
     (*(s32 *)((s8 *)sp6C + 0)) = 0;
     (*(s64 *)((s8 *)sp6C + 96)) = 0;
-    osSendMesg(func_8005EE84(D_8010BBA0), sp6C, 1);
+    osSendMesg(getAudioManagerBufferCount(audioManagerThreadStack), sp6C, 1);
     D_800CFEF0 += 1;
     (*(s64 *)((s8 *)(*(s32 **)((s8 *)sp6C + 0x54)) + 0x10)) = osGetTime();
     D_800CFED8 += 1;

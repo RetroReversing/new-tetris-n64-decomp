@@ -25,19 +25,24 @@ extern s8 D_80128FA0[];
 extern s8 D_801290D0[];
 extern s32 D_801291DC;
 
-void func_80090AC0(void *arg0) {
-    s32 sp24;
+/**
+ * Reloads the menu model when an update is pending, then selects the active model and emits the
+ * corresponding display-list commands. It also updates the saved model index for the current menu
+ * object.
+ */
+void reloadMenuModel(void *menuObject) {
+    s32 modelIndex;
 
-    if ((F(arg0, s32, 0x114) != 0) && (D_800D3CF8 != 0)) {
-        sp24 = 0;
-        if ((F(P(arg0), u16, 0x24) & 0x8000) != 0x8000) {
+    if ((F(menuObject, s32, 0x114) != 0) && (D_800D3CF8 != 0)) {
+        modelIndex = 0;
+        if ((F(P(menuObject), u16, 0x24) & 0x8000) != 0x8000) {
 loop_3:
-            if (F(P(arg0) + (sp24 * 0x38), u16, 0x5C) & 0x8000) {
-                F(P(arg0) + (sp24 * 0x38), s32, 0x40) = D_800D3D00[0];
+            if (F(P(menuObject) + (modelIndex * 0x38), u16, 0x5C) & 0x8000) {
+                F(P(menuObject) + (modelIndex * 0x38), s32, 0x40) = D_800D3D00[0];
                 D_800D3D10[0] = D_800D3D00[0];
             } else {
-                sp24 = sp24 + 1;
-                if ((F(P(arg0) + (sp24 * 0x38), u16, 0x24) & 0x8000) != 0x8000) {
+                modelIndex = modelIndex + 1;
+                if ((F(P(menuObject) + (modelIndex * 0x38), u16, 0x24) & 0x8000) != 0x8000) {
                     goto loop_3;
                 }
             }
@@ -61,26 +66,26 @@ loop_3:
         } else {
             D_800D3D90 = 0;
         }
-        if (P(arg0) == D_800D5850) {
+        if (P(menuObject) == D_800D5850) {
             D_800D3D00[0] = 3;
             D_800D3D10[0] = D_800D3D00[0];
             return;
         }
-        if (P(arg0) == D_800D5D48) {
+        if (P(menuObject) == D_800D5D48) {
             D_800D3D00[0] = 3;
             D_800D3D10[0] = D_800D3D00[0];
             return;
         }
-        sp24 = 0;
-        if ((F(P(arg0), u16, 0x24) & 0x8000) != 0x8000) {
+        modelIndex = 0;
+        if ((F(P(menuObject), u16, 0x24) & 0x8000) != 0x8000) {
 loop_16:
-            if (F(P(arg0) + (sp24 * 0x38), u16, 0x5C) & 0x8000) {
-                D_800D3D00[0] = F(P(arg0) + (sp24 * 0x38), s32, 0x40);
+            if (F(P(menuObject) + (modelIndex * 0x38), u16, 0x5C) & 0x8000) {
+                D_800D3D00[0] = F(P(menuObject) + (modelIndex * 0x38), s32, 0x40);
                 D_800D3D10[0] = D_800D3D00[0];
                 return;
             }
-            sp24 = sp24 + 1;
-            if ((F(P(arg0) + (sp24 * 0x38), u16, 0x24) & 0x8000) == 0x8000) {
+            modelIndex = modelIndex + 1;
+            if ((F(P(menuObject) + (modelIndex * 0x38), u16, 0x24) & 0x8000) == 0x8000) {
 
             } else {
                 goto loop_16;

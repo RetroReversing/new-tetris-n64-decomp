@@ -59,7 +59,7 @@ M2C_UNK func_80071480(s32, s32 *, M2C_UNK, s32, s32, s32, s32, s32); /* extern *
 M2C_UNK drawMenuText(Gfx **, s32 *, s32, s32, void *, s32, s32, s32, s32); /* extern */
 M2C_UNK writeSaveRecord(void *, void *, M2C_UNK);        /* extern */
 M2C_UNK func_8009035C(M2C_UNK *, M2C_UNK *);        /* extern */
-M2C_UNK func_8009D5E4();                            /* extern */
+M2C_UNK updateLoadingScene();                            /* extern */
 M2C_UNK sprintf(); /* extern */
 extern s8 D_800CF830;
 extern s8 D_800CF838;
@@ -194,7 +194,7 @@ void func_80055744(void) {
         finishDisplayListBatch(&D_800E20C0);
         return;
     }
-    func_8009D5E4();
+    updateLoadingScene();
     if (D_8011F254 != 0) {
         s32 tx = 0x3C;
         s32 ty = 0x32;

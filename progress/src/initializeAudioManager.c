@@ -17,70 +17,72 @@ extern f32 m2c_fbits;
 
 void *alHeapDBAlloc(s32, s32, s32, s32, s32);
 void alInit(void *, void *);
-s32 func_8005EE84();
-void func_800B3BFC();
+s32 getAudioManagerBufferCount();
+void audioDebugPrint();
 void *func_800B8590(s32);
 void osCreateMesgQueue(void *, void *, s32);
 void osCreateThread(void *, s32, void *, void *, void *, s32);
 void osStartThread(void *);
-void func_800857B8(s32 arg0);
+void runAudioManagerThread(s32 arg0);
 extern char D_800DF5D0[];
-extern char D_8010BBA0[];
-extern s32 D_801267A0;
-extern char D_801267A8[];
-extern char D_801267B0[];
-extern char D_80126A30[];
-extern s32 D_80128A54;
-extern s32 D_80128A58;
-extern s32 D_80128A5C;
-extern s32 D_80128A60;
-extern char D_80128A80[];
-extern char D_80128A98[];
-extern s32 D_80128A9C;
-extern s32 D_80128AA0;
-extern s32 func_80085CF4;
+extern char audioManagerThreadStack[];
+extern s32 audioManagerBufferCount;
+extern char audioManagerState[];
+extern char audioOutputBuffers[];
+extern char audioManagerThreadStackStorage[];
+extern s32 audioBufferThresholdLow;
+extern s32 audioFramesPerBuffer;
+extern s32 audioSamplesPerBuffer;
+extern s32 audioSamplesPerFrame;
+extern char audioManagerQueue[];
+extern char audioRequestQueue[];
+extern char audioRequestQueueStorage[];
+extern s32 audioHeap;
+extern s32 audioHeapEnd;
+extern s32 audioTaskCallback;
 
 typedef struct { unsigned char pad_0[16]; void * field_10; int field_14; int field_18; } __repair_record_arg0;
-void initializeAudioManager(void *arg0, s32 arg1, void *arg2) {
-    u32 sp2C;
-    f32 sp28;
+/** Sets up the audio manager's buffers, heaps, message queues, and worker thread. */
+void initializeAudioManager(void *audioConfig, s32 threadPriority, void *soundConfig) {
+    u32 bufferIndex;
+    f32 calculatedFrames;
     s8 sp27;
 
     sp27 = 0;
-    D_801267A0 = func_8005EE84(D_8010BBA0);
-    ((__repair_record_arg0*)arg0)->field_10 = &func_80085CF4;
-    ((__repair_record_arg0*)arg0)->field_18 = func_800B8590(M2C_FIELD(arg2, s32 *, 0));
-    sp28 = (f32)(u32)M2C_FIELD(arg2, u32 *, 4) * (f32)((__repair_record_arg0*)arg0)->field_18 / 60.0f;
-    D_80128A58 = (s32)sp28;
-    if ((f32)(u32)D_80128A58 < sp28) {
-        D_80128A58 = D_80128A58 + 1;
+    audioManagerBufferCount = getAudioManagerBufferCount(audioManagerThreadStack);
+    ((__repair_record_arg0*)audioConfig)->field_10 = &audioTaskCallback;
+    ((__repair_record_arg0*)audioConfig)->field_18 = func_800B8590(M2C_FIELD(soundConfig, s32 *, 0));
+    calculatedFrames = (f32)(u32)M2C_FIELD(soundConfig, u32 *, 4) * (f32)((__repair_record_arg0*)audioConfig)->field_18 / 60.0f;
+    audioFramesPerBuffer = (s32)calculatedFrames;
+    if ((f32)(u32)audioFramesPerBuffer < calculatedFrames) {
+        audioFramesPerBuffer = audioFramesPerBuffer + 1;
     }
-    if (D_80128A58 & 0xF) {
-        D_80128A58 = (D_80128A58 & ~0xF) + 0x10;
+    if (audioFramesPerBuffer & 0xF) {
+        audioFramesPerBuffer = (audioFramesPerBuffer & ~0xF) + 0x10;
     }
-    D_80128A54 = D_80128A58 - 0x10;
-    D_80128A5C = D_80128A58 + 0x60;
-    alInit(D_801267A8 + 0x238, arg0);
-    sp2C = 0;
+    audioBufferThresholdLow = audioFramesPerBuffer - 0x10;
+    audioSamplesPerBuffer = audioFramesPerBuffer + 0x60;
+    alInit(audioManagerState + 0x238, audioConfig);
+    bufferIndex = 0;
     __repair_rows: {
-        *(s32 *)(D_801267A8 + (sp2C * 4)) = alHeapDBAlloc(0, 0, ((__repair_record_arg0*)arg0)->field_14, 1, M2C_FIELD(arg2, s32 *, 8) * 8);
-        sp2C++;
+        *(s32 *)(audioManagerState + (bufferIndex * 4)) = alHeapDBAlloc(0, 0, ((__repair_record_arg0*)audioConfig)->field_14, 1, M2C_FIELD(soundConfig, s32 *, 8) * 8);
+        bufferIndex++;
     }
-if (sp2C < 2) goto __repair_rows;
-    D_80128A60 = M2C_FIELD(arg2, s32 *, 8);
-    sp2C = 0;
-    for (; sp2C < 3; sp2C++) {
-        *(s32 *)(D_801267B0 + (sp2C * 4)) = alHeapDBAlloc(0, 0, ((__repair_record_arg0*)arg0)->field_14, 1, 0x90);
-        M2C_FIELD(*(s32 *)(D_801267B0 + (sp2C * 4)), s16 *, 0x70) = 2;
-        M2C_FIELD(*(s32 *)(D_801267B0 + (sp2C * 4)), s32 **, 0x74) = *(s32 *)(D_801267B0 + (sp2C * 4));
-        *(s32 *)*(s32 *)(D_801267B0 + (sp2C * 4)) = alHeapDBAlloc(0, 0, ((__repair_record_arg0*)arg0)->field_14, 1, D_80128A5C * 4);
+if (bufferIndex < 2) goto __repair_rows;
+    audioSamplesPerFrame = M2C_FIELD(soundConfig, s32 *, 8);
+    bufferIndex = 0;
+    for (; bufferIndex < 3; bufferIndex++) {
+        *(s32 *)(audioOutputBuffers + (bufferIndex * 4)) = alHeapDBAlloc(0, 0, ((__repair_record_arg0*)audioConfig)->field_14, 1, 0x90);
+        M2C_FIELD(*(s32 *)(audioOutputBuffers + (bufferIndex * 4)), s16 *, 0x70) = 2;
+        M2C_FIELD(*(s32 *)(audioOutputBuffers + (bufferIndex * 4)), s32 **, 0x74) = *(s32 *)(audioOutputBuffers + (bufferIndex * 4));
+        *(s32 *)*(s32 *)(audioOutputBuffers + (bufferIndex * 4)) = alHeapDBAlloc(0, 0, ((__repair_record_arg0*)audioConfig)->field_14, 1, audioSamplesPerBuffer * 4);
     }
-    D_80128A9C = alHeapDBAlloc(0, 0, ((__repair_record_arg0*)arg0)->field_14, 1, 0xFFFF);
-    D_80128AA0 = D_80128A9C;
-    func_800B3BFC(D_800DF5D0, D_80128A9C + 0x1FFFE);
-    osCreateMesgQueue(D_801267A8 + 0x200, D_801267A8 + 0x218, 8);
-    osCreateMesgQueue(D_801267A8 + 0x1C8, D_801267A8 + 0x1E0, 8);
-    osCreateMesgQueue(D_80128A80, D_80128A98, 1);
-    osCreateThread(D_801267A8 + 0x18, 3, &func_800857B8, 0, D_80126A30 + 0x2000, arg1);
-    osStartThread(D_801267A8 + 0x18);
+    audioHeap = alHeapDBAlloc(0, 0, ((__repair_record_arg0*)audioConfig)->field_14, 1, 0xFFFF);
+    audioHeapEnd = audioHeap;
+    audioDebugPrint(D_800DF5D0, audioHeap + 0x1FFFE);
+    osCreateMesgQueue(audioManagerState + 0x200, audioManagerState + 0x218, 8);
+    osCreateMesgQueue(audioManagerState + 0x1C8, audioManagerState + 0x1E0, 8);
+    osCreateMesgQueue(audioRequestQueue, audioRequestQueueStorage, 1);
+    osCreateThread(audioManagerState + 0x18, 3, &runAudioManagerThread, 0, audioManagerThreadStackStorage + 0x2000, threadPriority);
+    osStartThread(audioManagerState + 0x18);
 }

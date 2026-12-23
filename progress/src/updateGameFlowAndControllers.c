@@ -14,7 +14,7 @@ void func_8006CF08(s32, s32);
 void updateNameEntry(char *, s32);
 void func_8007CF40(s32);
 void loadSfxBank(s32 *);
-void func_8009D5E4(void);
+void updateLoadingScene(void);
 extern s8 D_800CF830;
 extern s8 D_800CF838;
 extern s8 D_800CFD48;
@@ -198,6 +198,6 @@ void updateGameFlowAndControllers(void)
       func_80060BD4(sp24, *((s32 *) (((s8 *) sp24) + 0x88)), getGameUpdateDelta()); }
     }
     while ((++sp4C) < 4);
-    func_8009D5E4();
+    updateLoadingScene();
   }
 }

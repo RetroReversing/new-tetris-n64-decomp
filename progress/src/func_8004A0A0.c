@@ -6,7 +6,7 @@ extern Stack D_8010BE28;
 extern u8 D_80103520[];
 extern u8 D_8010BAD0[];
 extern u8 D_8010B6D0[];
-extern u8 D_8010BBA0[];
+extern u8 audioManagerThreadStack[];
 extern u8 D_801031C0[];
 extern u8 D_8038AD00[];
 extern s32 D_80000300;
@@ -79,13 +79,13 @@ void func_80049D78(void *arg0) {
     osCreateViManager(0xFE);
     func_80061134(0x190, 0x12C);
     if (D_80000300 == 1) {
-        func_8005EC10(D_8010BBA0, &D_8010BE28 + 1, 0xD, 2, 1);
+        func_8005EC10(audioManagerThreadStack, &D_8010BE28 + 1, 0xD, 2, 1);
     }
     if (D_80000300 == 2) {
-        func_8005EC10(D_8010BBA0, &D_8010BE28 + 1, 0xD, 0x1E, 1);
+        func_8005EC10(audioManagerThreadStack, &D_8010BE28 + 1, 0xD, 0x1E, 1);
     }
     if (D_80000300 == 0) {
-        func_8005EC10(D_8010BBA0, &D_8010BE28 + 1, 0xD, 0x10, 1);
+        func_8005EC10(audioManagerThreadStack, &D_8010BE28 + 1, 0xD, 0x10, 1);
     }
     func_80084630(0, D_8038AD00, 0, 0);
     osCreateThread(D_801031C0, 6, func_8004A0A0, arg0, &D_801056D0 + 1, 0xA);

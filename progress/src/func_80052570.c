@@ -11,7 +11,7 @@ extern char D_800DCD74[];
 extern char D_800DCD78[];
 
 void func_8004A5A0(s32, s32, s32);
-void func_800B3BFC();
+void audioDebugPrint();
 s32 func_80050E60();
 void func_800630EC(s32);
 void func_80042B3C(void);
@@ -37,21 +37,21 @@ void func_80052570(void) {
         func_8004A5A0((s32)D_800DCCEC, (s32)D_800DCCF4, 0x48D);
     }
     base[2] = 0;
-    func_800B3BFC(D_800DCCFC);
+    audioDebugPrint(D_800DCCFC);
     for (var_s1 = 0; var_s1 < base[5]; var_s1++) {
         if (func_80050E60(base, var_s1) != 0) {
-            func_800B3BFC(D_800DCD20, var_s1);
+            audioDebugPrint(D_800DCD20, var_s1);
         } else {
-            func_800B3BFC(D_800DCD38, var_s1);
+            audioDebugPrint(D_800DCD38, var_s1);
         }
     }
-    func_800B3BFC(D_800DCD50);
+    audioDebugPrint(D_800DCD50);
     for (var_s2 = 0; var_s2 < base[5]; var_s2++) {
         if (func_80050E60(base, var_s2) != 0) {
-            func_800B3BFC(D_800DCD68, var_s2);
+            audioDebugPrint(D_800DCD68, var_s2);
         }
     }
-    func_800B3BFC(D_800DCD74);
+    audioDebugPrint(D_800DCD74);
     func_800630EC(0);
     func_80042B3C();
     func_8004129C();
@@ -70,5 +70,5 @@ void func_80052570(void) {
     func_80075F5C(base + 0xE080);
     D_8011EF20 = 0;
     base[0] = 3;
-    func_800B3BFC(D_800DCD78);
+    audioDebugPrint(D_800DCD78);
 }

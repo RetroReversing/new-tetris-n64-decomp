@@ -22,7 +22,7 @@ extern char D_8010BAE8[];
 extern char D_8010BB00[];
 extern char D_8010BB08[];
 extern char D_8010BB20[];
-extern u8 D_8010BBA0[];
+extern u8 audioManagerThreadStack[];
 extern char D_8010DE28[];
 extern s32 D_8010DE30[];
 extern u8 D_8010DE40[];
@@ -39,7 +39,7 @@ void func_8004A3A4(void) {
 
     osCreateMesgQueue(D_8010BAE8, D_8010BB00, 1);
     osCreateMesgQueue(D_8010BB08, D_8010BB20, 0x20);
-    func_8005ED58(D_8010BBA0, D_8010DE28, D_8010BB08);
+    func_8005ED58(audioManagerThreadStack, D_8010DE28, D_8010BB08);
     D_800CFD50 = 0x190;
     D_800CFD54 = 0x12C;
     D_800CFD60 = 0;
@@ -60,7 +60,7 @@ void func_8004A3A4(void) {
     for (sp1E = 0; sp1E < 4; sp1E++) {
         D_8010DE30[sp1E] = (s32)((sp1E * 0xB8) + 4 + D_8011EF30);
     }
-    func_8003ADD0(D_8010DE40, D_8010BBA0, D_8010DE30, 4);
+    func_8003ADD0(D_8010DE40, audioManagerThreadStack, D_8010DE30, 4);
     func_8003B29C(D_8010DE40);
     func_8003DB60(D_8010DE40, 5, 0xB);
     initializeAudio();

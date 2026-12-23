@@ -5,7 +5,7 @@ s32 func_8003E458(u8 *, u8 *, u8 *);
 s32 scoreAiPlacement(u8 *, u8, u8 *, u8, s32);
 s32 func_80041B48(u8, u8, u8 *, u8 *, u8 *);
 void func_80041E88(void);
-void func_800423F0(u8);
+void sortDisplayListEntries(u8);
 extern u8 *D_800C5E04;
 
 s32 func_80040500(u8 arg0, u8 arg1) {
@@ -47,6 +47,6 @@ s32 func_80040500(u8 arg0, u8 arg1) {
             return 0;
         }
     }
-    func_800423F0(sp31);
+    sortDisplayListEntries(sp31);
     return 1;
 }

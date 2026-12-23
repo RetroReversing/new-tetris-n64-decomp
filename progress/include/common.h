@@ -147,3 +147,9 @@ typedef struct S_func_8006BA24_arg0 {
 
 extern s32 *D_800E1F40;
 
+typedef struct AudioManagerConfig {
+    u8 pad_00[0x10];
+    void *taskCallback;
+    s32 *heap;
+    s32 framesPerBuffer;
+} AudioManagerConfig;

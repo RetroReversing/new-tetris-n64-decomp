@@ -3,6 +3,10 @@ typedef struct {
     u32 w1;
 } Gfx;
 
+/**
+ * Writes render state and tinted image commands to fill the screen with 64-by-30-pixel tiles, then
+ * returns the next free display-list entry.
+ */
 void *drawFullscreenTiledImage(Gfx *gfx, void *img, u8 r, u8 g, u8 b, u8 a) {
     s32 x;
     s32 y;

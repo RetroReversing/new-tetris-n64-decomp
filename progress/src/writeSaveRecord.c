@@ -5,7 +5,7 @@ extern void func_8007BA38(void *);
 extern s32 func_8007BD48(u8 *, u32);
 extern void *func_8007E03C(s32);
 extern void func_8007E328(void *);
-extern void func_800B3BFC(char *, s32);
+extern void audioDebugPrint(char *, s32);
 extern char D_800DDE08[];
 extern s32 *D_8011FCF0;
 
@@ -23,7 +23,7 @@ void writeSaveRecord(u8 *record, s32 recordIndex, s32 recordSize) {
     F(saveBuffer, s32, 8) = recordSize;
     F(saveBuffer, s32, 0xC) = recordIndex;
     F(record, u16, 0xD2) = (u16)(func_8007BD48(record, 0xB) & 0xFFFF);
-    func_800B3BFC(D_800DDE08, *D_8011FCF0);
+    audioDebugPrint(D_800DDE08, *D_8011FCF0);
     fieldIndex = 0;
     do {
         if (record[fieldIndex] != 0) {

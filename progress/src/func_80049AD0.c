@@ -320,7 +320,7 @@ s32 func_80048150();
 
 
 s32 updateControllerInputState();
-s32 func_8005EE84();
+s32 getAudioManagerBufferCount();
 s32 func_8006CF14();
 s32 func_800A3A8C();
 s32 drawScoreProgressBars();
@@ -346,7 +346,7 @@ extern M2C_UNK D_800E20B8;
 extern s32 D_800E20C0;
 extern M2C_UNK D_800E20C8;
 extern s32 D_800E20D0;
-extern char D_8010BBA0[];
+extern char audioManagerThreadStack[];
 extern s32 D_8010BE1C;
 extern char D_8011EF30[];
 extern void *D_8011F210;
@@ -477,7 +477,7 @@ void func_80048B64(void) {
     (*(s32 *)((s8 *)sp6C + 4)) = 0;
     (*(s32 *)((s8 *)sp6C + 0)) = 0;
     (*(s64 *)((s8 *)sp6C + 96)) = 0;
-    osSendMesg(func_8005EE84(D_8010BBA0), sp6C, 1);
+    osSendMesg(getAudioManagerBufferCount(audioManagerThreadStack), sp6C, 1);
     D_800CFEF0 += 1;
     (*(s64 *)((s8 *)(*(s32 **)((s8 *)sp6C + 0x54)) + 0x10)) = osGetTime();
     D_800CFED8 += 1;
@@ -672,7 +672,7 @@ s32 func_800614A8();
 s32 func_8007CF40();
 s32 func_8007DFC0();
 s32 func_800A9E44();
-s32 func_800B3BFC();
+s32 audioDebugPrint();
 s32 osRecvMesg();
 s32 osViSetMode();
 void func_80060D10(S_Copy80 arg);
@@ -702,15 +702,15 @@ void func_80049AD0(void) {
 
     sp5C = 0;
     func_800614A8();
-    func_800B3BFC(D_800DC060);
+    audioDebugPrint(D_800DC060);
     osViSetMode(D_800D9570 + 0xA0);
-    func_800B3BFC(D_800DC068);
+    audioDebugPrint(D_800DC068);
     D_800CFE20 = 1;
-    func_800B3BFC(D_800DC070);
+    audioDebugPrint(D_800DC070);
     func_8007DFC0(D_8012F7D0, D_80120EB4 - (s32) &D_8012F7D0);
     func_800A9E44(D_A8190, D_ADAE0);
     func_8007CF40(1);
-    func_800B3BFC(D_800DC078);
+    audioDebugPrint(D_800DC078);
     func_80061124();
     func_80060D10(*(S_Copy80 *)D_800DA6F0);
     D_800CFD50 = 0x190;
@@ -719,11 +719,11 @@ void func_80049AD0(void) {
     D_800CFD64 = 0;
     D_800CFD68 = 0x190;
     D_800CFD6C = 0x12C;
-    func_800B3BFC(D_800DC080);
+    audioDebugPrint(D_800DC080);
     func_8006110C(0x190, 0x12C);
     func_80060E30();
 loop_1:
     osRecvMesg(((char (*)) &D_8010BB08), &sp5C, 1);
-    func_800B3BFC(D_800DC088);
+    audioDebugPrint(D_800DC088);
     goto loop_1;
 }
