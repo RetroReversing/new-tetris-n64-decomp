@@ -33,7 +33,7 @@ void func_8007A62C();
 void func_8007A648();
 u32 func_8007A660();
 void func_8007A6C4();
-MenuNode *func_8007A738();
+MenuNode *createWonderSceneObject();
 s32 func_8007AADC();
 MenuNode *func_8007AEB0();
 void writeSaveRecord();
@@ -45,7 +45,7 @@ void *func_8007E03C();
 void func_8007E328();
 void func_8008A5C8();
 s32 func_80091440();
-s32 func_80091744();
+s32 updateMenuEntrySelection();
 void func_80091A8C();
 void resetNameEntryInputState();
 s32 func_800A35EC();
@@ -955,14 +955,14 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                             return;
                         }
                         if (&D_800D5850 == items) {
-                            D_800D3D00[arg2] = func_80091744(state, D_800D3D00[arg2], &D_800D3D10[arg2]);
+                            D_800D3D00[arg2] = updateMenuEntrySelection(state, D_800D3D00[arg2], &D_800D3D10[arg2]);
                             return;
                         }
                         if (D_800D3D00[arg2] == 3) {
                             D_800D3D00[arg2] = 7;
                             return;
                         }
-                        D_800D3D00[arg2] = func_80091744(state, D_800D3D00[arg2], &D_800D3D10[arg2]);
+                        D_800D3D00[arg2] = updateMenuEntrySelection(state, D_800D3D00[arg2], &D_800D3D10[arg2]);
                     }
                 }
             } else if (name->color == arg2 || arg2 == 0) {
@@ -1381,7 +1381,7 @@ void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
                                     D_800D3DD4 = 1;
                                     return;
                                 }
-                                name->node = func_8007A738(name->node, name->color);
+                                name->node = createWonderSceneObject(name->node, name->color);
                                 name->mode = 1;
                                 name->cursor = 0;
                                 if (&D_800D5850 == items) {

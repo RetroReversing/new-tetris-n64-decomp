@@ -1,5 +1,5 @@
 s32 buildPlayerRenderMatrices();
-s32 func_8009FF08();
+s32 updateAnimatedModelTransform();
 s32 guLookAt(s32 *, f32, f32, s32, f32, f32, f32, f32, f32, f32);
 s32 guMtxCatL();
 s32 guPerspective(void *, u16 *, s32, s32, f32, f32, f32);
@@ -39,7 +39,7 @@ void func_800A0228(void *arg0) {
     for (var_s0 = 0; var_s0 < 0x10; var_s0 += 1) {
 
             buildPlayerRenderMatrices(arg0, var_s0);
-            func_8009FF08(arg0, var_s0);
+            updateAnimatedModelTransform(arg0, var_s0);
 }
     if (*(s32 *)((s8 *)arg0 + 0x114) == 0) {
         var_s0 = 0;

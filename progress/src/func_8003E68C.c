@@ -6,7 +6,7 @@ extern u8 *D_8011FB70;
 extern AiPlayer *gMultisquareTrailVertices;
 u8 func_8003F300();
 s32 func_8003F4F4();
-s32 func_800413C0();
+s32 placePieceOnBoard();
 s32 func_8004191C();
 s32 func_8004199C();
 s32 func_80041B48();
@@ -64,7 +64,7 @@ s32 func_8003E68C(AiPos *arg0, u8 arg1, u8 arg2, u8 arg3, s16 *arg4, u8 arg5)
           sp57 = arg0->y + 3;
           while ((func_8004199C(x, &sp57, rot, arg5) != 0) && (sp57 >= arg0->y))
           {
-            func_800413C0(x, sp57, rot, 8);
+            placePieceOnBoard(x, sp57, rot, 8);
             if ((func_80041B48(arg0->x, arg0->y, &sp56, &sp55, &sp54) != 0) && (sp56 == arg1) && (arg2 != sp55) && (arg3 != sp54))
             {
               for (j = 0; j < 4; j++)
@@ -105,7 +105,7 @@ s32 func_8003E68C(AiPos *arg0, u8 arg1, u8 arg2, u8 arg3, s16 *arg4, u8 arg5)
                           break;
                         }
                       }
-                      func_800413C0(x, sp57, rot, 7);
+                      placePieceOnBoard(x, sp57, rot, 7);
                       func_80067DD8(saved);
                       return 1;
                     }
@@ -123,14 +123,14 @@ s32 func_8003E68C(AiPos *arg0, u8 arg1, u8 arg2, u8 arg3, s16 *arg4, u8 arg5)
                         break;
                       }
                     }
-                    func_800413C0(x, sp57, rot, 7);
+                    placePieceOnBoard(x, sp57, rot, 7);
                     func_80067DD8(saved);
                     return 1;
                   }
                 }
               }
             }
-            func_800413C0(x, sp57, rot, 7);
+            placePieceOnBoard(x, sp57, rot, 7);
             if ((sp57 == 0) || (func_8004191C(x, sp57) != 0))
             {
               break;

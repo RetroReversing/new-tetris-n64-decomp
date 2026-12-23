@@ -16,7 +16,7 @@ s32 runAiPlacementTurn(Path *, u8);
 s32 func_80040500(u8, u8);
 void func_80040F9C(u8, u8, s8);
 s32 func_800412E0(u8 *);
-s32 func_800413C0(u8, u8, u8, u8);
+s32 placePieceOnBoard(u8, u8, u8, u8);
 void func_80067DD8(u8);
 extern Ai *D_800C5E04;
 extern Board *D_800E1F30;
@@ -120,7 +120,7 @@ void buildAiPlacementPlan(void) {
         func_80041DA0(placementStep, &fallbackPlacement);
     }
     if (D_800C5E04->flags & 8) {
-        func_800413C0(placementStep->x, placementStep->y, placementStep->rot, 8);
+        placePieceOnBoard(placementStep->x, placementStep->y, placementStep->rot, 8);
         for (candidateIndex = 0; candidateIndex < 20; candidateIndex++) {
             for (fallbackMode = 0; fallbackMode < 10; fallbackMode++) {
                 if (D_800E1F30->e[fallbackMode + candidateIndex * 10].kind == 7) {
@@ -131,7 +131,7 @@ void buildAiPlacementPlan(void) {
                 func_8003E608(D_800C5E04->lines, candidateIndex);
             }
         }
-        func_800413C0(placementStep->x, placementStep->y, placementStep->rot, 7);
+        placePieceOnBoard(placementStep->x, placementStep->y, placementStep->rot, 7);
     }
     fallbackMode = D_8011FB70->x;
     candidateIndex = D_8011FB70->y;

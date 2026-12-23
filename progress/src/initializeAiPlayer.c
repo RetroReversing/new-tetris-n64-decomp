@@ -1,0 +1,91 @@
+void func_8003DFA0(void);
+void func_8003E1E0(s8 *);
+void func_8003F760(s8 *, u8, s8, u8, u8);
+void func_80041DD0(void);
+void *func_8007E03C(s32);
+void func_80083560(u8 *, u8 *);
+s32 func_800A35EC(s32, s32);
+
+extern u8 D_800C5DF0[];
+extern u8 D_800C5DF1[];
+extern u8 D_800C5DF2[];
+extern u8 D_800C5E00[];
+extern u8 *D_800C5E04;
+extern u8 D_800E1F50;
+extern s8 D_800E1F51;
+extern s8 D_800E1F52;
+extern s8 D_800E1F55;
+extern u8 D_800DB460[];
+extern u8 D_800DB470[];
+
+/**
+ * Builds the AI player's setup data from the active-player mask, game mode, and rank. It chooses the
+ * initial player, fills the configuration fields, and starts the player setup routines.
+ */
+void initializeAiPlayer(u8 playerMask, u8 gameMode, u8 aiRank) {
+    register s32 playerIndex;
+    u8 activePlayerFlags[4];
+    u8 selectedPlayerFlags[4];
+    register s32 initialPlayerIndex;
+
+    D_800C5E04 = func_8007E03C(0x47);
+    if (D_800C5E04 != NULL) {
+        for (playerIndex = 0; playerIndex < 4; playerIndex = (playerIndex + 1) & 0xFF) {
+            if (playerMask & (1 << playerIndex)) {
+                activePlayerFlags[playerIndex] = 1;
+            } else {
+                activePlayerFlags[playerIndex] = 0;
+            }
+            selectedPlayerFlags[playerIndex] = 0;
+        }
+        initialPlayerIndex = 0;
+        if ((activePlayerFlags[initialPlayerIndex] == 0) || (selectedPlayerFlags[initialPlayerIndex] != 0)) {
+            for (;;) {
+                initialPlayerIndex = (initialPlayerIndex + 1) & 0xFF;
+                if (activePlayerFlags[initialPlayerIndex] == 0) {
+                    continue;
+                }
+                if (selectedPlayerFlags[initialPlayerIndex] != 0) {
+                    continue;
+                }
+                break;
+            }
+        }
+        D_800C5E04[0] = initialPlayerIndex;
+        if (aiRank == 6) {
+            aiRank = func_800A35EC(0, 4);
+        }
+        if ((s32) aiRank >= 5) {
+            func_80083560(D_800DB460, D_800DB470);
+        }
+        if (D_800E1F50 != 0) {
+            D_800C5E04[1] = D_800C5E00[0];
+        } else {
+            D_800C5E04[1] = D_800C5DF0[aiRank * 3];
+        }
+        if (gameMode == 2) {
+            D_800C5E04[1] = D_800C5E04[1] & ~8;
+        }
+        if (D_800E1F50 != 0) {
+            D_800C5E04[2] = D_800C5E00[1];
+            D_800C5E04[3] = D_800C5E00[2];
+        } else {
+            D_800C5E04[2] = D_800C5DF1[aiRank * 3];
+            D_800C5E04[3] = D_800C5DF2[aiRank * 3];
+        }
+        if (playerMask == 1) {
+            D_800C5E04[1] = D_800C5E04[1] | 0x18;
+            D_800C5E04[3] = 5;
+        }
+        D_800C5E04[4] = 0;
+        func_8003F760(D_800C5E04 + 5, 0, -1, 4, 6);
+        if (D_800C5E04[1] & 8) {
+            func_8003E1E0(D_800C5E04 + 0x2E);
+        }
+        func_80041DD0();
+        func_8003DFA0();
+        D_800E1F52 = 0;
+        D_800E1F51 = 0;
+        D_800E1F55 = -1;
+    }
+}

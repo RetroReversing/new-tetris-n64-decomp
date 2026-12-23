@@ -1,0 +1,71 @@
+typedef struct { u8 kind; u8 b; u8 c; } Cell;
+typedef struct { s8 x[4]; s8 y[4]; } Shape;
+typedef struct { Cell e[200]; s32 ids[3]; } Board;
+typedef struct { u8 pad[0x13]; u8 shape; } Cur;
+extern u32 func_80050714(void *);
+extern void func_80050800(void *, s32);
+extern void func_80050840(void *, s32);
+extern Shape D_800C5CF0[][4];
+extern Board *D_800E1F30;
+extern Cur *D_8011FB70;
+/**
+ * Checks whether the selected piece fits at the board position, updates its cell IDs, then writes the
+ * four piece cells.
+ */
+s32 placePieceOnBoard(u8 boardX, u8 boardY, u8 rotation, u8 cellKind)
+{
+  register Shape *s0;
+  register s8 i;
+  register s8 x;
+  register s8 y;
+  register Cell *c;
+  register u8 id;
+  if (D_8011FB70->shape >= 7)
+  {
+    return 0;
+  }
+  s0 = &D_800C5CF0[D_8011FB70->shape][rotation];
+  for (i = 0; i < 4; i++)
+  {
+    x = s0->x[i] + boardX;
+    y = s0->y[i] + boardY;
+    if ((x < 0) || (x >= 10) || (y < 0) || (y >= 20))
+    {
+      return 0;
+    }
+    if ((cellKind == 8) && (D_800E1F30->e[x + y * 10].kind != 7))
+    {
+      return 0;
+    }
+  }
+  if (cellKind == 8)
+  {
+    id = func_80050714(D_800E1F30->ids);
+    func_80050800(D_800E1F30->ids, id);
+  }
+  else if (cellKind == 7)
+  {
+    x = s0->x[0] + boardX;
+    y = s0->y[0] + boardY;
+    c = &D_800E1F30->e[x + y * 10];
+    func_80050840(D_800E1F30->ids, c->c);
+    id = 0;
+  }
+  for (i = 0; i < 4; i++)
+  {
+    x = s0->x[i] + boardX;
+    y = s0->y[i] + boardY;
+    c = &D_800E1F30->e[x + y * 10];
+    c->kind = cellKind;
+    if (cellKind == 8)
+    {
+      c->b = D_8011FB70->shape;
+    }
+    else
+    {
+      c->b = 7;
+    }
+    c->c = id;
+  }
+  return 1;
+}

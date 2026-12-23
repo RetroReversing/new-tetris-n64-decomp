@@ -36,7 +36,7 @@ void func_800B6B30(void);
 void osRecvMesg(void *queue, s32 *msg, s32 flag);
 void osCreateMesgQueue(void *queue, void *buf, s32 count);
 void osSetEventMesg(s32 event, void *queue, s32 msg);
-void func_80049D78(void *arg0);
+void initializeGameThreads(void *arg0);
 
 void func_80049C70(void *arg0) {
     s32 sp1C;
@@ -58,11 +58,15 @@ void main(void *arg0) {
     osCreateMesgQueue(D_80110558, D_80110458, 0x40);
     osSetEventMesg(0xE, D_80110558, 0x309);
     func_80061134(0x190, 0x12C);
-    osCreateThread(D_80103370, 1, func_80049D78, arg0, &D_801076D0 + 1, 0xA);
+    osCreateThread(D_80103370, 1, initializeGameThreads, arg0, &D_801076D0 + 1, 0xA);
     osStartThread(D_80103370);
 }
 
-void func_80049D78(void *arg0) {
+/**
+ * Creates the audio, video, and game threads, initializes their managers, then starts the main game
+ * thread.
+ */
+void initializeGameThreads(void *arg0) {
     osCreateThread(D_80103520, 0x32, func_80049C70, 0, &D_801096D0 + 1, 0x7F);
     osStartThread(D_80103520);
     osCreatePiManager(0x96, D_8010BAD0, D_8010B6D0, 0x100);

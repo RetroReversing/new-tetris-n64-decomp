@@ -3,7 +3,7 @@ typedef struct { s32 w[3]; } S_words3;
 s32 func_800A724C(s32, s32);
 void func_800AE6E4(void *, void *);
 void func_800AE700(void *, f32);
-s32 func_8007CC14();
+s32 buildWonderSceneTexture();
 s32 func_8007D510(void *, f32, s32, f32, f32, f32);
 s32 func_800A4304(s32, f32, f32, s32, f32, f32, f32);
 s32 func_800AD970(s32, void *, s32);
@@ -98,7 +98,7 @@ s32 updateWonderScene(s32 arg0) {
     if ((f64) D_800D3178 > 1.0) {
         D_800D3178 = (f32) ((f64) D_800D3178 - 1.0);
     }
-    func_8007CC14();
+    buildWonderSceneTexture();
     return arg0;
 }
 

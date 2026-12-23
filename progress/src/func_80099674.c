@@ -24,7 +24,7 @@ s32 func_80083560(char *, char *);
 s32 func_8008A5C8(void *, void *, s32);
 s32 func_80090A44(void);
 s32 func_80091440(MenuState *, s32, s32 *);
-s32 func_80091744(MenuState *, s32, s32 *);
+s32 updateMenuEntrySelection(MenuState *, s32, s32 *);
 s32 func_80091A8C(MenuState *);
 s32 func_80091D60(void *, MenuState *, s32, f32);
 s32 func_8009DDF4(MenuState *);
@@ -638,11 +638,11 @@ void func_80099674(MenuState *arg0) {
                             D_800D3D00[0] = 7;
                             return;
                         }
-                        D_800D3D00[0] = func_80091744(arg0, D_800D3D00[0], D_800D3D10);
+                        D_800D3D00[0] = updateMenuEntrySelection(arg0, D_800D3D00[0], D_800D3D10);
                         D_800D3D2C = 0;
                         return;
                     }
-                    D_800D3D00[0] = func_80091744(arg0, D_800D3D00[0], D_800D3D10);
+                    D_800D3D00[0] = updateMenuEntrySelection(arg0, D_800D3D00[0], D_800D3D10);
                     D_800D3D2C = 0;
                     return;
                 }

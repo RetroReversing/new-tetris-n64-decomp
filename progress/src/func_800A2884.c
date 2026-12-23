@@ -14,7 +14,7 @@ extern u8 D_8011EB45[];
 extern u8 D_8011EB46[];
 extern u8 D_8011EEEC;
 
-s32 func_80042800(s32, u8, s32);
+s32 initializeAiPlayer(s32, u8, s32);
 s32 func_80048934(s32, s32);
 s32 func_800785E0(void *);
 s32 updateNameEntry(void *, s32);
@@ -40,7 +40,7 @@ void func_800A2884(void *arg0) {
         updateNameEntry(*((u8 **)((u8 *)arg0 + 8)), 0);
         if (D_800D57A0 != 0) {
             updateNameEntry(&D_800D2D80, 1);
-            func_80042800(2, D_800D5688, D_800D57A0 - 1);
+            initializeAiPlayer(2, D_800D5688, D_800D57A0 - 1);
             D_800CFED4 = 2;
             D_8011EAED = 2;
             D_80110A00[0xE2E4] = 1;

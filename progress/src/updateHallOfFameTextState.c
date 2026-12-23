@@ -23,8 +23,12 @@ extern void func_800A46C0(char *, int);
 extern s32 func_800A724C(s32, s32);
 extern u8 *D_800E20C0;
 
-void updateHallOfFameTextState(void *arg0) {
-    register s32 var_s0;
+/**
+ * Updates a hall of fame text object’s reveal and transform state, then emits the display-list
+ * commands needed to draw it.
+ */
+void updateHallOfFameTextState(void *textObject) {
+    register s32 characterAdvance;
     void *sp38;
     void *sp34;
     void *sp30;
@@ -32,33 +36,33 @@ void updateHallOfFameTextState(void *arg0) {
     void *sp28;
     void *sp24;
 
-    if (M2C_FIELD(arg0, s8 **, 0) == NULL) {
+    if (M2C_FIELD(textObject, s8 **, 0) == NULL) {
         return;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x2C) != 0) {
-        if (M2C_FIELD(arg0, u8 *, 0x20) & 2) {
-            func_800A4698(M2C_FIELD(arg0, s8 **, 0));
-            func_800A46C0(M2C_FIELD(arg0, s8 **, 0), 0);
-            M2C_FIELD(arg0, u8 *, 0x20) = (u8) (M2C_FIELD(arg0, u8 *, 0x20) & ~2);
+    if (M2C_FIELD(textObject, s32 *, 0x2C) != 0) {
+        if (M2C_FIELD(textObject, u8 *, 0x20) & 2) {
+            func_800A4698(M2C_FIELD(textObject, s8 **, 0));
+            func_800A46C0(M2C_FIELD(textObject, s8 **, 0), 0);
+            M2C_FIELD(textObject, u8 *, 0x20) = (u8) (M2C_FIELD(textObject, u8 *, 0x20) & ~2);
         }
-        if (M2C_FIELD(arg0, u8 *, 0x20) & 4) {
-            M2C_FIELD(arg0, u8 *, 0x20) = (u8) (M2C_FIELD(arg0, u8 *, 0x20) | 1);
+        if (M2C_FIELD(textObject, u8 *, 0x20) & 4) {
+            M2C_FIELD(textObject, u8 *, 0x20) = (u8) (M2C_FIELD(textObject, u8 *, 0x20) | 1);
         }
-        if (M2C_FIELD(arg0, u8 *, 0x20) & 1) {
-            var_s0 = getGameUpdateDelta() & 0xFF;
+        if (M2C_FIELD(textObject, u8 *, 0x20) & 1) {
+            characterAdvance = getGameUpdateDelta() & 0xFF;
         } else {
-            var_s0 = 0;
+            characterAdvance = 0;
         }
-        if (M2C_FIELD(arg0, u8 *, 0x20) & 4) {
-            var_s0 = 2;
+        if (M2C_FIELD(textObject, u8 *, 0x20) & 4) {
+            characterAdvance = 2;
         }
-        func_800A46C0(M2C_FIELD(arg0, s8 **, 0), var_s0);
+        func_800A46C0(M2C_FIELD(textObject, s8 **, 0), characterAdvance);
     }
-    if (M2C_FIELD(arg0, u8 *, 0x20) & 0x10) {
-        func_800A3BF8((s32) M2C_FIELD(arg0, s8 **, 0), M2C_FIELD(arg0, f32 *, 0x14), M2C_FIELD(arg0, f32 *, 0x18), M2C_FIELD(arg0, f32 *, 0x1C));
+    if (M2C_FIELD(textObject, u8 *, 0x20) & 0x10) {
+        func_800A3BF8((s32) M2C_FIELD(textObject, s8 **, 0), M2C_FIELD(textObject, f32 *, 0x14), M2C_FIELD(textObject, f32 *, 0x18), M2C_FIELD(textObject, f32 *, 0x1C));
     }
-    if (M2C_FIELD(arg0, u8 *, 0x20) & 8) {
-        func_800A3B00(M2C_FIELD(arg0, s8 **, 0), M2C_FIELD(arg0, f32 *, 8), M2C_FIELD(arg0, f32 *, 0xC), M2C_FIELD(arg0, f32 *, 0x10));
+    if (M2C_FIELD(textObject, u8 *, 0x20) & 8) {
+        func_800A3B00(M2C_FIELD(textObject, s8 **, 0), M2C_FIELD(textObject, f32 *, 8), M2C_FIELD(textObject, f32 *, 0xC), M2C_FIELD(textObject, f32 *, 0x10));
     }
     sp38 = D_800E20C0;
     D_800E20C0 += 8;
@@ -84,11 +88,11 @@ void updateHallOfFameTextState(void *arg0) {
     D_800E20C0 += 8;
     M2C_FIELD(sp24, s32 *, 0) = 0xDB04001C;
     M2C_FIELD(sp24, s32 *, 4) = 0xFFFF;
-    D_800E20C0 = (u8 *) func_800A724C((s32) D_800E20C0, (s32) M2C_FIELD(arg0, s8 **, 0));
-    if (M2C_FIELD(arg0, s32 *, 0x2C) != 0) {
-        if (M2C_FIELD(arg0, u8 *, 0x20) & 4) {
-            M2C_FIELD(arg0, u8 *, 0x20) = (u8) (M2C_FIELD(arg0, u8 *, 0x20) & ~1);
-            M2C_FIELD(arg0, u8 *, 0x20) = (u8) (M2C_FIELD(arg0, u8 *, 0x20) & ~4);
+    D_800E20C0 = (u8 *) func_800A724C((s32) D_800E20C0, (s32) M2C_FIELD(textObject, s8 **, 0));
+    if (M2C_FIELD(textObject, s32 *, 0x2C) != 0) {
+        if (M2C_FIELD(textObject, u8 *, 0x20) & 4) {
+            M2C_FIELD(textObject, u8 *, 0x20) = (u8) (M2C_FIELD(textObject, u8 *, 0x20) & ~1);
+            M2C_FIELD(textObject, u8 *, 0x20) = (u8) (M2C_FIELD(textObject, u8 *, 0x20) & ~4);
         }
     }
 }

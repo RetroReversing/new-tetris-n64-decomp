@@ -14,7 +14,7 @@ extern s32 bcmp(void *, void *, s32);
 extern void bzero(void *, s32);
 extern void func_80045E50(void);
 extern u32 func_8007BCC4(void *, u32);
-extern void func_8007BDD8(void *);
+extern void initializePlayerNameEntries(void *);
 extern void *func_8007E03C(s32);
 extern void func_800875EC(u16, void *);
 extern void func_80087618(u16);
@@ -55,7 +55,7 @@ void initializeOrRestoreSaveRecord(u8 mode) {
         save->unk18E8 = 0x7000;
         save->unk18EC = 0;
         save->unk18F4 = (u64)(osGetTime()) * 64LL / 3LL;
-        func_8007BDD8(D_8011FCF0);
+        initializePlayerNameEntries(D_8011FCF0);
         save->checksum = func_8007BCC4(save, 0x18FC);
         func_800AC22C(save, 0x08000000, 0x1900);
         func_800AC22C(save, 0x08001900, 0x1900);
@@ -80,7 +80,7 @@ void initializeOrRestoreSaveRecord(u8 mode) {
                     save->unk18E8 = 0x7000;
                     save->unk18EC = 0;
                     save->unk18F4 = (u64)(osGetTime() + D_80000300 + D_8000030C + save->checksum) * 64LL / 3LL;
-                    func_8007BDD8(D_8011FCF0);
+                    initializePlayerNameEntries(D_8011FCF0);
                     save->checksum = func_8007BCC4(save, 0x18FC);
                     func_800AC22C(save, 0x08000000, 0x1900);
                     func_800AC22C(save, 0x08001900, 0x1900);

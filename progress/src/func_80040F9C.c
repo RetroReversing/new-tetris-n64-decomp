@@ -1,7 +1,7 @@
 s32 func_8003E55C(s32);
 void func_80040784(u8 *, s32, s32, u8 *);
 s16 func_80040930(u8, s8);
-void func_800413C0(u8, u8, u8, s32);
+void placePieceOnBoard(u8, u8, u8, s32);
 void func_80041E88(void);
 void sortDisplayListEntries(s32);
 extern s32 D_800C5E04;
@@ -36,7 +36,7 @@ void func_80040F9C(u8 arg0, u8 arg1, s8 arg2)
       temp_s1 = temp_s7[3];
       temp_s2 = temp_s7[4];
       temp_s7 += 2;
-      func_800413C0(temp_s0, temp_s1, temp_s2, 8);
+      placePieceOnBoard(temp_s0, temp_s1, temp_s2, 8);
       temp_s6 = ((u8 *) (*D_800E1F40)) + (var_s4 * 8);
       temp_s6[2] = temp_s0;
       temp_s6[3] = temp_s1;
@@ -48,7 +48,7 @@ void func_80040F9C(u8 arg0, u8 arg1, s8 arg2)
       }
       func_80040784(temp_s6 + 5, 0, 0, temp_s6 + 6);
       var_s4++;
-      func_800413C0(temp_s0, temp_s1, temp_s2, 7);
+      placePieceOnBoard(temp_s0, temp_s1, temp_s2, 7);
       var_s3++;
       if (var_s3 < ((u8 *)D_800E1F20)[arg1])
       {

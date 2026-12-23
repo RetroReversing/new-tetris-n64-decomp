@@ -4,7 +4,7 @@
 void func_80090A44(void);
 s32 func_800A35EC(s32, s32);
 s32 getGameUpdateDelta(void);
-void func_80042800(s32, s32, s32);
+void initializeAiPlayer(s32, s32, s32);
 void func_80045BDC(s8);
 void func_8004A34C(void);
 void initializeGameSession(s32, void *);
@@ -100,7 +100,7 @@ void updateGameFlowAndControllers(void)
       func_80061B18(BYTE(base + 0x7FFF, 0x64F9));
       loadSfxBank(D_800D3A90);
       updateNameEntry(D_800D2D80, 0);
-      func_80042800(1, 0, 6);
+      initializeAiPlayer(1, 0, 6);
       D_800CFED4 = 1;
       initializeGameSession(1, D_800D3D98);
       D_800D3CF0 = 0;

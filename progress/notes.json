@@ -9177,7 +9177,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:02161f250ae213cc58c6fde4cc797962cf5f75d1619947d24f2b6cabe38ab9c6"
  },
  {
-  "function": "func_800413C0",
+  "function": "placePieceOnBoard",
   "text": "Score 940 (195 insns both sides). Diff is almost entirely register allocation/scheduling: target `addu $t5, $s0, $s1` / `addu $t1, $s0, $s1` for `&temp_s0[var_s1]` vs candidate's index-first form, plus shifted sign-extension temporaries in both loops. Tried and judged: explicit `*(temp_s0 + var_s1)` for all four loop subscripts \u2014 identical instruction diff, still 940; temporary hoists (`u8`/`u8 *`/`s8 *temp` for the initial load) 1182/1427/1427; sign-compare flip ~2275; removing a do-while produced the current 940 shape. Saved best a99c2389160584c2dd0c; a99c2389160584c2dd0c and 81e3f1eeb231406b443c are different C with identical 940 instructions.\nexplicit pointer-plus-index spelling; temporary hoists; sign-compare and do-while variants\nno instruction change from the pointer spelling; hoists and compare flips were worse (1182-2275)",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795941586.342894,
@@ -9195,7 +9195,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:248c749458f54a9c3f33e6706d8e43a9c08ef92a449124b2b92a1ddedc7e6abe"
  },
  {
-  "function": "func_8007BDD8",
+  "function": "initializePlayerNameEntries",
   "text": "MATCHED (rev b5f32c86bb6ad8944106, 197 insns). M2C draft failed to compile because D_800D3014/D_800D3028 were declared as scalars; declare all six source tables as `extern s32 D_800Dxxxx[]` (D_800D2FC4/2FD8/2FEC/3000/3014 are 5 entries, D_800D3028 has 6) and register them with set_global_type. The 15 sprintf format strings must be referenced BY NAME (D_800DDE60 \"MARTIST\", 68 \"FYSX\", 70 \"ORION\", 78 \"GRANOLA\", 80 \"GOKU\", 88 \"RAPTOR\", 90 \"LUPIN\", 98 \"TRUBADOR\", A4 \"SASQUACH\", B0 \"KUNGPOW\", B8 \"5ARAH\", DEC0 \"FEVER\", DEC8 \")(CEMAN\", DED0 \"JUNGLY\", DED8 \"CHOPPER\") using `extern char D_x[]` and `s32 sprintf(s32, char *)`; string literals generate anonymous rodata labels and cannot match. Loop is `for (sp1C = 0; sp1C < 5; sp1C++)` with `s32 sp1C`, not a do-while with `& 0xFF` (the ROM stores the full word at 0x1C and compares < 5). Write destination addresses as `*(s8/s32 *)(arg0 + sp1C * 0x18 + offset)`; IDO strength-reduces *0x18 to sll 2 / subu / sll 3.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795941944.2217758,
@@ -9204,7 +9204,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:aad09e1d2e986de8da2b0254829a828ffb126e40b09013ca55282deeb9615c7b"
  },
  {
-  "function": "func_80049D78",
+  "function": "initializeGameThreads",
   "text": "Hard init function; best score 3354 (saved_best revision 75a2f0175d3996d2950a), far from match. Target (214 insns): frame 0x58, 0x50-byte struct copied from D_800DA6F0/790/7E0 directly to sp+0 via 12-byte-per-iteration loop, ra at sp+0x54, arg0 spilled at sp+0x58 (caller's a0 slot), func_80060D10 args loaded from sp+0..0xC, final osCreateThread reloads a0 from 0x58($sp), unreachable epilogue lw ra,0x54 / addiu sp,0x58. All my variants allocate a larger frame (0x70 with plain local struct, 0x78 with struct+temp) and place the struct at sp+0x20/+0x28, with ~0x18/0x20 extra spill bytes at the frame bottom; this is lifetime/allocation pressure, not wrong arithmetic. Tried: plain struct local + no temp (3654), struct local + void* temp (3504), u8 spbuf[0x50] + pointer (3354). Local repair discovery paused at its generation budget. Also note `&D_8010BE28 + 0x2000` (array-of-array pointer arithmetic) raises cfe warning 712; `D_8010BE28 + 0x2000` is the correct byte-offset expression and should be tested.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795942592.2045372,
@@ -9213,7 +9213,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:a93b50744da2d54a9129e2e54ce6eb365ac0e7ab76d5e53fbe4c0fc08dad16a6"
  },
  {
-  "function": "func_8007CC14",
+  "function": "buildWonderSceneTexture",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 34; 106 differing rows (61 register, 1 stack, 2 operand, 15 reordered, 4 inserted, 23 deleted; advisory).\nTarget: lwc1 $f18, 0x28($sp)\nCandidate: lwc1 $f4, 0x28($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = swc1 $f0, 0x28($sp)\n  = lui $at, %hi(D_800DDF60)\nr T: lwc1 $f18, 0x28($sp) | C: lwc1 $f4, 0x28($sp)\nr T: lwc1 $f7, %lo(D_800DDF60)($at) | C: lwc1 $f19, %lo(D_800DDF60)($at)\nr T: lwc1 $f6, %lo(D_800DDF60+0x4)($at) | C: lwc1 $f18, %lo(D_800DDF60+0x4)($at)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nfunc_8007CC14 experiments (opencode-hy4-flash-free-1): baseline revision 2166626dde62e1283c61 rechecked score 1421. compile_variants against that revision: (1) moving `f32 sp28;` declaration before sp34/sp30/sp2C -> score 1749 (worse, 24 rows changed); (2) changing final store cast from `(u8)` to `(s8)` -> score 4216 (much worse, 62 rows changed). Both rejected; baseline retained. The earlier session's `register f32 t` presence/absence both gave 1421. Remaining diff is dominated by float register allocation (66/79 rows) plus one extra `andi $t1,$t0,0xff` in candidate at the byte store.\n\nBest 1421 at revision 2166626dde62e1283c61, keep explicit (f64)/(f32) casts. -O1 is confirmed best. Next step: add exactly one `f64 r = sp28;` before the comparison, use r in the if, change nothing else.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795943239.115564,
@@ -9222,7 +9222,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:fb4dd3f1e4f8b63217c71bc1ee3ee83ece159e26398fd843411ed422b14366b5"
  },
  {
-  "function": "func_8006F4B4",
+  "function": "transformTileStripVertices",
   "text": "MATCHED (score 0). Key fixes from 165 -> 0:\n1) D_8011FC10 struct: scale6 must be the u16 at offset 0x6 (field_6), NOT field_8; field_8 (0x8) is the value subtracted from arg0->unk00/unk02. Layout: pad[2], u16 scale@2, pad[2], u16 f6@6, u16 f8@8, s16 fA@A, fC@C, offE@E, off10@10, off12@12, off14@14 (same as UnkStruct80070A34).\n2) IDO stack slots: frame is 0x60. Declaring exactly 6 s16 stack locals in order `s16 unused0; s16 sp42; s16 sp40; s16 unused1, unused2, unused3; s16 sp38;` makes IDO allocate sp38@0x38, sp40@0x40, sp42@0x42 with dead slots at 0x3a/0x3c/0x3e. A dead local still consumes a slot; adding one at the front shifts the whole block down 2 bytes. See report_repair case 12884902827 (layout).",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795943883.461445,
@@ -9231,7 +9231,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:f135a16e0124a07c4ab8d52eb8bddc77c66f37213619da211c057422b99bf309"
  },
  {
-  "function": "func_80042800",
+  "function": "initializeAiPlayer",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795944256.7493608,
@@ -9240,7 +9240,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:432e7f68c62f488c8fa73bf736ac69d708c63417b1a26eb3fb4ebbd51904465a:e599f3c3f1b2de0d69c166f52afd1067cebd2d2f0f9a16ff786b7a09209db193"
  },
  {
-  "function": "func_80042800",
+  "function": "initializeAiPlayer",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 21 differing rows (14 stack, 7 operand; advisory).\nTarget: addiu $sp, $sp, -0x38\nCandidate: addiu $sp, $sp, -0x40\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x38 | C: addiu $sp, $sp, -0x40\n  = sw $ra, 0x24($sp)\ns T: sw $a0, 0x38($sp) | C: sw $a0, 0x40($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nLow progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 14 differing rows (14 stack; advisory).\nTarget: addiu $sp, $sp, -0x38\nCandidate: addiu $sp, $sp, -0x40\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x38 | C: addiu $sp, $sp, -0x40\n  = sw $ra, 0x24($sp)\ns T: sw $a0, 0x38($sp) | C: sw $a0, 0x40($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest C (revision b17936245617bb3079fe) scores 14: every non-stack instruction matches; only 14 rows differ, all the frame (-0x40 vs -0x38) and incoming-arg spills (+8). Established IDO 5.3 -O1 behaviour on this function: an unused local array of size 1-4 (or unused scalar u8/u16/u32/s32) takes one 4-byte slot at 0x28; deleting it moves a2C to 0x28/a30 to 0x2C and shrinks the frame to 0x38; sizes 5-8 take two slots and move arrays to 0x30/0x34. Target uniquely wants a2C@0x2C, a30@0x30 AND frame 0x38. Tried and worse/neutral: all declaration orders, single declaration, struct wrapper, block scope, early return, register keyword on i/j, dummy type/size changes, dead dummy uses, -O2/-O3/-g/-mips2, IDO 5.2/7.1, all local-repair families and prove_chain (200 judged). Target disassembly: 5th call arg at 0x10($sp), saved s0@0x1C/s1@0x20/ra@0x24, no access at all to 0x28..0x2B.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795944526.20188,
@@ -9410,7 +9410,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:4a9e0fed9b3c95a5e97a266c59aa385998ae8c0f622722a24f3227eb7ae13255"
  },
  {
-  "function": "func_800AC9C0",
+  "function": "createDefaultScene",
   "text": "[Released without compiling it once; notes not checked by a compile.] func_800AC9C0 (199 insns) is a large allocator/initializer. Inherited best score 44339 (raw-offset m2c draft, revision f06cf739c16e29015c5b); a separate -O3 -mips2 attempt scores 14959. This pass confirmed: search_flags over ido-5.3 variants gives 15329 (-O3 -mips1), 16022 (-O2 -mips1), 44339 (-O1), 54788 (-g); try_compiler -O3 -mips2 on current C still 14959, with an 8-register -0xc8 stack frame vs the target's -0x58 frame saving only $ra/$s0. No flag setting comes close to a match, so the C shape (too many simultaneously live raw u8* locals) is the blocker, not compiler settings. Target calls guMtxIdentF with ONE argument ($a0=t5+0xC, then t5+0x4C); first call func_8007E03C(0x150C) has its addiu in the jal delay slot. find_similar found no look-alike. Next step: rewrite with explicit typed struct pointers so only a few address temporaries stay live, matching the small frame; do not spend more time on flag permutations.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795953554.636524,
@@ -9418,7 +9418,7 @@
   "score_after": 14643
  },
  {
-  "function": "func_8009FF08",
+  "function": "updateAnimatedModelTransform",
   "text": "func_8009FF08 (200 insns, best 11212) \u2014 inherited m2c draft needed a pointer cast for the 0x1D0*arg1 address; patched to `(void *)((u8 *)M2C_FIELD(arg0, s32 *, 0x130) + arg1 * 0x1D0)` (revision 67b60775d540ccb0233d), score unchanged at 11212, 223 insns vs target 200. Target prologue uses a -0x40 frame, saves $ra/$s0 and four callee-saved float registers at 0x18/0x1C/0x20/0x24; candidate uses -0x30 and saves fewer. search_flags shows -O1 (11212) better than -O2/-O3 (12458), so flags are not the issue. Target's abs pattern is explicit c.le.s/neg.s into fs0/fs1; else-branch keeps the reload of arg0->0x128 in func_8008A5C8's jal delay slot via a saved fp register. No look-alike found. Next step: restructure floating temporaries/ordering to keep four f32 values live and reproduce the -0x40 frame, then handle register allocation.\nFixed the pointer/integer compile error with an explicit (u8 *) cast; recompiled and measured 11212 (unchanged); search_flags over -O1/-O2/-O3/-g confirmed -O1 is best.\nScore stayed 11212; candidate emits 223 instructions with a -0x30 frame and no $s0/f20-f23 saves, while the target has a -0x40 frame saving $s0 and four fp registers.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795953630.306779,
@@ -9463,7 +9463,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:5358c179d3bef67bde41a6b9ba71bb10f1225355626db853743944fe40a3790a"
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "RGB->HSL conversion on two 4-float vectors (arg0 rgb+alpha, arg1 hsl+alpha). D_800E12E8 is f64 1/96 (bytes 3f50624dd2f1a9fc), the saturation epsilon. Target frame -0x28 with slots sp+0 (blue), sp+4 (green/diff), sp+8 (f64 diff), sp+0x1C (max-channel index); target hoists 1.0 double into $f16/$f17, 0.0f into $f12, 1.0f into $f2 and keeps max in $f0, min in $f2, sum in $f18. Best C (rev e96d1d06, score 23733) is a clean f32* rewrite; earlier m2c draft scored 26442. Tried and REJECTED (all worse): register f32 locals (23443 via try_compiler), named float/double constants (33496), max/min initializers at top (29791), unused register f64 locals (25003), m2c structure with typed pointers (27097), direct hue stores instead of goto/local (27447), try_local_repairs families stack_run_array/branch_orientation/signedness (all worse or neutral). Diagnostic only: ido-5.3 -O2 -mips2 scored 9113 with same C, not exact; compiler_map shows the file is -O1 -mips1 (no range covers 0x800B13A8), so do NOT suggest a profile change yet.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795954686.244653,
@@ -9481,7 +9481,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:06171575a72684289b207e0214e77deeb97ce5853ebec7f8e5269198aada705d:36b77e425bfb5cd3da4090b3e637dce9c3f997f9aaf75c02a3fbe0dc96199257"
  },
  {
-  "function": "func_80091744",
+  "function": "updateMenuEntrySelection",
   "text": "Best revision c9975fa9f0149f4d3962, score 3320. First 45 instructions match. Blocker: target `addu $t5,$s0,$t4` vs ours `addu $t5,$t4,$s0` at instr 51, plus 4 target-only recompute insns (lw/sll/subu/sll) before first field store. `register` on temp_s0 is essential; without it score ~11391. Leading unused `s32 filler;` gives frame -0x30 and sp28 at 0x28. Pass `(s32)&D_801235B0`, `(s32)&D_800D3988` to `void *func_8008A5C8(s32,s32,u8)`. Twin func_80091440 at 2290 has same addu diff. Default -O1 -mips1 profile confirmed best.\nregister temp_s0; leading filler local; ++sp28 in while condition; correct callee prototypes and (s32) casts; s8*/u8*, reversed operands, volatile check, array indexing, temp_t5 variants; compiler profiles and local repairs (no gain)\n11586 -> 3320; first 45 insns exact; target instr 51 addu $t5,$s0,$t4 vs ours reversed plus 4 target-only address-recompute insns before first store; 90 register diffs cascade",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795955260.024805,
@@ -12739,7 +12739,7 @@
   "score_after": 1980
  },
  {
-  "function": "func_800AC9C0",
+  "function": "createDefaultScene",
   "text": "Profile probe: this saved C scores 14959 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 44339 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1796110107.020938,
@@ -12747,7 +12747,7 @@
   "score_after": 14959
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 5809 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), the saved C scores 23733 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1796111548.8378408,
@@ -13211,7 +13211,7 @@
   "score_after": 3757
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 5809 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), the saved C scores 20807 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796493463.551223,
@@ -13291,7 +13291,7 @@
   "score_after": 6622
  },
  {
-  "function": "func_800AC9C0",
+  "function": "createDefaultScene",
   "text": "Profile probe: this saved C scores 11415 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (33 functions of this project were built with it), 39694 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796493852.566596,
@@ -13723,7 +13723,7 @@
   "score_after": 3757
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 5809 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), the saved C scores 20807 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796605790.5618088,
@@ -13811,7 +13811,7 @@
   "score_after": 7447
  },
  {
-  "function": "func_800AC9C0",
+  "function": "createDefaultScene",
   "text": "Profile probe: this saved C scores 11415 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 39694 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796605946.165405,
@@ -14019,7 +14019,7 @@
   "score_after": 3865
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 5809 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), the saved C scores 20457 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796609430.153603,
@@ -14051,7 +14051,7 @@
   "score_after": 17623
  },
  {
-  "function": "func_800AC9C0",
+  "function": "createDefaultScene",
   "text": "Profile probe: this saved C scores 11415 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 39559 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796610228.878978,
@@ -14515,7 +14515,7 @@
   "score_after": 11692
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Profile probe: this saved C scores 5579 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 20017 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797253625.9991128,
@@ -14579,7 +14579,7 @@
   "score_after": 15580
  },
  {
-  "function": "func_800AC9C0",
+  "function": "createDefaultScene",
   "text": "Profile probe: this saved C scores 11256 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 39494 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797254137.928524,
@@ -15529,7 +15529,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d92bfe2d5b0beb6e513ad7592a2f2f9230633a1b9156231a9271400a231b9a30"
  },
  {
-  "function": "func_800413C0",
+  "function": "placePieceOnBoard",
   "text": "Best 605 (96.8%, 195 insns both sides). All remaining diffs are register choice: target computes &temp_s0[var_s1] as addu $t5,$s0,$s1 (base first) and the loop-tail sll/addu temps use $t7/$s3 differently. Swapping the operands of `temp_s2 = arg0 + temp_s0[var_s1]` had no effect (same 605). Tried families pointer_integer_phase_union, paired_integer_lifetimes, split_integer_lifetime: no applicable untried repairs. Next step: try declaring temp_s2/temp_s3 in a different order, or express the loop-tail index as `temp_s0 + var_s1` with the base as the first operand of an explicit pointer add.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797300492.015345,
@@ -15538,7 +15538,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
  },
  {
-  "function": "func_80074024",
+  "function": "drawWonderSceneOverlay",
   "text": "Best this session 280 (98.6%) from the plain-pointer rewrite: base = D_8011EB2C[...], all stores as *(s32 *)(spNN + k), with p += 8 after each sp pointer assignment. Remaining diff: target stores sp34/sp30/sp24 pointer spills and the addiu $s1,$s1,8 bumps in a different order. Adding `p += 8;` right after `sp34 = p;` made it worse (260). Saved best elsewhere is 160; get_candidate(base=\"saved_best\") before continuing. Next step: from the 280 version, try moving the sp30 and sp24 `p += 8` lines to just before their `spNN = p` assignments, one at a time.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797300517.30302,
@@ -15547,7 +15547,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4b1a32334c8d030a64a7f6ae3b125508017b5ddf7fa03e5b584c5a0f0795baac"
  },
  {
-  "function": "func_80049D78",
+  "function": "initializeGameThreads",
   "text": "struct local S_80049D78_stack with direct struct assignments from D_800DA6F0/790/7E0, and the dropped f32 parameter; the earlier pointer-to-spbuf form\nbest 2096 (pointer spbuf form, frame 0x78); struct-local form 2145 with frame 0x70 vs target 0x58. The target copies the 0x50-byte struct with a loop into sp+0 and keeps a 0x58 frame; neither form reproduces that loop, and 2 compiles with no gain.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797300528.3812659,
@@ -15556,7 +15556,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a93b50744da2d54a9129e2e54ce6eb365ac0e7ab76d5e53fbe4c0fc08dad16a6"
  },
  {
-  "function": "func_8007CC14",
+  "function": "buildWonderSceneTexture",
   "text": "Best 551 (97.2%, 203 insns both sides) from the candidate as given. Remaining diff is local stack-slot and statement order inside the inner loop: the target keeps sp2C and sp44 spills in a different order; target spills sp2C to 0x2c later; our sp40/sp24 stores swap at the loop tail; we emit an extra sw to 0x3c that the target doesn't have; the bnez encodes differently (ff55 vs ff56). Also the D_800DDF98 reference renders as D_800DDF9C in the target (relocation rendering only). Next step: move `sp2C = sp2C + t;` out of the braced block (sp38 increment last) and swap the sp40++/sp24++ statements to match the target tail.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797300528.842644,
@@ -15632,7 +15632,7 @@
   "score_after": 15835
  },
  {
-  "function": "func_800AC9C0",
+  "function": "createDefaultScene",
   "text": "Not matched. Two compiles this session: (1) the saved-draft C under ido-5.3 -O3 -mips2 scored 15203 (23.6%) after fixing pointer-arithmetic-on-void errors; (2) my own-profile rewrite scored 44849, worse than saved best 39199. Target is 199 insns with a 0x58 frame and a single guMtxIdentF pair; the drafts are 362 insns with a 0x80 frame, a loop-based structure, and reloads of arg spills from 0x5c($sp). Next step: write the C from the target assembly top to bottom, starting from the 0x58 prologue and the two guMtxIdentF calls, not from the m2c draft. Don't reuse the saved candidate.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797300648.868278,
@@ -15641,7 +15641,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a19a74db1df106e93dd3d3aa0374945ae4eda2733154965f5ff5fb49a412aa37"
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Not matched. One clean rewrite compiled: score 26635, worse than saved best 20012. The target compares against double constants: `lui $at,0x3ff0` (f64 1.0) and the `c.lt.d` / `cvt.d.s` pattern, so the clamps and the `> 1.0` tests are done in double, not with 1.0f. My version used f32 literals and the wrong clamp order, so the branch structure diverges from the start. Next step: write the clamp tests as `if ((f64)arg0[0] > 1.0)` and `if ((f64)arg0[0] < 0.0)`, keeping the max/min scan order from the target, then compare the first 20 rows before touching registers.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797300659.93906,
@@ -15676,7 +15676,7 @@
   "score_after": 18464
  },
  {
-  "function": "func_80091744",
+  "function": "updateMenuEntrySelection",
   "text": "Best attempt: revision 9eea63f820e314c0971e, score 755 (96.4%). Remaining diff is the goto-loop tail: `addu $t8,$s0,$t7` is emitted as `addu $t8,$t7,$s0` in the do-while condition, and the back-edge `bne` offset differs with an extra `b` at the loop tail. Two rewrites of the loop tail as `for(;;)` with return/continue scored worse (2155 and 2155), so the goto form is the closest found. The candidate has since been moved to a2a6a33699b5ef939d22 by a failed edit; use get_candidate(revision=9eea63f820e314c0971e) to restore the best. Not reached 8 no-improvement compiles because the last edits changed the loop shape rather than just the operands. Next step: keep the goto loop from 9eea and attack only the operand order of the `(sp28 = sp28 + 1, temp_s0 + (sp28*0x38))` expression with try_local_repairs (operand/temporary families).",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797300709.230822,
@@ -16065,7 +16065,7 @@
   "score_after": 4006
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Profile probe: this saved C scores 5374 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 20012 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1797301233.4300191,
@@ -16113,7 +16113,7 @@
   "score_after": 19734
  },
  {
-  "function": "func_800AC9C0",
+  "function": "createDefaultScene",
   "text": "Profile probe: this saved C scores 11116 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 39199 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1797301290.403272,
@@ -17505,7 +17505,7 @@
   "score_after": 15878
  },
  {
-  "function": "func_80049D78",
+  "function": "initializeGameThreads",
   "text": "struct-local S_80049D78_stack loc vs u8 spbuf pointer cast; try_local_repairs families (unused_parameter_drop, void return, __cmp_global locals, field offsets, boot literal).\nNo improvement: 2096 for struct-local and 2096 for the cmp-global variant; all others worse (2241-3881).",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797327947.308152,
@@ -17541,7 +17541,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:8f943e15ced613e667b11e09839cb60bbcae55a1c7d80dee92e755c0578ff0d8"
  },
  {
-  "function": "func_800413C0",
+  "function": "placePieceOnBoard",
   "text": "Stopping with the saved best (605, 96.8%, candidate 87eaa715ebe8a48107b5). Tried this session: (1) first-loop statement swap, temp_s3 before temp_s2: 1065, worse. (2) Pointer local temp_s4 = &temp_s0[var_s1] in the first loop: compile error (temp_s4 is void*). Reverting it returned to 605. The remaining diff is register allocation only: the target forms &temp_s0[var_s1] as addu $t5,$s0,$s1 (base first), and the lui/lw of D_800E1F30 and the sll/addu index temps land in different registers. Next step: try declaring a dedicated `register s8 *temp_p` for the first loop's address and use it in both loads, or try the original statement order with arg0/arg1 as the add's first operand in the second loop.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797328009.5580978,
@@ -17550,7 +17550,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
  },
  {
-  "function": "func_80074024",
+  "function": "drawWonderSceneOverlay",
   "text": "Released by haiku-5-5-4 after one measured compile. Candidate 887062cc87d2150bc654 scores 280 (98.6%); the saved best is 160, so restore it with get_candidate(base=\"saved_best\") before continuing. Residual: the target's `addiu $s1,$s1,8` bumps and the sp34/sp30/sp24 spill stores are in different order (target does the bump after each sp assignment; the candidate stores all sp34/sp30/sp24 first). Adding `p += 8;` right after `sp34 = p;` made it worse (260). Next step: restore saved_best and move a single `p += 8;` after the sp24 block only, leaving the sp34/sp30 order alone.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797328024.370222,
@@ -17559,7 +17559,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4b1a32334c8d030a64a7f6ae3b125508017b5ddf7fa03e5b584c5a0f0795baac"
  },
  {
-  "function": "func_8007CC14",
+  "function": "buildWonderSceneTexture",
   "text": "Saved best 551 (97.2%, 203 insns) from the inherited candidate. Tried: reordering the local declarations sp38 before sp40/sp3C changed stack slot assignment and scored 559 (worse, reverted). Remaining diff is stack layout of the loop counters: target keeps sp3C at 0x3c, sp40 at 0x40, sp38 at 0x38 for the inner loop; the bnez encodes ff55 vs ff56 and a stray sw to 0x3c/0x40 at loop tail. Next step: try declaring sp38 as a register-scoped local inside the inner block, or move the sp2C spill (target stores swc1 to 0x2c after the inner loop) with a compile_patch on the sp2C store line only.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797328047.166939,
@@ -17604,7 +17604,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4a9e0fed9b3c95a5e97a266c59aa385998ae8c0f622722a24f3227eb7ae13255"
  },
  {
-  "function": "func_80091744",
+  "function": "updateMenuEntrySelection",
   "text": "Braced the final else branch (755, unchanged). Cast (s32) temp_s0 in the do-while condition (755, unchanged). Replaced goto block_17 with return arg1 (1005, worse; compiler then emits a separate lw/b exit pair).\nNo improvement over saved 755. Residual: addu $t8,$s0,$t7 operand order at the loop tail, the bne encoding at the loop exit, and the shared-exit lw $v0,0x28($sp)/b pair.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797328123.917164,
@@ -17622,7 +17622,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
  },
  {
-  "function": "func_800AC9C0",
+  "function": "createDefaultScene",
   "text": "Not matched. Stub compiles only: saved draft under ido-5.3 -O3 -mips2 scored 19306; a stub with just the func_8007E03C(0x150C) call and NULL return scored 19007 (16 of 199 target insns). Target needs a 0x58 frame that saves $ra and $s0, two guMtxIdentF calls, record-init stores (0x320/0x3FF/0x258) and a 0x188-stride loop. Next step: write the full body from the target assembly in one pass before tuning registers.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797328139.6604202,
@@ -17640,7 +17640,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f97423f1841281b3b4bcd50c903de880a815031a36251ba065c81b22139fa6fe"
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Not matched after one rewrite compile (24609, worse than saved best 20012). This session's remaining budget is low, so I am releasing it. Target is 204 insns with a 0x28 frame. The clamps compare in double against a 1.0 literal (lui $at,0x3ff0 with cvt.d.s), and the stack frame and register assignment differ. Next step: start from saved best 20012, fix the clamp/compare shape first, then registers.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797328152.424398,
@@ -19040,7 +19040,7 @@
   "score_after": 10029
  },
  {
-  "function": "func_800413C0",
+  "function": "placePieceOnBoard",
   "text": "Tried this session: caching the `D_8011FB70+0x13` byte in a local `temp_t4` before the final loop scored 1756 (worse than the saved 605). It grew the frame to 0x48 (target 0x40), so the extra local is the wrong lever. The saved best (605, 87eaa715ebe8a48107b5) is still the baseline. Next step: find which local adds the extra 8 bytes of frame, then fix the lbu $t4 vs $t5 register choice.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797337446.912683,
@@ -19058,7 +19058,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0d5c1b4a5c646dcfd6ba2a784082964b48fb2e4ea2e54116a7cd1c94cbef4981"
  },
  {
-  "function": "func_80074024",
+  "function": "drawWonderSceneOverlay",
   "text": "[Released without compiling it once; notes not checked by a compile.] No new compiles this session. The saved best (160) is still the baseline, and the 280 candidate is a plain-pointer rewrite. Residual is store order: the target does `addiu $s1,$s1,8` after each sp pointer spill and stores sp34/sp30/sp24 in a different order than the candidate. Next step: restore the saved best with get_candidate(base=\"saved_best\"), then try one order change that moves the sp24 spill and its `p += 8` below the sp28 stores, and check the `sw $s1,0x24($sp)` slot.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797337452.818548,
@@ -19066,7 +19066,7 @@
   "score_after": 160
  },
  {
-  "function": "func_80049D78",
+  "function": "initializeGameThreads",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; saved best 2096 is unchanged. Residual is the register choice for the D_80000300 load: the target uses $t9 for `lui/lw D_80000300` and the candidate uses $t0. The bne target is at 0xe8 vs candidate 0xfc, so the target has a shorter path before the first branch. Next step: move the `D_80000300` read before the osCreateThread/osStartThread calls, or cache it in a local, and check whether the frame becomes 0x58.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797337463.40232,
@@ -19074,7 +19074,7 @@
   "score_after": 2096
  },
  {
-  "function": "func_8007CC14",
+  "function": "buildWonderSceneTexture",
   "text": "Tried rewriting the nested loops as for-loops (same arithmetic, same statement order as saved best). Scored 1791, worse than saved 551. Its frame is 0x40, while the target frame is 0x48 with extra f20/f21 spills (two extra live f32 values kept across the func_800B7B40/func_800B8340 calls). Saved 551 version (goto loops) is the best. Next step: find which two float values are live across calls in the target, e.g. make sp2C/sp28 or a copy of sp30/sp34 survive a call, and check that the frame grows to 0x48 before touching register allocation.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797337615.518989,
@@ -19145,7 +19145,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40a773baffd68fe8c78896b4c110c31a580c278fb970918bdb656c5b3724513b"
  },
  {
-  "function": "func_800AC9C0",
+  "function": "createDefaultScene",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unchanged. The saved draft is a machine draft that does not compile (cfe: unacceptable operand of '+' at the M2C_FIELD(temp_a3, s8 **, 0x28) loop, lines 261-262). The C at the 11116 score under ido-5.3 -O3 -mips2 is the better profile to test first. Next step: check the draft's pointer arithmetic on the 0x28 field, then rewrite the body from the target assembly in one pass (guMtxIdentF x2, 0x188-stride loop, record-init stores).",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797337983.710982,
@@ -19153,7 +19153,7 @@
   "score_after": 14643
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Not matched. Own-profile best stays 19887. Best measured option is ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul at 8775 (57%) with the restructured source (extern f64 D_800E12E8, s32 sp1C, plain if / else-if for the hue switch). Remaining diffs are constant loading (target: lui $at,0x3ff0 + cvt.d.s against register-held 0.0/1.0) and frame size (target 0x28, ours 0x40 under -O3). Further single-compile tries this session were worse or not improving, so releasing with move_on. Next step: under -O3 -mips2, try writing the clamp comparisons against 1.0 as `(f64)x > 1.0` in the target's order, then check the 0x28 frame before register tuning.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797338158.442637,
@@ -19162,7 +19162,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d791cbbba29761d1da509523aa95587a19d4e25d4f7254e30551ac8b98373ca9"
  },
  {
-  "function": "func_80091744",
+  "function": "updateMenuEntrySelection",
   "text": "claude-haiku-5-5-3: Tried a single-exit variant (ret = sp28; goto end; with one result variable) on the saved draft. It scored 1336, worse than the saved 755, because the result variable is live across the calls and forces extra sw/lw spills of sp28 to 0x20($sp). The saved best (755) is restored as the candidate. Next step: keep the saved goto-loop form and test only the loop-tail `addu $t8,$s0,$t7` operand order (for example, index the e[] array with an explicit byte offset) rather than changing the exit structure.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797338161.688376,
@@ -19273,7 +19273,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a3509512d5f6b085039bb5d99156f30e680d7f8a00c238239360808958ee64cf"
  },
  {
-  "function": "func_8007CC14",
+  "function": "buildWonderSceneTexture",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Released without compiling. Saved best 551 from the inherited candidate. The target keeps two extra f32 values live across the func_800B7B40 and func_800B8340 calls (frame 0x48 with f20/f21 spills), which the saved draft does not reproduce. Next step: identify those two live float locals and declare them so the frame and spill slots match before tuning the loop tails.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797338646.652566,
@@ -19290,7 +19290,7 @@
   "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f251bb921d4b4f39cec044ae181098c08a5fed2859aef32d6af3b1a5af8f4d9c"
  },
  {
-  "function": "func_8007CC14",
+  "function": "buildWonderSceneTexture",
   "text": "Tried declaring fs0/fs0f as `register f32` locals (accumulator and the /5*0.5+0.5 value) in the saved goto-loop shape: score 3553, worse than saved 551. The compiler spilled them to 0x40-0x58 stack slots and grew the frame to 0x60; the target frame is 0x48 with f20/f21 (fs0/fs0f) saved at 0x14/0x10 and sp30/sp34 at 0x30/0x34. Saved best 551 remains the start. Next step: keep the saved goto version and try only declaring the accumulator as a `register f32` local (not the second value) so the frame shrinks toward 0x48.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797338779.33962,
@@ -19317,7 +19317,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7a50a2d01024d7e6db24cfaf87df44fe7a86a00db8bc294e9ccdbeb0e4285797"
  },
  {
-  "function": "func_800AC9C0",
+  "function": "createDefaultScene",
   "text": "Not matched. Full-body rewrite (one pass, pointer-offset macro F(p,off,T), 8-iteration record loop, 2-iteration 0x320/0x3FF/0x258 init loop) compiles at 35612, worse than saved best 19007, so the saved best was kept. Mismatch: frame. Target has addiu sp,-0x58, sw $ra,0x1C(sp), sw $s0,0x18(sp) before the jal func_8007E03C(0x150C) and the NULL return path; my C spills $v0 to 0x54(sp) and reloads it, which the target never does. Target keeps base in $v0 and sets $t3 = $v0+0x80 right after the bnez. Also target uses $s0 = -1 as a constant store value and $ra as a temporary for 0x100. Next step: restructure the prologue so the NULL check is `if (v0 == 0) return NULL` directly on the jal result (no temp), and keep base in a single s32 so the frame becomes 0x58 with $s0 as a callee-saved -1 constant.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797339216.786882,
@@ -19343,7 +19343,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4a9e0fed9b3c95a5e97a266c59aa385998ae8c0f622722a24f3227eb7ae13255"
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Not matched. Best own-profile 19887; -O3 source 10295. Target 204 insns, frame 0x28; ours 0x30 (own) / 0x40 (-O3), so too many named locals. Clamp compares use double 1.0/0.0 in regs (lui $at,0x3ff0; mtc1 $zero). Next step: under -O3 drop named locals max/min/sum/temp for inline expressions to get frame 0x28, then fix clamp reloads. Untried: a local f64 one = 1.0 instead of literals.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797339288.157314,
@@ -19536,7 +19536,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bf40a436004e40d88d2a12da193d060b3db163dc9292a44c97cfb40c01dd39b7"
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Still unmatched. Saved best (19887, the permuter draft) stays best. A clean typed rewrite (clamp loops with (f64) compares, max/min/sp1C hue switch, else-if chain) compiled at 25582 (worse); its frame is 0x20 vs target 0x28, and it reloads constants where the target keeps 1.0/0.0 in registers. Target uses one extra 8-byte slot (likely an f64 local kept on the stack) and a lui $at,0x3f80 / 0x3ff0 per clamp. Next step: add a local f64 for the 1.0 bound compared against each arg0 element, then re-check the frame size before reordering statements.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797340418.411641,
@@ -20029,7 +20029,7 @@
   "score_after": 119012
  },
  {
-  "function": "func_8007CC14",
+  "function": "buildWonderSceneTexture",
   "text": "Stuck at saved 551 (97.2%). Tried (1) moving the f32 accumulator sp2C to the first declaration: 991, worse, stack slots shift by 4 everywhere. (2) Re-compiled saved goto version: 551, unchanged. Remaining diff: target keeps sp2C at 0x2c with sp30/sp34 at 0x30/0x34 and ints at 0x38-0x40; ours puts the accumulator at 0x44 and the loop counter at 0x40. Reordering the locals did not reproduce the target layout. Next step: test a 'register f32' accumulator inside the inner block with the loop counter declared last, or try_local_repairs(compare) on the stack-offset rows; do not reorder the int locals again.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797384478.488456,
@@ -20055,7 +20055,7 @@
   "score_after": 89091
  },
  {
-  "function": "func_8007CC14",
+  "function": "buildWonderSceneTexture",
   "text": "[Released without compiling it once; notes not checked by a compile.] This session: one compile of the saved candidate was attempted but the tool reported \"Progress changed while this attempt compiled\" (likely another agent's concurrent edit), so no new score was obtained. Nothing new verified. Prior agents' notes stand: saved best 551; frame layout differs (accumulator at 0x44 vs target 0x2c, loop counter at 0x40 vs target 0x38-0x40 ints). Next step: re-read get_function(section=\"work\") for the current best, then compare the stack-slot assignment for sp2C/sp30/sp34 before trying other loop shapes.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797384944.320866,
@@ -20282,7 +20282,7 @@
   "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bfabe8e27ef4b8b9b053a0414370cc6cca896153a1f5d1a48c79e030623b41de"
  },
  {
-  "function": "func_800AC9C0",
+  "function": "createDefaultScene",
   "text": "Not matched. Two compiles this session. Rewrite 1 (pointer macro FLD, flat loops) hit a compile error on an undeclared temp; rewrite 2 compiled at 46039, worse than saved best 18707. Mismatch is the stack frame: target is addiu sp,-0x58 with sw ra 0x1C / sw s0 0x18 and no spills, while my C spills many temps (0x5c, 0x54..0x4c). Structure I derived from the asm (base=v0 from func_8007E03C(0x150C); a=base+0x80; b=a+0x100; c=b+0x20 (0x818 header, ptr at +8 = d); d=c+0x1E8; e=d+0x4C; f=e+0x240; g=f+0x30; h=g+0xE0; t1=h+0x20). Floats at e+0x10..0x30 are 0,0,0,0,0,0,1,1,1. Loop 2 runs 8 times, storing t0/g into h array, and t1 advances 0x188 per iteration. Next step: write it with fewer live locals (reuse a single pointer), and get the frame right before tuning registers.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797385866.208471,
@@ -20318,7 +20318,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7b093afd34affb2eea8503785c288ac82cc2fce65ab0480057e1537b79ef941e"
  },
  {
-  "function": "func_8007CC14",
+  "function": "buildWonderSceneTexture",
   "text": "Session claude-haiku-5-5-4, low effort. Saved best stays 551 (97.2%), revision ac04d83df50b64e20492. Tried this session, all worse: (a) try_local_repairs on the saved candidate: inner loop to do-while (916), outer loop to do-while (3291), inverted sp28 branch (930). (b) Declaring sp2C before sp30 (991). (c) Declaring locals in ascending target stack order sp24,sp28,sp2C,sp30,sp34,sp38,sp3C,sp40,sp44 (1004). IDO does not allocate slots in declaration order, so reordering declarations alone does not reproduce the target frame. Remaining diff: the target puts sp2C at 0x2c, sp30 at 0x30, sp3C at 0x3c, sp40 at 0x40 and sp44 at 0x44; the best candidate differs only in the sp2C/sp44 store placement and the 0x3c/0x40 counter slots. The 'D_800DDF9C vs D_800DDF98' lui line is rendering-only. Next step: try making the loop counter sp40 a u8 or reducing the sp24 pointer to an index so the spill slots shift, or accept 551 as the final match state.\nLocal repairs (do-while loops, inverted branch) and declaration reorders (sp2C first, ascending stack order).\nAll worse: 916, 3291, 930, 991, 1004. Saved best 551 kept.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797385980.739409,
@@ -20685,7 +20685,7 @@
   "score_after": 19970
  },
  {
-  "function": "func_800AC9C0",
+  "function": "createDefaultScene",
   "text": "Not matched this session. 3 compiles, best 45739 (saved best 18707 still stands). Frame is 0x58 with ra at 0x1C and s0 at 0x18; my draft gets 0x50 and never saves s0. The -1 constant lives in s0 across the body, first set right before the a1 stores (not at the top). Target also starts with `or $a0,$zero` then `addiu $a0,$a0,0x150C` before the first jal, so the call argument is 0+0x150C in some form. guMtxIdentF takes ONE argument (the draft that passed 3 args was wrong). Layout that matched the asm in my reading: t3=base+0x80, v1=t3+0x100 (also saved to 0x2C), t5=v1+0x20, a1=t5+0x1E8 (t5->+0 = 0x818, +8 = a1), a2=a1+0x4C, a3=a2+0x240, t0=a3+0x30, t2=t0+0xE0, t1=t2+0x20. Inner loops: an 8-iteration outer loop (counter a1) with a 2-iteration zero loop (v1 from 1 by 4 until 9). Next step: move the neg=-1 local to just before the first `F(a1,...)=-1` store, drop the top-level neg, and fix the frame to 0x58 before touching register order.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797386898.860487,
@@ -21001,7 +21001,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:143465d6734d4fe10a33dd0778129b1b08a00a759bfb50e7bc4c0730148e0afa"
  },
  {
-  "function": "func_800AC9C0",
+  "function": "createDefaultScene",
   "text": "claude-haiku-5-5-3, low effort, no match. Stopping here: the claim is a 199-insn function with a 0x58-byte frame, and the drafts in the record don't reproduce it. The saved best (18707) is unchanged. Next step: rebuild the body from the asm, starting with the 0x150C allocation and the struct field writes after the call, then fix the frame size.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797387617.201538,
@@ -24157,7 +24157,7 @@
   "score_after": 12497
  },
  {
-  "function": "func_800413C0",
+  "function": "placePieceOnBoard",
   "text": "Not matched; saved best now 590 (was 605), candidate revision 61acce7c27a3bdaf1d99. Change: subscripts of temp_s0 spelled as `*((s8 *)temp_s0 + var_s1)` (signed, so the target's `lb`, not `lbu`) and the &temp_s0[var_s1] spelled as `(s8 *)temp_s0 + var_s1`; the u8 spelling gave 1130 because it emitted lbu. Remaining diff is register allocation only (sll/addu $t6 vs $t7 in the arg3==8 check; the second loop's temps). Tried and worse: wrapping func_80050800 in do-while (no change in local-repair variant 1). Next step: try temp_s2/temp_s3 declaration order or swapping the two statements in the second loop body to shift the $t9/$t1 temporaries.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797416606.915205,
@@ -24166,7 +24166,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
  },
  {
-  "function": "func_80049D78",
+  "function": "initializeGameThreads",
   "text": "Not matched; saved best 2096 stands (candidate revision dce28b9f5be6b2c4b445, same source with the D_80000300 reads kept in place). Tried the handoff idea of moving the D_80000300 read: no change (2096, already judged at this best by a previous agent). Remaining diff: stack frame 0x78 in ours vs 0x58 in target, and a sw $a1 spill of unused_parameter (0x7c) that the target lacks; the target frame is 0x50 buffer + ra. Next step: drop the unused_parameter from the signature (declare func_80049D78(s32 arg0) if the caller allows, or keep the f32 and check the a1 spill) and test whether the struct-local frame shrinks to 0x58.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797416618.344121,
@@ -24175,7 +24175,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a93b50744da2d54a9129e2e54ce6eb365ac0e7ab76d5e53fbe4c0fc08dad16a6"
  },
  {
-  "function": "func_8007CC14",
+  "function": "buildWonderSceneTexture",
   "text": "Not matched; saved best 551 stands (revision 8848f9aff7ba21cb556f). One experiment this session: declaring an extra extern D_800DDF9C and using it for the final multiply scored 701 (worse). The target's final multiply loads the f64 constant as lwc1 from %lo(D_800DDF9C) (high word) and %lo(D_800DDF98) (low word), so the constant is D_800DDF98 as a double, and the extra extern shifted the layout (DDFA0). Keep D_800DDF98 as the f64 and do not add a new extern. Remaining diff is a small swap of the sw/swc1 slot order around sp2C and sp44 in the loop_8 inner block (sp2C store placement). Next step: try moving `sp38 = sp38 + 1;` before `sp2C = sp2C + t;` inside the braces, keeping the saved constant.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797416632.238267,
@@ -24184,7 +24184,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:fb4dd3f1e4f8b63217c71bc1ee3ee83ece159e26398fd843411ed422b14366b5"
  },
  {
-  "function": "func_80074024",
+  "function": "drawWonderSceneOverlay",
   "text": "Best is 160 (rev a39faf58e9991345a058): saved-best with the final `p += 8` moved after the sp20 `M2C 4 = 0` store, just before `D_800E20C0 = p`. Still 3 diffs: `sw $s1,0x24($sp)` order and a missing `addiu $s1,$s1,8`. Tried and worse: sp24 block moved after sp28 stores (260, the target wants the bump at that point); candidate with sp34/sp30/sp24 pointer order changed (280). Next step: at the sp28 block, insert `p += 8;` after the sp28 4-store and before `sp24 = p;`, then drop the `p += 8` that follows sp24's stores, and re-compile from 160.\nmoved sp24 spill after sp28 stores (260) and sp34/sp30/sp24 pointer-order change (280)\n160 is best; 3 diffs remain: sw $s1,0x24($sp) order and missing addiu $s1,$s1,8",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797416653.3657768,
@@ -24274,7 +24274,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:da91ed9e7663fa16e55a4992af3ba4f4977a6f00f4bc5efbadc366c90900ffeb"
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best 19887 (perm draft) stays best under the function's own profile. Tried try_compiler ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul on the current candidate: 9130 (55.2%), so the -O3 profile hypothesis does not give an exact match on this C. The 4547 closer attempt is not reproduced by the current candidate. The current C also has source-level problems: sp1C is used before it is set on one path, and `(0, 2.0)` is an odd spelling. The target uses a 0x28 frame with an 8-byte slot and keeps 1.0/0.0 in registers. Next step: rebuild the clamp and hue section from the assembly with a clean typed draft (f32 sp0[2] temp array, f64 local), not by editing this candidate.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797416878.066283,
@@ -24291,7 +24291,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4a9e0fed9b3c95a5e97a266c59aa385998ae8c0f622722a24f3227eb7ae13255"
  },
  {
-  "function": "func_80091744",
+  "function": "updateMenuEntrySelection",
   "text": "Saved best 755 (claude-haiku-5-5-3) stays best; not matched. This session: I compiled the func_80091440 best C (the sibling loop, adapted to this name) as a probe: 5780 (72.4%), so it is not the same routine. The current candidate's `sp28 = arg1 + 1` in the tail differs from the target, which needs `arg1 - 1` (the sibling's form). Target tail has `lw $t3,0x38($sp)` / `sw $t1,($t3)`, a different spill set from the sibling, so do not copy the sibling's stack layout. Next step: start from the saved 755 candidate and fix the tail spill layout (0x38 slot) with try_local_repairs, not from the sibling.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797416894.694234,
@@ -24341,7 +24341,7 @@
   "score_after": 21375
  },
  {
-  "function": "func_800AC9C0",
+  "function": "createDefaultScene",
   "text": "claude-haiku-5-5-3, low effort, not matched. Saved best stays 18707. I rewrote the body from the full 208-line target asm as a pointer-arithmetic C draft (F(p,off,T) macro). It compiles (revision 6d39c7d3d2441ab6f9a0) but scores 46247 under the function's -O1 profile. Main problem: `base` (the func_8007E03C result) is spilled to the stack and reloaded; the target keeps it in $v0 for the null check, then `addiu $t3,$v0,0x80`, and spills it to 0x48/0x28(sp) only afterwards. Target frame is 0x58 with ra at 0x1C and s0 at 0x18 (s0 holds -1 for the a1/a3 stores). Next step: make the null check the first use of base with no other locals live across the call, then fix the struct stores in target order (t5 block, a1 block, a2, then a3 with the 0x28/0x2C spills). The revision is a usable structure, not a stub.\nfull-body pointer-arithmetic rewrite under -O1\nscored 46247, worse than saved best 18707; base is spilled and reloaded, and the stack frame differs",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797416987.644192,
@@ -24779,7 +24779,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7b093afd34affb2eea8503785c288ac82cc2fce65ab0480057e1537b79ef941e"
  },
  {
-  "function": "func_800413C0",
+  "function": "placePieceOnBoard",
   "text": "Not matched. try_local_repairs on revision 61acce7c27a3bdaf1d99 (6 variants) found nothing better than 590: the do-while wrap and the arg3 copy were equal, the u8->s32 width change gave 1975, the temp reorder gave 935, and the other two did not compile. Remaining diff is register allocation of the temp/offset chain (target `sll $t7,$s3,2; addu $t7,$t7,$s3; sll $t7,$t7,1`, candidate uses $t6 for the first two). Next step: try compile_variants on the arg3==8 branch that computes (temp_s2 + 2*temp_s3*5)*3 as a separate expression, so the multiply by 3 is shared with the later loop.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797417571.348671,
@@ -24796,7 +24796,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0d5c1b4a5c646dcfd6ba2a784082964b48fb2e4ea2e54116a7cd1c94cbef4981"
  },
  {
-  "function": "func_80074024",
+  "function": "drawWonderSceneOverlay",
   "text": "Not matched. Saved best 160 (saved_best, revision 235753acee4abc504944) remains the best. This session: 6 local repairs on it found nothing below 160 (reordering the sp24/sp28 assignments made it 385, and the do-while wrap gave 329). Residual is the single `p += 8` (`addiu $s1,$s1,8`) placement and the sp24 store order. Next step: place `p += 8;` immediately after the sp28 `M2C_FIELD(sp28,...,4)` store and before the sp24 block, without reordering the sp24 assignments.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797417587.960939,
@@ -24805,7 +24805,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4b1a32334c8d030a64a7f6ae3b125508017b5ddf7fa03e5b584c5a0f0795baac"
  },
  {
-  "function": "func_80049D78",
+  "function": "initializeGameThreads",
   "text": "Not matched. Dropping the unused f32 parameter (signature `void func_80049D78(s32 arg0)`) removed the spilled unused_parameter and moved the score to 2241 (88.9%). `u8 spbuf[0x30]` gave 2237 and keeps the target's 0x58 frame size; `[0x10]` gave a 0x38 frame (2241, worse); a struct local `S_80049D78_stack spbuf` gave 2241 with a 0x78 frame. Saved best 2096 remains best. Remaining differences: target puts the struct at sp+0 (`move $t3,$sp`, `lw $a3,0xc($sp)`) and spills ra at 0x54; the D_801096D0 + 0x2000 and D_80000300 lui/lw register choices also differ. Next step: with spbuf[0x30], reorder the first osCreateThread argument evaluation so the D_801096D0 lui is emitted before the struct address is formed.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797417605.756101,
@@ -24823,7 +24823,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7d7c4b03ca74b2920cdb7215cd375eea8d18764e682766c7482d1f6b544d9a9d"
  },
  {
-  "function": "func_8007CC14",
+  "function": "buildWonderSceneTexture",
   "text": "Session claude-haiku-5-5-3 (low effort). Saved best stays 551 (rev 8848f9aff7ba21cb556f); nothing better found. Tried: (a) moving `sp40 = sp3C;` onto its own line before the break check (rev 662d6659f37fa6fb9f94): unchanged 551. (b) Swapping the declarations of sp2C and sp28 (rev 66167d2d5769a504bdc2): worse, 846. The target keeps sp28 at 0x28($sp) and the candidate puts it at 0x2c, so the sp2C/sp28 pair is the stack-slot question. Next step: restore saved_best and try a single change to the sp38/sp2C declaration order so sp28 lands on 0x28 while sp2C stays on 0x2c; the target also has a `lw $t5,0x38` inner-counter slot that the saved best places differently.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797417624.927574,
@@ -24948,7 +24948,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:da91ed9e7663fa16e55a4992af3ba4f4977a6f00f4bc5efbadc366c90900ffeb"
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Not matched. Clean RGB-to-HSV-style rewrite scored 20268, worse than saved best 19887. The target's control flow (bc1fl x12, early mov.s $f0,$f12 returns, 0x28 frame) differs structurally from this C, so further single-token edits are unlikely to close it. Next step: rebuild from the target assembly as a single f32-return function with early `return` on the clamp paths and check the 0x28 frame size first.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797417840.687461,
@@ -24974,7 +24974,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:dd8e2f481b6dc30c26418d9bb02db922bb774bea935dc058bb0b4ff16252ecbf"
  },
  {
-  "function": "func_80091744",
+  "function": "updateMenuEntrySelection",
   "text": "Not matched (claude-haiku-5-5-3). Measured on e8596fcb62ae4eb7c036 (no-op patch): score 755 (96.4%), 210 vs 212 insns. Loop body and prologue match; the remaining diff is the tail. Target tail: after the `if ((m24 & 0x8000) == 0x8000)` check it calls func_8008A5C8(&D_801235B0,&D_800D3988,1) and returns through a shared path (lw $v0,0x28($sp)); ours emits an extra `b .L340` and a `b .L338` with nop from the goto block_17 path. Also target has `addu $t8,$s0,$t7` where ours is `addu $t8,$t7,$s0` (operand order of the row-index offset). Next step: restructure only the block_17 tail (replace `goto block_17` with a direct `return arg1` in that branch, so only one call-return path remains), and swap the operands of `temp_s0 + (sp28*0x38)` in the loop tail to get `addu $t8,$s0,$t7`. Do not repeat the single-exit variant with a result variable (scored 1336).",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797417859.578776,
@@ -25018,7 +25018,7 @@
   "handoff_inputs": "72a92459918297df6d471e3671724b45c6773e1379f310c85a3e348ae990da84:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:bfabe8e27ef4b8b9b053a0414370cc6cca896153a1f5d1a48c79e030623b41de"
  },
  {
-  "function": "func_800AC9C0",
+  "function": "createDefaultScene",
   "text": "[Released without compiling it once; notes not checked by a compile.] haiku-5-5-4 (session 2): claimed and read the handoff only; no measured attempt. The current candidate in the record is a stub (only the func_8007E03C(0x150C) null check, returns NULL), so it is not a usable base. The saved best 18707 (own profile) is the start to use. The m2c draft scored 11116 under ido-5.3 -O3 -mips2, the closest measured result. Next step: rebuild the body from the asm with the 0x150C allocation and the struct field writes after the call, then fix the 0x58 frame. Treat the 0x80/0x100/0x20/0x1E8 offsets in the draft as candidate addresses, not verified fields.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797417933.099674,
@@ -25421,7 +25421,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:7b093afd34affb2eea8503785c288ac82cc2fce65ab0480057e1537b79ef941e"
  },
  {
-  "function": "func_800413C0",
+  "function": "placePieceOnBoard",
   "text": "Session haiku-5-5-4 (low effort): recompiled saved best (rev 1de282984f34d686f432): 590 (96.9%), unchanged; 195 insns each. Remaining diff is register-only in the arg3==8 check: target `sll $t7,$s3,2; addu $t7,$t7,$s3; sll $t7,$t7,1`, ours uses $t6 for the first two steps. Previous agent's 19 local repairs did not move it. Next step: write the arg3==8 index as `(temp_s2 + 2*(temp_s3*5))*3` with the temp_s3 term built in a separate statement so IDO allocates $t7 for the first shift, then re-compile.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797418520.59802,
@@ -25448,7 +25448,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:6c971c29b5a6e30cf2401eb72a9acc284c421d007eb6c61a090ada633da338f4"
  },
  {
-  "function": "func_8007CC14",
+  "function": "buildWonderSceneTexture",
   "text": "Session claude-haiku-5-5-3 (low effort): saved best stays 551 (rev 8848f9aff7ba21cb556f). Measured this session: moving `s8 *sp24;` to the top of the locals gives 1005 (worse). It shifts most stack slots by -4 (sp24 to 0x44, sp40 to 0x3c). The 551 layout already has sp24 at 0x24 and sp40 at 0x40, which the target shares. Remaining diff: the target stores sp2C at 0x2c and then the loop store reads/writes 0x44 and 0x40. The 551 candidate's one differing store is `swc1 $f8,0x2c` vs candidate `sw $t8,0x44` after `sp44 += 7`. Next step: try moving the `sp44 += 7;` pointer update inside the inner block, or splitting `sp2C = sp2C + t` into a separate temp, while keeping the saved declaration order.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797418567.53852,
@@ -25457,7 +25457,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:fb4dd3f1e4f8b63217c71bc1ee3ee83ece159e26398fd843411ed422b14366b5"
  },
  {
-  "function": "func_80074024",
+  "function": "drawWonderSceneOverlay",
   "text": "Not matched. Saved best stays 160 (rev 235753acee4abc504944). This session: the sp28-block variant with `p += 8;` moved before `sp24 = p;` (after sp28 field4) scored 180 (rev f4429fe195692cc3d7ca), the best of 4 trials this session. What still differs at 180: the `sw $s1,0x34($sp)`, `sw $s1,0x30($sp)` and `sw $s1,0x24($sp)` store placements are reordered relative to target. Tried and worse: sp24 moved after sp28 stores with p bump (380); sp24/sp28 kept together (280); sp34 field0 store rewritten via `p` directly before `sp34 = p` (1185, p bump is wrong there).\nNext step: from rev f4429fe195692cc3d7ca, at the sp34 block try keeping `sp34 = p;` but emitting field0 of sp34 with `M2C_FIELD(sp34, ...)` after an intermediate `sp30` assignment to reproduce target's sw s1,0x34 at row 92 after the sp30 computation.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797418597.80422,
@@ -25589,7 +25589,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:b6ad757e3aa4e56e111ed685db21061fce0a72afc31581518b29b21f3ccd2de3"
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Cannot get closer this session: the candidate is a 39-of-204-instruction stub, and the missing body (min/max selection, the bc1fl chains, the 0x28 frame and the early mov.s $f0,$f12 returns) has to be written before the diff means anything. Keep the f64 clamp form, which scored 18515 vs 19455 for f32. Next step: write the min/max selection with sp1C as the argmax index, then the hue switch on sp1C as one if/else chain, and compile once the full body exists.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797418772.603674,
@@ -25606,7 +25606,7 @@
   "score_after": 5506
  },
  {
-  "function": "func_80091744",
+  "function": "updateMenuEntrySelection",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-4: try_local_repairs(compare=true) on rev e8596fcb62ae4eb7c036: address-temp variant 1882, arg1 home-slot variant 5158, sp28 declaration-order variant 912; baseline 755 kept. Remaining mismatch: target `addu $t8,$s0,$t7` (base first) vs candidate `addu $t8,$t7,$s0`, around the `lhu $t6,0x24($t8)` after `subu/sll` in the loop tail. Next step: spell the element address as `(s8 *)temp_s0 + (sp28 * 0x38)` (base pointer first) in the tail loop and recheck operand order.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797418803.795571,
@@ -25650,7 +25650,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:42f2d2d942013ca2955efdca6533880b9b34e2dcedef2802c2372d84ae97cf82"
  },
  {
-  "function": "func_800AC9C0",
+  "function": "createDefaultScene",
   "text": "claude-haiku-5-5-3 (session 3, low effort): not matched. Wrote a compact pointer-offset draft covering the first ~50 target instructions (base=func_8007E03C(0x150C), NULL check, field stores at p+0x0..p+0x1E8, two guMtxIdentF calls). It compiles at revision 950452abdc64858aa736 and scores 20842, worse than the saved best 18707. It is a stub: 75 of 199 target instructions. The target has a 0x58-byte frame that saves $ra and $s0; the draft has 0x38. The loop tail (the 3x9 f32 zeroing and the 0x188/0x1C/0x20 strides) is not written yet. Next step: start from the saved best (get_candidate base=\"saved_best\"), then rebuild full control flow from the target asm, beginning with the frame size (-0x58, sw $ra/$s0) and keeping `base` in $v0 for the null check.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797418875.994183,
@@ -26138,7 +26138,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:f31bfd20576afa63b75fd8991aee035fb35e76e09a864e3f76785711e8cbea4c"
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Not matched; releasing on purpose. Saved best 18515 (f64 clamp form) remains. My full rewrite (three upper clamps, lower clamp, max/min with index, HSL-style hue/sat/lum, arg1[3]->arg0[3] copy) scored 30930, worse. Target clamps are interleaved bc1fl chains, not three simple ifs, so the first-block shape is wrong and single-token edits will not close it. Next step: restore saved_best and rebuild the clamp section as a single bc1fl-compatible sequence (upper clamp for [0..2] first, then lower clamp of [0] reloaded via the ft5 path), then the min/max selection, before touching the hue switch.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797419735.201559,
@@ -26310,7 +26310,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:012394bfd632ed1fbef1f6f7f01cace2497ff398cc51598567553bec06ba5caa"
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Not matched. Compiled the saved best clamp stub this session: 18515, 39 of 204 target instructions, so it is a stub. The missing body (min/max selection, bc1fl chains, hue switch on sp1C, 0x28 frame) is unwritten. Next step: write the min/max selection with sp1C as the argmax index, then the hue switch on sp1C, per the previous handoff, and compile that before judging registers.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797420263.031431,
@@ -27338,7 +27338,7 @@
   "score_after": 13926
  },
  {
-  "function": "func_800AC9C0",
+  "function": "createDefaultScene",
   "text": "Profile probe: this saved C scores 11116 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 19007 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797385507.9483662,
@@ -27346,7 +27346,7 @@
   "score_after": 11116
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Profile probe: this saved C scores 4547 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 19887 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797385522.8325372,
@@ -27912,7 +27912,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4773419237bb49762a25c9a88a9bed8a2fe5ddffdd4b353847b1c5e9d6ff46e2"
  },
  {
-  "function": "func_8007CC14",
+  "function": "buildWonderSceneTexture",
   "text": "Measured this session: current candidate rev 657fbe6ef2298a217bf1 scores 547 (97.3%), no fresh edits. Remaining differences: stack-slot assignment (target keeps sp24 at 0x24 and sp40 at 0x40, candidate swaps them at several reads), an extra swc1 ordering for sp2C, and the `lui %hi(D_800DDF9C)` vs `%hi(D_800DDF98)` rendering in the final store (the target constant appears to be at a +4 offset from D_800DDF98; check whether D_800DDF98 should be declared as a different symbol). Tried earlier by others: moving sp24 to top of locals (worse, 1005). Next step: try declaring the sp24 pointer in the block scope of the outer loop so the stack assignment follows the target, and check D_800DDF98 declaration width.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797567714.783374,
@@ -27929,7 +27929,7 @@
   "score_after": 831
  },
  {
-  "function": "func_800413C0",
+  "function": "placePieceOnBoard",
   "text": "Not matched. Re-verified candidate d9da210f4bcbd3683966 scores 565 (195 insns, 65 differing rows, mostly register allocation). Compile this session: no improvement on the single patch tried. Remaining diff: target computes the D_800E1F30 offset chain in $t7 (sll/addu/sll) for the arg3==8 check and loads the D_800E1F30 base into $t6 before the store loop, while candidate uses $t6 and $t1/$s4. Also the first loop's temp_s2/temp_s3 keep different registers. Next step: rewrite the second loop's address computation (temp_s4 pointer arithmetic) as a single u8 pointer expression so the base lui/lw lands in the target's register, and confirm the $s1 sign-extension chain (sll 0x18 / sra 0x18 pairs) matches the target before touching register names.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797567731.801785,
@@ -27963,7 +27963,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:cd718c6e1017987dbce8f5bacdb1d7bffc1422d92fbd108b943587bf41d3fa70"
  },
  {
-  "function": "func_800413C0",
+  "function": "placePieceOnBoard",
   "text": "[Released without compiling it once; notes not checked by a compile.] Session claude-haiku-5-5-3 (low effort). Did not compile: saved candidate already scores 565 (195 insns, 65 differing rows, mostly register allocation) and the saved C has odd casts (`3 & 0xFFFFFFFFu`, mixed s8/u8 pointer arithmetic) that need cleanup before register-level tuning is meaningful. Next step: rewrite the D_800E1F30 offset chain as one expression per field (index = x + y*10, times 3) and check whether target keeps the `sll $t7,$s3,2; addu $t7,$t7,$s3; sll $t7,$t7,1` form before changing temporaries.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797567804.523382,
@@ -28005,7 +28005,7 @@
   "score_after": 805
  },
  {
-  "function": "func_8007CC14",
+  "function": "buildWonderSceneTexture",
   "text": "claude-haiku-5-5-4 (low effort), no improvement over saved best 547 (rev 657fbe6ef2298a217bf1). Declaration-order experiments on the locals all moved stack slots the wrong way: `s32 sp40;` first gives 1006; `s32 sp40;` moved after `s8 *sp24;` gives 857. Both are worse. Stack slot assignment follows declaration order here, but no tried order reproduces the target's sp24=0x24 with sp40=0x40. Next step: start from the saved 547 candidate (get_candidate base=saved_best) and try try_local_repairs(spill_normalization) rather than more declaration reorders.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797567911.377865,
@@ -28059,7 +28059,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:130bc6826010bdca9b637880881eec2f193a95e0c52d59366afd590a751d5d78"
  },
  {
-  "function": "func_8007CC14",
+  "function": "buildWonderSceneTexture",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-3: claimed and released without a new compile; saved best 547 (rev 657fbe6ef2298a217bf1) stands. Not tested this session, so no new evidence. Prior agents' residual: stack-slot assignment (target sp24=0x24, sp40=0x40) and the lui %hi(D_800DDF9C) vs D_800DDF98 final-store rendering. Next step: try giving the loop counter sp40 its own declaration block before sp24 so the 0x40/0x24 slots come out in target order, then compile the store with the D_800DDF98 +4 offset.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797568684.733642,
@@ -28067,7 +28067,7 @@
   "score_after": 547
  },
  {
-  "function": "func_800413C0",
+  "function": "placePieceOnBoard",
   "text": "Not matched. Saved best 565 (d9da210f4bcbd3683966) remains the best attempt. Tried this session: rewriting the first-loop index as (temp_s2 + temp_s3*10)*3 instead of (2*(temp_s3*5))*3 scored 680 (worse). Target computes the index as sll/addu/sll on $s3 into $t7 and keeps the D_800E1F30 base in $t6 for the store loop; candidate allocates differently. Next step: restructure the stack arg3 checks (lbu 0x4F($sp)) and the temp_s2/temp_s3 types (s8 vs s32) rather than the index expression.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797568722.793875,
@@ -28093,7 +28093,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:cd718c6e1017987dbce8f5bacdb1d7bffc1422d92fbd108b943587bf41d3fa70"
  },
  {
-  "function": "func_800413C0",
+  "function": "placePieceOnBoard",
   "text": "claude-haiku-5-5-3 (low effort): saved candidate rev d9da210f4bcbd3683966 rechecks at 565 (195 vs 195 insns, 65 differing rows, mostly register). Warning: the saved C has casts that are not clean C (`3 & 0xFFFFFFFFu`, mixed s8/u8 pointer arithmetic) and IDO warns on pointer/int mixes (func_80050714 call with `D_800E1F30 + 0x258`). Residual: target computes `(temp_s2 + 2*(temp_s3*5))*3` as sll $t7,$s3,2 / addu / sll $t7,$t7,1 in a different register than ours ($t6). Not tried in this session beyond the baseline compile. Next step: change the D_800E1F30 base to a `u8 *` local declared once and index it, so the scratch register for the index matches the target's $t7 chain, then retry the first-loop guard.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797568770.779854,
@@ -29200,7 +29200,7 @@
   "score_after": 13887
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Profile probe: this saved C scores 4062 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 18515 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797587979.395093,
@@ -29217,7 +29217,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1fe8b51c81778df49eddb0b2b31db10ebafadeda671539ef4697b69f8885f454"
  },
  {
-  "function": "func_800AC9C0",
+  "function": "createDefaultScene",
   "text": "Profile probe: this saved C scores 11116 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 18707 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797588046.606889,
@@ -29251,7 +29251,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1ff92de5d97619e630043206538d298ca7c667b793693f15194af15076736788"
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried the closer m2c-based C under ido-5.3 -O3 -mips2 (try_compiler): score 4062 (80.1%), then 4060 with sp0[2]/sp8/sp1C declared in a different order (frame 0x30 vs target 0x28). Remaining differences: target re-reads arg0 fields (lwc1 $f8,($a0) etc.) instead of reusing values, sp0 lives at ($sp)/4($sp), sp8 at 8($sp), sp1C at 0x1c($sp); the candidate keeps the values in stack slots 0x18-0x2c and uses different fp registers. Saved best under the function's own profile is 18515 (stub). Next step: rewrite the arg0 reloads literally (no temporaries for 0x0/0x4/0x8 after the clamps) and try the local sp0/sp8 layout to get frame 0x28, then judge with compile_and_diff.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797588132.795967,
@@ -29275,7 +29275,7 @@
   "score_after": 14272
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "(The best attempt is now C that does what the game does, score 15356: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797588293.678005,
@@ -29319,7 +29319,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:1ff92de5d97619e630043206538d298ca7c667b793693f15194af15076736788"
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Stopping this claim for session budget: it can't get closer within this session. Saved C scores 15356 (24.7%), target 204 insns vs 256. Remaining diff: the 1.0f/0.0f constant loads are repeated per clamp (lui $at,0x3f80 / mtc1 each time) where the target keeps them in $f16/$f17/$f12 and uses bc1fl delay slots; the sp0/sp8 slots also differ. The -O3 -mips2 profile result (4060) is a profile hypothesis, not this project's profile. Next step: under -O1, declare the 1.0 and 0.0 constants as register locals before the first clamp so their loads are hoisted once, then re-check the bc1fl layout.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797589060.256828,
@@ -29354,7 +29354,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ee787271b02c0897690fad1d1cd6df0832492ea2dfa72f1b2092244ba9bc733b"
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Saved best is now 15221 (revision 36b2c32ae535556e6c4e). Remaining diff is structural, not register-only: 204 target vs 256 candidate insns; the 1.0f/0.0f constant loads repeat per clamp and the bc1fl delay-slot shape differs. Earlier handoffs also could not get closer. The -O3 -mips2 profile (4060) is a hypothesis, not the project profile (-O1). Next step: restructure the three clamp blocks so the constants load once (register f32 locals), then retest bc1fl ordering.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797589270.442142,
@@ -29389,7 +29389,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:43a629f76df290d71faf20a5717adb3e6c54218bfb06af5a7eed2dfd8cf24a0f"
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this claim; read the saved best (15221, revision 36b2c32ae535556e6c4e) and the -O3 -mips2 probe (4060). It is an RGB-to-HSV style float routine (clamp three f32 inputs to [0,1], max/min selection, hue from the max index). Remaining diff is structural: target re-reads arg0 fields per use, and the 1.0f/0.0f constant loads repeat per clamp. Next step: restructure the three clamp blocks with register f32 locals that load the constants once, then retest the bc1fl ordering.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797589974.294564,
@@ -29421,7 +29421,7 @@
   "score_after": 19833
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Stalled this claim: 3 compiles, no improvement over saved 15221 (revision 36b2c32ae535556e6c4e). Structural difference in the clamp block (204 target vs 256 candidate insns); the back half matches. The -O3 -mips2 profile (4060) is not the project profile.\n(1) Reversed the >1.0 clamp compares to `1.0 < (f64)arg0[i]`: score 15396 (worse). (2) Added `register f64 one = 1.0` compared on the left: score 16081 (worse, adds a frame and spills). Both kept the candidate's per-clamp constant loads.\nTarget keeps the 1.0 double in an FP pair and the 0.0 double in fa0/fa1 with no stack frame; both attempts added stack spills (addiu $sp,-0x30) and reordered the clamp loads. Saved best 15221 is still the best.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797590242.708977,
@@ -31256,7 +31256,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:252d4bccd3b2477c35ff8b183cc0b69f8248a1f4111e8bfbcb70ab401f2641cb"
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Profile probe: this saved C scores 4060 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 15221 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797651184.464481,
@@ -31264,7 +31264,7 @@
   "score_after": 4060
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Stalled. Best saved C is the -O1 candidate at 14025 (rev 36b2c32ae535556e6c4e). Under ido-5.3 -O3 -mips2 the saved probe scores 4060 (80.1%); the frame is 0x30 there but the target uses 0x28. A clean rewrite that reads arg0[i] directly with no sp arrays scored 26585, worse. The target also stores clamped values into arg1 mid-computation, and its first clamp uses $a1 as scratch, so the original is not a plain clamp-then-compute. Next step: recover the -O3 probe source and test whether arg1 is used as a temporary (store arg0 clamp results into arg1 before the max/min pass) rather than reordering expressions.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797651321.186747,
@@ -31273,7 +31273,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d791cbbba29761d1da509523aa95587a19d4e25d4f7254e30551ac8b98373ca9"
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Stalled. Probes this session: saved C under ido-5.3 -O3 -mips2 scores 4259 (79.1%); machine-draft pointer-read version scores 4060 (80.1%); separate f32 sp0/sp4 locals under the function's own profile score 14761 (worse than saved 14025). Target frame is 0x28 with spills at 0 and 4($sp); target reloads arg0 via $a0 after each clamp (lwc1 ($a0) x6). None of these reproduce that layout. Next step: start from the saved best (14025), not the last candidate, and test whether the clamp block should write back through a local copy (load each arg0 element into a register once, clamp, store) to match the reload pattern.\n(The best attempt is now C that does what the game does, score 14025: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797651371.363848,
@@ -31333,7 +31333,7 @@
   "score_after": 14505
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Stalled. Saved best is 14025 (own profile); ido-5.3 -O3 -mips2 probe is 4060. This session: local repairs (6 families) all worse (14215 to 21332). Moving `mn = 1.0f;` after the first three clamp blocks gave 14060, worse; the constant loads still come before the first c.lt.d, and the target instead loads arg0[i] then the double constant right before each compare. Remaining mismatch is structural (constant materialisation and clamp block layout), not registers. Next step: try writing each clamp as `if (arg0[i] > 1.0f)` with the constant inside a separate local, or test under ido-5.3 -O3 -mips2 where the 4060 probe is closer.",
   "by": "claude-haiku-5-5-4",
   "created_at": 1797652282.776686,
@@ -32627,7 +32627,7 @@
   "score_after": 12497
  },
  {
-  "function": "func_80049D78",
+  "function": "initializeGameThreads",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth this session; released to keep the claim clean. Prior agents' levers are already recorded: dropping the unused f32 parameter gives 2241, u8 spbuf[0x30] gives 2237 (keeps the 0x58 frame), and the saved best 2096 stands. Remaining diff is the spilled unused_parameter (sw $a1 at 0x7c) that the target lacks, and the target frame of 0x58 vs ours. Next step: remove the unused_parameter entirely from the signature while keeping u8 spbuf[0x30] and check whether the frame becomes 0x58 with no extra spill.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797699980.376284,
@@ -32635,7 +32635,7 @@
   "score_after": 2096
  },
  {
-  "function": "func_800413C0",
+  "function": "placePieceOnBoard",
   "text": "Not matched. Saved best stays 565 (d9da210f4bcbd3683966). Tried this session: (temp_s2 + (temp_s3*5)*2)*3 in the first-loop index, unchanged 565. Folding D_800E1F30 into the store-loop address (char*)(D_800E1F30)+... scored 600 (worse). Earlier handoffs: (temp_s2+temp_s3*10)*3 index = 680; 19 local repair trials best 590. Remaining diff: target computes s3*5 via sll $t7,$s3,2 / addu / sll $t7,1 and keeps the D_800E1F30 base in a register loaded before the index; candidate uses $t6/$t1 for the shift, so the register allocation of the index temps differs. Next step (untested): declare the store-loop index as its own register temp, computed after the check loop, and compare the lui/lw placement.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797700038.658222,
@@ -32644,7 +32644,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
  },
  {
-  "function": "func_80074024",
+  "function": "drawWonderSceneOverlay",
   "text": "Not matched. Saved best stays 160 (rev 235753acee4abc504944). This session: moving `sp24 = p;` to just before its field-0 store (after the sp28 block) scored 260 (worse); the target has `addiu $s1,$s1,8` right after the sp28 field-4 store, which our candidate lacks. Next step (untested): keep the saved C, and place `p += 8;` immediately after the sp28 field-4 store with `sp24 = p;` kept before the sp28 block.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797700052.994559,
@@ -32653,7 +32653,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4b1a32334c8d030a64a7f6ae3b125508017b5ddf7fa03e5b584c5a0f0795baac"
  },
  {
-  "function": "func_8007CC14",
+  "function": "buildWonderSceneTexture",
   "text": "claude-haiku-5-5-3: (1) Recompiled saved best source: 547, no change. (2) Tried the suggested inner-loop register counter (`register s32 sp38` declared inside a block around loop_8, sp2C/sp44 outside): worse, 1806, frame grows to 0x50 and every stack slot shifts. Do not repeat this form. Remaining gap is the stack layout: target frame 0x48, sp24 at 0x24($sp), sp40 at 0x40, sp3C at 0x3c. Next step: keep the saved best's declarations and try only a different order of the f32 locals (sp2C/sp28/sp30/sp34) to move sp24 into the 0x24 slot; leave the inner loop unchanged.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797700090.349768,
@@ -32715,7 +32715,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:da91ed9e7663fa16e55a4992af3ba4f4977a6f00f4bc5efbadc366c90900ffeb"
  },
  {
-  "function": "func_800AC9C0",
+  "function": "createDefaultScene",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by this agent; released at session end to free the claim. Read the saved notes: the -O1 draft scores 18707, and 7 of 10 neighbours use -O2. Next step: try the -O2 flags via try_compiler on the saved draft before any source rewrite.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797700317.666215,
@@ -32723,7 +32723,7 @@
   "score_after": 14643
  },
  {
-  "function": "func_80091744",
+  "function": "updateMenuEntrySelection",
   "text": "claude-haiku-5-5-3 this session: compiled the saved candidate (rev e8596fcb62ae4eb7c036 -> 7f8951a24b31043c3804 on recompile) and confirmed 755 (96.4%). Tried one structural variant: a single shared tail (`goto tail;` for the m24&0x200 branch and the m24&8==0 branch, with `func_8008A5C8(...,1U); return sp28;` placed once after `block_17: return arg1;`). Result: 1795, worse. The target does not share the tail that way; it has one call block at 0x2d0 region reached by `beqz $t3` (m24&8 test) and `beqz $t6` (m24&0x200 test), followed by `lw $v0,0x28($sp)` and `b .L338`. Remaining diff: addu operand order at `addu $t8,$s0,$t7` (row 90), the beqz target offset for the m24&8 test, and the tail layout. Next step: keep the 755 candidate as the start and try a different tail placement, e.g. put the call+return block textually after the `if (m24 & 8)` else-branch only (without goto), or flip the m24&8 test to `== 0` with the else branch as the main body.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797700377.475504,
@@ -34300,7 +34300,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:50c7e2a1edf8b8bfe07c4c4d434d81bec57433996354630a3e6a605f25115596"
  },
  {
-  "function": "func_800413C0",
+  "function": "placePieceOnBoard",
   "text": "Haiku 5.5 session (low effort), stopping here: this function cannot get closer in this session. Saved candidate rechecks at 565 (65 differing rows, 61 register), and the one compile I ran did not improve it. Its C relies on non-clean casts (`3 & 0xFFFFFFFFu`, s8/u8 pointer mixes) that IDO flags (709/712). Next step: rewrite the pointer arithmetic with a clean `u8 *base = (u8 *)D_800E1F30;` local and explicit `base + index`, then check the first differing row at [160]-[161] (the D_800E1F30 load should land in $t6 before the loop, not $s4).",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797705403.497082,
@@ -34309,7 +34309,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
  },
  {
-  "function": "func_80049D78",
+  "function": "initializeGameThreads",
   "text": "Haiku 5.5 session (low effort). Changing `u8 spbuf[0x50]` to `u8 spbuf[0x30]` improved the candidate to 2092 (rev 4e284d00410e5422b200). Frame is now 0x58 with sw $ra at 0x54, matching the target. Still 104 differing rows: the unused f32 parameter spills an extra `sw $a1,0x5c($sp)` (target has no such store), the `sp` local is spilled at 0x24 ( `addiu $t6,$sp,0x28; sw $t6,0x24($sp)` extra), and the `lw` argument loads come from the spilled pointer. Next step: drop the `sp` local and write `*(S_80049D78_stack *)spbuf = ...` at each use, which should remove the 0x24 spill and the extra addiu; then tackle the unused f32 parameter spill at [5].",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797705421.106844,
@@ -34318,7 +34318,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a93b50744da2d54a9129e2e54ce6eb365ac0e7ab76d5e53fbe4c0fc08dad16a6"
  },
  {
-  "function": "func_80074024",
+  "function": "drawWonderSceneOverlay",
   "text": "Haiku 5.5 session (low effort). Best now 60 (99.7%, rev a68266bb0942a8048b7e): the saved C with `p += 8;` inserted before the sp24 field-0 store, and `sp28 = p;` before `sp24 = p;`. Remaining diff: target has `sw $s1,0x24($sp)` (spill of p) at row ~170, after the sp20 block; ours lacks it. Removing the `sp24 = p;` line scored 100 (worse). Next step: keep `sp24 = p;` but move that assignment after the sp20 stores, so the 0x24 spill is emitted late; check row 145 order afterwards.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797705449.993792,
@@ -34345,7 +34345,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:72e6e7b904ea2903a2e28bf634e37206528ab436e36cb99a207257f74efc77cc"
  },
  {
-  "function": "func_8007CC14",
+  "function": "buildWonderSceneTexture",
   "text": "Session haiku-5-5-7: no match; saved best 547 (97.3%) stands. Tried: (a) `s32 sp40` declared before `s8 *sp24`: 860 (worse, frame shifts to 0x3c/0x38); (b) `s32 sp40` declared last: 547, unchanged, with sp24 still at 0x40 and sp40 at 0x24 (swapped vs target). The stack slots of sp24 and sp40 are swapped relative to target in both orders, so declaration order alone does not flip them. Next step: keep the 547 C and try a different lifetime for sp40, e.g. replace `sp40++; if (sp40 < 0x10)` with `if (++sp40 < 0x10)` so sp40 is not reloaded from its slot before the increment.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797705532.660756,
@@ -34491,7 +34491,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4a9e0fed9b3c95a5e97a266c59aa385998ae8c0f622722a24f3227eb7ae13255"
  },
  {
-  "function": "func_800AC9C0",
+  "function": "createDefaultScene",
   "text": "Not matched; only a stub was compiled. The saved -O1 draft (18707) is the best under its own profile; the 11116 score under -O3 is the nearest. Neighbours mostly use -O2. The stub at -O2 -mips1 scored 19811 because it omits the body: the target is 199 instructions with a 0x58 frame and a loop storing the record fields. Next step: rebuild the body from the saved draft at -O2 (the M2C_FIELD offsets look right; replace the goto loops with real for/while loops), then tune with compile_and_diff.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797705922.56643,
@@ -34526,7 +34526,7 @@
   "score_after": 8451
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Stalled. Saved best now 13965 (rev 6e00d4c3cb74ea7a1d5e). Ruled out this session: the -O3 -mips2 profile (4060) is not the project profile; separate f32 sp0/sp4 locals scored 14761. Local repairs were tried in earlier sessions (best 14215). The core mismatch is control-flow shape (branch-likely and the c.lt.s/mov.s pattern), not registers. Stopped at the session effort limit.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797706017.504278,
@@ -34535,7 +34535,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d791cbbba29761d1da509523aa95587a19d4e25d4f7254e30551ac8b98373ca9"
  },
  {
-  "function": "func_80091744",
+  "function": "updateMenuEntrySelection",
   "text": "Compiled the saved best (rev e8596fcb62ae4eb7c036): 755 (96.4%), unchanged. Shared-tail goto variant was worse (1795). Remaining mismatch: (1) line 40 row address `addu $t8,$s0,$t7` (target, base first) vs `addu $t8,$t7,$s0`; (2) the `if (...m24 & 0x8000 == 0x8000) goto block_17` tail: target branches `beqz $t3, 0x2d0` and `bne ... [1521ffc3]` where we emit `b .L338` + nop with the `lui $a0/$a1` call block placed after it. The target puts the func_8008A5C8(...,1U) call block before the return sp28 path and reorders the goto. Next step: restructure the final if/else so the func_8008A5C8 call is emitted once on the fall-through path before `return sp28`, then recheck the branch encodings.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797706037.7619112,
@@ -34625,7 +34625,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0d5c1b4a5c646dcfd6ba2a784082964b48fb2e4ea2e54116a7cd1c94cbef4981"
  },
  {
-  "function": "func_800413C0",
+  "function": "placePieceOnBoard",
   "text": "Not matched. Best saved stays 565 (d9da210f4bcbd3683966). Two rewrites tried this session (u8 pointer arithmetic: 8638; s8 base/cur with s8 element reads: 7968), both worse than 565. Target frame is 0x40 with args spilled at 0x40..0x4c and ra at 0x2c; drafts use 0x50. Target index uses sll 0x18/sra 0x18 signed round-trips that the drafts lack. Next step: restore saved_best via get_candidate, fix the frame to 0x40 by dropping the extra locals, then add the sign-extension round-trip on the index temps as explicit s8 casts.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797706366.976103,
@@ -34634,7 +34634,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
  },
  {
-  "function": "func_80049D78",
+  "function": "initializeGameThreads",
   "text": "Haiku 5.5 (low effort) session, released on the no-improvement rule. Saved best 2092 stands. Tried: (a) u8 spbuf[0x30] pointer cast with f32 param dropped: 2237. Target copies D_800DA6F0/790/7E0 into the local with an unrolled 3-word lw/sw sequence (`move $t3,$sp`, `addiu $t2,$t0,0x48`), while the candidate copies field-by-field via sp->fN. (b) Local struct copy, rest[14] (0x48 bytes): 3056. Frame grew to 0x68 and the copy uses `addiu $t0,$sp,0x20`, not `move $t3,$sp`. (c) One patch to spbuf[0x48] failed to compile because the uses still used struct-value syntax. Next step: start from saved_best 2092 and make the 0x48-byte copy one unrolled 18-word sequence with no extra temp, keeping the frame at 0x58 so the arg spill lands at 0x58($sp).",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797706415.348835,
@@ -34643,7 +34643,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a93b50744da2d54a9129e2e54ce6eb365ac0e7ab76d5e53fbe4c0fc08dad16a6"
  },
  {
-  "function": "func_80074024",
+  "function": "drawWonderSceneOverlay",
   "text": "Haiku 5.5 (low effort). Saved best 60 (rev a68266bb0942a8048b7e) stands. The one remaining diff is a stack spill: target has `sw $s1,0x24($sp)` after the sp20 block, then `lw $t6,0x24($sp)` later, i.e. the sp24 local is spilled late. Tried: (a) removing `sp24 = p;` (the line before sp28 use): 100. (b) `sp24 = sp28;` placed after `p += 8;` before the sp24 field stores: 525, which introduces extra lw/sw of 0x28 and 0x24 and reorders the lh loads. Next step: from saved best 60, keep `sp24 = p;` where it is and try a separate local (for example `u8 *sp24b = p;` declared register-free) that is assigned at the target's position, so the spill appears after the sp20 block instead of before sp28.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797706436.617382,
@@ -34660,7 +34660,7 @@
   "score_after": 7373
  },
  {
-  "function": "func_8007CC14",
+  "function": "buildWonderSceneTexture",
   "text": "Session claude-haiku-5-5-3: no match. Saved best 547 reconfirmed; local repairs and hoisting variants are all worse. The remaining gap is stack-slot assignment for sp24/sp40, which declaration order alone didn't fix. Stopping here at low effort, with the next step above.\nRecompiled saved best (547). Local repairs: do-while forms of loop_8 and loop_2 (924, 931), inverted sp28 branch (3287). Hoisting `sp44 = D_8011FE10;` above the outer loop (9675b153593056343121): 1421, worse; it adds a lui/addiu pair and shifts every stack slot.\nScore unchanged at 547 (97.3%). Target frame 0x48, sp24 spilled at 0x24($sp); candidate puts sp24 at 0x40($sp). Stack slots are swapped relative to target.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797706476.433856,
@@ -34826,7 +34826,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40a773baffd68fe8c78896b4c110c31a580c278fb970918bdb656c5b3724513b"
  },
  {
-  "function": "func_800AC9C0",
+  "function": "createDefaultScene",
   "text": "Tried -O2 -mips1 (try_compiler) on a fresh rewrite of the body with FLD offset macros: score 18492, not close. The compiler folds t5/a3 into one base and spills the base pointers (base, base+0x80, v1, t2) to stack slots 0x20-0x48 across the guMtxIdentF calls, which my version does not reproduce. The saved -O1 stub scores 18707. Next step: keep base/t3/v1/t2 as separate live locals across the two guMtxIdentF calls so they spill, and check the 0x58 frame (ra at 0x1C, s0 at 0x18) against the target before editing field offsets.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797706897.313618,
@@ -34862,7 +34862,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4a9e0fed9b3c95a5e97a266c59aa385998ae8c0f622722a24f3227eb7ae13255"
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Recompiled saved candidate (rev 6e00d4c): 13965, unchanged, no improvement in 1 compile this claim. The mismatch is structural: target uses bc1fl (branch-likely) x12 and c.lt.s $f12,$f18 x4 with mov.s, while the C always produces bc1f. Also the target's constant loads (lui $at,0x3ff0; mtc1) sit right before each compare, not hoisted. Next step: try a clamp written as a single if/else chain per component (so the compiler emits the branch-likely form), before touching register choices.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797706966.876698,
@@ -34879,7 +34879,7 @@
   "score_after": 325
  },
  {
-  "function": "func_80091744",
+  "function": "updateMenuEntrySelection",
   "text": "Saved best rev e8596fcb62ae4eb7c036 rechecked at 755 (96.4%), not matched. Tried this session: changing the loop_10 row address `((s32) temp_s0 + (sp28 * 0x38))` to `(temp_s0 + (sp28 * 0x38))` (rev ee25765a590ac9d6644f): worse, 760. The addu operand-order mismatch appears at several row-address sites (lines 40, 52), so one spelling change does not fix them all. Remaining structural mismatch: target `beqz $t3, 0x2d0` / `bne $t1,$at,0x238 [1521ffc3]` shape; ours emits `b .L338` + nop with the lui $a0/$a1 call block placed differently. Next step: restructure the final if/else so the func_8008A5C8 call is emitted once on the fall-through path before return sp28 (untested in this form).",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797707002.008213,
@@ -35005,7 +35005,7 @@
   "score_after": 1220
  },
  {
-  "function": "func_80049D78",
+  "function": "initializeGameThreads",
   "text": "Haiku 5.5 (low effort) session 2. Dropping the unused f32 parameter scored 2237 vs saved best 2092, so the signature must stay. The remaining diff is register allocation and statement order around the three *sp = D_800DA* copies and the D_801096D0 + 0x2000 temp, which needs structural work, not a single-line change. Saved best (rev 4e284d00410e5422b200, spbuf[0x30], f32 param) is the start point. Next step: with the f32 parameter kept, try moving the osCreateThread first-thread call after the sp-local copy blocks, or using try_local_repairs on the temps of the D_801096D0 + 0x2000 expression.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797707388.37554,
@@ -35014,7 +35014,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a93b50744da2d54a9129e2e54ce6eb365ac0e7ab76d5e53fbe4c0fc08dad16a6"
  },
  {
-  "function": "func_80074024",
+  "function": "drawWonderSceneOverlay",
   "text": "[Released without compiling it once; notes not checked by a compile.] Haiku 5.5 (low effort) session 2. Saved best 60 (rev a68266bb0942a8048b7e) rechecked at 60. try_local_repairs (6 variants): none better; variant 4 ((void)&sp52) equal. Remaining diff: target spills sp28 at 0x28 and sp24 at 0x24 in the opposite order from the candidate, plus one reorder of the lui $t4,0xfa00 / sw pair near the sp28 block. Next step: swap the declaration order of sp28 and sp24 (or the sp24 = p assignment relative to sp28 = p) so the spill slots 0x24/0x28 flip, then re-check the single sw ordering.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797707402.3213,
@@ -35136,7 +35136,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:725bcb0996db4fc3707cbf2115dc52fb5038c0d40ae9c3f9c558bc2a80ec2591"
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best 13965 under the function's own profile; recompile this session unchanged. Target uses bc1fl (branch-likely) x12 and c.lt.s with mov.s; C emits bc1f. Constant loads (lui $at,0x3ff0; mtc1) sit before each compare in the target. Ruled out: -O3 -mips2 profile (4060 score is from a non-project profile), separate f32 locals (14761). Next step: write each clamp as a separate if/else chain so the compiler can emit branch-likely, then compare.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797707926.791759,
@@ -36709,7 +36709,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:145d764d7e070b2d71bc987f165bef6049801e0cd074e8c23f5882095e02f1d3"
  },
  {
-  "function": "func_80074024",
+  "function": "drawWonderSceneOverlay",
   "text": "claude-haiku-5-5-3: swapping the `sp28 = p; sp24 = p;` pair to `sp24 = p; sp28 = p;` gives the same 60 (instruction diff unchanged). Still open: the target spills sp28 at 0x28 and sp24 at 0x24 in the opposite order, plus the lui $t4,0xfa00 / sw pair near the sp28 block. Next step: move the `sp28` block's `p += 8` ahead of the sp24 field stores, or try declaring sp24 before sp28 in the local list.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797734926.168432,
@@ -36840,7 +36840,7 @@
   "score_after": 14773
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Profile probe: this saved C scores 4060 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 13965 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797737560.949847,
@@ -36848,7 +36848,7 @@
   "score_after": 4060
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Not matched. Tried this session: (1) saved candidate under own profile: 13810 (best). (2) Changing `(f64)arg0[0] > 1.0` to `1.0 < (f64)arg0[0]`: worse, 13985. (3) Its -O3 -mips2 C via try_compiler: 4060 (80%), stack frame 0x30 vs target 0x28, target uses f32 c.lt.s/mov.s with bc1fl, and the clamp pattern differs. Target reloads arg0[2] via lwc1 after cvt.d.s, which the C does not reproduce. Next step: rewrite the source as a fresh draft using f32 locals only (no f64 temps except the two divisions and the 6.0 scaling), and keep the stack slot layout 0x28 with `sp8` as the only f64 local.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797737676.781914,
@@ -36907,7 +36907,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ee787271b02c0897690fad1d1cd6df0832492ea2dfa72f1b2092244ba9bc733b"
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "claude-haiku-5-5-3: Not matched. Best saved remains 13670 (own profile). Tried this session: (1) try_compiler with -O3 -mips2 on the brief's C: 4060 (80%), no exact. Target frame is 0x28 with slots at 0/4(sp); that C gives 0x30 with slots 0x18..0x2c, and target uses c.lt.s/mov.s with bc1fl where the C uses c.lt.d. (2) Rewrote with register f32 locals and the clamp on arg0 reloads, scored 14000 under own profile (worse). Target's first rows are `mtc1 $at,$f17` / `mtc1 $zero,$f16` (constants kept in high f-regs), which the C does not reproduce; the clamp pattern is lwc1-reload per comparison.\nNext step: under -O3 -mips2 profile, compile the arg0 clamp as separate f32 comparisons with `(f64)arg0[i] > 1.0` each reloading arg0[i], and check whether the constant regs move to $f16/$f17 before judging the tail.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797738637.363831,
@@ -36966,7 +36966,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:ee787271b02c0897690fad1d1cd6df0832492ea2dfa72f1b2092244ba9bc733b"
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Not matched (claude-haiku-5-5-3). Under the own profile this session's best is 13670 (32.9%, 242 vs 204 insns). Under -O3 -mips2 the separate-compare clamp scores 5193 (74.5%), worse than the saved 4060. Remaining diff: the target keeps 0.0 and 1.0 constants in $f14/$f16 and reloads each arg0[i] with lwc1 before cvt.d.s; mine re-materialises constants with mtc1/lui per compare and spills to 0x10($sp) (target frame 0x28, mine 0x38). Untested next step: under -O3 -mips2, drop the sp0 temp and make the three clamps read arg0[i] directly, so only one stack slot is needed.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797739580.888496,
@@ -37043,7 +37043,7 @@
   "score_after": 9335
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Not matched; I'm releasing because the rewrites are far from the saved best and I see no near-term path. Own profile (-O1 -mips1): clean rewrite 26985, spill-slot rewrite 26400 (saved best 13670). -O3 -mips2: clean 6536 (68%), spill-slot 6586 (68%); the 4060 entry in the brief is still the lowest. Target facts from asm: fa0=0.0f (mtc1 zero) and fv1=1.0f are live at entry; mx starts in fv0; $ft4 holds the 1.0 double for the clamps; frame 0x28 with 0(sp) f32, 4(sp) f32, 8(sp) f64, 0x1C(sp) s32 index; delta is compared to the global D_800E12E8 as a double; arg1[3] is copied to arg0[3] at exit. Clamp sequence reloads arg0[i] with lwc1 right after each swc1. Next step: start from the -O3 spill-slot source, but first check whether the own profile is really -O1 for this function (try_compiler -O2 on the spill-slot source) before more source edits.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797740578.894392,
@@ -38864,7 +38864,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0d5c1b4a5c646dcfd6ba2a784082964b48fb2e4ea2e54116a7cd1c94cbef4981"
  },
  {
-  "function": "func_80049D78",
+  "function": "initializeGameThreads",
   "text": "No match. Saved best 2092 (89.6%) re-measured at rev 9cb215fc9fcd4fa581a2. Releasing with a reason: the remaining gap is a frame and spill layout change (target frame 0x58 with ra at 0x54; candidate has ra at 0x1c plus an extra sp-pointer spill at 0x24/0x28), which needs more compiles than this low-effort session allows. Next step: move the spbuf local so the three *sp = D_800DA* copies use the target's offsets (move $t3,$sp), then permute register declarations for the D_801096D0 + 0x2000 temp. Keep the f32 parameter: dropping it scored worse (2237).",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797770239.650784,
@@ -38873,7 +38873,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a93b50744da2d54a9129e2e54ce6eb365ac0e7ab76d5e53fbe4c0fc08dad16a6"
  },
  {
-  "function": "func_80074024",
+  "function": "drawWonderSceneOverlay",
   "text": "Not matched. Saved best 60 (99.7%, 2 reordered rows) re-measured at rev a68266bb0942a8048b7e. The remaining diff is one store: target has `sw $s1,0x24($sp)` (the sp24 pointer spill) at a later position and `sw $s1,0x28` / `lw $t0,0x28` before `lui $t4,0xfa00`, while the candidate spills sp24 at 0x24 earlier. Tried: removing `sp24 = p;` from the sp28 block (score 100, the 0x24 spill disappears). Next step: keep `sp24 = p;` but move the sp24 spill later, e.g. declare sp24 after the sp28 field stores, or use a comma expression `sp24 = p, ((s32 *)sp24)[0] = ...` as in the func_8006F7F0 matched twin.\n(The best attempt is now C that does what the game does, score 60: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797770273.1667929,
@@ -38882,7 +38882,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4b1a32334c8d030a64a7f6ae3b125508017b5ddf7fa03e5b584c5a0f0795baac"
  },
  {
-  "function": "func_8007CC14",
+  "function": "buildWonderSceneTexture",
   "text": "Not matched. Saved best 547 (97.3%) re-measured at rev 657fbe6ef2298a217bf1. The remaining diff is stack slots only: target puts the pointer sp24 at 0x24 and the counter sp40 at 0x40; the candidate swaps them, and the FP spill slots (0x2c, 0x44) are reordered around the inner loop. Declaration order alone did not flip the slots (earlier note); declaring sp40 before sp24 moves the frame to 0x3c/0x38 and scores worse (860). Next step: try the pointer as a `register s8 *` local, or write the counter loop as `for (sp40 = 0; sp40 < 0x10; sp40++)` so the counter gets the first slot.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797770285.497388,
@@ -38891,7 +38891,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:fb4dd3f1e4f8b63217c71bc1ee3ee83ece159e26398fd843411ed422b14366b5"
  },
  {
-  "function": "func_800413C0",
+  "function": "placePieceOnBoard",
   "text": "Haiku 5.5 session, low effort. Restored saved best (rev d9da210f4bcbd3683966, 565). A clean rewrite with a lvl/base local and explicit index math scored 18967 and was dropped. try_local_repairs on the saved best: 6 variants, none better (565 unchanged; `func_80050714(unsigned char)(...)` is a syntax error; a `s32` deref gave 760; a flag-variable guard gave 1176). Remaining diff is register choice in the index chain (target `sll $t7,$s3,2; addu $t7,$t7,$s3; sll $t7,$t7,1`, candidate uses `$t6` for the first temp) plus the 0x40 frame with args at 0x40..0x4c. Next step: fix the 0x40 frame first by making the loop index an s32 that is spilled, then permute the `temp_s2/temp_s3` declarations to match the `sll $t7` temp chain.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797770334.453777,
@@ -38963,7 +38963,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40a773baffd68fe8c78896b4c110c31a580c278fb970918bdb656c5b3724513b"
  },
  {
-  "function": "func_800AC9C0",
+  "function": "createDefaultScene",
   "text": "Not matched; releasing without a further compile. The fresh rewrite is 25000+ points behind the saved -O1 draft (18707) and its frame (0x50 vs 0x58) and spill pattern differ at the structure level, so a next compile from it cannot close the gap. Saved best 18707 stays. Next step for the next agent: start from the saved -O1 draft and fix the 0x58 frame and the spill slots 0x20..0x48 (see the earlier handoff).",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797770580.915504,
@@ -38972,7 +38972,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a19a74db1df106e93dd3d3aa0374945ae4eda2733154965f5ff5fb49a412aa37"
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Not matched. Saved best stays 13670 (own profile -O1 -mips1). This session: the brief's candidate C under -O3 -mips2 via try_compiler scored 5193 (74.5%), not the 4060 in the brief. Own-profile compile of the same C: 13670, no improvement. Target frame is 0x28; the candidate's frame is 0x38, and the clamp constants are materialised through $at/$f16-$f17 in the target but through $f8-$f10 in the candidate. Next step: under -O3 -mips2, drop the sp0/sp8 locals and read arg0[2] directly, then re-judge the clamp order before touching the register allocation.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797770602.521521,
@@ -38990,7 +38990,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4a9e0fed9b3c95a5e97a266c59aa385998ae8c0f622722a24f3227eb7ae13255"
  },
  {
-  "function": "func_80091744",
+  "function": "updateMenuEntrySelection",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not changed this claim. The saved best (rev e8596fc, score 755) was rechecked and is still 755. The handoff's last trial, changing the loop_10 row address to `temp_s0 + sp28*0x38` (rev ee25765), scored 760, so it stays rejected. Remaining structural mismatch: the `addu $t8,$s0,$t7` row address (line 40) and the tail `if (... & 0x8000 == 0x8000) goto block_17` branch layout, where the target uses `beqz $t3` plus a `bne` and we emit `b` + nop. Next step: keep the 755 candidate and restructure only the tail as a single if/else with the lui/lui call block placed after the else arm, not a goto.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797770654.498207,
@@ -39876,7 +39876,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d92bfe2d5b0beb6e513ad7592a2f2f9230633a1b9156231a9271400a231b9a30"
  },
  {
-  "function": "func_800413C0",
+  "function": "placePieceOnBoard",
   "text": "Session (haiku-5-5-3): saved best rev d9da210f4bcbd3683966 is still 565 (97.1%), the same as the rechecked saved C. The remaining diff is register choice in the `(temp_s2 + 2*(temp_s3*5))*3` index chain: the target does `sll $t7,$s3,2; addu $t7,$t7,$s3; sll $t7,$t7,1`, while the candidate uses $t6 for the first two steps. try_local_repairs (scratch_role_reuse, parameter_carriers, dead_copy_source) had no untried applicable repairs, and the scratch repair was declined. Why it can't get closer in this session: this exact source has already been judged at this best 7 times by 4 agents, and the frame/register variants tried earlier were worse. Next step: write the index as `temp_s3 * 5 * 2` (or `(temp_s3 * 10 + temp_s2 * 2) * 3` with the multiplies reordered) to change which temp holds the intermediate, and check the frame (target 0x40, args at 0x40..0x4c, ra at 0x2c) before tuning registers.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797774875.01862,
@@ -39885,7 +39885,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
  },
  {
-  "function": "func_80049D78",
+  "function": "initializeGameThreads",
   "text": "Session (haiku-5-5-3): saved best rev e2b9227885e34d148842 (2092, 89.6%) is kept. Tried spbuf[0x30] -> spbuf[0x40] (rev f2704b7aafbc0d07d8db): 2096, worse; the frame becomes 0x68 vs target 0x58, and an extra `sw $a1,0x6c($sp)` appears. The frame layout is the main gap: target frame 0x58 with ra at 0x54 and the arg home at 0x58, while the candidate keeps ra at 0x1c and adds an sp-pointer spill at 0x24. Why it can't get closer in this session: the remaining diff is register and statement order around the three `*sp = D_800DA*` copies, and the frame-size variants already tried are worse. Next step: find a local layout where the `sp` pointer is not spilled (for example, copy the three D_800DA structs into a stack struct local instead of a u8 buffer) so ra moves to 0x54, then permute the three copies. Do not change the unused f32 parameter; dropping it scored 2237.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797774893.45958,
@@ -39894,7 +39894,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a93b50744da2d54a9129e2e54ce6eb365ac0e7ab76d5e53fbe4c0fc08dad16a6"
  },
  {
-  "function": "func_80074024",
+  "function": "drawWonderSceneOverlay",
   "text": "Session (haiku-5-5-3): saved best rev a68266bb0942a8048b7e is 60 (99.7%), re-measured. Remaining diff: target has `sw $s1,0x24($sp)` (the sp24 spill) after the sp28 field stores, plus `sw $s1,0x28`/`lw $t0,0x28` before `lui $t4,0xfa00`. Tried: (1) removing `sp24 = p;` from the sp28 block: score 100, the 0x24 spill disappears. (2) a spill as `sp24 = sp28;` after the `p += 8;` before the sp24 fields: score 525, worse (adds an lw/sw pair and reshuffles the lh temporaries). Why it can't get closer: single-statement moves either delete the spill or add a reload pair, and no local-repair family applied. Next step: a spelling that keeps the spill but changes its position, e.g. take the pointer from `sp28` via a register-only temp (`u8 *tmp = p;` before `sp28 = p;`) and assign sp24 from tmp at the target position, then check that the lw $t0,0x28 is still emitted before `sw $t4,($t0)`.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797774921.490606,
@@ -39903,7 +39903,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4b1a32334c8d030a64a7f6ae3b125508017b5ddf7fa03e5b584c5a0f0795baac"
  },
  {
-  "function": "func_8007CC14",
+  "function": "buildWonderSceneTexture",
   "text": "Session (haiku-5-5-3): saved best rev 657fbe6ef2298a217bf1 re-measured at 547 (97.3%). Remaining diff is stack slots: target has sp3C at 0x3c, sp40 at 0x40, sp24 at 0x24, and the FP spills at 0x28/0x30/0x34; the candidate's frame is shifted by 4 around the loop. Tried this session: moving `s8 *sp24;` after `s32 sp40;` (rev 68ac7a12026beefb8fd3): 860, worse. It moves sp40 down to 0x28 and sp3C up to 0x40, so declaration order alone reshuffles the whole frame and does not map to the target. Why it can't get closer in this session: each declaration reorder changes many slots at once, and no local-repair family applied. Next step: since the target puts sp3C at 0x3c and sp40 at 0x40 (sp3C is the outer counter, declared before sp40 in the target), try declaring `s32 sp3C` and `s32 sp40` in the same declaration line as in the target, and keep sp24 declared first, with the FP temps after them.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797774941.72584,
@@ -39973,7 +39973,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:40a773baffd68fe8c78896b4c110c31a580c278fb970918bdb656c5b3724513b"
  },
  {
-  "function": "func_800AC9C0",
+  "function": "createDefaultScene",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best 18707 (m2c-based -O1 draft) stays. Prior agent results: -O2 fresh rewrite scored 18492; -O3 -mips2 profile of the m2c draft 11116 (not the function's profile). The m2c draft does not compile as written (line 261-262: unacceptable operand of '+' on the `((Rec*)temp_a3)->m28 + var_v0_2` expression). Target frame 0x58 with spills at 0x20..0x48 across the two guMtxIdentF calls; the -O1 draft has frame 0x50. Next step: start from the saved -O1 draft, fix the frame to 0x58 and the spill slots 0x20..0x48 by keeping base/t3/v1/t2 as separate live locals across the guMtxIdentF calls, and fix the non-compiling expression by using a typed local pointer for the sp28 base.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797775146.013527,
@@ -39989,7 +39989,7 @@
   "score_after": 13880
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best 13670 (own profile -O1 -mips1) stays. Not compiled this session: the brief's notes record -O3 -mips2 try_compiler at 4060 (5193 when re-run here from the brief's C) and the target frame 0x28 vs candidate 0x38. The candidate's clamp constants go through $f8-$f10, while the target materialises them through $at and $f16-$f17. The brief's candidate has a non-compiling D_800E12E8 reference (extern f64 is declared in the candidate, but the first C block omits it). Next step: under -O3 -mips2, compile the arg0 clamp as three separate f32 comparisons, each reloading arg0[i], and check whether the constants move to $f16/$f17 before judging the tail.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797775184.44814,
@@ -39997,7 +39997,7 @@
   "score_after": 13670
  },
  {
-  "function": "func_80091744",
+  "function": "updateMenuEntrySelection",
   "text": "claude-haiku-5-5-3: Not matched. Saved best rev e8596fc stays at 755. This session's tries: the same source at 755 (rev 7f8951a); try_local_repairs paired_integer_lifetimes and split_integer_lifetime, 6 trials, none better; a tail restructure that tests `!(m24&8)` first and then `m24&0x200` as separate ifs (rev 5d4088a) scored 1680, so it is rejected. Remaining structure: the loop_10 tail branch sense/targets (target `beqz $t3,0x2d0` after the m24&8 test; our bnez/0x2b8 in the restructure) and the `addu $t8,$s0,$t7` operand order at lines 40 and 52. Next step: keep the original 755 tail and only test whether the target's `addu $t8,$s0,$t7` can come from writing the row address as `(s8 *)temp_s0 + ...` in the loop_10 and first-row sites, comparing the first mismatch at line 40.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797775237.646886,
@@ -40126,7 +40126,7 @@
   "score_after": 18745
  },
  {
-  "function": "func_800413C0",
+  "function": "placePieceOnBoard",
   "text": "Haiku 5.5 session 2 (low effort): 4 compiles, none better than saved best 565. (a) `((temp_s3 * 5) << 1)` instead of `2 * (temp_s3 * 5)`: same asm, 565. (b) Added `register s32 scratch` assigned `temp_s3 * 5` in the first loop: 1272, worse. It adds a stack slot (frame 0x50 vs 0x40) and the scratch lands in $s6, not $t7. Do not add a register local there. Remaining diff: the target does `sll $t7,$s3,2; addu $t7,$t7,$s3; sll $t7,$t7,1` (scratch $t7); the candidate uses $t6 for the first two steps. Next step: find a spelling that keeps the scratch as a plain temp (no new local), e.g. reorder the `temp_s2 + ...` addend or swap the `* 3` operands, and check that the frame stays 0x40.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797775908.957797,
@@ -40135,7 +40135,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
  },
  {
-  "function": "func_80074024",
+  "function": "drawWonderSceneOverlay",
   "text": "Haiku 5.5 session 2 (low effort): saved best stays 60 (rev a68266bb0942a8048b7e). Two trials this session, both worse: `sp24 = sp28;` gave 1021; dropping `sp24 = p;` from the sp28 block and using `sp24 = p - 8;` after the sp28 `p += 8;` gave 430 (the sp24 spill lands at the right place, but the extra `addiu $t4,$s1,-8` and `sw` rows remain, and the lh/addiu register order differs). Next step: keep the 430 structure, remove the extra `sp24 = p - 8;` store and instead take `sp24` from the already-advanced `p` at the same point the target spills `sw $s1,0x24($sp)`, then re-check the lh register order against the saved best.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797775935.035764,
@@ -40144,7 +40144,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4b1a32334c8d030a64a7f6ae3b125508017b5ddf7fa03e5b584c5a0f0795baac"
  },
  {
-  "function": "func_8007CC14",
+  "function": "buildWonderSceneTexture",
   "text": "Haiku 5.5 session 2 (low effort): saved best 547 (rev 657fbe6ef2298a217bf1) unchanged. Tried an extra unused `s32 sp_pad;` after sp40 (rev e12ec6d7e111961998f2): 868, worse, frame becomes 0x50. Remaining diff is still stack slots only: target has sp24 at 0x24, sp3C at 0x3c, sp40 at 0x40, FP spills at 0x28/0x30/0x34, frame 0x48. Next step: remove any padding; try declaring sp40 before sp3C while keeping sp24 first, and check the frame is 0x48 before comparing slots.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797775949.577833,
@@ -40215,7 +40215,7 @@
   "score_after": 7475
  },
  {
-  "function": "func_80049D78",
+  "function": "initializeGameThreads",
   "text": "No match. Saved best remains rev e2b9227885e34d148842 (2092). Tried a local struct `S_80049D78_stack buf` instead of the spbuf pointer: rest[16] gave 2354 (frame 0x70); rest[14] (0x48-byte copy, matching the target's 3-word copy loop) gave 3205 (frame 0x68, struct at sp+0x20 instead of sp+0). Target frame is 0x58 with the struct at sp+0 and ra at 0x54, so the local struct is placed too high. Next step: try a struct local with the three copies routed through a separate u8 spbuf[0x48] whose address is taken only for the copies, or put the struct first by declaring a dummy 0x20-byte local after it.\nlocal struct buf with rest[14]\nframe 0x68, struct at sp+0x20, score 3205",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797776172.650793,
@@ -40233,7 +40233,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4a9e0fed9b3c95a5e97a266c59aa385998ae8c0f622722a24f3227eb7ae13255"
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "No match. Compiled the candidate once (rev ac699e5b4c9148280151, score 13670 = saved best, 32.9%). First mismatch: the target keeps the 1.0 and 0.0 double constants in $f16/$f17 (mtc1 $at,$f17; mtc1 $zero,$f16), while ours uses $f8/$f9. The diff also shows a linker warning about .rodata+0x4: the candidate's double literals (2.0, 6.0, 0.001, 0.5) add rodata that the target does not have in that form, so the float/double constant pattern is probably wrong. Next step: under -O3 -mips2 (try_compiler gave 4060 on this C), replace the 0.001 threshold and the 2.0/4.0/6.0 literals with f32 forms and check whether the .rodata warning and the $f16/$f17 choice both disappear.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797776221.214437,
@@ -40251,7 +40251,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
  },
  {
-  "function": "func_80091744",
+  "function": "updateMenuEntrySelection",
   "text": "Not matched. Saved best (rev e8596fc, 755) stays the best. Finding: the target frame is 0x30 with a0/a1/a2 spilled at 0x30/0x34/0x38. A clean rewrite with no `filler` gave 0x28 (4010). Adding `s32 filler;` before sp28 restores 0x30 (3795, rev e78de0f). That is the frame fix, but the rest of the rewrite still differs: the target computes the row address as sll t0,t8,3 then subu t0,t0,t8 (sp28*7*8), and struct indexing picks different temporaries and a different loop-tail branch shape. Two compiles this pass were no better than saved best, so I am releasing rather than continuing. Next step: start from saved best 755 and add `s32 filler;` only if its frame is not 0x30; write the row address as sp28*7 shifted left 3 to get the sll/subu pair.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797776301.602191,
@@ -40277,7 +40277,7 @@
   "score_after": 1668
  },
  {
-  "function": "func_800AC9C0",
+  "function": "createDefaultScene",
   "text": "Not matched. Why it cannot get closer from the current candidate: revision 294c0837fb4dbc872e8e is a stub with 56 of 199 target instructions (score 19524, worse than saved best 18707), so register and stack tuning cannot be judged on it. The loops and frame must be rebuilt from get_assembly first. Next step: restore saved_best and rebuild the two loops (9-iteration f32 zero/one loop, outer loop over 0x188-byte records) before fixing the 0x58 frame.\nHand-written partial body (allocation, struct stores, two guMtxIdentF calls, early NULL return) without the loops.\nScored 19524, worse than saved best 18707. Output has 56 of 199 target instructions; frame 0x50 vs target 0x58.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797776396.418496,
@@ -41256,7 +41256,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:75ef1bd5d32cf516ff431a9938aaa51b6a68402097b266b70c16aab3d46a14fd"
  },
  {
-  "function": "func_80074024",
+  "function": "drawWonderSceneOverlay",
   "text": "Saved best 60 kept. Rewriting the draft (one field per line, not the saved multi-statement lines) gave 180 with only three `sw $s1` stores out of place: the sp34 field0 store (target row 93 vs mine row 90), the sp30 field0 store (row 120 vs 117), and the sp24 field0 store (row 173 vs 147). All other rows match, so the remaining gap is store ordering of the sp-block field0 writes, not arithmetic. Note the saved 60 revision's text likely differs from the draft in this session's compile; get_candidate(base=saved_best) to recover it before further edits. Next step: keep the saved 60 text and try moving the `M2C_FIELD(spN, s32 *, 0)` store after the `p += 8` for the sp34 and sp30 blocks only.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797784825.712458,
@@ -41281,7 +41281,7 @@
   "score_after": 400
  },
  {
-  "function": "func_8007CC14",
+  "function": "buildWonderSceneTexture",
   "text": "Haiku 5.5 session 3: saved best stays 539 (restore saved_best). Tried this session: sp40 declared before sp3C -> 857; sp24 declared last -> 556 (remaining diff is stack slots only: target puts sp24 at 0x24 and sp40 at 0x40, FP spills at 0x28/0x30/0x34); final multiply using D_800DDF9C alone -> 697 (target loads F9C and F98 as a pair, so the constant is not simply swapped). Next step: keep the saved 539 layout and probe the final-multiply constant pair (F98 and F9C) with a single f64 read, leaving slot declarations as they are.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797784870.499124,
@@ -41325,7 +41325,7 @@
   "score_after": 102452
  },
  {
-  "function": "func_8007CC14",
+  "function": "buildWonderSceneTexture",
   "text": "Haiku 5.5 session 4: saved 539 (rev 3ab4b603638342f10b74) still best. Residual is a stack-slot swap: target puts sp24 at 0x24 and sp40 at 0x40; the draft has them swapped. Declaration-order variant with sp24 declared last (after sp40) gave 841 (worse). try_local_repairs families spill_normalization/stack_padding had no untried repairs. Next step: try declaration permutations that keep sp40 at 0x40 and sp24 at 0x24 while preserving the 539 draft.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797785853.234575,
@@ -41468,7 +41468,7 @@
   "score_after": 400
  },
  {
-  "function": "func_80074024",
+  "function": "drawWonderSceneOverlay",
   "text": "Saved best 60 (multi-statement sp-block lines) kept. This session: one-field-per-line rewrite gives 180 (99.1%); remaining rows are the sw $s1,0x34($sp) field0 store for sp34 placed too early (target after the sp30 computation), plus the sp30 and sp24 field0 stores. Next step: keep saved 60 form; try moving only the sp34 field0 store after the sp30 block with compile_patch, leaving the other lines as in the saved best.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797788798.116612,
@@ -42385,7 +42385,7 @@
   "score_after": 12497
  },
  {
-  "function": "func_800413C0",
+  "function": "placePieceOnBoard",
   "text": "Haiku 5.5 session 3 (low effort): 1 compile of the saved candidate with the `((temp_s3 * 5) << 1)`-style rewrite not retried. Result: 565 (97.1%), no improvement. Diff is register allocation in the first-loop index chain: target uses $t7 for `sll $t7,$s3,2; addu $t7,$t7,$s3; sll $t7,$t7,1`, candidate uses $t6. Source already reached 11 times by 4 agents, so the same spelling will not help. Next step: try a different statement order in the first loop (compute the `temp_s3*10` index from the loop's own temp before the bounds check), or try_local_repairs with parameter_carriers only.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797880553.987508,
@@ -42394,7 +42394,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
  },
  {
-  "function": "func_80049D78",
+  "function": "initializeGameThreads",
   "text": "Haiku 5.5 session 3 (low effort): spbuf[0x30] -> spbuf[0x28] gave 2096 (not better than saved 2092). Target frame is 0x58 with ra at 0x54 and a0 stored at 0x58; the candidate's frame is 0x50 with ra at 0x1c, and the candidate has an extra `sw $a1,0x54($sp)` and `sw $t6,0x24($sp)` spill that the target lacks. Frame layout is the blocker, not the register choices. Next step: model the unused f32 parameter's spill slot (the target's `sw $a1,0x54` implies a 2-arg frame with a 0x58 home), e.g. try a `void func_80049D78(s32 arg0, s32 arg1)` prototype with `arg1` unused, before tuning the buffer size.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797880561.92526,
@@ -42403,7 +42403,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a93b50744da2d54a9129e2e54ce6eb365ac0e7ab76d5e53fbe4c0fc08dad16a6"
  },
  {
-  "function": "func_8007CC14",
+  "function": "buildWonderSceneTexture",
   "text": "[Released without compiling it once; notes not checked by a compile.] Haiku 5.5 session 3 (low effort): no compile run on this claim; I released it unchanged to keep the saved 539 candidate. Existing handoff stands: the residual is a stack-slot swap (sp24 at 0x24, sp40 at 0x40, FP spills at 0x28/0x30/0x34). Declaration-order variants already tried (857, 556, 841). Next step: keep the saved 539 layout and try permutations of the float spill locals (sp28..sp34) instead of sp24/sp40.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797880566.129713,
@@ -42445,7 +42445,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4a9e0fed9b3c95a5e97a266c59aa385998ae8c0f622722a24f3227eb7ae13255"
  },
  {
-  "function": "func_800AC9C0",
+  "function": "createDefaultScene",
   "text": "No match. Saved best 18707 kept. I rebuilt the whole body from get_assembly (C at rev 147eab12632466913313, score 46104, 366 insns vs target 199): the structure follows the target order, but the frame is wrong (we emit addiu sp,-0x50 with ra at 0x14; target is -0x58, ra at 0x1c, s0 at 0x18). Locals live across the guMtxIdentF calls are spilled at sp 0x20..0x48: sp20[0]=vB (t2+0x20), sp20[1]=t3, sp20[2]=temp_v0, sp2C=vA (t3+0x100), sp30=t2, sp34=t0, sp38=a3, sp3C=a2, sp40=a1, sp44=t5, sp48=temp_v0. The target does not reload temp_v0 through the null check, and it sets a0=0 then a0+=0x150C for the call. The 16-bit loop (0x20 bytes, step 0x10) reloads the base from a3+0x28 every store. The outer loop is do/while with k=8 counting down and i=1 -> 9 by 4 inside. Next step: fix the frame first (declare the spilled values so the compiler keeps them across the calls, perhaps as register-less locals assigned later), then compare the 0x0/0x20 loop and outer-loop register choices.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797880684.937757,
@@ -42454,7 +42454,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a19a74db1df106e93dd3d3aa0374945ae4eda2733154965f5ff5fb49a412aa37"
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released unchanged so the next agent starts from the saved best (13670, own profile). Prior notes stand: target keeps 1.0/0.0 double constants in $f16/$f17 while ours uses $f8/$f9, and the candidate's double literals add .rodata the target lacks. Next step: compile the arg0 clamp as separate f32 comparisons (each reloading arg0[i]) under -O3 -mips2 and check the constant register placement before judging the tail.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797880691.061193,
@@ -42462,7 +42462,7 @@
   "score_after": 13670
  },
  {
-  "function": "func_80091744",
+  "function": "updateMenuEntrySelection",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5-3 (low effort): read the saved candidate (rev e8596fc, score 755) and the target's first 52 asm lines. Did not recompile or try new edits this session, so no new evidence. Frame fix (s32 filler before sp28 giving 0x30 frame) is already in the notes. Remaining diff is the loop_10 tail branch sense and the row-address computation (sp28*7*8). Next step: try the row address as sll t0,idx,3 then subu t0,t0,idx, with the tail rewritten as one if/else, not separate ifs (tail variant scored 1680 before).",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797880708.509634,
@@ -43842,7 +43842,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:0d5c1b4a5c646dcfd6ba2a784082964b48fb2e4ea2e54116a7cd1c94cbef4981"
  },
  {
-  "function": "func_800413C0",
+  "function": "placePieceOnBoard",
   "text": "(claude-haiku-5-5-3) No improvement; saved best 565 (97.1%) kept. Tried this session: try_local_repairs on the saved revision (6 variants, all 565 or worse, one compile error); `((temp_s3 * 5) * 2)` spelling (identical asm, 565); swapping the declaration order of temp_s2 and temp_s3 (805, worse: it moves the s2/s3 assignment of the first loop, and the diff spreads to 85 rows). Remaining diff: the target computes s3*10 index in $t7 with $t6 for the first step; the first-loop temps are $s2/$s3 in the target, the reverse in our declaration-swap variant. Next step: keep the saved declaration order and try swapping only the first-loop temp_s3 assignment with the temp_s2 assignment inside the loop body (statement order, not declaration order).",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797891469.805994,
@@ -43851,7 +43851,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
  },
  {
-  "function": "func_80049D78",
+  "function": "initializeGameThreads",
   "text": "(claude-haiku-5-5-3) No improvement; saved best 2092 (89.6%) kept. Tried: removing `f32 unused_parameter` gives 2237 (worse), so keep it. Declaring `S_80049D78_stack *sp;` before `u8 spbuf[0x30];` and assigning after gives 2092 again (same asm). Remaining diff: target keeps ra at 0x54 with frame 0x58 and spills a1 at 0x5c; ours saves ra at 0x1c and spills the sp pointer at 0x54 and a1 at 0x5c. Also the register order of the D_80000300 load ($t9 target, $t0 ours) and the D_800DA6F0 base ($t0 target, $t2 ours) differ. Next step: the `sp` pointer should not be a stack spill; try making `sp` a `register S_80049D78_stack *sp` local.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797891482.688855,
@@ -43860,7 +43860,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a93b50744da2d54a9129e2e54ce6eb365ac0e7ab76d5e53fbe4c0fc08dad16a6"
  },
  {
-  "function": "func_8007CC14",
+  "function": "buildWonderSceneTexture",
   "text": "Haiku session 5: u8 * for sp24 gave no change (539). Residual unchanged: target stores sp24 at 0x24($sp), ours at 0x40; bnez delay-slot bytes differ. Untested next step: declare sp40 before sp38/sp44 and try try_local_repairs(spill_normalization).",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797891502.123301,
@@ -43903,7 +43903,7 @@
   "score_after": 13880
  },
  {
-  "function": "func_800AC9C0",
+  "function": "createDefaultScene",
   "text": "Not matched this session. Full-body draft (rev 8ee60d58f936c5daf0a2) scored 31841, worse than saved best 18707, so saved best stands. Why it cannot get closer yet: the draft uses flat s8* offsets everywhere, which gives a 0x54 frame with ra at 0x14 and an extra spill at 0x54. Target is a 0x58 frame with ra at 0x1c, s0 at 0x18, and base spilled at 0x48/0x28. The s0 = -1 constant lives across the stores, and the 9-iteration f32 loop pair is not reproduced. Next step: keep a local `s32 neg1 = -1` live across the function, rebuild the two loops from get_assembly lines 74-100, and fix the frame before touching registers. The -O3 -mips2 profile candidate (score 11116) is worth a try only after the -O1 frame matches.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797891587.027696,
@@ -43912,7 +43912,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a19a74db1df106e93dd3d3aa0374945ae4eda2733154965f5ff5fb49a412aa37"
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session. Own-profile (-O1) best stays 13670. Tried the handoff's -O3 -mips2 profile on the saved best C: 5193 (74.5%), not a match, so the -O3 profile is not the target's level and the recorded 2200 is stale. Remaining diffs are mostly register allocation: the target reloads arg0[i] through $a0 into $f8/$f10/$f18 and keeps the 1.0/0.0 double constants in $f14/$f16, with a 0x28 frame. Next step: under -O1, compile the arg0 clamp as separate f32 comparisons (each reloading arg0[i]) and check whether the constants move to $f16/$f17 before judging the tail.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797891598.625392,
@@ -43929,7 +43929,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a74ed441a6bc9ba3bcb1a39ed73647660a33aeb2cb77ead9d87f6cb3e352d982"
  },
  {
-  "function": "func_80091744",
+  "function": "updateMenuEntrySelection",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; claimed and released without a compile, so the saved best (755, rev e8596fcb62ae4eb7c036) stands. Next step: take the prior agent's frame fix (s32 filler before sp28, 0x30 frame, rev e78de0f) and rewrite the row-address computation as sll t0,t8,3 then subu t0,t0,t8 (sp28*7*8) before judging the loop_10 tail branch sense.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797891619.017008,
@@ -44252,7 +44252,7 @@
   "score_after": 12497
  },
  {
-  "function": "func_800413C0",
+  "function": "placePieceOnBoard",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (claude-haiku-5-5-3). Re-measured the saved candidate: 565 (97.1%), unchanged. try_local_repairs ran 6 variants, all 565 or worse (565 for the do-while wrap of the func_80050840 call and for the volatile global; 725, 885, 895 and 1260 for the others). The only remaining diff is register choice in the first-loop index chain: the target computes `sll $t7,$s3,2; addu $t7,$t7,$s3; sll $t7,$t7,1` and the candidate uses $t6 for the first temp. Next step: none that the local repair families can reach; try a different temp declaration order only for the s3/s2 index temps, one test, and otherwise release as near-match.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797892453.711345,
@@ -44260,7 +44260,7 @@
   "score_after": 565
  },
  {
-  "function": "func_80049D78",
+  "function": "initializeGameThreads",
   "text": "Session 4 (low effort): spbuf sizes 0x38, 0x40, 0x50 scored 2096 (saved best 2092 stays). spbuf[0x58] gave frame 0x80 (worse, 2096 rechecked). The first mismatch is the frame: target `addiu $sp,-0x58` with `sw $a0,0x58($sp)`. Ours adds an extra `sw $t6,0x24($sp)` spill of the sp pointer and a1 spill at 0x84. Next step: restore saved_best (4e284d00410e5422b200), then try a struct-free sp, e.g. copying the three D_800DA* structs through s32 locals, so the spill of the sp pointer disappears and the frame becomes 0x58.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797892480.802034,
@@ -44269,7 +44269,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a93b50744da2d54a9129e2e54ce6eb365ac0e7ab76d5e53fbe4c0fc08dad16a6"
  },
  {
-  "function": "func_8007CC14",
+  "function": "buildWonderSceneTexture",
   "text": "Session 4 (low effort): moving `sp40` before `sp38`/`sp44` scored 842 (worse than saved 539); the reorder shifts every later local's stack offset by -4. Released with no further compile, because the saved 539 layout was already worked over by earlier sessions (25+ explicit patches, 9 local repairs) and this session's single structural test did not help. Next step: from saved_best 3ab4b603638342f10b74, try try_local_repairs(spill_normalization) against the sp24 store at 0x24($sp), which is still the first real difference.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797892489.733411,
@@ -44322,7 +44322,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4a9e0fed9b3c95a5e97a266c59aa385998ae8c0f622722a24f3227eb7ae13255"
  },
  {
-  "function": "func_800AC9C0",
+  "function": "createDefaultScene",
   "text": "Not matched (claude-haiku-5-5-3). Full-body rewrite from get_assembly with byte-offset stores and loops (rev 4fa439935f9d359c8f79) scored 39254, worse than saved best 18707. Frame is wrong: we emit addiu sp,-0x50 with ra at 0x14, target is -0x58 with ra at 0x1c and s0 at 0x18. The first call's arg setup also differs (target uses `or a0,zero,zero` then `addiu a0,a0,0x150C`). Next step: start from the saved best, fix the 0x58 frame and the spill slots (sp 0x20..0x48) before touching the loops. The -O2 profile suggestion from earlier notes is untested in this session.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797892638.290299,
@@ -44339,7 +44339,7 @@
   "score_after": 8773
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Not matched this session. Compiled the held candidate (revision bb654d21812b12a16834): 13860, worse than the saved best 13670, so the saved best stands. Mismatch is mostly register allocation of the arg0 clamp block: target keeps constants in $f16/$f17 and reloads arg0[i] into $f8/$f10/$f18, while ours uses $f8/$f9/$f10. The linker reports a `.rodata+0x4` reference from the inline 0.001 double that the ROM code does not have, so the threshold may need to be the f64 global D_800E12E8 rather than a literal. Next step: restore saved_best, then try the threshold as the extern global and run try_local_repairs on the clamp block only.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797892669.852659,
@@ -44348,7 +44348,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d791cbbba29761d1da509523aa95587a19d4e25d4f7254e30551ac8b98373ca9"
  },
  {
-  "function": "func_80091744",
+  "function": "updateMenuEntrySelection",
   "text": "Not matched this session. Compiled the handoff candidate with its `sp28 = 0` do-while wrappers flattened (revision a064464dab06cf5e0a07): 3315, worse than the saved best 755, so the saved best stands. Remaining diff is the row-address computation: the target recomputes `sp28*0x38` as sll 3 / subu / sll 3 after reloading sp28 from the stack (lines 56-60), and ours omits that reload and reuses the register. Next step: from the saved best (rev e8596fc), keep the `sp28 * 7 * 8` spelling and add the stack reload of sp28 before the row address in the loop_10 tail.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797892679.677886,
@@ -46475,7 +46475,7 @@
   "score_after": 12497
  },
  {
-  "function": "func_800413C0",
+  "function": "placePieceOnBoard",
   "text": "Not matched (claude-haiku-5-5-3). Saved best 565 (97.1%) re-measured unchanged. Compiled the saved C once more: still 565, 65 differing rows (61 register). First mismatch: the index chain in the first loop. Target: `sll $t7,$s3,2; addu $t7,$t7,$s3; sll $t7,$t7,1` (s3*5*2 in one temp). Candidate uses $t6 for the first two steps, then $t7. Only register choice differs. Earlier: 37 try_local_repairs trials and the `((temp_s3*5)*2)` spelling all stayed at 565 or worse; swapping the s2/s3 declaration order gave 805. The 2nd-loop lbu $t4/$t5 and $t5/$t6 register swaps look like a knock-on effect of the same temp choice.\nNext step: declare a dedicated temp for the (temp_s3 * 5) product so the first loop's index chain gets its own register, then re-check the second loop's temp order.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797898489.389894,
@@ -46484,7 +46484,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
  },
  {
-  "function": "func_80049D78",
+  "function": "initializeGameThreads",
   "text": "Not matched (claude-haiku-5-5-3, this session). Saved best 2092 (89.6%) stays. Tried spbuf[0x58] on the saved revision: frame 0x80, score 2096 (worse), same as the earlier attempt. Target has `addiu $sp,-0x58` with `sw $a0,0x58($sp)`. Ours spills the sp pointer and a1 at larger offsets, so the frame size is the first mismatch.\nNext step: keep spbuf at 0x30 (saved best), and instead try to remove the local struct copies (`*sp = D_...` then `sp->f0..fC`) by passing the four words straight from the D_800DA* globals to func_80060D10, to see whether the stack frame drops to 0x58.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797898496.187597,
@@ -46493,7 +46493,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:a93b50744da2d54a9129e2e54ce6eb365ac0e7ab76d5e53fbe4c0fc08dad16a6"
  },
  {
-  "function": "func_8007CC14",
+  "function": "buildWonderSceneTexture",
   "text": "Not matched (claude-haiku-5-5-3). Saved best 539 (97.3%) re-measured unchanged. Tried this session, all worse: `D_800DDF9C` for the final multiply constant (the target's lwc1 pair is D_800DDF9C hi / D_800DDF98 lo, which is the same f64 as the saved C, so the saved constant is correct; the earlier \"rendering\" row was a relocation label only), 689; and moving the `sp40` declaration to just after `sp44` (stack offsets of sp24/sp40/sp28/sp2C all shift), 841. Remaining diff is stack-slot assignment only: target sp24 at 0x24 and sp40 at 0x40, sp3C at 0x3c, sp28 at 0x28, sp2C/sp30/sp34 at 0x2c/0x30/0x34 (saved best gets sp24 at 0x40 and sp40 at 0x24).\nNext step: from saved_best, keep the declaration order as it is and try swapping only sp24 and sp40 declarations (sp40 declared after sp24 but before sp3C), or try_local_repairs(spill_normalization) on saved_best.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797898523.563017,
@@ -46536,7 +46536,7 @@
   "score_after": 13880
  },
  {
-  "function": "func_800AC9C0",
+  "function": "createDefaultScene",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best 18707 stands. Not compiled this claim. Why stopping: the handed-over candidate is a stub (returns NULL after one call), and the saved draft is a machine draft with compile errors (`Unacceptable operand of '+'` on the `M2C_FIELD(...)+var_v0_2` lines around line 261). Previous full-body rewrites scored 31841 and 39254, so the frame layout (target -0x58, ra at 0x1c, s0 at 0x18, base spilled at 0x48/0x28) is the blocker. Next step: first fix the three compile errors in the saved draft by replacing the nested M2C_FIELD(...)+var_v0_2 with a local `s8 *temp_p = M2C_FIELD(temp_a3, s8 **, 0x28) + var_v0_2;`, then check the frame size before touching the loops. Suggested flags to try if it still differs: -O2 -mips1 per the neighbour note.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797898591.782801,
@@ -46544,7 +46544,7 @@
   "score_after": 14643
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Released as stalled, not matched. Register tuning cannot close the gap: the saved best (13670) and this revision (13670) both differ structurally (target 204 insns, ours 242; target has 12 bc1fl and a different arg0 clamp block layout). Earlier attempts (13860, 14215, try_compiler -O3 score 2200 under another profile) were worse or a different profile. Next step: rewrite the arg0 clamp as three independent `if ((f64)arg0[i] > 1.0)` and `< 0.0` blocks that each reload arg0[i] from memory, with no shared temps, then compile before any register work.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797898617.328037,
@@ -46553,7 +46553,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d791cbbba29761d1da509523aa95587a19d4e25d4f7254e30551ac8b98373ca9"
  },
  {
-  "function": "func_80091744",
+  "function": "updateMenuEntrySelection",
   "text": "Not matched; saved best 755 (96.4%) stands. This session: compiled the saved best (rev 63eeb5b9118e2427765a): 755, same as saved. Tried `goto block_17` -> `return arg1;` in the tail: 1005 (worse, not kept). Remaining diff: the `func_8008A5C8(&D_801235B0, &D_800D3988, 1U)` call block and `return sp28` are laid out after the loop in the target (`b .L338` path), while ours places them differently; also `addu $t8,$s0,$t7` vs ours `addu $t8,$t7,$s0`. Next step: try writing the row address as `(s8 *)temp_s0 + sp28*0x38` (pointer first) in the loop_10 tail so the addu operand order flips, then judge the block layout.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797898630.417257,
@@ -46915,7 +46915,7 @@
   "score_after": 12497
  },
  {
-  "function": "func_800413C0",
+  "function": "placePieceOnBoard",
   "text": "Not matched. Saved best 565 (97.1%) re-verified; 65 rows, 61 register-only. Tried an unused s32 temp for the (temp_s3*5) product: 603, frame grew 8 bytes, dead end. Remaining diff: first-loop index chain (sll/addu/sll on $s3) takes $t6 in ours vs $t7 in target, cascading into lbu/lb and lui/lw register choices. Not explored: try_local_repairs families scratch_role_reuse, parameter_carriers, dead_copy_source. Next step: try a register-declared temp for the index chain so it allocates $t7, then re-check the second loop.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797899526.487369,
@@ -46924,7 +46924,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4eedb0ce18a1eb68e1df2b386bbc200af9f22e37494f9688e59c5d0c238160e7"
  },
  {
-  "function": "func_80049D78",
+  "function": "initializeGameThreads",
   "text": "Not matched. Saved best 2092 (89.6%) re-verified. Tried passing D_800DA6F0/790/7E0 fields directly to func_80060D10 without a local copy: 8990, much worse. Target does a real struct copy to the stack (lw/sw loop from D_800DA6F0 to sp, 0x48 bytes, with t2=t0+0x48 end pointer), so the struct copy must stay. Frame mismatch (target addiu -0x58, sw $ra 0x54, a0 at 0x58) remains; spbuf sizes 0x38/0x40/0x50/0x58 tried by earlier agents without matching. Next step: model the copy as a struct assignment of the full 0x48-byte struct (the struct is larger than the 4 fields used) so the frame reaches 0x58 with ra at 0x54.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797899537.222096,
@@ -46968,7 +46968,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:4a9e0fed9b3c95a5e97a266c59aa385998ae8c0f622722a24f3227eb7ae13255"
  },
  {
-  "function": "func_800AC9C0",
+  "function": "createDefaultScene",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (claude-haiku-5-5-3). Handed-over candidate is a stub that returns NULL after one call; saved draft (m2c) has compile errors at the `M2C_FIELD(...)+var_v0_2` lines (~line 261). Neighbours suggest -O2: a draft at -O2 scored 13106 per the handoff, versus saved best 18707 under -O1. Next step: start from a fresh -O2 draft with the frame fixed to -0x58 (ra at 0x1c, s0 at 0x18) and fix the three M2C_FIELD+index expressions by casting to u8 pointer arithmetic before compiling.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797899648.925953,
@@ -46976,7 +46976,7 @@
   "score_after": 14643
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Not matched. Best is 13670 (revision ac699e5b4c9148280151, local repair variant 2: sp0 reload moved inside the arg0[2] clamp). The base candidate bb654d21812b12a16834 scores 13860 with 220 differing rows against a 204-insn target. Local repairs (constant_above_branch, independent_statement_swap, commute_factor) changed the score by at most ~200 points and none closed the gap. The target has 12 bc1fl and separate lui/mtc1 loads of 1.0f per clamp that the current C does not reproduce. Next step: rewrite the three arg0 clamps as separate `if ((f64)arg0[i] > 1.0)` statements with each reloading arg0[i] (already done), then check whether constant registers move to $f16/$f17 before judging the tail. The mx/mn selection block already has the right shape; do not spend more time there.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797899675.798979,
@@ -46985,7 +46985,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:d791cbbba29761d1da509523aa95587a19d4e25d4f7254e30551ac8b98373ca9"
  },
  {
-  "function": "func_80091744",
+  "function": "updateMenuEntrySelection",
   "text": "Not matched. Saved best is 755 (96.4%, revision e8596fcb62ae4eb7c036, verified this session: 755). Remaining diff is the tail: the target keeps `beqz $t3` at 0x2d0 and places the `func_8008A5C8(&D_801235B0, &D_800D3988, 1U); return sp28;` block after the loop (reached via `b .L338`), while ours emits a second copy of the call and `b .L340` at the end. The row-address computation also differs (target recomputes sp28*0x38 with sll 3/subu/sll 3 after reloading sp28; ours reuses the register). Tried earlier: `goto block_17` -> `return arg1` (1005, worse); flattening the sp28=0 do-while wrappers (3315, worse). Next step: restructure only the tail so the call block is shared (single call site, then `return sp28`) and check whether that removes the duplicate `lui/addiu` pair before touching the address arithmetic.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797899688.908806,
@@ -47239,7 +47239,7 @@
   "score_after": 12497
  },
  {
-  "function": "func_80049D78",
+  "function": "initializeGameThreads",
   "text": "Not matched (claude-haiku-5-5-3). Saved best 2092 is still the baseline. Two struct-copy variants with a 0x48-byte local were worse: (a) struct local with rest[14], score 3205; (b) u8 spbuf[0x48] with sp pointer, score 3431. Both place the local at sp+0x20/0x28 and give a 0x68/0x70 frame, but the target frame is 0x58 with sw $ra at 0x54, a0 at 0x58, and the copy uses sp+0 directly. Next step: find a way to make the 0x48-byte local sit at offset 0 with no extra stack temps (e.g. drop the sp pointer and copy the four words via a single 0x48 local), to see whether the extra 0x20 spill goes away.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797900737.419185,
@@ -47291,7 +47291,7 @@
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:31b55b942136f9f9e9c356899864774ffbbed10c5370055dc96455b97c047027:9af535eed6d1e95416dd630f522826e8acf0290af85f96cbc4a8aa88c2ec9801"
  },
  {
-  "function": "func_800AC9C0",
+  "function": "createDefaultScene",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim. The handed-over candidate is a stub that returns NULL after one call. The saved m2c draft has compile errors (Unacceptable operand of '+' at func.c line 261-262, the M2C_FIELD(...)+var_v0_2 lines). Neighbours suggest ido-5.3 -O2 (7 of 10 nearest matched use -O2), and a draft at -O2 scored 13106 vs saved best 18707 under -O1. Next step: fix the draft's M2C_FIELD(...)+var_v0_2 expressions with explicit (s8 *) pointer arithmetic, then try_compiler at -O2 -mips1 before any further rewrite.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797900816.715468,
@@ -47299,7 +47299,7 @@
   "score_after": 14643
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Not matched. Saved best 13670 stays. This session: rewrote the candidate with the arg0 clamps as plain if statements and a sp1C-based index; score 14140 (244 insns vs target 204), so it is worse. Target has many bc1fl/mtc1 constant reloads that this shape does not reproduce. Next step: restore saved_best, then try the -O3 -mips2 profile from the handoff with the mx/mn selection split into separate f32 compares.",
   "by": "claude-haiku-5-5-3",
   "created_at": 1797900835.287194,
@@ -48618,7 +48618,7 @@
   "score_after": 375
  },
  {
-  "function": "func_800B13A8",
+  "function": "convertRgbToHlsa",
   "text": "Profile probe: this saved C scores 2200 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), 13670 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
   "created_at": 1797943579.902647,
@@ -48666,7 +48666,7 @@
   "score_after": 6208
  },
  {
-  "function": "func_800AC9C0",
+  "function": "createDefaultScene",
   "text": "Profile probe: this saved C scores 11116 under ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), 18707 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
   "created_at": 1797943740.526459,
