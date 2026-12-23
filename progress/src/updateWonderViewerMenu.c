@@ -85,7 +85,7 @@ extern void *D_80129020;
 extern void *D_80129024;
 extern MenuItem *D_801291F4;
 
-void func_80099674(MenuState *arg0) {
+void updateWonderViewerMenu(MenuState *arg0) {
     register MenuItem *items;
     register s32 i;
     register s32 n;

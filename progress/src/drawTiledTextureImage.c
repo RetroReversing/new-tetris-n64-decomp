@@ -8,6 +8,10 @@ extern u8 D_800D0170;
 extern u8 D_800D0174;
 #define PKT(a, b) { Packet *g = (*gfx)++; g->w0 = (a); g->w1 = (b); }
 
+/**
+ * Emits display-list commands to draw an image in row-sized tiles, configuring texture format and tint
+ * as needed. It advances the display-list pointer as commands are written.
+ */
 void drawTiledTextureImage(Packet **gfx, Image *image, void *palette, s32 x, s32 y, s32 red, s32 green, s32 blue, s32 alpha) {
     s32 rows;
     s32 left;

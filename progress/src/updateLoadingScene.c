@@ -28,7 +28,7 @@ M2C_UNK initializeSceneAndControllerAssets(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* 
 M2C_UNK freeModelResources(M2C_UNK *);                   /* extern */
 M2C_UNK releaseSceneObjectAssets(M2C_UNK *);                   /* extern */
 void reloadMenuModel(void *);                 /* extern */
-M2C_UNK func_80099674(M2C_UNK *);                   /* extern */
+M2C_UNK updateWonderViewerMenu(M2C_UNK *);                   /* extern */
 M2C_UNK releaseSceneAssetBlocks(M2C_UNK *);                   /* extern */
 M2C_UNK updatePlayerSceneRendering(M2C_UNK *);                   /* extern */
 M2C_UNK debugPrint(M2C_UNK *, s32);              /* extern */
@@ -106,5 +106,5 @@ void updateLoadingScene(void) {
         drawTiledTextureImage(&gDisplayListHead, M2C_FIELD(modelTransform, s32 *, 0), M2C_FIELD(modelTransform, s32 *, 4), M2C_FIELD(modelTransform, s32 *, 8), M2C_FIELD(modelTransform, s32 *, 0xC), M2C_FIELD(modelTransform, s32 *, 0x10), M2C_FIELD(modelTransform, s32 *, 0x14), M2C_FIELD(modelTransform, s32 *, 0x18), M2C_FIELD(modelTransform, s32 *, 0x1C));
     }
     finishDisplayListBatch(&gDisplayListHead);
-    func_80099674(&gWonderViewerMenuText);
+    updateWonderViewerMenu(&gWonderViewerMenuText);
 }
