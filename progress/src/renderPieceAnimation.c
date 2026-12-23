@@ -1,5 +1,5 @@
 void transformTrailVertex(void *, u8, void *);
-void func_8006CF08(u8 *, u8 *);
+void preserveRenderCallArguments(u8 *, u8 *);
 void emitSpriteDisplayList(void *, s16 *);
 void setTrailSystemMode(u8);
 void loadSpriteTextureTile(void *);
@@ -20,11 +20,11 @@ void renderPieceAnimation(u8 *arg0) {
     register u8 *temp_s2;
 
     setTrailSystemMode(*arg0);
-    func_8006CF08("AFTER", "Minos_SetAlpha");
+    preserveRenderCallArguments("AFTER", "Minos_SetAlpha");
     loadSpriteTextureTile(gCurrentTrail);
-    func_8006CF08("AFTER", "Minos_BeginRender");
+    preserveRenderCallArguments("AFTER", "Minos_BeginRender");
     setTrailRenderMode(1);
-    func_8006CF08("AFTER", "Minos_SetVtxTransform");
+    preserveRenderCallArguments("AFTER", "Minos_SetVtxTransform");
 
     var_s1 = 0;
     c.hi = *(s16 *)(arg0 + 0xE);
@@ -44,14 +44,14 @@ void renderPieceAnimation(u8 *arg0) {
             b.hi = a.hi;
             temp_s2 = (u8 *)((s32)arg0 + var_s1 * 0x138 + 0x18);
             *(u8 *)(temp_s2 + 1) |= 1;
-            func_8006CF08("AFTER", "Mino_SetUpdateFlag");
+            preserveRenderCallArguments("AFTER", "Mino_SetUpdateFlag");
             emitSpriteDisplayList(temp_s2, &b.lo);
-            func_8006CF08("AFTER", "Mino_Render");
+            preserveRenderCallArguments("AFTER", "Mino_Render");
             var_s1++;
         } while (var_s1 < 4);
     }
 
     *(u16 *)(arg0 + 8) = temp_s0;
     resetDisplayListState(gCurrentTrail);
-    func_8006CF08("AFTER", "Minos_EndRender");
+    preserveRenderCallArguments("AFTER", "Minos_EndRender");
 }

@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 selectPlayerGameState(s32);                         /* extern */
 s32 selectAiPlacementTargetText(s32);                         /* extern */
 s32 updateGameplayFrame(s32);                         /* extern */
-s32 func_8006CF08(s32 *, s32 *);        /* extern */
+s32 preserveRenderCallArguments(s32 *, s32 *);        /* extern */
 extern u8 wonderSceneReady;
 extern s32 D_800D0550;
 extern s32 aiPlacementTextBuffers;
@@ -35,15 +35,15 @@ void updateEachGameplayPlayer(u8 *gameState) {
     
     for (playerIndex = 0; playerIndex < (s32) (*(u8 *)((s8 *)gameState + 5)); playerIndex++)
     {
-            func_8006CF08("Game_SetGlobalPointers", "GU");
+            preserveRenderCallArguments("Game_SetGlobalPointers", "GU");
             selectPlayerGameState(playerIndex);
-            func_8006CF08("PlayerVars_SetGlobalPointers", "GU");
+            preserveRenderCallArguments("PlayerVars_SetGlobalPointers", "GU");
             selectAiPlacementTargetText(playerIndex);
             if ((wonderSceneReady == 0xC) && ((*(s32 *)((s8 *)&aiPlacementTextBuffers + 0x24)) != 0)) {
                 D_800D0550 = 0xFA0;
             }
-            func_8006CF08("Tetris:Update() enter", "Game:Update()");
+            preserveRenderCallArguments("Tetris:Update() enter", "Game:Update()");
             updateGameplayFrame(((((struct __rows_arg0_4 *)gameState)->e[playerIndex].m0)));
-            func_8006CF08("Tetris:Update() finished", "Game:Update()");
+            preserveRenderCallArguments("Tetris:Update() finished", "Game:Update()");
     }
 }

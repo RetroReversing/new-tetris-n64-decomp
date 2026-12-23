@@ -1,5 +1,5 @@
 s32 updateControllerStates(void *, s32, s32);
-void func_8006CF08(s32, s32);
+void preserveRenderCallArguments(s32, s32);
 extern s32 gFrameDelta;
 extern char aiPlacementTextBuffers[];
 
@@ -19,7 +19,7 @@ void updatePlayerControllerRepeats(void *playerState) {
             repeatState = (void *)((s8 *)playerData + 0x28);
             *(s32 *)((s8 *)repeatState + 0x88) = **(s32 **)((s8 *)playerData + 0x1C);
             *(s32 *)((s8 *)repeatState + 0x8C) = *(s32 *)((s8 *)playerData + 0x24);
-            func_8006CF08((s32)"ControllerRepeat_Update", (s32)"GU");
+            preserveRenderCallArguments((s32)"ControllerRepeat_Update", (s32)"GU");
             updateControllerStates(repeatState, *(s32 *)((s8 *)repeatState + 0x88), gFrameDelta);
             playerIndex++;
         } while (playerIndex < (s32)(*(u8 *)((s8 *)playerState + 5)));

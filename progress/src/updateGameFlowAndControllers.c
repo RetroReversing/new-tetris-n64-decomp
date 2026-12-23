@@ -10,7 +10,7 @@ void waitForAssetTransfers(void);
 void initializeGameSession(s32, void *);
 void updateControllerStates(void *, s32, s32);
 void loadWonderPieceBackdrop(s32);
-void func_8006CF08(s32, s32);
+void preserveRenderCallArguments(s32, s32);
 void updateNameEntry(char *, s32);
 void initializeBackdropScene(s32);
 void loadSfxBank(s32 *);
@@ -194,7 +194,7 @@ void updateGameFlowAndControllers(void)
       { void *sp24; sp24 = (void *) ((((s8 *) aiPlacementTextBuffers) + (sp4C * 0xB8)) + 0x28);
       *((s32 *) (((s8 *) sp24) + 0x88)) = *((s32 *) *((s32 **) ((((s8 *) aiPlacementTextBuffers) + (sp4C * 0xB8)) + 0x1C)));
       *((s32 *) (((s8 *) sp24) + 0x8C)) = D_8011EF54[sp4C][0];
-      func_8006CF08((s32) D_800DFC34, (s32) D_800DFC4C);
+      preserveRenderCallArguments((s32) D_800DFC34, (s32) D_800DFC4C);
       updateControllerStates(sp24, *((s32 *) (((s8 *) sp24) + 0x88)), getGameUpdateDelta()); }
     }
     while ((++sp4C) < 4);

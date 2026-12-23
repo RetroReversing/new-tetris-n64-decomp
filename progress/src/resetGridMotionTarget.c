@@ -16,7 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void resetGridMotionTarget(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0) = 0;
-    M2C_FIELD(arg0, s16 *, 2) = 0;
+/**
+ * Resets the grid motion target's two signed coordinate values to zero. initializeGridMotionBuffers
+ * calls this while clearing motion state.
+ */
+void resetGridMotionTarget(void *motionTarget) {
+    M2C_FIELD(motionTarget, s16 *, 0) = 0;
+    M2C_FIELD(motionTarget, s16 *, 2) = 0;
 }
