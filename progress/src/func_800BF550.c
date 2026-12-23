@@ -16,14 +16,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
+M2C_UNK initializePiAccessQueue();                            /* extern */
+M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
 extern s32 __osPiAccessQueueEnabled;
-extern M2C_UNK piAccessMessageBuffer;
 extern M2C_UNK __osPiAccessQueue;
 
-void func_800BF500(void) {
-    __osPiAccessQueueEnabled = 1;
-    osCreateMesgQueue(&__osPiAccessQueue, &piAccessMessageBuffer, 1);
-    osSendMesg(&__osPiAccessQueue, 0, 0);
+void func_800BF550(void) {
+    M2C_UNK sp1C;
+
+    if (__osPiAccessQueueEnabled == 0) {
+        initializePiAccessQueue();
+    }
+    osRecvMesg(&__osPiAccessQueue, &sp1C, 1);
 }

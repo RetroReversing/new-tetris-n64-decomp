@@ -1,5 +1,5 @@
 void initializeAiScrollerAssetBuffer(void);
-void func_8003E1E0(s8 *);
+void resetAiPlayerRecords(s8 *);
 void func_8003F760(s8 *, u8, s8, u8, u8);
 void initializeSidewaysPiecePreview(void);
 void *allocateScrollerAssetBuffer(s32);
@@ -80,7 +80,7 @@ void initializeAiPlayer(u8 playerMask, u8 gameMode, u8 aiRank) {
         gAiPlacementData[4] = 0;
         func_8003F760(gAiPlacementData + 5, 0, -1, 4, 6);
         if (gAiPlacementData[1] & 8) {
-            func_8003E1E0(gAiPlacementData + 0x2E);
+            resetAiPlayerRecords(gAiPlacementData + 0x2E);
         }
         initializeSidewaysPiecePreview();
         initializeAiScrollerAssetBuffer();

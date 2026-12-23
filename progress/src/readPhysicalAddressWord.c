@@ -16,13 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 __osSiDeviceBusy();                             /* extern */
+s32 __osSiDeviceBusy();
 extern s16 D_A0000000;
 
-s32 readPhysicalAddressWord(s32 arg0, s32 *arg1) {
+/** Reads one word from a physical address when the SI device is idle. */
+s32 readPhysicalAddressWord(s32 physicalAddress, s32 *value) {
     if (__osSiDeviceBusy() != 0) {
         return -1;
     }
-    *(s32 *)arg1 = *(s32 *)(arg0 | 0xA0000000);
+    *(s32 *)value = *(s32 *)(physicalAddress | 0xA0000000);
     return 0;
 }
