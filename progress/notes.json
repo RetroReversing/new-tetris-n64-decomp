@@ -4956,6 +4956,14 @@
   "score_after": 222
  },
  {
+  "function": "getPieceMotionVector",
+  "text": "Profile probe: this saved C scores 415 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795822612.2154071,
+  "score_before": 485,
+  "score_after": 415
+ },
+ {
   "function": "func_8006D2C0",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1720 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1920 under its own settings (the saved C: 300); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -5292,12 +5300,28 @@
   "score_after": 760
  },
  {
+  "function": "getPieceMotionVector",
+  "text": "Profile probe: this saved C scores 419 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 483 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795822959.1815958,
+  "score_before": 483,
+  "score_after": 419
+ },
+ {
   "function": "yieldActiveSpTask",
   "text": "Compiler detection: func_8005F6AC's saved C scores 110 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, 300 under its own settings. Evidence: 4 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1795822987.644481,
   "score_before": 300,
   "score_after": 110
+ },
+ {
+  "function": "getPieceMotionVector",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O1 -mips1 -G0, the clean source below scores 300 (78.6%); project -mips2 scores 570. Only remaining diff: target `lw $at,($t0)` but draft emits `lwl $at,($t0)` + `lwr $at,3($t0)` (store side swl/swr is already correct). Every struct spelling tried for the source (u8[4], four u8/s8 fields, u16 pair, u32/s32 member, union with u32+u8[4], union view, s32 local with s16 halfword writes) gave either lwl/lwr load + correct swl/swr store (score 300) or correct lw load + plain sw store (score 305). A local `UW tmp` plus `*(u32*)&tmp = *(u32*)&sp4` inserts an extra `sw`/`lw` pair (415). memcpy generates a call (1561). -O2, -O3, -G8, no -Wab, ido-7.1 and ido-6.0 all worse. Best source: typedef struct { u8 w[4]; } UW; void *func(void* arg0, void* arg1){ s16 sp6,sp4; sp4=*(s8*)((s8*)arg1+0x1C)<<8; sp6=*(s8*)((s8*)arg1+0x1D)<<8; *(UW*)arg0 = *(UW*)&sp4; return arg0; }. Need the IDO source shape that loads a 4-byte struct with `lw` (word-aligned source view) but stores with `swl`/`swr` (byte-array destination view).",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795823216.2562618,
+  "score_before": 485,
+  "score_after": 485
  },
  {
   "function": "copyPlayerRecordHeader",
@@ -48947,29 +48971,5 @@
   "score_before": 520,
   "score_after": 520,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:96d0b349dfc4208070b7f849e24d91a86fd4baa3616d3b89f831ae4ace1ddb1c:86c33676306eae263c7b46b20e4720ecce3115e77c82f5c709dd29c79725d880"
- },
- {
-  "function": "getPieceMotionVector",
-  "text": "Profile probe: this saved C scores 415 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795822612.2154071,
-  "score_before": 485,
-  "score_after": 415
- },
- {
-  "function": "getPieceMotionVector",
-  "text": "Profile probe: this saved C scores 419 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 483 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795822959.1815958,
-  "score_before": 483,
-  "score_after": 419
- },
- {
-  "function": "getPieceMotionVector",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O1 -mips1 -G0, the clean source below scores 300 (78.6%); project -mips2 scores 570. Only remaining diff: target `lw $at,($t0)` but draft emits `lwl $at,($t0)` + `lwr $at,3($t0)` (store side swl/swr is already correct). Every struct spelling tried for the source (u8[4], four u8/s8 fields, u16 pair, u32/s32 member, union with u32+u8[4], union view, s32 local with s16 halfword writes) gave either lwl/lwr load + correct swl/swr store (score 300) or correct lw load + plain sw store (score 305). A local `UW tmp` plus `*(u32*)&tmp = *(u32*)&sp4` inserts an extra `sw`/`lw` pair (415). memcpy generates a call (1561). -O2, -O3, -G8, no -Wab, ido-7.1 and ido-6.0 all worse. Best source: typedef struct { u8 w[4]; } UW; void *func(void* arg0, void* arg1){ s16 sp6,sp4; sp4=*(s8*)((s8*)arg1+0x1C)<<8; sp6=*(s8*)((s8*)arg1+0x1D)<<8; *(UW*)arg0 = *(UW*)&sp4; return arg0; }. Need the IDO source shape that loads a 4-byte struct with `lw` (word-aligned source view) but stores with `swl`/`swr` (byte-array destination view).",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795823216.2562618,
-  "score_before": 485,
-  "score_after": 485
  }
 ]

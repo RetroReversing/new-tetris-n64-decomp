@@ -5,7 +5,7 @@ void setActiveTrailDimensions(s16, s16);
 void setTrailSegmentBounds(s16, s16);
 extern u8 *D_8011EF10;
 extern u8 D_8011EF21;
-extern u8 *D_8011F260;
+extern u8 *gPieceTransformBuffer;
 
 /**
  * Sets up the Wonder player trail geometry and updates the player's horizontal position from the
@@ -21,7 +21,7 @@ void prepareWonderPlayerTrail(s32 arg0) {
 
     func_80070C40(0x800);
     setActiveTrailDimensions(0x500, 0xA00);
-    setTrailSegmentBounds(*(s16 *)(D_8011F260 + 0xB0), *(s16 *)(D_8011F260 + 0xB2));
+    setTrailSegmentBounds(*(s16 *)(gPieceTransformBuffer + 0xB0), *(s16 *)(gPieceTransformBuffer + 0xB2));
     updateTrailGeometryState();
     sp28[0] = 0x100;
     sp28[1] = -0x500;
