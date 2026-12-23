@@ -55,7 +55,7 @@ extern s32 D_80120200;
 extern s32 D_80120204;
 extern M2C_UNK pieceAudioState;
 
-void func_8007F344(void) {
+void updateWonderViewerSequence(void) {
     s32 var_t3;
 
     switch (D_800D31DC) {                           /* switch 1 */

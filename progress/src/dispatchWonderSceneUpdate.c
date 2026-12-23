@@ -10,7 +10,7 @@ s32 renderWonderViewerScene();
 s32 func_8004AD7C();
 s32 updateRecordDisplay();
 s32 updateGameplayScene();
-s32 func_8007F344();
+s32 updateWonderViewerSequence();
 s32 updateLogoSequence();
 s32 advanceWonderViewerScene();
 s32 initializeVersusMenu(s32);
@@ -44,7 +44,7 @@ void dispatchWonderSceneUpdate(void)
       return;
 
     case 3:
-      func_8007F344();
+      updateWonderViewerSequence();
       return;
 
     case 4:
