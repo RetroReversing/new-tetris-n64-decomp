@@ -109,7 +109,11 @@ extern s32 D_80128FA0;
 extern char *D_80129018;
 extern void *D_80129028;
 
-void func_80091D60(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
+/**
+ * Updates Wonder Viewer player entries, including controller input, save creation and deletion, and
+ * status prompts. It draws the active prompt and updates the linked player records and menu state.
+ */
+void updatePlayerNameEntry(MenuName *name, MenuState *state, s32 arg2, f32 arg3) {
     register MenuItem *items;
     MenuPad *pad;
     MenuSave *save;

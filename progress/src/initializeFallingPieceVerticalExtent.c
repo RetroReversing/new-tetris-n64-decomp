@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80052790(void *); /* matched callee */
+void resetFallingPieceVerticalExtent(void *); /* matched callee */
 M2C_UNK updateFallingPieceVerticalExtent(void *);                      /* extern */
 extern f32 D_800CFF60;
 extern f32 D_800DCD94;
@@ -26,7 +26,7 @@ extern f32 D_800DCD94;
  * vertical extent.
  */
 void initializeFallingPieceVerticalExtent(u8 *arg0) {
-    func_80052790(arg0 + 0x14);
+    resetFallingPieceVerticalExtent(arg0 + 0x14);
     M2C_FIELD(arg0, f32 *, 0) = (f32) D_800DCD94;
     M2C_FIELD(arg0, f32 *, 4) = 1.0f;
     M2C_FIELD(arg0, f32 *, 8) = (f32) D_800CFF60;

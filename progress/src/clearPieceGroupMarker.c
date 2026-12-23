@@ -16,9 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void clearPieceGroupMarker(void *arg0, s32 arg1) {
-    register s8 *temp;
-    temp = (s8 *)((*(s32 *)((s8 *)arg0 + 0)) + arg1);
-    *temp = 0;
-    (*(s32 *)((s8 *)arg0 + 8)) = arg1;
+/**
+ * Clears the marker for a piece group entry and records the selected piece index in the group state.
+ */
+void clearPieceGroupMarker(void *pieceGroup, s32 pieceIndex) {
+    register s8 *pieceMarker;
+    pieceMarker = (s8 *)((*(s32 *)((s8 *)pieceGroup + 0)) + pieceIndex);
+    *pieceMarker = 0;
+    (*(s32 *)((s8 *)pieceGroup + 8)) = pieceIndex;
 }

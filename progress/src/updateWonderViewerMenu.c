@@ -26,7 +26,7 @@ s32 unloadWonderViewerMenuAssets(void);
 s32 selectNextMenuEntry(MenuState *, s32, s32 *);
 s32 updateMenuEntrySelection(MenuState *, s32, s32 *);
 s32 resetMenuTextOnSelection(MenuState *);
-s32 func_80091D60(void *, MenuState *, s32, f32);
+s32 updatePlayerNameEntry(void *, MenuState *, s32, f32);
 s32 resetMenuEntryBlockTransforms(MenuState *);
 s32 getGameUpdateDelta(void);
 extern u8 gWonderViewerConfig;
@@ -655,10 +655,10 @@ void updateWonderViewerMenu(MenuState *arg0) {
                 if ((n != 3 || !func_8003B66C(&D_8010DE40, 2)) && (items[controllerInputState[n]].flags & 0x200) && arg0->active) {
                     if (((MenuName *) items[controllerInputState[n]].data)->state != 0xFD) {
                         if (n == 0) {
-                            func_80091D60(items[controllerInputState[n]].data, arg0, n, D_800D3E24);
+                            updatePlayerNameEntry(items[controllerInputState[n]].data, arg0, n, D_800D3E24);
                         }
                     } else {
-                        func_80091D60(items[controllerInputState[n]].data, arg0, n, D_800D3E24);
+                        updatePlayerNameEntry(items[controllerInputState[n]].data, arg0, n, D_800D3E24);
                     }
                 }
             }
