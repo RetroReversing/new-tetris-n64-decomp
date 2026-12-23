@@ -16,6 +16,9 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK freeHeapBlock();                            /* extern */
 
+/**
+ * Releases the allocation owned by the versus wonder scene by calling the shared heap block releaser.
+ */
 void freeVersusWonderSceneAllocation(void) {
     freeHeapBlock();
 }

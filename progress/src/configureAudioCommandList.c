@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK emitTextureLoadCommands;
-extern M2C_UNK func_8008DD18;
+extern M2C_UNK appendAudioDmaCommands;
 
 /** Sets up audio command list state for the selected load mode and source data. */
 void configureAudioCommandList(void *audioState, s32 mode, s32 *commandData) {
@@ -49,7 +49,7 @@ void configureAudioCommandList(void *audioState, s32 mode, s32 *commandData) {
         }
         break;
         case 2:
-        M2C_FIELD(sp8, M2C_UNK **, 4) = &func_8008DD18;
+        M2C_FIELD(sp8, M2C_UNK **, 4) = &appendAudioDmaCommands;
         if (M2C_FIELD(M2C_FIELD(spC, s32 **, 0x28), s32 **, 0xC) != NULL)
         {
           M2C_FIELD(spC, s32 *, 0x1C) = (s32) *M2C_FIELD(M2C_FIELD(spC, s32 **, 0x28), s32 **, 0xC);
