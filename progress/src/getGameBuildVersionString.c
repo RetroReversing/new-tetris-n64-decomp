@@ -16,8 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK gameVersionInfo;
-
-M2C_UNK *func_80081000(void) {
-    return &gameVersionInfo;
+/**
+ * Returns the version string embedded in the game. Callers can display or compare this build
+ * identifier.
+ */
+M2C_UNK *getGameBuildVersionString(void) {
+    return "1.04";
 }
