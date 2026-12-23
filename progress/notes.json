@@ -6084,15 +6084,6 @@
   "score_after": 286
  },
  {
-  "function": "updateNextPieceAnimation",
-  "text": "Progress: 611 \u2192 220 (85.3% match). Correct C is `void func_80068904(void)` with `register u8 *__base_D_8011FB80 = D_8011FB80;` then `if (*__base_D_8011FB80 == 1) func_8006883C();`. The register variable is essential \u2014 it produces the target's 0x28 frame, $s0 at 0x18($sp), $ra at 0x1C($sp), matching the twin func_80052090 pattern. Caller func_80053AB0 passes no args. Remaining diff is PURE SCHEDULING (4 reordered instructions): (1) target has `lbu $t6,($s0); addiu $at,$zero,1; bne $t6,$at,.L` while ours has `addiu $at,$zero,1; lbu $t6,($s0); bne...`; (2) target fills jr delay slot with `addiu $sp,$sp,0x28` while ours emits `addiu $sp,$sp,0x28; jr $ra; nop` (one extra instruction, 16 vs 15). Tried with no improvement: operand swap (1==*p), switch/case, inverted `!=` with early return, do-while wrapper, explicit return, vu8* volatile, declaration-init, goto form (compile error), s32/u8 temp variables (spill to stack, score 425), gcc-2.7.2-kmc (score 428), all IDO flag variants (search_flags: -O1 best). compiler_experiments tool errored on ido-5.2/6.0. Deep Permuter exhausted 28 families. Next step: find a C construct that makes IDO 5.3 -O1 materialize the comparison constant AFTER the byte load and fill the jr delay slot with the stack adjustment; possibly a different IDO version or a source form affecting the scheduler.\nregister-variable C with if/switch/inverted/do-while forms, temp variables, volatile, gcc, all flags\nbest score 220 (85.3%); remaining 4 reordered instructions: constant materialization position and jr delay-slot scheduling\n\nUnfinished: score 220 (85%), remaining diff is pure delay-slot scheduling (nop after jal, addiu sp in jr delay slot). The twin func_8006F21C had an identical scheduling symptom and matched EXACTLY with ido-5.3 -O1 -mips1 flags instead of -mips2. Try compiler_experiments(trials=[{compiler:'current',flags:'-O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul'}]) on the saved C revision 8e6baa6d29c403c7c716, then suggest(trial_id=...) if exact.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795823939.5501251,
-  "score_before": 722,
-  "score_after": 220,
-  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:9956a88edc13c5c2a2e7729aa5f99456d21339e11c8538e2a4cbbd3225ab9123"
- },
- {
   "function": "initializeDisplayObjectMatrices",
   "text": "Profile probe: this saved C scores 613 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 2801 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -48971,5 +48962,14 @@
   "score_before": 520,
   "score_after": 520,
   "handoff_inputs": "0b3afa4963ad9abdd89b4215d11e36586817b4fb4bcfb7a338daf432dcad4870:96d0b349dfc4208070b7f849e24d91a86fd4baa3616d3b89f831ae4ace1ddb1c:86c33676306eae263c7b46b20e4720ecce3115e77c82f5c709dd29c79725d880"
+ },
+ {
+  "function": "updateNextPieceAnimation",
+  "text": "Progress: 611 \u2192 220 (85.3% match). Correct C is `void func_80068904(void)` with `register u8 *__base_D_8011FB80 = D_8011FB80;` then `if (*__base_D_8011FB80 == 1) func_8006883C();`. The register variable is essential \u2014 it produces the target's 0x28 frame, $s0 at 0x18($sp), $ra at 0x1C($sp), matching the twin func_80052090 pattern. Caller func_80053AB0 passes no args. Remaining diff is PURE SCHEDULING (4 reordered instructions): (1) target has `lbu $t6,($s0); addiu $at,$zero,1; bne $t6,$at,.L` while ours has `addiu $at,$zero,1; lbu $t6,($s0); bne...`; (2) target fills jr delay slot with `addiu $sp,$sp,0x28` while ours emits `addiu $sp,$sp,0x28; jr $ra; nop` (one extra instruction, 16 vs 15). Tried with no improvement: operand swap (1==*p), switch/case, inverted `!=` with early return, do-while wrapper, explicit return, vu8* volatile, declaration-init, goto form (compile error), s32/u8 temp variables (spill to stack, score 425), gcc-2.7.2-kmc (score 428), all IDO flag variants (search_flags: -O1 best). compiler_experiments tool errored on ido-5.2/6.0. Deep Permuter exhausted 28 families. Next step: find a C construct that makes IDO 5.3 -O1 materialize the comparison constant AFTER the byte load and fill the jr delay slot with the stack adjustment; possibly a different IDO version or a source form affecting the scheduler.\nregister-variable C with if/switch/inverted/do-while forms, temp variables, volatile, gcc, all flags\nbest score 220 (85.3%); remaining 4 reordered instructions: constant materialization position and jr delay-slot scheduling\n\nUnfinished: score 220 (85%), remaining diff is pure delay-slot scheduling (nop after jal, addiu sp in jr delay slot). The twin func_8006F21C had an identical scheduling symptom and matched EXACTLY with ido-5.3 -O1 -mips1 flags instead of -mips2. Try compiler_experiments(trials=[{compiler:'current',flags:'-O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul'}]) on the saved C revision 8e6baa6d29c403c7c716, then suggest(trial_id=...) if exact.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795823939.5501251,
+  "score_before": 722,
+  "score_after": 220,
+  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:68f86a33c2c367890ecb570c87409dc04c02a13fde70961977d85ff5aa24874c:9956a88edc13c5c2a2e7729aa5f99456d21339e11c8538e2a4cbbd3225ab9123"
  }
 ]
