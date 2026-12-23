@@ -115,6 +115,11 @@ s32 _Printf(char *(*pfn)(char *, const char *, u32), char *arg, const char *fmt,
     }
 }
 
+/**
+ * Handles one printf conversion specifier by fetching its argument and preparing the output segments.
+ * It delegates numeric formatting to integer or floating point helpers, while string and character
+ * conversions are prepared directly.
+ */
 static void formatPrintfConversion(Pft *x, char **pap, u8 code, char *ac) {
     x->n0 = x->nz0 = x->n1 = x->nz1 = x->n2 = x->nz2 = 0;
     switch (code) {
