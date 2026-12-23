@@ -1,6 +1,6 @@
 #define F(expr, type, off) (*(type *)((s8 *)(expr) + (off)))
 extern void updateHeldPieceAudioMorphs(s32, s32);
-extern void func_800655C4(void *, s32);
+extern void toggleActivePieceMotionBuffer(void *, s32);
 extern void updatePieceDisplayAndEffects(u8 *, s32);
 extern s32 func_80067020(void *);
 extern void func_8006705C(void *);
@@ -19,7 +19,7 @@ u8 updatePlayerMovement(u8 *player, volatile int frameCount)
   register s16 targetAngle;
   register s16 targetHeight;
   positionState = player + 0x20;
-  func_800655C4(player + 0x518, frameCount);
+  toggleActivePieceMotionBuffer(player + 0x518, frameCount);
   updateHeldPieceAudioMorphs((s32)(player + 0x20), frameCount);
   if (frameCount != 0)
   {

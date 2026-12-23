@@ -1,5 +1,5 @@
 void advancePieceMotion(void *, s32);
-void func_800655C4(void *, s32);
+void toggleActivePieceMotionBuffer(void *, s32);
 void updateHeldPieceAudioMorphs(s32, s32);
 void advanceHeldPieceMotion(void *, u32);
 void func_800659C0(void *, s32);
@@ -15,12 +15,12 @@ void updateHeldPiece(u8 *pieceHold, s32 frames) {
         case 0:
             break;
         case 1:
-            func_800655C4(pieceHold + 0x518, frames);
+            toggleActivePieceMotionBuffer(pieceHold + 0x518, frames);
             updateHeldPieceAudioMorphs((s32)(pieceHold + 0x20), frames);
             advanceHeldPieceMotion(pieceHold, frames);
             break;
         case 2:
-            func_800655C4(pieceHold + 0x518, frames);
+            toggleActivePieceMotionBuffer(pieceHold + 0x518, frames);
             updateHeldPieceAudioMorphs((s32)(pieceHold + 0x20), frames);
             advanceHeldPieceMotion(pieceHold, frames);
             func_800659C0(pieceHold, frames);
